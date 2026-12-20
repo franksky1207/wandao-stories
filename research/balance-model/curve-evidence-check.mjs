@@ -3,9 +3,24 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 const base=new URL('.',import.meta.url);
 const source=name=>readFileSync(new URL(name,base));
-const sha=name=>createHash('sha256').update(source(name)).digest('hex');
+const archived={
+ basis:'af847d493895db9a71b130b4d4a69ea2468e5a45',
+ sourceCommit:'b2e7299c2f1625a9d246302e14c2097a50cb9bc7',
+ modelSha:'b3abc45db122dee9c17e5aa8fc0b09dbda29824a3a330f7ed98e7172ef1bc791',
+};
+const sha=(name,expected,basis)=>{
+ // Only the declared archived model fingerprint resolves to its pinned
+ // source revision. Explicit new-result paths still verify current sources.
+ const bytes=name==='battle-precision-model.mjs'&&basis===archived.basis&&expected===archived.modelSha
+  ? execFileSync('git',['show',archived.sourceCommit+':research/balance-model/'+name],{
+    cwd:fileURLToPath(new URL('../../',base))
+   }) : source(name);
+ return createHash('sha256').update(bytes).digest('hex');
+};
 const file=(i,name)=>JSON.parse(readFileSync(process.argv[i]??new URL(name,base),'utf8'));
 const p0=file(2,'battle-dense-stages.json'), p1=file(3,'battle-dense-endpoint.json');
 for(const k of ['configs','fingerprints','seedBank','rawKeys','engine','basis','step'])assert.deepEqual(p0[k],p1[k],k);
@@ -16,7 +31,7 @@ const col=new Map(p.rawKeys.map((s,i)=>[s,i]));
 const by=Object.fromEntries(p.summary.map(x=>[x.id,x]));
 assert.deepEqual(Object.keys(p.configs).sort(),['A','B','C']);
 const known=p.fingerprints??{};
-for(const [n,h] of Object.entries(known))assert.equal(sha(n),h,n);
+for(const [n,h] of Object.entries(known))assert.equal(sha(n,h,p.basis),h,n);
 assert.equal(p.engine,'battle-precision-model.mjs','不能把校準舊引擎當作最終數據');
 assert.equal(Object.keys(raw).length,p.summary.length);
 const get=(r,k)=>r[col.get(k)];

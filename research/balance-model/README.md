@@ -161,7 +161,7 @@ cmp "$tmp/battle-stage-28-review.json" "$dir/battle-stage-28-review.json"
 
 ## 三條 200 關密度曲線（第八至十批補充）
 
-來源固定為 `af847d493895db9a71b130b4d4a69ea2468e5a45` 的正式資料，未改候選能力係數、19 詞綴或經濟。報告為[研究正文](../../全系統數值平衡研究.md#08200-關三方案密度強度與養成門檻)。採 Node.js 24；此批不需重跑第 1–7 批。重現時須使用該來源版本的正式檔案：目前 main 另含同期問答設計更新，不屬於本次樣本輸入。可從研究提交所在的複本，建立基準提交的 detached worktree，再將研究提交之 research/balance-model 完整覆入該暫存 worktree；不改現行 main，也不建立分支。對已保存結果執行測試，會直接比對來源提交的正式檔案。輸出一律放到暫存目錄。
+來源固定為 `af847d493895db9a71b130b4d4a69ea2468e5a45` 的正式資料，未改候選能力係數、19 詞綴或經濟。報告為[研究正文](../../全系統數值平衡研究.md#08200-關三方案密度強度與養成門檻)。採 Node.js 24；此批不需重跑第 1–7 批。重現時須使用該來源版本的正式檔案：目前 main 另含同期問答設計更新，不屬於本次樣本輸入。若要逐位元重現本節的歷史結果，需使用實際封存研究提交 `b2e7299c2f1625a9d246302e14c2097a50cb9bc7` 的整套 `research/balance-model`，不是後續 C 案精修的工作樹。以 `git worktree add --detach "$archive" af847d493895db9a71b130b4d4a69ea2468e5a45` 建立暫存基準工作樹，再以 `git archive b2e7299c2f1625a9d246302e14c2097a50cb9bc7 research/balance-model | tar -x -C "$archive"` 覆入封存程式，進該資料夾執行下列指令；不改 main，也不建立分支。若只檢查現有歷史結果，不必重跑：驗證會從 Git 讀取封存模型及正式文件的實際位元組，照原資料所記 SHA-256 核對，絕不將新模型視為原封存版本。輸出一律放到暫存目錄。
 
 ```sh
 tmp=$(mktemp -d)
@@ -195,3 +195,49 @@ cmp "$tmp/battle-dense-lifecycle-results.json" "$d/battle-dense-lifecycle-result
 - 生涯結果的 raw.lives 欄也採 gzip/Base64，保留相同合法養成軌跡、逐關種子、首次過關完整快照、資源帳及少量播放時間耦合對照；只記實際模擬，不填補未達關卡。
 - `battle-precision-results.json` 區分舊版真正計算步長與新代理的觀測格，列各自重播數、配對種子及模型雜湊。.125 秒觀測框不是正式戰鬥時鐘。冷卻到點但無合法對象依每次機會計一次；有效施放定義為一次根施放至少有正值原生傷害或治療，兩者分母不同。
 - `curve-horde-probe.json` 是獨立的大群測試，不納入三案勝率。不得用代理在場峰值、幀內事件／佇列當作畫面可視數、手機 FPS 或硬上限。
+
+## C 案唯一候選｜第 08～10 批封版前收斂
+
+本輪正式來源基準為 `b2e7299c2f1625a9d246302e14c2097a50cb9bc7`。下列命令只跑 C 與定向事件回歸，不執行第 1～7 批、不重跑 A／B。Node.js 24，由儲存庫根目錄執行；輸出一律放到暫存，不覆蓋已保存的研究檔。生涯研究的正式資料以開工提交為準；main 若後續更新其他故事設計，重現時先以 b2e7299 開一個 detached 暫存工作樹，再覆入本研究提交的 research/balance-model，保留最新版 main 不動。
+
+```sh
+tmp=$(mktemp -d)
+d=research/balance-model
+node --test "$d"/battle-c-final-stage.test.mjs "$d"/battle-c-final-regression.test.mjs \
+  "$d"/battle-health-trajectory.test.mjs "$d"/battle-precision.test.mjs "$d"/battle-c-final-life.test.mjs
+C_FINAL_STAGE_WORKERS=3 node "$d"/battle-c-final-stage-study.mjs "$tmp/stages.json"
+node "$d"/battle-c-final-adjacent.mjs "$tmp/adjacent.json"
+node "$d"/battle-c-final-l184-strong-holdout.mjs "$tmp/l184-heldout.json"
+C_FINAL_WORKERS=4 node "$d"/battle-c-final-endpoint.mjs --run "$tmp/endpoint-blocks" "$tmp/endpoint.json"
+node "$d"/battle-c-final-endpoint-audit.mjs "$tmp/endpoint.json"
+node "$d"/battle-c-final-endpoint-pilot.mjs --probe "$tmp/endpoint-pilot.json"
+```
+
+- 完整 200 關正式**研究候選**配置為 `battle-c-final-stage-index.csv`，以 `battle-c-final-stages.mjs` 直接重建。最初相鄰掃描使用 `battle-c-final-stage-baseline.mjs`（184／185 附加修正前）；強化留出顯示最終兩關值得修整。報表層的檔案及模型雜湊記錄對應當時輸入，有源檔改名時先核對封存版本與結果數值。
+- `battle-c-final-endpoint.json` 保存 512 ×4 主組及 64 ×7 診斷組的逐場原始資料；`packed` 為 gzip/Base64 UTF-8 JSON。組間共用種子用於配對，組內種子獨立，不把四組合計當作 2,048 個不同敵群。另有校準、回歸及代表重播，不計入留出獨立場數。`battle-c-final-endpoint-lock.json` 是生命週期的選定末關配置，與統計結果分開；校準未選用，仍維持端點原 C。
+- 早期專項含 `battle-c-first-cadence-probe.mjs/.json`，後段補查用 `battle-c-final-extra-seams.mjs/.json`、`battle-c-final-seam-ceilings.mjs/.json`。舊試算與新驗收量不能合併作成功率。
+
+### C 案收斂研究｜既有合法養成生涯的完整逐關重播
+
+Node.js 24，由儲存庫根目錄執行。`battle-c-final-endpoint-lock.json` 是生命週期的凍結輸入，不是同名端點模擬結果；早期調整只讀 `battle-c-final-stages.mjs`，且不混算先前 A／B 案。第一部分建立 32 個事先固定種子 × 9 種既有策略的共同養成路徑至第 780 週（故事與研習仍互斥）；只有自願選擇戰鬥的策略會送至精確戰鬥代理。研究政策等待重試不得解讀成遊戲設定。
+
+```sh
+tmp=$(mktemp -d)
+runner=research/balance-model/battle-c-final-life.mjs
+node "$runner" --mode=owners --weeks=780 --seeds=32 --workers=3 --output="$tmp"
+node "$runner" --mode=prefix --weeks=780 --seeds=32 --workers=7 --output="$tmp" &
+prefix=$!
+node "$runner" --mode=end --weeks=780 --seeds=32 --workers=1 --output="$tmp"
+wait "$prefix"
+node "$runner" --mode=summarize --weeks=780 --seeds=32 --output="$tmp"
+node "$runner" --mode=diagnose --weeks=780 --seeds=32 --output="$tmp"
+node --test research/balance-model/battle-c-final-life.test.mjs
+```
+
+`owners/`、`prefix/`、分端點鎖版本的 `end/` 檔名包含策略及種子；每 25 次有效嘗試保存可以整體載入的進度，完成個案以原子寫入，重啟同命令會檢查輸入雜湊並從實際已完成步驟繼續。首通 199 關即保存原週、槽位和下一個攻防種子指標，不重打已通關關卡，也不憑空重推養成。C200 僅在鎖定配置下續算，若在第 780 週前未合法到達，依原軌跡記為未達，不補寫勝場。計算過程的精確 memo 只可共用完全一致的引擎設定、關卡、種子、技能、道具、配裝、倍速與步長；報表分列實際引擎計算／精確重用，不重複把暫存樣本當新玩家。
+
+`battle-c-final-life-results.json` 才代表所需軌跡皆完成觀察；`battle-c-final-life-partial.json` 列出尚未完成的特定階段和個案，只是進度截面，不能用其通關比例當正式全樣本。`raw.value` 是 gzip/base64 UTF-8 JSON；配裝保存原始詞綴、洗煉履歷，依 `rankOrder` 解碼技能階級，並保留可重構對照的輸入 SHA。`battle-c-final-life-diagnosis.json` 對事先定義選法的較早通關及停滯個案重播（不算新增獨立玩家），核對原場結果，再補實際分段受傷、最低生命、有效治療與傷害來源；來源有貢獻不等於已證明移除它必敗。沒有新增正式門檻、數值、戰鬥報酬或玩家硬性重試間隔。
+
+如同一批正式測試只局部改一關，可用 `--reuse-prefix=/絕對路徑/舊確切觀測目錄` 重用已執行的純戰鬥結果。舊目錄須保存舊 `prefix-stage-table.json`（從舊模組依關號取第1～199關的 JSON 陣列）、已驗證的 `battle-c-final-life-{results,partial}.json` 其一、原始前置檢查點。新舊必須使用相同已擁有狀態、戰鬥引擎、係數、候選曲線檔、數值規格；只允許局部關卡模組改變。每一場只在該關參數完全相同，加上種子、完整技能／道具／裝備、步長和倍速逐一吻合時重用。變更或偏離的場次重算。重用保留已記錄的8位時間與生命精度、里程碑原精度，不增加獨立樣本。實證演練同一真實生涯的280場入庫戰鬥，逐場、週次、里程碑、等待紀錄一致；累計顯示時間差小於 (10^{-7}) 分鐘。需要從零驗證可省略重用參數。
+
+如需前後小怪生命調整的配對報告，保留原始前置檢查點，再以相同 780 週與種子清單執行 `node research/balance-model/battle-c-final-life.mjs --mode=compare --weeks=780 --seeds=32 --output=/新銀行 --reuse-prefix=/舊銀行`。舊銀行的 `prefix-spec.json` 可直接擷取舊結果的 `prefix` 欄；兩銀行的 `prefix-stage-table.json` 依各自凍結版本呼叫 `makeFinalCStage(1..199)`。此模式重新檢查第184關前的真實出戰與解鎖逐筆相同，分開列原先／校正後第184、185、191、195關的重複失敗、等待與通關時差，**不額外模擬戰鬥**。完整對照產物為 `battle-c-final-life-seam-comparison.json`。

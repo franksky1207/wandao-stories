@@ -43,9 +43,13 @@ test('從成品逐筆重算三案配對、角色權限、資源與首次通關�
  assert.equal(r.cohorts.nActualAttempts,json.matched.reduce((a,b)=>a+b.attempts.length,0));
  assert.equal(r.cohorts.nCoupledAttempts,json.coupled.reduce((a,b)=>a+b.raw.length,0));
  for(const [file,digest] of Object.entries(r.provenance.files)){
-  // Formal input can move on independently (e.g. quiz design). Inspect the
-  // actual locked source revision, never assign the published file its earlier digest.
-  const bytes=file.startsWith('../../') ? execFileSync('git',['show',r.basis+':'+file.slice(6)],{
+  // The archived artifact predates optional C-only health telemetry.
+  // Use the actual published model source bytes, not the model worktree's
+  // current bytes or a stamped historical hash. Formal docs are pinned to r.basis.
+  const archivedModelCommit='b2e7299c2f1625a9d246302e14c2097a50cb9bc7';
+  const sourceRef=file.startsWith('../../') ? r.basis+':'+file.slice(6)
+   : file==='battle-precision-model.mjs' ? archivedModelCommit+':research/balance-model/'+file : null;
+  const bytes=sourceRef ? execFileSync('git',['show',sourceRef],{
    cwd:fileURLToPath(new URL('../../',import.meta.url))
   }):readFileSync(new URL(file,import.meta.url));
   assert.equal(createHash('sha256').update(bytes).digest('hex'),digest,file);

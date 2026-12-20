@@ -85,7 +85,79 @@ const BATCH_PERIODIC={
 };
 const SUMMON_QUANTITY=new Set(["10A","14B","18A","20A","35A"]);
 const MULTI_LAUNCH={"17B":3,"24B":5,"37B":3};
-export function simulateBattle({player={}, encounter, seed=1, step=.25, speed=1, trace=false, timeline=trace, mode="formal", catalog, control={}}){
+// Optional read-only continuous HP ledger; quantities never feed mechanics.
+// Ordinary mode is fixed-size. "points" adds actual changes and regen ramps.
+function createHealthTrajectory(maxHp,withPoints){
+ const T=[50,25,10], phaseEdges=[0,90,120,180], below=()=>({50:0,25:0,10:0});
+ const blank=()=>({startHp:null,endHp:null,minHp:null,minHpTime:null,durationSeconds:0,secondsBelow:below(),
+   incomingRaw:0,incomingEffective:0,overkill:0,healingOffered:0,healingEffective:0,overheal:0,
+   regenerationOffered:0,regenerationEffective:0,nearDeathEntries:0,nearDeathRecoveries:0});
+ const rows=Array.from({length:3},(_,i)=>({start:phaseEdges[i],end:phaseEdges[i+1],...blank()}));
+ const all={...blank(),startHp:maxHp,endHp:maxHp,minHp:maxHp,minHpTime:0}, points=withPoints?[{t:0,hp:maxHp,kind:"initial"}]:null;
+ let woundedAt=null,maxRecoverySeconds=null;
+ const phase=t=>rows[t<90?0:t<120?1:2];
+ function visit(t,h){
+   const p=phase(t);if(p.startHp===null){p.startHp=p.endHp=p.minHp=h;p.minHpTime=t;}
+   if(h<p.minHp){p.minHp=h;p.minHpTime=t;}if(h<all.minHp){all.minHp=h;all.minHpTime=t;}
+   p.endHp=h;all.endHp=h;
+ }
+ function entered(t,before,after){
+   if(before>=maxHp*.10&&after>0&&after<maxHp*.10&&woundedAt===null){woundedAt=t;all.nearDeathEntries++;phase(t).nearDeathEntries++;}
+ }
+ function recovered(t){
+   if(woundedAt!==null){
+     const delay=Math.max(0,t-woundedAt);maxRecoverySeconds=Math.max(maxRecoverySeconds??0,delay);woundedAt=null;
+     all.nearDeathRecoveries++;phase(t).nearDeathRecoveries++;
+   }
+ }
+ function healingLedger(p,offered,actual,regen){
+   for(const x of [p,all]){
+     x.healingOffered+=offered;x.healingEffective+=actual;x.overheal+=Math.max(0,offered-actual);
+     if(regen){x.regenerationOffered+=offered;x.regenerationEffective+=actual;}
+   }
+ }
+ function interval(a,b,hp,regenRate){
+   if(b<=a)return;
+   let at=a, hp0=hp;
+   while(at<b){
+     const p=phase(at),end=Math.min(b,p.end),duration=end-at;
+     visit(at,hp0);
+     const offer=regenRate*duration,effective=Math.min(maxHp-hp0,offer),hp1=hp0+effective;
+     for(const x of [p,all]){
+       x.durationSeconds+=duration;
+       for(const cutoff of T){
+         const threshold=maxHp*cutoff/100;
+         if(hp0<threshold)x.secondsBelow[cutoff]+=regenRate>0?Math.min(duration,(threshold-hp0)/regenRate):duration;
+       }
+     }
+     if(offer>0)healingLedger(p,offer,effective,true);
+     if(points&&effective>0){const stop=Math.min(end,at+effective/regenRate);points.push({t:at,end:stop,hp:hp0,endHp:hp1,kind:"regeneration"});}
+     if(woundedAt!==null&&hp0<maxHp*.25&&hp1>=maxHp*.25&&regenRate>0)recovered(Math.min(end,at+(maxHp*.25-hp0)/regenRate));
+     p.endHp=hp1;all.endHp=hp1;
+     at=end;hp0=hp1;
+   }
+ }
+ visit(0,maxHp);
+ return {
+   visit,interval,
+   damage(t,before,after,raw){
+     visit(t,before);const effective=before-after;
+     for(const x of [phase(t),all]){x.incomingRaw+=raw;x.incomingEffective+=effective;x.overkill+=Math.max(0,raw-effective);}
+     visit(t,after);entered(t,before,after);if(points&&effective>0)points.push({t,hp:after,kind:"damage"});
+   },
+   heal(t,before,after,offered,source){
+     if(source==="regen"||!(offered>0))return; // continuous accounting at interval
+     visit(t,before);healingLedger(phase(t),offered,after-before,false);visit(t,after);
+     if(woundedAt!==null&&before<maxHp*.25&&after>=maxHp*.25)recovered(t);
+     if(points&&after>before)points.push({t,hp:after,kind:"heal",source});
+   },
+   finish(t,finalHp){
+     visit(t,finalHp);
+     return {maxHp,initialHp:maxHp,finalHp,...all,phases:rows,maxRecoverySeconds,unrecoveredNearDeath:woundedAt!==null,...(points?{points}:{})};
+   }
+ };
+}
+export function simulateBattle({player={}, encounter, seed=1, step=.25, speed=1, trace=false, timeline=trace, healthTrajectory=false, mode="formal", catalog, control={}}){
  check(["formal","legacy-gate"].includes(mode),"未知戰鬥模式");
  check(Number.isFinite(step)&&step>=.000001&&step<=180,"非法觀察幀間距");
  check([1,2,3,4,5].includes(speed),"倍速必須為1～5");
@@ -99,6 +171,7 @@ export function simulateBattle({player={}, encounter, seed=1, step=.25, speed=1,
  const setup=player, armor=effectiveGear(setup.gear??{},setup), stat=id=>armor.effective[id]??0, A=setup.attack??BATTLE_START.attack;
  const H=((setup.hp??BATTLE_START.hp)+stat("hp"))*(1+stat("hpp"));const crit=stat("crit"), mult=stat("critd");
  check(Number.isFinite(A)&&A>=0&&Number.isFinite(H)&&H>0&&Number.isFinite(crit)&&Number.isFinite(mult)&&mult>=1,"非法玩家數值");let HP=H;
+ const hpObserver=healthTrajectory?createHealthTrajectory(H,healthTrajectory==="points"):null;
  check(encounter?.boss&&Array.isArray(encounter.mobs),"情境缺少固定魔王或小怪清單");
  const ordered=encounter.mobs.map((e,i)=>({...e,input:i,boss:false})).sort((a,b)=>a.at-b.at||a.input-b.input);
  const bossAt=legacy?(encounter.legacyBossAt??0):90;
@@ -201,6 +274,7 @@ export function simulateBattle({player={}, encounter, seed=1, step=.25, speed=1,
    }
    // Regeneration is continuous between canonical events; logger records the
    // effective amount in one packet at the receiving timestamp.
+   if(hpObserver)hpObserver.interval(at(a),at(b),HP,H*stat("regen"));
    healing(H*stat("regen")*dt,"regen");
  }
  function reachTime(e,r){
@@ -281,7 +355,7 @@ export function simulateBattle({player={}, encounter, seed=1, step=.25, speed=1,
    }
    if(!root[kind]){root[kind]=true;evt[kind]++;}
  }
- const healing=(x,source,root)=>{if(HP<=0)return;const y=Math.min(H-HP,x);if(y>0){HP+=y;evt.heal+=y;record("heal",y);rootEvidence(root,"effectiveHealingRoots");
+ const healing=(x,source,root)=>{if(HP<=0)return;const y=Math.min(H-HP,x);if(hpObserver)hpObserver.heal(at(t),HP,y>0?HP+y:HP,x,source);if(y>0){HP+=y;evt.heal+=y;record("heal",y);rootEvidence(root,"effectiveHealingRoots");
    if(source==="regen")record("regen",y);if(ids.has(source))noteItem(source,"heal");if(events)log("heal",{amount:y,hp:HP,source});}};
  const terminal=(key,tm,hits,amount)=>{if(!ids.has(key))return;itemAttempt[key]=(itemAttempt[key]??0)+1;if(!hits.length||amount<=0)return;
    for(const e of hits)push(tm,{type:"I",enemy:e,power:amount,src:key,nested:false});};
@@ -437,7 +511,7 @@ export function simulateBattle({player={}, encounter, seed=1, step=.25, speed=1,
    return wake;
  }
  for(t=0;t<=last;){
-   advance(previous,t);previous=t;
+   advance(previous,t);previous=t;if(hpObserver)hpObserver.visit(at(t),HP);
    while(si<spawns.length&&spawns[si].spawn===t){
      const e=spawns[si++];active.set(e.id,e);invalidateGeometry();if(!e.boss){spawnedMobs++;record("spawnedMobs");}
      record("spawned");if(events)log("spawn",{id:e.id,boss:e.boss,hp:e.hp,mobType:e.type});markPeak();
@@ -557,7 +631,7 @@ export function simulateBattle({player={}, encounter, seed=1, step=.25, speed=1,
    for(const e of alive()){
      if(!e.alive||e.stun>t||!inReach(e.d,e.reach)||t<e.due||e.attack===0)continue;
      e.due=t+Math.max(1,q(e.cd));if(dodgeRoll()<stat("dodge")){evt.dodged++;continue;}
-     const hp0=HP;HP=Math.max(0,HP-e.attack);evt.R++;
+     const hp0=HP;HP=Math.max(0,HP-e.attack);if(hpObserver)hpObserver.damage(at(t),hp0,HP,e.attack);evt.R++;
      const real=hp0-HP;record("taken",real);record("enemyHits");if(events)log("hurt",{id:e.id,amount:real,hp:HP});
      if(HP<=0){end="death";break;}
      if(hp0>=pct("09D","triggerMaxHpPct",30)*H&&HP<pct("09D","triggerMaxHpPct",30)*H&&ids.has("09D"))healing(pct("09D","healMaxHpPct",12)*H,"09D");
@@ -584,6 +658,7 @@ export function simulateBattle({player={}, encounter, seed=1, step=.25, speed=1,
    noTargetReadySkillSeconds:phases.reduce((a,p)=>a+p.noTargetReadySkillSeconds,0),
    observation:{step,eventInstants:instantCount,totalFrames:Math.floor(t/observer)+1,peakActionsPerFrame:framePeak},
    exactClockNanosecondsPerSecond:NS,catalogBasis:catalog?.basis??battleCatalog.basis};
+ if(hpObserver)result.healthTrajectory=hpObserver.finish(time,HP);
  if(timeline)result.seconds=seconds;
  if(trace)result.events=events;
  return result;
