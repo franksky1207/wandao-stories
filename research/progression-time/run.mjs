@@ -1,11 +1,25 @@
+import {execFileSync} from "node:child_process";
+import {tmpdir} from "node:os";
 import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {resolve,dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import {dailyLedger,canonical,study,studyFile,simulate,GP,profiles,seeds,logins,scenarios,scenarioFiles,speedGrid,gearBench,accountGear,arm,controlAudits,docsPaths,researchInput,also} from "./model.mjs";
-const here=dirname(fileURLToPath(import.meta.url)), root=resolve(here,"../.."), out=resolve(process.argv[2]??resolve(here,"reproduced"));
+const here=dirname(fileURLToPath(import.meta.url)), root=resolve(here,"../..");
+const verified={exact:0,numeric:0};
+function verifyOutput(name, staged, replayed) {
+ if(staged===replayed){verified.exact++;return;}
+ const same=(a,b)=>a===b||(typeof a==="number"&&typeof b==="number"&&(!Number.isInteger(a)||!Number.isInteger(b))&&Math.abs(a-b)<=1e-9+1e-12*Math.max(Math.abs(a),Math.abs(b)))||(a!==null&&b!==null&&typeof a==="object"&&typeof b==="object"&&Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&same(a[k],b[k])));
+ if(!name.endsWith(".json")||!same(JSON.parse(staged),JSON.parse(replayed)))throw Error("重跑超出浮點容差："+name);
+ verified.numeric++;
+}
+const pinned="7bb499b5f852c9d766fe8ee828ef97ac4ed97be4";
+const readPinned=(n)=>execFileSync("git",["show",pinned+":"+n],{cwd:root,encoding:"utf8"});
+const out=resolve(process.argv.slice(2).find(x=>x!=="--verify")??resolve(tmpdir(),"wandao-progression-time"));
+if(out===here||out.startsWith(here+"/"))throw Error("請輸出到證據資料夾以外的位置");
+
 mkdirSync(out,{recursive:true});
-const docs=docsPaths.map(x=>readFileSync(resolve(root,x),"utf8")), C=canonical(...docs), s=study(docs[2]), g=gearBench();
-const write=(name,data)=>writeFileSync(resolve(out,name),JSON.stringify(data)+"\n","utf8");
+const docs=docsPaths.map(readPinned), C=canonical(...docs), s=study(docs[2]), g=gearBench();
+const write=(name,data)=>{const text=JSON.stringify(data)+"\n";writeFileSync(resolve(out,name),text,"utf8");if(process.argv.includes("--verify"))verifyOutput(name,readFileSync(resolve(here,name),"utf8"),text);};
 write("study.json",studyFile(s));write("pace-grid.json",speedGrid(s));write("gear.json",g);write("inputs.json",researchInput);
 const audit=controlAudits(C,s,g,docs), refs={}; audit.pairedCounterfactualPass=0; audit.deterministicWholeTrajectoryReplays=0;
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -26,3 +40,5 @@ for(const l of [1,2,5])for(const p of [5,6])for(const [key,opt] of also)for(cons
  const r=simulate(C,"D",p,l,seed,{...GP,...opt});sensitivity.push({key,p,l,seed,first:r.first,tail:r.milestones,gs:r.gs,gearQ:r.gearQ});
 }
 write("sensitivity.json",sensitivity);write("audit.json",audit);console.log("study/gear/account/pace/sensitivity verified",s.all.new.map(x=>x.guaranteed.studyWeeks),g.length,sensitivity.length);
+
+if(process.argv.includes("--verify"))console.log("Verified",verified);

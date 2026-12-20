@@ -51,7 +51,7 @@ academy-index.json 是名稱／目錄唯一登記。各院 profile.json 僅引�
 
 ## 相關文件
 - [03-學院設計規格](../../docs/03-學院設計規格.md)
-- [V0.5-可用研究摘要](../../research/academies/V0.5-可用研究摘要.md)
+- [V0.5-可用研究摘要](../../research/academies/可用研究摘要.md)
 - [學院設定](../../templates/academies/學院設定.md)
 - [academy-index](academy-index.json)
 - [專案首頁](../../README.md)

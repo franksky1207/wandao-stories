@@ -447,7 +447,7 @@
 
 ### research/academies
 
-[README.md](research/academies/README.md)；[V0.5-可用研究摘要.md](research/academies/V0.5-可用研究摘要.md)
+[README.md](research/academies/README.md)；[可用研究摘要.md](research/academies/可用研究摘要.md)
 
 ### research/art
 

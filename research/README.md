@@ -1,9 +1,17 @@
 # 非正式研究與方案驗證
 
 ## 用途、內容與管理
-保留可追查的證據、比較、限制及後續裁決。初始化只匯入仍適用的V0.5摘要與各院精選資料，不存原始Word。
+保留可追查的證據、比較、限制及後續裁決。初始化只匯入仍適用的容量摘要與各院精選資料，不存原始Word。
 
-## 本目錄內容
+## 數值研究入口
+
+[全系統數值平衡研究](../全系統數值平衡研究.md)是統一的數值證據與候選報告，[遊戲玩法構想](../遊戲玩法構想.md)是正式主規劃。
+- [跨系統模型](balance-model/README.md)：舊參數、整合模型、裝備及戰鬥代理。
+- [現實時間養成](progression-time/README.md)：新舊方案、技能里程碑與現實日帳本。
+- [競賽研究與重現](balance-model/README.md#校內競賽)：13 項循環、海選與淘汰賽。
+- 早期草案保留程式／結果；原始輸入先從 Git 取得，勿以新規劃代入：`git archive 5c4d87ad76d77ee09f968e25fa2cf02890941e97 -- 遊戲玩法構想.md 學院能力規模研究.md 研習數值系統研究.md | tar -x -C /tmp/wandao-early-inputs`（先建立暫存資料夾），再 `node research/long-term-balance.mjs /tmp/wandao-early-inputs > /tmp/wandao-early-results.json`。
+
+## 本目錄其他研究
 - [academies](academies/README.md)：學院容量、體驗差異與跨院反證
 - [art](art/README.md)：既有素材可用性及新增背景成本
 - [characters](characters/README.md)：人物配對、連續性及視覺方向

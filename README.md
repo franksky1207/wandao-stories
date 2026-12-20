@@ -1,11 +1,11 @@
 # 萬道學園
 
-40 個學院、240 個獨立故事的大型奇幻互動電子書。
+以 40 個學院為核心的 2D 奇幻養成遊戲。
 
 ## 從這裡接手
 
 1. [AGENTS.md](AGENTS.md)：讀取順序、工作權限與不該做的事。
-2. [00 專案總綱](docs/00-專案總綱.md)、[01 遊戲核心規格](docs/01-遊戲核心規格.md)：作品及遊戲架構。
+2. [遊戲玩法構想](遊戲玩法構想.md)：現行正式設計的唯一主要依據。早期編號規格與模板如有不同，不能覆寫已決定的現行玩法。
 3. [HANDOVER.md](HANDOVER.md)、[15 開發計畫與進度](docs/15-開發計畫與進度.md)：目前進度、下一步。
 4. [17 正式決策紀錄](docs/17-正式決策紀錄.md)、[16 待研究與未定案事項](docs/16-待研究與未定案事項.md)：哪些已定、哪些不可擅定。
 5. [STRUCTURE.md](STRUCTURE.md)、[規格索引](docs/README.md)：各處存什麼。
@@ -13,6 +13,6 @@
 ## 依工作找資料
 - [40 院索引](world/academies/README.md)：鎖定名稱／編號及各院設定框架；[學院登記表](world/academies/academy-index.json)為唯一名冊。
 - [共同世界](world/README.md)・[故事與路線](stories/README.md)・[紀事錄](chronicles/README.md)・[共用素材](assets/README.md)。
-- [研究](research/README.md)・[內容模板](templates/README.md)・[變更歷史](CHANGELOG.md)。
+- [全系統數值平衡研究](全系統數值平衡研究.md)・[遊戲趣味性研究](遊戲趣味性研究.md)・[研究索引](research/README.md)・[內容模板](templates/README.md)・[變更歷史](CHANGELOG.md)。
 
 各目錄的 README 說明權責與前置條件；目前是**初始化完成後的規劃階段**，沒有正式人物、故事節點、最終路線表、可玩的程式或網站發布。
