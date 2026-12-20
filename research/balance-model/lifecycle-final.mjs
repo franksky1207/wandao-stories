@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {availableParallelism} from 'node:os';
 import {createHash} from 'node:crypto';
-import {Worker,isMainThread,parentPort} from 'node:worker_threads';
+import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {MATERIALS,OFFICIAL_CYCLE,sealedRound,createState,settleOutcome,checkDocument} from './contest-final.mjs';
 
 const load=path=>readFileSync(new URL(path,import.meta.url),'utf8');
@@ -109,18 +109,18 @@ const queue=(p)=>{
 const costs=(q,mats,art)=>mats.map(m=>q*(art.has(D(MID[m]))?DISCOUNT:1));
 const homes=[12,10,8,5,3,2].flatMap((n,i)=>Array.from({length:n},()=>20000*2**i));
 const WASHM=MATERIALS['洗煉'];
-export function simulateLife({profile,habit,seed,weeksMax=lifeHorizon,engine,curve='mix',combatEvery:nullVal=null}){
+export function simulateLife({profile,habit,seed,weeksMax=lifeHorizon,engine,curve='mix',combatEvery:nullVal=null,onBattleSlot=null,onOutcome=null,attemptSeed=null,logicStep=.25,maxUnchangedFailures=null}){
  const p=profile,h=habit;
  const e0=mix(seed,913), e1=mix(seed,931), e2=mix(seed,929),rStudy=rng(e0),rPolicy=rng(e1),rGear=rng(e2);
  const ledger=createState(), rights=Object.fromEntries(routes.map(k=>[k,0])), ranks=Object.fromEntries(IDs.map(k=>[k,0])), stats=AXES.map(()=>0),art=new Set();
  const needsChoice=queue(p), life={first:Object.fromEntries(ACH.map(a=>[a,null])),snapshots:[],firstClears:[],lastFight:null,policy:p.id,habit:h.id,seed};
  const inv={cash:0,materials:{...MISSING},prod:{...MISSING},spent:{...MISSING},refund:{...MISSING},cashProduced:0,cashSpent:0};
- const gear=[null,null,null];
+ const gear=[null,null,null], equipLedger=[null,null,null];
  let cachedCombat=null,battleRevision=0,attemptedRevision=-1,repeatFails=0;
  let phase=null, week=0,real=0,online=0,credited=0,offlineLost=0,sessions=0,story=0,study=0,cleared=0,attempt=0,fought=0,maxQuiet=0,quiet=0,stamp=0,rankPoints=0,
    chapter=0,lastFailWeek=-999,playedSeconds=0,lastFailedStage=0,drawn=0,crafted=0,washes=0,look=0,home=0,clock=0,
    milestoneIndex=0,seq='',prevProgress=0;
- const failCauses={death:0,timeout:0};
+ const failCauses={death:0,timeout:0}, stageAttempts=attemptSeed?new Map():null;
  const setFirst=(id)=>{if(life.first[id]==null)life.first[id]={week,hour:real/60};};
  function produce(dt,active){
   if(dt<=0)return;
@@ -227,7 +227,9 @@ export function simulateLife({profile,habit,seed,weeksMax=lifeHorizon,engine,cur
   assert.ok(c.every(v=>v>.4*40*tier));consume(mats,c);crafted++;
   const a=craftDraw(args), b=art.has(box)?craftDraw(args):null;drawn+=b?2:1;
   const choose=b&&gearScore(b)>gearScore(a)?b:a;
-  if(!old||tier>old.tier||gearScore(choose)>gearScore(old)){gear[slot]=choose;if(old)refund(slot,old);recordGear(choose,slot);}
+  if(!old||tier>old.tier||gearScore(choose)>gearScore(old)){gear[slot]=choose;
+   if(onBattleSlot||onOutcome)equipLedger[slot]={craftedAt:week,quality:choose.rolls.map(x=>x.q),washAttempts:0,washImprovements:0};
+   if(old)refund(slot,old);recordGear(choose,slot);}
   else refund(slot,choose);
   return true;
  }
@@ -237,9 +239,10 @@ export function simulateLife({profile,habit,seed,weeksMax=lifeHorizon,engine,cur
   const locked=new Set(old.rolls.map((t,i)=>t.q>=1.1?i:-1).filter(i=>i>=0).slice(0,old.tier)), c=costs(WASH[locked.size],WASHM,art);
   if(!can(WASHM,c))return false;
   consume(WASHM,c);washes++;setFirst('firstWash');
+  if(onBattleSlot||onOutcome)equipLedger[slot].washAttempts++;
   const draw=()=>({...old,rolls:old.rolls.map((t,i)=>locked.has(i)?t:{...t,q:rollQuality(rGear)})});
   const options=[old,draw(),...(art.has('21D')?[draw()]:[])],best=options.reduce((a,b)=>gearScore(b)>gearScore(a)?b:a);
-  if(best!==old){gear[slot]=best;recordGear(best,slot);}
+  if(best!==old){gear[slot]=best;if(onBattleSlot||onOutcome)equipLedger[slot].washImprovements++;recordGear(best,slot);}
   return true;
  }
  function shop(){
@@ -255,21 +258,31 @@ export function simulateLife({profile,habit,seed,weeksMax=lifeHorizon,engine,cur
   setFirst('firstCosmetic');if(look===120)setFirst('allLooks');if(home===40)setFirst('allHousing');if(look+home===160)setFirst('allCosmetics');
   return true;
  }
+ function combatSnapshot(){
+  return {ranks:Object.fromEntries(ACT.filter(id=>ranks[id]).map(id=>[id,ranks[id]])),items:[...art],gear:combatInventory(gear),spec:'直擊'};
+ }
+ function observedBuild(){return {player:combatSnapshot(),skillRanks:[1,2,3,4].map(t=>IDs.filter(id=>ranks[id]===t).length),ranks:{...ranks},gear:clone(gear),equipLedger:clone(equipLedger),crafted,washes};}
  function fight(){
   if(!p.battle||cleared>=200||!ACT.some(id=>ranks[id]))return 0;
-  const unchanged=lastFailedStage===cleared+1&&attemptedRevision===battleRevision;
+  if(onOutcome&&!cachedCombat)cachedCombat=combatSnapshot();
+  const revision=onOutcome?JSON.stringify(cachedCombat):battleRevision;
+  const unchanged=lastFailedStage===cleared+1&&attemptedRevision===revision;
   // Voluntary strategy: after observed repeated failures on the same setup wait for a real build change.
-  if(unchanged&&(repeatFails>=(p.id==='casual'?3:6)||week-lastFailWeek<(nullVal??(p.id==='casual'?13:4))))return 0;
+  if(unchanged&&(repeatFails>=(maxUnchangedFailures??(p.id==='casual'?3:6))||week-lastFailWeek<(nullVal??(p.id==='casual'?13:4))))return 0;
   if(!unchanged)repeatFails=0;
-  const stage=cleared+1,speed=scaledSpeed(chapter), roll=mix(seed,671+attempt), encounter=engine.makeEncounter(stage,roll,curve);
-  if(!cachedCombat)cachedCombat={ranks:Object.fromEntries(ACT.filter(id=>ranks[id]).map(id=>[id,ranks[id]])),items:[...art],gear:combatInventory(gear),spec:'直擊'};
-  const res=engine.simulateBattle({player:cachedCombat,encounter,seed:roll,step:.25,speed});
+  const stage=cleared+1,speed=scaledSpeed(chapter);
+  const own=stageAttempts?(stageAttempts.get(stage)??0)+1:0;
+  if(stageAttempts)stageAttempts.set(stage,own);
+  const roll=attemptSeed?attemptSeed(seed,stage,own):mix(seed,671+attempt), encounter=engine.makeEncounter(stage,roll,curve);
+  if(!cachedCombat)cachedCombat=combatSnapshot();
+  const res=engine.simulateBattle({player:cachedCombat,encounter,seed:roll,step:logicStep,speed});
   assert.ok(res.time>=0&&res.time<=180&&['win','timeout','death'].includes(res.outcome));
   attempt++;fought++;playedSeconds+=res.time;
-  attemptedRevision=battleRevision;
+  attemptedRevision=revision;
   if(/^win$/.test(res.outcome)){assert.ok(res.time>=120&&res.remaining===0);cleared++;life.firstClears.push(week);stamp++;setFirst('firstWin');if([50,100,150,200].includes(cleared))setFirst('battle'+cleared);}
   else {lastFailWeek=week;lastFailedStage=stage;repeatFails++;failCauses[res.outcome]++;}
   life.lastFight={stage,week,seconds:res.time,outcome:res.outcome,healthRatio:res.healthRatio};
+  if(onOutcome)onOutcome({week,stage,chapter,realMinutes:real,speed,build:observedBuild(),outcome:res.outcome,time:res.time,lifeRatio:res.healthRatio,remaining:res.remaining});
   return .25+res.time/60/speed;
  }
  const tcounts=()=>[0,1,2,3].map(i=>sum(ledger.trophies.map(t=>t.counts[i])));
@@ -323,7 +336,15 @@ export function simulateLife({profile,habit,seed,weeksMax=lifeHorizon,engine,cur
     if(type==='fight'&&cleared<200&&ACT.some(id=>ranks[id])){
      const budget=combatCost(scaledSpeed(chapter));
      if(left+eps<budget)break;
-     const dt=fight();if(dt){produce(dt,true);clock+=dt;}
+     if(onBattleSlot){
+      // Controlled matched experiment, not an in-game restriction; charge the
+      // same window with or without an actual attempt, so real-time resources
+      // and research outcomes cannot drift between difficulty curves.
+      onBattleSlot({week,chapter,realMinutes:real,speed:scaledSpeed(chapter),build:observedBuild()});
+      produce(budget,true);
+     } else {
+      const dt=fight();if(dt){produce(dt,true);clock+=dt;}
+     }
     } else if(type==='contest'){
       const attend=p.contest>0;
       if(attend&&left+eps<REAL.competition)break;
@@ -392,7 +413,7 @@ async function run({ns=8,max=lifeHorizon,output,curve,allowOld=false,only=null,j
   const eng=await battles(allowOld);
   for(const [i,j,seed] of todo)done.push(simulateLife({profile:POLICIES[i],habit:HABITS[j],seed,weeksMax:max,engine:eng,curve}));
  } else await Promise.all(Array.from({length:nWorkers},()=>new Promise((ok,err)=>{
-  const worker=new Worker(new URL(import.meta.url));
+  const worker=new Worker(new URL(import.meta.url),{workerData:{role:"wandao-final-life-worker"}});
   function next(){
    if(position>=todo.length){worker.postMessage(null);return;}
    worker.postMessage(todo[position++]);
@@ -411,7 +432,7 @@ async function run({ns=8,max=lifeHorizon,output,curve,allowOld=false,only=null,j
  console.log(JSON.stringify({output,nCareer:done.length,weeks:results.weeks,battleAttempts:attempts,weekMax:max,mode:results.provenance.simulation}));
  return results;
 }
-if(!isMainThread){
+if(!isMainThread&&workerData?.role==="wandao-final-life-worker"){
  let session;
  parentPort.on('message',async m=>{
   if(!m){parentPort.postMessage({farewell:true});parentPort.close();return;}

@@ -1,6 +1,6 @@
 # 跨系統數值整合｜重現說明
 
-現行入口：[全十批整合](#全十批整合現行研究)。下方舊批次保留為可重現的歷史比較，不套進現行正式公式。
+現行入口：[200 關三候選](#三條-200-關密度曲線第八至十批補充)｜[先前全十批整合](#全十批整合現行研究)。下方舊批次保留為可重現的歷史比較，不套進現行正式公式。
 
 唯讀使用 GitHub main 基準 `a8d9ace4a62e58e83a2f7aabba92fb168a9d1dd6`。僅用 Node.js 20+ 及 Git 內建模組，沒有安裝、網路請求、遊戲程式、網站部署或權限變更。
 
@@ -158,3 +158,40 @@ cmp "$tmp/battle-stage-28-review.json" "$dir/battle-stage-28-review.json"
 - `battle-integrated-candidates.json` 保存 64 技 256 階及 40 道具研究數值、合法性及代理覆蓋；`battle-integrated-candidate-{probes,edge}.json` 是觸發／不觸發及去重測試。步長、控制及事件壓力在 `battle-integrated-step-results.json`。
 - `battle-stages-results.json` 中 `configs` 保留四曲線逐關，`mobs`、`bosses`、`profiles` 保留合法組合、養成見證；`packed` 為 gzip+Base64，解壓後依測試格、種子順序與 `fields` 還原。
 - `lifecycle-final-results.json` 的 `provenance.inputs` 保存實際輸入內容雜湊，`summary` 記每型／習慣的分布、觀測截面與達成分母，`raw.lives` 為 gzip+Base64，含逐週競賽名次、首達時間、首次通關週次及交易收支。故事成功率、實際登入、購物和戰鬥行為是研究政策，不是新增玩法規定。
+
+## 三條 200 關密度曲線（第八至十批補充）
+
+來源固定為 `af847d493895db9a71b130b4d4a69ea2468e5a45` 的正式資料，未改候選能力係數、19 詞綴或經濟。報告為[研究正文](../../全系統數值平衡研究.md#08200-關三方案密度強度與養成門檻)。採 Node.js 24；此批不需重跑第 1–7 批。重現時須使用該來源版本的正式檔案：目前 main 另含同期問答設計更新，不屬於本次樣本輸入。可從研究提交所在的複本，建立基準提交的 detached worktree，再將研究提交之 research/balance-model 完整覆入該暫存 worktree；不改現行 main，也不建立分支。對已保存結果執行測試，會直接比對來源提交的正式檔案。輸出一律放到暫存目錄。
+
+```sh
+tmp=$(mktemp -d)
+d=research/balance-model
+node --test "$d"/battle-precision.test.mjs "$d"/battle-dense.test.mjs "$d"/battle-dense-lifecycle.test.mjs "$d"/lifecycle-final.test.mjs
+node "$d"/curve-baseline-audit.mjs > "$tmp/curve-baseline-audit.json"
+cmp "$tmp/curve-baseline-audit.json" "$d/curve-baseline-audit.json"
+node "$d"/curve-loadouts-audit.mjs "$tmp/curve-loadouts-audit.json"
+cmp "$tmp/curve-loadouts-audit.json" "$d/curve-loadouts-audit.json"
+node "$d"/battle-precision-study.mjs "$tmp/battle-precision-results.json"
+cmp "$tmp/battle-precision-results.json" "$d/battle-precision-results.json"
+CURVE_GROUP=ends node "$d"/battle-dense-study.mjs final "$tmp/battle-dense-endpoint.json"
+CURVE_GROUP=stages node "$d"/battle-dense-study.mjs final "$tmp/battle-dense-stages.json"
+cmp "$tmp/battle-dense-endpoint.json" "$d/battle-dense-endpoint.json"
+cmp "$tmp/battle-dense-stages.json" "$d/battle-dense-stages.json"
+node "$d"/curve-evidence-check.mjs
+node "$d"/curve-stage-index.mjs > "$tmp/curve-stage-index.csv"
+cmp "$tmp/curve-stage-index.csv" "$d/curve-stage-index.csv"
+node "$d"/curve-horde-probe.mjs > "$tmp/curve-horde-probe.json"
+cmp "$tmp/curve-horde-probe.json" "$d/curve-horde-probe.json"
+CURVE_AUDIT_DISTRIBUTION=1 node "$d/curve-win-audit.mjs" > "$tmp/curve-win-audit.json"
+cmp "$tmp/curve-win-audit.json" "$d/curve-win-audit.json"
+node "$d/battle-dense-witness.mjs" "$tmp/battle-dense-witness.json"
+cmp "$tmp/battle-dense-witness.json" "$d/battle-dense-witness.json"
+node "$d/battle-dense-lifecycle.mjs" --weeks=780 --seeds=2 --coupledWeeks=52 --workers=5 --output="$tmp/battle-dense-lifecycle-results.json"
+cmp "$tmp/battle-dense-lifecycle-results.json" "$d/battle-dense-lifecycle-results.json"
+```
+
+- `battle-dense-curves.mjs` 和 `battle-dense-tuning.json` 是固定候選公式／參數。眼前敵人是合法池的固定種子抽樣，絕不看玩家狀態調難度。`battle-dense-calibration.json` 保留調參候選、用過的種子、歷史時鐘和終局，比較用途不計入留出樣本。
+- `battle-dense-stages.json` 的 `configs` 含完整三案 600 階敵群和波次參數；`packed` 是 gzip＋Base64 的 JSON，按試驗 ID 為鍵，各列欄名在 `rawKeys`。首關若三案的一切敵人參數相同，允許共用同一實際樣本，不能將它算三倍場數。另用 `curve-stage-index.csv` 快速查看逐關。
+- 生涯結果的 raw.lives 欄也採 gzip/Base64，保留相同合法養成軌跡、逐關種子、首次過關完整快照、資源帳及少量播放時間耦合對照；只記實際模擬，不填補未達關卡。
+- `battle-precision-results.json` 區分舊版真正計算步長與新代理的觀測格，列各自重播數、配對種子及模型雜湊。.125 秒觀測框不是正式戰鬥時鐘。冷卻到點但無合法對象依每次機會計一次；有效施放定義為一次根施放至少有正值原生傷害或治療，兩者分母不同。
+- `curve-horde-probe.json` 是獨立的大群測試，不納入三案勝率。不得用代理在場峰值、幀內事件／佇列當作畫面可視數、手機 FPS 或硬上限。
