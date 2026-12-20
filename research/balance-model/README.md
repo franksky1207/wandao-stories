@@ -85,3 +85,31 @@ cmp research/balance-model/contest-final-outcomes.json "$tmp/outcomes.json"
 - [本輪統計、配對及樣本快照](contest-final-results.json)：包含正式種子、賽表、量尺、14 種策略的年度／尾段，11 個指定週點的十軸研習及 13 項門檻與三級上下界、自然與追趕分解、獎盃／原料／金錢所得。四種單次對照用同一批種子與固定行為；材料不回饋成績。
 - [正式組逐週原始名次](contest-final-outcomes.json)：解壓後為 `{策略:{種子:"名次字元"}}`，每串是完整 10,000 週。字元依序 0 缺席、1 海選未過、2 八強、3 四強、4 亞軍、5 冠軍。收入、獎盃、等值 IV 時數及年度有冠可按正式週序從原始結果重算。
 - 兩個檔案的 `evidence` 同上段以 gzip + Base64 裝入 JSON；統計檔內 `compact` 與 `paired` 可直接閱讀。研究模型的勝率、連霸及原始結果不是正式玩家存檔欄位。
+
+## 第三批校外戰鬥架構與初始數值驗證
+
+[研究正文](../../全系統數值平衡研究.md#第三批校外戰鬥架構與初始數值驗證)使用正式決議 `b7678bd3608947c74f3eafc2d8867182b79513e7`。重跑以暫存目錄還原原始決議的 `遊戲玩法構想.md`、封版技能、研習表及歷史候選，再加入本輪代理及執行器；不讀取後來定案的裝備規則。以下為 Node.js 24.24.0 的驗證方式。
+
+```sh
+tmp=$(mktemp -d)
+node --test research/balance-model/battle-third.test.mjs research/balance-model/contest-final.test.mjs
+mkdir -p "$tmp/pinned" "$tmp/pinned/research/balance-model"
+base=b7678bd3608947c74f3eafc2d8867182b79513e7
+for file in 遊戲玩法構想.md 學院能力規模研究.md 研習數值系統研究.md research/balance-model/combat-candidates.json research/balance-model/models.mjs; do
+  git show "$base:$file" > "$tmp/pinned/$file"
+done
+cp research/balance-model/battle-third.mjs research/balance-model/battle-third-model.mjs "$tmp/pinned/research/balance-model/"
+node "$tmp/pinned/research/balance-model/battle-third.mjs" "$tmp"
+cmp research/balance-model/battle-third-results.json "$tmp/battle-third-results.json"
+```
+
+- [第三批研究結果](battle-third-results.json)：`jobs`、`variants`、`encounterOverrides` 是測試格與敵群組態；`configurations` 包含既有技能 ID、配裝、故事與研習達標見證。時鐘、敵人與玩家初值不可從結果重推為 200 關正式數字。
+- `summary` 含各格的分母、勝敗、Wilson 95% 區間、各時段平均／中位／P10／P90 及極端種子；`pairs` 只比較共有的種子前綴；`speedProofs` 是同一邏輯時序的倍速重播，不是瀏覽器測試。
+- `raw` 為依測試格與 `seeds` 順序儲存的數值陣列，欄名按 `fields`。有配對組，但不同事件數的打法不保證有相同的逐擊亂數。舊原始引擎未輸出的欄位保留 `null`；這些欄位不能直接作同欄新舊比較。
+- `traces` 保留具代表性的完整事件、逐秒資料及未四捨五入數值。下方以 `raw`、`traces` 為輸入各執行一次解壓；它們都是 gzip + Base64，原始檔與解壓資料不必並存於 Git。
+
+```sh
+for field in raw traces; do
+  node --input-type=module -e 'import {readFileSync} from "node:fs"; import {gunzipSync} from "node:zlib"; const d=JSON.parse(readFileSync(process.argv[1],"utf8")); process.stdout.write(gunzipSync(Buffer.from(d[process.argv[2]],"base64")));' research/balance-model/battle-third-results.json "$field" > "$tmp/battle-third-$field.json"
+done
+```
