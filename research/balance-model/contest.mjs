@@ -43,7 +43,7 @@ export function rng(s){
  s=(s>>>0)||142857;
  return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return (s>>>0)/4294967296;};
 }
-const mix=(s,w,c,k)=>{let h=s^Math.imul(w+17,0x9e3779b1)^Math.imul(c+37,0x85ebca6b)^Math.imul(k+63,0xc2b2ae35);h=Math.imul(h^(h>>>16),0x85ebca6b);h=Math.imul(h^(h>>>13),0xc2b2ae35);return (h^(h>>>16))>>>0;};
+export const mix=(s,w,c,k)=>{let h=s^Math.imul(w+17,0x9e3779b1)^Math.imul(c+37,0x85ebca6b)^Math.imul(k+63,0xc2b2ae35);h=Math.imul(h^(h>>>16),0x85ebca6b);h=Math.imul(h^(h>>>13),0xc2b2ae35);return (h^(h>>>16))>>>0;};
 export function drawPerformance(rand,dist,a){
  if(dist==='uniform') return 1+a*(2*rand()-1);
  if(dist==='triangular') return 1+a*(rand()+rand()-1);
@@ -66,7 +66,7 @@ export function decide(p,n,rp,rn,tie){
 }
 export const advance=(Q,p,gap,champ)=>Q+p.g+(champ?p.r*Math.max(0,gap):0);
 
-function readInputs(md){
+export function readInputs(md){
  const rows=md.split('\n').map(line=>line.split('|').slice(1,-1).map(s=>s.trim()));
  const cols=rows.filter(row=>/^\d{2}$/.test(row[0])&&axes.includes(row[2])).map(([id,name,m,s])=>({id,name,values:axes.map(x=>m===x?3:+s.split('、').includes(x))}));
  const skills=rows.filter(row=>/^\d{2}[ABN]$/.test(row[0])).map(([id,title,name,main,aux])=>({id,name,academy:title,req:[main,aux].filter(x=>axes.includes(x)).map(x=>axes.indexOf(x))}));
@@ -75,7 +75,7 @@ function readInputs(md){
  for(const s of skills)assert(s.req.length===1||s.req.length===2);
  return {cols,skills};
 }
-function portfolioIndices(key){
+export function portfolioIndices(key){
  const raw=portfolios[key];
  const sets=raw.map(([n,a])=>{assert.equal(new Set(a).size,4);return a.map(s=>{assert(axes.includes(s));return axes.indexOf(s);});});
  assert.equal(sets.length,13);
@@ -92,7 +92,7 @@ export const calibrations=Object.fromEntries(Object.entries(scores).map(([n,f])=
  return [n,num/den];
 }));
 const collegeIndex=new WeakMap();
-function plan(cols,skills,sets,kind,seed,count,usePreview=true){
+export function plan(cols,skills,sets,kind,seed,count,usePreview=true){
  let idx=collegeIndex.get(cols); if(!idx){idx=cols.map(c=>[c.values.indexOf(3),...c.values.flatMap((v,i)=>v===1?[i]:[])]);collegeIndex.set(cols,idx);}
  const study=rng(seed^661321),dec=rng(seed^556783),train=rng(seed^446981),joinR=rng(seed^717913);
  const vec=axes.map(()=>0),learn=new Int32Array(count*10), joins=new Uint8Array(count), studies=new Uint16Array(count),story=new Uint16Array(count);let sessions=0,chapters=0,allIV=null;

@@ -22,6 +22,8 @@ node research/balance-model/run.mjs /tmp/wandao-balance-model --verify
 
 ## 校內競賽
 
+前次「26／18／72%」及其他高難度組只供對照，不是現行建議。以下原始 6,384 條萬週研究證據原檔保留；本輪重校準採同一座標與養成基準，另以年度回饋及首冠時間檢查。
+
 現行研究用四軸海選與三級 NPC，沒有其他參賽者或完整淘汰賽。正式流程和未定案候選參數分開；見[研究正文](../../全系統數值平衡研究.md#校內競賽長期成長)。單對手早期實驗 `npc-*.json` 保持歷史用途，前一個七名 NPC 模型及輸出只在 [Git 歷史](https://github.com/franksky1207/wandao-stories/tree/983848fb9288a1a33e27cde41f1def078f1323c3/research/balance-model) 查閱。
 
 由 repo 根目錄執行。臨場數值及生涯使用 Node.js 20+；40 院配置搜尋用 Python 3、NumPy、SciPy（線性／整數求解）。實際重跑環境 Node 24.24.0、NumPy 2.3.5、SciPy 1.17.0。請勿拿變更過的研習表驗證這批結果。
@@ -51,3 +53,17 @@ cmp research/balance-model/contest-careers.json "$tmp/play/contest-careers.json"
 ```sh
 node --input-type=module -e 'import {readFileSync} from "node:fs"; import {gunzipSync} from "node:zlib"; const data=JSON.parse(readFileSync(process.argv[1],"utf8")); process.stdout.write(gunzipSync(Buffer.from(data.evidence,"base64")));' research/balance-model/contest-results.json > "$tmp/contest-evidence.json"
 ```
+
+### 難度重校準與年度回饋
+
+使用原四數值模型的研習路線、三級比賽、臨場與成長函式。前次的結果原檔不覆寫；本次三個候選、歷史對照、試算結果與各次搜尋的候選設定另存在同一研究目錄的[重校準資料](contest-recalibration-results.json)，不建立另外的報告或版本目錄。
+
+```sh
+tmp=$(mktemp -d)
+git show 0d6a529e3c99b97d75ba995b636d0d7057ab6c45:研習數值系統研究.md > "$tmp/研習數值系統研究.md"
+node research/balance-model/contest-recalibration.mjs --selftest
+node research/balance-model/contest-recalibration.mjs "$tmp/研習數值系統研究.md" "$tmp/recalibration.json"
+cmp research/balance-model/contest-recalibration-results.json "$tmp/recalibration.json"
+```
+
+各參數放在資料的 `input.configurations`，不同梯子的偏移係數在 `input.ladder`；`compact` 提供首冠、特定年度、獎勵及回歸的便覽。`evidence` 用上節同一條 Node 指令解壓縮，內含每策每年 0～52 冠次數分布、完整年度與 W10,000 的 16 週尾段、12 個累計點、階梯成長、固定年度及滑動窗口、完整代表生涯結果字串及細篩記錄。每個結果字元仍以 0 為缺席、1 為海選失敗、2 為八強止、3 為四強止、4 為亞軍、5 為冠軍。靜態獎勵換算不回流至任何決策或數值；材料分組順序只作候選環境。
