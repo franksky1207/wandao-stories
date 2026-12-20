@@ -54,7 +54,7 @@ cmp research/balance-model/contest-careers.json "$tmp/play/contest-careers.json"
 node --input-type=module -e 'import {readFileSync} from "node:fs"; import {gunzipSync} from "node:zlib"; const data=JSON.parse(readFileSync(process.argv[1],"utf8")); process.stdout.write(gunzipSync(Buffer.from(data.evidence,"base64")));' research/balance-model/contest-results.json > "$tmp/contest-evidence.json"
 ```
 
-### 難度重校準與年度回饋
+### 難度重校準與年度回饋（歷史候選）
 
 使用原四數值模型的研習路線、三級比賽、臨場與成長函式。前次的結果原檔不覆寫；本次三個候選、歷史對照、試算結果與各次搜尋的候選設定另存在同一研究目錄的[重校準資料](contest-recalibration-results.json)，不建立另外的報告或版本目錄。
 
@@ -67,3 +67,21 @@ cmp research/balance-model/contest-recalibration-results.json "$tmp/recalibratio
 ```
 
 各參數放在資料的 `input.configurations`，不同梯子的偏移係數在 `input.ladder`；`compact` 提供首冠、特定年度、獎勵及回歸的便覽。`evidence` 用上節同一條 Node 指令解壓縮，內含每策每年 0～52 冠次數分布、完整年度與 W10,000 的 16 週尾段、12 個累計點、階梯成長、固定年度及滑動窗口、完整代表生涯結果字串及細篩記錄。每個結果字元仍以 0 為缺席、1 為海選失敗、2 為八強止、3 為四強止、4 為亞軍、5 為冠軍。靜態獎勵換算不回流至任何決策或數值；材料分組順序只作候選環境。
+
+### 第二批正式決議整合驗證
+
+以下驗證的是 [bde2a94 的正式決議](https://github.com/franksky1207/wandao-stories/commit/bde2a94c78698608a5247421251d1fe51cc14593)，不是前次重校準候選，無搜尋或替代推薦。正式遊戲與規劃未修改；相關工程與用戶端畫面未實作。以 Node.js 20+（本次 24.24.0），在 repo 根目錄執行：
+
+```sh
+tmp=$(mktemp -d)
+git show bde2a94c78698608a5247421251d1fe51cc14593:研習數值系統研究.md > "$tmp/研習.md"
+git show bde2a94c78698608a5247421251d1fe51cc14593:遊戲玩法構想.md > "$tmp/規劃.md"
+node --test research/balance-model/contest-final.test.mjs
+node research/balance-model/contest-final.mjs "$tmp/研習.md" "$tmp/規劃.md" "$tmp/results.json" "$tmp/outcomes.json"
+cmp research/balance-model/contest-final-results.json "$tmp/results.json"
+cmp research/balance-model/contest-final-outcomes.json "$tmp/outcomes.json"
+```
+
+- [本輪統計、配對及樣本快照](contest-final-results.json)：包含正式種子、賽表、量尺、14 種策略的年度／尾段，11 個指定週點的十軸研習及 13 項門檻與三級上下界、自然與追趕分解、獎盃／原料／金錢所得。四種單次對照用同一批種子與固定行為；材料不回饋成績。
+- [正式組逐週原始名次](contest-final-outcomes.json)：解壓後為 `{策略:{種子:"名次字元"}}`，每串是完整 10,000 週。字元依序 0 缺席、1 海選未過、2 八強、3 四強、4 亞軍、5 冠軍。收入、獎盃、等值 IV 時數及年度有冠可按正式週序從原始結果重算。
+- 兩個檔案的 `evidence` 同上段以 gzip + Base64 裝入 JSON；統計檔內 `compact` 與 `paired` 可直接閱讀。研究模型的勝率、連霸及原始結果不是正式玩家存檔欄位。
