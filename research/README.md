@@ -8,7 +8,7 @@
 [全系統數值平衡研究](../全系統數值平衡研究.md)是統一的數值證據與候選報告，[遊戲玩法構想](../遊戲玩法構想.md)是正式主規劃。
 - [跨系統模型](balance-model/README.md)：舊參數、整合模型、裝備及戰鬥代理。
 - [現實時間養成](progression-time/README.md)：新舊方案、技能里程碑與現實日帳本。
-- [競賽研究與重現](balance-model/README.md#校內競賽)：13 項循環、海選與淘汰賽。
+- [競賽研究與重現](balance-model/README.md#校內競賽)：13 項循環、四軸海選與三級對手。
 - 早期草案保留程式／結果；原始輸入先從 Git 取得，勿以新規劃代入：`git archive 5c4d87ad76d77ee09f968e25fa2cf02890941e97 -- 遊戲玩法構想.md 學院能力規模研究.md 研習數值系統研究.md | tar -x -C /tmp/wandao-early-inputs`（先建立暫存資料夾），再 `node research/long-term-balance.mjs /tmp/wandao-early-inputs > /tmp/wandao-early-results.json`。
 
 ## 本目錄其他研究

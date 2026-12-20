@@ -22,18 +22,32 @@ node research/balance-model/run.mjs /tmp/wandao-balance-model --verify
 
 ## 校內競賽
 
-本次採 13 項、每週一項、13 週循環的研究設計。此節的新版競賽程式，和舊 `npc-*.json` 基準不同：舊資料是單對手、無固定每屆線性成長的歷史敏感度證據，不能把舊 75% 沿用為新參數。完整解讀及候選見[競賽章節](../../全系統數值平衡研究.md#校內競賽長期成長)。
+現行研究用四軸海選與三級 NPC，沒有其他參賽者或完整淘汰賽。正式流程和未定案候選參數分開；見[研究正文](../../全系統數值平衡研究.md#校內競賽長期成長)。單對手早期實驗 `npc-*.json` 保持歷史用途，前一個七名 NPC 模型及輸出只在 [Git 歷史](https://github.com/franksky1207/wandao-stories/tree/983848fb9288a1a33e27cde41f1def078f1323c3/research/balance-model) 查閱。
 
-重現（Node.js 20+，以完整 clone 鎖定研究開工時的封版配置）：
+由 repo 根目錄執行。臨場數值及生涯使用 Node.js 20+；40 院配置搜尋用 Python 3、NumPy、SciPy（線性／整數求解）。實際重跑環境 Node 24.24.0、NumPy 2.3.5、SciPy 1.17.0。請勿拿變更過的研習表驗證這批結果。
 
 ```sh
-git show f138e0e94e893c2b523eb96d9ec991c210224c9e:研習數值系統研究.md > /tmp/wandao-contest-study.md
-node research/balance-model/contest.mjs /tmp/wandao-contest-study.md /tmp/wandao-contests
-cmp research/balance-model/contest-results.json /tmp/wandao-contests/contest-results.json
-cmp research/balance-model/contest-careers.json /tmp/wandao-contests/contest-careers.json
-cmp research/balance-model/contest-diagnostics.json /tmp/wandao-contests/contest-diagnostics.json
+tmp=$(mktemp -d)
+git show c5ccc1460ebd69b136bfa793e2c8aaaec1b5d316:研習數值系統研究.md > "$tmp/研習數值系統研究.md"
+mkdir -p "$tmp/research/balance-model"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 research/balance-model/contest-portfolio.py "$tmp"
+cmp research/balance-model/contest-portfolio.mjs "$tmp/research/balance-model/contest-portfolio.mjs"
+cmp research/balance-model/contest-portfolio-results.json "$tmp/research/balance-model/contest-portfolio-results.json"
+node research/balance-model/contest-noise.mjs > "$tmp/contest-noise.json"
+cmp research/balance-model/contest-noise.json "$tmp/contest-noise.json"
+node research/balance-model/contest.mjs --selftest
+node research/balance-model/contest.mjs "$tmp/研習數值系統研究.md" "$tmp/play"
+cmp research/balance-model/contest-results.json "$tmp/play/contest-results.json"
+cmp research/balance-model/contest-careers.json "$tmp/play/contest-careers.json"
 ```
 
-- [23 組參數與各分母統計](contest-results.json)：欄名在 `fields`，包括 11 策略、16 種子、9 個觀察週。
-- [五筆完整逐週生涯與可讀節點](contest-careers.json)：保存 10,000 週結果序列、逐循環重點與代表回合，歷程為 g=34 的比較組，不能當成 g=18 的勝率。指令末尾加 `--detail` 可在暫存位置重建完整場次與 NPC 明細。
-- [配對重播與研習里程碑](contest-diagnostics.json)：不參賽／刻意敗／正常出賽的反事實比較、回歸期間與十軸各門檻，不以技能階數直接給競賽加成。
+- [配置與研習成本](contest-portfolio-results.json)：三案合法配置、40 院覆蓋、Q=40 無大成功排程、LP 平均量尺、雙向轉移、專精與週序。正式排程未定。
+- [臨場分布](contest-noise.json)：15 種幅度／分布的單場、三輪與混合對手機率；解析積分、對調及獨立抽樣檢查。
+- [聯合模擬結果](contest-results.json)：`input` 記錄參數、策略、共同種子及樣本數，`digest` 是便覽，`evidence` 包含完整 `slices` 與 `diagnostics`，含分母、首次達成、逐週與長期曲線、同期對照。
+- [代表生涯](contest-careers.json)：每種代表策略的逐週結果字串和原始數值、對手、三輪及門檻軌跡；範例為研究模擬，不是正式人物或競賽紀錄。完整階段明細只記入代表性抽樣週，逐週結果仍完整保存。
+
+`evidence` 採 gzip + Base64 後直接放進同一份 JSON，避免在 repo 並存解壓前後兩套結果。可用任一檔案替換下方輸入：
+
+```sh
+node --input-type=module -e 'import {readFileSync} from "node:fs"; import {gunzipSync} from "node:zlib"; const data=JSON.parse(readFileSync(process.argv[1],"utf8")); process.stdout.write(gunzipSync(Buffer.from(data.evidence,"base64")));' research/balance-model/contest-results.json > "$tmp/contest-evidence.json"
+```
