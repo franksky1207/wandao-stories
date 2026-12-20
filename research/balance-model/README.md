@@ -1,5 +1,7 @@
 # 跨系統數值整合｜重現說明
 
+現行入口：[全十批整合](#全十批整合現行研究)。下方舊批次保留為可重現的歷史比較，不套進現行正式公式。
+
 唯讀使用 GitHub main 基準 `a8d9ace4a62e58e83a2f7aabba92fb168a9d1dd6`。僅用 Node.js 20+ 及 Git 內建模組，沒有安裝、網路請求、遊戲程式、網站部署或權限變更。
 
 ```sh
@@ -113,3 +115,46 @@ for field in raw traces; do
   node --input-type=module -e 'import {readFileSync} from "node:fs"; import {gunzipSync} from "node:zlib"; const d=JSON.parse(readFileSync(process.argv[1],"utf8")); process.stdout.write(gunzipSync(Buffer.from(d[process.argv[2]],"base64")));' research/balance-model/battle-third-results.json "$field" > "$tmp/battle-third-$field.json"
 done
 ```
+
+## 全十批整合（現行研究）
+
+正文及邊界說明：[全系統數值平衡研究](../../全系統數值平衡研究.md)。以 `981ae82f43e8009b2af19a8cbc5e98c512d4145c` 的玩法、能力、研習三份文件為輸入。歷史研究仍可重跑，但不適用舊硬帽、數量累積及同刻敵先的規則。此目錄沒有正式遊戲程式。
+
+以 Node.js 24.24.0 在包含本提交及基準的 checkout 根目錄操作。下列程式讀取正式 Markdown 的表或封版候選，輸出到暫存目錄，不改規劃；如 HEAD 的正式三份文件後來異動，先用原提交還原至隔離工作副本，不能把新輸入當作本輪重現。候選與原始證據各保留一份，沒有複製內容相同的競賽原始檔。
+
+```sh
+tmp=$(mktemp -d)
+dir=research/balance-model
+node --test "$dir"/contest-final.test.mjs "$dir"/battle-third.test.mjs \
+  "$dir"/battle-integrated.test.mjs "$dir"/battle-stages.test.mjs "$dir"/lifecycle-final.test.mjs
+node "$dir"/contest-final.mjs 研習數值系統研究.md 遊戲玩法構想.md "$tmp/contest.json" "$tmp/outcomes.json"
+cmp "$tmp/contest.json" "$dir/contest-final-results.json"
+cmp "$tmp/outcomes.json" "$dir/contest-final-outcomes.json"
+node "$dir"/b10-foundation.mjs "$tmp/contest.json" "$tmp/outcomes.json" "$tmp/b10-foundation-results.json"
+cmp "$tmp/b10-foundation-results.json" "$dir/b10-foundation-results.json"
+node "$dir"/affix-formal-audit.mjs > "$tmp/affix-formal-audit.json"
+cmp "$tmp/affix-formal-audit.json" "$dir/affix-formal-audit.json"
+node "$dir"/battle-integrated-build-candidates.mjs --verify
+node "$dir"/affix-combat-probes.mjs > "$tmp/affix-combat-probes.json"
+cmp "$tmp/affix-combat-probes.json" "$dir/affix-combat-probes.json"
+node "$dir"/battle-integrated-candidate-probes.mjs "$tmp/battle-integrated-candidate-probes.json"
+node "$dir"/battle-integrated-candidate-probes.mjs --edge-only "$tmp/battle-integrated-candidate-edge.json"
+node "$dir"/battle-integrated-step-study.mjs "$tmp/battle-integrated-step-results.json"
+node "$dir"/battle-stages.mjs "$tmp"
+node "$dir"/lifecycle-final.mjs --weeks=5200 --seeds=8 --workers=5 --curve=mix --output="$tmp/lifecycle-final-results.json"
+for name in battle-integrated-candidate-probes battle-integrated-candidate-edge battle-integrated-step-results battle-stages-results lifecycle-final-results; do
+  cmp "$tmp/$name.json" "$dir/$name.json"
+done
+node "$dir"/b10-research-check.mjs
+node "$dir"/battle-stage-early-probe.mjs "$tmp/battle-stage-early-results.json"
+cmp "$tmp/battle-stage-early-results.json" "$dir/battle-stage-early-results.json"
+node "$dir"/battle-stage-28-review.mjs > "$tmp/battle-stage-28-review.json"
+cmp "$tmp/battle-stage-28-review.json" "$dir/battle-stage-28-review.json"
+```
+
+研究分開記量：競賽週、遊戲週、代理戰鬥場數、單場遊戲秒與操作現實時間不是同一個分母；套用共同亂數的配對場也不能當獨立抽樣。代表性原始事件和案例可對到種子、設定與觀測量。代理幾何、道具個別機制、離線存檔冪等、連畫面特效負載及玩家體感均不是正式原型驗收結果。
+
+- `b10-foundation-results.json` 核對基礎十軸、故事拓撲、生產消耗、經濟下界、各類競賽獎勵、單次交易約束及長期名次分布。競賽全原始資料沿用內容完全一致的 `contest-final-*.json`，不另外複製。
+- `battle-integrated-candidates.json` 保存 64 技 256 階及 40 道具研究數值、合法性及代理覆蓋；`battle-integrated-candidate-{probes,edge}.json` 是觸發／不觸發及去重測試。步長、控制及事件壓力在 `battle-integrated-step-results.json`。
+- `battle-stages-results.json` 中 `configs` 保留四曲線逐關，`mobs`、`bosses`、`profiles` 保留合法組合、養成見證；`packed` 為 gzip+Base64，解壓後依測試格、種子順序與 `fields` 還原。
+- `lifecycle-final-results.json` 的 `provenance.inputs` 保存實際輸入內容雜湊，`summary` 記每型／習慣的分布、觀測截面與達成分母，`raw.lives` 為 gzip+Base64，含逐週競賽名次、首達時間、首次通關週次及交易收支。故事成功率、實際登入、購物和戰鬥行為是研究政策，不是新增玩法規定。
