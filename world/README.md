@@ -1,14 +1,14 @@
 # 正式世界資料的根目錄
 
 ## 用途、內容與管理
-核心法則、學院、人物、組織、地點、歷史、關係、現象與真相按責任管理；現只有框架與鎖定院名。
+核心法則、學院、人物、組織、地點、歷史、關係、現象與真相按責任管理；本階段已完成共同世界與40院正式設定；人物、完整時序和故事篇章留後續批次。
 
 ## 本目錄內容
 - [academies](academies/README.md)：依使用者鎖定編號與中文名管理40院
-- [characters](characters/README.md)：40代表人物及其他角色
-- [core](core/README.md)：共同世界八類設定的待定入口
+- [characters](characters/README.md)：80位核心NPC的共同定位及待建立資料
+- [core](core/README.md)：共同世界正式設定與統一原則
 - [history](history/README.md)：共同歷史與年代證據
-- [locations](locations/README.md)：地點共同描述及資源索引
+- [locations](locations/README.md)：120個固定代表場景與40個研習背景索引
 - [organizations](organizations/README.md)：共用與跨院組織
 - [phenomena](phenomena/README.md)：奇幻、技術與特殊現象
 - [relationships](relationships/README.md)：人物／學院／組織關係
