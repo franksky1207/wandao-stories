@@ -40,7 +40,7 @@
 - [chronicles/entries/](chronicles/entries/README.md)：已批准的紀事條目本體
 - [chronicles/indexes/](chronicles/indexes/README.md)：依權威衍生的查閱索引
 - [chronicles/reveals/](chronicles/reveals/README.md)：解鎖來源與條件
-- [research/academies/](research/academies/README.md)：40院玩法適用性、內容容量與跨院差異
+- [research/academies/](research/academies/README.md)：學院容量、體驗差異與跨院反證
 - [research/art/](research/art/README.md)：既有素材可用性及新增背景成本
 - [research/characters/](research/characters/README.md)：人物配對、連續性及視覺方向
 - [research/chronicles/](research/chronicles/README.md)：揭露粒度、防劇透與內容關聯
@@ -76,9 +76,9 @@
 - [web/views/](web/views/README.md)：入口、故事與紀事畫面
 - [world/academies/](world/academies/README.md)：依使用者鎖定編號與中文名管理40院
 - [world/characters/](world/characters/README.md)：40代表人物及其他角色
-- [world/core/](world/core/README.md)：共同世界正式設定
+- [world/core/](world/core/README.md)：共同世界八類設定的待定入口
 - [world/history/](world/history/README.md)：共同歷史與年代證據
-- [world/locations/](world/locations/README.md)：代表場景與研習背景索引
+- [world/locations/](world/locations/README.md)：地點共同描述及資源索引
 - [world/organizations/](world/organizations/README.md)：共用與跨院組織
 - [world/phenomena/](world/phenomena/README.md)：奇幻、技術與特殊現象
 - [world/relationships/](world/relationships/README.md)：人物／學院／組織關係
@@ -447,7 +447,7 @@
 
 ### research/academies
 
-[README.md](research/academies/README.md)；[可用研究摘要.md](research/academies/可用研究摘要.md)；[第02、03批驗收與資料導覽](research/academies/02-03-世界觀與學院驗收.md)
+[README.md](research/academies/README.md)；[可用研究摘要.md](research/academies/可用研究摘要.md)
 
 ### research/art
 
@@ -783,7 +783,7 @@
 
 ### world/core
 
-[README.md](world/core/README.md)；[創辦家族與主角](world/core/創辦家族與主角.md)；[學園防衛與核心NPC](world/core/學園防衛與核心NPC.md)；[世界基本法則.md](world/core/世界基本法則.md)；[世界觀總綱.md](world/core/世界觀總綱.md)；[世界觀限制.md](world/core/世界觀限制.md)；[共同教育制度.md](world/core/共同教育制度.md)；[共同文化與生活.md](world/core/共同文化與生活.md)；[地理與空間.md](world/core/地理與空間.md)；[社會與文明.md](world/core/社會與文明.md)；[科技與超自然.md](world/core/科技與超自然.md)
+[README.md](world/core/README.md)；[世界基本法則.md](world/core/世界基本法則.md)；[世界觀總綱.md](world/core/世界觀總綱.md)；[世界觀限制.md](world/core/世界觀限制.md)；[共同教育制度.md](world/core/共同教育制度.md)；[共同文化與生活.md](world/core/共同文化與生活.md)；[地理與空間.md](world/core/地理與空間.md)；[社會與文明.md](world/core/社會與文明.md)；[科技與超自然.md](world/core/科技與超自然.md)
 
 ### world/history
 
