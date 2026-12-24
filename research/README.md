@@ -1,4 +1,4 @@
-# 非正式研究與方案驗證
+# 正式結案研究、歷史證據及方案驗證（非施工授權）
 
 ## 用途、內容與管理
 保留可追查的證據、比較、限制及後續裁決。初始化只匯入仍適用的容量摘要與各院精選資料，不存原始Word。
@@ -10,6 +10,10 @@
 - [現實時間養成](progression-time/README.md)：新舊方案、技能里程碑與現實日帳本。
 - [競賽研究與重現](balance-model/README.md#校內競賽)：13 項循環、四軸海選與三級對手。
 - 早期草案保留程式／結果；原始輸入先從 Git 取得，勿以新規劃代入：`git archive 5c4d87ad76d77ee09f968e25fa2cf02890941e97 -- 遊戲玩法構想.md 學院能力規模研究.md 研習數值系統研究.md | tar -x -C /tmp/wandao-early-inputs`（先建立暫存資料夾），再 `node research/long-term-balance.mjs /tmp/wandao-early-inputs > /tmp/wandao-early-results.json`。
+
+## 全校橫向研究（16批正式結案）
+
+[正式成果索引](../四十院整體橫向研究規劃.md)及[第16批整合結案](全校橫向研究/16-全校整合及最終裁決.md)。原01–16正文與研究程式資料保留；不以歷史待辦觸發重研。
 
 ## 本目錄其他研究
 - [academies](academies/README.md)：學院容量、體驗差異與跨院反證

@@ -1,7 +1,7 @@
 # 依使用者鎖定編號與中文名管理40院
 
 ## 用途、內容與管理
-academy-index.json 是名稱／目錄唯一登記。各院 profile.json 僅引用名冊與本院文件，不另外定正式名。長期指引／題材庫為研究，歷程索引不複製故事正文。
+academy-index.json 是名稱／目錄唯一登記。各院README指向唯一完整創作稿.md。初始profile與12份分類框架已退役；早期V0.5題材及指引可透過[固定Git歷史](https://github.com/franksky1207/wandao-stories/tree/26005a9304b4e24ac3fbf6d21bc22fb7e8caa48a/world/academies)追溯，不當現行創作規格。
 
 ## 本目錄內容
 - [01-數學學院](01-數學學院/README.md)：數學學院資料與研究入口
@@ -52,6 +52,6 @@ academy-index.json 是名稱／目錄唯一登記。各院 profile.json 僅引�
 ## 相關文件
 - [03-學院設計規格](../../docs/03-學院設計規格.md)
 - [V0.5-可用研究摘要](../../research/academies/可用研究摘要.md)
-- [學院設定](../../templates/academies/學院設定.md)
+- [學院設定](https://github.com/franksky1207/wandao-stories/blob/26005a9304b4e24ac3fbf6d21bc22fb7e8caa48a/templates/academies/%E5%AD%B8%E9%99%A2%E8%A8%AD%E5%AE%9A.md)
 - [academy-index](academy-index.json)
 - [專案首頁](../../README.md)
