@@ -54,7 +54,7 @@
 - [src/content/](src/content/README.md)：正式內容載入與驗證
 - [src/interaction/](src/interaction/README.md)：共用操作行為
 - [src/progress/](src/progress/README.md)：閱讀／進度狀態
-- [stories/routes/](stories/routes/README.md)：六循環和未產出的對照表、固定路線預留位置
+- [stories/routes/](stories/routes/README.md)：3／7／11固定參訪規格及正式路線資料預留位置
 - [templates/academies/](templates/academies/README.md)：學院與同質性模板
 - [templates/assets/](templates/assets/README.md)：美術、聲音、版權與來源模板
 - [templates/characters/](templates/characters/README.md)：人物及出場引用模板
