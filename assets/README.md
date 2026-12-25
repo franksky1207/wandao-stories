@@ -1,7 +1,7 @@
 # 可用遊戲素材的指標與責任
 
 ## 用途、內容與管理
-[manifest.json](manifest.json) 為已核准可用素材主表，目前01～40院120張正式背景已匯入（120／120景）；全校背景外部A通過及使用者正式結案。NPC預定80張、正式可用0張，其他人物及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，現已全數對應正式成品。
+[manifest.json](manifest.json) 為已核准可用素材主表，目前01～40院120張正式背景已匯入（120／120景）；全校背景外部A通過及使用者正式結案。NPC預定80張、正式可用0張；住宅預定40張、正式可用0張，其他人物及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，現已全數對應正式成品。
 
 ## 本目錄內容
 - [animations](animations/README.md)：演出及轉場動態
@@ -10,6 +10,7 @@
 - [characters](characters/README.md)：人物共同畫風、NPC美術規格及SOP初稿；[NPC配置索引](characters/npc-index.json)、40院各一份生產README，預定80張，正式0張；主角／服裝另案。
 - [emblems](emblems/README.md)：院徽及學園符號
 - [items](items/README.md)：道具與可讀物件視覺
+- [residences](residences/README.md)：住宅背景規格、[40棟配置索引](residences/residence-index.json)與生產前置，正式0／40；不與學院一對一。
 - [music](music/README.md)：配樂與音樂控制相關素材
 - [sound-effects](sound-effects/README.md)：音效素材
 - [ui](ui/README.md)：介面視覺資源
