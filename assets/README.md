@@ -11,6 +11,7 @@
 - [emblems](emblems/README.md)：院徽及學園符號
 - [items](items/README.md)：道具與可讀物件視覺
 - [residences](residences/README.md)：住宅背景規格、[40棟配置索引](residences/residence-index.json)及生產紀錄，40／40已匯入、外部A及使用者正式美術結案；不與學院一對一。
+- [outfits](outfits/README.md)：玩家母體與造型工程前置；[00初始配置](outfits/outfit-index.json)兩筆預定資料，尚未生成、未登記主表。
 - [music](music/README.md)：配樂與音樂控制相關素材
 - [sound-effects](sound-effects/README.md)：音效素材
 - [ui](ui/README.md)：介面視覺資源
