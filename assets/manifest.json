@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景均已獲ChatGPT外部複核通過並經使用者正式驗收、結案。NPC第一批01院外部A級通過；第二批02～05院8位正式完成獨審、透明、三景合成、逐院匯入及10人橫向辨識度檢查，待整批ChatGPT外部複核。NPC累計10／80，主表170筆。主角疊圖及人物實機顯示尚待人物與介面整合。配置另依原索引，不鎖定遊戲執行階段schema。",
+  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景已外部複核及使用者結案。NPC前兩批10位外部複核A通過，本批新增院獨審及透明、實景合成通過，待整批ChatGPT外部複核；人物實機顯示及主角疊圖尚待後續驗證。配置另依原索引，不鎖定遊戲執行階段schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -4964,6 +4964,88 @@
         "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
         "report": "assets/characters/05/README.md",
         "note": "實看1024×1536完整立繪深淺底及原像素岩片髮、石膚、手背白紋、持炭筆、紙框、紅藍石粉腰布、鞋底。成人女性柔和灰藍石膚均勻而具微粒岩質，頰邊收尖的短深灰黑岩片髮不似普通光滑人髮，抬手手背天然白石紋清楚；杏黃束口衣、墨綠單側畫布、寬灰褲、紙裁框及腰布雙色石粉皆在原位，筆有實體握持。微微冷幽默的眼神嘴角符合安靜而有趣的畫者，未渲染成石像、礦物魔法師或不相干種族，皮膚/衣布分明。紙框中央穿透到胸衣層合理，腰布毛邊細節正常，雙腳非裁斷；α≥8框(136,5,767,1529)，實看髮、筆尖及鞋底無裁。與彭春福體格和畫衣明顯相反，與黎飛同為短髮但岩黑片髮／灰藍石膚／杏墨灰畫者才是主要辨識，01瓷分離人形與其族裔完全不同。；上下5/7px偏窄，但必要輪廓完整且不妨礙採用；灰藍偏低飽和，合成在深色金殼砂庭時注意灰褲與暗岩的對比。非說話者略暗仍需實景合成驗證，B可採、不須重製。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-08-01",
+      "type": "npc",
+      "path": "assets/characters/08/08-01.webp",
+      "name": "高碗根",
+      "academyNumber": "08",
+      "npcNumber": "01",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 275598,
+      "sha256": "fbdf7bc7779ea04748933f2a473eed6e70a6e49d1a7772c0ad9deddfe400e421",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1954654,
+        "originalSha256": "f919b6437b2a98ccd7e1298639086f1adb4772500b0bbeff5b665bec3011eac9",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/08-光影學院/完整創作稿.md#L170",
+        "productionBasisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
+        "report": "assets/characters/08/README.md",
+        "note": "原稿L170–177度量：成年中年男、鬍尖不整齊、人物右耳白粉筆、暗紅襯衫、褪洗長墨圍裙及腰前兩繩懸兩塊實體小遮光圓板清楚，生活店主以布巾及談笑姿勢呈現；全頭與雙鞋、手指和圍裙下緣完整。實看1024×1536深淺底原像素整圖，無浮影、可見黑白邊或錯誤附肢。衣物暗色對08白岩台、暖木街、黑洞岩牆相容；和05格紋紅圍裙厚體店主不同（黑圍裙、瘦身、鬍鬚、兩遮光板及較內斂神態）。；alpha≥8可見框(194,8,804,1532)，頭8/腳4px安全邊窄，完整不需裁切；人物五官稍偏寫實但與03阿川及05春福畫風相容，不強制服飾華麗。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-08-02",
+      "type": "npc",
+      "path": "assets/characters/08/08-02.webp",
+      "name": "翟砂羽",
+      "academyNumber": "08",
+      "npcNumber": "02",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 307078,
+      "sha256": "66f7143d8e661fab923193596613c6faa9a0fbc362ecc8879e6b21049c3b4706",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1993156,
+        "originalSha256": "3e531b09acab6ae3f722d6ee69902748ba5aca89dcf8e59a0dbba6fc6469b1aa",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/08-光影學院/完整創作稿.md#L178",
+        "productionBasisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
+        "report": "assets/characters/08/README.md",
+        "note": "原稿L178–185晶砂裔女性，短不對稱茶褐髮、雙頰與兩前臂灰白不連續銀晶片實際可見，肌膚非透明及非活影；青藍短外套、方形藤編大袋及舊木馬吊飾清楚，提薄材仰視笑容表現觀察喜好。全身手鞋完整，原像素深淺底看圖無明顯邊色或殘景，細髮及木馬形狀自然；與03柯鈴採砂網具、05石膚人物特徵不混淆，和01精緻材質及其他院日常服裝共同基調可相容。；alpha≥8可見框(195,3,783,1532)，頂3/底4px狹窄，無可見裁切，保留原生透明細節。透明及實景轉檔後另行驗收。；獨立審查通過，待ChatGPT整批外部複核。"
       }
     }
   ]
