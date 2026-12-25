@@ -1,6 +1,6 @@
 # 10 幻獸學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/10-幻獸學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,35 +14,33 @@
 
 ## 學院整體美術方向
 
-# 10 幻獸學院背景生成側美術方向
-
-- 基準：幻獸學院完整創作稿（第二章 BE1–BE3，L62–102；自然環境與建築 L25–34）、第06批代表場景研究 L146–148、318–322；正式場景索引；背景 SOP、美術與介面規格。
-- 共通美術：精緻半寫實奇幻插畫，以暖砂蜂蜜金、奶油灰石、橡木、銅與自然苔綠／青綠為基本識別，光影溫暖而材質可信。以寬廣自然生態與圓潤合租建築呈現「與幻獸一起生活」而非把幻獸當作道具；人物、獸體與獨立動態效果均不固化。
-- 10-01 固定研習背景：由微低視角望向低矮圓角木製地脈望台、暖砂丘陵、共步草海低谷與遠方合拍林。清空木台與近景操作區，呼吸草浪、草海動畫、背鰭及觀測器具另層處理。
-- 10-02：沿自然彎曲的青石長街，由近景高低雙門及磨背柱望向地勢較高的圓弧街屋。單斜波浪銅簷與磨背磚具本院共生生活辨識度。
-- 10-03：由谷底望向深遠峭壁、成列多孔風化岩柱及裸木靜態誘鱗架。以緩坡灰銀／暖金沙礫留作銀金反光帶的場地，不畫水河、鱗雨或薄荷泥。
-- 工具：內建 image_gen，原生 1:1 PNG；三張初次生成平行送件，未修正、未重製。依完整母圖實際觀看逐一自檢，結果 A/B/A；B 項具理由，詳 self.json。非獨立審查。
-- 生成時段（UTC）：2026-12-25T05:02:11.826Z～2026-12-25T05:04:11.385Z；母圖自檢及紀錄完成時間另記。
-- 完成自檢紀錄時間（UTC）：2026-12-25T05:04:46Z
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/10/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
 
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
-
 ### bg-10-01｜百息原・合拍草坪與地脈望台
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：A：實際觀看原生母圖。圓角低矮木望台與遠方合拍林、連綿暖砂草甸及低谷層次清楚；木台留空、無人物和幻獸、未固化草浪、霧氣、背鰭、盤子、黑板及吹動布條。草地與林帶自然，近景圓鈍石材細節與本院共生文化相容，沒有明顯生成瑕疵。
-- 獨立審查首次→最終：A→A。連綿暖金草丘、左側低谷與遠端深綠林帶分明，低矮圓角木製望台結構及弧形欄杆、階梯接地合理，前景石路、鱗狀地表質感有生態暗示，保留空台可疊觀測器。研習所需固定景完整；呼吸、霧、波紋、背鰭露頭、器具與測風布條未固化，正符合另層安排；無人物或多餘文字。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:02:11.826Z／2026-12-25T05:02:39.256Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：A；初次生成／局修／重製：1／0／1。
+- 自檢：重製圖三枚近側礦化鱗紋岩、真實暖砂與散落角質礦片清楚，前方平坦空地可站，草地斜坡連續多層地形與遠丘、合拍林完整。木臺完整退右後側、階梯清楚落地。沒有活獸、動態草浪、霧或器材。。新舊圖比較：重製保留原圖特色鱗紋岩與連綿丘陵，同時移除巨木臺前景遮擋。相比首輪密草候選，站立暖砂空地和近岩紋直接可感，草海與林丘層次恢復，空天仍次要，與07-01大空天乾草斜脊區隔。。
+- 獨立品質審查：B→A；複驗新稿，左近暖砂地的礦化鱗片紋岩辨識鮮明，右側圓角低木臺完整，遠方合拍林與連綿丘陵及草海流向俱備。石片紋理呈固定天然地質、未畫活體背鰭、草浪、微霧、震動盤或人物。。
+- 獨審新舊比較：第一候選近草過多、丘陵及鱗礦辨識較弱，新稿已改善：近景鱗礦和暖砂地接觸感強，遠丘重新展開，平台偏右遠留前景站位；原圖優良但觀看主軸仍為大木臺遠望，新稿能呈現踩在幻獸草甸之感，整體明確勝出。；構圖：C類實際重製：低草坡視角、左近鱗岩、中央寬廣裸砂活動區、右中完整木臺及遠端斜向草坡共同組織，不再由近臺主導。與同院10-02圓屋街、10-03孔洞峽，及07-01高天空與天候觀測石桌、13-01近見身石圍沿湖岸之比較，骨架與材質均可辨。；光照：暖金晨光勾出鱗岩與草坡層次，青綠遠林，平常無事件；無烙死活物或特效。；採用理由：採用，已解決首輪未勝原圖的材質辨識、開闊地貌及實際活動區問題。。
+- 生成至送審UTC：2026-12-25T06:42:55.857Z～2026-12-25T06:52:08.325Z；最終獨審UTC：2026-12-25T06:53:22Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；445,732→580,566 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Create ONE complete native-resolution square 1:1 game environment background, premium stylized fantasy painterly semi-realism, believable wood, grasses, rounded stone and subtle scale-like textures, sophisticated natural cinematic daylight and layered depth, no border. WanDao Academy 10 fantasy beast academy 百息原・合拍草坪與地脈望台. An immense gentle warm-sand grassland called Hundred-Breath Plain, soft low rolling domes of pale golden sand mixed with warm grass in subtle silvery mineral grain, layered long grassy hills rolling away toward the distant deep moss-green fringe of Harmony Forest. On the upper near hill, an unmistakable low open ROUND-CORNERED WOODEN observation platform built into the slope, rounded deck, rounded timber edges and steps, low wooden rails only where useful, horizontal spacious deck and no building/roof or tall tower, completely bare for future interactive equipment. Oblique viewpoint from slight downhill, near platform frames right and wide gently undulating warm grassland spreads to the left and beyond, a distinct broad low basin of long grass in midground connected to distant hills; airy expansive soft sunlight, moss greens, honey beige, pale gold, earth warm browns, muted teal-green forest depths. Cohesive warm inviting natural fantasy ecology, richly painted and readable with delicate but believable ground textures. All terrain is static, do NOT draw a visible beast under the plain, no animal body parts, fins, tails, nests, animal faces, silhouettes, people, NPCs, pets, birds, insects, grass motion rings, moving mist, wind ribbons, particles, water ripple dishes, observation instruments, blackboards, signs, flag cloth, equipment, or items: these will be placed as independent layers later. No manmade construction except the low wooden viewing platform. No text, lettering, watermark, UI, glowing magic or portals. This scene is the academy's everyday study background, peaceful and playable, fully square composition.
+原生1:1正方形遊戲背景，精緻半寫實奇幻插畫，畫質成熟、自然質料與物理透視、與萬道學園既有美術同一繪畫語言。無人物、任何文字、介面或浮水印。 幻獸學院百息原・合拍草坪與地脈望台。新視角：站在暖砂草甸上方近處的微高草坡，以正常人的站立高度略往下看，大片柔軟草甸真實近景主導畫面，傾斜視野讓近處柔金綠細草、暖沙、細碎角質及礦化鱗粉的細節可讀，但不像巨型蛋或化石堆。原有低矮開放圓角木臺位於右側中景，可整體看到平台圓弧結構與正常固定支承、進入的小階及矮邊，面積次要，絕不放在正前景，玩家站在草甸而不先坐在臺上，草地連續延伸至遠方共步草海及丘陵輪廓、茂密深綠合拍林。相對低天空比例，晨光柔暖金綠，微微低垂陽光照亮草質，構圖以密實有層次的草坡與側臺為主，和氣象學院大空天不同。沒有草浪、呼吸微霧、共步波紋、半截身體背鰭、土丘尾尖或任何幻獸、物件、人物；振動盤、布條、黑板及觀測器材另層。固定草甸地形保持可信自然，暖綠舒適、奇異細材質、靜止時亦能安心停留。
 
-沒有局修或重製。
+**追加實際修訂提示詞**
 
+{'type': 'regen', 'prompt': '原生1:1正方形遊戲背景，精緻半寫實奇幻插畫。重製幻獸學院「百息原・合拍草坪與地脈望台」，全新視點站在暖砂草甸中間低坡，略俯視近處暖砂草地斜向延展，絕非巨木臺占前景的觀景圖。重要具辨識度的近側材質：前景左側清楚看見幾枚天然礦化鱗片紋岩，岩面有真正岩石上重疊細弧鱗紋，不是活獸背脊；近處大片溫暖赭金裸砂、細碎角質和鱗粉的小片層與稀疏軟草相間，留一處足以站立的平穩可行走裸砂空地。斜坡連續柔和向遠處延展，暖草、淡金砂及密綠草相間形成多層丘陵，遠方合拍林深綠與開闊連綿草坡輪廓必須清晰，不能把前70%塞滿單一密草，也不能讓森林擋住整個起伏丘陵。中景右側只有一座小比例低矮圓角木造地脈觀測臺，完整可見木臺弧形、固定支承、低矮欄與正常階梯入口，在草地中作可使用的次要設施、不像景點前臺。天空在頂部留約20%，晨光透過淡金雲映亮草砂與鱗紋岩，全幅有清晰中遠景層次與深度、溫暖的淡金綠，與氣象院旱原大空天和黃乾草明顯不同。無任何草浪波紋動畫、地氣吐息霧、背鰭／土丘尾尖、幻獸、公眾人物、器材、黑板、文字、浮水印；固定背景僅含遠方合拍林連丘陵、暖砂草甸、低矮圓角木造望台。自然可信奇幻材質，接觸與支承合理。', 'reason': '首輪獨審指出前70%密草弱化丘陵與具辨識鱗紋岩；保留草甸近感並恢復特徵、開放暖砂站位及遠丘林。', 'startUtc': '2026-12-25T06:51:22.860Z', 'endUtc': '2026-12-25T06:52:08.325Z'}
+
+**前次自檢記錄**
+
+暖綠草甸、嫩草、暖砂和細鱗光材質、遠丘陵與合拍林，木臺退右上且完整階梯及圓弧可辨；右緣小部分木臺截景屬正常構圖。無活獸、動態草浪及器材。
+
+獨審前次紀錄：[{'id': '10-01', 'grade': 'B', 'verdict': 'fix', 'notes': '暖砂草甸、低矮圓角木臺、合拍林及丘陵都有，無巨獸露頭、草浪或微霧。底圖美術無重大瑕疵，近地有少量礦化碎片，但鱗粉或角質地質辨識偏弱，遠方廣闊丘陵縮減。', 'comparison': '新圖低視點確實改變骨架，木臺從右近移到右中；但前景幾乎全是普通長草，原圖天然波狀丘陵與鱗片紋岩清楚，較具世界辨識和開闊原野感。新圖未充分勝出。', 'composition': 'C類視點確實降低，惟過密草面和縮小遠丘，使核心地貌由可辨的草海變成一般近草地；建議保留低視角側臺，改近景露出暖砂礦化鱗片紋岩及更清楚走向的草坡，讓遠端連綿丘陵稍開闊，前景一處安全裸地。', 'lighting': '暖金晨光合設定，保留，不用追加巨大幻獸或波紋特效。', 'reason': '暫不替換。嘗試在同一新視角改善材質、草坡層次及站位即可，不需盲目重複，若仍未勝原圖保留原圖。', 'timeUtc': '2026-12-25T06:50:17Z'}]
 
 ### bg-10-02｜百哨城・圓弧磨背長街
 
@@ -58,6 +56,7 @@ One complete native square 1:1 illustration, premium stylized fantasy semi-reali
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-10-03｜落鱗谷・銀金河磨背崖
 
@@ -73,29 +72,18 @@ One full native resolution square 1:1 fantasy game landscape, premium stylized f
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-## 獨立審查及院內／跨院辨識
+## 正式圖片尺寸、容量、轉檔規格及來源
 
-# 10 幻獸學院｜獨立美術審查
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-10-01|1254×1254|580,566|`bf3b3658e1a804348da3ee7afad23b7fff9e0542a8332ed9bf8e9bd7573bf9cd`|3,513,039／`c9c37ef8eaf36d3c36c990bd1998adde07360a59ed3d00346bf15f04801128a4`|
+|bg-10-02|1254×1254|557,392|`4c0968bceb5c9de3663116a1e54de1a5c4289c3432dad60e6738547c7fa8d7bc`|3,364,810／`c7d17e56f4262dad51e3d83eda63c0f8362743aa0a97a1d07a0904c801fdbfc2`|
+|bg-10-03|1254×1254|649,154|`c49ad3c6041f3c5f1a4efdb96f6e850c43c575d02123ac9f4eb1c64fbc37bf1d`|3,859,839／`9efbb44b557b2970a91b64fa49a2e24d6ae3d30dd19dd92d9d206867fd9fc44a`|
 
-- 實際獨立審查UTC起訖：2026-12-25T05:05:05Z ～ 2026-12-25T05:05:43Z。
-- 依全校正式SOP、美術及介面規格、唯一場景索引、橫向第06批與本院完整創作稿／先前README，逐張實際觀看原PNG，未讀生成側自檢或美術方向檔。
-- 10-01 A、10-02 B、10-03 A；三景均可採用，無C/D需修正。
-- 院內差異：開放明亮草甸與木台、封閉尺度較小的圓弧山城、深長多孔岩柱谷地，三景提供不同主要輪廓與觀看尺度。共同暖金、淡赭、草綠、青銅及自然木石材質，筆觸與透視一致，符合精緻半寫實奇幻插畫。三景均無人物、水印、介面或多餘文字。
-- 跨院辨識：參照04、05此前正式背景README的方向與視覺描述，10院不是04異向地表或05巨大承重岩肋／倒扣石殼；即使同為自然岩石題材，10-03孔洞磨背柱與成列竹木架的生態供給辨識清楚；10-02圓角建築、大小門及接鱗簷槽不是05山腹承重市街的辨識。未重新驗收其他院成品。
-- 10-01維持唯一固定研習，全部獨立效果及物件可後續分層；10-02小門尺度與磨背柱局部材質有輕微簡化，不影響正式使用；10-03銀金河反光帶、鱗雨等留給另層。
+本院正式三景容量 1,652,278→1,787,112 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-## 正式圖片尺寸、容量、轉檔參數及來源
+## 實際生產耗時及Git來源
 
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-10-01|1254×1254|3,016,370|445,732|`ddf799727156c499ef8c6fc8e02f49461b4b7261e9c2fceaa328654606b02a7f`|`ccc3c93e3fb48d29731fbd3edbfb09e643a5e67eaee61d72fa89db849ccee574`|
-|bg-10-02|1254×1254|3,364,810|557,392|`4c0968bceb5c9de3663116a1e54de1a5c4289c3432dad60e6738547c7fa8d7bc`|`c7d17e56f4262dad51e3d83eda63c0f8362743aa0a97a1d07a0904c801fdbfc2`|
-|bg-10-03|1254×1254|3,859,839|649,154|`c49ad3c6041f3c5f1a4efdb96f6e850c43c575d02123ac9f4eb1c64fbc37bf1d`|`9efbb44b557b2970a91b64fa49a2e24d6ae3d30dd19dd92d9d206867fd9fc44a`|
-
-本院共1,652,278 bytes（原PNG 10,241,019 bytes，節省83.87%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a4ecc559dc059e7815cdfe436b1e9a79fcdd6211`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:06:08.681587+00:00／2026-12-25T05:06:15.178195+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/10/README.md)。
