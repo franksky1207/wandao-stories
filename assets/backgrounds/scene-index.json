@@ -1,0 +1,973 @@
+{
+  "status": "正式場景配置與預定素材路徑；尚未匯入任何正式背景圖片",
+  "purpose": "唯一120景素材配置索引；不代表圖片存在或可用，實際可用素材另依 assets/manifest.json 管理。",
+  "sourceCommit": "89a93d527474521c7962434912abfca0f0843668",
+  "sources": [
+    "world/academies/academy-index.json",
+    "world/academies/README.md",
+    "research/全校橫向研究/06-代表場景研究.md"
+  ],
+  "scenes": [
+    {
+      "id": "bg-01-01",
+      "academyNumber": "01",
+      "sceneNumber": "01",
+      "name": "萬象大廣場",
+      "path": "assets/backgrounds/01/01-01.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-01-02",
+      "academyNumber": "01",
+      "sceneNumber": "02",
+      "name": "萬象立證宮",
+      "path": "assets/backgrounds/01/01-02.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-01-03",
+      "academyNumber": "01",
+      "sceneNumber": "03",
+      "name": "萬形原野",
+      "path": "assets/backgrounds/01/01-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-02-01",
+      "academyNumber": "02",
+      "sceneNumber": "01",
+      "name": "群月高原・白環望臺",
+      "path": "assets/backgrounds/02/02-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-02-02",
+      "academyNumber": "02",
+      "sceneNumber": "02",
+      "name": "破月山城・雙桌長街",
+      "path": "assets/backgrounds/02/02-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-02-03",
+      "academyNumber": "02",
+      "sceneNumber": "03",
+      "name": "白岩谷・倒生星崖",
+      "path": "assets/backgrounds/02/02-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-03-01",
+      "academyNumber": "03",
+      "sceneNumber": "01",
+      "name": "滯汐原・懸雨斷崖",
+      "path": "assets/backgrounds/03/03-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-03-02",
+      "academyNumber": "03",
+      "sceneNumber": "02",
+      "name": "晚刻城・階差慢拍巷",
+      "path": "assets/backgrounds/03/03-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-03-03",
+      "academyNumber": "03",
+      "sceneNumber": "03",
+      "name": "沉刻谷・未定砂岸",
+      "path": "assets/backgrounds/03/03-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-04-01",
+      "academyNumber": "04",
+      "sceneNumber": "01",
+      "name": "天裙觀坡臺",
+      "path": "assets/backgrounds/04/04-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-04-02",
+      "academyNumber": "04",
+      "sceneNumber": "02",
+      "name": "展城大東西廣場",
+      "path": "assets/backgrounds/04/04-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-04-03",
+      "academyNumber": "04",
+      "sceneNumber": "03",
+      "name": "遠空白石坪",
+      "path": "assets/backgrounds/04/04-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-05-01",
+      "academyNumber": "05",
+      "sceneNumber": "01",
+      "name": "石廊城・懸山擔下街",
+      "path": "assets/backgrounds/05/05-01.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-05-02",
+      "academyNumber": "05",
+      "sceneNumber": "02",
+      "name": "千脊地・雙碑望臺",
+      "path": "assets/backgrounds/05/05-02.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-05-03",
+      "academyNumber": "05",
+      "sceneNumber": "03",
+      "name": "倒扣盆・金殼砂庭",
+      "path": "assets/backgrounds/05/05-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-06-01",
+      "academyNumber": "06",
+      "sceneNumber": "01",
+      "name": "白砂港・雙門長街",
+      "path": "assets/backgrounds/06/06-01.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-06-02",
+      "academyNumber": "06",
+      "sceneNumber": "02",
+      "name": "越山潮坡・百帆望台",
+      "path": "assets/backgrounds/06/06-02.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-06-03",
+      "academyNumber": "06",
+      "sceneNumber": "03",
+      "name": "古海床・螺林沉窗",
+      "path": "assets/backgrounds/06/06-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-07-01",
+      "academyNumber": "07",
+      "sceneNumber": "01",
+      "name": "百骨旱原・七弧草坡",
+      "path": "assets/backgrounds/07/07-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-07-02",
+      "academyNumber": "07",
+      "sceneNumber": "02",
+      "name": "風巷城・天井長廊",
+      "path": "assets/backgrounds/07/07-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-07-03",
+      "academyNumber": "07",
+      "sceneNumber": "03",
+      "name": "雷篩崗・黑石望亭",
+      "path": "assets/backgrounds/07/07-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-08-01",
+      "academyNumber": "08",
+      "sceneNumber": "01",
+      "name": "千尺薄晝・薄翼觀坪",
+      "path": "assets/backgrounds/08/08-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-08-02",
+      "academyNumber": "08",
+      "sceneNumber": "02",
+      "name": "背光城・長簷街",
+      "path": "assets/backgrounds/08/08-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-08-03",
+      "academyNumber": "08",
+      "sceneNumber": "03",
+      "name": "古海洞・白螺回廊",
+      "path": "assets/backgrounds/08/08-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-09-01",
+      "academyNumber": "09",
+      "sceneNumber": "01",
+      "name": "仰躺山・山背看臺",
+      "path": "assets/backgrounds/09/09-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-09-02",
+      "academyNumber": "09",
+      "sceneNumber": "02",
+      "name": "空衣城・花窗老街",
+      "path": "assets/backgrounds/09/09-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-09-03",
+      "academyNumber": "09",
+      "sceneNumber": "03",
+      "name": "白席荒原・曬骨壑口",
+      "path": "assets/backgrounds/09/09-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-10-01",
+      "academyNumber": "10",
+      "sceneNumber": "01",
+      "name": "百息原・合拍草坪與地脈望台",
+      "path": "assets/backgrounds/10/10-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-10-02",
+      "academyNumber": "10",
+      "sceneNumber": "02",
+      "name": "百哨城・圓弧磨背長街",
+      "path": "assets/backgrounds/10/10-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-10-03",
+      "academyNumber": "10",
+      "sceneNumber": "03",
+      "name": "落鱗谷・銀金河磨背崖",
+      "path": "assets/backgrounds/10/10-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-11-01",
+      "academyNumber": "11",
+      "sceneNumber": "01",
+      "name": "萬孔斜原・漏日望坡",
+      "path": "assets/backgrounds/11/11-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-11-02",
+      "academyNumber": "11",
+      "sceneNumber": "02",
+      "name": "白燈城・兩分紅簷街",
+      "path": "assets/backgrounds/11/11-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-11-03",
+      "academyNumber": "11",
+      "sceneNumber": "03",
+      "name": "晚霞水席・紫階石灘",
+      "path": "assets/backgrounds/11/11-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-12-01",
+      "academyNumber": "12",
+      "sceneNumber": "01",
+      "name": "千結天棚・懸藤長街",
+      "path": "assets/backgrounds/12/12-01.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-12-02",
+      "academyNumber": "12",
+      "sceneNumber": "02",
+      "name": "懸根天蓋・白根採絲坪",
+      "path": "assets/backgrounds/12/12-02.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-12-03",
+      "academyNumber": "12",
+      "sceneNumber": "03",
+      "name": "倒栽原・爆莢坡",
+      "path": "assets/backgrounds/12/12-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-13-01",
+      "academyNumber": "13",
+      "sceneNumber": "01",
+      "name": "有無丘・白架斜湖望坡",
+      "path": "assets/backgrounds/13/13-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-13-02",
+      "academyNumber": "13",
+      "sceneNumber": "02",
+      "name": "萬身之城・三門把藍瓦街",
+      "path": "assets/backgrounds/13/13-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-13-03",
+      "academyNumber": "13",
+      "sceneNumber": "03",
+      "name": "老釉坡・白釉半棚",
+      "path": "assets/backgrounds/13/13-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-14-01",
+      "academyNumber": "14",
+      "sceneNumber": "01",
+      "name": "白石夢臺・千折坡",
+      "path": "assets/backgrounds/14/14-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-14-02",
+      "academyNumber": "14",
+      "sceneNumber": "02",
+      "name": "白簷街・翻面戲埕",
+      "path": "assets/backgrounds/14/14-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-14-03",
+      "academyNumber": "14",
+      "sceneNumber": "03",
+      "name": "軟稜河・空帆渡坪",
+      "path": "assets/backgrounds/14/14-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-15-01",
+      "academyNumber": "15",
+      "sceneNumber": "01",
+      "name": "白岩谷・兔脊留認棚",
+      "path": "assets/backgrounds/15/15-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-15-02",
+      "academyNumber": "15",
+      "sceneNumber": "02",
+      "name": "坡城・六十窗塔腳街",
+      "path": "assets/backgrounds/15/15-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-15-03",
+      "academyNumber": "15",
+      "sceneNumber": "03",
+      "name": "杯口河原・缺環水岸",
+      "path": "assets/backgrounds/15/15-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-16-01",
+      "academyNumber": "16",
+      "sceneNumber": "01",
+      "name": "千不落崖・兩空山望棚",
+      "path": "assets/backgrounds/16/16-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-16-02",
+      "academyNumber": "16",
+      "sceneNumber": "02",
+      "name": "留角城・藍瓦雙口街",
+      "path": "assets/backgrounds/16/16-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-16-03",
+      "academyNumber": "16",
+      "sceneNumber": "03",
+      "name": "滿袖江・舊扇岸",
+      "path": "assets/backgrounds/16/16-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-17-01",
+      "academyNumber": "17",
+      "sceneNumber": "01",
+      "name": "心潮港・萬心潮庭",
+      "path": "assets/backgrounds/17/17-01.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-17-02",
+      "academyNumber": "17",
+      "sceneNumber": "02",
+      "name": "半心街・半心劇場",
+      "path": "assets/backgrounds/17/17-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-17-03",
+      "academyNumber": "17",
+      "sceneNumber": "03",
+      "name": "寂聲森林・聽花庭",
+      "path": "assets/backgrounds/17/17-03.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-18-01",
+      "academyNumber": "18",
+      "sceneNumber": "01",
+      "name": "白冠原・缺角望坪",
+      "path": "assets/backgrounds/18/18-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-18-02",
+      "academyNumber": "18",
+      "sceneNumber": "02",
+      "name": "腳掌湖・最後一步茶岸",
+      "path": "assets/backgrounds/18/18-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-18-03",
+      "academyNumber": "18",
+      "sceneNumber": "03",
+      "name": "巨碗坡・小匙街市",
+      "path": "assets/backgrounds/18/18-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-19-01",
+      "academyNumber": "19",
+      "sceneNumber": "01",
+      "name": "敲門山・七十二靜門坡",
+      "path": "assets/backgrounds/19/19-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-19-02",
+      "academyNumber": "19",
+      "sceneNumber": "02",
+      "name": "萬戶城・空椅長街",
+      "path": "assets/backgrounds/19/19-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-19-03",
+      "academyNumber": "19",
+      "sceneNumber": "03",
+      "name": "白皮林・白痕溪",
+      "path": "assets/backgrounds/19/19-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-20-01",
+      "academyNumber": "20",
+      "sceneNumber": "01",
+      "name": "雙日谷・巨掌岸台",
+      "path": "assets/backgrounds/20/20-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-20-02",
+      "academyNumber": "20",
+      "sceneNumber": "02",
+      "name": "百幕山・接幕坡",
+      "path": "assets/backgrounds/20/20-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-20-03",
+      "academyNumber": "20",
+      "sceneNumber": "03",
+      "name": "千臂原・走物長巷",
+      "path": "assets/backgrounds/20/20-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-21-01",
+      "academyNumber": "21",
+      "sceneNumber": "01",
+      "name": "破壺丘・半輪胎庭",
+      "path": "assets/backgrounds/21/21-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-21-02",
+      "academyNumber": "21",
+      "sceneNumber": "02",
+      "name": "破壺城・舊胎長簷街",
+      "path": "assets/backgrounds/21/21-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-21-03",
+      "academyNumber": "21",
+      "sceneNumber": "03",
+      "name": "泡石灘・白孔斜岸",
+      "path": "assets/backgrounds/21/21-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-22-01",
+      "academyNumber": "22",
+      "sceneNumber": "01",
+      "name": "百面山・黃草望掌臺",
+      "path": "assets/backgrounds/22/22-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-22-02",
+      "academyNumber": "22",
+      "sceneNumber": "02",
+      "name": "百帳城・飛款巷的大銅盒棚",
+      "path": "assets/backgrounds/22/22-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-22-03",
+      "academyNumber": "22",
+      "sceneNumber": "03",
+      "name": "吹花湖・白口柳岸",
+      "path": "assets/backgrounds/22/22-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-23-01",
+      "academyNumber": "23",
+      "sceneNumber": "01",
+      "name": "雁盞原・碗海曬房坪",
+      "path": "assets/backgrounds/23/23-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-23-02",
+      "academyNumber": "23",
+      "sceneNumber": "02",
+      "name": "無牆城・百院大棚借簷巷",
+      "path": "assets/backgrounds/23/23-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-23-03",
+      "academyNumber": "23",
+      "sceneNumber": "03",
+      "name": "白簷海・池頂雨巷",
+      "path": "assets/backgrounds/23/23-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-24-01",
+      "academyNumber": "24",
+      "sceneNumber": "01",
+      "name": "百腹峽・白鰭試界坪",
+      "path": "assets/backgrounds/24/24-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-24-02",
+      "academyNumber": "24",
+      "sceneNumber": "02",
+      "name": "半餐城・銅匙雙窗街",
+      "path": "assets/backgrounds/24/24-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-24-03",
+      "academyNumber": "24",
+      "sceneNumber": "03",
+      "name": "罅衣灘・赤砂拉鍊岸",
+      "path": "assets/backgrounds/24/24-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-25-01",
+      "academyNumber": "25",
+      "sceneNumber": "01",
+      "name": "倒匣原・千口望坪",
+      "path": "assets/backgrounds/25/25-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-25-02",
+      "academyNumber": "25",
+      "sceneNumber": "02",
+      "name": "百萬屜城・斜簷三街",
+      "path": "assets/backgrounds/25/25-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-25-03",
+      "academyNumber": "25",
+      "sceneNumber": "03",
+      "name": "白草溪原・低星渡岸",
+      "path": "assets/backgrounds/25/25-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-26-01",
+      "academyNumber": "26",
+      "sceneNumber": "01",
+      "name": "萬階鯨・鯨腹試階坪",
+      "path": "assets/backgrounds/26/26-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-26-02",
+      "academyNumber": "26",
+      "sceneNumber": "02",
+      "name": "八腳巷・手套館側街",
+      "path": "assets/backgrounds/26/26-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-26-03",
+      "academyNumber": "26",
+      "sceneNumber": "03",
+      "name": "半窟坡・七十二碟雨岸",
+      "path": "assets/backgrounds/26/26-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-27-01",
+      "academyNumber": "27",
+      "sceneNumber": "01",
+      "name": "大衣底下・百孔庭",
+      "path": "assets/backgrounds/27/27-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-27-02",
+      "academyNumber": "27",
+      "sceneNumber": "02",
+      "name": "有縫之城・花穴長街",
+      "path": "assets/backgrounds/27/27-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-27-03",
+      "academyNumber": "27",
+      "sceneNumber": "03",
+      "name": "石織海・方河馬灘",
+      "path": "assets/backgrounds/27/27-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-28-01",
+      "academyNumber": "28",
+      "sceneNumber": "01",
+      "name": "天上街・倒街觀坪",
+      "path": "assets/backgrounds/28/28-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-28-02",
+      "academyNumber": "28",
+      "sceneNumber": "02",
+      "name": "千層街・失業門廊",
+      "path": "assets/backgrounds/28/28-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-28-03",
+      "academyNumber": "28",
+      "sceneNumber": "03",
+      "name": "赭紅河原・石花海岸",
+      "path": "assets/backgrounds/28/28-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-29-01",
+      "academyNumber": "29",
+      "sceneNumber": "01",
+      "name": "赤嘴峽・百舌曬架",
+      "path": "assets/backgrounds/29/29-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-29-02",
+      "academyNumber": "29",
+      "sceneNumber": "02",
+      "name": "翻牌城・高低長街",
+      "path": "assets/backgrounds/29/29-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-29-03",
+      "academyNumber": "29",
+      "sceneNumber": "03",
+      "name": "白鹽原・寄卷灘",
+      "path": "assets/backgrounds/29/29-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-30-01",
+      "academyNumber": "30",
+      "sceneNumber": "01",
+      "name": "畫線原・半乾河岸",
+      "path": "assets/backgrounds/30/30-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-30-02",
+      "academyNumber": "30",
+      "sceneNumber": "02",
+      "name": "萬線城・切面街市",
+      "path": "assets/backgrounds/30/30-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-30-03",
+      "academyNumber": "30",
+      "sceneNumber": "03",
+      "name": "萬匣崖・落印谷底",
+      "path": "assets/backgrounds/30/30-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-31-01",
+      "academyNumber": "31",
+      "sceneNumber": "01",
+      "name": "衡餘原・浮岩雙峰秤台",
+      "path": "assets/backgrounds/31/31-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-31-02",
+      "academyNumber": "31",
+      "sceneNumber": "02",
+      "name": "千流城・流光河與滑軌橋市",
+      "path": "assets/backgrounds/31/31-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-31-03",
+      "academyNumber": "31",
+      "sceneNumber": "03",
+      "name": "滯銷谷・稀缺峰麓泥沼",
+      "path": "assets/backgrounds/31/31-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-32-01",
+      "academyNumber": "32",
+      "sceneNumber": "01",
+      "name": "天空長弦・鳴雪原",
+      "path": "assets/backgrounds/32/32-01.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-32-02",
+      "academyNumber": "32",
+      "sceneNumber": "02",
+      "name": "高原聲廊",
+      "path": "assets/backgrounds/32/32-02.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-32-03",
+      "academyNumber": "32",
+      "sceneNumber": "03",
+      "name": "藍瓦街・醜聲展館",
+      "path": "assets/backgrounds/32/32-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-33-01",
+      "academyNumber": "33",
+      "sceneNumber": "01",
+      "name": "素地原・留白框坪",
+      "path": "assets/backgrounds/33/33-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-33-02",
+      "academyNumber": "33",
+      "sceneNumber": "02",
+      "name": "掛框鎮・千層巷弄",
+      "path": "assets/backgrounds/33/33-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-33-03",
+      "academyNumber": "33",
+      "sceneNumber": "03",
+      "name": "厚塗岩階・黑玻璃墨灘",
+      "path": "assets/backgrounds/33/33-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-34-01",
+      "academyNumber": "34",
+      "sceneNumber": "01",
+      "name": "萬喻原・山魚銀脊望坪",
+      "path": "assets/backgrounds/34/34-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-34-02",
+      "academyNumber": "34",
+      "sceneNumber": "02",
+      "name": "長篇城・爛尾館長巷",
+      "path": "assets/backgrounds/34/34-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-34-03",
+      "academyNumber": "34",
+      "sceneNumber": "03",
+      "name": "古河床・沒拼完的船尾岸",
+      "path": "assets/backgrounds/34/34-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-35-01",
+      "academyNumber": "35",
+      "sceneNumber": "01",
+      "name": "千席大斷崖・銀背谷",
+      "path": "assets/backgrounds/35/35-01.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-35-02",
+      "academyNumber": "35",
+      "sceneNumber": "02",
+      "name": "下場城・雙面長街",
+      "path": "assets/backgrounds/35/35-02.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-35-03",
+      "academyNumber": "35",
+      "sceneNumber": "03",
+      "name": "黑溪洗手灘",
+      "path": "assets/backgrounds/35/35-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-36-01",
+      "academyNumber": "36",
+      "sceneNumber": "01",
+      "name": "開席谷・千味石臺",
+      "path": "assets/backgrounds/36/36-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-36-02",
+      "academyNumber": "36",
+      "sceneNumber": "02",
+      "name": "紅瓦老城・長桌廊",
+      "path": "assets/backgrounds/36/36-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-36-03",
+      "academyNumber": "36",
+      "sceneNumber": "03",
+      "name": "荒宴原・走香白崖",
+      "path": "assets/backgrounds/36/36-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-37-01",
+      "academyNumber": "37",
+      "sceneNumber": "01",
+      "name": "雙環谷・魚背望臺",
+      "path": "assets/backgrounds/37/37-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-37-02",
+      "academyNumber": "37",
+      "sceneNumber": "02",
+      "name": "雙尾城・斜簷雙路街",
+      "path": "assets/backgrounds/37/37-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-37-03",
+      "academyNumber": "37",
+      "sceneNumber": "03",
+      "name": "白鞋灘・半帽草湖岸",
+      "path": "assets/backgrounds/37/37-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-38-01",
+      "academyNumber": "38",
+      "sceneNumber": "01",
+      "name": "萬把之臂・赤壁承臺",
+      "path": "assets/backgrounds/38/38-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-38-02",
+      "academyNumber": "38",
+      "sceneNumber": "02",
+      "name": "搭手城・長拱半步街",
+      "path": "assets/backgrounds/38/38-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-38-03",
+      "academyNumber": "38",
+      "sceneNumber": "03",
+      "name": "立扇水・金羽淺岸",
+      "path": "assets/backgrounds/38/38-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-39-01",
+      "academyNumber": "39",
+      "sceneNumber": "01",
+      "name": "百碟山・半環歇腳坪",
+      "path": "assets/backgrounds/39/39-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-39-02",
+      "academyNumber": "39",
+      "sceneNumber": "02",
+      "name": "退席城・黑底街鳥喙騎樓",
+      "path": "assets/backgrounds/39/39-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-39-03",
+      "academyNumber": "39",
+      "sceneNumber": "03",
+      "name": "湖畔退休大鐘・三階石岸",
+      "path": "assets/backgrounds/39/39-03.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-40-01",
+      "academyNumber": "40",
+      "sceneNumber": "01",
+      "name": "百初層山・七重盞白稜臺",
+      "path": "assets/backgrounds/40/40-01.webp",
+      "isStudyBackground": true
+    },
+    {
+      "id": "bg-40-02",
+      "academyNumber": "40",
+      "sceneNumber": "02",
+      "name": "初殼城・扁魚樓三弧街",
+      "path": "assets/backgrounds/40/40-02.webp",
+      "isStudyBackground": false
+    },
+    {
+      "id": "bg-40-03",
+      "academyNumber": "40",
+      "sceneNumber": "03",
+      "name": "爛瓜河・歪瓜淺洲",
+      "path": "assets/backgrounds/40/40-03.webp",
+      "isStudyBackground": false
+    }
+  ],
+  "sourceNote": "學院名冊鎖定編號；各院完整創作稿第二章的名稱、順序及研習背景逐筆與第06批120景表核對。上述來源均固定於 sourceCommit。"
+}

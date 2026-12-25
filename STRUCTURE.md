@@ -9,7 +9,7 @@
 |研究證據|[research](research/README.md)，[16批結案](四十院整體橫向研究規劃.md)；原數值模型、故事配置研究、完整原稿追溯及工具／資料不刪|
 |故事與固定路線|[stories](stories/README.md)，[路線規格](stories/routes/README.md)。三個舊空索引保留作原配置程式輸入，非正式schema；正式內容未施工|
 |紀事|[chronicles](chronicles/README.md)；只依正式素材及解鎖條件導出，不公開未解放內容|
-|素材|[assets](assets/README.md)，[背景責任](assets/backgrounds/README.md)，未製作正式美術；素材登記和共用責任保留|
+|素材|[assets](assets/README.md)，[背景責任](assets/backgrounds/README.md)及[120景配置索引](assets/backgrounds/scene-index.json)；正式美術未匯入、已驗收可用素材主表與試作資料分離|
 |後續開發責任|[src](src/README.md)、[web](web/README.md)、[tools](tools/README.md)、[scripts](scripts/README.md)、[tests](tests/README.md)；僅責任說明，不代表架構、子目錄或施工已定|
 |填寫及驗收工具|[templates](templates/README.md)為非正式資料格式之參考；按後續授權使用，不生成實例空殼|
 |接手|[AGENTS](AGENTS.md)、[README](README.md)、[HANDOVER](HANDOVER.md)、[進度](docs/15-開發計畫與進度.md)、[未定事項](docs/16-待研究與未定案事項.md)、[CHANGELOG](CHANGELOG.md)|

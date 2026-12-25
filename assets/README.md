@@ -1,11 +1,12 @@
 # 可用遊戲素材的指標與責任
 
 ## 用途、內容與管理
-manifest.json 僅預留管理用途、空素材；現無入庫立繪／背景／聲音。
+[manifest.json](manifest.json) 為已核准可用素材的管理入口，目前items仍為空、未正式匯入立繪／背景／聲音。[場景索引](backgrounds/scene-index.json)僅是120個正式場景的預定位置與配置，並非可用檔案清單。美術試作獨立保留，不能算正式素材。
 
 ## 本目錄內容
 - [animations](animations/README.md)：演出及轉場動態
-- [backgrounds](backgrounds/README.md)：校園與特殊地點背景
+- [backgrounds](backgrounds/README.md)：120景正式命名規格及[唯一場景配置索引](backgrounds/scene-index.json)
+- [art-trials/01-math-scenes](art-trials/01-math-scenes/README.md)：數學學院三景前置試作（尚未正式採用）
 - [cg](cg/README.md)：特定場次插畫
 - [characters](characters/README.md)：人物立繪、表情與服裝
 - [emblems](emblems/README.md)：院徽及學園符號
