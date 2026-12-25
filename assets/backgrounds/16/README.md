@@ -1,6 +1,6 @@
 # 16 命運學院｜背景美術生產紀錄
 
-**完成狀態：0／3**（尚未生成背景素材）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式WebP已匯入；等待整批ChatGPT外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/16-命運學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -8,24 +8,79 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|千不落崖・兩空山望棚|`bg-16-01`|`assets/backgrounds/16/16-01.webp`（預定）|是|
-|02|留角城・藍瓦雙口街|`bg-16-02`|`assets/backgrounds/16/16-02.webp`（預定）|否|
-|03|滿袖江・舊扇岸|`bg-16-03`|`assets/backgrounds/16/16-03.webp`（預定）|否|
+|01|千不落崖・兩空山望棚|`bg-16-01`|[`assets/backgrounds/16/16-01.webp`](16-01.webp)|是|
+|02|留角城・藍瓦雙口街|`bg-16-02`|[`assets/backgrounds/16/16-02.webp`](16-02.webp)|否|
+|03|滿袖江・舊扇岸|`bg-16-03`|[`assets/backgrounds/16/16-03.webp`](16-03.webp)|否|
 
 ## 學院整體美術方向
-待實際生產時依正式院稿及三景需求補入，不預先指定。
 
-## 構圖設計及最終生成提示詞
-待實際生產時補入。
+岔礫原的統一視覺語言為赤赭粗岩、深藍灰多孔礫層、奶油橘至乳黃的透明空心薄殼及深紅邊；天然老冠嵌合於實岩支承，城中舊釉與普通藍黑泥瓦、紅石牆、木樑共存。材料反射及暖光可辨，不以發光法陣、預言、傳送、空中飄浮、歷史回放或活花替換地景。精緻半寫實奇幻插畫保留本院暖橘、深藍灰、暗青江的地方區隔，明晰景深、真實支承與空腔；不畫人物、非必要文字、介面與水印。三景方形原生完整構圖：01以望棚近桌映襯隔谷兩真山嘴與巨大天然空冠、固定研習；02為近人尺度紅石藍瓦街面、雙實門及掌形舊冠；03為水平江灣、乳橘扇冠、紅杯空殼及真河反射。可操弄物、人物、船、鳥、釉唇、釉屑、水霧及日夜效果另層。依本院完整創作稿第二章及第06批16:1～16:3、場景索引、全校SOP、美術／介面封版規格設計；使用 OpenAI ImageGen 生成原生PNG，生成原圖只在工作環境暫存，實際時間與提示詞另以逐景紀錄保存。
 
-## 自檢、獨立審查及最終驗收
-待實際生產時補入；尚無驗收結果。
+## 各景構圖、生成提示詞與品質驗收
 
-## 生成、局部修正、重製及重要經驗
-待實際生產時補入；不預填次數。
+依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
+
+### bg-16-01｜千不落崖・兩空山望棚
+
+- 自檢初次→送審：A→A。
+- 自檢實際判斷：木望棚、深色桌、石槽樣台與三個空杯座、欄杆、實石階一應具備。兩座真巨型赤赭凹壁隔谷而立，一抿嘴式長裂縫、一張大口式凹陷，無人格五官；右側透明奶橘紅邊傘狀空冠有清楚石枝嵌岩結構，深灰藍礫帶、真空腔、微小茶田、松、番茄架可辨。整圖構圖與透視穩定、具遠近尺度，日光自然、研習桌面清楚。無雨紋、局部活樣件或人物，符合獨立層規格。
+- 獨立審查首次→最終：B→B。兩赤赭山嘴一張一抿、暗藍灰空腔岩層、谷底茶田與矮松、透光橘石冠及真支撐、近木棚岩槽完整。石冠的放射支撐略偏菇傘生物形，但岩質紅緣與其餘三景一致，沒有呈現主動長大或活體行為；可正式使用。
+- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
+- 生成開始／最終自檢完成（UTC）：2026-12-25T05:15:48.794Z／2026-12-25T05:18:21.911Z。平行工作時間不可加總。
+
+**初次完整生成提示詞**
+
+Create one native 1:1 square environment background image for a premium fantasy RPG, exquisitely crafted semi-realistic painterly illustration (not anime cel art, not photograph), realistic architectural material and atmospheric depth, warm restrained daylight, cinematic staging and sharp readable silhouettes, coherent perspective; no persons, no lettering, no watermark, no UI. The local region is red ochre rock, dark blue-gray porous gravel, and unusual translucent warm cream-orange mineral-glaze shells with deep red rims, like giant hollow petals shaped by branching natural stone cavities, not magical portals, not living plants or crystals. Use entire square composition, no borders. Scene 16-01: 千不落崖・兩空山望棚. View from inside an open simple wooden viewing pavilion on safe stone steps, low dark timber balustrade and quiet dark study-table, a dry fixed grooved stone sample bench and empty small receiving-dish bases in foreground lower quarter. Beyond a broad deep valley are TWO enormous separate upright concave red-ochre mountain walls, resembling upright immense pot lids, absolutely distinct silhouettes: left pursed CLOSED mouth formed naturally by one slender horizontal crevice, right BIG OPEN mouth formed by a wide deep oval cavern in the concave wall; natural rock shapes, no human faces or eyes or teeth. From a connected red-curved cliff on the right project large umbrella-shaped thin translucent cream-orange mineral crowns with deep red edging, visible hollow undersides and real geological support (anchored embedded roots and stone ribs physically connecting shells to cliff). The surrounding exposed blue-gray layers have irregular cavities. Far below, tiny dark-green dwarf pines, tea terraces and a few tiny tomato trellises. A serene bright stable view, no active mist effects or rain, no sky-floating crowns or magical glows, clean space for game use. The two giant mouths and right connected giant umbrella crowns must all be visible at once, not blocked by pavilion posts. Scale should awe.
+
+沒有局修或重製。
+
+
+### bg-16-02｜留角城・藍瓦雙口街
+
+- 自檢初次→送審：A→A。
+- 自檢實際判斷：紅石、藍黑瓦及局部暗紫瓦、透明暖橘紅邊懸角與真木支承完整，牆面暖橘投光合宜。左側大方玻璃窗展示普通杯子、右側並排真木門各有不同金屬號牌（空白留待遊戲獨立文字層），近人尺度、街廊漸深，遠端小劇場門楣掌形五瓣舊冠清楚。長椅與空攤保留、無人物、無傳送門及實時操作樣件，透視與材料一致；無需修圖。
+- 獨立審查首次→最終：A→A。紅石藍瓦真木支架、橘透懸角、玻璃杯店、右側實雙門及劇場掌冠均清楚，透光投影自然，不誤作傳送門；街廓與地方物性相符。
+- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
+- 生成開始／最終自檢完成（UTC）：2026-12-25T05:15:48.795Z／2026-12-25T05:18:21.911Z。平行工作時間不可加總。
+
+**初次完整生成提示詞**
+
+Create one native 1:1 square environment background image for a premium fantasy RPG, exquisitely crafted semi-realistic painterly illustration (not anime cel art, not photograph), realistic architectural material and atmospheric depth, warm restrained daylight, cinematic staging and sharp readable silhouettes, coherent perspective; no persons, no lettering, no watermark, no UI. The local region is red ochre rock, dark blue-gray porous gravel, and unusual translucent warm cream-orange mineral-glaze shells with deep red rims, like giant hollow petals shaped by branching natural stone cavities, not magical portals, not living plants or crystals. Use entire square composition, no borders. Scene 16-02: 留角城・藍瓦雙口街. Intimate walkable morning market street of ruby red stone walls, substantial dark blue-gray real timber and stone supports, blue-black ceramic tiled roofs and occasional aged dark purple tiles. Asymmetric translucent cream-orange and deep red mineral-glaze broad hollow petal-like eaves hang from projecting roof timbers with visible physical support, projecting warm orange sun patches on walls, never floating. Near street on left show a real ordinary cup shop with large square-frame glass display window (plain cups visible, no shop lettering). Near right show a red stone building with TWO clearly recognizable real adjacent wood doors with small blank mismatched metal address plates, each structurally opens onto real ordinary room, not portal; ordinary street bench. In middle distance, little two-entrance historic theatre with an old translucent palm-shaped mineral-glaze ornament mounted clearly over entrance arch/lintel, visible five spread finger-like lobes distinct from other eaves. Natural close person-scale street perspective with lived-in architecture, a few unoccupied permanent stalls and wicker details, no characters, no letters or numerals; movable bell devices, tools, merchandise packages, signs and interaction props to be added separately. No giant mountains in street, no floating objects.
+
+沒有局修或重製。
+
+
+### bg-16-03｜滿袖江・舊扇岸
+
+- 自檢初次→送審：A→A。
+- 自檢實際判斷：真暗青江灣及赭岩、深藍灰孔礫清楚；成排乳橘扇冠、深紅倒杯形真空殼由岩面銜接，水面倒影隨波紋自然分布；近岸石階、繫船柱、茶亭魚攤、長椅與實立木框可辨，人物船鳥等不畫入。遠樹與草岸保留，無第二水道及法術光；材質、透視與光色穩定。左上冠尖微超出畫框不影響冠形辨識，無需修圖。
+- 獨立審查首次→最終：A→A。暗青真江、乳橘巨扇石冠、紅杯狀倒扣空殼、赭與深灰礫岩、固定碼頭階和魚茶攤、正常彎影俱全。實體輪廓及倒影清楚，無移動江體或鳥獸操控暗示。
+- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
+- 生成開始／最終自檢完成（UTC）：2026-12-25T05:15:48.795Z／2026-12-25T05:18:21.911Z。平行工作時間不可加總。
+
+**初次完整生成提示詞**
+
+Create one native 1:1 square environment background image for a premium fantasy RPG, exquisitely crafted semi-realistic painterly illustration (not anime cel art, not photograph), realistic architectural material and atmospheric depth, warm restrained daylight, cinematic staging and sharp readable silhouettes, coherent perspective; no persons, no lettering, no watermark, no UI. The local region is red ochre rock, dark blue-gray porous gravel, and unusual translucent warm cream-orange mineral-glaze shells with deep red rims, like giant hollow petals shaped by branching natural stone cavities, not magical portals, not living plants or crystals. Use entire square composition, no borders. Scene 16-03: 滿袖江・舊扇岸. Open river bay, low horizontal sweeping composition. True dark teal-green flowing river begins at left foreground and winds toward distant center-right, red ochre porous blue-gray rocky banks. Along the other bank, majestic giant upright translucent cream-orange stone FAN CROWNS like open fans and sails, fluted thin broad hollow mineral shells with dark red rim, anchored in promontories; among them is a distinctive giant HOLLOW inverted RED CUP shell on rocky shoreline, its cup-shaped roof arcing over a visible dark open cavity and actual rock-supported contact edges. Several giant crowns have coherent rippled reflections in the real river, not duplicate material objects. Near shore right foreground: real stone stairs leading down to water, several fixed mooring posts, shaded simple wooden tea kiosk, vacant wooden fish-market stall, normal bench and empty fixed timber frame with a few static uninscribed decorative old orange glaze chips mounted on it. Distant true green trees and a fragment of low grassy slope, normal banks not all buildings made of glaze. Mild natural warm daylight; no dramatic overlaid water mist or sunset effects, no boats, birds, people or movable items, no floating crowns, no second river, no mystical swirls. Clearly different open waterscape to the mountains and town.
+
+沒有局修或重製。
+
+
+## 獨立審查及院內／跨院辨識
+
+# 16命運學院獨審
+UTC：2026-12-25T05:19:35Z 至 2026-12-25T05:19:55Z。實看三PNG，依原稿場景、scene-index、06研究、SOP獨立判 B/A/A，均可採用，不預讀生成評級。固定研習16-01。三景共用赤赭、暗灰孔岩、奶油橘透明釉冠，山嘴深谷遠眺、近人尺度雙口街、低位江岸扇冠倒影不同。與12植物倒根及活藤不同，此院巨冠半透明紅緣礦質固定，不表現活體變化；相較15白缺環，16透暖釉冠、雙口與礫岩地貌不同，並未畫成預知、傳送或分支時間。
 
 ## 正式圖片尺寸、容量、轉檔參數及來源
-待實際生產時補入；未產出圖片、未登記可用素材。
+
+|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
+|---|---|---:|---:|---|---|
+|bg-16-01|1254×1254|3,380,379|533,340|`c33d1ed0928a63aa0e63fca291ea0ccbbf4c1f3d8de3ef5809567254ca8133cc`|`34a25c46444ab643b010dac5180a36dc8268e5b820c18e81559940a24b5294b8`|
+|bg-16-02|1254×1254|3,654,636|619,238|`684bfd4646ce6a7d3a8f12aaa0b1964e06f5fe650c024e2e8d403744f1937019`|`4bbd17ac56dcf8e1737c7e3a579cc6c7713f65022be9479135e26c13ec4f5a2c`|
+|bg-16-03|1254×1254|3,343,009|549,270|`bda4abf7971592d0f253e297129daad4671915b59443a5b7a02046776f14f50c`|`17243f052cf94c8cfb137b977a7baefdb9ef1313230f3205416a0222531937fd`|
+
+本院共1,701,848 bytes（原PNG 10,378,024 bytes，節省83.60%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a4424fc1bc7aa1511d1146e74c50e5bae213c039`。正式素材、配置及研習引用依主表與場景索引核對。
 
 ## 實際生產耗時
-待實際生產時補入。
+
+- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
+- 轉檔開始／完成（UTC）：2026-12-25T05:21:22.692863+00:00／2026-12-25T05:21:30.353088+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
