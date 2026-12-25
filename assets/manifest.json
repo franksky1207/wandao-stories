@@ -4794,6 +4794,95 @@
         "report": "assets/characters/04/README.md",
         "note": "實際檢視1199×1312全身深淺底及毛髮、短掌/票冊、折凳、腳部原像素。蓬柔灰褐毛、大片奶白胸腹毛、圓厚梨形輪廓、短掌足、無可見尾巴，深藍布帶懸有木布折凳，其繩帶及鉸接結構可信，普通布包與單掌所持郵票冊有實物辨識；側眸、粗眉、略挑剔的神態符合敢討價及批評品味，沒有神奇光效或空間裝置。α≥8框(18,5,1173,1306)；細毛邊緣正常，腿間透明區清楚，腳底無裁切。與黎飛、01兩人完全不同，非人形保存。；極小折凳相對圓厚體格仍小，足夠辨識。上5/下6及左右邊距偏緊，原像素仍完整；B為窄邊距非形體問題。合成時以特殊寬體尺寸適配避免與黎飛互遮。；獨立審查通過，待ChatGPT整批外部複核。"
       }
+    },
+    {
+      "id": "npc-02-01",
+      "type": "npc",
+      "path": "assets/characters/02/02-01.webp",
+      "name": "許見月",
+      "academyNumber": "02",
+      "npcNumber": "01",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 279330,
+      "sha256": "96cd1223ef50b21960467518e8c291233aaa1588d58684a5a38a0d1561275bbe",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1965251,
+        "originalSha256": "419babccc410ad458904555d38c4ae9b0cc03ab18f42be119822a6e7541f24d6",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/02-天文學院/完整創作稿.md#L133",
+        "productionBasisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "note": "原生PNG未提交Git；依正式SOP原生解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "report": "assets/characters/02/README.md",
+        "note": "女性人類，成熟約三四十歲外貌，一側黑髮有兩枚髮夾收好，另一側亂翹明顯；共三副普通眼鏡，臉上圓框、頭頂左側方框、頭頂右側橢圓框，數量和形狀均符合。；灰藍短外套補丁由深灰、淺灰及藍灰不一縫合，右肩皮帶確連接右側薄木框觀測夾板，紙上有天象圖形；扶鏡、眉微皺、略帶自信淺笑，兼具研究者精明、專注及不完全親切的個性。；雙手扶鏡與右臂自然、瞳孔透鏡可見，雙靴、髮絲、鬆褲及夾板完整。深/淺底實看無明顯背景殘留白黑邊；褪色衣著、木材與白環望臺/紅磚山城/白岩谷文化一致，與01金藍長外套、03柯鈴短工裝及兩網工具的身分辨識不同。；alpha≥8可見bbox[169,31,731,1529]，底部安全邊7px，較建議值窄，腳底沒有實際裁切但不宜再裁底部，為可採用之B。alpha最大254與其餘低alpha雜點不構成獨立美術錯誤。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-02-02",
+      "type": "npc",
+      "path": "assets/characters/02/02-02.webp",
+      "name": "羅小石",
+      "academyNumber": "02",
+      "npcNumber": "02",
+      "format": "WebP",
+      "width": 1065,
+      "height": 1525,
+      "bytes": 493398,
+      "sha256": "c9a1eb547b648f0da816487f6773c04f201a764b4745c4ee770b1296f9e9cf2f",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1965421,
+        "originalSha256": "020db35d0403da1a8532259fe064cf2ce0858ee0f72d364e88a73b8311475d7b",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/02-天文學院/完整創作稿.md#L143",
+        "productionBasisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "note": "原生PNG未提交Git；依正式SOP原生解析度透明WebP轉檔。",
+        "nativeOriginalSha256": "1a86b59ba8bb447a9d80325b5f04a950dec8f123e3773ee1fbb2b5dcd51c1333",
+        "nativeOriginalSize": [
+          1065,
+          1477
+        ],
+        "nativeOriginalBytes": 2067375,
+        "transparentCanvasAdjustment": "原生1065×1477，透明上下各24px，成品1065×1525，原區直接無mask paste，保持全部RGBA像素不變；未裁剪、未縮放。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "report": "assets/characters/02/README.md",
+        "note": "年輕成人男性岩裔、矮壯比例鮮明；頭頂兩條淺金色岩紋，兩耳旁深藍小石棱，短鬍渣形的岩脊、粗糙石身自然跨越臉/頸/手臂而不是人體戴石帽。；磚橘寬版工作背心、褐色長褲、腰間皮帶扣件固定油亮淺木盤，口袋中露出魚形燕尾月剪紙，保留本人生活趣味。開朗狡黠的露齒笑、伸手招客及一手叉腰符合熱情又愛討便宜的商人。；張開的右掌五指皆可辨（拇指及四指），左掌因叉腰衣物遮掩，沒有可見多餘、錯接指頭；足底、藍岩尖及盤完整。深淺底無明顯白黑邊、背景殘留，輪廓厚實而岩面精緻。；alpha≥8 bbox [50,24,979,1500] 四邊24px以上，保留真alpha，與許見月細長灰藍和01百面金藍瓷質分節形成文化/種族差異；與03阿川的肉身寬厚僅體形相近，但岩材質、身高比例、頭部、笑容、色調和木盤均高度區隔。；無影響採用的具體美術瑕疵；較寬矮身形的場景顯示高度應依本院三景實際疊圖調整，未把此建議當成美術缺陷。低alpha雜點只作量測，不應任意清除。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
     }
   ]
 }
