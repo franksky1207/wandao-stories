@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景已外部複核與使用者結案。NPC前四批01～20院40位外部複核A通過；第五批21～30院20位正式完成獨審、透明、三景合成、逐院匯入及60人橫向辨識度檢查，待整批ChatGPT外部複核。NPC累計60／80，主表220筆；實機顯示及主角疊圖待後續驗證。配置另依原索引，不鎖定遊戲執行階段schema。",
+  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景已外部複核與使用者結案。NPC前五批60位外部複核A通過，本批新增院獨審及透明、實景合成通過，待整批ChatGPT外部複核；人物實機顯示及主角疊圖尚待後續驗證。配置另依原索引，不鎖定遊戲執行階段schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -7640,6 +7640,112 @@
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/30/README.md",
         "note": "整體深淺底及原像素實看瘦高非人活體契約偶，黃銅釘木關節、紅線縫過舊紙頁，厚牛皮紙夾用銅環穿頁，面只有兩點墨眼。兩背箱上下可辨，各有開縫箱蓋、皮束帶及鉸鏈，胸縫露出半張舊約紙；掌扁平木片手指與銅節形態清楚，沒有普通人皮或泛用機器面孔。與20機械院、24無臉環生種的整體輪廓、材質有明顯差異。；紅線有紅色縫線與材質高光，但發亮程度不強；靜態保持紙頁、紅線和黃銅關節，而非加大魔法光暈，原圖已可採用。兩背箱及橫伸手須保留不裁切。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-32-01",
+      "type": "npc",
+      "path": "assets/characters/32/32-01.webp",
+      "name": "溫岑",
+      "academyNumber": "32",
+      "npcNumber": "01",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1596,
+      "bytes": 446510,
+      "sha256": "424b450c0da573ffd8e3a6817cfb01860e6a546961f9645eb4fe610156a8f29b",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 2361214,
+        "originalSha256": "ab8be167253c254c9f1c64dcdf62f6e020fb0342a99e1147ef415b167d399721",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/32-音樂學院/完整創作稿.md#L148",
+        "productionBasisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
+        "nativeOriginalSha256": "e824d747a594f39926c181e7d61bcb2e4dfc319a103cbb9b7497e234541fda01",
+        "nativeOriginalSize": [
+          1024,
+          1536
+        ],
+        "nativeOriginalBytes": 2381690,
+        "transparentCanvasAdjustment": {
+          "left": 0,
+          "top": 30,
+          "right": 0,
+          "bottom": 30
+        }
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
+        "report": "assets/characters/32/README.md",
+        "note": "深淺底及原像素實看三十出頭男性，暗藍短外套、橘色寬褲、歪長酒紅巾、磨耗舊皮包露出草圖和鉛筆；一手托包一手仔細研究缺口瓷杯，探索好奇和醜聲展原稿初遇具體呈現。手指握杯可信，髮絲、飛垂巾穗及鞋底完整；與07程啟風橘短衣、21方尾藍圍巾及其他旅行者在衣褲配色、側視杯與長飄巾輪廓上有清楚差異。；無必修；袋中零食沒有特寫辨識，但非固定外顯特徵，草圖紙筆足以辨識。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-32-02",
+      "type": "npc",
+      "path": "assets/characters/32/32-02.webp",
+      "name": "白塔",
+      "academyNumber": "32",
+      "npcNumber": "02",
+      "format": "WebP",
+      "width": 887,
+      "height": 1838,
+      "bytes": 273430,
+      "sha256": "e693da9757c839118ab084d247de93b1c6c68e3abb485e20a277b801289bd6fe",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1115798,
+        "originalSha256": "793b5e3728e38a266f2c9968fc439670a598e17be2318c2d970e0be837952090",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/32-音樂學院/完整創作稿.md#L171",
+        "productionBasisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
+        "nativeOriginalSha256": "bddc72581140498b956ed9e32bea9b48c18c80fb5db9a00c0e6bb61db542f224",
+        "nativeOriginalSize": [
+          887,
+          1774
+        ],
+        "nativeOriginalBytes": 1195545,
+        "transparentCanvasAdjustment": {
+          "left": 0,
+          "top": 32,
+          "right": 0,
+          "bottom": 32
+        }
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
+        "report": "assets/characters/32/README.md",
+        "note": "深淺底及原像素可見成熟瘦高男性兔耳裔，兩長耳，一耳尖明顯前折，灰厚針織上衣和洗白紅色修理圍裙，手持短耳兔木雕且深思微嫌表情貼合原稿。雙耳與髮際相接自然，未見額外外露人耳；掌指與木雕握持、毛邊均清楚。身形與17阿辭整體墨紫厚絨矮胖念獸、10阿茸垂耳少女、27竇尾鹿耳長身但紅外套均不同。長耳頂和鞋底完整，未做一般法師或表演者。；無必修；長耳增加實際全身高度，雙人合成需依人身比例保留高瘦而非縮成矮個。；獨立審查通過，待ChatGPT整批外部複核。"
       }
     }
   ]
