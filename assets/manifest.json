@@ -7581,35 +7581,23 @@
       "academyNumber": "33",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1596,
-      "bytes": 338102,
-      "sha256": "0fafa18d5bbdcda72d5980065e01b7e98843c851fd745eb272d07e14349b4e95",
+      "width": 874,
+      "height": 1804,
+      "bytes": 316370,
+      "sha256": "44c6475181ef8b8ecd5240b140c3778f7cef136fb1954bf702e4c0eb0c3d7ab9",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 2019089,
-        "originalSha256": "b5eb3f38d0bf6f5ace27f4ec6c1e521c700e81357da73b03168d565cb0cdae09",
+        "originalBytes": 1432045,
+        "originalSha256": "c5c5c3e52dff1bed70b101f97cdb6c0e488abf55357cb43b68a4ea95e4a03b7e",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/33-美術學院/完整創作稿.md#L128",
-        "productionBasisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "055272fd46bbe33bfc3f8d79eafd1ef3a99bc7dda6966caea493805aa96b93a0",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 2041283,
-        "transparentCanvasAdjustment": {
-          "top": 30,
-          "bottom": 30,
-          "left": 0,
-          "right": 0,
-          "verified": "純透明上下各30像素，原始RGBA逐像素相同，無縮放裁切。"
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "0fafa18d5bbdcda72d5980065e01b7e98843c851fd745eb272d07e14349b4e95",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7621,10 +7609,10 @@
       },
       "artReview": {
         "grade": "B",
-        "decision": "adopt",
-        "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/33/README.md",
-        "note": "實際觀看原像素深淺底及三景；灰白退色帆布圍裙、褲腳廢彩泥、兩鐵刮刀與大粉撲、指縫群青藤黃、左頰淺斑、高瘦微駝與懶散工人神態完整。輪廓鞋底無截斷，和前批商販及華麗藝術家區隔。；左頰色斑略長方而非嚴格正方，仍清晰為淺色幾何斑，不影響辨識；可採用。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "四次局修於白貼片／斑消淡間反覆，改整張重製兩次，近臉參照與雙參照局修得到v1。初次最終甲乙B、丙C認為淡斑近似消失，未忽略，另加強近臉及全身轉入v2。實看v1/v2全身、原像素面部、深淺底及55%同景原像素：v2方形區稍均整可辨且雀斑毛孔與顴骨明暗跨過邊界，沒有貼片浮邊。三位獨立專項均選v2（B／A／B）；丙以更清楚原像素確認方斑存在，原C修正為B。全身質量、灰色彩泥圍裙、兩刮刀、大粉撲、高瘦微駝與手腳維持；全景縮圖小特徵仍低對比屬B限制，不宣稱每個尺寸方角都明顯。P1原有貼片問題確實解決，原稿淺斑存在，停止反覆生成。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
