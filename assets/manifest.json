@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景、40張住宅背景、80張核心NPC皆獲ChatGPT外部複核及使用者正式美術結案（原240筆，98,585,420 bytes）。另2張男女免費初始造型母體已完成本輪內部驗收正式匯入、待ChatGPT外部複核與使用者封版；現有242筆，99,005,996 bytes。NPC artReview 保存個別生產或改善擇優的歷史評級，horizontalArtReview 記錄全校最終橫向評級及正式接受結果。主角代表4住宅疊圖樣本已驗，實機顯示、其他住宅及正式造型待後續。配置另依原索引，不鎖定遊戲執行階段schema。",
+  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景、40張住宅背景、80張核心NPC及2張男女免費初始母體均獲ChatGPT外部複核及使用者正式美術結案（共242筆，99,005,996 bytes）。初始母體外部A及使用者2026-12-26正式裁決M3/F3優化版，為後續造型唯一直接參考。NPC artReview保存個別生產或改善擇優歷史評級，horizontalArtReview記錄全校最終橫向評級及正式接受結果。4代表住宅疊圖樣本已驗，實機及正式學院造型待後續。配置另依原索引，不鎖定遊戲執行階段schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -9101,7 +9101,7 @@
       "bytes": 208120,
       "sha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
       "status": "formal_art_review_completed",
-      "reviewStatus": "pending_external_art_review_and_user_seal",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
@@ -9110,7 +9110,7 @@
         "originalSha256": "0ab6888024a313cae71f6ab8c4bd9db5272d0c0c1bf5f5deee8e86c7ab6d3452",
         "designCommit": "9a1b3c4982eba07a1dd40806346d930d70757b8d",
         "designPath": "research/art/玩家母體與造型美術規劃.md",
-        "note": "M3第一輪原圖經盲審及三種首發換裝測試擇優，精緻化後採用優化PNG（私人Library保留原圖及證據）；非外部A或使用者封版。"
+        "note": "M3第一輪原圖經盲審及三種首發換裝測試擇優，精緻化後採用優化PNG；私人Library原圖及證據僅歷史驗收紀錄，不作後續生成來源。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -9122,10 +9122,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt_optimized_pending_external",
+        "decision": "adopt_optimized",
         "basisCommit": "9a1b3c4982eba07a1dd40806346d930d70757b8d",
         "report": "assets/outfits/00/README.md",
-        "note": "內部美術及技術驗收；代表三風格首發及四住宅合成，非全120款或實機驗證。"
+        "note": "ChatGPT外部複核A級通過；使用者2026-12-26 00:28:57正式裁決採用優化版，封版結案。內部驗收包括代表三風格首發、F3重甲定點複驗與四住宅合成，非全120款或實機驗證。"
       }
     },
     {
@@ -9138,7 +9138,7 @@
       "bytes": 212456,
       "sha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
       "status": "formal_art_review_completed",
-      "reviewStatus": "pending_external_art_review_and_user_seal",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
@@ -9147,7 +9147,7 @@
         "originalSha256": "171692385bafdb7f00c5e52740b75c6e67268853837ecbbb6ff2dc7fb7ab1ff0",
         "designCommit": "9a1b3c4982eba07a1dd40806346d930d70757b8d",
         "designPath": "research/art/玩家母體與造型美術規劃.md",
-        "note": "F3第一輪原圖經盲審及三種首發換裝測試擇優，精緻化後採用優化PNG（私人Library保留原圖及證據）；非外部A或使用者封版。"
+        "note": "F3第一輪原圖經盲審及三種首發換裝測試擇優，精緻化後採用優化PNG；私人Library原圖及證據僅歷史驗收紀錄，不作後續生成來源。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -9159,10 +9159,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt_optimized_pending_external",
+        "decision": "adopt_optimized",
         "basisCommit": "9a1b3c4982eba07a1dd40806346d930d70757b8d",
         "report": "assets/outfits/00/README.md",
-        "note": "內部美術及技術驗收；代表三風格首發及四住宅合成，非全120款或實機驗證。"
+        "note": "ChatGPT外部複核A級通過；使用者2026-12-26 00:28:57正式裁決採用優化版，封版結案。內部驗收包括代表三風格首發、F3重甲定點複驗與四住宅合成，非全120款或實機驗證。"
       }
     }
   ]
