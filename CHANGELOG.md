@@ -1,5 +1,28 @@
 # 重要變更紀錄
 
+## 2026-12-25｜31～40院30景及全校120景正式背景量產結案
+
+前21～30院外部文件及流程A通過，無須補修。
+
+2026-12-25 第31～40院30景依正式SOP完成；初次自檢A20、B9、C1（29/30直接合格）；修正／重製：局部修正2（分階段：生成者自檢1、獨審後修正1）；獨審首次A24、B5、C1、最終A25、B5。十院各三景合格後單院提交、遠端讀回；本批15,795,144 bytes（原PNG 98,359,460 bytes，節省83.94%）；18張高於500 KB參考值仍沿用Q90。累計120景60,101,752 bytes（60.10 MB），全校120／120（100%）。120配置、40研習及前三十院90張正式圖不變。逐院耗時以共同任務接收時間至單院讀回為經過時間，含並行等待及序列提交，不相加；各院README保留獨立時間及詳情。
+
+|院號|初次自檢|最終獨審|局修／重製|正式bytes|單院提交|自任務接收至讀回|
+|---|---|---|---:|---:|---|---|
+|[31](assets/backgrounds/31/README.md)|A1,B2|A1,B2|0|1,453,446|[`f56b906`](https://github.com/franksky1207/wandao-stories/commit/f56b906cc8b494157fd6e20f0d349dbeee0b765f)|7分01秒|
+|[32](assets/backgrounds/32/README.md)|A3|A3|0|1,276,274|[`8cc8006`](https://github.com/franksky1207/wandao-stories/commit/8cc80063d56942d5872e8c50ff8b71a01bd5ed97)|8分08秒|
+|[33](assets/backgrounds/33/README.md)|A2,B1|A3|0|1,742,586|[`4323fa5`](https://github.com/franksky1207/wandao-stories/commit/4323fa549e63dc632b1ab4e18cb508e02dbae355)|10分51秒|
+|[34](assets/backgrounds/34/README.md)|A1,B2|A2,B1|0|1,567,140|[`a4819f2`](https://github.com/franksky1207/wandao-stories/commit/a4819f245a5cb4ab26d7ec274e3ee12f57f4125a)|11分43秒|
+|[35](assets/backgrounds/35/README.md)|A2,B1|A2,B1|0|1,494,194|[`c487223`](https://github.com/franksky1207/wandao-stories/commit/c4872235cad3ae710a05df4b72e4bcb2848772e3)|8分37秒|
+|[36](assets/backgrounds/36/README.md)|A3|A3|0|1,482,200|[`f4890c2`](https://github.com/franksky1207/wandao-stories/commit/f4890c27cb11990879921416ce8695f6485186d3)|11分20秒|
+|[37](assets/backgrounds/37/README.md)|A3|A3|0|1,675,064|[`3b1fb71`](https://github.com/franksky1207/wandao-stories/commit/3b1fb718fa50a95ab67a7e20be30b37a58ede869)|13分34秒|
+|[38](assets/backgrounds/38/README.md)|A1,B1,C1|A3|2|1,626,882|[`d755307`](https://github.com/franksky1207/wandao-stories/commit/d755307edfe94bfcd717005ebbf8437f9cd8dde4)|15分12秒|
+|[39](assets/backgrounds/39/README.md)|A2,B1|A3|0|1,739,630|[`d050ccb`](https://github.com/franksky1207/wandao-stories/commit/d050ccb46609c98c3f9c3f80827560ac214a7961)|13分09秒|
+|[40](assets/backgrounds/40/README.md)|A2,B1|A2,B1|0|1,737,728|[`8521dc9`](https://github.com/franksky1207/wandao-stories/commit/8521dc95f769a17a8d4bec43537cc59a13f558b7)|14分49秒|
+
+全校120景正式背景均完成，同步06～30院README的既有外部A複核狀態（只改狀態欄，正式圖片及各院原有證據不變）。完整全校成果統計、各批容量與效率及早期試作限制見[背景SOP及結案](assets/backgrounds/README.md)。
+
+本次至內容封存牆鐘經過16分24秒；集中結案提交及實際遠端讀回另按實測回報，不以Git時間差推估。停止並等待ChatGPT外部複核。
+
 ## 2026-12-25｜21～30院30景正式背景量產結案
 
 前11～20院外部A通過，無須補修。

@@ -9,7 +9,7 @@
 |研究證據|[research](research/README.md)，[16批結案](四十院整體橫向研究規劃.md)；原數值模型、故事配置研究、完整原稿追溯及工具／資料不刪|
 |故事與固定路線|[stories](stories/README.md)，[路線規格](stories/routes/README.md)。三個舊空索引保留作原配置程式輸入，非正式schema；正式內容未施工|
 |紀事|[chronicles](chronicles/README.md)；只依正式素材及解鎖條件導出，不公開未解放內容|
-|素材|[assets](assets/README.md)，[背景責任](assets/backgrounds/README.md)及[120景配置索引](assets/backgrounds/scene-index.json)；已匯入90／120景，[可用素材主表](assets/manifest.json)管理實際驗收檔，與配置索引分離；40個兩位數院目錄各有唯一README作院別背景生產紀錄，前30院各3圖、其餘10院只有README；試作原圖留Git歷史|
+|素材|[assets](assets/README.md)，[背景責任](assets/backgrounds/README.md)及[120景配置索引](assets/backgrounds/scene-index.json)；已匯入120／120景，[可用素材主表](assets/manifest.json)管理實際驗收檔，與配置索引分離；40個兩位數院目錄各有唯一README作院別背景生產紀錄，40院各3圖及唯一README；試作原圖留Git歷史|
 |一般介面規格|[docs/11 介面設計規格](docs/11-介面設計規格.md)：75項及共同場景配置的唯一詳細介面規格與追溯，核心規則仍依主規劃、精確元件待原型|
 |後續開發責任|[src](src/README.md)、[web](web/README.md)、[tools](tools/README.md)、[scripts](scripts/README.md)、[tests](tests/README.md)；僅責任說明，不代表架構、子目錄或施工已定|
 |填寫及驗收工具|[templates](templates/README.md)為非正式資料格式之參考；按後續授權使用，不生成實例空殼|
