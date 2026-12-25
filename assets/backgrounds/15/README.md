@@ -1,6 +1,6 @@
 # 15 記憶學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/15-記憶學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,15 +14,9 @@
 
 ## 學院整體美術方向
 
-缺口山鄉：白瓷般乳白礦殼、青白分層紋、黑岩脊、靛青水色為共同識別，材質具有自然侵蝕與實際重量；木架及實際建材可信，坡城加入煙紫陶瓦、淡磚與小面積赭橘玻璃。精緻半寫實奇幻插畫，保持地方的明亮生活感，不將記憶畫成夢境、透明靈體、失落博物館或異世界傳送門。巨大的識殼是久已固定的實體岩層，缺失、錯形本身就是地方特色，不強迫補成完整物件。
-
-三景差異：01 以高處、黑石步道、近木棚與寬工作臺對照遠方青白缺耳弧及三耳嶺和靛湖，固定研習明亮安靜；02 用塔腳街仰視、深黑實架和層疊錯形窗殼及煙紫瓦建立城市垂直空間，真門窗與固定裝飾大弧殼區隔；03 用低地草坡、河灣、實體石環缺口及固定雛形展架形成水平遼闊感。空間均無人，動物、可操作樣件、動態粒子、水鳥、紙旗、局部光效另層。
-
-來源：15記憶學院完整創作稿（世界觀、特殊法則、三景 L142–174、NPC與玩法需求）、第06批代表場景研究15院（L356–362、L859–861）、正式scene-index（15-01唯一研習）、背景SOP及美術與介面規格。2026-12-25本批使用原生ImageGen，三景獨立1:1 PNG提示詞及實際自檢等級另見同批紀錄。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/15/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
-
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
 ### bg-15-01｜白岩谷・兔脊留認棚
 
@@ -39,6 +33,7 @@ Scene: White Rock Valley, Rabbit's Ridge Memory Research Shelter. Eye-level elev
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-15-02｜坡城・六十窗塔腳街
 
@@ -55,39 +50,32 @@ Scene: Slope City, Foot Street of the Tower of Sixty Windows. A vibrant inhabite
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-15-03｜杯口河原・缺環水岸
 
-- 自檢初次→送審：B→B。
-- 自檢實際判斷：兩個白石缺環水口實際見水穿出、匯入低地真溪，斜插巨環、白青礦紋、紫梨田、灰石和前景木柱轉軸展架與長椅均清楚。環形部分偏規整、遠山耳形不強，但地景實體性及兩缺口河原的主要識別成立，不妨礙正式使用。無人、鳥或可操作樣件。
-- 獨立審查首次→最終：B→B。多個白石不閉合環、兩處真溪流出缺口、固定木柱轉軸展架與紫梨田清楚；遠山未清楚呈現原稿巨耳嶺輪廓，但水岸缺環與殼紋主識別完整，無傳送或地貌變形誤示，可用。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:14:58.320Z／2026-12-25T05:15:34.422Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
+- 自檢：新圖與原新並排實看。最大的白石缺環近端斜起、兩處真水落口、水道繞灰石、紫梨田、較小缺環、側地木展架座椅與遠小漁棚皆清楚。主石環因側面近視角看來較高聳、展架可見數減少，地釘細微不明；不影響固定斷環、河灘及可辦活動必要結構。水流與人物乃無事件的底景。。新舊圖比較：原圖跨水遠望低白環，前景一排桌架；新圖讓斷環開口、真水及白石青灰層占主體，可直接走到缺口旁，看見水道連接，視角與記憶研習高亭及城市高塔相異，原圖雖遠景更開闊，新圖更符合改善方向。。
+- 獨立品質審查：B→B；巨大未閉合白環、兩處天然流水缺口、溪流、灰石、紫梨田、木架及木凳、遠漁棚清楚；大環角度更直，遠端環也比原圖接近立起，但仍符合斜插河岸及不閉合的原稿限定。未畫鳥、可動短片或共同記憶效果。。
+- 獨審新舊比較：原圖在長排木展架與凳後隔溪遠望，右圖置身缺環近端、斷石弧與溪缺口佔主體，水走向清楚，接近地貌本身，美感與辨識度實質提升。；構圖：C類，極近白環與右側裂口、溪線對角流入畫面，展架退左一側，左岸仍有可站位路面。；光照：清亮瓷白、暖綠紫梨、清冷流水，日光自然；水流呈平常溪水，不是局部異常演出。；採用理由：採用；相較26-01新近階、25-03新斷匣各有截然不同地標及材質。白環斜角較大是輕微造型取捨。。
+- 生成至送審UTC：2026-12-25T06:42:57.750Z～2026-12-25T06:45:57.516Z；最終獨審UTC：2026-12-25T06:47:43Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；599,132→503,250 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: stylized-concept. Original native square 1:1, premium detailed semi-realistic fantasy environmental illustration for an RPG background. Natural daylight, believable physical scale, restrained painterly textures, atmospheric depth, deliberate composition, no people, animals, text, symbols, watermark or UI. This is the real living landscape of the Memory Academy, not a dream, mystical portal, ruins, or floating objects. Distinct mineral language: ivory-white weathered ceramic-like rock, cyan striations, black stone, indigo waters, pale timber; structural supports physically believable. Do not add moving interactive props, glowing magic particles or fantasy energy.
-Scene: Cup Rim River Plain, Broken Ring Riverbank. Low rolling lush green meadows and shallow real stream, broad horizontal layered vista at a slightly low riverside viewpoint. Several huge naturally eroded white mineral rings like incomplete thick bowl rims lying tilted in grass, NOT full circular portals, all visibly grounded in the soil. Largest broken stone ring slants partially embedded in riverbank; its broad actual missing section lies near the water, with the real stream visibly flowing through the missing break, then around grey rocks, a second clearly separate natural gap in another lower broken ring also lets a branch of stream pass through, the branches lead downstream toward purple pear orchards. All rings have permanent obvious breaks, no complete floating circles, no glowing rims, no magical water. Strong white ceramic rock texture, mint-shadowed strata, deep indigo water blending into natural clear reflectance, charcoal-gray wet/dry riverside rocks. Ear-shaped distant ridgeline on opposite hill. On near dry gravel bank an empty row of light actual wooden display stands with posts, hinge/axle and sturdy ground pegs; real fixed waterfront benches nearby; ordinary distant fishing shelter optional, modest only. No birds or movable shell samples, no fishing gear baked in. Late golden afternoon light on white rims and green grasses, serene but lived-in riverside outing atmosphere. Distinct riverside landscape, not the high mountain terrace. Carefully show physically coherent ring gaps and water path at a glance, no dramatic fantasy energy. Complete square illustration.
+A new 1:1 square production game scene of WanDao Academy of Memory, 杯口河原・缺環水岸, polished semi-realistic fantasy environment painting. Completely new viewpoint from SAME riverbank at the grounded near end of its largest ancient incomplete porcelain-white monumental stone ring, NOT an observation deck or bench looking across distant water. Side-on intimate oblique view beside the ring's broken end: a thick tilted white C-shaped natural mineral arc sweeps diagonally upward from lower right toward left upper quadrant, with a conspicuous unclosed broken gap like lost segment; water physically pours through TWO real natural gaps between the anchored mineral ring segments, past grey rocks then curves toward lavender purple pear orchards in warm-green rolling river flats. Several smaller incomplete stone rings rest on grass behind it, far ear-like hill shapes subtly visible through open spaces. Sunny fresh lateral late-afternoon light, weathered granular chalk-white limestone with porcelain sheen at edge, muted turquoise mineral strata, sparkling cold clear water. In an unobtrusive lateral margin on the river gravel are small lightweight wooden display racks with real wood legs pegged into soil, modest physical seat, simple fishing shed only if distant. Natural rocky dry-wet boundary, clear walkable ground. Use the arc and visible openings as near/mid spatial subject, NOT landscape seen from across a broad horizontal river, not an arch portal, not completely closed circle. No people, wildlife, movable specimens, symbols, text or UI, no glowing magic, no invented buildings. Visually different from academy grand high terrace or towering town; full square, artistically composed.
 
-沒有局修或重製。
+## 正式圖片尺寸、容量、轉檔規格及來源
 
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-15-01|1254×1254|499,962|`fcc31e3e2e0c1a918f8b6ef7f4ca6a4378c9a4b226a3430accfbda13994943da`|3,300,474／`c561ff97bd774462ffdd7838f8fa2e787343dcea33c4068b125d3f6c73108d2f`|
+|bg-15-02|1254×1254|536,366|`a92312c4dd6a405796ece2be1890b557872d9c324e4173ecbe50b1eeefeed404`|3,342,076／`ba018c6327c1f02f7fe848969eaf9f781f859e5421b499933dd6afff9a4c8299`|
+|bg-15-03|1254×1254|503,250|`0316073afce5711de9bafbe118c4740c167e5df01df010cd72c21dc9f4b0346e`|3,334,713／`a5a7e7517e87605d4151cd61f903e2656267e405e6eb1b88f393257dbb04de2c`|
 
-## 獨立審查及院內／跨院辨識
+本院正式三景容量 1,635,460→1,539,578 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-# 15記憶學院獨審
-UTC：2026-12-25T05:18:45Z 至 2026-12-25T05:19:03Z。依原稿第二節、scene-index、06批研究及SOP逐張實看PNG，未讀生成者評級；A/B/B全數通過，固定研習15-01。三景共用白瓷礦殼、青白層紋、深黑及木架，分別以高崖耳形缺口、都市塔下錯形白窗、低流溪缺環形成差異。13院白架是半貝多段斷弧和蜜色湖坡，15院耳根缺口、黑脊和異形殼窗有不同材質配置及形態。與02同名白岩谷不推定同地或用一樣星岩景，15-03真溪穿缺口非發光傳送門。
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-15-01|1254×1254|3,300,474|499,962|`fcc31e3e2e0c1a918f8b6ef7f4ca6a4378c9a4b226a3430accfbda13994943da`|`c561ff97bd774462ffdd7838f8fa2e787343dcea33c4068b125d3f6c73108d2f`|
-|bg-15-02|1254×1254|3,342,076|536,366|`a92312c4dd6a405796ece2be1890b557872d9c324e4173ecbe50b1eeefeed404`|`ba018c6327c1f02f7fe848969eaf9f781f859e5421b499933dd6afff9a4c8299`|
-|bg-15-03|1254×1254|3,569,373|599,132|`9dbcb7b809f3775224beb6406b42c85e5d41a2328495988cef8a12f027f098ab`|`874b7a883e1bcce4c2830cd01b65abc5360fc592ef80044e5aaebdbb829bfd6d`|
-
-本院共1,635,460 bytes（原PNG 10,211,923 bytes，節省83.98%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a4424fc1bc7aa1511d1146e74c50e5bae213c039`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:19:25.589020+00:00／2026-12-25T05:19:31.780801+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/15/README.md)。
