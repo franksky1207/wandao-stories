@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 僅登記實際已驗收、可供開發引用的素材；不鎖定遊戲執行階段 schema。代表場景配置與固定研習背景依 backgrounds/scene-index.json。",
+  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景已正式美術驗收，住宅按各筆 status／reviewStatus 區分生產基本自檢與尚待獨立美術審查，不將其標為已正式美術驗收；不鎖定遊戲執行階段 schema。代表場景、住宅配置分別依 backgrounds/scene-index.json、residences/residence-index.json。",
   "documentation": "README.md",
   "items": [
     {
@@ -3088,6 +3088,1166 @@
         "replacesSha256": "159f3d86bd8ce481c9ecb4dc49807b2c030166f041bf5f86b01a10f0eb26fb7a",
         "previousImageCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
         "improvementClass": "C"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-01",
+      "type": "residence",
+      "path": "assets/residences/01.webp",
+      "name": "曬橘小屋",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 370656,
+      "sha256": "1e751c7319c8c241b5cdf45bdcc8e0deb04dde93ecc2eaf9cc99d948e1bb1acf",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-01",
+        "sha256": "ddcebc20f1584d2791d40fbf928cd8d0fe886be92f967655d4e26c764ba6f306",
+        "originalBytes": 2789552,
+        "generatedUtc": "2026-12-25T07:34:38.011Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-02",
+      "type": "residence",
+      "path": "assets/residences/02.webp",
+      "name": "雨聲窩",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 326692,
+      "sha256": "e7a0530831f3f9855aed78707744a6f46e4c14f53871b7c0cbfc87e1108cbefc",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-02",
+        "sha256": "281c0ba700fb769f5e0510323665aa5090479982484f32626e1cdac2b52da244",
+        "originalBytes": 2683103,
+        "generatedUtc": "2026-12-25T07:36:34.571Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-03",
+      "type": "residence",
+      "path": "assets/residences/03.webp",
+      "name": "摺紙白舍",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 232674,
+      "sha256": "4096a307881465d8a291ed0d2357f4686d9ad725ed3c13c82148e91f3dee869f",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-03",
+        "sha256": "41eee6b50d036f05f81c4cc340728e4a4bd6a64871c6f69159839a1c35fe08e9",
+        "originalBytes": 2510578,
+        "generatedUtc": "2026-12-25T07:34:38.268Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-04",
+      "type": "residence",
+      "path": "assets/residences/04.webp",
+      "name": "豆莢屋",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 499028,
+      "sha256": "65e0949f0dc06efc24d0ebb13feeefad60f9a8bd3f946b85ec42744c23ccc586",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-04",
+        "sha256": "5b199af09e43edd7b1aca9c054acf1bf6a1a3c7d04358982aee7ae6121d674e5",
+        "originalBytes": 3339636,
+        "generatedUtc": "2026-12-25T07:35:09.646Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-05",
+      "type": "residence",
+      "path": "assets/residences/05.webp",
+      "name": "暖陶圓廚",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 398908,
+      "sha256": "dc3a7f4d06c4d11ff1499edbddb51dc09534aad08cbb442ee6e6fd8fab6ceb5e",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-05",
+        "sha256": "137f6f466368d0c061eb51001858e0182498927dd78bd24e81c12459be3ff87e",
+        "originalBytes": 2949488,
+        "generatedUtc": "2026-12-25T07:36:12.483Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-06",
+      "type": "residence",
+      "path": "assets/residences/06.webp",
+      "name": "青瓷月窗",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 199528,
+      "sha256": "1b51ad26f442588129f931ba941474bd4cece267ef42c1fe6897dc7654cf6996",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-06",
+        "sha256": "030fb8976ac0aca3e1efe63c77253b0c2b2e89650c57fc3914ff8ccb8d8a123a",
+        "originalBytes": 2410799,
+        "generatedUtc": "2026-12-25T07:35:43.569Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-07",
+      "type": "residence",
+      "path": "assets/residences/07.webp",
+      "name": "海鹽藍門房",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 434636,
+      "sha256": "ba6d0eff7097c9586f759593b39aa6c819af3c4e3f70d65b37575f5b6808d62c",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-07",
+        "sha256": "0f47c31ea75f837836e884d16bc491b1a9c0559d06449db223fad65d96bdbe21",
+        "originalBytes": 3054834,
+        "generatedUtc": "2026-12-25T07:34:38.536Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-08",
+      "type": "residence",
+      "path": "assets/residences/08.webp",
+      "name": "橘瓦天井房",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 367468,
+      "sha256": "bca2cb01ce276c0ac652495942a19fedd5fb14f08a0aa84d5470726635397a71",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-08",
+        "sha256": "b484b5cbba9de84817edb79981869779abcc498f93ac007ee99ea952785fb6fc",
+        "originalBytes": 2810362,
+        "generatedUtc": "2026-12-25T07:37:21.780Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-09",
+      "type": "residence",
+      "path": "assets/residences/09.webp",
+      "name": "蛛絲清風閣",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 335974,
+      "sha256": "a0e70b353cf44ece721c687817faa82bf1ca2389f9338354d2101c29664a8d91",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-09",
+        "sha256": "efb5ea9eafa4c75e2f4a6dd4b80888a004e01a3bd73a1ac7a41a3e09ab42ace5",
+        "originalBytes": 2713765,
+        "generatedUtc": "2026-12-25T07:37:22.204Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-10",
+      "type": "residence",
+      "path": "assets/residences/10.webp",
+      "name": "夜市樓上",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 437728,
+      "sha256": "752ee4838d27164a1cf02205402075579668e434ea798abe3b27ad02706b5c6f",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-10",
+        "sha256": "1ef14c2f33a31090a67723efbb979c7674a70d90de64b056ec57d9bbb6987549",
+        "originalBytes": 2963621,
+        "generatedUtc": "2026-12-25T07:37:19.559Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-11",
+      "type": "residence",
+      "path": "assets/residences/11.webp",
+      "name": "腳尖閣樓",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 322436,
+      "sha256": "3bbe79b7e2d01b81e660c304a68654005f44707565dab9fe9c3a0fa20e7d5438",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-11",
+        "sha256": "b4152c9aa0fccdaf31e5753621ffb4ce60d07357a53b0e7efc4df594eb7ad2b7",
+        "originalBytes": 2581731,
+        "generatedUtc": "2026-12-25T07:37:20.011Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-12",
+      "type": "residence",
+      "path": "assets/residences/12.webp",
+      "name": "冰糖窗窟",
+      "tier": 1,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 303168,
+      "sha256": "d7f517ea7bd669ff6f4b28e1e58ebaf8a64b67203d6d3bf31dc1f16d198aa00f",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-12",
+        "sha256": "f00dcffe576b19527dc4a7aa092234effcf9c2249f3d9db9d954d3fe37d1e940",
+        "originalBytes": 2784568,
+        "generatedUtc": "2026-12-25T07:37:20.499Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-13",
+      "type": "residence",
+      "path": "assets/residences/13.webp",
+      "name": "玻璃雨鏈居",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 344630,
+      "sha256": "d14544ac2f44bc5e77ef783f027ffb343ca867ed3ae53626e7cf203c0d984fbf",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-13",
+        "sha256": "bc48bf3ad1199b2200182a9cb220106acd57d73ed0820985103764d4fb2da69e",
+        "originalBytes": 2747209,
+        "generatedUtc": "2026-12-25T07:37:20.939Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-14",
+      "type": "residence",
+      "path": "assets/residences/14.webp",
+      "name": "琥珀光籠",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 210184,
+      "sha256": "bedec1d89c6b13e6e72caf3c1d73a30fdc95a189b32de53790db1eca8c94825a",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-14",
+        "sha256": "2b148722d8248fc054a4d101bda220a2566c5be6ad993c03479ccf41f4f9b11e",
+        "originalBytes": 2142344,
+        "generatedUtc": "2026-12-25T07:37:21.397Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-15",
+      "type": "residence",
+      "path": "assets/residences/15.webp",
+      "name": "疊色釉居",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 297340,
+      "sha256": "216c6208952e50c39770f01e7592bfb40d69d19d60b187459a47b748e8d2d39d",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-15",
+        "sha256": "5b10271e5421c87ed19033c2f86b7783b9621b6b6b5d3fe5107fa74c26483615",
+        "originalBytes": 2639938,
+        "generatedUtc": "2026-12-25T07:36:11.524Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-16",
+      "type": "residence",
+      "path": "assets/residences/16.webp",
+      "name": "瓦海小頂居",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 341260,
+      "sha256": "9cebffbda61a0ab18703f31deeeb02d1eb541e4ea01a5bcb01e39c6c06e60af3",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-16",
+        "sha256": "f5db50546325738512f55b63a101e7a06aa40f55c5bf98a74038e3f0bc571cbd",
+        "originalBytes": 2530730,
+        "generatedUtc": "2026-12-25T07:35:42.962Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-17",
+      "type": "residence",
+      "path": "assets/residences/17.webp",
+      "name": "舟腹家",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 390804,
+      "sha256": "858147b24ca3735f85687f48b820a1dba7546fccc238e111fee3509f4494c242",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-17",
+        "sha256": "5949a54eb364ec021d962389ff90766113b0e79febbffaf66512cf0c67fe4995",
+        "originalBytes": 2780281,
+        "generatedUtc": "2026-12-25T07:33:55.942Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-18",
+      "type": "residence",
+      "path": "assets/residences/18.webp",
+      "name": "青池浴居",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 276550,
+      "sha256": "22412ab1b539cade8f08422ea41d509993e686e4b92f96b7359b7fd429e7d8e4",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-18",
+        "sha256": "a7e900b4f055e3ef067d38c5be882cdcd04ff0dbb789d3d7d4e9bdae530f45ee",
+        "originalBytes": 2526289,
+        "generatedUtc": "2026-12-25T07:37:30.730Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-19",
+      "type": "residence",
+      "path": "assets/residences/19.webp",
+      "name": "雁行書閣",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 320534,
+      "sha256": "7ff7c3783d9b21f9e7a46079b3b8db729831b81baf9432548219d1742033364f",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-19",
+        "sha256": "6f88f495ab2da06913c326c7205348536407510eb623aab92c7cd0141c9ead34",
+        "originalBytes": 2615345,
+        "generatedUtc": "2026-12-25T07:33:34.530Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-20",
+      "type": "residence",
+      "path": "assets/residences/20.webp",
+      "name": "黑柚私室",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 310942,
+      "sha256": "972afa07a3365e33d7cb1b38fde8cbeaa126ce0ed9b3a8ceb2a7378f8ac61d3e",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-20",
+        "sha256": "ef890063d97153de856e6a5281fde97c85f8463f317928fe16efc5884fbaaef4",
+        "originalBytes": 2651588,
+        "generatedUtc": "2026-12-25T07:36:40.638Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-21",
+      "type": "residence",
+      "path": "assets/residences/21.webp",
+      "name": "藤編風箱居",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 252268,
+      "sha256": "445a59c77bc72ce27fd1f32e8c2192b20151b492eba43bb907828d668d9bd18a",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-21",
+        "sha256": "ee9e13766821a75c70ad60c99d085816915c0d4ea2b6dd0d4cca7ddf3f26f524",
+        "originalBytes": 2506828,
+        "generatedUtc": "2026-12-25T07:36:58.698Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-22",
+      "type": "residence",
+      "path": "assets/residences/22.webp",
+      "name": "風孔砂居",
+      "tier": 2,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 296786,
+      "sha256": "ddc32fb387bb9c042547e64cfd11a9a93204c2755a1416bc210816adb8d74808",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-22",
+        "sha256": "46aa94978be5cb0ecfee1c1253e4ae6155fd16249dbaf19f28e15c46af9e1b52",
+        "originalBytes": 2692286,
+        "generatedUtc": "2026-12-25T07:34:55.550780+00:00",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-23",
+      "type": "residence",
+      "path": "assets/residences/23.webp",
+      "name": "浮墨樓居",
+      "tier": 3,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 239874,
+      "sha256": "c5ead94b8cbf960575e7e8fda1a4d322786ad340be9fc3f6bfcd01dc70bb1a68",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-23",
+        "sha256": "8c41b69af0be484e83923040eb77c802db9106480b7adfc66eee8914bf038853",
+        "originalBytes": 2407420,
+        "generatedUtc": "2026-12-25T07:37:14.012504+00:00",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-24",
+      "type": "residence",
+      "path": "assets/residences/24.webp",
+      "name": "藏橘雙拱廳",
+      "tier": 3,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 403160,
+      "sha256": "f2df60694b7143125fb54d08026f106c9052b5eaefb3d4b4b3ad71644266bfe3",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-24",
+        "sha256": "0a272f118e6bd307e9a42c60302522389a5e6461093f0f3e2b2e01b9aabe03b8",
+        "originalBytes": 2878349,
+        "generatedUtc": "2026-12-25T07:35:45.572990+00:00",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-25",
+      "type": "residence",
+      "path": "assets/residences/25.webp",
+      "name": "樹心環居",
+      "tier": 3,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 402196,
+      "sha256": "2e1435c84d99db280d274f1a92780d86e9abd86e72d44d98858bba5a6b0ab9f9",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-25",
+        "sha256": "a781426e13dd039f4cf2dceb25b5ad0bd1459b1706c04fa25a40f3027152880f",
+        "originalBytes": 2928110,
+        "generatedUtc": "2026-12-25T07:33:49.521Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-26",
+      "type": "residence",
+      "path": "assets/residences/26.webp",
+      "name": "露珠暖室",
+      "tier": 3,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 420026,
+      "sha256": "1d49b096506b047a8659038337b7f73a9b22cb4c39d9bdd8a40782d96fd9d4e3",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-26",
+        "sha256": "37b144d4af0f4b5da50d66c02ee8c5ed6435d4b6a884229a6b6cd1bb3f8b9071",
+        "originalBytes": 2917134,
+        "generatedUtc": "2026-12-25T07:37:09.361252+00:00",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-27",
+      "type": "residence",
+      "path": "assets/residences/27.webp",
+      "name": "晨宴長桌居",
+      "tier": 3,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 337456,
+      "sha256": "ff89bc6c0d0eb1ae066a2e29488bd22ae1b2e963b6941ac7d2edfe006488f28e",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-27",
+        "sha256": "6d4ff74c2e996183029227a213c813fca8ba0f1d21724b05e50f2937de11eb7a",
+        "originalBytes": 2666868,
+        "generatedUtc": "2026-12-25T07:37:09.683975+00:00",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-28",
+      "type": "residence",
+      "path": "assets/residences/28.webp",
+      "name": "月壑鼓房",
+      "tier": 3,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 360876,
+      "sha256": "37a95076c5a9da39757043db1e49ec7a39a60b78d9e27415ee3e1cb16d82a36e",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-28",
+        "sha256": "635d8b1e0b513b873e34ab13137739536f542a3a36052f04394f4f6c0bfc4950",
+        "originalBytes": 2805008,
+        "generatedUtc": "2026-12-25T07:35:45.947432+00:00",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-29",
+      "type": "residence",
+      "path": "assets/residences/29.webp",
+      "name": "雪橙曬臺",
+      "tier": 3,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 299514,
+      "sha256": "2b939194bce622deb726dced5c0e40a67435626d180c775f3fef534ef5516396",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-29",
+        "sha256": "62b0d85008e179d4d6d47eea8a101ba8e4b2d5bec2ea8a74ab8cfdc3406d1cb2",
+        "originalBytes": 2524481,
+        "generatedUtc": "2026-12-25T07:36:54.546Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-30",
+      "type": "residence",
+      "path": "assets/residences/30.webp",
+      "name": "晶礦袋宅",
+      "tier": 3,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 204186,
+      "sha256": "00c5d861a4f7d097154908434b2f28c6e7eaefa7ba83abc635706246784e63e6",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-30",
+        "sha256": "55c70e9ca0610c651eaf5d83daf7fbe3f43a1827618361f64c81d5efe0d89ea2",
+        "originalBytes": 2299675,
+        "generatedUtc": "2026-12-25T07:36:55.452Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-31",
+      "type": "residence",
+      "path": "assets/residences/31.webp",
+      "name": "長瀑懸庭",
+      "tier": 4,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 421440,
+      "sha256": "d08ecae3fd2e7c0023279bdd6d7ad2debbe9b918b148bc52e814e8fcec280242",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-31",
+        "sha256": "c39e1f1f04bf9927d70857595f34c1bd491b35d1604476137feabdaa53df1347",
+        "originalBytes": 3000124,
+        "generatedUtc": "2026-12-25T07:36:56.231Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-32",
+      "type": "residence",
+      "path": "assets/residences/32.webp",
+      "name": "赤霞織庭",
+      "tier": 4,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 393610,
+      "sha256": "c672b55602b3285d84a87937ee0cc5abf7a76f16facd755c3702a888a676a884",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-32",
+        "sha256": "23f6a191545825da5d56ef07f6e6953b6a64536916a9e90ec303dfc7e668af5f",
+        "originalBytes": 2814003,
+        "generatedUtc": "2026-12-25T07:36:56.940Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-33",
+      "type": "residence",
+      "path": "assets/residences/33.webp",
+      "name": "銀弧鏡井宅",
+      "tier": 4,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 368108,
+      "sha256": "c78f5049869ea4d1a52e64750678e80358674ee8acb73db80e55f268c8b9ab19",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-33",
+        "sha256": "10f44322e50956c8505e02262fbd413e60c994f25028516a3929413fa4861568",
+        "originalBytes": 2922114,
+        "generatedUtc": "2026-12-25T07:36:58.207Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-34",
+      "type": "residence",
+      "path": "assets/residences/34.webp",
+      "name": "霜紋白宅",
+      "tier": 4,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 274080,
+      "sha256": "8954503672b1f07c9ac1adf0c77f8f0aabbf6ffb05156c17a55972c36e372a6a",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-34",
+        "sha256": "08ef0aaaac2088986f5eda5c54cad69ad2734d80b2e082c4bda7235e1fc46211",
+        "originalBytes": 2501435,
+        "generatedUtc": "2026-12-25T07:36:58.909Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-35",
+      "type": "residence",
+      "path": "assets/residences/35.webp",
+      "name": "落葉浮庭",
+      "tier": 4,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 495658,
+      "sha256": "586219c7c9818ca82dbbbad3f272f2fb27a417c4231127db1952c104f83f3b0f",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-35",
+        "sha256": "904556bc19cf9efae544bd6d9aa5828447665930f1ef6bbccfd8eacb329691ff",
+        "originalBytes": 3212421,
+        "generatedUtc": "2026-12-25T07:37:40.995Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-36",
+      "type": "residence",
+      "path": "assets/residences/36.webp",
+      "name": "倒懸虹苑",
+      "tier": 5,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 328032,
+      "sha256": "6a7a8be35d5c6f610a6130bfc8ce29c18323661d365fe84971508ee83f30ad7e",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-36",
+        "sha256": "21d1696df2e93ff80f2bc149c14ef6a026d6d90c43ffc9aaa801560fb882043f",
+        "originalBytes": 2719062,
+        "generatedUtc": "2026-12-25T07:37:41.005Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-37",
+      "type": "residence",
+      "path": "assets/residences/37.webp",
+      "name": "海心玻璃宅",
+      "tier": 5,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 288118,
+      "sha256": "238116db013e46ce109cc144d2b2e4469ab42af4daa87f1b29a93e052960d6c2",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-37",
+        "sha256": "d369b1c20fb1adbd562ba121943ba920657483bf78ba280c7db3e7b8cd98d600",
+        "originalBytes": 2522138,
+        "generatedUtc": "2026-12-25T07:37:41.012Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-38",
+      "type": "residence",
+      "path": "assets/residences/38.webp",
+      "name": "萬燈錦樓",
+      "tier": 5,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 322182,
+      "sha256": "75c56888eb5b6ab75e2dbe693e5eab09466c354a38c2d9be0c5f04fb41e7b338",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-38",
+        "sha256": "b02e350d09405a4114ac4eb5f09cb451b89e23196c6ec3be6b4981486ba687dd",
+        "originalBytes": 2403143,
+        "generatedUtc": "2026-12-25T07:37:41.018Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-39",
+      "type": "residence",
+      "path": "assets/residences/39.webp",
+      "name": "蒼穹鯨舟",
+      "tier": 6,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 333280,
+      "sha256": "3d280c84d6f1d3a2322bda7ba1d9de9a547c9df4790d44f8289332cb7a21f9d9",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-39",
+        "sha256": "b20d9c88eac1fa838bbc2bb6a068a2a6d0c3fd93ad38541f1a372b8c9af9e166",
+        "originalBytes": 2583932,
+        "generatedUtc": "2026-12-25T07:37:41.024Z",
+        "note": "原生PNG暫存、未提交Git"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "residence-40",
+      "type": "residence",
+      "path": "assets/residences/40.webp",
+      "name": "地脈春宮",
+      "tier": 6,
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 538964,
+      "sha256": "3597f1c8902f6287a5dcdf3a34c24fcc2e90a5095781e7966e2f5be950cd5618",
+      "status": "production_self_checked",
+      "reviewStatus": "pending_independent_art_review",
+      "source": {
+        "tool": "image_gen__imagegen",
+        "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
+        "designPath": "research/art/住宅美術與配置規劃.md#residence-40",
+        "sha256": "b4781d1e7dddcadd441513eef8d86ad4ca7ba9824424942410e11da1256fe1fe",
+        "originalBytes": 3319116,
+        "generatedUtc": "2026-12-25T07:37:41.033Z",
+        "note": "原生PNG暫存、未提交Git"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
