@@ -1,6 +1,73 @@
 {
-  "status": "未匯入正式素材",
-  "purpose": "初始化管理索引；items為空是因尚未存在已批准的實例。非正式遊戲資料格式。",
+  "status": "正式素材管理主表",
+  "purpose": "items 僅登記實際已驗收、可供開發引用的素材；不鎖定遊戲執行階段 schema。代表場景配置與固定研習背景依 backgrounds/scene-index.json。",
   "documentation": "README.md",
-  "items": []
+  "items": [
+    {
+      "id": "bg-01-01",
+      "type": "background",
+      "path": "assets/backgrounds/01/01-01.webp",
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 309830,
+      "sha256": "99b0947190ec86a648778bc2aef5dd7dd0cd8105efa2b054fa1bcfa6538ab9a9",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "bdd425b396189b639db0f87c44508035f7db7bc1",
+        "path": "assets/art-trials/01-math-scenes/01-plaza-master.png",
+        "sha256": "df2e9ca403e4b03f5c0342a1a62083ee42e6400339fc4573bedd3d5cf9658a4b"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "bg-01-02",
+      "type": "background",
+      "path": "assets/backgrounds/01/01-02.webp",
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 460208,
+      "sha256": "de4ad6af5b85e752e9a683fb0706686b15d7d77308bee1b50dfd935251a464db",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "bdd425b396189b639db0f87c44508035f7db7bc1",
+        "path": "assets/art-trials/01-math-scenes/02-palace-master.png",
+        "sha256": "11891953752003487ef6cc7d515072290a52d47cf72abdb9867d6e9cabf11745"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    },
+    {
+      "id": "bg-01-03",
+      "type": "background",
+      "path": "assets/backgrounds/01/01-03.webp",
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 490662,
+      "sha256": "eaecd9ba56bad291b1c533b10b9f8e8fcc6d0e85cbf4fca28ca72c7afc6834a4",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "bdd425b396189b639db0f87c44508035f7db7bc1",
+        "path": "assets/art-trials/01-math-scenes/03-wilds-master.png",
+        "sha256": "f656cefa94b862b13e623ee99c9ce5aca29b840ed58d014e160f20fe2a4e11bc"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      }
+    }
+  ]
 }
