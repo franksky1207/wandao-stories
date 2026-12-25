@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景均已獲ChatGPT外部複核通過並經使用者正式驗收、結案。NPC第一批01院兩張已正式匯入，個別獨審B/B，試作流程外部A級通過並經使用者裁決；每項來源及參數見紀錄。住宅正式主角疊圖及所有人物實機顯示尚待人物與介面整合階段驗證。配置另依原索引，不鎖定遊戲執行階段 schema。",
+  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景均已獲ChatGPT外部複核通過並經使用者正式驗收、結案。NPC正式生產依各項驗收狀態與院別紀錄，本批新增院通過獨立美術審查及透明、三景合成，待整批ChatGPT外部複核；主角疊圖及人物實機顯示仍待人物與介面整合。配置另依原索引，不鎖定遊戲執行階段 schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -4629,6 +4629,88 @@
         "basisCommit": "ba86b7c23a1520369db38f1ae735bbb4d3e29d04",
         "report": "assets/characters/01/README.md",
         "note": "個別獨審B：安全邊距偏窄及肉眼幾乎不可辨的低alpha雜點，形體完整，必要空隙正確，深淺底及三景實看合格；ChatGPT外部流程複核A級通過，使用者2026-12-25 20:13:51正式裁決採用，不改寫個別評級。alpha逐像素與PNG相同。"
+      }
+    },
+    {
+      "id": "npc-03-01",
+      "type": "npc",
+      "path": "assets/characters/03/03-01.webp",
+      "name": "林阿川",
+      "academyNumber": "03",
+      "npcNumber": "01",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 300136,
+      "sha256": "ec71289d951e8f3fd67e6234ebc52d983195f096ef9e5601d4483ed064cddc83",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 2016677,
+        "originalSha256": "7a316c6c6ff6d9104da27ba9df59ee83d3a442fab42fb6f7a6bd84a96a8d8e13",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/03-時間學院/完整創作稿.md#L132",
+        "productionBasisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "note": "原生PNG未提交Git；依正式SOP原生解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "report": "assets/characters/03/README.md",
+        "note": "男性人類，約三十多歲、微胖厚實；皺眉、抿嘴及舉一手像正經說書，忠實呈現冷面講笑話而非尋常歡樂表演者。；左耳確有短鉛筆，右手腕戴銅色空錶殼無指針，角色右側濕髮貼臉並見水珠、左側乾蓬鬆；寬鬆褪色土色短褂捲袖與褐短褲，胸前『今日已遲到』五字均可辨。；雙手可辨自然的五指，左手翻掌正講述右手按腰，雙腳鞋完整；披布、頭髮與輪廓無明顯白黑邊、背景殘留。土色生活穿著呼應晚刻城灰瓦木石、滯汐原琥珀草地，不以數學院藍金制服套版。；畫風相對01稍偏寫實肖像質感，但五官、材質及背景整體相容，角色市井寫實反而有特色，沒有明確不合採用。；alpha≥8可見bbox[157,0,867,1534]，8門檻髮絲微弱延到頂部，alpha≥16的輪廓頂4px/底3px、≥64頂6px/底4px，實看髮絲及鞋底完整，但安全邊很狹，B可採用。不要再縮裁頂底或清除所有低alpha，非255與低值雜點本身非錯誤。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-03-02",
+      "type": "npc",
+      "path": "assets/characters/03/03-02.webp",
+      "name": "柯鈴",
+      "academyNumber": "03",
+      "npcNumber": "02",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 289324,
+      "sha256": "d5e3540c5597e26c6e47ec6105405261bc8c1ee9d812d00f7578c6ff257c7322",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1943785,
+        "originalSha256": "0142e9151298613c31f0a76ded35a8a98177f3c9c1e4683a3d7f51cf8b3a850b",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/03-時間學院/完整創作稿.md#L140",
+        "productionBasisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "note": "原生PNG未提交Git；依正式SOP原生解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "report": "assets/characters/03/README.md",
+        "note": "年輕修長女子，青黑短髮兩側確有銀白細羽，雨燕裔辨識度鮮明；灰白連帽短工裝、多口袋短褲、腰掛四瓶不同顆粒粗細的砂罐，背後兩支長柄軟網兜（各獨立完整網圈、柄端可見）忠實原稿。；一腳抬起、身體輕盈往前，俐落偏自信神情及手握肩帶，符合外勤採砂師及快拍性格；腳跟略懸的行走習慣可讀。雙手及靴子自然完整，無明顯錯接、多肢體、輪廓缺漏。；羽片、網兜、背帶及腰掛瓶有材質層次；深淺底下無可見白邊黑邊、背景殘留。與阿川矮厚土色短褂、深濕鬍髮風格形成明顯院內差異，也與01洛芙銀髮金藍長外套、百面瓷片分離輪廓不近似。；頂部網框/髮絲alpha≥8可見bbox[122,2,737,1526]，頂2px、底10px；實較高alpha≥16頂6px，整體完整，但邊距偏窄，B可採用。保留網兜、髮絲及鞋完整，不要求生成重製。；網面原生呈精密緻密的軟布網質感，部分細網孔並未完全透底；原稿未限定大孔透網，細網符合撈慢動作物品及雨珠的視覺功能。實際場景仍須查看網兜和留白，不把alpha稽核誤作美術判定。；獨立審查通過，待ChatGPT整批外部複核。"
       }
     }
   ]
