@@ -1,6 +1,6 @@
 # 30 法律學院｜NPC美術生產紀錄
 
-**完成狀態：0／2**（本次只建置配置及紀錄架構，未生成立繪）。[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及SOP初稿](../README.md)。
+**第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，待整批外部複核。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
 ## 兩位正式核心NPC配置（依原稿順序）
 
@@ -13,28 +13,53 @@
 
 ## 院別人物美術方向與差異
 
-待試作／正式生產授權後根據原稿及實際背景補入；本次不預先虛構外貌或服裝細節。
+三景實看：半乾河岸雨晴與乾濕石地分界；切面街市紅磚灰石及暖燈生活街；萬匣崖滿岩匣、白匣與鎖鍊扇印。非司法機關，陳阿滿為台式市井接案販子，喀噠為木紙活偶而非機械。前40正式縮圖及更新候選41起總覽已實看（23-01大紅帽、23-02黃外套、24紅圍裙及環形非人、25棕衣橘帶/黃巾）；阿滿不同袖舊西裝、雙色筆盤髮、橡皮印、銅戒及拖鞋構成清楚辨識；喀噠有木質結合紙頁及銅釘紅線、背雙箱，與01分離瓷偶和20方盒金屬機械肢體迥異。
 
-## 各角色實際生產紀錄
+## 真實生產與獨立美術審查
 
-### npc-30-01｜陳阿滿
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+固定基準 4c1b8bbfecd5a531f3c3c380b11e869149b1231a；生成者：30院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### npc-30-02｜喀噠
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+### 陳阿滿（npc-30-01）
+- 實際生成：初生1、局修2、重製0；UTC 初生 2026-12-25T13:28:38.540Z～2026-12-25T13:30:06.321Z；局修1 2026-12-25T13:30:32.403Z～2026-12-25T13:31:05.636Z；局修2 2026-12-25T13:31:29.362Z～2026-12-25T13:32:06.764Z；自檢 2026-12-25T13:32:43.907Z。
+- 原稿依據：world/academies/30-法律學院/完整創作稿.md L161–175；原稿L161–175、兩人關係至218、第07鍵30:1。原生1024×1536 alpha0–254；可見bbox98,8,894,1531；原生完整，純透明上下各24px保留全部原始像素。
+- 實際生成及必要修正提示詞：初生：One isolated full-body transparent PNG character cutout for WanDao fantasy RPG, refined semi-realistic Japanese game illustration with anime-influenced adult expressive face but realistic anatomy and richly rendered textiles, physically believable warm soft daylight, no scenery or ground. Chen Aman, Taiwanese human woman in her LATE THIRTIES, a quick-witted streetwise loophole ghostwriter and seller of expired contract boxes at a night market, never an official lawyer or judge. Relaxed stocky-ish average woman, warm skin, expressive laughing eyes, sharp sly amused slightly exasperated smile, natural mature face. Messy dark brown-black hair roughly twisted into a casual bun SECURED WITH a clearly visible SINGLE well-chewed RED-and-BLUE dual-color ballpoint pen (red and blue halves of one pen; not chopsticks, pencil or hairpin). Wears a weathered ordinary tailored old brown-gray blazer with HUGELY OBVIOUS UNEQUAL sleeve lengths: one sleeve cut off above the elbow and intentionally raw hem; other sleeve extends to wrist, also visibly cut; NOT rolled up. Large slightly bulging pockets visibly stuffed with FIVE OR SIX DIFFERENT rubber stamps, chunky colored rectangular rubber stamp handles protruding, clearly distinct colors and shapes. Loose plain faded light muted terracotta or cream casual T-shirt underneath, loose plain casual charcoal cropped trousers, unmistakable basic rubber THONG FLIP-FLOPS, toes and Y straps visible, no socks. On her LEFT HAND LITTLE FINGER (character's left, viewer-right) a SINGLE old tarnished copper ring with a tiny ROUND watchlike dial but NO pointer hands, visibly on the pinky. Gesture: left hand held slightly forward with all five distinct anatomically plausible fingers and ring clearly visible to viewer, right hand casually holding one of those little rubber stamps ready to use; expression friendly but sharp calculating. No magic effects, no magical glowing seals, no weapons, no fancy formal clothes, no legal robe, no wig, no briefcase, no written lettering, no title, no text, no watermark. Everyday Taiwan market personality, precise distinct character design, not photograph nor caricature. Full human including all hair, ballpoint, hands and feet safely inside portrait canvas with 2% native transparent safety margin on all sides, real native transparency, no background, no shadows, no floor.
+局修1：Tiny targeted edit ONLY to the round copper clocklike ring on her raised LEFT pinky. The lore specifies a ticking ring with NO HANDS. Remove any center pointer, hour hand, minute hand, second hand, central dark stroke or central spindle from the little round dial face. Make it a completely plain pale antique cream dial with tiny peripheral dots around the rim only, center entirely blank. Preserve exact old copper rim and placement on her left little finger, the raised hand with correct five fingers, six pocket stamps, held stamp, red-and-blue ballpoint in bun, uneven raw-cut blazer sleeves, sandals and body. Preserve all art, colors, full silhouette, and genuine native transparent alpha. No other modifications.
+局修2：Strictly remove ALL background remnants in this EXACT edited character, preserving the correct handless blank clockface on left pinky. Current alpha mask has large opaque black irregular border patches and cloudy haze around fingers, hair, between legs and arms. Make every area outside actual character silhouette completely transparent (alpha zero), including canvas corners, all gaps between five fingers, behind stray hair, between legs and under arms. Preserve genuine antialiased hair edges and original colors, clothing, all toes, all six pocket stamps and red stamp in hand, red-blue ballpoint, ring with blank center and peripheral dots, face and exact pose. Do not add backdrop, haze, gradient, floor, shadow, checkerboard, outline or new objects. Single isolated full-body character, edit alpha only; keep authentic texture and the original painted full silhouette. Native true transparent PNG.
+- 生成者自檢 A：首圖原像素看銅戒有疑似指針，局修1去除後手部與畫布周圍有不透明黑/黑邊殘幕及指間模糊，C。局修2原像素深淺底確認整圖透明乾淨，無黑殘幕；戒面僅周邊小刻度及中央小點、沒有指針；左小指銅戒、手五指、紅藍筆盤髮、左右剪短差異明顯，兩口袋共六顆印章與手中另持一顆、寬鬆素色T及夾腳拖、熟齡市井笑臉，鞋底完整。微衣紋屬材質，不改原稿。
+- 獨立審查 A（UTC 2026-12-25T13:33:30.367199+00:00）：深淺底及原像素實看：三十後半市井女性、左右故意不同而且有剪裁毛邊的短/長西裝袖、寬鬆粉色T恤、夾腳拖、亂髮團中紅藍雙色筆、兩塞滿口袋共六顆不同色印章，另手持紅色章。左手特意展示小指銅戒，原像素見無指針鐘面，手指清楚。精明咧笑與不對稱姿態，比前批工作女性與21若棠、22青霓、24田珊透過職業物件和剪影清楚區分，髮絲鞋底完整。；限制／採用理由：T恤可見較淡織紋，非完全單色；筆咬痕不清，但紅藍雙色原子筆盤髮明確，無必修。
+- 採用來源PNG 1024×1584、1,931,942 bytes、SHA-256 `f897c47e47b6891d32290b53476d68082ab5e010e925d163b3c696843958b47b`；alpha範圍[0, 254]，完全透明983,291像素、alpha≥8可見bbox [98, 32, 894, 1555]，安全邊距（左上右下）[98, 32, 130, 29] px；低alpha不等同瑕疵。
+- 正式[WebP](30-01.webp) 268,474 bytes、SHA-256 `da9ccd0873ea75c83d78b0ccd5384006fd3e04f7cab62f54d14e86d5566b7586`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 實際合成與跨院辨識檢查
+### 喀噠（npc-30-02）
+- 實際生成：初生1、局修0、重製0；UTC 初生 2026-12-25T13:28:38.540Z～2026-12-25T13:29:23.076Z；自檢 2026-12-25T13:32:43.907Z。
+- 原稿依據：world/academies/30-法律學院/完整創作稿.md L176–190；原稿L176–190、兩人關係至218、第07鍵30:2。原生1024×1536 alpha0–254，可見bbox192,6,928,1525；上下24px純透明補邊，原像素不變。
+- 實際生成及必要修正提示詞：One full-body fantasy game NPC portrait cutout on TRUE TRANSPARENT native alpha PNG for WanDao Academy of Law. Ka-da (喀噠), sexless living contract-puppet awakened from old rejected contract draft papers, brass pins and a broken wooden gavel handle, not a human, not robot, not a metallic automaton. Tall VERY SLENDER and dry narrow-limbed wooden puppet-person, realistic worn woodgrain pieces integrated with folded weathered tan draft paper layers and stitched seams; thin aged brass nails/pins at visible limb joints, attached with thin taut slightly luminous dark red THREADS actually passing through those joints, NOT floating magic, no exaggerated glow. Hands made of FLAT thin wood slat fingers with clearly visible joints, two arms and two long legs, plausible joint connections, full carved wood feet. Head consists of a thick small kraft brown paper clipboard/stack of thick flip-pages shaped like a face, genuine bound pages and fold-over hinge clearly visible. The FRONT face page is a VERY SIMPLE blank tan kraft sheet with EXACTLY TWO little black ink-dot eyes ONLY. NO mouth, nose, brows, other face features, screen, lights or printed text. The face is held at a slightly inquisitive angle to express stiff deadpan personality. IMPORTANT two independent SMALL WEATHERED WOODEN BOXES carried SECURELY ON THE BACK by actual straps, side-by-side or slightly vertically staggered so both clearly visible from a three-quarter front view, each box with its own visible slightly ajar hinged lid, subtle gaps to suggest breathing. EXACTLY TWO complete distinct boxes, not one backpack, not hand-held, no third box. Turn the torso three-quarter just enough to clearly see both boxes from behind while face looks toward viewer, one arm hanging relaxed and other one gesturing with flat wooden digits; one little corner of half-written old kraft contract paper protrudes from chest seam, not excess floating pages. Simple dark wood and cream old parchment with brass and ember-red stitch accents; organically handmade lived-in look, friendly but prim, slightly humorous. No humanoid flesh, no ears, no hair, no facial mask or helmet, no clothing needed, no glowing magical aura, no environment, no floor or cast shadow, no text or watermark. Refined semi-realistic Japanese fantasy game illustration, rich tactile physical materials, plausible depth and soft daylight, expressive body language, no cartoon or plastic texture. Full standing figure with complete feet, boxes, wooden fingers, margins 2% long-edge all sides; no cropping or trimming.
+- 生成者自檢 A：首圖實看深淺底完整木紙偶，瘦高，牛皮紙厚頁與翻頁環、正面僅兩墨點無鼻口，黃銅釘紅縫線及真木質扁指接合，兩個獨立小木箱背後上下相疊、各掀微縫、有皮帶固定；胸縫露出薄紙片，無性別非人類、不是金屬機器亦無魔法殘光。原像素逐檢雙木箱載帶、紙頁與雙眼紋面、紅線、木指等，無透明殘邊或缺部。
+- 獨立審查 B（UTC 2026-12-25T13:33:30.367199+00:00）：整體深淺底及原像素實看瘦高非人活體契約偶，黃銅釘木關節、紅線縫過舊紙頁，厚牛皮紙夾用銅環穿頁，面只有兩點墨眼。兩背箱上下可辨，各有開縫箱蓋、皮束帶及鉸鏈，胸縫露出半張舊約紙；掌扁平木片手指與銅節形態清楚，沒有普通人皮或泛用機器面孔。與20機械院、24無臉環生種的整體輪廓、材質有明顯差異。；限制／採用理由：紅線有紅色縫線與材質高光，但發亮程度不強；靜態保持紙頁、紅線和黃銅關節，而非加大魔法光暈，原圖已可採用。兩背箱及橫伸手須保留不裁切。
+- 採用來源PNG 1024×1584、1,749,706 bytes、SHA-256 `4a416dd2dcd710cb1713e75dea2385bbc635042dec61c9205dceb4e5c80b3de3`；alpha範圍[0, 254]，完全透明1,266,126像素、alpha≥8可見bbox [192, 30, 928, 1549]，安全邊距（左上右下）[192, 30, 96, 35] px；低alpha不等同瑕疵。
+- 正式[WebP](30-02.webp) 269,052 bytes、SHA-256 `951465721fbcc6b0f06930312f760fdaf1313814109a70dc6d1778f598562b35`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-兩位NPC各自單人中央、雙人預設左右並列；使用本院既有正式背景，檢查一般人形顯示高度55%～60%、特殊體形比例、深淺背景透明邊緣、非說話者略暗可讀性及跨院縮圖比對。待試作實際程式疊圖、觀看、記錄；比較圖不提交Git。此驗收不強制故事雙人出場。
+## 透明及實際三景驗收
 
-## 單院正式匯入、提交及讀回
+共用工具 Pillow 13.0.0／libwebp 1.6.0；使用正式Q95，不重做壓縮研究或工具。三景各兩位單人及雙人、非說話者85%共12畫面；預設或合理調整高度[0.55, 0.6]、腳底[0.93, 0.93]、雙人中心[0.29, 0.73]。技術驗收者逐景實看、深淺底及轉檔必要局部：兩人PNG與Q95 WebP深淺底對照實看，散髮/紅藍筆、指戒、夾腳拖鞋緣、毛袖，紙夾多層邊、墨點、銅釘紅線、窄木指及雙箱開縫均完整，無明顯轉檔黑白暈邊或破碎。三景各4種最終合成全數實看：第一景阿滿落於河岸石面，契約偶原單人居濕乾交界，依怕受潮原稿移至右側乾岸x.73（與雙人及對話保持一致）；第二景各模式均在街面；第三景成對及對話阿滿移至x.35、共同足底.94以避左岩稜，兩人落於谷前實體岩石平台。維持.55/.60原定身高差，雙人對話亮暗仍能辨別紙面及輪廓，最終12合成零越界、零可見像素重疊，兩圖alpha完全一致。。
 
-待兩人皆完成採用及透明WebP正式參數裁決後單院正式匯入，主協調者更新主表及本紀錄、提交和實際遠端讀回；不登記尚不存在的素材。
+|景|配置|實際可見框|重疊可見像素|越界|
+|---|---|---|---:|---|
+|30-01|one|[[446, 475, 807, 1166]]|0|否|
+|30-01|two|[[733, 414, 1098, 1166]]|0|否|
+|30-01|pair|[[183, 475, 544, 1166], [733, 414, 1098, 1166]]|0|否|
+|30-01|dialogue|[[183, 475, 544, 1166], [733, 414, 1098, 1166]]|0|否|
+|30-02|one|[[446, 475, 807, 1166]]|0|否|
+|30-02|two|[[445, 414, 810, 1166]]|0|否|
+|30-02|pair|[[183, 475, 544, 1166], [733, 414, 1098, 1166]]|0|否|
+|30-02|dialogue|[[183, 475, 544, 1166], [733, 414, 1098, 1166]]|0|否|
+|30-03|one|[[446, 475, 807, 1166]]|0|否|
+|30-03|two|[[445, 414, 810, 1166]]|0|否|
+|30-03|pair|[[258, 488, 619, 1179], [733, 427, 1098, 1179]]|0|否|
+|30-03|dialogue|[[258, 488, 619, 1179], [733, 427, 1098, 1179]]|0|否|
+
+## 單院正式匯入與實際耗時
+
+本院工作起始UTC 2026-12-25T13:27:50.941529174Z；自檢完 2026-12-25T13:32:43.907Z；獨立審查 2026-12-25T13:33:30.367199+00:00；正式轉檔及合成 2026-12-25T13:33:30.438854+00:00～2026-12-25T13:33:46.991639+00:00（16.55秒）；最後實看 2026-12-25T13:34:23.321704+00:00。內容封存 2026-12-25T13:35:13.480004+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
+
+正式WebP2張合計537,526 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；待整批橫向辨識度及外部複核。
