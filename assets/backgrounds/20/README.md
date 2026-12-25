@@ -1,6 +1,6 @@
 # 20 機械學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/20-機械學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,17 +14,9 @@
 
 ## 學院整體美術方向
 
-百幕機城採精緻半寫實奇幻插畫，核心是古巨械與尋常生活並存，而非工廠、蒸汽龐克軍武或末日廢墟。千臂原赤褐岩山、翠綠草地、白石與紅磚住家、磨亮木把、青銅構件及藍綠琺瑯形成共同視覺語言。構造接合可辨但僅呈現幻想景觀，不畫技術圖；色澤以自然柔光、銅金暖色與靛藍水面／幕布對照。
-
-- 20-01 雙日谷・巨掌岸台（固定研習）：固定白石岸台與青銅欄杆前景，無頭白色機巨人兩掌分托湖、樹木露台，遠景六臂托金白燈球；柔和晨光讓巨景仍宜安靜研習。動態光效／腕部與湖反光另層，不另生成研習副本。
-- 20-02 百幕山・接幕坡：赤色岩壁嵌入多層舞台、藍絨幕、倒懸城堡、金獅與銀灰弧形構架；地面開放石平台、無人階梯，兼日常休息與表演。活動微縮物、布幕開關及燈效另層。
-- 20-03 千臂原・走物長巷：降低至步行視角，以紅磚白石、琺瑯窗框、木檯、固定軌架、屋簷、石桌與遠草坡古指輪廓呈現生活尺度，前景與出巷空地保留操作空間；活動器皿、軌架活動件、衣布及人物另層。
-
-依據：20機械學院完整創作稿第1～2章（L7–154）、第06批代表場景研究第20院三條、正式場景配置索引、背景量產SOP、美術規格及介面規格；完整方圖供橫直共用。生成開始UTC時間見逐景真實工具紀錄；三景獨立原生ImageGen生成，無裁切或轉檔。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/20/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
-
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
 ### bg-20-01｜雙日谷・巨掌岸台
 
@@ -40,53 +32,46 @@ Use case stylized-concept. Native square 1:1 full canvas, detailed semi-realisti
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-20-02｜百幕山・接幕坡
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：全圖實際觀看：赤褐峭壁、藍絨幕、倒懸白城堡、靜態金獅、弧形銀灰框、層層舞台支架與金色浮雕具備戲書意象，平台、空階梯及退役框架完整可辨。城堡與框架接合、布幕褶皺和階梯透視合理，舞臺空無人物，無文字介面；固定地標與後續活動物件分層，與巨掌岸台構圖明顯不同。
-- 獨立審查首次→最終：A→A。赤壁巨幕框、藍絨布、倒懸白城堡、固定金獅、書形構件、銀灰軌架與空石平台及階梯逐層清楚；古物非活體，未固定演出，保留操作空間。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:19:24.497Z／2026-12-25T05:22:35.715Z。平行工作時間不可加總。
+- **本次研究分類：B；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：幕框、金獅固定雕塑、倒懸城堡、藍幕布、鋼軌、赤峭壁、露天石階與退役空框幾何保留，低暖窗燈及通行光不等於演出特效。畫面仍明亮可讀，沒有新增人物或活動金獅。。新舊圖比較：與原白日圖並排，鏡位構圖及固定地標近乎完全一致；夜幕冷灰紫、赤岩色層、深藍幕、城堡暖窗形成劇場尚未開演的文化空氣，不以一片深藍掩蓋機關細節。新圖更能與同院20-01巨掌日照分工。。
+- 獨立品質審查：A→A；原台基階、框架鋼軌、藍幕、金獅固定雕像、倒城與巨書造物、白石聚落及側空框均保留，沒有臨時的演出人物或道具；新圖暗部仍有紋理細節。。
+- 獨審新舊比較：舊明亮斜光已極佳，原作無須換骨架。新圖以落夜金紅照明與暗紫天色提升峭壁機械劇場的時段差異，框軌依然辨識且台面可用；相較同院其他日景及一般夜街辨識更高。；構圖：正面露天階梯劇台造型完整，視點與原圖基本一致，符合B光照改善。；光照：柔暗紫天幕、金紅石壁及住屋暖窗，布幕深藍不黑死，平台光均勻；未烙明顯事件特效。；採用理由：原優良構圖維持，新增夜間氛圍確有改善且無重大退步。。
+- 生成至送審UTC：2026-12-25T06:42:46.614Z～2026-12-25T06:44:47.182Z；最終獨審UTC：2026-12-25T06:51:08.660Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；533,706→449,492 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case stylized-concept. Native full square 1:1, finely painted semi-realistic fantasy RPG background of WanDao Mechanical Academy, Hundred-Curtain Mountain Receiving Curtain Slope. Whimsical theatrical ancient machinery as residential culture, not factory. The scene is a broad stationary red ocher rocky cliff at dawn/daylight, carved and layered with stacked colossal antique theater stage rigs, elegant bronze reliefs, white miniature architecture including a clearly UPSIDE DOWN castle suspended fully inverted from its solid hinge-support in the upper cliff (pointed towers pointing down, gravity-defying but physically fastened), distinct huge richly blue velvet curtains gathered to sides on rigid frames, permanent static gold lion mechanical sculptural silhouette integrated into upper stage frame like a retired stage prop, silver gray curved frames, folded mechanical stage decks, tracks and suspended mirror-like bronze reliefs resembling pages of a closed huge storybook. The cliff remains visibly rock, not replaced by a building. Foreground open wide clean pale stone stage plaza and empty stone spectator steps, low retired empty metal stage frames at edges, rolled fabric trim, sweeping scene visible to player; enough unoccupied foreground for overlays. Far sides white stone small hillside houses and grassy plateau visible under open warm sky. Rich rust red sandstone, aged bronze, ivory masonry, indigo velvet, soft honey daylight; human-scaled lived-in charm beside giant stagecraft. No performers, no human or NPC, no active animated prop, text, signs with letters, interface, watermark, weapons or smokestacks. Avoid random gears overload and clutter, clean crisp shape hierarchy, atmospheric depth and structurally credible joined frames. Not another giant-palms valley scene.
-
-沒有局修或重製。
-
+IMAGE EDIT: keep the provided entire exact square image and its camera, geometry, shapes, materials, linework and composition. Only relight to a beautiful quiet late night BEFORE a performance: a dusky muted aubergine-gray sky with soft pale moonlit ambient light on red cliffs, rich recognizable deep royal blue curtains and pale upside-down castle clearly readable, copper and steel rails unchanged. Low warm amber practical passage illumination at stair/base and side white village windows, subtle warm bounce on stage and metal edges. No show spotlights, illuminated stage effects or gold-red glowing contours, no new objects or figures, no moon disc or lettering. Do not reframe, crop or alter geometry, retain lion relief, all rails, curtain cords, inverted castle, stage book panels, side white houses, stone platform and stairs. Preserve every element and physical support. Refined painterly atmosphere, clear readable main architecture, not over-dark or uniformly blue. Return native square PNG.
 
 ### bg-20-03｜千臂原・走物長巷
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：全圖實際觀看：紅磚白石住家、藍綠窗框、木檯石桌與門把、屋簷、固定跨屋軌架皆可辨，遠草坡低伏白銀分節古指輪廓與巷口空地符合原稿。遠近透視與尺度自然，日常琥珀光感明亮、前景清楚，無人物、動態器物或工廠化，與兩幅巨構構圖互補。
-- 獨立審查首次→最終：A→A。紅磚白石、藍綠琺瑯框、銅把與屋間軌架、暖燈及開放檯面、遠低伏機械手指、草坡試用空地皆符合固定背景。近景為普通生活處所，移動清掃機、花瓶及樣件未烙入，畫質佳。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:19:24.497Z／2026-12-25T05:20:22.551Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
+- 自檢：固定藍綠金屬軌梁交錯、真實螺栓與牆面支撐，紅磚白石居家、琺瑯框、銅件、開放工作臺、石桌與安全試用廣場均可辨。遠方古手指略較原圖高聳但仍固定於草坡，不是動作事件。無可動設備、人物或工場。。新舊圖比較：原軸向窄巷軌架細如水平細桿，新圖將街口試用區、軌架頂層交叉及木檯近層作主視覺，街道橫向開放，生活感與暖窗光保留，遠坡古手指仍可見。固定金屬支架的尺度與透視顯著增加機械院特有辨識。。
+- 獨立品質審查：A→A；近頂琺瑯藍綠鋼軌與真木屋承架連接、紅磚白石房、青窗及暖燈、石桌銅把、木工作檯、側看台、空地和遠古指均清晰，未加入機械生命、武器或運轉設備。。
+- 獨審新舊比較：原圖兩排店面中央窄路，軌架幾乎只在遠處橫過；新版以交叉真鋼軌為近景主題，從小巷轉向空地，遠手指及琺瑯窗呼應同院巨掌與峭壁劇台但不混同；有實質提升。；構圖：交錯近頂軌架建立空間及導向，交叉連結有固定件與支撐，主空地可操作，不是縱深長廊模板。；光照：明亮晴日配青綠與暖窗，清晰讀出鐵木材質。；採用理由：原稿地標全保，近軌架可辨且實體場域強化，建議替換。。
+- 生成至送審UTC：2026-12-25T06:42:46.614Z～2026-12-25T06:47:18.327Z；最終獨審UTC：2026-12-25T06:51:08.660Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；559,580→504,170 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case stylized-concept. Native square 1:1 detailed semi-realistic painterly fantasy RPG environment, WanDao Mechanical Academy Thousand-Arm Plain Moving-Object Long Alley. Ground level charming pedestrian everyday residential alley at foot of an ancient mechanical giant, long receding view down the street to green grass slope and clearly discernible very low ancient pale silver segmented mechanical fingers half-buried in far hillside (three finger forms with horizontal low profile, not new statues or towering hand), beyond old roofs. Foreground broad clear stone paved area for small-world-object overlays, stone table at left edge beneath broad overhanging roof, carved copper door handles, open uncluttered wooden repair bench and tidy sheltered vacant counter, tiny narrow viewing deck integrated into building. Midground red brick and white limestone cottages, blue-green enamel-painted window frames, amber lantern housings, brass trim, warm worn wood beams, fixed elevated modest horizontal metal guide rails crossing gaps BETWEEN neighboring houses, naturally integrated and not a heavy transport line. Ordinary home life implied by architecture, atmospheric daylight, cozy amber accents, green distant slopes, colorful restrained craft details, nonindustrial welcoming tactile materials. No person, robot, animated props, moving devices, clotheslines, loose curtains, characters, weapons, smoke, lettering, interface or watermark. Do not depict an industrial factory or generic sci-fi city. Elegant real perspective, walkable paving leading out to an open safe testing space at alley exit, garden-like grass visible, close human-scale framing unlike the two monumental Mechanical Academy scenes; soft morning light.
+Create native square 1:1 polished semi-realistic fantasy environmental game illustration. NEW viewpoint at the edge of broad street-mouth testing square of the ordinary neighborhood beneath ancient mechanical giant's feet: camera near a wood open workbench, looking upward across a small open plaza, NOT straight down a narrow residential alley. Prominent fixed overhead suspended metal rail structure crosses the square in two diagonal intersecting spans between red-brick and cream-stone inhabited houses with deep turquoise enamel window frames. Show the rails' rigid brackets and bolted support beams anchored to masonry; they are static rails for separate future moving elements. Warm amber natural interior window light, outdoor crisp daylight, blue-green enamel and red brick. Layered fixed workbench side, overhead rail geometry, roof-line crossings; far beyond alley side opening glimpse a low hillside with ancient giant mechanical fingers partly buried, recognizable but not overwhelming. Near side permanent stone table, copper handle hardware, wide eaves, side narrow overlook stand and empty work/test space center. No vehicles, moving machine parts, tools, curtains, laundry, baskets, people, weapons, giant new apparatus, letters, UI. Do not make factory, keep charming ordinary lived-in residential traffic space with plausible circulation paths. Use the overhead rail structure as main visual anchor while sky remains open. Not an axial central stone street.
 
-沒有局修或重製。
+## 正式圖片尺寸、容量、轉檔規格及來源
 
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-20-01|1254×1254|517,596|`baa95941bcca8a50a393febc9e53f39c2f6bcd039095483c1042867857b5a866`|3,214,245／`c1d6f78683c2ac8b717f61da94a388a9a155c80d5932b90b2d26875eca29b325`|
+|bg-20-02|1254×1254|449,492|`d7e5c89720fb6770aa488b4ea8a959420b70fc609e580410e60365af607b1f89`|2,989,902／`4cdc1bebd642a48fe190688c74f4fc8655e4858e8e672bbc3515d1be35335448`|
+|bg-20-03|1254×1254|504,170|`91c8fc6b1682dd65f51ebbab161f8566f5b56a7181496a1fd798de9f4c9d3b9d`|3,165,109／`2deb84fec709e049382149ab5993a38a0adcf0e7c8139c0e6ec848e97348b7db`|
 
-## 獨立審查及院內／跨院辨識
+本院正式三景容量 1,610,882→1,471,258 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-# 20機械學院獨審
-UTC：2026-12-25T05:23:11Z 至 2026-12-25T05:23:35Z。依原稿第二節、scene-index、06研究及SOP逐張實看PNG獨立評級，未讀生成者自檢；A/A/A全通過，唯一固定研習20-01。白石青銅巨掌雙日全景、赤崖巨幕機構、紅白屋日常長巷分別展現巨大承托、古械舞臺及人間尺度，材質與線條統一。20-01雙掌及真承托與05岩脊及09空衣假身不同；20-02以岩嵌機械框、倒城、金獅及書頁區別17半月紅幕劇場與14普通木戲埕；20-03橫軌、琺瑯及低伏巨手指區別其他普通街景。
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-20-01|1254×1254|3,214,245|517,596|`baa95941bcca8a50a393febc9e53f39c2f6bcd039095483c1042867857b5a866`|`c1d6f78683c2ac8b717f61da94a388a9a155c80d5932b90b2d26875eca29b325`|
-|bg-20-02|1254×1254|3,249,480|533,706|`aae15262963da3d8b35d33ecb993e2b496db579c2dcb7087b454f59abfea2fac`|`b8ccf7f04e5355b9eeb7d90d0d1fd46b4af7011969b5e7b2ebeab7d7ac51f02b`|
-|bg-20-03|1254×1254|3,346,320|559,580|`81e551ba246f81d573582e87a68cb4ea660e2b97ae518b168da5c2491559c07b`|`f9854bc387773bab5e3c451a89cb159d755eb3464350e97bbb155366cd6d802e`|
-
-本院共1,610,882 bytes（原PNG 9,810,045 bytes，節省83.58%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a4424fc1bc7aa1511d1146e74c50e5bae213c039`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:24:20.437140+00:00／2026-12-25T05:24:27.853334+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/20/README.md)。
