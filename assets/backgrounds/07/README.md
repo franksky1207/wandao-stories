@@ -1,6 +1,6 @@
 # 07 氣象學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/07-氣象學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,37 +14,23 @@
 
 ## 學院整體美術方向
 
-# 07 氣象學院｜美術方向及生成側紀錄
-
-## 正式依據
-- 單院《完整創作稿.md》L215–224（WE1）、L225–232（WE2）、L233–242（WE3）；第06批《代表場景研究》07:1–07:3 及其相關分析。
-- 場景配置索引唯一固定研習背景 bg-07-01；依封版背景量產SOP及美術、介面規格。各景無人物、可移動器物及可改變天候均分離。
-- 統一精緻半寫實奇幻插畫；氣象院以乾金草色、赭紅瓦、暖白石灰牆、古銅、灰藍或黑岩和銀藍天空建立共同視覺語彙。地貌廣袤而城市生活樸實，黑岩亭內幽靜，三景以不同空間形態呈現氣象觀測和生活趣味；不靠把暫時天象永久固化來製造奇幻感。
-- WE1：視野開闊的草坡及長桌，低觀測架、長赭岩脊及低矮紅屋；預留大面積普通天空，後續天骨、銀弧、霧樣及其他天候為獨立層。
-- WE2：街巷白牆紅瓦與暖窗，面向中央天然下凹的深井，石橋相接、古銅柱、聚雨牙和背風廊；井霧、風袋、帽子、風旗及雨線為獨立層。
-- WE3：黑藍岩窄亭與寬長窗台、破角石椅、細銅框，明亮遠谷和幽暗內部形成對比；雷枝、霜線及冷霧為獨立層。
-
-## 實際生成與自檢
-首次三景生成請求同時發起（UTC 2026-12-25 05:01:46.976）；工具回傳依序 WE1 05:02:15.846、WE2 05:03:18.068、WE3 05:03:50.642。各回傳一張原生1254×1254 PNG，逐張實際觀看，初次自檢 B/A/A，未發現C/D或需重製之問題，故生成3、局部修正0、重製0。05:04:12 前已實際看完三景並保存合格母圖與逐景紀錄。完整各景實用提示詞與真實工具來源見 self.json。預覽僅供視覺自檢，不修改母圖、不進入Git；最終仍以分離獨審為準。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/07/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
 
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
-
 ### bg-07-01｜百骨旱原・七弧草坡
 
-- 自檢初次→送審：B→B。
-- 自檢實際判斷：實際觀看：黃金色低坡、單道赭色遠岩脊、散落深紅屋頂，以及兩座石長桌、低觀測架均清楚；天空留足，無固定天骨、雲影、雨弧、霜與其他動態。質地略偏自然寫實，原稿要求普通晴空且奇觀另層，不影響正式用途，採B。
-- 獨立審查首次→最終：A→A。平遠赭色岩脊、黃草坡、散落深紅屋頂住家、近景多座石長桌與矮木觀測架均符合正式設定；高比例普通空天可留銀弧、霜骨與雲影分層，不畫七座常駐白山或其他動態。透視、石面與草色自然，研習近景留有道具承載空間。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:01:46.976Z／2026-12-25T05:04:07.989Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
+- 自檢：草尖、赭紅低岩、遠紅屋、左側長石桌與兩具矮觀測構架，天空充足；無奇觀特效、人物。固定架以小觀測裝置而非原稿薄架外觀、且可見僅一張主長桌，屬輕微差異。。新舊圖比較：原圖前景巨大石桌與居中橫架使視線先看桌面；新圖自然草坡壓過桌子，固定桌退左側、岩脊及天空成主體，能容納獨立霧骨等效果，更多在草間觀天的身臨感。。
+- 獨立品質審查：B→B；黃草坡、赭岩脊、深紅遠屋、空天及側置石長桌、矮觀測構件保留；桌數較原圖少，主要觀測架轉成低矮圓環及風杯構件，仍有可用寬桌及空地。未畫常駐七弧、骨山、霧樣或人物。。
+- 獨審新舊比較：原圖兩大石桌佔中下，像一般觀景臺；新圖視點降低至草尖，桌移左邊，紅岩脊斜上遠右，天空與草地變成主體，跨院骨架改善明顯。；構圖：C類，移除桌欄阻隔，保留石桌及站位於草坡側方；前景較多草，人物可用桌前裸地及右側草地。；光照：明亮藍天有適量普通雲、暖金黃草，維持晴地而非災害天候。；採用理由：採用；與09-03赤原及其他通用看臺有清楚氣象觀測差異。桌數縮減屬輕微取捨，不影響研習及必要用途。。
+- 生成至送審UTC：2026-12-25T06:42:55.857Z～2026-12-25T06:43:22.963Z；最終獨審UTC：2026-12-25T06:45:16Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；325,848→256,650 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Create an original square 1:1 game environment background, premium refined semi-realistic fantasy book illustration / hand-painted RPG environment, articulate natural material and believable spatial depth, painterly but not cartoon, text-free. 氣象學院・百骨旱原・七弧草坡. A tranquil sunlit, golden-grey dry grassy slope of a vast rolling highland, low-saturation sage green and warm ochre grass alternating; viewpoint on the hillside looking out toward one very long LOW ochre rocky ridge across the horizon, its back merging into the grass. A handful of tiny scattered ordinary stone-and-wood homes with deep terracotta-red pitched tile roofs on distant yellow-grass slopes, not a city. In foreground two or three low, long rectangular rough-hewn stone observation tables with roomy EMPTY unobstructed stone surfaces, and a thin low simple stationary observation rack with open slender rods suitable to later place visual weather samples; no scientific gadgets, no objects on tables. A comfortable, lived-in, unhurried walking-and-observation spot. Vast ordinary pale silver-blue sky stretching over the highland, about HALF image height, mostly softly lit natural open sky gently changing blue-grey hues and ordinary distant high atmospheric haze, generous unobstructed sky reserved to overlay separate weather effects later. Natural golden sunlight, clear neutral pleasant daytime, strong ground tangibility, coherent horizon, restrained warm silver highlights. No seven arches, no rain curtains, fog banks, white stone mountains, permanent cloud bones, frost effects, lightning, windsocks, flags, fabric, props, figures, characters, furniture chairs, text, UI, watermark. No literal magical effects. Render complete independent square composition with natural distance, fore- middle- and background; avoid generic fantasy palace; real pastoral topography shaped for weather-watching, no cropped essential landmarks.
-
-沒有局修或重製。
-
+原生1:1正方形遊戲背景，精緻半寫實奇幻插畫，畫質成熟、自然質料與物理透視、與萬道學園既有美術同一繪畫語言。無人物、任何文字、介面或浮水印。 氣象學院百骨旱原・七弧草坡。全新觀看角度：遊人站在赭色草坡的中段，眼睛只比長草稍高，畫面前方是空曠坡地與柔金草尖。以遼闊的普通高天及地平線上狹長低矮赭紅岩脊作主角，岩脊橫跨中景時形成輕微對角線，不畫巨山。廣闊天空約畫面上半二分之一以上，明亮日間的柔和漫射光，淡青藍與自然淺白雲。固定矮石製長桌與小型低觀測架集中在左側中近景，長桌側面可看完整實體支腳、桌面有空間，不能橫置中央近景作障壁，桌後遠草坡中幾戶深紅屋頂小人家。前景寬廣草地，不用桌子作巨大前景，不畫圓木臺或欄杆。悠閒、空氣清新、乾草色、自然少量赭與黃綠岩草；不像高山觀景臺、賽場。普通天空不畫任何七弧、雷電、雨弧、霧骨、霜、風動、雲影奇觀或活體；不畫活動椅杯紙、布條或樣件。
 
 ### bg-07-02｜風巷城・天井長廊
 
@@ -60,38 +46,32 @@ Original native square 1:1 premium refined semi-realistic fantasy RPG game envir
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-07-03｜雷篩崗・黑石望亭
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：實際觀看：黑藍重岩框住窄長石窗、寬長石窗台，左側石椅角破缺；細銅框清楚、外部遠谷層疊，亭內外明暗對比明確，無霜線或雷樹固化。幽靜、構圖與前兩景獨立。採A。
-- 獨立審查首次→最終：A→A。黑藍岩壁與亭內陰影、銅框長形低窗、開闊遠谷、長窗台和左下缺角石座均完整；沒有固定雷樹、霜線、觀測器具或人物。具合理光影反差，石壁質感與谷地深度良好，保留無雷的自然基態與獨立演出空間。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:01:46.977Z／2026-12-25T05:04:08.007Z。平行工作時間不可加總。
+- **本次研究分類：B；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：直接對原圖的光照Edit，黑岩窄窗、銅邊、欠角椅、寬窗台和谷形幾何完整，雨前雲層冷灰紫，室內石紋及近站位可讀，不含雷樹、霜線及雨事件。。新舊圖比較：原日景較有直射光；新遠谷雨前漫射且石亭反光均衡，保持窄窗明暗反差，給氣象學院三景不同光照層次。原幾何與品質保持。。
+- 獨立品質審查：A→A；黑藍石亭、銅窗框、欠角石椅、寬窗臺、遠坡谷及普通雲天完整；無雷樹、霜線或觀察盤。石椅和前景可辨。。
+- 獨審新舊比較：原圖窗外明亮晴光與室內投影清晰；新圖去掉直接陽光改為低壓陰天漫射，保留遠谷層次、窗臺與石紋，等待雷雨前的氣氛更適合而不預畫雷。；構圖：B類，相同窄窗與欠角椅、窗台、谷線幾何未改，人物區亮度保持足夠。；光照：雨前冷灰而非夜黑，內亭深石與外谷仍形成亮暗對比，細銅邊反光可辨。；採用理由：採用；與07-01晴朗黃草及07-02日常谷城直接形成天候差異，更貼其觀察亭定位。。
+- 生成至送審UTC：2026-12-25T06:42:55.857Z～2026-12-25T06:45:33.468Z；最終獨審UTC：2026-12-25T06:49:12Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；316,338→382,348 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Create original native square 1:1 premium refined semi-realistic fantasy book/RPG environment illustration, richly painted cinematic environmental depth, tactile natural stone, same 氣象學院 weathered earth/blue-grey palette, no text. 雷篩崗・黑石望亭. View from WITHIN a very modest weather-shelter stone pavilion built at the side of a dark blue-black rock cliff. Strong contrast between the dark charcoal-blue natural rock and masonry shelter interior framing the view, versus the distant bright muted sky and steep far valley outside. A clearly defined narrow horizontal rectangular stone observation opening, framed on top and both sides by heavy black-blue rock, and broad long continuous clean stone sill at its base; the window opening should be sufficiently wide WITHIN the square image to read the panoramic stepped mountainous valley, no portal. At the side near foreground clearly visible one short low stone bench with one distinctive broken/chipped missing corner, not a wooden chair. A few slender tarnished copper edging frames integrated in static architecture near the opening; no movable apparatus. Beyond window, receding vast slopes and layered grey-sage mountain ridges, a sliver of softly silver-blue ordinary afternoon sky, rugged rock, natural subdued dry vegetation in valley. Peaceful solitary viewing spot, poised for a separate optional lightning layer later, currently ordinary quiet clear/cloudy day without lightning. Sophisticated restrained warm flecks on copper against dark rock, crisp architectural depth, attractive chiaroscuro, no enormous temple or crystals, no gothic cathedral, no glowing runes. No people, animals, trees made of lightning, lightning bolts, storm effects, imposed mist, fixed frost lines, paper cups, observation glass gadgets, tools, text, UI, watermark. Full square artwork; broad foreground ledge and dark side rock create an intimate sheltered visual experience distinct from the outdoor grassland and city hollow.
+原生1:1正方形遊戲背景，精緻半寫實奇幻插畫，畫質成熟、自然質料與物理透視、與萬道學園既有美術同一繪畫語言。無人物、任何文字、介面或浮水印。 嚴格保留參考圖片既有黑藍石亭、細銅窗框、寬長石窗臺、左方欠一角石椅、一切山坡與遠谷幾何、視角和空間比例。只調整自然光照：遠谷在薄灰色雨前陰天的漫射光中，遠山層次帶冷灰綠與煙紫，明暗反差仍足但不是夜景，不畫具體雨線、雷樹、霜、霧、任何天氣事件或光效。近亭黑岩依舊厚重、石紋清楚，以窗外漫射光的柔反射讓細銅邊、窗台、椅子及近處石坪都明顯可讀。沒有新增道具。整幅沉靜、等待、自然有光，不要壓黑或灰成一片；僅光照更換，固定幾何全保持，與原來日照遠谷有明確辨識差異。
 
-沒有局修或重製。
+## 正式圖片尺寸、容量、轉檔規格及來源
 
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-07-01|1254×1254|256,650|`ff57c674064197ba0237fdbce6ed5334636e14df215b76a88730598a6a112451`|2,455,556／`9081c7dacc2e504f2007b34c9458543865c3ee39ee151d2ad20dd2a0ba6f02e7`|
+|bg-07-02|1254×1254|524,948|`adf28991810f0228b7df25a8e658fa6a9aa05eb679721cb3ebcc4ef6fb10cee4`|3,262,891／`7d8fc63494a322794d36655d3800bc02021cd9327948004a87bf10c401287773`|
+|bg-07-03|1254×1254|382,348|`203a03bfbff6631cb0df4e40ee3862573616c5bd98079148c01ff3039f309d4a`|3,004,380／`5f7bd29e6258373febd7ad3b8cba1ef9e037540375b6139714a090680d0a53d9`|
 
-## 獨立審查及院內／跨院辨識
+本院正式三景容量 1,167,134→1,163,946 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-獨立審查起始：2026-12-25 13:04:55（臺灣時間；收到主協調者07自檢封存通知後）。逐張以 view_image 實際觀看三份原生完整方形 PNG，僅對照封版SOP、氣象學院完整創作稿、06場景研究、配置索引與美術/介面規格，未讀生成者自檢結論或生成方向。正式三景均達A（3/3）；07-01固定研習以平遠旱原、空天和長桌形成靜觀空間，07-02為白牆赭瓦與巨大井橋、背風街生活，07-03為深黑岩亭內望見粗礫山谷。共享赭黃、煙灰、銅及寫實石木材質，三景尺度與焦點差異清楚；與既有02天文銅瓦高環、03時間霧原與04折地、05重岩不同，氣象重點在可疊加天候與觀測空間。沒有C/D，獨審後無須修正。母圖驗收不代替WebP或實機驗證。
-獨立審查完成：2026-12-25T13:05:25+08:00（臺灣時間）
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-07-01|1254×1254|2,688,661|325,848|`7717989e8e0da16764e157bfef0c27be6d6a05332bcaf5e18994565532104041`|`3bdfee1f0bd4f6b2a59abb22288398bc56f1daeee8f9fecf3c41dcd8d974836a`|
-|bg-07-02|1254×1254|3,262,891|524,948|`adf28991810f0228b7df25a8e658fa6a9aa05eb679721cb3ebcc4ef6fb10cee4`|`7d8fc63494a322794d36655d3800bc02021cd9327948004a87bf10c401287773`|
-|bg-07-03|1254×1254|2,736,649|316,338|`380c3d5c0a62c792dcc3f0f6bfa7830cb93367e36a4aa37c47a4e03359fbe861`|`38eb85d63fe187392ddd11130324afa38fd25103b72d97f0fa01c88da977bf25`|
-
-本院共1,167,134 bytes（原PNG 8,688,201 bytes，節省86.57%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a4ecc559dc059e7815cdfe436b1e9a79fcdd6211`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:05:36.181892+00:00／2026-12-25T05:05:39.685763+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/07/README.md)。
