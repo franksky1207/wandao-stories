@@ -1,6 +1,6 @@
 # 02 天文學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；保留既有實際驗收紀錄）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/02-天文學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -13,20 +13,24 @@
 |03|白岩谷・倒生星崖|`bg-02-03`|[`assets/backgrounds/02/02-03.webp`](02-03.webp)|否|
 
 ## 學院整體美術方向
-02天文：乳白石、紅磚、青綠銅瓦、深藍晶面，寬廣天際、山城近景、地面倒垂星岩；天空為天體及影幕層留空。
-與其他院共同採精緻半寫實奇幻插畫，固定景觀與動態／物件分層；以本院三景實際差異為準。
 
-## 各場景構圖、驗收與生成紀錄
-本批使用OpenAI內建ImageGen；逐圖自檢、局修後重檢，再以分離的獨立審查上下文實際逐張看PNG，未讀生成提示詞或自檢作為評判依據。獨審C/D為0；未為全A重做B。試驗已獲ChatGPT外部複核及使用者裁決通過。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/02/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
+
+## 各景構圖、生成提示詞與品質驗收
 
 ### bg-02-01｜群月高原・白環望臺
-- 自檢初次→送審：B→B。獨審首次→最終：B→B。
-- 初生／局修／重製：1／0／0；獨審後修正0、重製0。
-- 自檢：固定白環三腳架、石臺、銅欄及遠城、寬階與留空天際；近左固定藍晶岩小叢是地方材質，不作可動樣本（輕微額外裝飾）。 獨審：三座可辨厚白石空環，近中景三腳架實際立於望臺，銅色欄杆及長石階、遠方城鎮和山稜完整；上半部開闊，沒有畫死破月、環上亮點或星幕，留足疊加空間。左下固定岩叢中幾枚晶柱比原文望臺固定景略搶眼，但根接石土、不是獨立樣品，無核心衝突，不影響使用；色彩透視精緻。
 
-**構圖設計及原實際生成提示詞（含必要的局修提示詞）**
+- **本次研究分類：D；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
+- 自檢：近身三支白石鳥腳式環架落地清楚、環內夜空與遠側白環、山脊及暖窗山城都可見，銅欄與右下臺階、安全站位完整，無破月或動態亮點。近環頂緣部分被畫框截去，形體仍明確且可辨；夜光保留白石細節。。新舊圖比較：原圖高臺階遠山構圖是主角，改成白環在視野上半以仰角包覆、三腳實體明確，石面低位留空，觀測身臨感與獨有天文夜色皆明顯提升。。
+- 獨立品質審查：B→B；三腳白環、白石平台、銅欄、下階、遠山城燈及普通天空完整；大環頂部少量出框但輪廓、三腳接地皆明確，小環完整補形。無天體、環亮點、動態樣品或人物。。
+- 獨審新舊比較：原圖在階外旁望環架與谷城，新圖靠近巨白環之足低角仰望、圓內天空大幅開闊；原日景優良但新圖更像親身在天文觀台，非通用桌欄遠望。；構圖：D類，近腳立柱拉出高度、環跨上半、夜空佔主體、地面有寬廣人物站位；不是傳送門。；光照：靛深夜、銀白建材和遠暖城燈，視線可讀，與02-03較明亮紫夜晶面不同。；採用理由：採用，縮圖辨識明確、可疊天體；輕微裁頂不影響環的辨識。。
+- 生成至送審UTC：2026-12-25T06:42:55.856Z～2026-12-25T06:44:32.932Z；最終獨審UTC：2026-12-25T06:48:45Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；401,634→190,922 bytes。原圖由上述Git固定版本追溯。
 
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Astronomy academy art direction: highland alpine civilization, pale limestone and red brick, weathered teal copper, deep indigo crystal, warm earthy wood; airy cool blue daylight, dark mountains, grassy slopes, premium semi-realistic painterly fantasy environment concept artwork. Not generic wizard school, observatory sci-fi dome or mathematics palace. Natural material and vast outdoor sky. Scene 02-01 (群月高原・白環望臺): Roofless white limestone observation platform leaning outward over a huge alpine valley from the ridgeline, from an oblique pedestrian viewpoint. Two or three very tall pale three-legged observation structures shaped like elegant bird legs or three-legged arches, each supports a large thick hollow white ring facing open sky; ordinary structural metal/stone rings, completely empty interior and unlit, NOT teleportation portals. Low bronze engraved scale-like railings without readable characters, broad stone stairway descending toward tiny red brick and verdigris roof mountain town, dark mountain ridge behind. Wide open unoccupied blue sky reserved for later separate celestial objects, gentle neutral daylight: DO NOT bake any moons, planets, stars, meteor, cast giant moon shadow or light pulses. No movable telescopes or instruments, people, benches or samples.
+**實際生成提示詞及修正紀錄**
+
+原生1:1正方形遊戲背景，精緻半寫實奇幻插畫，畫質成熟、自然質料與物理透視、與萬道學園既有美術同一繪畫語言。無人物、任何文字、介面或浮水印。 天文學院群月高原・白環望臺，重新設計攝影構圖，深靛清夜和白石環架。站在同一露天白石平臺內側，鏡頭靠三腳觀測架腳邊，由低處斜仰，整幅視野的主角是巨型厚白石觀測圓環與三支白鳥腳式斜撐本體，完整環形開口高大而透出寬闊深靛普通夜空，並非正面圓門也非傳送門，環非發光。它的三支實體支腳全都正確落在石臺，視點看到其中前腳特別近，其餘支腳可讀。遠處另一座較小固定白環補足尺度但不排成完美直線。台階在右下斜向下通往遠方山城，小小自然暖窗光遠望，山脊輪廓低於天文架；安全銅刻度欄杆在右側與邊界，底部留清楚可站立的空白石臺。天空沒有破月、可活動近行天體、星影、環亮點等，留作效果層，只有普通靜夜天光；少量微暖反射保持石面清楚明亮，環形的質感和陰影可信。不畫屋頂、桌椅、望遠鏡、樣盤、活動器材、特效或生物。新圖不是高台遠山的平視典型構圖，環架在上半近身主導，白石可辨而非全黑夜景。
 
 ### bg-02-02｜破月山城・雙桌長街
 - 自檢初次→送審：A→A。獨審首次→最終：A→A。
@@ -37,27 +41,32 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 
 Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Astronomy academy art direction: highland alpine civilization, pale limestone and red brick, weathered teal copper, deep indigo crystal, warm earthy wood; airy cool blue daylight, dark mountains, grassy slopes, premium semi-realistic painterly fantasy environment concept artwork. Not generic wizard school, observatory sci-fi dome or mathematics palace. Natural material and vast outdoor sky. Scene 02-02 (破月山城・雙桌長街): Intimate sloping stepped residential street between brick-red and chalk-gray limestone houses, aged green copper sloped roofs, round windows facing different directions, dark timber, ordinary welcoming shopfronts. A distinct little breakfast storefront midway on the street with TWO EMPTY fixed paved alcoves/door-side spaces where removable tables will later be placed, blank signs only or no signage; fixed stone steps and old carved stone sockets. Restrained slice of open clear sky above rooflines, no moon or fixed specialized shadow, no tables, chairs, food, fabric, market objects or people. Warm soft daytime reflecting cool copper; small inviting lived-in architecture, not an observatory, street distinctly different from wide platform.
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
+
 ### bg-02-03｜白岩谷・倒生星崖
-- 自檢初次→送審：A→A。獨審首次→最終：A→A。
-- 初生／局修／重製：1／0／0；獨審後修正0、重製0。
-- 自檢：乳白崖、綠谷、深藍岩帶及淡金紋、固定倒生尖峰，無微光效果或可動礫石。 獨審：削切般白岩谷、綠草坡、金細脈、深藍玻璃質岩帶和左側倒垂岩形均清楚；完整山谷天空深度，倒垂物與崖體固定相連，不是漂浮道具；未固定微光、可拾星礫、取樣工具、動物。岩石材質辨識鮮明。
 
-**構圖設計及原實際生成提示詞（含必要的局修提示詞）**
+- **本次研究分類：B；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：直接對原圖的光照Edit；倒垂白崖、金紋晶面、綠坡、深藍玻璃岩帶、遠山幾何原樣。暮紫天空與玻璃岩上自然柔反射相呼應，無星骸動效或生物。。新舊圖比較：舊圖白日色明快；新圖保留原景幾何，紫灰暮光和岩帶反射增添上下兩重天空意象，不與02-01深靛夜相同，仍可讀白岩、綠草及金紋，優於簡單變暗。。
+- 獨立品質審查：A→A；白岩、綠草、倒垂岩尖、金色網紋、深藍玻璃岩階、遠山完整保留。前景岩面反映普通雲天微光而不是獨立移動光點；無人物、活物或浮動礫。。
+- 獨審新舊比較：同一幾何，原圖是清亮白草日景，新圖以藍紫暮夜及晶面倒映形成地天呼應，增加世界物性氛圍且未犧牲細紋。；構圖：B類，白崖及倒垂尖峰位置近乎一致，岩帶保持前側、綠坡仍可供角色出場。；光照：冷紫雲夜與比02-01更淺的漫射光、深藍玻璃質反射、綠草保色，兩個夜景主旨不同。；採用理由：採用；同院02-01天空白環、02-02日景市街、02-03地面星岩風情三者獨立。。
+- 生成至送審UTC：2026-12-25T06:42:55.857Z～2026-12-25T06:46:42.517Z；最終獨審UTC：2026-12-25T06:48:45Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；466,360→374,314 bytes。原圖由上述Git固定版本追溯。
 
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Astronomy academy art direction: highland alpine civilization, pale limestone and red brick, weathered teal copper, deep indigo crystal, warm earthy wood; airy cool blue daylight, dark mountains, grassy slopes, premium semi-realistic painterly fantasy environment concept artwork. Not generic wizard school, observatory sci-fi dome or mathematics palace. Natural material and vast outdoor sky. Scene 02-03 (白岩谷・倒生星崖): Expansive valley with dramatically scooped-away milky white exposed rock walls bordering vivid green grass slopes; pale golden fine natural vein networks and deep blue crystalline surfaces in crevices. Clear near cliff-side small old star-rock inclusion with solid downward-pointing rock stalactite-like spikes visibly rooted to or adhering underneath the cliff, not floating separate rocks; foreground dark-blue glassy rock belt like a glossy solid slab, daytime subdued, no glowing stars, sparkles, reflections of star patterns, or loose samples. Wide sky and dark distant mountain silhouettes, no celestial objects, no animals, mining equipment or people. Natural geological textures, open terrain for exploration; no ruins or architecture.
+**實際生成提示詞及修正紀錄**
+
+原生1:1正方形遊戲背景，精緻半寫實奇幻插畫，畫質成熟、自然質料與物理透視、與萬道學園既有美術同一繪畫語言。無人物、任何文字、介面或浮水印。 僅調整參考原圖光照時刻與氛圍，保留同一倒垂白崖、草坡、深藍玻璃岩帶及遠峰的原始視角、全部岩形與構圖、相同前景比例、一切固定物件位置、顏色材質本質。改為靜謐的紫灰與銀青色深暮夜，微亮普通天空不壓黑，讓大面積乳白岩壁保留珍珠色亮邊、綠坡仍有墨翡翠嫩綠的色彩，深藍玻璃質岩面接住冷天光，有自然朦朧反射如第二重天空，但不可加上任何會移動的微光或星影、不可畫大量地面閃亮星點。保留金色礦紋，不添加任何天體、破月或生物，不增加礫石或取樣器具。與靛藍白環望臺的乾淨夜天空不同，這幅以暖銀白石質與神秘淡紫灰、綠、岩面反光為核心。不可重新設計幾何；只做精緻且有足夠場景可讀性的光照轉換。
 
 ## 正式圖片尺寸、容量、轉檔規格及來源
 
-|素材ID|尺寸|正式WebP bytes|SHA-256|原PNG bytes／SHA-256|
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
 |---|---|---:|---|---|
-|bg-02-01|1254×1254|401,634|`ce426a6e0b1dcbeaa3d6f01de886931596c00af7e9dbbe65a9e2176dd9cea6ee`|2,949,953／`6d8a2b62bc3852eadff2a9e13314779101614a89524f4d42151f0575bff0b0b2`|
+|bg-02-01|1254×1254|190,922|`55f86968f03e157df51155ceb55834a2b29e06972a5fbcda894cb6dcca85b7c4`|2,177,437／`58dee95bd9149c24c5310947a8f04735c68b3d5bf86c27e3bdea7329f7e7e10c`|
 |bg-02-02|1254×1254|506,102|`00cbdb16171a20483f06824e690b5b763e8e86b2c5b45d849a107f569c016a46`|3,263,711／`743921dc25a1b7de5427ceee08f994ef1e2da5a83088a80cf2ebf2e4e9497fe7`|
-|bg-02-03|1254×1254|466,360|`c59d1406b19d23452fd9f71de3c7b79eb055d6c29d4620af159526c18595df92`|3,138,752／`31f76db026c231580911ce72a7a04ba75d8069214cdca6d4e46a3be3237cd2f5`|
+|bg-02-03|1254×1254|374,314|`23f231900a753c8bb54c7c8aa8e91f10e95202871587a33931e12f4bb85afe77`|2,940,159／`7d59852fa8643f14dc6380f7b309f9cec6237aa8bbe340bdd26e8d76413ea0ec`|
 
-轉檔：Pillow 13.0.0／libwebp 1.6.0，WebP有損Q90、method=6，保持原生1:1，無裁切、縮放、調色或銳化。原PNG非現行素材；經全圖與原像素比較、格式／解碼、容量雜湊、主表與索引及研習引用核對後正式匯入。
-本院正式三景總容量 1,374,096 bytes。
+本院正式三景容量 1,374,096→1,071,338 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-## 實際生產耗時及 Git 來源
-- 原四院共用起時12:26:53，該院由共同送出至最後母圖回傳 4分36秒（請求等待加總7分25秒）。非獨立完整生產工時；四院平行，不能累加。全批12:24:41～12:40:38實際15分57秒（含前置、自檢、獨審、轉檔、原整批提交讀回及清理），獨審約2分36秒；無可靠逐院獨審／轉檔／提交分項工時。
-- 原正式設定固定提交 `67776a341c2cb5b2b0fa9e12bbce040171da8483`；OpenAI ImageGen暫存母圖未進Git，雜湊如上及主表，無虛構PNG路徑。[本院原量產試驗及當時整批紀錄](https://github.com/franksky1207/wandao-stories/blob/e76ec612848fc069e745041eef262be16ab22eee/assets/backgrounds/README.md)、[正式匯入提交](https://github.com/franksky1207/wandao-stories/commit/e76ec612848fc069e745041eef262be16ab22eee)。
-- 本次僅分流及整理原紀錄，不重新驗收或生成／轉檔，不改正式圖片。
+## 實際生產耗時及Git來源
+
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/02/README.md)。
