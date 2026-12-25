@@ -1,6 +1,6 @@
 # 22 魔法學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/22-魔法學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,76 +14,62 @@
 
 ## 學院整體美術方向
 
-以萬瓣原有限而暫態的接觸法瓣為辨識核心；並非普遍魔法特效，而以天然苞口、青灰山體與赭金扇骨、暗紫石芯、乳灰外圈及人造紅銅刻口工藝延續三景共同語言。採精緻半寫實奇幻插畫、日常自然暖光、真實岩石和木銅質感，展現普通地方生活。固定研習望掌臺用高處黃草及對掌山稜開闊遠景，低石欄與灰石長桌留供研習；飛款巷用近尺度住店町屋窄巷、炭紫瓦朱窗及具有鉚孔的再用整片大銅棚，木構真承重；白口柳岸用貼水低視角、青碧狹湖、柳根和灰白石桌，朝湖苞石窄口為固定地標。三景均無人物、法瓣、動態水花或可移動樣件；固定背景由地貌和真正材料承載特色，保留後續動態與互動圖層空間。
-
-依據：魔法學院《完整創作稿》第一、二、三、七章（特別第128–146行），第06批《代表場景研究》22:1–22:3、正式場景索引、全校正式背景量產SOP及美術與介面規格。原生ImageGen生成，三張各一次初生、自檢B/A/A（研習景停用苞石圓缺略不規則），無修正或重製。各圖均實際觀看。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/22/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
 
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
-
 ### bg-22-01｜百面山・黃草望掌臺
 
-- 自檢初次→送審：B→B。
-- 自檢實際判斷：遠谷兩側青灰對掌狀山稜及赭金摺扇岩脊、黃草坡、低白欄、長灰石桌與固定器座均清楚，前景空桌面及遠山有效分層。停用苞石暗紫凹處可見，但圓缺偏不規則橢圓裂口，屬輕微造型差異，不影響辨識與研習用途。巨瓣特效未預畫，符合另層。
-- 獨立審查首次→最終：B→B。雙列對掌青灰山脊、赭金扇骨、黃草與低白欄辨識鮮明，深灰長桌與固定座皆有合理支承；大苞石留暗紫缺口但形狀較長而不甚圓，且桌面構圖占比較大，仍可辨認停用樣石並保留操作區。遠山法瓣明定另層，未畫入正確。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:33:19.600Z／2026-12-25T05:34:34.662Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：黃草安全坡、白欄、側深灰長桌及固定空器座、清楚帶圓缺苞石、遠方相對掌心青灰山稜和赭金扇骨狀岩脊皆保留；研習操作空間與距離合法，未畫透明法瓣、刻口效果或可移樣件。。新舊圖比較：原桌欄橫幅切斷前景，雙山幾何對稱；新圖從桌端偏斜望坡，側桌器座與圓缺苞石形成近景觀察點，中央金色草地無前景屏障，遠山前後相錯且岩脊層次清楚。仍保持原有黃金低陽，無擅移至巨瓣位置。。
+- 獨立品質審查：A→A；黃草安全坡、右低白圍欄、深灰長石桌、固定器座與停用圓缺苞石、遠青灰雙山如相對掌心、赭金扇骨狀岩脊皆可辨。巨瓣未固化或縮近，真遠景維持，空桌面可操作。。
+- 獨審新舊比較：原圖桌横佔前景近半、相對掌山沿水平中遠景，較典型遠望。新偏側景由大片黃草當主體、桌沿右退、遠雙脊成不對稱深度，保留觀看遠山的場地本質，更有山間安全坡之感；同院棚與柳岸近景亦區分。；構圖：席地黃草坡與不對稱雙扇山佔畫面主要空間，右桌不擋山。固定遠山距離保留，並非巨瓣移向玩家。；光照：金亮斜陽與青灰岩密切對照，暖光對比奶白器座，不是深藍夜色。；採用理由：場景設定完整，去除通用居中石桌骨架而保留留白使用空間，建議替換。。
+- 生成至送審UTC：2026-12-25T06:42:46.614Z～2026-12-25T06:48:10.653Z；最終獨審UTC：2026-12-25T06:51:08.660Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；444,254→462,704 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Create an original square 1:1 full-bleed background for a fantasy RPG, refined semi-realistic painted fantasy environment illustration, richly observed natural materials, detailed atmospheric perspective, coherent real scale and geometry, tactile brushwork and restrained cinematic light. Entire square used; no border, no typography, no characters or animals, no UI, no watermark. This is 万瓣原, magic academy environment, not conventional sorcery: magic is transient physically rooted contact surfaces and ALL moving magic effects are separate overlays, so depict NO active effects, spells, glow, floating geometry or portals. Distinctive shared palette of slate-blue/blue-grey stone, pale grey-white rock and weathered muted copper/gold hints, natural authentic life. No arbitrary unrelated giant architecture. Scene 1, 百面山・黃草望掌臺, quiet fixed study background. Broad safe hillside tall yellow and amber grass, late-afternoon sun. Human-height low pale-white stone railing overlooks a huge distant open valley, and an unobstructed long dark gray stone research table in foreground, with a few small FIXED plain stone/metal specimen socket bases only, and one clearly visible dormant natural boulder of pale grey-blue stone with dark purple mineral inside a distinctive circular notch. The movable samples themselves are not painted. Across a wide valley with pale grey foothills the two enormous opposing rows of slate-blue rocky ridges resemble two facing palms in their natural silhouette; ochre/golden fan-rib-like exposed stone ribs rising and grooved fan-shaped rock root recesses articulate the opposing faces, not literal human fingers nor statues. No active transparent purple fan-like petals: leave clear distant sky and space immediately around rooted ridges for overlay. Quiet airy wide perspective, golden grass, sturdy natural rock geometry, generous readable tabletop. No grand buildings, no oversized gemstones, no magical glyphs.
-
-沒有局修或重製。
-
+Native square 1:1 polished semi-realistic fantasy painterly game background. NEW CAMERA: from elevated end of a long rectangular dark grey study table at original spacious golden yellow-grass safe hillside (not near the remote magical phenomenon). Show table foreshortened along RIGHT SIDE of scene, with a few fixed round empty sample pedestals and separate decommissioned natural pale bud-stone with a distinct circular notch cut from upper edge. Low white stone railing visible along side near edge, leave open golden-grass foreground center and left. Dominant middle-to-far landscape: two gigantic remote mountain ridges resembling opposing cupped palms, geological rather than literal hands, with layered grey-blue outer rock and ochre-golden fan-rib ridges, visible from asymmetrical more elevated oblique side view; one ridge occupies foreground side of distant valley, other retreats behind; geological fan ribs converge and bend along opposing ridges, valley and horizon open. Strong atmospheric depth and warm low sunlight, grey-blue rock vs golden grass; avoid generic symmetric valley vista and big table/barrier cutting across foreground. Safe viewing location, no giant visible magical petals, no violet or gold glowing magical effects, no movable samples or tools, no people, no text/UI. Distinctive palm mountain landscape and optional gameplay space with required fixed table, stone and railing.
 
 ### bg-22-02｜百帳城・飛款巷的大銅盒棚
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：炭紫低瓦、朱紅窗、奶白牆與紅銅挑簷相稱；整片舊銅棚及規整清楚的板緣鉚孔，真實木柱梁架支撐、低凳旗架倚牆裝卸台及攤位俱全；透視及光色可信，場景無人、無動態法瓣。
-- 獨立審查首次→最終：A→A。炭紫瓦、朱窗、奶白牆與舊銅板棚清晰，鉚孔列和柱腳、斜木撐形成可信結構；旗架、長凳、攤架與穿巷留白自然，街景細膩，沒有漂浮棚或固化動態物件。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:33:19.601Z／2026-12-25T05:35:14.440Z。平行工作時間不可加總。
+- **本次研究分類：D；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：整片厚銅板、孔列、青綠氧化斑及反光清楚，木柱與斜撐真實支承、炭紫低瓦、朱紅窗、奶白牆、矮木凳、空旗架、倚牆裝卸石台與普通攤架齊全。巷口和天空仍通透，無浮空、法陣、魔法特效、可動旗布或人物。。新舊圖比較：舊圖從棚外遠看似通用舊街木棚；新圖真正站在銅板下斜仰，棚面材質占據上方，沿柱向露天巷口，近下保留寬廣空活動區。暖銅反射與深紫瓦在暮夜形成以物質而非怪談窗崖為主的另一種生活夜景，明顯增強學院辨識。。
+- 獨立品質審查：A→A；近頂深銅整板、排列鉚孔、銅綠與木柱斜撐真固定，炭紫瓦、朱紅窗與奶牆、木凳短旗架、裝卸台及空攤均保留，未畫臨時樣件或法瓣。。
+- 獨審新舊比較：原圖視線沿街望棚，棚只佔右中段、與常見雙邊街很近；新圖置於大銅棚下，以舊板真材質及鉚孔作第一視覺，街側空地與生活燈仍可用，明顯改善跨院辨識。與同院晴黃草和清湖不同，亦別於一般暖門夜街。；構圖：仰近看銅板跨半幅，透視由真木立柱支撐，留下可行走地板、側中景攤架。；光照：暖銅反射、紫灰初暮天色及紅窗，燈色克制且地面可見，無落款夜限定事件。；採用理由：銅棚作完整近身空間與材質主角且其餘固定景完整，建議替換。。
+- 生成至送審UTC：2026-12-25T06:42:46.614Z～2026-12-25T06:48:39.275Z；最終獨審UTC：2026-12-25T06:51:08.660Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；528,254→375,002 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Create an original square 1:1 full-bleed background for a fantasy RPG, refined semi-realistic painted fantasy environment illustration, richly observed natural materials, detailed atmospheric perspective, coherent real scale and geometry, tactile brushwork and restrained cinematic light. Entire square used; no border, no typography, no characters or animals, no UI, no watermark. This is 万瓣原, magic academy environment, not conventional sorcery: magic is transient physically rooted contact surfaces and ALL moving magic effects are separate overlays, so depict NO active effects, spells, glow, floating geometry or portals. Distinctive shared palette of slate-blue/blue-grey stone, pale grey-white rock and weathered muted copper/gold hints, natural authentic life. No arbitrary unrelated giant architecture. Scene 2, 百帳城・飛款巷的大銅盒棚. Narrow intimate lived-in old town lane, normal houses and shops close on both sides, low charcoal-purple roof tiles, vermilion wooden window frames, milky white plaster walls, weathered reddish copper eaves with understated fan-notches and narrow slots, black box-lid-like roof ridges. MAIN prominent landmark is a simple low open-side street shelter whose roof is literally an enormous repurposed flat old copper sheet from a historical box, its edges showing clear evenly spaced round old rivet holes, aged red-brown and muted green patina. Sheet roof physically rests on convincing wooden beams and columns, visibly open sided and rain shelter rather than industrial machine or ornate pagoda. Eye-level view down the lane, roof occupies upper-middle, reveal metal face and identifiable rivet holes along eave edge. Below beside it a few low wood benches for watching plays, empty short flag rack, wall-side loading table, simple ordinary stall frames and tea stools. Bright gentle daylight enters the alley. Kept human-scale and warm with some realistic potted flowers; empty of residents, no mounted flag fabric or theater props, no tools or movable magical devices or active effects. No readable signs or letters.
-
-沒有局修或重製。
-
+Native square 1:1 refined semi-realistic fantasy environment illustration. NEW immersive camera IN the old copper-box outdoor canopy in the narrow Hundred-Tents Town lane, looking upward across the underside, not from outside at an ordinary distant shed. The massive SINGLE real solid weathered dark copper sheet (formerly panel of giant box) is the dominant broad ceiling crossing upper picture, with unmistakable reddish-brown oxidized copper patina and a thick edge perforated with a row of clearly drilled round rivet holes. Real heavy wooden posts and braces visibly support this heavy metal sheet; not floating. View from underneath along transverse side of roof to a clearly open-air lane mouth and slice of muted twilight sky on one edge. Charcoal violet low roof tiles and vermilion lattice windows, cream plaster walls; warm amber unmagical everyday window light and reflections on the copper surface. Short fixed wooden benches, empty short banner frame, wall-side loading platform and simple stall shell; open paving at bottom, not an inward factory. Real architectural geometry, compelling material surfaces, warm predominantly copper-brown lighting, gentle hints of violet. No people, no lantern props, no banners fabric, no masks, movable samples, magic circles or glowing effects, no writing or watermark. Square complete composition.
 
 ### bg-22-03｜吹花湖・白口柳岸
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：青碧狹湖、低墨灰石丘、白灰外緣暗紫窄苞石口朝向湖面；前景活柳根、灰白石桌及普通木棧板清晰，低視角近水感與山景差異明確。木棧支柱及水下反映可信，湖面保留動態層所需空間。
-- 獨立審查首次→最終：A→A。青碧狹湖、柳根、灰白桌、木棧與對湖窄苞口俱在，山背層次及岸邊水草清楚；視點貼水而有寧靜自然的層次，未固化短瓣及漂物流動，也無增水或鏡像法則誤讀。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:33:19.601Z／2026-12-25T05:34:00.988Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
+- 自檢：奶白石口狹縫朝湖，與真岩壁附固，無水花及動態法瓣；柳根、石桌、實木棧、青碧狹湖和墨青遠丘完整。近處苞口外形略似鳥喙、前景根系偏密但仍是自然無生命石體，遠側石步道與平台留活動區，不妨礙用途。。新舊圖比較：原圖的石桌垂柳與湖景視野為主，新圖把近岸白色狹苞石口放大成第一辨識，側貼水岸，石桌和木棧退到中遠景，明顯不同於原圖的寬面望湖，且透明湖水、真石和根紋增加觸感，保留安靜地方特色。。
+- 獨立品質審查：B→B；柳根、灰白石桌、木棧、青碧真水及墨色低山、狹苞石口朝湖且固定；無扇水花、浮葉、魚蛙或人物。主苞石呈很明顯的唇狀自然岩口，造形較誇張但材質、岩體及真空隙表明非生物，安全岸面在其後。。
+- 獨審新舊比較：原圖左樹及前桌、木棧向水平湖遠望，白口石在遠岸不突出；新圖沿岸近距看真白苞石口，桌棧退至側中景，柳根大尺度與清澈貼水形成獨立遊歷感。活動空間近景較少但仍保留岸平台。；構圖：近根及苞口、斜向岸線主導，真湖貼近石口，視野與兩院內他景迥異。；光照：明亮自然光，柳綠與青碧水、白石對比鮮明，不再複製舊夕陽色。；採用理由：苞口形體誇張及近活動區縮小屬可接受取捨；院特色首要元素清楚，明顯勝原，建議替換。。
+- 生成至送審UTC：2026-12-25T06:42:46.614Z～2026-12-25T06:45:23.044Z；最終獨審UTC：2026-12-25T06:51:08.660Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；552,802→572,068 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Create an original square 1:1 full-bleed background for a fantasy RPG, refined semi-realistic painted fantasy environment illustration, richly observed natural materials, detailed atmospheric perspective, coherent real scale and geometry, tactile brushwork and restrained cinematic light. Entire square used; no border, no typography, no characters or animals, no UI, no watermark. This is 万瓣原, magic academy environment, not conventional sorcery: magic is transient physically rooted contact surfaces and ALL moving magic effects are separate overlays, so depict NO active effects, spells, glow, floating geometry or portals. Distinctive shared palette of slate-blue/blue-grey stone, pale grey-white rock and weathered muted copper/gold hints, natural authentic life. No arbitrary unrelated giant architecture. Scene 3, 吹花湖・白口柳岸. Tranquil narrow elongated turquoise freshwater lake extending toward distant dark charcoal low elongated hills, rows of slender stone knolls wrapping lakeshore with slate-blue rock, natural pale grey-white outer stone around dark purple rock inside a few clearly visible narrow linear slit mouths facing lake water, never facing path; no active jets or effects, just genuinely grounded natural geology. Low eye-level near-water point of view, willow tree at near shore with graceful drooping branches framing sky and exposed willow roots at shoreline in foreground, broad flat gray-white stone table clearly accessible beside the tree, and a plain low wooden boardwalk/pier of real planks on real posts hugging shore. Calm ordinary ripples, clean blue-green water, soft golden late afternoon natural light. Quiet lakeside wetland plants. No fish, frogs, birds, drifting leaves, artificial spray or water blossoms because animated layers are separate. No boat needed, no floating objects, no dramatic canyon, no grand mountains, no houses. Natural grounded spatial continuity, with clear approach space for player and props; distinctive calm low water-level viewpoint unlike the high golden mountain overlook or the intimate copper town.
+Native square 1:1 polished semi-realistic fantasy environment illustration. New intimate low side-on view FROM solid shore of narrow turquoise lake, with a pale grey-white narrow natural bud-shaped stone formation prominently near-mid left (the academy's distinctive WHITE MOUTH), with a modest open slit notch aligned horizontally toward the lake rather than path, clearly fixed to the shore's bedrock, NOT fountain, pipe or huge flower. Its two converging tapered natural limestone lips gently cradle an empty dark slit opening directly over ordinary still blue-green water. See actual open water just beyond slit. Large old exposed willow roots follow stone bank into nearby foreground, willow fronds a side accent not overhead frame. A simple short wooden landing lies off at oblique angle receding across right side, a grey white flat permanent stone table pushed to one edge, stone walking surface remains open. Low rounded ink-gray hill backs farther down narrow lake; compose along shoreline with stone mouth dominant, NOT frontal sunset lake vista with bench. Midmorning pale gold green light and turquoise crystal water, quiet and tactile stone/willow geology. No waves spraying or magical petals, no fish or frogs, moving leaves or people, no props, no text or UI. Peaceful place to rest, natural static physical structures, no invented supernatural effect.
 
-沒有局修或重製。
+## 正式圖片尺寸、容量、轉檔規格及來源
 
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-22-01|1254×1254|462,704|`1183265c7875cf33ca12c9cb51b925a2ea6fb6cc2f46d3837c87ff8e3e552b60`|3,050,489／`1b5d9f81d1ff6bc13a292f68b5ef365dbec5a0864cd7e7ec0e9cdf55a9764d68`|
+|bg-22-02|1254×1254|375,002|`12dc49a55b6b1afa090aee5a2433a7cdf8aee60ed64d4e11ef2c613aa8f6952f`|2,725,127／`1957f7c7307b39a1f17405d54f2c30c7fad362b6259b1c7cc016a40f83b0a109`|
+|bg-22-03|1254×1254|572,068|`7cc34cb5710371fbd0a3192b4cfea602799c6231778825783b8db823e05c24cb`|3,570,003／`23ee5c165a4d22ef46ac3f845ca4cdfab5117b73198e64e3460c0719837020a9`|
 
-## 獨立審查及院內／跨院辨識
+本院正式三景容量 1,525,310→1,409,774 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-- 獨立美術審查實際時間（UTC）：2026-12-25T05:36:00Z ～ 2026-12-25T05:36:17Z。
-- 三景實際逐張觀看，固定研習景22-01保留山脊與器座；02為真木柱支承的銅棚街坊，03為低視點柳岸湖景，三景共通苞石石質與銅／灰質感但高山、街巷、湖岸體驗分明。跨院辨識以雙掌扇骨、苞口與舊銅盒地標為主，不將本院誤作鍊金的材性蛻變、光影的反射或海洋的移動水體。
-- 結果：A 2、B 1。B為圓缺形制略不圓、前景桌面較大的輕微構圖問題，無需修正；全院可進入轉檔驗收。
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-22-01|1254×1254|3,003,798|444,254|`4520bdb5ea7886bcdccef620f819f02890f1a6a42c6efc43c3495d5e5a4a80da`|`7143e64aff4cf23f249c99924e7bd714577303cfe278fadf982b56250c48feca`|
-|bg-22-02|1254×1254|3,312,645|528,254|`54e37082067574e83a07c4022a0beaa9b11fb475e93ad46db3b7c95b5989fe93`|`0157ed361b9d33bf63ccb38d3b3762a50a2fe8c0da9b785e1f4295092c74a144`|
-|bg-22-03|1254×1254|3,258,545|552,802|`7ae3527b2b1da35fa11893a27e4bc0b21dff2c1614b25980ca385154cb83aaec`|`83fa77c73501b9ba9c4ff004b77763ed40275f64eff294fdf7a5b82b77da039a`|
-
-本院共1,525,310 bytes（原PNG 9,574,988 bytes，節省84.07%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a8e1b1672f37040a9f455b0f9b0d1147b4415853`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:36:28.729594+00:00／2026-12-25T05:36:33.144296+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/22/README.md)。
