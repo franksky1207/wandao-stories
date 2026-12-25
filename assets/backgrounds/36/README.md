@@ -1,6 +1,6 @@
 # 36 美食學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件、索引及流程複核A通過，使用者正式結案（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/36-美食學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,15 +14,9 @@
 
 ## 學院整體美術方向
 
-精緻半寫實奇幻插畫，以開席谷的赤紅岩層、乳白石灰岩、暖金與翠綠河谷為共同自然配色。石材呈現可信的層理和磨損、越遠越淡的空氣透視；村落使用白石拱柱、黑色耐久石底、赤瓦和木構。地方特徵只在實際自然地貌與環境裡出現，不把所有山擬人化或街屋食物化。三景分別呈現活岩奇觀、有人情味的尋常生活和旷野，保持獨立構圖與一致介質。統一常態安靜場景，排除人物、食物、回味花雨、香屑等獨立層。
-- 36-01（唯一固定研習）：空石臺與低座／石欄作近景，巨型白石峰閉口石唇與赤崖石廊形成尺度對比，以翠綠河谷延伸遠景。
-- 36-02：由高岩露天拱廊向下眺望紅瓦階屋與河谷，銅鈴、木椅、植栽使場景有生活感，廊道留空給長桌及當關情境。
-- 36-03：開放白石臺、赤岩、銀葉樹、木欄與白崖草坡，由近景展向赤色高原及藍遠山；晚霞而非走香事件。
-依據：完整創作稿第1、2節（L139–147）、第06批代表場景研究36:1–36:3、唯一場景配置索引、全校背景量產SOP、美術規格與介面規格。原生 ImageGen 1:1 PNG 三圖分別生成，逐圖實際視覺自檢；首次請求 2026-12-25T05:53:18.497Z，最後回傳 2026-12-25T05:55:46.986Z。自檢完成於 2026-12-25T05:56:08.788Z。三景初次及送審皆A，無修正重製；未進行獨審、轉檔或提交。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/36/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
-
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
 ### bg-36-01｜開席谷・千味石臺
 
@@ -38,6 +32,7 @@ Square 1:1 background asset only, finely rendered semi-realistic fantasy game en
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-36-02｜紅瓦老城・長桌廊
 
@@ -53,37 +48,32 @@ Square 1:1 background asset only, finely rendered semi-realistic fantasy game en
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-36-03｜荒宴原・走香白崖
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：實際看原圖：平坦白石觀景臺、赤岩巨石、低矮銀葉樹與安全木欄，白色陡崖和草坡、遼闊赤紅原野、藍遠山有清楚的遠近層次；自然晚霞而非固定走香，無鳥群、飄香、風箏、冰谷或黑山，留有充分活動空地。岩面、樹葉、欄柱與陰影自然。
-- 獨立審查首次→最終：A→A。前景開闊白岩觀景臺、赤岩、銀葉低樹與木欄均清晰；白崖與綠坡居中、遠方大面積赤紅原野及淡藍遠山有連貫景深。無金紅香屑、銀鳥或風箏預畫，保留安靜賞景及另層操作用途。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:53:18.497Z／2026-12-25T05:53:47.271Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：平整安全白石坪、穩定木欄、陡白崖、銀葉樹、紅石、遠赤原及靛山齊全。晚霞沿崖側投光、花林可見。無香粒銀鳥、香食、風箏、人物，沒有冰谷黑山額外景。。新舊圖比較：原圖近欄遠看整片高原、白崖退中景；新圖近白壁高聳主導大半畫面，方形內仍有側方赤原開闊線及可站立平台。保留橘暖夕光和原院生態色材，與36-01桌台遠景分別明確。。
+- 獨立品質審查：A→A；新圖有陡立連續白崖、低銀葉樹、赤岩、遠赤高原及藍山。白石臺平坦，右側真實欄杆固定落地、活動區未失；無香屑、銀鳥、風尾等特效。。
+- 獨審新舊比較：原圖從正面石臺看廣大高原，白崖只是側遠景；新圖沿崖貼側看陡直岩壁，垂直白崖近中景成主角，赤高原轉為右方遼闊背景。與同院36-01桌欄遠山不再同型。；構圖：C實質改變主地標及方向，崖面縱深與石坪安全動線共同界定觀看位置，不是原圖換色。；光照：暖金夕光沿白崖投長影，銀葉與赤岩和靛山仍各自辨識。；採用理由：維持原地點、夕陽、安全與功能區，以不同尺度直接呈現白崖本體，優於一般觀景臺構圖。。
+- 生成至送審UTC：2026-12-25T06:43:05.749Z～2026-12-25T06:48:38.456Z；最終獨審UTC：2026-12-25T06:49:49.227Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；403,714→430,470 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Square 1:1 background asset only, finely rendered semi-realistic fantasy game environment illustration, fully composed native square, painterly natural depth, convincing terrain and architectural construction, nuanced materials, visually clear at reduced size; no people, characters, interface, letters, logos or watermark. WanDao Food Academy has believable everyday stone settlements, vermilion layered rock, warm cream limestone and warm golden light, not food-shaped architecture or candyland. F3 荒宴原・走香白崖. Vast untouched red-rock plateau viewed from a flat natural white stone viewing terrace with scattered massive vermilion-red boulders and small low silver-leaved trees rooted in the soil. Foreground generously open level limestone on one side, a sturdy simple wooden safety rail follows the actual cliff edge; middle distance an impressive sheer pale limestone escarpment facing an open vista, green grassy shoulder where warm updrafts normally occur, clear open sky. Far distance endless burnt-red high plain and layered red sedimentary land stretching to the horizon, distant pale blue-indigo mountains, sparse flowering groves. Soft natural orange-gold sunset grazing the white rock, mild blue sky and green grass; spacious, wild, visually distinct from the closed mountain lips and domestic arcades. No buildings, mountains with mouths, ice valley, obsidian black mountain, giant circular platforms, food-shaped plants, visible golden aroma storm, particles, birds/bird symbols, kites, pennants, flavor objects or other event props. This is the ordinary beautiful resting state of the overlook, not an active event.
+New native full square fantasy environment illustration in precise refined semi-realistic landscape painting style of reference, same warm red plateau and White Scent Cliff locale, but new lateral cliff-focused composition. Camera STANDING ON the original safe flat viewing pale limestone landing, looking lengthwise along the sheer WHITE LIMESTONE cliff face from the side, NOT across horizontal railing to a distant landscape. Cliff's huge pale vertical striated face dominates LEFT/middle, warm golden orange dusk grazes it to give dramatic geological texture; the layered red plain falls away toward the right with distant pale indigo mountains. Solid flat white stone terrace physically attached to this cliff, at least a clear usable flat standing zone with stable wooden safety rail at its drop edge visible in foreshortened perspective, chunky red rocks near side, short silvery olive-like silver-leaf tree(s) on grassy adjacent slope. Distant sparse flowering woods, sky narrower, no aerial drone. Sunset light distinct from other afternoon imagery, warm gold on white and blue shadows. No fragrance particles, colored mist, birds, food, kites, props, characters, text, UI or watermark. Ensure scene remains a comfortable public overlook, not hazardous path. Make clear change in point of view with huge pale cliff close instead of distant.
 
-沒有局修或重製。
+## 正式圖片尺寸、容量、轉檔規格及來源
 
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-36-01|1254×1254|596,488|`4fa2f47faabefae797be716952427f761f384ed315a68768320b3e54b2c60540`|3,479,378／`0037644ac9862c7706d69559c0d2c2aab00e34c3febee07b0f07ece601e8669c`|
+|bg-36-02|1254×1254|481,998|`1f6a670100d76140b406c201a78f670a18521e514a9af0659611466909ca4fe4`|3,185,289／`2f64cdc9a1c04587a761d9b4fd886ed64f614603505138aded46e5eb8abdaeec`|
+|bg-36-03|1254×1254|430,470|`6b956d9d88f36798f6cfe9c853fb9951fb6a3ef93d06429e7522f2c660140f6f`|2,971,366／`d4e02ea007f8e3de1b9e235155ac39d00fc1925277622a2af249ab58dee38dad`|
 
-## 獨立審查及院內／跨院辨識
+本院正式三景容量 1,482,200→1,508,956 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-獨審時間（UTC）：2026-12-25T05:58:14Z～2026-12-25T05:58:43Z。對照原稿、第06批研究逐張實際觀看，A3、B0、C0、D0。巨石唇、紅瓦長廊、走香白崖分別為活岩奇觀、安居市廊、開闊自然觀景；同院白岩赭紅、翠綠與暖金基調高度連貫。與音樂院的聲學空心山及美術院厚塗彩岩不同，美食院以閉口石唇與可供聚餐的實體廊臺辨識，後兩景不硬塞食物。
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-36-01|1254×1254|3,479,378|596,488|`4fa2f47faabefae797be716952427f761f384ed315a68768320b3e54b2c60540`|`0037644ac9862c7706d69559c0d2c2aab00e34c3febee07b0f07ece601e8669c`|
-|bg-36-02|1254×1254|3,185,289|481,998|`1f6a670100d76140b406c201a78f670a18521e514a9af0659611466909ca4fe4`|`2f64cdc9a1c04587a761d9b4fd886ed64f614603505138aded46e5eb8abdaeec`|
-|bg-36-03|1254×1254|2,797,300|403,714|`a648b1db6c72cb0a184f9757d8c463b12ec9615a667d6c5e233943303b60daa3`|`24c49a586488dc57a612d4d25d46a01d0a4f9cdcddce51cf8518912053d35af2`|
-
-本院共1,482,200 bytes（原PNG 9,461,967 bytes，節省84.34%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `663d6e20be2eb0cef93790c854f9f3e9af0aa5d8`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:59:43.514720+00:00／2026-12-25T05:59:47.101182+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/36/README.md)。
