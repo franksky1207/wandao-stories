@@ -1,6 +1,6 @@
 # 26 教育學院｜NPC美術生產紀錄
 
-**完成狀態：0／2**（本次只建置配置及紀錄架構，未生成立繪）。[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及SOP初稿](../README.md)。
+**第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，待整批外部複核。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
 ## 兩位正式核心NPC配置（依原稿順序）
 
@@ -13,28 +13,60 @@
 
 ## 院別人物美術方向與差異
 
-待試作／正式生產授權後根據原稿及實際背景補入；本次不預先虛構外貌或服裝細節。
+三景實看：萬階鯨白岩厚階、夕陽江灣與紅銅欄；八腳巷茄紫釉瓦、赭紅街面、老手套館凸石；半窟坡碟石、竹青溪及淡黃花草。對照前40正式NPC兩組縮圖，冬匙乾脆黑短翹髮、莓紫圍裙、背大逆柄匙、紙鳥徽章區別08碗根暗紅上衣墨圍裙兩圓板、07夏晴短勺、19藍身服畫窗，望浦為低寬赭甲白邊兩排細腳雙收扇非人型，區別15阮寬顎四足雙臂、14壁行裔及先前擬人族裔。共同精緻自然材質，性格與職業生活化不將教育院全員教師化。
 
-## 各角色實際生產紀錄
+## 真實生產與獨立美術審查
 
-### npc-26-01｜林冬匙
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+固定基準 4c1b8bbfecd5a531f3c3c380b11e869149b1231a；生成者：26院獨立生成單元；獨立審查者：獨立審查乙（未參與26生產）。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### npc-26-02｜裘望浦
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+### 林冬匙（npc-26-01）
+- 實際生成：初生1、局修0、重製0；UTC 初生開始 2026-12-25T13:26:00.761Z；回傳 2026-12-25T13:27:17.639Z；自檢及透明補邊 2026-12-25T13:28:52.819418+00:00。
+- 原稿依據：world/academies/26-教育學院/完整創作稿.md L155–164；完整創作稿L155–164；07研究26:1 L170、657–663 原生最終 (1024, 1536) RGBA，可見bbox (151, 6, 829, 1532)，純透明補邊後 (1024, 1582) 可見bbox (151, 29, 829, 1555)，原生有效像素完全一致。
+- 實際生成及必要修正提示詞：Create one full-body character sprite of an original fantasy game NPC, native true transparent RGBA PNG, exquisite refined semi-realistic Japanese fantasy painterly style with subtle anime character features, realistic fabric/wood and volumetric natural light, compatible with polished fantasy settings, no floor or cast shadow, no background/checkerboard, no labels, no frame. Full person with head, both shoes, arms and hung spoon completely inside frame, leave 1.5–2% longest-edge clear alpha margins.
+林冬匙, 30-year-old ordinary human woman, evening counter worker in a baked-dough shop, also runs stall selling funny secondhand instruction diagrams. Dry, direct, practical, matter-of-fact almost amused expression, tolerant and soft-hearted toward children's clumsy paper crafts. Distinct small compact build and face with subtly rounded square chin, black SHORT straight textured hair with ONE conspicuous tuft flicking LEFT (her left = image right) in the silhouette, not a curled hairstyle, not long hair or elaborate hairstyle. Slightly raised brow, understated dry lopsided smile as if deadpan delivering a wry comment, not a wide cheerful grin. 
+Her defining clothing is a DEEP BERRY-PURPLE work apron (dark plum/raspberry purple color, not red or blue or black), waist-to-knee medium-length bib apron with practical front pockets, subtle flour smudges on lower apron, over a pale muted sage or warm cream everyday rolled-sleeve cotton shirt, relaxed straight dark taupe trousers and practical short boots. A distinctive LARGE wooden cooking spoon with deliberately REVERSE CURVED HANDLE hanging BEHIND HER BACK from a visible practical strap or hook, a broad round wooden spoon bowl and a curved handle curving backward the opposite way like an asymmetric reversed hook; clearly visible over one shoulder or to one side of her back, not held in hand, no staff/weapon. 
+One small purposely clumsy PAPER BIRD BADGE pinned to apron chest, obviously ordinary creased folded paper cutout with asymmetrical wings; one hand holds a folded old diagram with a few sketchy little diagrams of parts, other rests comfortably at apron pocket or hip, posture ready to answer price, not formal teacher, no classroom pointer, uniform, magical effects or glowing stone. Finely rendered muted natural cloth/faded wood, warm approachable but dry expression. Single full-body upright grounded person in three-quarter stance, turned enough for entire big spoon at back to be readable, front still visible. Both soles visible, no cropping.
+- 生成者自檢 A：實看原像素深淺底：黑短髮向自身左翹、一件深莓紫圍裙，背部掛大木匙且柄端逆彎，繫帶可辨；手舊說明紙、紙鳥徽章、袖、雙足和髮完整，材質細緻，乾脆微笑與側視姿勢符合個性，無教師裝或能力光效。原邊少量安全邊，純透明補邊。
+- 獨立審查 A（UTC 2026-12-25T13:29:51.040718+00:00）：獨立依原稿L155–164、第07批26:1，實看候選原像素深底整圖及淺底：三十上下俐落短黑髮，左側翹撮；莓紫圍裙有實際麵粉使用痕，背後以帶固定的大木匙反彎柄完全可辨；紙鳥徽章、手持折紙圖，神情帶直率且不苛刻。非教師裝扮，雙腳、手、長匙、紙面和臂間完整，沒有可見色邊。與前40的圍裙角色以厚柄巨匙與紙鳥、異色圍裙區分。；限制／採用理由：女性偏中性俐落、不施過度女性化，符合原稿；非正式遊戲顯示尺寸，待技術合成。
+- 採用來源PNG 1024×1582、2,104,323 bytes、SHA-256 `a0f531503d273bd363fe6825ce5f95da6167300e09deca49b1d92eb8ce7200f6`；alpha範圍[0, 254]，完全透明1,029,781像素、alpha≥8可見bbox [151, 29, 829, 1555]，安全邊距（左上右下）[151, 29, 195, 27] px；低alpha不等同瑕疵。
+- 正式[WebP](26-01.webp) 320,580 bytes、SHA-256 `96d718fc120ca9ba92625fe13ff71465252c4fca3e6625eab99b5c87d9da4f2d`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 實際合成與跨院辨識檢查
+### 裘望浦（npc-26-02）
+- 實際生成：初生1、局修1、重製0；UTC 初生開始 2026-12-25T13:26:00.761Z；回傳 2026-12-25T13:26:36.133Z；首次實看後局修開始 2026-12-25T13:27:35.902Z；局修回傳 2026-12-25T13:28:14.365Z；自檢及透明補邊 2026-12-25T13:28:52.819418+00:00。
+- 原稿依據：world/academies/26-教育學院/完整創作稿.md L165–177；完整創作稿L165–177、種族段兩排細腳及甲背薄鰭；07研究26:2 L171、664起 原生最終 (1536, 1024) RGBA，可見bbox (7, 39, 1530, 1009)，純透明補邊後 (1582, 1040) 可見bbox (30, 39, 1553, 1009)，原生有效像素完全一致。
+- 實際生成及必要修正提示詞：Create ONE complete genuinely NON-HUMANOID character illustration of a living resident of a fantasy riverside mountain town, native transparent PNG true RGBA alpha, refined semi-realistic Japanese fantasy RPG art, detailed organic shell, soft animal-like skin, hand-made cloth and wood, subtle expressive character not a monster. Single full-body isolated sprite, landscape or square proportion suited to wide low broad body. All legs, fins, shell, short hanging wooden handle fully visible within frame, leave around 1.5–2% longest edge pure transparent margin, no ground or painted shadow, no environment, text or checklist.
+裘望浦 is a male adult 彎殼裔 (bent-shell folk), ordinary autonomous intelligent worker who repairs riverside benches and trials little everyday public fixtures. A genuine LOW WIDE NONHUMANOID bent-shell body with broad rounded convex RUSSET OCHRE BROWN CARAPACE covering its back, clearly edged with a continuous CREAMY WHITE rim/trim which is organic shell material, not metal armor. Carapace not segmented like a beetle plate, natural rounded flattened dome shape rather than backpack. Beneath rim the body is soft earth-toned living tissue, readable gentle unassuming small expressive face or front forehead emerging from beneath front lip with small dark eyes and a restrained dry mildly skeptical look (no HUMAN head, no humanoid torso, no human arms, no human legs); biological form with tactile forehead and back, much like a completely unfamiliar terrestrial aquatic invertebrate/crustacean, not an ordinary turtle with four legs, not giant crab with claws. 
+Distinct TWO ROWS of thin arthropod-like articulated feet running along left and right lower shell sides, ideally FIVE pairs of separate narrow relatively short legs, attachment visible via a clear slightly elevated side-front three-quarter camera. The FRONT TWO PAIRS (four feet, two on each row closest to the face) wear plain removable soft cloth foot-covers, pale muted beige fold-sewn sock/slip covers genuinely wrapping each foot tip, to prevent leaving wet tracks indoors. The remaining rear feet are bare natural small thin feet, distinguish cloth and bare. No gloves or hands, no hard shoes, no massive claws. Behind the carapace at rear there are exactly TWO distinct SOFT FAN FINS resembling partly folded closing paper fans, cream/light ochre delicate flexible membranes with visible organic radially folded rib structure, each separately attached at back, not giant open wings, not actual paper or mechanical armor, not antennae. Arrange angle and silhouette so both folded fans visible and distinguishable from feet. A simple practical narrow soft strap rests along one shell-side with a SQUARE RED-COPPER buckle and ONE SHORT ordinary WOODEN HANDLE clipped beside it, like a repair-tool handle, not weapon, neither dangling without support nor hiding shell white edge. 
+The body posture stable and comfortable, face patient deadpan as if offering terse dry humor, ordinary working grown-up, not pet/cartoon mascot nor warrior. No glow or magical aura, no water effects, no rock growing, no extra appendages besides paired thin feet and paired rear soft fins, no humanizing clothes or tools strapped on back. Painted realistic shell surface and natural soft tissues, warm copper, amber-ochre and ivory tones in keeping with elegant fantasy landscape. Be anatomically clear: low broad shell, two rows of thin feet, exactly four front sock-like cloth covers total, two rear folded fins, visible copper square buckle and small wood handle.
 
-兩位NPC各自單人中央、雙人預設左右並列；使用本院既有正式背景，檢查一般人形顯示高度55%～60%、特殊體形比例、深淺背景透明邊緣、非說話者略暗可讀性及跨院縮圖比對。待試作實際程式疊圖、觀看、記錄；比較圖不提交Git。此驗收不強制故事雙人出場。
+實際局修提示：
+Perform a precise local revision ONLY on the two rear fins of the creature in this existing transparent full-body sprite. Preserve the carapace, creamy rim, facial expression, natural skin, every leg including four beige fabric-covered forefeet, copper buckle and wooden handle, exact pose, rendering, scale and complete silhouette. The two rear organic fanned fins are currently widely open like spread paper fans, which violates the character setting: change BOTH into clearly mostly CLOSED, narrowly folded, soft pleated biological fan fins with multiple visible tight overlapping accordion ribs, each as a separate compact elongated fan bundle, only slightly fanned (~20–30 degrees), resting adjacent behind the shell rather than spread upward like wings. Keep their pale warm tan/cream tissue soft and flexible, no paper stick, no new fins. Preserve genuine native RGBA transparent background and empty space around every part; no floor or shadow. All feet and fittings visible. Do not change anything else. Leave sufficient pure transparent margins.
+- 生成者自檢 B：初圖赭褐圓甲、奶白外緣、兩排細足、前兩對四只布套、銅方扣和短木柄均在，但雙扇鰭展得過開，不符收扇。局修後兩面鰭各成約狹扇狀柔軟褶束、明顯收合且仍分離；實看亮暗全尺寸：其他部件、四布套及多個裸細腳均保留、無殘影，後排受視角自然遮蔽不強加確數，略開扇而仍屬收束，不影響採用。非人型甲背、低矮體態與沉穩神情明確，原邊窄純透明補邊。
+- 獨立審查 B（UTC 2026-12-25T13:29:51.040718+00:00）：獨立依L92、L165–177、第07批26:2，實看最終候選原像素深底整圖及淺底：非人形寬圓赭甲、奶白外緣、背後兩扇鰭、兩排細足及靠前兩對四隻布套清楚，紅銅方扣旁短木柄可辨；平靜略無奈神情有慢吞與冷笑話氣質。前後足及鰭、輪廓完整，足間清透，沒有可見色邊。特殊低寬身形與此前多肢、龜形角色明顯相異。；限制／採用理由：軟扇鰭的表面稍似硬扇骨，但收攏紙扇外形清楚且未改為額冠或翼；較遠側後足依透視受自身甲殼遮擋，不構成缺件。採用，低寬身形需特殊合成比例。
+- 採用來源PNG 1582×1040、2,534,942 bytes、SHA-256 `7d9624d420eb940940ef136d2dfe16896c542f522960c45b49009db008041478`；alpha範圍[0, 254]，完全透明815,752像素、alpha≥8可見bbox [30, 39, 1553, 1009]，安全邊距（左上右下）[30, 39, 29, 31] px；低alpha不等同瑕疵。
+- 正式[WebP](26-02.webp) 472,590 bytes、SHA-256 `4df2f64da1f8663f6881c42123b00adc342d7f027de69c34e9b56c30e2c646c0`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 單院正式匯入、提交及讀回
+## 透明及實際三景驗收
 
-待兩人皆完成採用及透明WebP正式參數裁決後單院正式匯入，主協調者更新主表及本紀錄、提交和實際遠端讀回；不登記尚不存在的素材。
+共用工具 Pillow 13.0.0／libwebp 1.6.0；使用正式Q95，不重做壓縮研究或工具。三景各兩位單人及雙人、非說話者85%共12畫面；預設或合理調整高度[0.55, 0.36]、腳底[0.93, 0.93]、雙人中心[0.29, 0.73]。技術驗收者逐景實看、深淺底及轉檔必要局部：封版CLI原生尺寸Q95，兩張alpha逐像素一致、bbox一致。實看PNG/Q95深淺底各四格、原像素冬匙髮絲/逆彎柄/鳥徽章/說明圖/臂間與望浦殼緣/面部/細足四布套/足隙，透明乾淨、細節無可見損失。三景12幕實看：一般人55%，特殊低寬彎殼單人36%，初組雙人過寬靠近畫緣欄杆或花台，改30%。鯨腹試階坪單人原站位在乾石平面；雙人中心.27/.65、腳底.93/.92，避免右側欄杆，完整站立。手套館側街兩單人可讀，雙人中心.24/.62、腳底.93/.92，避右側前景花台；兩人都站石路。七十二碟雨岸多水凹穴，單人冬匙中心.53/腳底.90，望浦30%中心.62/腳底.90；兩人中心.29/.69、腳底.89/.91，移至前景石脊避免原先植物及凹穴干擾，足部可讀、無相互遮擋。三景雙人非說話者0.85亮度皆實看有效、不過黑；最後所有CLI警告皆空。改站位僅重合成已合格WebP，不改素材。。
+
+|景|配置|實際可見框|重疊可見像素|越界|
+|---|---|---|---:|---|
+|26-01|one|[[474, 476, 781, 1166]]|0|否|
+|26-01|two|[[272, 714, 981, 1166]]|0|否|
+|26-01|pair|[[185, 476, 492, 1166], [520, 778, 1111, 1154]]|0|否|
+|26-01|dialogue|[[185, 476, 492, 1166], [520, 778, 1111, 1154]]|0|否|
+|26-02|one|[[474, 476, 781, 1166]]|0|否|
+|26-02|two|[[272, 714, 981, 1166]]|0|否|
+|26-02|pair|[[147, 476, 454, 1166], [482, 778, 1073, 1154]]|0|否|
+|26-02|dialogue|[[147, 476, 454, 1166], [482, 778, 1073, 1154]]|0|否|
+|26-03|one|[[511, 439, 818, 1129]]|0|否|
+|26-03|two|[[482, 753, 1073, 1129]]|0|否|
+|26-03|pair|[[210, 426, 517, 1116], [570, 765, 1161, 1141]]|0|否|
+|26-03|dialogue|[[210, 426, 517, 1116], [570, 765, 1161, 1141]]|0|否|
+
+## 單院正式匯入與實際耗時
+
+本院工作起始UTC 2026-12-25T13:25:11Z；自檢完 2026-12-25T13:28:52.819418+00:00；獨立審查 2026-12-25T13:29:51.040718+00:00；正式轉檔及合成 2026-12-25T13:29:51.105989+00:00～2026-12-25T13:30:10.050523+00:00（18.94秒）；最後實看 2026-12-25T13:31:21.978746+00:00。內容封存 2026-12-25T13:32:46.978090+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
+
+正式WebP2張合計793,170 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；待整批橫向辨識度及外部複核。
