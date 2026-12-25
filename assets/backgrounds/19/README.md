@@ -1,6 +1,6 @@
 # 19 怪談學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/19-怪談學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,44 +14,43 @@
 
 ## 學院整體美術方向
 
-以怪談院「缺席與實際發生的錯位」作為美術辨識，不把未知怪事描畫成已確定的鬼魂、傳送門、神祕祭壇或全城恐怖事件。採精緻半寫實奇幻插畫：不速谷青黑山石、白色礦皮與崖紋、白石階、硃紅及墨色木構、奶白屋牆、紅瓦，以及林溪白皮樹與黑紫枝冠。光色由自然日照與近遠對比統整，保留寧靜且能真正生活的感受。
- 
-01 靜門坡以白石工作臺、古門框、深青巨岩與巨大斜白門印形成尺度差，遠方谷城及空窗崖相對，唯一研習背景仍是常態安靜景色；02 空椅長街採近景旅店廊、空椅桌、紅黑木構、石街與天井，遠方白岩窗紋與近處真屋窗材質及距離相異；03 白痕溪以白皮樹和暗紫枝冠、石盤、木棧台、小溪及橋、紫花與白鐘花構成自然遊憩景色。三景不固定稀有異象、人物、普通動物或可操作物件；門印、窗光及白痕的異象另層，明亮／昏暗與天候狀態不鎖定。
- 
-依正式院稿（尤其§一、§二及後續互動和世界觀邊界）、第06批代表場景研究19院條目、唯一120景配置索引、美術規格與背景正式SOP、介面規格完整1:1方圖原則。生成使用原生ImageGen，逐圖依實際回傳檢視記錄自檢，實際時間見下方逐景紀錄；未自行更動正式配置及素材主表。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/19/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
 
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
-
 ### bg-19-01｜敲門山・七十二靜門坡
 
-- 自檢初次→送審：B→B。
-- 自檢實際判斷：實際觀看：前景坡臺、古空門框、白石寬桌與階梯長凳、花木；中遠景巨峰深青岩內仍是實心岩面，完整巨斜白礦框與大小白門印清楚，鞍口遠方溪谷紅瓦城與分離白岩窗列俱在。光向與陰影合理，無異象固定或門內空洞。B的輕微問題：遠城幾座矮石屋與小塔帶較歐式輪廓，與19-02近景紅黑木構的形式細節略不同；然而遠景主要呈現原定紅瓦、白牆與山谷城聚落，非固定關鍵地標，場景仍能成立。
-- 獨立審查首次→最終：A→A。青黑峰面密布白門印、中央巨大斜白框且內部是真岩而非發光門洞；右後白色空窗崖、小城山溪、近白石桌凳與低空門廊均可辨，研習常態不靠怪象。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:18:38.010Z／2026-12-25T05:21:19.365Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：C；最終自檢：B；初次生成／局修／重製：1／1／0。
+- 自檢：初生構圖成立，但右桌有書、紙卷、筆筒與墨碟，屬可移物，局修精準移除。終圖近厚石古空門、白石凳、石階及側桌、青黑山壁多白門印、中部巨大斜框、溪流紅瓦城、白崖窗紋均清楚。近門只完整呈現一扇（低位視角放大）、研習桌完整面積較少但仍有可用視覺空間，無門光或異象。。新舊圖比較：原圖桌與平臺近下橫列，新圖以近古門厚石實體形成在場感，巨大斜白框與谷底、遠白崖皆有清晰多尺度；近桌退至右側而未省略，灰青散射日光也與原晴日以及19-02暖夜區分。。
+- 獨立品質審查：B→B；近左古白門實石柱支承、青黑山面遍布固定白門印，巨斜框貼山、右白窗崖及河城皆具。門旁草與石階、空桌長凳可用，無異象、人物或動物。新圖近處只能明確辨一扇門，較原圖少列式小門；背景山上仍有多重門印，核心未失。。
+- 獨審新舊比較：原圖前景石桌橫盤、遠山與欄牆，古門沿左緣退小；新版大門在近距框住真階與山壁，桌退右側，觀看由遠望變成走入古門坡，斜門峰異相仍醒目；與同院溪林及暖街、全校一般觀臺相比有實質提升。；構圖：近門左框與對面巨大斜白框同畫形成尺度呼應，桌小而不居中。谷河縱深清晰，無傳送門。；光照：清冷散射日光、灰青山石；植物亮面提高辨識，仍為安靜常態。；採用理由：輕微近景門數簡化不損世界設定，且原新可見動線、重心明顯改善，建議替換。。
+- 生成至送審UTC：2026-12-25T06:42:46.614Z～2026-12-25T06:47:48.638Z；最終獨審UTC：2026-12-25T06:51:08.660Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；525,884→441,824 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: stylized-concept, polished semi-realistic fantasy game environment illustration, strictly square 1:1, full canvas, no frame. Natural atmospheric perspective, precise architecture and believable materials, painterly detail, nuanced calm mood, no text or watermark, no UI, no people, no creatures, no supernatural entities. Not horror, no magic portal. Quiet mountain study terrace in the uncanny but lived-in mountain valley city. In foreground a broad pale stone terrace and worn white stone benches, a large empty stone table and steps, plants growing around several low old empty doorframes (historic carved stone experiments, inert, no doorway leading elsewhere). More small old carved frames scattered across the terrace slope. The breathtaking main subject is a massive dark blue-black steep mountain rock face covered in naturally occurring WHITE rectangular door-shaped mineral crack outlines of many sizes, not architectural doors or hollow openings. A huge intact skewed white mineral door outline in the central rock rises nearly to the ridgeline, plainly stone continuing unbroken within every frame. Composition places this mountain at midground left-center; beyond the terrace to the right, a distant stream and tiny red-tiled mountain town in valley. A low saddle in the ridge reveals the separate pale bare cliff face with a small orderly field of muted square window-like markings, no buildings on the cliff, no glowing windows. Soft clear morning daylight, dark slate-blue rock, white mineral traces, warm red roofs, subtle greenery. No actual luminous anomalous effects, no magical mist, no characters or animals. Mountain scale, foreground ancient empty frames and quiet study space all clearly readable in complete square.
+Native square 1:1 fine semi-realistic fantasy environment illustration for WanDao (polished painterly, no text/person/UI). New CAMERA at an actual mountainside study terrace close beside one of several LOW ancient stone open doorframes, a broad chunky weathered off-white frame and plants at left and bottom edge, frame open to the same landscape, not magical gateway and do not make a walk-through giant portal. In irregular depth, beyond frame across valley: enormous blue-black steep slate mountain wall, many differently scaled old white angular door-shaped engraved outlines like pale scars (ancient failed carvings, NOT doorways, all non-luminous), including one distinctive giant oblique slanted ivory rectangular outline reaching ridge. Preserve broad vista to the lower right through a low mountain saddle: mountain stream, red-tiled town, beyond pale white cliff with a small orderly grid of dark window-shaped ROCK incisions. Foreground white long stone bench, old stone steps integrated into planted slope and a wide but unobtrusive rectangular stone study table to right side, not a terrace view across a big centered table, no railing obstructing foreground. Compose with close doorway side and cliff behind, asymmetrical layers and tactile scale; soft grey-blue/ivory morning diffuse sunlight, green plants. Keep safely on original slope, no doorway lights, fog magic, banners, people or animals, no signs.
 
-沒有局修或重製。
+局部修正：Edit this exact square illustration only to remove ALL movable objects from the right-hand stone table: the books, ink dish, brush jar, rolled papers and any accessories. Replace the covered areas with continuous matching weathered flat stone tabletop, with natural consistent texture and light. Keep everything else exactly intact, especially camera, nearby empty stone doorframe, stone stairway, foliage, stone bench, table shape, distant huge oblique white mountain imprint and smaller marks, the river, red-roof town and white cliff window outlines. No new items, people, lights or other changes. Native square PNG.
 
+**追加實際修訂提示詞**
+
+Edit this exact square illustration only to remove ALL movable objects from the right-hand stone table: the books, ink dish, brush jar, rolled papers and any accessories. Replace the covered areas with continuous matching weathered flat stone tabletop, with natural consistent texture and light. Keep everything else exactly intact, especially camera, nearby empty stone doorframe, stone stairway, foliage, stone bench, table shape, distant huge oblique white mountain imprint and smaller marks, the river, red-roof town and white cliff window outlines. No new items, people, lights or other changes. Native square PNG.
 
 ### bg-19-02｜萬戶城・空椅長街
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：實際觀看：廊下寬桌、普通藤木空椅、半束紅布、奶牆、紅黑木柱、細木格窗、花鳥牆面裝飾空門、石階延伸和可見天井；遠方白岩密集方窗形自然痕明顯，與近屋窗材質和尺度可分。溫暖光感，連續空間深度合理，人物、異常光影、椅壓、招牌文字等未入固定底圖。
-- 獨立審查首次→最終：A→A。暖奶牆、紅黑柱、花鳥雕飾空門、真木格窗、空椅大桌與開闊石街、遠白崖規律窗紋完整；前實窗與後岩窗區隔自然，未固定黑貓影或異常窗光。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:18:38.010Z／2026-12-25T05:21:19.365Z。平行工作時間不可加總。
+- **本次研究分類：D；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：真屋暖窗、奶白牆、紅黑柱、鳥花浮雕空門、天井空間、階梯、側廊空椅寬桌與遠白崖岩窗均清楚，崖窗未固定發光。透視與固定支撐合理，無人物或靈異事件。。新舊圖比較：原圖是中軸向下延伸的雙側屋街，新圖是側廊橫跨開放院坪再向上斜望空門、階梯與冷白岩窗，暖暮夜的窗光營造雙城對望，保留辨識地標和活動空間且減少通用窄巷感。岩窗數量較少但形狀及位置醒目。。
+- 獨立品質審查：B→B；旅店寬桌空椅、紅黑柱、雕花鳥空門、天井石階與白崖方窗俱備；遠崖方紋數量與寬度較舊圖少，但仍清楚且屬原場景可辨的遠景局部。未畫窗內異象、亮窗事件或人物。。
+- 獨審新舊比較：原圖中央石街向遠崖消失，右圖從近廊側看對街天井與斜階，真正改視角；空門與遠崖窗口形成視覺對應，人居安靜氛圍更強，雖犧牲些遠崖廣度但總體勝出。；構圖：D類：新視點把遠崖移上右側，屋簷及近柱形成不對稱框景，地面活動區在右中，不再是中央直巷。；光照：暮夜淡紫天空、冷白遠崖與暖橙真屋窗；人物前景仍亮，遠崖未固定亮窗異象。；採用理由：採用。相較13-02、20-03及原圖街巷透視，改成空廊與天井側向關係，維持怪談院生活而不做鬼市。。
+- 生成至送審UTC：2026-12-25T06:42:46.614Z～2026-12-25T06:44:08.455Z；最終獨審UTC：2026-12-25T06:44:56Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；524,648→453,794 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: stylized-concept, polished semi-realistic fantasy game environment illustration, strictly square 1:1, full canvas, no frame. Natural atmospheric perspective, precise architecture and believable materials, painterly detail, nuanced calm mood, no text or watermark, no UI, no people, no creatures, no supernatural entities. Not horror, no magic portal. Mountain town residential stone street at soft late afternoon daylight, warmly welcoming not abandoned or haunted. Foreground inn open covered veranda with broad empty wood-stone table and everyday empty wooden/rattan chairs, a small plain folded red cloth tied under eave. Stone stairs lead down between rows of richly detailed warm cream-plaster homes with carved red and dark timber gateposts, fine timber lattice windows, dark red tiles, decorative FALSE closed door panels flat against solid walls with carved floral and bird designs, planted flower vines, a small open-air courtyard visible. Everyday architecture and lived-in hospitality through tasteful static architectural details only; no floating props, readable signs or fixed lantern objects. Framing along street gives an open sightline toward a very prominent distant massive white stone cliff, distinct from real buildings: the bare cliff has many subtle orderly square window-like shallow natural rock markings, not real windows, no buildings built into cliff, no illuminated windows, no silhouettes. Actual homes in foreground have real windows. Beauty of two cities seeming to face one another, everyday cozy warm muted cinnabar, ivory, charcoal timber, natural soft daylight. Long stone street with enough open space for gameplay overlays. No supernatural incident.
-
-沒有局修或重製。
+Native square 1:1 refined semi-realistic painterly fantasy game background. Entirely NEW composition of WanHu town Empty Chair Street: camera on inn's side porch looking TRANSVERSE AND slightly uphill across an open courtyard and staggered stone stair landings at an oblique angle, NOT framed axial lane. An inviting ivory plaster residence across courtyard with red-black timber columns, a distinctive ornate carved flower-and-bird decoration shaped as a blind empty door (not functioning door), wooden lattice windows glowing warm orange inside homes, stone steps and an actual open-to-sky small central courtyard. In upper diagonal distance through opening between roofs stand a conspicuous tall white rock bluff with a precise grouping of dark shallow square WINDOW-SHAPED ROCK MARKS, pale cool limestone illuminated by mild ambient dusk, do not light up rock windows or make them actual buildings. Warm domestic occupied windows contrast distant empty markings, like two settlements looking toward one another. Sky soft warm lavender evening, grey cool cliff, orange and red real window light. Close side under porch a wide wooden table and a couple empty ordinary chairs in corner, leave most foreground courtyard open. No people, no supernatural entities, no glowing patterns, no lantern props, no movable cloth, signage or writing. Realistic architecture and believable circulation. Distinct close architectural space, not repeating generic street.",
 
 
 ### bg-19-03｜白皮林・白痕溪
@@ -68,23 +67,18 @@ Use case: stylized-concept, polished semi-realistic fantasy game environment ill
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-## 獨立審查及院內／跨院辨識
+## 正式圖片尺寸、容量、轉檔規格及來源
 
-# 19怪談學院獨審
-UTC：2026-12-25T05:21:36Z 至 2026-12-25T05:21:57Z。依原稿第二節、scene-index、06研究及SOP逐張獨立實看PNG，未讀生成者評級。A/A/A全通過，固定研習19-01。青黑門印巨山與白石露臺、紅木白牆空窗崖生活街、白皮黑紫冠林溪三景構圖、尺度及色調各異；白石及錯落暗色共同建立地方特色。與15巨大真殼窗不同，此院山岩門印及白崖空窗沒有真通風器材與窗架，非傳送門；與13真多門把街不同，是固定花鳥裝飾空門與正常真窗並存；紫林與白皮有別於12植物倒根巨構，未固定怪雨。
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-19-01|1254×1254|441,824|`58e2bb442e31503d0197f86573a86a40816f0f24442a83810de8e6949e27816d`|3,043,364／`e41b0d3d30ac9d92cf223fff553715230435f8e2893bc963f5b74e66fe7a5d53`|
+|bg-19-02|1254×1254|453,794|`ceb685046c0d50f4b4b825db69986eb007932931a721b4051b5e37659eb4e01c`|3,039,802／`c7d6e92c8fc9516fae5fbcca2fb9c233975f21dc02b401330935eb128533dbb9`|
+|bg-19-03|1254×1254|668,494|`53863e2fa055b456742a19967370d03ed75220573c20c8a98e33827f730d4792`|3,818,297／`4e818efdffbd53b32038e3009bd3ea3e6f6a5fb7d25e45e81edf187f74e17126`|
 
-## 正式圖片尺寸、容量、轉檔參數及來源
+本院正式三景容量 1,719,026→1,564,112 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-19-01|1254×1254|3,273,949|525,884|`305b496e13dc0f37466c78aba624a895d4872c5db435d41358fdc8298c91276d`|`16bf03c563eb3554f3e68788aea326a1dea9f310dcb07d5a78fc9e4348e45323`|
-|bg-19-02|1254×1254|3,274,231|524,648|`cb33aa2e982e5f7f9f9d05c159ba64c4e1fb4a90023947297701be0422239a4f`|`7c3520e33e5bc0f13aaeb0df7966ae6946c466d2ae36b4cdb7bf0bb7cbb2e448`|
-|bg-19-03|1254×1254|3,818,297|668,494|`53863e2fa055b456742a19967370d03ed75220573c20c8a98e33827f730d4792`|`4e818efdffbd53b32038e3009bd3ea3e6f6a5fb7d25e45e81edf187f74e17126`|
+## 實際生產耗時及Git來源
 
-本院共1,719,026 bytes（原PNG 10,366,477 bytes，節省83.42%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a4424fc1bc7aa1511d1146e74c50e5bae213c039`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:22:47.135537+00:00／2026-12-25T05:22:53.134582+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/19/README.md)。
