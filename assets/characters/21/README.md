@@ -1,6 +1,6 @@
 # 21 鍊金學院｜NPC美術生產紀錄
 
-**完成狀態：0／2**（本次只建置配置及紀錄架構，未生成立繪）。[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及SOP初稿](../README.md)。
+**第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，待整批外部複核。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
 ## 兩位正式核心NPC配置（依原稿順序）
 
@@ -13,28 +13,55 @@
 
 ## 院別人物美術方向與差異
 
-待試作／正式生產授權後根據原稿及實際背景補入；本次不預先虛構外貌或服裝細節。
+實看半輪胎庭白石弧罩及紅紫礦樣、舊胎長簷街深木門與色胎片、白孔斜岸的白紫孔洞草地；院特色為非活體樣材與日常物，不將人物設計成鍊金術師法袍。前40位兩份正式縮圖實看：若棠短灰夾克深青衣、白瓷夾和醒目裂革套區隔07、11熟齡工作服女性；方尾活體下頷膜非06鰭裔頭鰭或11/16巨耳，超瘦高窄肩棕外套亮藍短巾與鄰院不同。
 
-## 各角色實際生產紀錄
+## 真實生產與獨立美術審查
 
-### npc-21-01｜林若棠
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+固定基準 4c1b8bbfecd5a531f3c3c380b11e869149b1231a；生成者：21院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### npc-21-02｜方尾
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+### 林若棠（npc-21-01）
+- 實際生成：初生1、局修0、重製0；UTC 初生2026-12-25T13:21:21.577Z～2026-12-25T13:22:34.774Z；完成自檢2026-12-25T13:27:26.191Z。
+- 原稿依據：world/academies/21-鍊金學院/完整創作稿.md L181–217；完整創作稿 L181–217、第07鍵21:1、兩人關係及三景；原生1024×1536，alpha0–254；可見bbox(243,4,765,1533)；上下各24px純透明補邊，完整保留原RGBA。
+- 實際生成及必要修正提示詞：Create ONE game NPC full-body standing character cutout with real native transparent alpha PNG, refined semi-realistic Japanese fantasy RPG concept illustration, recognizable expressive anime-influenced but adult believable facial anatomy, subtle painterly hand-rendered woven textiles, sober natural three-dimensional soft daylight, grounded physical materials. Lin Ruotang of WanDao Alchemy Academy, a human adult woman materials sample stabilization specialist, practical unglamorous local resident. Short black neat cropped textured hair, ONE conspicuously bright white asymmetrical irregular ceramic hairclip on ONE side only, eyes and slightly knitted eyebrows look a little critical, a subtle crooked half-smile with ONE very deep visible dimple. Dark deep teal work shirt/tunic, slightly oversized LIGHT GRAY short jacket ending at hips, loose dark muted gray-green or gray-brown straight practical trousers and normal unmistakable canvas lace-up shoes. IMPORTANT conspicuous old ugly brown cracked irregular piece of leather inside an obvious flat CLEAR protective sleeve/pouch fastened at FRONT of waist, cracked leather fully visible through transparent sleeve, not a belt purse, not a notebook. Pose naturally upright slightly leaning on one hip, one hand holding a little plain rectangular sample plate with a dull inert reddish-gray sample, other hand relaxed at side, both hands believable with five natural digits, both feet on same plane. Expressively dry, frank, impatient about mundane things, friendly understated. No magic, potion bottles, sigils, sparkles, glowing effects, jewelry, hats, extra decorative tools, lab coat, scenery, background, shadow, ground, text, labels or watermark. Entire figure including hair, clip, both hands and feet fully within canvas, 2% long-edge breathing room all sides, portrait aspect ratio, no cropping, native transparent background required. Professional highly refined polished semi-realistic game art, not photo, not flat cel anime, not cartoon. The visual is a single isolated subject.
+- 生成者自檢 A：首圖全身及深淺底實看，單枚不對稱亮白髮夾、短黑髮、挑剔眉及單側深酒窩、深青工作衣及寬鬆灰短外套，腰前裂皮透明套醒目，無法陣；手持實材薄板、鞋底完整。原像素看髮夾、眼眉、酒窩、試板持握、裂革反光與接縫，未見可見殘底。
+- 獨立審查 A（UTC 2026-12-25T13:28:36.125828+00:00）：整圖深淺底與原像素顯示黑短髮單側白瓷不對稱夾、皺起評估眉和單側酒窩、深青工作衫、寬鬆淺灰短外套、布鞋，腰袋透明膜真實覆於龜裂舊皮料而非泛用法術效果。捏持另一片樣品的手與放下的手自然，完整全身及髮鞋邊界清楚。灰青低飽和材料師服裝與22周青霓亮杏圍裙、彩手套的剪影和物件分離。；限制／採用理由：無必修；較低飽和工作服在灰背景上需靠輪廓維持對比。
+- 採用來源PNG 1024×1584、1,790,442 bytes、SHA-256 `27afe96041a7e92025b13d0aae4fa33d0a0cfd6390c58ee59a8f5d9c6d99b75b`；alpha範圍[0, 254]，完全透明1,112,665像素、alpha≥8可見bbox [243, 28, 765, 1557]，安全邊距（左上右下）[243, 28, 259, 27] px；低alpha不等同瑕疵。
+- 正式[WebP](21-01.webp) 237,780 bytes、SHA-256 `3ee3f3948f573238ec35c4a39dd175f59fc6e5ddd8086898bcd7080702324107`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 實際合成與跨院辨識檢查
+### 方尾（npc-21-02）
+- 實際生成：初生1、局修4、重製0；UTC 初生 2026-12-25T13:21:21.578Z～2026-12-25T13:21:54.443Z；局修1 2026-12-25T13:23:07.834Z～2026-12-25T13:24:18.794Z；局修2 2026-12-25T13:24:42.559Z～2026-12-25T13:25:11.724Z；局修3 2026-12-25T13:25:34.734Z～2026-12-25T13:26:06.555Z；局修4 2026-12-25T13:26:14.547Z～2026-12-25T13:26:45.802Z；自檢2026-12-25T13:27:26.191Z。
+- 原稿依據：world/academies/21-鍊金學院/完整創作稿.md L218–248；完整創作稿 L218–248、兩人關係至264、第07鍵21:2。最終原生887×1774真RGBA alpha0–255，可見bbox(133,0,868,1773)，頂端髮束及足底均實看完整但極窄，補左右20及上下35px純透明安全邊，保留全原RGBA。
+- 實際生成及必要修正提示詞：初生：Create ONE full-body standing game character NPC cutout on real native transparent alpha PNG. WanDao Alchemy Academy's Fang Wei, a male fantasy living Shen-jia species (蜃頰裔), ordinary little cinema projectionist and recreational shell-ball player, adult young middle-aged, tall slender long-limbed and VERY NARROW shoulders, charming dry joking confidence, subtle delighted crooked smile. SPECIES ANATOMY essential: one broad flattened nasal bridge, exactly TWO separate soft semi-transparent living cheek membranes integrated into the lower jaw, one each left and right, shaped like gentle gill/fin flaps near lower mandible extending outwards, translucent flesh with soft warm apricot and pale pearl subtle vascular tint, NOT head fins, NOT elongated ears, NOT crystal or mineral, NOT horns, NOT jewelry, not peeling skin. Membranes distinct from ordinary modest ears (if any), clearly originate from lower cheeks/jawline, and visible on both sides; true translucent tissue partially alpha-transparent at thin outer portions. Each of his TWO HANDS has EXACTLY FOUR naturally long broad digits TOTAL (three fingers and one opposed thumb), no fifth finger. Pose shows hands clearly: holds an ordinary small cinema ticket stub lightly between two fingertips in right hand near waist; left forearm raised slightly out from body with a friendly open gesture and all four digits distinctly countable. Wears a plain BROWN SHORT JACKET with clearly visible pale yellow worn cuff patches, bright vivid saturated BLUE NARROW scarf lightly tied around the neck, not covering the jaw membranes; simple cream underlayer, slender dark gray trousers and worn simple town shoes. Short dark warm brown hair, naturally muted warm olive skin (not rock, not scales, not blue fish skin); features human-adjacent but unusual living species. Mature adult face, lively movie-fan personality. Refined semi-realistic Japanese fantasy game art with subtle anime-like expressiveness, exceptionally fine textile and tissue rendering, believable physical anatomy, warm natural 3D lighting, painterly not photoreal and not flat cartoon. Single character, isolated entirely, full silhouette includes top hair, both fins, hands and soles with 2% of canvas long edge visible transparent margin; native transparency, no scenery, no shadows, no platform, no visible text, no magical aura or effects, no alchemist equipment.
+局修1：Targeted structural correction to this EXACT transparent full-body portrait of the same male Shen-jia species man. Correct BOTH hands ONLY: his species is born with EXACTLY FOUR digits per hand TOTAL — one opposed thumb plus THREE long broad fingers, not five human fingers. The ticket-holding hand at waist currently appears to have four curled finger tips plus a hidden thumb, so change that hand to a clear pinch of ticket between thumb and index finger, with only middle and ring beside them, NO pinky. Make the thumb and exactly three fingers separately identifiable. His raised palm gesture at right of picture must visibly show four distinct anatomical digits (opposed thumb and three long broad fingers) with separation between all three long fingertips; no extra fingers, no overlapping or fused finger shapes. Keep both positions approximate, ticket in hand, jacket sleeves and cuffs. Preserve EXACT identity with two living peach translucent membranes on bottom jaw, narrow face, haircut, vivid blue narrow scarf, brown jacket, gray trousers, shoes, narrow shoulder tall body, painting quality, lighting, full figure. Do not add extra body parts or background. Keep genuine alpha transparency and safely leave 2% long-edge empty transparent margin on all sides so hair, hands and soles are complete. Do not reimagine or modify any other aspect.
+局修2：Edit ONLY the ticket-holding hand at lower center-left in this otherwise final transparent full-body art. The raised open hand is already anatomically perfect, DO NOT CHANGE IT. On the ticket hand the model has drawn FOUR dorsal fingertips PLUS the thumb behind the ticket, so it is five total and incorrect. REMOVE THE LOWEST curled pinky digit entirely (including its knuckle/base), make palm narrower at that edge; the ticket hand must have exactly THREE dorsal fingers visibly stacked: top index finger resting on ticket, two curled fingers underneath, plus thumb pad partly visible behind ticket. FOUR total, identical unusual species digit count to already-correct raised palm. Ensure clear physical thumb contact behind ticket and three visible dorsal fingers, NOT four. Please actually count the three dorsal fingers before finalizing. Keep ticket, wrist, cuffs, existing raised perfect four-digit hand, translucent apricot cheek fins at lower jaw, scarf, all other elements faithfully unchanged. Transparent background, full body, original pose and composition, no cropping. Not an image of an ordinary human hand.
+局修3：Change one pose element ONLY, to make the character's anatomical four-digit species unambiguous. Keep the existing correct right-side-of-image raised hand exactly unchanged, as it visibly has thumb and three fingers. Replace the entire small hand nearest the ticket (image-left hand, waist level) with a new POSE: turn palm toward viewer and open the hand horizontally, wrist relaxed, three long fingers splayed down/right with individually separated tips, thumb spread up, exactly four distinct fingertips total. Small rectangular cinema ticket rests across the center of the open palm like a card offered for inspection, held by the thumb gently, no curled fingers and no hidden fingers. The open hand is on the viewer's left side, not blocking other hand, fingers fully shown; all four digit tips can be counted clearly. NO fifth digit and NO fifth knuckle. Do not omit the small ticket. Preserve the rest of the entire character, including tall narrow body, clothing, scarf, cheek membranes, smile, both shoes and hair. No extra props, no background, true transparency.
+局修4：Micro-edit ONLY the open ticket hand near the waist at viewer left. It currently has thumb over ticket and FOUR long fingers pointing down/right. Remove exactly ONE finger: the leftmost/lowest little finger pointing almost straight down (the short one farthest from the top right pointing finger). Reconstruct the palm edge smoothly so the open palm has three downward-right pointing fingers plus thumb holding ticket, EXACTLY FOUR tips total. The open hand at upper right already has four tips and must remain exactly unchanged. Do not make another ordinary human hand; render a species with three fingers + opposed thumb. Retain all other content and native transparency, full-body image.
+- 生成者自檢 B：初生雙頰膜、狹長身形及藍巾棕夾克合原設，展掌指尖互疊且持票手疑五指，C；局修1展掌四指清楚但持票手五指；局修2持票手仍見四個背側指加拇指；局修3將持票改正面張掌後有明顯多一指；局修4刪去最下小指。最終深淺底實看整圖及原像素頭部、頷膜、雙手：兩手均3長指+1拇指清楚分離，票根拇指固定；兩片肉粉半透明膜起於下頷，呈活組織且背景色透過；棕短夾克黃磨損袖口、藍窄巾、極窄肩長體態均在。鼻樑較原設寬扁但非十分突出，反覆局修質感稍柔化、略偏插畫，仍同共同風格，B可採用。
+- 獨立審查 B（UTC 2026-12-25T13:28:36.125828+00:00）：整圖深淺底及原像素實際逐手核對，揚手為拇指及三根長寬指，票根手同為拇指加三根外伸手指，均精確四指且票根穩定捏持。高挑窄肩、棕短衣黃磨袖、突兀亮藍窄巾、活體雙下頷薄膜有皮膚連續和纖維色紋，無外加圖示或怪物化。與01前40各耳形種族相比，下頷兩片膜而非耳朵及四指具實質新輪廓；雙腳完整。；限制／採用理由：鼻梁較立體、寬扁程度略弱於原文，仍是可見寬鼻；兩膜呈透薄肉色質感，透明感在小尺寸略弱，但種族兩片位置與雙手四指已明確，非需再生成缺陷。
+- 採用來源PNG 927×1844、825,714 bytes、SHA-256 `2fa9391528c7ca1acb86f091e0e8c2ef1f8609668fade5b4bae03e43bde474a3`；alpha範圍[0, 255]，完全透明1,222,247像素、alpha≥8可見bbox [153, 35, 888, 1808]，安全邊距（左上右下）[153, 35, 39, 36] px；低alpha不等同瑕疵。
+- 正式[WebP](21-02.webp) 178,678 bytes、SHA-256 `141aeda21b4de6c28b0e3bad8e4021c1e19b67d7e52b4006da74542626f9a7bb`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-兩位NPC各自單人中央、雙人預設左右並列；使用本院既有正式背景，檢查一般人形顯示高度55%～60%、特殊體形比例、深淺背景透明邊緣、非說話者略暗可讀性及跨院縮圖比對。待試作實際程式疊圖、觀看、記錄；比較圖不提交Git。此驗收不強制故事雙人出場。
+## 透明及實際三景驗收
 
-## 單院正式匯入、提交及讀回
+共用工具 Pillow 13.0.0／libwebp 1.6.0；使用正式Q95，不重做壓縮研究或工具。三景各兩位單人及雙人、非說話者85%共12畫面；預設或合理調整高度[0.55, 0.6]、腳底[0.93, 0.93]、雙人中心[0.29, 0.73]。技術驗收者逐景實看、深淺底及轉檔必要局部：兩人PNG/WebP深淺底對照實看，白瓷夾黑髮、透明腰袋及鞋底輪廓，方尾雙下頷膜、四指手、票根及圍巾仍保留，未見明顯白黑暈邊或圖面破損。三景各四種12最終合成全部實看，第一景雙人與對話原左腳侵及木桌外緣，兩次微調，最終左0.40、右0.74、落足0.94，雙腳均正落石板路，維持0.55與0.60身高差。第二景皆在道路石板上，第三景在岩穴前乾石面而非洞內，人物完整且對話明暗辨識清楚。12合成越界及重疊可見像素均0。。
 
-待兩人皆完成採用及透明WebP正式參數裁決後單院正式匯入，主協調者更新主表及本紀錄、提交和實際遠端讀回；不登記尚不存在的素材。
+|景|配置|實際可見框|重疊可見像素|越界|
+|---|---|---|---:|---|
+|21-01|one|[[509, 476, 745, 1166]]|0|否|
+|21-01|two|[[471, 413, 783, 1166]]|0|否|
+|21-01|pair|[[384, 489, 620, 1179], [772, 426, 1084, 1179]]|0|否|
+|21-01|dialogue|[[384, 489, 620, 1179], [772, 426, 1084, 1179]]|0|否|
+|21-02|one|[[509, 476, 745, 1166]]|0|否|
+|21-02|two|[[471, 413, 783, 1166]]|0|否|
+|21-02|pair|[[246, 476, 482, 1166], [759, 413, 1071, 1166]]|0|否|
+|21-02|dialogue|[[246, 476, 482, 1166], [759, 413, 1071, 1166]]|0|否|
+|21-03|one|[[509, 476, 745, 1166]]|0|否|
+|21-03|two|[[471, 413, 783, 1166]]|0|否|
+|21-03|pair|[[246, 476, 482, 1166], [759, 413, 1071, 1166]]|0|否|
+|21-03|dialogue|[[246, 476, 482, 1166], [759, 413, 1071, 1166]]|0|否|
+
+## 單院正式匯入與實際耗時
+
+本院工作起始UTC 2026-12-25T13:20:39.173565865Z；自檢完 2026-12-25T13:27:26.191Z；獨立審查 2026-12-25T13:28:36.125828+00:00；正式轉檔及合成 2026-12-25T13:28:47.294304+00:00～2026-12-25T13:29:06.087837+00:00（18.79秒）；最後實看 2026-12-25T13:30:27.009177+00:00。內容封存 2026-12-25T13:32:18.839235+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
+
+正式WebP2張合計416,458 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；待整批橫向辨識度及外部複核。
