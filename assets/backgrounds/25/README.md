@@ -1,6 +1,6 @@
 # 25 資訊學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/25-資訊學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,15 +14,9 @@
 
 ## 學院整體美術方向
 
-以倒匣原乾燥高原的赭紅粗岩、乳白光滑匣岩內襯、深墨色岩邊作為自然材質識別，保留灰綠草地與淡紫白草、暖白石土住宅、深灰長斜簷及墨木支架。全院採精緻半寫實奇幻插畫而非電子科技或監控中心；自然岩匣固定而不由光或機器支撐，接件僅既得有限表徵，不能搬運實物。三張皆原生完整1:1正方形，橫直式共用；人物、可操作接面、短暫落件、格光、天候與日夜等需另層，背景本身即完整成立。
-- 01 千口望坪（唯一研習）：從砂岩平臺上望高懸巨匣，左上巨型向下開口岩體與遠方多口排列形成震撼垂直尺度，真天空留白、近景矮石臺椅欄。
-- 02 斜簷三街：平視石板街及深短三巷，深灰長斜簷、外張矩形白石接框、雙木柱及真正街坊建築，遠處百萬屜黑白天然方裂岩嵌在山壁。
-- 03 低星渡岸：低視點貼地看單溪、淡紫白草、低斷匣面與真實木橋，對岸魚塘、低脊、前景凳與盤座，安靜開闊，與01高空岩匣、02密集街巷強烈區別。
-依據：各院唯一正式完整創作稿「資訊學院」第一、二章（L160–183）及其他章、第三階段前置橫向局修；第06批代表場景研究25:1–3；唯一正式scene-index.json；背景資源量產SOP、10美術與音樂規格及11介面設計規格。實際牆鐘生成與自檢時間另見各景紀錄；所有母圖由原生ImageGen個別生成，並以實際看圖判級。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/25/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
-
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
 ### bg-25-01｜倒匣原・千口望坪
 
@@ -38,6 +32,7 @@
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-25-02｜百萬屜城・斜簷三街
 
@@ -53,39 +48,32 @@
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-25-03｜白草溪原・低星渡岸
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：實際目視：貼地低視角連續清溪、淡紫白草、真木橋兩岸接續、斷匣岩裸出乳白深框、對岸魚塘與遠低赭紅山稜俱明確。近木凳、坦地、石盤底座完整，暮色倒影與材質自然。無另層格光或人物，背景可獨立使用。
-- 獨立審查首次→最終：A→A。溪面、淡紫白草、魚塘、低赭山稜與半露斷匣岩材質一致；真木橋有柱及岸基，前方木凳、石盤與坦地清楚，無不合理傳送或把動態格光固定。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:33:46.392Z／2026-12-25T05:34:52.393Z。平行工作時間不可加總。
+- **本次研究分類：D；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：實看新圖及原新並排。貼近地表的白草、自然斷匣紅殼與白斷面占左前景，多件真實岩塊互有間距；溪流斜伸接真木橋，右中景魚塘、窄凳及有鉸縫的石盤與活動空地清楚，赭紅山稜遠影保留。暗部仍有紋理，低星與暖霞為獨立自然天候之靜態選擇，未烙入格光／脈衝，無新增橋跨物或生物。。新舊圖比較：原晚霞圖前桌凳與橋水成通用橫向河岸；新低星淡紫灰初夜把資訊院斷匣材質近身化，斜水線與夜間相異，強化院識別及安靜尺度，保留必要地標且不減活動用途。。
+- 獨立品質審查：B→B；貼膝紫白草、赤殼白斷面匣岩、清溪、低紅山剪影、魚塘、木橋、右岸窄凳和固定相容石盤俱備，無青白脈衝光格或人物。前景裸地較窄，但右岸有連續活動空地。。
+- 獨審新舊比較：舊圖木橋居中、近凳及盤佔前景，暖夕陽與其他湖岸高度近似；新圖貼近斷匣岩以斜向溪線組織，暮紫色與岩截面真材特色凸出，總體勝出。；構圖：D類同時改構圖光照；低視點、近左斷面、橋退中景、木凳盤右置；人物可置右側坦地而非水面。；光照：暮紫星空、清溪晚霞反光、白草清晰；保持天空及岩形，地面不預畫動態微光，畫面偏柔暗但非黑洞。；採用理由：採用。區別05/35等木橋水岸骨架，近資訊接面有獨特辨識；改善幅度足以抵銷前景坦地縮小。。
+- 生成至送審UTC：2026-12-25T06:42:57.751Z～2026-12-25T06:44:40.429Z；最終獨審UTC：2026-12-25T06:46:03Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；515,086→391,452 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-原生正方形1:1完整單張遊戲背景，精緻半寫實奇幻手繪。資訊學院白草溪原・低星渡岸，和本院同材質的赭紅岩、乳白內襯、深墨框天然匣岩但風景迥異。貼近河岸的低視角平望，狹長清澈單一小溪貼低岩蜿蜒，中下部有清楚連續水面，河岸膝高淡紫白草（象牙白絮毛和淡淡薰衣草色）、灰綠葉、短蘆草和野花，平坦開闊，對岸可見獨立小魚塘、低坡、短石脊，溪上有一座細小普通實材木橋，以結構木板、橋柱、真實對岸踏腳形成完整可走橋。幾塊天然斷開的低矮匣岩接面半露草根，有赭紅粗岩體、深墨色矩形天然石質邊框與光滑乳白平整斷面，大有小、方向各異但不要變成門或墓碑。遠處低矮赭紅山稜剪影，露出平和天際。前景小片坦地、窄長木凳、固定低矮石盤底座可作另層相容接盤。晚日平靜自然光，遠山溫暖，草溪自然、近水反映天色；不畫動態青白低星格光、天體效果、落件、實橋以外任何光橋，不畫人物、動物、NPC、文字、介面、水印、科幻、巨大望臺。保持貼地尺度，靜態背景可獨立顯示。
+Native 1:1 square WanDao Academy of Information production background, 白草溪原・低星渡岸. Polished semi-realistic fantasy environmental painting. At almost grass-height beside a narrow quiet creek, foreground overwhelmingly features a few naturally fractured angular BOX-LIKE rocks, earthy red-brown outer shell and smooth pale cream recess cross-sections with dark thin strata, irregular real broken seams and distinct separate exposed faces partly concealed by knee-height delicate white and lavender grasses. The creek runs diagonally away close beside the rocks, no broad horizon water strip. A tiny grounded wooden footbridge spans stream in side middle distance, beyond is modest fish pond and low short rocky ridge, muted red far mountains in silhouette. A plain narrow bench and small fixed circular compatible stone tray with visible hinged lid seams at opposite edge on flat dirt (clearly ordinary physical objects, not central). Blue-grey evening earth light, first low stars in muted violet-gray twilight, distant last delicate warm peach band near horizon, readable pale grass and rock texture. Restrained exquisite atmospheric twilight, no electric cyan or neon or floating grid lights or pulse effects, no floating rocks, no bridge unsupported, no magical crossing, no city, no raised viewing platform. No characters, animals, symbols, writing, UI. Novel near-earth compositional identity, close crude natural rock breaks rather than furniture with river across frame. Leave a small walkable shore patch. Full square composition.
 
-沒有局修或重製。
+## 正式圖片尺寸、容量、轉檔規格及來源
 
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-25-01|1254×1254|415,638|`de66e6deb396381fdd772ad136ed68fde735429da263b490ff40328bc5490ae2`|2,957,719／`b9b44fa1e540957d790523d6cdf19127765ec9b53803c497e7f4e49736c0058d`|
+|bg-25-02|1254×1254|656,556|`9cd1394e6f32d281d0fd761451b5ae3a38bb9ed8b0351c3fd448dd192b105791`|3,725,620／`5e40ce98f9674a75b307ef4c9c002db06594f5bc39784349881116017af8dfc9`|
+|bg-25-03|1254×1254|391,452|`e8398e6f933f1ce2fe65ac8a042f3de0f1df6427ace7a5dd4ea5e9f5e5357392`|3,020,499／`b88a3c842e5a105a6b7cdfa25acc105df7d19d482f91f39efa242b5378da21c7`|
 
-## 獨立審查及院內／跨院辨識
+本院正式三景容量 1,587,280→1,463,646 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-- 獨立美術審查實際時間（UTC）：2026-12-25T05:36:46Z ～ 2026-12-25T05:37:05Z。
-- 同院三景實際視覺比對：赤褐岩、墨框、乳白接面為一致識別元素；01仰望巨匣、02白牆木簷生活巷口、03低處夕陽溪橋，尺度、情境、光色與構圖有明顯差異。固定接架與獨立脈衝、落件分開。
-- 跨院辨識：資訊院以特定矩形接面和固定匣體為地貌特徵，並非空間院的距離折連、魔法院的暫態法瓣或機械院的巨型運轉構件。三景皆A，可進入轉檔驗收。
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-25-01|1254×1254|2,957,719|415,638|`de66e6deb396381fdd772ad136ed68fde735429da263b490ff40328bc5490ae2`|`b9b44fa1e540957d790523d6cdf19127765ec9b53803c497e7f4e49736c0058d`|
-|bg-25-02|1254×1254|3,725,620|656,556|`9cd1394e6f32d281d0fd761451b5ae3a38bb9ed8b0351c3fd448dd192b105791`|`5e40ce98f9674a75b307ef4c9c002db06594f5bc39784349881116017af8dfc9`|
-|bg-25-03|1254×1254|3,275,957|515,086|`6ec41a321453df944dd8ff730bb3255bfae6f2023897a5d5553698f6ee2916e1`|`b8356c5776c3c94ddabdb58fed3483e6af2d99848a020202dae6d28a29e6bdc3`|
-
-本院共1,587,280 bytes（原PNG 9,959,296 bytes，節省84.06%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a8e1b1672f37040a9f455b0f9b0d1147b4415853`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:37:17.083460+00:00／2026-12-25T05:37:22.324428+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/25/README.md)。
