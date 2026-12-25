@@ -5923,6 +5923,106 @@
         "report": "assets/characters/14/README.md",
         "note": "原生1254×1254方圖深淺底全圖與帽帶臉/皮膚、展掌寬圓趾墊、持包手及硬帆布袋、尾尖真布結、雙四趾足原像素實看。矮寬壁行裔淡青灰皮膚、細長尾、橘紅小帽、帽帶及尾結真布、大硬帆布側包露三角折坐墊及雜誌均明示；手腳四趾末端大吸墊、接觸結構明確，沒有透明夢形或人形化，笑容興奮像熱愛戲的觀眾，站在自有雙足而非夢偶。α≥8框(11,9,1243,1244)，尾巴和左展掌橫伸但多餘空隙兩色底均真透明，趾墊不裁。與白肚布囊裔相比無絨毛、長蹼足尾、帽袋及不同表情體態，與同院秋眉亦有明顯對照。；四周11/9/11/10px偏窄，原像素細尾尖、帽及四趾完整；雙人合成需獨立縮放寬體，留尾巴和手掌橫向空間，B採用不修。；獨立審查通過，待ChatGPT整批外部複核。"
       }
+    },
+    {
+      "id": "npc-16-01",
+      "type": "npc",
+      "path": "assets/characters/16/16-01.webp",
+      "name": "姚筱帆",
+      "academyNumber": "16",
+      "npcNumber": "01",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 165546,
+      "sha256": "ef59e2587fd9d15092f72a4ed77e13bc07687d115933b17602c5100d7f33906a",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1487043,
+        "originalSha256": "7e0d266dfac1476c21cacd8d4277f3aec3438a118679ce7083630c82f146c9fc",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/16-命運學院/完整創作稿.md#L145",
+        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "report": "assets/characters/16/README.md",
+        "note": "實看1024×1536透明PNG深淺底全身及原像素高馬尾、右耳奶油橘釉夾、雙手實握普通杯、口袋擦杯布、腳底。人類青年後段精瘦、極短高馬尾，右耳單側橘釉夾，藍黑簡素工作背心側袋露擦杯布，手持樸素真陶杯且有底部承托，杯耳空隙透明；沉著微嚴肅的觀察神色貼合正常杯店主不求奇術。α≥8框(245,7,700,1532)，髮、指、杯、鞋無殘色及截斷；相較許見月黑框眼鏡及舊包、陸秋眉木夾紅衣深裙、其他藍色工作衣女性，她的高馬尾、瘦體及杯有明確獨特辨識。；上7、下4px安全邊偏窄，但馬尾尖/鞋底實看完整，B採用不修。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-16-02",
+      "type": "npc",
+      "path": "assets/characters/16/16-02.webp",
+      "name": "唐魯",
+      "academyNumber": "16",
+      "npcNumber": "02",
+      "format": "WebP",
+      "width": 1141,
+      "height": 1438,
+      "bytes": 362552,
+      "sha256": "71b46944378075fff3ab21853ff6d399ab5cc1e81c92095985cc6cef616dfa45",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1519858,
+        "originalSha256": "1ffe7a846b387ec7d7e59f86e07105a55ca43db10621c6c946fd119061b9aa06",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/16-命運學院/完整創作稿.md#L160",
+        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
+        "nativeOriginalSha256": "3c9049fcb23799d1e4a05584f99dcf1aa77c4177a478e51e763278958324acd5",
+        "nativeOriginalSize": [
+          1141,
+          1378
+        ],
+        "nativeOriginalBytes": 1598740,
+        "transparentCanvasAdjustment": {
+          "left": 0,
+          "top": 30,
+          "right": 0,
+          "bottom": 30,
+          "method": "Pillow RGBA在純透明30px上下畫布原大小直貼；原圖矩陣與新圖內切原區域逐像素相同",
+          "candidate_size": [
+            1141,
+            1438
+          ],
+          "candidate_bytes": 1519858
+        }
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "report": "assets/characters/16/README.md",
+        "note": "實看1141×1438原圖深淺底全身與原像素巨耳背、左耳布袋、鬢邊淺金短絨、粗繩兩掌與濕鞋。人物雙耳寬大灰褐呈扇形灰絨紋路，左耳夾普通藍布袋（畫面右）且夾扣有實體附著，淺金側絨可辨；短厚雙掌合理握實繩，系繩與深紅粗布無袖衣、灰藍長褲、褲腳/布鞋濕痕均吻合回繩工，神色爽朗但非命運占卜者。α≥8框(160,30,950,1408)，安全邊足夠且巨耳毛邊/繩套空隙及鞋輪廓完整。與11黎步冬扇耳、07山羊耳、10絨耳明確不同外輪廓（巨大圓扇、深紅粗工衣、繩工強壯手臂及耳袋），與同院杯店主對照鮮明。；巨耳寬體在雙人疊圖需根據場景調整橫向占位；不改源圖。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
     }
   ]
 }
