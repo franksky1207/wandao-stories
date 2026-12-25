@@ -1,6 +1,6 @@
 # 12 植物學院｜NPC美術生產紀錄
 
-**完成狀態：0／2**（本次只建置配置及紀錄架構，未生成立繪）。[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及SOP初稿](../README.md)。
+**第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，待整批外部複核。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
 ## 兩位正式核心NPC配置（依原稿順序）
 
@@ -13,28 +13,54 @@
 
 ## 院別人物美術方向與差異
 
-待試作／正式生產授權後根據原稿及實際背景補入；本次不預先虛構外貌或服裝細節。
+實看12-01千結天棚懸藤長街深谷藤網蝴蝶結、12-02懸根天蓋白根採絲坪象牙白倒懸根群與淺青天光白石坪、12-03倒栽原爆莢坡朝天白根及褐莢暖暮地貌；角色採植物活體街坊之深青、銀綠韌藤絲、棕帆布、淺麻工作衣，非統一園丁法師。前20位正式WebP縮圖實看：甘阿雀與夏無晴皆日常女性但雀姨熟齡銅色精瘦、枯枝小芽盤髮與木槌/絲捲、深青短衫及多袋帆布工裝可辨；季蓬淺麻垮褲、睡眼、真透雙蟬薄翅、空雲殼和絲捲，與柯鈴耳羽短工裝及程啟風山羊角橘衣明顯分離，亦不與10-01淺褐登山裝輪廓混淆。共同精緻半寫實日系奇幻。
 
-## 各角色實際生產紀錄
+## 真實生產與獨立美術審查
 
-### npc-12-01｜甘阿雀
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+固定基準 74d9d437af61eab291eeb5509753666e23051993；生成者：12院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### npc-12-02｜季蓬
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+### 甘阿雀（npc-12-01）
+- 實際生成：初生1、局修0、重製0；UTC 並行首圖UTC 2026-12-25T12:58:08.964Z → 2026-12-25T12:59:43.622Z；完成自檢UTC 2026-12-25T13:03:03.335Z。
+- 原稿依據：world/academies/12-植物學院/完整創作稿.md L149–155；world/academies/12-植物學院/完整創作稿.md L149–155; 第07批核心NPC研究 12:1；正式人物24項17步SOP；原生1024×1536 RGBA PNG，2078005 bytes，alphaExtrema=(0, 254)，alpha≥8 bbox=(213, 2, 838, 1535)；透明上下各補24px後候選1024×1584，2057375 bytes、alpha≥8 bbox=(213, 26, 838, 1559)；原生全部RGBA像素逐一證明一致，無縮放、裁切或色彩修改。
+- 實際生成及必要修正提示詞：Original single complete full-body transparent game character portrait for premium stylized semi-realistic Japanese fantasy RPG, distinctive expressive anime-inspired portrait and refined painterly believable materials and natural 3-D light, NOT live-action photo or flat cartoon, consistent with established characters. Natural world of giant living vines suspending street markets, inverted white roots in the sky, pale-green silver plant fiber, ochre earthen fabrics, practical everyday local workers rather than druid or elf clichés. Neutral soft natural light, full silhouette head to both feet and accessories, fit whole figure with generous blank TRANSPARENT safety margin around all tips (at least 2% long canvas side), native portrait canvas suited to figure, true RGBA transparency including open gaps, no opaque/checkerboard background, floor, ground shadow, aura, nearby plants, other characters, framing, text, or watermark. 甘阿雀, HUMAN Taiwanese-market-style woman visibly aged in her late fifties to early sixties, short stature, lean wiry nimble weathered build, strong warm copper sun-tanned skin, crow's feet from years squinting in wind, sharp eyes, wry slightly skeptical expression with warmth underneath, shrewd protective and blunt. She is a neighborhood inspector who taps house pillars to tell living vine houses to stop growing; NOT gardener, not herbal witch, not warrior. Dark teal GREEN durable SHORT-SLEEVED working shirt, slightly loose, and faded multi-pocket heavy tan canvas APRON (clear separate pocket stitching), understated practical rolled trousers and comfortable work shoes appropriate for navigating living wooden bridges. Gray-black mixed hair tied up into a messy low bun at BACK of head, secured by EXACTLY TWO slender weathered natural dry twig hair sticks, EACH with its own visibly small fresh little green bud sprout near end, crossed naturally through bun. Behind her anatomical LEFT ear (viewer right), precisely ONE small dry brown mint sprig with a few recognizable dry crinkled leaves, unlit, not a cigarette, not confused with hair sticks. At one side of waist a polished dark reddish jujube-wood LENGTH-STOPPING MALLET clipped to belt, physical small everyday wooden tapping implement with compact cylindrical wooden head and handle; other side of waist several realistic loops/coils of fine silvery green tough vine silk used as rope, secured by a belt loop, no floating magic vine. Both items visible silhouette. Pose compact standing slightly leaning forward, raised brow and knowing impatient half-smile, one hand on apron pocket and other casually on hip or near mallet, no pose like recent shopkeepers holding ladle; a visibly practical, no-nonsense senior neighborhood inspector. All twigs, sprouts, mint, hands, mallet, rope, feet fully shown in native transparent safety margin.
+- 生成者自檢 B：年長五、六十歲人類女性、精瘦俐落、暖銅晒膚、皺紋與市井精明表情，深青短袖、多袋帆布圍裙、腰兩側棗木槌與銀綠絲捲、灰黑盤髮雙枯枝均有新芽、左耳側未點燃乾葉薄荷枝；全身及必需物件完整。深淺底全圖、原像素髮枝與木槌、繩圈間隙、手足皆看，真透明無殘影。有輕微頂底安全邊過窄（原生α≥8頂2底1），原生像素不裁不縮，純透明上下各補24px，主體完整可採用。
+- 獨立審查 A（UTC 2026-12-25T13:04:57.777062+00:00）：實看1024×1584透明PNG深淺底全身及原像素髮枝、左耳枯薄荷、韌藤絲、棗木槌、雙鞋。五六十歲外觀，精瘦挺立、暖銅膚細紋，灰黑亂髮盤起夾兩根冒芽枯枝，左耳側乾葉枝，深青短袖、多口袋帆布裙、左側棗木槌/另一側銀綠韌藤絲有皮帶承托且繩卷、木器真材清楚。抬下巴叉腰、眼神精明護短很有巡檢職人氣質。α≥8框(213,26,838,1559)，上下26/25px、髮絲枝芽鞋底完整、深淺底無可見邊殘色；与13圓姨的蓬捲髮與厚圍裙形、彭春福格裙、其他中年職人外形均有足夠差異。；限制／採用理由：未實景合成，藤絲、臉與植景對比待常規驗收；原圖無須修正。
+- 採用來源PNG 1024×1584、2,057,375 bytes、SHA-256 `7921753fc13e208c83bed5151a077057467ccefe4f12e90168dfaca006974539`；alpha範圍[0, 254]，完全透明1,039,307像素、alpha≥8可見bbox [213, 26, 838, 1559]，安全邊距（左上右下）[213, 26, 186, 25] px；低alpha不等同瑕疵。
+- 正式[WebP](12-01.webp) 322,956 bytes、SHA-256 `b2488e4ef246835a1e67af64c2e033ceae2211d5e544ba0d123e86118f8ba44e`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 實際合成與跨院辨識檢查
+### 季蓬（npc-12-02）
+- 實際生成：初生1、局修1、重製0；UTC 並行首圖UTC 2026-12-25T12:58:08.965Z → 2026-12-25T13:00:25.179Z；局修UTC 2026-12-25T13:01:18.169Z → 2026-12-25T13:02:01.437Z；完成自檢UTC 2026-12-25T13:03:03.335Z。
+- 原稿依據：world/academies/12-植物學院/完整創作稿.md L156–162；world/academies/12-植物學院/完整創作稿.md L156–162; 第07批核心NPC研究 12:2；正式人物24項17步SOP；原生1024×1536 RGBA PNG，1873832 bytes，alphaExtrema=(0, 254)，alpha≥8 bbox=(263, 5, 749, 1531)；透明上下各補24px後候選1024×1584，1851230 bytes、alpha≥8 bbox=(263, 29, 749, 1555)；原生全部RGBA像素逐一證明一致，無縮放、裁切或色彩修改。
+- 實際生成及必要修正提示詞：Original single complete full-body transparent game character portrait for premium stylized semi-realistic Japanese fantasy RPG, distinctive expressive anime-inspired portrait and refined painterly believable materials and natural 3-D light, NOT live-action photo or flat cartoon, consistent with established characters. Natural world of giant living vines suspending street markets, inverted white roots in the sky, pale-green silver plant fiber, ochre earthen fabrics, practical everyday local workers rather than druid or elf clichés. Neutral soft natural light, full silhouette head to both feet and accessories, fit whole figure with generous blank TRANSPARENT safety margin around all tips (at least 2% long canvas side), native portrait canvas suited to figure, true RGBA transparency including open gaps, no opaque/checkerboard background, floor, ground shadow, aura, nearby plants, other characters, framing, text, or watermark. 季蓬, male cicada-silk-descended person (蟬紗裔), youthful adult early twenties, tall very slender lanky body, naturally sleepy drooping half-lidded eyes, messy soft dark ash-brown hair, relaxed slouched stance and bored deadpan expression as if he just woke up, reluctant lazy part-time silk collector. This is a real fantasy species, not a human wearing a costume: from his actual back grow EXACTLY TWO delicate pale SILVER, translucent FOLDED membranous wings, like DRY translucent hollow seed shells / cicada exuviae, not butterfly, bird, angel, colorful fairy wings or opaque leaf blades. Both elongated translucent narrow tear-shape wings are folded gently down his back along each side, visible side profiles behind the shoulders and tapering near waist or hip, clearly a matching pair, delicate pale silver cell veins and subtly see-through seed husk texture, a hint of the other side through them where appropriate; no additional wing pair or giant spread wings, no magical glow. Slightly angular soft young face, humanlike proportions with the specified genuine wing anatomy; no antennae or chitin armor not in setting. Plain old faded cotton shirt (off-white gray or muted moss-grey, relaxed slightly rumpled) and roomy durable scratch-resistant light linen work pants, soft neutral colors, sturdy casual flat work shoes. Several rounds of fine silvery GREEN tough vine silk WRAPPED around cuffs over cloth, not bracelets or bandages; thread is visibly delicate lustrous green cord, not thick rope. One small recognizable white cottony dry cloud-shell fragment tangled in his tousled hair near top, no hat. Pose relaxed slouch, weight on one leg, one hand tucked into roomy work trouser pocket and another loosely holding a small skein of vine silk or resting at side; absolutely no athletic combat posture. Partially turn to show BOTH rear folded wings without hiding his face, eye contact toward player. The figure's wings must be genuinely visually translucent in alpha channel where physical membrane is thin, no opaque painted background trapped in them or checkerboard pattern. All body and two folded wing tips, feet and hair fragment fully clear of margins.
 
-兩位NPC各自單人中央、雙人預設左右並列；使用本院既有正式背景，檢查一般人形顯示高度55%～60%、特殊體形比例、深淺背景透明邊緣、非說話者略暗可讀性及跨院縮圖比對。待試作實際程式疊圖、觀看、記錄；比較圖不提交Git。此驗收不強制故事雙人出場。
+局部修正實際提示詞：
+Targeted edit of this exact existing character portrait. Preserve identical face, age, lanky sleepy posture, outfit style, hair, cloud fragment, satchel, pants, shoes, cord in hand, natural palette, full-body framing and background transparency. Change only these two specific areas. (1) The two real folded cicada wings currently look pale opaque. Make the two existing membranes TRUE SEMI-TRANSPARENT CLEAR SILVERY MEMBRANES with an actual partial alpha channel, like thin dry glassy insect wing shells; allow whatever solid dark or light background is later placed behind the sprite to show THROUGH the large transparent inner vein cells. Preserve two folded wings' outlines, warm near-silver reflective fine veins and rim. The silver vein structure has an opaque thin contour but each large interior cell has an actual transparent or near-transparent alpha. No white paint filling the wing cells; do not bake any background color in; do not replace veins with extra wings. A slightly transparent vein-lattice with fine silver strands and clear central cell material makes transparency obvious. (2) Move the silver-green delicate vine-silk wraps from his bare lower forearms onto the actual rolled cloth sleeve cuffs at both elbow areas, hugging fabric around the cloth, several fine loops, with bare wrists underneath. Keep all other details and exact existing character, preserve genuine transparent background, no cropping, no extra things.
+- 生成者自檢 B：初圖自評C：兩翼有正確外形但近乎不透明（右翅695,430–730,630採樣7000px平均alpha244.99，中位251），銀綠絲纏裸腕而非布袖。一次ImageGen局修保留人物、下裝、雙翼、雲殼、睡眼、有鬆懶姿勢，改為真實半透明膜及袖口纏絲。修後深淺全圖及原像素細節、雙翅、髮絲、手/絲圈間隙與雙足實看通過：雙翅細脈銀光、膜區透底，原同區alpha平均48.00、中位8；左翅273,480–300,620均59.63，中位22；兩袖捲處布料上有數圈銀綠絲，裸腕已無線圈。白色空雲殼碎屑略像絨團但符合原物棉花糖般乾殼，頂底邊窄不截斷，純透明上下補24px以安全呈現。
+- 獨立審查 A（UTC 2026-12-25T13:04:57.777062+00:00）：實看1024×1584全身深淺底和原像素慵懶眼臉/空雲殼髮屑、兩後收蟬紗薄翅、兩袖纏銀綠韌藤絲、手中繩圈、鞋底。修長瘦青年鬆垮麻布工裝褲、舊棉衫、疲倦眼神、側頭與插袋讓採絲工不似法師，淡銀兩薄紗翅完整從肩背收折下垂，翅脈真實半透明、背景透過程度確實隨深淺底改變。翼膜三個原像素區域驗證非零低於240 alpha數1379/1606/1045，沒有把整翼以不透明灰填充或改成羽翼。α≥8框(263,29,749,1555)，上/下均29px，翅/髮/握繩與鞋均完整無裁。與09長橙/10老宋相近年輕工裝方向卻以長薄翅、淡麻衣、慵懶側頭及纏絲材料明確區分，和甘阿雀年齡性格體態分明。；限制／採用理由：半透明翅幕在12-02白根天空的辨識度需依正式場景合成檢查；原圖深淺底均辨識清楚，不建議增加不必要不透明度或強化光效。
+- 採用來源PNG 1024×1584、1,851,230 bytes、SHA-256 `f35f22aa83631b667ff040819a13bf6b3d5499e2e7639bb7e31e4df66dee1e61`；alpha範圍[0, 254]，完全透明1,128,512像素、alpha≥8可見bbox [263, 29, 749, 1555]，安全邊距（左上右下）[263, 29, 275, 29] px；低alpha不等同瑕疵。
+- 正式[WebP](12-02.webp) 278,960 bytes、SHA-256 `730058142aca8e79db9fe17e29a52c03d5f7a959b85d3706add4707fa6193d88`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 單院正式匯入、提交及讀回
+## 透明及實際三景驗收
 
-待兩人皆完成採用及透明WebP正式參數裁決後單院正式匯入，主協調者更新主表及本紀錄、提交和實際遠端讀回；不登記尚不存在的素材。
+共用工具 Pillow 13.0.0／libwebp 1.6.0；使用正式Q95，不重做壓縮研究或工具。三景各兩位單人及雙人、非說話者85%共12畫面；預設或合理調整高度[0.55, 0.6]、腳底[0.93, 0.93]、雙人中心[0.29, 0.73]。技術驗收者逐景實看、深淺底及轉檔必要局部：實看12-01甘阿雀及12-02季蓬同源透明PNG/Q95深淺底全身四合圖，原像素對照甘阿雀髮枝、枯薄荷、雙手、韌藤絲、棗木槌、鞋底，季蓬髮絲與空雲殼、前臂纏絲、繩卷、鞋及兩折翅之深淺底原像素同區比較；細部無可見壓縮損耗、白黑邊、殘色及錯誤遮蔽。季蓬翼膜真半透明，深底暗透、淺底明透且細脈留存，alpha對原PNG逐像素完全一致；原像素兩翼局部範圍(268,300,360,720)、(650,290,750,735)非零低於240 alpha數16746/30857，薄翅非不透明填面。原生有效解析度不變。逐景各4張皆實看：01懸藤長街原預設55/60%角色腳93%懸於深谷空中，非可站面；改進本景四個畫面，依實際淺角木棧道落點及視角採20/22%高、單人x34%腳47.3%、雙人x31/44%腳47.7/44.3%，腳底落真正左側市街棧面、避開前景巨藤及深谷，兩人不互遮。這是高視角遠景站位特例，角色細節縮小但仍可辨衣形與年齡，原型介面若要求大立繪仍應確認顯示策略，不能把遠景當平地或宣稱手機實機已驗證。02白根採絲坪預設55/60%、腳93%、單人中央及雙人29/73%可用，雙腳落白石坪，翼膜在白根亮部較低對比但在綠冠、藍天等背景仍有翼脈，不調alpha。03爆莢坡兩位單人預設腳踏乾土小徑；原雙人離散位置靠坡岩草邊，僅將雙人及對話中心改37/62%、腳91%，中央小徑腳位、褐莢和白根造景均保留，足底靠自然土面與草緣。各場對話暗化85%仍能辨輪廓，最後12張無越界及可見重疊。所有變更只重合成指定場景，不重轉正式WebP、不改背景或原始人物。。
+
+|景|配置|實際可見框|重疊可見像素|越界|
+|---|---|---|---:|---|
+|12-01|one|[[374, 342, 478, 593]]|0|否|
+|12-01|two|[[382, 317, 471, 593]]|0|否|
+|12-01|pair|[[337, 347, 441, 598], [507, 280, 596, 556]]|0|否|
+|12-01|dialogue|[[337, 347, 441, 598], [507, 280, 596, 556]]|0|否|
+|12-02|one|[[486, 476, 768, 1166]]|0|否|
+|12-02|two|[[507, 413, 747, 1166]]|0|否|
+|12-02|pair|[[223, 476, 505, 1166], [795, 413, 1035, 1166]]|0|否|
+|12-02|dialogue|[[223, 476, 505, 1166], [795, 413, 1035, 1166]]|0|否|
+|12-03|one|[[486, 476, 768, 1166]]|0|否|
+|12-03|two|[[507, 413, 747, 1166]]|0|否|
+|12-03|pair|[[323, 451, 605, 1141], [657, 388, 897, 1141]]|0|否|
+|12-03|dialogue|[[323, 451, 605, 1141], [657, 388, 897, 1141]]|0|否|
+
+## 單院正式匯入與實際耗時
+
+本院工作起始UTC 2026-12-25T12:57:13.850Z；自檢完 2026-12-25T13:03:03.335Z；獨立審查 2026-12-25T13:04:57.777062+00:00；正式轉檔及合成 2026-12-25T13:05:11.329066+00:00～2026-12-25T13:05:25.313382+00:00（13.98秒）；最後實看 2026-12-25T13:07:15.974425+00:00。內容封存 2026-12-25T13:07:34.466635+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
+
+正式WebP2張合計601,916 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；待整批橫向辨識度及外部複核。
