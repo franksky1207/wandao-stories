@@ -1,6 +1,6 @@
 # 13 靈魂學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/13-靈魂學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,43 +14,37 @@
 
 ## 學院整體美術方向
 
-以本院完整創作稿第一章、第13-S1～S3場景（L191–210）、第06批研究§13及其橫向製作摘要、正式場景索引和封版背景SOP／介面規格為依據。共同精緻半寫實奇幻插畫，採蜂蜜黃、赤橙泥土與暖黃白石牆為底色，由靛藍灰色見身岩、白藍天然岩弧、老藍瓦及局部釉面形成對比，古木與陶石的實在質感；避免亡靈、鬼城、幽靈全身剪影、靈魂交換或蒐集等錯誤印象。所有接合顯紋、居民及互動樣件另層。三景分為斜湖低丘全景（安靜而完整的固定研習）、暖色街坊實用門把及雙向共居家具的中景、薄岩裂隙旁低矮半棚的器物尺度近景。場景放大辨識三條分離靛岩、三型門把及深藍槽架等真實地標；固定空桌椅與傘舖架具屬背景，臨時互動試件不入圖。
-
-原生 ImageGen 1:1 各一次生成，三景同時提出請求，實際陸續回傳逐張看圖。實際請求開始 UTC 2026-12-25T05:14:46.750Z，生成側三張自檢紀錄完成 UTC 2026-12-25T05:17:33.438Z。各張個別回傳時間未單獨留存，endUtc 為完成此組自檢紀錄時間，不虛報獨立生成耗時。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/13/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
 
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
-
 ### bg-13-01｜有無丘・白架斜湖望坡
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：三條深靛實岩大小各異、以真草間隔；前景兩長凳及低石木望台承重合理，中景斜岸淺湖、赤橙砂岸與遠丘天然白架斷弧完整。白架真岩具有天然裂面，無巨客輪廓或接紋；光色、透視、安靜研習構圖及獨立層均正確。
-- 獨立審查首次→最終：A→A。三段靛色石沿確有草地間隔，暖橘湖岸、蜜黃丘陵、半貝狀白架斷弧、雙木凳和低臺清楚；無整獸或長期顯紋，透視平衡、光色舒適，可直接採用。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:14:46.750Z／2026-12-25T05:17:33.421Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：原生新圖與新舊並排實看：近景大中小三條分離的靛石弧沿清楚、皆有真草地間隙，未畫身影；斜湖、暖橘沙岸、遠白架疏弧、兩凳及偏側低觀台俱存。視角俯下坡不再平台看湖，草石細節精緻，毋須修正。。新舊圖比較：原圖三條見身石沿退化成三塊平面岩塊，新圖清楚呈離散岩弧且仍自然落地，改善尺度、主景辨識和構圖，保留原色彩與景觀。。
+- 獨立品質審查：A→A；三段靛藍見身石沿大小不同、互隔真草，半圓木石台與兩張凳在坡側，斜湖、橘沙岸與遠白架斷弧齊全。無長腹具體形貌、動態弧紋、生物或光效事件。。
+- 獨審新舊比較：原圖平行湖面與觀景臺佔中間；新圖俯斜沿草坡觀察三條實石弧，水面側向退深、白架仍開闊可辨，研習功能完好而非通用湖岸平臺。；構圖：三弧由近大至遠小分明疊代、低臺兩凳退左，與岸和遠白骨曲線互應。；光照：自然亮日、蜜金黃草與深靛岩、青湖相對，保留閒靜清楚。；採用理由：原圖形式可用，新增俯斜尺度及三石沿主體實質提升且符合原稿。。
+- 生成至送審UTC：2026-12-25T06:42:45.214Z～2026-12-25T06:44:02.721Z；最終獨審UTC：2026-12-25T06:50:24.690Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；530,894→716,300 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: stylized-concept. Original game environmental background, native 1:1 square PNG, finely painted semi-realistic fantasy illustration, mature storybook environment concept art, convincing grounded natural materials and spatial perspective, luminous but soft natural light, tactile and painterly, warm honey and ochre earth, indigo-gray and chalky ivory local stone/ceramics, restrained blue accents. Beautiful world landscape, not a game UI. No people, NPCs, creatures, spectral silhouettes, ghost motifs, symbols, handwriting, typography, watermarks, borders. No movable props or dynamic interactive magical effects baked in. Full-square image carefully composed with readable landmarks and relaxed central area. Scene 1: 有無丘・白架斜湖望坡. A serene open-air view from a semicircular low hill downward toward a shallow peaceful diagonal lake (a diagonal shoreline, not gravity-defying water). Foreground honey-ochre grassy mound with EXACTLY THREE distinct exposed indigo-gray natural rock ledges, differing in size and length, each visibly separated by real contiguous golden grass; no interconnecting rocks or glowing contact lines. Two grounded ordinary wooden benches with realistic legs, and a low unobtrusive real stone-and-wood viewing platform on the slope. Midground lake reflects the warm orange-red sand shoreline, low vegetation, broad calm water. Distance: a line of natural elongated chalk-white and pale-blue stone ribs/partial broken arcs embedded into the honey-yellow hills like a half-open seashell, grounded and fragmented, neither architectural arches nor bones or animal bodies. Blue sky, gentle afternoon, quiet pastoral sweeping low-hill vistas and room to rest; no giant animal shape, no full outline, no floating stone, no contact patterns, no hats, no birds. Composition builds layered landscape with three unconnected near ledges in clear view and far white rib formations unmistakable against ochre landscape.
-
-沒有局修或重製。
-
+Generate native square 1:1 full scene fantasy JRPG background, sophisticated highly detailed semi-realistic painterly environment art, natural material texture, believable fixed geology and carpentry, inviting light, no humans or creatures, text, interface, frame, watermark, magic effects, movable story props. Soul Academy, 有無丘・白架斜湖望坡. New medium-high oblique downward viewpoint from grassy side end of existing low semicircular hillside, not from a lookout facing a lake. Strong central foreground-to-midground three distinct naturally embedded indigo stone rims in grass, different sizes (large, medium, small) in visible separate positions, each curved low band with actual grass gaps of generous width. Do not connect them or draw anything resembling outlines of a creature or human. Semi-circular ochre slope reads as real terrain; diagonal blue slanted lake flowing laterally across one side, shore reflected warm orange sand, distant broken arcs of white open shell-like rock arch ribs entering honey-colored rolling hills. Two modest wooden benches and a low stone lookout platform placed off one side, partly seen, not dominant. Warm honey-yellow grass and Indigo rock textures contrast with cool bright blue clear water; crisp cheerful early afternoon light. Subtle breeze implied by still grasses. No visible giant spirit motif, glowing joins, magical body marks, resident characters or specimen. Entire view depth connects local low separated rock edges to repeated distant white arc landforms, avoiding foreground table/bench overlook formula.
 
 ### bg-13-02｜萬身之城・三門把藍瓦街
 
-- 自檢初次→送審：B→B。
-- 自檢實際判斷：藍瓦、暖白石牆、棗紅木、長條／圓環／扁扣三型真把手、左側空桌及相對坐向、右傘舖竹環與藍布、遠大樹俱全。三只杯握位可辨，其中一只握處不清楚，且釉接件細節無法在小螢幕辨認，僅為次要工藝細節，不妨礙門把與雙向共居核心地標；另層可獨立呈現。無居民及假靈體，材質結構可信。
-- 獨立審查首次→最終：B→B。藍瓦黃白石牆棗紅框、三種真門把、右傘舖及左同桌雙向椅完整，遠樹自然。桌面已有三個靜置杯，略減樣件更換彈性，可在其他獨立區域呈現操作物，不影響正式背景。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:14:46.750Z／2026-12-25T05:17:33.430Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：原生及對照實看：棗紅三門各獨立安裝長握條、圓環和扁扣，真實比例可辨；黃白石、靛藍瓦、帶竹環與藍布的傘舖、老樹及相對雙凳空桌俱存，石沿完整。未預畫可替布片、桌面樣品、人物等。。新舊圖比較：近距離構圖把三門把從原圖的零散小物升為辨識重點，真實握持位置清楚，傘舖與老樹仍提供生活氣息；與11-02近牆同屬生活尺度但在另一側取角、材質及主要看點不同。。
+- 獨立品質審查：B→B；棗紅木門及可抓握長條、圓環、扁扣依序清楚，藍瓦、黃白石牆、傘舖竹環藍布及遠老樹保留，雙向空桌凳俱在。桌凳與傘舖於新斜角較接近同一畫面側，原左右分布略不如舊圖清楚，屬畫面差異不影響活動及地標，沒有臨時樣件、人物。。
+- 獨審新舊比較：原圖正面下坡石路中軸，三門把可見但非主體；新圖近距側看三扇門及真實握持部位，竹圈和真桌退後成次要節奏，街道斜走留空。；構圖：從門把嵌合細節及使用尺度主導，而非向街道盡頭望樹；木、石、銅件均有清楚質感。；光照：暖日照、樹影與紅褐門藍瓦對比，保留居民生活氣氛。；採用理由：重要辨識與構圖改善幅度大於輕微左右位置差異，B可正式使用。。
+- 生成至送審UTC：2026-12-25T06:42:45.214Z～2026-12-25T06:46:39.182Z；最終獨審UTC：2026-12-25T06:50:49.344Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；595,218→535,468 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: stylized-concept. Original game environmental background, native 1:1 square PNG, finely painted semi-realistic fantasy illustration, mature storybook environment concept art, convincing grounded natural materials and spatial perspective, luminous but soft natural light, tactile and painterly, warm honey and ochre earth, indigo-gray and chalky ivory local stone/ceramics, restrained blue accents. Beautiful world landscape, not a game UI. No people, NPCs, creatures, spectral silhouettes, ghost motifs, symbols, handwriting, typography, watermarks, borders. No movable props or dynamic interactive magical effects baked in. Full-square image carefully composed with readable landmarks and relaxed central area. Scene 2: 萬身之城・三門把藍瓦街. Inviting softly sloping broad street descending between warm yellow-white masonry buildings with old cobalt-blue tile roofs, date-red wooden beams and frames, indigo wool cloth curtains, weathered stone paving. Clearly show differing real physical door handle types in distinct close readable places on several ordinary wood doors: long horizontal handle, round metal/pale ceramic ring and flat clasp. Side-on left foreground outdoor tea seating: two empty benches facing the same central wooden table from opposite directions, not both toward camera, at least one section wood and another local simple porcelain inset stone edge; a few same-size real cups with differing practical grip forms on display. Right foreground cozy old umbrella shop fixed bamboo hoop racks with different sizes of bamboo hoops and folded blue fabric, empty of people. In the distance a single broad spreading old leafy tree terminates the street view. Lived-in everyday craftsmanship, believable architecture and quiet hospitality. No floating clothing or furniture, no festival, no ghostly light, no legible signs; ordinary doors and structural support. Fixed architectural elements and unobtrusive grounded furniture only, no temporary specimens.
-
-沒有局修或重製。
-
+Generate native square 1:1 full scene fantasy JRPG background, sophisticated highly detailed semi-realistic painterly environment art, natural material texture, believable fixed geology and carpentry, inviting light, no humans or creatures, text, interface, frame, watermark, magic effects, movable story props. Soul Academy, 萬身之城・三門把藍瓦街. New street-side camera eye-level looking ALMOST ALONG the wall of existing stone houses from close by, but not down a symmetrical shopping street: on left and center near plane, three separate genuine ordinary doorways fitted at usable hand heights with distinctive physical real handles, first straight horizontal bar, second round ring, third flat latch/tab, all of human scale, close enough to see woodworking and mounting. Yellow-white stone walls, jujube-red stained wood frames, deep indigo short roof tiles, street slopes gently; each clearly distinct handle design is part of doors rather than decorative sign. On right midground nearby old umbrella shop with fixed bamboo hoops of several diameters hanging latched to shop front and rolled indigo-cloth shade; leave shop clear of portable objects. Nearby low paving stone edges, modest bare wooden table shared by two opposite-facing benches, no tableware; open old broad tree visible in distance off-center. Warm sunny daylight and organic texture. Offset wide-angle composition, door facades dominant and diagonally receding short distance, umbrella hoops opposing as visual rhythm, ordinary paving open for interaction. Do not give shrine feeling or giant ornamental handles, no glowing glazes, no changing fabric, no people, no nonsense text.
 
 ### bg-13-03｜老釉坡・白釉半棚
 
@@ -66,23 +60,18 @@ Use case: stylized-concept. Original game environmental background, native 1:1 s
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-## 獨立審查及院內／跨院辨識
+## 正式圖片尺寸、容量、轉檔規格及來源
 
-# 13靈魂學院獨審
-UTC：2026-12-25T05:18:00Z 至 2026-12-25T05:18:20Z。依原稿場景第二節、場景索引、06批與SOP逐張實看PNG，未取生成者評級依據。A／B／A全數通過，固定研習13-01。三景構圖以黃丘斜湖遠眺、藍瓦街道日常、岩下半開器作工棚形成遠中近不同尺度；共有藍白器材及暖色環境。跨院白架斷弧非醫學巨膜，亦非生態活席；三真門把與雙向座位不同於生態短側紋，半棚實體接件不同於心靈的念絮或怪談的空椅。
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-13-01|1254×1254|716,300|`da7e21ce8be5d417741f58e24632735b419ee9681a808d7635c897cef789b1cb`|3,890,472／`dc009020ae7d9ab5f018042d8d31264f1992d2a099f111d6061e2c18cb72249e`|
+|bg-13-02|1254×1254|535,468|`4394016da4c4f44a11f94477e24acf6e1d86dada8d062e931079d64239b1afd0`|3,327,519／`9ebf794e2bb5b6afb698bf7fd398dacfa96ad3c57bd161562489ae8402131800`|
+|bg-13-03|1254×1254|432,360|`296ba489334a34cdd76ae5bdcfea86896f24edf96d783803d9cc7e5da81b341b`|2,939,770／`b6d385a136d9eefabfecf1398e16c940af7f61c479df7efcf489688686cad5d2`|
 
-## 正式圖片尺寸、容量、轉檔參數及來源
+本院正式三景容量 1,558,472→1,684,128 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-13-01|1254×1254|3,225,704|530,894|`5f9f8dd4c4cb018ce293e26a093e7ff75848a4b55f94e1a0332ba0e57e26c1fe`|`a7fe87a357188164f46fadcc3173d852b6b8eab213868e199acaf10a4e0424df`|
-|bg-13-02|1254×1254|3,531,949|595,218|`42760148d3ddfb0fbde77f7aa14d99c828fa6cf63c3dcf141f04ce3a92df1828`|`6c48b2a51709195a58dc5072b118a72b8383c801be6d7505f812e6f3e8863f06`|
-|bg-13-03|1254×1254|2,939,770|432,360|`296ba489334a34cdd76ae5bdcfea86896f24edf96d783803d9cc7e5da81b341b`|`b6d385a136d9eefabfecf1398e16c940af7f61c479df7efcf489688686cad5d2`|
+## 實際生產耗時及Git來源
 
-本院共1,558,472 bytes（原PNG 9,697,423 bytes，節省83.93%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a4424fc1bc7aa1511d1146e74c50e5bae213c039`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:19:13.574382+00:00／2026-12-25T05:19:21.154804+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/13/README.md)。
