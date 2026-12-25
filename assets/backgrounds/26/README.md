@@ -1,6 +1,6 @@
 # 26 教育學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/26-教育學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,30 +14,23 @@
 
 ## 學院整體美術方向
 
-添階原採奶油白不透明添階岩、蜂蜜黃礦緣、赭岩與赭紅街面，配紅銅實體連接件、茄紫及豆綠釉面、普通木料；天然地貌與人工住屋材料各自明確，以實材厚度、接觸承面及自然光色呈現不同體形的日常生活。三景統一精緻半寫實奇幻插畫、1:1 完整構圖、固定底圖無人物，不以學校或教室為題。01為開敞江灣試階棚桌近景與對岸圓弧狀厚白階巨崖（唯一研習）；02為赭紅街道、紫瓦密集舊城及手套館石凸面與真正連桿；03為低視點安靜自然水坡、竹青溪、黃草紫葉和大量水蝕石碟。紙片、樣岩、鳥群、工具、小商品、可操作水槽、水流及動態光影另層，無金色透光魚鰭或活鯨、岩材自動開門、雨魔法。依26院《完整創作稿》第1、2章（L9–152）、第06批代表場景研究26院、正式背景SOP、介面規格、唯一場景索引。實際ImageGen初生平行請求起始 2026-12-25T05:33:46.863Z；局部修正最後回傳 2026-12-25T05:36:47.921Z；生成側三景實際逐張觀看，包含01修正後重新視覺檢查。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/26/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
 
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
-
 ### bg-26-01｜萬階鯨・鯨腹試階坪
 
-- 自檢初次→送審：C→B。
-- 自檢實際判斷：初生C：有厚白岩階、赭岩、水蝕洞、江水、護欄、木棚桌，但遠崖右端超出框、鯨腹隆弧整體不明，近端金色礦脈偏粗。局修後B：隆起厚階形成完整清楚的巨大鯨腹狀山體，不畫眼口尾鰭，洞穴、赭色岩間及非透光白階以自然坡體承載；近端固定露岩有舊凸唇及細小蜂蜜色礦面，河道與石桌棚欄透視一致。鯨腹偏丘形，不是生物雕像，遠岸部分細踏槽受距離縮略，非功能缺漏。
-- 獨立審查首次→最終：A→A。江灣對岸奶油白厚階崖、金色礦線和水蝕黑洞構成固定鯨腹而非生物；近處紅銅護欄、木棚、石桌、露岩凸階與金礦邊清晰，視野和研究空間充分。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:33:46.863Z／2026-12-25T05:36:47.921Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
+- 自檢：實看新圖及並排。近露岩多層短階、數處裸露圓形礦緣與舊凸石、紅銅弧欄真錨定、木棚石桌、真江灣、遠厚階鯨腹赭紅岩與黑洞礦線皆可辨。遠鯨山頂因近拍而部分出框，失原圖整山輪廓之完滿，但鯨腹厚階及洞口仍具學院特徵，近階活動地具備，未畫新成形、人物或鳥。。新舊圖比較：原構圖近木棚石桌、中橫河遠鯨山屬常見觀景臺；新版沿側近露岩階緣觀看，前景研究空間成主體，欄杆導引河灣去向、遠山仍具尺度，暖晨光與另兩景相異。遠景少了完整山頂但較貼合改善目的。。
+- 獨立品質審查：B→B；紅銅護欄、分段固定露岩階、圓形礦緣及已耗竭舊凸石、木棚工作桌、白厚階鯨腹山、赭壁黑洞和金縫完整。遠鯨腹大輪廓比原圖少一部分，但清楚為同一厚階山灣。無試樣、人物或成形中物件預畫。。
+- 獨審新舊比較：原圖以桌欄隔水觀看完整鯨腹；新圖從側面沿多道露岩階緣望出去，原稿的試階環境成主體，對岸大階與近階互應，改善明顯。；構圖：C類，側斜低階視點取代正面平台；紅銅欄斜退，木棚移左遠，近中多塊安全平地可置人物。；光照：暖透日色與奶油白、赭岩仍合原院，較原圖多薄金晨暮光，沒有動態金色魚背鰭。；採用理由：採用。雖遠鯨腹完整輪廓較弱，但原稿仍具鯨腹厚階與試用近露岩雙尺度，與15-01及16-01棚欄遠望明顯區隔。。
+- 生成至送審UTC：2026-12-25T06:42:57.751Z～2026-12-25T06:45:24.555Z；最終獨審UTC：2026-12-25T06:47:11Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；409,346→411,968 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: illustration-story. Create a single native 1:1 square polished semi-realistic fantasy RPG environment illustration, an inhabited material world with no visible people, no game interface, no text, no frame. Scene 26-01 萬階鯨・鯨腹試階坪, education academy of WanDao. Wide landscape from an open real bedrock trial terrace overlooking a broad gray-blue river bay. Across the bay, a colossal natural ochre mountain bluff shaped very approximately like a resting whale belly, visibly made of thousands of thick overlapping cream-white opaque rock ledges, deep irregular squared/rounded ledges, numerous tiny fixed outward and sideward footholds; weathered white stone and ochre strata, sparse dark grass on top; deep black water-eroded caves punctuate the base. Fine subtle honey-gold mineral seams inside ledge edges, NOT glowing or translucent, NO literal whale anatomy, no eye, mouth or fin, no gold fish scales, no moving mountain. Foreground prominent yet unintrusive fixed exposed rock bench and outcrops with old exhausted cream stone rounded protrusions and several tiny egg-sized bare honey mineral edge faces, low red-copper safety railing following the terrace edge, small ordinary open wooden shelter and a plainly constructed stone-sampling worktable under it, empty of samples, tools and people. Give a welcoming calm observational riverside study picnic mood, soft airy morning haze, pale blue water, sunny warm chalk rock, rust copper and aged wood. Make the broad river visibly separate the terrace and distant cliff, foreground readable and distant landmark unmistakable. Depth and world-specific materials, hand-painted refined environment detail, no classroom, no floating stone, no glowing effects, no birds (separate layer), no signs or letters. Coherent square composition at small game-display size, fixed landscape only.
-
-**修正或重製1（局部修正）**
-
-理由：初生遠岸厚階崖超出畫面，鯨腹整體圓弧不完整；近端金縫偏粗。保留前景露岩、棚桌、護欄及江岸，調整遠崖輪廓及局部露礦比例。
-
-提示詞：Edit scene 26-01, preserve this existing square game environment illustration, its warm light, materials, foreground terrace, exact wooden canopy and stone tabletop, copper rail and river bay. Correct the main distant landmark ONLY: currently the cliff looks like a plain continuous straight escarpment, with its right end cropped. Redesign distant across-river cliff as a clearly distinct gigantic rounded WHALE-BELLY-SHAPED natural promontory: the entire curved broad bulge from the left tapered end to the right tapered end is visible within frame, with its crest rising in the center into a big convex rounded hump and bracketing far hills framing it, so that the landform resembles an inert reclining whale belly but is NOT an animal sculpture or living whale. It is accumulated thick matte cream-white opaque overlapping ledges with many stepped rounded and squared slab edges, ochre strata, tiny honey-gold non-glowing seams and natural black water-eroded caves at base; do not add an eye, mouth, tail or fins. Make this landmark majestic and readable in full silhouette, still beyond broad river, lightly hazy. Preserve scene's fixed natural near outcrops and worktable environment with no movable props, no people, no bird, no text. Reduce any foreground broad metallic-looking gold seams into several small egg-sized bare honey mineral edge faces and some clearly old smooth fixed cream-white rounded protrusions. Native square 1:1, same refined semi-realistic painted environment quality.
-
+Native square WanDao Education Academy game background, 萬階鯨・鯨腹試階坪, elegant semi-realistic fantasy painting. Shift camera to a slightly raised looking-down diagonal composition standing on SAME rock trial terrace near river, NOT across the river and NOT looking from a veranda. The enormous layered exposed cream rock of terrace itself dominates foreground, several clear natural accessible short ledges with actual rough edges, a few egg-sized smooth rounded exposed mineral rims and already-spent old protruding stones embedded in the stone face. Clearly the fixed local geology not a newly growing shape. The terrace ledges visibly cascade diagonally to the right along a low red copper safety rail anchored to actual rock, leaving enough real flat walking and seated activity area; a humble timber shade shelter and stone study table in one side midground only, not large foreground. Beyond the real sweeping river bend see the iconic massive cream-white stepped whale-belly mountain across water, thick strata like stairs, dark reddish rock and real water-eroded black recesses and subtle fine natural golden seam inside cave mouths, NOT a literal whale or glowing whale fins. Early soft warm hazy sunrise, cream rock, red copper and dark russet cave, reflective quiet water. Make new spatial focus on tangible study ledges, three-quarter NEAR elevated angle, not horizontal foreground seats and far mountain. No people, birds, moving samples, paper dolls, magic, text or UI. Fixed scenery, no alteration to distant whale mountain.
 
 ### bg-26-02｜八腳巷・手套館側街
 
@@ -53,6 +46,7 @@ Use case: illustration-story. Native 1:1 square polished semi-realistic fantasy 
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-26-03｜半窟坡・七十二碟雨岸
 
@@ -68,24 +62,18 @@ Use case: illustration-story. Create a native 1:1 square polished semi-realistic
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-## 獨立審查及院內／跨院辨識
+## 正式圖片尺寸、容量、轉檔規格及來源
 
-- 獨立美術審查實際時間（UTC）：2026-12-25T05:38:20Z ～ 2026-12-25T05:38:43Z。
-- 實際逐張觀看。三景以奶白石質及暖銅細節統一，01江灣遠崖大階形，02紫瓦街坊與幽默手套凸石，03低斜坡天然水蝕石碟，布局與尺度分明。
-- 跨院辨識：相對鍊金院的材性胎殼、建築院碗海屋白、競技院透光鯨鰭，本院有不透光厚階、舊凸台及自然石碟，無會動巨鯨或普遍石碟添階。A 2、B 1，02門具可由後續獨立互動件呈現，三景均可進入轉檔驗收。
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-26-01|1254×1254|411,968|`72f90c3554a768f061ce999f6fd1fe5762f804180772bb6e0083ef9185e987bb`|2,972,789／`4ca7d98f294a90f1b0f1b2ad8d41eda1a6db4644494289add5074be189bba714`|
+|bg-26-02|1254×1254|575,570|`2604c8207a3bb401180984abd05eae1aeb1ed8e27253d732c2a11e75a426fbbb`|3,413,996／`fa7e9aebc8ef27ed7d116f47d269dcc05d929f03ec14d2d30c99c1d77bea5f61`|
+|bg-26-03|1254×1254|534,014|`f233bad50cdd70b97effce1c46e2bf4b9258e9188494970f5dab021c51d1c07a`|3,329,663／`2f8253dc062738492190d518491ed9009ece0599750f8b729365e4e59814a3bb`|
 
-## 正式圖片尺寸、容量、轉檔參數及來源
+本院正式三景容量 1,518,930→1,521,552 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-26-01|1254×1254|2,860,899|409,346|`e2115f247bf89ce393b0bb7842c45f268bcd35db33c617799f41925a08fa0f0b`|`d10c24ce716f9a989953de73e6b640185e3b0a671716deaf445a738812f8416f`|
-|bg-26-02|1254×1254|3,413,996|575,570|`2604c8207a3bb401180984abd05eae1aeb1ed8e27253d732c2a11e75a426fbbb`|`fa7e9aebc8ef27ed7d116f47d269dcc05d929f03ec14d2d30c99c1d77bea5f61`|
-|bg-26-03|1254×1254|3,329,663|534,014|`f233bad50cdd70b97effce1c46e2bf4b9258e9188494970f5dab021c51d1c07a`|`2f8253dc062738492190d518491ed9009ece0599750f8b729365e4e59814a3bb`|
+## 實際生產耗時及Git來源
 
-本院共1,518,930 bytes（原PNG 9,604,558 bytes，節省84.19%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a8e1b1672f37040a9f455b0f9b0d1147b4415853`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:39:04.941158+00:00／2026-12-25T05:39:08.467585+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/26/README.md)。
