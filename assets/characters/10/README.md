@@ -84,3 +84,11 @@
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "10", "start_utc": "2026-12-25T14:55:22.322Z", "end_utc": "2026-12-25T14:55:22.322Z", "reviewer": "G5 technical", "viewed_scene_count": 12, "viewed_png_webp_comparisons": 2, "scene_observations": ["10-01 草原土路兩人落足乾土，男靠前景石但鞋完整未踩石，兔耳與草丘輪廓可辨，兩人保留中間空隙。", "10-02 街道路面兩人站石磚，未跨門檻／牆根，男土色衣於暖色建築仍可辨，對話暗化正常。", "10-03 孔岩谷道路砂礫前景乾燥，腳底不穿欄木、岩石與苔，人物高低合宜。"], "format_alpha": "兩位均RGBA WebP，尺寸與PNG完全一致，alpha逐像素0差、關鍵輪廓維持。10-02上下可見邊距較1.5%建議少但頭頂髮與腳、垂耳均完整，低alpha雜點不在深淺底顯現。", "overlap_pixels_max": 0, "out_of_bounds": 0, "adjustments": "none", "decision": "pass"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：10；pass：True；viewed_count：3；start_utc：2026-12-25T15:05:11.791Z；end_utc：2026-12-25T15:05:43.941386+00:00；records：scene：10-01；brightness：1.0、0.85；actors：path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/10-01/final.webp；bounds：468、475、735、1166；brightness：1.0、path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/10-02/final.webp；bounds：858、475、1124、1166；brightness：0.85；overlap_pixels：0；out_of_bounds：0；observation：草原乾土，兩人分列無岩石遮擋，右阿茸略暗仍讀得到綠衣、長耳和木器。、scene：10-02；brightness：1.0、0.85；actors：path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/10-01/final.webp；bounds：230、475、497、1166；brightness：1.0、path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/10-02/final.webp；bounds：782、475、1048、1166；brightness：0.85；overlap_pixels：0；out_of_bounds：0；observation：街道石磚完整落足，右阿茸淡化不失面部可辨，左宋保持原亮。、scene：10-03；brightness：1.0、0.85；actors：path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/10-01/final.webp；bounds：394、475、661、1166；brightness：1.0、path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/10-02/final.webp；bounds：782、475、1048、1166；brightness：0.85；overlap_pixels：0；out_of_bounds：0；observation：孔岩谷砂礫路面，左近木欄但沒有交叉，右阿茸暗化後輪廓仍完整。；note：只檢查亮度修正後對話三景，不重做其他構圖。。
+
+### 全校80位最終橫向審查承接
+
+宋柏宏（10-01）A，新圖、阿茸（10-02）B，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。

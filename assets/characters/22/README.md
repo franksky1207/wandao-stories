@@ -78,3 +78,11 @@
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "22", "start_utc": "2026-12-25T14:55:30.590Z", "end_utc": "2026-12-25T14:57:10.250Z", "reviewer": "G5 technical", "viewed_scene_count": 9, "viewed_png_webp_comparisons": 1, "scene_observations": ["22-01 草地站位偏左並依短體型搭配，田地與石臺分界清楚，石臺不遮人物，雙人腳底在草坡前景。", "22-02 銅棚街石磚雙人站立，未踩凳子或棚柱，紅手套和衣物於暖背景可辨。", "22-03 湖岸根石前景兩人足底均於露出水面的平岩與根旁，非水中；手套和袋物不被遮。"], "format_alpha": "RGBA WebP與候選PNG尺寸相同，alpha逐像素完全相同（差0），實看深淺底無新增色邊、材質及輪廓無可見損失。", "overlap_pixels_max": 0, "out_of_bounds": 0, "adjustments": "沿用該院場景既有配置", "decision": "pass"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：22；pass：True；viewed_count：3；start_utc：2026-12-25T15:05:12.991Z；end_utc：2026-12-25T15:05:43.942600+00:00；records：scene：22-01；brightness：1.0、0.85；actors：path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/22-01/final.webp；bounds：108、664、343、1229；brightness：1.0、path：/workspace/scratch/8b2e2125c72e/npc-review80/repo/assets/characters/22/22-02.webp；bounds：367、818、736、1229；brightness：0.85；overlap_pixels：0；out_of_bounds：0；observation：夕照草地雙人避開石臺，左周青霓1、右綠色非人.85，輪廓仍清楚。、scene：22-02；brightness：1.0、0.85；actors：path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/22-01/final.webp；bounds：220、475、507、1166；brightness：1.0、path：/workspace/scratch/8b2e2125c72e/npc-review80/repo/assets/characters/22/22-02.webp；bounds：689、659、1142、1166；brightness：0.85；overlap_pixels：0；out_of_bounds：0；observation：棚下街道腳底仍在石路，右NPC暗化後笑臉、紙本及尾部可辨。、scene：22-03；brightness：1.0、0.85；actors：path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/22-01/final.webp；bounds：220、475、507、1166；brightness：1.0、path：/workspace/scratch/8b2e2125c72e/npc-review80/repo/assets/characters/22/22-02.webp；bounds：689、659、1142、1166；brightness：0.85；overlap_pixels：0；out_of_bounds：0；observation：湖邊兩人站在乾岩與樹根間，右暗化但不混入綠水，無退步遮擋。；note：只檢查亮度修正後對話三景，不重做其他構圖。。
+
+### 全校80位最終橫向審查承接
+
+周青霓（22-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。

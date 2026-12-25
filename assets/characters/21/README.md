@@ -82,3 +82,11 @@
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "21", "decision": "pass", "pass": true, "start_utc": "2026-12-25T14:59:29Z", "end_utc": "2026-12-25T15:00:02.939985+00:00", "scene_count": 9, "comparison_count": 4, "scene_modes": ["單人", "雙人", "對話亮度"], "scenes": [{"scene": "21-01", "observation": "米色石地與拱棚前，雙人與對話版鞋底均落在石面，左側桌具不遮人物，白瓷髮夾、樣件、裂革及未改21-02輪廓可讀。", "count": 3, "decision": "pass"}, {"scene": "21-02", "observation": "街巷石路落足清楚，兩人未撞店前木椅，磚木紋與灰工作衣仍有分界。", "count": 3, "decision": "pass"}, {"scene": "21-03", "observation": "兩人站於有紋理的岩面，腳底不落入後方深穴；近似料色的灰衣邊緣仍可辨。", "count": 3, "decision": "pass"}], "alpha": {"id": "npc-21-01", "format": "WEBP", "size": [1010, 1558], "rgba": "RGBA", "bytes": 199458, "sha256": "0c73421f806b357b4bfa7530cc81d3d593bf8c9ff473a0a4adae0ce87f42c40f", "alpha_identical": true, "differing_pixels": 0, "maximum_difference": 0, "visible_bbox_equal": true, "visible_margins_ltrb": [218, 18, 247, 24], "alpha_extrema": [0, 255], "observation": "深淺底PNG/WebP各一張，同源外觀維持；細髮、鞋底、手持物、必要空隙均完整，無可視白黑邊或殘幕。低alpha遠離可見輪廓為量測提示，視覺確認不影響。上/下安全邊局部低於建議值，實看輪廓未截斷。"}, "out_of_bounds": 0, "overlapping_visible_pixels": 0, "bbox_overlap_count": 0, "dialogue": "三張對話版實看：非說話者略暗，說話者保持正常亮度；未見新增遮擋。", "adjustments": "沿用既定場景足點，實看不需額外調整。", "inspection_scope": "實看三景單人、雙人、對話共九張合成總覽，另以深淺色PNG／WebP四格對照實看；數據核對九張回報。非重新評級或修改正式素材。"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：21；pass_：True；reviewer：主協調者實看；end_utc：2026-12-25T15:05:41.236586+00:00；count：3；evidence：三景石坪、石街、岩穴前乾面；左NPC灰衣與右窄高鍊金居民輪廓清楚，右方85%仍可辨臉與頷膜。；brightness：1、0.85；zero_overlap_out_of_bounds：True。
+
+### 全校80位最終橫向審查承接
+
+林若棠（21-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。

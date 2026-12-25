@@ -77,3 +77,11 @@ local-edit：Apply a very limited edit to the exact reference full-body transpar
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "02", "id": "02-02", "reviewer": "G6 技術實看（非擇優）", "start_utc": "2026-12-25T14:53:00Z", "end_utc": "2026-12-25T14:55:05.248855+00:00", "pass": true, "viewed_scene_images": 9, "viewed_compare_frames": 4, "scenes": ["02-01夜景平臺，羅小石雙足完整落地，橙背心與岩面輪廓清楚；雙人分立，對話05亮度差無邊緣異常。", "02-02街道階梯，單人及雙人皆腳踏階面無穿入牆柱，木盤與伸手輪廓完整。", "02-03谷地斜岩台，足在深藍岩台，背景較暗仍辨識石質與衣色。"], "visual_alpha": "實看PNG及WebP深淺底四格：人物、髮絲、手腳及物件完整，無可見白黑邊、色暈或不透明背景；輕微低alpha提示不構成可見瑕疵。", "size": [1048, 1501], "format": "WEBP", "alpha_identical": true, "alpha_differing_pixels": 0, "visible_bbox": [51, 27, 967, 1476], "warnings": ["Low-alpha pixels extend beyond the visible bbox; this is a measurement, not a cleanup instruction."], "scene_warnings": 0, "overlapping_visible_pixels": 0, "out_of_bounds": 0, "position_adjustments": "原有48%壯矮比例、三景原站位不變。"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：02；reviewer：G6 dialogue-only technical recheck；viewed：3；utc：2026-12-25T15:05:40.124737+00:00；reason：實看三張固定對話圖並對照報告與既有站位，發言者1.0/非發言者0.85、腳底、完整輪廓及遮擋均核對。；records：scene：02-01；observation：夜望台，非發言者許見月稍暗仍辨識衣紋，兩人落石地；羅小石橙衣及伸手亮部完整。；brightness：0.85、1.0；expected：0.85、1；same_visible_bounds：True；overlap_pixels：0；out_of_bounds：0；warnings：—；pass：True、scene：02-02；observation：街巷雙人足位於原階面，許見月淡化，羅小石笑顏、盤及手未被遮。；brightness：0.85、1.0；expected：0.85、1；same_visible_bounds：True；overlap_pixels：0；out_of_bounds：0；warnings：—；pass：True、scene：02-03；observation：岩谷斜石面兩人仍踩乾岩，淡化後灰藍衣及橙衣清楚。；brightness：0.85、1.0；expected：0.85、1；same_visible_bounds：True；overlap_pixels：0；out_of_bounds：0；warnings：—；pass：True；pass：True。
+
+### 全校80位最終橫向審查承接
+
+羅小石（02-02）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。

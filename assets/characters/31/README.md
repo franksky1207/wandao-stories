@@ -76,3 +76,11 @@
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "31", "decision": "pass", "pass": true, "start_utc": "2026-12-25T14:59:29Z", "end_utc": "2026-12-25T15:00:38.575323+00:00", "scene_count": 9, "comparison_count": 4, "scene_modes": ["單人", "雙人", "對話亮度"], "scenes": [{"scene": "31-01", "observation": "明亮衡台：人物靠平台前緣的石面，兩人鞋底穩定，河獺尾及工具袋完整。", "count": 3, "decision": "pass"}, {"scene": "31-02", "observation": "水道前陽台的乾石路，人物與欄杆、攤棚不重疊，左人帳本及多袋、右人尾巴仍完整；縮尺保留舊景透視。", "count": 3, "decision": "pass"}, {"scene": "31-03", "observation": "暮色濕地，31-01深靛圍裙輪廓仍分明。重新安置足點避最低前景石堆；左右腳落岩土表面，河獺尾末端未超界。", "count": 3, "decision": "pass"}], "alpha": {"id": "npc-31-01", "format": "WEBP", "size": [1009, 1611], "rgba": "RGBA", "bytes": 526180, "sha256": "26d62dc8860d7159de7254c38e09a41901de4705782f3e526cdb9ec304989eed", "alpha_identical": true, "differing_pixels": 0, "maximum_difference": 0, "visible_bbox_equal": true, "visible_margins_ltrb": [70, 35, 77, 32], "alpha_extrema": [0, 255], "observation": "深淺底PNG/WebP各一張，同源外觀維持；細髮、鞋底、手持物、必要空隙均完整，無可視白黑邊或殘幕。低alpha遠離可見輪廓為量測提示，視覺確認不影響。"}, "out_of_bounds": 0, "overlapping_visible_pixels": 0, "bbox_overlap_count": 0, "dialogue": "三張對話版實看：非說話者略暗，說話者保持正常亮度；未見新增遮擋。", "adjustments": "31-03初版左右腳部分與前景大岩相疊，將單人錨點改為x=.61、y=.925；雙人/對話改左(.48,.91)、右(.79,.925)，保留兩人各自縮尺關係，重新實看新版九圖。", "inspection_scope": "實看三景單人、雙人、對話共九張合成總覽，另以深淺色PNG／WebP四格對照實看；數據核對九張回報。非重新評級或修改正式素材。"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：31；pass_：True；reviewer：主協調者實看；end_utc：2026-12-25T15:05:41.236832+00:00；count：3；evidence：第一景岩坪、第二景石街、第三景修正後乾岩站位穩定，右河獺非說話尾部完整且不交疊左多袋人物。；brightness：1、0.85；zero_overlap_out_of_bounds：True。
+
+### 全校80位最終橫向審查承接
+
+莊阿秤（31-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。

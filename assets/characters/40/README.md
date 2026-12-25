@@ -77,3 +77,11 @@
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "40", "decision": "pass", "pass": true, "start_utc": "2026-12-25T14:59:29Z", "end_utc": "2026-12-25T15:00:02.941018+00:00", "scene_count": 9, "comparison_count": 4, "scene_modes": ["單人", "雙人", "對話亮度"], "scenes": [{"scene": "40-01", "observation": "岩石水岸的前景乾石路，布包低側懸、肩帶圍出的空隙透出背景，兩人腳底穩定，右人羽耳及左人異色鞋可讀。", "count": 3, "decision": "pass"}, {"scene": "40-02", "observation": "街巷石路，袋身與右側木桌有間隔，兩人間不遮，雙環髮、異高袋、量尺以及右人羽耳清晰。", "count": 3, "decision": "pass"}, {"scene": "40-03", "observation": "草地與木平台前，左人兩腳在草地，右人站平台前的草地且腳底清楚，量袋輪廓與木平台不混。", "count": 3, "decision": "pass"}], "alpha": {"id": "npc-40-01", "format": "WEBP", "size": [1013, 1600], "rgba": "RGBA", "bytes": 413508, "sha256": "6009ecf313fab84878547852ca48108f7cc3d9d7e78e4e410315def608896fa6", "alpha_identical": true, "differing_pixels": 0, "maximum_difference": 0, "visible_bbox_equal": true, "visible_margins_ltrb": [67, 32, 67, 28], "alpha_extrema": [0, 255], "observation": "深淺底PNG/WebP各一張，同源外觀維持；細髮、鞋底、手持物、必要空隙均完整，無可視白黑邊或殘幕。低alpha遠離可見輪廓為量測提示，視覺確認不影響。"}, "out_of_bounds": 0, "overlapping_visible_pixels": 0, "bbox_overlap_count": 0, "dialogue": "三張對話版實看：非說話者略暗，說話者保持正常亮度；未見新增遮擋。", "adjustments": "沿用既定場景足點，實看不需額外調整。", "inspection_scope": "實看三景單人、雙人、對話共九張合成總覽，另以深淺色PNG／WebP四格對照實看；數據核對九張回報。非重新評級或修改正式素材。"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：40；pass_：True；reviewer：主協調者實看；end_utc：2026-12-25T15:05:41.237060+00:00；count：3；evidence：三景石道、街石板、草岸；兩人分列完整，右羽扇相機85%仍清楚，左布包量尺無重疊。；brightness：1、0.85；zero_overlap_out_of_bounds：True。
+
+### 全校80位最終橫向審查承接
+
+邵茵（40-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。

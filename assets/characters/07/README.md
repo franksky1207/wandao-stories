@@ -76,3 +76,11 @@
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "07", "id": "07-01", "reviewer": "G6 技術實看（非擇優）", "start_utc": "2026-12-25T14:53:00Z", "end_utc": "2026-12-25T14:55:05.249366+00:00", "pass": true, "viewed_scene_images": 9, "viewed_compare_frames": 4, "scenes": ["07-01原野腳落草地；深藍罩衫與金色草原反差佳，勺子不與同伴交疊。", "07-02石廊橋走道，兩人均於右側可用地面、勺伸至低欄上方無肢體穿欄；雙腳完整。", "07-03暗石亭，腳落石板，衣領髮絲及雲袖仍可讀；雙人分列無交疊。"], "visual_alpha": "實看PNG及WebP深淺底四格：人物、髮絲、手腳及物件完整，無可見白黑邊、色暈或不透明背景；輕微低alpha提示不構成可見瑕疵。07-01髮梢及鞋底雖安全邊距較小，但完整未裁切，alpha254非缺陷。", "size": [1024, 1536], "format": "WEBP", "alpha_identical": true, "alpha_differing_pixels": 0, "visible_bbox": [40, 9, 844, 1529], "warnings": ["Visible safety margin below the suggested 1.5% of the native long edge; inspect for clipping. Not a hard acceptance gate. Do not auto-crop.", "Low-alpha pixels extend beyond the visible bbox; this is a measurement, not a cleanup instruction.", "Alpha maximum below 255; inspect actual dark/light blends."], "scene_warnings": 0, "overlapping_visible_pixels": 0, "out_of_bounds": 0, "position_adjustments": "沿用原07-02右側走道位，其他景原比例。"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：07；reviewer：G6 dialogue-only technical recheck；viewed：3；utc：2026-12-25T15:05:40.125646+00:00；reason：實看三張固定對話圖並對照報告與既有站位，發言者1.0/非發言者0.85、腳底、完整輪廓及遮擋均核對。；records：scene：07-01；observation：草地夏無晴正常亮度，程啟風略暗、四肢清楚，均落草地。；brightness：1.0、0.85；expected：1、0.85；same_visible_bounds：True；overlap_pixels：0；out_of_bounds：0；warnings：—；pass：True、scene：07-02；observation：橋廊仍保留右側走道兩人足位，勺伸向欄杆上方，程啟風較暗未遮擋。；brightness：1.0、0.85；expected：1、0.85；same_visible_bounds：True；overlap_pixels：0；out_of_bounds：0；warnings：—；pass：True、scene：07-03；observation：暗亭程啟風淡化仍可辨耳角輪廓，夏無晴與原石板立位不變。；brightness：1.0、0.85；expected：1、0.85；same_visible_bounds：True；overlap_pixels：0；out_of_bounds：0；warnings：—；pass：True；pass：True。
+
+### 全校80位最終橫向審查承接
+
+夏無晴（07-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。

@@ -81,3 +81,11 @@ Pose: full-body standing naturally, smile slightly sideways at viewer, one hand 
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "18", "start_utc": "2026-12-25T14:55:29.696Z", "end_utc": "2026-12-25T14:57:10.018Z", "reviewer": "G5 technical", "viewed_scene_count": 9, "viewed_png_webp_comparisons": 1, "scene_observations": ["18-01 石廣場兩人落於前方石路，石環、欄座在身後，手與水壺輪廓可辨。", "18-02 茶席兩人分列桌子兩側，單人也避桌，靠底邊仍完整；原尺寸實看腳底在路面，非桌面、欄牆。", "18-03 暖色街道落足石板，兩人無遮擋，深藍短衣清楚，對話暗化合理。"], "format_alpha": "RGBA WebP與候選PNG尺寸相同，alpha逐像素完全相同（差0），實看深淺底無新增色邊、材質及輪廓無可見損失。", "overlap_pixels_max": 0, "out_of_bounds": 0, "adjustments": "沿用該院場景既有配置", "decision": "pass"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：18；pass：True；viewed_count：3；start_utc：2026-12-25T15:05:12.602Z；end_utc：2026-12-25T15:05:43.942340+00:00；records：scene：18-01；brightness：1.0、0.85；actors：path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/18-01/final.webp；bounds：210、476、518、1166；brightness：1.0、path：/workspace/scratch/8b2e2125c72e/npc-review80/repo/assets/characters/18/18-02.webp；bounds：772、476、1059、1166；brightness：0.85；overlap_pixels：0；out_of_bounds：0；observation：石廣場，左成年女子保持1、右棕衣帽略暗，兩人分開，完整落足。、scene：18-02；brightness：1.0、0.85；actors：path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/18-01/final.webp；bounds：104、631、373、1235；brightness：1.0、path：/workspace/scratch/8b2e2125c72e/npc-review80/repo/assets/characters/18/18-02.webp；bounds：715、633、966、1235；brightness：0.85；overlap_pixels：0；out_of_bounds：0；observation：茶席桌旁各占空地，右非說話者暗化後未與欄杆混同，雙人不碰桌。、scene：18-03；brightness：1.0、0.85；actors：path：/workspace/scratch/8b2e2125c72e/npc-review80/r3/accepted/18-01/final.webp；bounds：210、476、518、1166；brightness：1.0、path：/workspace/scratch/8b2e2125c72e/npc-review80/repo/assets/characters/18/18-02.webp；bounds：672、501、959、1191；brightness：0.85；overlap_pixels：0；out_of_bounds：0；observation：暖色街道，左保持亮度，右暗化仍有帽子/手部輪廓，鞋底在石路。；note：只檢查亮度修正後對話三景，不重做其他構圖。。
+
+### 全校80位最終橫向審查承接
+
+鍾燕歸（18-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。

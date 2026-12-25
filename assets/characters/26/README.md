@@ -85,3 +85,11 @@ Perform a precise local revision ONLY on the two rear fins of the creature in th
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "26", "id": "26-01", "reviewer": "G6 技術實看（非擇優）", "start_utc": "2026-12-25T14:53:00Z", "end_utc": "2026-12-25T14:55:05.249878+00:00", "pass": true, "viewed_scene_images": 9, "viewed_compare_frames": 4, "scenes": ["26-01岩台水岸：單人雙足於乾地，雙人大龜蟹身和人物分列，木匙和甲殼清楚。", "26-02街市紅磚路面：人物雙腳與低身裘望浦六足均落街面，未堵門或互遮。", "26-03岩池前景：冬匙腳踩乾岩，裘望浦腳於池間乾石脊上、低身辨識足夠；紙鳥與木匙可讀。"], "visual_alpha": "實看PNG及WebP深淺底四格：人物、髮絲、手腳及物件完整，無可見白黑邊、色暈或不透明背景；輕微低alpha提示不構成可見瑕疵。", "size": [1010, 1606], "format": "WEBP", "alpha_identical": true, "alpha_differing_pixels": 0, "visible_bbox": [80, 34, 878, 1574], "warnings": ["Low-alpha pixels extend beyond the visible bbox; this is a measurement, not a cleanup instruction."], "scene_warnings": 0, "overlapping_visible_pixels": 0, "out_of_bounds": 0, "position_adjustments": "沿用原特殊種族比例及岩池的既有站位。"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：26；reviewer：G6 dialogue-only technical recheck；viewed：3；utc：2026-12-25T15:05:40.127585+00:00；reason：實看三張固定對話圖並對照報告與既有站位，發言者1.0/非發言者0.85、腳底、完整輪廓及遮擋均核對。；records：scene：26-01；observation：岩岸兩人落在乾地，冬匙正常亮度，裘望浦淡化仍能辨甲殼及足。；brightness：1.0、0.85；expected：1、0.85；same_visible_bounds：True；overlap_pixels：0；out_of_bounds：0；warnings：—；pass：True、scene：26-02；observation：街市紅磚雙人位置和輪廓完整，木匙與寬甲殼互不遮擋。；brightness：1.0、0.85；expected：1、0.85；same_visible_bounds：True；overlap_pixels：0；out_of_bounds：0；warnings：—；pass：True、scene：26-03；observation：岩池乾石脊上低身裘望浦淡化仍清楚，冬匙足在乾石。；brightness：1.0、0.85；expected：1、0.85；same_visible_bounds：True；overlap_pixels：0；out_of_bounds：0；warnings：—；pass：True；pass：True。
+
+### 全校80位最終橫向審查承接
+
+林冬匙（26-01）B，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。

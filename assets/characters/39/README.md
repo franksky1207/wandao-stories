@@ -84,3 +84,11 @@ Pose as if theatrically announcing a ridiculous film to the customer, one hand l
 ### 本院正式採用者技術驗收
 - 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "39", "decision": "pass", "pass": true, "start_utc": "2026-12-25T14:59:29Z", "end_utc": "2026-12-25T15:00:02.940736+00:00", "scene_count": 9, "comparison_count": 4, "scene_modes": ["單人", "雙人", "對話亮度"], "scenes": [{"scene": "39-01", "observation": "高地木露臺，兩人分立乾木板，左人距前石階有餘、右人立在較後處，無撞同伴或欄杆；深藍圍裙及雙木墊清晰。", "count": 3, "decision": "pass"}, {"scene": "39-02", "observation": "街道大杓造景後，人物鞋底落石磚，兩人與背景紅傘/長木件層疊不阻輪廓可讀。", "count": 3, "decision": "pass"}, {"scene": "39-03", "observation": "海岸戲院露臺，兩人鞋落石平台，右人與石凳保持足位間隔；靛髮、手上木墊與橘棕外衣對比清楚。", "count": 3, "decision": "pass"}], "alpha": {"id": "npc-39-01", "format": "WEBP", "size": [1010, 1557], "rgba": "RGBA", "bytes": 274406, "sha256": "455230403cf03d2fafe2a0ce6b424715d966bb50f448a464aa13de9279b2cede", "alpha_identical": true, "differing_pixels": 0, "maximum_difference": 0, "visible_bbox_equal": true, "visible_margins_ltrb": [187, 23, 241, 5], "alpha_extrema": [0, 255], "observation": "深淺底PNG/WebP各一張，同源外觀維持；細髮、鞋底、手持物、必要空隙均完整，無可視白黑邊或殘幕。低alpha遠離可見輪廓為量測提示，視覺確認不影響。上/下安全邊局部低於建議值，實看輪廓未截斷。"}, "out_of_bounds": 0, "overlapping_visible_pixels": 0, "bbox_overlap_count": 0, "dialogue": "三張對話版實看：非說話者略暗，說話者保持正常亮度；未見新增遮擋。", "adjustments": "沿用既定場景足點，實看不需額外調整。", "inspection_scope": "實看三景單人、雙人、對話共九張合成總覽，另以深淺色PNG／WebP四格對照實看；數據核對九張回報。非重新評級或修改正式素材。"}
 - Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。
+
+### 本輪對話亮度複驗補記
+
+29院驗收發現暫存組圖參數明傳亮度1覆蓋既有工具speaker預設淡化。本院依相同尺寸、位置重出三景對話，不重驗其他單／雙人，不改正式工具或素材；實測發言者100%、非說話者85%，零越界／重疊。academy：39；pass_：True；reviewer：主協調者實看；end_utc：2026-12-25T15:05:41.236956+00:00；count：3；evidence：三景木平台、石街及沿海乾地；右方橘衣雙背鰭85%仍可辨，左深靛圍裙及木楔清楚。；brightness：1、0.85；zero_overlap_out_of_bounds：True。
+
+### 全校80位最終橫向審查承接
+
+陳芋靛（39-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。外部複核及使用者裁決待確認。
