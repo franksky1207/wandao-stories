@@ -1,6 +1,6 @@
 # 13 靈魂學院｜NPC美術生產紀錄
 
-**完成狀態：0／2**（本次只建置配置及紀錄架構，未生成立繪）。[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及SOP初稿](../README.md)。
+**第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，待整批外部複核。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
 ## 兩位正式核心NPC配置（依原稿順序）
 
@@ -13,28 +13,54 @@
 
 ## 院別人物美術方向與差異
 
-待試作／正式生產授權後根據原稿及實際背景補入；本次不預先虛構外貌或服裝細節。
+實看13三景：白架望坡為金色低草坡、藍湖、白藍天然弧岩；三門把藍瓦街暖黃白石、棗紅木門、不同普通門把與竹環；老釉坡半棚棗木、深黛石、淡釉盤、透明瓶及夕光，無鬼城。圓姨取梅紅布衣、墨綠圍裙、竹夾和實體傘把；屈沿採朱紅釉扇扣／淡米白陶窄環／暖白短接面與普通紙冊，維持實物工藝、不畫超自然完整肉身。已實看01–10前20人實際正式WebP縮圖：與09同傘舖之邱雅絃藍衣短髮和完整紅傘分開；與07餐飲女主短黑髮藍衣棕圍裙與06老旅店廚師大花衣有差別；與01百面先生瓷片成人形分離不同，屈沿沒有完整或分離人體，僅配件及册，不與任何前20人種族輪廓相似。圖證13-scenes.jpg、prior20.jpg。
 
-## 各角色實際生產紀錄
+## 真實生產與獨立美術審查
 
-### npc-13-01｜賴圓姨
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+固定基準 74d9d437af61eab291eeb5509753666e23051993；生成者：13院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### npc-13-02｜屈沿
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+### 賴圓姨（npc-13-01）
+- 實際生成：初生1、局修0、重製0；UTC UTC初生2026-12-25T12:58:22.202Z→回傳2026-12-25T12:59:04.902Z，生成自檢於本次檢查期間完成至2026-12-25T13:01:21.181Z。。
+- 原稿依據：world/academies/13-靈魂學院/完整創作稿.md L213–224；原稿固定來源 a8c579ba27d6608e926c38ba58d780482710d452；本院完整創作稿第三節 L213–224；07研究13:1 L144、423–429。原生1024×1536 RGBA，alpha 0–254，alpha≥8 bbox(138,7,853,1532)，左右上下留白138/171/7/4px。未裁切、未補透明邊或縮放。
+- 實際生成及必要修正提示詞：Generate exactly ONE original full body NPC sprite with actual transparent RGBA alpha background, for premium WanDao Academy fantasy RPG: refined semi-realistic JAPANESE FANTASY illustration, mature expressive anime-style face with natural anatomy and proportional character, nuanced painterly light, realistic finely textured ordinary materials, not photorealistic photograph or cute cartoon. No text, watermark, logos, extra props detached, scene, shadow ground, backplate, border. Full complete silhouette with hair, hands, shoes, clothing and objects within frame and suggested 1.5–2% of long side transparent safety margins. Character 賴圓姨: MIDDLE AGED human WOMAN, short height and compact stocky rounded working body, second-generation owner of an old umbrella repair shop. Distinct warm roundish face, laugh lines, slightly broad nose, determined practical eyes and matter-of-fact half-smile, not old granny, not young fashion model. Hair noticeably VOLUMINOUS LOOSE CURLY dark chestnut brown, unruly tight curls around temples, arranged with ONE small distinctly UPSIDE-DOWN pale bamboo hair clip, like a tiny inverted bamboo clothespin-style clip with visible flat joined wood tips pointing upward and short V shaped open handles pointing downward, secured at the side in curls, not metal or flower, no elaborate hair ornaments. She wears a very dark INK GREEN apron, full knee-to-calf length, over warm MUTED MULBERRY / plum red plain working blouse with elbow sleeves and loose taupe wide trousers. REQUIRED: the dark ink green apron bears one deliberately ridiculously oversized POCKET-SHAPED motif/patch on its front, graphic patch like a single giant stitched U-shaped pocket with contrast light woven outline covering much of apron (not multiple normal small pockets). She has a clearly visible ordinary FLEXIBLE CLOTH MEASURING TAPE draped loosely over her SHOULDER, down both sides of chest, natural yellowed cream fabric with tiny unobtrusive tick marks, no large readable lettering. Job is to fit ordinary physical attachments and repair umbrella components; have one broad little palm HOLD a small lightweight natural bamboo umbrella handle sample with a simple curved handle, not an entire umbrella, no floating components; other hand casually gestures near waist indicating measure here, without covering the oversized pocket or tape. Hands naturally proportioned, five fingers where visible. Shoes plain weathered cloth slip-ons, sensible stable stance, body slightly angled toward player. Distinctively short sturdy older female craftsperson with humor and plain work clothes, no glamour or heroic armor. Materials echo golden hills, red timber, blue stone/roof heritage of her town; no fantasy magic, ghosts, spirits, glowing eyes or supernatural effects. Not copying a mature cook or other umbrella craftsperson; individualized curly hair and compact proportions. Complete silhouette with real transparency, soft antialiased natural edges. No backdrop.
+- 生成者自檢 B：實看原生PNG深淺底完整圖／原像素：中年人類女性，矮壯，蓬鬆茶栗捲髮，側面倒置小竹夾交叉形、深墨綠長圍裙有明顯遠大於普通口袋的縫線口袋圖案，布尺搭肩兩側清晰下垂。手握符合傘舖工作之普通彎竹傘把零件，另一手自然示意尺寸，表情直接爽快。與09邱雅絃深色長工衣、手持整把紅傘且短髮身形不同；與07夏無晴深藍工服棕圍裙／木匙不同。頭髮、袖子、手指及雙鞋底均完整，深淺底未見明顯黑白邊、殘色、錯誤遮蔽。B：上下可見安全邊偏窄但無裁斷，小竹夾為X外形但木質清楚、倒夾意圖仍可讀；不為邊距與全A重做。
+- 獨立審查 B（UTC 2026-12-25T13:02:25.250513+00:00）：實看原生1024×1536 PNG深淺底全身及原像素蓬捲髮竹夾、手握傘把、肩掛尺、超大圍裙口袋及鞋底。低身量圓厚中年女，捲髮中夾倒置竹質夾、深墨綠圍裙有不合比例大口袋、量布尺掛兩肩，獨立傘把恰是接件工作而非魔法，握持自然。神色自信微笑而非玄學導師；和09雅絃修傘職業相近，卻由短亂髮靛藍工作袍、紅飾、持整傘的09與蓬捲髮墨綠裙、大尺與單獨竹傘柄的13形成非常明顯辨識，與其他圍裙店主同樣各有差異。alpha≥8框(138,7,853,1532)，捲髮細絲/雙鞋未裁。；限制／採用理由：上下7/4像素偏窄，實看完整，肩尺刻度僅美術細節無須可用測量；B採，不修。
+- 採用來源PNG 1024×1536、2,198,330 bytes、SHA-256 `42c5411e1a10dff54ee5063461de87d608b6701439c6169ac37f436a18665130`；alpha範圍[0, 254]，完全透明825,465像素、alpha≥8可見bbox [138, 7, 853, 1532]，安全邊距（左上右下）[138, 7, 171, 4] px；低alpha不等同瑕疵。
+- 正式[WebP](13-01.webp) 346,846 bytes、SHA-256 `d9126108c7f2d9916a00d279f1a92594ac826242fa31503d7103798c1e9e3836`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 實際合成與跨院辨識檢查
+### 屈沿（npc-13-02）
+- 實際生成：初生1、局修1、重製0；UTC UTC初生2026-12-25T12:58:22.203Z→回傳2026-12-25T12:59:32.220Z；局部修正2026-12-25T12:59:59.069Z→回傳2026-12-25T13:00:34.485Z；生成自檢完成2026-12-25T13:01:21.181Z。。
+- 原稿依據：world/academies/13-靈魂學院/完整創作稿.md L225–239；原稿固定來源 a8c579ba27d6608e926c38ba58d780482710d452；本院完整創作稿第三節 L225–239、世界觀§2（見身石只顯實接觸、不補全身體）、§5（衣飾不同於肉身）；07研究13:2 L145、430–436。首圖1536×1024 RGBA，SHA256 3f906f7065745858a46a7c25de102e85698f98172a69cbc842ba47dc8703a0eb。局修仍1536×1024 RGBA，alpha 0–254，alpha≥8 bbox(54,134,1467,957)，左右上下留白54/69/134/67px；未裁切補邊縮放，四物為同一透明立繪。疏身客不宜直接以普通人形55%身高疊圖，待技術按其寬體設合理顯示。
+- 實際生成及必要修正提示詞：Generate one original single NPC SPRITE rendered with actual transparent RGBA background for WanDao fantasy RPG, refined semi-realistic JAPANESE FANTASY illustration, realistic finely crafted ceramic, cloth, wood and aged paper, dimensional soft painterly lighting, not a photo or cartoon. This NPC's species fundamentally DOES NOT HAVE a normally visible complete physical body. The visual must be faithful and intentionally NON-HUMANOID. Absolutely NO human, torso, silhouette, transparent person, ghost, head, face, eyes, mouth, limbs, hands, feet, robe, aura, smoke, floating particles, magic runes, canvas background, floor, cast shadow, border, text or logo. A SMALL intimate coherent compact living-person representation via ordinary ACTUAL objects held by the invisible local nonhuman autonomous resident 屈沿 (gender unspecified), a free puppet-play script caption writer. Exactly THREE accessory pieces as primary identifier, each a real physical glazed ceramic accessory, not body parts: arranged LEFT to RIGHT with clear small horizontal transparent gaps: a single FAN-SHAPED VERMILION RED glazed clasp (left, shaped like a thick compact open folded fan or broad flared sector-shaped fastening with a little attachment slit), a SECOND separate FAN-SHAPED VERMILION RED glazed clasp (middle, slightly differently angled, same scale), and ONE NARROW IVORY WHITE circular RING (right, visible actual hole, slender ivory band of matte ceramic, subtly turned in 3/4 view). These three are separate real accessories in a gentle offset row visible as independent objects with actual clear transparent empty gaps between them, crisp material edges. They must not resemble a human face (do not put two clasp objects above the ring like eyes/mouth; maintain left-to-right horizontal rhythm), no decorative chain joining them, no ribbon, no structure linking them. Position a single small worn real script booklet (not large magic tome) floating a little lower than the three attachments with a natural forward tilt, open to two real cream paper pages with faint abstract pencil scene marks and unlettered small layout lines; the booklet has a small off-white compatible ceramic contact piece on one actual corner so its page can visibly be turned, and a very short soft warm-white contact arc only on the booklet's actual corner at that physical point. Show muted SHORT warm-white crescent arcs only directly touching the surfaces of the red fan clasp and ivory ring at their actual compatible contact areas, not a full arc around objects, not trails, no detached glow at all, no surrounding ghost body. These faint pale ivory short marks are no more than millimeter-scale reflections or contact bands localized on ceramic or book corner. One accessory can be angled slightly as if attending to the open booklet, suggesting casual intelligent writer without any humanoid anatomy. Optional object is NOT necessary; do not add hat or any object beyond TWO red fan clasps, ONE white ring and ONE booklet. All four objects float at real points of contact with the resident's non-visible compatible body, an autonomous alive being, NOT a display of magical levitating objects, not animated artifacts, not possessing a book, not an invisible human's clothing, not a dead spirit. Treat the scene like an intimate collectible sprite: coherent compact irregular footprint, warm red, ivory white, worn tea-colored booklet, fine craft resembling local blue-tile folk artisans. Entire visual representation is visible, preserving transparent space between objects and inside ring, slightly landscape/canvas aspect appropriate to nonhuman shape, no implied human height. All accessory edges complete with 1.5–2% safe transparency margin. Absolutely transparent alpha background, only these four pieces and their tiny short contact white arcs physically attached, no additional shapes.
 
-兩位NPC各自單人中央、雙人預設左右並列；使用本院既有正式背景，檢查一般人形顯示高度55%～60%、特殊體形比例、深淺背景透明邊緣、非說話者略暗可讀性及跨院縮圖比對。待試作實際程式疊圖、觀看、記錄；比較圖不提交Git。此驗收不強制故事雙人出場。
+局修提示：
+Make a small, precise edit of the supplied transparent sprite. KEEP the two existing vermilion ceramic fan-shaped clasps, ivory white narrow ring, open paper script booklet, their same positions, material, shape, physical separations and actual transparent background. They are accessories worn by a living autonomous nonhumanoid resident that has no visible ordinary body. The source illustration needs a very specific visible worldbuilding detail: add a distinctly visible SHORT pale WARM WHITE crescent contact mark directly at each red fan clasp's narrow fastening SLOT edge, a short warm-white arc on the bottom inside of the ivory ring, and a short warm-white curved mark directly on the booklet's upper right corner porcelain contact. These are 4 deliberately short, restrained, opaque pale ivory-white contact-mark highlights sitting locally ON the actual accessory surface, each just a few centimeters of their physical contact surfaces, not broad shiny rim reflections, not floating trails or rays, not light surrounding the object, no halo outside object or in the gap. Maintain actual transparent gaps and ring inner hole, no extra components, no face, limb, body silhouette, spirit, shape or magic. Keep identical 3 items in left-to-right order and small booklet below, not connected. Material and rendering unchanged as much as possible, no text, no backdrop, no floor shadow, fully complete edges and true transparent RGBA image. This edit is only to make the localized short warm white contact arcs intentionally distinguishable from the usual ceramic specular highlight.
+- 生成者自檢 A：首圖實看深淺底：兩朱紅扇形陶釉扣及米白窄環確實由左至右分開，開冊與相容書角在下方，但淡暖白接觸短弧不明確、易誤作一般材質反光，判C並一次針對性局修。修後再次實看深淺原像素，兩扇扣扣口上緣、米白窄環下緣及小冊相容角各有一條淡暖白短弧直接附著於實物表面，非魔法光環；三配飾間隙及環孔、扣孔透明正常，無幽靈、完整人體或部件組裝人體，無外加擬人臉。小冊頁上只是紙偶劇場線稿與方格，非咒文及非生命試件。局修保留各原件形體、相對位置及特色。此是疏身客常用實物配件的完整可見呈現，不是把無身形角色誤當缺少人體；自然柔和接面紋忠於原稿。左右上下有良好安全邊，未見重要透明瑕疵，無需再修。
+- 獨立審查 A（UTC 2026-12-25T13:02:25.250513+00:00）：原生1536×1024透明PNG深淺底全圖及兩扇扣孔、白瓷環孔、冊頁相容角扣與淡暖白短弧原像素完整實看。僅兩塊朱紅扇形釉扣、米白窄環從左到右分隔，下方真正翻開的紙偶劇本小冊，四處淡短弧集中於扣眼/環接點及實體冊角，物件沒有連成身體，不繪透明肉身、眼睛、臉等擅定形態，也未建性別。釉面有微龜裂真材、環及扣孔真透明，圖冊為舞台草圖與分格非魔法光效，忠實原稿疏身客支配相容真物的表現。alpha≥8框(54,134,1467,957)，全部部件間空隙完整，自然留白適用非人形。不同於百面人形瓷殼，獨具非肉身存在，院內/跨院均有極高區隔。；限制／採用理由：三部件與真冊的橫寬整體不同於人形，不能按一般人形身高硬放大，後續需按合成個案縮放並使用適當懸浮位置；原圖無必要修正。
+- 採用來源PNG 1536×1024、1,948,629 bytes、SHA-256 `1cca10aaff0a564d31e0d8a7cdbb7a48594e278c3fb50df98847d8383f5876df`；alpha範圍[0, 254]，完全透明1,058,422像素、alpha≥8可見bbox [54, 134, 1467, 957]，安全邊距（左上右下）[54, 134, 69, 67] px；低alpha不等同瑕疵。
+- 正式[WebP](13-02.webp) 284,824 bytes、SHA-256 `808910cd5375b990cd11ea10d404434ad1ffbb0f6efedb4aba0208fb29c162d5`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 單院正式匯入、提交及讀回
+## 透明及實際三景驗收
 
-待兩人皆完成採用及透明WebP正式參數裁決後單院正式匯入，主協調者更新主表及本紀錄、提交和實際遠端讀回；不登記尚不存在的素材。
+共用工具 Pillow 13.0.0／libwebp 1.6.0；使用正式Q95，不重做壓縮研究或工具。三景各兩位單人及雙人、非說話者85%共12畫面；預設或合理調整高度[0.55, 0.32]、腳底[0.93, 0.76]、雙人中心[0.29, 0.72]。技術驗收者逐景實看、深淺底及轉檔必要局部：主協調者實看Q95同源深淺底全圖及髮、傘柄、圍裙，紅扇釉扣兩枚、米白窄環真透空與真冊的暖白弧細節依原像素審查/轉檔視覺對照，差異透明0。三景12最終畫面實看：13-01草坡圓姨55%/屈沿32%，非人形依可見物件組合懸於足錨76%而非設定成人；13-02街前石磚地正常站立，疏身扣與冊可讀；13-03工坊桌占滿前景，初始人體足底落桌前器皿，僅調整合成：圓姨右側實路面中心90%、高度40%、錨98%；屈沿中心47%、高度28%、書冊底68%落於工作台上方，避開人體，對話另一位85%仍可辨。12畫面均無越界與可見遮罩相交；未重轉已合格WebP。。
+
+|景|配置|實際可見框|重疊可見像素|越界|
+|---|---|---|---:|---|
+|13-01|one|[[465, 476, 789, 1166]]|0|否|
+|13-01|two|[[282, 551, 971, 953]]|0|否|
+|13-01|pair|[[202, 476, 526, 1166], [558, 551, 1247, 953]]|0|否|
+|13-01|dialogue|[[202, 476, 526, 1166], [558, 551, 1247, 953]]|0|否|
+|13-02|one|[[465, 476, 789, 1166]]|0|否|
+|13-02|two|[[282, 551, 971, 953]]|0|否|
+|13-02|pair|[[202, 476, 526, 1166], [558, 551, 1247, 953]]|0|否|
+|13-02|dialogue|[[202, 476, 526, 1166], [558, 551, 1247, 953]]|0|否|
+|13-03|one|[[1011, 726, 1247, 1229]]|0|否|
+|13-03|two|[[288, 501, 891, 853]]|0|否|
+|13-03|pair|[[1011, 726, 1247, 1229], [288, 501, 891, 853]]|0|否|
+|13-03|dialogue|[[1011, 726, 1247, 1229], [288, 501, 891, 853]]|0|否|
+
+## 單院正式匯入與實際耗時
+
+本院工作起始UTC 2026-12-25T12:57:18.205Z；自檢完 2026-12-25T13:01:21.181Z；獨立審查 2026-12-25T13:02:25.250513+00:00；正式轉檔及合成 2026-12-25T13:02:49.603798+00:00～2026-12-25T13:03:18.668623+00:00（29.06秒）；最後實看 2026-12-25T13:06:39.572753+00:00。內容封存 2026-12-25T13:06:49.127225+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
+
+正式WebP2張合計631,670 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；待整批橫向辨識度及外部複核。

@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景已外部複核與使用者結案。NPC前兩批01～05院10位外部複核A通過；第三批06～10院10位正式完成獨審、透明、三景合成、逐院匯入及20人橫向辨識度檢查，待整批ChatGPT外部複核。NPC累計20／80，主表180筆；實機顯示及主角疊圖待後續驗證。配置另依原索引，不鎖定遊戲執行階段schema。",
+  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景已外部複核與使用者結案。NPC前三批20位外部複核A通過，本批新增院獨審及透明、實景合成通過，待整批ChatGPT外部複核；人物實機顯示及主角疊圖尚待後續驗證。配置另依原索引，不鎖定遊戲執行階段schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -5412,6 +5412,88 @@
         "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
         "report": "assets/characters/09/README.md",
         "note": "實際檢視1024×1536深淺底全身與原像素髮臉、持筆手、持圖手、紅藍袋及雙色鞋。青年末期修長體型，橙褐短外套、灰色高腰褲、腰側紅藍分類袋，淡黃及墨綠異色鞋、舊痕畫筆與地圖均明确。節環裔兩手長指、腕部柔軟且多圈分節轮廓實在，持圖手見五指（上方拇指＋四長指），持筆手四長指輪廓清楚、拇指被筆/掌遮擋且未見額外指根；與人類手有明顯種族差異、無多肢。握圖接觸合理，持筆手指的彎曲造型屬特殊種族非一般人肢體錯位。深淺底髮絲/筆尖/指間與鞋底完整，α≥8框(218,9,755,1523)。與同院邱雅絃差異大，與啟風同橘短衣灰褲及觀察畫筆但啟風的角、長垂耳、圍巾與極高瘦交叉站姿完全不同。；上下9/13px偏窄但頭髮和鞋底未裁；持筆拇指由筆與手掌遮擋，正確五指由持圖手直接證明，該姿態略顯生硬但不破壞種族辨識或可信度，B採、不必重製。面部較動漫化、服料仍與現行半寫實一致。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-13-01",
+      "type": "npc",
+      "path": "assets/characters/13/13-01.webp",
+      "name": "賴圓姨",
+      "academyNumber": "13",
+      "npcNumber": "01",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 346846,
+      "sha256": "d9126108c7f2d9916a00d279f1a92594ac826242fa31503d7103798c1e9e3836",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 2198330,
+        "originalSha256": "42c5411e1a10dff54ee5063461de87d608b6701439c6169ac37f436a18665130",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/13-靈魂學院/完整創作稿.md#L213",
+        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "report": "assets/characters/13/README.md",
+        "note": "實看原生1024×1536 PNG深淺底全身及原像素蓬捲髮竹夾、手握傘把、肩掛尺、超大圍裙口袋及鞋底。低身量圓厚中年女，捲髮中夾倒置竹質夾、深墨綠圍裙有不合比例大口袋、量布尺掛兩肩，獨立傘把恰是接件工作而非魔法，握持自然。神色自信微笑而非玄學導師；和09雅絃修傘職業相近，卻由短亂髮靛藍工作袍、紅飾、持整傘的09與蓬捲髮墨綠裙、大尺與單獨竹傘柄的13形成非常明顯辨識，與其他圍裙店主同樣各有差異。alpha≥8框(138,7,853,1532)，捲髮細絲/雙鞋未裁。；上下7/4像素偏窄，實看完整，肩尺刻度僅美術細節無須可用測量；B採，不修。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-13-02",
+      "type": "npc",
+      "path": "assets/characters/13/13-02.webp",
+      "name": "屈沿",
+      "academyNumber": "13",
+      "npcNumber": "02",
+      "format": "WebP",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 284824,
+      "sha256": "808910cd5375b990cd11ea10d404434ad1ffbb0f6efedb4aba0208fb29c162d5",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1948629,
+        "originalSha256": "1cca10aaff0a564d31e0d8a7cdbb7a48594e278c3fb50df98847d8383f5876df",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/13-靈魂學院/完整創作稿.md#L225",
+        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "report": "assets/characters/13/README.md",
+        "note": "原生1536×1024透明PNG深淺底全圖及兩扇扣孔、白瓷環孔、冊頁相容角扣與淡暖白短弧原像素完整實看。僅兩塊朱紅扇形釉扣、米白窄環從左到右分隔，下方真正翻開的紙偶劇本小冊，四處淡短弧集中於扣眼/環接點及實體冊角，物件沒有連成身體，不繪透明肉身、眼睛、臉等擅定形態，也未建性別。釉面有微龜裂真材、環及扣孔真透明，圖冊為舞台草圖與分格非魔法光效，忠實原稿疏身客支配相容真物的表現。alpha≥8框(54,134,1467,957)，全部部件間空隙完整，自然留白適用非人形。不同於百面人形瓷殼，獨具非肉身存在，院內/跨院均有極高區隔。；三部件與真冊的橫寬整體不同於人形，不能按一般人形身高硬放大，後續需按合成個案縮放並使用適當懸浮位置；原圖無必要修正。；獨立審查通過，待ChatGPT整批外部複核。"
       }
     }
   ]
