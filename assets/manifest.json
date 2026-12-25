@@ -4883,6 +4883,88 @@
         "report": "assets/characters/02/README.md",
         "note": "年輕成人男性岩裔、矮壯比例鮮明；頭頂兩條淺金色岩紋，兩耳旁深藍小石棱，短鬍渣形的岩脊、粗糙石身自然跨越臉/頸/手臂而不是人體戴石帽。；磚橘寬版工作背心、褐色長褲、腰間皮帶扣件固定油亮淺木盤，口袋中露出魚形燕尾月剪紙，保留本人生活趣味。開朗狡黠的露齒笑、伸手招客及一手叉腰符合熱情又愛討便宜的商人。；張開的右掌五指皆可辨（拇指及四指），左掌因叉腰衣物遮掩，沒有可見多餘、錯接指頭；足底、藍岩尖及盤完整。深淺底無明顯白黑邊、背景殘留，輪廓厚實而岩面精緻。；alpha≥8 bbox [50,24,979,1500] 四邊24px以上，保留真alpha，與許見月細長灰藍和01百面金藍瓷質分節形成文化/種族差異；與03阿川的肉身寬厚僅體形相近，但岩材質、身高比例、頭部、笑容、色調和木盤均高度區隔。；無影響採用的具體美術瑕疵；較寬矮身形的場景顯示高度應依本院三景實際疊圖調整，未把此建議當成美術缺陷。低alpha雜點只作量測，不應任意清除。；獨立審查通過，待ChatGPT整批外部複核。"
       }
+    },
+    {
+      "id": "npc-05-01",
+      "type": "npc",
+      "path": "assets/characters/05/05-01.webp",
+      "name": "彭春福",
+      "academyNumber": "05",
+      "npcNumber": "01",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 338558,
+      "sha256": "7fb285162770755bee3cb396804a150fc0512b856eebea1601abcebf1cc95d58",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 2215394,
+        "originalSha256": "e94e50fc82277af3c84f6b20ce81c233641b4760f33a440187d2cc2cfed885db",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/05-大地學院/完整創作稿.md#L194",
+        "productionBasisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "note": "原生PNG未提交Git；依正式SOP原生解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "report": "assets/characters/05/README.md",
+        "note": "實看1024×1536原生全身深淺底、帽臉、雙手、錄音器、圍裙補丁與拖鞋原像素。約四十、結實體態帶鼓肚，褐短簷帽、略髒白短袖、赭紅格圍裙、真實縫線的大塊綠色不對稱補丁、肩上折毛巾、小黃錄音器及一紅棕一青藍左右拖鞋逐項命中原稿。左手叉腰、右手招呼，笑紋、鬍鬚和爽快招呼表情很符合外向早餐店主，未強加戰鬥技能或奇幻裝飾，吉他屬店門背景不需持有。手指與拖鞋結構實看正常，腳底和帽頂均完整；α≥8框(44,9,901,1531)，深淺底無顯著殘色；與同院清瘦石質畫者、04特技女/布囊裔及01兩人辨識差異大。衣服赭紅與白棉、石廊街屋色調相宜。；人物面部寫實程度略高於01而衣料同樣半寫實，仍屬可相容風格；上下9/5px安全邊距偏窄，原像素未裁切，輕微B可採、不重製。腳底與三景合成後另驗。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-05-02",
+      "type": "npc",
+      "path": "assets/characters/05/05-02.webp",
+      "name": "柯映璧",
+      "academyNumber": "05",
+      "npcNumber": "02",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 276234,
+      "sha256": "d7dfc6b8e3f0136d0bd8ee176957f2788e79105df238aa19592600f4b2749ab1",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 2005559,
+        "originalSha256": "b80267daa7b6fcc7df937e0d61cf7357fd59a5f48378318334b74953d3512c08",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/05-大地學院/完整創作稿.md#L218",
+        "productionBasisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "note": "原生PNG未提交Git；依正式SOP原生解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "report": "assets/characters/05/README.md",
+        "note": "實看1024×1536完整立繪深淺底及原像素岩片髮、石膚、手背白紋、持炭筆、紙框、紅藍石粉腰布、鞋底。成人女性柔和灰藍石膚均勻而具微粒岩質，頰邊收尖的短深灰黑岩片髮不似普通光滑人髮，抬手手背天然白石紋清楚；杏黃束口衣、墨綠單側畫布、寬灰褲、紙裁框及腰布雙色石粉皆在原位，筆有實體握持。微微冷幽默的眼神嘴角符合安靜而有趣的畫者，未渲染成石像、礦物魔法師或不相干種族，皮膚/衣布分明。紙框中央穿透到胸衣層合理，腰布毛邊細節正常，雙腳非裁斷；α≥8框(136,5,767,1529)，實看髮、筆尖及鞋底無裁。與彭春福體格和畫衣明顯相反，與黎飛同為短髮但岩黑片髮／灰藍石膚／杏墨灰畫者才是主要辨識，01瓷分離人形與其族裔完全不同。；上下5/7px偏窄，但必要輪廓完整且不妨礙採用；灰藍偏低飽和，合成在深色金殼砂庭時注意灰褲與暗岩的對比。非說話者略暗仍需實景合成驗證，B可採、不須重製。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
     }
   ]
 }
