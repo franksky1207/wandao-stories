@@ -1,6 +1,6 @@
 # 35 表演學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件、索引及流程複核A通過，使用者正式結案（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/35-表演學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,15 +14,9 @@
 
 ## 學院整體美術方向
 
-接場原的共同視覺語彙採紅褐砂岩、灰紫碎岩、銀青天然接石、黑色岩根及墨紅木構，精緻半寫實奇幻插畫，細節以真材接腳、日常搭接和修補痕為地方特色，而非過度華麗的劇場或機械文明。自然巨谷以垂直峽壁、銀背岩瓣、深黑根部與俯視白溪呈現尺度；城市以開放工作庭、真實灰瓦墨紅住屋、背門、支腳、魚丸招牌背面及虎眼窗展現不必排演的後場生活；黑溪以真實透明水流、黑紋溪床、低木橋、灰紫尖岩及舒展樹蔭形成低平、休憩感。靜態地貌與固定支架入畫，主翻岩瓣、移動景板、遮棚布、可開門板、人物、普通可動道具與水紋、光色、雨霧及鳥類可由效果或物件層承擔。街景只取一個固定展示性前背構形，保留可實際移動其他板面的開敞庭院。三景獨立正方構圖，全圖用於橫、直顯示，不為舊裁切挪動景物；無人、無演出、無UI及文字。
-
-來源：表演學院完整創作稿第一章（地方物性與城市日常）及第二章PF1–PF3（第212–239行），第06批代表場景研究第35院（第516–523行），正式場景配置索引35-01/02/03（02唯一研習），現行美術及介面規格、背景量產SOP。採原生ImageGen，未使用外部參考圖、既有其他院套版或額外事件插圖。
-
-實際生成側牆鐘 UTC：2026-12-25T05:53:14.864Z 至 2026-12-25T05:55:51.240Z（三張初生請求平行，逐張回傳即實際觀看；無局部修正或整圖重製）。各景起迄及生成側自檢詳本院交付紀錄。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/35/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
-
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
 ### bg-35-01｜千席大斷崖・銀背谷
 
@@ -38,52 +32,55 @@ Use case: stylized-concept. Asset: native full-square 1:1, opaque, detailed semi
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-35-02｜下場城・雙面長街
 
-- 自檢初次→送審：B→B。
-- 自檢實際判斷：研習固定視角以空工作庭前景、真實石板街、灰藍瓦、墨紅柱、虎眼形窗、魚丸三圓招牌背面、側廊、開口真門位置、矮牆與固定架子清晰呈現，左側固定裝飾樣板背面支腳補痕可讀且不阻庭院；輕微不足是樣板嘴形正面不在本視角直接可見，但正式固定圖以背街及實支腳/可換景板分層優先，研究容許靜態正背代表態；可另層加入正面、開合門與互換板，不需重製。構圖視野、透視、光色及人物操作留白皆佳，無文字、人物及強制舞台。
-- 獨立審查首次→最終：B→B。岩臺灰瓦墨紅柱、虎眼窗、背面三圓招牌及空工作庭、側廊和可放物的固定架完整。左側局部固定灰板背面有補痕與落地支腳，能表現雙面特徵；其支腳基座固定，若後續要移動同一塊板或開啟畫中木門，須用獨立層遮換，輕微增加接合需求但不妨礙背景採用。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:53:14.864Z／2026-12-25T05:55:40.519Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：A；初次生成／局修／重製：1／0／1。
+- 自檢：實看原大1254×1254與原／新並排，改由實際側廊深處橫向穿過固定大貨架背側望向工作庭。貨架三層實在的木平台、柱腳石座、交叉斜撐、木榫釘清楚，無可移景板；屋簷、墨紅柱、灰色瓦、虎眼形窗、真裝卸大門與窄門、厚石牆通口與遠街分離。右側牌背僅局部可見，非需完整突出者；工作庭寬空，冷簷影對暖自然光，非舞臺。。新舊圖比較：舊圖正面露天廣場與右後遠街線，初版仍是相似骨架；新圖大半由廊簷、實柱與近身三層固定裝卸架包覆，橫向看見對面背屋的真門與街口通行，街不再成主導消失點。固定功能體與同院風格保全，構圖差異實質提升。。
+- 獨立品質審查：C→B；重製圖從固定遮棚和側廊內側看工作庭；左側大木裝卸架真支腳四落地、交叉撐及空層可見，柱、牆、大小門窗、虎眼窗、灰瓦屋與右側街口都存在。不把可換景板固定畫入，留中央空地。街口所見稍窄，但仍可辨內庭與真實街道銜接。。
+- 獨審新舊比較：原圖與首個候選仍是空庭遠街的相近骨架，第二次重製以側廊內置攝影點、近固定裝卸架、柱樑框景、正對工作屋背門，視線由道具構造開始而非遠街。原稿強調的真實場務功能可直接讀到。；構圖：C實質新空間視角，架體背面的實體木撐結構與放物面、室內外界線成主要特徵。；光照：遮棚暖陰相對日照工作庭，灰瓦、紅柱、石坪均清楚。；採用理由：重製後達成場務生活的場景構圖，無需依賴臨時景板。遠街比原略少但開放工作庭研習仍成立，故B替換；首輪C的原因完整留在priorReviews。。
+- 生成至送審UTC：2026-12-25T06:43:05.749Z～2026-12-25T06:50:24.300Z；最終獨審UTC：2026-12-25T06:51:44.461Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；520,508→428,460 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: stylized-concept. Asset: full native square 1:1 opaque detailed semi-realistic painterly fantasy RPG environment background, no characters, legible text, watermark or interface. Single image, no frame or collage. WanDao Performance Academy, 下場城・雙面長街, the recurring study background. View from the street-edge OPEN work courtyard toward winding flagstone street center and distant grey violet windy hills. Town sits on joined pale worn stone terraces. Real permanent masonry houses, charcoal blue-gray tiled roofs, deep wine-red wooden columns, visible actual rear doors in stone walls, covered empty side corridor, fixed low walls, sturdy awning support columns WITHOUT movable canopy cloth, straightforward permanent racks and wooden support structures anchored to ground. The city is warm, inhabited in architecture yet unoccupied at this moment: its visible backsides are charming: one window shaped like a painted tiger's eye incorporated in fixed window frame, unobtrusive small hanging fishball motif sign shown from its plain patched unlettered wooden backside rather than the pretty front. At side edge of workshop, a single static fixed-in-place illustrative curved gray stone/wood panel cross-section with old patched backside and obvious wooden bracing/feet, showing the opposite side painted as part of a mouth. This stays a fixed wall-side decorative example, not movable scenery blocking the open work yard; rest of the movable performance panels, props, boxes, canopy cloth, NPCs and temporary constructs must be separate layers and NOT painted. Large unobstructed empty courtyard lower center/midground, actual stone street remains visible and extends into distant natural slope rather than a fantasy portal. No theater stage, no show, no human, no crowds, no readable words. Rich terracotta and muted slate, subdued natural wood, refined architectural detail, warm afternoon light, easy visual depth and physically coherent construction. Enough quiet negative space for use as game background, all landmarks visible in square format.
+Create new square refined semi-realistic fantasy game background in original performance academy's warm stone, dark red structural timber, grey tiles and mountain town look, but a clearly DIFFERENT camera composition. View from INSIDE a long rectangular open rear-of-house working court toward real street heart, look across the back of fixed loading facilities, not straight down a generic shop lane. Asymmetric broad cross-court composition: close on left, actual solid stone walls with tiger-eye window, timber pillars and the backside of a permanent narrow wooden A-frame rack with visible old bracing, repaired joints, empty attachment slots, fixed supports firmly grounded; no movable scenery panels painted in. Side roofed arcade with columns leads across courtyard, a broad clear middle floor for work and character overlays. Across middle ground a genuine open passage revealing street heart and terraced mountain slope beyond; moon-shaped permanent structural brackets show workshop purpose. Fixed low walls and genuine loading doorframes, grounded architecture. Fishball shop sign BACK only, no legible text. Soft natural warm afternoon, real warm sunlight and cool stone shadows, NOT theatre spotlight or stage curtain. Modular scenery, movable scenery panels, performers, doors in action, props, cloth, tools, people all excluded. No text, UI, watermark. Match original quality and same locale, don't recreate frontal original. 1:1 square full illustration.
 
-沒有局修或重製。
+【獨審C後整圖重製提示詞】
+Create a BRAND NEW native square 1:1 high quality refined semi-realistic painterly fantasy RPG background, not a street perspective and not an alley. Place: 下場城・雙面長街 backstage working courtyard (performing arts academy in warm natural red timber, grey curved tiled roofs, pale rough-cut ashlar stone, occasional red-leaf maple, Taiwanese/East Asian fantasy architectural vocabulary). CAMERA FROM DEEP INSIDE OPEN SIDE ARCADE LOOKING ACROSS courtyard WIDTH at 90 degrees to street, beneath a shadowed ceiling with two or three red wooden columns physically supported on stone footings. The building is a TRUE BACK-OF-HOUSE workplace, not stage. Close left quadrant occupied by a LARGE FIXED INDEPENDENT LOADING/PACKING RACK of aged freestanding timber, box-like horizontal shelves with thick boards clearly parallel to ground and useful for storing items, securely joined to visible posts, back cross-braces and wooden diagonal bracing on four solid stone pedestals. Clearly visible one low empty horizontal loading shelf extending into view and two further empty shelves above, camera sees the BACK and SIDE of it, not a ladder and not just an A-frame leaned against a wall, no movable scenery board. Permanent rack slots and repaired wood demonstrate real construction. Lower center and right remain broad clear flat flagstone courtyard for NPCs. Across this open court, show long side of BACKS of several grey-tile red-pillar stone houses, true loading doors in stone frames at varying heights, fixed shallow loading step, tiger-eye-shaped window, short low masonry wall. One wider opening to far right reveals depth through a REAL thick wall opening to the inhabited town street and tree hillside SIDEWAYS, not vanishing point down a street. Fixed roof arcade partially encloses left and overhead with real architectural depth. A fishball sign may only be seen edgewise from behind beyond the opening, no writing. Composition MUST be mostly lateral workspace, rack physically dominates left with actual empty platforms, broad well-lit stone working courtyard across the middle with sunlight and atmospheric warmth, avoid symmetrical open plaza and generic street taper. Soft amber natural afternoon, cool roof shadow, material texture, lived-in calm. No people, floating elements, ladders, propped movable panels, theatre stage, stage curtain, movable props, crates, objects on racks, lanterns, text, logo, UI, watermark. Preserve fixed locations and physical supports and the original East Asian mountain-town atmosphere with distinct geometry.
 
+**首輪獨審紀錄**
+
+{'finalSelfGrade': 'B', 'notes': '固定灰瓦紅柱、虎眼窗、背向魚丸牌、木支架石腳及真實固定門框、空側廊、矮牆與平坦工作庭全在；遠方街心由開口可見。支架為固定接觸，不畫活動景板；輕微仍有同院普通木石街色語彙，非缺漏。', 'comparison': '原圖廣場平視兩排房屋，後台僅左小支架；新圖側廊從近左跨至中景，空架和虎眼窗近身高辨識，真正工作場所厚度可讀，遠街門洞不再只是中央巷線；保留院內材色相容。', 'endUtc': '2026-12-25T06:48:38.456Z', 'independentReview': 'C：原骨架仍近似、固定裝卸架消失，木框像靠牆梯。'}
+
+獨審前次紀錄：[{'id': '35-02', 'grade': 'C', 'verdict': 'fix', 'notes': '原圖與新圖皆為灰瓦墨紅柱的開放工作庭、虎眼窗及木架。新圖左大木框接地但呈貼牆梯架，原圖右側放物架消失。地面與遠街依舊是主要畫面骨架。', 'comparison': '新版本放大原已有左側支架與窗，遠街稍右移，但原圖本來已包含左側景板背面與右側工作架；新版減少了可見的後台場務資訊且仍似普通街庭。', 'composition': 'C未充分達成新空間觀看骨架，建議以側廊／工作庭內看獨立固定空架背面為第一主角，露出實支腳、掛點、放物裝卸架，並同時看到街屋前後厚度及真正街心，不固定可換景板。', 'lighting': '暖日與柱下陰影自然，光色本身合格。', 'reason': '關鍵創作目標是雙面場務工作而非普通市街；新構圖未足夠勝原，應進一步改造觀看位置，非單純拉近。', 'timeUtc': '2026-12-25T06:49:11.979Z'}]
 
 ### bg-35-03｜黑溪洗手灘
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：低木橋受力構造可信、真實透亮溪水清晰可見深色帶長紋岩床與少量細礫；近石灘、樹蔭、遠灰紫尖岩和紅褐山地連結同院地色，空景安靜而有可坐空間。沒有演出物、野餐物與人物、鳥類或魔法；與大斷崖及城市構圖明顯區隔。
-- 獨立審查首次→最終：A→A。低木橋橋腳實際接入淺溪床、前景深色岩灘細紋與樹影、清水和遠方灰紫尖石皆清楚，水中深色片岩未誤成墨池。構圖安靜自然，保留休憩或後續物件另層的空間。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:53:14.864Z／2026-12-25T05:54:32.075Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
+- 自檢：低橋支柱、真溪及黑底長裂紋、紫灰石、樹蔭完整。底部平坦黑石灘可容人物與安靜停留；細亮石紋及水中光折是普通材質反射，不是魔法或墨水。新景遠峰天空較少，仍可見灰紫遠石與綠蔭，為可接受代價。。新舊圖比較：原圖是大樹前框、石灘水面低橋遠山；新圖黑石裂紋和透水岩床成主角，橋透視更近且有真支撐，景觀由遠望變作材質近身體驗；靜態休閒性保留，不依演出。。
+- 獨立品質審查：B→B；完整觀看：黑岩長裂紋、透明普通溪水、低木橋與真實落地支柱、灰紫尖石和樹蔭均在。無人、野餐道具、鳥及固定奇幻動效。遠景天空顯著縮小但尖岩、樹影仍可辨。。
+- 獨審新舊比較：原為樹冠中景橋遠山的典型河景，新為近水黑石紋與透明水直接貼身對照、木橋橫跨高位，與普通水岸風景有辨識差異；原休閒樹蔭未失。；構圖：C實質降低觀看重心，削弱遠山天空比重，黑石裂紋直接連到近水透明底，構圖主體改換；保留可站坐平灘。；光照：午後柔光與斑駁樹影自然，水石分明。；採用理由：大幅改善原類型化低橋水岸視線，同時保留安靜日常；開闊遠景減少但不影響功能，故B可替換。。
+- 生成至送審UTC：2026-12-25T06:43:05.749Z～2026-12-25T06:48:38.456Z；最終獨審UTC：2026-12-25T06:49:12.264Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；455,866→431,050 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: stylized-concept. Asset: native square 1:1, opaque, detailed semi-realistic painterly fantasy RPG environment background. WanDao Performance Academy 黑溪洗手灘, a tranquil natural creek where work has stopped. Broad low open horizontal viewpoint from a shallow stone beach, across clear natural creek with visible BLACK stone bed and long subtle mineral vein fractures like brush lines in dark rock. Water is transparent ordinary fresh creek water with beautiful natural highlights and revealed pebbles, NOT black ink or magic liquid. A simple low fixed wooden footbridge with coherent sturdy legs rests right above the water, crosses the creek from the beach toward far bank, behind it distant weathered gray-purple pointed rocks and soft green trees, their silhouettes rust-red canyon foothills beyond. Warm broad sunlit black flat rocks invite someone to sit; tree branches cast cool comfortable shade along one side of the beach. Muted silver violet, charcoal, muted green, warm ochre accents, sunlit clear afternoon water and an understated intimate pastoral mood. Low airy uncluttered composition differs from monumental canyon and city, ample stable flat bank for story characters later. Only natural permanent features and the bridge, no humans, wildlife, boats, picnic objects, stage objects, buildings, floating artifacts, magical symbols, theatrical machinery, text or watermark. Render crisp material details, natural perspective, physically solid shoreline and bridge; subtle water appearance as static background, dynamic ripples/birds/light elsewhere in game. Single image, no frame or panels.
+Create a truly new square 1:1 refined semi-realistic fantasy game environment painting from the SAME black creek laundry bank, not reuse the far bank-and-tree template. Afternoon quiet sunlight. Camera from CLOSE to the black stone bank slightly above stone level, looking longitudinally along the creek's near BLACK ROCK vein network and toward the original LOW WOODEN FOOTBRIDGE (same setting; central bridge seen obliquely, bridge's dark low underside and posts visible, NOT a huge bridge). The black riverbed made of solid charcoal slate cracked like long elegant black calligraphic brush strokes is clearly visible THROUGH CRYSTAL CLEAR SHALLOW water, water is normal not ink. Composition uses a broad diagonal black rock shelf with safe flat standing area in one foreground side, low water down the other with translucent green-blue daylight and refracted stones; grey-purple pointed rocks beyond, cool green tree canopy only at far side edge, no enormous framing trunk. Quiet natural rest stop, not epic waterfall or magic. Black stone textures and clear current dominate over distant mountains. Fixed rock beach, low bridge, tree shadow. No bird, figures, utensils, picnic objects, stage objects, magic, signs, text, UI. Material quality and pleasant feeling as original; don't repeat tree bench water mountain montage.
 
-沒有局修或重製。
+## 正式圖片尺寸、容量、轉檔規格及來源
 
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-35-01|1254×1254|517,820|`633d81d521d8370d1dd10ffea72eeb1ba6feb01279a97ba1a60e6875cb00d2d8`|3,408,795／`eb505b4d77d5fb595e4a9c482510c315d499ef3992a814beade2834e152a0956`|
+|bg-35-02|1254×1254|428,460|`6bd73b1809ccd2b330684f8224279ac7b878852f10f6e5ab07c641e0cff8b662`|3,008,427／`0b6a53e417376e604da86f3b036dbf730085e7ae3fdd9b7aed52f71ff6f2e55b`|
+|bg-35-03|1254×1254|431,050|`31e4521d5666fd37bf28b46074b1ae9e2310189bce6532f1543fa656a2c7c940`|2,984,249／`71bb37b7443cb1d1f2f226e1fd009cf5d3f80b1e9fad7b4a7b9348e03964dfcd`|
 
-## 獨立審查及院內／跨院辨識
+本院正式三景容量 1,494,194→1,377,330 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-獨審時間（UTC）：2026-12-25T05:57:08Z～2026-12-25T05:57:35Z。逐張實際觀看並比照原稿及第06批，A2、B1、C0、D0，均可採用。銀背谷的觀眾岩瓣、雙面長街的後台支架與工作庭、黑溪的半自然休憩水岸，三者不是前台戲院套版；紅砂岩、灰紫礦石及墨紅木質連貫。相較音樂院的空心山與天然礦絲，表演院著重可辨岩瓣接面及真實背面構造；黑溪特別保留不需演出的生活場域。
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-35-01|1254×1254|3,408,795|517,820|`633d81d521d8370d1dd10ffea72eeb1ba6feb01279a97ba1a60e6875cb00d2d8`|`eb505b4d77d5fb595e4a9c482510c315d499ef3992a814beade2834e152a0956`|
-|bg-35-02|1254×1254|3,302,378|520,508|`e248b8afbfb9344c3ee23c16cf28dcbe8f4c347b2ab270469cc06742c6f31e28`|`d3456b0e795e4f024930f503157d1acd400223d9a7b90fc0603571e2508cebc9`|
-|bg-35-03|1254×1254|3,042,875|455,866|`da2a0e9153a893b4187b0fcf1bb03c682965d4dda18861e210fd0591ddb692b3`|`0cc58b079f8f3548efc420fb9762ed2afc8f648b54959eb67f9b04259fc48e6f`|
-
-本院共1,494,194 bytes（原PNG 9,754,048 bytes，節省84.68%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `663d6e20be2eb0cef93790c854f9f3e9af0aa5d8`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:58:08.725703+00:00／2026-12-25T05:58:12.776473+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/35/README.md)。
