@@ -1,11 +1,11 @@
 # 住宅背景｜素材規格、配置及生產紀錄
 
-**40棟住宅文字規劃外部A通過並正式結案；40／40張正式住宅背景生產及基本自檢完成，尚待另案獨立美術審查。** 既有120代表場景維持已結案狀態；NPC0／80，暫緩。
+**40棟住宅文字規劃外部A通過並正式結案；40／40住宅獨立美術改善及內部驗收完成（A36/B4/C0/D0），指定11棟實做、10張擇優替換、1張保留原圖；等待ChatGPT外部複核及使用者正式結案。** 既有120代表場景維持已結案狀態；NPC0／80，暫緩。
 
 ## 權威與責任
 - [住宅美術與配置規劃](../../research/art/住宅美術與配置規劃.md)為唯一40棟詳細設計、候選來源、擇優理由與驗收依據；不逐棟另開規劃文件。
 - [遊戲玩法構想](../../遊戲玩法構想.md)第八節金錢與收藏（純外觀、購買永久持有、同時一棟、休息／自由活動免費切換、不影響能力戰力、不得出售）；[介面](../../docs/11-介面設計規格.md#ui-home)與[商店](../../docs/11-介面設計規格.md#ui-shop)的住宅層獨立於主角。
-- [residence-index.json](residence-index.json)唯一正式配置與預定路徑；[manifest.json](../manifest.json)唯一實際素材主表，屋景按每筆 status／reviewStatus 明確區分已生產基本自檢與尚待獨立美術審查；不把這40張視為獨立美術驗收通過。兩者權責不同，索引不表示成品可用、亦非正式商品售價或遊戲執行階段資料格式。
+- [residence-index.json](residence-index.json)唯一正式配置與預定路徑；[manifest.json](../manifest.json)唯一實際素材主表，屋景按每筆 status／reviewStatus 區分內部驗收與尚待外部複核；不把內部驗收等同外部複核或正式結案。兩者權責不同，索引不表示成品可用、亦非正式商品售價或遊戲執行階段資料格式。
 
 ## 編號與命名
 - 住宅編號以兩位數字串01～40；ID `residence-NN`；正式圖片根目錄相對路徑 `assets/residences/NN.webp`。六階分別01～12、13～22、23～30、31～35、36～38、39～40。不綁定院號。
@@ -20,7 +20,7 @@
 
 使用者15:30確認文字外部A及正式授權一次完成全40棟，不另試作；15:31補充改為本地分批匯入、保存進度及一次正式Git提交。沿用精緻半寫實奇幻原生完整1:1背景生產，**逐棟實際看圖基本自檢、發現明顯問題立即修正或重製**；本案不安排獨立ABCD美術審查，不進行完整40棟橫向評級；跨階及全校辨識度、正式獨立美術審查等僅於使用者另行授權後進行。逐圖原生PNG保留，Pillow Q90／method=6有損WebP，不縮放、裁切、調色；200～500 KB為參考非硬上限。逐圖實際核對解碼、尺寸、格式、容量、SHA-256並觀看轉檔畫質；中央附近自然乾燥站面為自檢方向，尚未實際主角深淺衣裝疊圖。PNG、比較圖、失敗圖不上Git。主協調者將合格成品依實際完成順序分批存入本地正式路徑，更新本地素材主表及真實紀錄；成功讀回該批後清理其已驗證暫存，若中斷只接續未完成住宅。40棟全數完成後一次提交與遠端讀回；不分院、不分階級提交。保持ID、名字、階級、路徑，原圖重製僅在本次基本自檢未通過時。後續正式美術審查不得將本次基本自檢等同正式ABCD評級。
 
-## 正式匯入統計
+## 首次正式匯入統計（歷史）
 
 - 基準提交 [40bc738486bbc7c9c9395e54afd419784bec7c2c](https://github.com/franksky1207/wandao-stories/commit/40bc738486bbc7c9c9395e54afd419784bec7c2c)。正式文字規劃外部A通過，已結案；120案三作者與兩個階段審查5份原稿改由[規劃固定Git入口](../../research/art/住宅美術與配置規劃.md)追溯，已確認固定原稿可讀且保持完整。
 - 40張住宅背景／六階12／10／8／5／3／2；原生尺寸分布 1254×1254：40；初始生成40、局部修正1、整張重製0，總生成呼叫41次。
@@ -393,12 +393,31 @@
 - 原PNG SHA-256：b4781d1e7dddcadd441513eef8d86ad4ca7ba9824424942410e11da1256fe1fe；WebP SHA-256：3597f1c8902f6287a5dcdf3a34c24fcc2e90a5095781e7966e2f5be950cd5618；原生1254×1254，Q90／method=6。
 - 生成提示詞：Create a native full square 1:1 PNG background for WanDao Academy fantasy RPG. Highly polished semi-realistic fantasy illustration, painterly with architectural material detail and credible perspective, not photorealistic or cartoon. A genuinely lived-in, exclusively private home, no public corridor, vista platform or museum. Compose for a separate full-body character approximately 55–60% image height: empty unobstructed dry solid floor in lower center foreground, sensible foot placement and a calm middle-value lower-middle backdrop for head and shoulders; main feature to sides/upper half. No humans, silhouettes, letters, logos, UI, watermark, frame. One continuous scene, not collage. Tier-SIX LEGENDARY luxury home, opposite to the airy engineered sky residence: PRIVATE HUGE mountain interior natural spring estate, warm sun and jade greenery inside solid mighty mountain. Close oblique eye-level slight upward view from residential platform. Massive creamy-white ancient-looking rock petals and thick overlapping organic stone arms occupy upper left; warm golden real sunlight streams through a skylight opening high left. Huge green jade veins and orange jade seams within actual thick bedrock, layered private emerald lawns and ascending gardens follow irregular stone strata to upper right, interspersed supported residential terraces using solid joined thick brown floral wood and rock beams. Comfortable complete home living areas with lounge seating to the sides, wide private garden lawns on right. Center-lower flat dry brown stone floor with subtle terrazzo jade vein patterns, quiet uncluttered standing zone. Staggered asymmetrical depth, no central pathway. Absolutely no conventional cave of glowing crystals, temple, altar, portal, public tourist site or palace of gold; incredible scale of whole-mountain enveloping architecture, heavy rock, blooming nature, cream stone, ochre, jade green warm golden light. A private earthbound spring world, no sky panorama.
 
-## 2026-12-25｜獨立實圖審查及橫向研究
+## 2026-12-25｜獨立實圖審查及橫向研究（歷史，外部A通過）
 
 前批生產與匯入流程經ChatGPT外部A級通過。本次另完成40張逐圖獨立美術審查（A30／B7／C3／D0）、匿名六階價差及40棟橫向研究。整合建議原圖保留25、可選擇改善11、局部修正2（33、36）、整張重製比較2（09、20，非D級或必換）；待ChatGPT外部複核、使用者裁決。詳[全校40棟住宅橫向美術研究](../../research/art/全校40棟住宅橫向美術研究.md)。本次未改圖、未修改素材主表或正式配置，40筆仍待正式美術驗收。
 
 ## 停止點
 
-40棟基本生產與獨立實圖研究已完成；待ChatGPT外部複核及使用者裁決，再另行授權修改及正式驗收。未完成主角實圖疊圖或裝置載入效能驗證、不鎖定正式商品售價；不自行進行NPC生產、其他美術或遊戲程式與網站部署。
+40／40住宅獨立美術改善及內部驗收完成（A36/B4/C0/D0），指定11棟實做、10張擇優替換、1張保留原圖；等待ChatGPT外部複核及使用者正式結案。未完成主角實圖疊圖或裝置載入效能驗證、不鎖定正式商品售價；不自行進行NPC生產、其他美術或遊戲程式與網站部署。
 
 本次實際作業至內容封存 2026-12-25T07:37:52.931579+00:00（自15:30:44 UTC+8起，428秒），生成、自檢、分批本地匯入含平行交錯，不重複累加；最後提交及遠端讀回耗時在完成回報補記，不另作Git提交。
+
+
+## 2026-12-25｜11棟改善及全40棟最終內部驗收
+
+40／40住宅獨立美術改善及內部驗收完成（A36/B4/C0/D0），指定11棟實做、10張擇優替換、1張保留原圖；等待ChatGPT外部複核及使用者正式結案。11候選全部實做，採用07、09、14、20、21、22、30、33、36、39；保留27。原圖固定Git 8b8ce1c25dd7856ac523f071b778dfe35bf197d1。初次改善11（原圖局修3、重構8），追加局修1、重製1，總呼叫13；住宅14,174,976 bytes，160背景73,097,320 bytes。現行主表權威；[逐圖自檢、提示詞、獨審、最終盲評與構圖統計](../../research/art/全校40棟住宅橫向美術研究.md)。4→5盲評平均差仍未改善；39/40均6。原生1254方圖Q90／method=6，不提交原PNG。未完成真主角疊圖及實機。
+
+|住宅|擇優|品質|現行WebP bytes|SHA-256|
+|---|---|---|---:|---|
+|07 海鹽藍門房|新圖|A|435,594|0373a436ae275c9db1fe48c4897ad2bf7466354bd9a6a674f41e6312e712d35e|
+|09 蛛絲清風閣|新圖|A|474,450|5733b9b332a2b4b0e97a6f26a2859c597702ec164158833a4de4303cb46cc5fa|
+|20 黑柚私室|新圖|A|355,660|c356f6a692623e128038da71ee748db57aa3bab583fbe0d01efdcec03f7bb021|
+|22 風孔砂居|新圖|A|333,346|75a458c4beec7d5e37c671756fc238eb7e9c6e06e17408ec239407961db5c4ac|
+|27 晨宴長桌居|原圖|A|337,456|ff89bc6c0d0eb1ae066a2e29488bd22ae1b2e963b6941ac7d2edfe006488f28e|
+|30 晶礦袋宅|新圖|A|262,106|78cdc7712b421755290cc25a48e21141f94921cb2d6d69384bc35f7220084ced|
+|14 琥珀光籠|新圖|A|214,930|0fddeb7bfda8c9eff0dac0bfc5449a7156104defd7b728432fb30e2311ba1dfc|
+|33 銀弧鏡井宅|新圖|A|318,198|463a39e118217c8d2fcc51f7cc8f73878f4f37ea2099fce05b537332ab9cc894|
+|36 倒懸虹苑|新圖|A|351,948|798e191fa96b940b4922ad6cb3f0af3583eb597dfad1c0fe8c9127debef634af|
+|21 藤編風箱居|新圖|B|509,760|60a739226e3fd0c1ed8ec60ac67166398ee4ea2e69ae4fc7a6ddeae2824fe85a|
+|39 蒼穹鯨舟|新圖|A|292,426|1743f48d8a4176458e892f76b8d9b73b08969de3910245d2e83d768f8320208f|
