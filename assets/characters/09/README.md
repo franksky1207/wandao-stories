@@ -69,3 +69,16 @@ Pose: weight settled, feet separated naturally, torso turned just slightly; one 
 本院工作起始UTC 2026-12-25T12:41:30Z；自檢完 2026-12-25T12:47:09.292Z；獨立審查 2026-12-25T12:48:28.119938+00:00；正式轉檔及合成 2026-12-25T12:49:15.176129+00:00～2026-12-25T12:49:29.573455+00:00（14.4秒）；最後實看 2026-12-25T12:51:07.987528+00:00。內容封存 2026-12-25T12:51:19.813117+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計507,992 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；待整批橫向辨識度及外部複核。
+
+## 21位NPC改善工程｜本院擇優紀錄（2026-12-25）
+
+使用者22:45:06依第二輪外部A正式授權，基準 `99ba8cbd91820854540e60c4673c58b4b7bf14b1`。[全校研究及第二輪規格](../../../research/art/全校80位NPC橫向美術研究.md)。本節保存本輪初次候選、局修與整張重製操作紀錄；上方六批生產歷史不覆蓋。未列入本輪者不修改。
+
+### 紀長橙（npc-09-02）
+- 首輪B／第二輪P2，原建議局部修正。實際嘗試1次：整張重製0、局修1；UTC 2026-12-25T14:47:24.301Z至2026-12-25T14:48:55.173Z（生成與自檢，並行時間不相加）。
+- 嘗試1（局部修正）：Edit locally the attached full-body transparent NPC, keeping same pose, height/proportion, body, orange-brown cropped jacket, charcoal high-waist loose trousers, yellow and dark green mismatched shoes, red/blue hip pouch, map and used drawing stylus, and the exact refined semi-realistic Japanese fantasy painted rendering. This is a late-young-adult male articulated ringfolk surveyor. ONLY modify eyes, brow, facial proportions, hair details, and stylus holding hand. Face: give slightly straighter brows, somewhat higher cheekbones and a slightly broader lower jaw, distinct straight hair swept a little back with one separated lock on the forehead, without making him older, adding facial hair, or removing the friendly calm expression. Hand holding stylus: show exactly five long fingers, clearly segmented natural articulated finger joints and flexible wrist, slightly spread toward the player, believable stable pen grip at the map edge, with subtly contrasted materials/light clarifying each joint, no extra finger or joint, no odd bend. Keep map-holding hand anatomically coherent too. No other redesign. Keep the same full-body composition and entire silhouette, transparent actual alpha background. NO colored glow or gradient behind character, no drop shadow, no lettering, no background, no clipping.；UTC 2026-12-25T14:47:24.301Z→2026-12-25T14:48:55.173Z。
+- 生成自檢：實看輸出全身及深底合成：眉形較直、下顎稍方、單前額髮束、髮型向後梳與10/33/40清瘦組差異增強；持筆手降至地圖緣且五指可推知、四指分節輪廓可辨、拇指於持筆遮擋面，另一手指節亦完整；保留橙褐短外套、灰高腰褲、異色鞋、窄紅藍袋、原比例及地圖。RGBA實際背景為透明，非預覽中的RGB光暈，alpha>=8非零占27%，邊緣高alpha髮絲完整，極低alpha至頂邊屬抗鋸齒，未裁切縮放。待獨審比較是否淨提升。；透明補邊：無，保留原生1024×1536。
+- 獨立擇優（主協調者（未參與生成），未參與生成；UTC 2026-12-25T14:52:42.176971+00:00）：B，保留原圖。新舊全身／頭手近照及雙底比較：新梳髮和面容些許明朗，筆朝地圖斜向更合理；但舊長節指展開更可辨，橙衣、異色鞋及紅藍袋原已呈現佳，縮圖新臉差異小且持筆手收斂後本體節環特徵並未更鮮明。原圖品質、種族辨識和生命感優勢不輸新圖，非重大修復，保留原圖。
+- 原正式WebP保留不改：216,270 bytes、SHA-256 `1fab9524f235efb1bd0782a7008951e4c9b9d867cc37dec1c669be74dc62bd5a`；未採用候選僅作研究，依使用者指示不進行重複正式技術驗收、不提交候選。
+
+本院無替換與新素材技術驗收。

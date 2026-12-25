@@ -62,3 +62,18 @@ local-edit：Apply a very limited edit to the exact reference full-body transpar
 本院生產UTC起始 2026-12-25T12:24:40.836Z；兩人自檢完成 2026-12-25T12:29:19.635122+00:00；獨審 2026-12-25T12:30:06+00:00；工具轉檔及合成 2026-12-25T12:30:24.747593+00:00～2026-12-25T12:30:42.784602+00:00（18.04秒）；實際看圖驗收 2026-12-25T12:31:43.089115+00:00。同院兩個角色生成可交錯／並行，不累加為實際院別牆鐘。內容封存：2026-12-25T12:32:08.192664+00:00；提交與實際遠端讀回耗時由整批統整紀錄補記。
 
 採用WebP 2張共772,728 bytes；主協調者集中更新主表與院別README、單院提交及遠端讀回；不寫共用索引配置、不提交PNG、比較圖或暫存物。待整批橫向辨識度檢查及ChatGPT外部複核，不自行開始下一批。
+
+## 21位NPC改善工程｜本院擇優紀錄（2026-12-25）
+
+使用者22:45:06依第二輪外部A正式授權，基準 `99ba8cbd91820854540e60c4673c58b4b7bf14b1`。[全校研究及第二輪規格](../../../research/art/全校80位NPC橫向美術研究.md)。本節保存本輪初次候選、局修與整張重製操作紀錄；上方六批生產歷史不覆蓋。未列入本輪者不修改。
+
+### 羅小石（npc-02-02）
+- 首輪B／第二輪P2，原建議局部修正。實際嘗試1次：整張重製0、局修1；UTC 2026-12-25T14:47:24.300Z至2026-12-25T14:49:36.825Z（生成與自檢，並行時間不相加）。
+- 嘗試1（局部修正）：Edit the attached transparent full-body fantasy game NPC locally, preserving the original composition, all existing clothing, pose, hands, feet, tray, paper fish, colors, materials, scale, and body proportions. This is Luo Xiaoshi, a cheerful young adult male rockfolk shopkeeper. The ONLY targeted modification is the face: lighten the deep folds around brow and lower eyelids, vary the cheek stone planes to convey energetic young adulthood; convert the dark bulky beard-like zone into short, coarse, integrated shallow rocky stubble markings, not hair, while preserving the original exuberant smile, amber eyes, rocky face and strong nose, double pale golden rock streaks on scalp, and dark blue stone fins by ears. Do not smooth skin into human skin or age the character, do not redesign outfit or accessories. Keep exact same framing and full body with transparent real alpha background, no glow, no shadows or set, preserve both feet, hands, and all outline. High-fidelity refined painterly semi-realistic Japanese fantasy character rendering as reference. No text/watermark.；UTC 2026-12-25T14:47:24.300Z→2026-12-25T14:49:36.825Z。
+- 生成自檢：實看整圖及深色合成：石面下巴厚黑鬍改為短粗岩刻刻紋，眉眼下折較輕而仍有成熟岩面層次、琥珀眼微笑不變，年輕感增加；保留頭頂淺金雙岩紋、深藍耳岩棱、磚橘背心、褐長褲、油亮木盤、紙魚、原手勢及壯矮身材；岩質面、手臂、手指與五官清楚，雙足完整。原生RGBA 1048×1501，alpha>=8可見bbox (51,27,967,1476)，輪廓安全，深底無可見雜色殘暈。無補邊、裁切縮放。待獨審比較是否淨提升。；透明補邊：無，保留原生1048×1501。
+- 獨立擇優（主協調者（未參與生成），未參與生成；UTC 2026-12-25T14:52:42.204155+00:00）：A，採用新圖。新舊頭及全身並排，眉眼更開展年輕，厚深岩鬍轉淺短岩刻，仍有明確下頷粗石鬍紋、金雙紋、藍石棱及豪爽招呼。原磚橘背心、木盤、手腳、石頭肌理均保留；深淺底看無裁切殘底。以原年代設定更清楚而非抹平岩身。
+- PNG來源 1048×1501、1,938,592 bytes、SHA-256 `0e4d923ae8b6b1f91b1382ed6635e95f041f000f1e5ad7a010207cbd876bcd86`；正式Q95 WebP 413,334 bytes、SHA-256 `b966c2682ade0bdcb1b5a68610b9fa40749df81ee47fdc797b0ed824d8aa39f6`；與PNG alpha逐像素差異0、有效bbox相同，原WebP 493,398 bytes，SHA-256 `c9a1eb547b648f0da816487f6773c04f201a764b4745c4ee770b1296f9e9cf2f`，由基準Git歷史保留。
+
+### 本院正式採用者技術驗收
+- 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "02", "id": "02-02", "reviewer": "G6 技術實看（非擇優）", "start_utc": "2026-12-25T14:53:00Z", "end_utc": "2026-12-25T14:55:05.248855+00:00", "pass": true, "viewed_scene_images": 9, "viewed_compare_frames": 4, "scenes": ["02-01夜景平臺，羅小石雙足完整落地，橙背心與岩面輪廓清楚；雙人分立，對話05亮度差無邊緣異常。", "02-02街道階梯，單人及雙人皆腳踏階面無穿入牆柱，木盤與伸手輪廓完整。", "02-03谷地斜岩台，足在深藍岩台，背景較暗仍辨識石質與衣色。"], "visual_alpha": "實看PNG及WebP深淺底四格：人物、髮絲、手腳及物件完整，無可見白黑邊、色暈或不透明背景；輕微低alpha提示不構成可見瑕疵。", "size": [1048, 1501], "format": "WEBP", "alpha_identical": true, "alpha_differing_pixels": 0, "visible_bbox": [51, 27, 967, 1476], "warnings": ["Low-alpha pixels extend beyond the visible bbox; this is a measurement, not a cleanup instruction."], "scene_warnings": 0, "overlapping_visible_pixels": 0, "out_of_bounds": 0, "position_adjustments": "原有48%壯矮比例、三景原站位不變。"}
+- Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。

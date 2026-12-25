@@ -4844,29 +4844,23 @@
       "academyNumber": "02",
       "npcNumber": "02",
       "format": "WebP",
-      "width": 1065,
-      "height": 1525,
-      "bytes": 493398,
-      "sha256": "c9a1eb547b648f0da816487f6773c04f201a764b4745c4ee770b1296f9e9cf2f",
+      "width": 1048,
+      "height": 1501,
+      "bytes": 413334,
+      "sha256": "b966c2682ade0bdcb1b5a68610b9fa40749df81ee47fdc797b0ed824d8aa39f6",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 1965421,
-        "originalSha256": "020db35d0403da1a8532259fe064cf2ce0858ee0f72d364e88a73b8311475d7b",
+        "originalBytes": 1938592,
+        "originalSha256": "0e4d923ae8b6b1f91b1382ed6635e95f041f000f1e5ad7a010207cbd876bcd86",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/02-天文學院/完整創作稿.md#L143",
-        "productionBasisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
-        "note": "原生PNG未提交Git；依正式SOP原生解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "1a86b59ba8bb447a9d80325b5f04a950dec8f123e3773ee1fbb2b5dcd51c1333",
-        "nativeOriginalSize": [
-          1065,
-          1477
-        ],
-        "nativeOriginalBytes": 2067375,
-        "transparentCanvasAdjustment": "原生1065×1477，透明上下各24px，成品1065×1525，原區直接無mask paste，保持全部RGBA像素不變；未裁剪、未縮放。"
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "c9a1eb547b648f0da816487f6773c04f201a764b4745c4ee770b1296f9e9cf2f",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -4878,10 +4872,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/02/README.md",
-        "note": "年輕成人男性岩裔、矮壯比例鮮明；頭頂兩條淺金色岩紋，兩耳旁深藍小石棱，短鬍渣形的岩脊、粗糙石身自然跨越臉/頸/手臂而不是人體戴石帽。；磚橘寬版工作背心、褐色長褲、腰間皮帶扣件固定油亮淺木盤，口袋中露出魚形燕尾月剪紙，保留本人生活趣味。開朗狡黠的露齒笑、伸手招客及一手叉腰符合熱情又愛討便宜的商人。；張開的右掌五指皆可辨（拇指及四指），左掌因叉腰衣物遮掩，沒有可見多餘、錯接指頭；足底、藍岩尖及盤完整。深淺底無明顯白黑邊、背景殘留，輪廓厚實而岩面精緻。；alpha≥8 bbox [50,24,979,1500] 四邊24px以上，保留真alpha，與許見月細長灰藍和01百面金藍瓷質分節形成文化/種族差異；與03阿川的肉身寬厚僅體形相近，但岩材質、身高比例、頭部、笑容、色調和木盤均高度區隔。；無影響採用的具體美術瑕疵；較寬矮身形的場景顯示高度應依本院三景實際疊圖調整，未把此建議當成美術缺陷。低alpha雜點只作量測，不應任意清除。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "新舊頭及全身並排，眉眼更開展年輕，厚深岩鬍轉淺短岩刻，仍有明確下頷粗石鬍紋、金雙紋、藍石棱及豪爽招呼。原磚橘背心、木盤、手腳、石頭肌理均保留；深淺底看無裁切殘底。以原年代設定更清楚而非抹平岩身。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -5058,20 +5052,21 @@
       "format": "WebP",
       "width": 1024,
       "height": 1536,
-      "bytes": 277772,
-      "sha256": "3b78d9fbc298b0e07212bb27a01f7d1e5e12b64c312ede05c03eaf0c298ccbc7",
+      "bytes": 255526,
+      "sha256": "c0500d14d571800be91931e09e1eab4dad8d6f3a3fe118f29b3bd0490ed077ee",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 2002671,
-        "originalSha256": "df26a848bc247aea1ba4b6a8700d7402de134103d876dcc96130207f0deecd93",
+        "originalBytes": 1909509,
+        "originalSha256": "29abf16dbe3fd4e7aec2dae065235d8cdc5d178d12ee93e3a682d6704fce993f",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/07-氣象學院/完整創作稿.md#L245",
-        "productionBasisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "3b78d9fbc298b0e07212bb27a01f7d1e5e12b64c312ede05c03eaf0c298ccbc7",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5082,11 +5077,11 @@
         "exact": true
       },
       "artReview": {
-        "grade": "B",
-        "decision": "adopt",
-        "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
+        "grade": "A",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/07/README.md",
-        "note": "實看1024×1536原圖深淺底全身及原像素頭髮、銀匙髮夾、半飄白雲袖繡、雙手/木湯勺及鞋部。中年黑色俐落短髮、微皺眉帶直爽笑容，深藍罩衫一袖挽起，另一袖白雲帶散去風線，棕布廚房圍裙與木勺合理呈現現為麵館店主、不做氣象法師。手部握勺、叉腰五指可讀，鞋完整，無顯著白黑殘邊；alpha≥8框(143,8,826,1529)。與彭春福同屬餐飲，但年齡性別、髮夾、雲袖、色塊與姿態差異明顯；亦不同於黎飛、柯映璧。；上下僅8/7px有效輪廓邊距，實看鞋底與頭髮無截斷；面部偏寫實仍與第二批生活職人一致，採B、不需重製。暗色07-03實景另驗辨讀。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "新舊並排及深淺底實看：原叉腰持垂勺改成側移勺、另一手端碗、身軸斜向且眼睛往另一邊看，具聽風煮麵的具體敘事；成熟笑眼、白雲繡、匙髮夾、深藍罩衫與優良布質保留。仍有圍裙但長度和重心自然，無手部/輪廓重大瑕疵，與39/40工裝組有淨提升。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -5423,21 +5418,22 @@
       "npcNumber": "01",
       "format": "WebP",
       "width": 1024,
-      "height": 1536,
-      "bytes": 346846,
-      "sha256": "d9126108c7f2d9916a00d279f1a92594ac826242fa31503d7103798c1e9e3836",
+      "height": 1584,
+      "bytes": 415400,
+      "sha256": "c7c497a7257b319b12ed742db24f1ba404f4a98d48615f11a986ee35535a3ee8",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 2198330,
-        "originalSha256": "42c5411e1a10dff54ee5063461de87d608b6701439c6169ac37f436a18665130",
+        "originalBytes": 2402859,
+        "originalSha256": "4d5e7ecf689ae8cdb428e61d715dc84c8f4092d74e6ea301ec73a83f91c4b542",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/13-靈魂學院/完整創作稿.md#L213",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "d9126108c7f2d9916a00d279f1a92594ac826242fa31503d7103798c1e9e3836",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5448,11 +5444,11 @@
         "exact": true
       },
       "artReview": {
-        "grade": "B",
-        "decision": "adopt",
-        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "grade": "A",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/13/README.md",
-        "note": "實看原生1024×1536 PNG深淺底全身及原像素蓬捲髮竹夾、手握傘把、肩掛尺、超大圍裙口袋及鞋底。低身量圓厚中年女，捲髮中夾倒置竹質夾、深墨綠圍裙有不合比例大口袋、量布尺掛兩肩，獨立傘把恰是接件工作而非魔法，握持自然。神色自信微笑而非玄學導師；和09雅絃修傘職業相近，卻由短亂髮靛藍工作袍、紅飾、持整傘的09與蓬捲髮墨綠裙、大尺與單獨竹傘柄的13形成非常明顯辨識，與其他圍裙店主同樣各有差異。alpha≥8框(138,7,853,1532)，捲髮細絲/雙鞋未裁。；上下7/4像素偏窄，實看完整，肩尺刻度僅美術細節無須可用測量；B採，不修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "新舊與深淺底並排：原叉腰舉彎柄改為兩手斜支實物折傘並沿傘拉尺，修傘生活動作與31/39/40各不同。原矮圓、蓬髮竹夾、肩尺、深綠超大口袋圖樣、成熟精明笑、手足完整；傘有補丁使原身分更鮮明。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -6394,39 +6390,23 @@
       "academyNumber": "19",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1584,
-      "bytes": 288332,
-      "sha256": "b4deec2ebcae3505443e7165e16d960f92b0f302d56a86b3f6fa38f924f89474",
+      "width": 1009,
+      "height": 1607,
+      "bytes": 280988,
+      "sha256": "2b46e35cf796d7d8a7b513d62dfca468410c6ddc449b54d68bca45b051d95bda",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 1907454,
-        "originalSha256": "f79db58001ab4f470edc868ee339c78630bc38f1f900317825eccbd6eabac840",
+        "originalBytes": 1217428,
+        "originalSha256": "d063045224d4aabdc40afb691fa75028749fc2b33755d4e3d1ed9de90df18aae",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/19-怪談學院/完整創作稿.md#L139",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "d32684f878b0f41614da04e1e6eef0a26ba922f46437703cb192035d2493834e",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 1930155,
-        "transparentCanvasAdjustment": {
-          "top": 24,
-          "bottom": 24,
-          "left": 0,
-          "right": 0,
-          "native_rgba_pixels_identical": true,
-          "candidate_size": [
-            1024,
-            1584
-          ]
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "b4deec2ebcae3505443e7165e16d960f92b0f302d56a86b3f6fa38f924f89474",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -6438,10 +6418,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/19/README.md",
-        "note": "L139–152成年人類女性，黑短髮紅色髮帶與額前翹髮、深藍工裝外衣衣角三個偏斜白小窗、手背墨痕及手持畫板，輕布袋內紙張與小石頭，神情自信淘氣不作恐怖調查者。原像素深淺全身實看、手鞋布帶與窗印完整；無殘邊及不符世界觀特效。與09靛藍修傘袍紅襟、07深藍罩衫、11理髮圍裙顏色類似但實際剪影、髮帶、墨跡與版畫完全可辨；符合本院紅木夜街、紫白林溪與石門環境。；1024×1584，alpha≥8 bbox[185,24,850,1558]，上下安全邊適度，無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "新舊及深淺底：原高舉格板、腰前肘展改成斜托寫生板、筆尖在紙上畫歪桌，眼睛下視專注，臉仍可看見。紅帶、白窗歪印、墨手、袋內紙石、布面完整，非鬼怪特效。新人物有實際創作情境而非展示模板；與26低位紙鳥和35場務另有清楚分工。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -7076,47 +7056,23 @@
       "academyNumber": "26",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1582,
-      "bytes": 320580,
-      "sha256": "96d718fc120ca9ba92625fe13ff71465252c4fca3e6625eab99b5c87d9da4f2d",
+      "width": 1010,
+      "height": 1606,
+      "bytes": 363034,
+      "sha256": "800a6c34333bde3e1fa61da1be185bde0c94bcbaed43b20b8488e4adbd98789b",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 2104323,
-        "originalSha256": "a0f531503d273bd363fe6825ce5f95da6167300e09deca49b1d92eb8ce7200f6",
+        "originalBytes": 1451314,
+        "originalSha256": "ced9ccc20e8840eaa7bf84d72675bc45fe0ed9e7b5387db87f7da23d5e93f767",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/26-教育學院/完整創作稿.md#L155",
-        "productionBasisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "619bfe1239dc54bb8bf04fa9f36391a2e635041d14517c1e60c08a998339a493",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 2126846,
-        "transparentCanvasAdjustment": {
-          "left": 0,
-          "top": 23,
-          "right": 0,
-          "bottom": 23,
-          "original_alpha_ge8_bbox": [
-            151,
-            6,
-            829,
-            1532
-          ],
-          "final_alpha_ge8_bbox": [
-            151,
-            29,
-            829,
-            1555
-          ],
-          "pixel_equality": true
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "96d718fc120ca9ba92625fe13ff71465252c4fca3e6625eab99b5c87d9da4f2d",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7128,10 +7084,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/26/README.md",
-        "note": "獨立依原稿L155–164、第07批26:1，實看候選原像素深底整圖及淺底：三十上下俐落短黑髮，左側翹撮；莓紫圍裙有實際麵粉使用痕，背後以帶固定的大木匙反彎柄完全可辨；紙鳥徽章、手持折紙圖，神情帶直率且不苛刻。非教師裝扮，雙腳、手、長匙、紙面和臂間完整，沒有可見色邊。與前40的圍裙角色以厚柄巨匙與紙鳥、異色圍裙區分。；女性偏中性俐落、不施過度女性化，符合原稿；非正式遊戲顯示尺寸，待技術合成。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實際新舊並排及深淺底：由青春型細尖臉與誇張側髮姿改為有成熟眼眶、鼻頰及下顎的約三十歲成人，溫和乾脆；低位一手紙鳥一手疊圖取消叉腰，與19／35群分離。莓紫圍裙、短翹黑髮、巨大逆彎匙、紙鳥及店員質感均保留，手紙接觸自然、全身完整、未見明顯殘底；P1年齡及姿態改善有實質淨值。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -7542,35 +7498,23 @@
       "academyNumber": "30",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1584,
-      "bytes": 268474,
-      "sha256": "da9ccd0873ea75c83d78b0ccd5384006fd3e04f7cab62f54d14e86d5566b7586",
+      "width": 1010,
+      "height": 1590,
+      "bytes": 286666,
+      "sha256": "41f0c0338173c9f86c3d90f62d818c2aaaef7a771ffe99d2a2347f0b88d0c146",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 1931942,
-        "originalSha256": "f897c47e47b6891d32290b53476d68082ab5e010e925d163b3c696843958b47b",
+        "originalBytes": 1203712,
+        "originalSha256": "95c52bed9b08f3309adc0325cdd32ee1a2b721e017a3474b6b86dfdbdd4b1777",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/30-法律學院/完整創作稿.md#L161",
-        "productionBasisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "1fb64d6c8198d966aa7e0227db85ea0a374b389de79f28a6010bf38fdac9dc7a",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 1954437,
-        "transparentCanvasAdjustment": {
-          "left": 0,
-          "right": 0,
-          "top": 24,
-          "bottom": 24,
-          "pixel_equal": true
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "da9ccd0873ea75c83d78b0ccd5384006fd3e04f7cab62f54d14e86d5566b7586",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7582,10 +7526,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/30/README.md",
-        "note": "深淺底及原像素實看：三十後半市井女性、左右故意不同而且有剪裁毛邊的短/長西裝袖、寬鬆粉色T恤、夾腳拖、亂髮團中紅藍雙色筆、兩塞滿口袋共六顆不同色印章，另手持紅色章。左手特意展示小指銅戒，原像素見無指針鐘面，手指清楚。精明咧笑與不對稱姿態，比前批工作女性與21若棠、22青霓、24田珊透過職業物件和剪影清楚區分，髮絲鞋底完整。；T恤可見較淡織紋，非完全單色；筆咬痕不清，但紅藍雙色原子筆盤髮明確，無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看新舊及深淺：原29相似高舉裸掌取消，右手中紅章確實向左手紙面施壓，非展示；眼神狡黠、30後半歲感、紅藍盤筆、異長袖磨邊、口袋彩章、左小指銅戒、拖鞋全保留，兩手握持與四肢自然。P1指定問題明確解決。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
