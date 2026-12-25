@@ -5,7 +5,7 @@
 
 ## 本目錄內容
 - [animations](animations/README.md)：演出及轉場動態
-- [backgrounds](backgrounds/README.md)：120景正式命名規格及[唯一場景配置索引](backgrounds/scene-index.json)
+- [backgrounds](backgrounds/README.md)：120景正式命名及背景量產SOP、40院各自的美術生產README及[唯一場景配置索引](backgrounds/scene-index.json)
 - [cg](cg/README.md)：特定場次插畫
 - [characters](characters/README.md)：人物立繪、表情與服裝
 - [emblems](emblems/README.md)：院徽及學園符號

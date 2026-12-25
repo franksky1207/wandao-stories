@@ -9,20 +9,45 @@
 - JSON的 `scenes` 陣列每筆含 `id`（素材識別碼）、`academyNumber`、`sceneNumber`、`name`（正式全名）、`path`（預定路徑）、`isStudyBackground`（JSON布林值）。研習直接引用同一代表場景ID，不另製圖片或副本。
 - 例：`bg-01-01`／`01/01-01.webp` 萬象大廣場、`bg-01-02`／`01/01-02.webp` 萬象立證宮（唯一固定研習）、`bg-01-03`／`01/01-03.webp` 萬形原野。
 
-## 正式素材狀態與界線
-場景索引只登記正式配置及預定位置，不是可用素材清單。[素材主表](../manifest.json)只登記實際存在且已驗收的素材；目前01～05院15／120景已正式匯入，另105景仍為預定配置。研習直接引用各院指定ID，不新增副本。實際產出才建立院目錄，不建立占位圖或空目錄。
-正式場景完整1:1 WebP，橫直式共用同一圖，不強制16:9／9:16裁切，不另製方向圖；一般版面依[介面規格](../../docs/11-介面設計規格.md#ui-layout)。完整畫風、各院識別與實機顯示仍須依後續實證和授權；本批不強制所有母圖同像素，但保留每張原生正方形解析度。
+## 正式素材狀態、目錄與紀錄
+- 01～05院已正式匯入15／120景；另外105景未生成。配置索引不是可用素材清單；[素材主表](../manifest.json)只登記實際存在且通過驗收的正式素材，含格式、原生尺寸、實際位元組、SHA-256、真實來源與轉檔參數。新母圖不進Git，來源記錄不得虛構PNG的Git提交或路徑。
+- 01～40院號目錄均先建立一份 `README.md` 作**每院唯一美術生產紀錄**。完成院目錄原則上只有README及三張 `AA-01.webp`～`AA-03.webp`；未生產則只留README，不建空圖片、占位圖、個別場景文件、專用紀錄目錄、備份或版本檔。每院README記錄正式院號、配置引用、完成狀態、研習指定、院整體美術方向、三景構圖及最終提示詞、自檢／獨審／最終驗收、初生／局修／重製次數、經驗、尺寸／容量／轉檔及實際耗時／來源。尚未生產的欄目標待補，禁止預填虛假資料。重製直接統整更新本院README，Git追溯舊版；README不是另一套配置或可用素材索引。
+- 完整1:1正方形背景供橫直式共用，不強制16:9／9:16裁切，不另製方向圖。研習直接引用各院既有代表場景ID，不另建副本。一般版面依[介面規格](../../docs/11-介面設計規格.md#ui-layout)，實機顯示／效能仍待驗證。
+
+## 全校共同美術及品質管控（正式封版）
+2026-12-25 第02～05院量產試驗已經ChatGPT外部複核及使用者正式通過。正式採用**精緻半寫實奇幻插畫**：統一繪畫品質與基本美術語言，各院保留其獨立文化、建築、自然環境、材質、色彩及特殊法則。同院三景保持一致性且有足夠差異，不能只是同地點換角度；跨院檢查特色辨識，避免雷同，不要求每次重驗所有已完成院。各院具體美術方向由該院生產時依原稿設計，不以其他院套版。固定景觀入底圖，可移動／互動物件、人物、NPC及動態效果按正式設定另層；不得任意增加地貌或改寫特殊法則。不畫非必要文字、介面、浮水印。以完整方圖構圖，不為已退役方向裁切擠壓地標；未畫入原稿明定另層的天體、影幕、懸雨等動態現象不是固定背景缺漏。
+
+### 自檢及獨立美術審查
+生成者每張回傳即實際觀看整圖及細節，對照設定檢查地標、構圖、透視、空間、光色、材質、AI瑕疵、固定／獨立層。每院三張自檢合格才送獨審，獨立審查者依正式設定自行判斷、不預先以生成者評級為判斷依據，實際逐張觀看並比較院內差異及跨院辨識。生成成功、存在檔案、提示詞或工具文字回報都不能取代看圖；若環境無法提供真正獨立審查，須明示限制、不得虛稱完成獨審，另行完整視覺複核並如實記錄。
+
+- A：設定正確、畫面優良，可直接採用。
+- B：僅有不影響正式使用的輕微問題，記錄具體理由後可採用。
+- C：重要元素錯誤、缺漏或明顯美術瑕疵，必須修正，必要時重製。
+- D：世界觀、構圖或整體品質不合格，原則上直接重製。
+
+修正或重製後重新實際視覺驗收，需修正者先自檢再送獨立複驗；不合格不得匯入，不限制必要修正次數，不為湊數降低標準，不強求全A或反覆修改已合格作品。屢次同問題改提示詞、構圖或策略，不盲目重試。完整保留各階段真實判定、改動及次數，不追溯補造舊試作等級。
 
 ## 正式背景量產 SOP（2026-12-25）
-1. 依學院完整創作稿、正式場景索引及第06批研究確認名稱、順序、地標、用途和固定研習景。用原生正方形 PNG 生成母圖，僅暫存工作環境。
-2. 實際觀看整張圖、細節及場景辨識，檢查世界觀、構圖、材質、光影、AI瑕疵；人物、可移動或可操作物件、動態效果另層，不畫進底圖。缺陷先修正或重製。構圖以完整1:1為準，不再刻意把所有地標擠入舊裁切交集。
-3. 合格母圖以 **WebP 有損 Q90、method=6** 轉檔；不裁切、不放大、不縮小、不調色、不銳化。每張200～500 KB（十進位）是參考而非上限，清晰度優先；特殊畫面如需調參，須保存比較與理由，不默默降低標準。
-4. 逐張解碼、核對正方形原尺寸、真實WebP格式、實際位元組、SHA-256，觀看全圖及原像素細節，確認地標、幾何線、光影、色彩及漸層沒有明顯劣化。不能以指標、檔案存在或副檔名取代視覺驗收。
-5. 依索引ID與唯一路徑正式匯入；同ID重製仍使用同路徑，舊版由Git保留。素材主表登記正式路徑、格式、尺寸、位元組、雜湊及來源與轉檔參數；配置索引不重複維護可用狀態。核對主表與實檔及研習引用。
-6. 完成驗收與提交讀回後清除暫存PNG、比較圖、失敗圖及其他轉檔檔案；不為任何暫存圖建立Git提交、備份或版本檔。每景只保留一張正式1:1 WebP。
-本SOP僅適用不透明背景；透明角色立繪、道具圖示等另行測試，不直接沿用。
+**任務範圍：每次由使用者指定院號、順序及數量，不預設批次規模、不限制每批院數；不得自行擴大或提前生成其他院。** 多院可平行／交錯生成、自檢、審查、修正、轉檔；正式驗收、匯入、主表更新及提交以單院為最小單位。
 
-重現本批：Python Pillow 13.0.0（libwebp 1.6.0），RGB、不透明、原始PNG無ICC/EXIF；以下參數與本次一致（其他來源若非RGB、不透明或含色彩描述資料，先確認色彩與透明需求，不以此例任意丟失資訊）。
+1. 讀本院完整創作稿、場景索引、第06批及相關研究，確認三景正式名稱、順序、必要地標、法則、用途、固定研習與獨立層。
+2. 建立本院整體美術方向，包括建築、自然環境、色彩、材質、光影與三景差異。
+3. 分別設計三景構圖及完整提示詞，不套用通用背景模板。
+4. 生成原生1:1正方形PNG母圖，僅工作環境暫存；一景一版起步，不必強制雙圖擇優。
+5. 每張回傳後生成者立即實際看圖、自檢；不合格當即修正／重製，重新自檢直到合格。
+6. 本院三景自檢皆通過後，安排與生成工作分離的獨立美術審查，按ABCD分級及記錄。
+7. 必要修正或重製後重新自檢並獨立複驗，確認三景皆A或有理由可接受B；不必等待其他院。
+8. 三景合格後依正式WebP規格轉檔，逐張實際觀看全圖與原像素細節、核對原始正方形解析度、真實格式、解碼、容量、SHA-256及畫質（不以指標代替看圖）。
+9. 單院三張WebP正式匯入，更新素材主表及該院README；主協調者集中依序寫入GitHub，不讓平行工作者同時修改主表或共用文件。確認遠端main最新基準，保留其他院提交，不覆蓋歷史；同ID重製沿用原路徑檔名。
+10. 單院集中提交後實際讀回遠端三正式檔內容及雜湊、素材主表、該院README、索引與研習引用；核對其他正式素材、120景配置無意外異動。讀回完成才清除本院暫存PNG、比較圖、失敗圖片和無用轉檔檔。
+
+### 平行生產、任務中斷及整批結案
+哪一院先完成三景全部驗收，就可先單院提交，不必等待其他院；主協調者依序寫入及讀回，其他院可繼續產圖及審查。每院提交後確認遠端資料。若中斷，依main的素材主表、現有WebP及院README辨識已完成院，從未完成院接續，不重複生成或驗收已正式完成的院。實際使用者指定的全部院完成後，統整整批效率、品質、容量、進度及交接紀錄，進行整批結案提交及ChatGPT外部複核。不自動開下一批。
+
+### 正式轉檔規格
+WebP有損 `quality=90, method=6`，保留原生正方形解析度；不裁切、不放大、不縮小、不額外調色或銳化。每張200～500 KB（十進位）為參考範圍，不設上限，不犧牲畫質；特殊畫面如需改參數，記錄比較結果及理由。每景只留一張正式1:1 WebP，所有PNG、比較圖、失敗圖不提交Git；不另存方向圖、研習副本或版本檔。標準僅適用背景，不直接套用透明立繪、道具圖示或不同性質素材。
+
+轉檔重現方式：Python Pillow 13.0.0（libwebp 1.6.0），RGB、不透明、原始PNG無ICC/EXIF；以下參數與既有實測一致（其他來源若非RGB、不透明或含色彩描述資料，先確認色彩與透明需求，不以此例任意丟失資訊）。
 ```python
 from PIL import Image
 with Image.open("master.png") as im:
@@ -34,127 +59,21 @@ with Image.open("formal.webp") as result:
     assert result.format == "WEBP" and result.width == result.height
 ```
 
-## 數學學院首批實測與生成經驗
-三個選定母圖取自[退役前固定Git版本](https://github.com/franksky1207/wandao-stories/tree/bdd425b396189b639db0f87c44508035f7db7bc1/assets/art-trials/01-math-scenes)，原圖及完整歷史提示詞、裁切證據與生成修正過程仍可追溯，不在現行儲存庫另留PNG或預覽；[原試作紀錄](https://github.com/franksky1207/wandao-stories/blob/bdd425b396189b639db0f87c44508035f7db7bc1/assets/art-trials/01-math-scenes/README.md)、[歷史提示詞](https://github.com/franksky1207/wandao-stories/blob/bdd425b396189b639db0f87c44508035f7db7bc1/assets/art-trials/01-math-scenes/prompts.md)（其中第三輪提示詞原始紀錄為 undefined，未補造）。原母圖由OpenAI內建ImageGen生成，無第三方圖片；本次未生成新圖。
-- 共用品質方向：半寫實奇幻、精緻手繪材質與自然空間／光影，不用照片級或過度卡通；同院一致象牙白、暖金及皇家藍，三景各自有辨識重心。完整場景無NPC、文字、UI、水印，固定景觀入底圖、互動物件及動態獨立。不是全校畫風定案。
-- 萬象大廣場（原稿L73、81）：雙白釘各有紅寶石、環陸及海、空王座、十二金像（末尊背身）；公共廣場與藍頂建築。生成曾因金像數量不足而局部修正，須逐一核對辨識元素，不把靜態雕像當NPC。
-- 萬象立證宮（L75、81；研習）：彩玻璃穹頂、金環、透明柱、懸浮拱橋與空展示臺，金龍圖像是靜態建築雕飾呈現，不宣告造物真實外形；不固化規晶、猜想箱等可動物件。
-- 萬形原野（L77、81）：紅三角岩、金色菱形草、藍色多邊湖、剝殼花瓣山、巨大白結；湖岸透視為插畫呈現非精確平面。野生相與競賽器具另層。歷史橫直裁切曾丟失金像與湖岸；完整正方形構圖已取代強制裁切做法。
-- 三張原生1254×1254 PNG及每張Q80、Q85、Q90有損測試均由指定母圖原尺寸轉出。實際觀看四種全圖縮覽及每場景兩組原像素細節：廣場金雕與紅寶石、宮玻璃與金環細線、原野白結、湖水與草地。Q80細線／紋理略軟，Q85改善，Q90在高細節處保留較佳且整體無明顯色塊、雜訊或漸層失真；三張Q90都落在參考容量。選Q90，非無損或逐像素相同。
-|場景|原 PNG（bytes）|Q80（bytes／節省）|Q85（bytes／節省）|Q90（bytes／節省）|
-|---|---:|---:|---:|---:|
-|萬象大廣場|2,326,539|194,552／91.64%|240,810／89.65%|309,830／86.68%|
-|萬象立證宮|2,969,329|298,074／89.96%|362,600／87.79%|460,208／84.50%|
-|萬形原野|3,114,930|312,024／89.98%|384,224／87.67%|490,662／84.25%|
-|合計|8,410,798|804,650／90.43%|987,634／88.26%|1,260,700／85.01%|
+## 共同量產經驗與統計原則
+- 數學首批Q80／85／90實測三景總容量分別804,650／987,634／1,260,700 bytes，原PNG 8,410,798 bytes；Q90節省85.01%，視覺細節保留佳。歷史裁切曾失去重要地標，現行完整方圖共用取代之；不再建立裁切圖。原試作及轉檔明細見[01院紀錄](01/README.md)。
+- 第02～05院量產試驗：12次初生＋4局修＝16次成功呼叫，首次自檢A5／B3／C4／D0（8／12可直接送審，66.7%），自檢送審A8／B4；獨審A8／B4，C/D0、獨審後局修0、整圖重製0。既有單院詳細判斷及提示詞分流至各院。實際全批15分57秒，首次生成共同請求跨度8分19秒、獨審約2分36秒。平行請求實際陸續回傳；逐景提示詞避免自然區誤生建築、辨識異向地表及必要巷口；適合局修先局修。此試驗已獲外部複核及使用者通過，並非固定每批院數或工時承諾。
+- 四院12景正式容量5,736,218 bytes，原生PNG 37,763,414 bytes，節省84.81%；五張超過500 KB參考值仍保留Q90。累計15景6,996,918 bytes（約7.00 MB），以15景平均推估120景約55.98 MB，非全校實測或記憶體／網路預算。
+- 每次使用實際牆鐘起止與可核資料記錄生成、修正、審查、轉檔、單院提交讀回及整批經過時間。平行／交錯工作不重複累加；無可靠分項耗時就註明未知，不以Git提交時間差推測。品質統計區分生成側初次結果、送審、獨審首次及最終、自檢／獨審後修正與重製次數。容量統計以正式WebP實際位元組，PNG僅暫存時測量；正式進度只計主表及實際通過驗收的檔案。
+- 原試驗完整集中紀錄由[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/e76ec612848fc069e745041eef262be16ab22eee/assets/backgrounds/README.md)追溯；現行本文不重複存個別提示詞、細部場景評級及修正證據。
 
-正式三景合計 1,260,700 bytes（1.261 MB），較PNG節省 85.01%；以三張平均推估120景 50.43 MB（48.09 MiB），不是實測全校容量、網路或記憶體預算。
-|正式ID｜名稱|正式檔案（1254×1254）|位元組|
-|---|---|---:|
-|bg-01-01｜萬象大廣場|[01-01.webp](01/01-01.webp)|309,830|
-|bg-01-02｜萬象立證宮|[01-02.webp](01/01-02.webp)|460,208|
-|bg-01-03｜萬形原野|[01-03.webp](01/01-03.webp)|490,662|
+## 40院美術生產紀錄入口
+- [01 數學學院](01/README.md)・[02 天文學院](02/README.md)・[03 時間學院](03/README.md)・[04 空間學院](04/README.md)・[05 大地學院](05/README.md)
+- [06 海洋學院](06/README.md)・[07 氣象學院](07/README.md)・[08 光影學院](08/README.md)・[09 醫學學院](09/README.md)・[10 幻獸學院](10/README.md)
+- [11 生態學院](11/README.md)・[12 植物學院](12/README.md)・[13 靈魂學院](13/README.md)・[14 夢境學院](14/README.md)・[15 記憶學院](15/README.md)
+- [16 命運學院](16/README.md)・[17 心靈學院](17/README.md)・[18 神話學院](18/README.md)・[19 怪談學院](19/README.md)・[20 機械學院](20/README.md)
+- [21 鍊金學院](21/README.md)・[22 魔法學院](22/README.md)・[23 建築學院](23/README.md)・[24 異界學院](24/README.md)・[25 資訊學院](25/README.md)
+- [26 教育學院](26/README.md)・[27 工藝學院](27/README.md)・[28 歷史學院](28/README.md)・[29 語言學院](29/README.md)・[30 法律學院](30/README.md)
+- [31 經濟學院](31/README.md)・[32 音樂學院](32/README.md)・[33 美術學院](33/README.md)・[34 文學學院](34/README.md)・[35 表演學院](35/README.md)
+- [36 美食學院](36/README.md)・[37 競技學院](37/README.md)・[38 武術學院](38/README.md)・[39 遺物學院](39/README.md)・[40 創世學院](40/README.md)
 
-共用場景見[common](common/README.md)，接續[美術規格](../../docs/10-美術與音樂規格.md)與[編碼規範](../../docs/14-資料結構與編碼規範.md)。
-
-
-## 第02～05院第一次多院背景素材量產試驗（2026-12-25；待外部複核及使用者裁決）
-本批試行共同美術方向為精緻半寫實奇幻插畫，保留院別差異。沿用已封版的原生1:1、Q90／method=6、獨立層、同ID匯入與暫存清理規格；不把本次流程當作已正式通過的每批5院量產SOP。正式場景依本次固定來源commit 67776a341c2cb5b2b0fa9e12bbce040171da8483，第06批與各院完整創作稿逐景固定層優先；例如天文破月、近行天體、影幕，時間懸雨、懸葉、砂浪等皆是後續獨立效果／物件，不能為了讓靜態背景更華麗畫死。不得以未畫入動態層的地標認定背景錯誤；仍保有其所需的地形、視野和空間。
-
-- 02天文：乳白石、紅磚、青綠銅瓦、深藍晶面，寬廣天際、山城近景、地面倒垂星岩；天空為天體及影幕層留空。
-- 03時間：灰銀與琥珀、灰瓦木石、玄武岩、砂岸，時間物性用靜態地形承載，雨絲、蒸氣、懸葉、砂浪另層；拒絕鐘錶齒輪及穿越意象。
-- 04空間：暖赭、白石、藍綠瓦、紫草；相接不同朝向的真實地表、正常廣場及狹口通往真實遠空；非幻象、傳送門或漂浮孤島。
-- 05大地：暗紅赭橘、灰白岩、紅木及綠棚；巨大相接承重岩肋、露天斜接岩幕、灰白倒扣殼與金膜砂庭，不把岩石畫成無接觸漂浮物、黃金礦或魔法。
-
-### 試驗品質循環
-一景一版起步，不強制雙作者或雙圖。生成後實際看原圖逐景核對固定層／排除物、構圖、透視及瑕疵，自檢不合格先局部修正或重製；自檢合格才送獨立實際觀看審查。A可採用；B輕微問題記錄可採用理由；C重要錯漏須修正；D整體不合格重製。獨審只處理C/D，不為全A盲目重做；修訂後重新看圖、自檢與複驗。最後以原生解析度轉WebP再解碼、看圖與逐檔雜湊驗收。若不能完成獨立審查須明示，不冒稱通過。
-
-|正式景 ID／名稱|生成者初次自檢→送審|獨審首次→最終|初生／局修／重製次數|固定背景驗收及問題紀錄|正式尺寸／bytes|
-|---|---|---|---|---|---|
-|bg-02-01 [群月高原・白環望臺](02/02-01.webp)（研習）|B→B|B→B|1／0／0|自檢：固定白環三腳架、石臺、銅欄及遠城、寬階與留空天際；近左固定藍晶岩小叢是地方材質，不作可動樣本（輕微額外裝飾）。 獨審：三座可辨厚白石空環，近中景三腳架實際立於望臺，銅色欄杆及長石階、遠方城鎮和山稜完整；上半部開闊，沒有畫死破月、環上亮點或星幕，留足疊加空間。左下固定岩叢中幾枚晶柱比原文望臺固定景略搶眼，但根接石土、不是獨立樣品，無核心衝突，不影響使用；色彩透視精緻。|1254×1254／401,634|
-|bg-02-02 [破月山城・雙桌長街](02/02-02.webp)|A→A|A→A|1／0／0|自檢：紅磚灰白石、青綠銅瓦與圓窗、坡街；兩段空石臺可後置早餐桌。 獨審：紅磚、灰白石屋、圓窗與青綠銅瓦統一，坡街石階向遠方城鎮延伸，店門前兩片明確可擺桌椅的平臺而未把兩桌、招牌、棉被或天體畫死；店面生活尺度及窄天區分觀測臺。近遠景透視、材質與光影自然。|1254×1254／506,102|
-|bg-02-03 [白岩谷・倒生星崖](02/02-03.webp)|A→A|A→A|1／0／0|自檢：乳白崖、綠谷、深藍岩帶及淡金紋、固定倒生尖峰，無微光效果或可動礫石。 獨審：削切般白岩谷、綠草坡、金細脈、深藍玻璃質岩帶和左側倒垂岩形均清楚；完整山谷天空深度，倒垂物與崖體固定相連，不是漂浮道具；未固定微光、可拾星礫、取樣工具、動物。岩石材質辨識鮮明。|1254×1254／466,360|
-|bg-03-01 [滯汐原・懸雨斷崖](03/03-01.webp)（研習）|C→A|A→A|1／1／0|自檢：首圖兩側出現未要求的醒目村舍；局修移除，保留玄武岩、灰銀琥珀草地、遠峽及淡霧輪廓，懸雨另層。 獨審：深灰玄武岩斷崖立於左側，灰銀與琥珀草原、遠端遲風峽谷及淡白霧團層次可辨。懸雨絲、紅葉、野果和鳥巢等應另層故不入固定圖；沒有鐘塔、人物或多餘房舍。長時間研習畫面安靜，地貌有良好空間感。|1254×1254／381,648|
-|bg-03-02 [晚刻城・階差慢拍巷](03/03-02.webp)|A→A|A→A|1／0／0|自檢：上層日照、中段階梯、下層陰巷具明確高差，木石灰瓦與厚木門、空店面。 獨審：上層迎風向陽的木石灰瓦屋舍、中段石階及下層陰影藍石板騎樓巷道有清楚高低與光色分工，厚木門、空店面呈現生活尺度。煙、布、食物、郵筒與其他會動物件未固定；不靠鐘錶齒輪表時間。光線與材質自然且可留後續道具。|1254×1254／563,398|
-|bg-03-03 [沉刻谷・未定砂岸](03/03-03.webp)|B→B|B→B|1／0／0|自檢：淡金灰白砂紋、礁岩、木棚、海岸清楚；遠方高坡少數屋舍屬次要生活輪廓，不涉及新地點與機制，保留空砂岸。 獨審：灰白與淡金相間砂岸、右方海線低礁、左側帆布木棚和充足砂面完整，砂浪、足跡、壺、篩具及日晷未畫死。有少量遠處山坡居民房舍不在固定景觀明列，但屬非互動性的陪景，不影響砂岸工坊主體，亦與03-02相符；無人物。|1254×1254／447,424|
-|bg-04-01 [天裙觀坡臺](04/04-01.webp)（研習）|C→B|A→A|1／1／0|自檢：首圖白屋仍大致正向，異向地表不足；局修顯示連續上捲地表、側向白屋及上方石牆、黑石鈕扣。地層呈強烈書頁式藝術處理，但未成孤島或傳送門。 獨審：半圓白石平臺與欄杆清楚；左側草坡天然連續折起並越過頭頂，屋舍群實立於異向地表，遠端右上方黑石四孔鈕扣本體辨認清楚。自然接合而非傳送門或浮島；無鹿群、銅旗、測量器、人物等獨立物件。空間尺度反差和研習構圖出色。|1254×1254／530,916|
-|bg-04-02 [展城大東西廣場](04/04-02.webp)|C→A|A→A|1／1／0|自檢：首圖僅左右兩個巷口明顯；局修增加石像後方第三條可見巷，保留赭紅平地、彩窗、藍綠屋瓦及不同坡向。 獨審：平坦赭磚廣場中央一座普通石像，背後明確左、中、右三方向巷道且右路沿摺勢上坡，紅赭街屋、藍綠屋瓦、彩窗與花藤完整；餐廳僅外觀、未固化其他展品桌椅／毛帽等。構圖開闊、建築細節與04-01延續。|1254×1254／561,594|
-|bg-04-03 [遠空白石坪](04/04-03.webp)|C→A|B→B|1／1／0|自檢：首圖左遠處誤生大型宮殿；局修全移除，確認小岩口、白石坪、紫草海及真實遼闊遠山。 獨審：近側粗糙岩口框住遼闊真實紫色草地、白石坪、白岩群及遠處細稜線，內外尺度對比清楚；沒有建築、人物、鳥、風箏、書或測量工具。入口透過近距框景可辨但畫面開口視域偏寬，極小尺度不如文字強烈；紫草帶少量花狀紋理，仍不妨礙設定或使用。|1254×1254／458,148|
-|bg-05-01 [石廊城・懸山擔下街](05/05-01.webp)|A→A|A→A|1／0／0|自檢：巨大相接岩肋、深紅山腹、白峰天光、紅木綠棚、矮門與正常門、臨岩長階均清楚。 獨審：巨大深紅山腹居上、交疊斜抵岩肋可辨連接承重，縫隙可見藍天與白色峰岩；褐石屋、紅木窗、白簷、綠布棚、店面與小劇場、臨岩長階完整。左下矮門對照正常大門清楚，近景空間可擺獨立互動物，無人物或可動石凳。岩肋真實接觸，光影和尺度可信。|1254×1254／542,288|
-|bg-05-02 [千脊地・雙碑望臺](05/05-02.webp)（研習）|B→B|B→B|1／0／0|自檢：多重斜岩幕、兩座大小碑、低牆、石桌淺槽及岩剖面清楚；小碑免票文字不畫死，添少量固定棚與燈作畫面框景。 獨審：斜接暗紅赭橘灰白岩脊、薄白石稜與谷地辨識，遠望臺低石牆、一大一小雙碑、近景固定石桌帶側面剖層與空槽均到位，中央開闊。小碑未硬畫『本座沒有觀賞券』字樣，降低生成中文假字風險，雙碑本體與故事辨識仍完整；如故事需讀字另以正式文案呈現，不必改底圖。|1254×1254／450,090|
-|bg-05-03 [倒扣盆・金殼砂庭](05/05-03.webp)|A→A|A→A|1／0／0|自檢：天然倒扣岩殼中暖金晶膜與天洞、砂庭、岸坡、遠山、低棚固定石槽；金色自然反光、不作黃金或礦場。 獨審：灰白倒扣岩殼、暖金晶膜與小晶簇、圓形天洞藍天、右方外側山景、左側杏黃砂與暗紅細脊俱全；近景木架矮棚、固定石槽、開闊砂庭完整。無採金工具或道具、人獸與神像，穩定天然形態和光束材質合適。|1254×1254／426,616|
-
-本批12景正式WebP共5,736,218 bytes，原始PNG共37,763,414 bytes，節省84.81%；累計15景6,996,918 bytes（7.00 MB），平均推估120景約55.98 MB，非全校實測及效能預算。
-獨立審查者於主協調者通知12張生成側自檢完畢後，逐檔以 view_image 實際觀看全尺寸原PNG，依已讀四院完整創作稿場景固定/獨立物件分層條文、06代表場景研究、10美術與音樂及11介面規格，獨立評級；未讀生成提示詞或生成側記錄作為評判依據。12張均為A/B可採用（A8、B4；C/D 0），無因審查須修正或重製的項目。02採白石銅框與銅瓦紅磚、藍晶谷，分觀測高臺、山城街屋和近地晶岩；03灰銀琥珀玄武、木石灰瓦及灰金砂岸，分霧原崖、層級小巷及海岸工坊；04赭岩、淡白石、藍綠屋瓦與紫草，分異向接地、穩定市區、狹口遠空；05暖紅赭、灰白巨岩與紅木綠棚，分承重岩肋街、市外地層遠望及內凹晶膜砂庭。院內材質光色相承，場景尺度與功能不同；跨院均採細緻半寫實奇幻品質、但天文冷亮高山、時間低彩霧灰、空間折面與紫草、大地重磐暖岩有獨立辨識。02-01及03-01等本來需要後續天體/影幕/懸雨/懸葉，作為獨立層不必固化；未發現水印、介面、真角色/動物、重大AI透視錯漏。B級為次要差異而非核心缺漏：02-01固定晶石略搶眼，03-03遠岸多少量民居陪景，04-03岩口視域偏寬且紫草稍花狀，05-02小碑無中文銘文；均不阻礙固定背景與後續獨立效果使用。此為母圖美術QA，未進行WebP轉檔或實機驗證。
-
-
-生成側初次A5、B3、C4、D0，8／12＝66.7%可直接送審；四張依自檢局修一次（03-01去村舍、04-01異向地表、04-02第三巷、04-03去宮殿），局修後12／12可送審，自檢送審A8／B4；獨審A8／B4（B名單與自檢不同：自檢04-01為B、04-03為A，獨審反之），C/D0，獨審後局修0、重製0。共12次首次生成＋4次局修＝16次成功工具呼叫。均為實看母圖，非據提示詞評級。
-
-#### 實際效率與後續規模
-- 12:24:41（台灣時間）收到指令；12:26:53起平行送12次生成請求；工具陸續回傳，末張12:35:11，整批首次請求跨度8分19秒，自檢與局修交錯至約12:35:23。時長包含工具排隊及傳輸，不等於GPU運算時間。
-- 02院從共同送出至該院最後母圖回傳4分36秒（包含局修）；各請求等待時間加總7分25秒，不可再累加作牆鐘耗時。
-- 03院從共同送出至該院最後母圖回傳7分38秒（包含局修）；各請求等待時間加總17分39秒，不可再累加作牆鐘耗時。
-- 04院從共同送出至該院最後母圖回傳7分01秒（包含局修）；各請求等待時間加總12分15秒，不可再累加作牆鐘耗時。
-- 05院從共同送出至該院最後母圖回傳8分19秒（包含局修）；各請求等待時間加總15分48秒，不可再累加作牆鐘耗時。
-- 獨立審查於約12:35:23通知開始，12:37:59逐圖審查及紀錄完成（約2分36秒，審查者未獨立精確記錄通知起時）。轉檔與審查文件落盤交錯，12:38:34全圖及原像素對照製備完成，實際觀看通過；未見破圖、明顯色塊、幾何線邊緣失真或顯著色彩變化。
-- 5張略高於500 KB參考值（02-02、03-02、04-01、04-02、05-01），均保留Q90，不為容量降低品質。
-- 12景本次可在單一工作環境完成，生成請求雖平行送出但服務實際以陸續回傳為主。事前根據固定／獨立層逐景寫提示能降低錯誤，避免整院通用風格詞把不應有的建築帶到自然景；自檢應在每張回傳即開始，細部可用局修改而非整圖重抽。建議5院15景可嘗試同一流程，但工具排隊、場景難度、修正率、協調和實機讀取仍變動；不以12景結果保證15景固定工時或品質，亦不先封版。
-- 內容保存至本次提交前，最後集中提交及讀回實際時間於完成回報另錄，不由Git差推估。
-
-### 本次最終生成提示詞（保留可重現的方向，工具輸出非確定性）
-
-#### bg-02-01 群月高原・白環望臺
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Astronomy academy art direction: highland alpine civilization, pale limestone and red brick, weathered teal copper, deep indigo crystal, warm earthy wood; airy cool blue daylight, dark mountains, grassy slopes, premium semi-realistic painterly fantasy environment concept artwork. Not generic wizard school, observatory sci-fi dome or mathematics palace. Natural material and vast outdoor sky. Scene 02-01 (群月高原・白環望臺): Roofless white limestone observation platform leaning outward over a huge alpine valley from the ridgeline, from an oblique pedestrian viewpoint. Two or three very tall pale three-legged observation structures shaped like elegant bird legs or three-legged arches, each supports a large thick hollow white ring facing open sky; ordinary structural metal/stone rings, completely empty interior and unlit, NOT teleportation portals. Low bronze engraved scale-like railings without readable characters, broad stone stairway descending toward tiny red brick and verdigris roof mountain town, dark mountain ridge behind. Wide open unoccupied blue sky reserved for later separate celestial objects, gentle neutral daylight: DO NOT bake any moons, planets, stars, meteor, cast giant moon shadow or light pulses. No movable telescopes or instruments, people, benches or samples.
-
-#### bg-02-02 破月山城・雙桌長街
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Astronomy academy art direction: highland alpine civilization, pale limestone and red brick, weathered teal copper, deep indigo crystal, warm earthy wood; airy cool blue daylight, dark mountains, grassy slopes, premium semi-realistic painterly fantasy environment concept artwork. Not generic wizard school, observatory sci-fi dome or mathematics palace. Natural material and vast outdoor sky. Scene 02-02 (破月山城・雙桌長街): Intimate sloping stepped residential street between brick-red and chalk-gray limestone houses, aged green copper sloped roofs, round windows facing different directions, dark timber, ordinary welcoming shopfronts. A distinct little breakfast storefront midway on the street with TWO EMPTY fixed paved alcoves/door-side spaces where removable tables will later be placed, blank signs only or no signage; fixed stone steps and old carved stone sockets. Restrained slice of open clear sky above rooflines, no moon or fixed specialized shadow, no tables, chairs, food, fabric, market objects or people. Warm soft daytime reflecting cool copper; small inviting lived-in architecture, not an observatory, street distinctly different from wide platform.
-
-#### bg-02-03 白岩谷・倒生星崖
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Astronomy academy art direction: highland alpine civilization, pale limestone and red brick, weathered teal copper, deep indigo crystal, warm earthy wood; airy cool blue daylight, dark mountains, grassy slopes, premium semi-realistic painterly fantasy environment concept artwork. Not generic wizard school, observatory sci-fi dome or mathematics palace. Natural material and vast outdoor sky. Scene 02-03 (白岩谷・倒生星崖): Expansive valley with dramatically scooped-away milky white exposed rock walls bordering vivid green grass slopes; pale golden fine natural vein networks and deep blue crystalline surfaces in crevices. Clear near cliff-side small old star-rock inclusion with solid downward-pointing rock stalactite-like spikes visibly rooted to or adhering underneath the cliff, not floating separate rocks; foreground dark-blue glassy rock belt like a glossy solid slab, daytime subdued, no glowing stars, sparkles, reflections of star patterns, or loose samples. Wide sky and dark distant mountain silhouettes, no celestial objects, no animals, mining equipment or people. Natural geological textures, open terrain for exploration; no ruins or architecture.
-
-#### bg-03-01 滯汐原・懸雨斷崖
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Time academy art direction: moist gray-silver and amber landscapes, charcoal basalt, weathered dark warm timber and gray roof tiles, cool slate shadows contrasting gentle golden daylight. Tangible weathered fantasy villages and natural sediment. No clocks, gears, clock tower, portals, time vortex, glowing runes, time machines. Scene 03-01 (滯汐原・懸雨斷崖): Breathtaking wide misty basin of silver-gray and amber grasses, colossal dark gray layered basalt precipice on north side, jagged distant slow-wind canyon mouth, low ground-level atmospheric gray haze and one extremely faint pale distant fog silhouette in valley. Clifftop overlooked from rocky natural safe ridge with neutral open space along upper flank for future suspended rain effect. No literal rain threads, raindrops, floating leaves, birds, nests, fruit, bottles, magic clock rings, or dynamic particles: these are separate later layers. The still base scene itself conveys temporal quiet through cool and warm natural light, basalt columns and layered distance. Not a waterfall, no falling water. Open subdued slate sky.
-
-局部修正提示詞：Localized edit to the existing square image only: REMOVE every house, roof, wooden fence, wall, and all man-made architecture at both left and right edges. Replace them with natural gray-dark basalt terraces, rough stone, pale silver and amber grass consistent with adjacent terrain. Keep the existing huge dark basalt cliff above left, distant gorge, misty silver and golden plain, cloudy sky, neutral light and viewpoint unchanged; retain spacious foreground for later interactions. Completely natural scenery, no village, people, clocks, rain threads, waterfalls or props. The legendary hanging rain will be a separate effect later. Preserve native square and high-quality semi-realistic artwork.
-
-#### bg-03-02 晚刻城・階差慢拍巷
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Time academy art direction: moist gray-silver and amber landscapes, charcoal basalt, weathered dark warm timber and gray roof tiles, cool slate shadows contrasting gentle golden daylight. Tangible weathered fantasy villages and natural sediment. No clocks, gears, clock tower, portals, time vortex, glowing runes, time machines. Scene 03-02 (晚刻城・階差慢拍巷): Lived-in mountain town in three visibly layered elevations: upper exposed sunny hillside, middle market stone stairs, lower shaded blue-gray stone-paved narrow arcade and eaves. Meandering multi-level terraces of informal weathered timber and stone, gray tiled roofs, old thick wooden tavern/shop door at corner, empty recessed noodle shop frontage and space for movable tables later. Depth through stone risers, roof beams and alleys, natural cool shade contrasting high warm light; no cloth, smoke, steam, bowls, table, postal box, text signs, people, time effects or clocks. Do not repeat astronomy's red-brick copper architecture; use slate, timber and amber plaster, compact vertical composition.
-
-#### bg-03-03 沉刻谷・未定砂岸
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Time academy art direction: moist gray-silver and amber landscapes, charcoal basalt, weathered dark warm timber and gray roof tiles, cool slate shadows contrasting gentle golden daylight. Tangible weathered fantasy villages and natural sediment. No clocks, gears, clock tower, portals, time vortex, glowing runes, time machines. Scene 03-03 (沉刻谷・未定砂岸): Wide coast-land meeting with pale gold and gray-white fine sand in visibly alternating irregular sediment tones, calm distant shoreline with low dark slate reefs, muted blue-gray sea beyond. On raised near-shore ground one modest open timber canopy structure with cream weathered canvas stretched as a fixed roof, empty interior space and sturdy posts, no trays or tools. Large open sand foreground, beautiful material textures and gentle light; avoid baking wave splashes, suspended sand arcs, footprints, sieves, kettle, sundials or glowing particles, no people or boats. Distinct quiet time academy coastal geology, slate and amber palette; no generic tropical resort.
-
-#### bg-04-01 天裙觀坡臺
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Space academy art direction: ochre-red folded landscape, soft vivid green alpine grass, white stone, blue-green glazed roof tiles, colorful arched windows; painterly clear open air and geological strata, lived-in fantasy. Distinct physical adjacent folded surfaces with differing orientations, not surreal floating islands, not portals, no geometry magic glyphs. Scene 04-01 (天裙觀坡臺): Broad semicircular white stone platform on a mountainside, low stone rail and fixed foundation, overlooking 山海千頁: a monumental physically continuous natural crease/fold rises diagonally from left valley into the sky like a partly turned book page, massive ochre cliff connecting differently oriented real green grassy slopes. Several small white stone settlements genuinely stand perpendicular on one steep side surface, roofs visibly aligned with their own ground plane, NOT floating; far above, one large clearly identifiable BLACK STONE BUTTON embedded firmly in the distant upper folded terrain (round dark stone disc with two or four holes), not a black hole or celestial object. Clear aerial perspective, awe and credible joined material; no deer, people, flowers, flags, observation equipment, movable objects, portals or floating islands.
-
-局部修正提示詞：Edit the existing square scene to make its main worldbuilding landmark unmistakable: this is a fantastical terrain where natural contiguous land surfaces meet as a monumental partly turned book page. Keep the foreground white semicircular platform and railing, existing ochre/green material palette, distant embedded huge black button and overall perspective. Replace portions of the distant upper-left/center green terrain with ONE giant connected upturned sheet of green land curving steeply past vertical and partly overhead, seamlessly joined by the natural ochre cliff crease. ON THAT upturned green sheet put a small group of genuinely sideways white stone houses (their floors adhere to the tilted sheet, walls extend outward NORMAL to its local surface; from the platform viewers see their rooflines and orientation tilted 70–90 degrees relative to nearer upright buildings). Include one white stone wall on the overhead grass face, visibly firmly attached to that surface, not hovering. This should be a true change of ground orientation, not merely ordinary houses on terraces or conventional cliffs. No detached floating islands, portals, people, deer, movable props or text. Keep coherent attractive semi-realistic fantasy landscape, native square. Preserve the dark button sitting firmly embedded in that far continuous land.
-
-#### bg-04-02 展城大東西廣場
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Space academy art direction: ochre-red folded landscape, soft vivid green alpine grass, white stone, blue-green glazed roof tiles, colorful arched windows; painterly clear open air and geological strata, lived-in fantasy. Distinct physical adjacent folded surfaces with differing orientations, not surreal floating islands, not portals, no geometry magic glyphs. Scene 04-02 (展城大東西廣場): Normal stable red-ochre brick plaza with exactly one ordinary fixed stone human-shaped statue on modest plinth at its center (inanimate monument, NOT live character). Around it three distinct long streets open in directions showing subtly different local surface orientation, especially one continuous street curving up a slanted connected surface in far background, not arbitrary portals. Colorful lived-in reddish stone facades, blue-green glazed roofs, arched colored-glass windows and climbing flowers, narrow old restaurant doorway with ordinary facade only, no visible dining hall. Open floor for later exhibition props; no giant hats, displays, tables, chairs, market goods, banners or people. Joyful warm clear daylight and authentic town scale, visually distinct from panoramic study platform.
-
-局部修正提示詞：Make a focused local edit of this exact square fantasy plaza. Keep the one stone statue, normal flat open red brick plaza, blue-green roofs, arched windows, flowers, left lane, right steep folded lane, distant slanted cliffs, lighting and all other architecture. The formal scene calls for THREE distinct lanes opening behind the central statue in different directions. Add a third visibly open narrow pedestrian lane in the middle distance directly behind and slightly to the left or right of the statue, by creating a credible clear passage between the two central buildings: it should visibly extend away and show a different view, not a closed door or glowing portal. Keep the left and right existing lanes unchanged. No people, no exhibition props, no text. Preserve complete native square composition.
-
-#### bg-04-03 遠空白石坪
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Space academy art direction: ochre-red folded landscape, soft vivid green alpine grass, white stone, blue-green glazed roof tiles, colorful arched windows; painterly clear open air and geological strata, lived-in fantasy. Distinct physical adjacent folded surfaces with differing orientations, not surreal floating islands, not portals, no geometry magic glyphs. Scene 04-03 (遠空白石坪): View from just inside a very small rough natural rock opening at near foreground: visible rough ochre stone side walls and low natural rock lip frame a sudden astonishing spacious real violet-purple grassland beyond, not tunnel/portal visualization. A broad white flat stone platform just inside and scattered white limestone boulders on lilac violet fields, fine far ridgelines and huge daylight sky, grassy hills recede for miles. The narrow entry contrasted with expansive inner distance; camera at low human-scale eye level, intimate near stone and vast landscape, soft windless stillness. No glowing frame, no fantasy gateway, no birds, kites, blankets, books, people, tools or villages.
-
-局部修正提示詞：Remove all human-built structures (large blue-roof white stone palace, towers, arcades, walls and buildings) in upper-left hillside of the existing square landscape. Replace them with continuous natural grassy slopes and white limestone / reddish rocky strata matching the adjacent hills. Preserve the existing rough small rock opening close foreground, white flat limestone slab, violet grassland and boulders, far open ridges, clouds and all composition, lighting, visual quality. No buildings, settlements, people, signs, tools or structures anywhere. Make it a completely natural quiet purple wilderness physically visible from the rock opening. Square native resolution. Only edit the built structures and adjacent footprint.
-
-#### bg-05-01 石廊城・懸山擔下街
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Earth academy art direction: tactile immense deep red and ochre sandstone, blue-gray and chalk-white strata, green awnings, dark red wood and warm amber light, credible load-bearing interconnected rock forms, tiny human-scale architecture for comparison. Natural geology, warm rustic fantasy, no glowing magic or floating rocks. Scene 05-01 (石廊城・懸山擔下街): Street under the colossal slanted deep red flat mountain underside, dominant upper-left landmass supported physically by overlapping diagonal enormous rough rock ribs pressing against each other and distant solid valley walls, roots visibly connect to bedrock; through gaps see pale blue sky and chalk-white mountain. Warm shafts of light across stable street below, brown stone houses with red wooden window frames, white eaves and green cloth fixed awnings; low breakfast storefront and small theater facade, long stone stairs. Near side one visibly tiny low 60cm memorial door next to normal full-height doorway, fixed small stone plinth but no movable stool, market goods or people. Awe of impossible-looking but genuinely load-bearing massive rock and intimate rustic life; no floating rocks.
-
-#### bg-05-02 千脊地・雙碑望臺
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Earth academy art direction: tactile immense deep red and ochre sandstone, blue-gray and chalk-white strata, green awnings, dark red wood and warm amber light, credible load-bearing interconnected rock forms, tiny human-scale architecture for comparison. Natural geology, warm rustic fantasy, no glowing magic or floating rocks. Scene 05-02 (千脊地・雙碑望臺): Wide open flat observation terrace looking out over magnificent ranks of interlocking tilted enormous rock ridges slicing blue sky, dark red, ochre-orange and grey-white alternating layered stone, narrow white blades seen edge-on, deep valleys and clear contact/grounding. Midground low stone boundary wall and exactly two fixed memorial stone steles, one visibly tall and another visibly smaller beside it, carved blank relief/no readable text; two quiet exposed rock outcrops. Near side fixed low stone research table with shallow empty sample groove and visible polished natural cross-section in side, open central forecourt. No loose stone samples, tools, equipment, rising ridges, dust, people, quarry, giant buildings. Distinct outdoor geology panorama, no gold palace.
-
-#### bg-05-03 倒扣盆・金殼砂庭
-
-Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Earth academy art direction: tactile immense deep red and ochre sandstone, blue-gray and chalk-white strata, green awnings, dark red wood and warm amber light, credible load-bearing interconnected rock forms, tiny human-scale architecture for comparison. Natural geology, warm rustic fantasy, no glowing magic or floating rocks. Scene 05-03 (倒扣盆・金殼砂庭): Inside a wide stable natural concave grey-white rock shell like an inverted broad conical hat, no constructed palace. Huge dome surface lined with irregular thin warm gold crystallized films and small natural crystal clusters as subtle reflection, contrasted by deep charcoal rock; round open skylight in upper shell shows blue sky with a warm beam. Side opening gives distant mountain silhouette, left low slope almond-yellow sand with exposed dark red fine ridge. Near side one low wooden canopy framework and fixed rough stone troughs, ordinary broad warm rocks. Large quiet empty central sandy courtyard, tactile sand and stone, no mining treasure/gold bars, no giant statue, animals, movable tools, balls, pads or people. Intimate amber interior distinct from the open lookout and street.
+共用場景見[common](common/README.md)，接續[美術規格](../../docs/10-美術與音樂規格.md)及[編碼規範](../../docs/14-資料結構與編碼規範.md)。
