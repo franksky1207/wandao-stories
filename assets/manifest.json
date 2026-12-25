@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景已正式美術驗收，40張住宅已完成獨立美術改善及內部驗收、等待ChatGPT外部複核與使用者正式結案；不鎖定遊戲執行階段 schema。代表場景、住宅配置分別依 backgrounds/scene-index.json、residences/residence-index.json。",
+  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景正式美術驗收結案，40張住宅前次11棟改善外部A通過，本次僅36與38第五階價值強化及內部驗收完成，待外部複核與使用者正式結案；其餘158張圖片及對應主表項目不變。配置另依原索引，不鎖定遊戲執行階段 schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -4373,19 +4373,19 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 351948,
-      "sha256": "798e191fa96b940b4922ad6cb3f0af3583eb597dfad1c0fe8c9127debef634af",
+      "bytes": 524796,
+      "sha256": "437783373eee91e77c9f8ebf76c738bc7760fb757819974f46d3a24f9fdb9639",
       "status": "internal_art_review_completed",
       "reviewStatus": "pending_external_art_review",
       "source": {
         "tool": "image_gen__imagegen",
         "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
         "designPath": "research/art/住宅美術與配置規劃.md#residence-36",
-        "comparisonOriginalCommit": "8b8ce1c25dd7856ac523f071b778dfe35bf197d1",
-        "sha256": "dded80fd4ce24909107967651f7910e6459013211f74711253af6c253c9936e0",
-        "originalBytes": 2743476,
-        "generatedUtc": "2026-12-25T11:11:34.006Z",
-        "note": "本次擇優採用之原生PNG暫存、未提交Git；原正式WebP由固定Git追溯"
+        "comparisonOriginalCommit": "7eda497b1fe0c3e62961fe28eec6be03785b0bfd",
+        "sha256": "14aeded3937d03cee13a5ceff6f5e389d7bf323f38c1672f59b1cfae33dd7154",
+        "originalBytes": 3307400,
+        "generatedUtc": "2026-12-25T11:29:43.522Z",
+        "note": "第五階特定改善擇優；原生PNG暫存未提交，舊正式WebP由固定Git追溯"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -4395,10 +4395,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt_improvement",
-        "basisCommit": "8b8ce1c25dd7856ac523f071b778dfe35bf197d1",
+        "decision": "adopt_tier5_improvement",
+        "basisCommit": "7eda497b1fe0c3e62961fe28eec6be03785b0bfd",
         "report": "research/art/全校40棟住宅橫向美術研究.md",
-        "note": "獨立美術改善及內部驗收完成；等待ChatGPT外部複核及使用者正式結案"
+        "note": "前次11棟改善外部A；本次第五階特定強化及內部驗收完成，待外部複核與使用者正式結案"
       }
     },
     {
@@ -4446,18 +4446,19 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 322182,
-      "sha256": "75c56888eb5b6ab75e2dbe693e5eab09466c354a38c2d9be0c5f04fb41e7b338",
+      "bytes": 386736,
+      "sha256": "d29f013c7038da3c194a91cb6f061d2ecd228627422828cb85d4f8e428a5b340",
       "status": "internal_art_review_completed",
       "reviewStatus": "pending_external_art_review",
       "source": {
         "tool": "image_gen__imagegen",
         "designCommit": "40bc738486bbc7c9c9395e54afd419784bec7c2c",
         "designPath": "research/art/住宅美術與配置規劃.md#residence-38",
-        "sha256": "b02e350d09405a4114ac4eb5f09cb451b89e23196c6ec3be6b4981486ba687dd",
-        "originalBytes": 2403143,
-        "generatedUtc": "2026-12-25T07:37:41.018Z",
-        "note": "原生PNG暫存、未提交Git"
+        "comparisonOriginalCommit": "7eda497b1fe0c3e62961fe28eec6be03785b0bfd",
+        "sha256": "77bafb88a45c2361d0665d6cab1b5f6c0ad03dfc4de8122c728534a9271cadfc",
+        "originalBytes": 2724337,
+        "generatedUtc": "2026-12-25T11:30:25.353Z",
+        "note": "第五階特定改善擇優；原生PNG暫存未提交，舊正式WebP由固定Git追溯"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -4467,10 +4468,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "retain_original",
-        "basisCommit": "8b8ce1c25dd7856ac523f071b778dfe35bf197d1",
+        "decision": "adopt_tier5_improvement",
+        "basisCommit": "7eda497b1fe0c3e62961fe28eec6be03785b0bfd",
         "report": "research/art/全校40棟住宅橫向美術研究.md",
-        "note": "獨立美術改善及內部驗收完成；等待ChatGPT外部複核及使用者正式結案"
+        "note": "前次11棟改善外部A；本次第五階特定強化及內部驗收完成，待外部複核與使用者正式結案"
       }
     },
     {
