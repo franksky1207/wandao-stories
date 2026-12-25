@@ -1,6 +1,6 @@
 # 32 音樂學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件、索引及流程複核A通過，使用者正式結案（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/32-音樂學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,17 +14,9 @@
 
 ## 學院整體美術方向
 
-聽天原不以巨大樂器或音符裝飾作風格捷徑，而以有聲的自然地形與居民工藝表現音樂院。以精緻半寫實手繪奇幻插畫為共同語言，院內由象牙岩白、赭紅砂岩、深藍與淺藍湖色貫穿，木材及暖色日光調和冷暖。三景分別是純自然遠眺、開放半山研習廊、具日常幽默感的彩瓦街坊，不是同地換角度。以完整方形構圖提供各裝置共用；地標、近中遠景清楚，無文字／浮水印／人物／可移動道具。可見聲紋屬實際振動的短暫效果，底圖不預畫聲紋、天空合奏、鳴雪、金籽或展示中的動畫。
-
-- 32-01 天空長弦・鳴雪原：以銀莖草及峽谷岩緣引向中景赤色斷崖、天然礦絲，天空有實體細長銀白主弦，遠方白色空心山如巨大異形貝殼；把靜態材質、自然反光和短暫共鳴分開。
-- 32-02 高原聲廊（研習）：白石柱列與錯落木棚的節奏感，伸入山谷的工作長桌、木框陶礦質柔光合鳴屏，以及由柱間看見的淺藍湖和山壁。屏面保持未啟動，桌面不畫可移動實驗器材。
-- 32-03 藍瓦街・醜聲展館：寶藍與橘紅瓦頂、白石木拱、圓窗、彩色遮陽布與屋簷毛襪石片；下凹石砌小廣場旁巨木鉸鏈館門，側邊紫紅毛草安靜巷入口。展館日常固定立面，不預放展覽物或街頭演出。
-
-來源：完整創作稿第一章及第二章（L111–145）、第06批代表場景研究「32 音樂學院」、正式scene-index、背景量產SOP與美術／介面規格。原生ImageGen三景獨立方圖；實際生成、自檢完成時間及修正原始紀錄分列於本院三景生成紀錄。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/32/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
-
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
 ### bg-32-01｜天空長弦・鳴雪原
 
@@ -40,6 +32,7 @@ Use case: stylized-concept. Native 1:1 square full-frame background for a refine
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-32-02｜高原聲廊
 
@@ -55,37 +48,32 @@ Use case: stylized-concept. Native 1:1 square detailed refined semi-realistic fa
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-32-03｜藍瓦街・醜聲展館
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：橘紅、寶藍瓦頂及白石木拱圓窗、彩棚、襪套石片、館門巨大木鉸鏈、下凹石廣場及左側紫紅毛草巷入口皆清楚；木鉸鏈具木軸、固定件與門帶，落點相容，生活細節可讀，無人獸、展品或聲紋特效。
-- 獨立審查首次→最終：A→A。寶藍橘紅屋瓦與白牆圓窗、巨大木鉸鏈展館門、彩襪石片和凹入石廣場俱備；左深處紫紅毛草及巷弄入口清楚，符合生活街區與安靜巷之對比。無人物、展品和現行聲紋。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:52:52.496Z／2026-12-25T05:54:55Z。平行工作時間不可加總。
+- **本次研究分類：B；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：實看新圖及原新並排，原藍瓦紅屋、木鉸門、石片襪子、彩蓬、圓窗、石砌廣場、紫草與左靜巷均保持；新增兩盞日常門燈為光照輔助、非重大幾何改動，環境紫灰而非深藍，材質完整，無事件特效。。新舊圖比較：原圖晴日色彩清楚且構圖佳；新圖暖木門與靜巷夜色層次明顯、藍瓦與鉸鏈可辨，同院另兩景日景差異加大，原構圖不需更換。。
+- 獨立品質審查：A→A；藍瓦、橘瓦、巨大木鉸門、圓窗、石片彩襪、凹石廣場、紫紅毛草與安靜巷完整保留，無展品、人物或聲紋預畫。。
+- 獨審新舊比較：新圖近乎原位置構圖，暖橘燈照亮巨門，冷藍瓦與遠山靜巷對比；原圖精緻且可用，新圖夜色增添截然不同生活情緒而不失細節，實際勝出。；構圖：B類僅光照；雙圖門、簷、巷、低廣場幾何一致，前景活動區仍清晰。；光照：紫靛月夜、暖燈具真實有源，亮度適宜，非黑洞；與同院白日赤峽銀弦、明亮湖廊形成明顯反差。；採用理由：採用，夜景主體可辨且維持原圖優點，跨院一般暖巷的白日重複減少。。
+- 生成至送審UTC：2026-12-25T06:42:57.751Z～2026-12-25T06:43:24.410Z；最終獨審UTC：2026-12-25T06:44:27Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；554,844→421,860 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: stylized-concept, native 1:1 square full-frame refined semi-realistic fantasy game environment illustration. 藍瓦街・醜聲展館, a charming narrow lived-in hillside settlement street of Music Academy 聽天原. Camera perspective from street level looking through a slightly depressed small cobblestone plaza in the street center, shallow clearly visible stone steps along plaza perimeter, still roomy foreground. Warm white plastered stone walls, alternating vivid cobalt blue and burnt orange-red tiled rooftops, dark timber arches on shop doors, varied small round windows, beautiful colorful fabric awnings fixed to buildings and windows. Charming distinctive eaves decorated by strings of irregular small pale stone chimes / hanging flat stone flakes; a few of the individual stones are visibly slipped into bright colorful hand-knit wool SOCKS with folded cuffs, little toe and heel (oddly whimsical residents' sound mufflers). Dominant midground is handsome small exhibition hall facade with ONE prominent tall dark timber arched wooden door attached to massive visibly wooden oversized hinge assemblies with pegs/supports, exaggerated and well-crafted yet mechanically plausible, big solid wooden straps mounted across the door and fixed frame, not metal gothic ornament. Not an active exhibition, just permanent frontage; no specific exhibit objects. On one side clear visible entrance to a narrow quiet residential side alley lined with tufts of burgundy-purple fuzzy grass by the walls and windows, clearly connected to main plaza and inviting to explore. Distant highland backdrop subtly visible above roofs. Soft pleasant late afternoon amber sunlight, cozy blue and coral palette, authentic architectural detail, whimsical everyday fantasy atmosphere, fine painterly realism. No humans animals/shop goods/portable objects/specific exhibits; no magical resonance effects, music note motifs, banners with text, UI, watermark.
+EDIT the provided original square background of WanDao Music Academy 藍瓦街・醜聲展館. Change ONLY lighting, weather and time of day, retain camera, perspective, geometry, architecture, every fixed object and exact scene composition. Make this distinctive quiet early night with pale moonlit blue ceramic roofs and cool lavender-neutral ambient sky, warm subdued cinnabar-amber ordinary local lamps from the display hall entrance and warm window reflections softly illuminating the huge existing wooden door and giant wooden hinges, subtle cobblestone reflections. The little empty recessed stone plaza and the left quiet lane with purplish-red feathery grass remain clearly readable; the blue and red roof tile colors remain distinguishable, existing awnings and stones and colored sock decorations remain exact. The contrast is warm inviting door versus cooler peaceful side alley, not a deep dark blue filter; preserve stone, plaster and wood texture legibility and same overall game quality. No geometry changes, no new objects, no people, no sound waves, no magical flower/fan light events, no extra stars if not visible naturally. No text or watermark, preserve full 1:1 square.
 
-沒有局修或重製。
+## 正式圖片尺寸、容量、轉檔規格及來源
 
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-32-01|1254×1254|408,758|`f036b562217602012b607ed17be90c30d68c4a4ef3827cecec08ac8b72920867`|2,866,060／`f8f19062f5460361dbab80e82a171686cf4920fda0a2a7f529c9556a000713a3`|
+|bg-32-02|1254×1254|312,672|`fa32fe913daedc9cd8c4b514a9eb8edf5d16f1b6e450a352a7abb3029be66439`|2,569,057／`0f4997e76ee9d9c013322abc2a4b178700c025ded51a8364888cc6a9b8ddf6ec`|
+|bg-32-03|1254×1254|421,860|`825602c56f7bc0ff3be548a97aedecca85d1f63449f5408e9d40f6d3746b37cc`|3,017,414／`5228440dc66066f80cbd8dd86fcc7c6d70fd4895f1245be081b1761984c94f7a`|
 
-## 獨立審查及院內／跨院辨識
+本院正式三景容量 1,276,274→1,143,290 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-獨審時間（UTC）：2026-12-25T05:56:41Z～2026-12-25T05:57:01Z。逐張實際觀看，依場景原稿及第06批研究判定 A3、B0、C0、D0。赤峽銀弦及白山、木棚白柱湖景研習廊、藍紅瓦巨鉸門廣場三景空間尺度迥異，仍以赤砂山地、象牙白石、暖木色連貫；自然礦絲與聲學構件區別經濟院的等臂秤銅軌，不以巨型樂器套題。均無特定聲響狀態或可動展件入底圖。
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-32-01|1254×1254|2,866,060|408,758|`f036b562217602012b607ed17be90c30d68c4a4ef3827cecec08ac8b72920867`|`f8f19062f5460361dbab80e82a171686cf4920fda0a2a7f529c9556a000713a3`|
-|bg-32-02|1254×1254|2,569,057|312,672|`fa32fe913daedc9cd8c4b514a9eb8edf5d16f1b6e450a352a7abb3029be66439`|`0f4997e76ee9d9c013322abc2a4b178700c025ded51a8364888cc6a9b8ddf6ec`|
-|bg-32-03|1254×1254|3,350,773|554,844|`30fa79855bcd240ff3678cdce96bc8649cf43abfc17ad3d84c5739e2fcf42b43`|`75c0ffe3cd2405f747eade4833db300d1e6669476b85fad9f9b5bb9e87ec574c`|
-
-本院共1,276,274 bytes（原PNG 8,785,890 bytes，節省85.47%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `663d6e20be2eb0cef93790c854f9f3e9af0aa5d8`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:58:04.462623+00:00／2026-12-25T05:58:08.386879+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/32/README.md)。
