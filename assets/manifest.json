@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景已外部複核與使用者結案。NPC前三批01～10院20位外部複核A通過；第四批11～20院20位正式完成獨審、透明、三景合成、逐院匯入及40人橫向辨識度檢查，待整批ChatGPT外部複核。NPC累計40／80，主表200筆；實機顯示及主角疊圖待後續驗證。配置另依原索引，不鎖定遊戲執行階段schema。",
+  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景已外部複核與使用者結案。NPC前四批40位外部複核A通過，本批新增院獨審及透明、實景合成通過，待整批ChatGPT外部複核；人物實機顯示及主角疊圖尚待後續驗證。配置另依原索引，不鎖定遊戲執行階段schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -6500,6 +6500,106 @@
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/19/README.md",
         "note": "L153–170，年長高壯暗灰膚男性角裔，灰白髮鬍，額頭兩短鈍角；恰四隻清楚分開的手/臂及兩腿鞋，左右上下兩臂均從胸及肩胛合理接出，鬆軟米色背心及棕灰寬褲、腰包布門匙；祥和微笑和輕巧舞步般手勢，非怪物或鬼影。1254×1294原像素深淺底完整實看，四腕及手指、兩短角、包布門匙與鞋底完整；與15六肢寬顎四步足、05石膚女性、01離散白瓷造物清楚不同；不強制美型。；alpha≥8 bbox[103,29,1099,1263]；寬四臂後續合成須降低可見高度及避免互遮，原生圖完整。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-23-01",
+      "type": "npc",
+      "path": "assets/characters/23/23-01.webp",
+      "name": "秦有簷",
+      "academyNumber": "23",
+      "npcNumber": "01",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1596,
+      "bytes": 321622,
+      "sha256": "d7bd1e611cd7143ecc93ee299482e6e8b0067924ec9b7852e4ff7fb8c0acaea1",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 2164887,
+        "originalSha256": "0c7ee404672528c904a81417b92014b3113467e1f9745844a1344d87b0334582",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/23-建築學院/完整創作稿.md#L256",
+        "productionBasisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
+        "nativeOriginalSha256": "11163e90d6a7f8f4d65b382845187ad742b56d2e93bb2f8e39c7ad249b5e0a05",
+        "nativeOriginalSize": [
+          1024,
+          1536
+        ],
+        "nativeOriginalBytes": 2187211,
+        "transparentCanvasAdjustment": {
+          "left": 0,
+          "top": 30,
+          "right": 0,
+          "bottom": 30,
+          "method": "Pillow RGBA純透明畫布上原大小直貼，原區RGBA矩陣逐像素一致",
+          "candidate_size": [
+            1024,
+            1596
+          ],
+          "candidate_bytes": 2164887
+        }
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
+        "report": "assets/characters/23/README.md",
+        "note": "中年矮壯、短翹捲髮、紅帽簷左側大缺角清楚；灰藍多袋吊帶褲及腰環空木門牌、拖鞋與調侃指牌的姿勢符合小作坊主人。深淺底透空完整，五官及手指正常，與前40位辨識清楚。；無影響採用問題。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-23-02",
+      "type": "npc",
+      "path": "assets/characters/23/23-02.webp",
+      "name": "沙小澄",
+      "academyNumber": "23",
+      "npcNumber": "02",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 185588,
+      "sha256": "1825091483fa80b2bdb3418d633809d3b11f178121562b199f9b8e065d2dcf68",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 1559391,
+        "originalSha256": "8422e4fc02c0f676c2d1e4588188168c8a61d5bd1b99f1dcb0a42b01d7ecc67f",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/23-建築學院/完整創作稿.md#L275",
+        "productionBasisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
+        "report": "assets/characters/23/README.md",
+        "note": "及肩黑栗髮、下頰兩深青薄耳與兩種不同大小布套清楚分開，淺黃半襟、深綠窄褲、橢圓硬殼包和三把傘布旗呼應原稿。深淺底髮絲與耳邊完整，人物高瘦與秦的短壯、紅帽不同。；頂端輪廓較近但未裁斷。；獨立審查通過，待ChatGPT整批外部複核。"
       }
     }
   ]

@@ -1,6 +1,6 @@
 # 23 建築學院｜NPC美術生產紀錄
 
-**完成狀態：0／2**（本次只建置配置及紀錄架構，未生成立繪）。[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及SOP初稿](../README.md)。
+**第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，待整批外部複核。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
 ## 兩位正式核心NPC配置（依原稿順序）
 
@@ -13,28 +13,54 @@
 
 ## 院別人物美術方向與差異
 
-待試作／正式生產授權後根據原稿及實際背景補入；本次不預先虛構外貌或服裝細節。
+實看23三景：露天曬房白薄膜木架與赭地、深栗紅巨真拱棚與紅石街、灰白弧殼屋頂池及石階。秦用土紅缺角帽、灰藍短袋吊帶和原木牌回應棚下工作，沙以淺黃、深綠與下頰深青薄耳、不等布罩、硬殼橢圓背包呈现普通值班生活。實看前40正式NPC overview/npc-overview.jpg及npc-overview-21.jpg，秦不是18-02節慶帽及舞台衣或05-01紅格圍裙，苗條程度與16-02巨耳繩工不同；沙與06-02鰭裔、16-02巨耳、10-02兔耳和08-02晶砂裔均有物種、衣著、袋形之差異。兩人身分、體形與具代表性的配件差異具體，無額外魔法或工程職能。圖證23-scenes.jpg及既有40位縮圖。
 
-## 各角色實際生產紀錄
+## 真實生產與獨立美術審查
 
-### npc-23-01｜秦有簷
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+固定基準 4c1b8bbfecd5a531f3c3c380b11e869149b1231a；生成者：23院獨立生成單元；獨立審查者：獨立審查乙（主協調者，未參與本院生成及未讀自檢評級）。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### npc-23-02｜沙小澄
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+### 秦有簷（npc-23-01）
+- 實際生成：初生1、局修0、重製0；UTC UTC初生2026-12-25T13:21:54.798Z→回傳2026-12-25T13:23:13.963Z；補透明邊與自檢至2026-12-25T13:25:35.701Z。。
+- 原稿依據：world/academies/23-建築學院/完整創作稿.md L256–274；原稿固定來源 a8c579ba27d6608e926c38ba58d780482710d452；本院完整創作稿第三節 L256–274；第07批23:1 L164及603–609。原生1024×1536 RGBA，alpha 0–254，alpha≥8 bbox(192,0,840,1536)；補純透明30px上下至1024×1596，bbox(192,30,840,1566)，左右上下192/184/30/30px，保留全部原始人物像素。
+- 實際生成及必要修正提示詞：Create exactly ONE original full-body standalone NPC sprite with native real transparent RGBA alpha, premium WanDao Academy fantasy RPG refined semi-realistic JAPANESE FANTASY illustration, mature expressive anime-inspired face, human anatomy and realistic textured materials with painterly dimensional light, not photorealistic, not chibi. Transparent background only, no scenery, shadow on floor, caption, text, watermark, border, logo or UI. Entire hat brim, hair, ears, hands, all clothing, objects and both soles clearly inside frame; 1.5–2% long-edge transparent safety margins. Character 秦有簷: middle-aged HUMAN MAN, about 40s, SHORT modest height, compact average stocky body, owner of a tiny workshop specializing in shop door plaques and outdoor sign hanging designs, not a monumental architect, engineer, wizard or adventurer. A distinctive slightly broad nose, expressive amused observant eyes, asymmetrical ironic small grin, middle-aged laugh lines, warm brown skin and a little stubble optional; short dark loose curly HAIR sticks out to one side under hat, conspicuous coils not straight haircut. Most important visual signature: a real sturdy work HAT with broad RED BRIM on his head, reddish terracotta fabric, but HIS OWN LEFT SIDE of the brim (viewer RIGHT in roughly front-facing view) has a BIG CLEARLY CUT-OUT WEDGE missing from that brim, intentionally trimmed away so he can see shop signs. Show an obvious asymmetrical concave cutout taking out nearly one quarter of the circular brim, a geometrical cut line with simple bound fabric edge; do not produce merely folded, torn or lifted brim, no missing piece floating nearby, no cap visor, no ordinary symmetric broad hat. The completely intact right side (viewer LEFT) extends wide. His uniform is plain GREY-BLUE canvas DUNGAREES/overalls with two broad suspenders and multiple SHORT shallow utility pockets at chest and thighs, over a simple soft sand-grey short-sleeved shirt, trousers inseparable from overalls. At one side of waist a small circular metal/wooden carrying ring MUST visibly suspend several BLANK DOOR PLAQUE SAMPLE TAGS of different sizes (four or five short flat plain miniature wooden/ceramic plaques, obvious blank broad faces, real holes, all hung from the same ring); no lettering, no keys, no weapons, no magic. Ordinary simple scuffed open-toe thong sandals on both feet, standing stable slightly apart, whole silhouette. Gesture: one hand holds a single plain blank rectangular signboard with no writing near chest or waist, other hand casually indicates its shape with a slightly lifted index finger, both anatomically natural with five digits where visible; friendly cheeky matter-of-fact tradesman, not broad outstretched both palms. The local culture uses red timber canopies and white plaster, expressed through red headwear, warm woods and slate-blue cloth. No cape, elaborate adornment, tool belt with unrelated tools, hardhat, construction logo, glowing items. True transparent alpha, intact natural antialiased edges.
+- 生成者自檢 B：實看原像素深淺底：約40歲中年男性矮實、短側翹黑捲髮、多袋灰藍吊帶制服，最醒目寬紅帽簷本人左側（圖右）真實缺去一大塊，缺角為可見空間而非折帽。腰側一圈大小不同無字木牌以真繩繫住、另一手持空白門牌，指向牌面開玩笑，腳穿一般人字拖。與05彭春福格圍裙笑臉、18神話演出人物帽子與工裝差異清楚。首圖上下可見框觸邊，原像素觀看帽頂與鞋底主要輪廓完整，最外頂／底行alpha均<128，僅上下各30px純透明安全補邊；確認原生RGBA矩陣與補邊內原區域逐像素相同。再次實看深淺底、帽簷缺角、手與門牌間隙、髮絲、雙鞋均清楚完整，無白黑殘邊。B因原生可見安全邊極窄，補邊非生成修正、未重製。
+- 獨立審查 A（UTC 2026-12-25T13:26:36.630Z）：中年矮壯、短翹捲髮、紅帽簷左側大缺角清楚；灰藍多袋吊帶褲及腰環空木門牌、拖鞋與調侃指牌的姿勢符合小作坊主人。深淺底透空完整，五官及手指正常，與前40位辨識清楚。；限制／採用理由：無影響採用問題。
+- 採用來源PNG 1024×1596、2,164,887 bytes、SHA-256 `0c7ee404672528c904a81417b92014b3113467e1f9745844a1344d87b0334582`；alpha範圍[0, 254]，完全透明990,723像素、alpha≥8可見bbox [192, 30, 840, 1566]，安全邊距（左上右下）[192, 30, 184, 30] px；低alpha不等同瑕疵。
+- 正式[WebP](23-01.webp) 321,622 bytes、SHA-256 `d7bd1e611cd7143ecc93ee299482e6e8b0067924ec9b7852e4ff7fb8c0acaea1`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 實際合成與跨院辨識檢查
+### 沙小澄（npc-23-02）
+- 實際生成：初生1、局修1、重製0；UTC UTC初生2026-12-25T13:21:54.799Z→回傳2026-12-25T13:22:34.693Z；局修2026-12-25T13:23:45.569Z→回傳2026-12-25T13:24:26.345Z；深淺底及局部自檢至2026-12-25T13:25:35.701Z。。
+- 原稿依據：world/academies/23-建築學院/完整創作稿.md L275–301；原稿固定來源 a8c579ba27d6608e926c38ba58d780482710d452；本院完整創作稿第三節 L275–301；第07批23:2 L165及610–616。初圖1024×1536 RGBA，sha dbb17180d75bff2aee69a85391690b917a4afe0e2bea6361d39e0726c04ae57d；局修1024×1536 RGBA alpha 0–254，alpha≥8 bbox(237,2,747,1529)，左右上下237/277/2/7px，未補邊裁切或縮放。她身高較秦高半頭，在後續場景疊圖應適當差異。
+- 實際生成及必要修正提示詞：Create exactly ONE original native transparent RGBA full-body standalone NPC sprite, WanDao Academy fantasy RPG refined semi-realistic JAPANESE FANTASY illustration, expressive mature anime-influenced face, refined painterly dimensional shading and natural fabric, living special race anatomy faithful. NOT photoreal or cartoon. Real alpha transparent background no scenery, cast shadow, floor, watermark, text, logo, border or UI. Complete head, both special ears and their cloth covers, both hands and shoes, all bag parts inside frame, ~1.5–2% of long edge transparent safe margins. Character 沙小澄: adult FEMALE of the original TIDE-EARED KIN (潮耳裔), working at a night-shift coat/baggage check station in a covered town and collecting ordinary quirky cloth flag patterns. Human-like adult face with a distinctive special-species form: exactly TWO DARK TEAL semicircular THIN EAR flaps located on BOTH LOWER CHEEKS, at jawline or lower cheek rather than normal upper ear positions, clearly organic attached thin fan-like flat dark teal ear surfaces, shape ROUND HALF-DISC not long rabbit ears, pointed elf ears, giant ears, fish spines or fins, no additional ears. Keep both clearly visible from front slightly angled pose, hair tucked behind the cheek ears. Each cheek ear has one individual soft CLOTH SLEEVE/COVER fastened to its outer part, with DISTINCTLY UNEQUAL sizes: one smaller dull ivory ochre fabric sleeve over just part of the ear, and other visibly larger soft muted-rust fabric sleeve covering a different amount, loosely drooping a little and held by small cloth fastenings; both covers must be ON the actual dark teal ears, not earrings, hair clips, long scarves, hats, headphones, or merely equal ornaments. Exposed teal rim remains on both ears for species readability. Shoulder-length black-chestnut short hair with soft near-black warm brown ends, slightly tousled lob touching shoulders, parted from face so both lower cheek ears remain visible. Taller slender adult woman (height approximately half a head taller than her short compact coworker), long practical proportions. Wear a PALE YELLOW half-open comfortable front-fastening jacket in cream-yellow woven cloth, loosely open V front over simple soft off-white undershirt, with dark GREEN narrow straight practical trousers, dark green slim pants not skirt or shorts; ordinary shoes worn for shift work. On her BACK she carries a visibly SMALL OVAL HARD-SHELL BACKPACK, true rounded elliptical rigid woven-lacquer or wooden hard case, seen over one shoulder and along her back in a gentle three-quarter stance, clear rigid oval profile, two actual straps not a messenger bag or round soft satchel. Quiet warm expression with dry curious eyes and a slight frank half-smile, not excessively shy, cute mascot or glamorous. One hand calmly holds a SMALL ORDINARY FABRIC FLAG sample with an odd subtly playful pattern of three tiny umbrella-like silhouettes (no letters), held at waist with a natural grip, other hand relaxed at side or touches backpack strap. Both arms/hands visible naturally anatomically correct; do not hide ear covers. Faces player though slightly angled to show hard-shell pack. Her job is mundane checkroom worker, not an architect, historian, film operator or magic caster, plain clothes echo local earth and white-plaster architecture. No armor, glowing effects, wings, tail, weapon, special magic powers or unnecessary accessories. Complete silhouette and genuine transparent alpha.
 
-兩位NPC各自單人中央、雙人預設左右並列；使用本院既有正式背景，檢查一般人形顯示高度55%～60%、特殊體形比例、深淺背景透明邊緣、非說話者略暗可讀性及跨院縮圖比對。待試作實際程式疊圖、觀看、記錄；比較圖不提交Git。此驗收不強制故事雙人出場。
+必要局修提示：
+Make a precise localized edit of this existing native transparent full-body character, preserving her face, hair, clothing, narrow dark green trousers, pale yellow jacket, flag, oval hard-shell backpack, hands and shoes. Fix ONLY her unique species ear anatomy to make it unmistakable: She is a female 潮耳裔 resident with EXACTLY TWO REAL BIOLOGICAL DARK TEAL THIN SEMICIRCULAR lower-cheek ears. Replace any visible normal human ear above the cheek with naturally overlapping hair / continuous skin, so there are no normal human ears above and no additional ears. On both sides of her LOWER CHEEKS at jawline (not dangling from jewelry), make the dark teal curved half-disc thin ear flap anatomically visibly GROW from living skin at a clear broad organic attachment to lower cheek, with a subtle transition from skin to dark blue-green membrane at its root, light natural inner curved ridge, not an earring or attached separate pendant. Keep the existing two UNEQUAL fabric ear sleeves (smaller pale ochre, larger muted red), but place them clearly over or around the OUTER PART of EACH of those real dark-teal ear flaps with a tiny cloth fastening, not attached to normal ear or separately hanging jewelry. Crucially show exposed teal membrane and clear actual cheek connection on BOTH sides; do not hide them under hair, no normal human outer ears, no large round giant-ear anatomy. The cloth covers are soft cloth, distinct unequal sizes; not decorative jewels. Do not change the rest of the pose, hair, face aesthetics, fabric flag, oval backpack, body size, crop or color, preserve actual alpha transparency without floor or shadow. Entire sprite silhouette and necessary details including hair and feet complete, suggested safe margins. No magic, no text, no watermark or extra props. Native RGBA.
+- 生成者自檢 B：初圖全身深淺底實看，潮耳裔下頰深青薄耳、兩不同大小布套、及肩黑栗髮、淺黃開襟外套、深綠窄褲、真橢圓硬殼背包與怪布旗皆有，惟圖右原存在可見普通人耳形，深青片易被讀作額外耳飾，判C必要局修。修後深淺底及原像素臉部實看，普通上方人耳形已由髮遮及取消，深青薄耳在兩頰下方露出，兩套大小差異明確（淡黃小套／赭紅較大布套），不是兔耳／魚鰭裔或巨耳裔。保留肩髮、長腿、淺黃外衣、窄綠褲、橢圓硬包及手中三傘圖樣布旗，姿態自然，雙手鞋底及布套輪廓完整。B：耳片接點部分仍被髮或布套覆蓋但種族特徵可讀，髮頂及腳底安全邊仍較窄且完整，無需重做。與06烏岬整體鰭裔皮膚及背脊、16唐魯大型灰褐耳、10燕華長兔耳、08翟砂羽短青外衣方藤袋與雙頰晶片清楚區隔。深淺底無明顯白黑邊或殘色。
+- 獨立審查 A（UTC 2026-12-25T13:26:36.630Z）：及肩黑栗髮、下頰兩深青薄耳與兩種不同大小布套清楚分開，淺黃半襟、深綠窄褲、橢圓硬殼包和三把傘布旗呼應原稿。深淺底髮絲與耳邊完整，人物高瘦與秦的短壯、紅帽不同。；限制／採用理由：頂端輪廓較近但未裁斷。
+- 採用來源PNG 1024×1536、1,559,391 bytes、SHA-256 `8422e4fc02c0f676c2d1e4588188168c8a61d5bd1b99f1dcb0a42b01d7ecc67f`；alpha範圍[0, 254]，完全透明1,156,260像素、alpha≥8可見bbox [237, 2, 747, 1529]，安全邊距（左上右下）[237, 2, 277, 7] px；低alpha不等同瑕疵。
+- 正式[WebP](23-02.webp) 185,588 bytes、SHA-256 `1825091483fa80b2bdb3418d633809d3b11f178121562b199f9b8e065d2dcf68`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 單院正式匯入、提交及讀回
+## 透明及實際三景驗收
 
-待兩人皆完成採用及透明WebP正式參數裁決後單院正式匯入，主協調者更新主表及本紀錄、提交和實際遠端讀回；不登記尚不存在的素材。
+共用工具 Pillow 13.0.0／libwebp 1.6.0；使用正式Q95，不重做壓縮研究或工具。三景各兩位單人及雙人、非說話者85%共12畫面；預設或合理調整高度[0.52, 0.57]、腳底[0.93, 0.93]、雙人中心[0.29, 0.73]。技術驗收者逐景實看、深淺底及轉檔必要局部：主協調者實看兩位PNG/WebP淺深底4格對照、帽沿缺口、耳片布套、鞋底輪廓，差異不可辨、無可見白黑邊。三景12畫面實看，23-01雙人移至池外乾地；23-02街道預設站位；23-03窄池廊遠處平臺與近處走道分前後，避免站在池中或欄上，單人居中走道。雙人大小符合景深及高矮差，非說話者85%，無碰撞、越界；靜態合成不代表正式UI。。
+
+|景|配置|實際可見框|重疊可見像素|越界|
+|---|---|---|---:|---|
+|23-01|one|[[489, 515, 765, 1166]]|0|否|
+|23-01|two|[[507, 451, 746, 1166]]|0|否|
+|23-01|pair|[[536, 526, 769, 1078], [875, 539, 1081, 1154]]|0|否|
+|23-01|dialogue|[[536, 526, 769, 1078], [875, 539, 1081, 1154]]|0|否|
+|23-02|one|[[489, 515, 765, 1166]]|0|否|
+|23-02|two|[[507, 451, 746, 1166]]|0|否|
+|23-02|pair|[[226, 515, 502, 1166], [796, 451, 1035, 1166]]|0|否|
+|23-02|dialogue|[[226, 515, 502, 1166], [796, 451, 1035, 1166]]|0|否|
+|23-03|one|[[489, 515, 765, 1166]]|0|否|
+|23-03|two|[[507, 451, 746, 1166]]|0|否|
+|23-03|pair|[[202, 339, 350, 690], [549, 640, 730, 1179]]|0|否|
+|23-03|dialogue|[[202, 339, 350, 690], [549, 640, 730, 1179]]|0|否|
+
+## 單院正式匯入與實際耗時
+
+本院工作起始UTC 2026-12-25T13:20:58.738Z；自檢完 2026-12-25T13:25:35.701Z；獨立審查 2026-12-25T13:26:36.630Z；正式轉檔及合成 2026-12-25T13:26:37.331903+00:00～2026-12-25T13:26:53.653651+00:00（16.32秒）；最後實看 2026-12-25T13:29:30.106Z。內容封存 2026-12-25T13:29:41.192049+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
+
+正式WebP2張合計507,210 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；待整批橫向辨識度及外部複核。
