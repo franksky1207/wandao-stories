@@ -1,7 +1,7 @@
 # 可用遊戲素材的指標與責任
 
 ## 用途、內容與管理
-[manifest.json](manifest.json) 為已核准可用素材主表，目前01～05院15張正式背景已匯入（15／120景）；立繪及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，不得把另外105景視為已產出。
+[manifest.json](manifest.json) 為已核准可用素材主表，目前01～10院30張正式背景已匯入（30／120景）；立繪及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，不得把另外90景視為已產出。
 
 ## 本目錄內容
 - [animations](animations/README.md)：演出及轉場動態
