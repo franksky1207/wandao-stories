@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景及40張住宅背景已外部複核與使用者結案。NPC前五批01～30院60位外部複核A通過；第六批31～40院20位正式完成獨審、透明、三景合成、逐院匯入及80人輕量橫向辨識度檢查，待整批ChatGPT外部複核；全校正式美術總驗收及結案另案。NPC累計80／80，主表240筆；實機顯示及主角疊圖待後續驗證。配置另依原索引，不鎖定遊戲執行階段schema。",
+  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景、40張住宅背景、80張核心NPC皆獲ChatGPT外部複核及使用者正式美術結案（共240筆，98,585,420 bytes）。NPC artReview 保存個別生產或改善擇優的歷史評級，horizontalArtReview 記錄全校最終橫向評級及正式接受結果。實機顯示及主角疊圖待後續驗證。配置另依原索引，不鎖定遊戲執行階段schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -4587,6 +4587,13 @@
         "basisCommit": "ba86b7c23a1520369db38f1ae735bbb4d3e29d04",
         "report": "assets/characters/01/README.md",
         "note": "個別獨審B：安全邊距偏窄及肉眼幾乎不可辨的低alpha雜點，形體完整，必要空隙正確，深淺底及三景實看合格；ChatGPT外部流程複核A級通過，使用者2026-12-25 20:13:51正式裁決採用，不改寫個別評級。alpha逐像素與PNG相同。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4629,6 +4636,13 @@
         "basisCommit": "ba86b7c23a1520369db38f1ae735bbb4d3e29d04",
         "report": "assets/characters/01/README.md",
         "note": "個別獨審B：安全邊距偏窄及肉眼幾乎不可辨的低alpha雜點，形體完整，必要空隙正確，深淺底及三景實看合格；ChatGPT外部流程複核A級通過，使用者2026-12-25 20:13:51正式裁決採用，不改寫個別評級。alpha逐像素與PNG相同。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4644,7 +4658,7 @@
       "bytes": 300136,
       "sha256": "ec71289d951e8f3fd67e6234ebc52d983195f096ef9e5601d4483ed064cddc83",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -4669,7 +4683,14 @@
         "decision": "adopt",
         "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
         "report": "assets/characters/03/README.md",
-        "note": "男性人類，約三十多歲、微胖厚實；皺眉、抿嘴及舉一手像正經說書，忠實呈現冷面講笑話而非尋常歡樂表演者。；左耳確有短鉛筆，右手腕戴銅色空錶殼無指針，角色右側濕髮貼臉並見水珠、左側乾蓬鬆；寬鬆褪色土色短褂捲袖與褐短褲，胸前『今日已遲到』五字均可辨。；雙手可辨自然的五指，左手翻掌正講述右手按腰，雙腳鞋完整；披布、頭髮與輪廓無明顯白黑邊、背景殘留。土色生活穿著呼應晚刻城灰瓦木石、滯汐原琥珀草地，不以數學院藍金制服套版。；畫風相對01稍偏寫實肖像質感，但五官、材質及背景整體相容，角色市井寫實反而有特色，沒有明確不合採用。；alpha≥8可見bbox[157,0,867,1534]，8門檻髮絲微弱延到頂部，alpha≥16的輪廓頂4px/底3px、≥64頂6px/底4px，實看髮絲及鞋底完整，但安全邊很狹，B可採用。不要再縮裁頂底或清除所有低alpha，非255與低值雜點本身非錯誤。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "男性人類，約三十多歲、微胖厚實；皺眉、抿嘴及舉一手像正經說書，忠實呈現冷面講笑話而非尋常歡樂表演者。；左耳確有短鉛筆，右手腕戴銅色空錶殼無指針，角色右側濕髮貼臉並見水珠、左側乾蓬鬆；寬鬆褪色土色短褂捲袖與褐短褲，胸前『今日已遲到』五字均可辨。；雙手可辨自然的五指，左手翻掌正講述右手按腰，雙腳鞋完整；披布、頭髮與輪廓無明顯白黑邊、背景殘留。土色生活穿著呼應晚刻城灰瓦木石、滯汐原琥珀草地，不以數學院藍金制服套版。；畫風相對01稍偏寫實肖像質感，但五官、材質及背景整體相容，角色市井寫實反而有特色，沒有明確不合採用。；alpha≥8可見bbox[157,0,867,1534]，8門檻髮絲微弱延到頂部，alpha≥16的輪廓頂4px/底3px、≥64頂6px/底4px，實看髮絲及鞋底完整，但安全邊很狹，B可採用。不要再縮裁頂底或清除所有低alpha，非255與低值雜點本身非錯誤。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4685,7 +4706,7 @@
       "bytes": 289324,
       "sha256": "d5e3540c5597e26c6e47ec6105405261bc8c1ee9d812d00f7578c6ff257c7322",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -4710,7 +4731,14 @@
         "decision": "adopt",
         "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
         "report": "assets/characters/03/README.md",
-        "note": "年輕修長女子，青黑短髮兩側確有銀白細羽，雨燕裔辨識度鮮明；灰白連帽短工裝、多口袋短褲、腰掛四瓶不同顆粒粗細的砂罐，背後兩支長柄軟網兜（各獨立完整網圈、柄端可見）忠實原稿。；一腳抬起、身體輕盈往前，俐落偏自信神情及手握肩帶，符合外勤採砂師及快拍性格；腳跟略懸的行走習慣可讀。雙手及靴子自然完整，無明顯錯接、多肢體、輪廓缺漏。；羽片、網兜、背帶及腰掛瓶有材質層次；深淺底下無可見白邊黑邊、背景殘留。與阿川矮厚土色短褂、深濕鬍髮風格形成明顯院內差異，也與01洛芙銀髮金藍長外套、百面瓷片分離輪廓不近似。；頂部網框/髮絲alpha≥8可見bbox[122,2,737,1526]，頂2px、底10px；實較高alpha≥16頂6px，整體完整，但邊距偏窄，B可採用。保留網兜、髮絲及鞋完整，不要求生成重製。；網面原生呈精密緻密的軟布網質感，部分細網孔並未完全透底；原稿未限定大孔透網，細網符合撈慢動作物品及雨珠的視覺功能。實際場景仍須查看網兜和留白，不把alpha稽核誤作美術判定。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "年輕修長女子，青黑短髮兩側確有銀白細羽，雨燕裔辨識度鮮明；灰白連帽短工裝、多口袋短褲、腰掛四瓶不同顆粒粗細的砂罐，背後兩支長柄軟網兜（各獨立完整網圈、柄端可見）忠實原稿。；一腳抬起、身體輕盈往前，俐落偏自信神情及手握肩帶，符合外勤採砂師及快拍性格；腳跟略懸的行走習慣可讀。雙手及靴子自然完整，無明顯錯接、多肢體、輪廓缺漏。；羽片、網兜、背帶及腰掛瓶有材質層次；深淺底下無可見白邊黑邊、背景殘留。與阿川矮厚土色短褂、深濕鬍髮風格形成明顯院內差異，也與01洛芙銀髮金藍長外套、百面瓷片分離輪廓不近似。；頂部網框/髮絲alpha≥8可見bbox[122,2,737,1526]，頂2px、底10px；實較高alpha≥16頂6px，整體完整，但邊距偏窄，B可採用。保留網兜、髮絲及鞋完整，不要求生成重製。；網面原生呈精密緻密的軟布網質感，部分細網孔並未完全透底；原稿未限定大孔透網，細網符合撈慢動作物品及雨珠的視覺功能。實際場景仍須查看網兜和留白，不把alpha稽核誤作美術判定。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4726,7 +4754,7 @@
       "bytes": 274196,
       "sha256": "bc68521f7419d5d2cbfdd00c76e3db4ff6a5cf862f4a2db874ca115af2d0f8f2",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -4751,7 +4779,14 @@
         "decision": "adopt",
         "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
         "report": "assets/characters/04/README.md",
-        "note": "實際檢視1024×1536原圖深淺底全身與原像素頭髮、雙手、金流蘇及兩靴。極短黑髮、單側赭紅披風大量金流蘇、正確人物左手五指紅橙青藍紫／右手純白，無增指或關節破綻；短披風與寬腿服裝適合特技活動，若有所思而競爭心強的直視表情，與展城赭磚、彩窗、青瓦兼容。α≥8可見框(96,6,955,1533)，深淺底均無顯著邊殘色，髮絲、流蘇間空隙和鞋輪廓完整。不是洛芙銀髮外向展手、百面瓷面分離人形，且與同院白肚明顯不同。；上下可見安全邊距6及3像素，偏窄但實看頭髮及鞋底不裁切，構成輕微B、不必重製；alpha最大254不構成不合格。三景實際腳錨/雙人比例與轉檔尚由後續流程驗。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實際檢視1024×1536原圖深淺底全身與原像素頭髮、雙手、金流蘇及兩靴。極短黑髮、單側赭紅披風大量金流蘇、正確人物左手五指紅橙青藍紫／右手純白，無增指或關節破綻；短披風與寬腿服裝適合特技活動，若有所思而競爭心強的直視表情，與展城赭磚、彩窗、青瓦兼容。α≥8可見框(96,6,955,1533)，深淺底均無顯著邊殘色，髮絲、流蘇間空隙和鞋輪廓完整。不是洛芙銀髮外向展手、百面瓷面分離人形，且與同院白肚明顯不同。；上下可見安全邊距6及3像素，偏窄但實看頭髮及鞋底不裁切，構成輕微B、不必重製；alpha最大254不構成不合格。三景實際腳錨/雙人比例與轉檔尚由後續流程驗。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4767,7 +4802,7 @@
       "bytes": 454958,
       "sha256": "2f42e81036584b737c54c05a9e7e35dfff1d3dc1a4566c09ee7a5cb3734bfdca",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -4792,7 +4827,14 @@
         "decision": "adopt",
         "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
         "report": "assets/characters/04/README.md",
-        "note": "實際檢視1199×1312全身深淺底及毛髮、短掌/票冊、折凳、腳部原像素。蓬柔灰褐毛、大片奶白胸腹毛、圓厚梨形輪廓、短掌足、無可見尾巴，深藍布帶懸有木布折凳，其繩帶及鉸接結構可信，普通布包與單掌所持郵票冊有實物辨識；側眸、粗眉、略挑剔的神態符合敢討價及批評品味，沒有神奇光效或空間裝置。α≥8框(18,5,1173,1306)；細毛邊緣正常，腿間透明區清楚，腳底無裁切。與黎飛、01兩人完全不同，非人形保存。；極小折凳相對圓厚體格仍小，足夠辨識。上5/下6及左右邊距偏緊，原像素仍完整；B為窄邊距非形體問題。合成時以特殊寬體尺寸適配避免與黎飛互遮。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實際檢視1199×1312全身深淺底及毛髮、短掌/票冊、折凳、腳部原像素。蓬柔灰褐毛、大片奶白胸腹毛、圓厚梨形輪廓、短掌足、無可見尾巴，深藍布帶懸有木布折凳，其繩帶及鉸接結構可信，普通布包與單掌所持郵票冊有實物辨識；側眸、粗眉、略挑剔的神態符合敢討價及批評品味，沒有神奇光效或空間裝置。α≥8框(18,5,1173,1306)；細毛邊緣正常，腿間透明區清楚，腳底無裁切。與黎飛、01兩人完全不同，非人形保存。；極小折凳相對圓厚體格仍小，足夠辨識。上5/下6及左右邊距偏緊，原像素仍完整；B為窄邊距非形體問題。合成時以特殊寬體尺寸適配避免與黎飛互遮。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4808,7 +4850,7 @@
       "bytes": 279330,
       "sha256": "96cd1223ef50b21960467518e8c291233aaa1588d58684a5a38a0d1561275bbe",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -4833,7 +4875,14 @@
         "decision": "adopt",
         "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
         "report": "assets/characters/02/README.md",
-        "note": "女性人類，成熟約三四十歲外貌，一側黑髮有兩枚髮夾收好，另一側亂翹明顯；共三副普通眼鏡，臉上圓框、頭頂左側方框、頭頂右側橢圓框，數量和形狀均符合。；灰藍短外套補丁由深灰、淺灰及藍灰不一縫合，右肩皮帶確連接右側薄木框觀測夾板，紙上有天象圖形；扶鏡、眉微皺、略帶自信淺笑，兼具研究者精明、專注及不完全親切的個性。；雙手扶鏡與右臂自然、瞳孔透鏡可見，雙靴、髮絲、鬆褲及夾板完整。深/淺底實看無明顯背景殘留白黑邊；褪色衣著、木材與白環望臺/紅磚山城/白岩谷文化一致，與01金藍長外套、03柯鈴短工裝及兩網工具的身分辨識不同。；alpha≥8可見bbox[169,31,731,1529]，底部安全邊7px，較建議值窄，腳底沒有實際裁切但不宜再裁底部，為可採用之B。alpha最大254與其餘低alpha雜點不構成獨立美術錯誤。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "女性人類，成熟約三四十歲外貌，一側黑髮有兩枚髮夾收好，另一側亂翹明顯；共三副普通眼鏡，臉上圓框、頭頂左側方框、頭頂右側橢圓框，數量和形狀均符合。；灰藍短外套補丁由深灰、淺灰及藍灰不一縫合，右肩皮帶確連接右側薄木框觀測夾板，紙上有天象圖形；扶鏡、眉微皺、略帶自信淺笑，兼具研究者精明、專注及不完全親切的個性。；雙手扶鏡與右臂自然、瞳孔透鏡可見，雙靴、髮絲、鬆褲及夾板完整。深/淺底實看無明顯背景殘留白黑邊；褪色衣著、木材與白環望臺/紅磚山城/白岩谷文化一致，與01金藍長外套、03柯鈴短工裝及兩網工具的身分辨識不同。；alpha≥8可見bbox[169,31,731,1529]，底部安全邊7px，較建議值窄，腳底沒有實際裁切但不宜再裁底部，為可採用之B。alpha最大254與其餘低alpha雜點不構成獨立美術錯誤。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4849,7 +4898,7 @@
       "bytes": 413334,
       "sha256": "b966c2682ade0bdcb1b5a68610b9fa40749df81ee47fdc797b0ed824d8aa39f6",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -4875,7 +4924,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/02/README.md",
-        "note": "新舊頭及全身並排，眉眼更開展年輕，厚深岩鬍轉淺短岩刻，仍有明確下頷粗石鬍紋、金雙紋、藍石棱及豪爽招呼。原磚橘背心、木盤、手腳、石頭肌理均保留；深淺底看無裁切殘底。以原年代設定更清楚而非抹平岩身。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊頭及全身並排，眉眼更開展年輕，厚深岩鬍轉淺短岩刻，仍有明確下頷粗石鬍紋、金雙紋、藍石棱及豪爽招呼。原磚橘背心、木盤、手腳、石頭肌理均保留；深淺底看無裁切殘底。以原年代設定更清楚而非抹平岩身。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4891,7 +4947,7 @@
       "bytes": 338558,
       "sha256": "7fb285162770755bee3cb396804a150fc0512b856eebea1601abcebf1cc95d58",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -4916,7 +4972,14 @@
         "decision": "adopt",
         "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
         "report": "assets/characters/05/README.md",
-        "note": "實看1024×1536原生全身深淺底、帽臉、雙手、錄音器、圍裙補丁與拖鞋原像素。約四十、結實體態帶鼓肚，褐短簷帽、略髒白短袖、赭紅格圍裙、真實縫線的大塊綠色不對稱補丁、肩上折毛巾、小黃錄音器及一紅棕一青藍左右拖鞋逐項命中原稿。左手叉腰、右手招呼，笑紋、鬍鬚和爽快招呼表情很符合外向早餐店主，未強加戰鬥技能或奇幻裝飾，吉他屬店門背景不需持有。手指與拖鞋結構實看正常，腳底和帽頂均完整；α≥8框(44,9,901,1531)，深淺底無顯著殘色；與同院清瘦石質畫者、04特技女/布囊裔及01兩人辨識差異大。衣服赭紅與白棉、石廊街屋色調相宜。；人物面部寫實程度略高於01而衣料同樣半寫實，仍屬可相容風格；上下9/5px安全邊距偏窄，原像素未裁切，輕微B可採、不重製。腳底與三景合成後另驗。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看1024×1536原生全身深淺底、帽臉、雙手、錄音器、圍裙補丁與拖鞋原像素。約四十、結實體態帶鼓肚，褐短簷帽、略髒白短袖、赭紅格圍裙、真實縫線的大塊綠色不對稱補丁、肩上折毛巾、小黃錄音器及一紅棕一青藍左右拖鞋逐項命中原稿。左手叉腰、右手招呼，笑紋、鬍鬚和爽快招呼表情很符合外向早餐店主，未強加戰鬥技能或奇幻裝飾，吉他屬店門背景不需持有。手指與拖鞋結構實看正常，腳底和帽頂均完整；α≥8框(44,9,901,1531)，深淺底無顯著殘色；與同院清瘦石質畫者、04特技女/布囊裔及01兩人辨識差異大。衣服赭紅與白棉、石廊街屋色調相宜。；人物面部寫實程度略高於01而衣料同樣半寫實，仍屬可相容風格；上下9/5px安全邊距偏窄，原像素未裁切，輕微B可採、不重製。腳底與三景合成後另驗。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4932,7 +4995,7 @@
       "bytes": 276234,
       "sha256": "d7dfc6b8e3f0136d0bd8ee176957f2788e79105df238aa19592600f4b2749ab1",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -4957,7 +5020,14 @@
         "decision": "adopt",
         "basisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
         "report": "assets/characters/05/README.md",
-        "note": "實看1024×1536完整立繪深淺底及原像素岩片髮、石膚、手背白紋、持炭筆、紙框、紅藍石粉腰布、鞋底。成人女性柔和灰藍石膚均勻而具微粒岩質，頰邊收尖的短深灰黑岩片髮不似普通光滑人髮，抬手手背天然白石紋清楚；杏黃束口衣、墨綠單側畫布、寬灰褲、紙裁框及腰布雙色石粉皆在原位，筆有實體握持。微微冷幽默的眼神嘴角符合安靜而有趣的畫者，未渲染成石像、礦物魔法師或不相干種族，皮膚/衣布分明。紙框中央穿透到胸衣層合理，腰布毛邊細節正常，雙腳非裁斷；α≥8框(136,5,767,1529)，實看髮、筆尖及鞋底無裁。與彭春福體格和畫衣明顯相反，與黎飛同為短髮但岩黑片髮／灰藍石膚／杏墨灰畫者才是主要辨識，01瓷分離人形與其族裔完全不同。；上下5/7px偏窄，但必要輪廓完整且不妨礙採用；灰藍偏低飽和，合成在深色金殼砂庭時注意灰褲與暗岩的對比。非說話者略暗仍需實景合成驗證，B可採、不須重製。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看1024×1536完整立繪深淺底及原像素岩片髮、石膚、手背白紋、持炭筆、紙框、紅藍石粉腰布、鞋底。成人女性柔和灰藍石膚均勻而具微粒岩質，頰邊收尖的短深灰黑岩片髮不似普通光滑人髮，抬手手背天然白石紋清楚；杏黃束口衣、墨綠單側畫布、寬灰褲、紙裁框及腰布雙色石粉皆在原位，筆有實體握持。微微冷幽默的眼神嘴角符合安靜而有趣的畫者，未渲染成石像、礦物魔法師或不相干種族，皮膚/衣布分明。紙框中央穿透到胸衣層合理，腰布毛邊細節正常，雙腳非裁斷；α≥8框(136,5,767,1529)，實看髮、筆尖及鞋底無裁。與彭春福體格和畫衣明顯相反，與黎飛同為短髮但岩黑片髮／灰藍石膚／杏墨灰畫者才是主要辨識，01瓷分離人形與其族裔完全不同。；上下5/7px偏窄，但必要輪廓完整且不妨礙採用；灰藍偏低飽和，合成在深色金殼砂庭時注意灰褲與暗岩的對比。非說話者略暗仍需實景合成驗證，B可採、不須重製。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -4973,7 +5043,7 @@
       "bytes": 275598,
       "sha256": "fbdf7bc7779ea04748933f2a473eed6e70a6e49d1a7772c0ad9deddfe400e421",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -4998,7 +5068,14 @@
         "decision": "adopt",
         "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
         "report": "assets/characters/08/README.md",
-        "note": "原稿L170–177度量：成年中年男、鬍尖不整齊、人物右耳白粉筆、暗紅襯衫、褪洗長墨圍裙及腰前兩繩懸兩塊實體小遮光圓板清楚，生活店主以布巾及談笑姿勢呈現；全頭與雙鞋、手指和圍裙下緣完整。實看1024×1536深淺底原像素整圖，無浮影、可見黑白邊或錯誤附肢。衣物暗色對08白岩台、暖木街、黑洞岩牆相容；和05格紋紅圍裙厚體店主不同（黑圍裙、瘦身、鬍鬚、兩遮光板及較內斂神態）。；alpha≥8可見框(194,8,804,1532)，頭8/腳4px安全邊窄，完整不需裁切；人物五官稍偏寫實但與03阿川及05春福畫風相容，不強制服飾華麗。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原稿L170–177度量：成年中年男、鬍尖不整齊、人物右耳白粉筆、暗紅襯衫、褪洗長墨圍裙及腰前兩繩懸兩塊實體小遮光圓板清楚，生活店主以布巾及談笑姿勢呈現；全頭與雙鞋、手指和圍裙下緣完整。實看1024×1536深淺底原像素整圖，無浮影、可見黑白邊或錯誤附肢。衣物暗色對08白岩台、暖木街、黑洞岩牆相容；和05格紋紅圍裙厚體店主不同（黑圍裙、瘦身、鬍鬚、兩遮光板及較內斂神態）。；alpha≥8可見框(194,8,804,1532)，頭8/腳4px安全邊窄，完整不需裁切；人物五官稍偏寫實但與03阿川及05春福畫風相容，不強制服飾華麗。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5014,7 +5091,7 @@
       "bytes": 307078,
       "sha256": "66f7143d8e661fab923193596613c6faa9a0fbc362ecc8879e6b21049c3b4706",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5039,7 +5116,14 @@
         "decision": "adopt",
         "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
         "report": "assets/characters/08/README.md",
-        "note": "原稿L178–185晶砂裔女性，短不對稱茶褐髮、雙頰與兩前臂灰白不連續銀晶片實際可見，肌膚非透明及非活影；青藍短外套、方形藤編大袋及舊木馬吊飾清楚，提薄材仰視笑容表現觀察喜好。全身手鞋完整，原像素深淺底看圖無明顯邊色或殘景，細髮及木馬形狀自然；與03柯鈴採砂網具、05石膚人物特徵不混淆，和01精緻材質及其他院日常服裝共同基調可相容。；alpha≥8可見框(195,3,783,1532)，頂3/底4px狹窄，無可見裁切，保留原生透明細節。透明及實景轉檔後另行驗收。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原稿L178–185晶砂裔女性，短不對稱茶褐髮、雙頰與兩前臂灰白不連續銀晶片實際可見，肌膚非透明及非活影；青藍短外套、方形藤編大袋及舊木馬吊飾清楚，提薄材仰視笑容表現觀察喜好。全身手鞋完整，原像素深淺底看圖無明顯邊色或殘景，細髮及木馬形狀自然；與03柯鈴採砂網具、05石膚人物特徵不混淆，和01精緻材質及其他院日常服裝共同基調可相容。；alpha≥8可見框(195,3,783,1532)，頂3/底4px狹窄，無可見裁切，保留原生透明細節。透明及實景轉檔後另行驗收。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5055,7 +5139,7 @@
       "bytes": 255526,
       "sha256": "c0500d14d571800be91931e09e1eab4dad8d6f3a3fe118f29b3bd0490ed077ee",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5081,7 +5165,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/07/README.md",
-        "note": "新舊並排及深淺底實看：原叉腰持垂勺改成側移勺、另一手端碗、身軸斜向且眼睛往另一邊看，具聽風煮麵的具體敘事；成熟笑眼、白雲繡、匙髮夾、深藍罩衫與優良布質保留。仍有圍裙但長度和重心自然，無手部/輪廓重大瑕疵，與39/40工裝組有淨提升。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊並排及深淺底實看：原叉腰持垂勺改成側移勺、另一手端碗、身軸斜向且眼睛往另一邊看，具聽風煮麵的具體敘事；成熟笑眼、白雲繡、匙髮夾、深藍罩衫與優良布質保留。仍有圍裙但長度和重心自然，無手部/輪廓重大瑕疵，與39/40工裝組有淨提升。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5097,7 +5188,7 @@
       "bytes": 217322,
       "sha256": "637e4a2b855c12eea6b8e44332a015775a958996a0329d807992f526c8486caf",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5122,7 +5213,14 @@
         "decision": "adopt",
         "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
         "report": "assets/characters/07/README.md",
-        "note": "實看1024×1536原圖深淺底全身和原像素角/鬢毛/垂耳、持筆素描紙、腰側磨毛長紙、兩大銅扣及上下靴。成對向後彎灰黑短角、長垂耳、灰褐色鬢毛、極高瘦體形與短橘外套、青灰長褲、鬆圍布帶穿兩枚銅扣全部具體呈現；腰袋中白紙露毛邊，手中筆紙符合私人氣象肖像工作。表情自信沉著、不作氣候施法，雙腿交疊結構及鞋底清楚，透明邊細髮/流蘇細節保留；alpha≥8框(267,5,719,1525)。與01–05十位和夏無晴體形/種族/姿態/服色均足夠辨識。；上5及下11px偏窄，但無裁角/靴；一手同時持素描紙與筆的握法略顯拘束，紙上緣有指節支撐接點、非漂浮，閱讀不受影響；B可採。合成以高瘦體形維持合理相對身高，暗景再驗。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看1024×1536原圖深淺底全身和原像素角/鬢毛/垂耳、持筆素描紙、腰側磨毛長紙、兩大銅扣及上下靴。成對向後彎灰黑短角、長垂耳、灰褐色鬢毛、極高瘦體形與短橘外套、青灰長褲、鬆圍布帶穿兩枚銅扣全部具體呈現；腰袋中白紙露毛邊，手中筆紙符合私人氣象肖像工作。表情自信沉著、不作氣候施法，雙腿交疊結構及鞋底清楚，透明邊細髮/流蘇細節保留；alpha≥8框(267,5,719,1525)。與01–05十位和夏無晴體形/種族/姿態/服色均足夠辨識。；上5及下11px偏窄，但無裁角/靴；一手同時持素描紙與筆的握法略顯拘束，紙上緣有指節支撐接點、非漂浮，閱讀不受影響；B可採。合成以高瘦體形維持合理相對身高，暗景再驗。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5138,7 +5236,7 @@
       "bytes": 254308,
       "sha256": "d67859044a68220d6d976feb6124235cce3ff7f947f4e118ff04e12c55c67cdf",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5164,7 +5262,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/10/README.md",
-        "note": "新舊及深淺底：原直立兩哨及粉筆展示改為弓背、偏頭檢視木哨、低位手收繩，灰棕青年相似骨架拆開；胸前另有短哨咬圓痕，兩塊薄荷石、工作物、七分褲及瘦微駝、成熟疲憊但親切神情保留。物件握持/手臂連接及鞋完整，細節沒有淨損失。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊及深淺底：原直立兩哨及粉筆展示改為弓背、偏頭檢視木哨、低位手收繩，灰棕青年相似骨架拆開；胸前另有短哨咬圓痕，兩塊薄荷石、工作物、七分褲及瘦微駝、成熟疲憊但親切神情保留。物件握持/手臂連接及鞋完整，細節沒有淨損失。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5180,7 +5285,7 @@
       "bytes": 274012,
       "sha256": "6f87563faaaf476ecb20e74d88b3c57e0b308bc5b10865cd524b8cd064f17eac",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5206,7 +5311,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/10/README.md",
-        "note": "新舊及雙底實看：臉部眼眶、虹膜、鼻頰與肩臂肌膚更有自然材質和立體光，耳絨更明確，原有活潑笑意、大垂耳、兩銀鱗夾、短褲涼鞋與木梳多孔哨、爪印繩及持泥物保持。姿態原樣保護，不新增不自然表情或衣物，與10-01修繕人物共同光感更一致。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊及雙底實看：臉部眼眶、虹膜、鼻頰與肩臂肌膚更有自然材質和立體光，耳絨更明確，原有活潑笑意、大垂耳、兩銀鱗夾、短褲涼鞋與木梳多孔哨、爪印繩及持泥物保持。姿態原樣保護，不新增不自然表情或衣物，與10-01修繕人物共同光感更一致。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。B級輕微限制已正式接受。"
       }
     },
     {
@@ -5222,7 +5334,7 @@
       "bytes": 310734,
       "sha256": "82ecb75afe5828aa3b6f479ca4f5c44b5401d490f9ab43164a29da12f2fbd1a2",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5247,7 +5359,14 @@
         "decision": "adopt",
         "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
         "report": "assets/characters/06/README.md",
-        "note": "實看1024×1536透明PNG在深淺底完整輪廓及頭臉、胸袋鉛筆、左腕船繩、手持茶壺、鞋底原像素。肩背結實、老成曬紋、鹽白鬢角、舊藍短外衣與老派大花襯衫明確，胸袋露鉛筆，麻船繩腕環有束結，古舊金屬茶壺及把手握持、重力垂向合理。沉默而略挑剔之表情忠實退休遠洋船廚/港邊小店主，不英雄船長/制服定位。α≥8框(152,9,815,1533)，兩底髮絲、壺把透空、褲鞋邊清楚。相較彭春福格圍裙招呼笑臉、林阿川短衫苦臉與夏無晴雲袖木勺，年齡/姿態/花襯與身份均有差異。；頂9／底3px輪廓安全邊偏窄，頭及雙鞋完整未裁，偏寫實和前批生活型人物一致，B採用不重製。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看1024×1536透明PNG在深淺底完整輪廓及頭臉、胸袋鉛筆、左腕船繩、手持茶壺、鞋底原像素。肩背結實、老成曬紋、鹽白鬢角、舊藍短外衣與老派大花襯衫明確，胸袋露鉛筆，麻船繩腕環有束結，古舊金屬茶壺及把手握持、重力垂向合理。沉默而略挑剔之表情忠實退休遠洋船廚/港邊小店主，不英雄船長/制服定位。α≥8框(152,9,815,1533)，兩底髮絲、壺把透空、褲鞋邊清楚。相較彭春福格圍裙招呼笑臉、林阿川短衫苦臉與夏無晴雲袖木勺，年齡/姿態/花襯與身份均有差異。；頂9／底3px輪廓安全邊偏窄，頭及雙鞋完整未裁，偏寫實和前批生活型人物一致，B採用不重製。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5263,7 +5382,7 @@
       "bytes": 209922,
       "sha256": "337d400176de94d7e71eff0bc55470a52272c7c551a11a34aec4b26a44ae4a10",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5288,7 +5407,14 @@
         "decision": "adopt",
         "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
         "report": "assets/characters/06/README.md",
-        "note": "實看1024×1536深淺底全身與頭頂兩鰭脊/頸側短鰭、相機握持、腰間船牌/夾布、拉衣襬手部及兩靴原像素。深灰藍皮膚呈水族虹光而非普通人頭，兩條後伸薄而柔曲有鰭紋的長鰭脊及頸鰭俱全，衣著紫黑長外衣、青金細線、船牌小布夾、相機吊帶均命中設定。神態自信端雅又稍帶觀察者的猶豫，另一手拉住衣襬符合怕陸上弄髒衣角的生活細節，沒有施法光效。α≥8框(167,17,839,1525)，細鰭、衣緣及手下空隙兩底清楚。與同院老船廚以及前十正式角色的種族、骨架、服色顯著不同；尤其長外衣雖和洛芙同長衣，輪廓/鰭/色系/相機都不同。；上下安全邊距17/11px略低於建議但細尖鰭與鞋底完整，B採、不需重製；青金線以細繡線呈現無強自發光，静態單一圖符合設定，暗色衣物/鰭的實景辨識後續合成再驗。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看1024×1536深淺底全身與頭頂兩鰭脊/頸側短鰭、相機握持、腰間船牌/夾布、拉衣襬手部及兩靴原像素。深灰藍皮膚呈水族虹光而非普通人頭，兩條後伸薄而柔曲有鰭紋的長鰭脊及頸鰭俱全，衣著紫黑長外衣、青金細線、船牌小布夾、相機吊帶均命中設定。神態自信端雅又稍帶觀察者的猶豫，另一手拉住衣襬符合怕陸上弄髒衣角的生活細節，沒有施法光效。α≥8框(167,17,839,1525)，細鰭、衣緣及手下空隙兩底清楚。與同院老船廚以及前十正式角色的種族、骨架、服色顯著不同；尤其長外衣雖和洛芙同長衣，輪廓/鰭/色系/相機都不同。；上下安全邊距17/11px略低於建議但細尖鰭與鞋底完整，B採、不需重製；青金線以細繡線呈現無強自發光，静態單一圖符合設定，暗色衣物/鰭的實景辨識後續合成再驗。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5304,7 +5430,7 @@
       "bytes": 291722,
       "sha256": "0f6c880cfa8649adc9031ecac6de1e684d137cae692273c482e00efa71d9cfed",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5329,7 +5455,14 @@
         "decision": "adopt",
         "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
         "report": "assets/characters/09/README.md",
-        "note": "實際檢視1024×1536原圖深淺底完整全身、頭髮/臉、左襟胸針及紅布帶、袖口折票、手/收傘及靴底原像素。嘴角帶嘴硬、自信、短髮額前刻意散亂，吻合初中年人類女性。靛藍洗舊工作袍、左襟紅布條/三個普通別針、袖內折票、傘面的真縫補片及傘柄均呈現，手握曲柄與傘骨有物理連結；不是醫學研究員或醫師。深淺底細髮/傘尖/衣袖/腿間輪廓完整，α≥8可見框(133,11,772,1525)。與夏無晴同為中年短髮女但面貌、髮型性格、紅飾、藍長袍及傘具比半雲套衫/湯勺清楚分離，與許見月眼鏡包裹剪影亦不同。；頂、底各11px安全邊距偏窄，實看髮與鞋底皆完整；傘尖下垂但未接地，係握持道具非支撐手杖，符合站姿。B採用，不需重製。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實際檢視1024×1536原圖深淺底完整全身、頭髮/臉、左襟胸針及紅布帶、袖口折票、手/收傘及靴底原像素。嘴角帶嘴硬、自信、短髮額前刻意散亂，吻合初中年人類女性。靛藍洗舊工作袍、左襟紅布條/三個普通別針、袖內折票、傘面的真縫補片及傘柄均呈現，手握曲柄與傘骨有物理連結；不是醫學研究員或醫師。深淺底細髮/傘尖/衣袖/腿間輪廓完整，α≥8可見框(133,11,772,1525)。與夏無晴同為中年短髮女但面貌、髮型性格、紅飾、藍長袍及傘具比半雲套衫/湯勺清楚分離，與許見月眼鏡包裹剪影亦不同。；頂、底各11px安全邊距偏窄，實看髮與鞋底皆完整；傘尖下垂但未接地，係握持道具非支撐手杖，符合站姿。B採用，不需重製。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5345,7 +5478,7 @@
       "bytes": 216270,
       "sha256": "1fab9524f235efb1bd0782a7008951e4c9b9d867cc37dec1c669be74dc62bd5a",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5370,7 +5503,14 @@
         "decision": "adopt",
         "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
         "report": "assets/characters/09/README.md",
-        "note": "實際檢視1024×1536深淺底全身與原像素髮臉、持筆手、持圖手、紅藍袋及雙色鞋。青年末期修長體型，橙褐短外套、灰色高腰褲、腰側紅藍分類袋，淡黃及墨綠異色鞋、舊痕畫筆與地圖均明确。節環裔兩手長指、腕部柔軟且多圈分節轮廓實在，持圖手見五指（上方拇指＋四長指），持筆手四長指輪廓清楚、拇指被筆/掌遮擋且未見額外指根；與人類手有明顯種族差異、無多肢。握圖接觸合理，持筆手指的彎曲造型屬特殊種族非一般人肢體錯位。深淺底髮絲/筆尖/指間與鞋底完整，α≥8框(218,9,755,1523)。與同院邱雅絃差異大，與啟風同橘短衣灰褲及觀察畫筆但啟風的角、長垂耳、圍巾與極高瘦交叉站姿完全不同。；上下9/13px偏窄但頭髮和鞋底未裁；持筆拇指由筆與手掌遮擋，正確五指由持圖手直接證明，該姿態略顯生硬但不破壞種族辨識或可信度，B採、不必重製。面部較動漫化、服料仍與現行半寫實一致。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實際檢視1024×1536深淺底全身與原像素髮臉、持筆手、持圖手、紅藍袋及雙色鞋。青年末期修長體型，橙褐短外套、灰色高腰褲、腰側紅藍分類袋，淡黃及墨綠異色鞋、舊痕畫筆與地圖均明确。節環裔兩手長指、腕部柔軟且多圈分節轮廓實在，持圖手見五指（上方拇指＋四長指），持筆手四長指輪廓清楚、拇指被筆/掌遮擋且未見額外指根；與人類手有明顯種族差異、無多肢。握圖接觸合理，持筆手指的彎曲造型屬特殊種族非一般人肢體錯位。深淺底髮絲/筆尖/指間與鞋底完整，α≥8框(218,9,755,1523)。與同院邱雅絃差異大，與啟風同橘短衣灰褲及觀察畫筆但啟風的角、長垂耳、圍巾與極高瘦交叉站姿完全不同。；上下9/13px偏窄但頭髮和鞋底未裁；持筆拇指由筆與手掌遮擋，正確五指由持圖手直接證明，該姿態略顯生硬但不破壞種族辨識或可信度，B採、不必重製。面部較動漫化、服料仍與現行半寫實一致。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "B",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。B級輕微限制已正式接受。"
       }
     },
     {
@@ -5386,7 +5526,7 @@
       "bytes": 415400,
       "sha256": "c7c497a7257b319b12ed742db24f1ba404f4a98d48615f11a986ee35535a3ee8",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5412,7 +5552,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/13/README.md",
-        "note": "新舊與深淺底並排：原叉腰舉彎柄改為兩手斜支實物折傘並沿傘拉尺，修傘生活動作與31/39/40各不同。原矮圓、蓬髮竹夾、肩尺、深綠超大口袋圖樣、成熟精明笑、手足完整；傘有補丁使原身分更鮮明。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊與深淺底並排：原叉腰舉彎柄改為兩手斜支實物折傘並沿傘拉尺，修傘生活動作與31/39/40各不同。原矮圓、蓬髮竹夾、肩尺、深綠超大口袋圖樣、成熟精明笑、手足完整；傘有補丁使原身分更鮮明。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5428,7 +5575,7 @@
       "bytes": 284824,
       "sha256": "808910cd5375b990cd11ea10d404434ad1ffbb0f6efedb4aba0208fb29c162d5",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5453,7 +5600,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/13/README.md",
-        "note": "原生1536×1024透明PNG深淺底全圖及兩扇扣孔、白瓷環孔、冊頁相容角扣與淡暖白短弧原像素完整實看。僅兩塊朱紅扇形釉扣、米白窄環從左到右分隔，下方真正翻開的紙偶劇本小冊，四處淡短弧集中於扣眼/環接點及實體冊角，物件沒有連成身體，不繪透明肉身、眼睛、臉等擅定形態，也未建性別。釉面有微龜裂真材、環及扣孔真透明，圖冊為舞台草圖與分格非魔法光效，忠實原稿疏身客支配相容真物的表現。alpha≥8框(54,134,1467,957)，全部部件間空隙完整，自然留白適用非人形。不同於百面人形瓷殼，獨具非肉身存在，院內/跨院均有極高區隔。；三部件與真冊的橫寬整體不同於人形，不能按一般人形身高硬放大，後續需按合成個案縮放並使用適當懸浮位置；原圖無必要修正。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原生1536×1024透明PNG深淺底全圖及兩扇扣孔、白瓷環孔、冊頁相容角扣與淡暖白短弧原像素完整實看。僅兩塊朱紅扇形釉扣、米白窄環從左到右分隔，下方真正翻開的紙偶劇本小冊，四處淡短弧集中於扣眼/環接點及實體冊角，物件沒有連成身體，不繪透明肉身、眼睛、臉等擅定形態，也未建性別。釉面有微龜裂真材、環及扣孔真透明，圖冊為舞台草圖與分格非魔法光效，忠實原稿疏身客支配相容真物的表現。alpha≥8框(54,134,1467,957)，全部部件間空隙完整，自然留白適用非人形。不同於百面人形瓷殼，獨具非肉身存在，院內/跨院均有極高區隔。；三部件與真冊的橫寬整體不同於人形，不能按一般人形身高硬放大，後續需按合成個案縮放並使用適當懸浮位置；原圖無必要修正。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5469,7 +5623,7 @@
       "bytes": 322956,
       "sha256": "b2488e4ef246835a1e67af64c2e033ceae2211d5e544ba0d123e86118f8ba44e",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5508,7 +5662,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/12/README.md",
-        "note": "實看1024×1584透明PNG深淺底全身及原像素髮枝、左耳枯薄荷、韌藤絲、棗木槌、雙鞋。五六十歲外觀，精瘦挺立、暖銅膚細紋，灰黑亂髮盤起夾兩根冒芽枯枝，左耳側乾葉枝，深青短袖、多口袋帆布裙、左側棗木槌/另一側銀綠韌藤絲有皮帶承托且繩卷、木器真材清楚。抬下巴叉腰、眼神精明護短很有巡檢職人氣質。α≥8框(213,26,838,1559)，上下26/25px、髮絲枝芽鞋底完整、深淺底無可見邊殘色；与13圓姨的蓬捲髮與厚圍裙形、彭春福格裙、其他中年職人外形均有足夠差異。；未實景合成，藤絲、臉與植景對比待常規驗收；原圖無須修正。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看1024×1584透明PNG深淺底全身及原像素髮枝、左耳枯薄荷、韌藤絲、棗木槌、雙鞋。五六十歲外觀，精瘦挺立、暖銅膚細紋，灰黑亂髮盤起夾兩根冒芽枯枝，左耳側乾葉枝，深青短袖、多口袋帆布裙、左側棗木槌/另一側銀綠韌藤絲有皮帶承托且繩卷、木器真材清楚。抬下巴叉腰、眼神精明護短很有巡檢職人氣質。α≥8框(213,26,838,1559)，上下26/25px、髮絲枝芽鞋底完整、深淺底無可見邊殘色；与13圓姨的蓬捲髮與厚圍裙形、彭春福格裙、其他中年職人外形均有足夠差異。；未實景合成，藤絲、臉與植景對比待常規驗收；原圖無須修正。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5524,7 +5685,7 @@
       "bytes": 285704,
       "sha256": "9d256e7b788a02f16235b86b38a864c16ec8279cd2d0844bb70a887dea287c4b",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5550,7 +5711,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/12/README.md",
-        "note": "全身新舊、深淺底及12-02同一正式明亮背景55%實景比較：原翼幾乎消失如線框；新翼具有淡銀脈層與透背景薄膜，亮景仍讀得兩片且暗底透明。膜略厚於原但不是不透明白片（alpha實測中值區可透），符合透明乾燥種殼材質，懶散瘦高、白殼塊、藤絲、麻衣完整。B保留微厚觀察但實際顯示淨提升可採。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "全身新舊、深淺底及12-02同一正式明亮背景55%實景比較：原翼幾乎消失如線框；新翼具有淡銀脈層與透背景薄膜，亮景仍讀得兩片且暗底透明。膜略厚於原但不是不透明白片（alpha實測中值區可透），符合透明乾燥種殼材質，懶散瘦高、白殼塊、藤絲、麻衣完整。B保留微厚觀察但實際顯示淨提升可採。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。B級輕微限制已正式接受。"
       }
     },
     {
@@ -5566,7 +5734,7 @@
       "bytes": 352838,
       "sha256": "7ba9265823a93232ebfdbe9e42741c2cf57425ca4b61930ca44b785608a043fc",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5610,7 +5778,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/15/README.md",
-        "note": "原稿L177–186：壯年中年生活型人類女性、黑短髮單淺紫挑染、寬鬆淡藍布衫、短圍裙口袋大量手剪歪三角旗、兩厚底木屐；手捏旗的笑容和自然站姿有個人特色。1024×1560深淺底原像素實看，頭、手、旗、鞋完整，無可見背景殘色；與07深藍面店女性、09修傘靛袍女性顯著區隔，服裝色澤與15白殼、紫瓦市街相容。；alpha≥8 bbox(192,25,827,1536)，頂25／底24px，留白適度；無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原稿L177–186：壯年中年生活型人類女性、黑短髮單淺紫挑染、寬鬆淡藍布衫、短圍裙口袋大量手剪歪三角旗、兩厚底木屐；手捏旗的笑容和自然站姿有個人特色。1024×1560深淺底原像素實看，頭、手、旗、鞋完整，無可見背景殘色；與07深藍面店女性、09修傘靛袍女性顯著區隔，服裝色澤與15白殼、紫瓦市街相容。；alpha≥8 bbox(192,25,827,1536)，頂25／底24px，留白適度；無必修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5626,7 +5801,7 @@
       "bytes": 480590,
       "sha256": "dbeb374b986e3df2f1889dbd47611b1baef8e47f1ed259fa2f3b836042ecef17",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5670,7 +5845,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/15/README.md",
-        "note": "原稿L187–197，完整真實非人寬顎裔：寬低下顎、親切沉著成年男外觀、灰綠皮膚靛藍細紋，四條各分開的短壯步足及前兩獨立手臂共六肢清楚，右尾端一短尾；右肋側排扣外衣、頸棉布帶短尺片及手持木握柄；三分之四側面完整而不人形化。1536×1060深淺底全圖、趾甲、各肢連接處及尾巴自然無錯誤裁切；與白肚梨形直立、羅小石矮壯二足明顯區別。；alpha≥8 bbox(78,24,1445,1035)，可見安全邊適度；寬體後續依三景合理降低高度而非硬套55%，不變形。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原稿L187–197，完整真實非人寬顎裔：寬低下顎、親切沉著成年男外觀、灰綠皮膚靛藍細紋，四條各分開的短壯步足及前兩獨立手臂共六肢清楚，右尾端一短尾；右肋側排扣外衣、頸棉布帶短尺片及手持木握柄；三分之四側面完整而不人形化。1536×1060深淺底全圖、趾甲、各肢連接處及尾巴自然無錯誤裁切；與白肚梨形直立、羅小石矮壯二足明顯區別。；alpha≥8 bbox(78,24,1445,1035)，可見安全邊適度；寬體後續依三景合理降低高度而非硬套55%，不變形。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5686,7 +5868,7 @@
       "bytes": 243390,
       "sha256": "23aa0aae2d78b4f27c46650d724d82bcbf1910b9dc92e3581b1100bc2ddeded0",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5728,7 +5910,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/11/README.md",
-        "note": "L239–251，中年人類女性，黑色不對稱厚短髮，人物左側梳理而右側垂落，左肩杏色布，胸前月牙梳柄，深藍袖套、淺白圍裙及染色指節、手持梳具；爽直挑眉神情，符合理髮店日常。實看深淺底原像素全身、髮絲、指節、梳齒、鞋及邊緣，無可見裁切、不合原稿特效或殘邊；與07/09女職人服裝及物件、髮型不同。三景白石暖磚及紫褐原野與實用服相容。；1024×1580，alpha≥8 bbox[242,25,764,1554]，安全留邊適度，無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "L239–251，中年人類女性，黑色不對稱厚短髮，人物左側梳理而右側垂落，左肩杏色布，胸前月牙梳柄，深藍袖套、淺白圍裙及染色指節、手持梳具；爽直挑眉神情，符合理髮店日常。實看深淺底原像素全身、髮絲、指節、梳齒、鞋及邊緣，無可見裁切、不合原稿特效或殘邊；與07/09女職人服裝及物件、髮型不同。三景白石暖磚及紫褐原野與實用服相容。；1024×1580，alpha≥8 bbox[242,25,764,1554]，安全留邊適度，無必修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5744,7 +5933,7 @@
       "bytes": 377202,
       "sha256": "8ee75778f6f7f3f5a3412b69af1d8b95c584aafe10afc502df04a5e3d978a7e6",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5786,7 +5975,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/11/README.md",
-        "note": "L252–265，男性扇耳裔，兩個寬略垂折扇般米灰耳具茜紅邊紋且根部接頭側，無額外普通人耳；腕上破裂縫線短繫帶、珊瑚紅罩衫、深褐長褲、扁提包破扣與普通野餐席墊；一指提醒、表情敦厚有生活感。原像素深/淺底全身、耳根、指節、袋扣及鞋完整，無殘色；與07長耳角裔、10阿茸垂絨耳與03短羽耳輪廓相異，01共同質感相容。；1024×1580，alpha≥8 bbox[158,26,846,1550]，透明留邊適度，無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "L252–265，男性扇耳裔，兩個寬略垂折扇般米灰耳具茜紅邊紋且根部接頭側，無額外普通人耳；腕上破裂縫線短繫帶、珊瑚紅罩衫、深褐長褲、扁提包破扣與普通野餐席墊；一指提醒、表情敦厚有生活感。原像素深/淺底全身、耳根、指節、袋扣及鞋完整，無殘色；與07長耳角裔、10阿茸垂絨耳與03短羽耳輪廓相異，01共同質感相容。；1024×1580，alpha≥8 bbox[158,26,846,1550]，透明留邊適度，無必修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5802,7 +5998,7 @@
       "bytes": 250078,
       "sha256": "e6f74aa445078a766b332f2e156d0d39bfe0673d48477250cbbe9286ad7039ad",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5827,7 +6023,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/14/README.md",
-        "note": "原生1024×1536透明PNG深淺底全身與頭部木夾、白縫線、雙手、腰袋布條粉筆、雙鞋原像素逐部實看。高瘦中年人類女、下巴長度深色髮、兩側形狀長短不成對木夾、磚紅上衣白色縫線、深灰長裙、一袖捲到肘、腰袋三色不等長布條及白粉筆，手中真布和腰袋接觸自然。表情眉心微皺而嘴角微揚，符合安靜看似發愁其實等笑點，非夢術光效或操夢師。與07夏無晴短髮中年女明顯區隔之長裙紅上衣與木夾、真布，和09雅絃/13圓姨等修物角色亦由衣/臉/體態/物品辨識。α≥8框(242,3,736,1533)。；頂和底各3px安全邊距極窄但髮、鞋底肉眼完整；右側木夾較短矩形仍清晰為不成對木夾，B採、不修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原生1024×1536透明PNG深淺底全身與頭部木夾、白縫線、雙手、腰袋布條粉筆、雙鞋原像素逐部實看。高瘦中年人類女、下巴長度深色髮、兩側形狀長短不成對木夾、磚紅上衣白色縫線、深灰長裙、一袖捲到肘、腰袋三色不等長布條及白粉筆，手中真布和腰袋接觸自然。表情眉心微皺而嘴角微揚，符合安靜看似發愁其實等笑點，非夢術光效或操夢師。與07夏無晴短髮中年女明顯區隔之長裙紅上衣與木夾、真布，和09雅絃/13圓姨等修物角色亦由衣/臉/體態/物品辨識。α≥8框(242,3,736,1533)。；頂和底各3px安全邊距極窄但髮、鞋底肉眼完整；右側木夾較短矩形仍清晰為不成對木夾，B採、不修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5843,7 +6046,7 @@
       "bytes": 517116,
       "sha256": "4d144252bf3ac4b17204dafc683b2700e5b4031b3d6f4e42ce4e030bab565121",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5868,7 +6071,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/14/README.md",
-        "note": "原生1254×1254方圖深淺底全圖與帽帶臉/皮膚、展掌寬圓趾墊、持包手及硬帆布袋、尾尖真布結、雙四趾足原像素實看。矮寬壁行裔淡青灰皮膚、細長尾、橘紅小帽、帽帶及尾結真布、大硬帆布側包露三角折坐墊及雜誌均明示；手腳四趾末端大吸墊、接觸結構明確，沒有透明夢形或人形化，笑容興奮像熱愛戲的觀眾，站在自有雙足而非夢偶。α≥8框(11,9,1243,1244)，尾巴和左展掌橫伸但多餘空隙兩色底均真透明，趾墊不裁。與白肚布囊裔相比無絨毛、長蹼足尾、帽袋及不同表情體態，與同院秋眉亦有明顯對照。；四周11/9/11/10px偏窄，原像素細尾尖、帽及四趾完整；雙人合成需獨立縮放寬體，留尾巴和手掌橫向空間，B採用不修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原生1254×1254方圖深淺底全圖與帽帶臉/皮膚、展掌寬圓趾墊、持包手及硬帆布袋、尾尖真布結、雙四趾足原像素實看。矮寬壁行裔淡青灰皮膚、細長尾、橘紅小帽、帽帶及尾結真布、大硬帆布側包露三角折坐墊及雜誌均明示；手腳四趾末端大吸墊、接觸結構明確，沒有透明夢形或人形化，笑容興奮像熱愛戲的觀眾，站在自有雙足而非夢偶。α≥8框(11,9,1243,1244)，尾巴和左展掌橫伸但多餘空隙兩色底均真透明，趾墊不裁。與白肚布囊裔相比無絨毛、長蹼足尾、帽袋及不同表情體態，與同院秋眉亦有明顯對照。；四周11/9/11/10px偏窄，原像素細尾尖、帽及四趾完整；雙人合成需獨立縮放寬體，留尾巴和手掌橫向空間，B採用不修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5884,7 +6094,7 @@
       "bytes": 165546,
       "sha256": "ef59e2587fd9d15092f72a4ed77e13bc07687d115933b17602c5100d7f33906a",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5909,7 +6119,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/16/README.md",
-        "note": "實看1024×1536透明PNG深淺底全身及原像素高馬尾、右耳奶油橘釉夾、雙手實握普通杯、口袋擦杯布、腳底。人類青年後段精瘦、極短高馬尾，右耳單側橘釉夾，藍黑簡素工作背心側袋露擦杯布，手持樸素真陶杯且有底部承托，杯耳空隙透明；沉著微嚴肅的觀察神色貼合正常杯店主不求奇術。α≥8框(245,7,700,1532)，髮、指、杯、鞋無殘色及截斷；相較許見月黑框眼鏡及舊包、陸秋眉木夾紅衣深裙、其他藍色工作衣女性，她的高馬尾、瘦體及杯有明確獨特辨識。；上7、下4px安全邊偏窄，但馬尾尖/鞋底實看完整，B採用不修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看1024×1536透明PNG深淺底全身及原像素高馬尾、右耳奶油橘釉夾、雙手實握普通杯、口袋擦杯布、腳底。人類青年後段精瘦、極短高馬尾，右耳單側橘釉夾，藍黑簡素工作背心側袋露擦杯布，手持樸素真陶杯且有底部承托，杯耳空隙透明；沉著微嚴肅的觀察神色貼合正常杯店主不求奇術。α≥8框(245,7,700,1532)，髮、指、杯、鞋無殘色及截斷；相較許見月黑框眼鏡及舊包、陸秋眉木夾紅衣深裙、其他藍色工作衣女性，她的高馬尾、瘦體及杯有明確獨特辨識。；上7、下4px安全邊偏窄，但馬尾尖/鞋底實看完整，B採用不修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5925,7 +6142,7 @@
       "bytes": 362552,
       "sha256": "71b46944378075fff3ab21853ff6d399ab5cc1e81c92095985cc6cef616dfa45",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -5968,7 +6185,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/16/README.md",
-        "note": "實看1141×1438原圖深淺底全身與原像素巨耳背、左耳布袋、鬢邊淺金短絨、粗繩兩掌與濕鞋。人物雙耳寬大灰褐呈扇形灰絨紋路，左耳夾普通藍布袋（畫面右）且夾扣有實體附著，淺金側絨可辨；短厚雙掌合理握實繩，系繩與深紅粗布無袖衣、灰藍長褲、褲腳/布鞋濕痕均吻合回繩工，神色爽朗但非命運占卜者。α≥8框(160,30,950,1408)，安全邊足夠且巨耳毛邊/繩套空隙及鞋輪廓完整。與11黎步冬扇耳、07山羊耳、10絨耳明確不同外輪廓（巨大圓扇、深紅粗工衣、繩工強壯手臂及耳袋），與同院杯店主對照鮮明。；巨耳寬體在雙人疊圖需根據場景調整橫向占位；不改源圖。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看1141×1438原圖深淺底全身與原像素巨耳背、左耳布袋、鬢邊淺金短絨、粗繩兩掌與濕鞋。人物雙耳寬大灰褐呈扇形灰絨紋路，左耳夾普通藍布袋（畫面右）且夾扣有實體附著，淺金側絨可辨；短厚雙掌合理握實繩，系繩與深紅粗布無袖衣、灰藍長褲、褲腳/布鞋濕痕均吻合回繩工，神色爽朗但非命運占卜者。α≥8框(160,30,950,1408)，安全邊足夠且巨耳毛邊/繩套空隙及鞋輪廓完整。與11黎步冬扇耳、07山羊耳、10絨耳明確不同外輪廓（巨大圓扇、深紅粗工衣、繩工強壯手臂及耳袋），與同院杯店主對照鮮明。；巨耳寬體在雙人疊圖需根據場景調整橫向占位；不改源圖。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -5984,7 +6208,7 @@
       "bytes": 485966,
       "sha256": "dfeae1d2789b87b320413b3a81f0dd657a9f6833dcfe7bc2b4c25b6886a49162",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6028,7 +6252,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/17/README.md",
-        "note": "原生1024×1570透明PNG深淺底整圖與原像素角/臉、槳柄握手與叉腰手、補縫木槳與鞋底均實看。高挑結實女性深棕膚、珊瑚短角向後彎、黑粗長辮、靛藍舊防水長外衣、橘磨舊腰帶、白褪色肩巾、修補木短槳一一吻合；木槳補片/束綁與手接觸可信，笑容爽朗、強健船長站姿，未畫操控念力的光效。α≥8框(140,25,900,1546)，上下25/24px且髮角、槳梢、衣緣鞋完整。與06烏岬同長衣港口但珊瑚角/深棕膚/辮/木槳和紫黑鰭裔攝影完全不同；與同院阿辭極易區分，高挑體態亦與其他女性職人不同。；畫面暖色邊光較強但仍同半寫實奇幻、不是錯誤透明；實景合成另驗匹配，源圖不用修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原生1024×1570透明PNG深淺底整圖與原像素角/臉、槳柄握手與叉腰手、補縫木槳與鞋底均實看。高挑結實女性深棕膚、珊瑚短角向後彎、黑粗長辮、靛藍舊防水長外衣、橘磨舊腰帶、白褪色肩巾、修補木短槳一一吻合；木槳補片/束綁與手接觸可信，笑容爽朗、強健船長站姿，未畫操控念力的光效。α≥8框(140,25,900,1546)，上下25/24px且髮角、槳梢、衣緣鞋完整。與06烏岬同長衣港口但珊瑚角/深棕膚/辮/木槳和紫黑鰭裔攝影完全不同；與同院阿辭極易區分，高挑體態亦與其他女性職人不同。；畫面暖色邊光較強但仍同半寫實奇幻、不是錯誤透明；實景合成另驗匹配，源圖不用修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6044,7 +6275,7 @@
       "bytes": 361786,
       "sha256": "309c26f7504c85d2c4217f68a546d25cfc471424c5577978928585c936f63d87",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6088,7 +6319,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/17/README.md",
-        "note": "原生1122×1434透明PNG深淺底完整與原像素不對稱一高一垂長耳/眼神及單片圓鏡、雙掌握開劇本、酒紅背心/垂長米白巾、雙腳厚絨輪廓。自主念獸墨紫厚絨、短胖直立雙足、耳尖高低、圓單鏡、酒紅小背心與過長米白領巾、塞滿凌亂紙條的真劇本全部清楚，嚴肅的眼神有職業演員的自尊而非夢偶或人類。α≥8框(157,24,917,1409)上下24/25px，真透毛與耳間空隙，紙條、手足無裁。與白肚布囊裔的梨形奶胸短耳/務實票冊相比，墨紫長耳/戲劇服裝/表情差異極大，與游小闊壁行裔及同院岑浪亦無相似。；原稿身高約成年人胸口，正式雙人疊圖需降低有效高度保留相對尺度，不將長耳做成和岑浪等高；原圖無需修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原生1122×1434透明PNG深淺底完整與原像素不對稱一高一垂長耳/眼神及單片圓鏡、雙掌握開劇本、酒紅背心/垂長米白巾、雙腳厚絨輪廓。自主念獸墨紫厚絨、短胖直立雙足、耳尖高低、圓單鏡、酒紅小背心與過長米白領巾、塞滿凌亂紙條的真劇本全部清楚，嚴肅的眼神有職業演員的自尊而非夢偶或人類。α≥8框(157,24,917,1409)上下24/25px，真透毛與耳間空隙，紙條、手足無裁。與白肚布囊裔的梨形奶胸短耳/務實票冊相比，墨紫長耳/戲劇服裝/表情差異極大，與游小闊壁行裔及同院岑浪亦無相似。；原稿身高約成年人胸口，正式雙人疊圖需降低有效高度保留相對尺度，不將長耳做成和岑浪等高；原圖無需修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6104,7 +6342,7 @@
       "bytes": 295970,
       "sha256": "447ac49ec9ee6fca0c29d6c77019b9da6aa60e70a058a2810dc83d6d5d469258",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6143,7 +6381,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/20/README.md",
-        "note": "實看原生1024×1584透明PNG深淺底全身及原像素灰髮、滿臉笑紋、持木把指間、繡花靛背心、腰部不同木把及小刷子、鞋底。六十多歲人類女性, 灰髮隨手束低髮、笑紋深、靛藍背心黃花繡、各式木把和刷子以普通繩環真接腰帶，拿起小木把端詳而笑的神情極貼合喜愛舊件的修造攤主。手指關節及握持自然，沒有神力/製造生命暗示。α≥8框(194,29,762,1558)，上下29/26px，灰鬢髮絲及鞋底完整。相比12甘阿雀灰黑髮枝簪、暖銅強悍工裝與槌/藤，阿枝銀白低束髮、柔和笑紋、黃色花與木把手小刷非常不同；與其他中年店主及機械生命方冬亦清楚辨識。；無源圖可見重大或輕微缺陷，照常進行場景配合。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看原生1024×1584透明PNG深淺底全身及原像素灰髮、滿臉笑紋、持木把指間、繡花靛背心、腰部不同木把及小刷子、鞋底。六十多歲人類女性, 灰髮隨手束低髮、笑紋深、靛藍背心黃花繡、各式木把和刷子以普通繩環真接腰帶，拿起小木把端詳而笑的神情極貼合喜愛舊件的修造攤主。手指關節及握持自然，沒有神力/製造生命暗示。α≥8框(194,29,762,1558)，上下29/26px，灰鬢髮絲及鞋底完整。相比12甘阿雀灰黑髮枝簪、暖銅強悍工裝與槌/藤，阿枝銀白低束髮、柔和笑紋、黃色花與木把手小刷非常不同；與其他中年店主及機械生命方冬亦清楚辨識。；無源圖可見重大或輕微缺陷，照常進行場景配合。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6159,7 +6404,7 @@
       "bytes": 298522,
       "sha256": "d1b741ce26bf5ef9a90e8d21d5993b9a4c8707893d17751360a8800033f995cb",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6198,7 +6443,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/20/README.md",
-        "note": "原生1024×1568透明PNG深淺底整圖及原像素頭短角/黃巾、白釉面與舊綠方盒、機械手夾信、肩膝與腳關節、垂手逐一檢視。等近人型大小的舊墨綠矩形方盒與白瓷面板、銀色磨痕線、關節螺釘/支點、短角與鮮黃繫巾、郵袋和一束信全吻合，機盒外形保持簡樸自主居民而不強改豪華人形。方塊手指結構合理可抓持、不需五指人手，雙腿膝軸與腳底平實，表情呆認真但微笑。α≥8框(193,27,773,1537)，上下27/31px，角尖黃巾、機械間空隙真透明、兩足無裁。和01百面先生雖有白瓷，但01空隙分離的精緻金藍服飾、面具與20實接方塊盒、黃巾及郵件角色差異巨大；亦與13疏身客離散釉扣無肉身完全不同。；短角折疊鉸點被綁著的黃巾遮住，不代表不符合原稿，仍保留折角形體與靜態單圖；無須重製。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原生1024×1568透明PNG深淺底整圖及原像素頭短角/黃巾、白釉面與舊綠方盒、機械手夾信、肩膝與腳關節、垂手逐一檢視。等近人型大小的舊墨綠矩形方盒與白瓷面板、銀色磨痕線、關節螺釘/支點、短角與鮮黃繫巾、郵袋和一束信全吻合，機盒外形保持簡樸自主居民而不強改豪華人形。方塊手指結構合理可抓持、不需五指人手，雙腿膝軸與腳底平實，表情呆認真但微笑。α≥8框(193,27,773,1537)，上下27/31px，角尖黃巾、機械間空隙真透明、兩足無裁。和01百面先生雖有白瓷，但01空隙分離的精緻金藍服飾、面具與20實接方塊盒、黃巾及郵件角色差異巨大；亦與13疏身客離散釉扣無肉身完全不同。；短角折疊鉸點被綁著的黃巾遮住，不代表不符合原稿，仍保留折角形體與靜態單圖；無須重製。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6214,7 +6466,7 @@
       "bytes": 210844,
       "sha256": "06c231925361b48a4e9b9b123d1f6a349356f7d80b1fefad49bd748edbd7394d",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6240,7 +6492,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/18/README.md",
-        "note": "首候選低位引座有改善但斜襟繫腰衣與07相似，獨審要求局修。第二候選實際並排及深淺底：原插袋改為安靜低位引座，左扁保溫壺、橘筆、半白髮、右袖補丁仍完整；方領直襟實用工作衫清楚區隔其他斜襟工裝，無英雄化或新物件，成熟臉質保留，實質提升。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "首候選低位引座有改善但斜襟繫腰衣與07相似，獨審要求局修。第二候選實際並排及深淺底：原插袋改為安靜低位引座，左扁保溫壺、橘筆、半白髮、右袖補丁仍完整；方領直襟實用工作衫清楚區隔其他斜襟工裝，無英雄化或新物件，成熟臉質保留，實質提升。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6256,7 +6515,7 @@
       "bytes": 367708,
       "sha256": "21f6c4976cd0bdf836e995bb38ef7b01d02f7829398b60b3a47728c5cd18a12b",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6306,7 +6565,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/18/README.md",
-        "note": "實看1024×1580深淺底全身，原像素廢布橙黃缺齒帽、琺瑯短耳、鬈髮及虎牙、拿小匙手、胸前三尺三匙真繩掛件、叉腰手與鞋。岩耳裔有兩枚短帶折角亮釉片狀耳，不等同岩身或普通長耳；虎牙與不整齊鬈髮、橙黃廢布帽有斷齒缺口、工裝小尺與掌心匙，舉小匙而得意大笑形象很合原稿自信熱鬧工藝攤主。真匙握持、掛尺有物理接點、手與靴結構合理。α≥8框(169,30,802,1552)，上下30/28px且無毛髮、帽與靴裁切。對比07山羊、10絨耳、16巨耳及11扇耳的長毛巨耳，18是短小金屬釉片耳，再加齒帽、掌匙，種族氣質可辨；與同院沉穩女性強烈對照。；臉的漫畫表情比18-01更鮮明，服料和材質仍維持同一精緻半寫實基調，屬角色表情差異，不是須修風格錯誤。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看1024×1580深淺底全身，原像素廢布橙黃缺齒帽、琺瑯短耳、鬈髮及虎牙、拿小匙手、胸前三尺三匙真繩掛件、叉腰手與鞋。岩耳裔有兩枚短帶折角亮釉片狀耳，不等同岩身或普通長耳；虎牙與不整齊鬈髮、橙黃廢布帽有斷齒缺口、工裝小尺與掌心匙，舉小匙而得意大笑形象很合原稿自信熱鬧工藝攤主。真匙握持、掛尺有物理接點、手與靴結構合理。α≥8框(169,30,802,1552)，上下30/28px且無毛髮、帽與靴裁切。對比07山羊、10絨耳、16巨耳及11扇耳的長毛巨耳，18是短小金屬釉片耳，再加齒帽、掌匙，種族氣質可辨；與同院沉穩女性強烈對照。；臉的漫畫表情比18-01更鮮明，服料和材質仍維持同一精緻半寫實基調，屬角色表情差異，不是須修風格錯誤。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6322,7 +6588,7 @@
       "bytes": 280988,
       "sha256": "2b46e35cf796d7d8a7b513d62dfca468410c6ddc449b54d68bca45b051d95bda",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6348,7 +6614,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/19/README.md",
-        "note": "新舊及深淺底：原高舉格板、腰前肘展改成斜托寫生板、筆尖在紙上畫歪桌，眼睛下視專注，臉仍可看見。紅帶、白窗歪印、墨手、袋內紙石、布面完整，非鬼怪特效。新人物有實際創作情境而非展示模板；與26低位紙鳥和35場務另有清楚分工。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊及深淺底：原高舉格板、腰前肘展改成斜托寫生板、筆尖在紙上畫歪桌，眼睛下視專注，臉仍可看見。紅帶、白窗歪印、墨手、袋內紙石、布面完整，非鬼怪特效。新人物有實際創作情境而非展示模板；與26低位紙鳥和35場務另有清楚分工。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6364,7 +6637,7 @@
       "bytes": 253080,
       "sha256": "7da4c0d4e87a60e76cbbd18aaeb7427228906229500691a3f54483615407e2f2",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6406,7 +6679,14 @@
         "decision": "adopt",
         "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
         "report": "assets/characters/19/README.md",
-        "note": "L153–170，年長高壯暗灰膚男性角裔，灰白髮鬍，額頭兩短鈍角；恰四隻清楚分開的手/臂及兩腿鞋，左右上下兩臂均從胸及肩胛合理接出，鬆軟米色背心及棕灰寬褲、腰包布門匙；祥和微笑和輕巧舞步般手勢，非怪物或鬼影。1254×1294原像素深淺底完整實看，四腕及手指、兩短角、包布門匙與鞋底完整；與15六肢寬顎四步足、05石膚女性、01離散白瓷造物清楚不同；不強制美型。；alpha≥8 bbox[103,29,1099,1263]；寬四臂後續合成須降低可見高度及避免互遮，原生圖完整。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "L153–170，年長高壯暗灰膚男性角裔，灰白髮鬍，額頭兩短鈍角；恰四隻清楚分開的手/臂及兩腿鞋，左右上下兩臂均從胸及肩胛合理接出，鬆軟米色背心及棕灰寬褲、腰包布門匙；祥和微笑和輕巧舞步般手勢，非怪物或鬼影。1254×1294原像素深淺底完整實看，四腕及手指、兩短角、包布門匙與鞋底完整；與15六肢寬顎四步足、05石膚女性、01離散白瓷造物清楚不同；不強制美型。；alpha≥8 bbox[103,29,1099,1263]；寬四臂後續合成須降低可見高度及避免互遮，原生圖完整。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6422,7 +6702,7 @@
       "bytes": 321622,
       "sha256": "d7bd1e611cd7143ecc93ee299482e6e8b0067924ec9b7852e4ff7fb8c0acaea1",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6465,7 +6745,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/23/README.md",
-        "note": "中年矮壯、短翹捲髮、紅帽簷左側大缺角清楚；灰藍多袋吊帶褲及腰環空木門牌、拖鞋與調侃指牌的姿勢符合小作坊主人。深淺底透空完整，五官及手指正常，與前40位辨識清楚。；無影響採用問題。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "中年矮壯、短翹捲髮、紅帽簷左側大缺角清楚；灰藍多袋吊帶褲及腰環空木門牌、拖鞋與調侃指牌的姿勢符合小作坊主人。深淺底透空完整，五官及手指正常，與前40位辨識清楚。；無影響採用問題。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6481,7 +6768,7 @@
       "bytes": 185588,
       "sha256": "1825091483fa80b2bdb3418d633809d3b11f178121562b199f9b8e065d2dcf68",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6506,7 +6793,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/23/README.md",
-        "note": "及肩黑栗髮、下頰兩深青薄耳與兩種不同大小布套清楚分開，淺黃半襟、深綠窄褲、橢圓硬殼包和三把傘布旗呼應原稿。深淺底髮絲與耳邊完整，人物高瘦與秦的短壯、紅帽不同。；頂端輪廓較近但未裁斷。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "及肩黑栗髮、下頰兩深青薄耳與兩種不同大小布套清楚分開，淺黃半襟、深綠窄褲、橢圓硬殼包和三把傘布旗呼應原稿。深淺底髮絲與耳邊完整，人物高瘦與秦的短壯、紅帽不同。；頂端輪廓較近但未裁斷。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "B",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。B級輕微限制已正式接受。"
       }
     },
     {
@@ -6522,7 +6816,7 @@
       "bytes": 311130,
       "sha256": "1ec493cb2157d6afaefe5164e9e48284993f3cac0f11f2aeda0ae12c95c12033",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6572,7 +6866,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/24/README.md",
-        "note": "實看原生1024×1592 PNG深淺底全身及原像素黑色短捲髮、右耳歪銅匙耳飾、招呼手、真實舊票紙束握持、圍裙紙牌及兩鞋；長赭紅圍裙、日常米衫與鮮明直率笑意符合乾側舊桌遊及電影票攤主，普通持票與紙牌不是界衣施法。人物右耳（畫面左）小匙及髮輪廓清楚，五指握持/招呼符合人體，雙底無明顯殘色，α≥8框(136,28,789,1563)，上/下28/29px。相較13蓬捲髮圓姨以墨綠大口袋/銅尺/傘柄，田珊短黑鬈髮、赭紅長裙、票紙束及匙耳飾區分，與15沈阿沫淺藍短圍裙紙旗亦不同。；圍裙是工作狀態，未畫原稿休假用黃外套合理；無須修正。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看原生1024×1592 PNG深淺底全身及原像素黑色短捲髮、右耳歪銅匙耳飾、招呼手、真實舊票紙束握持、圍裙紙牌及兩鞋；長赭紅圍裙、日常米衫與鮮明直率笑意符合乾側舊桌遊及電影票攤主，普通持票與紙牌不是界衣施法。人物右耳（畫面左）小匙及髮輪廓清楚，五指握持/招呼符合人體，雙底無明顯殘色，α≥8框(136,28,789,1563)，上/下28/29px。相較13蓬捲髮圓姨以墨綠大口袋/銅尺/傘柄，田珊短黑鬈髮、赭紅長裙、票紙束及匙耳飾區分，與15沈阿沫淺藍短圍裙紙旗亦不同。；圍裙是工作狀態，未畫原稿休假用黃外套合理；無須修正。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6588,7 +6889,7 @@
       "bytes": 356894,
       "sha256": "5ec01f0ee4ecc6dd51b5018ec07ab43a7592da1eeabf3d75e2f5dcb2a0b6f92d",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6638,7 +6939,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/24/README.md",
-        "note": "原生1456×1149透明PNG實看深淺底全圖及橙環墊/皮質點紋、黑帽與內腕真接觸、前後六外足、三內臂與環孔原像素。完整略扁深靛青生物實環，前底兩足、左右中兩足、後上兩足共六寬短足；內圈三支細腕臂（一支向上以腕部末端握黑帽、兩支朝圈內彎曲），天然淡白點紋三小段各位於左、前及右皮面，沒有人臉或眼睛。帽與腕接點可信、橙黃軟環墊依身體一側彎貼。α≥8框(28,27,1428,1105)，四周安全邊足、環內整圈真透明；不是氣球、浮囊或魔法召喚，與既有40位所有種族（包括疏身客、布囊裔、寬顎裔）辨識高度獨立。；橫寬特殊環腹種族需根據實際場景設定相對身高、水平占位和足底接觸，保留原始六足三腕及孔洞，不以人形等高。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "原生1456×1149透明PNG實看深淺底全圖及橙環墊/皮質點紋、黑帽與內腕真接觸、前後六外足、三內臂與環孔原像素。完整略扁深靛青生物實環，前底兩足、左右中兩足、後上兩足共六寬短足；內圈三支細腕臂（一支向上以腕部末端握黑帽、兩支朝圈內彎曲），天然淡白點紋三小段各位於左、前及右皮面，沒有人臉或眼睛。帽與腕接點可信、橙黃軟環墊依身體一側彎貼。α≥8框(28,27,1428,1105)，四周安全邊足、環內整圈真透明；不是氣球、浮囊或魔法召喚，與既有40位所有種族（包括疏身客、布囊裔、寬顎裔）辨識高度獨立。；橫寬特殊環腹種族需根據實際場景設定相對身高、水平占位和足底接觸，保留原始六足三腕及孔洞，不以人形等高。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6654,7 +6962,7 @@
       "bytes": 322448,
       "sha256": "f97ef559f2cd1df10c8a74f9ae4e4fafa5eb39f91751fe8b573fc5be35793f04",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6698,7 +7006,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/25/README.md",
-        "note": "深銅挑髮後束、深灰斜橘補布外套、耐磨短褲護膝、左手金色木魚扳柄與兩大小不一橘片均可辨；粗糙布衣及中年爽朗修車者氣質，無科技或魔法。深淺底細節乾淨、鞋底皆完整。；兩橘片呈厚布料感而非堅硬片；原稿未限定材質，保留較自然生活感，不影響使用。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "深銅挑髮後束、深灰斜橘補布外套、耐磨短褲護膝、左手金色木魚扳柄與兩大小不一橘片均可辨；粗糙布衣及中年爽朗修車者氣質，無科技或魔法。深淺底細節乾淨、鞋底皆完整。；兩橘片呈厚布料感而非堅硬片；原稿未限定材質，保留較自然生活感，不影響使用。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6714,7 +7029,7 @@
       "bytes": 319498,
       "sha256": "fb85a7c2e2e2b0f86ccad52eec98048c7b906eb234213c6af6ce15ae3c075aad",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6758,7 +7073,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/25/README.md",
-        "note": "青年細長眼尾深蹙眉，粗細木耳掛、大黃織圍巾、雙側深棕白點窄臂鰭及手持木件、筆、木屑均在；非頭部鰭、非科技。深淺底手部及輪廓完整，與前20的06頭鰭、17毛獸及同院修車女性辨識明顯。；無影響採用問題。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "青年細長眼尾深蹙眉，粗細木耳掛、大黃織圍巾、雙側深棕白點窄臂鰭及手持木件、筆、木屑均在；非頭部鰭、非科技。深淺底手部及輪廓完整，與前20的06頭鰭、17毛獸及同院修車女性辨識明顯。；無影響採用問題。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6774,7 +7096,7 @@
       "bytes": 285318,
       "sha256": "685bf80f64cadafa4eb9f65018dfaff0aa47b7d6f095892bd92eed3023fc898e",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6800,7 +7122,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/22/README.md",
-        "note": "實際深淺底及新舊比較：原空捏＋叉腰改為胸高將紅手套試套腕口，四長指與另一獨立拇指皆可見，手套串仍掛左袖、各異色尺寸及工衣杏圍裙、銅夾翹髮、票根保留。兩臂動作自然、不同於量布與木墊，職人感更具體，無魔法化。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "實際深淺底及新舊比較：原空捏＋叉腰改為胸高將紅手套試套腕口，四長指與另一獨立拇指皆可見，手套串仍掛左袖、各異色尺寸及工衣杏圍裙、銅夾翹髮、票根保留。兩臂動作自然、不同於量布與木墊，職人感更具體，無魔法化。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6816,7 +7145,7 @@
       "bytes": 476544,
       "sha256": "2279b440a7fcdfb2e0ee935ad1674c5a3b72f6e6d0f1f467a56ef85eb7f35e56",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6853,7 +7182,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/22/README.md",
-        "note": "深淺底完整全身，灰綠細密鱗片、兩隻寬掌（揮手與抓本）、額頭單枚寬 Ivory 鏟形角構成三掌意象，沒有多生手臂。倒碗式大笑、略歪紅框圓眼鏡、無袖深青工作吊帶褲、手中魚形速寫本均有具體原稿依據；短肥蜥腳與尾巴不遮鞋底，與14院灰色壁虎狀游小闊、15四足寬顎裔不同。原像素角鱗過渡、眼鏡、掌握筆記本皆具可信立體材質。；無必修；寬額角、揮手及尾巴均應完整保留，雙人配置不得因自動等寬裁掉。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "深淺底完整全身，灰綠細密鱗片、兩隻寬掌（揮手與抓本）、額頭單枚寬 Ivory 鏟形角構成三掌意象，沒有多生手臂。倒碗式大笑、略歪紅框圓眼鏡、無袖深青工作吊帶褲、手中魚形速寫本均有具體原稿依據；短肥蜥腳與尾巴不遮鞋底，與14院灰色壁虎狀游小闊、15四足寬顎裔不同。原像素角鱗過渡、眼鏡、掌握筆記本皆具可信立體材質。；無必修；寬額角、揮手及尾巴均應完整保留，雙人配置不得因自動等寬裁掉。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6869,7 +7205,7 @@
       "bytes": 199458,
       "sha256": "0c73421f806b357b4bfa7530cc81d3d593bf8c9ff473a0a4adae0ce87f42c40f",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6895,7 +7231,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/21/README.md",
-        "note": "第一、二局修未達標：第二圓頰短碎髮雖與11分開但和29-01近，獨立複核要求第三次。第三候選新舊及與11、29臉部組合比對：較直方長下頷、平直顴面眉、窄直鼻、斜看樣材且自然細酒窩，不再與前兩人近同；短黑髮單白瓷夾、深青灰工裝、透明裂革、樣材、腳輪廓完整。深淺底無殘邊，P1淨提升。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "第一、二局修未達標：第二圓頰短碎髮雖與11分開但和29-01近，獨立複核要求第三次。第三候選新舊及與11、29臉部組合比對：較直方長下頷、平直顴面眉、窄直鼻、斜看樣材且自然細酒窩，不再與前兩人近同；短黑髮單白瓷夾、深青灰工裝、透明裂革、樣材、腳輪廓完整。深淺底無殘邊，P1淨提升。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6911,7 +7254,7 @@
       "bytes": 178678,
       "sha256": "141aeda21b4de6c28b0e3bad8e4021c1e19b67d7e52b4006da74542626f9a7bb",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6949,7 +7292,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/21/README.md",
-        "note": "整圖深淺底及原像素實際逐手核對，揚手為拇指及三根長寬指，票根手同為拇指加三根外伸手指，均精確四指且票根穩定捏持。高挑窄肩、棕短衣黃磨袖、突兀亮藍窄巾、活體雙下頷薄膜有皮膚連續和纖維色紋，無外加圖示或怪物化。與01前40各耳形種族相比，下頷兩片膜而非耳朵及四指具實質新輪廓；雙腳完整。；鼻梁較立體、寬扁程度略弱於原文，仍是可見寬鼻；兩膜呈透薄肉色質感，透明感在小尺寸略弱，但種族兩片位置與雙手四指已明確，非需再生成缺陷。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "整圖深淺底及原像素實際逐手核對，揚手為拇指及三根長寬指，票根手同為拇指加三根外伸手指，均精確四指且票根穩定捏持。高挑窄肩、棕短衣黃磨袖、突兀亮藍窄巾、活體雙下頷薄膜有皮膚連續和纖維色紋，無外加圖示或怪物化。與01前40各耳形種族相比，下頷兩片膜而非耳朵及四指具實質新輪廓；雙腳完整。；鼻梁較立體、寬扁程度略弱於原文，仍是可見寬鼻；兩膜呈透薄肉色質感，透明感在小尺寸略弱，但種族兩片位置與雙手四指已明確，非需再生成缺陷。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -6965,7 +7315,7 @@
       "bytes": 363034,
       "sha256": "800a6c34333bde3e1fa61da1be185bde0c94bcbaed43b20b8488e4adbd98789b",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -6991,7 +7341,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/26/README.md",
-        "note": "實際新舊並排及深淺底：由青春型細尖臉與誇張側髮姿改為有成熟眼眶、鼻頰及下顎的約三十歲成人，溫和乾脆；低位一手紙鳥一手疊圖取消叉腰，與19／35群分離。莓紫圍裙、短翹黑髮、巨大逆彎匙、紙鳥及店員質感均保留，手紙接觸自然、全身完整、未見明顯殘底；P1年齡及姿態改善有實質淨值。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "實際新舊並排及深淺底：由青春型細尖臉與誇張側髮姿改為有成熟眼眶、鼻頰及下顎的約三十歲成人，溫和乾脆；低位一手紙鳥一手疊圖取消叉腰，與19／35群分離。莓紫圍裙、短翹黑髮、巨大逆彎匙、紙鳥及店員質感均保留，手紙接觸自然、全身完整、未見明顯殘底；P1年齡及姿態改善有實質淨值。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。B級輕微限制已正式接受。"
       }
     },
     {
@@ -7007,7 +7364,7 @@
       "bytes": 472590,
       "sha256": "4df2f64da1f8663f6881c42123b00adc342d7f027de69c34e9b56c30e2c646c0",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7057,7 +7414,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/26/README.md",
-        "note": "獨立依L92、L165–177、第07批26:2，實看最終候選原像素深底整圖及淺底：非人形寬圓赭甲、奶白外緣、背後兩扇鰭、兩排細足及靠前兩對四隻布套清楚，紅銅方扣旁短木柄可辨；平靜略無奈神情有慢吞與冷笑話氣質。前後足及鰭、輪廓完整，足間清透，沒有可見色邊。特殊低寬身形與此前多肢、龜形角色明顯相異。；軟扇鰭的表面稍似硬扇骨，但收攏紙扇外形清楚且未改為額冠或翼；較遠側後足依透視受自身甲殼遮擋，不構成缺件。採用，低寬身形需特殊合成比例。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "獨立依L92、L165–177、第07批26:2，實看最終候選原像素深底整圖及淺底：非人形寬圓赭甲、奶白外緣、背後兩扇鰭、兩排細足及靠前兩對四隻布套清楚，紅銅方扣旁短木柄可辨；平靜略無奈神情有慢吞與冷笑話氣質。前後足及鰭、輪廓完整，足間清透，沒有可見色邊。特殊低寬身形與此前多肢、龜形角色明顯相異。；軟扇鰭的表面稍似硬扇骨，但收攏紙扇外形清楚且未改為額冠或翼；較遠側後足依透視受自身甲殼遮擋，不構成缺件。採用，低寬身形需特殊合成比例。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7073,7 +7437,7 @@
       "bytes": 229536,
       "sha256": "60f13bd51b511910e80d1a7fa49222ec78ae526edb067f3589768be1f0c7f79b",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7110,7 +7474,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/27/README.md",
-        "note": "對照完整創作稿L274–293及07研究27:1，原像素深淺底實看全身：成熟人類女性、黑髮盤頂雙銅簪，一枝球端直簪，另一枝略彎蝦形鳥可辨；眼鏡推額，墨綠寬袖兩袖口細黃花刺繡，挽袖，手持有精巧分層銀亮紋小耳飾、人物看作品端莊專注且含笑，完整手足，無裝飾漂浮或明顯形變。深淺背景邊緣自然、原生透明乾淨，手指細髮、裙褶及鞋細節清楚。；未讀生成者提示與自評，依候選及權威原稿獨審；正式WebP合成尚待技術驗收。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "對照完整創作稿L274–293及07研究27:1，原像素深淺底實看全身：成熟人類女性、黑髮盤頂雙銅簪，一枝球端直簪，另一枝略彎蝦形鳥可辨；眼鏡推額，墨綠寬袖兩袖口細黃花刺繡，挽袖，手持有精巧分層銀亮紋小耳飾、人物看作品端莊專注且含笑，完整手足，無裝飾漂浮或明顯形變。深淺背景邊緣自然、原生透明乾淨，手指細髮、裙褶及鞋細節清楚。；未讀生成者提示與自評，依候選及權威原稿獨審；正式WebP合成尚待技術驗收。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7126,7 +7497,7 @@
       "bytes": 221316,
       "sha256": "aac56f960a97924ae16f2c2481729233961041ae65b59d72a3d745ef4ea5689f",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7163,7 +7534,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/27/README.md",
-        "note": "對照原稿L294–317及07研究27:2，原像素深淺底實看全身：高瘦成年鹿耳尾生族、兩細長淺褐毛耳，短團真尾清晰露於朱褐外套後側下擺，腰側木製翹尾飾與真尾分離；外套末扣位置明顯錯位、斜向下襬，淺灰長褲，手抱舊小說，側身回首悠閒含笑同時保留耳尾及扣子辨識。無額外耳、無重複尾、手足及書本輪廓完整，透明邊緣自然。前40正式圖中與07山羊角長耳/10垂兔耳/16巨大扇耳/17紫念獸均可區別；不見換皮。；真尾從後擺露出而非整個臀部暴露，仍可明確辨識；腿及耳根存在自然視角遮蔽，不屬失件。未讀生成提示及自評。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "對照原稿L294–317及07研究27:2，原像素深淺底實看全身：高瘦成年鹿耳尾生族、兩細長淺褐毛耳，短團真尾清晰露於朱褐外套後側下擺，腰側木製翹尾飾與真尾分離；外套末扣位置明顯錯位、斜向下襬，淺灰長褲，手抱舊小說，側身回首悠閒含笑同時保留耳尾及扣子辨識。無額外耳、無重複尾、手足及書本輪廓完整，透明邊緣自然。前40正式圖中與07山羊角長耳/10垂兔耳/16巨大扇耳/17紫念獸均可區別；不見換皮。；真尾從後擺露出而非整個臀部暴露，仍可明確辨識；腿及耳根存在自然視角遮蔽，不屬失件。未讀生成提示及自評。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7179,7 +7557,7 @@
       "bytes": 308990,
       "sha256": "45fbcde9f07b4eb5b50bb4766aeee2b26540644b1eb76caca3afbf464f2d69e0",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7223,7 +7601,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/28/README.md",
-        "note": "獨立先看原稿L163–180、第07研究28:1、三景及前40正式縮圖，未讀生成自評。實看深淺底全身及原像素：透明大圓框鏡紅/青異色鏡腳、梳齒朝天鳥形髮夾、深紅短衣配褪亮藍吊帶工作褲、扁長斜肩布袋、兩張門把照片，四十歲臉與洞察略帶笑意，均具角色特異性。手掌握照、另一手握肩帶、雙鞋及髮絲完整，α≥8 bbox (163,24,777,1554) 於1024×1578，無明顯殘邊。與02許見月三副眼鏡灰衣、19游晚晴髮帶畫板、29阿宜紅短衣掌記彩夾皆有大小輪廓和鮮藍吊帶差異。；原稿不同色鏡腳其中紅色遠側透鏡可見，細小但成立；生活照片無超常歷史判讀。無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "獨立先看原稿L163–180、第07研究28:1、三景及前40正式縮圖，未讀生成自評。實看深淺底全身及原像素：透明大圓框鏡紅/青異色鏡腳、梳齒朝天鳥形髮夾、深紅短衣配褪亮藍吊帶工作褲、扁長斜肩布袋、兩張門把照片，四十歲臉與洞察略帶笑意，均具角色特異性。手掌握照、另一手握肩帶、雙鞋及髮絲完整，α≥8 bbox (163,24,777,1554) 於1024×1578，無明顯殘邊。與02許見月三副眼鏡灰衣、19游晚晴髮帶畫板、29阿宜紅短衣掌記彩夾皆有大小輪廓和鮮藍吊帶差異。；原稿不同色鏡腳其中紅色遠側透鏡可見，細小但成立；生活照片無超常歷史判讀。無必修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7239,7 +7624,7 @@
       "bytes": 286606,
       "sha256": "031474f074c14a793b6ea69c56a7ddc69dfd76e131d2041f2e4fd42420b43f46",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7283,7 +7668,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/28/README.md",
-        "note": "獨立實看原稿L181–195、第07研究28:2、深淺底整圖及原像素：兩枚額側向外扁灰分岔角，實際鬆繩掛狹橘帽於一角；淡綠大口袋罩衫、深褐褲、同款靴各不同修補皆具體可見。寬略圓鼻尖，修長手腳及大方自豪笑容、實際握住小木座具，尺寸結構合理。頭角、手指、帽繩及靴完整，α≥8 bbox (170,24,872,1551) 於1024×1575，無明顯底色殘留或錯透。角形與17魔角及07普通後彎角、16巨耳明確不同；座具工作與工裝相容三景。；角端近似叉形扁扳手，是符合原稿分岔角的可辨造型；無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "獨立實看原稿L181–195、第07研究28:2、深淺底整圖及原像素：兩枚額側向外扁灰分岔角，實際鬆繩掛狹橘帽於一角；淡綠大口袋罩衫、深褐褲、同款靴各不同修補皆具體可見。寬略圓鼻尖，修長手腳及大方自豪笑容、實際握住小木座具，尺寸結構合理。頭角、手指、帽繩及靴完整，α≥8 bbox (170,24,872,1551) 於1024×1575，無明顯底色殘留或錯透。角形與17魔角及07普通後彎角、16巨耳明確不同；座具工作與工裝相容三景。；角端近似叉形扁扳手，是符合原稿分岔角的可辨造型；無必修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7299,7 +7691,7 @@
       "bytes": 307840,
       "sha256": "3dac97e1637e4a2128ea045667b3f49315565a28f820d8265d7ed5ad0db5a390",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7337,7 +7729,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/29/README.md",
-        "note": "實看整圖深淺底及原像素掌、彩夾、鞋底：四十歲左右短粗黑髮、紅褐袖捲短外套、裝彩色鱷魚夾帆布包、腰間長布尺、掌中三行待辦符號，身材較實在，眼神外向爽朗，兩手五指及雙鞋均完整。透明RGBA1024×1596，alpha≥8 bbox(160,38,780,1564)，無可見殘邊。與唐映秋長尾髮橘斜補布、彭映河眼鏡紅藍吊帶褲等有效區隔。；掌中墨字偏工整且有近似簡體的字形，布尺小數字有重複／不規整；均屬極小無功能道具文字，原稿只需手心記錄及布尺，正常顯示不影響採用。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看整圖深淺底及原像素掌、彩夾、鞋底：四十歲左右短粗黑髮、紅褐袖捲短外套、裝彩色鱷魚夾帆布包、腰間長布尺、掌中三行待辦符號，身材較實在，眼神外向爽朗，兩手五指及雙鞋均完整。透明RGBA1024×1596，alpha≥8 bbox(160,38,780,1564)，無可見殘邊。與唐映秋長尾髮橘斜補布、彭映河眼鏡紅藍吊帶褲等有效區隔。；掌中墨字偏工整且有近似簡體的字形，布尺小數字有重複／不規整；均屬極小無功能道具文字，原稿只需手心記錄及布尺，正常顯示不影響採用。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7353,7 +7752,7 @@
       "bytes": 245972,
       "sha256": "07c5c960cb09b2aa7b86945abb35fc7e0d8647e76ccad2c2308adb3c55942c40",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7379,7 +7778,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/29/README.md",
-        "note": "首候選翻片操作成功但低頭面部難讀，與本輪其他低頭工作姿勢集中；獨審要求一次頭視線局修。第二候選實際新舊、深淺底：冷淡斜看玩家與眉眼鼻頰可讀，左腕實體雲翻片正被右指翻動，深青有翼縫長衣、頸灰絨、半摺雙短翼及白膜衣襬完整。與40羽耳攝影、10木哨及19畫板不同。底邊窄但實看鞋底完整，不縮放裁切。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "首候選翻片操作成功但低頭面部難讀，與本輪其他低頭工作姿勢集中；獨審要求一次頭視線局修。第二候選實際新舊、深淺底：冷淡斜看玩家與眉眼鼻頰可讀，左腕實體雲翻片正被右指翻動，深青有翼縫長衣、頸灰絨、半摺雙短翼及白膜衣襬完整。與40羽耳攝影、10木哨及19畫板不同。底邊窄但實看鞋底完整，不縮放裁切。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7395,7 +7801,7 @@
       "bytes": 286666,
       "sha256": "41f0c0338173c9f86c3d90f62d818c2aaaef7a771ffe99d2a2347f0b88d0c146",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7421,7 +7827,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/30/README.md",
-        "note": "實看新舊及深淺：原29相似高舉裸掌取消，右手中紅章確實向左手紙面施壓，非展示；眼神狡黠、30後半歲感、紅藍盤筆、異長袖磨邊、口袋彩章、左小指銅戒、拖鞋全保留，兩手握持與四肢自然。P1指定問題明確解決。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "實看新舊及深淺：原29相似高舉裸掌取消，右手中紅章確實向左手紙面施壓，非展示；眼神狡黠、30後半歲感、紅藍盤筆、異長袖磨邊、口袋彩章、左小指銅戒、拖鞋全保留，兩手握持與四肢自然。P1指定問題明確解決。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7437,7 +7850,7 @@
       "bytes": 269052,
       "sha256": "951465721fbcc6b0f06930312f760fdaf1313814109a70dc6d1778f598562b35",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7475,7 +7888,14 @@
         "decision": "adopt",
         "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
         "report": "assets/characters/30/README.md",
-        "note": "整體深淺底及原像素實看瘦高非人活體契約偶，黃銅釘木關節、紅線縫過舊紙頁，厚牛皮紙夾用銅環穿頁，面只有兩點墨眼。兩背箱上下可辨，各有開縫箱蓋、皮束帶及鉸鏈，胸縫露出半張舊約紙；掌扁平木片手指與銅節形態清楚，沒有普通人皮或泛用機器面孔。與20機械院、24無臉環生種的整體輪廓、材質有明顯差異。；紅線有紅色縫線與材質高光，但發亮程度不強；靜態保持紙頁、紅線和黃銅關節，而非加大魔法光暈，原圖已可採用。兩背箱及橫伸手須保留不裁切。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "整體深淺底及原像素實看瘦高非人活體契約偶，黃銅釘木關節、紅線縫過舊紙頁，厚牛皮紙夾用銅環穿頁，面只有兩點墨眼。兩背箱上下可辨，各有開縫箱蓋、皮束帶及鉸鏈，胸縫露出半張舊約紙；掌扁平木片手指與銅節形態清楚，沒有普通人皮或泛用機器面孔。與20機械院、24無臉環生種的整體輪廓、材質有明顯差異。；紅線有紅色縫線與材質高光，但發亮程度不強；靜態保持紙頁、紅線和黃銅關節，而非加大魔法光暈，原圖已可採用。兩背箱及橫伸手須保留不裁切。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7491,7 +7911,7 @@
       "bytes": 446510,
       "sha256": "424b450c0da573ffd8e3a6817cfb01860e6a546961f9645eb4fe610156a8f29b",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7528,7 +7948,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/32/README.md",
-        "note": "深淺底及原像素實看三十出頭男性，暗藍短外套、橘色寬褲、歪長酒紅巾、磨耗舊皮包露出草圖和鉛筆；一手托包一手仔細研究缺口瓷杯，探索好奇和醜聲展原稿初遇具體呈現。手指握杯可信，髮絲、飛垂巾穗及鞋底完整；與07程啟風橘短衣、21方尾藍圍巾及其他旅行者在衣褲配色、側視杯與長飄巾輪廓上有清楚差異。；無必修；袋中零食沒有特寫辨識，但非固定外顯特徵，草圖紙筆足以辨識。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "深淺底及原像素實看三十出頭男性，暗藍短外套、橘色寬褲、歪長酒紅巾、磨耗舊皮包露出草圖和鉛筆；一手托包一手仔細研究缺口瓷杯，探索好奇和醜聲展原稿初遇具體呈現。手指握杯可信，髮絲、飛垂巾穗及鞋底完整；與07程啟風橘短衣、21方尾藍圍巾及其他旅行者在衣褲配色、側視杯與長飄巾輪廓上有清楚差異。；無必修；袋中零食沒有特寫辨識，但非固定外顯特徵，草圖紙筆足以辨識。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7544,7 +7971,7 @@
       "bytes": 258858,
       "sha256": "6d424bc15be2b644de253d0b62cc4bfb4b62e6d0ae6095f12ab8a60ae70b2f59",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7570,7 +7997,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/32/README.md",
-        "note": "新舊及雙底實看：原瘦高長兔耳、單耳前折、灰厚衣、泛白紅圍裙、短耳木雕、冷感細長姿態保留。新眼眶、鼻頰下顎及皮膚冷暖更近中年歲數，針織和木雕層次清晰，無灑亮紅或英雄化；原像素與縮圖質感有進步。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊及雙底實看：原瘦高長兔耳、單耳前折、灰厚衣、泛白紅圍裙、短耳木雕、冷感細長姿態保留。新眼眶、鼻頰下顎及皮膚冷暖更近中年歲數，針織和木雕層次清晰，無灑亮紅或英雄化；原像素與縮圖質感有進步。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7586,7 +8020,7 @@
       "bytes": 316370,
       "sha256": "44c6475181ef8b8ecd5240b140c3778f7cef136fb1954bf702e4c0eb0c3d7ab9",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7612,7 +8046,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/33/README.md",
-        "note": "四次局修於白貼片／斑消淡間反覆，改整張重製兩次，近臉參照與雙參照局修得到v1。初次最終甲乙B、丙C認為淡斑近似消失，未忽略，另加強近臉及全身轉入v2。實看v1/v2全身、原像素面部、深淺底及55%同景原像素：v2方形區稍均整可辨且雀斑毛孔與顴骨明暗跨過邊界，沒有貼片浮邊。三位獨立專項均選v2（B／A／B）；丙以更清楚原像素確認方斑存在，原C修正為B。全身質量、灰色彩泥圍裙、兩刮刀、大粉撲、高瘦微駝與手腳維持；全景縮圖小特徵仍低對比屬B限制，不宣稱每個尺寸方角都明顯。P1原有貼片問題確實解決，原稿淺斑存在，停止反覆生成。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "四次局修於白貼片／斑消淡間反覆，改整張重製兩次，近臉參照與雙參照局修得到v1。初次最終甲乙B、丙C認為淡斑近似消失，未忽略，另加強近臉及全身轉入v2。實看v1/v2全身、原像素面部、深淺底及55%同景原像素：v2方形區稍均整可辨且雀斑毛孔與顴骨明暗跨過邊界，沒有貼片浮邊。三位獨立專項均選v2（B／A／B）；丙以更清楚原像素確認方斑存在，原C修正為B。全身質量、灰色彩泥圍裙、兩刮刀、大粉撲、高瘦微駝與手腳維持；全景縮圖小特徵仍低對比屬B限制，不宣稱每個尺寸方角都明顯。P1原有貼片問題確實解決，原稿淺斑存在，停止反覆生成。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。B級輕微限制已正式接受。"
       }
     },
     {
@@ -7628,7 +8069,7 @@
       "bytes": 267480,
       "sha256": "89014263c536ee4f0864ab1af843310c6a38b41f1177563dced3f39db4a727e5",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7666,7 +8107,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/33/README.md",
-        "note": "素白細瓷、關節冰裂、眼尾指尖少量釉色、半透明彩光琉璃絲短髮、米白無袖罩衫、腰間多色粉瓶與右手黑曜片完整；非百面先生分離瓷關節而是連續瓷膚，獨特。實看深淺及原像素輪廓完整、玻璃髮絲與瓶身無明顯瑕疵，日系半寫實基調一致。；無影響採用問題。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "素白細瓷、關節冰裂、眼尾指尖少量釉色、半透明彩光琉璃絲短髮、米白無袖罩衫、腰間多色粉瓶與右手黑曜片完整；非百面先生分離瓷關節而是連續瓷膚，獨特。實看深淺及原像素輪廓完整、玻璃髮絲與瓶身無明顯瑕疵，日系半寫實基調一致。；無影響採用問題。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7682,7 +8130,7 @@
       "bytes": 334658,
       "sha256": "139dcaebb43579d3dcba20fa42127458ec2c81ae80b6087437568e62541d62d9",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7708,7 +8156,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/35/README.md",
-        "note": "實看新舊及雙底：叉腰招呼轉為跨步低位指引地面／工作點，另一手持尺，肩帶粉筆尺、墨綠斜扣背心、長短袖、芒果髮深眉、右腕墨藍染痕保留，前後腳姿勢及帶笑面容自然。與19畫板、26紙鳥及38招呼尾蹼明顯分離，場務角色生命感提升。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "實看新舊及雙底：叉腰招呼轉為跨步低位指引地面／工作點，另一手持尺，肩帶粉筆尺、墨綠斜扣背心、長短袖、芒果髮深眉、右腕墨藍染痕保留，前後腳姿勢及帶笑面容自然。與19畫板、26紙鳥及38招呼尾蹼明顯分離，場務角色生命感提升。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7724,7 +8179,7 @@
       "bytes": 266714,
       "sha256": "349b7cde6335af07e710b21872918e18e93292eca4462b1ed5715af95f758c2b",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7768,7 +8223,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/35/README.md",
-        "note": "高窄肩滑溜暗青水棲陸行身體、雙頰細淡銀線、一張寬嘴與具白尖的長尾、深紅半身圍裙與素短領，手持烤魚呼應退休搬景人轉營攤。深淺底原像素完整，尾、腳及手皆清楚；不同14爬牆者短身圓掌、22短寬蜥額角。；尾寬須依實景合理縮放及左右布置，不改原生圖。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "高窄肩滑溜暗青水棲陸行身體、雙頰細淡銀線、一張寬嘴與具白尖的長尾、深紅半身圍裙與素短領，手持烤魚呼應退休搬景人轉營攤。深淺底原像素完整，尾、腳及手皆清楚；不同14爬牆者短身圓掌、22短寬蜥額角。；尾寬須依實景合理縮放及左右布置，不改原生圖。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7784,7 +8246,7 @@
       "bytes": 526180,
       "sha256": "26d62dc8860d7159de7254c38e09a41901de4705782f3e526cdb9ec304989eed",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7810,7 +8272,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/31/README.md",
-        "note": "新舊、深淺底：原圓頰露齒叉腰舉壺改成低重心蹲取砝碼、斜托焦邊小本，十餘錯落口袋、溫度計、銅刮刀髮簪、暖麥強壯肩背及四十歲感保留，笑意有工作場景，與13量傘及40量袋輪廓不同。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊、深淺底：原圓頰露齒叉腰舉壺改成低重心蹲取砝碼、斜托焦邊小本，十餘錯落口袋、溫度計、銅刮刀髮簪、暖麥強壯肩背及四十歲感保留，笑意有工作場景，與13量傘及40量袋輪廓不同。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7826,7 +8295,7 @@
       "bytes": 323298,
       "sha256": "076b0a56f01bfe98cbd1a56e83d00f7cc5b0ff3bb24d3cd20e9a9cc26720c578",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7864,7 +8333,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/31/README.md",
-        "note": "河獺裔修長褐密毛、頭頂雙圓小耳、扁油亮長尾落地，懶散半瞇眼微笑；淺米捲袖亞麻衣胸口原像素讀作「今日代排已滿」，寬七分褲、藍白條襪，頸吊發微光玻璃瓶、腕沙漏及紙籤清楚，手持票紙。深淺底鬚毛、尾邊、鞋等完整；不同於22阿湯灰綠鱗寬額角及14細尾壁行裔、17阿辭厚絨短胖輪廓。原圖不把種族套成人類獸耳。；無必修；長扁尾橫向寬幅及持票手是必要輪廓，合成需保留且避免相互遮蔽。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "河獺裔修長褐密毛、頭頂雙圓小耳、扁油亮長尾落地，懶散半瞇眼微笑；淺米捲袖亞麻衣胸口原像素讀作「今日代排已滿」，寬七分褲、藍白條襪，頸吊發微光玻璃瓶、腕沙漏及紙籤清楚，手持票紙。深淺底鬚毛、尾邊、鞋等完整；不同於22阿湯灰綠鱗寬額角及14細尾壁行裔、17阿辭厚絨短胖輪廓。原圖不把種族套成人類獸耳。；無必修；長扁尾橫向寬幅及持票手是必要輪廓，合成需保留且避免相互遮蔽。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7880,7 +8356,7 @@
       "bytes": 279022,
       "sha256": "fb645cfd307e2fa5ddc9c6234c43d28841a782abf5667206171bc535c1b99325",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7930,7 +8406,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/34/README.md",
-        "note": "深淺底與原像素實看，成熟未中年女性，深紅大衣帶具體磨白領緣、袖口與下擺，領側一排五枝短鉛筆各有固定套環，左手旅行小報帶風景印圖、右手急欲補充說明的自然手勢，眉眼帶活力且嘴正講話。合身長衣及側編髮，與14陸秋眉紅短上衣長灰裙、28彭映河深紅短衣藍吊帶褲及圖卡清楚區分；人物髮絲、衣角、手鞋完整。；無必修；與其他暖紅衣生活NPC共用色調合理，長大衣與領筆使縮圖可讀。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "深淺底與原像素實看，成熟未中年女性，深紅大衣帶具體磨白領緣、袖口與下擺，領側一排五枝短鉛筆各有固定套環，左手旅行小報帶風景印圖、右手急欲補充說明的自然手勢，眉眼帶活力且嘴正講話。合身長衣及側編髮，與14陸秋眉紅短上衣長灰裙、28彭映河深紅短衣藍吊帶褲及圖卡清楚區分；人物髮絲、衣角、手鞋完整。；無必修；與其他暖紅衣生活NPC共用色調合理，長大衣與領筆使縮圖可讀。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -7946,7 +8429,7 @@
       "bytes": 225068,
       "sha256": "7fced2068c62f049b365db78ce4b16c67df74fff07e96272f2c3e8c1ec47acd0",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -7996,7 +8479,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/34/README.md",
-        "note": "左右以人物自身核對，左方完整長角（觀者右）右方天然三短杈（觀者左），左角根實綁橙毛巾，左右確未顛倒。成年男性短程渡船划手，素布挽袖、褪藍背心、束腰寬褲捲腳、涼鞋均符合河岸勞作，手舉拙劣畫冊原像素兩幅大小近似窗戶小房圖忠實私人願望。沉穩少言，兩角及腳底完整，和28阿拓橫扁岔角橙帽、17岑浪珊瑚角桨、27竇尾鹿耳團尾明顯分離。；完整左角較單枝弧長、略近牛角輪廓而非典型鹿角多枝；但原稿僅定義左整角／右分短杈，右三杈與左角毛巾精確，無需強改未定義分支。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "左右以人物自身核對，左方完整長角（觀者右）右方天然三短杈（觀者左），左角根實綁橙毛巾，左右確未顛倒。成年男性短程渡船划手，素布挽袖、褪藍背心、束腰寬褲捲腳、涼鞋均符合河岸勞作，手舉拙劣畫冊原像素兩幅大小近似窗戶小房圖忠實私人願望。沉穩少言，兩角及腳底完整，和28阿拓橫扁岔角橙帽、17岑浪珊瑚角桨、27竇尾鹿耳團尾明顯分離。；完整左角較單枝弧長、略近牛角輪廓而非典型鹿角多枝；但原稿僅定義左整角／右分短杈，右三杈與左角毛巾精確，無需強改未定義分支。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8012,7 +8502,7 @@
       "bytes": 455808,
       "sha256": "9b880a89c4fa1788cbdbb6085b87ee66cbb817c698c448efc59fbbf49a044325",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8050,7 +8540,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/37/README.md",
-        "note": "獨立依L177–192及第07批37:1；原像素深底整圖與淺底實看，深綠蛞蝓體寬厚柔軟腹足完整延長至尾端，沒有額外腿/腳；上身恰四支短臂，畫面左上/左下、右上/右下皆由各自袖口伸出，左右搭配高低不等，無第五肢。頭上兩細觸角是合理蛞蝓種族補足而非手臂。芥黃寬鬆披肩，自己左袖四色布扣，尾側有布帶固定的實材遮陽帽。嘴硬微抿、目光帶不服輸，角色非人形差異明確，手臂和帽架間實際透明、完整輪廓。；額外普通縫紉小物和觸角皆為職業與種族合理補足；低寬形體需合成調比例。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "獨立依L177–192及第07批37:1；原像素深底整圖與淺底實看，深綠蛞蝓體寬厚柔軟腹足完整延長至尾端，沒有額外腿/腳；上身恰四支短臂，畫面左上/左下、右上/右下皆由各自袖口伸出，左右搭配高低不等，無第五肢。頭上兩細觸角是合理蛞蝓種族補足而非手臂。芥黃寬鬆披肩，自己左袖四色布扣，尾側有布帶固定的實材遮陽帽。嘴硬微抿、目光帶不服輸，角色非人形差異明確，手臂和帽架間實際透明、完整輪廓。；額外普通縫紉小物和觸角皆為職業與種族合理補足；低寬形體需合成調比例。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8066,7 +8563,7 @@
       "bytes": 234530,
       "sha256": "1179150b2f400fcea380acd792901c8edd18121255e44d500d6f6beacfac7a13",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8104,7 +8601,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/37/README.md",
-        "note": "依L193–207和第07批37:2獨立審查，原像素深底、淺底實看：高瘦人類、微鬈黑髮壓向自己右側、上翻破舊草帽、藍粗布衣、自己左肩大布袋明顯空癟，手拿帶舊金屬邊藍色玻璃望遠鏡；最醒目的是兩雙腳的昂貴亮漆皮鞋和整身舊貨反差，平淡神情自然。帽緣、雙手、鏡管、布袋、雙足完整，深淺底無可見色邊；與蘇穗和既有款式可區分。；正式顯示大小待技術場景驗收，無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "依L193–207和第07批37:2獨立審查，原像素深底、淺底實看：高瘦人類、微鬈黑髮壓向自己右側、上翻破舊草帽、藍粗布衣、自己左肩大布袋明顯空癟，手拿帶舊金屬邊藍色玻璃望遠鏡；最醒目的是兩雙腳的昂貴亮漆皮鞋和整身舊貨反差，平淡神情自然。帽緣、雙手、鏡管、布袋、雙足完整，深淺底無可見色邊；與蘇穗和既有款式可區分。；正式顯示大小待技術場景驗收，無必修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8120,7 +8624,7 @@
       "bytes": 297050,
       "sha256": "5a0d64388788731fdcfa3b16cb8a1914c863ebc5442fd63ed0c0d00058061303",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8157,7 +8661,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/36/README.md",
-        "note": "先讀L150–156、研究36:1及三景，不讀自評。深淺整圖與原像素實看年三十多歲男子、束黑髮、棕底深紅花短衫和白無袖內襯、腕繩掛完整木布夾、乾淨舊布袋及袋中紙封包物，開掌溫和傾聽、衣履樸實，非華麗廚師，與開席谷生活相容。完整五指、鞋、髮，α≥8 bbox(124,32,864,1557)於1024×1592；雙底無明顯殘邊。前60圖對照06葉添海花衫同為日常，但沈米較年輕綁髮、棕紅短花衫白衣短褲、腕布夾布袋，與06灰鬢花衣長褲茶壺不同。；表情溫和且身形面向稍側，符合先聽與熟人聊天。無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "先讀L150–156、研究36:1及三景，不讀自評。深淺整圖與原像素實看年三十多歲男子、束黑髮、棕底深紅花短衫和白無袖內襯、腕繩掛完整木布夾、乾淨舊布袋及袋中紙封包物，開掌溫和傾聽、衣履樸實，非華麗廚師，與開席谷生活相容。完整五指、鞋、髮，α≥8 bbox(124,32,864,1557)於1024×1592；雙底無明顯殘邊。前60圖對照06葉添海花衫同為日常，但沈米較年輕綁髮、棕紅短花衫白衣短褲、腕布夾布袋，與06灰鬢花衣長褲茶壺不同。；表情溫和且身形面向稍側，符合先聽與熟人聊天。無必修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8173,7 +8684,7 @@
       "bytes": 593406,
       "sha256": "4e0eb1ed4d8593ef42f8054a3fddcc8bcac5d1a2d085aec9536c0d4dd32c30d4",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8210,7 +8721,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/36/README.md",
-        "note": "先讀L157–171及07 36:2，不讀自評。兩底全圖和原像素岩體、手握舊書及筆、斜包與薄岩髮實看：成年女性岩靈短胖圓形岩身、赭紅紋和細白裂隙、眼睛圓大且笑意狡黠、由多片薄平石板拼俏短髮、細布黃帽及墨藍斜袋中數本舊書清晰。兩足、雙短臂及手拿書合理，左手指向姿態符合八卦，無浮空、不具其他材料能力。α≥8 bbox(43,28,1281,1215)於1312×1245。与02羅小石方岩肌肉壯影及橘衣、05岩膚人形、04布囊裔柔軟材質明顯不同。；岩靈大型圓眼有可愛卡通傾向但原著明示，岩石細部立體材質與共同半寫實相容；技術用短寬身比例，不與人等高。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "先讀L157–171及07 36:2，不讀自評。兩底全圖和原像素岩體、手握舊書及筆、斜包與薄岩髮實看：成年女性岩靈短胖圓形岩身、赭紅紋和細白裂隙、眼睛圓大且笑意狡黠、由多片薄平石板拼俏短髮、細布黃帽及墨藍斜袋中數本舊書清晰。兩足、雙短臂及手拿書合理，左手指向姿態符合八卦，無浮空、不具其他材料能力。α≥8 bbox(43,28,1281,1215)於1312×1245。与02羅小石方岩肌肉壯影及橘衣、05岩膚人形、04布囊裔柔軟材質明顯不同。；岩靈大型圓眼有可愛卡通傾向但原著明示，岩石細部立體材質與共同半寫實相容；技術用短寬身比例，不與人等高。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8226,7 +8744,7 @@
       "bytes": 306576,
       "sha256": "71b1cecfacf8bc1b9fe4a60d2178e58fe08f2498db1808462f227eb53e5050ba",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8264,7 +8782,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/38/README.md",
-        "note": "實看原PNG深淺底全圖、上身及腳部原尺寸：薄亂灰髮五十來歲、赭紅老襯衣與灰藍夾層背心、三根不同長布夾帶逐根木夾可辨、左褲口兩色交叉縫線完整，持折床單和一角舊報。神情平和內斂，乾淨的日常洗衣工作者而非宗師或武器。身體手腳姿勢合理、alpha≥8 bbox (185,33,852,1560)，無可見殘色截斷。與其他年長工作者有布帶、補褲、床單報紙輪廓差異。；無影響採用問題。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看原PNG深淺底全圖、上身及腳部原尺寸：薄亂灰髮五十來歲、赭紅老襯衣與灰藍夾層背心、三根不同長布夾帶逐根木夾可辨、左褲口兩色交叉縫線完整，持折床單和一角舊報。神情平和內斂，乾淨的日常洗衣工作者而非宗師或武器。身體手腳姿勢合理、alpha≥8 bbox (185,33,852,1560)，無可見殘色截斷。與其他年長工作者有布帶、補褲、床單報紙輪廓差異。；無影響採用問題。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8280,7 +8805,7 @@
       "bytes": 269536,
       "sha256": "dca6369a83f5da63520abc43b207b20847c3515d7063e1341b5ca3aca773c3ec",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8318,7 +8843,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/38/README.md",
-        "note": "實看深淺底整圖及原尺寸臉、兩袖、票扣、寬尾和腳，二十來歲蓬鬆黑綠短髮、黃白短外套一長一短袖、深藍寬褲、腰包舊紙票扣及普通捲片。暗青生物尾從後腰連出並自然寬展為扇蹼，淺金線沿雙側尾緣，尾末可合理作第三支點而非魚尾替換腿。笑臉及開掌熱情率直，手指、雙鞋、尾緣均全；RGBA1375×1205，alpha≥8 bbox(28,29,1159,1176)。不同於35細白尾端的水陸居民、14窄長尾壁行裔。；寬尾需要特別合成位置，原圖左側佔比大，但不屬美術缺陷。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看深淺底整圖及原尺寸臉、兩袖、票扣、寬尾和腳，二十來歲蓬鬆黑綠短髮、黃白短外套一長一短袖、深藍寬褲、腰包舊紙票扣及普通捲片。暗青生物尾從後腰連出並自然寬展為扇蹼，淺金線沿雙側尾緣，尾末可合理作第三支點而非魚尾替換腿。笑臉及開掌熱情率直，手指、雙鞋、尾緣均全；RGBA1375×1205，alpha≥8 bbox(28,29,1159,1176)。不同於35細白尾端的水陸居民、14窄長尾壁行裔。；寬尾需要特別合成位置，原圖左側佔比大，但不屬美術缺陷。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8334,7 +8866,7 @@
       "bytes": 413508,
       "sha256": "6009ecf313fab84878547852ca48108f7cc3d9d7e78e4e410315def608896fa6",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8360,7 +8892,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/40/README.md",
-        "note": "新舊及雙底：原叉腰高提袋改為側腰橫向量短背帶，尺與連續肩帶兩端接袋皆見，初版T分岔經局修解決；雙環髮、眉尾淡疤、靛色衫、窄赭橘異高口袋、木夾、異色鞋均留。兩臂有真實拉力，與39緊湊低腰手勢分離。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊及雙底：原叉腰高提袋改為側腰橫向量短背帶，尺與連續肩帶兩端接袋皆見，初版T分岔經局修解決；雙環髮、眉尾淡疤、靛色衫、窄赭橘異高口袋、木夾、異色鞋均留。兩臂有真實拉力，與39緊湊低腰手勢分離。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8376,7 +8915,7 @@
       "bytes": 231188,
       "sha256": "466c03f09fe00251c5de80d36dfecabab576da0b3a121df32182d00961b2b192",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8420,7 +8959,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/40/README.md",
-        "note": "對照原稿L189–194及07研究40:2，實看原像素雙底整身及頭肩局部：淺棕皮膚、細長眉眼、黑髮向後一撮，耳廓後方兩長扇自然白灰羽束（近側耳扇完整分層羽、遠側由頭頸自然遮露），兩肩後繫布繩清楚，非背翅或人工帽飾；淡綠短褂、深褐工作褲、胸布繩掛白色斑駁道具標牌、持小殼樣件及舊相機，安靜氣色吻合。白羽深淺底完整無光暈、手指與鞋完整，與03短銀羽耳、29背部羽形差異明確。；遠側耳扇依三分之二姿勢部分遮蔽，但雙耳羽、肩結皆可辨；未讀生成者自評／提示。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "對照原稿L189–194及07研究40:2，實看原像素雙底整身及頭肩局部：淺棕皮膚、細長眉眼、黑髮向後一撮，耳廓後方兩長扇自然白灰羽束（近側耳扇完整分層羽、遠側由頭頸自然遮露），兩肩後繫布繩清楚，非背翅或人工帽飾；淡綠短褂、深褐工作褲、胸布繩掛白色斑駁道具標牌、持小殼樣件及舊相機，安靜氣色吻合。白羽深淺底完整無光暈、手指與鞋完整，與03短銀羽耳、29背部羽形差異明確。；遠側耳扇依三分之二姿勢部分遮蔽，但雙耳羽、肩結皆可辨；未讀生成者自評／提示。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8436,7 +8982,7 @@
       "bytes": 274406,
       "sha256": "455230403cf03d2fafe2a0ce6b424715d966bb50f448a464aa13de9279b2cede",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8462,7 +9008,14 @@
         "decision": "adopt_improvement",
         "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/39/README.md",
-        "note": "新舊與深淺底實看，原叉腰高舉木塊改為雙手低腰緊湊V形一厚一薄木楔相對、實際比較接合；原靛斜角髮、灰綠衣、歪繫長藍圍裙、腰木片串與左拇黃漆清楚，神情專注。與40側量、22試套、31取砝碼不同。 獨立擇優及三景技術驗收通過，待全校外部複核。"
+        "note": "新舊與深淺底實看，原叉腰高舉木塊改為雙手低腰緊湊V形一厚一薄木楔相對、實際比較接合；原靛斜角髮、灰綠衣、歪繫長藍圍裙、腰木片串與左拇黃漆清楚，神情專注。與40側量、22試套、31取砝碼不同。 改善獨立擇優及三景技術驗收通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     },
     {
@@ -8478,7 +9031,7 @@
       "bytes": 421422,
       "sha256": "655452e1ebc3f7c01e6b16ac39ffe9ea411c39b0d78140413df8228d35bee753",
       "status": "formal_art_review_completed",
-      "reviewStatus": "independent_art_review_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
@@ -8528,7 +9081,14 @@
         "decision": "adopt",
         "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
         "report": "assets/characters/39/README.md",
-        "note": "依原稿L145–152、第07鍵39:2，實看真RGBA原圖深淺底及原像素，兩片背鰭由背肩向左右突出，明顯不同於頭耳鰭或普通衣物，暖褐膚青綠斑、黃圓帽外露頑固毛簇、橘棕外套及胸銀色破眼鏡圓框（連短斷桿）準確清楚；手持電影票及誇張末世預告式展掌表情，符合短喜劇愛好。鞋、頭髮、雙鰭及手完整、透明清潔。與06頭鰭、21下頷兩膜及35細尾青灰皮人物區分。；近矩形薄背鰭呈圓角外輪廓，內側被肩背遮擋而略似扇形，然而外緣直、下緣平、兩片清楚背部出現，具寬薄近方形結構，不是耳、羽翼或另種族，屬輕微輪廓取捨；無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "依原稿L145–152、第07鍵39:2，實看真RGBA原圖深淺底及原像素，兩片背鰭由背肩向左右突出，明顯不同於頭耳鰭或普通衣物，暖褐膚青綠斑、黃圓帽外露頑固毛簇、橘棕外套及胸銀色破眼鏡圓框（連短斷桿）準確清楚；手持電影票及誇張末世預告式展掌表情，符合短喜劇愛好。鞋、頭髮、雙鰭及手完整、透明清潔。與06頭鰭、21下頷兩膜及35細尾青灰皮人物區分。；近矩形薄背鰭呈圓角外輪廓，內側被肩背遮擋而略似扇形，然而外緣直、下緣平、兩片清楚背部出現，具寬薄近方形結構，不是耳、羽翼或另種族，屬輕微輪廓取捨；無必修。；個別生產獨立審查通過（歷史）。"
+      },
+      "horizontalArtReview": {
+        "grade": "A",
+        "decision": "retain_original",
+        "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
+        "report": "research/art/全校80位NPC橫向美術研究.md",
+        "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
       }
     }
   ]

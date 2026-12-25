@@ -1,13 +1,13 @@
 # 可用遊戲素材的指標與責任
 
 ## 用途、內容與管理
-[manifest.json](manifest.json) 為實際圖檔及驗收狀態主表，目前01～40院120張正式背景已匯入（120／120景）；全校背景外部A通過及使用者正式結案。NPC預定80張、01～40院80張已正式匯入、正式可用80張；主表共240筆；40／40住宅背景美術獲ChatGPT外部複核A級通過、使用者正式驗收通過並結案（A36/B4/C0/D0，合格率100%）；不再重製或橫向改善，其他人物及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，現已全數對應正式成品。
+[manifest.json](manifest.json) 為實際圖檔及驗收狀態主表，目前01～40院120張正式背景已匯入（120／120景）；全校背景外部A通過及使用者正式結案。NPC正式80／80，外部A及使用者正式美術結案（A74/B6/C0/D0，6位B接受、不再改善）；主表240筆、全部正式結案，共98,585,420 bytes；40／40住宅背景美術獲ChatGPT外部複核A級通過、使用者正式驗收通過並結案（A36/B4/C0/D0，合格率100%）；不再重製或橫向改善，其他人物及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，現已全數對應正式成品。
 
 ## 本目錄內容
 - [animations](animations/README.md)：演出及轉場動態
 - [backgrounds](backgrounds/README.md)：120景正式命名及背景量產SOP、40院各自的美術生產README及[唯一場景配置索引](backgrounds/scene-index.json)
 - [cg](cg/README.md)：特定場次插畫
-- [characters](characters/README.md)：人物共同畫風、NPC美術規格及正式17步SOP；[NPC配置索引](characters/npc-index.json)、40院各一份生產README，預定80張，正式80張；主角／服裝另案。
+- [characters](characters/README.md)：人物共同畫風、NPC美術規格及正式17步SOP；[NPC配置索引](characters/npc-index.json)、40院各一份生產README，正式80張全數結案；主角／服裝另案。
 - [emblems](emblems/README.md)：院徽及學園符號
 - [items](items/README.md)：道具與可讀物件視覺
 - [residences](residences/README.md)：住宅背景規格、[40棟配置索引](residences/residence-index.json)及生產紀錄，40／40已匯入、外部A及使用者正式美術結案；不與學院一對一。
