@@ -1,6 +1,6 @@
 # 11 生態學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/11-生態學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,13 +14,9 @@
 
 ## 學院整體美術方向
 
-萬席原三景採精緻半寫實奇幻插畫，以赭紅真岩、灰白石材、暗青苔及深淺紫水色連結自然與街坊。接席之美源自不同既有生命在固定地貌與實際支點附近共同留下的局部痕跡，重點不是通體生長的奇樹、巨獸、魔法浮光或會移動的水體。不使用通用城堡、巨棚套版；保存安定乾地、空隙及尋常生活尺度。E1以天空約三分之一、高地遠眺深赭階狀岩坡的開闊構圖，灰白斜岩柱間不連續的銀白孔席與暗青青苔，留寬裸岩帶及近處低石臺，為長時研習；E2平視生活街坊，真白石牆、短矮紅圓簷、青陶側簷與局部兩公分乾燥粉紋，普通暖燈與石架各自可辨；E3低位近水自然淺階，以紫色淺水、銀白細光、暗泥和近處安全乾赭岩通道形成水平層次。固定痕跡可入底圖，伸退席片、虫群、光膜、銀魚、活動水絨、殼形與物件留獨立層；三景均無人物及文字。
-
-來源：生態學院《完整創作稿》第一章萬席原、第二章11-E1–E3及其餘文化／研究／關卡分層描述；第06批《代表場景研究》11:1–11:3；唯一 scene-index 配置；全校背景量產SOP、正式美術及介面規格。原生 ImageGen PNG 1:1；實際開始UTC 2026-12-25T05:14:41.485Z，逐景生成及自檢時間與來源另見 下方逐景紀錄。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/11/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
-
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
 ### bg-11-01｜萬孔斜原・漏日望坡
 
@@ -36,21 +32,21 @@ Use case: illustration-story. Single native square 1:1 game environment backgrou
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-11-02｜白燈城・兩分紅簷街
 
-- 自檢初次→送審：B→B。
-- 自檢實際判斷：左右普通石木房屋、紅短圓簷、青陶側簷、真暖燈、乾石路與遠山皆清楚，右前紅磚旁局部殼粉橘白側紋可辨，無全屋活殼。細槽略寬且白玉門石不特別醒目，非結構錯誤；短態生物燈光與可動生活用品另層。乾淨無人物與文字。
-- 獨立審查首次→最終：B→B。乳白石牆、暗橘紅瓦、青陶短側簷、普通真燈及平視街道皆清楚，右近牆面有窄橘白殼粉紋且石木正常承重。街坊構圖略整齊，店鋪日常特色偏淡，非必要移動物件可另層補足，不影響正式使用。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:14:41.485Z／2026-12-25T05:16:57Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：新圖實看：右牆近處乳白實石、紅磚、凹槽、白石架及乾橘白殼粉薄紋清楚，短矮紅簷及青陶側簷、真白玉門石、木門、雨槽及有來源的真燈完整。近景薄殼不成活體外骨骼，不畫薄光膜、可動生物或樣品。街道斜退左側並遠山可見。。新舊圖比較：原圖縱向古鎮中央消失點，新圖移至街側把原本細小的生態槽帶到人尺度，材質細節更有院特色且保留日常場景、色彩與空地。。
+- 獨立品質審查：A→A；白石、紅磚、紅瓦與青陶短簷、門楣玉白石、真木石支撐、屋側窄槽及薄層乾橘白殼粉可辨。沒有把殼粉畫成有生命的巨大硬殼或薄膜發光；雨槽、露臺與日常通行空間保留。。
+- 獨審新舊比較：原圖通用中軸小巷及槽面細小難辨；新以側壁近尺度、乾粉孔斑與薄石托為首要特徵，屋簷退深、石道轉折，仍有聚落生活感。；構圖：偏右大近側石架與槽，左側斜退街道和遠山，與同院荒山、淺水兩圖具區隔。；光照：暖白粉色暮光與實燈照明清楚，生態紋未發亮。；採用理由：固定的生態題材可辨度與觀看位置明顯改善，正式用途無損。。
+- 生成至送審UTC：2026-12-25T06:42:45.214Z～2026-12-25T06:45:27.009Z；最終獨審UTC：2026-12-25T06:50:24.326Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；430,196→510,084 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Use case: illustration-story. Single native square 1:1 game environment background, refined semi-realistic hand-painted fantasy with warm human-scale architecture and tactile materials. 11-E2 "白燈城・兩分紅簷街". Eye-level view along a moderately wide ordinary stone-paved dry street, buildings on both sides with distant low mountains at the far end. Color identity: warm milk-white stone walls, muted dark orange-red overlapping clay roof tiles, short low rounded eaves, several small short narrow pale celadon ceramic side eaves, visible structural dark timber beams, compact ordinary shopfronts with blank white jade door stones, fixed eaves and drainage gutters, modest recessed windows and some small empty built-in terraces; unpretentious daily town, not palatial or grand. Right foreground wall includes a very narrow two-centimeter-thin bounded recessed sidewall strip beside visible red brick, tiny dry orange-white shell-powder speckles confined to that narrow surface, supported by normal stone and wood; show plain brick and ordinary uncoated walls alongside. Not alive, no living exoskeleton or thick overgrowth. Early evening warm atmosphere with ordinary real wall lanterns glowing gently, small white stone brackets in a few places separate from lanterns, any short lived glowing biological film will be added separately later; do not paint floating magical lights. Street clear, natural composition, dimensional perspective coherent, fine painterly detail, warm reddish, creamy whites, and celadon tones. No people, animals, text, logos, signage lettering, interface, no movable samples or portable props.
-
-沒有局修或重製。
-
+Generate native square 1:1 full scene fantasy JRPG background, sophisticated highly detailed semi-realistic painterly environment art, natural material texture, believable fixed geology and carpentry, inviting light, no humans or creatures, text, interface, frame, watermark, magic effects, movable story props. Ecology Academy, 白燈城・兩分紅簷街. Entirely new human-height view from one side of existing street, looking almost across it rather than down its central axis; dominant right facade fills about half to two-thirds of frame, 3 distinct house edges and short low rounded dark orange red tile eaves with narrow bluegreen ceramic side eaves stepping obliquely across middle ground, far street recedes laterally off the left toward distant low mountains. Warm ivory white load-bearing stone walls, real exposed red brick, timber door frames, white jade door stones above ordinary door. In near right wall at hand/body scale, narrow recessed stone trough and shelf built into wall, with narrow 2cm thin warm orange-white dry powder mottling and fine shell-like pores beside ordinary red brick clearly legible because camera is close. This is a discreet localized surface, not a living house or giant shell; show a neat section of narrow recess roughly one meter long, sparse dry powder patterned material on white stone support. Authentic small rain gutter fixed to house and terrace. Mid-ground broad stone-paved street, no clutter; gentle peach-pink diffuse late-afternoon light, one or two fixed ordinary lanterns only, no bioluminescence, growth, film or permanent critters. Composition should read as local close architectural snapshot, no symmetrical main vanishing corridor, no added garden or temple.
 
 ### bg-11-03｜晚霞水席・紫階石灘
 
@@ -66,27 +62,18 @@ Use case: illustration-story. Single native square 1:1 game environment backgrou
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-## 獨立審查及院內／跨院辨識
+## 正式圖片尺寸、容量、轉檔規格及來源
 
-# 11生態學院獨立美術審查
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-11-01|1254×1254|513,376|`90bcb2b2bb2e102677618ddeb68d30923a275cc3d761b32a04be73b834d6ed98`|3,239,687／`4ca41dc7bb9cbcd6e53698f39db294c979fd7b50a948dd046f638b6db1e64e12`|
+|bg-11-02|1254×1254|510,084|`fba86b8affeb75e7939a6ba4f790163eb44d0ae0c457b93ddba59cc2111653d3`|3,330,053／`ea836ab67fba4efd23c50f4ec288979a88db9a7b17bdb36d53e1f2947c076f7b`|
+|bg-11-03|1254×1254|440,406|`4bb374bc360f671510fdb01e6264806e8a1b59f90990ba50f2cbed262bbf7998`|2,948,902／`2dcdef31d464afde7ff90a6a53116301c9a5662c7e49f07d11319d1000ee6c7a`|
 
-實際開始（UTC）：2026-12-25T05:17:26Z；完成：2026-12-25T05:17:46Z。
-依正式原稿第二節、場景索引及第06批逐景研究、SOP，獨立逐張實際觀看三張PNG，未讀生成者評級或提示詞。B、B、A，均可採用。固定研習為11-01。
+本院正式三景容量 1,383,978→1,463,866 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-三景差異：11-01斜岩高坡遠眺及白色離散孔席，11-02紅簷白牆平視街坊，11-03低位水平紫水階，地質赭岩和白、橘、紫的生活與自然調性一致，視角／空間尺度／主景皆有足夠差異。跨院依研究06辨識：11-01白席不承重且離散，非大地岩脊或植物承力活藤；11-02局部窄側紋與普通石木房屋不同於幻獸院巨拱小門與靈魂院多門把；11-03在固定岩盆形成的淺水階不同於海洋院深水與遷移海體。未重驗已完成院。
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-11-01|1254×1254|3,239,687|513,376|`90bcb2b2bb2e102677618ddeb68d30923a275cc3d761b32a04be73b834d6ed98`|`4ca41dc7bb9cbcd6e53698f39db294c979fd7b50a948dd046f638b6db1e64e12`|
-|bg-11-02|1254×1254|3,041,686|430,196|`556705264be3d6c8b2c73830294bbe2a4bf2e7df5603e2a304f4bb4fbc00b37e`|`cb884c77c58bfd7f0ee06d19cd50dff746c9c0c23442921339127c7ea1d2dc66`|
-|bg-11-03|1254×1254|2,948,902|440,406|`4bb374bc360f671510fdb01e6264806e8a1b59f90990ba50f2cbed262bbf7998`|`2dcdef31d464afde7ff90a6a53116301c9a5662c7e49f07d11319d1000ee6c7a`|
-
-本院共1,383,978 bytes（原PNG 9,230,275 bytes，節省85.01%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a4424fc1bc7aa1511d1146e74c50e5bae213c039`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:18:09.780952+00:00／2026-12-25T05:18:13.880231+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/11/README.md)。
