@@ -1,13 +1,13 @@
 # 可用遊戲素材的指標與責任
 
 ## 用途、內容與管理
-[manifest.json](manifest.json) 為已核准可用素材主表，目前01～40院120張正式背景已匯入（120／120景）；立繪及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，現已全數對應正式成品。
+[manifest.json](manifest.json) 為已核准可用素材主表，目前01～40院120張正式背景已匯入（120／120景）；全校背景外部A通過及使用者正式結案。NPC預定80張、正式可用0張，其他人物及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，現已全數對應正式成品。
 
 ## 本目錄內容
 - [animations](animations/README.md)：演出及轉場動態
 - [backgrounds](backgrounds/README.md)：120景正式命名及背景量產SOP、40院各自的美術生產README及[唯一場景配置索引](backgrounds/scene-index.json)
 - [cg](cg/README.md)：特定場次插畫
-- [characters](characters/README.md)：人物立繪、表情與服裝
+- [characters](characters/README.md)：人物共同畫風、NPC美術規格及SOP初稿；[NPC配置索引](characters/npc-index.json)、40院各一份生產README，預定80張，正式0張；主角／服裝另案。
 - [emblems](emblems/README.md)：院徽及學園符號
 - [items](items/README.md)：道具與可讀物件視覺
 - [music](music/README.md)：配樂與音樂控制相關素材
