@@ -64,3 +64,18 @@ Targeted edit of this exact existing character portrait. Preserve identical face
 本院工作起始UTC 2026-12-25T12:57:13.850Z；自檢完 2026-12-25T13:03:03.335Z；獨立審查 2026-12-25T13:04:57.777062+00:00；正式轉檔及合成 2026-12-25T13:05:11.329066+00:00～2026-12-25T13:05:25.313382+00:00（13.98秒）；最後實看 2026-12-25T13:07:15.974425+00:00。內容封存 2026-12-25T13:07:34.466635+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計601,916 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；待整批橫向辨識度及外部複核。
+
+## 21位NPC改善工程｜本院擇優紀錄（2026-12-25）
+
+使用者22:45:06依第二輪外部A正式授權，基準 `99ba8cbd91820854540e60c4673c58b4b7bf14b1`。[全校研究及第二輪規格](../../../research/art/全校80位NPC橫向美術研究.md)。本節保存本輪初次候選、局修與整張重製操作紀錄；上方六批生產歷史不覆蓋。未列入本輪者不修改。
+
+### 季蓬（npc-12-02）
+- 首輪B／第二輪P2，原建議局部修正。實際嘗試1次：整張重製0、局修1；UTC 2026-12-25T14:50:57.582Z至2026-12-25T14:51:42.684Z（生成與自檢，並行時間不相加）。
+- 嘗試1（局部修正）：Precise local edit of existing transparent full-body fantasy character sprite. KEEP everything exactly the same except the two thin insect-like folded wings behind shoulders. Maintain original two elongated light silver delicate transparent dried seed-shell wings, each ONE wing, same position, silhouette, scale and natural fold. Refine ONLY the fragile thin wing material: slightly clearer natural vein line highlights, sparse darker gray-silver fine veins and delicate cool/warm reflections along a few edges to improve legibility on bright backgrounds; physically translucent membrane with actual alpha so scenery shines through and open transparent areas remain visible. DO NOT turn wings into white opaque wings, shiny metallic plates, glass slabs, feather wings, solid surfaces, luminous outline or add wings. Wings retain thin gauze and very low saturation. Absolutely preserve sleepy young adult appearance, lean proportions, shaggy hair and white shell fragments in hair, pale worn linen trousers and old cotton shirt, silver-green fiber wound around sleeves and in hand, satchel, pose, shoes, natural painterly material and whole silhouette. Actual transparent alpha background, no setting, no gradient, no shadow, no lettering or watermark, full-body with margin. No changes to face, outfit or body.；UTC 2026-12-25T14:50:57.582Z→2026-12-25T14:51:42.684Z。
+- 生成自檢：全圖、深底與本院12-02明亮樹景55%新舊同場比較實看：兩片翼同形、真透景但白灰膜層較舊圖濃，翼脈及外緣反射更可見；抽樣翼面alpha 128–171（並非全不透明），新圖的綠葉、藍天實際透過薄翼，正常比例識別提升但膜也更厚，是否勝過原稿極薄紗感需獨審。睡眼、白殼、瘦型、淡麻衣褲、銀綠絲、包、完整輪廓及姿勢均保留。RGBA原生1010×1557，未補邊縮放裁切。；透明補邊：無。
+- 獨立擇優（主協調者（未參與生成），未參與生成；UTC 2026-12-25T14:54:07.043133+00:00）：B，採用新圖。全身新舊、深淺底及12-02同一正式明亮背景55%實景比較：原翼幾乎消失如線框；新翼具有淡銀脈層與透背景薄膜，亮景仍讀得兩片且暗底透明。膜略厚於原但不是不透明白片（alpha實測中值區可透），符合透明乾燥種殼材質，懶散瘦高、白殼塊、藤絲、麻衣完整。B保留微厚觀察但實際顯示淨提升可採。
+- PNG來源 1010×1557、1,164,290 bytes、SHA-256 `45ddd059868596f54483b4dbda86e056b2a862a71c362049df55d94e1721aef9`；正式Q95 WebP 285,704 bytes、SHA-256 `9d256e7b788a02f16235b86b38a864c16ec8279cd2d0844bb70a887dea287c4b`；與PNG alpha逐像素差異0、有效bbox相同，原WebP 278,960 bytes，SHA-256 `730058142aca8e79db9fe17e29a52c03d5f7a959b85d3706add4707fa6193d88`，由基準Git歷史保留。
+
+### 本院正式採用者技術驗收
+- 所屬三個正式背景，只檢查本輪採用新圖的單人及使用本輪最終圖的雙人/85%對話；未重驗原保留圖單人。{"academy": "12", "start_utc": "2026-12-25T14:55:28.714Z", "end_utc": "2026-12-25T14:57:09.779Z", "reviewer": "G5 technical", "viewed_scene_count": 9, "viewed_png_webp_comparisons": 1, "scene_observations": ["12-01 高空藤結街僅窄木廊可站，以原站位縮至20/22%、足底各落走廊木板，兩人未踩欄繩或懸空；實際原解析確認。", "12-02 開闊石臺落足乾石，翼膜在明亮天空透出但脈紋仍有層次，不擋他人。", "12-03 日落山道足底在路面，翼膜於低彩背景自然透視、脈絡未失；雙人分離。"], "format_alpha": "RGBA WebP與候選PNG尺寸相同，alpha逐像素完全相同（差0），實看深淺底無新增色邊、材質及輪廓無可見損失。12-02安全邊較窄但全身及半透翼膜輪廓完整。", "overlap_pixels_max": 0, "out_of_bounds": 0, "adjustments": "沿用該院場景既有配置", "decision": "pass"}
+- Q95／method6／alpha_quality100／exact=True／lossless=False；暫存圖不入Git，實景僅供素材驗收，不是介面正式座標。

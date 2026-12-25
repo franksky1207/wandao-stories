@@ -5133,41 +5133,23 @@
       "academyNumber": "10",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1568,
-      "bytes": 277600,
-      "sha256": "37ec64f752fff06eb01721ca91c9c36f904dc8e7c154c73c3fa9ea268eee041a",
+      "width": 1014,
+      "height": 1599,
+      "bytes": 254308,
+      "sha256": "d67859044a68220d6d976feb6124235cce3ff7f947f4e118ff04e12c55c67cdf",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 1861500,
-        "originalSha256": "90b7a49b7ac8cb892c36aa7f27d2bab5f044e8181e305f3e779c19645b616798",
+        "originalBytes": 1130852,
+        "originalSha256": "f4c5bdb6cb5ed65f88cea1cdd53a40b8ffa1d008b64d8cfd7cd5db0e2a529446",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/10-幻獸學院/完整創作稿.md#L107",
-        "productionBasisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "ca85831422e80506c1642e3dfe146d56fc2671c13ab868c30bafd782501ff743",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 1884370,
-        "transparentCanvasAdjustment": {
-          "top": 16,
-          "bottom": 16,
-          "left": 0,
-          "right": 0,
-          "result_size": [
-            1024,
-            1568
-          ],
-          "rgba_inner_identical": true,
-          "borders_all_zero": true,
-          "candidate_bytes": 1861500
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "37ec64f752fff06eb01721ca91c9c36f904dc8e7c154c73c3fa9ea268eee041a",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5179,10 +5161,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/10/README.md",
-        "note": "L107–114：深褐亂短髮、瘦高微斜肩，洗白卡其工作服多口袋與七分褲；人物右側鼓口袋可見兩顆綠色磨石及繩，胸前恰兩木哨，其中右側哨尾圓缺口可辨，雙手有白粉與綠泥、持粉筆。自然略疲倦親切，非誇張英雄。1024×1568深淺底原像素全圖、手部、哨及足部實看，完整無異常肢體或底板，與01華麗角色及03、05壯實日常人物不同。三景暖砂、草坡、圓弧木石建築與卡其實用品相容。；alpha≥8可見bbox(263,25,718,1536)，上下25/32px，無裁切；笑容較溫和，仍符合懶散熱心腸，不需修改。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "新舊及深淺底：原直立兩哨及粉筆展示改為弓背、偏頭檢視木哨、低位手收繩，灰棕青年相似骨架拆開；胸前另有短哨咬圓痕，兩塊薄荷石、工作物、七分褲及瘦微駝、成熟疲憊但親切神情保留。物件握持/手臂連接及鞋完整，細節沒有淨損失。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -5193,41 +5175,23 @@
       "academyNumber": "10",
       "npcNumber": "02",
       "format": "WebP",
-      "width": 1024,
-      "height": 1568,
-      "bytes": 272068,
-      "sha256": "c10631447548d4187d320eb94108fd9e8d205839795c03e06942d9704be35efb",
+      "width": 1013,
+      "height": 1552,
+      "bytes": 274012,
+      "sha256": "6f87563faaaf476ecb20e74d88b3c57e0b308bc5b10865cd524b8cd064f17eac",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 1880121,
-        "originalSha256": "31b03a14db373f28ab7c81698504bfd598b4a6984cddc94ab9de94669dc9da86",
+        "originalBytes": 1154462,
+        "originalSha256": "94a005e294351a6ce39cba2bb27dfb6d575d81915724e5a804bcebf044a987f3",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/10-幻獸學院/完整創作稿.md#L115",
-        "productionBasisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "0c111f0417bc364c5e2c1590e91e7b3dd488b826a5a1d6274ee66651d8092440",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 1902897,
-        "transparentCanvasAdjustment": {
-          "top": 16,
-          "bottom": 16,
-          "left": 0,
-          "right": 0,
-          "result_size": [
-            1024,
-            1568
-          ],
-          "rgba_inner_identical": true,
-          "borders_all_zero": true,
-          "candidate_bytes": 1880121
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "c10631447548d4187d320eb94108fd9e8d205839795c03e06942d9704be35efb",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5239,10 +5203,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/10/README.md",
-        "note": "L115–122：深栗短髮可辨兩銀白鱗夾、成對寬大淡米垂絨耳；精實成年女，深綠防風背心、卡其短褲、編織涼鞋、腰掛木梳及具三孔木哨，左手腕爪印繩結，手中綠色薄荷草泥塊，半側腰手姿及調侃笑意。1024×1568深淺底原像素實看全身手鞋、絨耳細毛、物件完整；與03銀羽短耳、柯鈴雙網及04白肚整體布囊異形不相似；風格比08碗根稍偏動漫但同屬精緻半寫實、材質可信，無需強制華麗。；alpha≥8可見bbox(196,26,775,1542)，上下26px且原生毛緣完整；左腕爪印、鞋趾實看無明顯異常，待實際Q95、三景合成驗收。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "新舊及雙底實看：臉部眼眶、虹膜、鼻頰與肩臂肌膚更有自然材質和立體光，耳絨更明確，原有活潑笑意、大垂耳、兩銀鱗夾、短褲涼鞋與木梳多孔哨、爪印繩及持泥物保持。姿態原樣保護，不新增不自然表情或衣物，與10-01修繕人物共同光感更一致。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -5555,36 +5519,23 @@
       "academyNumber": "12",
       "npcNumber": "02",
       "format": "WebP",
-      "width": 1024,
-      "height": 1584,
-      "bytes": 278960,
-      "sha256": "730058142aca8e79db9fe17e29a52c03d5f7a959b85d3706add4707fa6193d88",
+      "width": 1010,
+      "height": 1557,
+      "bytes": 285704,
+      "sha256": "9d256e7b788a02f16235b86b38a864c16ec8279cd2d0844bb70a887dea287c4b",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 1851230,
-        "originalSha256": "f35f22aa83631b667ff040819a13bf6b3d5499e2e7639bb7e31e4df66dee1e61",
+        "originalBytes": 1164290,
+        "originalSha256": "45ddd059868596f54483b4dbda86e056b2a862a71c362049df55d94e1721aef9",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/12-植物學院/完整創作稿.md#L156",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "deccf8ad12369eb29e73407b3308410239b2af768729cc8d36c574b108aec67c",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 1873832,
-        "transparentCanvasAdjustment": {
-          "left": 0,
-          "top": 24,
-          "right": 0,
-          "bottom": 24,
-          "native_pixels_identical": true,
-          "no_scale": true
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "730058142aca8e79db9fe17e29a52c03d5f7a959b85d3706add4707fa6193d88",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5595,11 +5546,11 @@
         "exact": true
       },
       "artReview": {
-        "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "grade": "B",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/12/README.md",
-        "note": "實看1024×1584全身深淺底和原像素慵懶眼臉/空雲殼髮屑、兩後收蟬紗薄翅、兩袖纏銀綠韌藤絲、手中繩圈、鞋底。修長瘦青年鬆垮麻布工裝褲、舊棉衫、疲倦眼神、側頭與插袋讓採絲工不似法師，淡銀兩薄紗翅完整從肩背收折下垂，翅脈真實半透明、背景透過程度確實隨深淺底改變。翼膜三個原像素區域驗證非零低於240 alpha數1379/1606/1045，沒有把整翼以不透明灰填充或改成羽翼。α≥8框(263,29,749,1555)，上/下均29px，翅/髮/握繩與鞋均完整無裁。與09長橙/10老宋相近年輕工裝方向卻以長薄翅、淡麻衣、慵懶側頭及纏絲材料明確區分，和甘阿雀年齡性格體態分明。；半透明翅幕在12-02白根天空的辨識度需依正式場景合成檢查；原圖深淺底均辨識清楚，不建議增加不必要不透明度或強化光效。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "全身新舊、深淺底及12-02同一正式明亮背景55%實景比較：原翼幾乎消失如線框；新翼具有淡銀脈層與透背景薄膜，亮景仍讀得兩片且暗底透明。膜略厚於原但不是不透明白片（alpha實測中值區可透），符合透明乾燥種殼材質，懶散瘦高、白殼塊、藤絲、麻衣完整。B保留微厚觀察但實際顯示淨提升可採。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -6258,47 +6209,23 @@
       "academyNumber": "18",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1580,
-      "bytes": 233112,
-      "sha256": "bf1054f9e4f7d0f8839523d020f3362a7ff1c4b550794ac20bfdeeea95825f40",
+      "width": 1003,
+      "height": 1570,
+      "bytes": 210844,
+      "sha256": "06c231925361b48a4e9b9b123d1f6a349356f7d80b1fefad49bd748edbd7394d",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 1756006,
-        "originalSha256": "d2b73feaedc4da36e2e5e75b70c0e0008dbfe8238ee4ac962ddcc07ff63c0998",
+        "originalBytes": 959429,
+        "originalSha256": "478e26de3d4f3c919d6ae2c9aeaa530cc5da6ca3009451537831e0ed3e94e460",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/18-神話學院/完整創作稿.md#L166",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "69a255480286ec2b4041597e285562d04c3269d0d4e9ae1568d827350cd1b827",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 1777250,
-        "transparentCanvasAdjustment": {
-          "top": 22,
-          "bottom": 22,
-          "left": 0,
-          "right": 0,
-          "original_alpha_ge8_bbox": [
-            215,
-            10,
-            765,
-            1528
-          ],
-          "final_alpha_ge8_bbox": [
-            215,
-            32,
-            765,
-            1550
-          ],
-          "pixel_equality": true
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "bf1054f9e4f7d0f8839523d020f3362a7ff1c4b550794ac20bfdeeea95825f40",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -6310,10 +6237,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/18/README.md",
-        "note": "實際看1024×1580透明PNG深淺底全身與原像素短半白頭髮、右耳橘鉛筆、袖舊布補丁、左手懸扁平保溫壺及靴底；全胸身姿自然、右手插袋、左手帶壺其布帶/金屬接點重力正確。年齡中年偏成熟人類女，深藍工作衫、樸實泥綠工作褲鞋，短直沉穩但微微笑意，忠實從救援轉茶攤，而非救援制服或神話人物。α≥8框(215,32,765,1550)，上下32/30px、短髮鞋壺均完整無裁。與06葉添海類屬退休食攤，但女性半白短髮橘筆、藍衫補丁與扁壺/平靜站姿區別於男性大花襯與舊茶壺。與07/09等中年女士亦靠半白髮與扁壺及褲裝區隔。；無源圖缺陷；配景仍按例驗腳位及辨識。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "首候選低位引座有改善但斜襟繫腰衣與07相似，獨審要求局修。第二候選實際並排及深淺底：原插袋改為安靜低位引座，左扁保溫壺、橘筆、半白髮、右袖補丁仍完整；方領直襟實用工作衫清楚區隔其他斜襟工裝，無英雄化或新物件，成熟臉質保留，實質提升。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -6842,34 +6769,23 @@
       "academyNumber": "22",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1023,
-      "height": 1585,
-      "bytes": 305892,
-      "sha256": "0d550323042425652a40c88511c5af1fac1b911f9f8715e9ce81342844221393",
+      "width": 1007,
+      "height": 1626,
+      "bytes": 285318,
+      "sha256": "685bf80f64cadafa4eb9f65018dfaff0aa47b7d6f095892bd92eed3023fc898e",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 1215091,
-        "originalSha256": "3ce5138fd9676af4d41655452a09a3ad4bb64798e3a3766c8f370a9c083c0eba",
+        "originalBytes": 1247459,
+        "originalSha256": "dd29e572b9307a4893b11859ab30539590181fcb7a3d622bf0071ec1bb5579d3",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/22-魔法學院/完整創作稿.md#L150",
-        "productionBasisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "d7260f91414d093e0f8d6ea2bdc16a62e4c68c0fa44585da905a613a11ac431e",
-        "nativeOriginalSize": [
-          1023,
-          1537
-        ],
-        "nativeOriginalBytes": 1293154,
-        "transparentCanvasAdjustment": {
-          "left": 0,
-          "top": 24,
-          "right": 0,
-          "bottom": 24
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "0d550323042425652a40c88511c5af1fac1b911f9f8715e9ce81342844221393",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -6881,10 +6797,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/22/README.md",
-        "note": "深淺底實看全身與原像素局部均清楚；深褐濃短髮一撮翹髮被舊銅夾壓住，靛藍短外套與杏色圍裙，左袖實扣銅環掛七副各異花樣、大小不同的樣品手套，胸袋三票根，右手比量尺寸，表情俐落友善。畫面沒有泛用法師法杖帽兜，與24田珊票紙紅長圍裙及銅匙、前批工匠的輪廓與識別物有明顯區隔。髮頂鞋底完整，輪廓深淺底均可讀。；無必修；樣品手套分量在小尺寸仍需保留整串輪廓。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實際深淺底及新舊比較：原空捏＋叉腰改為胸高將紅手套試套腕口，四長指與另一獨立拇指皆可見，手套串仍掛左袖、各異色尺寸及工衣杏圍裙、銅夾翹髮、票根保留。兩臂動作自然、不同於量布與木墊，職人感更具體，無魔法化。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -7647,34 +7563,23 @@
       "academyNumber": "32",
       "npcNumber": "02",
       "format": "WebP",
-      "width": 887,
-      "height": 1838,
-      "bytes": 273430,
-      "sha256": "e693da9757c839118ab084d247de93b1c6c68e3abb485e20a277b801289bd6fe",
+      "width": 871,
+      "height": 1805,
+      "bytes": 258858,
+      "sha256": "6d424bc15be2b644de253d0b62cc4bfb4b62e6d0ae6095f12ab8a60ae70b2f59",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 1115798,
-        "originalSha256": "793b5e3728e38a266f2c9968fc439670a598e17be2318c2d970e0be837952090",
+        "originalBytes": 1172860,
+        "originalSha256": "73bf6b64e2a6350024f62bc51fafca4866d53b9118979e98dcef623f9755f515",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/32-音樂學院/完整創作稿.md#L171",
-        "productionBasisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "bddc72581140498b956ed9e32bea9b48c18c80fb5db9a00c0e6bb61db542f224",
-        "nativeOriginalSize": [
-          887,
-          1774
-        ],
-        "nativeOriginalBytes": 1195545,
-        "transparentCanvasAdjustment": {
-          "left": 0,
-          "top": 32,
-          "right": 0,
-          "bottom": 32
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "e693da9757c839118ab084d247de93b1c6c68e3abb485e20a277b801289bd6fe",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7686,10 +7591,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/32/README.md",
-        "note": "深淺底及原像素可見成熟瘦高男性兔耳裔，兩長耳，一耳尖明顯前折，灰厚針織上衣和洗白紅色修理圍裙，手持短耳兔木雕且深思微嫌表情貼合原稿。雙耳與髮際相接自然，未見額外外露人耳；掌指與木雕握持、毛邊均清楚。身形與17阿辭整體墨紫厚絨矮胖念獸、10阿茸垂耳少女、27竇尾鹿耳長身但紅外套均不同。長耳頂和鞋底完整，未做一般法師或表演者。；無必修；長耳增加實際全身高度，雙人合成需依人身比例保留高瘦而非縮成矮個。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "新舊及雙底實看：原瘦高長兔耳、單耳前折、灰厚衣、泛白紅圍裙、短耳木雕、冷感細長姿態保留。新眼眶、鼻頰下顎及皮膚冷暖更近中年歲數，針織和木雕層次清晰，無灑亮紅或英雄化；原像素與縮圖質感有進步。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
@@ -7808,41 +7713,23 @@
       "academyNumber": "35",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1584,
-      "bytes": 282260,
-      "sha256": "c9296403493303ab12b7b2d46199caa9a52a1765594952985ea3e22b36206189",
+      "width": 1009,
+      "height": 1607,
+      "bytes": 334658,
+      "sha256": "139dcaebb43579d3dcba20fa42127458ec2c81ae80b6087437568e62541d62d9",
       "status": "formal_art_review_completed",
       "reviewStatus": "independent_art_review_passed_pending_external",
       "source": {
         "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-25",
         "originalFormat": "PNG",
-        "originalBytes": 2002601,
-        "originalSha256": "be8f1107aa6f56aad91c3527319d46b81daf8e5941c6f9bcab7c4c999385f58a",
+        "originalBytes": 1309497,
+        "originalSha256": "b80789e46526994a9a1603fb556f847f259cc0c3532c2e525584e1a9652dd99e",
         "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
         "designPath": "world/academies/35-表演學院/完整創作稿.md#L242",
-        "productionBasisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "bca7a8a1d8653da4a26bcc245771a0cf168bf17d3243da8a1b28fa2e9e060857",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 2025040,
-        "transparentCanvasAdjustment": {
-          "top": 25,
-          "bottom": 23,
-          "left": 0,
-          "right": 0,
-          "result_size": [
-            1024,
-            1584
-          ],
-          "rgba_inner_identical": true,
-          "borders_all_zero": true,
-          "candidate_bytes": 2002601
-        }
+        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
+        "priorWebpSha256": "c9296403493303ab12b7b2d46199caa9a52a1765594952985ea3e22b36206189",
+        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7854,10 +7741,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt",
-        "basisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
+        "decision": "adopt_improvement",
+        "basisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
         "report": "assets/characters/35/README.md",
-        "note": "完整實看深淺底、原像素及三景；淺芒果黃短髮深眉、斜扣墨綠背心、左右不等長粗剪衣袖、右腕墨藍染色，肩後白粉筆與量尺清楚。爽快帶點急躁的場務手勢非華麗表演服。輪廓、靴、手、髮絲均完整與前60位區隔。；無影響採用問題。；獨立審查通過，待ChatGPT整批外部複核。"
+        "note": "實看新舊及雙底：叉腰招呼轉為跨步低位指引地面／工作點，另一手持尺，肩帶粉筆尺、墨綠斜扣背心、長短袖、芒果髮深眉、右腕墨藍染痕保留，前後腳姿勢及帶笑面容自然。與19畫板、26紙鳥及38招呼尾蹼明顯分離，場務角色生命感提升。 獨立擇優及三景技術驗收通過，待全校外部複核。"
       }
     },
     {
