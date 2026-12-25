@@ -1,6 +1,6 @@
 # 40 創世學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件、索引及流程複核A通過，使用者正式結案（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/40-創世學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,14 +14,9 @@
 
 ## 學院整體美術方向
 
-院整體美術方向：以真實的初殼物性為核心，把有限礦粒在實稜間接出的新面、天然老化弧殼及普通生活材質區分開；統一採精緻半寫實奇幻插畫，以珍珠青白、蜜褐斷層、赭磚、深木及晴光構成同院識別。山景用高低錯層巨冠、露骨瀑流和黃花草甸放大尺度，近左側低棚桌保留寧靜研習與操作空間；街景轉為溫暖市井尺度，固定半橘屋頂、三歪弧棚和扁魚樓表達意外造形的幽默；河景用低矮歪瓜弧殼、真泥灘與水道、果園草地呈現悠閒自然和不完美的形。三景均為無人物、完整原生1:1方圖，非現場正在無限成形或活物創造，不畫宇宙／行星起源；實體固定殼、岩支承、棚屋、池岸、桌及臺入底圖，短振操作架、樣件、粒料、短稜、局部粒線、人物與動物留給共同互動及獨立層，水光／日夜依情境處理。
-依據：創世學院完整創作稿第1～7節（尤L25–81及L157–178）、第06批代表場景研究40:1～3及三景整體、正式scene-index.json、正式背景量產SOP、美術與音樂規格、介面設計規格第二節。
-來源：原生ImageGen逐景獨立生成PNG；三景各一初生，皆已實際逐張觀看自檢，待獨立審查。
-生成請求起止（UTC，工具實測）：2026-12-25 05:57:28.041 至 06:00:24.746，交錯請求跨度2分56.705秒，不重複相加。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/40/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
-
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
 ### bg-40-01｜百初層山・七重盞白稜臺
 
@@ -37,6 +32,7 @@ Create a production game environment background, native 1:1 square, polished sem
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-40-02｜初殼城・扁魚樓三弧街
 
@@ -52,37 +48,32 @@ Create a production game environment background, native 1:1 square, refined semi
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
 ### bg-40-03｜爛瓜河・歪瓜淺洲
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：實看全圖：河道在低拱間連通，青皮低殼開口及硬化白色破缺邊、扁鳥形殼皆辨識為實物；後方低丘果樹、近岸水臺及野餐木板、草地卵石俱全，遠近層次明確。右側扁鳥殼形雖傳神但有露出大空腔及硬殼質地，並非活鳥；無人物、真鴨及動態互動，岸上留活動區。
-- 獨立審查首次→最終：A→A。泥淺洲上的青皮連串低拱及扁鳥形非生命殼體清楚，白色破邊、真水道、普通卵石、果樹低丘及近處野餐木臺觀景架完整；無活鴨或正在造作的粒線預畫。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:57:28.042Z／2026-12-25T06:00:24.746Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：淺洲青皮硬殼扁鳥近中景，缺邊白粒與其他低拱分列於真泥洲；曲水通道、礫石、果林、近草地、木板、簡單固定看水臺保留。無活鳥、造作過程或互動物。活動區仍有大片草坪。。新舊圖比較：原圖扁鳥與其他殼在遠處，近野餐平台強過奇觀；新圖扁鳥殼顯著近身，能直接看到裂緣硬殼和淺水泥地，其他低拱疏列、河彎可讀。既不像40-01大殼谷，也非40-02殼屋街，保留幽默休閒。。
+- 獨立品質審查：B→B；扁鳥硬殼在中近景，其青皮、破白硬殼粒面與泥深淺洲清楚，其他低拱真實接地、彼此水道及多彩卵石可讀。遠低丘、草地、果樹、看水臺及岸木板保存。無活鴨與造作動畫。。
+- 獨審新舊比較：舊圖前木板、橫河、遠處殼體和綠丘，目光先看草地與水；新圖直接與扁鳥形舊殼近距離對視，近殼占主景過半寬度，水道環繞各形體，地貌幽默辨識度提升。；構圖：C側近淺洲視點及焦點重置，鳥殼由右側遠景改成中央中近景巨幅形體，空間主從真正改變；野餐木板仍在右下近處，但不再主導。；光照：清亮日光保存青殼、綠草、泥洲與白粒面的色差，與同院室外古殼一致但不雷同。；採用理由：有實質焦點與尺度改善，固定前景木板仍略沿用原河岸骨架但不掌控畫面，故B可替換。。
+- 生成至送審UTC：2026-12-25T06:43:05.749Z～2026-12-25T06:48:38.456Z；最終獨審UTC：2026-12-25T06:50:27.809Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；563,798→544,342 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Production game environment background, native 1:1 square, refined semi-realistic fantasy landscape illustration. WanDao Creation Academy 爛瓜河・歪瓜淺洲, peaceful countryside picnic river with a playful geological curiosity. View from low open grassy bank, calm river bends left to right across the image, real dark mud shallows and pebble bars under a series of ancient hard pale celadon mineral SHELL low arches, asymmetrical thin hollow rounded pale green forms like accidentally sliced green melons, not literal fruit. One fixed old stone shell resembles a bird flattened by sitting on its rump, without eyes or living texture, irregular weathered open broken shell margins reveal actual hollow interiors; surfaces show pearly chalk-white worn seams, a few very small localized white grain-matte patches near one recent margin, not ongoing magic. Real continuous winding water channels between physically grounded low shell mounds, ordinary multicolored river pebbles. Far low rolling grass hills lead to fruit-tree grove, big airy sky, broad sunlit green grass and river. Foreground unobstructed broad picnic activity space with ordinary plank picnic platform and simple wooden waterside viewing deck supported on bank, colorful smooth pebbles, no movable objects. Clear serene daylight, fresh greens, muted pale turquoise and chalky seafoam shells, ochre muddy banks, natural blue water, echo the academy mineral style. Shell mounds are non-living weathered mineral, NOT buildings, no colossal mountains, no cartoon fruit, no fantasy spell symbols, no magical water, no ducks or birds, no people, no text/watermark/UI. Full square and visually legible on mobile, calm but distinctive charming scene.
+Create genuinely new 1:1 square refined semi-realistic fantasy landscape in the same creation academy's bright verdant shallow river setting. Camera at safe bank slightly DOWNWARD from standing height, close to river bend, where the geologically hardened giant low GREEN OLD SHELL shaped like a hilariously flattened sitting bird dominates the near middle and one edge (not living animal, no eye or legs; visibly irregular curved shell rock with rough offwhite granular broken edges). Focus on funny odd shell shapes, not distant panorama. River winds from one side to other; true clear separated stream channels weave around dark mud shallows between several small green curved low hardened shell arches of different shapes; enough unobstructed water and ordinary colorful pebbles. A low grassy safe open bank with smooth level playing zone and wooden picnic platform, simple water-lookout platform toward one edge, low hills and orchard beyond. Strong sunlit refreshing clear natural grass greens and cool jade shell, muddy shoreline depth. Smaller scale than gigantic shell mountains in other academy scene. No live birds/ducks, people, active shell growth, magic, particles, dynamic props, text, logos, UI. Use original for material and world, compose anew so funny flattened bird shell beside viewer is central, not front lawn water distant arches.
 
-沒有局修或重製。
+## 正式圖片尺寸、容量、轉檔規格及來源
 
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-40-01|1254×1254|566,722|`1e78484cdcdcdbb911a4cd1f1ee5ad8f65836c0ca7082ff24d2b111895e5d47e`|3,400,278／`98cc2abaf8854ea59d87f05d9058d8d1ddcd8b33a4333b15d5cf39351bf161cd`|
+|bg-40-02|1254×1254|607,208|`1960b60ba3d5f763a5448b171a0b82c1941be41219980e17b408f959e91876c0`|3,502,350／`20086cb406d196615668a698a6c5bf6385dbfc9a38102b20b237bb84e1cd9a67`|
+|bg-40-03|1254×1254|544,342|`4b733887f7b72f6d7e47c2013e9f0ae040e315ef5a691d5ca8de1caca29378c2`|3,386,533／`d29e1e79911960317d846f8d43ea98ccf45de14919f5a4e3e50057a7ae0cfd64`|
 
-## 獨立審查及院內／跨院辨識
+本院正式三景容量 1,737,728→1,718,272 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-獨審時間（UTC）：2026-12-25T06:02:43Z～2026-12-25T06:03:12Z。依原稿及第06批逐圖實際觀看，A2、B1、C0、D0，均可採用。七重山殼的巨構尺度、橘白魚殼商街及青皮淺洲低拱三種構圖差異鮮明，白弧骨、薄殼粒面與青白色連貫。相較音樂空心山或遺物承托舊器，創世院以非生命的真殼、形成後的白粒破邊及不同尺度已養護作品辨識，不將形成活動預先畫進整片地貌。
+## 實際生產耗時及Git來源
 
-## 正式圖片尺寸、容量、轉檔參數及來源
-
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-40-01|1254×1254|3,400,278|566,722|`1e78484cdcdcdbb911a4cd1f1ee5ad8f65836c0ca7082ff24d2b111895e5d47e`|`98cc2abaf8854ea59d87f05d9058d8d1ddcd8b33a4333b15d5cf39351bf161cd`|
-|bg-40-02|1254×1254|3,502,350|607,208|`1960b60ba3d5f763a5448b171a0b82c1941be41219980e17b408f959e91876c0`|`20086cb406d196615668a698a6c5bf6385dbfc9a38102b20b237bb84e1cd9a67`|
-|bg-40-03|1254×1254|3,390,123|563,798|`159f3d86bd8ce481c9ecb4dc49807b2c030166f041bf5f86b01a10f0eb26fb7a`|`03baa89eb647757da3efa324a03f1f21b119154e29f6cd2136222515ecfc1061`|
-
-本院共1,737,728 bytes（原PNG 10,292,751 bytes，節省83.12%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `663d6e20be2eb0cef93790c854f9f3e9af0aa5d8`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T06:04:36.178229+00:00／2026-12-25T06:04:39.752902+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/40/README.md)。
