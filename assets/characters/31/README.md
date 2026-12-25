@@ -1,6 +1,6 @@
 # 31 經濟學院｜NPC美術生產紀錄
 
-**完成狀態：0／2**（本次只建置配置及紀錄架構，未生成立繪）。[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及SOP初稿](../README.md)。
+**第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，待整批外部複核。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
 ## 兩位正式核心NPC配置（依原稿順序）
 
@@ -13,28 +13,51 @@
 
 ## 院別人物美術方向與差異
 
-待試作／正式生產授權後根據原稿及實際背景補入；本次不預先虛構外貌或服裝細節。
+三景實看：浮岩雙峰秤台暖銅巨秤、浮岩岩地及開闊雙峰；流光河與滑軌橋市琥珀河、黃銅滑軌、等臂傾屋頂；稀缺峰麓灰冷泥沼、紫暖礦山。非金庫銀行，日常河岸攤販與排隊外包商。前60三份正式縮圖實看，阿秤厚實曬膚、多砝碼口袋藏青圍裙、刮刀髮簪、茶壺及焦本，與05圍裙店主、12園工、30彩印章西裝不同；小餘高瘦深褐短毛河獺頭、扁尾巴連續身體、米衣漢字/條紋襪不同於04胖毛囊、14壁行裔、17厚絨念獸與22蜥尾。
 
-## 各角色實際生產紀錄
+## 真實生產與獨立美術審查
 
-### npc-31-01｜莊阿秤
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+固定基準 f4dc6a3dc4648ee0a58a4307d7621143661bde06；生成者：31院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### npc-31-02｜盧小餘
-- 個別構圖、實際生成提示詞與原生透明策略：待補。
-- 初次自檢、重製／局部修正、獨立ABCD審查及複驗：未執行，待補。
-- 固定角色特徵、輪廓及種族、透明邊緣與辨識度：待實際驗收。
-- 正式WebP格式、尺寸、容量、SHA-256及來源／轉檔／安全邊距：未產出，待補。
-- 實際耗時：待補。
+### 莊阿秤（npc-31-01）
+- 實際生成：初生1、局修0、重製0；UTC 初生 2026-12-25T13:43:01.323Z～2026-12-25T13:44:27.084Z；自檢 2026-12-25T13:45:16.960Z。
+- 原稿依據：world/academies/31-經濟學院/完整創作稿.md L105–112；原稿L105–112、第07鍵31:1、關係與片段L121–142。原生1024×1536 RGBA，alpha0–254，可見bbox(117,8,900,1532)，上下各24純透明補邊保留全部原像素。
+- 實際生成及必要修正提示詞：One refined semi-realistic Japanese fantasy RPG full-body character portrait of Zhuang A-Cheng (莊阿秤), a 42-year-old human woman market vendor who rescues unwanted objects from a canal, also a part-time rooftop balance repair worker. Authentic Taiwanese everyday lively, shrewd, warm helpful market personality; short stature yet broad sturdy shoulders and strong forearms, tanned warm wheat skin from outdoor labor, mature expressive face with friendly witty smile and a slightly raised brow. Short loosely curled dark-brown hair gathered into a small messy bun and pinned by a clearly recognizable tarnished brass moss-scraping TOOL used as a hairpin: compact narrow brass handle and short flat spatula scraper blade protruding from bun, NOT a sword, NOT chopsticks. Worn faded NAVY BLUE working apron heavily detailed with AT LEAST TWELVE separate stitched small and large pockets (clear multi-pocket grid across chest and skirt), many pockets visibly filled with assorted old brass buttons, real little copper scale weights and scraps of folded paper. Tan or warm muted brick simple rolled sleeve work shirt beneath, tough muted charcoal trousers and worn practical flat work shoes for walking on riverbank and roof. At her waist belt hang TWO DISTINCT tools, a slender glass-tube copper-framed popularity thermometer with clearly visible colored liquid and a stack of little charred-edge paper notebooks, edges blackened. In one hand she casually holds a small lovely distressed old brass teapot just rescued, other hand resting at waist or near pocket. All limbs plausible human five fingers. Pose natural confident stance, not model posing. No elegant orange evening dress, she is in her daily work clothing. No modern uniform, no spectacle effects, no piles of money, no fantasy weapons, no magic aura; single figure only. Refined detailed painterly texture, physically believable natural 3D daylight, adult warm human anatomy, anime-influenced face not cartoon or photoreal. Full silhouette from hair and scraper through entire shoes and teapot, portrait canvas with approximately 2% long-edge transparent safety margin all sides, no crop, TRUE NATIVE transparent PNG alpha, absolutely no scenery, ground, drop shadow, text, frame or watermark.
+- 生成者自檢 A：首圖實看深淺底及原像素面部、髮簪、肢體、圍裙各區、鞋底。42歲左右熟齡精明暖笑、微捲盤髮插黃銅刮刀、曬膚粗壯肩臂，褪色藏青工圍裙十幾個分離縫袋（胸6、腰2、下4及底2清楚），內見便條、古銅鈕扣與小砝碼；腰前長玻璃溫度計及邊焦疊冊，左手托拾來的老銅壺、右手扶腰，鞋與全輪廓完整，手指自然。穿日常工裝不誤用禮服。實際深淺底無可見黑白殘邊或雜物。
+- 獨立審查 A（UTC 2026-12-25T13:46:42.135550+00:00）：實看整圖深淺底與原像素，暖麥皮膚、矮結實肩背、捲髮團插一支磨損黃銅刮刀，褪藏青工作圍裙前面十餘實袋各有舊銅扣、紙票、砝碼，腰吊紅柱溫度計及焦邊信用本，托起舊銅壺符合撿物趣味。精明熱心笑、插腰與抬壺姿勢皆成立；比13賴圓姨墨綠圍裙傘柄、30陳阿滿異袖印章與05彭春福格圍裙，識別工具與服裝輪廓足以區隔。髮絲、壺嘴和鞋底均完整。；限制／採用理由：無必修；眾多具體袋中小物縮小後需以圍裙整體辨識為主。
+- 採用來源PNG 1024×1584、2,380,609 bytes、SHA-256 `c1202a9e4d671fb2bb243570cb91bd036981bfd4570213d4401c482aa17c1607`；alpha範圍[0, 254]，完全透明911,968像素、alpha≥8可見bbox [117, 32, 900, 1556]，安全邊距（左上右下）[117, 32, 124, 28] px；低alpha不等同瑕疵。
+- 正式[WebP](31-01.webp) 424,618 bytes、SHA-256 `22418612539ca33c41cd4c82b1a56b13d76863d72e62bc440b3452a3b24b8126`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-## 實際合成與跨院辨識檢查
+### 盧小餘（npc-31-02）
+- 實際生成：初生1、局修0、重製0；UTC 初生 2026-12-25T13:43:01.324Z～2026-12-25T13:43:40.140Z；自檢 2026-12-25T13:45:16.960Z。
+- 原稿依據：world/academies/31-經濟學院/完整創作稿.md L113–120；原稿L113–120、第07鍵31:2、L121–142關係。原生1024×1536 RGBA alpha0–254，可見bbox(81,8,936,1526)，上下各24px補純透明安全邊，保留全部原始像素。
+- 實際生成及必要修正提示詞：One full-body game NPC portrait cutout of Lu Xiaoyu (盧小餘), 25-year-old MALE OTTER-FOLK, a young queueing-for-hire vendor, in refined semi-realistic Japanese fantasy RPG illustration, believable physical fur and textiles, soft natural 3D daylight, expressive animation-inspired facial detail. Anthropomorphic river otter of fantasy species, not human with ears and not an ordinary quadruped: slender long agile bipedal build, covered in short dense DARK BROWN sleek otter fur, lighter subtle muzzle and throat, authentic rounded otter muzzle, exactly TWO small round otter ears on top of head, short dense whiskers, small dark nose, playful sleepy half-lidded eyes, dry slacker smirk. Behind torso a single broad flattened oily glossy supple OTTER TAIL, clearly emerging naturally at base of spine and descending to ground with broad flat oblong paddle-like tapered shape, entire tail tip visible beside both feet, dark brown fur, not a round rat tail and not giant beaver tail. Light beige linen shirt with sleeves rolled up, clear readable small traditional Chinese print across chest EXACTLY '今日代排已滿' (today's queue service fully booked), no extra characters; wide loose cropped three-quarter trousers of muted slate or olive, BLUE AND WHITE horizontal striped socks visible on both ankles and simple slip-on open footwear. On a thin cord at neckline a real small clear glass collecting bottle with warm pale gold gentle contained light inside, clearly separate from lettering, used as hand warmer, no surrounding aura. On one wrist a small miniature HOURGLASS strapped like a bracelet with visible two glass bulbs and little paper reminders, not watch. Relaxed weight-on-one-leg posture, one paw lightly touching hip, other paw raised palm facing halfway up with casual shrug or holding a couple small ordinary paper slips; plausible furry fingers (no weird anatomy), two legs, entire tail and both feet complete. Quiet deadpan youth, not cute baby mascot, tall slender natural adult proportion. No rich aristocratic clothes, no grand magic, no extra props, no scenery, no shadows, no ground, no labels outside shirt. Neutral background must be actually transparent alpha, not painted backdrop. Full silhouette, 2% long edge safety margin on all sides, native transparent PNG portrait. Distinct rich polished game art with believable otter fur and woven fabric, no cartoon exaggeration or photography.
+- 生成者自檢 A：首圖實看整圖深淺底及原像素：河獺頭、兩小圓耳、深褐密毛與淺頷、長身修長、慵懶半瞇帶吐槽笑；一條油亮扁尾連續自然從身後伸至腳旁，尾尖全；米亞麻捲袖胸印「今日代排已滿」逐字正確清楚、寬鬆七分褲，吊掛玻璃內淡金微光瓶、腕實體雙玻璃球沙漏與便籤；兩腳藍白條紋襪配露趾拖鞋、雙手有自然握票及扶腰；未見髮毛/鬍鬚之外殘影、可見黑白邊、錯誤透明，人物及寬尾完整。
+- 獨立審查 A（UTC 2026-12-25T13:46:42.135550+00:00）：河獺裔修長褐密毛、頭頂雙圓小耳、扁油亮長尾落地，懶散半瞇眼微笑；淺米捲袖亞麻衣胸口原像素讀作「今日代排已滿」，寬七分褲、藍白條襪，頸吊發微光玻璃瓶、腕沙漏及紙籤清楚，手持票紙。深淺底鬚毛、尾邊、鞋等完整；不同於22阿湯灰綠鱗寬額角及14細尾壁行裔、17阿辭厚絨短胖輪廓。原圖不把種族套成人類獸耳。；限制／採用理由：無必修；長扁尾橫向寬幅及持票手是必要輪廓，合成需保留且避免相互遮蔽。
+- 採用來源PNG 1024×1584、2,121,691 bytes、SHA-256 `988b3fbc4e38e93ccf9b9625792f4f9ec34df991e69595c40fee39a00bf59f14`；alpha範圍[0, 254]，完全透明1,043,602像素、alpha≥8可見bbox [81, 32, 936, 1550]，安全邊距（左上右下）[81, 32, 88, 34] px；低alpha不等同瑕疵。
+- 正式[WebP](31-02.webp) 323,298 bytes、SHA-256 `076b0a56f01bfe98cbd1a56e83d00f7cc5b0ff3bb24d3cd20e9a9cc26720c578`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-兩位NPC各自單人中央、雙人預設左右並列；使用本院既有正式背景，檢查一般人形顯示高度55%～60%、特殊體形比例、深淺背景透明邊緣、非說話者略暗可讀性及跨院縮圖比對。待試作實際程式疊圖、觀看、記錄；比較圖不提交Git。此驗收不強制故事雙人出場。
+## 透明及實際三景驗收
 
-## 單院正式匯入、提交及讀回
+共用工具 Pillow 13.0.0／libwebp 1.6.0；使用正式Q95，不重做壓縮研究或工具。三景各兩位單人及雙人、非說話者85%共12畫面；預設或合理調整高度[0.52, 0.55]、腳底[0.93, 0.93]、雙人中心[0.29, 0.73]。技術驗收者逐景實看、深淺底及轉檔必要局部：兩人PNG/WebP深淺底實看，髮簪及髮絲、銅壺與多袋裝具、溫度計焦本，河獺細鬚毛袖口、胸字、瓶腕沙漏與扁尾均完整，無明顯轉檔殘色。三景各四配置12最終實看：第一景成對與對話原靠浮岩邊，移至前景連續岩平台且縮0.47/0.51避裂谷；第二景四配置移至左側乾石板步道，雙人縮0.35/0.39以避欄杆水面及攤架，仍保全尾尖和識別物；第三景單人移右、雙人稍右移及縮0.44/0.48避前景大岩凸角，腳在乾岩土面，非水窪。對話略暗仍可辨，終態12張零越界、人物可見重疊0。。
 
-待兩人皆完成採用及透明WebP正式參數裁決後單院正式匯入，主協調者更新主表及本紀錄、提交和實際遠端讀回；不登記尚不存在的素材。
+|景|配置|實際可見框|重疊可見像素|越界|
+|---|---|---|---:|---|
+|31-01|one|[[460, 514, 795, 1166]]|0|否|
+|31-01|two|[[433, 475, 821, 1166]]|0|否|
+|31-01|pair|[[250, 640, 553, 1229], [635, 588, 996, 1229]]|0|否|
+|31-01|dialogue|[[250, 640, 553, 1229], [635, 588, 996, 1229]]|0|否|
+|31-02|one|[[246, 552, 581, 1204]]|0|否|
+|31-02|two|[[240, 501, 637, 1204]]|0|否|
+|31-02|pair|[[175, 777, 402, 1216], [476, 740, 752, 1229]]|0|否|
+|31-02|dialogue|[[175, 777, 402, 1216], [476, 740, 752, 1229]]|0|否|
+|31-03|one|[[585, 552, 920, 1204]]|0|否|
+|31-03|two|[[554, 501, 951, 1204]]|0|否|
+|31-03|pair|[[435, 676, 719, 1229], [784, 589, 1123, 1191]]|0|否|
+|31-03|dialogue|[[435, 676, 719, 1229], [784, 589, 1123, 1191]]|0|否|
+
+## 單院正式匯入與實際耗時
+
+本院工作起始UTC 2026-12-25T13:42:11.535741007Z；自檢完 2026-12-25T13:45:16.960Z；獨立審查 2026-12-25T13:46:42.135550+00:00；正式轉檔及合成 2026-12-25T13:46:59.099891+00:00～2026-12-25T13:47:13.441509+00:00（14.34秒）；最後實看 2026-12-25T13:49:09.713046+00:00。內容封存 2026-12-25T13:49:59.790733+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
+
+正式WebP2張合計747,916 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；待整批橫向辨識度及外部複核。
