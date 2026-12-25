@@ -1,6 +1,6 @@
 # 09 醫學學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/09-醫學學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,54 +14,37 @@
 
 ## 學院整體美術方向
 
-## 09 醫學學院美術方向與依據
-
-- 依 a4ecc559dc059e7815cdfe436b1e9a79fcdd6211 的正式院稿 MED1–MED3、scene-index.json、06 代表場景研究09:1～09:3，以及已封版 art-spec、ui-spec、背景 SOP。醫學院是「身外原・空衣城（白脈荒原）」：候膜、候砂是非生命礦物，依實際相容接觸顯現局部當下活體活動，不是醫療診斷、生命移轉或大地有意識；不可視為共同巨獸。
-- 全院採精緻半寫實奇幻插畫；深赭土地、白色岩層、銀藍候膜、薄荷溪、紅褐木作、湖綠窗沿、低調銅框。用不同尺度形成差異：仰躺山為宏觀人造裝置與研習看臺；花窗老街是暖光民居、長階與不同高度的公共休憩席；白席荒原為低視點、寬闊赭白砂地及自然溪岸。
-- 09-01 固定半圓石看臺、白峽、杉木、溪谷、真實各自支架與空冠遠形；巨膜以無人靜置的分離銀藍片材呈現，胸口留有透見遠山的實際空缺，不畫真實完整人形、器官或動作；動態褶線及可換試片另層。
-- 09-02 固定木石真屋、暗紅門、湖綠窗沿、銅框、玻璃窗、長石階與三層休憩席；薄膜反光、招牌、攤販桌椅、動態物件、人物均另層，避免醫療用品展示。
-- 09-03 固定赭砂、白砂層、天然礦化老殼與斜向拱岩、薄荷溪及普通灰樹。白色岩殼非巨獸骨骼；近身身花、候材變化等均另層，不在底圖畫活體或虛構魔法。
-- 生成側前置開始約 2026-12-25 13:01:21 (UTC+8)；實際各圖呼叫及完成時間另於 self.json 紀錄。採 ImageGen 原生方圖，PNG暫存，未轉檔或提交；生成側自檢完畢後交由主協調者安排獨審。
-
-- 三景自檢交件：2026-12-25 13:04:57 +0800；09-01 為C→B（局修一次，非重製），09-02及09-03 A直接採用。使用原始PNG，縮圖僅用於實際視覺檢查，不作交件素材。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/09/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
 
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
-
 ### bg-09-01｜仰躺山・山背看臺
 
-- 自檢初次→送審：C→B。
-- 自檢實際判斷：初圖實看：白崖、獨立銀藍膜支架、空缺、石坪、溪谷及杉木皆成立，但遠景空冠未呈現、各站色差不足，局修。修後遠山上有空心冠狀岩殼且石坪邊緣出現青綠、土黃、赭紅三色站，其他核心地景保留，未出現人物、活體或動態操作。銀膜較接近自然披掛而非明顯仰躺衣形，仍有分離支架、透見遠峰的空隙及局部休眠薄膜，無實體生物，列可接受B。
-- 獨立審查首次→最終：B→B。白谷峭壁、溪杉、前景石製半圓看臺、不同色石柱與獨立木支架／細緩衝索完整；遠方空冠環殼清楚。多片銀藍半透明膜各自懸掛，中央保有可透視遠山的空白，既非活體也不承托地貌；畫面平穩、分幕物理接觸可信。惟靜態垂膜較接近分段帷幔，仰躺空睡衣的整體輪廓不如文字鮮明；原文允許無人接入、鬆膜與風微動的中性狀態，固定景與可辨人工裝置仍完整，此為輕微形象減弱而非設定錯置。變化褶線、研究器具及角色須另層。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:02:00.951Z／2026-12-25T05:04:56.818Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：兩側銀藍巨膜具獨立支架、緩衝索、真實分離中間空白，可見山後空冠，白崖、杉林及窄溪完整。斜弧石坪保在左下，不進膜下，無活動樣件、無人物或動態表演。。新舊圖比較：原圖看臺與屋角較大，遠膜在谷中較小。新圖大幅增強巨膜與中央空白主體，宏觀遠望位置仍成立，石臺退到側端，白崖和溪谷辨識更強。。
+- 獨立品質審查：B→B；白崖、兩側各自支架與銀藍透明膜、真正胸口空白、遠空冠、杉林、溪谷及近弧形石臺保留；空冠較遠、人物可用臺面較窄，但左下平台仍清楚可供站位，未畫互動褶線、研究樣片或活體。。
+- 獨審新舊比較：原圖平臺橫欄佔下方，大膜縮成遠谷裝飾；新圖改側弧近端，膜柱及胸空白主導上半，溪谷深入斜線，遠近尺度更震撼而非普通亭臺。；構圖：C類，側端看臺沿弧退左，兩膜分離及遠山空白更清楚；前景平臺左下可置角色。；光照：清透日色、銀藍膜及深溪、杉林，維持原圖自然色調而不醫療化；未固定節日表演。；採用理由：採用。原圖安全寬坪更大，但新圖保留必要低平台、地貌及雙膜支架，改善世界觀特徵且與其他觀景臺不同。。
+- 生成至送審UTC：2026-12-25T06:42:55.857Z～2026-12-25T06:46:13.300Z；最終獨審UTC：2026-12-25T06:49:41Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；379,698→414,964 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-A single complete square 1:1 high-resolution game background, sophisticated semi-realistic painterly fantasy environment illustration, refined natural materials and clear perspective, clear depth of field, no collage, no interface. MEDICINE ACADEMY (fantasy world 身外原 / 白脈荒原), scene 仰躺山・山背看臺 (fixed study vista). Its local visual language is chalk white, pale translucent silver-blue mineral membranes, muted mint streams, reddish ochre earth, sparse cedar trees, dark timber accents, pale copper support structures. The scene is NOT a hospital. From a low semicircular stone viewing terrace, we look across an enormous chalk-white limestone gorge and slender mint-turquoise stream winding along its bottom, a few dark teal cedar trees. Dominant distinctive distant landmark: three physically SEPARATE enormous SILVER-BLUE semi-transparent sheet-membrane assemblies on separate rigid supports and taut fine support cables, draped across different ledges like sleeves of an empty sleeping garment resting horizontally across the valley. NO real or sculpted person, NO head, face, hands, feet, bones or literal anatomy. Abstract loose panels only: let a wide central open gap between them clearly show distant mountains, the discontinuities and support frames plainly visible; the three independent sections suggest a reclining headless empty garment only as a visual metaphor, no connected single silhouette, no cloth physically supporting mountains. All membrane sheets are quiet, neutral resting shapes: no movement, no stretched active body pose or animated folds, no luminous output. See the cliff geology and architectural supports clearly through translucency. Foreground matte stone semicircular viewing platform with clear unoccupied floor and low parapet, restrained small fixed colored station bases only, not instruments, no detachable devices or research desks. Midday pale golden sunlight, layered clear atmospheric depth, sense of extraordinary large-scale sculpture yet believable engineering, grounded physical stone architecture. Keep landscape and garment landmark recognizable, leave room in foreground for future interface independent character overlays. No people, NPCs, animals, living forms, text, letters, watermark, logo, floating icons, magical beams. No hospital equipment, sci-fi skyscrapers or unrelated buildings. Whole square, no horizontal/vertical crops.
-
-**修正或重製1（局部修正）**
-
-理由：初始遠景空冠輪廓缺漏、石坪不同顏色接觸站不明顯；補足固定地標並維持原構圖。
-
-提示詞：Edit this already beautiful square illustration of the exact same mountain-back viewing platform. Preserve its atmospheric semi-realistic fantasy painterly quality, perspective, palette, white cliffs, cedar trees, turquoise creek, real separate silver-blue translucent membrane supports and cables, all architectural foreground and empty open distant mountain gap. Add one clearly recognizable distant landmark: a weathered EMPTY CROWN silhouette formed by several pale open ring-like mineral shell rock arcs sitting on the distant ridge, physically grounded, with the opening visibly showing sky, like an empty garment collar / crown, NOT a head, face, torso, animal or skeleton. Keep modest size so the distant mountains remain visible. Also make the tiny fixed contact station bases on stone terrace visually distinct, 3 low built-in small bases each with subtle contrasting muted teal, yellow ochre, rust-red stone trim, no devices or props. This should be a selective addition, no human bodies, no NPC, no animated fold effects, no text, no icon, no extra equipment. Native square image.
-
+原生1:1正方形遊戲背景，精緻半寫實奇幻插畫，畫質成熟、自然質料與物理透視、與萬道學園既有美術同一繪畫語言。無人物、任何文字、介面或浮水印。 醫學學院仰躺山・山背看臺。重新構圖但不改地點，宏觀遠眺。人在原低矮石製半圓看臺的側端，視線沿一小段斜弧矮欄，欄不橫貫畫面也不佔據主景。畫面最重要的主體是遠處雪白大峽谷兩側分離的蒼銀色薄膜裝置，巨大的銀藍半透明長膜各自跨在獨立的細長支架上，有可辨的緩衝索真實連接，膜像無人穿著的空睡衣兩側，不連成真實身體，中央胸口是一大片真正看得見遠山、天空的空白，遠端空冠輪廓在白崖後。大景透視保持裝置仍在峽谷兩側遠方，鏡頭焦距適度拉近並抬視，使兩側膜及中央空白可見，裝置約中上主景、清晰而不是遠山細線。斜弧看臺在左下僅一側，留一小片可站立石坪，接觸站或其他研究玩具另層不固定；下方狹長溪流沿白崖而過，峽谷杉木深綠。光清透銀白與柔藍，白崖細膩、膜有質感但不畫動態褶線、不畫哈欠或肩部活動；膜是靜止非活體、無人物、不畫屋頂、醫療器材或動態特效。整幅既高遠又有真正怪誕的巨型空衣地標，不是通用石欄看山。
 
 ### bg-09-02｜空衣城・花窗老街
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：初圖實看：長階、赭牆、暗紅門、湖綠窗沿、銅製花窗格、銀白固定簷、暖光及左側三層不同高度寬休憩席均有辨識；街巷留白、無攤具、人物、文字或醫療設備，採A。
-- 獨立審查首次→最終：B→B。深赭街廓、暗紅木門、湖綠石窗緣與花形銅窗框、銀白薄片小簷、長石階、三層高度明確的公共休息席皆可辨。前景席位不自動變形，巷道透視及暖夕光自然，保留一般店屋與可追加攤位的空地。湖綠玻璃本身偏暖棕反光，湖綠主要在窗緣；倒腳丫陶門牌未特別畫出，對老街個別幽默辨識略有減弱，但門牌／招牌可另層，固定民生街廓、花窗與高低休息席皆具體，無醫療布景、人物、控制介面或文字，仍可正式使用。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:02:00.951Z／2026-12-25T05:03:26.573Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
+- 自檢：低、中、高三種座面明確不同高度、形狀及各自可達入口，暖赭牆、深紅門、湖綠花窗、銀薄小簷和銅棱清楚，白石街通暢，長石階留右側遠處。無人物、活動道具或醫療展。。新舊圖比較：原圖座面看似普通台階，中央消失點相似其他市街。新圖以三種可用的休息席與貼身花窗為視覺核心，從街側看一整組家具，保留材質光色同時顯著強化地方身體尺度個性。。
+- 獨立品質審查：A→A；赭色街屋、暗紅門、湖綠花窗、銅窗框、銀白薄片簷、三高度固定休息席、遠側長石階和白石公共路面均完整，無可拆靠身件、盤偶、招牌或人物。。
+- 獨審新舊比較：原圖中央長巷與石階，休憩席像普通台階；新圖沿街房身橫斜視角，三種尺度的座席是真可坐的不同高度與踏階，花窗紋樣清楚且留完整路面，明顯提升本院辨識。；構圖：C類真正改構圖：一側建物與休憩席由近向遠斜出，非中央直街；右下地面給人物與活動。；光照：暖赭夕陽、湖綠冷框、白石暖影自然，光照沿用原風格。；採用理由：採用；與13-02、21-02、11-02及保留圖28組街道在縮圖有不同側向空間和核心機能，無醫院器械化。。
+- 生成至送審UTC：2026-12-25T06:42:55.857Z～2026-12-25T06:44:06.829Z；最終獨審UTC：2026-12-25T06:45:36Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；375,404→529,024 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-A single complete square 1:1 high-quality semi-realistic painterly fantasy game background for Medicine Academy 身外原, 空衣城・花窗老街 (old town flower-window street). Distinctive quiet resident life, NOT a hospital, fantasy street on a warm deep ochre slope, red-brown plaster and true stone houses with rich dark red timber doors, mint lake-green window surrounds, copper-colored ornamental window frames, glass windows, dark wood roof eaves and fixed thin silvery-white translucent membrane awning panels over doors; architectural floral patterned windows, not actual flower petals or magic. Street-level immersive view down a gently sloping long pale stone staircase/old street with a white limestone walking route and branching façades, some warmly lit tea and noodle shop front walls but no signage, no commercial displays. One essential recognizable landmark: permanent public rest seats, a clear contiguous set of three different heights of low broad stone ledges/benches in the side of the street, simple clean empty surfaces not transforming, visibly accessible from white stone path. These three stepped public seats should read as places to rest not stairs to a shrine; distinguish from long main stair route. Low warm golden late-afternoon side light and varied window shadows, stable glass silver membranes and wood, no glow effects. Painterly richly detailed elegant inviting old neighborhood, small intimate urban scale, believable perspective, same academy ochre, mint, chalk-white, pale silver-blue and copper, distinctly different from mountain vista. No humans, humanoid mannequins, NPCs, animals, street stalls, removable benches, furniture, tables, bowls, dishes, merchandise, toys, disposable sample trays, papers, paper hats, event bunting, posters, text, signs or watermark. No permanently staged performance, hospital signs or medical equipment. Fixed façades, architectural awnings, glass, long stone steps, copper window frames, and three permanent low resting seats only. No overly busy scene, leave inviting unobstructed street foreground for future separate props; do not bake in dynamic reflections or magical material responses. Full square not designed for crops.
-
-沒有局修或重製。
-
+原生1:1正方形遊戲背景，精緻半寫實奇幻插畫，畫質成熟、自然質料與物理透視、與萬道學園既有美術同一繪畫語言。無人物、任何文字、介面或浮水印。 醫學學院空衣城・花窗老街。完全新角度：由公共街側面望住宅店鋪外牆，近平視略側向，主畫面是長排三種高低差異明顯的固定公共休息席，沿深赭斜坡水平錯落伸展，而非連續石階。三層座面各自有可坐的寬平石面、各自高度/深度/進入位置不同：最矮矮台、通常坐高、有寬厚高席給不同身型。要像有趣、可直接選擇的城市休息家具，不像醫療器具，三種席都留各自入口，普通白石路保持完整通行，長石階僅在畫面右側遠端上坡，勿以道路消失點主導構圖。貼近休憩席的宅店外牆為暖赭紅灰泥、暗紅木門、湖綠花窗沿、銅色窗棱、銀白薄片小簷，暖夕陽穿過花窗在高低坐面形成光色。保留一般茶麵店的普通外牆而非店內。比較原圖更親近身體尺度、明顯三種座面與花窗，不是普通兩排民房石路。無人、無任何活動攤位、候砂盤、可拆靠身件、紙帽、招牌、半身偶、薄膜特效。寬白石通路真實透視、清楚站位。
 
 ### bg-09-03｜白席荒原・曬骨壑口
 
@@ -77,29 +60,18 @@ A single complete square 1:1 high-resolution premium semi-realistic painterly fa
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-## 獨立審查及院內／跨院辨識
+## 正式圖片尺寸、容量、轉檔規格及來源
 
-# 09 醫學學院｜獨立美術審查
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-09-01|1254×1254|414,964|`d069852687b96e579fdbdc7a51222dd9fa756eb20c6cbb80ad55bf88623a5801`|2,933,535／`21f1337cdf8347b48885d0ae3bbdf67f8d6b16c7c9d29f5f2ea42d29056cc38a`|
+|bg-09-02|1254×1254|529,024|`8eddfc538c67b7a90274c13591610b652574eefc05e56d3cf21ac5267bcb14aa`|3,297,423／`3c87e4ea21eb963fe22f5a9a7eea04a43ac6991b88ebcca83ecc02c173563813`|
+|bg-09-03|1254×1254|475,566|`56754aeed2a67ff8eeb1d12e1c94074550db30cd2b51492cc516f4f7ab0a8315`|3,121,394／`f8cb49074f6a35e3d1a9ef589a0671d5877afc0c55d3334c4818b14b8f292784`|
 
-- 實際獨立審查UTC起訖：2026-12-25T05:05:56Z ～ 2026-12-25T05:06:22Z。
-- 依全校正式SOP、美術及介面規格、唯一場景索引、橫向第06批與本院完整創作稿／先前README逐張實際觀看原PNG；未讀生成側自檢或美術方向檔。
-- 09-01 B、09-02 B、09-03 A；三景均可採用，無C/D。
-- 09-01維持唯一固定研習。空冠遠形、相互分離支架與膜面、中間透空、固定石臺完整，無真實人體或巨獸；僅仰躺空衣外觀因為未接入時的靜態帷幔形態而稍弱。09-02三層休息席、花窗與長石階辨識清楚，倒腳丫門牌及玻璃本色辨識較弱但可另層呈現。09-03完整自然地貌、不把拱岩畫成巨獸骨、預留局部接觸及短態身花效果。
-- 院內差異：人工巨膜白峽谷與可多用途研習前景、溫暖赭牆密集木石街屋、低視角通透自然砂地；銀白、深赭、湖綠及真實礦石/木材統一質感，精緻半寫實奇幻插畫表現一致。
-- 跨院辨識：對照04與05既有正式背景README記錄之美術方向及視覺描述，09不畫04不同朝向真實地表或05承重巨大岩肋／倒扣金殼；尤以09-01分離人工候膜、09-03薄荷溪與自然扇狀白岩區別。亦與本次實際觀看的10院區別：09-01分離候膜並非10院地底生命呼吸，09-03廣闊赭白平原而非10-03密集孔洞柱及木框深谷；09-02赭紅直線階梯花窗與10-02暖奶灰圓角單斜屋頂及大小門不同。未重驗其他正式院成品。
+本院正式三景容量 1,230,668→1,419,554 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-## 正式圖片尺寸、容量、轉檔參數及來源
+## 實際生產耗時及Git來源
 
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-09-01|1254×1254|2,825,957|379,698|`2285d591cc11f438b72ac1ccb222b1dc5d9afdf1f9e8fa3ed58a650cbc752f6e`|`eea68aad92ce0ef39c4a7b63625f30237bba7c5fd58aec092591c2172c9f9130`|
-|bg-09-02|1254×1254|2,815,708|375,404|`a5b5b31d27fa50f197388cc594048f28ebcff7d19177428a6dd37d0d32227812`|`7c6336a66f8ce0b035849a7b0e807f480f4300a9fc22bfb476a21d00ff4ee679`|
-|bg-09-03|1254×1254|3,121,394|475,566|`56754aeed2a67ff8eeb1d12e1c94074550db30cd2b51492cc516f4f7ab0a8315`|`f8cb49074f6a35e3d1a9ef589a0671d5877afc0c55d3334c4818b14b8f292784`|
-
-本院共1,230,668 bytes（原PNG 8,763,059 bytes，節省85.96%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a4ecc559dc059e7815cdfe436b1e9a79fcdd6211`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:07:08.403368+00:00／2026-12-25T05:07:13.632135+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/09/README.md)。
