@@ -17,7 +17,7 @@
 
 ## 本目錄其他研究
 - [academies](academies/README.md)：學院容量、體驗差異與跨院反證
-- [art](art/README.md)：素材可用性、背景成本及[全校120景橫向美術研究](art/全校120景橫向美術研究.md)、[住宅美術與配置規劃](art/住宅美術與配置規劃.md)
+- [art](art/README.md)：素材可用性、背景成本及[全校120景橫向美術研究](art/全校120景橫向美術研究.md)、[住宅美術與配置規劃](art/住宅美術與配置規劃.md)、[40棟住宅美術正式結案及全階段研究](art/全校40棟住宅橫向美術研究.md)
 - [characters](characters/README.md)：人物配對、連續性及視覺方向
 - [chronicles](chronicles/README.md)：揭露粒度、防劇透與內容關聯
 - [interaction](interaction/README.md)：閱讀、操作及完成條件原型

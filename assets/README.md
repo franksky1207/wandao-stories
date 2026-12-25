@@ -1,7 +1,7 @@
 # 可用遊戲素材的指標與責任
 
 ## 用途、內容與管理
-[manifest.json](manifest.json) 為實際圖檔及驗收狀態主表，目前01～40院120張正式背景已匯入（120／120景）；全校背景外部A通過及使用者正式結案。NPC預定80張、正式可用0張；40／40住宅內部美術驗收完成（A36/B4/C0/D0），前次11棟改善外部A通過；本次36、38第五階價值強化2張擇優替換、0張保留；等待ChatGPT外部複核及使用者正式結案，其他人物及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，現已全數對應正式成品。
+[manifest.json](manifest.json) 為實際圖檔及驗收狀態主表，目前01～40院120張正式背景已匯入（120／120景）；全校背景外部A通過及使用者正式結案。NPC預定80張、正式可用0張；40／40住宅背景美術獲ChatGPT外部複核A級通過、使用者正式驗收通過並結案（A36/B4/C0/D0，合格率100%）；不再重製或橫向改善，其他人物及聲音尚未匯入。[場景索引](backgrounds/scene-index.json)只登記120景正式配置與預定位置，實際可用素材依主表，現已全數對應正式成品。
 
 ## 本目錄內容
 - [animations](animations/README.md)：演出及轉場動態
@@ -10,7 +10,7 @@
 - [characters](characters/README.md)：人物共同畫風、NPC美術規格及SOP初稿；[NPC配置索引](characters/npc-index.json)、40院各一份生產README，預定80張，正式0張；主角／服裝另案。
 - [emblems](emblems/README.md)：院徽及學園符號
 - [items](items/README.md)：道具與可讀物件視覺
-- [residences](residences/README.md)：住宅背景規格、[40棟配置索引](residences/residence-index.json)及生產紀錄，40／40已匯入、獨立美術改善及內部驗收完成、待外部複核及正式結案；不與學院一對一。
+- [residences](residences/README.md)：住宅背景規格、[40棟配置索引](residences/residence-index.json)及生產紀錄，40／40已匯入、外部A及使用者正式美術結案；不與學院一對一。
 - [music](music/README.md)：配樂與音樂控制相關素材
 - [sound-effects](sound-effects/README.md)：音效素材
 - [ui](ui/README.md)：介面視覺資源
