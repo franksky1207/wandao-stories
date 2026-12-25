@@ -1,6 +1,6 @@
 # 21 鍊金學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成本次多樣性改善與擇優；等待整批外部複核）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/21-鍊金學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -14,47 +14,39 @@
 
 ## 學院整體美術方向
 
-以精緻半寫實奇幻插畫呈現蛻質原的「真正材料、真正物性」：山體外白、內深紅、琥珀與靛藍薄層的晶膜、灰紫乳白實質孔殼、深木、平常綠地。使用柔和自然日光、岩石與木材細緻質感、可信承重與視角，不採傳統鍊金藥水工廠、法陣、發光魔法等俗套。所有場景完整原生正方形，無人物、不畫非必要文字；常態固定景觀入畫，動態變質與可操作小物留獨立層。
-- 01 破壺丘・半輪胎庭（固定研習）：前景留空的深木工作檯與白石坪、中景半圓透明罩與各自隔離的淺盤實材格帶，後景巨大破壺形自然山腹的白外殼、紅內胎與倒懸實材礦膜；以「兩座花庭」尺度對照為辨識。
-- 02 破壺城・舊胎長簷街：低尺度生活街屋，深木長簷、米白牆、色胎片、戲院片單看板、早餐舊貨鋪、噗椅，街坡遠端石花架及白狗旅店標誌；暖色生活光線，不將展覽畫成永久活動。
-- 03 泡石灘・白孔斜岸：開放古河床，白與灰紫老殼、可坐入的近景大孔、自然孔牆、穩定粗滑地面、普通草坪與遠山；少量潮斑，不畫海、門戶、活體或無限泡沫。
-正式來源：本院完整創作稿第二章 AL1～AL3（並讀一至七章）、第06批代表場景研究21院、scene-index.json 正式配置、背景量產SOP、美術與音樂規格、介面設計規格。
-
-原生 ImageGen 三張初生並行實際起始 2026-12-25T05:33:12.249Z，末張回傳 2026-12-25T05:35:32.628Z（時間依工具呼叫紀錄 UTC）；三張各逐張回傳後以實際原圖觀看自檢，三張均通過送獨審標準。
+本院共同美術語言與原稿不變；2026-12-25 使用者裁決構圖多樣性優先，依[全校研究](../../../research/art/全校120景橫向美術研究.md)對下列候選逐景實做、比較及獨立審查。A類與未勝原圖的候選均保留原檔案，無新增背景或更改研習。完整舊版美術方向、生成提示、原驗收與舊容量見[固定Git歷史](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/21/README.md)；此版保留未變場景的原實際紀錄及最終採用／保留評估。
 
 ## 各景構圖、生成提示詞與品質驗收
 
-依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
-
 ### bg-21-01｜破壺丘・半輪胎庭
 
-- 自檢初次→送審：A→A。
-- 自檢實際判斷：A。山腹白殼、深紅內胎、缺角壺嘴與倒懸琥珀層連成自然岩體；清楚可辨薄膜孔殼及淡紫層，半輪實體罩格帶、樣材淺盤、穿衣試柱、空工作檯分層合理，白石坪通行空間充足；無人物、文字、未授權動態。
-- 獨立審查首次→最終：A→A。壺腹大斜面、乳白外殼、紅色內胎與倒懸琥珀膜辨識非常清楚，半輪罩體格帶與托盤材料呈一致材質語言，前景空檯可用，柱與弧架有穩固支承；未畫動態晶殼或人物。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:33:12.249Z／2026-12-25T05:35:32.628Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：C；最終自檢：A；初次生成／局修／重製：1／1／0。
+- 自檢：初生C：新半輪視角與隔離格有效，但固定空工作檯出現研缽、散石與小料盤等可分離物件，違反分層。實看後以局部編修將桌面清空，不改主構圖，重新逐張實看並對照原圖及新圖並排。修正後白石半輪罩、支柱、隔盤、紅粗面、白孔、紫刺固定展示，遠破壺丘紅內胎白殼及琥珀膜皆清楚；空桌及活動地面完整，無違規動態，A。。新舊圖比較：原大空桌加水平遠圍架，山景完整但展樣格視覺偏小；新圖走入半輪罩內，石肋與三層弧格成近中景辨識，兩座大小花庭關係更強，遠山仍可見完整紅白琥珀色膜，原圖失去的山間草地不影響用途。。
+- 獨立品質審查：A→A；獨立實看原生新圖、原圖並排、院內另兩景及原稿。曲面罩具以真石肋、隔離格、低石臺圍出安全研習空間，近處三色穩定材料樣面清楚，工作檯退至近側，破壺山白殼、紅內胎、琥珀彩膜全可辨。未見人物、液滴、大脫胎或湛色光動態；罩內承重、格板連接及視線可信。。
+- 獨審新舊比較：原圖雖有山側倒懸琥珀膜，但低弧格帶在遠處像欄杆、桌面壓近景；新圖由罩內觀看，兩尺度材料視覺互相呼應，保留山腹與研習使用空間，正式功能不降低。；構圖：真正由半輪罩具內側改取景，近石肋及隔離格占重要畫面，非看臺前桌望山的舊構圖；與21-02街道、21-03水平裸岩坑谷有區隔。；光照：柔亮山間日光，暖白岩、深紅、紫晶和琥珀膜色彩豐富，非魔法發光；比原圖偏暖但有明暗層次。；採用理由：畫面設定與材質精度完整，構圖變化確實並優於原圖，採用。。
+- 生成至送審UTC：2026-12-25T06:42:57.751Z～2026-12-25T06:47:31.580Z；最終獨審UTC：2026-12-25T06:50:36.150Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；458,538→378,030 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Create ONE native square 1:1, richly crafted semi-realistic painterly fantasy RPG environment background, no figures, no letters, no UI, no border, no watermark. Alchemy academy of a fantastical MATERIAL GEOLOGY region, not a wizard lab. View from a stable pale limestone terrace looking past a low empty dark timber worktable in lower foreground, along a spacious sweeping semicircular low open-sided transparent canopy structure (a half-wheel of many separate physical shallow trays set in a curved radial grid, samples of deep-red rough rock, white porous crust, pale violet stubby mineral crystals, not luminous magical items). The curved display stays clearly LOWER than the neighboring rock ridge and far mountain, its open design permits clear view behind. Midground canopy and fixed stone columns with material coats. Behind it dominates a truly immense naturally rounded mountain resembling a broken pottery jug with a missing spout corner, uneven natural pale crust peeling from broad dark red plum-colored solid inner rock slope, and a gigantic beautiful downward-hanging flower-like mineral membrane of amber translucent layered rock with restrained indigo and creamy perforated lace-like mineral strata visibly attached physically to the rock face, not a waterfall, not flowers literally, no levitation or disembodied material. White rock and deep red, amber, muted green ordinary grasses, pale blue sky, gentle bright mountain daylight; sophisticated restrained hues, grand distinct silhouettes, well-balanced 3-depth composition, solid geometry, clear stable serene environment for daily study. No giant buildings on the mountain, no industry, no laboratory flask clutter, no symbols, no magic energy, no catastrophe in progress. Whole square composition, foreground relatively open and calm.
+A native square 1:1 background for WanDao Academy of Alchemy, 破壺丘・半輪胎庭, sophisticated semi-realistic fantasy environmental painting. New camera from INSIDE a huge fixed half-wheel semicircular material-testing hood on an ancient white stone rock platform, on its inner arc, viewing toward the Broken Pot Hill. The curved hood's close sturdy stone ribs and real half-circle arc of structural material shelves fill near and mid-ground, tracing away into the field of view. Many individual clearly separate shallow recessed trays divided by real solid boundaries, each containing stable dry deep-red rough mineral, cream porous white or muted lavender short-spined stone samples; fixed thick pillar and stone platform grounded. A modest dark workbench only occupies near side corner, leaving usable floor. Beyond open side of the low hood, breathtaking huge broken pot-shaped mountain: weathered white outer crust, dark wine-red inner core visible as huge sloping exposed face, upside-down ochre translucent amber mineral film draping over rock with lavender details, genuine rock slope, not architecture. Two scales of material garden in same view. Bright but diffuse mountain daylight, pearly cream, warm amber with burgundy dark red; immersive close arc and separation grids dominate, not open overlook, railing or a row of benches. No people, readable text, UI, magical lights, animated reactions or liquid drops; no moving specimens fixed into trays, no invented laboratory building. Complex depth while physically plausible geometry, full square game illustration.
 
-沒有局修或重製。
-
+- {'type': 'local', 'prompt': 'Targeted edit only: keep the entire half-wheel testing hood, ribs, fixed individually divided stone trays with stable mineral material sample surfaces, open floor, immense Broken Pot mountain, mineral film, camera and light EXACTLY as provided. Remove all loose objects sitting on the dark wooden worktable in the bottom-left foreground (mortar and pestle, small tray, loose stones), so the dark wood work surface is completely empty and ready for separate interactive assets. Do not change its position, size, shape, or anything else. Preserve original square image.', 'reason': '空工作檯需移除可分離的研缽、石塊及小托盤。', 'startUtc': '2026-12-25T06:47:08.636Z', 'endUtc': '2026-12-25T06:47:31.580Z'}
 
 ### bg-21-02｜破壺城・舊胎長簷街
 
-- 自檢初次→送審：B→B。
-- 自檢實際判斷：B。深木長簷、門前戲院圖符及片單空框、白狗標誌、早餐鋪、舊胎裝飾、噗椅與遠端石花架均清楚；白狗有可辨雀斑，但縮圖難可靠數出六粒，街坡高低亦較克制，屬不影響辨識/使用的細節。無人物或非必要文字。
-- 獨立審查首次→最終：A→A。暖木長簷、不同質地舊胎掛飾、戲院入口與留白片單、白狗旅館圖標、早餐座與花岩並置俱在；狗標上雀斑細節可辨，巷道深度、光影及固定桌椅自然。無額外文字或把活動固化。
-- 生成呼叫（首次）1次；修正及重製依下列實際動作。最終A或可接受B。
-- 生成開始／最終自檢完成（UTC）：2026-12-25T05:33:12.250Z／2026-12-25T05:34:51.667Z。平行工作時間不可加總。
+- **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
+- 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
+- 自檢：實看新圖、原新並排。左近處影院門框與片單框、電影膠卷固定標識仍辨識，邊緣長簷、舊胎粒面、孔面、褐紅與琥珀薄片突出且以真固定扣件掛在簷下。對街桌椅、米白真木店屋、弧花架、白狗標識齊。白狗六雀斑細節不全可數，影院門體僅局部，這是原稿近側視角可接受的輕微取捨。。新舊圖比較：原圖縱深街與桌椅為中心、舊胎退化為小平片；新圖橫看對街與固定材質飾片，保留街巷的生活區、顏色及階層空間，近材質辨識更優，並有別於鍊金另兩景；建議替換。。
+- 獨立品質審查：B→B；長木簷、固定老胎孔片與木材、戲院左側片單框/膠卷符號、旅店白狗標誌、店前普通桌椅及低弧花岩座保留。白狗雀斑特徵較淡，遠弧花架縮成低弧花岩座，但仍可辨。沒有固定展演、臨時試片或人物。。
+- 獨審新舊比較：原圖深長雙排木簷直街，胎片像色卡；新圖在戲院入口側看對面，近簷厚胎孔、粗糙紅皮、琥珀片極具材料差異，路坡退到左側，空間更有地方風格。；構圖：C類，斜側掠過戲院木柱、對街橫向立面與低弧花岩，人物活動區近右/中下空路，不再中央消失點。；光照：仍為暖日光與深木白牆，胎片厚薄及投影可辨；沒有異常法術光。；採用理由：採用；相較13-02、19-02等普通長巷，舊胎與居民生活同框。細部白狗雀斑未明不影響正式使用。。
+- 生成至送審UTC：2026-12-25T06:42:57.751Z～2026-12-25T06:44:05.752Z；最終獨審UTC：2026-12-25T06:46:44Z。交錯工作不相加。
+- 新圖轉檔後實看整圖及原像素局部比較，原生1254×1254 Q90／method=6；549,154→514,314 bytes。原圖由上述Git固定版本追溯。
 
-**初次完整生成提示詞**
+**實際生成提示詞及修正紀錄**
 
-Create ONE native square 1:1, polished semi-realistic fantasy RPG environment illustration, no people, no lettering, UI, border or watermark. A charming old lived-in street on a gentle downslope in an alchemy academy town, peaceful warm neighborhood rather than a factory or magical marketplace. Cream-white stable stone masonry buildings, deep dark timber beams and especially long overhanging wooden eaves sheltering sidewalks on both sides; under the eaves hang fixed small old material plates, pale ivory, muted pink, translucent amber, subtle dusty violet, casting delicate thin shadows. From eye-level near street foreground, two sides of modest shops converge naturally down a gentle street slope: one side clearly a modest old CINEMA entrance with dark wooden double doors and a small framed poster/film schedule display made of blank unreadable little panels (no writing), opposite a cozy breakfast shop with small ordinary tables and secondhand goods storefront, mostly quiet, no temporary carts or festival stalls. One or two distinctive solid porous stone benches with stable surfaces near foreground, adjacent ordinary wooden bench. At far street end visibly place a low gently curved stone flower trellis with real green leaves and flowers alternating with fixed decorative mineral slabs, nearby inn marked clearly by a small pictorial sign of a white dog with six little freckles, NO text. Warm afternoon sunshine, natural light, tactile wood and plaster and small mineral pieces, modest everyday architecture. Street has enough clear walkable space. No neon, no chemistry tools or magical floating artifacts, no crowd, no giant monumental structures. Fine painterly detail and perspective, intimate human-scale composition, nuanced warm inviting color.
-
-沒有局修或重製。
-
+Native 1:1 square semi-realistic fantasy environment artwork for WanDao Alchemy, 破壺城・舊胎長簷街. RECOMPOSE as seen from outside the little ordinary cinema doorway near the extreme left edge (not inside), looking almost broadside across street at a row of old deep wood eaves and pale stable plaster walls. The nearby cinema's dark wood doorframe, brass old film-reel decoration and a blank changeable movie-list frame are a sliver at left; across a modest open street step, rich tactile details predominate. Close dark canopy beam with suspended fixed old mineral strips in different porous cream, red-brown rough crust, ochre translucent thin plates, fixed old skin pieces beneath windows showing granular and perforated textures; wood joints and sunlight pattern clearly visible. Opposite breakfast storefront and secondhand ordinary shop, fixed empty wooden tables, simple chairs, no people or goods. At side midground the gentle descending street turns toward low rounded stone flower rack, real plants adjacent to inert rock samples, inn with sculptural white dog sign bearing six little freckles (no letters). Use side-to-side arrangement with façade as strong main body, cross-street vista rather than a straight vanishing-point canyon, partial eaves overhead, no ordinary center-aligned street. Honey cream, amber pale and weathered dark timber, rich wine-rust skin plates, soft sunny filtered shade, lighter warm intimate atmosphere. Not a museum/gallery. Stable mineral pieces remain inert. No moving material transformations, NPCs, animals, text, lettering, UI or watermark.
 
 ### bg-21-03｜泡石灘・白孔斜岸
 
@@ -70,24 +62,18 @@ Create ONE native square 1:1, exquisite semi-realistic painterly fantasy RPG nat
 
 沒有局修或重製。
 
+- 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-## 獨立審查及院內／跨院辨識
+## 正式圖片尺寸、容量、轉檔規格及來源
 
-- 獨立美術審查實際時間（UTC）：2026-12-25T05:36:22Z ～ 2026-12-25T05:36:42Z。
-- 實際逐張觀看，01巨壺腹與樣品展示提供宏觀及微型材料對比，02以暖木街屋、戲院、白狗標及胎片營造日常，03以自然孔坡及巨洞作戶外體驗。白殼、深紅、淡紫與琥珀材料在不同尺度與生活用途一致而構圖不同。
-- 跨院辨識：相對魔法院的對掌岩稜與苞石，本院核心是材料自身表面、孔體與舊胎形貌；相對異界，實體大孔並不通往別處。三景皆A，可進入轉檔驗收。
+|素材ID|原生尺寸|WebP bytes|WebP SHA-256|最終採用原PNG bytes／SHA-256|
+|---|---|---:|---|---|
+|bg-21-01|1254×1254|378,030|`fd73308db3bc961340deac906aff14014fe45734905ea5f4e0984ee8ca4defb1`|2,966,887／`0c3cc8c87cbb6ab77054a7cfa9ab0376e53aaf7edf4593b25ee896fadc4c6434`|
+|bg-21-02|1254×1254|514,314|`b903e488d2dfc635b396281cbc0eff6d15cc53e2077bd88c2a597c7d5f981e5a`|3,178,427／`bd5b5958d3016ae9dc1c67f97e674de3688840de97dbc565fb4c994791e21e74`|
+|bg-21-03|1254×1254|488,516|`c5bc6609b8dff4967d82b100516724b6d037a9bcd77027356cc2921d81a1db67`|3,290,740／`5e9c07fdce3a726aa7d0cb9cb19667b347057a70385523759a87b36f1e205398`|
 
-## 正式圖片尺寸、容量、轉檔參數及來源
+本院正式三景容量 1,496,208→1,380,860 bytes。實際採用及主表一致；本次每張新採用圖均為原生1:1、WebP有損Q90／method=6，原圖不改；沒有PNG、比較圖、方向專圖或備份進Git。原場景索引及固定研習不變。
 
-|素材ID|原生尺寸|原PNG bytes|WebP bytes|WebP SHA-256|原PNG SHA-256|
-|---|---|---:|---:|---|---|
-|bg-21-01|1254×1254|3,135,427|458,538|`fc3fba2217a1a134303630e546c40f8dbb5882751d415702a9741ecc95619087`|`c36b85aaf57f2437b6c520b3d262aeb21400a11e5a0a02cb0c1483bec321ac72`|
-|bg-21-02|1254×1254|3,320,265|549,154|`df8e2c9f46b8038e81654c8a5b78bd0f53622080fa456b7c6304da902825420a`|`70eecf8a7f8944116083b1ac18d3d01aa648e568cdfb9188328327446caa0878`|
-|bg-21-03|1254×1254|3,290,740|488,516|`c5bc6609b8dff4967d82b100516724b6d037a9bcd77027356cc2921d81a1db67`|`5e9c07fdce3a726aa7d0cb9cb19667b347057a70385523759a87b36f1e205398`|
+## 實際生產耗時及Git來源
 
-本院共1,496,208 bytes（原PNG 9,746,432 bytes，節省84.65%）。採Pillow 13.0.0 / libwebp 1.6.0 WebP有損Q90、method=6，原生1:1不裁切、縮放、調色、銳化；已逐景觀看轉檔全圖和原像素細節、確認無明顯劣化，格式、解碼、尺寸、容量、雜湊核對通過。超過500 KB仍保留Q90（參考範圍非硬上限），參數未變。來源OpenAI ImageGen，本院母圖未提交Git；截至本次固定來源提交 `a8e1b1672f37040a9f455b0f9b0d1147b4415853`。正式素材、配置及研習引用依主表與場景索引核對。
-
-## 實際生產耗時
-
-- 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
-- 轉檔開始／完成（UTC）：2026-12-25T05:37:11.711538+00:00／2026-12-25T05:37:16.784128+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/21/README.md)。
