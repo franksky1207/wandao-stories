@@ -5605,6 +5605,126 @@
         "report": "assets/characters/12/README.md",
         "note": "實看1024×1584全身深淺底和原像素慵懶眼臉/空雲殼髮屑、兩後收蟬紗薄翅、兩袖纏銀綠韌藤絲、手中繩圈、鞋底。修長瘦青年鬆垮麻布工裝褲、舊棉衫、疲倦眼神、側頭與插袋讓採絲工不似法師，淡銀兩薄紗翅完整從肩背收折下垂，翅脈真實半透明、背景透過程度確實隨深淺底改變。翼膜三個原像素區域驗證非零低於240 alpha數1379/1606/1045，沒有把整翼以不透明灰填充或改成羽翼。α≥8框(263,29,749,1555)，上/下均29px，翅/髮/握繩與鞋均完整無裁。與09長橙/10老宋相近年輕工裝方向卻以長薄翅、淡麻衣、慵懶側頭及纏絲材料明確區分，和甘阿雀年齡性格體態分明。；半透明翅幕在12-02白根天空的辨識度需依正式場景合成檢查；原圖深淺底均辨識清楚，不建議增加不必要不透明度或強化光效。；獨立審查通過，待ChatGPT整批外部複核。"
       }
+    },
+    {
+      "id": "npc-15-01",
+      "type": "npc",
+      "path": "assets/characters/15/15-01.webp",
+      "name": "沈阿沫",
+      "academyNumber": "15",
+      "npcNumber": "01",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1560,
+      "bytes": 352838,
+      "sha256": "7ba9265823a93232ebfdbe9e42741c2cf57425ca4b61930ca44b785608a043fc",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 2215362,
+        "originalSha256": "ac576b3963db3bb4d743a90fb8d84ba25318e4f82194fd6a5af86ebf8f48606b",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/15-記憶學院/完整創作稿.md#L177",
+        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
+        "nativeOriginalSha256": "de89a19c051c90c27f5b10b825446cfdc2f37fe42b77d728a3a4bc2e56907590",
+        "nativeOriginalSize": [
+          1024,
+          1536
+        ],
+        "nativeOriginalBytes": 2236602,
+        "transparentCanvasAdjustment": {
+          "top": 12,
+          "bottom": 12,
+          "left": 0,
+          "right": 0,
+          "result_size": [
+            1024,
+            1560
+          ],
+          "rgba_inner_identical": true,
+          "borders_all_zero": true,
+          "candidate_bytes": 2215362
+        }
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "report": "assets/characters/15/README.md",
+        "note": "原稿L177–186：壯年中年生活型人類女性、黑短髮單淺紫挑染、寬鬆淡藍布衫、短圍裙口袋大量手剪歪三角旗、兩厚底木屐；手捏旗的笑容和自然站姿有個人特色。1024×1560深淺底原像素實看，頭、手、旗、鞋完整，無可見背景殘色；與07深藍面店女性、09修傘靛袍女性顯著區隔，服裝色澤與15白殼、紫瓦市街相容。；alpha≥8 bbox(192,25,827,1536)，頂25／底24px，留白適度；無必修。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
+    },
+    {
+      "id": "npc-15-02",
+      "type": "npc",
+      "path": "assets/characters/15/15-02.webp",
+      "name": "阮大環",
+      "academyNumber": "15",
+      "npcNumber": "02",
+      "format": "WebP",
+      "width": 1536,
+      "height": 1060,
+      "bytes": 480590,
+      "sha256": "dbeb374b986e3df2f1889dbd47611b1baef8e47f1ed259fa2f3b836042ecef17",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "independent_art_review_passed_pending_external",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-25",
+        "originalFormat": "PNG",
+        "originalBytes": 2600005,
+        "originalSha256": "02c6a99da66290083c5a67bb8b02a8e26a1dcc70ce6c6cfe027e712ad33c2f5a",
+        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
+        "designPath": "world/academies/15-記憶學院/完整創作稿.md#L187",
+        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
+        "nativeOriginalSha256": "c46c6faaea54f9a475489890f4fe54c18ff83d5b5e0f5d7e29a83c5954156a7c",
+        "nativeOriginalSize": [
+          1536,
+          1024
+        ],
+        "nativeOriginalBytes": 2622612,
+        "transparentCanvasAdjustment": {
+          "top": 20,
+          "bottom": 16,
+          "left": 0,
+          "right": 0,
+          "result_size": [
+            1536,
+            1060
+          ],
+          "rgba_inner_identical": true,
+          "borders_all_zero": true,
+          "candidate_bytes": 2600005
+        }
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "basisCommit": "74d9d437af61eab291eeb5509753666e23051993",
+        "report": "assets/characters/15/README.md",
+        "note": "原稿L187–197，完整真實非人寬顎裔：寬低下顎、親切沉著成年男外觀、灰綠皮膚靛藍細紋，四條各分開的短壯步足及前兩獨立手臂共六肢清楚，右尾端一短尾；右肋側排扣外衣、頸棉布帶短尺片及手持木握柄；三分之四側面完整而不人形化。1536×1060深淺底全圖、趾甲、各肢連接處及尾巴自然無錯誤裁切；與白肚梨形直立、羅小石矮壯二足明顯區別。；alpha≥8 bbox(78,24,1445,1035)，可見安全邊適度；寬體後續依三景合理降低高度而非硬套55%，不變形。；獨立審查通過，待ChatGPT整批外部複核。"
+      }
     }
   ]
 }
