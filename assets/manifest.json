@@ -34080,6 +34080,154 @@
       "status": "正式完成",
       "reviewStatus": "正式量產逐張驗收A",
       "artReview": "落葉與矮蕨、平泥面、切株及根結在四角，區隔淺試作草坪的林下褐綠調；全幅地表固定斜俯視無天際，中央清楚低對比、底中與三前方入口均開闊。原圖與Q90 1254²、480px並排、中央原像素區與360px縮圖實看無明顯退化，不新增角色、文字、特效、碰撞或世界設定。"
+    },
+    {
+      "id": "battle-enemy-05",
+      "path": "assets/battle/enemies/05.webp",
+      "name": "砂耳咕嚕",
+      "format": "WebP",
+      "width": 557,
+      "height": 509,
+      "bytes": 149902,
+      "sha256": "1a36ae8118bfc2fd4050e1d3a6f59b1b09ad33c20d4cd744bcd85d65cbc49549",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "2ba2a848f257f9bdef25a473dcea9a2ccebce254d2701de837b63433dadede89",
+        "crop": [
+          0,
+          0,
+          620,
+          610
+        ],
+        "normalized_png_sha256": "7b88dd02cf50cd042d7366db1ca0b2f458a261ec086bed29fe167b94d6f4805e",
+        "evidence": "WanDao-enemy-05-08-evidence.zip",
+        "evidence_sha256": "9c71fd506c54992e25ea1a648a695b4a5bd97fa49174270f63c058961046b2a5",
+        "candidate_sha256": "1a36ae8118bfc2fd4050e1d3a6f59b1b09ad33c20d4cd744bcd85d65cbc49549"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "type": "battle-enemy",
+      "status": "正式完成",
+      "reviewStatus": "正式量產逐張驗收B",
+      "artReview": "扇形巨耳、沙黃短毛、短尾與低六足概念忠實；5個可見足面，遠端一足被前斜身體自然遮擋，不虛標接觸。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖，alpha逐像素一致。"
+    },
+    {
+      "id": "battle-enemy-06",
+      "path": "assets/battle/enemies/06.webp",
+      "name": "阿芙洛蔓甲",
+      "format": "WebP",
+      "width": 564,
+      "height": 517,
+      "bytes": 146422,
+      "sha256": "15e25974bb09d355b9c48cf500deff812c92388f5c5072bc65ee135b1c5a7bcf",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "2ba2a848f257f9bdef25a473dcea9a2ccebce254d2701de837b63433dadede89",
+        "crop": [
+          620,
+          0,
+          1254,
+          610
+        ],
+        "normalized_png_sha256": "2705809836e7d0502412909661a9d64501a44318cbc74054f8556aafedfa8e97",
+        "evidence": "WanDao-enemy-05-08-evidence.zip",
+        "evidence_sha256": "9c71fd506c54992e25ea1a648a695b4a5bd97fa49174270f63c058961046b2a5",
+        "candidate_sha256": "15e25974bb09d355b9c48cf500deff812c92388f5c5072bc65ee135b1c5a7bcf"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "type": "battle-enemy",
+      "status": "正式完成",
+      "reviewStatus": "正式量產逐張驗收A",
+      "artReview": "白色傘盤、綠葉與橘木節腹清晰，三足接地可見，遠側第四足被身體輪廓遮擋；視角與材質一致。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖，alpha逐像素一致。"
+    },
+    {
+      "id": "battle-enemy-07",
+      "path": "assets/battle/enemies/07.webp",
+      "name": "墨璃游核",
+      "format": "WebP",
+      "width": 568,
+      "height": 523,
+      "bytes": 101826,
+      "sha256": "da73370c4a903a42ed01a89a60ab550c6859096d270deaf65b99f70a9c497335",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "2ba2a848f257f9bdef25a473dcea9a2ccebce254d2701de837b63433dadede89",
+        "crop": [
+          0,
+          610,
+          627,
+          1254
+        ],
+        "normalized_png_sha256": "4df2c166d3265ad619c204a24943805e55ca2e4d64019d4d4dd9474be2e94804",
+        "evidence": "WanDao-enemy-05-08-evidence.zip",
+        "evidence_sha256": "9c71fd506c54992e25ea1a648a695b4a5bd97fa49174270f63c058961046b2a5",
+        "candidate_sha256": "da73370c4a903a42ed01a89a60ab550c6859096d270deaf65b99f70a9c497335"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "type": "battle-enemy",
+      "status": "正式完成",
+      "reviewStatus": "正式量產逐張驗收B",
+      "artReview": "水滴尖角、煙黑玻璃及短翼輪廓清楚，乳白構造呈兩明顯環帶及近眼支撐構面；與03有晶質共通但主色、外輪廓、結構不同。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖，alpha逐像素一致。"
+    },
+    {
+      "id": "battle-enemy-08",
+      "path": "assets/battle/enemies/08.webp",
+      "name": "瑟倫銅輪",
+      "format": "WebP",
+      "width": 581,
+      "height": 501,
+      "bytes": 126426,
+      "sha256": "2e12d066107d2fc69865923b74bb73c0ceb5b24fb6510456ee7d630b0127e2f0",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "2ba2a848f257f9bdef25a473dcea9a2ccebce254d2701de837b63433dadede89",
+        "crop": [
+          627,
+          610,
+          1254,
+          1254
+        ],
+        "normalized_png_sha256": "454da3754aac5ee9cf6887091b8b77334066eac94ef90e1e7828d9beabd3a6c4",
+        "evidence": "WanDao-enemy-05-08-evidence.zip",
+        "evidence_sha256": "9c71fd506c54992e25ea1a648a695b4a5bd97fa49174270f63c058961046b2a5",
+        "candidate_sha256": "2e12d066107d2fc69865923b74bb73c0ceb5b24fb6510456ee7d630b0127e2f0"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "type": "battle-enemy",
+      "status": "正式完成",
+      "reviewStatus": "正式量產逐張驗收A",
+      "artReview": "雙厚胎、陶壺中央芯與三顆橙鏡片均清楚，輪胎接地視覺需獨立雙點影，構圖無切斷。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖，alpha逐像素一致。"
     }
   ]
 }
