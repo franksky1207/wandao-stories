@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；273完成／69待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；277完成／65待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -20791,7 +20791,7 @@
     {
       "id": "battle-boss-37",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/37.webp",
       "number": 37,
       "name": "霜絲旋盤・阿傑拉",
@@ -20808,12 +20808,61 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "盤緣交錯霜箔無特殊定向標誌，鏡像可。"
+      "mirror_note": "盤緣交錯霜箔無特殊定向標誌，鏡像可。",
+      "visible_bbox": [
+        10,
+        10,
+        495,
+        505
+      ],
+      "anchor": {
+        "x": 262.2,
+        "y": 500.05
+      },
+      "shadow": {
+        "width": 0.7,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "三片青白霜箔斜盤緊貼扭疊主軸，深藍囊連接一體，半透明晶絲與橙面核在雙底皆清楚，完整浮空無散離物。",
+      "floating_offset": 0.15,
+      "width": 505,
+      "height": 515,
+      "format": "WebP",
+      "bytes": 134324,
+      "sha256": "10b8ae9a7c7863d2499c46c1b79aba859a6b55334cc15c2e61c77d9922b51ed9",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "bfe8e6532a8bdb582623dcc105a03fd0737afac44912435a9ac0248a9e4852f2",
+        "crop": [
+          0,
+          0,
+          646,
+          590
+        ],
+        "normalized_png_sha256": "5adaf2a04fb038147c88f7f0a1498a32eba3b6d4a7a0762a754504bce6278678",
+        "evidence": "WanDao-Battle-B4-boss-37-40.zip",
+        "evidence_sha256": "119c2d8e78698e08c3d54023ab509fed684d5187b540ecadf44d75ea70240c3c",
+        "candidate_sha256": "10b8ae9a7c7863d2499c46c1b79aba859a6b55334cc15c2e61c77d9922b51ed9"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "三片青白霜箔斜盤緊貼扭疊主軸，深藍囊連接一體，半透明晶絲與橙面核在雙底皆清楚，完整浮空無散離物。"
     },
     {
       "id": "battle-boss-38",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/38.webp",
       "number": 38,
       "name": "黑曜・伊諾巨盔",
@@ -20830,12 +20879,74 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "巨盔身體、矮四足與雙臂成對，無標記。"
+      "mirror_note": "巨盔身體、矮四足與雙臂成對，無標記。",
+      "visible_bbox": [
+        11,
+        11,
+        514,
+        572
+      ],
+      "anchor": {
+        "x": 267.53,
+        "y": 493.46
+      },
+      "shadow": {
+        "width": 0.85,
+        "height": 0.24,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          86.45,
+          499.07
+        ],
+        [
+          262.5,
+          566.39
+        ],
+        [
+          463.7,
+          510.29
+        ]
+      ],
+      "anchor_note": "深青巨長卵盔與紫銀邊、兩側弧護板及下方環足，視角可見肩臂和上表面；三可見承重足呈透視分布，第四被主體合理遮擋。",
+      "floating_offset": 0,
+      "width": 525,
+      "height": 583,
+      "format": "WebP",
+      "bytes": 119268,
+      "sha256": "ca13d306a0127d18bbdcd3b898c30e87890d8f73023e77e0c831fa28a67abeaa",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "bfe8e6532a8bdb582623dcc105a03fd0737afac44912435a9ac0248a9e4852f2",
+        "crop": [
+          646,
+          0,
+          1293,
+          590
+        ],
+        "normalized_png_sha256": "755ecac3d443166453696ce05526a5f27952d74694a5c17227181c41caf0d6a3",
+        "evidence": "WanDao-Battle-B4-boss-37-40.zip",
+        "evidence_sha256": "119c2d8e78698e08c3d54023ab509fed684d5187b540ecadf44d75ea70240c3c",
+        "candidate_sha256": "ca13d306a0127d18bbdcd3b898c30e87890d8f73023e77e0c831fa28a67abeaa"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "深青巨長卵盔與紫銀邊、兩側弧護板及下方環足，視角可見肩臂和上表面；三可見承重足呈透視分布，第四被主體合理遮擋。"
     },
     {
       "id": "battle-boss-39",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/39.webp",
       "number": 39,
       "name": "千斑蜃羯",
@@ -20852,12 +20963,78 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "皮斑自然形成，雙耳邊卷與四足成對，鏡像可。"
+      "mirror_note": "皮斑自然形成，雙耳邊卷與四足成對，鏡像可。",
+      "visible_bbox": [
+        11,
+        11,
+        499,
+        570
+      ],
+      "anchor": {
+        "x": 259.88,
+        "y": 508.51
+      },
+      "shadow": {
+        "width": 0.82,
+        "height": 0.23,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          54.92,
+          514.1
+        ],
+        [
+          167.16,
+          474.97
+        ],
+        [
+          269.64,
+          564.41
+        ],
+        [
+          430.68,
+          519.69
+        ]
+      ],
+      "anchor_note": "淡毛青斑雙駝峰、折展寬耳、長細四支腿及角套全身輪廓；四足完整，不屬普通駱駝複製；縮圖兩峰清楚。",
+      "floating_offset": 0,
+      "width": 510,
+      "height": 581,
+      "format": "WebP",
+      "bytes": 145808,
+      "sha256": "f1a6ff69571949c2a465f2b87647221599a3c5ba21d5c0d017f4330d512ca3c7",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "bfe8e6532a8bdb582623dcc105a03fd0737afac44912435a9ac0248a9e4852f2",
+        "crop": [
+          0,
+          590,
+          622,
+          1217
+        ],
+        "normalized_png_sha256": "9aefbfa950d1eca102cff8458c2adb7ea81c2cdac9eb2b9d6aa2362185927ba2",
+        "evidence": "WanDao-Battle-B4-boss-37-40.zip",
+        "evidence_sha256": "119c2d8e78698e08c3d54023ab509fed684d5187b540ecadf44d75ea70240c3c",
+        "candidate_sha256": "f1a6ff69571949c2a465f2b87647221599a3c5ba21d5c0d017f4330d512ca3c7"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "淡毛青斑雙駝峰、折展寬耳、長細四支腿及角套全身輪廓；四足完整，不屬普通駱駝複製；縮圖兩峰清楚。"
     },
     {
       "id": "battle-boss-40",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/40.webp",
       "number": 40,
       "name": "宙核・無相花王",
@@ -20874,7 +21051,56 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "放射骨肋包覆核心，不帶字或左右身分標誌。"
+      "mirror_note": "放射骨肋包覆核心，不帶字或左右身分標誌。",
+      "visible_bbox": [
+        10,
+        10,
+        586,
+        529
+      ],
+      "anchor": {
+        "x": 298,
+        "y": 523.81
+      },
+      "shadow": {
+        "width": 0.74,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "末王墨紫大橢圓核，石墨銀金寬板依縱橫交疊成一體球籠，下緣三短重瓣與開孔皆完整；與26炭岩密包核、18四角囊殼相比體量及銀籠語彙獨特，維持浮空。",
+      "floating_offset": 0.15,
+      "width": 596,
+      "height": 539,
+      "format": "WebP",
+      "bytes": 143162,
+      "sha256": "049b4b2a358dfffafe4f135719e3fd173dc9ca60f7f704168712c8514ebcdf38",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "bfe8e6532a8bdb582623dcc105a03fd0737afac44912435a9ac0248a9e4852f2",
+        "crop": [
+          622,
+          590,
+          1293,
+          1217
+        ],
+        "normalized_png_sha256": "42b40de86f66a59856ce66037d6dd0bd74d5a3224d8c504af1338815f1e26492",
+        "evidence": "WanDao-Battle-B4-boss-37-40.zip",
+        "evidence_sha256": "119c2d8e78698e08c3d54023ab509fed684d5187b540ecadf44d75ea70240c3c",
+        "candidate_sha256": "049b4b2a358dfffafe4f135719e3fd173dc9ca60f7f704168712c8514ebcdf38"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "末王墨紫大橢圓核，石墨銀金寬板依縱橫交疊成一體球籠，下緣三短重瓣與開孔皆完整；與26炭岩密包核、18四角囊殼相比體量及銀籠語彙獨特，維持浮空。"
     },
     {
       "id": "battle-background-01",
