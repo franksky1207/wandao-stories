@@ -3,11 +3,11 @@
   "authorization_local": "2026-12-27 00:00:31 +08:00",
   "baseline": "a124bc1b5962fe3982da9dd0eabd5cad3e446569",
   "status": "in_progress",
-  "active_batch": 1,
+  "active_batch": 2,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T16:19:30.509Z",
-    "expires_utc": "2026-12-26T17:04:30.509Z"
+    "heartbeat_utc": "2026-12-26T16:21:24.397378+00:00",
+    "expires_utc": "2026-12-26T17:06:24.417879+00:00"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
@@ -923,7 +923,33 @@
       "review": "生成者自檢及主協調者實際圖像比對通過"
     }
   ],
-  "batches": [],
+  "batches": [
+    {
+      "batch": 1,
+      "added": 80,
+      "cumulative": 98,
+      "grade": {
+        "A": 59,
+        "B": 21
+      },
+      "calls": {
+        "first": 28,
+        "repair": 2,
+        "regenerate": 0,
+        "failed": 0
+      },
+      "new_bytes": 12423012,
+      "all_bytes": 193218644,
+      "total_assets": 944,
+      "first_to_last_unit_seconds": 805.296785,
+      "technical_verified": true,
+      "review_completed_utc": "2026-12-26T16:21:24.397378+00:00",
+      "evidence": {
+        "name": "WanDao-Battle-B1-overall.zip",
+        "sha256": "0c700ed4cae364c119c91251cf2024ed6214ff8888c6242d40014ed861c04dfd"
+      }
+    }
+  ],
   "interruption_history": [],
   "notes": "原846非戰鬥及18試作SHA禁止修改；只更新正式配置/主表，進度依實際遠端及私人Library證據承接。單一主協調者CAS提交；若lease逾時且原任務已停，CAS接管。",
   "formal_count": 98
