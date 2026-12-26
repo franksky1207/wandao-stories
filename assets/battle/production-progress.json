@@ -6,8 +6,8 @@
   "active_batch": 4,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T17:02:52.632Z",
-    "expires_utc": "2026-12-26T17:47:52.632Z"
+    "heartbeat_utc": "2026-12-26T17:03:16.373Z",
+    "expires_utc": "2026-12-26T17:48:16.373Z"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
@@ -3674,6 +3674,44 @@
       ],
       "parent": "dfbe4e63d0e95082d5800432edfd3f65b6ab7474",
       "review": "生成者自檢及主協調者實際圖像比對通過"
+    },
+    {
+      "unit": "boss-33-36",
+      "batch": 4,
+      "started_at": "2026-12-27T00:51:33+08:00",
+      "ended_at": "2026-12-27T00:58:24+08:00",
+      "first": 1,
+      "repair": 0,
+      "regenerate": 0,
+      "failed": 0,
+      "evidence": {
+        "name": "WanDao-Battle-B4-boss-33-36.zip",
+        "sha256": "0aab90922024d8b2201dbd386edba4868e5feeebd3d11edfc410049114542606"
+      },
+      "assets": [
+        {
+          "id": "battle-boss-33",
+          "sha256": "4056a9fcdc3fb4b13d926ccdb993a2ac82345022d58d8f57220391434fed0418",
+          "grade": "A"
+        },
+        {
+          "id": "battle-boss-34",
+          "sha256": "087fcce4dccac90f43f30823ce9af5308143cd8bd1309c4584571d88662206b5",
+          "grade": "A"
+        },
+        {
+          "id": "battle-boss-35",
+          "sha256": "aa2c636f777b429f0443fbf506950e5f22c323f3ca8adb7f448cbf0edf78e38c",
+          "grade": "A"
+        },
+        {
+          "id": "battle-boss-36",
+          "sha256": "b427534acb8f68addcdfe881bdfafc11a168dcdddc89496fd0c24fa13f69e329",
+          "grade": "A"
+        }
+      ],
+      "parent": "011b383cd82d93b4dd014e58c3c8e092e5e310e3",
+      "review": "生成者自檢及主協調者實際圖像比對通過"
     }
   ],
   "batches": [
@@ -3763,5 +3801,5 @@
     }
   ],
   "notes": "原846非戰鬥及18試作SHA禁止修改；只更新正式配置/主表，進度依實際遠端及私人Library證據承接。單一主協調者CAS提交；若lease逾時且原任務已停，CAS接管。",
-  "formal_count": 338
+  "formal_count": 342
 }

@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；338完成／4待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；342完成／0待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -24074,7 +24074,7 @@
     {
       "id": "battle-boss-33",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/33.webp",
       "number": 33,
       "name": "照夜・墨玉雙犄",
@@ -24091,12 +24091,74 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "兩條互扣雙犄仍對稱，花紋無固定側。"
+      "mirror_note": "兩條互扣雙犄仍對稱，花紋無固定側。",
+      "visible_bbox": [
+        10,
+        10,
+        628,
+        521
+      ],
+      "anchor": {
+        "x": 312.82,
+        "y": 429.02
+      },
+      "shadow": {
+        "width": 0.87,
+        "height": 0.26,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          84.16,
+          413.69
+        ],
+        [
+          294.28,
+          518.44
+        ],
+        [
+          535.3,
+          459.68
+        ]
+      ],
+      "anchor_note": "墨綠黑牛身形與內扣雙巨犄、低頭高頸毛浪、粗柱足與短鬃尾，三處可見腳掌完整，第四藏於軀體；與27高後臀盤足差異鮮明。",
+      "floating_offset": 0,
+      "width": 638,
+      "height": 531,
+      "format": "WebP",
+      "bytes": 152372,
+      "sha256": "4056a9fcdc3fb4b13d926ccdb993a2ac82345022d58d8f57220391434fed0418",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "b917ec5d5e1143a117fd5f55e4cd86411df230843eb0e7c639f8fc7664e6c32d",
+        "crop": [
+          0,
+          0,
+          643,
+          532
+        ],
+        "normalized_png_sha256": "6a4804df5559490ddfcc71de262060a36f9c6d1cae2ec2573841d74f41ac41c1",
+        "evidence": "WanDao-Battle-B4-boss-33-36.zip",
+        "evidence_sha256": "0aab90922024d8b2201dbd386edba4868e5feeebd3d11edfc410049114542606",
+        "candidate_sha256": "4056a9fcdc3fb4b13d926ccdb993a2ac82345022d58d8f57220391434fed0418"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "墨綠黑牛身形與內扣雙巨犄、低頭高頸毛浪、粗柱足與短鬃尾，三處可見腳掌完整，第四藏於軀體；與27高後臀盤足差異鮮明。"
     },
     {
       "id": "battle-boss-34",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/34.webp",
       "number": 34,
       "name": "彌亞・七瓣浮鐘",
@@ -24113,12 +24175,61 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "花瓣色帶呈迴圈，無左右標記；可鏡像。"
+      "mirror_note": "花瓣色帶呈迴圈，無左右標記；可鏡像。",
+      "visible_bbox": [
+        10,
+        10,
+        631,
+        524
+      ],
+      "anchor": {
+        "x": 326.71,
+        "y": 518.86
+      },
+      "shadow": {
+        "width": 0.7,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "六片大風箏狀扇瓣成環，中間紫棕圓鐘核及唯一粗捲尾，片翼青金色而有孔隙，實際輪廓不與37的縱向三盤重複；浮動不接地。",
+      "floating_offset": 0.15,
+      "width": 641,
+      "height": 534,
+      "format": "WebP",
+      "bytes": 153876,
+      "sha256": "087fcce4dccac90f43f30823ce9af5308143cd8bd1309c4584571d88662206b5",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "b917ec5d5e1143a117fd5f55e4cd86411df230843eb0e7c639f8fc7664e6c32d",
+        "crop": [
+          643,
+          0,
+          1293,
+          532
+        ],
+        "normalized_png_sha256": "73a8c9486766eda6171e2e5b769c1aba5a3e0290e6b7fd44f207abc3ce6cf2f2",
+        "evidence": "WanDao-Battle-B4-boss-33-36.zip",
+        "evidence_sha256": "0aab90922024d8b2201dbd386edba4868e5feeebd3d11edfc410049114542606",
+        "candidate_sha256": "087fcce4dccac90f43f30823ce9af5308143cd8bd1309c4584571d88662206b5"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "六片大風箏狀扇瓣成環，中間紫棕圓鐘核及唯一粗捲尾，片翼青金色而有孔隙，實際輪廓不與37的縱向三盤重複；浮動不接地。"
     },
     {
       "id": "battle-boss-35",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/35.webp",
       "number": 35,
       "name": "內城母龜・圖岱",
@@ -24135,12 +24246,78 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "四龜掌成對，背部封閉槽紋無文字或固定方向。"
+      "mirror_note": "四龜掌成對，背部封閉槽紋無文字或固定方向。",
+      "visible_bbox": [
+        11,
+        11,
+        645,
+        576
+      ],
+      "anchor": {
+        "x": 315.32,
+        "y": 479.95
+      },
+      "shadow": {
+        "width": 0.9,
+        "height": 0.26,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          58.55,
+          344.35
+        ],
+        [
+          169.5,
+          570.35
+        ],
+        [
+          505.52,
+          496.9
+        ],
+        [
+          613.3,
+          350
+        ]
+      ],
+      "anchor_note": "背殼層層深井凹皺、藍灰岩褶與土紫內壁，四扁鰭足及短龜首清楚；本身低矮寬輪廓與拱門龜01不同。四個前後鰭足接地參照不以龜首投影代替。",
+      "floating_offset": 0,
+      "width": 656,
+      "height": 587,
+      "format": "WebP",
+      "bytes": 184446,
+      "sha256": "aa2c636f777b429f0443fbf506950e5f22c323f3ca8adb7f448cbf0edf78e38c",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "b917ec5d5e1143a117fd5f55e4cd86411df230843eb0e7c639f8fc7664e6c32d",
+        "crop": [
+          0,
+          532,
+          672,
+          1217
+        ],
+        "normalized_png_sha256": "3b8ae6399e4502dda1cfd23ae55d138f8f3eb4dbd9e598fdaa50236865ced1b8",
+        "evidence": "WanDao-Battle-B4-boss-33-36.zip",
+        "evidence_sha256": "0aab90922024d8b2201dbd386edba4868e5feeebd3d11edfc410049114542606",
+        "candidate_sha256": "aa2c636f777b429f0443fbf506950e5f22c323f3ca8adb7f448cbf0edf78e38c"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "背殼層層深井凹皺、藍灰岩褶與土紫內壁，四扁鰭足及短龜首清楚；本身低矮寬輪廓與拱門龜01不同。四個前後鰭足接地參照不以龜首投影代替。"
     },
     {
       "id": "battle-boss-36",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/36.webp",
       "number": 36,
       "name": "映殼・棗紅行者",
@@ -24157,7 +24334,65 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": false,
-      "mirror_note": "斜半身圓殼框與另一側長布未對稱，保留個體識別方向。"
+      "mirror_note": "斜半身圓殼框與另一側長布未對稱，保留個體識別方向。",
+      "visible_bbox": [
+        12,
+        12,
+        584,
+        637
+      ],
+      "anchor": {
+        "x": 292.28,
+        "y": 612
+      },
+      "shadow": {
+        "width": 0.74,
+        "height": 0.17,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          183.6,
+          633.88
+        ],
+        [
+          435.28,
+          593.25
+        ]
+      ],
+      "anchor_note": "棗紅大圓殼板一側、另一側垂厚藍灰布，非人頸首、上寬下窄體態及成對自然弯足；不鏡像，完整盾殼並非外加武器或技能特效。",
+      "floating_offset": 0,
+      "width": 596,
+      "height": 649,
+      "format": "WebP",
+      "bytes": 182456,
+      "sha256": "b427534acb8f68addcdfe881bdfafc11a168dcdddc89496fd0c24fa13f69e329",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "b917ec5d5e1143a117fd5f55e4cd86411df230843eb0e7c639f8fc7664e6c32d",
+        "crop": [
+          672,
+          532,
+          1293,
+          1217
+        ],
+        "normalized_png_sha256": "7712ed7520d972acb2163f8e2d9bce9a4a40d67ba6277b5a80a7f4f8d6639f60",
+        "evidence": "WanDao-Battle-B4-boss-33-36.zip",
+        "evidence_sha256": "0aab90922024d8b2201dbd386edba4868e5feeebd3d11edfc410049114542606",
+        "candidate_sha256": "b427534acb8f68addcdfe881bdfafc11a168dcdddc89496fd0c24fa13f69e329"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "棗紅大圓殼板一側、另一側垂厚藍灰布，非人頸首、上寬下窄體態及成對自然弯足；不鏡像，完整盾殼並非外加武器或技能特效。"
     },
     {
       "id": "battle-boss-37",
