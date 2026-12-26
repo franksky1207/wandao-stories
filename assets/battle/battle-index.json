@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；222完成／120待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；226完成／116待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -17710,7 +17710,7 @@
     {
       "id": "battle-boss-25",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/25.webp",
       "number": 25,
       "name": "鳳隱・半面匣",
@@ -17727,12 +17727,70 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": false,
-      "mirror_note": "正面只有一側明亮瓷面且矩形榫接為識別重點，不翻轉。"
+      "mirror_note": "正面只有一側明亮瓷面且矩形榫接為識別重點，不翻轉。",
+      "visible_bbox": [
+        12,
+        12,
+        444,
+        613
+      ],
+      "anchor": {
+        "x": 245.28,
+        "y": 582.95
+      },
+      "shadow": {
+        "width": 0.75,
+        "height": 0.17,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          193.44,
+          610
+        ],
+        [
+          357.6,
+          552.9
+        ]
+      ],
+      "anchor_note": "赤漆木匣與象牙半面罩左右不對稱、榫足、朱金寬袖和頂端凸榫完整；輪廓與十三雙柱陶瓷巨人差異鮮明，不鏡像。",
+      "floating_offset": 0,
+      "width": 456,
+      "height": 625,
+      "format": "WebP",
+      "bytes": 120740,
+      "sha256": "f5a0dad829ae37774350a98c98d5e74e56ad014df4e8f93cb35621403c5292ab",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "71a45c4eacf285c0e33d5d7851006afbfbb60cde406c68054eac352f5a58e9d1",
+        "crop": [
+          0,
+          0,
+          593,
+          616
+        ],
+        "normalized_png_sha256": "fdcd89fa17ac5a95b5f6777ed56722b09b9d56a4a124761ae806febe7a7b10a7",
+        "evidence": "WanDao-Battle-B3-boss-25-28.zip",
+        "evidence_sha256": "1d19e679ecc53fdb3ce76850d71c9ef889806a8dfd049bf9f420d10d3e61e5ae",
+        "candidate_sha256": "f5a0dad829ae37774350a98c98d5e74e56ad014df4e8f93cb35621403c5292ab"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "赤漆木匣與象牙半面罩左右不對稱、榫足、朱金寬袖和頂端凸榫完整；輪廓與十三雙柱陶瓷巨人差異鮮明，不鏡像。"
     },
     {
       "id": "battle-boss-26",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/26.webp",
       "number": 26,
       "name": "藍燼・赫托隆",
@@ -17749,12 +17807,61 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "厚葉與中央深核不含左右標記，可鏡像。"
+      "mirror_note": "厚葉與中央深核不含左右標記，可鏡像。",
+      "visible_bbox": [
+        10,
+        10,
+        509,
+        532
+      ],
+      "anchor": {
+        "x": 279.46,
+        "y": 529.39
+      },
+      "shadow": {
+        "width": 0.69,
+        "height": 0.16,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "炭石四片厚弧殼抱合藍岩核，後部皺岩疊合，形體本身整體懸浮非碎片環；無地影、輪廓完整。",
+      "floating_offset": 0.15,
+      "width": 519,
+      "height": 542,
+      "format": "WebP",
+      "bytes": 119138,
+      "sha256": "661c4e90263efeb8ce7c2f557835f20931731f833a58db51f3269a60cab0a260",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "71a45c4eacf285c0e33d5d7851006afbfbb60cde406c68054eac352f5a58e9d1",
+        "crop": [
+          593,
+          0,
+          1278,
+          616
+        ],
+        "normalized_png_sha256": "4c44cc2f06d52dbb1f9f4257984ec85c24abcf16e6a1cc51d928a4cbc6274ed0",
+        "evidence": "WanDao-Battle-B3-boss-25-28.zip",
+        "evidence_sha256": "1d19e679ecc53fdb3ce76850d71c9ef889806a8dfd049bf9f420d10d3e61e5ae",
+        "candidate_sha256": "661c4e90263efeb8ce7c2f557835f20931731f833a58db51f3269a60cab0a260"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "炭石四片厚弧殼抱合藍岩核，後部皺岩疊合，形體本身整體懸浮非碎片環；無地影、輪廓完整。"
     },
     {
       "id": "battle-boss-27",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/27.webp",
       "number": 27,
       "name": "輪足隆巴",
@@ -17771,12 +17878,78 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "雙盤狀後掌、前足與鼻甲成對無固定側。"
+      "mirror_note": "雙盤狀後掌、前足與鼻甲成對無固定側。",
+      "visible_bbox": [
+        12,
+        12,
+        604,
+        601
+      ],
+      "anchor": {
+        "x": 296.16,
+        "y": 494.98
+      },
+      "shadow": {
+        "width": 0.91,
+        "height": 0.24,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          124.48,
+          547.99
+        ],
+        [
+          302.08,
+          483.2
+        ],
+        [
+          396.8,
+          595.11
+        ],
+        [
+          509.28,
+          542.1
+        ]
+      ],
+      "anchor_note": "高圓後軀和兩巨盤足、低頭短厚鼻、前長掌及赭紅背鬃，四足接地造型而非機械輪；斜俯視大輪廓清楚。",
+      "floating_offset": 0,
+      "width": 616,
+      "height": 613,
+      "format": "WebP",
+      "bytes": 160316,
+      "sha256": "f1e3339005e7543a2c8def3e9f70ca6f9fc2a433d735d9d2f11aee0260cf8e4c",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "71a45c4eacf285c0e33d5d7851006afbfbb60cde406c68054eac352f5a58e9d1",
+        "crop": [
+          0,
+          616,
+          627,
+          1230
+        ],
+        "normalized_png_sha256": "4cbe6bbbc772015246ab099f98229c02fec81572b2d575d78bffb2cbebacc35d",
+        "evidence": "WanDao-Battle-B3-boss-25-28.zip",
+        "evidence_sha256": "1d19e679ecc53fdb3ce76850d71c9ef889806a8dfd049bf9f420d10d3e61e5ae",
+        "candidate_sha256": "f1e3339005e7543a2c8def3e9f70ca6f9fc2a433d735d9d2f11aee0260cf8e4c"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "高圓後軀和兩巨盤足、低頭短厚鼻、前長掌及赭紅背鬃，四足接地造型而非機械輪；斜俯視大輪廓清楚。"
     },
     {
       "id": "battle-boss-28",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/28.webp",
       "number": 28,
       "name": "覆舟・玄納女王",
@@ -17793,7 +17966,69 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "左右翼形腹板和四頑足可鏡像，花雕紋不具文字。"
+      "mirror_note": "左右翼形腹板和四頑足可鏡像，花雕紋不具文字。",
+      "visible_bbox": [
+        10,
+        10,
+        629,
+        495
+      ],
+      "anchor": {
+        "x": 313.31,
+        "y": 407.7
+      },
+      "shadow": {
+        "width": 0.83,
+        "height": 0.25,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          121.42,
+          427.1
+        ],
+        [
+          294.74,
+          490.15
+        ],
+        [
+          523.77,
+          407.7
+        ]
+      ],
+      "anchor_note": "極寬雙端上捲舟狀粉灰甲殼，前端橢圓淡甲眼與餘下軟身三可見短足；遠四足被掩蔽合理，保持舟形輪廓和足部完整，非一般龜甲。",
+      "floating_offset": 0,
+      "width": 639,
+      "height": 505,
+      "format": "WebP",
+      "bytes": 114738,
+      "sha256": "3d10f726db6fd71d6a7df6665af5c887db345eafc89e4e168f7ce5413e44a89d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "71a45c4eacf285c0e33d5d7851006afbfbb60cde406c68054eac352f5a58e9d1",
+        "crop": [
+          627,
+          616,
+          1278,
+          1230
+        ],
+        "normalized_png_sha256": "76c0791f2c01ce24fbfd743d1cfdf533feab1642aa20c1c70c5e822e6f20429e",
+        "evidence": "WanDao-Battle-B3-boss-25-28.zip",
+        "evidence_sha256": "1d19e679ecc53fdb3ce76850d71c9ef889806a8dfd049bf9f420d10d3e61e5ae",
+        "candidate_sha256": "3d10f726db6fd71d6a7df6665af5c887db345eafc89e4e168f7ce5413e44a89d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "極寬雙端上捲舟狀粉灰甲殼，前端橢圓淡甲眼與餘下軟身三可見短足；遠四足被掩蔽合理，保持舟形輪廓和足部完整，非一般龜甲。"
     },
     {
       "id": "battle-boss-29",
