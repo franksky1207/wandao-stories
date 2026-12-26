@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；100完成／242待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；106完成／236待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -4671,7 +4671,7 @@
     {
       "id": "battle-player-11-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/11/01/male-battle.webp",
       "name": "借半桌草衣",
       "academy": "11",
@@ -4683,12 +4683,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        20,
+        20,
+        397,
+        1012
+      ],
+      "anchor": {
+        "x": 217.5,
+        "y": 981.5
+      },
+      "shadow": {
+        "width": 0.899867,
+        "height": 0.092379,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          95,
+          1005
+        ],
+        [
+          340,
+          958
+        ]
+      ],
+      "anchor_note": "草織頭箍、苔綠編織短衣、紅帶、寬灰褲與紅襪草鞋，背面材質與輪廓忠實。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 417,
+      "height": 1032,
+      "format": "WebP",
+      "bytes": 143734,
+      "sha256": "918a925afde3e10bc01fe88eb5d261538ad5a73eab5dd6a3da19e0d2c779b937",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "3c41b3eb1ea169c7141f7355af505f06bef14ed71cde97e80d749f68c2e03286",
+        "crop": [
+          0,
+          0,
+          491,
+          1024
+        ],
+        "normalized_png_sha256": "181401dbde11bd176050cb586d5dc89fbc7c96c8c418b3beec1fe475c15bfbf6",
+        "evidence": "WanDao-Battle-B2-11-male.zip",
+        "evidence_sha256": "39cab37aaaafc4d3673635ec4b1ad1664c7061d671e9da00d9f27f2c7a14f269",
+        "candidate_sha256": "918a925afde3e10bc01fe88eb5d261538ad5a73eab5dd6a3da19e0d2c779b937"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "草織頭箍、苔綠編織短衣、紅帶、寬灰褲與紅襪草鞋，背面材質與輪廓忠實。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-11-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/11/01/female-battle.webp",
       "name": "借半桌草衣",
       "academy": "11",
@@ -4700,12 +4758,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        20,
+        20,
+        434,
+        1013
+      ],
+      "anchor": {
+        "x": 231.5,
+        "y": 968.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          92,
+          996
+        ],
+        [
+          371,
+          941
+        ]
+      ],
+      "anchor_note": "橄欖與米白分片草編層疊、紅底裙、肩帶扣及綠鞋完整，長髮頭帶保存。",
+      "floating_offset": 0,
+      "width": 454,
+      "height": 1033,
+      "format": "WebP",
+      "bytes": 165356,
+      "sha256": "c17a9de207fe0e4b1eb73b22ef27a58c8c06c914595a142ddb6e5a4b9ea3a178",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "9c6a11cf7febaa0433662029ff7689bb9b59666a94b5eb46d0f152f26f03ee9e",
+        "crop": [
+          0,
+          0,
+          512,
+          1024
+        ],
+        "normalized_png_sha256": "b346e7be250d0d31d2825f23b5f2337ec94bb914983a01da55523918167a3974",
+        "evidence": "WanDao-Battle-B2-11-female.zip",
+        "evidence_sha256": "96c6bc90e0c77bdb8788b2ab440de0816d551f7ca3b1070e24806fb526799402",
+        "candidate_sha256": "c17a9de207fe0e4b1eb73b22ef27a58c8c06c914595a142ddb6e5a4b9ea3a178"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "橄欖與米白分片草編層疊、紅底裙、肩帶扣及綠鞋完整，長髮頭帶保存。"
     },
     {
       "id": "battle-player-11-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/11/02/male-battle.webp",
       "name": "紫階拾色",
       "academy": "11",
@@ -4717,12 +4833,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        20,
+        20,
+        394,
+        1009
+      ],
+      "anchor": {
+        "x": 216.5,
+        "y": 975
+      },
+      "shadow": {
+        "width": 0.937166,
+        "height": 0.077356,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          88,
+          991
+        ],
+        [
+          345,
+          959
+        ]
+      ],
+      "anchor_note": "紫肩布波紋與棕厚衫、斜織包、米褲深靴忠實，細節背面延伸合理。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 414,
+      "height": 1029,
+      "format": "WebP",
+      "bytes": 137388,
+      "sha256": "7b0a63a9638b3f6cb3ff79275a1300d2e2cc46e435342b55b20f94c40d6530ab",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "3c41b3eb1ea169c7141f7355af505f06bef14ed71cde97e80d749f68c2e03286",
+        "crop": [
+          491,
+          0,
+          981,
+          1024
+        ],
+        "normalized_png_sha256": "54ad753fe114facc92511d44ae6a3515c4e75d8357cba93b4e3f4db15fb0dba9",
+        "evidence": "WanDao-Battle-B2-11-male.zip",
+        "evidence_sha256": "39cab37aaaafc4d3673635ec4b1ad1664c7061d671e9da00d9f27f2c7a14f269",
+        "candidate_sha256": "7b0a63a9638b3f6cb3ff79275a1300d2e2cc46e435342b55b20f94c40d6530ab"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紫肩布波紋與棕厚衫、斜織包、米褲深靴忠實，細節背面延伸合理。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-11-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/11/02/female-battle.webp",
       "name": "紫階拾色",
       "academy": "11",
@@ -4734,12 +4908,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        20,
+        20,
+        438,
+        1015
+      ],
+      "anchor": {
+        "x": 237.5,
+        "y": 971.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          92,
+          1000
+        ],
+        [
+          383,
+          943
+        ]
+      ],
+      "anchor_note": "紫褐繡線衣、橘棕蓬袖、灰白包裙與菱格飾、腰包及深色襪鞋忠實。",
+      "floating_offset": 0,
+      "width": 458,
+      "height": 1035,
+      "format": "WebP",
+      "bytes": 155544,
+      "sha256": "63990eb0cbe511b0d717a34ac64526004aa2a6367d6c86c431fbb0bbb8d1e6c3",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "9c6a11cf7febaa0433662029ff7689bb9b59666a94b5eb46d0f152f26f03ee9e",
+        "crop": [
+          512,
+          0,
+          991,
+          1024
+        ],
+        "normalized_png_sha256": "28c55a812040650c94e0ce4ce5cb1dabf25a8ff1e79403cb570fd5c4da6dfca5",
+        "evidence": "WanDao-Battle-B2-11-female.zip",
+        "evidence_sha256": "96c6bc90e0c77bdb8788b2ab440de0816d551f7ca3b1070e24806fb526799402",
+        "candidate_sha256": "63990eb0cbe511b0d717a34ac64526004aa2a6367d6c86c431fbb0bbb8d1e6c3"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紫褐繡線衣、橘棕蓬袖、灰白包裙與菱格飾、腰包及深色襪鞋忠實。"
     },
     {
       "id": "battle-player-11-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/11/03/male-battle.webp",
       "name": "百棲鉤織衣",
       "academy": "11",
@@ -4751,12 +4983,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        20,
+        20,
+        397,
+        1014
+      ],
+      "anchor": {
+        "x": 211,
+        "y": 978.5
+      },
+      "shadow": {
+        "width": 0.89191,
+        "height": 0.080211,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          90,
+          996
+        ],
+        [
+          332,
+          961
+        ]
+      ],
+      "anchor_note": "大面積紫青褐鉤織實體網路、珠粒、兩寬套腿、花青內衣與土黃靴均維持，網眼透視可辨。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 417,
+      "height": 1034,
+      "format": "WebP",
+      "bytes": 173536,
+      "sha256": "d414536790f87961af4b29cdbdcf81f06e4814023e8370813c0ca1638fbbd5e9",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "3c41b3eb1ea169c7141f7355af505f06bef14ed71cde97e80d749f68c2e03286",
+        "crop": [
+          981,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "351970ae59b44c90785e2d1ebcc8476b3b93128ac0b255ec988aea4a481be2dc",
+        "evidence": "WanDao-Battle-B2-11-male.zip",
+        "evidence_sha256": "39cab37aaaafc4d3673635ec4b1ad1664c7061d671e9da00d9f27f2c7a14f269",
+        "candidate_sha256": "d414536790f87961af4b29cdbdcf81f06e4814023e8370813c0ca1638fbbd5e9"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "大面積紫青褐鉤織實體網路、珠粒、兩寬套腿、花青內衣與土黃靴均維持，網眼透視可辨。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-11-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/11/03/female-battle.webp",
       "name": "百棲鉤織衣",
       "academy": "11",
@@ -4768,7 +5058,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        20,
+        20,
+        442,
+        1007
+      ],
+      "anchor": {
+        "x": 243,
+        "y": 966
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          109,
+          990
+        ],
+        [
+          377,
+          942
+        ]
+      ],
+      "anchor_note": "立體百棲鉤織衣的圓鼓肩與多色莓果花網保留，頭辮與莓飾清楚，深淺底可辨。",
+      "floating_offset": 0,
+      "width": 462,
+      "height": 1027,
+      "format": "WebP",
+      "bytes": 165408,
+      "sha256": "bff6567bd88cec21e89eb3f47133467570e45346b1c135fe806a5f37555bd89d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "9c6a11cf7febaa0433662029ff7689bb9b59666a94b5eb46d0f152f26f03ee9e",
+        "crop": [
+          991,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "886219d0c2d6e858a2a2451abbfe9cff0bf1048fe645afbd811e5b52fba63981",
+        "evidence": "WanDao-Battle-B2-11-female.zip",
+        "evidence_sha256": "96c6bc90e0c77bdb8788b2ab440de0816d551f7ca3b1070e24806fb526799402",
+        "candidate_sha256": "bff6567bd88cec21e89eb3f47133467570e45346b1c135fe806a5f37555bd89d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "立體百棲鉤織衣的圓鼓肩與多色莓果花網保留，頭辮與莓飾清楚，深淺底可辨。"
     },
     {
       "id": "battle-player-12-01-male",
