@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；98完成／244待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；99完成／243待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -11625,7 +11625,7 @@
     {
       "id": "battle-background-10",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/10.webp",
       "number": 10,
       "name": "琥珀礦層地",
@@ -11643,7 +11643,28 @@
         "trial_source": null
       },
       "stage_from": 91,
-      "stage_to": 100
+      "stage_to": 100,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 188266,
+      "sha256": "2cc75b266058b06cc1b49f72187b5813c8bb013d4df646e2fa147b1b4097fcc5",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "source.png",
+        "source_sha256": "d67d8db478f58b18065975418549e86ae2f240c158ed05a53438b8cc3d4aa560",
+        "evidence": "WanDao-Battle-B2-bg-10.zip",
+        "evidence_sha256": "5ce762946789779d3f515b16c75964dc63e949ed10a6ae9464abf4dfcd199192",
+        "candidate_sha256": "2cc75b266058b06cc1b49f72187b5813c8bb013d4df646e2fa147b1b4097fcc5"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "暖灰褐岩平面、不規則低對比赭金礦紋，角落嵌琥珀碎晶且右下銜接冷藍岩色；中央完整開闊不形成障礙，與既有青晶岩有色材區隔。原圖/Q90、360及720實際角色合成皆無明顯辨識障礙。"
     },
     {
       "id": "battle-background-11",
