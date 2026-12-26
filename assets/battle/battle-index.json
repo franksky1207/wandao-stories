@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；99完成／243待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；100完成／242待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -11713,7 +11713,7 @@
     {
       "id": "battle-background-12",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/12.webp",
       "number": 12,
       "name": "菌絮紫岩坪",
@@ -11731,7 +11731,28 @@
         "trial_source": null
       },
       "stage_from": 111,
-      "stage_to": 120
+      "stage_to": 120,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 150086,
+      "sha256": "57b95a9d3a83f0fd85ff60a3815f71b422af138bd9ffbf87f35efd2b5a814735",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "source.png",
+        "source_sha256": "ed4afd3fddf45c5a0595e7430e615fc771a950be2bf7640b7950c287aa59959b",
+        "evidence": "WanDao-Battle-B2-bg-12.zip",
+        "evidence_sha256": "03bcb437ddcb1d07c8ebb70fa2441d82fcb4f116c8eaf8c1d9688416c0cc2ba1",
+        "candidate_sha256": "57b95a9d3a83f0fd85ff60a3815f71b422af138bd9ffbf87f35efd2b5a814735"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "淡紫灰岩泥與灰藍薄斑細緻、四角少量白扇菌與低岩片；中央色差平緩，無障礙/發光，與11深藍晶岩不同。原圖/Q90、360與720角色合成實看清晰。"
     },
     {
       "id": "battle-background-13",
