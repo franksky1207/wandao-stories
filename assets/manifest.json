@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items登記實際存在且已驗證可解碼素材；原422張154,356,638 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第六批31～40院滾動量產，已正式匯入5／10院（31,32,33,34,35）、30／60張；累計210／240張、105／120主題、35／40院，主表452筆共164,376,860 bytes。前五批01～30外部A與使用者正式結案；第六批待整批橫向與外部複核；正式全校橫向研究未授權。 配置索引不鎖定遊戲執行schema。",
+  "purpose": "items登記實際存在且已驗證可解碼素材；原422張154,356,638 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第六批31～40院滾動量產，已正式匯入6／10院（31,32,33,34,35,37）、36／60張；累計216／240張、108／120主題、36／40院，主表458筆共165,857,862 bytes。前五批01～30外部A與使用者正式結案；第六批待整批橫向與外部複核；正式全校橫向研究未授權。 配置索引不鎖定遊戲執行schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -19012,6 +19012,270 @@
         "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
         "report": "assets/outfits/35/README.md",
         "note": "半高束向後長髮與桑葚髮結、斜襟銀緞燈籠袖、深紫超高腰喇叭舞褲及銀青褲口、細交帶舞鞋完整，與男共同亮暗雙面但非複製。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-37-01-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/37/01/male-front.webp",
+      "name": "金灘白鞋短裝",
+      "academyNumber": "37",
+      "themeId": "outfit-37-01",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 256870,
+      "sha256": "fb8922918ac1fce39b91de9b44d834896a0eaf32c0ffeb40eaca4ec0796dc0fc",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1874425,
+        "originalSha256": "a62a4c0bba5f850858012f849c42c3490de3c6786f3b74bc3aa165330a6069e8",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/37/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/37/README.md",
+        "note": "銅紅無袖斜搭胸衣、白灰腰帶、琥珀鼓褲與白綁腿、厚草繩白鞋，M3赤額帶及自然靠腰，腿臂輪廓完整。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-37-01-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/37/01/female-front.webp",
+      "name": "金灘白鞋短裝",
+      "academyNumber": "37",
+      "themeId": "outfit-37-01",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 232988,
+      "sha256": "565251380426c30877c73cd71c13629d756dd4a332bdc17f1b13925a275234f3",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1724699,
+        "originalSha256": "3910601a9adf71dbb18ce075a39f98832f7d0f74c555ab79dec9c988cb374cb7",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/37/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/37/README.md",
+        "note": "高馬尾、琥珀額帶、白灰/銅紅短袖與泥粉交裹膝裙、白內短褲及白革交帶鞋；與男同白鞋而立姿不同。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-37-02-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/37/02/male-front.webp",
+      "name": "半帽旁觀",
+      "academyNumber": "37",
+      "themeId": "outfit-37-02",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 197422,
+      "sha256": "2fc52f991a4da99eed95f5e2465be0d8a44271d08f64859567c4f331ddb2bc70",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1628089,
+        "originalSha256": "0ed1e823e847fdc29e8c34e2fcac7d94bac75e5e51ffe081a8e8257829ebd861",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/37/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/37/README.md",
+        "note": "小白後戴帽、鵝黃開領短袖、霧藍打褶短褲白鞋，英式觀賽生活定位清楚；帽頂安全餘裕小但實體完整。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-37-02-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/37/02/female-front.webp",
+      "name": "半帽旁觀",
+      "academyNumber": "37",
+      "themeId": "outfit-37-02",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 224082,
+      "sha256": "bce029cf097e5b095af6ff4ba50ba2062ddb02ae98b491f6e63da0b3c18ddb2f",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1754261,
+        "originalSha256": "d52bb868f243f4a887e363a49731d4a1fc7b419a2e6f5a5f251eb7e282d3bd4f",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/37/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/37/README.md",
+        "note": "霧藍側帽、白短外衣與鵝黃膝裙，F3鬆長辮、自然伸手，和男同色材質但不同剪裁。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-37-03-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/37/03/male-front.webp",
+      "name": "終棒戰車禮裝",
+      "academyNumber": "37",
+      "themeId": "outfit-37-03",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 289706,
+      "sha256": "3a0c8006f5c435709b7bbd0f6d7256c95333b580e041b4d9f9c640394ecf1ceb",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1915772,
+        "originalSha256": "aa7e17d9a0f12d83688457ac7a9c18233088f88c62e3741e697c563d7c63d864",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/37/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/37/README.md",
+        "note": "赭金月桂、赤背披、白銀布革胸、亮青腹帶、雙層酒紅皮垂條、白裹腿及銅綠厚靴，完整古競車儀式輕甲。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-37-03-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/37/03/female-front.webp",
+      "name": "終棒戰車禮裝",
+      "academyNumber": "37",
+      "themeId": "outfit-37-03",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 279934,
+      "sha256": "c693c4fee7018316c42b687a2250ece59cd0c5143e30a3ec8bd7cece68de8a1c",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1843021,
+        "originalSha256": "660e94c6c985623be9b46bd98669a03bcd87c3063a1c271321a3df1de7a28ef7",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/37/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/37/README.md",
+        "note": "金白冠、亮青織甲胸腹與酒紅交肩斜帶、赤短披、白銀雙列皮甲裙、銅護脛及涼履，女版更輕巧、F3辨識穩定，具進階儀式價值。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
       }
     }
   ]
