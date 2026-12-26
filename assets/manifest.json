@@ -34052,6 +34052,34 @@
       "status": "正式完成",
       "reviewStatus": "正式量產逐張驗收A",
       "artReview": "原黑灰長裙及紅藍骨架、繩束連續，盤髮完整，尖鞋全身無裁切。"
+    },
+    {
+      "id": "battle-background-04",
+      "path": "assets/battle/backgrounds/04.webp",
+      "name": "葉毯林間坪",
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 296960,
+      "sha256": "1b6fa0e2a6518c9569b62a50705ac4324c5ce3f5eba789803ef67a07b6382f74",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "exec-04175299-3e32-4ce2-b86d-170c957ee0cb.png",
+        "source_sha256": "526974b35c09816e81b6582ee7dd71b9612c309dd8f64525e93f170782322d15",
+        "evidence": "WanDao-Battle-Batch1-bg-04.zip",
+        "evidence_sha256": "e50ceafe029fedaab01fc7938413d234cca8604310357b3e4c7e242735b51059",
+        "candidate_sha256": "1b6fa0e2a6518c9569b62a50705ac4324c5ce3f5eba789803ef67a07b6382f74"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "type": "battle-background",
+      "status": "正式完成",
+      "reviewStatus": "正式量產逐張驗收A",
+      "artReview": "落葉與矮蕨、平泥面、切株及根結在四角，區隔淺試作草坪的林下褐綠調；全幅地表固定斜俯視無天際，中央清楚低對比、底中與三前方入口均開闊。原圖與Q90 1254²、480px並排、中央原像素區與360px縮圖實看無明顯退化，不新增角色、文字、特效、碰撞或世界設定。"
     }
   ]
 }
