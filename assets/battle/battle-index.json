@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；231完成／111待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；232完成／110待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -19124,7 +19124,7 @@
     {
       "id": "battle-background-14",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/14.webp",
       "number": 14,
       "name": "銀灰拼石坪",
@@ -19142,7 +19142,28 @@
         "trial_source": null
       },
       "stage_from": 131,
-      "stage_to": 140
+      "stage_to": 140,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 159736,
+      "sha256": "13b3e8f0977253832dd3aef49612d8ee34269c35c620f46d3d3ea00b95de859d",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "37e7de1f95a25cdf95f08d589dfb509a22ca6f336202857fb67958c187fccc1b",
+        "evidence": "WanDao-Battle-B3-bg-14.zip",
+        "evidence_sha256": "a90d9be7414ef837c2cf252ff0bc5118aff8491c6d9250efc45a4c2f616eec43",
+        "candidate_sha256": "13b3e8f0977253832dd3aef49612d8ee34269c35c620f46d3d3ea00b95de859d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "銀灰米褐細層風化平石、邊角水平岩片與少量植被，與13綠銅明顯區別，與07淺鹽灘色系接近但礦石層紋、植被與邊景不同。原圖及Q90、360/720合成實看，中央開闊、角色輪廓可辨。原生1254² RGB Q90、不透明地形，固定45°斜俯視。僅離線合成，無實機效能或判定承諾。"
     },
     {
       "id": "battle-background-15",
