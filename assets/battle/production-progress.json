@@ -2,18 +2,20 @@
   "project": "萬道學園｜戰鬥美術四批量產",
   "authorization_local": "2026-12-27 00:00:31 +08:00",
   "baseline": "a124bc1b5962fe3982da9dd0eabd5cad3e446569",
-  "status": "in_progress",
-  "active_batch": 4,
+  "status": "complete",
+  "active_batch": null,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T17:15:22.235Z",
-    "expires_utc": "2026-12-26T18:00:22.235Z"
+    "heartbeat_utc": "2026-12-26T17:16:17.875470+00:00",
+    "expires_utc": "2026-12-26T17:16:17.875470+00:00"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
     "interval": "hourly",
     "verified_active": true,
-    "stop_condition": "342張及全校橫向改善結案完成"
+    "stop_condition": "342張及全校橫向改善自主結案完成；本次正式提交及遠端完整讀回後停用。",
+    "actual_triggers": 0,
+    "status": "pending_verified_readback_then_disable"
   },
   "formal_count_at_start": 18,
   "existing_total_at_start": 864,
@@ -3849,5 +3851,54 @@
     }
   ],
   "notes": "原846非戰鬥及18試作SHA禁止修改；只更新正式配置/主表，進度依實際遠端及私人Library證據承接。單一主協調者CAS提交；若lease逾時且原任務已停，CAS接管。",
-  "formal_count": 342
+  "formal_count": 342,
+  "horizontal": {
+    "scope": 342,
+    "review_workers": 6,
+    "coordinator_backgrounds": 20,
+    "classification_before_improvement": {
+      "P1": 0,
+      "P2": 1,
+      "P3": 18,
+      "P4": 323
+    },
+    "high_p3": 0,
+    "low_p3": 18,
+    "adopted_replacement": [
+      "battle-player-24-01-male"
+    ],
+    "parameter_correction": [
+      "battle-player-31-03-female"
+    ],
+    "remaining_essential_issues": 0,
+    "evidence": {
+      "name": "WanDao-Battle-Final-Horizontal-Evidence.zip",
+      "bytes": 24620074,
+      "sha256": "5685a8736abea5f0df464dc4ebf6ae78c12b1c607e2a2db50bf6d25c363467e8",
+      "crc": "pass"
+    },
+    "completed_utc": "2026-12-26T17:16:17.875470+00:00",
+    "repair_review": "獨立原新及正式正面實看、雙底、360/720、alpha及支承點複驗A；第二候選採用；第一候選改善不足保留歷史證據。"
+  },
+  "final": {
+    "battle": 342,
+    "formal_total": 1188,
+    "battle_bytes": 54740636,
+    "total_bytes": 232483830,
+    "grades": {
+      "A": 272,
+      "B": 70
+    },
+    "calls": {
+      "first": 114,
+      "repair": 14,
+      "regenerate": 2,
+      "failed": 0
+    },
+    "successful_generations": 130,
+    "baseline_864_sha_unchanged": true,
+    "production_commits_before_final": 82,
+    "wall_seconds_until_final_docs": 4546.87547,
+    "external_review": "待ChatGPT及使用者最終裁決"
+  }
 }
