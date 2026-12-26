@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；160完成／182待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；166完成／176待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -7571,7 +7571,7 @@
     {
       "id": "battle-player-19-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/19/01/male-battle.webp",
       "name": "門後有雙拖鞋",
       "academy": "19",
@@ -7583,12 +7583,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        17,
+        17,
+        388,
+        881
+      ],
+      "anchor": {
+        "x": 203,
+        "y": 850.5
+      },
+      "shadow": {
+        "width": 0.780647,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          99,
+          869
+        ],
+        [
+          307,
+          832
+        ]
+      ],
+      "anchor_note": "門衣方窗縫線、深紅厚布、灰帽補丁、厚襪拖鞋清楚，兩鞋完整。",
+      "floating_offset": 0,
+      "width": 405,
+      "height": 898,
+      "format": "WebP",
+      "bytes": 135862,
+      "sha256": "3561c7c2b4f480d0206e579635a33e50504ecedd6217e05889ec157492db5fad",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "a2c632dae6132a9e98dcabdb4b45ff76b37535d6c55175f6773a5ad17c83df88",
+        "crop": [
+          0,
+          0,
+          618,
+          887
+        ],
+        "normalized_png_sha256": "b7d3dd22c1bf23993ac78afa97a8fd60737bbf5b916e853a4fc8a2d03f1dcba5",
+        "evidence": "WanDao-Battle-19-male.zip",
+        "evidence_sha256": "85f43834f3986a3dd47021f911673c4f62f2f38bdde854d8a1f1d207ae332bcc",
+        "candidate_sha256": "3561c7c2b4f480d0206e579635a33e50504ecedd6217e05889ec157492db5fad"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "門衣方窗縫線、深紅厚布、灰帽補丁、厚襪拖鞋清楚，兩鞋完整。"
     },
     {
       "id": "battle-player-19-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/19/01/female-battle.webp",
       "name": "門後有雙拖鞋",
       "academy": "19",
@@ -7600,12 +7658,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        17,
+        17,
+        370,
+        884
+      ],
+      "anchor": {
+        "x": 207.5,
+        "y": 854.5
+      },
+      "shadow": {
+        "width": 0.859065,
+        "height": 0.103824,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          100,
+          880
+        ],
+        [
+          315,
+          829
+        ]
+      ],
+      "anchor_note": "酒紅窗格繭形衣、黑頭布、青灰胖褲、紅長襪與大米白拖鞋完整，後窗格合理還原。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 387,
+      "height": 901,
+      "format": "WebP",
+      "bytes": 116602,
+      "sha256": "ecf0e19555ea005d47ed9bec7a4474403d27a1422408c77fd62cdc3aaf7b0866",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "1bd6d5e9b562d6ef97693ab48b88abe62c2d8ed3ba56a40da282808af5ea0450",
+        "crop": [
+          0,
+          0,
+          578,
+          887
+        ],
+        "normalized_png_sha256": "5d16a20d5f72b2599e45ece8c547f5d004376942aab4fb5bf9e368d6c09301f1",
+        "evidence": "WanDao-Battle-B2-19-female.zip",
+        "evidence_sha256": "98b34c9f648a74f343d72552ff0644d29210d4cf033c04b5b937b05b66c3638a",
+        "candidate_sha256": "ecf0e19555ea005d47ed9bec7a4474403d27a1422408c77fd62cdc3aaf7b0866"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "酒紅窗格繭形衣、黑頭布、青灰胖褲、紅長襪與大米白拖鞋完整，後窗格合理還原。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-19-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/19/02/male-battle.webp",
       "name": "紅傘無人",
       "academy": "19",
@@ -7617,12 +7733,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        17,
+        17,
+        374,
+        879
+      ],
+      "anchor": {
+        "x": 206.5,
+        "y": 851.5
+      },
+      "shadow": {
+        "width": 0.799832,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          103,
+          872
+        ],
+        [
+          310,
+          831
+        ]
+      ],
+      "anchor_note": "紅雨披短肩、白袖線、暗綠衫、白褲、雨鞋及傘骨帽完好；自然空手斜背。",
+      "floating_offset": 0,
+      "width": 391,
+      "height": 896,
+      "format": "WebP",
+      "bytes": 130150,
+      "sha256": "0ebfb8ace669a0b1c88964317d0e705beed0b57651b2d5c94f0e0ed9c6976cf5",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "a2c632dae6132a9e98dcabdb4b45ff76b37535d6c55175f6773a5ad17c83df88",
+        "crop": [
+          618,
+          0,
+          1132,
+          887
+        ],
+        "normalized_png_sha256": "352a737295df966a232206ae05261c1ff7cc79ca51e3a4910a1386761584aa9b",
+        "evidence": "WanDao-Battle-19-male.zip",
+        "evidence_sha256": "85f43834f3986a3dd47021f911673c4f62f2f38bdde854d8a1f1d207ae332bcc",
+        "candidate_sha256": "0ebfb8ace669a0b1c88964317d0e705beed0b57651b2d5c94f0e0ed9c6976cf5"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紅雨披短肩、白袖線、暗綠衫、白褲、雨鞋及傘骨帽完好；自然空手斜背。"
     },
     {
       "id": "battle-player-19-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/19/02/female-battle.webp",
       "name": "紅傘無人",
       "academy": "19",
@@ -7634,12 +7808,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        17,
+        17,
+        375,
+        885
+      ],
+      "anchor": {
+        "x": 215,
+        "y": 861.5
+      },
+      "shadow": {
+        "width": 0.780726,
+        "height": 0.094539,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          120,
+          883
+        ],
+        [
+          310,
+          840
+        ]
+      ],
+      "anchor_note": "小紅傘骨帽、後低束長銀髮、紅短披及A字裙、墨綠袖與長雨靴，斜背構成忠實。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 392,
+      "height": 902,
+      "format": "WebP",
+      "bytes": 124432,
+      "sha256": "8061e27ca4c68244d547da16b2415f2181543d2a1148e35267015bd697dbe6f6",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "1bd6d5e9b562d6ef97693ab48b88abe62c2d8ed3ba56a40da282808af5ea0450",
+        "crop": [
+          578,
+          0,
+          1134,
+          887
+        ],
+        "normalized_png_sha256": "9aa629edfde73117b32d54ad730935000a127ee33d433048f464622b0c5dfb26",
+        "evidence": "WanDao-Battle-B2-19-female.zip",
+        "evidence_sha256": "98b34c9f648a74f343d72552ff0644d29210d4cf033c04b5b937b05b66c3638a",
+        "candidate_sha256": "8061e27ca4c68244d547da16b2415f2181543d2a1148e35267015bd697dbe6f6"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "小紅傘骨帽、後低束長銀髮、紅短披及A字裙、墨綠袖與長雨靴，斜背構成忠實。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-19-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/19/03/male-battle.webp",
       "name": "無客的月幕",
       "academy": "19",
@@ -7651,12 +7883,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        18,
+        18,
+        467,
+        893
+      ],
+      "anchor": {
+        "x": 196.5,
+        "y": 862
+      },
+      "shadow": {
+        "width": 0.640935,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          102,
+          881
+        ],
+        [
+          291,
+          843
+        ]
+      ],
+      "anchor_note": "尖鐘帽與高領、酒紅四道垂尾、白蕾絲和銀窗線、黑高靴均完整，椅紋辨識強；尖靴落地點可辨。",
+      "floating_offset": 0,
+      "width": 485,
+      "height": 911,
+      "format": "WebP",
+      "bytes": 195836,
+      "sha256": "3ee6687c26e283edbc6392811b2f8c3cfef4a8429de3e76543d6a73a6353f982",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "a2c632dae6132a9e98dcabdb4b45ff76b37535d6c55175f6773a5ad17c83df88",
+        "crop": [
+          1132,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "319533372019c186458075d45b965e379669c4985cfb4576dd608cb178021525",
+        "evidence": "WanDao-Battle-19-male.zip",
+        "evidence_sha256": "85f43834f3986a3dd47021f911673c4f62f2f38bdde854d8a1f1d207ae332bcc",
+        "candidate_sha256": "3ee6687c26e283edbc6392811b2f8c3cfef4a8429de3e76543d6a73a6353f982"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "尖鐘帽與高領、酒紅四道垂尾、白蕾絲和銀窗線、黑高靴均完整，椅紋辨識強；尖靴落地點可辨。"
     },
     {
       "id": "battle-player-19-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/19/03/female-battle.webp",
       "name": "無客的月幕",
       "academy": "19",
@@ -7668,7 +7958,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        18,
+        18,
+        393,
+        895
+      ],
+      "anchor": {
+        "x": 213,
+        "y": 860
+      },
+      "shadow": {
+        "width": 0.746,
+        "height": 0.079208,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          120,
+          875
+        ],
+        [
+          306,
+          845
+        ]
+      ],
+      "anchor_note": "深酒紅哥德尖領絨衣、墨銀尖帽、後長辮、實際可透底的窗格蕾絲袖與雙尖長褲及銀鞋。帽尖α≥8達源邊但首2列無α≥128，帽形尖完整，B；深淺底可穿透部分外網。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 411,
+      "height": 913,
+      "format": "WebP",
+      "bytes": 164878,
+      "sha256": "c4f1dcca14d6c8473490711c5935a7865d4d98c5b44ddfa0bb60ed3a41163191",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "1bd6d5e9b562d6ef97693ab48b88abe62c2d8ed3ba56a40da282808af5ea0450",
+        "crop": [
+          1134,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "e07fa46e36eb5d0cbfb5c31ecdb4881ec289666a902cefdb3b9af5568c9b7fb5",
+        "evidence": "WanDao-Battle-B2-19-female.zip",
+        "evidence_sha256": "98b34c9f648a74f343d72552ff0644d29210d4cf033c04b5b937b05b66c3638a",
+        "candidate_sha256": "c4f1dcca14d6c8473490711c5935a7865d4d98c5b44ddfa0bb60ed3a41163191"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "深酒紅哥德尖領絨衣、墨銀尖帽、後長辮、實際可透底的窗格蕾絲袖與雙尖長褲及銀鞋。帽尖α≥8達源邊但首2列無α≥128，帽形尖完整，B；深淺底可穿透部分外網。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-20-01-male",
