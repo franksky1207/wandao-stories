@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；116完成／226待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；117完成／225待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -12479,7 +12479,7 @@
     {
       "id": "battle-background-07",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/07.webp",
       "number": 7,
       "name": "鹽白平灘",
@@ -12497,7 +12497,28 @@
         "trial_source": null
       },
       "stage_from": 61,
-      "stage_to": 70
+      "stage_to": 70,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 213218,
+      "sha256": "d32ff220253d7736e1edd16a8d5f37dcb1e5281c2f4a5a00a5916c215f8b3107",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "aef6a6054e97f24100bb6c547df9b4554cc21b96638d9c70681a91631489e6aa",
+        "evidence": "WanDao-Battle-B2-bg-07.zip",
+        "evidence_sha256": "da0eac4d5984ee4040bfc1d932c6507d06a500987221dfd2b6e0b2ce074e8c03",
+        "candidate_sha256": "d32ff220253d7736e1edd16a8d5f37dcb1e5281c2f4a5a00a5916c215f8b3107"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "平坦灰象牙鹽殼、冷粉藍色微斑與極邊低鹽晶，沒有純白刺眼、中央無障礙；360/720展示紫灰玩家、赤甲獸、青白晶種、門背岩獸，均輪廓成立。原圖與Q90實看一致。原生1254² RGB Q90、不透明地形，固定45°斜俯視。僅離線合成，無實機效能或判定承諾。"
     },
     {
       "id": "battle-background-08",
