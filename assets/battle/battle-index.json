@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；313完成／29待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；314完成／28待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -23832,7 +23832,7 @@
     {
       "id": "battle-background-18",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/18.webp",
       "number": 18,
       "name": "風雕骨紋原",
@@ -23850,7 +23850,28 @@
         "trial_source": null
       },
       "stage_from": 171,
-      "stage_to": 180
+      "stage_to": 180,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 151982,
+      "sha256": "d9af0c7e384da163687887a11a71407473ad3ebed6078b16d4979ed9c6cc86da",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "repair.png",
+        "source_sha256": "c91f4afe58cbe3d72a0d5aca8714b648468f0e09e2c92c4bb342341c8b218356",
+        "evidence": "WanDao-Battle-B4-bg-18.zip",
+        "evidence_sha256": "cded670e612840fbe1e8f1695622fc90415af3c045c7767b3025d7e8be994b48",
+        "candidate_sha256": "d9af0c7e384da163687887a11a71407473ad3ebed6078b16d4979ed9c6cc86da"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "首生C：雖開闊但近BG14重複灰米斜層紋、紫白草花、四角岩片，風雕鈣質弧紋不足；一次定點改去植被及重覆直紋，轉為暖赭灰平坦粉砂、乳灰風蝕波弧與外角低矮鈣質弧片和圓粒，核心畫風與戰場範圍保留，仍為同低對比地坪語彙故B採用。原圖/修正版/Q90與360/720合成實看，中央開闊、角色輪廓可辨，無地面障礙、天空、光效。原生1254² RGB Q90、非實機驗收。"
     },
     {
       "id": "battle-background-19",
