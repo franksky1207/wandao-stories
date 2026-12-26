@@ -180,3 +180,11 @@ Create one polished individual adult player avatar game outfit based directly on
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗0；初次自檢A4/B2/C0/D0、最終自檢A4/B2/C0/D0；獨立初審A4/B2/C0/D0、終審A4/B2/C0/D0。原PNG 12,127,531 bytes，WebP 1,901,592 bytes；12張基本住宅合成加2張追加，共14。生成單元實際起止2026-12-26T04:58:46.111Z～2026-12-26T05:04:03.608118+00:00，其餘時間見上述原始紀錄及整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者2026-12-26 13:31:07正式接受、不補修。
+
+
+### 方案B造型改善｜11-03-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：B，採用新圖。新圖莓珠交編盤髮明顯，輪廓移除原單側長髮，領肩兩枚莓珠網衣突出、服裝保真，F3臉及髮色一致。長尾正面幾乎被衣遮蔽，實際呈盤束，仍合理可理解長髮盤起；非最佳長尾示意，但造型有淨增益。
+- 生成紀錄：{"prompt": "Edit the FIRST image, the approved original game sprite. The SECOND image is the sealed F3 identity reference only, not an outfit. Keep the first sprite as close as possible in all non-hair pixels, same face, grey-blue eyes, pale silvery lavender waist-length hair, adult 18–20, proportions, stance, full-body framing, accurate hands and feet, refined semi-realistic fantasy illustration, material detail. ONLY redesign hairstyle: preserve the existing two clusters of small burgundy berry-bead ornaments, use two medium-high interlaced braided loops close against the back of the head, compact and visually legible at the upper rear silhouette above the shoulders, with a thin long braided tail falling behind all the garment; no large twin buns, no crown, no new ornament. Keep soft swept front locks and the identical face. Preserve completely the white 3D crochet mesh fitted oval tunic, cream lining, large mesh-covered shoulder spheres, turquoise berry and ochre pom-poms and pearls, stockings, blue shoes. No changes to body or clothing, no text. Original portrait aspect and native full body including shoes, do not crop, scale or add margins. True RGBA transparent background with natural edge alpha; NO vignette, backdrop, gradient, glow, shadow or checkerboard.", "start": "2026-12-26T10:38:35.934Z", "end": "2026-12-26T10:39:21.593Z", "calls": 1, "initial": 1, "local_repairs": 0, "regenerations": 0, "tool_failures": 0, "self_review": "前後實看：髮頂雙交編與莓珠清楚、兩側髮量收細，保留F3臉及衣服孔網、色塊、肩球、原立姿；後長細辮在頸後可辨但肩以下被衣遮住，長髮完整可見性有限，交由獨審判斷。"}
+- 正式技術：[1024, 1536]，275286 bytes，SHA256 047f5a743491610d90b85c0f903cc61923713dc9aa88d2d6471f3808c15b8499；Alpha逐像素一致，實看深淺底與住宅通過。

@@ -192,3 +192,11 @@ Edit the provided official player reference image as a new collectible outfit sp
 - 依首批實證建立[造型量產SOP](../README.md)，第一批一次集中正式匯入及統整提交；ChatGPT外部A及使用者已正式結案，既有6張不重製或重驗；第二批另案授權。
 
 **正式結案裁決：** 2026-12-26 12:18:46外部A、使用者接受3張B；6張初生100%合格，A3／B3／C0／D0、24張住宅合成通過，新增1,680,224 bytes。原正式圖及技術紀錄不變。
+
+
+### 方案B造型改善｜01-03-male
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。新圖保留M3面貌、色帶、木扣、長柱高腰及鞋褲，腰側骨有立體厚度，紅藍骨交叉的三角格真正呈背景（另以鮮粉底實看）；沒有改成女版框裙，手足完整，明確淨增益。
+- 生成紀錄：{"id": "01-03-male", "tool": "OpenAI ImageGen", "start": "2026-12-26T10:38:30Z", "end": "2026-12-26T10:39:10Z", "timestamp_note": "approx observed; script exact timestamps retained and updated when generation cell returns", "prompt": "Use case: identity-preserve edit for a finished fantasy game character asset. Image 1 is the ORIGINAL approved edit target and design authority; image 2 is the official character base solely for face, eye color, hair color, identity and anatomy. Retain original high-quality semi-realistic painted 2D RPG style and same facial identity, expression, age, body proportion, hands and feet, full straight-on pose. Match original palette, fabric detail, light, costume silhouette, non-target parts and exact full-height framing with some transparent margin. Do not copy base clothing, no redesign. True transparent RGBA background including gaps, no checkerboard, glow, backdrop, shadow ground, labels or watermark. Native portrait 2:3, full head-to-toe, uncropped.\nChange only waist-side lantern panels: replace opaque triangular inserts on lateral hip-to-mid-thigh extensions with true open negative-space triangles bounded by solid curved, thick ivory cane/rattan bones with coral red and cobalt blue sides, realistically attached waist and side. Some triangular openings must have actual alpha zero background visible outside the trouser silhouette, NOT dark paint or fabric inserts. Preserve long column masculine structure, waist height, ivory silk-wool diagonal vest, shoulder and chest bone lines, wood clasp, navy pants, blue shoes; do not copy a skirt.", "initial": 1, "local_edit": 0, "regeneration": 0, "tool_failure": 0, "calls": 1, "self_grade": "A", "self_review": "側腰透空三角弧骨清楚，真透明負空間；原服裝核心與完整人體保留，待獨審。"}
+- 正式技術：[1024, 1536]，220908 bytes，SHA256 29c98a4fefe69b482cfc55602ab29da5a80bd13ecc377591ca1caf5aa821684f；Alpha逐像素一致，實看深淺底與住宅通過。

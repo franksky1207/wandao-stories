@@ -188,3 +188,10 @@ Costume: Advanced collectible abyssal silver-fish royal court original fantasy w
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗0；初次自檢A2/B4/C0/D0、最終自檢A2/B4/C0/D0；獨立初審A5/B1/C0/D0、終審A5/B1/C0/D0。初次生成合格率100.00%。原PNG 11,709,526 bytes，WebP 1,964,166 bytes；12張基本住宅合成加3張追加，共15。生成單元實際起止2026-12-26T04:38:36.941Z～2026-12-26T04:43:24.173932+00:00，其餘時間見上述原始紀錄與整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者2026-12-26 12:56:53正式接受、不補修。
+
+
+### 方案B造型改善｜06-01-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：B，保留原圖。新辮僅稍微後移並延長，依舊是單側粗辮輪廓，頭巾下未讀出環形編髮且未真正解除相似群；衣服與母體仍優良但指定改善無明確淨增益，保留原圖。
+- 生成紀錄：{"id": "06-01-female", "prompt": "Precise localized edit of first reference, existing WanDao School 退潮古董旅裝 outfit sprite. Second image F3 canonical identity reference only, not clothing. Change HAIRSTYLE ONLY: retain original coral cloth headscarf unchanged, including print, volume and draped tie. Arrange the same long silver-lavender hair into a visibly rounded low loop braid under/behind the headscarf beside the rear nape, with the remaining thick braid draping at back and a visible long tail on rear side, not over chest, not cutting off length. Keep front hair wisps and F3 beautiful original face, no headscarf thickening, no new ornaments. Absolutely protect exact sea green overlapping oval lapels, white sleeves, pottery buttons, coral sash, waist pouch, spoon, green trousers, leg wraps, pink buckle boots, existing color, material, pose and hands and silhouette; no redesign. Original nuanced painterly 2D full body realistic fantasy game sprite, sharp natural details, 1024x1536 portrait native output. Genuine transparent RGBA background, no backdrop or haze, no shadows or crop; full head to toe. No text.", "start": "2026-12-26T10:38:31.568Z", "end": "2026-12-26T10:39:28.287Z", "calls": 1, "initial": 1, "repairs": 0, "regeneration": 0, "failures": 0, "self_review": "B候選：巾下後頸低環盤辮結構與長粗辮確實存在，辮移至後側露胸襟；珊瑚巾、陶扣、標本盒及腰匙、服裝保持，臉微銳、色彩稍較飽和，長尾略偏單側，請獨審判斷多樣性淨增益。"}

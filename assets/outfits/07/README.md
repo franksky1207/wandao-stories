@@ -160,3 +160,11 @@
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗0；初次自檢A3/B3/C0/D0、最終自檢A3/B3/C0/D0；獨立初審A5/B1/C0/D0、終審A5/B1/C0/D0。初次生成合格率100.00%。原PNG 12,631,076 bytes，WebP 2,023,288 bytes；12張基本住宅合成加2張追加，共14。生成單元實際起止2026-12-26T04:38:36.303Z～2026-12-26T04:44:02.565Z，其餘時間見上述原始紀錄與整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者2026-12-26 12:56:53正式接受、不補修。
+
+
+### 方案B造型改善｜07-03-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。高後編長辮辨識度明確：後頭束緊、辮尾由肩甲後外側露出，原鬆側浪不再覆肩，銀紫冠和白陶甲、裂紋、鞋手均保留。F3臉部與比例一致。
+- 生成紀錄：{"id": "07-03-female", "prompt": "Localized hairstyle edit, 雷紋白陶衛服. Replace loose waves trailing alongside right arm with a tight high rear braid of the same long silver-lavender hair, anchored on the upper back of head behind existing silver purple open face crown. A discernible long plait trails behind back and briefly visible from beyond rear side of armor, not coming across or penetrating armor. No giant bun or new ornament. Preserve exact original silver purple crown face frame and ceramic porcelain breastplate, shoulder plates, purple cracked glazed finish, black waistcloth, continuous leg armor and pointed boots. Keep whole crown in frame. First image is exact original edit target; second canonical player identity reference ONLY, do not copy its clothes. Retain full identity, face, age, lithesome proportions, hands, stance, footwear, complete original costume colors and original material detail outside specified edits. Full head-to-toe centered 2D semi-realistic hand-painted fantasy game sprite, same 2:3 1024x1536 native portrait, true transparent RGBA, no scenery, shadow, border, glow, cropped parts, text or additional props.", "start": "2026-12-26T10:39:19.397Z", "end": "2026-12-26T10:40:07.325Z", "calls": 1, "initial": 1, "repairs": 0, "regeneration": 0, "failures": 0, "self_review": "A候選：高位後編長辮輪廓清楚，後肩與臂甲遮擋物理合理；銀紫冠及完整陶釉胸肩腿甲黑織物、F3臉、姿勢均高忠實。手腳完整，略微銳化且腿甲紫裂更鮮明，交獨立擇優。"}
+- 正式技術：[1024, 1536]，284146 bytes，SHA256 f3d9321d3d25e1daa65e816e7759fc7be19a8e24ca5e862c5f821ab87d1f5dbc；Alpha逐像素一致，實看深淺底與住宅通過。

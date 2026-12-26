@@ -185,3 +185,11 @@ Architecture academy 'Above the Column Crown', ADVANCED ancient highland archite
 ## 院別統計
 
 首生6、局修2、重製1、工具失敗0；初次自檢A3/B2/C1/D0、最終自檢A4/B2/C0/D0；獨立初審A4/B1/C1/D0、終審A5/B1/C0/D0。原PNG 12,886,295 bytes，WebP 2,114,266 bytes；12張基本住宅合成加8張追加，共20。生成單元實際起止2026-12-26T05:34:38.191Z～2026-12-26T05:43:26.034463+00:00，其餘時間見上述原始紀錄及整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者14:01:59正式接受並結案（B保留）。
+
+
+### 方案B造型改善｜23-02-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。粗辮後移至肩後，原粉色格紗與肩飾完整顯露；臉、色、服裝廓型和半透明材質未見退步。仍可見側辮尾，髮型分類以實圖為準。
+- 生成紀錄：{"id": "23-02-female", "prompt": "Use case: identity-preserve, exact targeted edit of an existing finished fantasy RPG character asset. Image 1 is the original complete outfit and edit target, image 2 is the ONLY character-identity reference F3. Only relocate the existing single silver-lilac braid from the front across her chest to the rear outside edge of her shoulder, naturally descending down to the waist behind her body, still visibly long and braided from the side. Uncover the existing peach pink grid-pattern sheer shoulder overlay and neckline. Precisely retain the original outfit, sheer grid weave and actual translucent external cloth alpha, cream cross-collar gown, earrings, small gold grid hair clasps, sash, shoes, leg stance, arms. Retain same recognizable face, gray-blue eyes, skin, 18-20 adult age, 7–7.5 head anatomy, natural semi-realistic refined painterly style, all non-target areas essentially unchanged. Single character in full front portrait, hands and head and shoes entirely inside original 2:3 composition, native high-res transparent RGBA, actual transparent background and gaps, no glow/haze, shadows, floor, objects or text.", "started": "2026-12-26T10:39:01.092Z", "ended": "2026-12-26T10:39:40.506Z", "calls": 1, "initial": 1, "repairs": 0, "regenerations": 0, "failures": 0, "selfReview": "A: 銀紫髮長辮已後移到肩外後側，前領和粉格透明覆肩完整顯露；原頭飾、配件、母體面貌、手足、姿態及衣形維持。原生1024×1536 RGBA alpha 0–254。待獨審擇優與實景透明驗證。", "source": "exec-72b42a4f-a182-45ac-87f4-1cf38a6f963c.png"}
+- 正式技術：[1024, 1536]，298392 bytes，SHA256 db8f94bf9904917973aabbd52a502d6ee33bd1f4ad0ed06c46205fd0baa30855；Alpha逐像素一致，實看深淺底與住宅通過。

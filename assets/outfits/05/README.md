@@ -218,3 +218,11 @@ Theme 穿進金砂山裡 (Earth academy), advanced rare premium mineral-relief w
 首生6、局修0、重製0、工具失敗0；初次自檢A4/B2/C0/D0、最終自檢A4/B2/C0/D0；獨立初審A5/B1/C0/D0、終審A5/B1/C0/D0。初次生成合格率100.00%。原PNG 11,417,637 bytes，WebP 1,629,962 bytes；12張基本住宅合成加1張追加，共13。生成單元實際起止2026-12-26T12:21:00.986+08:00～2026-12-26T12:26:24+08:00，其餘時間見上述原始紀錄與整批統整。平行工作不加總為牆鐘。六張合格正式匯入；等待外部複核及使用者裁決。
 
 **正式結案：** 第二批2026-12-26 12:36:32外部A通過，使用者接受全部8張B，本院原6張無需補修，圖片及技術資料不變。
+
+
+### 方案B造型改善｜05-02-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。F3長髮及臉部辨識良好；雙側低鬆束由肩後分開，解除原單側粗辮覆蓋上衣；兩卵石袋立體厚緣、扣大小差異、原陶橘青瓷衣體及鞋裙均保留，明確淨增益。
+- 生成紀錄：{"id": "05-02-female", "prompt": "Edit first reference image, exact original game outfit sprite 石廊早餐. Second reference is F3 canonical identity ONLY, never copy its clothing. Keep first reference face, silver lavender hair hue, age, body proportions, head-to-toe standing pose, hands, footwear, square neckline terracotta linen box blouse, sage celadon A line mid length skirt, cream strap flats, and fitted original canvas. Two specific improvements only: make existing two round pebble shaped pockets visibly thick softly rounded pebble silhouette with a raised perimeter seam and gently stuffed linen rim appropriate to original cloth, not actual stone; keep all original buttons, but render large and small existing round stone-like ceramic buttons clearly different sizes with subtle natural stone tone, not more buttons. Replace the side braid with two low loose braids loosely gathered behind neck with same woven hair ring, each long tail subtly visible at left and right from behind shoulder, no childish high twin ponytails, no extra ornament, preserve full length. Keep natural front wisps, expressive F3 face, precise original clothing design, proportions. True transparent RGBA background, no shadow/backdrop/glow, complete hair and shoes, 1024x1536 portrait native, high fidelity detailed painterly original quality. No text.", "start": "2026-12-26T10:38:22.703Z", "end": "2026-12-26T10:39:12.286Z", "calls": 1, "initial": 1, "repairs": 0, "regeneration": 0, "failures": 0, "self_review": "A候選：兩袋凸厚圓弧縫、大小釦與石色清楚；後雙束尾長且方領更明確，臉與罩衫裙鞋輪廓保持，姿態略微變化但手足完整；雙髮環有細微與原單環不同，未新添装飾。交獨立擇優。"}
+- 正式技術：[1024, 1536]，239336 bytes，SHA256 8dd1409386824d98bf942b32c694e12e39823188f0d5fd0121babc06bcca8ad5；Alpha逐像素一致，實看深淺底與住宅通過。

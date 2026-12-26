@@ -228,3 +228,11 @@ Create a NEW single full-body front-facing transparent RGBA portrait sprite for 
 首生6、局修0、重製0、工具失敗0；初次自檢A3/B3/C0/D0、最終自檢A3/B3/C0/D0；獨立初審A4/B2/C0/D0、終審A4/B2/C0/D0。初次生成合格率100.00%。原PNG 11,534,085 bytes，WebP 1,724,080 bytes；12張基本住宅合成加2張追加，共14。生成單元實際起止2026-12-26T04:20:35.540Z～2026-12-26T04:26:08.040196+00:00，其餘時間見上述原始紀錄與整批統整。平行工作不加總為牆鐘。六張合格正式匯入；等待外部複核及使用者裁決。
 
 **正式結案：** 第二批2026-12-26 12:36:32外部A通過，使用者接受全部8張B，本院原6張無需補修，圖片及技術資料不變。
+
+
+### 方案B造型改善｜03-02-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。低背束明確，雨衣帽口、頸肩及右上透明外罩不再被長髮遮，衣型、青腰帶、橙靴及透料均保持，F3面貌穩定；淨增益。正式採用仍需合成確認腿旁/後襬透料。
+- 生成紀錄：{"id": "03-02-female", "tool": "OpenAI ImageGen", "start": "2026-12-26T10:38:30Z", "end": "2026-12-26T10:39:58Z", "timestamp_note": "approx observed; script exact timestamps retained and updated when generation cell returns", "prompt": "Use case: identity-preserve edit for a finished fantasy game character asset. Image 1 is the ORIGINAL approved edit target and design authority; image 2 is the official character base solely for face, eye color, hair color, identity and anatomy. Retain original high-quality semi-realistic painted 2D RPG style and same facial identity, expression, age, body proportion, hands and feet, full straight-on pose. Match original palette, fabric detail, light, costume silhouette, non-target parts and exact full-height framing with some transparent margin. Do not copy base clothing, no redesign. True transparent RGBA background including gaps, no checkerboard, glow, backdrop, shadow ground, labels or watermark. Native portrait 2:3, full head-to-toe, uncropped.\nChange hairstyle only: make a clearly rear-centred long low ponytail tied at nape, long hair behind back with subtle visible lower tail along side of waist, not a mass flung over one shoulder. Preserve existing lowered transparent hood mouth and rim fully visible, orange drawstrings and boots, teal belt and all translucent coat construction. Maintain actual translucent raincoat material and correct alpha, not opaque silver fabric.", "initial": 1, "local_edit": 0, "regeneration": 0, "tool_failure": 0, "calls": 1, "self_grade": "A", "self_review": "低背馬尾令透明帽口外緣可讀，原雨衣與靴保持。"}
+- 正式技術：[1024, 1536]，249122 bytes，SHA256 db7e716b5135d88d780e4ece5989a5cf4b952788eb74aa613b21204ec5968e27；Alpha逐像素一致，實看深淺底與住宅通過。
