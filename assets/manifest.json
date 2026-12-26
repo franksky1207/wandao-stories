@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items登記實際存在且已驗證可解碼素材；原422張154,356,638 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第六批31～40院滾動量產，已正式匯入8／10院（31,32,33,34,35,36,37,39）、48／60張；累計228／240張、114／120主題、38／40院，主表470筆共169,527,454 bytes。前五批01～30外部A與使用者正式結案；第六批待整批橫向與外部複核；正式全校橫向研究未授權。 配置索引不鎖定遊戲執行schema。",
+  "purpose": "items登記實際存在且已驗證可解碼素材；原422張154,356,638 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第六批31～40院滾動量產，已正式匯入9／10院（31,32,33,34,35,36,37,38,39）、54／60張；累計234／240張、117／120主題、39／40院，主表476筆共171,269,994 bytes。前五批01～30外部A與使用者正式結案；第六批待整批橫向與外部複核；正式全校橫向研究未授權。 配置索引不鎖定遊戲執行schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -19804,6 +19804,270 @@
         "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
         "report": "assets/outfits/39/README.md",
         "note": "F3原臉銀紫長髮兩側向後鬆束絲帶；赭玫瑰絲絨方圓領寬袖、自然腰線鐘形至踝裙，乳茶中軸由胸腹自然延至裙腳寬闊無紋，深葡萄兩側花枝錦由外緣密至中心漸疏，絲緞留白成真正高價織藝。襪與鞋前素面清楚，手足透明輪廓優良。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-38-01-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/38/01/male-front.webp",
+      "name": "借一步給我",
+      "academyNumber": "38",
+      "themeId": "outfit-38-01",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 308652,
+      "sha256": "81fbb3cc998ae2b46bb7321a4ae02fcf82be2e02855fb2de681da2ec0635465f",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2030264,
+        "originalSha256": "f7cf9c4e999d3861dbaf7edfca0da8f95f0355f930acc176a630542610957869",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/38/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/38/README.md",
+        "note": "茶黑泡袖交襟、土赭雙腰布、大褶膝褲、青綠纏腿與棕鞋，實縫袖帶與頭繩，M3扶腰活動感清楚。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-38-01-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/38/01/female-front.webp",
+      "name": "借一步給我",
+      "academyNumber": "38",
+      "themeId": "outfit-38-01",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 289002,
+      "sha256": "35f51fb2b29078896f8eaf00c61e0c8c8c914ea7bbaaa34e1cac3177d6606f6d",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1946018,
+        "originalSha256": "8c3a08910a6d026c538c1f2432f31da3e737144bf30574367920defe8cfb8316",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/38/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/38/README.md",
+        "note": "土紅無袖交襟、茶黑臂套白帶、青綠廣腿裹褲與粗白腰帶、棕靴，F3高馬尾保身分。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-38-02-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/38/02/male-front.webp",
+      "name": "岩邊稽古服",
+      "academyNumber": "38",
+      "themeId": "outfit-38-02",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 224042,
+      "sha256": "c04756d3fcc7c3dd3b0f08c45fdf36db1714d24015a80f0e0d38bf6c3f340a03",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1762598,
+        "originalSha256": "6173b4aac54b4063b321f019f621eeabfccfbe779d13281da9aebb71c38ee3ec",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/38/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/38/README.md",
+        "note": "深青短交襟、赤束腰、灰窄褲斜向膝縫及軟包鞋，拳術便服簡潔合理，手扶腰未遮核心。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-38-02-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/38/02/female-front.webp",
+      "name": "岩邊稽古服",
+      "academyNumber": "38",
+      "themeId": "outfit-38-02",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 220360,
+      "sha256": "98775585e1c3e20dfb4f1b45e3c966f5d5ff08b668af5fd4481dfcb8d6f712d5",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1726225,
+        "originalSha256": "c6a69bf5c008ef18a54a9586f917c75bf2be543639081ada9d19685b5f99a6f0",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/38/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/38/README.md",
+        "note": "石灰短交襟、赤腰、青寬褲與青軟鞋，F3新盤髮不變臉，與男共享訓練衣但褲幅差異獨立。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-38-03-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/38/03/male-front.webp",
+      "name": "赤峽百札甲",
+      "academyNumber": "38",
+      "themeId": "outfit-38-03",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 370450,
+      "sha256": "5fabde1b0dae319bfc9400296947b8bee070ff5f60548148b3bc152073c2879d",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2209459,
+        "originalSha256": "279892349d09d31ceadbbc0089bb6b237ab2a8e6e0777293ac8d24fbb1ad4f39",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/38/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/38/README.md",
+        "note": "開面低冠、深紫札胸、方肩多層槍灰鎧與四幅膝甲、青束褲、銀黑靴，鐵片穿繩受力清楚；冠頂1px、鞋底3px距邊仍完整（α≥128不觸邊），安全邊窄B。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-38-03-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/38/03/female-front.webp",
+      "name": "赤峽百札甲",
+      "academyNumber": "38",
+      "themeId": "outfit-38-03",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 330034,
+      "sha256": "4a91c6efee5e88983512feac2c5f4fcb9eb08eb24e166967f15e0f2f6af4f6e5",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2031257,
+        "originalSha256": "bec57dd28977a8e2c94adbe1fc94d742c5142f74b9d610342e5c0253e6956862",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/38/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/38/README.md",
+        "note": "高辮開面冠、黝紫扣合札胸與玉青圓肩、雙腿分離甲筒和赤泥內褲，膝與尖銀靴完整；冠頂2px距邊且未切，B安全邊。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
       }
     }
   ]
