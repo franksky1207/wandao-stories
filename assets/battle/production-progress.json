@@ -1,0 +1,24 @@
+{
+  "project": "萬道學園｜戰鬥美術四批量產",
+  "authorization_local": "2026-12-27 00:00:31 +08:00",
+  "baseline": "a124bc1b5962fe3982da9dd0eabd5cad3e446569",
+  "status": "in_progress",
+  "active_batch": 1,
+  "lease": {
+    "owner": "battle-prod-20261226160300978",
+    "heartbeat_utc": "2026-12-26T16:03:00.978Z",
+    "expires_utc": "2026-12-26T16:48:00.978Z"
+  },
+  "schedule": {
+    "first": "2026-12-27 05:30 +08:00",
+    "interval": "hourly",
+    "verified_active": true,
+    "stop_condition": "342張及全校橫向改善結案完成"
+  },
+  "formal_count_at_start": 18,
+  "existing_total_at_start": 864,
+  "units": [],
+  "batches": [],
+  "interruption_history": [],
+  "notes": "原846非戰鬥及18試作SHA禁止修改；只更新正式配置/主表，進度依實際遠端及私人Library證據承接。單一主協調者CAS提交；若lease逾時且原任務已停，CAS接管。"
+}
