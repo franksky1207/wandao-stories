@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；226完成／116待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；230完成／112待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -18033,7 +18033,7 @@
     {
       "id": "battle-boss-29",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/29.webp",
       "number": 29,
       "name": "灰穹蠶后",
@@ -18050,12 +18050,82 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "纖維天然亂紋及成對節足無左右要求。"
+      "mirror_note": "纖維天然亂紋及成對節足無左右要求。",
+      "visible_bbox": [
+        9,
+        9,
+        573,
+        478
+      ],
+      "anchor": {
+        "x": 251.52,
+        "y": 365.44
+      },
+      "shadow": {
+        "width": 0.87,
+        "height": 0.26,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          48.48,
+          285.71
+        ],
+        [
+          93.6,
+          332.61
+        ],
+        [
+          161.28,
+          384.2
+        ],
+        [
+          245.88,
+          417.03
+        ],
+        [
+          369.96,
+          473.31
+        ]
+      ],
+      "anchor_note": "低長弧軀、連續絲織多節半穹及雙葉頭帽，五處可見短足（其他位於遮擋側），雜紫、素麻與深葉材質清楚，非普通硬甲節肢。",
+      "floating_offset": 0,
+      "width": 582,
+      "height": 487,
+      "format": "WebP",
+      "bytes": 128910,
+      "sha256": "39ff329ffb1341276f817d6d8db00fc2863a7523d5e1353b53e8a84fe7ae3798",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "5f193f255da4b32706bb38de9886034fee48ceb7ae61b9f16ae4aeeb56381379",
+        "crop": [
+          0,
+          0,
+          709,
+          566
+        ],
+        "normalized_png_sha256": "8c5d02d19aa4936ca992d0b799ed39ede79258f67d73c252d31f3c7bf2c731ca",
+        "evidence": "WanDao-Battle-B3-boss-29-32.zip",
+        "evidence_sha256": "6b818e80348f36bbe1f45c59da8306ab421605168493e0e5a86d7bfcd3a160ac",
+        "candidate_sha256": "39ff329ffb1341276f817d6d8db00fc2863a7523d5e1353b53e8a84fe7ae3798"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "低長弧軀、連續絲織多節半穹及雙葉頭帽，五處可見短足（其他位於遮擋側），雜紫、素麻與深葉材質清楚，非普通硬甲節肢。"
     },
     {
       "id": "battle-boss-30",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/30.webp",
       "number": 30,
       "name": "摩納・棘冠燈影",
@@ -18072,12 +18142,61 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "沒有獨特左右標誌，冠為平滑大鈍瓣，可鏡像。"
+      "mirror_note": "沒有獨特左右標誌，冠為平滑大鈍瓣，可鏡像。",
+      "visible_bbox": [
+        11,
+        11,
+        414,
+        548
+      ],
+      "anchor": {
+        "x": 224.59,
+        "y": 545.31
+      },
+      "shadow": {
+        "width": 0.68,
+        "height": 0.17,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "青綠厚柱燈形身體、上下雙層冠鰭和四根短鬚完整，中央橙色面核有兩小眼裂而非原規劃單大眼形，仍維持橙面識別點及鮮明氣勢；視角略近正面但有頂面與右側形體，列B保留。",
+      "floating_offset": 0.15,
+      "width": 425,
+      "height": 559,
+      "format": "WebP",
+      "bytes": 97198,
+      "sha256": "549e37488551bb7be2a4eedb66e527f51b31a83e990716a786c855de61be45da",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "5f193f255da4b32706bb38de9886034fee48ceb7ae61b9f16ae4aeeb56381379",
+        "crop": [
+          709,
+          0,
+          1312,
+          566
+        ],
+        "normalized_png_sha256": "22e1ecd68f54c20e1f07c0aad8f563022c6d1553f9aceee0b22104f47efda93b",
+        "evidence": "WanDao-Battle-B3-boss-29-32.zip",
+        "evidence_sha256": "6b818e80348f36bbe1f45c59da8306ab421605168493e0e5a86d7bfcd3a160ac",
+        "candidate_sha256": "549e37488551bb7be2a4eedb66e527f51b31a83e990716a786c855de61be45da"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "青綠厚柱燈形身體、上下雙層冠鰭和四根短鬚完整，中央橙色面核有兩小眼裂而非原規劃單大眼形，仍維持橙面識別點及鮮明氣勢；視角略近正面但有頂面與右側形體，列B保留。"
     },
     {
       "id": "battle-boss-31",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/31.webp",
       "number": 31,
       "name": "重繪・伊茲拉",
@@ -18094,12 +18213,70 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": false,
-      "mirror_note": "半覆大型披片和露出鱗頸的左右反差為核心身分特徵，固定方向。"
+      "mirror_note": "半覆大型披片和露出鱗頸的左右反差為核心身分特徵，固定方向。",
+      "visible_bbox": [
+        12,
+        12,
+        391,
+        600
+      ],
+      "anchor": {
+        "x": 205.29,
+        "y": 564.72
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.18,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          140.86,
+          594.12
+        ],
+        [
+          330.36,
+          547.08
+        ]
+      ],
+      "anchor_note": "椎榫狀頭殼、斜矩形甲肩、鱗頸及不對稱印布披幅與雙三趾足完整；較09/24側肩飾明確不同，保留不鏡像。",
+      "floating_offset": 0,
+      "width": 403,
+      "height": 612,
+      "format": "WebP",
+      "bytes": 109220,
+      "sha256": "b9c7cb524a0d63205de74d9e3abb4ad68f7eda2c99c5602437a284d2e061895e",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "5f193f255da4b32706bb38de9886034fee48ceb7ae61b9f16ae4aeeb56381379",
+        "crop": [
+          0,
+          566,
+          563,
+          1199
+        ],
+        "normalized_png_sha256": "c98f65ce424f2596d280106ad9000d4364d761bb6770df9d86a9e99d21da2a52",
+        "evidence": "WanDao-Battle-B3-boss-29-32.zip",
+        "evidence_sha256": "6b818e80348f36bbe1f45c59da8306ab421605168493e0e5a86d7bfcd3a160ac",
+        "candidate_sha256": "b9c7cb524a0d63205de74d9e3abb4ad68f7eda2c99c5602437a284d2e061895e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "椎榫狀頭殼、斜矩形甲肩、鱗頸及不對稱印布披幅與雙三趾足完整；較09/24側肩飾明確不同，保留不鏡像。"
     },
     {
       "id": "battle-boss-32",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/32.webp",
       "number": 32,
       "name": "弧梯・青銅蛛母",
@@ -18116,7 +18293,85 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "腳和對稱階梯背殼可鏡像；無文字。"
+      "mirror_note": "腳和對稱階梯背殼可鏡像；無文字。",
+      "visible_bbox": [
+        10,
+        10,
+        661,
+        494
+      ],
+      "anchor": {
+        "x": 315.97,
+        "y": 382.68
+      },
+      "shadow": {
+        "width": 0.94,
+        "height": 0.32,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          39.3,
+          295.56
+        ],
+        [
+          88.12,
+          343.96
+        ],
+        [
+          166.24,
+          402.04
+        ],
+        [
+          224.83,
+          445.6
+        ],
+        [
+          328.99,
+          479.48
+        ],
+        [
+          491.74,
+          489.16
+        ],
+        [
+          628.45,
+          416.56
+        ]
+      ],
+      "anchor_note": "三層弧階銅褐殼、弓形外張足、方榫承重腳與無鉗前弧肢，寬低多足結構可辨；斜前透視下遠側足被遮擋，七處可見落點。",
+      "floating_offset": 0,
+      "width": 671,
+      "height": 504,
+      "format": "WebP",
+      "bytes": 137216,
+      "sha256": "fedea19dbcc732887ae96093ac63c108a6e3ca4fcd976118da464fbbdcdba759",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "5f193f255da4b32706bb38de9886034fee48ceb7ae61b9f16ae4aeeb56381379",
+        "crop": [
+          563,
+          566,
+          1312,
+          1199
+        ],
+        "normalized_png_sha256": "f575c3d87a7a23332afde81b43e6e0027f4c5760be3c8da36da500e28fb0673d",
+        "evidence": "WanDao-Battle-B3-boss-29-32.zip",
+        "evidence_sha256": "6b818e80348f36bbe1f45c59da8306ab421605168493e0e5a86d7bfcd3a160ac",
+        "candidate_sha256": "fedea19dbcc732887ae96093ac63c108a6e3ca4fcd976118da464fbbdcdba759"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "三層弧階銅褐殼、弓形外張足、方榫承重腳與無鉗前弧肢，寬低多足結構可辨；斜前透視下遠側足被遮擋，七處可見落點。"
     },
     {
       "id": "battle-boss-33",
