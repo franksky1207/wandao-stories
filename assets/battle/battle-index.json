@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；277完成／65待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；278完成／64待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -21855,7 +21855,7 @@
     {
       "id": "battle-background-19",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/19.webp",
       "number": 19,
       "name": "紫黯玻粒原",
@@ -21873,7 +21873,28 @@
         "trial_source": null
       },
       "stage_from": 181,
-      "stage_to": 190
+      "stage_to": 190,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 157332,
+      "sha256": "174ff350abd1015f5abb02cbc6b0b80c8c366832e5436194d06a353f834f8446",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "source.png",
+        "source_sha256": "5f58fb6c77c2f144f87a07f84d820af72b731499d46dd437573ff994f77d4aeb",
+        "evidence": "WanDao-Battle-B4-bg-19.zip",
+        "evidence_sha256": "fe1d573a461fedfb95100ea645fe1a35b20a11eb922bc8fbfd4635ed9d5d594b",
+        "candidate_sha256": "174ff350abd1015f5abb02cbc6b0b80c8c366832e5436194d06a353f834f8446"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "墨紫灰細礫與不發光深紫玻質低岩，細灰褐與少量淡石斑；比12紫灰菌絮地更深且無菌叢，角落玻岩辨識，中央平坦開闊。Q90原圖對照、360/720角色實景合成均可辨。"
     },
     {
       "id": "battle-background-20",

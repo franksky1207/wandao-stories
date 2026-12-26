@@ -6,8 +6,8 @@
   "active_batch": 4,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T16:57:17.371Z",
-    "expires_utc": "2026-12-26T17:42:17.371Z"
+    "heartbeat_utc": "2026-12-26T16:57:52.373Z",
+    "expires_utc": "2026-12-26T17:42:52.373Z"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
@@ -2973,6 +2973,29 @@
       ],
       "parent": "edc567379c8736bfb5475023335f1320ba503984",
       "review": "生成者自檢及主協調者實際圖像比對通過"
+    },
+    {
+      "unit": "bg-19",
+      "batch": 4,
+      "started_at": "2026-12-27T00:51:33+08:00\n",
+      "ended_at": "2026-12-27T00:57:13+08:00",
+      "first": 1,
+      "repair": 0,
+      "regenerate": 0,
+      "failed": 0,
+      "evidence": {
+        "name": "WanDao-Battle-B4-bg-19.zip",
+        "sha256": "fe1d573a461fedfb95100ea645fe1a35b20a11eb922bc8fbfd4635ed9d5d594b"
+      },
+      "assets": [
+        {
+          "id": "battle-background-19",
+          "sha256": "174ff350abd1015f5abb02cbc6b0b80c8c366832e5436194d06a353f834f8446",
+          "grade": "A"
+        }
+      ],
+      "parent": "42fadea1809edda811c8bc5929943bdf3a4d7c8e",
+      "review": "生成者自檢及主協調者實際圖像比對通過"
     }
   ],
   "batches": [
@@ -3062,5 +3085,5 @@
     }
   ],
   "notes": "原846非戰鬥及18試作SHA禁止修改；只更新正式配置/主表，進度依實際遠端及私人Library證據承接。單一主協調者CAS提交；若lease逾時且原任務已停，CAS接管。",
-  "formal_count": 277
+  "formal_count": 278
 }
