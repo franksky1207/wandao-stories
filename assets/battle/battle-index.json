@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；176完成／166待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；182完成／160待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -6471,7 +6471,7 @@
     {
       "id": "battle-player-15-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/15/01/male-battle.webp",
       "name": "少一角的貓",
       "academy": "15",
@@ -6483,12 +6483,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        17,
+        17,
+        331,
+        871
+      ],
+      "anchor": {
+        "x": 169.5,
+        "y": 830.5
+      },
+      "shadow": {
+        "width": 0.86465,
+        "height": 0.116429,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          73,
+          861
+        ],
+        [
+          266,
+          800
+        ]
+      ],
+      "anchor_note": "棕帽與米白袖、斜缺角圍袍露藍補布、棕褲灰靴原樣維持，後背縫線合理；帽前缺角因視角不易辨明，B。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 348,
+      "height": 888,
+      "format": "WebP",
+      "bytes": 108598,
+      "sha256": "b5f96d5faa93903b3479ed6a4e6007dad96454009a9d6497ece5b59447c9ff96",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "0164a42d2c3f8ce7ed4cd77931acd8574eaf00600881ba58f7c69092899ea534",
+        "crop": [
+          0,
+          0,
+          579,
+          887
+        ],
+        "normalized_png_sha256": "ae1331a893e5cde83843989eef5eeeedee8c68565e14010d528103105064fd7a",
+        "evidence": "WanDao-Battle-B2-15-male.zip",
+        "evidence_sha256": "eb68afd715832a796ed6da7bf211902da42775f71fbccf95af93a693da0d46fa",
+        "candidate_sha256": "b5f96d5faa93903b3479ed6a4e6007dad96454009a9d6497ece5b59447c9ff96"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "棕帽與米白袖、斜缺角圍袍露藍補布、棕褲灰靴原樣維持，後背縫線合理；帽前缺角因視角不易辨明，B。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-15-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/15/01/female-battle.webp",
       "name": "少一角的貓",
       "academy": "15",
@@ -6500,12 +6558,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        18,
+        18,
+        416,
+        895
+      ],
+      "anchor": {
+        "x": 225.5,
+        "y": 859.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          99,
+          880
+        ],
+        [
+          352,
+          839
+        ]
+      ],
+      "anchor_note": "原包衣灰布、橘紅束帶與貓咪圍裙辨識完整，圍裙圖案於後背有視覺轉譯，B可採。",
+      "floating_offset": 0,
+      "width": 434,
+      "height": 913,
+      "format": "WebP",
+      "bytes": 144054,
+      "sha256": "b9f1e26092ce2b84f789c1ec001a8ac0cf3959f73a227da4feb1c8e5d3d042e8",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "cd2af45d2d76e965c8b8dc0265f746716741441e18e68b0ecf716dde459ff991",
+        "crop": [
+          0,
+          0,
+          596,
+          887
+        ],
+        "normalized_png_sha256": "fa34b414ed39a63f4d4ba08b24ca020861c5cdaa9e9fc7df174f00b346b5f181",
+        "evidence": "WanDao-Battle-B2-15-female.zip",
+        "evidence_sha256": "3d6b78a12ce80029d35b7dd828e992c3cc8ba91b106d524d6215610a3d115663",
+        "candidate_sha256": "b9f1e26092ce2b84f789c1ec001a8ac0cf3959f73a227da4feb1c8e5d3d042e8"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "原包衣灰布、橘紅束帶與貓咪圍裙辨識完整，圍裙圖案於後背有視覺轉譯，B可採。"
     },
     {
       "id": "battle-player-15-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/15/02/male-battle.webp",
       "name": "穿一身別人的窗",
       "academy": "15",
@@ -6517,12 +6633,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        17,
+        17,
+        338,
+        869
+      ],
+      "anchor": {
+        "x": 167,
+        "y": 829
+      },
+      "shadow": {
+        "width": 0.854361,
+        "height": 0.096643,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          70,
+          851
+        ],
+        [
+          264,
+          807
+        ]
+      ],
+      "anchor_note": "煙紫窗片及蜜橙襟、左右異構肩片、青袖和綠靴維持，窗片金色小格清晰，斜襟的長側轉向正確。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 355,
+      "height": 886,
+      "format": "WebP",
+      "bytes": 113470,
+      "sha256": "964aea86f4ee9bf582df4ca46f72a6cb51d95ac647bc82fedf051bc533a7366e",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "0164a42d2c3f8ce7ed4cd77931acd8574eaf00600881ba58f7c69092899ea534",
+        "crop": [
+          579,
+          0,
+          1149,
+          887
+        ],
+        "normalized_png_sha256": "68d119d703290a7ce74d725619cd742cfac8d217903cf9634ea3528fe97c9767",
+        "evidence": "WanDao-Battle-B2-15-male.zip",
+        "evidence_sha256": "eb68afd715832a796ed6da7bf211902da42775f71fbccf95af93a693da0d46fa",
+        "candidate_sha256": "964aea86f4ee9bf582df4ca46f72a6cb51d95ac647bc82fedf051bc533a7366e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "煙紫窗片及蜜橙襟、左右異構肩片、青袖和綠靴維持，窗片金色小格清晰，斜襟的長側轉向正確。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-15-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/15/02/female-battle.webp",
       "name": "穿一身別人的窗",
       "academy": "15",
@@ -6534,12 +6708,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        18,
+        18,
+        413,
+        896
+      ],
+      "anchor": {
+        "x": 225,
+        "y": 863.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          99,
+          883
+        ],
+        [
+          351,
+          844
+        ]
+      ],
+      "anchor_note": "原橄欖絲綢上身、紫金拼片、窗格刺繡及鞋靴完整，金髮飾與銀長髮忠實。",
+      "floating_offset": 0,
+      "width": 431,
+      "height": 914,
+      "format": "WebP",
+      "bytes": 142932,
+      "sha256": "95dec01f8bed99a3a42f2058bc568da9e98c0997fc274b20c2c5d3b5db8a6bc5",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "cd2af45d2d76e965c8b8dc0265f746716741441e18e68b0ecf716dde459ff991",
+        "crop": [
+          596,
+          0,
+          1125,
+          887
+        ],
+        "normalized_png_sha256": "70af3306db4146de2baced671ce68470af9e9880ef820b78fc565013f58fc829",
+        "evidence": "WanDao-Battle-B2-15-female.zip",
+        "evidence_sha256": "3d6b78a12ce80029d35b7dd828e992c3cc8ba91b106d524d6215610a3d115663",
+        "candidate_sha256": "95dec01f8bed99a3a42f2058bc568da9e98c0997fc274b20c2c5d3b5db8a6bc5"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "原橄欖絲綢上身、紫金拼片、窗格刺繡及鞋靴完整，金髮飾與銀長髮忠實。"
     },
     {
       "id": "battle-player-15-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/15/03/male-battle.webp",
       "name": "每個人記得一塊藍",
       "academy": "15",
@@ -6551,12 +6783,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        17,
+        17,
+        386,
+        878
+      ],
+      "anchor": {
+        "x": 168,
+        "y": 824
+      },
+      "shadow": {
+        "width": 0.792005,
+        "height": 0.119332,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          68,
+          856
+        ],
+        [
+          268,
+          792
+        ]
+      ],
+      "anchor_note": "巨闊靛藍雙腿和寬袖、霜白斜向織紋、厚底方頭白灰鞋全輪廓完整，無交格與透底異常。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 403,
+      "height": 895,
+      "format": "WebP",
+      "bytes": 116834,
+      "sha256": "1f38fcd700dd84b943a6fc831e2d3b727277679358734a0e08a4002343110e92",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "0164a42d2c3f8ce7ed4cd77931acd8574eaf00600881ba58f7c69092899ea534",
+        "crop": [
+          1149,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "e2a2d21fc288cc3a7578a0d7e64283c64cb327afdb053ff2d4910611a90be887",
+        "evidence": "WanDao-Battle-B2-15-male.zip",
+        "evidence_sha256": "eb68afd715832a796ed6da7bf211902da42775f71fbccf95af93a693da0d46fa",
+        "candidate_sha256": "1f38fcd700dd84b943a6fc831e2d3b727277679358734a0e08a4002343110e92"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "巨闊靛藍雙腿和寬袖、霜白斜向織紋、厚底方頭白灰鞋全輪廓完整，無交格與透底異常。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-15-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/15/03/female-battle.webp",
       "name": "每個人記得一塊藍",
       "academy": "15",
@@ -6568,7 +6858,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        18,
+        18,
+        578,
+        898
+      ],
+      "anchor": {
+        "x": 284,
+        "y": 877
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          143,
+          892
+        ],
+        [
+          425,
+          862
+        ]
+      ],
+      "anchor_note": "灰紫廣裙的銀灰織紋與半透明泡袖完整；長裙自然覆遠腳大部分，鞋跟仍可見非裁切，B可採。",
+      "floating_offset": 0,
+      "width": 596,
+      "height": 916,
+      "format": "WebP",
+      "bytes": 190638,
+      "sha256": "298214973a4c6121377047234c2fae5f442efbb11edb6f290749b5d0b163e0c4",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "cd2af45d2d76e965c8b8dc0265f746716741441e18e68b0ecf716dde459ff991",
+        "crop": [
+          1125,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "16dd053c392fd3d07c5d2cf0f950967013ba895fe9b7f3b3740360ee56cb957c",
+        "evidence": "WanDao-Battle-B2-15-female.zip",
+        "evidence_sha256": "3d6b78a12ce80029d35b7dd828e992c3cc8ba91b106d524d6215610a3d115663",
+        "candidate_sha256": "298214973a4c6121377047234c2fae5f442efbb11edb6f290749b5d0b163e0c4"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "灰紫廣裙的銀灰織紋與半透明泡袖完整；長裙自然覆遠腳大部分，鞋跟仍可見非裁切，B可採。"
     },
     {
       "id": "battle-player-16-01-male",
