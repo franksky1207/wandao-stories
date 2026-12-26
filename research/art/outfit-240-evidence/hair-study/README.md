@@ -1,6 +1,6 @@
 # 女性髮型多樣性專項補充研究證據
 
-主權威：[全校120款造型橫向美術研究](../../全校120款造型橫向美術研究.md)。基準main [bd973986](https://github.com/franksky1207/wandao-stories/commit/bd9739860c41615da3d61c8613e3131bc33b7c36)。原240圖正式研究外部A通過、使用者裁決原14張試作、3張低效益P3保留；原P級不覆蓋。新增H研究未施工。
+主權威：[全校120款造型橫向美術研究](../../全校120款造型橫向美術研究.md)。基準main [bd973986](https://github.com/franksky1207/wandao-stories/commit/bd9739860c41615da3d61c8613e3131bc33b7c36)。原240圖正式研究外部A通過、使用者裁決原14張試作、3張低效益P3保留；原P級不覆蓋。新增H研究當時未施工；其後方案B已正式試作、擇優及結案，見[合併改善證據](../combined-improvement/README.md)。
 
 - [A原始60逐圖](A/review.tsv)、[A120髮型分類](A/hair120.tsv)、[A摘要](A/summary.md)。
 - [B原始60逐圖](B/review.tsv)、[B120髮型分類](B/hair120.tsv)、[B摘要](B/summary.md)。
