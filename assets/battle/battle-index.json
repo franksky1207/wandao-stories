@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；326完成／16待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；332完成／10待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -15067,7 +15067,7 @@
     {
       "id": "battle-player-34-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/34/01/male-battle.webp",
       "name": "爛尾館散場",
       "academy": "34",
@@ -15079,12 +15079,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        397,
+        872
+      ],
+      "anchor": {
+        "x": 235,
+        "y": 835.5
+      },
+      "shadow": {
+        "width": 0.934211,
+        "height": 0.125702,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          105,
+          870
+        ],
+        [
+          365,
+          801
+        ]
+      ],
+      "anchor_note": "奶白直身棉罩衫、石青截斷帶與磚橘錯接面確為平縫異色裁片，深藍窄褲及白襪黑鞋維持。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 414,
+      "height": 889,
+      "format": "WebP",
+      "bytes": 99720,
+      "sha256": "fefe6515d1ecdf14f06562d1b1804e29fd2637f177fdefe347439faf52c61452",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "c207a8a0b41ca26b230a89184a22d9c4f3114b26ac67d7015dbe8d182f7c4bdd",
+        "crop": [
+          0,
+          0,
+          568,
+          887
+        ],
+        "normalized_png_sha256": "1b75c835d8fa6c79528cf4198ff54fd3a188fe2d3c0470a01b4bc240bf02061b",
+        "evidence": "WanDao-Battle-B4-34-male.zip",
+        "evidence_sha256": "2b0bbeff071599ade02bb6d8d36555eafbdc41e35df1954bc4a1705492dd770e",
+        "candidate_sha256": "fefe6515d1ecdf14f06562d1b1804e29fd2637f177fdefe347439faf52c61452"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "奶白直身棉罩衫、石青截斷帶與磚橘錯接面確為平縫異色裁片，深藍窄褲及白襪黑鞋維持。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-34-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/34/01/female-battle.webp",
       "name": "爛尾館散場",
       "academy": "34",
@@ -15096,12 +15154,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        20,
+        20,
+        416,
+        995
+      ],
+      "anchor": {
+        "x": 224.5,
+        "y": 962
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          93,
+          978
+        ],
+        [
+          356,
+          946
+        ]
+      ],
+      "anchor_note": "奶白幾何簡約裙、深藍色塊與橘紅寬條、灰襪黑鞋保持簡潔忠實，長髮完整。",
+      "floating_offset": 0,
+      "width": 436,
+      "height": 1015,
+      "format": "WebP",
+      "bytes": 110234,
+      "sha256": "7d627b335d668c34eddd908c8d0e1abd0387cc58ca6bb2d1c9e20354ad65d48e",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "2f439b9e216417854e33c4871e857d1577e3e9ab190ff7ed58f3436642a5cc32",
+        "crop": [
+          0,
+          0,
+          494,
+          1024
+        ],
+        "normalized_png_sha256": "6ba5e815f5445237d067e1bfb8bf9bd8ee15d4c5630d73d6df83ebe67144f9a2",
+        "evidence": "WanDao-Battle-B4-34-female.zip",
+        "evidence_sha256": "fa48138d3b51eb6903ab860e85ff88ae83284fa86fcd8b85627206d500f8defd",
+        "candidate_sha256": "7d627b335d668c34eddd908c8d0e1abd0387cc58ca6bb2d1c9e20354ad65d48e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "奶白幾何簡約裙、深藍色塊與橘紅寬條、灰襪黑鞋保持簡潔忠實，長髮完整。"
     },
     {
       "id": "battle-player-34-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/34/02/male-battle.webp",
       "name": "翻頁商旅",
       "academy": "34",
@@ -15113,12 +15229,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        461,
+        882
+      ],
+      "anchor": {
+        "x": 236,
+        "y": 850
+      },
+      "shadow": {
+        "width": 0.853604,
+        "height": 0.114364,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          102,
+          880
+        ],
+        [
+          370,
+          820
+        ]
+      ],
+      "anchor_note": "苔綠尖肩披、厚重書頁般多層錯落衣幅與棗紅膝褲、灰繩綁護腿棕靴、側袋皆忠實；背部可讀。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 478,
+      "height": 899,
+      "format": "WebP",
+      "bytes": 143776,
+      "sha256": "9c40f505496c70c1ca6ae8312619ad883a120aa057bb16a3b9affeaafd3e4511",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "c207a8a0b41ca26b230a89184a22d9c4f3114b26ac67d7015dbe8d182f7c4bdd",
+        "crop": [
+          568,
+          0,
+          1153,
+          887
+        ],
+        "normalized_png_sha256": "3cf8e809e157eb23c1aaf1c51fe59c652758c97ef338dcaf56673ace449203e2",
+        "evidence": "WanDao-Battle-B4-34-male.zip",
+        "evidence_sha256": "2b0bbeff071599ade02bb6d8d36555eafbdc41e35df1954bc4a1705492dd770e",
+        "candidate_sha256": "9c40f505496c70c1ca6ae8312619ad883a120aa057bb16a3b9affeaafd3e4511"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "苔綠尖肩披、厚重書頁般多層錯落衣幅與棗紅膝褲、灰繩綁護腿棕靴、側袋皆忠實；背部可讀。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-34-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/34/02/female-battle.webp",
       "name": "翻頁商旅",
       "academy": "34",
@@ -15130,12 +15304,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        20,
+        20,
+        426,
+        1004
+      ],
+      "anchor": {
+        "x": 216.5,
+        "y": 975
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          100,
+          989
+        ],
+        [
+          333,
+          961
+        ]
+      ],
+      "anchor_note": "橄欖舊披巾、酒紅頭袋、後腰掛卷、褐米色層衣及深襪綁靴完整。",
+      "floating_offset": 0,
+      "width": 446,
+      "height": 1024,
+      "format": "WebP",
+      "bytes": 151192,
+      "sha256": "be89de0c0e017b9027237ee5ba10bb29ef650fe9b722b7c2f4a3e5ee701f6a99",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "2f439b9e216417854e33c4871e857d1577e3e9ab190ff7ed58f3436642a5cc32",
+        "crop": [
+          494,
+          0,
+          982,
+          1024
+        ],
+        "normalized_png_sha256": "59f60f3aa671a131c126908e097155650e0523a12bea64cbf82210482452e132",
+        "evidence": "WanDao-Battle-B4-34-female.zip",
+        "evidence_sha256": "fa48138d3b51eb6903ab860e85ff88ae83284fa86fcd8b85627206d500f8defd",
+        "candidate_sha256": "be89de0c0e017b9027237ee5ba10bb29ef650fe9b722b7c2f4a3e5ee701f6a99"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "橄欖舊披巾、酒紅頭袋、後腰掛卷、褐米色層衣及深襪綁靴完整。"
     },
     {
       "id": "battle-player-34-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/34/03/male-battle.webp",
       "name": "長篇海盜王",
       "academy": "34",
@@ -15147,12 +15379,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        18,
+        18,
+        510,
+        893
+      ],
+      "anchor": {
+        "x": 234.5,
+        "y": 859.5
+      },
+      "shadow": {
+        "width": 0.747967,
+        "height": 0.114714,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          112,
+          890
+        ],
+        [
+          357,
+          829
+        ]
+      ],
+      "anchor_note": "三角羽帽、深藍船長曲裁長衣、紅繡內面、華麗袖翻及蕾絲、巨大黑靴齊全；羽毛頂端極低alpha最高5，完整輪廓實看無實質裁切，適量純透明補邊。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 528,
+      "height": 911,
+      "format": "WebP",
+      "bytes": 170656,
+      "sha256": "0eafd0518a8c80f3bd705d28edeb08a7d38680ad41373b59e93e0185f507decc",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "c207a8a0b41ca26b230a89184a22d9c4f3114b26ac67d7015dbe8d182f7c4bdd",
+        "crop": [
+          1153,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "53fb5c80942de2a3c8fd969cbae93f85caa38ba0267e9eddbb77876a2e871e0e",
+        "evidence": "WanDao-Battle-B4-34-male.zip",
+        "evidence_sha256": "2b0bbeff071599ade02bb6d8d36555eafbdc41e35df1954bc4a1705492dd770e",
+        "candidate_sha256": "0eafd0518a8c80f3bd705d28edeb08a7d38680ad41373b59e93e0185f507decc"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "三角羽帽、深藍船長曲裁長衣、紅繡內面、華麗袖翻及蕾絲、巨大黑靴齊全；羽毛頂端極低alpha最高5，完整輪廓實看無實質裁切，適量純透明補邊。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-34-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/34/03/female-battle.webp",
       "name": "長篇海盜王",
       "academy": "34",
@@ -15164,7 +15454,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        20,
+        20,
+        512,
+        1021
+      ],
+      "anchor": {
+        "x": 238.5,
+        "y": 990.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          120,
+          1006
+        ],
+        [
+          357,
+          975
+        ]
+      ],
+      "anchor_note": "深藍紅金船長裝、三角羽帽、浪紋蕾絲袖與腰巾、深長靴及長辮全部保留，安全分界完整。",
+      "floating_offset": 0,
+      "width": 532,
+      "height": 1041,
+      "format": "WebP",
+      "bytes": 190502,
+      "sha256": "3971210449c1b8cbe73c2f8790670b9514b39540cb5f6664734a9dc91634bb5e",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "2f439b9e216417854e33c4871e857d1577e3e9ab190ff7ed58f3436642a5cc32",
+        "crop": [
+          982,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "3145b501cf61c9e0442bd1cad553719555926611343f9d0a60a9ed1a597d8ef3",
+        "evidence": "WanDao-Battle-B4-34-female.zip",
+        "evidence_sha256": "fa48138d3b51eb6903ab860e85ff88ae83284fa86fcd8b85627206d500f8defd",
+        "candidate_sha256": "3971210449c1b8cbe73c2f8790670b9514b39540cb5f6664734a9dc91634bb5e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "深藍紅金船長裝、三角羽帽、浪紋蕾絲袖與腰巾、深長靴及長辮全部保留，安全分界完整。"
     },
     {
       "id": "battle-player-35-01-male",
