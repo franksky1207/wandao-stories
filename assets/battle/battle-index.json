@@ -49,8 +49,8 @@
         1284
       ],
       "anchor": {
-        "x": 290.0,
-        "y": 1203.0
+        "x": 290,
+        "y": 1203
       },
       "shadow": {
         "width": 0.831683,
@@ -58,8 +58,8 @@
         "offset_x": -0.023762,
         "offset_y": -0.004766,
         "center_pixel": [
-          278.0,
-          1197.0
+          278,
+          1197
         ],
         "size_pixel": [
           420,
@@ -133,8 +133,8 @@
         1260
       ],
       "anchor": {
-        "x": 281.0,
-        "y": 1186.0
+        "x": 281,
+        "y": 1186
       },
       "shadow": {
         "width": 0.901804,
@@ -142,8 +142,8 @@
         "offset_x": -0.02004,
         "offset_y": -0.004049,
         "center_pixel": [
-          271.0,
-          1181.0
+          271,
+          1181
         ],
         "size_pixel": [
           450,
@@ -175,7 +175,7 @@
     {
       "id": "battle-player-01-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/01/01/male-battle.webp",
       "name": "兔王去遊行",
       "academy": "01",
@@ -187,12 +187,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        351,
+        876
+      ],
+      "anchor": {
+        "x": 187.5,
+        "y": 846.5
+      },
+      "shadow": {
+        "width": 0.923653,
+        "height": 0.088073,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          75,
+          865
+        ],
+        [
+          300,
+          828
+        ]
+      ],
+      "anchor_note": "三色帽、紅米白外套、藍褲白襪棕鞋忠實，背向推演合理。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 368,
+      "height": 893,
+      "format": "WebP",
+      "bytes": 100504,
+      "sha256": "379df569ee4faec8ecd10b835170dc7010a8fcc2f82dfb8c9f8ef8afba1390a9",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "aa766db0f32d2844440c2f873c55ae6d96d83d73da5d3b707e17c51ce139d56c",
+        "crop": [
+          0,
+          0,
+          580,
+          887
+        ],
+        "normalized_png_sha256": "a1c2083cdca8ba6ecf627d9993bf5ad2ddec4fe07462001ebbbfb03c46159cac",
+        "evidence": "WanDao-Battle-B1-01-male.zip",
+        "evidence_sha256": "c757e19ba2906eca8d8546413476eff3c3656d1e689284f62d5c97bbacec357f",
+        "candidate_sha256": "379df569ee4faec8ecd10b835170dc7010a8fcc2f82dfb8c9f8ef8afba1390a9"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "三色帽、紅米白外套、藍褲白襪棕鞋忠實，背向推演合理。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-01-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/01/01/female-battle.webp",
       "name": "兔王去遊行",
       "academy": "01",
@@ -204,12 +262,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        410,
+        1014
+      ],
+      "anchor": {
+        "x": 231.5,
+        "y": 967
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          90,
+          1001
+        ],
+        [
+          373,
+          933
+        ]
+      ],
+      "anchor_note": "原紅白褲／藍口袋、紅髮扣長辮完整，背面斜俯姿態與母體相容。",
+      "floating_offset": 0,
+      "width": 430,
+      "height": 1034,
+      "format": "WebP",
+      "bytes": 138792,
+      "sha256": "1610c3bba949ea393e4d7cffddc967f62a5ceef9b6b38b55620ef0072c30f6bb",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "742013a0253b25deeca59988c5d409a1ce196cf19e59b233a6018330aaa76b12",
+        "crop": [
+          0,
+          0,
+          495,
+          1024
+        ],
+        "normalized_png_sha256": "ea1d01eb812030f1252b79b3a6f962bb12ea3f30d8bee206290dc7c4d9035632",
+        "evidence": "WanDao-Battle-B1-01-female.zip",
+        "evidence_sha256": "19dc237c29400de8bffe0d6e1b2e9a1910caee04e8b2a0e4d10d01a4a864c5aa",
+        "candidate_sha256": "1610c3bba949ea393e4d7cffddc967f62a5ceef9b6b38b55620ef0072c30f6bb"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "原紅白褲／藍口袋、紅髮扣長辮完整，背面斜俯姿態與母體相容。"
     },
     {
       "id": "battle-player-01-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/01/02/male-battle.webp",
       "name": "拆龍遠足隊",
       "academy": "01",
@@ -221,12 +337,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        368,
+        885
+      ],
+      "anchor": {
+        "x": 188.5,
+        "y": 846
+      },
+      "shadow": {
+        "width": 0.896724,
+        "height": 0.088779,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          75,
+          865
+        ],
+        [
+          302,
+          827
+        ]
+      ],
+      "anchor_note": "色彩幾何紋樣、帽垂墜、編織袖與靴保留；帽尖原始距界7px但全輪廓保留。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 385,
+      "height": 902,
+      "format": "WebP",
+      "bytes": 154638,
+      "sha256": "f53e9d675aa890ac0d7da52d4e2249a3c120fe4f7cccc6c6b3d2f12b3de934c0",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "aa766db0f32d2844440c2f873c55ae6d96d83d73da5d3b707e17c51ce139d56c",
+        "crop": [
+          580,
+          0,
+          1149,
+          887
+        ],
+        "normalized_png_sha256": "4dd6aa8678349398f0d8dcab4f01ff08f1ba4a5bfdf2b05ae8ea2b631d13bcd5",
+        "evidence": "WanDao-Battle-B1-01-male.zip",
+        "evidence_sha256": "c757e19ba2906eca8d8546413476eff3c3656d1e689284f62d5c97bbacec357f",
+        "candidate_sha256": "f53e9d675aa890ac0d7da52d4e2249a3c120fe4f7cccc6c6b3d2f12b3de934c0"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "色彩幾何紋樣、帽垂墜、編織袖與靴保留；帽尖原始距界7px但全輪廓保留。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-01-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/01/02/female-battle.webp",
       "name": "拆龍遠足隊",
       "academy": "01",
@@ -238,12 +412,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        423,
+        1030
+      ],
+      "anchor": {
+        "x": 239.5,
+        "y": 991.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          94,
+          1016
+        ],
+        [
+          385,
+          967
+        ]
+      ],
+      "anchor_note": "帽與菱形拼布、龍圖樣及蕾絲完整，生成背面雙辮相容但與正面髮尾非完全可見對應，B可採。",
+      "floating_offset": 0,
+      "width": 443,
+      "height": 1050,
+      "format": "WebP",
+      "bytes": 192784,
+      "sha256": "920f6435a845b760b954589796870227bc83e7b2df81156b7a8a62632383d40a",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "742013a0253b25deeca59988c5d409a1ce196cf19e59b233a6018330aaa76b12",
+        "crop": [
+          495,
+          0,
+          1012,
+          1024
+        ],
+        "normalized_png_sha256": "2e1815a332169d52034a80bc0e81d0d5e40b32cdc0bf7db621730b964549be96",
+        "evidence": "WanDao-Battle-B1-01-female.zip",
+        "evidence_sha256": "19dc237c29400de8bffe0d6e1b2e9a1910caee04e8b2a0e4d10d01a4a864c5aa",
+        "candidate_sha256": "920f6435a845b760b954589796870227bc83e7b2df81156b7a8a62632383d40a"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "帽與菱形拼布、龍圖樣及蕾絲完整，生成背面雙辮相容但與正面髮尾非完全可見對應，B可採。"
     },
     {
       "id": "battle-player-01-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/01/03/male-battle.webp",
       "name": "不可能的晚宴",
       "academy": "01",
@@ -255,12 +487,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        364,
+        875
+      ],
+      "anchor": {
+        "x": 192.5,
+        "y": 836
+      },
+      "shadow": {
+        "width": 0.909942,
+        "height": 0.093951,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          78,
+          857
+        ],
+        [
+          307,
+          815
+        ]
+      ],
+      "anchor_note": "乳白長襟、紅藍帶及髖側框條保留；斜背視角內側部分開框被深藍褲遮擋，合理。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 381,
+      "height": 892,
+      "format": "WebP",
+      "bytes": 114178,
+      "sha256": "0d3b39be8fbc45096f5b7d9b3f425f3c09a73e7d52aa3403fd5642f68bdaa6c0",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "aa766db0f32d2844440c2f873c55ae6d96d83d73da5d3b707e17c51ce139d56c",
+        "crop": [
+          1149,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "be2af7f1bb80ae039b6569caf6dd73e630014721e22e5ce76ba06b883d283386",
+        "evidence": "WanDao-Battle-B1-01-male.zip",
+        "evidence_sha256": "c757e19ba2906eca8d8546413476eff3c3656d1e689284f62d5c97bbacec357f",
+        "candidate_sha256": "0d3b39be8fbc45096f5b7d9b3f425f3c09a73e7d52aa3403fd5642f68bdaa6c0"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "乳白長襟、紅藍帶及髖側框條保留；斜背視角內側部分開框被深藍褲遮擋，合理。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-01-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/01/03/female-battle.webp",
       "name": "不可能的晚宴",
       "academy": "01",
@@ -272,7 +562,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        438,
+        1005
+      ],
+      "anchor": {
+        "x": 241,
+        "y": 972.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          96,
+          994
+        ],
+        [
+          386,
+          951
+        ]
+      ],
+      "anchor_note": "原黑灰長裙及紅藍骨架、繩束連續，盤髮完整，尖鞋全身無裁切。",
+      "floating_offset": 0,
+      "width": 458,
+      "height": 1025,
+      "format": "WebP",
+      "bytes": 156828,
+      "sha256": "04496d7ee76c8ae0bc504ebdb7fae40383919e991e6e8f8543759ee2025ae1df",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "742013a0253b25deeca59988c5d409a1ce196cf19e59b233a6018330aaa76b12",
+        "crop": [
+          1012,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "14effcf6ddf6e775e969a475bf37cae2e7b27c355020ad4ecbe9c20ef8c33573",
+        "evidence": "WanDao-Battle-B1-01-female.zip",
+        "evidence_sha256": "19dc237c29400de8bffe0d6e1b2e9a1910caee04e8b2a0e4d10d01a4a864c5aa",
+        "candidate_sha256": "04496d7ee76c8ae0bc504ebdb7fae40383919e991e6e8f8543759ee2025ae1df"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "原黑灰長裙及紅藍骨架、繩束連續，盤髮完整，尖鞋全身無裁切。"
     },
     {
       "id": "battle-player-02-01-male",
@@ -2156,7 +2504,7 @@
       ],
       "anchor": {
         "x": 199.5,
-        "y": 846.0
+        "y": 846
       },
       "shadow": {
         "width": 0.905199,
@@ -2165,7 +2513,7 @@
         "offset_y": -0.003448,
         "center_pixel": [
           192.5,
-          843.0
+          843
         ],
         "size_pixel": [
           296,
@@ -2240,7 +2588,7 @@
       ],
       "anchor": {
         "x": 181.5,
-        "y": 839.0
+        "y": 839
       },
       "shadow": {
         "width": 0.877612,
@@ -2249,7 +2597,7 @@
         "offset_y": -0.003492,
         "center_pixel": [
           175.5,
-          836.0
+          836
         ],
         "size_pixel": [
           294,
@@ -2323,8 +2671,8 @@
         889
       ],
       "anchor": {
-        "x": 176.0,
-        "y": 853.0
+        "x": 176,
+        "y": 853
       },
       "shadow": {
         "width": 0.910494,
@@ -2332,8 +2680,8 @@
         "offset_x": -0.024691,
         "offset_y": -0.00344,
         "center_pixel": [
-          168.0,
-          850.0
+          168,
+          850
         ],
         "size_pixel": [
           295,
@@ -2407,7 +2755,7 @@
         884
       ],
       "anchor": {
-        "x": 192.0,
+        "x": 192,
         "y": 846.5
       },
       "shadow": {
@@ -2416,7 +2764,7 @@
         "offset_x": -0.019444,
         "offset_y": -0.00346,
         "center_pixel": [
-          185.0,
+          185,
           843.5
         ],
         "size_pixel": [
@@ -2491,7 +2839,7 @@
         886
       ],
       "anchor": {
-        "x": 193.0,
+        "x": 193,
         "y": 841.5
       },
       "shadow": {
@@ -2500,7 +2848,7 @@
         "offset_x": -0.021277,
         "offset_y": -0.005754,
         "center_pixel": [
-          186.0,
+          186,
           836.5
         ],
         "size_pixel": [
