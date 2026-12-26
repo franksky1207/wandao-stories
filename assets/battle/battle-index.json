@@ -1,5 +1,5 @@
 {
-  "status": "正式量產前置，18張第一階段外部A級及使用者正式採用，324待製作；不代表已開工。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；80完成／262待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -1525,7 +1525,7 @@
     {
       "id": "battle-player-04-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/04/01/male-battle.webp",
       "name": "帶著季節旅行",
       "academy": "04",
@@ -1537,12 +1537,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        19,
+        19,
+        415,
+        992
+      ],
+      "anchor": {
+        "x": 189.5,
+        "y": 976.5
+      },
+      "shadow": {
+        "width": 0.792929,
+        "height": 0.075,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          82,
+          984
+        ],
+        [
+          297,
+          969
+        ]
+      ],
+      "anchor_note": "厚藏青山紋毯與流蘇、橘布綠內襯、頭帶白綁腿和水壺保留，背部合理推演。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 434,
+      "height": 1011,
+      "format": "WebP",
+      "bytes": 151630,
+      "sha256": "fc453b80b808d8b81379ca4d738734d6b7b2975e3950dad410b21a08e775cd24",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "21a51db8f8e2f9e62994e6d75e087c5bf104499e07ed4402a2d339b58d705eea",
+        "crop": [
+          0,
+          0,
+          526,
+          1024
+        ],
+        "normalized_png_sha256": "d04999f808718f95c8fa24bdcf22beb5317532a89fb78a65c7733e1791eac81a",
+        "evidence": "WanDao-Battle-B1-04-male.zip",
+        "evidence_sha256": "9e830b8bc1c085a12b7c736ad5131966c6b0862705deaddf731ab71053998e70",
+        "candidate_sha256": "fc453b80b808d8b81379ca4d738734d6b7b2975e3950dad410b21a08e775cd24"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "厚藏青山紋毯與流蘇、橘布綠內襯、頭帶白綁腿和水壺保留，背部合理推演。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-04-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/04/01/female-battle.webp",
       "name": "帶著季節旅行",
       "academy": "04",
@@ -1554,12 +1612,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        475,
+        1018
+      ],
+      "anchor": {
+        "x": 210,
+        "y": 975
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          80,
+          1003
+        ],
+        [
+          340,
+          947
+        ]
+      ],
+      "anchor_note": "深色披掛、幾何編帶及長短褲腿／綁腿方向保存，後部頭巾體積略增但核心服裝一致；無裁切。",
+      "floating_offset": 0,
+      "width": 495,
+      "height": 1038,
+      "format": "WebP",
+      "bytes": 175680,
+      "sha256": "c6548f0760cd2e8602a29ecdc9497c18ce5f4ee5522c030f47f633ebe0ff9120",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "1182821eb3ff15593d8765680d8d9bd96b98ab3bfb474b4263a72e8f156520c6",
+        "crop": [
+          0,
+          0,
+          517,
+          1024
+        ],
+        "normalized_png_sha256": "c60d981fa5a84578c0949b2df8f94320067f7ee039f0ff1742f45a2fafb0bbdb",
+        "evidence": "WanDao-Battle-B1-04-female.zip",
+        "evidence_sha256": "004fe47925d8756bd9c0fdbfb809e6679514aac1a609bc1d79b38e6c4a011b15",
+        "candidate_sha256": "c6548f0760cd2e8602a29ecdc9497c18ce5f4ee5522c030f47f633ebe0ff9120"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "深色披掛、幾何編帶及長短褲腿／綁腿方向保存，後部頭巾體積略增但核心服裝一致；無裁切。"
     },
     {
       "id": "battle-player-04-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/04/02/male-battle.webp",
       "name": "門外的另一場戲",
       "academy": "04",
@@ -1571,12 +1687,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        373,
+        1006
+      ],
+      "anchor": {
+        "x": 192.5,
+        "y": 986.5
+      },
+      "shadow": {
+        "width": 0.802408,
+        "height": 0.075,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          95,
+          995
+        ],
+        [
+          290,
+          978
+        ]
+      ],
+      "anchor_note": "雙色雙角帽、鈴、藍皺領、窗型臂肩、紅綠雙巨腿筒、菱格襪彎鞋均完整；背面窗飾屬合理延伸。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 393,
+      "height": 1026,
+      "format": "WebP",
+      "bytes": 166444,
+      "sha256": "40575975a410d3c70af17a8608f6f48cfa1a6e44fd46df4d72d8899eba985ad9",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "21a51db8f8e2f9e62994e6d75e087c5bf104499e07ed4402a2d339b58d705eea",
+        "crop": [
+          526,
+          0,
+          978,
+          1024
+        ],
+        "normalized_png_sha256": "835f9d17337c25fa0a865daa9570198c8e7cbeb579e9c35e3a596e7eb36e1d80",
+        "evidence": "WanDao-Battle-B1-04-male.zip",
+        "evidence_sha256": "9e830b8bc1c085a12b7c736ad5131966c6b0862705deaddf731ab71053998e70",
+        "candidate_sha256": "40575975a410d3c70af17a8608f6f48cfa1a6e44fd46df4d72d8899eba985ad9"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "雙色雙角帽、鈴、藍皺領、窗型臂肩、紅綠雙巨腿筒、菱格襪彎鞋均完整；背面窗飾屬合理延伸。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-04-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/04/02/female-battle.webp",
       "name": "門外的另一場戲",
       "academy": "04",
@@ -1588,12 +1762,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        491,
+        1018
+      ],
+      "anchor": {
+        "x": 234.5,
+        "y": 975
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          97,
+          1005
+        ],
+        [
+          372,
+          945
+        ]
+      ],
+      "anchor_note": "窗格結構綠短裙、紅色帷幔、藍色袖、條紋襪及尖靴完整，帽尾及頭髮安全。",
+      "floating_offset": 0,
+      "width": 511,
+      "height": 1038,
+      "format": "WebP",
+      "bytes": 187846,
+      "sha256": "67ebb7011dca7d82df322ca372a5676464a85570945fe5711d8112ccf994169a",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "1182821eb3ff15593d8765680d8d9bd96b98ab3bfb474b4263a72e8f156520c6",
+        "crop": [
+          517,
+          0,
+          1015,
+          1024
+        ],
+        "normalized_png_sha256": "867a466143223e5bd9c1211ce565066bb0f579577f883040477315b3cfc24091",
+        "evidence": "WanDao-Battle-B1-04-female.zip",
+        "evidence_sha256": "004fe47925d8756bd9c0fdbfb809e6679514aac1a609bc1d79b38e6c4a011b15",
+        "candidate_sha256": "67ebb7011dca7d82df322ca372a5676464a85570945fe5711d8112ccf994169a"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "窗格結構綠短裙、紅色帷幔、藍色袖、條紋襪及尖靴完整，帽尾及頭髮安全。"
     },
     {
       "id": "battle-player-04-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/04/03/male-battle.webp",
       "name": "山海裡外的旅人",
       "academy": "04",
@@ -1605,12 +1837,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        19,
+        19,
+        444,
+        993
+      ],
+      "anchor": {
+        "x": 206.5,
+        "y": 970.5
+      },
+      "shadow": {
+        "width": 0.713529,
+        "height": 0.075,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          108,
+          982
+        ],
+        [
+          305,
+          959
+        ]
+      ],
+      "anchor_note": "青綠寬袍衣襬、橙米襯裡、金山紋及深藍褲與紅靴保留；背面寬袖遮一部分右手但手肢可辨，正常斜背遮擋。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 463,
+      "height": 1012,
+      "format": "WebP",
+      "bytes": 139330,
+      "sha256": "73a6e9d416e112175540e910222ea6c881733c0824ec808f79bbb0777065ef4c",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "21a51db8f8e2f9e62994e6d75e087c5bf104499e07ed4402a2d339b58d705eea",
+        "crop": [
+          978,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "71076337fc6d00b507151ecffc542db5fc4e0b531449f04978035f129e17c9be",
+        "evidence": "WanDao-Battle-B1-04-male.zip",
+        "evidence_sha256": "9e830b8bc1c085a12b7c736ad5131966c6b0862705deaddf731ab71053998e70",
+        "candidate_sha256": "73a6e9d416e112175540e910222ea6c881733c0824ec808f79bbb0777065ef4c"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "青綠寬袍衣襬、橙米襯裡、金山紋及深藍褲與紅靴保留；背面寬袖遮一部分右手但手肢可辨，正常斜背遮擋。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-04-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/04/03/female-battle.webp",
       "name": "山海裡外的旅人",
       "academy": "04",
@@ -1622,7 +1912,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        497,
+        1018
+      ],
+      "anchor": {
+        "x": 238.5,
+        "y": 972.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          95,
+          1000
+        ],
+        [
+          382,
+          945
+        ]
+      ],
+      "anchor_note": "青綠長外衣、桃色內襯和金灰袖飾及原長褲輪廓完整，後背開衩與原前襟設計語言一致，鞋及髮尾完整。",
+      "floating_offset": 0,
+      "width": 517,
+      "height": 1038,
+      "format": "WebP",
+      "bytes": 169034,
+      "sha256": "99b82956974db9c1b3071b892878ac547dc4218933e72eb5b358e709fd3fb270",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "1182821eb3ff15593d8765680d8d9bd96b98ab3bfb474b4263a72e8f156520c6",
+        "crop": [
+          1015,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "0d7670339213876b9bd006cf268d9ea82e3718eac4fab16794a35f011af210b5",
+        "evidence": "WanDao-Battle-B1-04-female.zip",
+        "evidence_sha256": "004fe47925d8756bd9c0fdbfb809e6679514aac1a609bc1d79b38e6c4a011b15",
+        "candidate_sha256": "99b82956974db9c1b3071b892878ac547dc4218933e72eb5b358e709fd3fb270"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "青綠長外衣、桃色內襯和金灰袖飾及原長褲輪廓完整，後背開衩與原前襟設計語言一致，鞋及髮尾完整。"
     },
     {
       "id": "battle-player-05-01-male",
