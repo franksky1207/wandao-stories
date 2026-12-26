@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；134完成／208待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；138完成／204待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -12727,7 +12727,7 @@
     {
       "id": "battle-boss-21",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/21.webp",
       "number": 21,
       "name": "重心庭獸・阿勒瑪",
@@ -12744,12 +12744,78 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "腿與巨胸呈放射對應，無身份側。"
+      "mirror_note": "腿與巨胸呈放射對應，無身份側。",
+      "visible_bbox": [
+        12,
+        12,
+        645,
+        591
+      ],
+      "anchor": {
+        "x": 315.84,
+        "y": 463.62
+      },
+      "shadow": {
+        "width": 0.9,
+        "height": 0.28,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          49.98,
+          440.46
+        ],
+        [
+          220.89,
+          585.21
+        ],
+        [
+          391.8,
+          417.3
+        ],
+        [
+          607.02,
+          492.57
+        ]
+      ],
+      "anchor_note": "圓軀質地古陶綠葉、兩個粉色寬耳盤及四外張厚足，遠足可見但近足更大，透視自然，四足承重立體感好。",
+      "floating_offset": 0,
+      "width": 657,
+      "height": 603,
+      "format": "WebP",
+      "bytes": 154278,
+      "sha256": "cdd0e9c1888caea87c8dec93fd15cc3d5154199e8fc8b084d607a33315d62ffd",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "7274c1d27c8eff8ad14a8ccfee064888966f8b5d501d751d465c0cc4f2e6d704",
+        "crop": [
+          0,
+          0,
+          689,
+          596
+        ],
+        "normalized_png_sha256": "1f09a5505ade2fc34ee19a5869e5b10455a28cc8761b0cc1f38e85efdf735181",
+        "evidence": "WanDao-Battle-B2-boss-21-24.zip",
+        "evidence_sha256": "e01eec414d4d9094910bd1b658cf2dc7c2d75a05480566c26f70f762c2a9bbd6",
+        "candidate_sha256": "cdd0e9c1888caea87c8dec93fd15cc3d5154199e8fc8b084d607a33315d62ffd"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "圓軀質地古陶綠葉、兩個粉色寬耳盤及四外張厚足，遠足可見但近足更大，透視自然，四足承重立體感好。"
     },
     {
       "id": "battle-boss-22",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/22.webp",
       "number": 22,
       "name": "旋礁棺・奈杜",
@@ -12766,12 +12832,61 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "三張殼片無可讀標記，對稱組合；鏡像可。"
+      "mirror_note": "三張殼片無可讀標記，對稱組合；鏡像可。",
+      "visible_bbox": [
+        11,
+        11,
+        510,
+        577
+      ],
+      "anchor": {
+        "x": 270.48,
+        "y": 574.17
+      },
+      "shadow": {
+        "width": 0.65,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "斜橢圓繭、深綠三弧瓣包裹骨架暗核與兩條粉褐垂肢，無脫離元件；自然漂浮，影不黏附垂肢。",
+      "floating_offset": 0.16,
+      "width": 521,
+      "height": 588,
+      "format": "WebP",
+      "bytes": 111862,
+      "sha256": "5c9952db65ad7a39e59f08ede40376d68a63d47f525c820f736ef58ec0a720ea",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "7274c1d27c8eff8ad14a8ccfee064888966f8b5d501d751d465c0cc4f2e6d704",
+        "crop": [
+          689,
+          0,
+          1261,
+          596
+        ],
+        "normalized_png_sha256": "6c44c52a4d15db34198c8b3c15c6f846b35b6b53b77f9ee40de1a4501d05a6c5",
+        "evidence": "WanDao-Battle-B2-boss-21-24.zip",
+        "evidence_sha256": "e01eec414d4d9094910bd1b658cf2dc7c2d75a05480566c26f70f762c2a9bbd6",
+        "candidate_sha256": "5c9952db65ad7a39e59f08ede40376d68a63d47f525c820f736ef58ec0a720ea"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "斜橢圓繭、深綠三弧瓣包裹骨架暗核與兩條粉褐垂肢，無脫離元件；自然漂浮，影不黏附垂肢。"
     },
     {
       "id": "battle-boss-23",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/23.webp",
       "number": 23,
       "name": "萬針輪繭",
@@ -12788,12 +12903,94 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "圓盤與足環大致對稱；「針」是粗鈍環板輪輻，不要求尖刺。"
+      "mirror_note": "圓盤與足環大致對稱；「針」是粗鈍環板輪輻，不要求尖刺。",
+      "visible_bbox": [
+        10,
+        10,
+        644,
+        517
+      ],
+      "anchor": {
+        "x": 327,
+        "y": 425.74
+      },
+      "shadow": {
+        "width": 0.9,
+        "height": 0.23,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          29.02,
+          364.9
+        ],
+        [
+          73.4,
+          415.6
+        ],
+        [
+          114.61,
+          471.37
+        ],
+        [
+          219.22,
+          501.79
+        ],
+        [
+          339.68,
+          511.93
+        ],
+        [
+          434.78,
+          501.79
+        ],
+        [
+          529.88,
+          440.95
+        ],
+        [
+          631.32,
+          395.32
+        ]
+      ],
+      "anchor_note": "環盤內凹、骨輻及低寬足群形成清楚幾何身形；前右弧顎有生物辨識，斜俯視可見中心；多足接觸非以框底中點替代。",
+      "floating_offset": 0,
+      "width": 654,
+      "height": 527,
+      "format": "WebP",
+      "bytes": 167074,
+      "sha256": "b6e1e6c1da4ae517066ad6039fc95851ee5c847384e2f81b97bc65e6ff59434e",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "7274c1d27c8eff8ad14a8ccfee064888966f8b5d501d751d465c0cc4f2e6d704",
+        "crop": [
+          0,
+          596,
+          693,
+          1247
+        ],
+        "normalized_png_sha256": "2d5bf38287dfead606d1c79acc9f30628b7a9479e1c9ab4e411a617e35c859c4",
+        "evidence": "WanDao-Battle-B2-boss-21-24.zip",
+        "evidence_sha256": "e01eec414d4d9094910bd1b658cf2dc7c2d75a05480566c26f70f762c2a9bbd6",
+        "candidate_sha256": "b6e1e6c1da4ae517066ad6039fc95851ee5c847384e2f81b97bc65e6ff59434e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "環盤內凹、骨輻及低寬足群形成清楚幾何身形；前右弧顎有生物辨識，斜俯視可見中心；多足接觸非以框底中點替代。"
     },
     {
       "id": "battle-boss-24",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/24.webp",
       "number": 24,
       "name": "翼帛・米拉薩",
@@ -12810,7 +13007,65 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": false,
-      "mirror_note": "右肩厚帛與左臂層疊衣環不同且具個體特色，固定方向。"
+      "mirror_note": "右肩厚帛與左臂層疊衣環不同且具個體特色，固定方向。",
+      "visible_bbox": [
+        12,
+        12,
+        489,
+        635
+      ],
+      "anchor": {
+        "x": 331.59,
+        "y": 597.62
+      },
+      "shadow": {
+        "width": 0.55,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          245.73,
+          628.77
+        ],
+        [
+          431.76,
+          588.27
+        ]
+      ],
+      "anchor_note": "窄頭長頸及雙鳥爪腳、背後大弧帛框、右布翼與左骨環甲共同構成不對稱輪廓，布料工藝鮮明，與09肩甲鳥人差異具體；不鏡像。",
+      "floating_offset": 0,
+      "width": 501,
+      "height": 647,
+      "format": "WebP",
+      "bytes": 176644,
+      "sha256": "6870518237d8f74a920d22911fcd4197195303d8401ec7ef612b8a96f2afad69",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "7274c1d27c8eff8ad14a8ccfee064888966f8b5d501d751d465c0cc4f2e6d704",
+        "crop": [
+          693,
+          596,
+          1261,
+          1247
+        ],
+        "normalized_png_sha256": "2c5b02c05408345dc678fbb8fc0c33dc1916f25cf154db733c5bf55fbf3b1735",
+        "evidence": "WanDao-Battle-B2-boss-21-24.zip",
+        "evidence_sha256": "e01eec414d4d9094910bd1b658cf2dc7c2d75a05480566c26f70f762c2a9bbd6",
+        "candidate_sha256": "6870518237d8f74a920d22911fcd4197195303d8401ec7ef612b8a96f2afad69"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "窄頭長頸及雙鳥爪腳、背後大弧帛框、右布翼與左骨環甲共同構成不對稱輪廓，布料工藝鮮明，與09肩甲鳥人差異具體；不鏡像。"
     },
     {
       "id": "battle-boss-25",
