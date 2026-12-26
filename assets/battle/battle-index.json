@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；256完成／86待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；262完成／80待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -10571,7 +10571,7 @@
     {
       "id": "battle-player-24-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/24/01/male-battle.webp",
       "name": "半餐渡衣",
       "academy": "24",
@@ -10583,12 +10583,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        19,
+        19,
+        362,
+        990
+      ],
+      "anchor": {
+        "x": 191.5,
+        "y": 962.5
+      },
+      "shadow": {
+        "width": 0.754373,
+        "height": 0.093404,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          105,
+          986
+        ],
+        [
+          278,
+          939
+        ]
+      ],
+      "anchor_note": "冷色雨衣、透明罩帽與側袋、橙邊及靴配色正確，實看透罩與深淺背景。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 381,
+      "height": 1009,
+      "format": "WebP",
+      "bytes": 130704,
+      "sha256": "fb0ed96f1ea350e1efbdad294c378825a2dbed3e3e3bf50b45effbb26aed49de",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "841ecb48bfdc7db1775943c6a963353064d86b701a02c52443f020951eac58e8",
+        "crop": [
+          0,
+          0,
+          508,
+          1024
+        ],
+        "normalized_png_sha256": "4a8fac8f4ff0a7fe83b6582a8d91e019ec74d98e3bc9a7c1edcee49f34be2767",
+        "evidence": "WanDao-Battle-B3-24-male.zip",
+        "evidence_sha256": "c527b71237903134f1175e965a0d3d2ef86498593d24b3b30e528f9313f8862a",
+        "candidate_sha256": "fb0ed96f1ea350e1efbdad294c378825a2dbed3e3e3bf50b45effbb26aed49de"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "冷色雨衣、透明罩帽與側袋、橙邊及靴配色正確，實看透罩與深淺背景。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-24-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/24/01/female-battle.webp",
       "name": "半餐渡衣",
       "academy": "24",
@@ -10600,12 +10658,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        20,
+        20,
+        404,
+        1003
+      ],
+      "anchor": {
+        "x": 210.5,
+        "y": 970.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          93,
+          988
+        ],
+        [
+          328,
+          953
+        ]
+      ],
+      "anchor_note": "橘線透明披帽、橘色交叉束帶與深墨連身寬褲、透明袋與鞋完整；深淺底透明披肩外緣有效。",
+      "floating_offset": 0,
+      "width": 424,
+      "height": 1023,
+      "format": "WebP",
+      "bytes": 138760,
+      "sha256": "04eaab49be7b5667195fc6bda46f57f3a5beb928007ce53eb6e88b047d58834b",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "b2382aaa3c8c6e37933ee4a875b2ebc4289af5031b256d6dd2354c8dc20bd9c3",
+        "crop": [
+          0,
+          0,
+          494,
+          1024
+        ],
+        "normalized_png_sha256": "abe4567023797aab1192301b89a4464c134f84a2a8737ae3d01b4e121a938df6",
+        "evidence": "WanDao-Battle-B3-24-female.zip",
+        "evidence_sha256": "7899f8d98a0e0740a34eb1d77eb17e256b3a19af2ef7c38e361dc31517045d59",
+        "candidate_sha256": "04eaab49be7b5667195fc6bda46f57f3a5beb928007ce53eb6e88b047d58834b"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "橘線透明披帽、橘色交叉束帶與深墨連身寬褲、透明袋與鞋完整；深淺底透明披肩外緣有效。"
     },
     {
       "id": "battle-player-24-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/24/02/male-battle.webp",
       "name": "赤砂邊行",
       "academy": "24",
@@ -10617,12 +10733,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        19,
+        19,
+        361,
+        980
+      ],
+      "anchor": {
+        "x": 185,
+        "y": 936
+      },
+      "shadow": {
+        "width": 0.758772,
+        "height": 0.130328,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          98,
+          977
+        ],
+        [
+          272,
+          895
+        ]
+      ],
+      "anchor_note": "紅棕長襟、鬆束褲與繫頭布、腰掛袋、踝靴延續，斜背無遮擋。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 380,
+      "height": 999,
+      "format": "WebP",
+      "bytes": 131930,
+      "sha256": "b0fdce92d5a836b969bac43bafc321a1950f7ac20b0c7519d141980541d50c50",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "841ecb48bfdc7db1775943c6a963353064d86b701a02c52443f020951eac58e8",
+        "crop": [
+          508,
+          0,
+          938,
+          1024
+        ],
+        "normalized_png_sha256": "7bcdf90c9c6fcea2b33d9269b861c009c66284e0e83d8e458edad71df9591f76",
+        "evidence": "WanDao-Battle-B3-24-male.zip",
+        "evidence_sha256": "c527b71237903134f1175e965a0d3d2ef86498593d24b3b30e528f9313f8862a",
+        "candidate_sha256": "b0fdce92d5a836b969bac43bafc321a1950f7ac20b0c7519d141980541d50c50"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紅棕長襟、鬆束褲與繫頭布、腰掛袋、踝靴延續，斜背無遮擋。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-24-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/24/02/female-battle.webp",
       "name": "赤砂邊行",
       "academy": "24",
@@ -10634,12 +10808,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        19,
+        19,
+        419,
+        988
+      ],
+      "anchor": {
+        "x": 221,
+        "y": 957
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          88,
+          973
+        ],
+        [
+          354,
+          941
+        ]
+      ],
+      "anchor_note": "米色肩巾、紅織披片、酒紅褲與藍內襯繡紋、腰帶及繩束、皮靴完整。",
+      "floating_offset": 0,
+      "width": 438,
+      "height": 1007,
+      "format": "WebP",
+      "bytes": 164570,
+      "sha256": "493943ce7db3c9e12762e9c036e35f66a03fc68293486981bb35cdbb96649644",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "b2382aaa3c8c6e37933ee4a875b2ebc4289af5031b256d6dd2354c8dc20bd9c3",
+        "crop": [
+          494,
+          0,
+          981,
+          1024
+        ],
+        "normalized_png_sha256": "3e121528d64b5fae16f4af5654c2e65372325fc8d36140a4db7c6b76a2dc2f33",
+        "evidence": "WanDao-Battle-B3-24-female.zip",
+        "evidence_sha256": "7899f8d98a0e0740a34eb1d77eb17e256b3a19af2ef7c38e361dc31517045d59",
+        "candidate_sha256": "493943ce7db3c9e12762e9c036e35f66a03fc68293486981bb35cdbb96649644"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "米色肩巾、紅織披片、酒紅褲與藍內襯繡紋、腰帶及繩束、皮靴完整。"
     },
     {
       "id": "battle-player-24-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/24/03/male-battle.webp",
       "name": "雙潮會面",
       "academy": "24",
@@ -10651,12 +10883,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        33,
+        33,
+        886,
+        1687
+      ],
+      "anchor": {
+        "x": 448,
+        "y": 1640.5
+      },
+      "shadow": {
+        "width": 0.695487,
+        "height": 0.08188,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          258,
+          1671
+        ],
+        [
+          638,
+          1610
+        ]
+      ],
+      "anchor_note": "初生長裙只有兩圈珠母網而未達封版三圈，定點單格修補後三圈完整可辨；冠、肩珠網、腰飾及長裙鞋履保留。原生有效可見像素保留，未縮放；雙足落點實看設定。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 919,
+      "height": 1720,
+      "format": "WebP",
+      "bytes": 478682,
+      "sha256": "d23882350959767c5bddcbfaa1fd86b07fd804f0822430d7701ef430f4997ce8",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "repair-03.png",
+        "source_sha256": "ce18ff54f2d3d9c696ad4de4a3fe13e8dcdd10e1eb12077894225ccc7d553773",
+        "crop": [
+          0,
+          0,
+          919,
+          1711
+        ],
+        "normalized_png_sha256": "fd7c0d6374b289ecab894e2e4e3b29a1e8d2a351a7dae86e25934eceacefe9fe",
+        "evidence": "WanDao-Battle-B3-24-male.zip",
+        "evidence_sha256": "c527b71237903134f1175e965a0d3d2ef86498593d24b3b30e528f9313f8862a",
+        "candidate_sha256": "d23882350959767c5bddcbfaa1fd86b07fd804f0822430d7701ef430f4997ce8"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "初生長裙只有兩圈珠母網而未達封版三圈，定點單格修補後三圈完整可辨；冠、肩珠網、腰飾及長裙鞋履保留。原生有效可見像素保留，未縮放；雙足落點實看設定。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-24-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/24/03/female-battle.webp",
       "name": "雙潮會面",
       "academy": "24",
@@ -10668,7 +10958,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        20,
+        20,
+        529,
+        1024
+      ],
+      "anchor": {
+        "x": 259,
+        "y": 986
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          136,
+          1008
+        ],
+        [
+          382,
+          964
+        ]
+      ],
+      "anchor_note": "珍珠華冠、繩結層疊、胸背銀褐珠飾與深青鼓褲寬輪廓完整，安全分界優良。",
+      "floating_offset": 0,
+      "width": 549,
+      "height": 1044,
+      "format": "WebP",
+      "bytes": 222420,
+      "sha256": "c4e35c02a1055d609bfcd195c9cf751961143bd0534bc0531a06eb5164a99cb8",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "b2382aaa3c8c6e37933ee4a875b2ebc4289af5031b256d6dd2354c8dc20bd9c3",
+        "crop": [
+          981,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "0b71bd728957dcea286122979e21e38ff450c811cc4d08ee7c4607c7a08dc546",
+        "evidence": "WanDao-Battle-B3-24-female.zip",
+        "evidence_sha256": "7899f8d98a0e0740a34eb1d77eb17e256b3a19af2ef7c38e361dc31517045d59",
+        "candidate_sha256": "c4e35c02a1055d609bfcd195c9cf751961143bd0534bc0531a06eb5164a99cb8"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "珍珠華冠、繩結層疊、胸背銀褐珠飾與深青鼓褲寬輪廓完整，安全分界優良。"
     },
     {
       "id": "battle-player-25-01-male",
