@@ -2175,7 +2175,7 @@
     {
       "id": "battle-player-07-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/07/01/male-battle.webp",
       "name": "伏舟毛披",
       "academy": "07",
@@ -2187,12 +2187,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        454,
+        891
+      ],
+      "anchor": {
+        "x": 231,
+        "y": 862.5
+      },
+      "shadow": {
+        "width": 0.673089,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          132,
+          880
+        ],
+        [
+          330,
+          845
+        ]
+      ],
+      "anchor_note": "赭黃羊毛連帽披衣、米色旋紋厚毛邊、編繩腰帶袋穗、青灰寬褲與棕長靴完整；背面厚披巾符合造型，斜俯視方向一致，雙底乾淨。",
+      "floating_offset": 0,
+      "width": 471,
+      "height": 908,
+      "format": "WebP",
+      "bytes": 173918,
+      "sha256": "f24ab5f9afb88d9cd15b4c2cf8025f0eadbfcbc8d6c27239351f38b4069ac182",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "f6dcb849dd36659ee2aeec7a9652f03a7ab12365916e37421d4ff298cfabb216",
+        "crop": [
+          0,
+          0,
+          607,
+          887
+        ],
+        "normalized_png_sha256": "b988a904e4c032f53a7b2794d8dfce003b371a541813f07e9217190b599cdf3e",
+        "evidence": "WanDao-Battle-07-male.zip",
+        "evidence_sha256": "6b5194d3737afe05bde16e951fa93f2dd5c7c59d48879e07d45d66d99f95d743",
+        "candidate_sha256": "f24ab5f9afb88d9cd15b4c2cf8025f0eadbfcbc8d6c27239351f38b4069ac182"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "赭黃羊毛連帽披衣、米色旋紋厚毛邊、編繩腰帶袋穗、青灰寬褲與棕長靴完整；背面厚披巾符合造型，斜俯視方向一致，雙底乾淨。"
     },
     {
       "id": "battle-player-07-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/07/01/female-battle.webp",
       "name": "伏舟毛披",
       "academy": "07",
@@ -2204,12 +2262,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        14,
+        14,
+        314,
+        727
+      ],
+      "anchor": {
+        "x": 160,
+        "y": 701
+      },
+      "shadow": {
+        "width": 0.78,
+        "height": 0.09,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          75,
+          714
+        ],
+        [
+          254,
+          683
+        ]
+      ],
+      "anchor_note": "編織寬帽、毛絨肩領及藍灰披衣連貫卷紋刺繡，褐色百褶裙、襪與毛靴忠實。 斜背朝上偏左、空手、固定方向。原始cut canvas地錨與影比例為目視初值，非碰撞值；實看原圖、雙底與切割圖，alpha一致。",
+      "floating_offset": 0,
+      "width": 328,
+      "height": 741,
+      "format": "WebP",
+      "bytes": 107908,
+      "sha256": "29afe06bf095aa0c20962642308f58ab719c96748a7c0d941bcd7df7c527e326",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "24f98435c70375876e37d9bd654de17978850fd9d5505c63761c0ea0e68d747e",
+        "crop": [
+          0,
+          0,
+          768,
+          724
+        ],
+        "normalized_png_sha256": "986e7e29b6a1731b8afc7d14f4d78f2505c8f4d0dc3af7dd0d238eaccaacc051",
+        "evidence": "WanDao-Battle-B1-07-female.zip",
+        "evidence_sha256": "69e1ba391ccbbd2b189f307b09c36085830012162eacc50b14f6aebec607e3ac",
+        "candidate_sha256": "29afe06bf095aa0c20962642308f58ab719c96748a7c0d941bcd7df7c527e326"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "編織寬帽、毛絨肩領及藍灰披衣連貫卷紋刺繡，褐色百褶裙、襪與毛靴忠實。 斜背朝上偏左、空手、固定方向。原始cut canvas地錨與影比例為目視初值，非碰撞值；實看原圖、雙底與切割圖，alpha一致。"
     },
     {
       "id": "battle-player-07-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/07/02/male-battle.webp",
       "name": "醜雲放映日",
       "academy": "07",
@@ -2221,12 +2337,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        18,
+        18,
+        404,
+        893
+      ],
+      "anchor": {
+        "x": 222.5,
+        "y": 859
+      },
+      "shadow": {
+        "width": 0.735544,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          123,
+          885
+        ],
+        [
+          322,
+          833
+        ]
+      ],
+      "anchor_note": "青米雙色後戴帽、橘絎縫雲紋背心、淺藍袖、斜背圓袋、寬米褲及橘運動鞋完整；清楚保留近現代服裝文化及M3短髮輪廓，雙底通過。",
+      "floating_offset": 0,
+      "width": 422,
+      "height": 911,
+      "format": "WebP",
+      "bytes": 157298,
+      "sha256": "e8026530f3dfdb7d88a7e9188c5495efc6ffbd252b748585314b2eba27d28865",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "f6dcb849dd36659ee2aeec7a9652f03a7ab12365916e37421d4ff298cfabb216",
+        "crop": [
+          607,
+          0,
+          1165,
+          887
+        ],
+        "normalized_png_sha256": "6695c8f68e7282819e943fb01689cfaee102676c22dbb100123d08aab34d2bde",
+        "evidence": "WanDao-Battle-07-male.zip",
+        "evidence_sha256": "6b5194d3737afe05bde16e951fa93f2dd5c7c59d48879e07d45d66d99f95d743",
+        "candidate_sha256": "e8026530f3dfdb7d88a7e9188c5495efc6ffbd252b748585314b2eba27d28865"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "青米雙色後戴帽、橘絎縫雲紋背心、淺藍袖、斜背圓袋、寬米褲及橘運動鞋完整；清楚保留近現代服裝文化及M3短髮輪廓，雙底通過。"
     },
     {
       "id": "battle-player-07-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/07/02/female-battle.webp",
       "name": "醜雲放映日",
       "academy": "07",
@@ -2238,12 +2412,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        14,
+        14,
+        314,
+        720
+      ],
+      "anchor": {
+        "x": 157,
+        "y": 688
+      },
+      "shadow": {
+        "width": 0.77,
+        "height": 0.09,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          80,
+          705
+        ],
+        [
+          244,
+          674
+        ]
+      ],
+      "anchor_note": "雙色帽、橙結長馬尾、雲飾厚夾克、橙色蓬裙、圓包與白堆襪青鞋完整。 斜背朝上偏左、空手、固定方向。原始cut canvas地錨與影比例為目視初值，非碰撞值；實看原圖、雙底與切割圖，alpha一致。",
+      "floating_offset": 0,
+      "width": 328,
+      "height": 734,
+      "format": "WebP",
+      "bytes": 103696,
+      "sha256": "ffeb33ef0f8f82244761e42c91dfc9671ea9b22b45c44c712c9ed0821b55a89b",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "24f98435c70375876e37d9bd654de17978850fd9d5505c63761c0ea0e68d747e",
+        "crop": [
+          768,
+          0,
+          1385,
+          724
+        ],
+        "normalized_png_sha256": "ea56e876fa175128bef4e9aa0955d6c4b4d39ac6d0701269de8a9c7aa45665e9",
+        "evidence": "WanDao-Battle-B1-07-female.zip",
+        "evidence_sha256": "69e1ba391ccbbd2b189f307b09c36085830012162eacc50b14f6aebec607e3ac",
+        "candidate_sha256": "ffeb33ef0f8f82244761e42c91dfc9671ea9b22b45c44c712c9ed0821b55a89b"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "雙色帽、橙結長馬尾、雲飾厚夾克、橙色蓬裙、圓包與白堆襪青鞋完整。 斜背朝上偏左、空手、固定方向。原始cut canvas地錨與影比例為目視初值，非碰撞值；實看原圖、雙底與切割圖，alpha一致。"
     },
     {
       "id": "battle-player-07-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/07/03/male-battle.webp",
       "name": "雷紋白陶衛服",
       "academy": "07",
@@ -2255,12 +2487,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        18,
+        18,
+        401,
+        893
+      ],
+      "anchor": {
+        "x": 225.5,
+        "y": 851
+      },
+      "shadow": {
+        "width": 0.744804,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          125,
+          875
+        ],
+        [
+          326,
+          827
+        ]
+      ],
+      "anchor_note": "銀白珠光裂紋甲、紫裂紋與膝甲、黑布襯、銀頭冠及腰分片保留；後背金屬結構合理，無武器光效，兩足完整，深淺底透明清楚。",
+      "floating_offset": 0,
+      "width": 419,
+      "height": 911,
+      "format": "WebP",
+      "bytes": 163008,
+      "sha256": "5697d51f61a9908b4f869eb11030f4d2022e507680035ff38fc704443f7fb4f3",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "f6dcb849dd36659ee2aeec7a9652f03a7ab12365916e37421d4ff298cfabb216",
+        "crop": [
+          1165,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "ff732a8f9c688e63f50b7c279ee6cc7dda513ecc38ed7476ff3cb7658bd8b020",
+        "evidence": "WanDao-Battle-07-male.zip",
+        "evidence_sha256": "6b5194d3737afe05bde16e951fa93f2dd5c7c59d48879e07d45d66d99f95d743",
+        "candidate_sha256": "5697d51f61a9908b4f869eb11030f4d2022e507680035ff38fc704443f7fb4f3"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "銀白珠光裂紋甲、紫裂紋與膝甲、黑布襯、銀頭冠及腰分片保留；後背金屬結構合理，無武器光效，兩足完整，深淺底透明清楚。"
     },
     {
       "id": "battle-player-07-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/07/03/female-battle.webp",
       "name": "雷紋白陶衛服",
       "academy": "07",
@@ -2272,7 +2562,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        14,
+        14,
+        299,
+        716
+      ],
+      "anchor": {
+        "x": 158,
+        "y": 688
+      },
+      "shadow": {
+        "width": 0.79,
+        "height": 0.08,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          70,
+          703
+        ],
+        [
+          239,
+          670
+        ]
+      ],
+      "anchor_note": "白陶雷紋甲、紫紋、肩甲、護臂、開面銀冠、後長辮、深灰側垂片及鋼靴均具設計辨識。 斜背朝上偏左、空手、固定方向。原始cut canvas地錨與影比例為目視初值，非碰撞值；實看原圖、雙底與切割圖，alpha一致。",
+      "floating_offset": 0,
+      "width": 313,
+      "height": 730,
+      "format": "WebP",
+      "bytes": 108956,
+      "sha256": "d23be467bf34d9907157377f64bfa02b958e365dfd97c2fee37a54a7b78c3f05",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "24f98435c70375876e37d9bd654de17978850fd9d5505c63761c0ea0e68d747e",
+        "crop": [
+          1385,
+          0,
+          2172,
+          724
+        ],
+        "normalized_png_sha256": "bbfb8bc167145e09c3d5a418e794648f5be9cd6f429ac333ca064ec1a652979a",
+        "evidence": "WanDao-Battle-B1-07-female.zip",
+        "evidence_sha256": "69e1ba391ccbbd2b189f307b09c36085830012162eacc50b14f6aebec607e3ac",
+        "candidate_sha256": "d23be467bf34d9907157377f64bfa02b958e365dfd97c2fee37a54a7b78c3f05"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "白陶雷紋甲、紫紋、肩甲、護臂、開面銀冠、後長辮、深灰側垂片及鋼靴均具設計辨識。 斜背朝上偏左、空手、固定方向。原始cut canvas地錨與影比例為目視初值，非碰撞值；實看原圖、雙底與切割圖，alpha一致。"
     },
     {
       "id": "battle-player-08-01-male",
