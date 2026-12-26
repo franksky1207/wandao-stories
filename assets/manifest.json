@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items登記實際存在且已驗證可解碼素材；原362張135,459,816 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第五批21～30院滾動量產，已正式匯入5／10院（21,22,23,24,25）、30／60張；累計150／240張、75／120主題、25／40院，主表392筆共144,758,488 bytes。前四批01～20外部A與使用者正式結案；第五批待整批橫向與外部複核，31院起未授權。 配置索引不鎖定遊戲執行schema。",
+  "purpose": "items登記實際存在且已驗證可解碼素材；原362張135,459,816 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第五批21～30院滾動量產，已正式匯入6／10院（21,22,23,24,25,26）、36／60張；累計156／240張、78／120主題、26／40院，主表398筆共146,932,338 bytes。前四批01～20外部A與使用者正式結案；第五批待整批橫向與外部複核，31院起未授權。 配置索引不鎖定遊戲執行schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -16372,6 +16372,270 @@
         "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
         "report": "assets/outfits/23/README.md",
         "note": "柱冠、白紅雙檐、深綠六片裙甲及白尖鞋有建築文明工藝，與男版同主題不同甲裙剪裁。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-26-01-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/26/01/male-front.webp",
+      "name": "全家都會穿",
+      "academyNumber": "26",
+      "themeId": "outfit-26-01",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 317934,
+      "sha256": "aea7f4eee95929d66814fd0c2e1ded3eb4ed4d2c5fab69a00258cb248fedf17b",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2041084,
+        "originalSha256": "2a214ddb8732b3ff1d7dd6cae7138e249e6706bb0ae4e59041f09d213445572d",
+        "designCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "designPath": "assets/outfits/26/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "report": "assets/outfits/26/README.md",
+        "note": "奶油寬雙袖、皮環與不同繩結固定點、朱橘膝裙紫穗綠襪棉鞋清楚；帽繩留邊窄但完整，M3維持。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-26-01-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/26/01/female-front.webp",
+      "name": "全家都會穿",
+      "academyNumber": "26",
+      "themeId": "outfit-26-01",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 289900,
+      "sha256": "04d88d014818c2e69a35d15d5d2d4cce7b514931e0f2a1c2c1c63e15530788ac",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1906920,
+        "originalSha256": "208dcf168c1e872746186c38262f27c159f658717ee26c7c495b1a1efcdf68ce",
+        "designCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "designPath": "assets/outfits/26/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "report": "assets/outfits/26/README.md",
+        "note": "雙辮彩繩、立領蝴蝶袖、腰間多扣與豆綠闊短褲、朱橘護踝陶扣鞋，男女各異收合方式具實際構造。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-26-02-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/26/02/male-front.webp",
+      "name": "七十二碟舞衣",
+      "academyNumber": "26",
+      "themeId": "outfit-26-02",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 349028,
+      "sha256": "fc1b737c3d61e2a81f408ca9ed3284f0967dcac20f770b84e0fe5fd51b92ad02",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2122330,
+        "originalSha256": "db73ddc6dc70302ebe7e9acebd496e621c6f1f727dd791c316c9a8085969f1ed",
+        "designCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "designPath": "assets/outfits/26/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "report": "assets/outfits/26/README.md",
+        "note": "白頭巾、竹青V山衣、赭黃織帶、薄碟肩片，羊毛層綁腿至膝與翻毛鞋，M3清楚。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-26-02-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/26/02/female-front.webp",
+      "name": "七十二碟舞衣",
+      "academyNumber": "26",
+      "themeId": "outfit-26-02",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 310454,
+      "sha256": "7e63dddaba1c02e2afc9c6b2775f23f48eace6a42d1dca3c7a20b296f712c581",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1988203,
+        "originalSha256": "0314413affdfea9a261b11882dfe355013c6ca9b8fd8b8deb6e36cd5531656d6",
+        "designCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "designPath": "assets/outfits/26/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "report": "assets/outfits/26/README.md",
+        "note": "蜂蜜高領衣與竹青短斗、白寬褲從大腿纏帶到腳踝、厚赭鞋；長髮背束、衣飾固定及人物比例合理。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-26-03-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/26/03/male-front.webp",
+      "name": "萬階同登",
+      "academyNumber": "26",
+      "themeId": "outfit-26-03",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 484454,
+      "sha256": "d511d805dbabd786a0a17d2fb08ba67eb81b20fe66175b43848924739578be52",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2594136,
+        "originalSha256": "62d40dce4d976e78571387a9089a2250e9d576dee3e0239afdd82b0ce41665ae",
+        "designCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "designPath": "assets/outfits/26/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "report": "assets/outfits/26/README.md",
+        "note": "白垂領雙肩拱帶、紫袍織階胸腹與蜂蜜雙層及踝裙、銅冠及革鞋，肩拱空隙雙底真透。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-26-03-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/26/03/female-front.webp",
+      "name": "萬階同登",
+      "academyNumber": "26",
+      "themeId": "outfit-26-03",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 422080,
+      "sha256": "baa65fc788794efc062184407a5162ae833227037ecc0e94e39538e05622a1df",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2395369,
+        "originalSha256": "da636ea8fa3e35504f4af39400787735c0cdd0fb7f31449377090699eb7865d3",
+        "designCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "designPath": "assets/outfits/26/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
+        "report": "assets/outfits/26/README.md",
+        "note": "白披袍如橋連雙腕、紫貼腹底衣及紫長闊褲、蜂蜜階紋向膝，三角冠與鞋底完整；與男同織面異裁。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
       }
     }
   ]
