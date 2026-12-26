@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萬道學園｜戰鬥美術呈現原型</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2530;--line:#344353;--muted:#afbecb;--gold:#edcc94;--text:#edf4f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Microsoft JhengHei",sans-serif}
+header{max-width:1240px;margin:auto;padding:19px 20px 12px}h1{font-size:clamp(19px,3vw,28px);font-weight:700;margin:0;color:var(--gold)}header p{margin:2px 0;color:var(--muted);font-size:13px}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,350px);gap:16px;padding:0 20px 24px}
+.field-container{min-width:0;align-self:start}.field{width:100%;aspect-ratio:1;position:relative;border:1px solid #46576b;border-radius:8px;overflow:hidden;background:#303840;box-shadow:0 10px 35px #0004}
+canvas{width:100%;height:100%;display:block}.overlay{display:flex;gap:5px;flex-wrap:wrap;pointer-events:none;margin:0 0 7px}
+.badge{background:#111d25e9;padding:3px 8px;border-radius:999px;border:1px solid #9caaad66;color:#e8f4e8;font-size:11px;white-space:nowrap}
+.fig-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:8px 0;gap:8px;flex-wrap:wrap}
+aside{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:8px;align-self:start}h2{font-size:17px;margin:0 0 10px;color:var(--gold)}
+fieldset{border:0;border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 12px}legend{font-size:13px;color:var(--muted);padding:0;margin:0 0 7px;font-weight:600}
+label{font-size:13px;display:block;margin:0 0 3px;color:var(--muted)}select,button{font:inherit;color:var(--text);min-height:40px;background:#111c26;border:1px solid #4c6477;border-radius:5px;padding:7px 10px;max-width:100%}
+select{width:100%}button{cursor:pointer;background:#283c4b;font-weight:600}button:hover{border-color:var(--gold)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks{display:flex;gap:8px;align-items:center;margin:8px 0 0}.checks label{color:var(--text);margin:0;font-size:14px}.stats{font-variant-numeric:tabular-nums;background:#111c26;padding:10px 12px;border-radius:5px;line-height:1.8;color:#c3d7e5}.stats b{color:var(--gold)}.note{font-size:12px;color:var(--muted);margin:10px 0 0}.warn{border:1px solid #c9807a;background:#402b2b;padding:12px;border-radius:6px;color:#ffd3cd;font-size:13px}.status{color:var(--muted);font-size:12px;margin:9px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.actions button:last-child{grid-column:span 2}
+@media(max-width:760px) and (orientation:portrait),(max-width:650px){header{padding:12px 10px 8px}main{grid-template-columns:1fr;gap:10px;padding:0 10px 16px}aside{padding:12px}}
+@media(min-width:651px) and (max-width:940px) and (orientation:landscape){main{grid-template-columns:minmax(0,1fr) 280px;padding:0 9px 16px;gap:9px}header{padding:10px}}
+</style>
+</head>
+<body>
+<header><h1>萬道學園｜戰鬥美術原型</h1><p>45°斜俯視・固定斜背・僅視覺呈現測試；非正式戰鬥引擎</p></header>
+<main>
+<section class="field-container" aria-label="戰場預覽">
+<div class="overlay"><span class="badge" id="sceneLabel">讀取素材中</span><span class="badge" id="densityLabel">正常密集</span><span class="badge" id="playerLabel">玩家可見高度 18%</span></div><div class="field"><canvas id="field" role="img" aria-label="正方形戰鬥呈現；玩家在下方，敵人從上方與側前方接近"></canvas></div>
+<div class="fig-labels"><span>前方進場｜地面接觸點Y排序</span><span id="canvasSize">正方形戰場</span></div>
+<div id="error" class="warn" hidden role="alert"></div>
+</section>
+<aside aria-label="原型控制面板"><h2>呈現參數</h2>
+<fieldset><legend>角色及場地</legend>
+<div class="pair"><div><label for="gender">玩家性別</label><select id="gender"><option value="male">男</option><option value="female">女</option></select></div><div><label for="playerHeight">可見高度</label><select id="playerHeight"><option value="15">15%</option><option value="18" selected>18%</option><option value="21">21%</option></select></div></div>
+<label for="outfit" style="margin-top:8px">造型</label><select id="outfit"><option value="00">初始造型</option><option value="01">20院｜齒輪家事服</option><option value="02">20院｜不動大賽冠軍</option><option value="03">20院｜托起第二個太陽</option></select>
+<label for="background" style="margin-top:8px">背景</label><select id="background"><option value="01">淺色｜石草平原</option><option value="11">深色｜晶岩板地</option></select></fieldset>
+<fieldset><legend>視覺負載與比例（非正式敵人配置）</legend><label for="density">預覽密度</label><select id="density"><option value="normal">正常｜12一般＋1Boss</option><option value="high">高密集｜64一般＋2Boss</option></select>
+<label for="rank" style="margin-top:8px">四級尺寸示例</label><select id="rank"><option value="mixed">混合級別</option><option value="small">小型 9%</option><option value="medium">中型 13%</option><option value="large">大型 18%</option><option value="boss">Boss 27%</option></select>
+<div class="checks"><input type="checkbox" id="debug"><label for="debug">顯示接觸點、影與示意半徑</label></div><div class="checks"><input type="checkbox" id="effects" checked><label for="effects">顯示示意彈道</label></div></fieldset>
+<fieldset><legend>共用程式演出</legend><div class="actions"><button id="pause" type="button">暫停</button><button id="hit" type="button">受擊演出</button><button id="reset" type="button">重置演出</button></div><p class="note">人物固定不轉身。敵人共用緩慢位移、呼吸、漂浮與受擊；不計算傷害、技能效果及碰撞。</p></fieldset>
+<div class="stats" id="stats" aria-live="off">素材載入中…</div>
+<div class="status" id="status" role="status">讀取正式戰鬥資源索引。</div><p class="note">本頁只載入正式採用的18張戰鬥試作圖，無額外圖片。標記、大小與密度皆為測試參數，不改正式能力、戰鬥數值或解鎖規則。</p>
+</aside>
+</main>
+<script src="./app.js" defer></script>
+</body>
+</html>
