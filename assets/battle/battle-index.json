@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；123完成／219待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；124完成／218待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -12894,7 +12894,7 @@
     {
       "id": "battle-background-09",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/09.webp",
       "number": 9,
       "name": "黑礫潮洞坪",
@@ -12912,7 +12912,28 @@
         "trial_source": null
       },
       "stage_from": 81,
-      "stage_to": 90
+      "stage_to": 90,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 240280,
+      "sha256": "8ebdeea0b4b53f75662472fad8351412651e77583b94a6a6a666c9166d57a6fe",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "source.png",
+        "source_sha256": "71ac605e3a03e9c416f36194bee72ecf65169ab356cb2328ae893f678d2cc76f",
+        "evidence": "WanDao-Battle-B2-bg-09.zip",
+        "evidence_sha256": "d431312c12a6fd79e93968c53b3beb5a6b0e7d23c7f14cab7b1f286c982bb0a3",
+        "candidate_sha256": "8ebdeea0b4b53f75662472fad8351412651e77583b94a6a6a666c9166d57a6fe"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "炭灰磨石、暖褐細礫帶與極外角冷濕岩唇，中央明度雖低仍可識別角色及敵人；無洞口、坑洞、水面或中央阻隔。與11晶岩冷色有含礫石材質和暗中性色區隔。原圖/Q90及360、720角色實景合成通過。"
     },
     {
       "id": "battle-background-10",
