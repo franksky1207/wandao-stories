@@ -12,10 +12,11 @@
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
     "interval": "hourly",
-    "verified_active": true,
+    "verified_active": false,
     "stop_condition": "342張及全校橫向改善自主結案完成；本次正式提交及遠端完整讀回後停用。",
     "actual_triggers": 0,
-    "status": "pending_verified_readback_then_disable"
+    "status": "disabled_verified",
+    "disabled_utc": "2026-12-26T17:18:06.804318+00:00"
   },
   "formal_count_at_start": 18,
   "existing_total_at_start": 864,
@@ -3899,6 +3900,11 @@
     "baseline_864_sha_unchanged": true,
     "production_commits_before_final": 82,
     "wall_seconds_until_final_docs": 4546.87547,
-    "external_review": "待ChatGPT及使用者最終裁決"
+    "external_review": "待ChatGPT及使用者最終裁決",
+    "remote_verified_pre_audit_sha": "eac80545149ad7c214a91a39f2401ac05aa378d4",
+    "remote_sha256_checked": 1188,
+    "remote_index_matches": 342,
+    "commit_count_including_audit": 84,
+    "wall_seconds_until_remote_check_and_schedule_disable": 4682.556111
   }
 }
