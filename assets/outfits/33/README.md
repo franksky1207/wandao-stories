@@ -180,3 +180,11 @@ Art academy 'Unfinished Polychrome Sculpture', ADVANCED art epic outfit; tactile
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗0；初次自檢A4/B2/C0/D0、最終自檢A4/B2/C0/D0；獨立初審A5/B1/C0/D0、終審A5/B1/C0/D0。原PNG 11,267,371 bytes，WebP 1,718,488 bytes；12張基本住宅合成加4張追加，共16。生成單元實際起止2026-12-26T06:03:38.404Z～2026-12-26T06:08:58.247207+00:00，其餘時間見上述原始紀錄及整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者14:28:33正式接受並結案（B保留）。
+
+
+### 方案B造型改善｜33-02-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。黑玻璃連續斜向鏡面高光與消光黑布的對比比原圖明確，未移動斜肩或增加面積至其他區域，姿勢、臉及原服裝輪廓穩定。
+- 生成紀錄：{"id": "33-02-female", "prompt": "Use case: identity-preserve. Image 1 is the exact original outfit and edit target, image 2 is the ONLY character identity F3. Only enhance existing diagonal dark glossy chest inset, slightly widen within its current curve and render it as one continuous black glass polished reflective surface; show tasteful precise smooth specular reflected stripe and clear dark glossy value distinguishable from the surrounding very matte charcoal cloth. Keep the jewel clasp, original entire loose low waist straight dress, thin dark rose neck and sleeve and hem bands, tiny cream waist pouch, tights, silver shoes, face hair and elegant empty hand pose; avoid armor, added metal, excess decoration. Retain same recognizable face, gray-blue eyes, cool silver lilac hair, skin, 18-20 adult age, 7–7.5 head anatomy, natural semi-realistic refined painterly style, all non-target areas essentially unchanged. Single character in full front portrait, hands and head and shoes entirely inside original 2:3 composition, native high-res transparent RGBA, actual transparent background and gaps, no glow/haze, shadows, floor, objects or text.", "started": "2026-12-26T10:42:11.195Z", "ended": "2026-12-26T10:42:47.340Z", "calls": 1, "initial": 1, "repairs": 0, "regenerations": 0, "failures": 0, "source": "exec-c78775b3-a0fb-49e4-b259-dc3418916839.png", "selfReview": "A：斜胸黑亮片成連續明晰黑玻璃平滑反光面，稍擴原輪廓且無甲片；原消光低腰長裙、暗玫瑰縫邊、胸扣、米色小袋、髮型、空手姿勢及銀鞋完整。待獨立比較收藏價值。"}
+- 正式技術：[1024, 1536]，169174 bytes，SHA256 8cfa3bfe83c6cb4e6063f0fbabfefd78a41fd652031df1ff5277624fce5451f6；Alpha逐像素一致，實看深淺底與住宅通過。

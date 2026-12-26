@@ -177,3 +177,11 @@ Single premium refined semi-realistic Japanese fantasy RPG wardrobe character il
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗0；初次自檢A4/B2/C0/D0、最終自檢A4/B2/C0/D0；獨立初審A4/B2/C0/D0、終審A4/B2/C0/D0。原PNG 11,600,827 bytes，WebP 1,768,276 bytes；12張基本住宅合成加3張追加，共15。生成單元實際起止2026-12-26T05:04:17.553Z～2026-12-26T05:10:14.580016+00:00，其餘時間見上述原始紀錄及整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者2026-12-26 13:31:07正式接受、不補修。
+
+
+### 方案B造型改善｜16-03-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：B，採用新圖。紅束冠後低長尾變直、白袖與青銅肩甲更清楚，髮型不同於07高編尾與20貼頭後束；保原冠與垂飾、鎧片、鳳紋和面貌。幅度適度仍有淨增益。
+- 生成紀錄：{"prompt": "Edit FIRST image hairstyle only. Second is F3 identity reference, don't replace outfit. The approved outfit has a dark teal bronze bird arch crown with matching two red tassels, asymmetric bronze lamellar plates, embroidered red crossed lapel and waist, cream sleeve, long embroidered red side panel, teal trousers, white foot wraps and ornate shoes. Preserve these EXACTLY, every crown/armor/tassel detail, face and broad form including full hands and feet. Preserve F3 face, grey-blue eyes, silver purple hair, adult age and proportions. Improve hairstyle ONLY: a clearly defined low ponytail tied securely at rear nape with the existing little burgundy band, visibly bundled and sleek, not loose side waves. Long narrow tail follows the back down to waist behind the cream sleeve side, some length seen to side, no hair on armor or forehead except original few wisps. Do not add hair accessories, alter crown silhouette, create high pony or braid. Same angle, fine semi-realistic fantasy illustration, preserve whole height on native portrait canvas, true RGBA transparent background with no floor, backdrop, shadow, gradient, checkerboard or letters.", "start": "2026-12-26T10:42:27.070Z", "end": "2026-12-26T10:44:02.048Z", "calls": 1, "initial": 1, "local_repairs": 0, "regenerations": 0, "tool_failures": 0, "self_review": "實看：原銅弧冠、紅垂飾、青銅札片及白袖完整，後頸原紅束帶仍在，右側長背尾由散波收窄成較直的馬尾，差異不大但原服裝保護良好。全人體態與五官相近，無新增重大缺陷。"}
+- 正式技術：[1024, 1536]，329460 bytes，SHA256 7be7ce75ad82b249963d3fef6793e890aa23451f11a0271a36c186a256cd2142；Alpha逐像素一致，實看深淺底與住宅通過。

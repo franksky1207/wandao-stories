@@ -180,3 +180,11 @@ Create one polished individual adult player avatar game outfit based directly on
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗3；初次自檢A1/B5/C0/D0、最終自檢A1/B5/C0/D0；獨立初審A5/B1/C0/D0、終審A5/B1/C0/D0。原PNG 12,674,839 bytes，WebP 2,113,620 bytes；12張基本住宅合成加5張追加，共17。生成單元實際起止2026-12-26T05:04:55.510Z～2026-12-26T05:15:51.297337+00:00，其餘時間見上述原始紀錄及整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者2026-12-26 13:31:07正式接受、不補修。
+
+
+### 方案B造型改善｜17-02-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。銀線從肩縫至花扣清晰連續且止於花扣，原圖花扣下多餘細線已消失；原深綠靜雅衣體、襪鞋、姿勢和長低辮保留。髮型變化小但服裝工藝達成。
+- 生成紀錄：{"prompt": "Make restrained local edit to the FIRST image, approved original sprite. SECOND image sealed F3 character identity reference only. Keep her exact face, grey blue eyes, silver lavender hair coloration, age, proportions and pose, hair pin, knit teal A-line mid-length casual dress, plain cream neckline and sleeve cuffs, pale socks, plum ankle boots, natural hands and silhouette. Exactly two small changes: (1) The existing single silver white fine thread from shoulder down to the existing small flower waist clasp should become slightly clearer and very subtly wider, a single regularly woven line ending AT the little silver flower, remove the short trailing wire below the flower. No extra line, motifs, embellishments, added belt, glow or jewelry. Keep the calm Nordic knit dress. (2) keep hair long, soften its rear centered low braid, gathered behind neck, make it one loose three-strand long braid with a little length visible behind arm, not side braid in front, preserving original front wisps and silver twig pin. Full-body unchanged canvas, no cropping, no resizing, transparent RGBA empty backdrop, no background glow, shadow, ground, gradients, text. Fine detailed semi-realistic fantasy style.", "start": "2026-12-26T10:44:15.148Z", "end": "2026-12-26T10:45:05.751Z", "calls": 1, "initial": 1, "local_repairs": 0, "regenerations": 0, "tool_failures": 0, "self_review": "實看：銀白線有清晰編織質感，略加粗且在原小花扣截止，無新飾紋；小銀髮針保留，長後低鬆辮自背肩與手後側自然可見。安靜藍綠針織衣、杏白領袖、襪靴及F3臉相近，完整肢體。"}
+- 正式技術：[1024, 1536]，197334 bytes，SHA256 fecdeced4165248279f5b4bb8c3b4b8201550fb144ed8efaefb8424ccae64dfd；Alpha逐像素一致，實看深淺底與住宅通過。
