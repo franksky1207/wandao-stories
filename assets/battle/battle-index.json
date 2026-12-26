@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；117完成／225待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；123完成／219待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -5121,7 +5121,7 @@
     {
       "id": "battle-player-12-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/12/01/male-battle.webp",
       "name": "藤棚下的午市",
       "academy": "12",
@@ -5133,12 +5133,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        18,
+        18,
+        369,
+        899
+      ],
+      "anchor": {
+        "x": 204,
+        "y": 868.5
+      },
+      "shadow": {
+        "width": 0.990741,
+        "height": 0.089268,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          74,
+          888
+        ],
+        [
+          334,
+          849
+        ]
+      ],
+      "anchor_note": "金黃斜襟、茶棕褲、米袖、滴翠腰帶垂綴及織帶鞋完整，無跨格。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 387,
+      "height": 917,
+      "format": "WebP",
+      "bytes": 163942,
+      "sha256": "4976a779f43a32101334c179b10dab850d8013b5a967b0f5be8ba783c0e651b4",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "ba0350ed6472f5f8fd7aef6883e601eb5ec3f349dd410c08cab913afb1b459b6",
+        "crop": [
+          0,
+          0,
+          574,
+          897
+        ],
+        "normalized_png_sha256": "2916e79e2af51d43220d1d41969b8ebf624e05aa90ac669b795515252780067e",
+        "evidence": "WanDao-Battle-B2-12-male.zip",
+        "evidence_sha256": "777b2dc6c0ded795b72ce4dd4e9a50b20af043847c666697a07743ff789bdd2c",
+        "candidate_sha256": "4976a779f43a32101334c179b10dab850d8013b5a967b0f5be8ba783c0e651b4"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "金黃斜襟、茶棕褲、米袖、滴翠腰帶垂綴及織帶鞋完整，無跨格。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-12-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/12/01/female-battle.webp",
       "name": "藤棚下的午市",
       "academy": "12",
@@ -5150,12 +5208,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        20,
+        20,
+        440,
+        1020
+      ],
+      "anchor": {
+        "x": 251,
+        "y": 975
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          135,
+          1007
+        ],
+        [
+          367,
+          943
+        ]
+      ],
+      "anchor_note": "深綠金花背心、斜疊金棕織錦、黃髮帶及絲絨靴清晰忠實。",
+      "floating_offset": 0,
+      "width": 460,
+      "height": 1040,
+      "format": "WebP",
+      "bytes": 180340,
+      "sha256": "d0a2fe7b330b06b3e386339985bc81017802312b10c94f7387ccfbe04a39b27a",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "1d3bf8f859b5b8c29fbe5d258fa5c821307bbd5a6e8fcef4e6a2d30362238a4f",
+        "crop": [
+          0,
+          0,
+          512,
+          1024
+        ],
+        "normalized_png_sha256": "8cf73a65f0c92933d41c4cc1a87511ca22c7a8a49fecffeeab12670191da1f26",
+        "evidence": "WanDao-Battle-B2-12-female.zip",
+        "evidence_sha256": "1bc8449a3bab28217b926678206fc3ef7de8cc36bb9d2829154b068e1760f80c",
+        "candidate_sha256": "d0a2fe7b330b06b3e386339985bc81017802312b10c94f7387ccfbe04a39b27a"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "深綠金花背心、斜疊金棕織錦、黃髮帶及絲絨靴清晰忠實。"
     },
     {
       "id": "battle-player-12-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/12/02/male-battle.webp",
       "name": "爆莢的週末",
       "academy": "12",
@@ -5167,12 +5283,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        18,
+        18,
+        385,
+        899
+      ],
+      "anchor": {
+        "x": 205.5,
+        "y": 860
+      },
+      "shadow": {
+        "width": 0.955722,
+        "height": 0.097213,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          76,
+          883
+        ],
+        [
+          335,
+          837
+        ]
+      ],
+      "anchor_note": "芥黃蓬袖紅背心和青褲維持；莢形小裝飾移至後腰可作合理背部延伸，不重繪正面。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 403,
+      "height": 917,
+      "format": "WebP",
+      "bytes": 151840,
+      "sha256": "42cb6ccaceecccb4b66bf614d3fbaaf1d7c93dc17baa21791775d2ea5f982ce8",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "ba0350ed6472f5f8fd7aef6883e601eb5ec3f349dd410c08cab913afb1b459b6",
+        "crop": [
+          574,
+          0,
+          1138,
+          897
+        ],
+        "normalized_png_sha256": "62bf8451f23e1896ee9fc7016e4a80ccd3ce5d8a01a7fbb92c5051c268a54cb6",
+        "evidence": "WanDao-Battle-B2-12-male.zip",
+        "evidence_sha256": "777b2dc6c0ded795b72ce4dd4e9a50b20af043847c666697a07743ff789bdd2c",
+        "candidate_sha256": "42cb6ccaceecccb4b66bf614d3fbaaf1d7c93dc17baa21791775d2ea5f982ce8"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "芥黃蓬袖紅背心和青褲維持；莢形小裝飾移至後腰可作合理背部延伸，不重繪正面。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-12-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/12/02/female-battle.webp",
       "name": "爆莢的週末",
       "academy": "12",
@@ -5184,12 +5358,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        20,
+        20,
+        451,
+        1017
+      ],
+      "anchor": {
+        "x": 253,
+        "y": 973
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          128,
+          1006
+        ],
+        [
+          378,
+          940
+        ]
+      ],
+      "anchor_note": "種莢腰袋、紅短袖、芥末鬱金香裙、綠襪與紅鞋核心結構完整。",
+      "floating_offset": 0,
+      "width": 471,
+      "height": 1037,
+      "format": "WebP",
+      "bytes": 134182,
+      "sha256": "4ff1c68185c92aee1f99dfe0139a88d455992e6acf22e309c1263561471b07a6",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "1d3bf8f859b5b8c29fbe5d258fa5c821307bbd5a6e8fcef4e6a2d30362238a4f",
+        "crop": [
+          512,
+          0,
+          1012,
+          1024
+        ],
+        "normalized_png_sha256": "90df052e2d7d241ecb57d962a46368a61b8ea396ba40b1e213bc026e22ae436c",
+        "evidence": "WanDao-Battle-B2-12-female.zip",
+        "evidence_sha256": "1bc8449a3bab28217b926678206fc3ef7de8cc36bb9d2829154b068e1760f80c",
+        "candidate_sha256": "4ff1c68185c92aee1f99dfe0139a88d455992e6acf22e309c1263561471b07a6"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "種莢腰袋、紅短袖、芥末鬱金香裙、綠襪與紅鞋核心結構完整。"
     },
     {
       "id": "battle-player-12-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/12/03/male-battle.webp",
       "name": "倒栽天棚",
       "academy": "12",
@@ -5201,12 +5433,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        18,
+        18,
+        375,
+        898
+      ],
+      "anchor": {
+        "x": 204,
+        "y": 867.5
+      },
+      "shadow": {
+        "width": 0.955882,
+        "height": 0.0825,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          78,
+          884
+        ],
+        [
+          330,
+          851
+        ]
+      ],
+      "anchor_note": "暗松根線由肩至腰、下方密集葉形短織簇、棕靴保持，衣體和葉紋無失真；深淺底乾淨。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 393,
+      "height": 916,
+      "format": "WebP",
+      "bytes": 160006,
+      "sha256": "97b702184a265e153a9764c7547b644a372db009bb235b5ca691ce64c87fb9bd",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "ba0350ed6472f5f8fd7aef6883e601eb5ec3f349dd410c08cab913afb1b459b6",
+        "crop": [
+          1138,
+          0,
+          1752,
+          897
+        ],
+        "normalized_png_sha256": "63e57c1af4316bb0206e733f5d45de8ff815668bc008e5a648b4d62938d8863c",
+        "evidence": "WanDao-Battle-B2-12-male.zip",
+        "evidence_sha256": "777b2dc6c0ded795b72ce4dd4e9a50b20af043847c666697a07743ff789bdd2c",
+        "candidate_sha256": "97b702184a265e153a9764c7547b644a372db009bb235b5ca691ce64c87fb9bd"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "暗松根線由肩至腰、下方密集葉形短織簇、棕靴保持，衣體和葉紋無失真；深淺底乾淨。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-12-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/12/03/female-battle.webp",
       "name": "倒栽天棚",
       "academy": "12",
@@ -5218,7 +5508,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        20,
+        20,
+        448,
+        1020
+      ],
+      "anchor": {
+        "x": 260.5,
+        "y": 976
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          135,
+          1007
+        ],
+        [
+          386,
+          945
+        ]
+      ],
+      "anchor_note": "織帶交錯肩背與墨綠葉片多層實質輪廓完整，長靴、髮飾與姿態自然。",
+      "floating_offset": 0,
+      "width": 468,
+      "height": 1040,
+      "format": "WebP",
+      "bytes": 170756,
+      "sha256": "b94cd8cb62c465f32205bd49944d23c508e013c1ca1f88369fbf384edc3a0415",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "1d3bf8f859b5b8c29fbe5d258fa5c821307bbd5a6e8fcef4e6a2d30362238a4f",
+        "crop": [
+          1012,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "87504fb2e7c232020d5a0db797f7c85b98127e936a734f765eb5ea430bb238d4",
+        "evidence": "WanDao-Battle-B2-12-female.zip",
+        "evidence_sha256": "1bc8449a3bab28217b926678206fc3ef7de8cc36bb9d2829154b068e1760f80c",
+        "candidate_sha256": "b94cd8cb62c465f32205bd49944d23c508e013c1ca1f88369fbf384edc3a0415"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "織帶交錯肩背與墨綠葉片多層實質輪廓完整，長靴、髮飾與姿態自然。"
     },
     {
       "id": "battle-player-13-01-male",
