@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；307完成／35待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；313完成／29待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -16375,7 +16375,7 @@
     {
       "id": "battle-player-40-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/40/01/male-battle.webp",
       "name": "衣角向外長",
       "academy": "40",
@@ -16387,12 +16387,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        372,
+        873
+      ],
+      "anchor": {
+        "x": 196.5,
+        "y": 843.5
+      },
+      "shadow": {
+        "width": 0.797465,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          94,
+          866
+        ],
+        [
+          299,
+          821
+        ]
+      ],
+      "anchor_note": "青葉額飾、青灰衣底與逐層綠葉縫片、橙裹裙及灰襪青鞋保留，斜背忠實、完整。",
+      "floating_offset": 0,
+      "width": 389,
+      "height": 890,
+      "format": "WebP",
+      "bytes": 123884,
+      "sha256": "09a417a6aae9058d5a462999988ceb7dc88da6f146efc1bd5535cb3f5aa84a22",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "719133b0d264f1c845510ff7e2f9c2f2cf343c86ca2aea3d9cace6c908a35b21",
+        "crop": [
+          0,
+          0,
+          588,
+          887
+        ],
+        "normalized_png_sha256": "02cf3518a79111d207f924af5d8b97e8cf7907272d53acb8cb9f895c37bed27f",
+        "evidence": "WanDao-Battle-40-male.zip",
+        "evidence_sha256": "70fa378cd7a2703856fc6ef4ac08796dc5e7d3e729266c91283b94c15850803f",
+        "candidate_sha256": "09a417a6aae9058d5a462999988ceb7dc88da6f146efc1bd5535cb3f5aa84a22"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "青葉額飾、青灰衣底與逐層綠葉縫片、橙裹裙及灰襪青鞋保留，斜背忠實、完整。"
     },
     {
       "id": "battle-player-40-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/40/01/female-battle.webp",
       "name": "衣角向外長",
       "academy": "40",
@@ -16404,12 +16462,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        360,
+        869
+      ],
+      "anchor": {
+        "x": 202.5,
+        "y": 838.5
+      },
+      "shadow": {
+        "width": 0.847668,
+        "height": 0.111901,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          100,
+          867
+        ],
+        [
+          305,
+          810
+        ]
+      ],
+      "anchor_note": "奶白裹巾、嫩青葉形縫幅、橙胸衣與溪藍多弧片短褲裙、白襪橙鞋、銀低背辮忠實。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 377,
+      "height": 886,
+      "format": "WebP",
+      "bytes": 132784,
+      "sha256": "8ecec526642050eaa38bbd27212f99587fd79b11f7c9e88e8d960f699c7378cd",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "7ed8d249623d7b6cb1ce3e66fa820c3fd57b2991e320bced63ccb33aac1e7fe6",
+        "crop": [
+          0,
+          0,
+          556,
+          887
+        ],
+        "normalized_png_sha256": "6d1d52cc7a34a7b0984a966cbf9fc5aea41d81710edf357a144c643ba6b89bca",
+        "evidence": "WanDao-Battle-B4-40-female.zip",
+        "evidence_sha256": "45adee5a38f1ea549f74d8ea97c19dba7f8d495a5ad0cb08c6d722f26b56017f",
+        "candidate_sha256": "8ecec526642050eaa38bbd27212f99587fd79b11f7c9e88e8d960f699c7378cd"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "奶白裹巾、嫩青葉形縫幅、橙胸衣與溪藍多弧片短褲裙、白襪橙鞋、銀低背辮忠實。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-40-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/40/02/male-battle.webp",
       "name": "初號霧膜衣",
       "academy": "40",
@@ -16421,12 +16537,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        378,
+        876
+      ],
+      "anchor": {
+        "x": 200.5,
+        "y": 845.5
+      },
+      "shadow": {
+        "width": 0.771247,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          101,
+          867
+        ],
+        [
+          300,
+          824
+        ]
+      ],
+      "anchor_note": "白膜兜戴頭、白斜接線、杏束腰、冰藍扇褲及黑梅靴完整；膜透見髮、袖皮膚及內襯的效果忠於正面。靠自由外緣alpha仍偏高（240～253），但原正式40-02正面同區alpha249～253；膜服輪廓不似17-03有大型自由懸空紗，並排深淺底均可讀，故B保留原樣式透明表現，勿為追求alpha數字損失原服。",
+      "floating_offset": 0,
+      "width": 395,
+      "height": 893,
+      "format": "WebP",
+      "bytes": 128752,
+      "sha256": "f91d5fcff3cb4f47d88be7be09ececa58d6d9b63107f14a9614770d290ee8697",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "719133b0d264f1c845510ff7e2f9c2f2cf343c86ca2aea3d9cace6c908a35b21",
+        "crop": [
+          588,
+          0,
+          1145,
+          887
+        ],
+        "normalized_png_sha256": "dba4f644fcce254839f7566c0951707608d7dd23bb034f5ecc069321c74c56ac",
+        "evidence": "WanDao-Battle-40-male.zip",
+        "evidence_sha256": "70fa378cd7a2703856fc6ef4ac08796dc5e7d3e729266c91283b94c15850803f",
+        "candidate_sha256": "f91d5fcff3cb4f47d88be7be09ececa58d6d9b63107f14a9614770d290ee8697"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "白膜兜戴頭、白斜接線、杏束腰、冰藍扇褲及黑梅靴完整；膜透見髮、袖皮膚及內襯的效果忠於正面。靠自由外緣alpha仍偏高（240～253），但原正式40-02正面同區alpha249～253；膜服輪廓不似17-03有大型自由懸空紗，並排深淺底均可讀，故B保留原樣式透明表現，勿為追求alpha數字損失原服。"
     },
     {
       "id": "battle-player-40-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/40/02/female-battle.webp",
       "name": "初號霧膜衣",
       "academy": "40",
@@ -16438,12 +16612,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        33,
+        33,
+        891,
+        1699
+      ],
+      "anchor": {
+        "x": 493.5,
+        "y": 1661
+      },
+      "shadow": {
+        "width": 0.740676,
+        "height": 0.088217,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          283,
+          1697
+        ],
+        [
+          704,
+          1625
+        ]
+      ],
+      "anchor_note": "首生自由袖膜區α251–252，C；定點修成真冰藍半透薄霧，實測113–166，深淺底均清晰穿透；高領、紫黑實布裙與白厚鞋、長髮、雙手與原版外形均保留。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 924,
+      "height": 1732,
+      "format": "WebP",
+      "bytes": 412838,
+      "sha256": "4b132d61d7f42fd935d883ce4f831ba8bb2d5136ecd06c15a8401385046850da",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "repair-02.png",
+        "source_sha256": "c5cae70552f3c5ec32eea3d01aeddaba3b37df93cc7accdcc7f54ad441713ce7",
+        "crop": [
+          0,
+          0,
+          911,
+          1727
+        ],
+        "normalized_png_sha256": "e0ab3dcc645348c0e74192f602ab6a161fad53c4baa0c1630c7900e5a0ff51f2",
+        "evidence": "WanDao-Battle-B4-40-female.zip",
+        "evidence_sha256": "45adee5a38f1ea549f74d8ea97c19dba7f8d495a5ad0cb08c6d722f26b56017f",
+        "candidate_sha256": "4b132d61d7f42fd935d883ce4f831ba8bb2d5136ecd06c15a8401385046850da"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "首生自由袖膜區α251–252，C；定點修成真冰藍半透薄霧，實測113–166，深淺底均清晰穿透；高領、紫黑實布裙與白厚鞋、長髮、雙手與原版外形均保留。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-40-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/40/03/male-battle.webp",
       "name": "三線合幅",
       "academy": "40",
@@ -16455,12 +16687,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        388,
+        875
+      ],
+      "anchor": {
+        "x": 199.5,
+        "y": 843.5
+      },
+      "shadow": {
+        "width": 0.799515,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          92,
+          865
+        ],
+        [
+          307,
+          822
+        ]
+      ],
+      "anchor_note": "煙栗苔綠衣體、三道不交叉立縫、不同紗布材質、寬直灰褲及低底鞋都清晰；背側立縫變為較淺突起線，粗細略比正面突出，仍為實體接縫而非發光，B合理背面翻譯。",
+      "floating_offset": 0,
+      "width": 405,
+      "height": 892,
+      "format": "WebP",
+      "bytes": 138764,
+      "sha256": "7b8a541ea4af04dd96c3abea5164596f27d4da37459f18ac9ff019e7df420727",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "719133b0d264f1c845510ff7e2f9c2f2cf343c86ca2aea3d9cace6c908a35b21",
+        "crop": [
+          1145,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "8796a6677b6ab74972c28a2d421876cc8240b634cee0e7fb9a0a21d5b3272b57",
+        "evidence": "WanDao-Battle-40-male.zip",
+        "evidence_sha256": "70fa378cd7a2703856fc6ef4ac08796dc5e7d3e729266c91283b94c15850803f",
+        "candidate_sha256": "7b8a541ea4af04dd96c3abea5164596f27d4da37459f18ac9ff019e7df420727"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "煙栗苔綠衣體、三道不交叉立縫、不同紗布材質、寬直灰褲及低底鞋都清晰；背側立縫變為較淺突起線，粗細略比正面突出，仍為實體接縫而非發光，B合理背面翻譯。"
     },
     {
       "id": "battle-player-40-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/40/03/female-battle.webp",
       "name": "三線合幅",
       "academy": "40",
@@ -16472,7 +16762,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        387,
+        872
+      ],
+      "anchor": {
+        "x": 210,
+        "y": 840.5
+      },
+      "shadow": {
+        "width": 0.790541,
+        "height": 0.111667,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          110,
+          869
+        ],
+        [
+          310,
+          812
+        ]
+      ],
+      "anchor_note": "深苔綠蓬圓燈籠衣、珍珠灰鬆袖、煙栗/淡赭/苔綠三材質面及實縫、窄褲包頭鞋，銀灰束辮完整。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 404,
+      "height": 889,
+      "format": "WebP",
+      "bytes": 134104,
+      "sha256": "905b726ba6313eff7a2514496e46c18de57139dc01239f05e083e0256fccf73d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "7ed8d249623d7b6cb1ce3e66fa820c3fd57b2991e320bced63ccb33aac1e7fe6",
+        "crop": [
+          1188,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "82ba0ecc4eafda5c9d2b63f9d6def4be802313d2ce1e48e8e9af7b3930799875",
+        "evidence": "WanDao-Battle-B4-40-female.zip",
+        "evidence_sha256": "45adee5a38f1ea549f74d8ea97c19dba7f8d495a5ad0cb08c6d722f26b56017f",
+        "candidate_sha256": "905b726ba6313eff7a2514496e46c18de57139dc01239f05e083e0256fccf73d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "深苔綠蓬圓燈籠衣、珍珠灰鬆袖、煙栗/淡赭/苔綠三材質面及實縫、窄褲包頭鞋，銀灰束辮完整。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-enemy-01",
