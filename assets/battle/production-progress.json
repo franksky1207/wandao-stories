@@ -6,8 +6,8 @@
   "active_batch": 4,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T17:03:16.373Z",
-    "expires_utc": "2026-12-26T17:48:16.373Z"
+    "heartbeat_utc": "2026-12-26T17:04:51.743108+00:00",
+    "expires_utc": "2026-12-26T17:49:51.770778+00:00"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
@@ -3790,6 +3790,31 @@
         "sha256": "dac6c42626679adeef560628a15f88a6cf8f7bd4dced32353b223e3679e8196a"
       },
       "quality_notes": "29女預覽隱藏RGB導致追加重製1，實際alpha=0；新舊擇優保留首生。19女先前重製亦屬預覽隱藏RGB誤判，採已通過重製圖不變。避免再誤判，先檢查alpha再實看雙底。"
+    },
+    {
+      "batch": 4,
+      "added": 80,
+      "cumulative": 342,
+      "grade": {
+        "A": 66,
+        "B": 14
+      },
+      "calls": {
+        "first": 28,
+        "repair": 2,
+        "regenerate": 0,
+        "failed": 0
+      },
+      "new_bytes": 12366820,
+      "all_bytes": 232262006,
+      "total_assets": 1188,
+      "first_to_last_unit_seconds": 565.048292,
+      "technical_verified": true,
+      "review_completed_utc": "2026-12-26T17:04:51.743108+00:00",
+      "evidence": {
+        "name": "WanDao-Battle-B4-overall.zip",
+        "sha256": "a5a520ff913c9e14690e5cfe72309666d6a71bb296fee8f4e2c02281af8fcf17"
+      }
     }
   ],
   "interruption_history": [
