@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；130完成／212待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；134完成／208待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -12400,7 +12400,7 @@
     {
       "id": "battle-boss-17",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/17.webp",
       "number": 17,
       "name": "夜梨王・棗花冠",
@@ -12417,12 +12417,82 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "根腳與花枝自然偏轉可鏡像，一側不具特定身分。"
+      "mirror_note": "根腳與花枝自然偏轉可鏡像，一側不具特定身分。",
+      "visible_bbox": [
+        12,
+        12,
+        552,
+        607
+      ],
+      "anchor": {
+        "x": 265.8,
+        "y": 541.55
+      },
+      "shadow": {
+        "width": 0.8,
+        "height": 0.2,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          30.9,
+          488
+        ],
+        [
+          82.2,
+          604.02
+        ],
+        [
+          222.6,
+          571.3
+        ],
+        [
+          454.8,
+          592.12
+        ],
+        [
+          530.4,
+          493.95
+        ]
+      ],
+      "anchor_note": "三枚合苞、肉質紅葉環與卵形根囊清楚。最高苞尖alpha≥8僅2px觸原圖第0列、無實色截線，實看尖端收束完整，非實質裁切，安全邊不足列B；五個可見根尖為支撐參照。",
+      "floating_offset": 0,
+      "width": 564,
+      "height": 619,
+      "format": "WebP",
+      "bytes": 137932,
+      "sha256": "08a3b330d9a3207bda417dd6e044c6fdf7dc6033f022c6b6e963a6516e84df2e",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "04a477a04db26072310477c20577f876f98a04d07d1771c48496488fd20104d1",
+        "crop": [
+          0,
+          0,
+          639,
+          597
+        ],
+        "normalized_png_sha256": "882e8d15802f5670f70a68970aba5aabdf33eca75a05cf7553c5205e042d414f",
+        "evidence": "WanDao-Battle-B2-boss-17-20.zip",
+        "evidence_sha256": "1e0953c26fc3f630d0d50c15037177990ce3ca4b3487a140d8c74723883e44d2",
+        "candidate_sha256": "08a3b330d9a3207bda417dd6e044c6fdf7dc6033f022c6b6e963a6516e84df2e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "三枚合苞、肉質紅葉環與卵形根囊清楚。最高苞尖alpha≥8僅2px觸原圖第0列、無實色截線，實看尖端收束完整，非實質裁切，安全邊不足列B；五個可見根尖為支撐參照。"
     },
     {
       "id": "battle-boss-18",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/18.webp",
       "number": 18,
       "name": "羅姆・琥珀眾面",
@@ -12439,12 +12509,61 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": false,
-      "mirror_note": "側邊琥珀面殼一大兩小的組合為個體識別，不鏡像。"
+      "mirror_note": "側邊琥珀面殼一大兩小的組合為個體識別，不鏡像。",
+      "visible_bbox": [
+        11,
+        11,
+        499,
+        553
+      ],
+      "anchor": {
+        "x": 259.88,
+        "y": 547.58
+      },
+      "shadow": {
+        "width": 0.64,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "不對稱四殼包裹琥珀透明囊、活體藤束連接，各殼孔洞和材料不同，完整；保留懸浮不鏡像。",
+      "floating_offset": 0.15,
+      "width": 510,
+      "height": 564,
+      "format": "WebP",
+      "bytes": 133848,
+      "sha256": "d2a4e7360ee1a633f5c719d7dad9de9230ff03b655af4e00702736b7203b904a",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "04a477a04db26072310477c20577f876f98a04d07d1771c48496488fd20104d1",
+        "crop": [
+          639,
+          0,
+          1263,
+          597
+        ],
+        "normalized_png_sha256": "de670f2d3ac068f0fda059803768743908ae25f1d331de1c12ed49a11fa80b4a",
+        "evidence": "WanDao-Battle-B2-boss-17-20.zip",
+        "evidence_sha256": "1e0953c26fc3f630d0d50c15037177990ce3ca4b3487a140d8c74723883e44d2",
+        "candidate_sha256": "d2a4e7360ee1a633f5c719d7dad9de9230ff03b655af4e00702736b7203b904a"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "不對稱四殼包裹琥珀透明囊、活體藤束連接，各殼孔洞和材料不同，完整；保留懸浮不鏡像。"
     },
     {
       "id": "battle-boss-19",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/19.webp",
       "number": 19,
       "name": "沉織肆輪",
@@ -12461,12 +12580,74 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "四個輪腳與織帶連體，無扭向識別要求。"
+      "mirror_note": "四個輪腳與織帶連體，無扭向識別要求。",
+      "visible_bbox": [
+        13,
+        13,
+        618,
+        639
+      ],
+      "anchor": {
+        "x": 333.65,
+        "y": 520.06
+      },
+      "shadow": {
+        "width": 0.94,
+        "height": 0.3,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          103.75,
+          532.58
+        ],
+        [
+          327.6,
+          635.87
+        ],
+        [
+          545.4,
+          501.28
+        ]
+      ],
+      "anchor_note": "斜錐車體、四輪底盤（三輪在畫面可見）與交織折帶完整，三處輪緣支點形成斜向支承，非人形構造與先前小機械明顯不同。",
+      "floating_offset": 0,
+      "width": 631,
+      "height": 652,
+      "format": "WebP",
+      "bytes": 153970,
+      "sha256": "281413430ad8b79fa0590ea528aac63bf3ae09e5970affd1e47f798ffc6d1bbc",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "04a477a04db26072310477c20577f876f98a04d07d1771c48496488fd20104d1",
+        "crop": [
+          0,
+          597,
+          648,
+          1246
+        ],
+        "normalized_png_sha256": "88f84a1b29c6057d0a725839894c1655e612e80f2dfa673e04d6dd8792146ffd",
+        "evidence": "WanDao-Battle-B2-boss-17-20.zip",
+        "evidence_sha256": "1e0953c26fc3f630d0d50c15037177990ce3ca4b3487a140d8c74723883e44d2",
+        "candidate_sha256": "281413430ad8b79fa0590ea528aac63bf3ae09e5970affd1e47f798ffc6d1bbc"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "斜錐車體、四輪底盤（三輪在畫面可見）與交織折帶完整，三處輪緣支點形成斜向支承，非人形構造與先前小機械明顯不同。"
     },
     {
       "id": "battle-boss-20",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/20.webp",
       "number": 20,
       "name": "藍脊・布索巨蜥",
@@ -12483,7 +12664,65 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "斑紋非身份、兩側掌足相對，鏡像可。"
+      "mirror_note": "斑紋非身份、兩側掌足相對，鏡像可。",
+      "visible_bbox": [
+        13,
+        13,
+        566,
+        641
+      ],
+      "anchor": {
+        "x": 361.39,
+        "y": 584.48
+      },
+      "shadow": {
+        "width": 0.7,
+        "height": 0.18,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          228.67,
+          634.72
+        ],
+        [
+          483.05,
+          571.92
+        ]
+      ],
+      "anchor_note": "藍甲巨蜥直立雙足、鈍首與連排橫寬帆構清晰，粗尾完整；雙腳承重、尾不當腳底錨點。",
+      "floating_offset": 0,
+      "width": 579,
+      "height": 654,
+      "format": "WebP",
+      "bytes": 154484,
+      "sha256": "0b495bad34dc47edfe7ef1890f788fc2324973f6b38b89738ab3827bfa8f773d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "04a477a04db26072310477c20577f876f98a04d07d1771c48496488fd20104d1",
+        "crop": [
+          648,
+          597,
+          1263,
+          1246
+        ],
+        "normalized_png_sha256": "190237f65797be8463aa73de58f9bed76ef1ae0e29041628e943c9ad37928df9",
+        "evidence": "WanDao-Battle-B2-boss-17-20.zip",
+        "evidence_sha256": "1e0953c26fc3f630d0d50c15037177990ce3ca4b3487a140d8c74723883e44d2",
+        "candidate_sha256": "0b495bad34dc47edfe7ef1890f788fc2324973f6b38b89738ab3827bfa8f773d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "藍甲巨蜥直立雙足、鈍首與連排橫寬帆構清晰，粗尾完整；雙腳承重、尾不當腳底錨點。"
     },
     {
       "id": "battle-boss-21",
