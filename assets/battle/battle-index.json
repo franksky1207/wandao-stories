@@ -5654,7 +5654,7 @@
     {
       "id": "battle-enemy-09",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/09.webp",
       "number": 9,
       "name": "椰棘岩行獸",
@@ -5671,12 +5671,74 @@
       "size_class": "large",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "椰殼棘結構可鏡像"
+      "mirror_note": "椰殼棘結構可鏡像",
+      "visible_bbox": [
+        11,
+        11,
+        605,
+        575
+      ],
+      "anchor": {
+        "x": 290,
+        "y": 490
+      },
+      "shadow": {
+        "width": 0.79,
+        "height": 0.23,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          76,
+          462
+        ],
+        [
+          270,
+          558
+        ],
+        [
+          450,
+          508
+        ]
+      ],
+      "anchor_note": "高隆藤纖維及苔岩甲、短角完整；第三個可見頓足在頭後，第四足遮蔽不猜。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖。 alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 616,
+      "height": 586,
+      "format": "WebP",
+      "bytes": 194110,
+      "sha256": "56c5700197207af8b9e7927037e23a41fa7dfd9b58db427aa12ee0c327e7e431",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "cab902d48ee4c6f30545d2620dfb9b868aaa4cda2ab54de725729a440e142840",
+        "crop": [
+          0,
+          0,
+          697,
+          638
+        ],
+        "normalized_png_sha256": "97484f2accaaf8f1902f7347539305a11fe1b923fdb346edcec2f3b550841256",
+        "evidence": "WanDao-enemy-09-12-evidence.zip",
+        "evidence_sha256": "a2f5e9bce8d6c544423aa9b3e1585c7b0fbec5d7edcf06d8bc5061528482a937",
+        "candidate_sha256": "56c5700197207af8b9e7927037e23a41fa7dfd9b58db427aa12ee0c327e7e431"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "高隆藤纖維及苔岩甲、短角完整；第三個可見頓足在頭後，第四足遮蔽不猜。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖。 alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-10",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/10.webp",
       "number": 10,
       "name": "迦薩織鬃者",
@@ -5693,12 +5755,70 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "左右對稱織肩，不畫文化文字或徽記"
+      "mirror_note": "左右對稱織肩，不畫文化文字或徽記",
+      "visible_bbox": [
+        12,
+        12,
+        381,
+        613
+      ],
+      "anchor": {
+        "x": 177,
+        "y": 573
+      },
+      "shadow": {
+        "width": 0.64,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          102,
+          599
+        ],
+        [
+          272,
+          549
+        ]
+      ],
+      "anchor_note": "赭紫羊駝鬃、藍白織披肩、完整兩手足；近側臉比既定斜向稍強，仍向下偏右且雙眼區和胸肩可辨。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖。 alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 393,
+      "height": 625,
+      "format": "WebP",
+      "bytes": 120078,
+      "sha256": "45048c55d3b0d36f10ab74c9a9425fc95a5ad26b339a826bb684470529049956",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "cab902d48ee4c6f30545d2620dfb9b868aaa4cda2ab54de725729a440e142840",
+        "crop": [
+          697,
+          0,
+          1254,
+          638
+        ],
+        "normalized_png_sha256": "10e09673ea4b5cc40454743de4fb5195f88444a51f4a461fef051460646de558",
+        "evidence": "WanDao-enemy-09-12-evidence.zip",
+        "evidence_sha256": "a2f5e9bce8d6c544423aa9b3e1585c7b0fbec5d7edcf06d8bc5061528482a937",
+        "candidate_sha256": "45048c55d3b0d36f10ab74c9a9425fc95a5ad26b339a826bb684470529049956"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "赭紫羊駝鬃、藍白織披肩、完整兩手足；近側臉比既定斜向稍強，仍向下偏右且雙眼區和胸肩可辨。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖。 alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-11",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/11.webp",
       "number": 11,
       "name": "螺鰓泥舟",
@@ -5715,12 +5835,78 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "螺殼花紋以雙瓣構造設計，無固定生物旋向要求"
+      "mirror_note": "螺殼花紋以雙瓣構造設計，無固定生物旋向要求",
+      "visible_bbox": [
+        10,
+        10,
+        585,
+        512
+      ],
+      "anchor": {
+        "x": 283,
+        "y": 452
+      },
+      "shadow": {
+        "width": 0.85,
+        "height": 0.27,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          48,
+          396
+        ],
+        [
+          172,
+          449
+        ],
+        [
+          351,
+          499
+        ],
+        [
+          548,
+          418
+        ]
+      ],
+      "anchor_note": "雙瓣藍灰殼、粉褶鰓及短足具辨識；俯視有四足可見，其餘兩足被厚殼遮擋，不虛標接地。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖。 alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 595,
+      "height": 522,
+      "format": "WebP",
+      "bytes": 165636,
+      "sha256": "d96346ec699a748fadb30be80d98d838791e663ff8ce4ffaf83320ebd376cb47",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "cab902d48ee4c6f30545d2620dfb9b868aaa4cda2ab54de725729a440e142840",
+        "crop": [
+          0,
+          638,
+          645,
+          1254
+        ],
+        "normalized_png_sha256": "8dd521d9136ae9cf47fbfd9cd7b918d54bedc5b41ae4e4425a72f5d550987c41",
+        "evidence": "WanDao-enemy-09-12-evidence.zip",
+        "evidence_sha256": "a2f5e9bce8d6c544423aa9b3e1585c7b0fbec5d7edcf06d8bc5061528482a937",
+        "candidate_sha256": "d96346ec699a748fadb30be80d98d838791e663ff8ce4ffaf83320ebd376cb47"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "雙瓣藍灰殼、粉褶鰓及短足具辨識；俯視有四足可見，其餘兩足被厚殼遮擋，不虛標接地。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖。 alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-12",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/12.webp",
       "number": 12,
       "name": "波爾縫羽",
@@ -5737,7 +5923,56 @@
       "size_class": "medium",
       "locomotion": "float",
       "mirror_allowed": false,
-      "mirror_note": "右側垂片有原創缺口造型、主方向維持；可在原型用不鏡像位移"
+      "mirror_note": "右側垂片有原創缺口造型、主方向維持；可在原型用不鏡像位移",
+      "visible_bbox": [
+        11,
+        11,
+        530,
+        564
+      ],
+      "anchor": {
+        "x": 277,
+        "y": 560
+      },
+      "shadow": {
+        "width": 0.67,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0.03
+      },
+      "contact_points": [],
+      "anchor_note": "藍纖維縫線與雙眼及右端缺角明確；月牙形與03部分相近，但質材、雙眼與邊緣縫線差異充分；限制鏡像。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖。 alpha逐像素一致。",
+      "floating_offset": 0.13,
+      "width": 541,
+      "height": 575,
+      "format": "WebP",
+      "bytes": 144146,
+      "sha256": "5c66c6098f2b002928f62ca802c39e463713d4948345a4505f6d5ff2e0aa5832",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "cab902d48ee4c6f30545d2620dfb9b868aaa4cda2ab54de725729a440e142840",
+        "crop": [
+          645,
+          638,
+          1254,
+          1254
+        ],
+        "normalized_png_sha256": "a57d439400bf801fcfe67832b4e557fddd08fcfcd6afeaaf42a152d77dd56c36",
+        "evidence": "WanDao-enemy-09-12-evidence.zip",
+        "evidence_sha256": "a2f5e9bce8d6c544423aa9b3e1585c7b0fbec5d7edcf06d8bc5061528482a937",
+        "candidate_sha256": "5c66c6098f2b002928f62ca802c39e463713d4948345a4505f6d5ff2e0aa5832"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "藍纖維縫線與雙眼及右端缺角明確；月牙形與03部分相近，但質材、雙眼與邊緣縫線差異充分；限制鏡像。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖。 alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-13",
