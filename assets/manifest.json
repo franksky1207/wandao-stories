@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items登記實際存在且已驗證可解碼素材；原422張154,356,638 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第六批31～40院滾動量產，已正式匯入7／10院（31,32,33,34,35,36,37）、42／60張；累計222／240張、111／120主題、37／40院，主表464筆共167,677,310 bytes。前五批01～30外部A與使用者正式結案；第六批待整批橫向與外部複核；正式全校橫向研究未授權。 配置索引不鎖定遊戲執行schema。",
+  "purpose": "items登記實際存在且已驗證可解碼素材；原422張154,356,638 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第六批31～40院滾動量產，已正式匯入8／10院（31,32,33,34,35,36,37,39）、48／60張；累計228／240張、114／120主題、38／40院，主表470筆共169,527,454 bytes。前五批01～30外部A與使用者正式結案；第六批待整批橫向與外部複核；正式全校橫向研究未授權。 配置索引不鎖定遊戲執行schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -19540,6 +19540,270 @@
         "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
         "report": "assets/outfits/36/README.md",
         "note": "同樣赤岩紅/霞金細織階/群青大幅鐘裙，針織色界與細孔雀橫線忠實，相對男裙輪廓獨立；新增深襪與赤繫帶短靴遮少量預期露踝區，仍非核心鞋履差異、保留B，母體及全身比例無漂移。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-39-01-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/39/01/male-front.webp",
+      "name": "明天還會穿",
+      "academyNumber": "39",
+      "themeId": "outfit-39-01",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 375204,
+      "sha256": "7ea0cf24eac838f6a9049ae9830aac42e4ab8253647ec34aeeec73a07ecd2773",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2197250,
+        "originalSha256": "1c0aa77993a12b9629d5669553700ee67bd62637c06d8327a30190feb8f28f22",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/39/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/39/README.md",
+        "note": "M3灰銀髮原五官及人形比例穩定。舊呢軟冠、酒紅寬圓磨紋披袖、灰靛大花毯交衣中央圓形磨紋、黃布夾、松白補丁膝褲與古黃扣靴完整可讀；自然單手呈邀請姿勢，深淺底無裁切或透明殘留。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-39-01-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/39/01/female-front.webp",
+      "name": "明天還會穿",
+      "academyNumber": "39",
+      "themeId": "outfit-39-01",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 318442,
+      "sha256": "ea63293c3fdd91b776d2392d0f649654c9822cbbbf3172dbf2e0c7445212818f",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2061155,
+        "originalSha256": "a29d75781c18bf685adf739d1dc646d6ecac8a66159cba560d6cb947e05a62f3",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/39/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/39/README.md",
+        "note": "F3銀紫低半束長髮、黃絨髮結、灰靛大花毯明顯中央磨圓、酒紅聚肘袖、松白裹腰長裙不齊再生尾裾、腰前黃夾、古黃襪深靛鞋俱全。頭手腳及深淺底輪廓正常，與男版再生布文化一致。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-39-02-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/39/02/male-front.webp",
+      "name": "退休鐘旅衣",
+      "academyNumber": "39",
+      "themeId": "outfit-39-02",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 330962,
+      "sha256": "7693f681099c02b3aee5c58e8f582df9199b67fe47cf7c41a72a6131583a385e",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2146587,
+        "originalSha256": "ac8ca09539f7de4a64835ee18f1f75bc91db52352a956f8f09249b6f69e98729",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/39/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/39/README.md",
+        "note": "原M3骨相、後垂兜帽、煙青鐘形毛氈斗衣、三道輪環紋與深青厚鐘口邊、琥珀窄袖、腰索與三階石紋、深棕束口褲及青綠裹腿厚靴清楚。弧形鐘輪廓不靠另掛道具；深淺底空隙乾淨、手足完整。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-39-02-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/39/02/female-front.webp",
+      "name": "退休鐘旅衣",
+      "academyNumber": "39",
+      "themeId": "outfit-39-02",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 308296,
+      "sha256": "8d142bf8f96f5c967788fb9037a490d8fb52b58bc0ab7234a1babdf3ac3757bd",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2019953,
+        "originalSha256": "7c340037b4aa59ff98366753150eb4df3abfc03f3691996dcf5c60edc6b061bf",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/39/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/39/README.md",
+        "note": "原F3人形、短鐘形披肩與三環紋、後兜、琥珀長鐘裙深青邊、石紋腰片、深青襪與深棕厚靴，主體封版忠實。兩股銀紫長辮自然垂前而非全背辮、小帽加於後兜之上，屬非核心外觀轉譯，仍保旅帽及臉部辨識，無必要重製；真透明與手足正常。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-39-03-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/39/03/male-front.webp",
+      "name": "空席錦衣",
+      "academyNumber": "39",
+      "themeId": "outfit-39-03",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 267070,
+      "sha256": "0d847e43af52553399aaf031a8a9cdbfcf9627e4f70e50721848613c5eba6653",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1890695,
+        "originalSha256": "4ff4dfdbb79544f5a01bd918c257d6ef6a7ace4eab6cfbfa2b708bfd79f33df5",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/39/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/39/README.md",
+        "note": "M3原臉短髮與深葡萄軟禮帽，厚袖圓襬及膝大衣、葡萄紫膝褲、煙金長襪、赭玫瑰素革鞋完整。胸腰至下緣乳茶素緞中央留白面廣且連續，兩側枝紋密集與留白分界較直接，漸疏不如女版柔順，仍明確達成空席錦衣主旨，無外掛裝飾；雙底正常。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-39-03-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/39/03/female-front.webp",
+      "name": "空席錦衣",
+      "academyNumber": "39",
+      "themeId": "outfit-39-03",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 250170,
+      "sha256": "380dd9aec5027b8465da11e029fb13478657169fb2dbc092bbe0b707cd5a9358",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1925986,
+        "originalSha256": "764b2d1229367eccffbda717a27a20af651485747691abd3f5d80ecb700a221d",
+        "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "designPath": "assets/outfits/39/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
+        "report": "assets/outfits/39/README.md",
+        "note": "F3原臉銀紫長髮兩側向後鬆束絲帶；赭玫瑰絲絨方圓領寬袖、自然腰線鐘形至踝裙，乳茶中軸由胸腹自然延至裙腳寬闊無紋，深葡萄兩側花枝錦由外緣密至中心漸疏，絲緞留白成真正高價織藝。襪與鞋前素面清楚，手足透明輪廓優良。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
       }
     }
   ]
