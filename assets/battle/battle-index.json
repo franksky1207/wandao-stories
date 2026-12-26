@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；205完成／137待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；206完成／136待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -17766,7 +17766,7 @@
     {
       "id": "battle-background-16",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/16.webp",
       "number": 16,
       "name": "初雪褐石坪",
@@ -17784,7 +17784,28 @@
         "trial_source": null
       },
       "stage_from": 151,
-      "stage_to": 160
+      "stage_to": 160,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 277330,
+      "sha256": "289ef0c5dd3eade1a004d41d47823d8f6508e29271f4bc29e1c9bf7a97e2d10c",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "source.png",
+        "source_sha256": "4217dc9a0b9d99016fe90cd0f229d0b9182c10bed6edb0abb3060289859c28fa",
+        "evidence": "WanDao-Battle-B3-bg-16.zip",
+        "evidence_sha256": "92d8308072134fd64c1a241b23733968064bcc698583356ed37d3a003a770668",
+        "candidate_sha256": "289ef0c5dd3eade1a004d41d47823d8f6508e29271f4bc29e1c9bf7a97e2d10c"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "冷灰褐石地、散薄初雪及褐鏽舊色，外緣低霜岩與枯草；無深雪堤、霧或實質阻路，中心視覺連續，先驅後續冬雪路段。Q90原生對照及360/720角色合成實看清晰。"
     },
     {
       "id": "battle-background-17",
