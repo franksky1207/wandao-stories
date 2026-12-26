@@ -625,7 +625,7 @@
     {
       "id": "battle-player-02-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/02/01/male-battle.webp",
       "name": "早餐觀月人",
       "academy": "02",
@@ -637,12 +637,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        347,
+        861
+      ],
+      "anchor": {
+        "x": 191,
+        "y": 832.5
+      },
+      "shadow": {
+        "width": 0.95303,
+        "height": 0.088839,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          75,
+          851
+        ],
+        [
+          307,
+          814
+        ]
+      ],
+      "anchor_note": "灰藍針織衣和奶油軌道、藍燈芯絨、橙襪白鞋輪廓清楚，正面條紋內衫和圓口袋自然被背部遮擋。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 364,
+      "height": 878,
+      "format": "WebP",
+      "bytes": 111738,
+      "sha256": "c3fc5413c1b682f6392318e5ec386224e4e1e338cb9a4ed5de372d87e09abd3b",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "bf5ee38d8d5105bb8049f205102c2a87891793829fcfb1c056b93eeace93a6a3",
+        "crop": [
+          0,
+          0,
+          594,
+          887
+        ],
+        "normalized_png_sha256": "c06ffb288ebe9368780b63803a004bfc7d6ab3792143adc43c9f99b30399e05a",
+        "evidence": "WanDao-Battle-B1-02-male.zip",
+        "evidence_sha256": "2c07281c690b61bf89446bf57bb15597738f1f070224740896fd2c0b6fd3dd52",
+        "candidate_sha256": "c3fc5413c1b682f6392318e5ec386224e4e1e338cb9a4ed5de372d87e09abd3b"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "灰藍針織衣和奶油軌道、藍燈芯絨、橙襪白鞋輪廓清楚，正面條紋內衫和圓口袋自然被背部遮擋。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-02-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/02/01/female-battle.webp",
       "name": "早餐觀月人",
       "academy": "02",
@@ -654,12 +712,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        391,
+        857
+      ],
+      "anchor": {
+        "x": 222.5,
+        "y": 820
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          84,
+          848
+        ],
+        [
+          361,
+          792
+        ]
+      ],
+      "anchor_note": "青灰月紋披肩、乳白針織、深青裙、棕腰包及小鞋辨識強，髮帶與背髮保存。",
+      "floating_offset": 0,
+      "width": 408,
+      "height": 874,
+      "format": "WebP",
+      "bytes": 121568,
+      "sha256": "1b500f2e28132d1e042981d518a86040ddddf05adca6f9433d097f050a027650",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "dd3bfb1e71acc3966c9dcb878b17cec0425c3953f1e33fa630f12a925bc4ec05",
+        "crop": [
+          0,
+          0,
+          589,
+          887
+        ],
+        "normalized_png_sha256": "84c69265f359ad06cc13df58a5ca6df103e4e1ed56fb78024917fd46ca69a2bb",
+        "evidence": "WanDao-Battle-B1-02-female.zip",
+        "evidence_sha256": "f1521d494394327e56fb8ce8a054f78fc3aadd9d26674d760b7a689db3ff81ef",
+        "candidate_sha256": "1b500f2e28132d1e042981d518a86040ddddf05adca6f9433d097f050a027650"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "青灰月紋披肩、乳白針織、深青裙、棕腰包及小鞋辨識強，髮帶與背髮保存。"
     },
     {
       "id": "battle-player-02-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/02/02/male-battle.webp",
       "name": "出艙散步",
       "academy": "02",
@@ -671,12 +787,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        355,
+        863
+      ],
+      "anchor": {
+        "x": 193.5,
+        "y": 838
+      },
+      "shadow": {
+        "width": 0.921598,
+        "height": 0.085189,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          80,
+          855
+        ],
+        [
+          307,
+          821
+        ]
+      ],
+      "anchor_note": "太空衣、開面上掀面罩與側耳裝置、背部方形機件、檸綠關節及厚靴保留；面罩稍亮但未遺失透明構造。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 372,
+      "height": 880,
+      "format": "WebP",
+      "bytes": 129030,
+      "sha256": "08d2ed2395381b1a1b54093aa356c265d792b56fc82a7c2d4e7034a92984bb49",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "bf5ee38d8d5105bb8049f205102c2a87891793829fcfb1c056b93eeace93a6a3",
+        "crop": [
+          594,
+          0,
+          1154,
+          887
+        ],
+        "normalized_png_sha256": "6c59fd60133cce9df4b363161fa5124133d8b13154eb04aad66e73e35ae8f042",
+        "evidence": "WanDao-Battle-B1-02-male.zip",
+        "evidence_sha256": "2c07281c690b61bf89446bf57bb15597738f1f070224740896fd2c0b6fd3dd52",
+        "candidate_sha256": "08d2ed2395381b1a1b54093aa356c265d792b56fc82a7c2d4e7034a92984bb49"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "太空衣、開面上掀面罩與側耳裝置、背部方形機件、檸綠關節及厚靴保留；面罩稍亮但未遺失透明構造。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-02-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/02/02/female-battle.webp",
       "name": "出艙散步",
       "academy": "02",
@@ -688,12 +862,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        413,
+        868
+      ],
+      "anchor": {
+        "x": 240.5,
+        "y": 825
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          104,
+          859
+        ],
+        [
+          377,
+          791
+        ]
+      ],
+      "anchor_note": "灰黑科技裝、白灰護甲和萊姆色點綴、透明頭盔及厚靴輪廓完整，機械細節一致。",
+      "floating_offset": 0,
+      "width": 430,
+      "height": 885,
+      "format": "WebP",
+      "bytes": 134860,
+      "sha256": "e90c2b6ef22983ec78071bb61c9ec9c8fe6a0813a09232a76b12c5149ddb9a4d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "dd3bfb1e71acc3966c9dcb878b17cec0425c3953f1e33fa630f12a925bc4ec05",
+        "crop": [
+          589,
+          0,
+          1131,
+          887
+        ],
+        "normalized_png_sha256": "a3c801b70a2f261dee163125b21431b177f5dabb3959932eca0a82fc77e63fab",
+        "evidence": "WanDao-Battle-B1-02-female.zip",
+        "evidence_sha256": "f1521d494394327e56fb8ce8a054f78fc3aadd9d26674d760b7a689db3ff81ef",
+        "candidate_sha256": "e90c2b6ef22983ec78071bb61c9ec9c8fe6a0813a09232a76b12c5149ddb9a4d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "灰黑科技裝、白灰護甲和萊姆色點綴、透明頭盔及厚靴輪廓完整，機械細節一致。"
     },
     {
       "id": "battle-player-02-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/02/03/male-battle.webp",
       "name": "披一身月亮",
       "academy": "02",
@@ -705,12 +937,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        337,
+        878
+      ],
+      "anchor": {
+        "x": 190,
+        "y": 847.5
+      },
+      "shadow": {
+        "width": 0.96875,
+        "height": 0.076359,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          75,
+          861
+        ],
+        [
+          305,
+          834
+        ]
+      ],
+      "anchor_note": "銀月銀草紋紫圓帽、珠串、銀腰帶、紫褶衣和刺繡靴維持核心，衣襬和手足完整。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 354,
+      "height": 895,
+      "format": "WebP",
+      "bytes": 131028,
+      "sha256": "debfd433c24db834d895576c99aa63841d8d09b29ccdbc0701275f736554fa7f",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "bf5ee38d8d5105bb8049f205102c2a87891793829fcfb1c056b93eeace93a6a3",
+        "crop": [
+          1154,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "d3c0d6fd910637a7372058ec93282da6a68cf180f05eba9806e2cc1a05674f89",
+        "evidence": "WanDao-Battle-B1-02-male.zip",
+        "evidence_sha256": "2c07281c690b61bf89446bf57bb15597738f1f070224740896fd2c0b6fd3dd52",
+        "candidate_sha256": "debfd433c24db834d895576c99aa63841d8d09b29ccdbc0701275f736554fa7f"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "銀月銀草紋紫圓帽、珠串、銀腰帶、紫褶衣和刺繡靴維持核心，衣襬和手足完整。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-02-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/02/03/female-battle.webp",
       "name": "披一身月亮",
       "academy": "02",
@@ -722,7 +1012,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        491,
+        868
+      ],
+      "anchor": {
+        "x": 263.5,
+        "y": 837
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          102,
+          851
+        ],
+        [
+          425,
+          823
+        ]
+      ],
+      "anchor_note": "紫色星體長禮服及珠飾、披掛材質完整；背辮較原正面不明顯髮束集中，頭冠辨識良好且服裝無退化。",
+      "floating_offset": 0,
+      "width": 508,
+      "height": 885,
+      "format": "WebP",
+      "bytes": 175328,
+      "sha256": "df5c7da5d28f03b4e83e5dcac32da83f7456e3a7b23c9e8729033341f56351ca",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "dd3bfb1e71acc3966c9dcb878b17cec0425c3953f1e33fa630f12a925bc4ec05",
+        "crop": [
+          1131,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "22a7daab981690d0623fe2728889bb712bb78a71bbb7add6db264dc8e7fc6994",
+        "evidence": "WanDao-Battle-B1-02-female.zip",
+        "evidence_sha256": "f1521d494394327e56fb8ce8a054f78fc3aadd9d26674d760b7a689db3ff81ef",
+        "candidate_sha256": "df5c7da5d28f03b4e83e5dcac32da83f7456e3a7b23c9e8729033341f56351ca"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紫色星體長禮服及珠飾、披掛材質完整；背辮較原正面不明顯髮束集中，頭冠辨識良好且服裝無退化。"
     },
     {
       "id": "battle-player-03-01-male",
