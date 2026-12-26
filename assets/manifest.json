@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items登記實際存在且已驗證可解碼素材；原272張108,270,904 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第三批06～10院單院匯入，已完成學院造型48／240；主表290筆共113,885,654 bytes，其餘預定路徑不登記。第三批內部驗收圖待外部複核與使用者裁決；原文化專項cultureArtReview及一般歷史評級保留。配置索引不鎖定遊戲執行schema。",
+  "purpose": "items登記實際存在且已驗證可解碼素材；原272張108,270,904 bytes全部外部A及使用者正式結案，圖檔及技術資料不變。第三批06～10院單院匯入，已完成學院造型54／240；主表296筆共115,629,840 bytes，其餘預定路徑不登記。第三批內部驗收圖待外部複核與使用者裁決；原文化專項cultureArtReview及一般歷史評級保留。配置索引不鎖定遊戲執行schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -11884,6 +11884,270 @@
         "basisCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
         "report": "assets/outfits/07/README.md",
         "note": "F3淡銀紫長髮整理於肩後、額盔開面灰藍眼原臉完整；白陶銀釉板甲全肩胸臂腿及尖胄靴，紫鋸裂線不發光，黑布肘與兩層開腰甲形成強硬質結構，不是長袍；手足輪廓完整，銀釉略類金屬但白面紫裂核心明確。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-10-01-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/10/01/male-front.webp",
+      "name": "三跺腳旅客",
+      "academyNumber": "10",
+      "themeId": "outfit-10-01",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 233536,
+      "sha256": "1e28aff55b3310a433dfcd7a368e3df3217d5f5318d7336118fbeb5e717ae215",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1746985,
+        "originalSha256": "4f9352ab3d070305684da8a98e8cf4c8e0ed5f74472d5f89b4247639e79e680d",
+        "designCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "designPath": "assets/outfits/10/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "report": "assets/outfits/10/README.md",
+        "note": "圓肩貼頸茶短衣、白繫腰、青藍寬褲與藍帶皮靴有完整地域便裝輪廓；M3暖銀髮、眉眼、骨相可辨，右手搭包自然；鞋手無裁切。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-10-01-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/10/01/female-front.webp",
+      "name": "三跺腳旅客",
+      "academyNumber": "10",
+      "themeId": "outfit-10-01",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 255402,
+      "sha256": "1ad2989b310ff7b07aaec2f55e1218b8ef3d7d6a42bd4275b08cdc8ff7193b57",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1864141,
+        "originalSha256": "a438a3e5f11ae75ff5cfa4b63b62d381925aae88319db728e6538e098b821c01",
+        "designCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "designPath": "assets/outfits/10/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "report": "assets/outfits/10/README.md",
+        "note": "茶彎襟背心、寬米裙褲與藍棕靴完整，F3面貌穩定，搭腰袋姿勢與男近似，低辮偏側垂但不影響採用。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-10-02-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/10/02/male-front.webp",
+      "name": "醜鱗暖毯會",
+      "academyNumber": "10",
+      "themeId": "outfit-10-02",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 398648,
+      "sha256": "d749e93b5eb2215944b16083bc6ef32bd90010176e2f66788b0d14e571c1fbb1",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2284938,
+        "originalSha256": "512f2d5c71b32e55ed4ca7114de1467cf9c12b9137cb74f9a8187d4561433169",
+        "designCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "designPath": "assets/outfits/10/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "report": "assets/outfits/10/README.md",
+        "note": "粗鉤織橘綠紫布鱗、花帽、前圍裙、鼓褲與大鞋明確暖毯節裝，面容仍M3；獸掌鞋為服裝不變人種，手足完整。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-10-02-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/10/02/female-front.webp",
+      "name": "醜鱗暖毯會",
+      "academyNumber": "10",
+      "themeId": "outfit-10-02",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 352372,
+      "sha256": "4fe91d55c3e354b2d9a0540ace54c54c8656622625e13b04dda6d4bb8d0c364d",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2123573,
+        "originalSha256": "c57fbf6012a8caaa1d829e6bad4ad69c19fb01a99a19e01bc514e04e495da9f7",
+        "designCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "designPath": "assets/outfits/10/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "report": "assets/outfits/10/README.md",
+        "note": "雙辮橘球、橘圓袖、紫背心與多色鱗裙厚鞋一體，掌心向上自然，男女毛毯工藝一致且各自剪裁完整；F3可辨。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-10-03-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/10/03/male-front.webp",
+      "name": "銀金蛻紋",
+      "academyNumber": "10",
+      "themeId": "outfit-10-03",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 225374,
+      "sha256": "324e22867e9e645002625363be82f11485e538430ed32f85d4854a7640c47aa6",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1686887,
+        "originalSha256": "69b8a6d0227f2f2d89c14e003e401d6d35cf7e38d63835148ad3411f70123f33",
+        "designCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "designPath": "assets/outfits/10/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "report": "assets/outfits/10/README.md",
+        "note": "薄珠母銀鱗自肩到腰轉琥珀，單向垂片不同02厚鉤織，灰青高領織錦非重甲，M3髮梳略蓬但精緻，完整身形。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-10-03-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/10/03/female-front.webp",
+      "name": "銀金蛻紋",
+      "academyNumber": "10",
+      "themeId": "outfit-10-03",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 278854,
+      "sha256": "3cb5ed6960439bb18157b36eba404b3e90f329a452fb7541e6fe40e56d92fac7",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1830045,
+        "originalSha256": "a4dfd424b837198aafb6965220a4fab796dc57a4b0ca2b89ed16b61486c1adc7",
+        "designCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "designPath": "assets/outfits/10/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
+        "report": "assets/outfits/10/README.md",
+        "note": "灰青織錦領衫與銀至琥珀連綴高腰褶裙有珠母薄鱗工藝，F3半綁髮和微移重心自然；較接近正式時裝，袖料偏華麗但與原設計相符。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
       }
     }
   ]
