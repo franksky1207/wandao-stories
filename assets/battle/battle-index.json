@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；195完成／147待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；199完成／143待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -13895,7 +13895,7 @@
     {
       "id": "battle-enemy-25",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/25.webp",
       "number": 25,
       "name": "貝汐盾狐",
@@ -13912,12 +13912,74 @@
       "size_class": "small",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "耳、殼雙側對稱"
+      "mirror_note": "耳、殼雙側對稱",
+      "visible_bbox": [
+        9,
+        9,
+        528,
+        458
+      ],
+      "anchor": {
+        "x": 270,
+        "y": 376
+      },
+      "shadow": {
+        "width": 0.82,
+        "height": 0.33,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          47,
+          330
+        ],
+        [
+          284,
+          431
+        ],
+        [
+          494,
+          414
+        ]
+      ],
+      "anchor_note": "奶咖狐、尖長雙耳、兩瓣肩殼與黑尾，低四足輪廓成立；三足實見第四被藏，與赤甲獸/砂耳以材料比例差異。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 537,
+      "height": 467,
+      "format": "WebP",
+      "bytes": 117958,
+      "sha256": "72c44dfe759d9c2e835e237c016094ee80bdf6f17c47e5058901f86117af1471",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "5dc3e78b60724791be0cd7c9f04475bd1e939449f8bb613007bbac6a2e5d75a3",
+        "crop": [
+          0,
+          0,
+          661,
+          587
+        ],
+        "normalized_png_sha256": "be7caca06a188154af9283a9ae88ca56860ebd3703475d111184780e72a468e9",
+        "evidence": "WanDao-Battle-B3-enemy-25-28.zip",
+        "evidence_sha256": "adc12f10b2ab12a9b822ed5b871dcdd9490b46986fb26228064866710293847f",
+        "candidate_sha256": "72c44dfe759d9c2e835e237c016094ee80bdf6f17c47e5058901f86117af1471"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "奶咖狐、尖長雙耳、兩瓣肩殼與黑尾，低四足輪廓成立；三足實見第四被藏，與赤甲獸/砂耳以材料比例差異。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-26",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/26.webp",
       "number": 26,
       "name": "克羅纖環",
@@ -13934,12 +13996,70 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "中心環開口對稱、雙腿等長"
+      "mirror_note": "中心環開口對稱、雙腿等長",
+      "visible_bbox": [
+        11,
+        11,
+        441,
+        561
+      ],
+      "anchor": {
+        "x": 226,
+        "y": 522
+      },
+      "shadow": {
+        "width": 0.86,
+        "height": 0.16,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          100,
+          537
+        ],
+        [
+          349,
+          502
+        ]
+      ],
+      "anchor_note": "白陶直立空環、橙玻璃核心、雙藍灰彈簧腿，鏤空透明與原設計忠實。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 452,
+      "height": 572,
+      "format": "WebP",
+      "bytes": 105102,
+      "sha256": "9652312d52a11f130b88726cf5d3b17c5c4f5ac939966c747841d457d1541ea6",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "5dc3e78b60724791be0cd7c9f04475bd1e939449f8bb613007bbac6a2e5d75a3",
+        "crop": [
+          661,
+          0,
+          1254,
+          587
+        ],
+        "normalized_png_sha256": "afb5bd1ceac972731d3cdd3d5f83a450f31956e8f06e7b8accfc45831d97984c",
+        "evidence": "WanDao-Battle-B3-enemy-25-28.zip",
+        "evidence_sha256": "adc12f10b2ab12a9b822ed5b871dcdd9490b46986fb26228064866710293847f",
+        "candidate_sha256": "9652312d52a11f130b88726cf5d3b17c5c4f5ac939966c747841d457d1541ea6"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "白陶直立空環、橙玻璃核心、雙藍灰彈簧腿，鏤空透明與原設計忠實。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-27",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/27.webp",
       "number": 27,
       "name": "桑布夜行者",
@@ -13956,12 +14076,70 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "帽冠與雙肩均衡，不寫地域圖樣文字"
+      "mirror_note": "帽冠與雙肩均衡，不寫地域圖樣文字",
+      "visible_bbox": [
+        13,
+        13,
+        502,
+        645
+      ],
+      "anchor": {
+        "x": 260,
+        "y": 596
+      },
+      "shadow": {
+        "width": 0.7,
+        "height": 0.13,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          148,
+          628
+        ],
+        [
+          363,
+          553
+        ]
+      ],
+      "anchor_note": "四眼青皮、幾何草帽、黃短罩、灰褲及編鞋；體型及配色清楚，但織肩造型與其他智慧異族有語彙共用，待全校橫向。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 515,
+      "height": 658,
+      "format": "WebP",
+      "bytes": 161542,
+      "sha256": "7b64f51967b5589d00f1db26ab11a6dcf3b1b4e3c27c2a63771eded16277f43a",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "5dc3e78b60724791be0cd7c9f04475bd1e939449f8bb613007bbac6a2e5d75a3",
+        "crop": [
+          0,
+          587,
+          600,
+          1254
+        ],
+        "normalized_png_sha256": "71d1eb29eb75a12fee946b9e3d7dcbef6521dc12029e68fba24fedee8bc3875c",
+        "evidence": "WanDao-Battle-B3-enemy-25-28.zip",
+        "evidence_sha256": "adc12f10b2ab12a9b822ed5b871dcdd9490b46986fb26228064866710293847f",
+        "candidate_sha256": "7b64f51967b5589d00f1db26ab11a6dcf3b1b4e3c27c2a63771eded16277f43a"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "四眼青皮、幾何草帽、黃短罩、灰褲及編鞋；體型及配色清楚，但織肩造型與其他智慧異族有語彙共用，待全校橫向。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-28",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/28.webp",
       "number": 28,
       "name": "玻沙梯晶",
@@ -13978,7 +14156,69 @@
       "size_class": "small",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "同一中央梯狀本體無方向性"
+      "mirror_note": "同一中央梯狀本體無方向性",
+      "visible_bbox": [
+        11,
+        11,
+        609,
+        562
+      ],
+      "anchor": {
+        "x": 324,
+        "y": 466
+      },
+      "shadow": {
+        "width": 0.84,
+        "height": 0.3,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          67,
+          428
+        ],
+        [
+          300,
+          546
+        ],
+        [
+          550,
+          459
+        ]
+      ],
+      "anchor_note": "三階琥珀梯晶、墨綠硬邊、橙眼與短晶腳忠實；三足實見，第四受轉角自然遮擋；不是月牙晶核或圓殼。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 620,
+      "height": 573,
+      "format": "WebP",
+      "bytes": 133314,
+      "sha256": "2a2644ed2c378f70edcac90d3089f07147cdceb2cebc30b733694fb9a219399e",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "5dc3e78b60724791be0cd7c9f04475bd1e939449f8bb613007bbac6a2e5d75a3",
+        "crop": [
+          600,
+          587,
+          1254,
+          1254
+        ],
+        "normalized_png_sha256": "91770a21acd5f6c5b114f75afb390ba1b212feae201dc5bb8e16458d31da854b",
+        "evidence": "WanDao-Battle-B3-enemy-25-28.zip",
+        "evidence_sha256": "adc12f10b2ab12a9b822ed5b871dcdd9490b46986fb26228064866710293847f",
+        "candidate_sha256": "2a2644ed2c378f70edcac90d3089f07147cdceb2cebc30b733694fb9a219399e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "三階琥珀梯晶、墨綠硬邊、橙眼與短晶腳忠實；三足實見，第四受轉角自然遮擋；不是月牙晶核或圓殼。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-29",
