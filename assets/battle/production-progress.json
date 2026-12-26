@@ -6,8 +6,8 @@
   "active_batch": 2,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T16:33:23.999Z",
-    "expires_utc": "2026-12-26T17:18:23.999Z"
+    "heartbeat_utc": "2026-12-26T16:34:13.093Z",
+    "expires_utc": "2026-12-26T17:19:13.093Z"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
@@ -1749,6 +1749,29 @@
       ],
       "parent": "406a995a392adb2410297abcf0328a953e39afef",
       "review": "生成者自檢及主協調者實際圖像比對通過"
+    },
+    {
+      "unit": "17-female-repair",
+      "batch": 2,
+      "started_at": "2026-12-26T16:29:45.682Z",
+      "ended_at": "2026-12-26T16:31:57.449030+00:00",
+      "first": 0,
+      "repair": 1,
+      "regenerate": 0,
+      "failed": 0,
+      "evidence": {
+        "name": "WanDao-Battle-B2-17-female-repair.zip",
+        "sha256": "9d60a91618f220dc4e99d8b7f18dcf0793036e5fb9e1a20827ca385fff4e277e"
+      },
+      "assets": [
+        {
+          "id": "battle-player-17-03-female",
+          "sha256": "6ad28e7d2aa07eb0b8a864bc4cd9a9caced7c0f425d46cacf680b9c2ef5cc3c5",
+          "grade": "B"
+        }
+      ],
+      "parent": "22352c87fd2b7b361620e7d8ca5f0209ba6e379b",
+      "review": "獨立審查發現C，真透明修正實際新舊擇優通過"
     }
   ],
   "batches": [
