@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；166完成／176待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；170完成／172待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -13835,7 +13835,7 @@
     {
       "id": "battle-boss-13",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/13.webp",
       "number": 13,
       "name": "鑲瓷・赫嵐",
@@ -13852,12 +13852,70 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": false,
-      "mirror_note": "腹部有獨一不對稱大馬賽克傷痕用作輪廓識別，不鏡像。"
+      "mirror_note": "腹部有獨一不對稱大馬賽克傷痕用作輪廓識別，不鏡像。",
+      "visible_bbox": [
+        23,
+        23,
+        981,
+        1168
+      ],
+      "anchor": {
+        "x": 473.26,
+        "y": 1110.75
+      },
+      "shadow": {
+        "width": 0.84,
+        "height": 0.17,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          243.34,
+          1145.1
+        ],
+        [
+          846.88,
+          1110.75
+        ]
+      ],
+      "anchor_note": "初生塔頂原生框接觸疑似裁切（C）；定點單張圖像修正後完整雙塔屋頂、腹部藍白鑲瓷圓紋、弧梁臂及寬窄雙足皆保留。透視、形體及雙底輪廓通過，不鏡像。",
+      "floating_offset": 0,
+      "width": 1004,
+      "height": 1191,
+      "format": "WebP",
+      "bytes": 399306,
+      "sha256": "ae9e2211dde287ccf57ce33dded0bc6cc13db68a81ceb60a70162a18ef6fd768",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "repair-13.png",
+        "source_sha256": "f3715737dff3172b02d2900b8f6ef0c606c00fbbe43db5717eb3c20499221c68",
+        "crop": [
+          0,
+          0,
+          1157,
+          1360
+        ],
+        "normalized_png_sha256": "1aac080baaad67992c07f9cb1de395bbce85fbc378db10d48035cc299b6f09d0",
+        "evidence": "WanDao-Battle-B2-boss-13-16.zip",
+        "evidence_sha256": "3fa72edade35a3da29b501ca5a30c9cf065cb790bfb67b7a647dd4304b131c24",
+        "candidate_sha256": "ae9e2211dde287ccf57ce33dded0bc6cc13db68a81ceb60a70162a18ef6fd768"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "初生塔頂原生框接觸疑似裁切（C）；定點單張圖像修正後完整雙塔屋頂、腹部藍白鑲瓷圓紋、弧梁臂及寬窄雙足皆保留。透視、形體及雙底輪廓通過，不鏡像。"
     },
     {
       "id": "battle-boss-14",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/14.webp",
       "number": 14,
       "name": "霧珊・盤影",
@@ -13874,12 +13932,61 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "環裂缺口皆為自然個體構造且無固定文字；可鏡像。"
+      "mirror_note": "環裂缺口皆為自然個體構造且無固定文字；可鏡像。",
+      "visible_bbox": [
+        9,
+        9,
+        686,
+        437
+      ],
+      "anchor": {
+        "x": 347.5,
+        "y": 434.86
+      },
+      "shadow": {
+        "width": 0.66,
+        "height": 0.2,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "扁闊珊瑚盤中央藍核內凹、白粉色珊瑚褶與三厚瓣短垂；全身獨立輪廓清楚、浮動無接觸；非地表礁石。",
+      "floating_offset": 0.16,
+      "width": 695,
+      "height": 446,
+      "format": "WebP",
+      "bytes": 143868,
+      "sha256": "3954faa49d6c3f4310b414639f1eebab0084634b3ca07b98dd4ee13ef36120f1",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "762ba40c35cdacfd0ce33c757136e9edc02d4783c893d9c475d4d3be2b315b53",
+        "crop": [
+          544,
+          0,
+          1262,
+          578
+        ],
+        "normalized_png_sha256": "1780f819dfccaa35c7be08620e2854191d07be95c51fda2496db919db64ba7e2",
+        "evidence": "WanDao-Battle-B2-boss-13-16.zip",
+        "evidence_sha256": "3fa72edade35a3da29b501ca5a30c9cf065cb790bfb67b7a647dd4304b131c24",
+        "candidate_sha256": "3954faa49d6c3f4310b414639f1eebab0084634b3ca07b98dd4ee13ef36120f1"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "扁闊珊瑚盤中央藍核內凹、白粉色珊瑚褶與三厚瓣短垂；全身獨立輪廓清楚、浮動無接觸；非地表礁石。"
     },
     {
       "id": "battle-boss-15",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/15.webp",
       "number": 15,
       "name": "瓦雷德・銅肋馭者",
@@ -13896,12 +14003,70 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "胸部銅風箱及雙側骨桿一致，無固定身份配件。"
+      "mirror_note": "胸部銅風箱及雙側骨桿一致，無固定身份配件。",
+      "visible_bbox": [
+        13,
+        13,
+        508,
+        670
+      ],
+      "anchor": {
+        "x": 275.35,
+        "y": 624.01
+      },
+      "shadow": {
+        "width": 0.65,
+        "height": 0.2,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          196.15,
+          663.43
+        ],
+        [
+          394.15,
+          597.73
+        ]
+      ],
+      "anchor_note": "波紋銅胸肋甲、棗紅纖維肌理、長手與屈膝足有清楚生物機械形體；左上極低alpha殘留最高3不影響實際雙底及縮圖，未刪有效像素或修改輪廓。",
+      "floating_offset": 0,
+      "width": 521,
+      "height": 683,
+      "format": "WebP",
+      "bytes": 164360,
+      "sha256": "37510dc29f6d9d8ab37a38ba7818e54dcd1a645b69024c020c39f615f23bed65",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "762ba40c35cdacfd0ce33c757136e9edc02d4783c893d9c475d4d3be2b315b53",
+        "crop": [
+          0,
+          578,
+          531,
+          1246
+        ],
+        "normalized_png_sha256": "5ba8ac18ddc2136454f31b0ffa7824127c8e250ff04052f81a7ac76f0a6144d3",
+        "evidence": "WanDao-Battle-B2-boss-13-16.zip",
+        "evidence_sha256": "3fa72edade35a3da29b501ca5a30c9cf065cb790bfb67b7a647dd4304b131c24",
+        "candidate_sha256": "37510dc29f6d9d8ab37a38ba7818e54dcd1a645b69024c020c39f615f23bed65"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "波紋銅胸肋甲、棗紅纖維肌理、長手與屈膝足有清楚生物機械形體；左上極低alpha殘留最高3不影響實際雙底及縮圖，未刪有效像素或修改輪廓。"
     },
     {
       "id": "battle-boss-16",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/16.webp",
       "number": 16,
       "name": "月胼・冰箔巨獸",
@@ -13918,7 +14083,69 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "四足與兩側箔甲為自然對稱組成。"
+      "mirror_note": "四足與兩側箔甲為自然對稱組成。",
+      "visible_bbox": [
+        12,
+        12,
+        723,
+        625
+      ],
+      "anchor": {
+        "x": 381.72,
+        "y": 526.92
+      },
+      "shadow": {
+        "width": 0.88,
+        "height": 0.25,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          168.42,
+          514.66
+        ],
+        [
+          346.17,
+          618.87
+        ],
+        [
+          616.35,
+          551.44
+        ]
+      ],
+      "anchor_note": "寬扁四足寒域巨獸，霧冰青薄片組成寬大背扇、厚灰毛與短爪形態明顯；遠足遭軀幹正常遮蔽，三可見爪足為接地參照。",
+      "floating_offset": 0,
+      "width": 735,
+      "height": 637,
+      "format": "WebP",
+      "bytes": 226562,
+      "sha256": "f390b326f2ac383fd01044deaad8eaa65fbd3b3547cbbf1787fbe94903ca690f",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "762ba40c35cdacfd0ce33c757136e9edc02d4783c893d9c475d4d3be2b315b53",
+        "crop": [
+          531,
+          578,
+          1262,
+          1246
+        ],
+        "normalized_png_sha256": "a30c29d545a13d3b63bbec11eeea3da43e28415545d20ce1352835fc69c8cdba",
+        "evidence": "WanDao-Battle-B2-boss-13-16.zip",
+        "evidence_sha256": "3fa72edade35a3da29b501ca5a30c9cf065cb790bfb67b7a647dd4304b131c24",
+        "candidate_sha256": "f390b326f2ac383fd01044deaad8eaa65fbd3b3547cbbf1787fbe94903ca690f"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "寬扁四足寒域巨獸，霧冰青薄片組成寬大背扇、厚灰毛與短爪形態明顯；遠足遭軀幹正常遮蔽，三可見爪足為接地參照。"
     },
     {
       "id": "battle-boss-17",
