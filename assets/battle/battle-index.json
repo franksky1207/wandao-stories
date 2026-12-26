@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；112完成／230待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；116完成／226待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -9977,7 +9977,7 @@
     {
       "id": "battle-enemy-21",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/21.webp",
       "number": 21,
       "name": "蘇塔花鯢",
@@ -9994,12 +9994,74 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "左右腮鬚同樣式"
+      "mirror_note": "左右腮鬚同樣式",
+      "visible_bbox": [
+        10,
+        10,
+        594,
+        532
+      ],
+      "anchor": {
+        "x": 295,
+        "y": 432
+      },
+      "shadow": {
+        "width": 0.85,
+        "height": 0.32,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          100,
+          339
+        ],
+        [
+          250,
+          491
+        ],
+        [
+          550,
+          516
+        ]
+      ],
+      "anchor_note": "粉棕蠑螈全身與收攏尾、莓紅外鰓清楚；三實見足，遠端第四足被軀體遮擋；外鰓數小異。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 604,
+      "height": 542,
+      "format": "WebP",
+      "bytes": 130260,
+      "sha256": "f98881f91907cd2cbc7cc3afe073ecdfcc2773d00a615590ae8f1ddbea9cd98f",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "c37fd31a40c1d00a4e37f9630b0c243fdb50139112baaf63d61070f81917f9de",
+        "crop": [
+          0,
+          0,
+          628,
+          558
+        ],
+        "normalized_png_sha256": "dc8beed7ab51d32d738b74ac1778e7045dfc626fe66e939bcab76b6c25e0fb00",
+        "evidence": "WanDao-Battle-B2-enemy-21-24.zip",
+        "evidence_sha256": "3367d80d0a0e89e2ecaae7b062bccff1864ace776844cb4b418d8cd8ab66655c",
+        "candidate_sha256": "f98881f91907cd2cbc7cc3afe073ecdfcc2773d00a615590ae8f1ddbea9cd98f"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "粉棕蠑螈全身與收攏尾、莓紅外鰓清楚；三實見足，遠端第四足被軀體遮擋；外鰓數小異。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-22",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/22.webp",
       "number": 22,
       "name": "紐塔紅鉋",
@@ -10016,12 +10078,70 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": false,
-      "mirror_note": "單側外露的大鉋面構件位置固定，避免相反造型"
+      "mirror_note": "單側外露的大鉋面構件位置固定，避免相反造型",
+      "visible_bbox": [
+        10,
+        10,
+        560,
+        523
+      ],
+      "anchor": {
+        "x": 314,
+        "y": 474
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.19,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          185,
+          504
+        ],
+        [
+          492,
+          447
+        ]
+      ],
+      "anchor_note": "朱陶斜殼與左側單銀磨面、窄視窗雙踏板腳忠實；禁止鏡像。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 570,
+      "height": 533,
+      "format": "WebP",
+      "bytes": 134000,
+      "sha256": "cabbab5fea442397c9fc99f03915d4b7fb14a088fbbace2a7d2331a1e16777af",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "c37fd31a40c1d00a4e37f9630b0c243fdb50139112baaf63d61070f81917f9de",
+        "crop": [
+          628,
+          0,
+          1254,
+          558
+        ],
+        "normalized_png_sha256": "75ef58c47eb093f6a0f8eaead49b0566eb80b67da33f69f0dd4cc3ae0ea90a4e",
+        "evidence": "WanDao-Battle-B2-enemy-21-24.zip",
+        "evidence_sha256": "3367d80d0a0e89e2ecaae7b062bccff1864ace776844cb4b418d8cd8ab66655c",
+        "candidate_sha256": "cabbab5fea442397c9fc99f03915d4b7fb14a088fbbace2a7d2331a1e16777af"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "朱陶斜殼與左側單銀磨面、窄視窗雙踏板腳忠實；禁止鏡像。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-23",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/23.webp",
       "number": 23,
       "name": "璐卡羽領客",
@@ -10038,12 +10158,70 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "頸羽雙側相稱，服裝無固定標記"
+      "mirror_note": "頸羽雙側相稱，服裝無固定標記",
+      "visible_bbox": [
+        13,
+        13,
+        415,
+        671
+      ],
+      "anchor": {
+        "x": 209,
+        "y": 612
+      },
+      "shadow": {
+        "width": 0.8,
+        "height": 0.13,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          75,
+          594
+        ],
+        [
+          358,
+          647
+        ]
+      ],
+      "anchor_note": "灰黑喙、白領短羽、藍灰衣、黃棕腰布、鳥趾完整；面部較側但共同俯視方向成立，腰帶多小袋可接受。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 428,
+      "height": 684,
+      "format": "WebP",
+      "bytes": 139394,
+      "sha256": "6e8c1c37d3705d18d956ca3b4fd7b40db96fd7340cf9bbd79d177f986b06a917",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "c37fd31a40c1d00a4e37f9630b0c243fdb50139112baaf63d61070f81917f9de",
+        "crop": [
+          0,
+          558,
+          577,
+          1254
+        ],
+        "normalized_png_sha256": "0e335d8c98781cdf771b0ca3198ef22b11396de34c0f4a949f7bcbfcc851b18d",
+        "evidence": "WanDao-Battle-B2-enemy-21-24.zip",
+        "evidence_sha256": "3367d80d0a0e89e2ecaae7b062bccff1864ace776844cb4b418d8cd8ab66655c",
+        "candidate_sha256": "6e8c1c37d3705d18d956ca3b4fd7b40db96fd7340cf9bbd79d177f986b06a917"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "灰黑喙、白領短羽、藍灰衣、黃棕腰布、鳥趾完整；面部較側但共同俯視方向成立，腰帶多小袋可接受。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-24",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/24.webp",
       "number": 24,
       "name": "藏藍囊種",
@@ -10060,7 +10238,56 @@
       "size_class": "large",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "左右兩條囊肢重複同形"
+      "mirror_note": "左右兩條囊肢重複同形",
+      "visible_bbox": [
+        9,
+        9,
+        582,
+        479
+      ],
+      "anchor": {
+        "x": 298,
+        "y": 474
+      },
+      "shadow": {
+        "width": 0.71,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0.03
+      },
+      "contact_points": [],
+      "anchor_note": "深靛卵囊、淡青網骨、白核與收折雙膜肢符合；材質玻璃質感較厚實，展示須保留自然細邊Alpha，不宣稱全部膜透明。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0.14,
+      "width": 591,
+      "height": 488,
+      "format": "WebP",
+      "bytes": 106740,
+      "sha256": "04a8dc21eb84a6dd96c6dd81c1ce68019b2451b53a9ddded19686703042a235f",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "c37fd31a40c1d00a4e37f9630b0c243fdb50139112baaf63d61070f81917f9de",
+        "crop": [
+          577,
+          558,
+          1254,
+          1254
+        ],
+        "normalized_png_sha256": "b6924e60bf595f2d1d4febfef5d384ff32e37aafafd66b0aa3e6252ed4b5d2b9",
+        "evidence": "WanDao-Battle-B2-enemy-21-24.zip",
+        "evidence_sha256": "3367d80d0a0e89e2ecaae7b062bccff1864ace776844cb4b418d8cd8ab66655c",
+        "candidate_sha256": "04a8dc21eb84a6dd96c6dd81c1ce68019b2451b53a9ddded19686703042a235f"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "深靛卵囊、淡青網骨、白核與收折雙膜肢符合；材質玻璃質感較厚實，展示須保留自然細邊Alpha，不宣稱全部膜透明。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-25",
