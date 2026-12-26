@@ -3,11 +3,11 @@
   "authorization_local": "2026-12-27 00:00:31 +08:00",
   "baseline": "a124bc1b5962fe3982da9dd0eabd5cad3e446569",
   "status": "in_progress",
-  "active_batch": 2,
+  "active_batch": 3,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T16:36:10.732Z",
-    "expires_utc": "2026-12-26T17:21:10.732Z"
+    "heartbeat_utc": "2026-12-26T16:37:16.584632+00:00",
+    "expires_utc": "2026-12-26T17:22:16.618999+00:00"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
@@ -1930,6 +1930,31 @@
       "evidence": {
         "name": "WanDao-Battle-B1-overall.zip",
         "sha256": "0c700ed4cae364c119c91251cf2024ed6214ff8888c6242d40014ed861c04dfd"
+      }
+    },
+    {
+      "batch": 2,
+      "added": 84,
+      "cumulative": 182,
+      "grade": {
+        "A": 65,
+        "B": 19
+      },
+      "calls": {
+        "first": 30,
+        "repair": 6,
+        "regenerate": 1,
+        "failed": 0
+      },
+      "new_bytes": 14252194,
+      "all_bytes": 207470838,
+      "total_assets": 1028,
+      "first_to_last_unit_seconds": 802.144545,
+      "technical_verified": true,
+      "review_completed_utc": "2026-12-26T16:37:16.584632+00:00",
+      "evidence": {
+        "name": "WanDao-Battle-B2-overall.zip",
+        "sha256": "b2501c97ba89d15d46dc904f325e18b10ef4f7ebe86211f61429d62a5adc6e87"
       }
     }
   ],
