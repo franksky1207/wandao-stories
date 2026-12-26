@@ -6,8 +6,8 @@
   "active_batch": 4,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T17:02:30.509Z",
-    "expires_utc": "2026-12-26T17:47:30.509Z"
+    "heartbeat_utc": "2026-12-26T17:02:52.632Z",
+    "expires_utc": "2026-12-26T17:47:52.632Z"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
@@ -3608,6 +3608,72 @@
       ],
       "parent": "ddda00518b992ec955684129e9b6a149df4f3be6",
       "review": "生成者自檢及主協調者實際圖像比對通過"
+    },
+    {
+      "unit": "35-male",
+      "batch": 4,
+      "started_at": "2026-12-26T16:51:26.628Z",
+      "ended_at": "2026-12-26T16:55:14.747180+00:00",
+      "first": 1,
+      "repair": 0,
+      "regenerate": 0,
+      "failed": 0,
+      "evidence": {
+        "name": "WanDao-Battle-B4-35-male.zip",
+        "sha256": "68004051be1bc38af7012f50490b203f3c846df54a05b32361b9bedf5ad75502"
+      },
+      "assets": [
+        {
+          "id": "battle-player-35-01-male",
+          "sha256": "fcdf024861852581cfb425ca2ad1f449b2fe6efe803abbf1b6e50de69c68c229",
+          "grade": "A"
+        },
+        {
+          "id": "battle-player-35-02-male",
+          "sha256": "a0fe2af9810a443aa1ceb7ed32c4311fc5c8cca99d4e583e1d1cd4c77a85be4a",
+          "grade": "B"
+        },
+        {
+          "id": "battle-player-35-03-male",
+          "sha256": "f23bd73024f3f36df138f41ed744818f51cffec3bfdb0f88ef0e56876e39464f",
+          "grade": "A"
+        }
+      ],
+      "parent": "dfbe4e63d0e95082d5800432edfd3f65b6ab7474",
+      "review": "生成者自檢及主協調者實際圖像比對通過"
+    },
+    {
+      "unit": "35-female",
+      "batch": 4,
+      "started_at": "2026-12-26T16:57:04.485Z",
+      "ended_at": "2026-12-26T17:00:33.255292+00:00",
+      "first": 1,
+      "repair": 0,
+      "regenerate": 0,
+      "failed": 0,
+      "evidence": {
+        "name": "WanDao-Battle-B4-35-female.zip",
+        "sha256": "3a0e4baf06be5eaaf4adfa92ee12a31166675f184ec3fe742e2ad0a7bff36483"
+      },
+      "assets": [
+        {
+          "id": "battle-player-35-01-female",
+          "sha256": "33584c15078ebe48b5c86c6148d44645ee288f6bbbf02b6ea2ddab2ba55be1cc",
+          "grade": "A"
+        },
+        {
+          "id": "battle-player-35-02-female",
+          "sha256": "504c2856e31886e82187bd4da9af504b361e470c07db795e335f4d1548d9b1fb",
+          "grade": "A"
+        },
+        {
+          "id": "battle-player-35-03-female",
+          "sha256": "2e53dd0c502dd6897c0afca2f4f2ca59ac92fcf7e3cc8a9731551cd585cdbb87",
+          "grade": "A"
+        }
+      ],
+      "parent": "dfbe4e63d0e95082d5800432edfd3f65b6ab7474",
+      "review": "生成者自檢及主協調者實際圖像比對通過"
     }
   ],
   "batches": [
@@ -3697,5 +3763,5 @@
     }
   ],
   "notes": "原846非戰鬥及18試作SHA禁止修改；只更新正式配置/主表，進度依實際遠端及私人Library證據承接。單一主協調者CAS提交；若lease逾時且原任務已停，CAS接管。",
-  "formal_count": 332
+  "formal_count": 338
 }
