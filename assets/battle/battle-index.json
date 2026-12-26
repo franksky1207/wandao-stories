@@ -7590,7 +7590,7 @@
     {
       "id": "battle-boss-09",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/09.webp",
       "number": 9,
       "name": "灰弦女侯",
@@ -7607,12 +7607,70 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": false,
-      "mirror_note": "胸前不對稱搭扣與單肩披袍呈固定身分剪影，不翻轉較佳。"
+      "mirror_note": "胸前不對稱搭扣與單肩披袍呈固定身分剪影，不翻轉較佳。",
+      "visible_bbox": [
+        12,
+        12,
+        468,
+        609
+      ],
+      "anchor": {
+        "x": 312.96,
+        "y": 600.04
+      },
+      "shadow": {
+        "width": 0.54,
+        "height": 0.14,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          230.88,
+          600.04
+        ],
+        [
+          395.04,
+          597.06
+        ]
+      ],
+      "anchor_note": "斜右垂首鳥骨面、單側象牙肩甲與灰紅長披幅，雙爪腳完整且左右不對稱；輪廓清楚，胸前併手自然；嚴守不鏡像。",
+      "floating_offset": 0,
+      "width": 480,
+      "height": 621,
+      "format": "WebP",
+      "bytes": 131688,
+      "sha256": "732221eb16d7e971d5e6b6f6b45b21dbe35644617658aeca99703d6570c4bb05",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "b405290384d565828e1763f37b0263a8d0718af64a56580fb8f08f36a14fae43",
+        "crop": [
+          0,
+          0,
+          614,
+          625
+        ],
+        "normalized_png_sha256": "d489d629508f9216781434e36b36ea08935692d985bbef7f7e172df4d1789c9a",
+        "evidence": "WanDao-Battle-B1-boss-09-12.zip",
+        "evidence_sha256": "b85a51abf4d2b33be53e0c874bed0abbd34dd886d644cf04f7d9f606b4222999",
+        "candidate_sha256": "732221eb16d7e971d5e6b6f6b45b21dbe35644617658aeca99703d6570c4bb05"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "斜右垂首鳥骨面、單側象牙肩甲與灰紅長披幅，雙爪腳完整且左右不對稱；輪廓清楚，胸前併手自然；嚴守不鏡像。"
     },
     {
       "id": "battle-boss-10",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/10.webp",
       "number": 10,
       "name": "弦月鈴城",
@@ -7629,12 +7687,61 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "五片鐘狀殼包覆圓心無固定左右，不含字刻。"
+      "mirror_note": "五片鐘狀殼包覆圓心無固定左右，不含字刻。",
+      "visible_bbox": [
+        11,
+        11,
+        532,
+        548
+      ],
+      "anchor": {
+        "x": 297.55,
+        "y": 545.31
+      },
+      "shadow": {
+        "width": 0.62,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "深色弧殼與獨立層疊鐘形衣殼形成非人高塔輪廓，淡紫層內面與象牙亮邊可辨識，保留懸浮，不將殼尖當接地。",
+      "floating_offset": 0.15,
+      "width": 543,
+      "height": 559,
+      "format": "WebP",
+      "bytes": 126644,
+      "sha256": "e2bd2d1cb0d822233dfa59cb2323c5911d24f7d67c251cb6c49f1ac03bf49ce7",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "b405290384d565828e1763f37b0263a8d0718af64a56580fb8f08f36a14fae43",
+        "crop": [
+          614,
+          0,
+          1261,
+          625
+        ],
+        "normalized_png_sha256": "bce3f9010e19be3a527f32f460f3e61bde2ffc0d9c00f644a6510db74ed36032",
+        "evidence": "WanDao-Battle-B1-boss-09-12.zip",
+        "evidence_sha256": "b85a51abf4d2b33be53e0c874bed0abbd34dd886d644cf04f7d9f606b4222999",
+        "candidate_sha256": "e2bd2d1cb0d822233dfa59cb2323c5911d24f7d67c251cb6c49f1ac03bf49ce7"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "深色弧殼與獨立層疊鐘形衣殼形成非人高塔輪廓，淡紫層內面與象牙亮邊可辨識，保留懸浮，不將殼尖當接地。"
     },
     {
       "id": "battle-boss-11",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/11.webp",
       "number": 11,
       "name": "渦喙巨瞳",
@@ -7651,12 +7758,70 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "鳥類兩翼兩足對應，羽紋無文字。"
+      "mirror_note": "鳥類兩翼兩足對應，羽紋無文字。",
+      "visible_bbox": [
+        12,
+        12,
+        610,
+        590
+      ],
+      "anchor": {
+        "x": 382.76,
+        "y": 566.88
+      },
+      "shadow": {
+        "width": 0.68,
+        "height": 0.16,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          293.06,
+          584.22
+        ],
+        [
+          508.34,
+          520.64
+        ]
+      ],
+      "anchor_note": "巨型蹲梟同心圓眼盤、羽層及雙粗爪在縮圖仍可辨；視線近正面但左翼及頂面清楚，屬斜前構圖容許的輕微偏差，無須重抽。",
+      "floating_offset": 0,
+      "width": 622,
+      "height": 602,
+      "format": "WebP",
+      "bytes": 169750,
+      "sha256": "f222654154fe0bf1de67c44448c7907c9360c82df6db9b185f3a8efe4e16ed16",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "b405290384d565828e1763f37b0263a8d0718af64a56580fb8f08f36a14fae43",
+        "crop": [
+          0,
+          625,
+          643,
+          1247
+        ],
+        "normalized_png_sha256": "4100cd5f93c27e8823561f322344deb5430d77d3a8e7b427779fc8e1b7c1f756",
+        "evidence": "WanDao-Battle-B1-boss-09-12.zip",
+        "evidence_sha256": "b85a51abf4d2b33be53e0c874bed0abbd34dd886d644cf04f7d9f606b4222999",
+        "candidate_sha256": "f222654154fe0bf1de67c44448c7907c9360c82df6db9b185f3a8efe4e16ed16"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "巨型蹲梟同心圓眼盤、羽層及雙粗爪在縮圖仍可辨；視線近正面但左翼及頂面清楚，屬斜前構圖容許的輕微偏差，無須重抽。"
     },
     {
       "id": "battle-boss-12",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/12.webp",
       "number": 12,
       "name": "裂帆・塔穆恩",
@@ -7673,7 +7838,81 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "巨背帆裂紋非符文且為紋理；對稱厚足。"
+      "mirror_note": "巨背帆裂紋非符文且為紋理；對稱厚足。",
+      "visible_bbox": [
+        11,
+        11,
+        583,
+        543
+      ],
+      "anchor": {
+        "x": 234.08,
+        "y": 441.92
+      },
+      "shadow": {
+        "width": 0.74,
+        "height": 0.19,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          33.88,
+          372.76
+        ],
+        [
+          79.64,
+          420.64
+        ],
+        [
+          136.84,
+          447.24
+        ],
+        [
+          199.76,
+          479.16
+        ],
+        [
+          251.24,
+          495.12
+        ],
+        [
+          337.04,
+          521.72
+        ]
+      ],
+      "anchor_note": "斜右下甲殼多足、兩面巨大凹帆與前方螯鉗清楚；六處可見步足作接地參考，螯鉗並非承重接地，輪廓穩健。",
+      "floating_offset": 0,
+      "width": 594,
+      "height": 554,
+      "format": "WebP",
+      "bytes": 133928,
+      "sha256": "528bf3cb8f80930b8f6437d086b77f62e144feeaf1c27ab9d569cc3ef5d54644",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "b405290384d565828e1763f37b0263a8d0718af64a56580fb8f08f36a14fae43",
+        "crop": [
+          643,
+          625,
+          1261,
+          1247
+        ],
+        "normalized_png_sha256": "bb78f3de935de8ba24890ae95d0280f700932c3fc1d39993727217b956f36146",
+        "evidence": "WanDao-Battle-B1-boss-09-12.zip",
+        "evidence_sha256": "b85a51abf4d2b33be53e0c874bed0abbd34dd886d644cf04f7d9f606b4222999",
+        "candidate_sha256": "528bf3cb8f80930b8f6437d086b77f62e144feeaf1c27ab9d569cc3ef5d54644"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "斜右下甲殼多足、兩面巨大凹帆與前方螯鉗清楚；六處可見步足作接地參考，螯鉗並非承重接地，輪廓穩健。"
     },
     {
       "id": "battle-boss-13",
