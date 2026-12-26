@@ -7263,7 +7263,7 @@
     {
       "id": "battle-boss-05",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/05.webp",
       "number": 5,
       "name": "薩爾帕・鹽壁王",
@@ -7280,12 +7280,82 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "足、鰭及鹽甲雙側同形，花斑無語意。"
+      "mirror_note": "足、鰭及鹽甲雙側同形，花斑無語意。",
+      "visible_bbox": [
+        11,
+        11,
+        600,
+        559
+      ],
+      "anchor": {
+        "x": 287.83,
+        "y": 482.28
+      },
+      "shadow": {
+        "width": 0.9,
+        "height": 0.24,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          22.78,
+          449.4
+        ],
+        [
+          81.68,
+          493.24
+        ],
+        [
+          187.7,
+          553.52
+        ],
+        [
+          346.73,
+          553.52
+        ],
+        [
+          591.16,
+          443.92
+        ]
+      ],
+      "anchor_note": "鹽白厚護壁兩瓣、低闊鼠尾草綠甲背、陶褐雙短鬚清楚，45°下偏右且頂面可見；自然遮蔽遠側部分短足，不是裁切。目測可見五足端，影覆足群而非前口。原圖有效輪廓完整，雙底未見霧塊或地影。",
+      "floating_offset": 0,
+      "width": 611,
+      "height": 570,
+      "format": "WebP",
+      "bytes": 185084,
+      "sha256": "a7bab474c2b8d2b255b583208c97f0aac6820e54e19b6e4ce73b0386e52b8a4c",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "38cde2588f529e1c8b003da9d667aaed8d1bf234cf399943d86f8444dd87416c",
+        "crop": [
+          0,
+          0,
+          643,
+          570
+        ],
+        "normalized_png_sha256": "a481649cb064794df68fd77bf9ad2e671b9e6a6c066dbc5c454289b7e56b4d51",
+        "evidence": "WanDao-Battle-B1-boss-05-08.zip",
+        "evidence_sha256": "b5865bea3d3650624271c2af660a4f0ce3e93a2c783fe88c94870de058a100bf",
+        "candidate_sha256": "a7bab474c2b8d2b255b583208c97f0aac6820e54e19b6e4ce73b0386e52b8a4c"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "鹽白厚護壁兩瓣、低闊鼠尾草綠甲背、陶褐雙短鬚清楚，45°下偏右且頂面可見；自然遮蔽遠側部分短足，不是裁切。目測可見五足端，影覆足群而非前口。原圖有效輪廓完整，雙底未見霧塊或地影。"
     },
     {
       "id": "battle-boss-06",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/06.webp",
       "number": 6,
       "name": "烏貝拉・織風婆娑",
@@ -7302,12 +7372,61 @@
       "size_class": "boss",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "交織厚膜為對稱輪廓，花紋不具文字。"
+      "mirror_note": "交織厚膜為對稱輪廓，花紋不具文字。",
+      "visible_bbox": [
+        11,
+        11,
+        611,
+        559
+      ],
+      "anchor": {
+        "x": 329,
+        "y": 553.52
+      },
+      "shadow": {
+        "width": 0.65,
+        "height": 0.16,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [],
+      "anchor_note": "大幅暖赭織膜雙瓣包中央深色球核、柔肉鬚與松石紋理吻合；前面略正但上方兩瓣內側頂面清楚，未見裁切。浮空底端為投影對齊基準，無真接觸點，程式上浮有效高15%。透明雙底乾淨。",
+      "floating_offset": 0.15,
+      "width": 622,
+      "height": 570,
+      "format": "WebP",
+      "bytes": 183106,
+      "sha256": "fa90dd66b4441c3b445c089027b0c9df84b338f5d972fbca1af5fb44f905b3de",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "38cde2588f529e1c8b003da9d667aaed8d1bf234cf399943d86f8444dd87416c",
+        "crop": [
+          643,
+          0,
+          1293,
+          570
+        ],
+        "normalized_png_sha256": "5e44d53367c89ef146c89a9183133791debe6999a2aee360a4945a0780822554",
+        "evidence": "WanDao-Battle-B1-boss-05-08.zip",
+        "evidence_sha256": "b5865bea3d3650624271c2af660a4f0ce3e93a2c783fe88c94870de058a100bf",
+        "candidate_sha256": "fa90dd66b4441c3b445c089027b0c9df84b338f5d972fbca1af5fb44f905b3de"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "大幅暖赭織膜雙瓣包中央深色球核、柔肉鬚與松石紋理吻合；前面略正但上方兩瓣內側頂面清楚，未見裁切。浮空底端為投影對齊基準，無真接觸點，程式上浮有效高15%。透明雙底乾淨。"
     },
     {
       "id": "battle-boss-07",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/07.webp",
       "number": 7,
       "name": "七釉鎮岳尊",
@@ -7324,12 +7443,70 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "頭冠左右對置，陶釉紋無文字；雙臂均托體。"
+      "mirror_note": "頭冠左右對置，陶釉紋無文字；雙臂均托體。",
+      "visible_bbox": [
+        12,
+        12,
+        589,
+        637
+      ],
+      "anchor": {
+        "x": 312.04,
+        "y": 593.25
+      },
+      "shadow": {
+        "width": 0.57,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          219.72,
+          630.75
+        ],
+        [
+          404.36,
+          562
+        ]
+      ],
+      "anchor_note": "多層陶疊杯桶身、獸面肩環、雙大腕與雙柱足，翠釉乳白琥珀及深關節材質分明；斜前向右下、頂冠與杯口可見。兩足底緣中心依前後透視置錨，不按巨拳下緣。",
+      "floating_offset": 0,
+      "width": 601,
+      "height": 649,
+      "format": "WebP",
+      "bytes": 166984,
+      "sha256": "5d1e2579a4079222b3c199aee23ed91f5bfbb1d36fc1934ac19adf3a79532e6b",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "38cde2588f529e1c8b003da9d667aaed8d1bf234cf399943d86f8444dd87416c",
+        "crop": [
+          0,
+          570,
+          619,
+          1217
+        ],
+        "normalized_png_sha256": "ea53b981ae3fe4039c932aa5b6001f5b3beaee348a72e6deddc2db087c9c2cfc",
+        "evidence": "WanDao-Battle-B1-boss-05-08.zip",
+        "evidence_sha256": "b5865bea3d3650624271c2af660a4f0ce3e93a2c783fe88c94870de058a100bf",
+        "candidate_sha256": "5d1e2579a4079222b3c199aee23ed91f5bfbb1d36fc1934ac19adf3a79532e6b"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "多層陶疊杯桶身、獸面肩環、雙大腕與雙柱足，翠釉乳白琥珀及深關節材質分明；斜前向右下、頂冠與杯口可見。兩足底緣中心依前後透視置錨，不按巨拳下緣。"
     },
     {
       "id": "battle-boss-08",
       "type": "boss",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/bosses/08.webp",
       "number": 8,
       "name": "鎏沙鬣海君",
@@ -7346,7 +7523,69 @@
       "size_class": "boss",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "四片腹鰭與鬣均左右可互換，背部紋無識別側。"
+      "mirror_note": "四片腹鰭與鬣均左右可互換，背部紋無識別側。",
+      "visible_bbox": [
+        10,
+        10,
+        653,
+        489
+      ],
+      "anchor": {
+        "x": 337.93,
+        "y": 421.94
+      },
+      "shadow": {
+        "width": 0.9,
+        "height": 0.28,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          74.3,
+          354.88
+        ],
+        [
+          215.76,
+          484.21
+        ],
+        [
+          633.71,
+          441.1
+        ]
+      ],
+      "anchor_note": "沙金低梭身、銹紫長鬣、深海綠短鰭支承、雙尾收近，斜正面右下及背面透視成立；前下頷護板非足，採三可見腹鰭末端及中央身投影，第四足自然遮住。原圖右側留白較窄，有效像素未觸外框，工具補透明邊且沒改原生內容。",
+      "floating_offset": 0,
+      "width": 663,
+      "height": 499,
+      "format": "WebP",
+      "bytes": 148140,
+      "sha256": "183f35a83daebe8288cd1d748dc4aad132ddcedb241db286005543e615987d93",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "first.png",
+        "source_sha256": "38cde2588f529e1c8b003da9d667aaed8d1bf234cf399943d86f8444dd87416c",
+        "crop": [
+          619,
+          570,
+          1293,
+          1217
+        ],
+        "normalized_png_sha256": "1c77327c2258f1e062a552f62ccf5ce858d1f6d77d10ef931721f8088dfaf5b2",
+        "evidence": "WanDao-Battle-B1-boss-05-08.zip",
+        "evidence_sha256": "b5865bea3d3650624271c2af660a4f0ce3e93a2c783fe88c94870de058a100bf",
+        "candidate_sha256": "183f35a83daebe8288cd1d748dc4aad132ddcedb241db286005543e615987d93"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "沙金低梭身、銹紫長鬣、深海綠短鰭支承、雙尾收近，斜正面右下及背面透視成立；前下頷護板非足，採三可見腹鰭末端及中央身投影，第四足自然遮住。原圖右側留白較窄，有效像素未觸外框，工具補透明邊且沒改原生內容。"
     },
     {
       "id": "battle-boss-09",
