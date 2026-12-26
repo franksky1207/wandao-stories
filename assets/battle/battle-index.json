@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；182完成／160待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；183完成／159待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -16442,7 +16442,7 @@
     {
       "id": "battle-background-15",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/15.webp",
       "number": 15,
       "name": "暖灰氧化岩坪",
@@ -16460,7 +16460,28 @@
         "trial_source": null
       },
       "stage_from": 141,
-      "stage_to": 150
+      "stage_to": 150,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 194270,
+      "sha256": "bd64460509eb6b7fddf9705b00d32180354b9a644db23e0c89cc4f62c4619ed4",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "source.png",
+        "source_sha256": "04713a78a0a81b9b40f3eaf5c88a094445cdd3e0e5548da4e099ffc71fb2041f",
+        "evidence": "WanDao-Battle-B3-bg-15.zip",
+        "evidence_sha256": "0547f8e58d6b3ce6a223d3669dfe81f1d101529dd46dedf665abb834de73c70b",
+        "candidate_sha256": "bd64460509eb6b7fddf9705b00d32180354b9a644db23e0c89cc4f62c4619ed4"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "黑褐鐵礦風化石面帶沉銅鏽赭斑、極外角低石片與淡銀灰岩；中央亞光連續平坦，無熔岩、火煙及視覺障礙。實看Q90原圖比較與360/720角色合成皆清晰，深暖色能承接構造地表及後段霜灰。"
     },
     {
       "id": "battle-background-16",
