@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；86完成／256待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；92完成／250待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -3771,7 +3771,7 @@
     {
       "id": "battle-player-09-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/09/01/male-battle.webp",
       "name": "百身花裹衣",
       "academy": "09",
@@ -3783,12 +3783,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        367,
+        882
+      ],
+      "anchor": {
+        "x": 215,
+        "y": 851.5
+      },
+      "shadow": {
+        "width": 0.86,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          103,
+          872
+        ],
+        [
+          327,
+          831
+        ]
+      ],
+      "anchor_note": "墨綠無袖、紅棕斜裹花紋、原雙繩穗、灰腕帶與單側護膝、棕涼鞋完整；正面窄額帶於後斜背由髮束遮蔽，其餘辨識穩定，雙底合格。",
+      "floating_offset": 0,
+      "width": 384,
+      "height": 899,
+      "format": "WebP",
+      "bytes": 124056,
+      "sha256": "1d7888f08b5be155f76417ab974e7670611abf6fe495c4586bd2db278bb83824",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "a48c2bda3e48b7b3d3fc4e5ab8bdffb5429f04670379339f60ca44370a7581b2",
+        "crop": [
+          0,
+          0,
+          587,
+          887
+        ],
+        "normalized_png_sha256": "355346164f779f9c757376c845f51a2c89dc2082f8d6d22e3ec5048a47db2ad0",
+        "evidence": "WanDao-Battle-09-male.zip",
+        "evidence_sha256": "b180b6b1b64a61ce68df90d6459c4ddaff977f9055fc59fb715ace6304862445",
+        "candidate_sha256": "1d7888f08b5be155f76417ab974e7670611abf6fe495c4586bd2db278bb83824"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "墨綠無袖、紅棕斜裹花紋、原雙繩穗、灰腕帶與單側護膝、棕涼鞋完整；正面窄額帶於後斜背由髮束遮蔽，其餘辨識穩定，雙底合格。"
     },
     {
       "id": "battle-player-09-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/09/01/female-battle.webp",
       "name": "百身花裹衣",
       "academy": "09",
@@ -3800,12 +3858,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        16,
+        16,
+        349,
+        805
+      ],
+      "anchor": {
+        "x": 200,
+        "y": 781
+      },
+      "shadow": {
+        "width": 0.886637,
+        "height": 0.100767,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          94,
+          803
+        ],
+        [
+          306,
+          759
+        ]
+      ],
+      "anchor_note": "米色長裙、紅肩巾及青腰帶，斜背面與正式造型一致，原圖手足完整。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 365,
+      "height": 821,
+      "format": "WebP",
+      "bytes": 131392,
+      "sha256": "93c213aad4d24a2da2395146cca35ed6d8bdfeb826875d4c5760d477791a47c3",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "54ad8b0542268a098123c22a4b53023c8d14b3f8b061240f497734e7ebeb3896",
+        "crop": [
+          0,
+          0,
+          641,
+          819
+        ],
+        "normalized_png_sha256": "4b2fd750b069f229aad90e64d34701226a03d2032b913a0cc46c7a97b3541e27",
+        "evidence": "WanDao-Battle-B1-09-female.zip",
+        "evidence_sha256": "4c093a00c423ffec152c628e8bf994a370b284892c13f82f91366599b340cc3c",
+        "candidate_sha256": "93c213aad4d24a2da2395146cca35ed6d8bdfeb826875d4c5760d477791a47c3"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "米色長裙、紅肩巾及青腰帶，斜背面與正式造型一致，原圖手足完整。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-09-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/09/02/male-battle.webp",
       "name": "折褶動衣",
       "academy": "09",
@@ -3817,12 +3933,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        382,
+        880
+      ],
+      "anchor": {
+        "x": 207,
+        "y": 849.5
+      },
+      "shadow": {
+        "width": 0.833699,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          95,
+          873
+        ],
+        [
+          319,
+          826
+        ]
+      ],
+      "anchor_note": "灰紫無袖交襟、鏽色緣、灰頭帶繫尾、淡綠腰帶、分層深色褶褲與臂腕紋、布鞋完整；斜背與成人體型一致。",
+      "floating_offset": 0,
+      "width": 399,
+      "height": 897,
+      "format": "WebP",
+      "bytes": 120514,
+      "sha256": "e2b49adcf12b71ed61f9a632c98eb319f00d5ac9e993a9b2a4df05f90b118b50",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "a48c2bda3e48b7b3d3fc4e5ab8bdffb5429f04670379339f60ca44370a7581b2",
+        "crop": [
+          587,
+          0,
+          1141,
+          887
+        ],
+        "normalized_png_sha256": "711ef35af60bd9552ea5b07171cd6dab00631b9213f1b4fdff4b855ee43c0fab",
+        "evidence": "WanDao-Battle-09-male.zip",
+        "evidence_sha256": "b180b6b1b64a61ce68df90d6459c4ddaff977f9055fc59fb715ace6304862445",
+        "candidate_sha256": "e2b49adcf12b71ed61f9a632c98eb319f00d5ac9e993a9b2a4df05f90b118b50"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "灰紫無袖交襟、鏽色緣、灰頭帶繫尾、淡綠腰帶、分層深色褶褲與臂腕紋、布鞋完整；斜背與成人體型一致。"
     },
     {
       "id": "battle-player-09-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/09/02/female-battle.webp",
       "name": "折褶動衣",
       "academy": "09",
@@ -3834,12 +4008,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        16,
+        16,
+        343,
+        804
+      ],
+      "anchor": {
+        "x": 201,
+        "y": 776.5
+      },
+      "shadow": {
+        "width": 0.867737,
+        "height": 0.109721,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          100,
+          802
+        ],
+        [
+          302,
+          751
+        ]
+      ],
+      "anchor_note": "黑衣、橘褶袖、綠包腿、鞋型與原造型一致；辮束稍低但保留完整銀髮與身形。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 359,
+      "height": 820,
+      "format": "WebP",
+      "bytes": 114738,
+      "sha256": "ea7deb63d56f570558566f2ab1904c0398ad3364500a694eb5e7b4d75f1fa3d0",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "54ad8b0542268a098123c22a4b53023c8d14b3f8b061240f497734e7ebeb3896",
+        "crop": [
+          641,
+          0,
+          1213,
+          819
+        ],
+        "normalized_png_sha256": "343bb70319bd6ff1ad42e096bfcbeaeb44852d20c77903de4e3f3f0837d8fce9",
+        "evidence": "WanDao-Battle-B1-09-female.zip",
+        "evidence_sha256": "4c093a00c423ffec152c628e8bf994a370b284892c13f82f91366599b340cc3c",
+        "candidate_sha256": "ea7deb63d56f570558566f2ab1904c0398ad3364500a694eb5e7b4d75f1fa3d0"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "黑衣、橘褶袖、綠包腿、鞋型與原造型一致；辮束稍低但保留完整銀髮與身形。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-09-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/09/03/male-battle.webp",
       "name": "哈欠山銀膜禮",
       "academy": "09",
@@ -3851,12 +4083,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        30,
+        30,
+        757,
+        1520
+      ],
+      "anchor": {
+        "x": 395.5,
+        "y": 1445.5
+      },
+      "shadow": {
+        "width": 0.705557,
+        "height": 0.10755,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          219,
+          1507
+        ],
+        [
+          572,
+          1384
+        ]
+      ],
+      "anchor_note": "首生銀膜外側alpha多227–253，與front膜約130–157差距，C不採；單張補製後膜外部局部實測alpha183–224，深淺底可見顯著背景透出，仍較原正式front厚，按B留用。肩銀支骨、粉花刺繡與頭帽、白衣褲鞋完整，真透明邊緣，維持空手斜背。原首生及新圖雙底比較均保留。",
+      "floating_offset": 0,
+      "width": 787,
+      "height": 1550,
+      "format": "WebP",
+      "bytes": 361590,
+      "sha256": "f347204a3413cbb37278f49ad17155cd520d21b8fb35db5c9f0cb027005f6806",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "repair-03.png",
+        "source_sha256": "5cf5f5f14c3ace00c7a5ce29b7dd4efe8acc37ec15b05a9a83a8c238813db176",
+        "crop": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "normalized_png_sha256": "f14a2abee68c28b1f7e0a8c56243fd71e23219e2fb762d156e88910fab1b957d",
+        "evidence": "WanDao-Battle-09-male.zip",
+        "evidence_sha256": "b180b6b1b64a61ce68df90d6459c4ddaff977f9055fc59fb715ace6304862445",
+        "candidate_sha256": "f347204a3413cbb37278f49ad17155cd520d21b8fb35db5c9f0cb027005f6806"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "首生銀膜外側alpha多227–253，與front膜約130–157差距，C不採；單張補製後膜外部局部實測alpha183–224，深淺底可見顯著背景透出，仍較原正式front厚，按B留用。肩銀支骨、粉花刺繡與頭帽、白衣褲鞋完整，真透明邊緣，維持空手斜背。原首生及新圖雙底比較均保留。"
     },
     {
       "id": "battle-player-09-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/09/03/female-battle.webp",
       "name": "哈欠山銀膜禮",
       "academy": "09",
@@ -3868,7 +4158,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        32,
+        32,
+        945,
+        1610
+      ],
+      "anchor": {
+        "x": 450,
+        "y": 1556
+      },
+      "shadow": {
+        "width": 0.644304,
+        "height": 0.110906,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          270,
+          1608
+        ],
+        [
+          630,
+          1504
+        ]
+      ],
+      "anchor_note": "首生外膜區近不透明C；定點局修維持銀髮珊瑚花與原衣，衣膜真正半透明（膜區alpha約99–150）；支架、花枝及雙手清楚。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 977,
+      "height": 1642,
+      "format": "WebP",
+      "bytes": 515428,
+      "sha256": "ec64fb9d4467986a73adb61f55fe93d3fbc079834486345591d7073d55b0de57",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "repair-03.png",
+        "source_sha256": "9441e24e4f9bc047a5a1b58082d534d939caa6bbfc0bbb3bb3239b5efab8cb90",
+        "crop": [
+          0,
+          0,
+          962,
+          1634
+        ],
+        "normalized_png_sha256": "c8f59395e561c0f34911caf3fa2197696ba74612a7ec2167a3717553aa3319b6",
+        "evidence": "WanDao-Battle-B1-09-female.zip",
+        "evidence_sha256": "4c093a00c423ffec152c628e8bf994a370b284892c13f82f91366599b340cc3c",
+        "candidate_sha256": "ec64fb9d4467986a73adb61f55fe93d3fbc079834486345591d7073d55b0de57"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "首生外膜區近不透明C；定點局修維持銀髮珊瑚花與原衣，衣膜真正半透明（膜區alpha約99–150）；支架、花枝及雙手清楚。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-10-01-male",
