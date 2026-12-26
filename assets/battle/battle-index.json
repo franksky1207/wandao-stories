@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；124完成／218待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；130完成／212待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -5979,7 +5979,7 @@
     {
       "id": "battle-player-17-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/17/01/male-battle.webp",
       "name": "念獸替班日",
       "academy": "17",
@@ -5991,12 +5991,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        18,
+        18,
+        449,
+        900
+      ],
+      "anchor": {
+        "x": 209.5,
+        "y": 848.5
+      },
+      "shadow": {
+        "width": 0.709559,
+        "height": 0.094161,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          104,
+          879
+        ],
+        [
+          315,
+          818
+        ]
+      ],
+      "anchor_note": "鼓身衣、紫帽、麵包肩飾、紫泡袖褲、白襪杏鞋完整；源頂邊只有α10輕微接觸，實體冠頂9列且無裁切，雙底實看輪廓完整。",
+      "floating_offset": 0,
+      "width": 467,
+      "height": 918,
+      "format": "WebP",
+      "bytes": 196172,
+      "sha256": "465fb9ae8cccf99470691dfe06d2d2fc628c825ded61dd874f73bf6ff5c385d3",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "6d153d3f9bf728fef715cb62e2fbbcd6f5570da58750f2783ad4cbc1f842f4df",
+        "crop": [
+          0,
+          0,
+          633,
+          887
+        ],
+        "normalized_png_sha256": "e74c6a27ba1eeb285976f4b1c082db139e9e1d4efb73aac0482c7d421cb117cb",
+        "evidence": "WanDao-Battle-17-male.zip",
+        "evidence_sha256": "47d9480555f4d959c29412c6414b5b0cd88943d7d0114c75b10917a9f838d4a4",
+        "candidate_sha256": "465fb9ae8cccf99470691dfe06d2d2fc628c825ded61dd874f73bf6ff5c385d3"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "鼓身衣、紫帽、麵包肩飾、紫泡袖褲、白襪杏鞋完整；源頂邊只有α10輕微接觸，實體冠頂9列且無裁切，雙底實看輪廓完整。"
     },
     {
       "id": "battle-player-17-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/17/01/female-battle.webp",
       "name": "念獸替班日",
       "academy": "17",
@@ -6008,12 +6066,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        14,
+        14,
+        353,
+        716
+      ],
+      "anchor": {
+        "x": 177.5,
+        "y": 685.5
+      },
+      "shadow": {
+        "width": 0.766224,
+        "height": 0.123348,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          90,
+          713
+        ],
+        [
+          265,
+          658
+        ]
+      ],
+      "anchor_note": "黃色鼓肚、杏帽、粉杏飛燕袖及燈籠褲、後辮忠實，帽頂與腳尖完整。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 367,
+      "height": 730,
+      "format": "WebP",
+      "bytes": 115836,
+      "sha256": "a1d1c4da2438f77d6c41b7e70229fd496c831e5ea572e4ee0304fde3cd23176f",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "4289156a9dd2efdde9de6174c06f7ad03b6d636ff49381ba557cd6e277cf6751",
+        "crop": [
+          0,
+          0,
+          759,
+          724
+        ],
+        "normalized_png_sha256": "ecdea0e33ca585193cac6e1f7f106f60ed76726e47c8898db2f1d83fb21cf927",
+        "evidence": "WanDao-Battle-B2-17-female.zip",
+        "evidence_sha256": "fc2077077da72a14718ff672ffa66134d846b1c3194af0b5b9e1610983ccc5e1",
+        "candidate_sha256": "a1d1c4da2438f77d6c41b7e70229fd496c831e5ea572e4ee0304fde3cd23176f"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "黃色鼓肚、杏帽、粉杏飛燕袖及燈籠褲、後辮忠實，帽頂與腳尖完整。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-17-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/17/02/male-battle.webp",
       "name": "聽花散步",
       "academy": "17",
@@ -6025,12 +6141,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        17,
+        17,
+        371,
+        886
+      ],
+      "anchor": {
+        "x": 194,
+        "y": 837
+      },
+      "shadow": {
+        "width": 0.82452,
+        "height": 0.112457,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          87,
+          875
+        ],
+        [
+          301,
+          799
+        ]
+      ],
+      "anchor_note": "灰中長背心與深綠褲、奶白七分袖和淡茶鞋全保留，身形、斜背角自然清楚。",
+      "floating_offset": 0,
+      "width": 388,
+      "height": 903,
+      "format": "WebP",
+      "bytes": 148180,
+      "sha256": "a12fa3864400963768b4c5f64a56a674da511a6690b51d16d9e1e613b837a37d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "6d153d3f9bf728fef715cb62e2fbbcd6f5570da58750f2783ad4cbc1f842f4df",
+        "crop": [
+          633,
+          0,
+          1129,
+          887
+        ],
+        "normalized_png_sha256": "b7b4f11060f3bacb6f175f46576d33e3ae782aea13a0399331c1f735020be9ce",
+        "evidence": "WanDao-Battle-17-male.zip",
+        "evidence_sha256": "47d9480555f4d959c29412c6414b5b0cd88943d7d0114c75b10917a9f838d4a4",
+        "candidate_sha256": "a12fa3864400963768b4c5f64a56a674da511a6690b51d16d9e1e613b837a37d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "灰中長背心與深綠褲、奶白七分袖和淡茶鞋全保留，身形、斜背角自然清楚。"
     },
     {
       "id": "battle-player-17-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/17/02/female-battle.webp",
       "name": "聽花散步",
       "academy": "17",
@@ -6042,12 +6216,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        14,
+        14,
+        322,
+        709
+      ],
+      "anchor": {
+        "x": 164,
+        "y": 678
+      },
+      "shadow": {
+        "width": 0.808442,
+        "height": 0.11982,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          78,
+          704
+        ],
+        [
+          250,
+          652
+        ]
+      ],
+      "anchor_note": "藍綠針織裙、銀線從肩到花扣即停止，低鬆背辮與莓色短靴忠實。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 336,
+      "height": 723,
+      "format": "WebP",
+      "bytes": 84782,
+      "sha256": "380aaea61bd24313269224fe6e2527d8c9d04a5aa7120b23eddecc75af03cda0",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "4289156a9dd2efdde9de6174c06f7ad03b6d636ff49381ba557cd6e277cf6751",
+        "crop": [
+          759,
+          0,
+          1391,
+          724
+        ],
+        "normalized_png_sha256": "7023271ab360a200692e34773214a614b26c30226577be1fdb4bc62bfddf2495",
+        "evidence": "WanDao-Battle-B2-17-female.zip",
+        "evidence_sha256": "fc2077077da72a14718ff672ffa66134d846b1c3194af0b5b9e1610983ccc5e1",
+        "candidate_sha256": "380aaea61bd24313269224fe6e2527d8c9d04a5aa7120b23eddecc75af03cda0"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "藍綠針織裙、銀線從肩到花扣即停止，低鬆背辮與莓色短靴忠實。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-17-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/17/03/male-battle.webp",
       "name": "心潮祭的疊浪禮服",
       "academy": "17",
@@ -6059,12 +6291,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        32,
+        32,
+        929,
+        1641
+      ],
+      "anchor": {
+        "x": 445.5,
+        "y": 1603.5
+      },
+      "shadow": {
+        "width": 0.722787,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          220,
+          1614
+        ],
+        [
+          671,
+          1593
+        ]
+      ],
+      "anchor_note": "首生C：紫紗自由邊α246–253近不透明，後靴藏於裙內。單格補製後外側真半透α92/133/173/180/201（深底可穿見）、兩靴清楚落地，胸肩珠繩、青金浪紋及裙面華麗結構和銀髮寶冠維持；原生1610有效高度，Q95 alpha逐像素一致，雙底與正面並排實看通過。",
+      "floating_offset": 0,
+      "width": 961,
+      "height": 1673,
+      "format": "WebP",
+      "bytes": 713490,
+      "sha256": "155ee836da859c565d5af85106ac6e42efe3aab89dcb2858a1e837a6c25d8fcc",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "repair-03.png",
+        "source_sha256": "04eaf24e487c08cafb057346d1d94fd9ddcc4825b4d8309831ab5681bc15eee2",
+        "crop": [
+          0,
+          0,
+          950,
+          1656
+        ],
+        "normalized_png_sha256": "6df3c5865340d76463df772604aa6c3f1a297ea832f2ecd361144f356b547bf0",
+        "evidence": "WanDao-Battle-17-male.zip",
+        "evidence_sha256": "47d9480555f4d959c29412c6414b5b0cd88943d7d0114c75b10917a9f838d4a4",
+        "candidate_sha256": "155ee836da859c565d5af85106ac6e42efe3aab89dcb2858a1e837a6c25d8fcc"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "首生C：紫紗自由邊α246–253近不透明，後靴藏於裙內。單格補製後外側真半透α92/133/173/180/201（深底可穿見）、兩靴清楚落地，胸肩珠繩、青金浪紋及裙面華麗結構和銀髮寶冠維持；原生1610有效高度，Q95 alpha逐像素一致，雙底與正面並排實看通過。"
     },
     {
       "id": "battle-player-17-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/17/03/female-battle.webp",
       "name": "心潮祭的疊浪禮服",
       "academy": "17",
@@ -6076,7 +6366,61 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-2"
+      "batch": "batch-2",
+      "visible_bbox": [
+        14,
+        14,
+        486,
+        720
+      ],
+      "anchor": {
+        "x": 230,
+        "y": 683
+      },
+      "shadow": {
+        "width": 0.47,
+        "height": 0.075,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          130,
+          716
+        ]
+      ],
+      "anchor_note": "桃霞月金霧紫多層水波薄紗、深碧裙面織金與梳冠，F3長髮；遠足因斜背長裙自然遮蔽，近足露出，非裁切；視覺合理。；可見鞋底手選支點，另一足自然被長裙遮蔽，不宣稱實見；錨點近軀體正下。",
+      "floating_offset": 0,
+      "width": 500,
+      "height": 734,
+      "format": "WebP",
+      "bytes": 169378,
+      "sha256": "219f7f0ef4d333b44e8c3173b1460e8e407a4a2421f31f0e377982aa9b01d0f7",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "4289156a9dd2efdde9de6174c06f7ad03b6d636ff49381ba557cd6e277cf6751",
+        "crop": [
+          1391,
+          0,
+          2172,
+          724
+        ],
+        "normalized_png_sha256": "66bbabe44d812a105dfcc40e7cd7058b1e0a920014c3771d43d69ccdd687212c",
+        "evidence": "WanDao-Battle-B2-17-female.zip",
+        "evidence_sha256": "fc2077077da72a14718ff672ffa66134d846b1c3194af0b5b9e1610983ccc5e1",
+        "candidate_sha256": "219f7f0ef4d333b44e8c3173b1460e8e407a4a2421f31f0e377982aa9b01d0f7"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "桃霞月金霧紫多層水波薄紗、深碧裙面織金與梳冠，F3長髮；遠足因斜背長裙自然遮蔽，近足露出，非裁切；視覺合理。；可見鞋底手選支點，另一足自然被長裙遮蔽，不宣稱實見；錨點近軀體正下。"
     },
     {
       "id": "battle-player-18-01-male",
