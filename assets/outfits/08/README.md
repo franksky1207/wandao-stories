@@ -194,3 +194,11 @@ Create one polished individual adult player avatar game outfit based directly on
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗0；初次自檢A3/B3/C0/D0、最終自檢A3/B3/C0/D0；獨立初審A6/B0/C0/D0、終審A6/B0/C0/D0。初次生成合格率100.00%。原PNG 11,198,593 bytes，WebP 1,627,296 bytes；12張基本住宅合成加2張追加，共14。生成單元實際起止2026-12-26T04:38:45.649Z～2026-12-26T04:43:55.025Z，其餘時間見上述原始紀錄與整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者2026-12-26 12:56:53正式接受、不補修。
+
+
+### 方案B造型改善｜08-03-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。西式低捲髮髻清晰可辨且後方有長垂卷尾，原側浪覆肩改善；保留銀S、黑絨袖、鞋及F3面貌比例。
+- 生成紀錄：{"id": "08-03-female", "prompt": "Localized hairstyle edit, 白晝落在黑絨上. Style original long silver lavender hair into precisely recognizable western vintage low horizontal twisted chignon/low rolled coil at the rear nape, with a thin long gently curving tail emerging behind and visible beyond shoulder at back; preserve original small silver hair ribbon (refasten on low twist) and original soft front wisps. Do NOT make short hair, don't add ornaments. Preserve outfit completely: two black velvet sleeves and the silver S-shaped satin continuous sweeping stripe across black floor-length bias dress, shoes, original material reflections, all costume silhouette and elegant proportions exactly as first picture. First image is exact original edit target; second canonical player identity reference ONLY, do not copy its clothes. Retain full identity, face, age, lithesome proportions, hands, stance, footwear, complete original costume colors and original material detail outside specified edits. Full head-to-toe centered 2D semi-realistic hand-painted fantasy game sprite, same 2:3 1024x1536 native portrait, true transparent RGBA, no scenery, shadow, border, glow, cropped parts, text or additional props.", "start": "2026-12-26T10:39:36.023Z", "end": "2026-12-26T10:40:30.393Z", "calls": 1, "initial": 1, "repairs": 0, "regeneration": 0, "failures": 0, "self_review": "A候選：後枕低捲髻清楚可見，銀絲帶保留且後長尾與自然前髮留存，頸肩清爽；黑絨V領袖、連續銀緞S水滴曲線與鞋保持。F3臉略更明亮但輪廓一致，手足完整。"}
+- 正式技術：[1024, 1536]，177876 bytes，SHA256 9c7448a49970ba61b720b93a18fe795958e162fe2fa5dabb0393c1b5c806616c；Alpha逐像素一致，實看深淺底與住宅通過。

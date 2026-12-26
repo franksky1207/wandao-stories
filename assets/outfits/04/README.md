@@ -198,3 +198,11 @@ Create ONE high-quality refined semi-realistic Japanese fantasy full-body front-
 首生6、局修1、重製0、工具失敗0；初次自檢A3/B2/C1/D0、最終自檢A3/B3/C0/D0；獨立初審A4/B2/C0/D0、終審A4/B2/C0/D0。初次生成合格率83.33%。原PNG 12,380,595 bytes，WebP 1,900,852 bytes；12張基本住宅合成加4張追加，共16。生成單元實際起止2026-12-26T04:20:51.640Z～2026-12-26T04:27:31.397Z，其餘時間見上述原始紀錄與整批統整。平行工作不加總為牆鐘。六張合格正式匯入；等待外部複核及使用者裁決。
 
 **正式結案：** 第二批2026-12-26 12:36:32外部A通過，使用者接受全部8張B，本院原6張無需補修，圖片及技術資料不變。
+
+
+### 方案B造型改善｜04-02-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。金繩雙低長尾由雙肩後落、對稱舞台式輪廓清晰，原帽、服裝拱窗、袖翼與鞋靴不變，沒有幼態化，母體辨識及臉部保真。
+- 生成紀錄：{"id": "04-02-female", "tool": "OpenAI ImageGen", "start": "2026-12-26T10:38:26.125Z", "end": "2026-12-26T10:41:35.159Z", "prompt": "Use case: identity-preserve edit for a finished fantasy game character asset. Image 1 is the ORIGINAL approved edit target and design authority; image 2 is the official character base solely for face, eye color, hair color, identity and anatomy. Retain original high-quality semi-realistic painted 2D RPG style and same facial identity, expression, age, body proportion, hands and feet, full straight-on pose. Match original palette, fabric detail, light, costume silhouette, non-target parts and exact full-height framing with some transparent margin. Do not copy base clothing, no redesign. True transparent RGBA background including gaps, no checkerboard, glow, backdrop, shadow ground, labels or watermark. Native portrait 2:3, full head-to-toe, uncropped.\nOnly hairstyle: keep existing small arched red-blue velvet cap with gold tassel unchanged; divide lavender-grey hair into two long low unbraided ponytails behind shoulders with narrow existing gold cords; both sides discreetly visible outside or behind the wing sleeves, stage-like balanced silhouette. Preserve face, yoke, shoulder wings, exact ornate door canopy skirt, gold details, striped stockings and shoes; no added crown, no bulky childish ponytails.", "inputRefs": ["04-02-female/old.png", "female-base.png"], "initial": 1, "local_edit": 0, "regeneration": 0, "tool_failure": 0, "calls": 1, "self_grade": "A", "self_review": "雙低背尾及金繩清楚，原帽、袖、裙門架及襪鞋保持。"}
+- 正式技術：[1024, 1536]，327006 bytes，SHA256 4b8f7437f9c87d7b6fbd4dec7af6021699d5ffe8c0b3c0765ffb7a206cedc973；Alpha逐像素一致，實看深淺底與住宅通過。

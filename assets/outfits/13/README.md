@@ -189,3 +189,10 @@ Souls academy advanced collector outfit 'No Need to Dress Like a Person', shapel
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗0；初次自檢A3/B3/C0/D0、最終自檢A3/B3/C0/D0；獨立初審A6/B0/C0/D0、終審A6/B0/C0/D0。原PNG 11,576,584 bytes，WebP 1,674,522 bytes；12張基本住宅合成加5張追加，共17。生成單元實際起止2026-12-26T04:58:58.140Z～2026-12-26T05:04:18.194711+00:00，其餘時間見上述原始紀錄及整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者2026-12-26 13:31:07正式接受、不補修。
+
+
+### 方案B造型改善｜13-01-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：B，保留原圖。新圖正面頸肩更清晰但長髮仍沿右後側落，未見可讀的中央織環後尾結構，紅織環被放大並外張得近似耳環；實質髮型差異與預期不足，保留原圖。
+- 生成紀錄：{"prompt": "Localized hairstyle edit of first image (approved sprite); second is F3 identity reference ONLY. Preserve EXACT face, silver lavender color, age, grey-blue eyes, proportions, pose, hand anatomy, red folded wide sleeves, round cream woven vest, ceramic circular collar and chest ring, ring on each shoulder, knots with tassels, hip pouch, blue ankle-length wide pants and red shoes, same fabric colors and textures. ONLY change long hair: keep both original red woven loop ornaments beside ears, collect long hair through a small soft woven loop behind the nape and make a single low center rear long tail falling down to waist behind shoulders. Let a restrained long tail edge be visible beyond body so length established; clear the ring on each shoulder and upper chest. Not metal tiara, no added crown or new accessories, no cuts, no new clothes. True RGBA transparency, no shadows or colored background, keep native portrait aspect 2:3, full figure head to foot, same styling and rendering.", "start": "2026-12-26T10:40:31.200Z", "end": "2026-12-26T10:41:18.342Z", "calls": 1, "initial": 1, "local_repairs": 0, "regenerations": 0, "tool_failures": 0, "self_review": "實看：兩鬢紅織環完整保留，頸後銀髮收窄，肩環清楚；長髮仍由右後袖邊露出，中央織環收束多被頸領遮住。衣服、包、鞋及比例保留，衣料紋理略有重繪。是否明確勝出需獨審。"}

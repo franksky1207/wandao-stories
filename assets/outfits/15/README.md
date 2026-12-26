@@ -168,3 +168,11 @@ Use case: identity-preserve, character outfit art for a fantasy RPG. Reference i
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗0；初次自檢A5/B1/C0/D0、最終自檢A5/B1/C0/D0；獨立初審A5/B1/C0/D0、終審A5/B1/C0/D0。原PNG 12,058,915 bytes，WebP 1,754,132 bytes；12張基本住宅合成加5張追加，共17。生成單元實際起止2026-12-26T04:59:12.652Z～2026-12-26T05:06:16.440936+00:00，其餘時間見上述原始紀錄及整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者2026-12-26 13:31:07正式接受、不補修。
+
+
+### 方案B造型改善｜15-02-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：B，採用新圖。新圖後半束與長直背尾從衣後顯露，階梯肩線與窗型紋完整；正面半盤髮結較不顯眼但造型差異仍成立，臉部與衣服無實質退化。
+- 生成紀錄：{"prompt": "Localized hair-only edit first image, approved original game sprite; second is F3 identity reference only. Keep original silver-lavender color, same face, grey-blue eyes, swept bangs and gold amber oval clip exactly in its original side position. Create a defined compact rear half-up twist: smooth the upper side hair toward back of head and gather into a flat visible oval knot at rear nape; remaining long waist-length hair hangs as a straight flowing tail behind shoulders, narrow hair silhouette and a thin visible long back tail. Distinct half-up styling, not ponytail, don't move hairclip, don't add jewelry or cover shoulders or face. Preserve absolutely all existing outfit: gold-framed twin circular chest windows and embroidery, window cuffs, sage green sleeve, violet step shoulder, layered window-pattern purple gold and silver skirt trousers, grey stockings and lace-up boots, exact same pose, proportions and figure. Same quality and native framing full body. True RGBA transparent empty background, no gradient, backdrop, ground, aura, shadow, checkerboard or text.", "start": "2026-12-26T10:41:30.853Z", "end": "2026-12-26T10:42:13.851Z", "calls": 1, "initial": 1, "local_repairs": 0, "regenerations": 0, "tool_failures": 0, "self_review": "實看：髮扣未移，兩肩露出完整窗衣，後髮狹直垂背，半收髮扁盤在後腦可見有限。衣服雙圓窗、階肩、異色裙褲與鞋保留完整，原五官、體態及手指正常。"}
+- 正式技術：[1024, 1536]，245854 bytes，SHA256 f9a65d18da97f688d97ec605d7012e352ce16671e09abcd1328622bcde0fac73；Alpha逐像素一致，實看深淺底與住宅通過。

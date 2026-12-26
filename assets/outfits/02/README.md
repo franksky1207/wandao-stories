@@ -189,3 +189,11 @@ Create a single full-body front-facing character costume portrait sprite for Wan
 首生6、局修0、重製0、工具失敗0；初次自檢A3/B3/C0/D0、最終自檢A3/B3/C0/D0；獨立初審A3/B3/C0/D0、終審A3/B3/C0/D0。初次生成合格率100.00%。原PNG 11,609,576 bytes，WebP 1,726,596 bytes；12張基本住宅合成加4張追加，共16。生成單元實際起止2026-12-26T12:20:29+08:00～2026-12-26T12:27:05+08:00，其餘時間見上述原始紀錄與整批統整。平行工作不加總為牆鐘。六張合格正式匯入；等待外部複核及使用者裁決。
 
 **正式結案：** 第二批2026-12-26 12:36:32外部A通過，使用者接受全部8張B，本院原6張無需補修，圖片及技術資料不變。
+
+
+### 方案B造型改善｜02-02-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：B，採用新圖。髮從原鬆散側長浪變成細低編尾，沿背囊後外側露出，不穿頭罩；頭罩、頸環、胸斜脊、護甲、靴手保真，臉辨識良好。背囊遮蔽低編根，正視仍可讀後束，差異實質。
+- 生成紀錄：{"id": "02-02-female", "tool": "OpenAI ImageGen", "start": "2026-12-26T10:38:26.125Z", "end": "2026-12-26T10:40:13.968Z", "prompt": "Use case: identity-preserve edit for a finished fantasy game character asset. Image 1 is the ORIGINAL approved edit target and design authority; image 2 is the official character base solely for face, eye color, hair color, identity and anatomy. Retain original high-quality semi-realistic painted 2D RPG style and same facial identity, expression, age, body proportion, hands and feet, full straight-on pose. Match original palette, fabric detail, light, costume silhouette, non-target parts and exact full-height framing with some transparent margin. Do not copy base clothing, no redesign. True transparent RGBA background including gaps, no checkerboard, glow, backdrop, shadow ground, labels or watermark. Native portrait 2:3, full head-to-toe, uncropped.\nOnly change hairstyle: sweep silver lavender long hair into a neat low braid routed to existing soft neck pouch behind the collar, a fine long braided tail visible behind one arm. Keep raised transparent visor, helmet opening, neck ring shoulder capsules and existing short backpack exactly, chest white diagonal stripe, elbow bellows, suit, boots. No giant added backpack, hair must not cross the visor or armor.", "inputRefs": ["02-02-female/old.png", "female-base.png"], "initial": 1, "local_edit": 0, "regeneration": 0, "tool_failure": 0, "calls": 1, "self_grade": "B", "self_review": "後頸低辮從右肩後出，仍側顯，艙服完整。"}
+- 正式技術：[1024, 1536]，249788 bytes，SHA256 832357348dba6c6bcfb67ab092e91fd5e0ac21bbba920166fa3bcc41406e0a52；Alpha逐像素一致，實看深淺底與住宅通過。

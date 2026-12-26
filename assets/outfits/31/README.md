@@ -183,3 +183,11 @@ One polished full body game avatar in a NEW OUTFIT, directly reference attached 
 ## 院別統計
 
 首生6、局修0、重製0、工具失敗0；初次自檢A2/B4/C0/D0、最終自檢A2/B4/C0/D0；獨立初審A4/B2/C0/D0、終審A4/B2/C0/D0。原PNG 13,475,235 bytes，WebP 2,278,982 bytes；12張基本住宅合成加8張追加，共20。生成單元實際起止2026-12-26T06:03:39.831Z～2026-12-26T06:09:16.171544+00:00，其餘時間見上述原始紀錄及整批統整。平行工作不加總為牆鐘。六張合格正式匯入；ChatGPT外部A、使用者14:28:33正式接受並結案（B保留）。
+
+
+### 方案B造型改善｜31-02-female
+
+- 候選：OpenAI ImageGen，獨立於原圖及母體直接參考。
+- 新舊獨立判斷：A，採用新圖。原側垂厚髮改後低束，兩肩銅扣、肩線及腰部清楚；帽冠未改、褲褶、鞋履與原面貌維持，明確提升。
+- 生成紀錄：{"id": "31-02-female", "prompt": "Use case: identity-preserve. Image 1 is the exact original outfit and edit target, image 2 is the ONLY character identity F3. Only gather the existing loose silver-lilac long hair tails gently behind her shoulders and down behind her back, visibly long waist-length, with neat low back fastening and only narrow side glimpses of hair. Uncover the right copper shoulder strap fastening, exactly preserve original hat including ladder detail, copper and cream fitted garment, pleated gray-blue soft balloon capri trousers, brown knee socks, boots, pose and all fasteners. Do not turn trousers into wings, armor, or change outfit. Retain same recognizable face, gray-blue eyes, cool silver lilac hair, skin, 18-20 adult age, 7–7.5 head anatomy, natural semi-realistic refined painterly style, all non-target areas essentially unchanged. Single character in full front portrait, hands and head and shoes entirely inside original 2:3 composition, native high-res transparent RGBA, actual transparent background and gaps, no glow/haze, shadows, floor, objects or text.", "started": "2026-12-26T10:41:17.166Z", "ended": "2026-12-26T10:41:52.721Z", "calls": 1, "initial": 1, "repairs": 0, "regenerations": 0, "failures": 0, "source": "exec-26cc7af8-8f59-4d66-97b9-3360ee084e28.png", "selfReview": "A：後頸髮尾低束且兩側窄幅可見及腰長髮，原帽、銅扣肩帶、衣身、褶格膝褲和鞋襪維持，人物辨識和比例穩定。帽頂接近畫布但完整，須由獨審確認邊距與整體淨增益。"}
+- 正式技術：[1024, 1536]，230074 bytes，SHA256 d6768d8b78648d8f9759fdbdd5e6ab068a9c5ac5945c8654fea89075d69969f0；Alpha逐像素一致，實看深淺底與住宅通過。
