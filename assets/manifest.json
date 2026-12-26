@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items登記實際存在且驗證可解碼素材。2026-12-26 19:14:41（臺灣時間）ChatGPT外部文件及驗收證據複核A級通過，使用者正式裁決第七階段及整體七階段美術相容性與造型工程結案。120款、240張男女正面造型正式封版；方案B 28張試作，21採用（A16／B5全部接受）、7保留；Antigravity 11張正式退役。第七階段結案當時正式素材482張、172,766,732 bytes；單側主髮束同口徑73／120→60／120（50%），六批與改善有效成功生成278次（249＋29，不含母體與已退役工程）。不再追加髮型、服裝、命名或文化美術改善；其他美術、實機整合及正式開發須另案授權。 配置索引不鎖定遊戲執行schema。 2026-12-26 20:56:36圖示第一、二階段外部A級通過及使用者正式裁決，新增13張Q95圖示（428,288 bytes），現全校495筆、173,195,020 bytes；原482筆完整不變。",
+  "purpose": "items登記實際存在且驗證可解碼素材。2026-12-26 19:14:41（臺灣時間）ChatGPT外部文件及驗收證據複核A級通過，使用者正式裁決第七階段及整體七階段美術相容性與造型工程結案。120款、240張男女正面造型正式封版；方案B 28張試作，21採用（A16／B5全部接受）、7保留；Antigravity 11張正式退役。第七階段結案當時正式素材482張、172,766,732 bytes；單側主髮束同口徑73／120→60／120（50%），六批與改善有效成功生成278次（249＋29，不含母體與已退役工程）。不再追加髮型、服裝、命名或文化美術改善；其他美術、實機整合及正式開發須另案授權。 配置索引不鎖定遊戲執行schema。 2026-12-26 20:56:36圖示第一、二階段外部A級通過及使用者正式裁決，新增13張Q95圖示（428,288 bytes），現全校495筆、173,195,020 bytes；原482筆完整不變。 第三階段02～10院81張Q95已逐院自檢並正式匯入，新增1,235,374 bytes，現576筆174,430,394 bytes；原495筆保持不變，待ChatGPT整批外部複核及使用者裁決。",
   "documentation": "README.md",
   "items": [
     {
@@ -20870,6 +20870,2841 @@
         "exact": true
       },
       "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉"
+    },
+    {
+      "id": "skill-icon-02-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/02/a-01.webp",
+      "name": "近星巡軌",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 6750,
+      "sha256": "7fcdcd688df38c0d0d24ba26a1744e2c040a07444e38b206402e092e77261e2c",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "02/initial.png",
+        "sourceSheetSha256": "b54c1212845c5649c3d5fbd8f83f0c3a55f012f1ea170f28359767c8b60d99b3",
+        "crop": [
+          0,
+          0,
+          418,
+          418
+        ],
+        "normalizedPngSha256": "95b48b6e2e71aebe0d0cacb71f0868c9061198135a6d20bfdfc42e6d6d989603"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "近星同軌、近點加重碰擊、遠點短光、離軌彗尾均對應；AⅡ在32px差異主要是撞擊火花量；晶砂碟完整，BⅡ～Ⅳ落砂自上緣進入（非碟或晶砂堆截斷），量階可辨；白針深藍墜星盤獨立。418等分。",
+      "academyNumber": "02"
+    },
+    {
+      "id": "skill-icon-02-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/02/a-02.webp",
+      "name": "近星巡軌",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 7492,
+      "sha256": "ce94dcfa9307c8182569b585fd3fbc6df865dfcf35030fe5e2e8a8412ed2f0a2",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "02/initial.png",
+        "sourceSheetSha256": "b54c1212845c5649c3d5fbd8f83f0c3a55f012f1ea170f28359767c8b60d99b3",
+        "crop": [
+          418,
+          0,
+          836,
+          418
+        ],
+        "normalizedPngSha256": "22fe94f77acab5caacfc88d41f560a62098070fe939fed14e691084f063c1fa6"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "近星同軌、近點加重碰擊、遠點短光、離軌彗尾均對應；AⅡ在32px差異主要是撞擊火花量；晶砂碟完整，BⅡ～Ⅳ落砂自上緣進入（非碟或晶砂堆截斷），量階可辨；白針深藍墜星盤獨立。418等分。",
+      "academyNumber": "02"
+    },
+    {
+      "id": "skill-icon-02-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/02/a-03.webp",
+      "name": "近星巡軌",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 6868,
+      "sha256": "0392ed67a114d1e5df7ff1037bc4d874890dfc470e761d3740f164850216b9ba",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "02/initial.png",
+        "sourceSheetSha256": "b54c1212845c5649c3d5fbd8f83f0c3a55f012f1ea170f28359767c8b60d99b3",
+        "crop": [
+          836,
+          0,
+          1254,
+          418
+        ],
+        "normalizedPngSha256": "c92c4072d0877d1ddfee49a087f22a4b1b4484f16bc6ecc8b84c08f861022f9f"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "近星同軌、近點加重碰擊、遠點短光、離軌彗尾均對應；AⅡ在32px差異主要是撞擊火花量；晶砂碟完整，BⅡ～Ⅳ落砂自上緣進入（非碟或晶砂堆截斷），量階可辨；白針深藍墜星盤獨立。418等分。",
+      "academyNumber": "02"
+    },
+    {
+      "id": "skill-icon-02-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/02/a-04.webp",
+      "name": "近星巡軌",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 7470,
+      "sha256": "79dd2fc880c2adf84254fc00821ba3a9554b16970ea251f5310c6850f144112f",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "02/initial.png",
+        "sourceSheetSha256": "b54c1212845c5649c3d5fbd8f83f0c3a55f012f1ea170f28359767c8b60d99b3",
+        "crop": [
+          0,
+          418,
+          418,
+          836
+        ],
+        "normalizedPngSha256": "f17f3f7dfa996ad673772846692f4b49d28db45b91574432d8954dfb37f44c92"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "近星同軌、近點加重碰擊、遠點短光、離軌彗尾均對應；AⅡ在32px差異主要是撞擊火花量；晶砂碟完整，BⅡ～Ⅳ落砂自上緣進入（非碟或晶砂堆截斷），量階可辨；白針深藍墜星盤獨立。418等分。",
+      "academyNumber": "02"
+    },
+    {
+      "id": "skill-icon-02-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/02/b-01.webp",
+      "name": "隕晶砂生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 9050,
+      "sha256": "aca5d7f44a67a7c136c32ead8eef73718098f221efbe52f6282bde1336990bfe",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "02/initial.png",
+        "sourceSheetSha256": "b54c1212845c5649c3d5fbd8f83f0c3a55f012f1ea170f28359767c8b60d99b3",
+        "crop": [
+          418,
+          418,
+          836,
+          836
+        ],
+        "normalizedPngSha256": "eb22eab5c7a06164e0fea4353dd58875852f3fe3839062d62cf9c5130378ca46"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "近星同軌、近點加重碰擊、遠點短光、離軌彗尾均對應；AⅡ在32px差異主要是撞擊火花量；晶砂碟完整，BⅡ～Ⅳ落砂自上緣進入（非碟或晶砂堆截斷），量階可辨；白針深藍墜星盤獨立。418等分。",
+      "academyNumber": "02"
+    },
+    {
+      "id": "skill-icon-02-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/02/b-02.webp",
+      "name": "隕晶砂生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12974,
+      "sha256": "65baf2072b7afb21d66c216e82a13b38bdcb62c3d047b3f2f753b2cf8d8edb71",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "02/initial.png",
+        "sourceSheetSha256": "b54c1212845c5649c3d5fbd8f83f0c3a55f012f1ea170f28359767c8b60d99b3",
+        "crop": [
+          836,
+          418,
+          1254,
+          836
+        ],
+        "normalizedPngSha256": "5e1bab7fe3464dd16997c9835179c9aabc442114972fefc7ad412fc023a47f27"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "近星同軌、近點加重碰擊、遠點短光、離軌彗尾均對應；AⅡ在32px差異主要是撞擊火花量；晶砂碟完整，BⅡ～Ⅳ落砂自上緣進入（非碟或晶砂堆截斷），量階可辨；白針深藍墜星盤獨立。418等分。",
+      "academyNumber": "02"
+    },
+    {
+      "id": "skill-icon-02-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/02/b-03.webp",
+      "name": "隕晶砂生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 17190,
+      "sha256": "682e9e7ba9f4bf4cf728b2110247d13d8ac6793f11806c821b53b7a6fc7aea9e",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "02/initial.png",
+        "sourceSheetSha256": "b54c1212845c5649c3d5fbd8f83f0c3a55f012f1ea170f28359767c8b60d99b3",
+        "crop": [
+          0,
+          836,
+          418,
+          1254
+        ],
+        "normalizedPngSha256": "c51d898a886d80c880aedcfd8ceaa1155bb00fb1604189722ba7b1fa2b56a06b"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "近星同軌、近點加重碰擊、遠點短光、離軌彗尾均對應；AⅡ在32px差異主要是撞擊火花量；晶砂碟完整，BⅡ～Ⅳ落砂自上緣進入（非碟或晶砂堆截斷），量階可辨；白針深藍墜星盤獨立。418等分。",
+      "academyNumber": "02"
+    },
+    {
+      "id": "skill-icon-02-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/02/b-04.webp",
+      "name": "隕晶砂生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 17296,
+      "sha256": "b6a4e6e7159429d2cc970fcca4b94386e090070dedc2d71a29d698dd12ef410e",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "02/initial.png",
+        "sourceSheetSha256": "b54c1212845c5649c3d5fbd8f83f0c3a55f012f1ea170f28359767c8b60d99b3",
+        "crop": [
+          418,
+          836,
+          836,
+          1254
+        ],
+        "normalizedPngSha256": "edc984ea3c93e84b36040381498bbe4a919c37e57ca836bc6fed880860e7a2fd"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "近星同軌、近點加重碰擊、遠點短光、離軌彗尾均對應；AⅡ在32px差異主要是撞擊火花量；晶砂碟完整，BⅡ～Ⅳ落砂自上緣進入（非碟或晶砂堆截斷），量階可辨；白針深藍墜星盤獨立。418等分。",
+      "academyNumber": "02"
+    },
+    {
+      "id": "item-icon-02",
+      "type": "item-icon",
+      "path": "assets/ui/icons/02/item.webp",
+      "name": "墜星盤",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 17460,
+      "sha256": "8f3ce6c951f4c7c3966197f3c3155e84401411220df874163f998082844e384f",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "02/initial.png",
+        "sourceSheetSha256": "b54c1212845c5649c3d5fbd8f83f0c3a55f012f1ea170f28359767c8b60d99b3",
+        "crop": [
+          836,
+          836,
+          1254,
+          1254
+        ],
+        "normalizedPngSha256": "363ff88080ac41f1ec84f4a39cfa1b7929a329576dbd2788175a6a2d9b97ab53"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "近星同軌、近點加重碰擊、遠點短光、離軌彗尾均對應；AⅡ在32px差異主要是撞擊火花量；晶砂碟完整，BⅡ～Ⅳ落砂自上緣進入（非碟或晶砂堆截斷），量階可辨；白針深藍墜星盤獨立。418等分。",
+      "academyNumber": "02"
+    },
+    {
+      "id": "skill-icon-04-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/04/a-01.webp",
+      "name": "異口換軌",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12460,
+      "sha256": "a112e337936fef6856f0ac3a8d52baaffbab0f185175c79e2f38d121858e12d5",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "04/initial.png",
+        "sourceSheetSha256": "f9bdd923f28857d44e23a835c8ce498731e794d180ab9189a17c00a75c2bd64b",
+        "crop": [
+          0,
+          0,
+          418,
+          418
+        ],
+        "normalizedPngSha256": "9062493c26cebe8f471743d14e617a3fc6fac5d71e9816b608ec0a03e19ebba9"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "異口換軌皆有雙門及側出刀，Ⅱ大刀、Ⅲ追加刀、Ⅳ收斬；Ⅲ刀尖接近右緣但完整，Ⅳ以縮門及終斬轉譯。對門重排為圓靶牽移、入口壓擊、出口壓環及反推矢；兩件金屬楔以互補榫口並列呈可互鎖結構，非已插合狀態。418等分。",
+      "academyNumber": "04"
+    },
+    {
+      "id": "skill-icon-04-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/04/a-02.webp",
+      "name": "異口換軌",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 14070,
+      "sha256": "31ac79acf8997914c8787d9353d085f6020959815a749b5d695f8483f11ed519",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "04/initial.png",
+        "sourceSheetSha256": "f9bdd923f28857d44e23a835c8ce498731e794d180ab9189a17c00a75c2bd64b",
+        "crop": [
+          418,
+          0,
+          836,
+          418
+        ],
+        "normalizedPngSha256": "f60f5d64a5e56796ebee79c8ffd3066268356815d0315b75369f3c352b1deff7"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "異口換軌皆有雙門及側出刀，Ⅱ大刀、Ⅲ追加刀、Ⅳ收斬；Ⅲ刀尖接近右緣但完整，Ⅳ以縮門及終斬轉譯。對門重排為圓靶牽移、入口壓擊、出口壓環及反推矢；兩件金屬楔以互補榫口並列呈可互鎖結構，非已插合狀態。418等分。",
+      "academyNumber": "04"
+    },
+    {
+      "id": "skill-icon-04-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/04/a-03.webp",
+      "name": "異口換軌",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 16226,
+      "sha256": "9d8ee2d4e1efd048eeb4e9c1dfb3c26a8498fa448f090a9e01c7e5ac75ef1daf",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "04/initial.png",
+        "sourceSheetSha256": "f9bdd923f28857d44e23a835c8ce498731e794d180ab9189a17c00a75c2bd64b",
+        "crop": [
+          836,
+          0,
+          1254,
+          418
+        ],
+        "normalizedPngSha256": "79acc59b0fe99b91325c34b218dcc4769919618ac238fcfa715dd5ee93abd953"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "異口換軌皆有雙門及側出刀，Ⅱ大刀、Ⅲ追加刀、Ⅳ收斬；Ⅲ刀尖接近右緣但完整，Ⅳ以縮門及終斬轉譯。對門重排為圓靶牽移、入口壓擊、出口壓環及反推矢；兩件金屬楔以互補榫口並列呈可互鎖結構，非已插合狀態。418等分。",
+      "academyNumber": "04"
+    },
+    {
+      "id": "skill-icon-04-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/04/a-04.webp",
+      "name": "異口換軌",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 13474,
+      "sha256": "9e5ef5351a128b332ce42f8f31e48c30d5ba55200bf3694b34736de4f5e9ba88",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "04/initial.png",
+        "sourceSheetSha256": "f9bdd923f28857d44e23a835c8ce498731e794d180ab9189a17c00a75c2bd64b",
+        "crop": [
+          0,
+          418,
+          418,
+          836
+        ],
+        "normalizedPngSha256": "84f607a3d05cfa49d760fa8c94e2cc241eb05aea1ddecd576d03d5db3873a220"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "異口換軌皆有雙門及側出刀，Ⅱ大刀、Ⅲ追加刀、Ⅳ收斬；Ⅲ刀尖接近右緣但完整，Ⅳ以縮門及終斬轉譯。對門重排為圓靶牽移、入口壓擊、出口壓環及反推矢；兩件金屬楔以互補榫口並列呈可互鎖結構，非已插合狀態。418等分。",
+      "academyNumber": "04"
+    },
+    {
+      "id": "skill-icon-04-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/04/b-01.webp",
+      "name": "對門重排",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 10780,
+      "sha256": "5ec932b77b72379ffc0360aa0049075e5fde8afcddbd7a7333d429484457df8f",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "04/initial.png",
+        "sourceSheetSha256": "f9bdd923f28857d44e23a835c8ce498731e794d180ab9189a17c00a75c2bd64b",
+        "crop": [
+          418,
+          418,
+          836,
+          836
+        ],
+        "normalizedPngSha256": "8603580cea3c6b0fe977a369da13ce0e6d358fe0edb1458ae5446c9db15dfaeb"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "異口換軌皆有雙門及側出刀，Ⅱ大刀、Ⅲ追加刀、Ⅳ收斬；Ⅲ刀尖接近右緣但完整，Ⅳ以縮門及終斬轉譯。對門重排為圓靶牽移、入口壓擊、出口壓環及反推矢；兩件金屬楔以互補榫口並列呈可互鎖結構，非已插合狀態。418等分。",
+      "academyNumber": "04"
+    },
+    {
+      "id": "skill-icon-04-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/04/b-02.webp",
+      "name": "對門重排",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12228,
+      "sha256": "7d00983d7e32c4e0e67c305206f3cbd4d14a3f3608b013759c098d06ef3ddf9f",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "04/initial.png",
+        "sourceSheetSha256": "f9bdd923f28857d44e23a835c8ce498731e794d180ab9189a17c00a75c2bd64b",
+        "crop": [
+          836,
+          418,
+          1254,
+          836
+        ],
+        "normalizedPngSha256": "be17af9620bfb6eab8465ac0286dbbe0b90b0d6b4278215d3d024aba7e8c8ba1"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "異口換軌皆有雙門及側出刀，Ⅱ大刀、Ⅲ追加刀、Ⅳ收斬；Ⅲ刀尖接近右緣但完整，Ⅳ以縮門及終斬轉譯。對門重排為圓靶牽移、入口壓擊、出口壓環及反推矢；兩件金屬楔以互補榫口並列呈可互鎖結構，非已插合狀態。418等分。",
+      "academyNumber": "04"
+    },
+    {
+      "id": "skill-icon-04-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/04/b-03.webp",
+      "name": "對門重排",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 13286,
+      "sha256": "a70e357cbbc54d355dab969f373731638ff2c3d7b8b00675b796cc1d29e8545f",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "04/initial.png",
+        "sourceSheetSha256": "f9bdd923f28857d44e23a835c8ce498731e794d180ab9189a17c00a75c2bd64b",
+        "crop": [
+          0,
+          836,
+          418,
+          1254
+        ],
+        "normalizedPngSha256": "ab9abae5851fa03512e06feeac4fcfac382150b69b736a88d1177b2ecf84f48b"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "異口換軌皆有雙門及側出刀，Ⅱ大刀、Ⅲ追加刀、Ⅳ收斬；Ⅲ刀尖接近右緣但完整，Ⅳ以縮門及終斬轉譯。對門重排為圓靶牽移、入口壓擊、出口壓環及反推矢；兩件金屬楔以互補榫口並列呈可互鎖結構，非已插合狀態。418等分。",
+      "academyNumber": "04"
+    },
+    {
+      "id": "skill-icon-04-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/04/b-04.webp",
+      "name": "對門重排",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 13292,
+      "sha256": "b452eb1b7216f17cc9103dabb6c6177faaeffab3edb016c368fa68eb1dfd8356",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "04/initial.png",
+        "sourceSheetSha256": "f9bdd923f28857d44e23a835c8ce498731e794d180ab9189a17c00a75c2bd64b",
+        "crop": [
+          418,
+          836,
+          836,
+          1254
+        ],
+        "normalizedPngSha256": "588af435bbe708a6b252c439ee5de4d90103f66ae5eddfbf4f6d3c14113d041c"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "異口換軌皆有雙門及側出刀，Ⅱ大刀、Ⅲ追加刀、Ⅳ收斬；Ⅲ刀尖接近右緣但完整，Ⅳ以縮門及終斬轉譯。對門重排為圓靶牽移、入口壓擊、出口壓環及反推矢；兩件金屬楔以互補榫口並列呈可互鎖結構，非已插合狀態。418等分。",
+      "academyNumber": "04"
+    },
+    {
+      "id": "item-icon-04",
+      "type": "item-icon",
+      "path": "assets/ui/icons/04/item.webp",
+      "name": "折路門楔",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 9134,
+      "sha256": "55da743161089c61fda77245803835045688cc05e5628714089d991590ad107b",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "04/initial.png",
+        "sourceSheetSha256": "f9bdd923f28857d44e23a835c8ce498731e794d180ab9189a17c00a75c2bd64b",
+        "crop": [
+          836,
+          836,
+          1254,
+          1254
+        ],
+        "normalizedPngSha256": "829200b586dd4ee57f2e20d4517326832c0c1c6cdc67fee6464c7db033c58a0a"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "異口換軌皆有雙門及側出刀，Ⅱ大刀、Ⅲ追加刀、Ⅳ收斬；Ⅲ刀尖接近右緣但完整，Ⅳ以縮門及終斬轉譯。對門重排為圓靶牽移、入口壓擊、出口壓環及反推矢；兩件金屬楔以互補榫口並列呈可互鎖結構，非已插合狀態。418等分。",
+      "academyNumber": "04"
+    },
+    {
+      "id": "skill-icon-09-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/09/a-01.webp",
+      "name": "戰地急救",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 8526,
+      "sha256": "8ce22a98f0a23b5f44ebb4e76618d2a03275ccd48b1c5a2f38edee435dc5f563",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "09/repair.png",
+        "sourceSheetSha256": "6cf4aada053dcd816335c1cd4d151ce95dc69f5c964313f330d88937bce26710",
+        "crop": [
+          0,
+          0,
+          418,
+          418
+        ],
+        "normalizedPngSha256": "761433e2a714a00e3b0c7e7d33d6912578736f2b04d63a0047e62667cf645a21"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖外科光刀四格器柄截斷、肉色手術靶過於寫實，定點補修5～8為完整浮空光刀及中性圓靶，單切、加粗、追加垂直切、中心交叉可辨。重看1～4及9未實質退化；急救Ⅲ/Ⅳ雙脈衝比例差在32px較細微，符合第二段增量。418等分。",
+      "academyNumber": "09"
+    },
+    {
+      "id": "skill-icon-09-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/09/a-02.webp",
+      "name": "戰地急救",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 13144,
+      "sha256": "104ad99cc362d962c4a6aa841387ba89f39fa6badb2fb3fa9b2faeb43afd4b50",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "09/repair.png",
+        "sourceSheetSha256": "6cf4aada053dcd816335c1cd4d151ce95dc69f5c964313f330d88937bce26710",
+        "crop": [
+          418,
+          0,
+          836,
+          418
+        ],
+        "normalizedPngSha256": "5fdf01e3a9c1db61b42f1c1942e612284081e8ec1277686cf043e10ee63fa48e"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖外科光刀四格器柄截斷、肉色手術靶過於寫實，定點補修5～8為完整浮空光刀及中性圓靶，單切、加粗、追加垂直切、中心交叉可辨。重看1～4及9未實質退化；急救Ⅲ/Ⅳ雙脈衝比例差在32px較細微，符合第二段增量。418等分。",
+      "academyNumber": "09"
+    },
+    {
+      "id": "skill-icon-09-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/09/a-03.webp",
+      "name": "戰地急救",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12068,
+      "sha256": "0a5f81621fb7c0cb2077165327691b2efcf3352c0c88985805ee87efe0fffb9a",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "09/repair.png",
+        "sourceSheetSha256": "6cf4aada053dcd816335c1cd4d151ce95dc69f5c964313f330d88937bce26710",
+        "crop": [
+          836,
+          0,
+          1254,
+          418
+        ],
+        "normalizedPngSha256": "b35c3bba128ea6b1aae26bf245666c888b28333a5d8b57b527648de32afd38ee"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖外科光刀四格器柄截斷、肉色手術靶過於寫實，定點補修5～8為完整浮空光刀及中性圓靶，單切、加粗、追加垂直切、中心交叉可辨。重看1～4及9未實質退化；急救Ⅲ/Ⅳ雙脈衝比例差在32px較細微，符合第二段增量。418等分。",
+      "academyNumber": "09"
+    },
+    {
+      "id": "skill-icon-09-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/09/a-04.webp",
+      "name": "戰地急救",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12976,
+      "sha256": "42bc7e5b79c49d76ec09d13a27352edfa336db5a7dc8de03e5347591bf817d49",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "09/repair.png",
+        "sourceSheetSha256": "6cf4aada053dcd816335c1cd4d151ce95dc69f5c964313f330d88937bce26710",
+        "crop": [
+          0,
+          418,
+          418,
+          836
+        ],
+        "normalizedPngSha256": "d330a82b0bb07ba8c0afe3dd7b3f472be1f569f5a622022e4aa3ad4dfd0b4a07"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖外科光刀四格器柄截斷、肉色手術靶過於寫實，定點補修5～8為完整浮空光刀及中性圓靶，單切、加粗、追加垂直切、中心交叉可辨。重看1～4及9未實質退化；急救Ⅲ/Ⅳ雙脈衝比例差在32px較細微，符合第二段增量。418等分。",
+      "academyNumber": "09"
+    },
+    {
+      "id": "skill-icon-09-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/09/b-01.webp",
+      "name": "外科光刀",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 7402,
+      "sha256": "90d1b220e0e140383e68934f47ba83747512ec34fac9ca0c9c7cc7a6f142ad79",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "09/repair.png",
+        "sourceSheetSha256": "6cf4aada053dcd816335c1cd4d151ce95dc69f5c964313f330d88937bce26710",
+        "crop": [
+          418,
+          418,
+          836,
+          836
+        ],
+        "normalizedPngSha256": "3c388cc48504ce6ee92de3527cff5aab2e3cd8c23f2b69753a0c601d50366ade"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖外科光刀四格器柄截斷、肉色手術靶過於寫實，定點補修5～8為完整浮空光刀及中性圓靶，單切、加粗、追加垂直切、中心交叉可辨。重看1～4及9未實質退化；急救Ⅲ/Ⅳ雙脈衝比例差在32px較細微，符合第二段增量。418等分。",
+      "academyNumber": "09"
+    },
+    {
+      "id": "skill-icon-09-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/09/b-02.webp",
+      "name": "外科光刀",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 8086,
+      "sha256": "0da5f1dbcfa5a11667bf562d67dae7e58ebe2aa923632729449f382ca5236bb9",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "09/repair.png",
+        "sourceSheetSha256": "6cf4aada053dcd816335c1cd4d151ce95dc69f5c964313f330d88937bce26710",
+        "crop": [
+          836,
+          418,
+          1254,
+          836
+        ],
+        "normalizedPngSha256": "16e5217a45610f8a7b352ecc4b9631aa475367ef3cb2e0d11e29b87798719890"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖外科光刀四格器柄截斷、肉色手術靶過於寫實，定點補修5～8為完整浮空光刀及中性圓靶，單切、加粗、追加垂直切、中心交叉可辨。重看1～4及9未實質退化；急救Ⅲ/Ⅳ雙脈衝比例差在32px較細微，符合第二段增量。418等分。",
+      "academyNumber": "09"
+    },
+    {
+      "id": "skill-icon-09-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/09/b-03.webp",
+      "name": "外科光刀",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 7018,
+      "sha256": "180e74753cc32cd273359b27654e9694a2130ede999ef5d02eaf124e14f65238",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "09/repair.png",
+        "sourceSheetSha256": "6cf4aada053dcd816335c1cd4d151ce95dc69f5c964313f330d88937bce26710",
+        "crop": [
+          0,
+          836,
+          418,
+          1254
+        ],
+        "normalizedPngSha256": "c2d930047e1391fb063739457384b061535583742ff42f4276fd6811282a5f2c"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖外科光刀四格器柄截斷、肉色手術靶過於寫實，定點補修5～8為完整浮空光刀及中性圓靶，單切、加粗、追加垂直切、中心交叉可辨。重看1～4及9未實質退化；急救Ⅲ/Ⅳ雙脈衝比例差在32px較細微，符合第二段增量。418等分。",
+      "academyNumber": "09"
+    },
+    {
+      "id": "skill-icon-09-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/09/b-04.webp",
+      "name": "外科光刀",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 7870,
+      "sha256": "16f558304b3c283275aec7a381cee3ccbb42838dfd99f959c11549960658f0f8",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "09/repair.png",
+        "sourceSheetSha256": "6cf4aada053dcd816335c1cd4d151ce95dc69f5c964313f330d88937bce26710",
+        "crop": [
+          418,
+          836,
+          836,
+          1254
+        ],
+        "normalizedPngSha256": "9441561134f69b69c7326b606392da317bbf082020606ecf5e965280b116d0d4"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖外科光刀四格器柄截斷、肉色手術靶過於寫實，定點補修5～8為完整浮空光刀及中性圓靶，單切、加粗、追加垂直切、中心交叉可辨。重看1～4及9未實質退化；急救Ⅲ/Ⅳ雙脈衝比例差在32px較細微，符合第二段增量。418等分。",
+      "academyNumber": "09"
+    },
+    {
+      "id": "item-icon-09",
+      "type": "item-icon",
+      "path": "assets/ui/icons/09/item.webp",
+      "name": "紅藍急救牌",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12154,
+      "sha256": "483efcbdbe916b391eecbfaf8b04c9f7d919e869dca2be2b4dd45ef86ff04b22",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "09/repair.png",
+        "sourceSheetSha256": "6cf4aada053dcd816335c1cd4d151ce95dc69f5c964313f330d88937bce26710",
+        "crop": [
+          836,
+          836,
+          1254,
+          1254
+        ],
+        "normalizedPngSha256": "790f196fc3ea6c1c59aed0f7db64bc385ab86c99054660dc55771408c69a087d"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖外科光刀四格器柄截斷、肉色手術靶過於寫實，定點補修5～8為完整浮空光刀及中性圓靶，單切、加粗、追加垂直切、中心交叉可辨。重看1～4及9未實質退化；急救Ⅲ/Ⅳ雙脈衝比例差在32px較細微，符合第二段增量。418等分。",
+      "academyNumber": "09"
+    },
+    {
+      "id": "skill-icon-10-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/10/a-01.webp",
+      "name": "巡獵伴獸",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 24946,
+      "sha256": "b656b234d92ec74afe8718809d69575018365c1b63efe1e10fd52bac1934ad28",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "10/initial.png",
+        "sourceSheetSha256": "cf6abeb110d4e5531717a952b73fea242aab1293402940fda0e7eb6f60a4f66f",
+        "crop": [
+          0,
+          0,
+          418,
+          418
+        ],
+        "normalizedPngSha256": "871b54a6395d252526f110ff5af158fed543038057053073f9ab11364b0de511"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "同一紫綠伴獸追咬、回守掃爪、躍過兔形前靶、回巢皆可辨；AⅠ、Ⅲ耳尾近上界但完整，32px細節略密；鱗片一／二／扇／堆及木哨爪紋繩結清楚。實際格線418等分。",
+      "academyNumber": "10"
+    },
+    {
+      "id": "skill-icon-10-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/10/a-02.webp",
+      "name": "巡獵伴獸",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 22872,
+      "sha256": "fe4854132c40d91808ec6e57e97062849765733955153fa34ef8288df628bee9",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "10/initial.png",
+        "sourceSheetSha256": "cf6abeb110d4e5531717a952b73fea242aab1293402940fda0e7eb6f60a4f66f",
+        "crop": [
+          418,
+          0,
+          836,
+          418
+        ],
+        "normalizedPngSha256": "9521ecb409c3d8dacb22e52c30197f86c642c0d9d9fbf03ce236fda7ccc378d6"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "同一紫綠伴獸追咬、回守掃爪、躍過兔形前靶、回巢皆可辨；AⅠ、Ⅲ耳尾近上界但完整，32px細節略密；鱗片一／二／扇／堆及木哨爪紋繩結清楚。實際格線418等分。",
+      "academyNumber": "10"
+    },
+    {
+      "id": "skill-icon-10-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/10/a-03.webp",
+      "name": "巡獵伴獸",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 26136,
+      "sha256": "45272b569c52413c2afead31b1c5011057cf589bd91647a07340febc68907794",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "10/initial.png",
+        "sourceSheetSha256": "cf6abeb110d4e5531717a952b73fea242aab1293402940fda0e7eb6f60a4f66f",
+        "crop": [
+          836,
+          0,
+          1254,
+          418
+        ],
+        "normalizedPngSha256": "82a49694c4afe543d9171974e324e5f9e1b1c64f8f0b1a9525d281a82b265f07"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "同一紫綠伴獸追咬、回守掃爪、躍過兔形前靶、回巢皆可辨；AⅠ、Ⅲ耳尾近上界但完整，32px細節略密；鱗片一／二／扇／堆及木哨爪紋繩結清楚。實際格線418等分。",
+      "academyNumber": "10"
+    },
+    {
+      "id": "skill-icon-10-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/10/a-04.webp",
+      "name": "巡獵伴獸",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 25762,
+      "sha256": "591436a3efadd6b5a9c0629df19f9b4e4713afbf63a4e195fed0818314d9c302",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "10/initial.png",
+        "sourceSheetSha256": "cf6abeb110d4e5531717a952b73fea242aab1293402940fda0e7eb6f60a4f66f",
+        "crop": [
+          0,
+          418,
+          418,
+          836
+        ],
+        "normalizedPngSha256": "daae75b2d9827e8567fd4746a8beb9823c4e3ad5ed85d5e0521982c85de555c8"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "同一紫綠伴獸追咬、回守掃爪、躍過兔形前靶、回巢皆可辨；AⅠ、Ⅲ耳尾近上界但完整，32px細節略密；鱗片一／二／扇／堆及木哨爪紋繩結清楚。實際格線418等分。",
+      "academyNumber": "10"
+    },
+    {
+      "id": "skill-icon-10-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/10/b-01.webp",
+      "name": "幻獸鱗生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12666,
+      "sha256": "06a47623e20d368cbcee0150d9255da900c2473061d0e9b696865c44024a4f7e",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "10/initial.png",
+        "sourceSheetSha256": "cf6abeb110d4e5531717a952b73fea242aab1293402940fda0e7eb6f60a4f66f",
+        "crop": [
+          418,
+          418,
+          836,
+          836
+        ],
+        "normalizedPngSha256": "fa5cf7a347d8931df71a7a11d163c9fb15a8a5a119e0dab53db5cd1cc9369aa6"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "同一紫綠伴獸追咬、回守掃爪、躍過兔形前靶、回巢皆可辨；AⅠ、Ⅲ耳尾近上界但完整，32px細節略密；鱗片一／二／扇／堆及木哨爪紋繩結清楚。實際格線418等分。",
+      "academyNumber": "10"
+    },
+    {
+      "id": "skill-icon-10-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/10/b-02.webp",
+      "name": "幻獸鱗生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 14948,
+      "sha256": "19a757db3f45afe32d08b0ab405f43a0dea928964d5109c2092474b7c2df8fe6",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "10/initial.png",
+        "sourceSheetSha256": "cf6abeb110d4e5531717a952b73fea242aab1293402940fda0e7eb6f60a4f66f",
+        "crop": [
+          836,
+          418,
+          1254,
+          836
+        ],
+        "normalizedPngSha256": "44592388098c9897b424a03b9ec2046e0381600c47f4321d06101b61fbfad839"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "同一紫綠伴獸追咬、回守掃爪、躍過兔形前靶、回巢皆可辨；AⅠ、Ⅲ耳尾近上界但完整，32px細節略密；鱗片一／二／扇／堆及木哨爪紋繩結清楚。實際格線418等分。",
+      "academyNumber": "10"
+    },
+    {
+      "id": "skill-icon-10-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/10/b-03.webp",
+      "name": "幻獸鱗生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 18228,
+      "sha256": "bf4c39a4517206c361dbfa369decf6416880b51903a6ee8d307c95fbbd4b424a",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "10/initial.png",
+        "sourceSheetSha256": "cf6abeb110d4e5531717a952b73fea242aab1293402940fda0e7eb6f60a4f66f",
+        "crop": [
+          0,
+          836,
+          418,
+          1254
+        ],
+        "normalizedPngSha256": "c264b7e1630d73dc7fe6f120840a541bade67adeb247f5e44204605aa2f19c12"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "同一紫綠伴獸追咬、回守掃爪、躍過兔形前靶、回巢皆可辨；AⅠ、Ⅲ耳尾近上界但完整，32px細節略密；鱗片一／二／扇／堆及木哨爪紋繩結清楚。實際格線418等分。",
+      "academyNumber": "10"
+    },
+    {
+      "id": "skill-icon-10-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/10/b-04.webp",
+      "name": "幻獸鱗生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 19260,
+      "sha256": "7a8c63848ea2339169ddbe1192e53a165122ad8f32b0a4639b6bdfa6cbf4e9ff",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "10/initial.png",
+        "sourceSheetSha256": "cf6abeb110d4e5531717a952b73fea242aab1293402940fda0e7eb6f60a4f66f",
+        "crop": [
+          418,
+          836,
+          836,
+          1254
+        ],
+        "normalizedPngSha256": "cfe9a8063e4b555c9e3ffb657ede65470de24c6c069779a5fe672abbcafa0a81"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "同一紫綠伴獸追咬、回守掃爪、躍過兔形前靶、回巢皆可辨；AⅠ、Ⅲ耳尾近上界但完整，32px細節略密；鱗片一／二／扇／堆及木哨爪紋繩結清楚。實際格線418等分。",
+      "academyNumber": "10"
+    },
+    {
+      "id": "item-icon-10",
+      "type": "item-icon",
+      "path": "assets/ui/icons/10/item.webp",
+      "name": "追獵哨",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 15760,
+      "sha256": "d4e1a519a915f58f63441a20546fc808e2d56199c9c8cc5924207f580889f9ca",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "10/initial.png",
+        "sourceSheetSha256": "cf6abeb110d4e5531717a952b73fea242aab1293402940fda0e7eb6f60a4f66f",
+        "crop": [
+          836,
+          836,
+          1254,
+          1254
+        ],
+        "normalizedPngSha256": "339cd131a2a50c7282f954ac3a080459740c9016b955c74de548a9ba076b2007"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "同一紫綠伴獸追咬、回守掃爪、躍過兔形前靶、回巢皆可辨；AⅠ、Ⅲ耳尾近上界但完整，32px細節略密；鱗片一／二／扇／堆及木哨爪紋繩結清楚。實際格線418等分。",
+      "academyNumber": "10"
+    },
+    {
+      "id": "skill-icon-05-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/05/a-01.webp",
+      "name": "岩脈破土",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 11410,
+      "sha256": "2c3f87a366a5765e09ca8b64de006c7e72689d41776ac609e6e75a6ae992bec3",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "05/initial.png",
+        "sourceSheetSha256": "09709e4b5218499050f85405f37729978fac9621354e31c014a5cee6889f6680",
+        "crop": [
+          0,
+          0,
+          418,
+          418
+        ],
+        "normalizedPngSha256": "5ce57806cf017a7edf126e7f7ee7b128f10c1fed069e85daadb12d2fa5461f64"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "石脊、中央柱、左右錯峰、崩落岩塊，深灰亮芯鋼一／二／四／堆疊與深足印扁石皆符合；AⅠ地面岩礫、AⅡ尖峰近畫緣但完整，主要輪廓32px足辨。418等分。",
+      "academyNumber": "05"
+    },
+    {
+      "id": "skill-icon-05-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/05/a-02.webp",
+      "name": "岩脈破土",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 18638,
+      "sha256": "29b50a9a4de48ef70b07eadb3049760ce1cd634dee628476f8b260f8785ea636",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "05/initial.png",
+        "sourceSheetSha256": "09709e4b5218499050f85405f37729978fac9621354e31c014a5cee6889f6680",
+        "crop": [
+          418,
+          0,
+          836,
+          418
+        ],
+        "normalizedPngSha256": "a50b817b7f86c27ecf91cb9a381424d31d1e50b123192a355c52ab3945d63c99"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "石脊、中央柱、左右錯峰、崩落岩塊，深灰亮芯鋼一／二／四／堆疊與深足印扁石皆符合；AⅠ地面岩礫、AⅡ尖峰近畫緣但完整，主要輪廓32px足辨。418等分。",
+      "academyNumber": "05"
+    },
+    {
+      "id": "skill-icon-05-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/05/a-03.webp",
+      "name": "岩脈破土",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 19638,
+      "sha256": "050f1c4f30c7f6c116ae740301576ec43490ca29ff91851d3246a865062644bb",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "05/initial.png",
+        "sourceSheetSha256": "09709e4b5218499050f85405f37729978fac9621354e31c014a5cee6889f6680",
+        "crop": [
+          836,
+          0,
+          1254,
+          418
+        ],
+        "normalizedPngSha256": "25b7fb55caa5ef110966be344d41e17a5220b783b863f9d453640503e6ed6027"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "石脊、中央柱、左右錯峰、崩落岩塊，深灰亮芯鋼一／二／四／堆疊與深足印扁石皆符合；AⅠ地面岩礫、AⅡ尖峰近畫緣但完整，主要輪廓32px足辨。418等分。",
+      "academyNumber": "05"
+    },
+    {
+      "id": "skill-icon-05-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/05/a-04.webp",
+      "name": "岩脈破土",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 19918,
+      "sha256": "7c08a50b57a791022a847b531eff1f37f2fec54b9e445faa9814518ffbc3b4a9",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "05/initial.png",
+        "sourceSheetSha256": "09709e4b5218499050f85405f37729978fac9621354e31c014a5cee6889f6680",
+        "crop": [
+          0,
+          418,
+          418,
+          836
+        ],
+        "normalizedPngSha256": "fd887e54e8c7d3a35c9724fce0f1d8124bc44e9ed45e318719827bf4375d6fe3"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "石脊、中央柱、左右錯峰、崩落岩塊，深灰亮芯鋼一／二／四／堆疊與深足印扁石皆符合；AⅠ地面岩礫、AⅡ尖峰近畫緣但完整，主要輪廓32px足辨。418等分。",
+      "academyNumber": "05"
+    },
+    {
+      "id": "skill-icon-05-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/05/b-01.webp",
+      "name": "岩芯鋼生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 13446,
+      "sha256": "677f593e48598580fe8707135632970b907f1b5850119eec6c4eb8d709f32084",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "05/initial.png",
+        "sourceSheetSha256": "09709e4b5218499050f85405f37729978fac9621354e31c014a5cee6889f6680",
+        "crop": [
+          418,
+          418,
+          836,
+          836
+        ],
+        "normalizedPngSha256": "eabf9116b79fbb8625f66a6289e0a9e38d5caaacc5eba29b2d3fe45a70194c84"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "石脊、中央柱、左右錯峰、崩落岩塊，深灰亮芯鋼一／二／四／堆疊與深足印扁石皆符合；AⅠ地面岩礫、AⅡ尖峰近畫緣但完整，主要輪廓32px足辨。418等分。",
+      "academyNumber": "05"
+    },
+    {
+      "id": "skill-icon-05-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/05/b-02.webp",
+      "name": "岩芯鋼生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 15460,
+      "sha256": "958cb86268095488f9dddbe1f5d0a7af65436713f3113352564c0b5af660a906",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "05/initial.png",
+        "sourceSheetSha256": "09709e4b5218499050f85405f37729978fac9621354e31c014a5cee6889f6680",
+        "crop": [
+          836,
+          418,
+          1254,
+          836
+        ],
+        "normalizedPngSha256": "986e02ef0b20925a8f42571c1cff9fbef13e0d4192dc54aedb3eecd042fa2f4f"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "石脊、中央柱、左右錯峰、崩落岩塊，深灰亮芯鋼一／二／四／堆疊與深足印扁石皆符合；AⅠ地面岩礫、AⅡ尖峰近畫緣但完整，主要輪廓32px足辨。418等分。",
+      "academyNumber": "05"
+    },
+    {
+      "id": "skill-icon-05-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/05/b-03.webp",
+      "name": "岩芯鋼生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 15384,
+      "sha256": "e29342ef390eb2455bc86b511dc25b772c0123b9011faafc5ceb1e69cb509a17",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "05/initial.png",
+        "sourceSheetSha256": "09709e4b5218499050f85405f37729978fac9621354e31c014a5cee6889f6680",
+        "crop": [
+          0,
+          836,
+          418,
+          1254
+        ],
+        "normalizedPngSha256": "708a723336cf58d9bc8647304f536d28b76c59ca245f068323f709062f9d2ded"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "石脊、中央柱、左右錯峰、崩落岩塊，深灰亮芯鋼一／二／四／堆疊與深足印扁石皆符合；AⅠ地面岩礫、AⅡ尖峰近畫緣但完整，主要輪廓32px足辨。418等分。",
+      "academyNumber": "05"
+    },
+    {
+      "id": "skill-icon-05-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/05/b-04.webp",
+      "name": "岩芯鋼生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 18474,
+      "sha256": "4132efbd0a66fe6185101c9fb7d65452be494d4c91f557e1b4210ed60d84b2f8",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "05/initial.png",
+        "sourceSheetSha256": "09709e4b5218499050f85405f37729978fac9621354e31c014a5cee6889f6680",
+        "crop": [
+          418,
+          836,
+          836,
+          1254
+        ],
+        "normalizedPngSha256": "ed39dae50e1a2415d5fe23ddd3d8e3fe2d2fac3828ebccf8d0dd7350503ae2ba"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "石脊、中央柱、左右錯峰、崩落岩塊，深灰亮芯鋼一／二／四／堆疊與深足印扁石皆符合；AⅠ地面岩礫、AⅡ尖峰近畫緣但完整，主要輪廓32px足辨。418等分。",
+      "academyNumber": "05"
+    },
+    {
+      "id": "item-icon-05",
+      "type": "item-icon",
+      "path": "assets/ui/icons/05/item.webp",
+      "name": "踏痕石",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 19590,
+      "sha256": "3f966e0ae08e1429ac30730952dc9f03edf920d3e48a38ac4b1ef025c50eca59",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "05/initial.png",
+        "sourceSheetSha256": "09709e4b5218499050f85405f37729978fac9621354e31c014a5cee6889f6680",
+        "crop": [
+          836,
+          836,
+          1254,
+          1254
+        ],
+        "normalizedPngSha256": "70cc85c920983b4751c61b44c015fa6ba6058393733303d337d4c182d770adb7"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "石脊、中央柱、左右錯峰、崩落岩塊，深灰亮芯鋼一／二／四／堆疊與深足印扁石皆符合；AⅠ地面岩礫、AⅡ尖峰近畫緣但完整，主要輪廓32px足辨。418等分。",
+      "academyNumber": "05"
+    },
+    {
+      "id": "skill-icon-07-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/07/a-01.webp",
+      "name": "風雷接枝",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 16842,
+      "sha256": "c2e0e153ccfab3770201b462f559944ed8740c6c2b2951e3487290b142cae4cf",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "07/initial.png",
+        "sourceSheetSha256": "ae4ec00cee6a771f537c09e2f7148a51f95d2d5a7bec841b10302a082e042b3a",
+        "crop": [
+          0,
+          0,
+          418,
+          418
+        ],
+        "normalizedPngSha256": "b0dc4955cb38fcbe594894afdf4d71914ace190fef5edf8d2df4aac36b5e9f0f"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "雷鏈二／三靶、末端雷印與粗回雷明確；Ⅱ和Ⅲ採三角連線並非逐步路徑示意，32px較相似但雷印及粗回束可辨。霜域一晶、重雹、碎冰、雪崩，雲及雪邊為自然效果近邊，主體完整。布袋導針與電紋清楚。418等分。",
+      "academyNumber": "07"
+    },
+    {
+      "id": "skill-icon-07-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/07/a-02.webp",
+      "name": "風雷接枝",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 15382,
+      "sha256": "46172ec1d3faf1052dcee9e8b77c4eda9e7ddad1baf20c51470e2350d373b5ff",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "07/initial.png",
+        "sourceSheetSha256": "ae4ec00cee6a771f537c09e2f7148a51f95d2d5a7bec841b10302a082e042b3a",
+        "crop": [
+          418,
+          0,
+          836,
+          418
+        ],
+        "normalizedPngSha256": "1a0b28c0b7217bbbd431d556763935620d7e8b47be7827da7611ef4d2dfdde8b"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "雷鏈二／三靶、末端雷印與粗回雷明確；Ⅱ和Ⅲ採三角連線並非逐步路徑示意，32px較相似但雷印及粗回束可辨。霜域一晶、重雹、碎冰、雪崩，雲及雪邊為自然效果近邊，主體完整。布袋導針與電紋清楚。418等分。",
+      "academyNumber": "07"
+    },
+    {
+      "id": "skill-icon-07-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/07/a-03.webp",
+      "name": "風雷接枝",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 16830,
+      "sha256": "17dc9d741034baf08140966a45f667f25b697fc0f55627b75fdad495e12417d4",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "07/initial.png",
+        "sourceSheetSha256": "ae4ec00cee6a771f537c09e2f7148a51f95d2d5a7bec841b10302a082e042b3a",
+        "crop": [
+          836,
+          0,
+          1254,
+          418
+        ],
+        "normalizedPngSha256": "1ab2722203651143c0ec906f5918a8b05c467f66ae36f62da31a3a4ee6ae75f5"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "雷鏈二／三靶、末端雷印與粗回雷明確；Ⅱ和Ⅲ採三角連線並非逐步路徑示意，32px較相似但雷印及粗回束可辨。霜域一晶、重雹、碎冰、雪崩，雲及雪邊為自然效果近邊，主體完整。布袋導針與電紋清楚。418等分。",
+      "academyNumber": "07"
+    },
+    {
+      "id": "skill-icon-07-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/07/a-04.webp",
+      "name": "風雷接枝",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 17236,
+      "sha256": "828fe271a567032d89c7e079b1af6d1be2d4a4acfad9a0a0ce109d79cc0bffe0",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "07/initial.png",
+        "sourceSheetSha256": "ae4ec00cee6a771f537c09e2f7148a51f95d2d5a7bec841b10302a082e042b3a",
+        "crop": [
+          0,
+          418,
+          418,
+          836
+        ],
+        "normalizedPngSha256": "e596e6182a3a82da27903cbb79175489b286b376fc553117a0a5f0d3c2c4ab6c"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "雷鏈二／三靶、末端雷印與粗回雷明確；Ⅱ和Ⅲ採三角連線並非逐步路徑示意，32px較相似但雷印及粗回束可辨。霜域一晶、重雹、碎冰、雪崩，雲及雪邊為自然效果近邊，主體完整。布袋導針與電紋清楚。418等分。",
+      "academyNumber": "07"
+    },
+    {
+      "id": "skill-icon-07-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/07/b-01.webp",
+      "name": "寒雲凝霜",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 19056,
+      "sha256": "ec66485131412e93bef1565e2381a63345c8a196bdac71aced9b1bb83ff015a6",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "07/initial.png",
+        "sourceSheetSha256": "ae4ec00cee6a771f537c09e2f7148a51f95d2d5a7bec841b10302a082e042b3a",
+        "crop": [
+          418,
+          418,
+          836,
+          836
+        ],
+        "normalizedPngSha256": "f6aacc4ce98231aadc4bde55225ee911e4168af69ec5d501be66782df6afbba4"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "雷鏈二／三靶、末端雷印與粗回雷明確；Ⅱ和Ⅲ採三角連線並非逐步路徑示意，32px較相似但雷印及粗回束可辨。霜域一晶、重雹、碎冰、雪崩，雲及雪邊為自然效果近邊，主體完整。布袋導針與電紋清楚。418等分。",
+      "academyNumber": "07"
+    },
+    {
+      "id": "skill-icon-07-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/07/b-02.webp",
+      "name": "寒雲凝霜",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 29138,
+      "sha256": "b2ef80829c814ae7e7c4f14fe508ab6d1a0e0509dc573960ba5fb7704e11e9d2",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "07/initial.png",
+        "sourceSheetSha256": "ae4ec00cee6a771f537c09e2f7148a51f95d2d5a7bec841b10302a082e042b3a",
+        "crop": [
+          836,
+          418,
+          1254,
+          836
+        ],
+        "normalizedPngSha256": "bfaa85b261c66667ff09d9b7694e7ee3c40b27069fcd452036fa9a81a8126197"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "雷鏈二／三靶、末端雷印與粗回雷明確；Ⅱ和Ⅲ採三角連線並非逐步路徑示意，32px較相似但雷印及粗回束可辨。霜域一晶、重雹、碎冰、雪崩，雲及雪邊為自然效果近邊，主體完整。布袋導針與電紋清楚。418等分。",
+      "academyNumber": "07"
+    },
+    {
+      "id": "skill-icon-07-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/07/b-03.webp",
+      "name": "寒雲凝霜",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 23916,
+      "sha256": "9065b8ef1ad3efa117a7eee8a50d0d8a0fe81ba98e69ff470307262a5d39af99",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "07/initial.png",
+        "sourceSheetSha256": "ae4ec00cee6a771f537c09e2f7148a51f95d2d5a7bec841b10302a082e042b3a",
+        "crop": [
+          0,
+          836,
+          418,
+          1254
+        ],
+        "normalizedPngSha256": "6a32029cb5fa15f2de582a7a54d7fb2b69fd7dcc1e00054eb1fb9b9adca5b416"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "雷鏈二／三靶、末端雷印與粗回雷明確；Ⅱ和Ⅲ採三角連線並非逐步路徑示意，32px較相似但雷印及粗回束可辨。霜域一晶、重雹、碎冰、雪崩，雲及雪邊為自然效果近邊，主體完整。布袋導針與電紋清楚。418等分。",
+      "academyNumber": "07"
+    },
+    {
+      "id": "skill-icon-07-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/07/b-04.webp",
+      "name": "寒雲凝霜",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 27532,
+      "sha256": "9720e4a9e1fbbc4de7c9d784bd2ff40f72d11eb43c8e97263c1256a11264e18b",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "07/initial.png",
+        "sourceSheetSha256": "ae4ec00cee6a771f537c09e2f7148a51f95d2d5a7bec841b10302a082e042b3a",
+        "crop": [
+          418,
+          836,
+          836,
+          1254
+        ],
+        "normalizedPngSha256": "fdfed0a09c64e7b8f19a20762d8aa555053b2741c1f37bcf88e2c9f2f6c7d51f"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "雷鏈二／三靶、末端雷印與粗回雷明確；Ⅱ和Ⅲ採三角連線並非逐步路徑示意，32px較相似但雷印及粗回束可辨。霜域一晶、重雹、碎冰、雪崩，雲及雪邊為自然效果近邊，主體完整。布袋導針與電紋清楚。418等分。",
+      "academyNumber": "07"
+    },
+    {
+      "id": "item-icon-07",
+      "type": "item-icon",
+      "path": "assets/ui/icons/07/item.webp",
+      "name": "電痕布袋",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 16948,
+      "sha256": "10ff3597b29af392546f29b172f6808ee24ccc5e1d16224c4c39f6f1fa31bd07",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "07/initial.png",
+        "sourceSheetSha256": "ae4ec00cee6a771f537c09e2f7148a51f95d2d5a7bec841b10302a082e042b3a",
+        "crop": [
+          836,
+          836,
+          1254,
+          1254
+        ],
+        "normalizedPngSha256": "885a6020975aa862e3dfbf8896841db37e3f12d2ce9104c7d78e4397c84f09c3"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "雷鏈二／三靶、末端雷印與粗回雷明確；Ⅱ和Ⅲ採三角連線並非逐步路徑示意，32px較相似但雷印及粗回束可辨。霜域一晶、重雹、碎冰、雪崩，雲及雪邊為自然效果近邊，主體完整。布袋導針與電紋清楚。418等分。",
+      "academyNumber": "07"
+    },
+    {
+      "id": "skill-icon-06-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/06/a-01.webp",
+      "name": "回潮牽引",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 22720,
+      "sha256": "926b6418582d997ca0baecca52e8d8e8d5162bab74b42d3e9b05404baacb939f",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "06/repair.png",
+        "sourceSheetSha256": "ccad9f7e642af6b8f1c1fd18a3aa3f83061e0b155af7682dfc730711605c698e",
+        "crop": [
+          0,
+          0,
+          418,
+          418
+        ],
+        "normalizedPngSha256": "57fb37d4ed4b823547f088dd00cf839104168edea23e80cbbc544025fe8b330d"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖AⅡ/Ⅲ完整浪峰及BⅣ鹽堆貼切界截斷，定點補修2、3、8使雙浪、中央沖刷、完整鹽堆均有安全留白。重看其餘六格未退化；AⅠ/Ⅳ自然浪花近邊、BⅡ落砂自邊緣進入、BⅢ簸箕與浮標近邊但主體完整。418等分。",
+      "academyNumber": "06"
+    },
+    {
+      "id": "skill-icon-06-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/06/a-02.webp",
+      "name": "回潮牽引",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 17466,
+      "sha256": "3780872be28b72784c76426213b769245b1922db8adbca37bd1a01a3e139b71d",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "06/repair.png",
+        "sourceSheetSha256": "ccad9f7e642af6b8f1c1fd18a3aa3f83061e0b155af7682dfc730711605c698e",
+        "crop": [
+          418,
+          0,
+          836,
+          418
+        ],
+        "normalizedPngSha256": "b43831f366b106f3a6c18cddd05343c67f22d414fd30c7dd2359dcbc0fe6c63e"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖AⅡ/Ⅲ完整浪峰及BⅣ鹽堆貼切界截斷，定點補修2、3、8使雙浪、中央沖刷、完整鹽堆均有安全留白。重看其餘六格未退化；AⅠ/Ⅳ自然浪花近邊、BⅡ落砂自邊緣進入、BⅢ簸箕與浮標近邊但主體完整。418等分。",
+      "academyNumber": "06"
+    },
+    {
+      "id": "skill-icon-06-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/06/a-03.webp",
+      "name": "回潮牽引",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 17688,
+      "sha256": "32c44819b67f495f8839d8be93f337096eb64a58d6ce3fddd7dbd755eee08fa3",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "06/repair.png",
+        "sourceSheetSha256": "ccad9f7e642af6b8f1c1fd18a3aa3f83061e0b155af7682dfc730711605c698e",
+        "crop": [
+          836,
+          0,
+          1254,
+          418
+        ],
+        "normalizedPngSha256": "f6686af50c062907c5be15b0949fd2432144e38df0b500142f884aff72b2ec62"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖AⅡ/Ⅲ完整浪峰及BⅣ鹽堆貼切界截斷，定點補修2、3、8使雙浪、中央沖刷、完整鹽堆均有安全留白。重看其餘六格未退化；AⅠ/Ⅳ自然浪花近邊、BⅡ落砂自邊緣進入、BⅢ簸箕與浮標近邊但主體完整。418等分。",
+      "academyNumber": "06"
+    },
+    {
+      "id": "skill-icon-06-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/06/a-04.webp",
+      "name": "回潮牽引",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 23908,
+      "sha256": "3aa8a397680987d9b8dd835931fe113a1831580459d9d3d039132a2793b5909f",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "06/repair.png",
+        "sourceSheetSha256": "ccad9f7e642af6b8f1c1fd18a3aa3f83061e0b155af7682dfc730711605c698e",
+        "crop": [
+          0,
+          418,
+          418,
+          836
+        ],
+        "normalizedPngSha256": "2e1f527022533d84665a7294c036fd40720082b01da9313d706d811b4d32b87c"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖AⅡ/Ⅲ完整浪峰及BⅣ鹽堆貼切界截斷，定點補修2、3、8使雙浪、中央沖刷、完整鹽堆均有安全留白。重看其餘六格未退化；AⅠ/Ⅳ自然浪花近邊、BⅡ落砂自邊緣進入、BⅢ簸箕與浮標近邊但主體完整。418等分。",
+      "academyNumber": "06"
+    },
+    {
+      "id": "skill-icon-06-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/06/b-01.webp",
+      "name": "耐蝕鹽生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 11932,
+      "sha256": "9fc3e1d230967b5e6d2c1d7f8eefb55455476e5bb14c9224242e19561cdb8841",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "06/repair.png",
+        "sourceSheetSha256": "ccad9f7e642af6b8f1c1fd18a3aa3f83061e0b155af7682dfc730711605c698e",
+        "crop": [
+          418,
+          418,
+          836,
+          836
+        ],
+        "normalizedPngSha256": "d828ae71154e0f6228137029d4212d7d1c94cd668cfcec7394217f17c0e5df75"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖AⅡ/Ⅲ完整浪峰及BⅣ鹽堆貼切界截斷，定點補修2、3、8使雙浪、中央沖刷、完整鹽堆均有安全留白。重看其餘六格未退化；AⅠ/Ⅳ自然浪花近邊、BⅡ落砂自邊緣進入、BⅢ簸箕與浮標近邊但主體完整。418等分。",
+      "academyNumber": "06"
+    },
+    {
+      "id": "skill-icon-06-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/06/b-02.webp",
+      "name": "耐蝕鹽生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 16172,
+      "sha256": "f60a3abf1a3a5d5a06ce5ca79be1f320df62ef0736bc1c8ba5381de387001181",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "06/repair.png",
+        "sourceSheetSha256": "ccad9f7e642af6b8f1c1fd18a3aa3f83061e0b155af7682dfc730711605c698e",
+        "crop": [
+          836,
+          418,
+          1254,
+          836
+        ],
+        "normalizedPngSha256": "5a637d63427f06e34a22cfbb141a0540034a6c9ffbdcc9b4ee5a87247a523be6"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖AⅡ/Ⅲ完整浪峰及BⅣ鹽堆貼切界截斷，定點補修2、3、8使雙浪、中央沖刷、完整鹽堆均有安全留白。重看其餘六格未退化；AⅠ/Ⅳ自然浪花近邊、BⅡ落砂自邊緣進入、BⅢ簸箕與浮標近邊但主體完整。418等分。",
+      "academyNumber": "06"
+    },
+    {
+      "id": "skill-icon-06-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/06/b-03.webp",
+      "name": "耐蝕鹽生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 21092,
+      "sha256": "9a3268095af453c94df5dd06013a91b89767b71dab0dfb1cc595670b31286d6e",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "06/repair.png",
+        "sourceSheetSha256": "ccad9f7e642af6b8f1c1fd18a3aa3f83061e0b155af7682dfc730711605c698e",
+        "crop": [
+          0,
+          836,
+          418,
+          1254
+        ],
+        "normalizedPngSha256": "be2b86e973dc0ad396f878ba17fb26e7491f159f6334884a5041db99b07555f6"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖AⅡ/Ⅲ完整浪峰及BⅣ鹽堆貼切界截斷，定點補修2、3、8使雙浪、中央沖刷、完整鹽堆均有安全留白。重看其餘六格未退化；AⅠ/Ⅳ自然浪花近邊、BⅡ落砂自邊緣進入、BⅢ簸箕與浮標近邊但主體完整。418等分。",
+      "academyNumber": "06"
+    },
+    {
+      "id": "skill-icon-06-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/06/b-04.webp",
+      "name": "耐蝕鹽生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 15770,
+      "sha256": "07f8a4489940e91a83d3762407ccd1e6c10dfe3ec388af9dcec57a91d9731e9d",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "06/repair.png",
+        "sourceSheetSha256": "ccad9f7e642af6b8f1c1fd18a3aa3f83061e0b155af7682dfc730711605c698e",
+        "crop": [
+          418,
+          836,
+          836,
+          1254
+        ],
+        "normalizedPngSha256": "3044c6c91bc2d736342cd4eb383871358f6751018d0f2a8905d004e4d0ae80e9"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖AⅡ/Ⅲ完整浪峰及BⅣ鹽堆貼切界截斷，定點補修2、3、8使雙浪、中央沖刷、完整鹽堆均有安全留白。重看其餘六格未退化；AⅠ/Ⅳ自然浪花近邊、BⅡ落砂自邊緣進入、BⅢ簸箕與浮標近邊但主體完整。418等分。",
+      "academyNumber": "06"
+    },
+    {
+      "id": "item-icon-06",
+      "type": "item-icon",
+      "path": "assets/ui/icons/06/item.webp",
+      "name": "撞潮浮標",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 11456,
+      "sha256": "b552ecf83b4fb2cf259eb3cb17980806561b7c563c25f918ca2bf6f85e640ddf",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "06/repair.png",
+        "sourceSheetSha256": "ccad9f7e642af6b8f1c1fd18a3aa3f83061e0b155af7682dfc730711605c698e",
+        "crop": [
+          836,
+          836,
+          1254,
+          1254
+        ],
+        "normalizedPngSha256": "917dc1a98a97355f6a19a544014df5e35fdb4590e69c85629dde997313aa5228"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "首圖AⅡ/Ⅲ完整浪峰及BⅣ鹽堆貼切界截斷，定點補修2、3、8使雙浪、中央沖刷、完整鹽堆均有安全留白。重看其餘六格未退化；AⅠ/Ⅳ自然浪花近邊、BⅡ落砂自邊緣進入、BⅢ簸箕與浮標近邊但主體完整。418等分。",
+      "academyNumber": "06"
+    },
+    {
+      "id": "skill-icon-08-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/08/a-01.webp",
+      "name": "折鏡流光",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 14468,
+      "sha256": "93c26b1ebf342409917c629662e6af45397ca24666531f388235a7c1f2cef310",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "08/initial.png",
+        "sourceSheetSha256": "98496c2444d582e70fcb45a4f1a0a5d97aec7b615e94daca2ed04d2b8495bb31",
+        "crop": [
+          0,
+          0,
+          418,
+          418
+        ],
+        "normalizedPngSha256": "d73fd0255633a56c49fa3e8f4c085bd1d286e24397958bf84aee14522d36ef10"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "斜鏡入束、側反射、反向粉色切線、碎鏡放射刀各階清楚；AⅠ～Ⅲ光束由格緣進出屬光效，鏡體未截斷且無實際跨格延續。偏光片同質一／二／扇／厚列，黑面亮弧手鏡柄尖距底緣窄但完整。418等分。",
+      "academyNumber": "08"
+    },
+    {
+      "id": "skill-icon-08-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/08/a-02.webp",
+      "name": "折鏡流光",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 15414,
+      "sha256": "109fcc4aac30268f18b2ab6b84523f2e2be28035d4e3868da059626899836882",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "08/initial.png",
+        "sourceSheetSha256": "98496c2444d582e70fcb45a4f1a0a5d97aec7b615e94daca2ed04d2b8495bb31",
+        "crop": [
+          418,
+          0,
+          836,
+          418
+        ],
+        "normalizedPngSha256": "837d18bc47fef0cd30d923e96f4fe049fd89c2975dd93f8ad830becfb3205ceb"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "斜鏡入束、側反射、反向粉色切線、碎鏡放射刀各階清楚；AⅠ～Ⅲ光束由格緣進出屬光效，鏡體未截斷且無實際跨格延續。偏光片同質一／二／扇／厚列，黑面亮弧手鏡柄尖距底緣窄但完整。418等分。",
+      "academyNumber": "08"
+    },
+    {
+      "id": "skill-icon-08-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/08/a-03.webp",
+      "name": "折鏡流光",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 16144,
+      "sha256": "c45872b962166f3593b91f333ecb40ca9eb389dfcf9d218d5f6f3bed5e5a8150",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "08/initial.png",
+        "sourceSheetSha256": "98496c2444d582e70fcb45a4f1a0a5d97aec7b615e94daca2ed04d2b8495bb31",
+        "crop": [
+          836,
+          0,
+          1254,
+          418
+        ],
+        "normalizedPngSha256": "089fa206267b38df6a0b5de39a7351fef010931ad29ab9cdf3b50f9f3cf31adc"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "斜鏡入束、側反射、反向粉色切線、碎鏡放射刀各階清楚；AⅠ～Ⅲ光束由格緣進出屬光效，鏡體未截斷且無實際跨格延續。偏光片同質一／二／扇／厚列，黑面亮弧手鏡柄尖距底緣窄但完整。418等分。",
+      "academyNumber": "08"
+    },
+    {
+      "id": "skill-icon-08-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/08/a-04.webp",
+      "name": "折鏡流光",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 22610,
+      "sha256": "06afd62c3f36972449810c102142beb73db93a389545fe1ee03b9fdbba566434",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "08/initial.png",
+        "sourceSheetSha256": "98496c2444d582e70fcb45a4f1a0a5d97aec7b615e94daca2ed04d2b8495bb31",
+        "crop": [
+          0,
+          418,
+          418,
+          836
+        ],
+        "normalizedPngSha256": "22a1647632b01082c996b2f0eac9f88b45e2bda542e7b6839ae289676d6c4204"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "斜鏡入束、側反射、反向粉色切線、碎鏡放射刀各階清楚；AⅠ～Ⅲ光束由格緣進出屬光效，鏡體未截斷且無實際跨格延續。偏光片同質一／二／扇／厚列，黑面亮弧手鏡柄尖距底緣窄但完整。418等分。",
+      "academyNumber": "08"
+    },
+    {
+      "id": "skill-icon-08-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/08/b-01.webp",
+      "name": "偏光片生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 9184,
+      "sha256": "1d2571f5e3fcff8c19e6f9cb6374d02f27641c2e510f7cc9744831a389cf0db6",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "08/initial.png",
+        "sourceSheetSha256": "98496c2444d582e70fcb45a4f1a0a5d97aec7b615e94daca2ed04d2b8495bb31",
+        "crop": [
+          418,
+          418,
+          836,
+          836
+        ],
+        "normalizedPngSha256": "fdc7b8a928c86d7174d656bfc8cccbf1109486e1769e0fc2ec7111dd5421deb3"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "斜鏡入束、側反射、反向粉色切線、碎鏡放射刀各階清楚；AⅠ～Ⅲ光束由格緣進出屬光效，鏡體未截斷且無實際跨格延續。偏光片同質一／二／扇／厚列，黑面亮弧手鏡柄尖距底緣窄但完整。418等分。",
+      "academyNumber": "08"
+    },
+    {
+      "id": "skill-icon-08-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/08/b-02.webp",
+      "name": "偏光片生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12658,
+      "sha256": "20cf65375dfcb57c70e9c753331e386b7a4f0d14a980979928692c863a245c01",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "08/initial.png",
+        "sourceSheetSha256": "98496c2444d582e70fcb45a4f1a0a5d97aec7b615e94daca2ed04d2b8495bb31",
+        "crop": [
+          836,
+          418,
+          1254,
+          836
+        ],
+        "normalizedPngSha256": "0e5e6dbd2c07b32494f2fc6ffce1fa929be7eb6f9f78223c92b8b6851005db59"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "斜鏡入束、側反射、反向粉色切線、碎鏡放射刀各階清楚；AⅠ～Ⅲ光束由格緣進出屬光效，鏡體未截斷且無實際跨格延續。偏光片同質一／二／扇／厚列，黑面亮弧手鏡柄尖距底緣窄但完整。418等分。",
+      "academyNumber": "08"
+    },
+    {
+      "id": "skill-icon-08-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/08/b-03.webp",
+      "name": "偏光片生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 14944,
+      "sha256": "15f5046b9c1c0c8c29b384d1151768ec384cab921065584e1a4cd4260cc497ae",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "08/initial.png",
+        "sourceSheetSha256": "98496c2444d582e70fcb45a4f1a0a5d97aec7b615e94daca2ed04d2b8495bb31",
+        "crop": [
+          0,
+          836,
+          418,
+          1254
+        ],
+        "normalizedPngSha256": "1751f418e917663034f7c14e3a2b4a645401030cb5905a8c1503f79a0127e981"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "斜鏡入束、側反射、反向粉色切線、碎鏡放射刀各階清楚；AⅠ～Ⅲ光束由格緣進出屬光效，鏡體未截斷且無實際跨格延續。偏光片同質一／二／扇／厚列，黑面亮弧手鏡柄尖距底緣窄但完整。418等分。",
+      "academyNumber": "08"
+    },
+    {
+      "id": "skill-icon-08-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/08/b-04.webp",
+      "name": "偏光片生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 16506,
+      "sha256": "d3c0ac68ffd19e6603ccba973d61620a41307baa44954dd7a02e61e976296d6b",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢A級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "08/initial.png",
+        "sourceSheetSha256": "98496c2444d582e70fcb45a4f1a0a5d97aec7b615e94daca2ed04d2b8495bb31",
+        "crop": [
+          418,
+          836,
+          836,
+          1254
+        ],
+        "normalizedPngSha256": "fa025b65a0262575a26ee53aaf90509754f6e5baa1e042f7c17fd47d7c130b7e"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "斜鏡入束、側反射、反向粉色切線、碎鏡放射刀各階清楚；AⅠ～Ⅲ光束由格緣進出屬光效，鏡體未截斷且無實際跨格延續。偏光片同質一／二／扇／厚列，黑面亮弧手鏡柄尖距底緣窄但完整。418等分。",
+      "academyNumber": "08"
+    },
+    {
+      "id": "item-icon-08",
+      "type": "item-icon",
+      "path": "assets/ui/icons/08/item.webp",
+      "name": "照隙鏡",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 10272,
+      "sha256": "0f9cd72cc4fa32d8fc69d5791dfe768dedf571dfa15e99257f08a48a25833a60",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "08/initial.png",
+        "sourceSheetSha256": "98496c2444d582e70fcb45a4f1a0a5d97aec7b615e94daca2ed04d2b8495bb31",
+        "crop": [
+          836,
+          836,
+          1254,
+          1254
+        ],
+        "normalizedPngSha256": "c816af286fed1b1face49a8636dc13ba2f5dcf8eb6d93344be10ec9a4742217e"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "斜鏡入束、側反射、反向粉色切線、碎鏡放射刀各階清楚；AⅠ～Ⅲ光束由格緣進出屬光效，鏡體未截斷且無實際跨格延續。偏光片同質一／二／扇／厚列，黑面亮弧手鏡柄尖距底緣窄但完整。418等分。",
+      "academyNumber": "08"
+    },
+    {
+      "id": "skill-icon-03-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/03/a-01.webp",
+      "name": "遲到之刃",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 10718,
+      "sha256": "a15aa7a10b282daf0c80f595d849bb40e8cc32fdf3ab48c2cfc4e829482446b7",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "03/final.png",
+        "sourceSheetSha256": "6eda4e0804b23c29ca4e095123b5ade4fc97f4a3edb589585234a7ee5a0ecf83",
+        "crop": [
+          0,
+          0,
+          418,
+          367
+        ],
+        "normalizedPngSha256": "0f23eeff14df3066e510ac2aadcddf00735024c6ff71b9b48be480881c003ab8"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "原九宮格列高不等，肉眼與分界像素變化確認x=418/838、y=367/784；用實際裁框、保比例填暗底，不再生圖。上／下排有輕微暗底填補色差且中列落砂自上緣進入；金實刃與灰回刃逐階加重、反向、橫斬，砂1/2/3路及傾倒大堆可辨；懷錶有無字刻度、單指針轉譯但非完全懸浮。主體皆完整，32px可辨類別及主要階差。",
+      "academyNumber": "03"
+    },
+    {
+      "id": "skill-icon-03-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/03/a-02.webp",
+      "name": "遲到之刃",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 13872,
+      "sha256": "2facc3bca69ceb9ccd88199f9807f53123e438a4f8e3f2b9cb19111e93e3c80d",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "03/final.png",
+        "sourceSheetSha256": "6eda4e0804b23c29ca4e095123b5ade4fc97f4a3edb589585234a7ee5a0ecf83",
+        "crop": [
+          418,
+          0,
+          838,
+          367
+        ],
+        "normalizedPngSha256": "d182f8e592bfc4dcaef5675ea9ca018c51b0f6ec1c4526e9ea5a76d235459199"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "原九宮格列高不等，肉眼與分界像素變化確認x=418/838、y=367/784；用實際裁框、保比例填暗底，不再生圖。上／下排有輕微暗底填補色差且中列落砂自上緣進入；金實刃與灰回刃逐階加重、反向、橫斬，砂1/2/3路及傾倒大堆可辨；懷錶有無字刻度、單指針轉譯但非完全懸浮。主體皆完整，32px可辨類別及主要階差。",
+      "academyNumber": "03"
+    },
+    {
+      "id": "skill-icon-03-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/03/a-03.webp",
+      "name": "遲到之刃",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 14090,
+      "sha256": "182598b61a4b5b9e31a2e0c67c269bcb527b89bce9acb81c76fd1aefca84dd41",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "03/final.png",
+        "sourceSheetSha256": "6eda4e0804b23c29ca4e095123b5ade4fc97f4a3edb589585234a7ee5a0ecf83",
+        "crop": [
+          838,
+          0,
+          1254,
+          367
+        ],
+        "normalizedPngSha256": "6e826239a596386ad780e25b71557e1261e7f9a36ce4452d6ffd3c8744b2d14c"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "原九宮格列高不等，肉眼與分界像素變化確認x=418/838、y=367/784；用實際裁框、保比例填暗底，不再生圖。上／下排有輕微暗底填補色差且中列落砂自上緣進入；金實刃與灰回刃逐階加重、反向、橫斬，砂1/2/3路及傾倒大堆可辨；懷錶有無字刻度、單指針轉譯但非完全懸浮。主體皆完整，32px可辨類別及主要階差。",
+      "academyNumber": "03"
+    },
+    {
+      "id": "skill-icon-03-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/03/a-04.webp",
+      "name": "遲到之刃",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12064,
+      "sha256": "74d3c75d2924b878c0f5a376c3ca5135d3b6244b4d21ba8946420da25c0cd9b9",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "03/final.png",
+        "sourceSheetSha256": "6eda4e0804b23c29ca4e095123b5ade4fc97f4a3edb589585234a7ee5a0ecf83",
+        "crop": [
+          0,
+          367,
+          418,
+          784
+        ],
+        "normalizedPngSha256": "3d0a925645bb9f8efd378254a39016b558e68d22ea28985fa7f6c93746f2ba48"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "原九宮格列高不等，肉眼與分界像素變化確認x=418/838、y=367/784；用實際裁框、保比例填暗底，不再生圖。上／下排有輕微暗底填補色差且中列落砂自上緣進入；金實刃與灰回刃逐階加重、反向、橫斬，砂1/2/3路及傾倒大堆可辨；懷錶有無字刻度、單指針轉譯但非完全懸浮。主體皆完整，32px可辨類別及主要階差。",
+      "academyNumber": "03"
+    },
+    {
+      "id": "skill-icon-03-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/03/b-01.webp",
+      "name": "定相砂生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 11032,
+      "sha256": "35a37d20632e397cc925a3075d3e6736f370a0257eabbee53606de4e8d3c781f",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "03/final.png",
+        "sourceSheetSha256": "6eda4e0804b23c29ca4e095123b5ade4fc97f4a3edb589585234a7ee5a0ecf83",
+        "crop": [
+          418,
+          367,
+          838,
+          784
+        ],
+        "normalizedPngSha256": "c44cc859c5d272df15b9476a12f72594a5a67ccfbbc5c814e745b1f014d726b9"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "原九宮格列高不等，肉眼與分界像素變化確認x=418/838、y=367/784；用實際裁框、保比例填暗底，不再生圖。上／下排有輕微暗底填補色差且中列落砂自上緣進入；金實刃與灰回刃逐階加重、反向、橫斬，砂1/2/3路及傾倒大堆可辨；懷錶有無字刻度、單指針轉譯但非完全懸浮。主體皆完整，32px可辨類別及主要階差。",
+      "academyNumber": "03"
+    },
+    {
+      "id": "skill-icon-03-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/03/b-02.webp",
+      "name": "定相砂生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12396,
+      "sha256": "99e435935b8745800eb881f861f66d6ab62d42197e9beeda7abf46e758e2438f",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "03/final.png",
+        "sourceSheetSha256": "6eda4e0804b23c29ca4e095123b5ade4fc97f4a3edb589585234a7ee5a0ecf83",
+        "crop": [
+          838,
+          367,
+          1254,
+          784
+        ],
+        "normalizedPngSha256": "0bcefcbc14b3d2e079baaef5b9cb870a7283530f6088ef86e299672989cc8403"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "原九宮格列高不等，肉眼與分界像素變化確認x=418/838、y=367/784；用實際裁框、保比例填暗底，不再生圖。上／下排有輕微暗底填補色差且中列落砂自上緣進入；金實刃與灰回刃逐階加重、反向、橫斬，砂1/2/3路及傾倒大堆可辨；懷錶有無字刻度、單指針轉譯但非完全懸浮。主體皆完整，32px可辨類別及主要階差。",
+      "academyNumber": "03"
+    },
+    {
+      "id": "skill-icon-03-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/03/b-03.webp",
+      "name": "定相砂生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 12226,
+      "sha256": "767f7cb3ffc4d0b0ffc98adacd5e0b2c1fbbe481464fecc9ccf7f15e30b0e327",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "03/final.png",
+        "sourceSheetSha256": "6eda4e0804b23c29ca4e095123b5ade4fc97f4a3edb589585234a7ee5a0ecf83",
+        "crop": [
+          0,
+          784,
+          418,
+          1254
+        ],
+        "normalizedPngSha256": "262c10ca61da693202b9a80672b39b7b68267a80d3d5b8adf62c5d5763a3d48a"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "原九宮格列高不等，肉眼與分界像素變化確認x=418/838、y=367/784；用實際裁框、保比例填暗底，不再生圖。上／下排有輕微暗底填補色差且中列落砂自上緣進入；金實刃與灰回刃逐階加重、反向、橫斬，砂1/2/3路及傾倒大堆可辨；懷錶有無字刻度、單指針轉譯但非完全懸浮。主體皆完整，32px可辨類別及主要階差。",
+      "academyNumber": "03"
+    },
+    {
+      "id": "skill-icon-03-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/03/b-04.webp",
+      "name": "定相砂生產",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 20244,
+      "sha256": "6a73410450446e827081630a3b41db9b85978bc71c1bd14e4aa9be482f0051f6",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "03/final.png",
+        "sourceSheetSha256": "6eda4e0804b23c29ca4e095123b5ade4fc97f4a3edb589585234a7ee5a0ecf83",
+        "crop": [
+          418,
+          784,
+          838,
+          1254
+        ],
+        "normalizedPngSha256": "7f1632f1078944ddde1a4c91e11f6b7d19196d7da928218f06b3e2e242368617"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "原九宮格列高不等，肉眼與分界像素變化確認x=418/838、y=367/784；用實際裁框、保比例填暗底，不再生圖。上／下排有輕微暗底填補色差且中列落砂自上緣進入；金實刃與灰回刃逐階加重、反向、橫斬，砂1/2/3路及傾倒大堆可辨；懷錶有無字刻度、單指針轉譯但非完全懸浮。主體皆完整，32px可辨類別及主要階差。",
+      "academyNumber": "03"
+    },
+    {
+      "id": "item-icon-03",
+      "type": "item-icon",
+      "path": "assets/ui/icons/03/item.webp",
+      "name": "緩刻懷錶",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 16168,
+      "sha256": "89b34ebfa21d8dda4de204e697733fd88a8c332c8e48ea1d84b0f4b0554da87e",
+      "status": "正式完成",
+      "reviewStatus": "逐格自檢B級通過；待整批外部複核",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "sourceSheet": "03/final.png",
+        "sourceSheetSha256": "6eda4e0804b23c29ca4e095123b5ade4fc97f4a3edb589585234a7ee5a0ecf83",
+        "crop": [
+          838,
+          784,
+          1254,
+          1254
+        ],
+        "normalizedPngSha256": "298b7aa02e9b1206bd8a25c633ee47992657951a32c2c9f3fca52121ec7c0113"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "原九宮格列高不等，肉眼與分界像素變化確認x=418/838、y=367/784；用實際裁框、保比例填暗底，不再生圖。上／下排有輕微暗底填補色差且中列落砂自上緣進入；金實刃與灰回刃逐階加重、反向、橫斬，砂1/2/3路及傾倒大堆可辨；懷錶有無字刻度、單指針轉譯但非完全懸浮。主體皆完整，32px可辨類別及主要階差。",
+      "academyNumber": "03"
     }
   ]
 }
