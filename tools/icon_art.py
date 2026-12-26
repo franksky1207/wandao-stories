@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline icon sheet slicing, source-identical WebP trials, and visual QA. No repo/manifest edits."""
+"""Offline icon sheet slicing, formal Q95 conversion, historical trials and visual QA. No repo/manifest edits."""
 import argparse, hashlib, json, math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps, ImageChops, features
@@ -55,12 +55,14 @@ def split(args):
 def compare(args):
  inp=Path(args.input);out=Path(args.output);out.mkdir(parents=True,exist_ok=False)
  pgs=sorted(inp.glob("[0-9][0-9].png"));assert len(pgs) in (4,9)
+ qualities=(95,) if args.cmd=="convert" else (85,90,95)
+ labels=("PNG",)+tuple(str(q) for q in qualities)
  results=[];allimgs={}
  for p in pgs:
   im=Image.open(p);im.load();target=im.width
   if im.size!=(target,target) or target not in (256,512):raise ValueError("Wrong normalized dimensions")
   allimgs[(p.stem,"PNG")]=im
-  for q in (85,90,95):
+  for q in qualities:
    d=out/f"q{q}";d.mkdir(exist_ok=True);dst=d/f"{p.stem}.webp"
    save_unique(im,dst,format="WEBP",lossless=False,quality=q,method=6,alpha_quality=100,exact=True)
    got=Image.open(dst);got.load()
@@ -77,19 +79,19 @@ def compare(args):
     mse=sum((i%256)**2*c for i,c in enumerate(h))/(target*target*3)
     errs[str(bg)]=round(mse,4)
    results.append({"cell":p.stem,"quality":q,"bytes":dst.stat().st_size,"sha256":sha(dst),"dimensions":list(got.size),"alpha_identical":alpha_equal,"mse_dark_light":errs})
- # One sheet per exact display size; 4 sources across, cells down; use native displayed pixels and paired light/dark ground for alpha.
+ # One sheet per exact display size; source and selected qualities across, cells down; paired light/dark ground for alpha.
  sizes=(256,128,64,32) if target==256 else (512,256,128)
  for size in sizes:
   for bg in (["#191d28"] if target==256 else ["#191d28","#e9e5d9"]):
-   w=size+12;h=size+22;canvas=Image.new("RGB",(4*w,len(pgs)*h+24),bg);d=ImageDraw.Draw(canvas)
-   for col,label in enumerate(("PNG","85","90","95")):d.text((col*w+6,5),label,fill="#a5aaae")
+   w=size+12;h=size+22;canvas=Image.new("RGB",(len(labels)*w,len(pgs)*h+24),bg);d=ImageDraw.Draw(canvas)
+   for col,label in enumerate(labels):d.text((col*w+6,5),label,fill="#a5aaae")
    for row,p in enumerate(pgs):
-    for col,label in enumerate(("PNG","85","90","95")):
+    for col,label in enumerate(labels):
      im=allimgs[(p.stem,label)].convert("RGBA").resize((size,size),Image.Resampling.LANCZOS)
      canvas.paste(im,(col*w+6,row*h+24),im);d.text((col*w+6,row*h+size+25),p.stem,fill="#9098a0")
    save_unique(canvas,out/f"{size}-{'dark' if bg[1:3]=='19' else 'light'}.png")
  sums={}
- for q in (85,90,95):
+ for q in qualities:
   x=[r["bytes"] for r in results if r["quality"]==q]
   sums[str(q)]={"count":len(x),"total_bytes":sum(x),"mean_bytes":round(sum(x)/len(x),2),"min_bytes":min(x),"max_bytes":max(x),"projected_360_bytes":round(sum(x)/len(x)*360) if len(pgs)==9 else None}
  (out/"metrics.json").write_text(json.dumps({"source_png_bytes":sum(p.stat().st_size for p in pgs),"pillow":Image.__version__,"libwebp":features.version("webp"),"parameters":{"lossless":False,"method":6,"alpha_quality":100,"exact":True},"rows":results,"totals":sums,"note":"Visual review at each exact display size required; MSE is supplemental only."},indent=2))
@@ -97,5 +99,6 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);sp=p.add_subparsers(dest="cmd",required=True)
  s=sp.add_parser("split");s.add_argument("source");s.add_argument("--grid",type=int,required=True);s.add_argument("--size",type=int,required=True);s.add_argument("--boxes",help="optional JSON list of nonoverlapping crop boxes [l,t,r,b]");s.add_argument("--output",required=True);s.set_defaults(fn=split)
  c=sp.add_parser("compare");c.add_argument("input");c.add_argument("--output",required=True);c.set_defaults(fn=compare)
+ f=sp.add_parser("convert",help="Formal Q95 only; produce q95/ and visual QA sheets");f.add_argument("input");f.add_argument("--output",required=True);f.set_defaults(fn=compare)
  a=p.parse_args();a.fn(a)
 if __name__=="__main__":main()

@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items登記實際存在且驗證可解碼素材。2026-12-26 19:14:41（臺灣時間）ChatGPT外部文件及驗收證據複核A級通過，使用者正式裁決第七階段及整體七階段美術相容性與造型工程結案。120款、240張男女正面造型正式封版；方案B 28張試作，21採用（A16／B5全部接受）、7保留；Antigravity 11張正式退役。全校正式素材482張、172,766,732 bytes；單側主髮束同口徑73／120→60／120（50%），六批與改善有效成功生成278次（249＋29，不含母體與已退役工程）。不再追加髮型、服裝、命名或文化美術改善；其他美術、實機整合及正式開發須另案授權。 配置索引不鎖定遊戲執行schema。",
+  "purpose": "items登記實際存在且驗證可解碼素材。2026-12-26 19:14:41（臺灣時間）ChatGPT外部文件及驗收證據複核A級通過，使用者正式裁決第七階段及整體七階段美術相容性與造型工程結案。120款、240張男女正面造型正式封版；方案B 28張試作，21採用（A16／B5全部接受）、7保留；Antigravity 11張正式退役。第七階段結案當時正式素材482張、172,766,732 bytes；單側主髮束同口徑73／120→60／120（50%），六批與改善有效成功生成278次（249＋29，不含母體與已退役工程）。不再追加髮型、服裝、命名或文化美術改善；其他美術、實機整合及正式開發須另案授權。 配置索引不鎖定遊戲執行schema。 2026-12-26 20:56:36圖示第一、二階段外部A級通過及使用者正式裁決，新增13張Q95圖示（428,288 bytes），現全校495筆、173,195,020 bytes；原482筆完整不變。",
   "documentation": "README.md",
   "items": [
     {
@@ -20354,6 +20354,522 @@
         "report": "assets/outfits/40/README.md",
         "note": "深苔綠燈籠長衣、灰鬆袖、三道分離珍珠灰立縫在大織面各自止住；粗至細材質、鎖邊、窄褲及平鞋清楚，為原創節日匠服。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A；使用者2026-12-26 14:28:33正式接受全部13張B並結案，不補修。"
       }
+    },
+    {
+      "id": "skill-icon-01-a-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/01/a-01.webp",
+      "name": "折線截擊",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 5586,
+      "sha256": "c4fb4c7cb53ef97311277bc5807801210d711f5d1861def76fadd137268bdda9",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Math.zip",
+        "archiveSha256": "520652cfe848b051b9a24c0421d82ca736f7233fd9648626110fd08d82dba744",
+        "sourceSheet": "math-repair-sheet.png",
+        "sourceSheetSha256": "0a77adf08fb1f0d9c8060fc81eb7c0ba332b578cc4914212ee85cc30fa284058",
+        "crop": [
+          0,
+          0,
+          418,
+          418
+        ],
+        "normalizedPng": "math-final-split/01.png",
+        "normalizedPngSha256": "acc0e4767f0f18b4ed46e44f48bde640e2762c3cc0d1ec98eed176a860ac5608",
+        "adoptedWebP": "math-final-q/q95/01.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉",
+      "academyNumber": "01"
+    },
+    {
+      "id": "skill-icon-01-a-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/01/a-02.webp",
+      "name": "折線截擊",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 6486,
+      "sha256": "c6bbcec1b3721155d711d731591b12867877478fc1a10a49f7e5182052d029c5",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Math.zip",
+        "archiveSha256": "520652cfe848b051b9a24c0421d82ca736f7233fd9648626110fd08d82dba744",
+        "sourceSheet": "math-repair-sheet.png",
+        "sourceSheetSha256": "0a77adf08fb1f0d9c8060fc81eb7c0ba332b578cc4914212ee85cc30fa284058",
+        "crop": [
+          418,
+          0,
+          836,
+          418
+        ],
+        "normalizedPng": "math-final-split/02.png",
+        "normalizedPngSha256": "5f29aa01edc54772336fa89a25512f911860f45042e0180179cce9870807284c",
+        "adoptedWebP": "math-final-q/q95/02.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉",
+      "academyNumber": "01"
+    },
+    {
+      "id": "skill-icon-01-a-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/01/a-03.webp",
+      "name": "折線截擊",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 6304,
+      "sha256": "d02e858f31439ac4856ef0efb8783c7c914e33f75b1d226ebf537ebcb3a541e2",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Math.zip",
+        "archiveSha256": "520652cfe848b051b9a24c0421d82ca736f7233fd9648626110fd08d82dba744",
+        "sourceSheet": "math-repair-sheet.png",
+        "sourceSheetSha256": "0a77adf08fb1f0d9c8060fc81eb7c0ba332b578cc4914212ee85cc30fa284058",
+        "crop": [
+          836,
+          0,
+          1254,
+          418
+        ],
+        "normalizedPng": "math-final-split/03.png",
+        "normalizedPngSha256": "1d72efb33bd41a388cbd1a14d412615969ef23425bd00404bc50f10b67ab173c",
+        "adoptedWebP": "math-final-q/q95/03.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉",
+      "academyNumber": "01"
+    },
+    {
+      "id": "skill-icon-01-a-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/01/a-04.webp",
+      "name": "折線截擊",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 6848,
+      "sha256": "cdfeaa0b61f7702a2e442da89a76243615364494a7b0459d261da6f7a6808064",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Math.zip",
+        "archiveSha256": "520652cfe848b051b9a24c0421d82ca736f7233fd9648626110fd08d82dba744",
+        "sourceSheet": "math-repair-sheet.png",
+        "sourceSheetSha256": "0a77adf08fb1f0d9c8060fc81eb7c0ba332b578cc4914212ee85cc30fa284058",
+        "crop": [
+          0,
+          418,
+          418,
+          836
+        ],
+        "normalizedPng": "math-final-split/04.png",
+        "normalizedPngSha256": "3c13b5b79c0b852c282f9b7ba710c9fb3a4c506ffe9f69bed57d8bd6819cddaa",
+        "adoptedWebP": "math-final-q/q95/04.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉",
+      "academyNumber": "01"
+    },
+    {
+      "id": "skill-icon-01-b-01",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/01/b-01.webp",
+      "name": "遞推落印",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 7986,
+      "sha256": "ecda61926ad289ed87b70b40557bdc15b419750bf6d97164c4b960306e43b2f2",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Math.zip",
+        "archiveSha256": "520652cfe848b051b9a24c0421d82ca736f7233fd9648626110fd08d82dba744",
+        "sourceSheet": "math-repair-sheet.png",
+        "sourceSheetSha256": "0a77adf08fb1f0d9c8060fc81eb7c0ba332b578cc4914212ee85cc30fa284058",
+        "crop": [
+          418,
+          418,
+          836,
+          836
+        ],
+        "normalizedPng": "math-final-split/05.png",
+        "normalizedPngSha256": "5c98fd064ca7d63bf06cf223625d9f4fb29610d2bc9b95dc4f8e50acbf0f0c9b",
+        "adoptedWebP": "math-final-q/q95/05.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉",
+      "academyNumber": "01"
+    },
+    {
+      "id": "skill-icon-01-b-02",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/01/b-02.webp",
+      "name": "遞推落印",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 10484,
+      "sha256": "dc5971dcec03be088011db06dfeab8e915a55cc73e0d9b66e9c428cbb594a727",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Math.zip",
+        "archiveSha256": "520652cfe848b051b9a24c0421d82ca736f7233fd9648626110fd08d82dba744",
+        "sourceSheet": "math-repair-sheet.png",
+        "sourceSheetSha256": "0a77adf08fb1f0d9c8060fc81eb7c0ba332b578cc4914212ee85cc30fa284058",
+        "crop": [
+          836,
+          418,
+          1254,
+          836
+        ],
+        "normalizedPng": "math-final-split/06.png",
+        "normalizedPngSha256": "8562332129ef04b74973ef49f74b320623e68242e6af354a67124c203dbc256a",
+        "adoptedWebP": "math-final-q/q95/06.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉",
+      "academyNumber": "01"
+    },
+    {
+      "id": "skill-icon-01-b-03",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/01/b-03.webp",
+      "name": "遞推落印",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 8366,
+      "sha256": "0fb8e2827b08a7690920fa686494169cc600dfdf78337a66d5033fabb226fa18",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Math.zip",
+        "archiveSha256": "520652cfe848b051b9a24c0421d82ca736f7233fd9648626110fd08d82dba744",
+        "sourceSheet": "math-repair-sheet.png",
+        "sourceSheetSha256": "0a77adf08fb1f0d9c8060fc81eb7c0ba332b578cc4914212ee85cc30fa284058",
+        "crop": [
+          0,
+          836,
+          418,
+          1254
+        ],
+        "normalizedPng": "math-final-split/07.png",
+        "normalizedPngSha256": "f9959e97cadf7741b70c8d19753f82bdd8f6d3f4c719d2ef93aad6a0e21cf8a0",
+        "adoptedWebP": "math-final-q/q95/07.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉",
+      "academyNumber": "01"
+    },
+    {
+      "id": "skill-icon-01-b-04",
+      "type": "skill-icon",
+      "path": "assets/ui/icons/01/b-04.webp",
+      "name": "遞推落印",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 13780,
+      "sha256": "3cbb742817b70b3d9bdfb9879667d999423b011fb49f4406232bfb30a017f249",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Math.zip",
+        "archiveSha256": "520652cfe848b051b9a24c0421d82ca736f7233fd9648626110fd08d82dba744",
+        "sourceSheet": "math-repair-sheet.png",
+        "sourceSheetSha256": "0a77adf08fb1f0d9c8060fc81eb7c0ba332b578cc4914212ee85cc30fa284058",
+        "crop": [
+          418,
+          836,
+          836,
+          1254
+        ],
+        "normalizedPng": "math-final-split/08.png",
+        "normalizedPngSha256": "5d388f12a2193df035bdf2437a5f7e2700b7145ee99c76fd115eef1d0a3ee8d5",
+        "adoptedWebP": "math-final-q/q95/08.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉",
+      "academyNumber": "01"
+    },
+    {
+      "id": "item-icon-01",
+      "type": "item-icon",
+      "path": "assets/ui/icons/01/item.webp",
+      "name": "聚證圓規",
+      "format": "WebP",
+      "width": 256,
+      "height": 256,
+      "bytes": 9840,
+      "sha256": "b1ae0728ee4b92cd04e9331e2f6aa9c7b1e51fd31e67a7b8cdde897acf68703e",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Math.zip",
+        "archiveSha256": "520652cfe848b051b9a24c0421d82ca736f7233fd9648626110fd08d82dba744",
+        "sourceSheet": "math-repair-sheet.png",
+        "sourceSheetSha256": "0a77adf08fb1f0d9c8060fc81eb7c0ba332b578cc4914212ee85cc30fa284058",
+        "crop": [
+          836,
+          836,
+          1254,
+          1254
+        ],
+        "normalizedPng": "math-final-split/09.png",
+        "normalizedPngSha256": "2730237f1341b4d1de938d821b67224f445ef78fc3b964e4090a897cfb99c28f",
+        "adoptedWebP": "math-final-q/q95/09.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉",
+      "academyNumber": "01"
+    },
+    {
+      "id": "trophy-icon-top8",
+      "type": "trophy-icon",
+      "path": "assets/ui/icons/trophies/top8.webp",
+      "name": "八強獎盃",
+      "format": "WebP",
+      "width": 512,
+      "height": 512,
+      "bytes": 65842,
+      "sha256": "7811799070633ff5a2f0bd6dc3e14b05a3f2e105e97ead2d25dd25225e361cc3",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Trophies.zip",
+        "archiveSha256": "fe370284cf9fb48a789c39c75157bb82706f5ae068e910a527c81a9671704eae",
+        "sourceSheet": "trophy-sheet.png",
+        "sourceSheetSha256": "7403b7c57b42a2f311b70b32d9cb1e8cca28f5f33368eb2bd46d7712765c22b5",
+        "crop": [
+          0,
+          0,
+          627,
+          548
+        ],
+        "normalizedPng": "trophy-split/01.png",
+        "normalizedPngSha256": "f9e314f87678a2af8452ba47af8d776015f2c033ff14c4dab097410a7058146c",
+        "adoptedWebP": "trophy-q/q95/01.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉"
+    },
+    {
+      "id": "trophy-icon-top4",
+      "type": "trophy-icon",
+      "path": "assets/ui/icons/trophies/top4.webp",
+      "name": "四強獎盃",
+      "format": "WebP",
+      "width": 512,
+      "height": 512,
+      "bytes": 76986,
+      "sha256": "8afde6ac7cbafc7748ffbb41c1f4cff790f00c47ef1901b6bac7ec147420f98f",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Trophies.zip",
+        "archiveSha256": "fe370284cf9fb48a789c39c75157bb82706f5ae068e910a527c81a9671704eae",
+        "sourceSheet": "trophy-sheet.png",
+        "sourceSheetSha256": "7403b7c57b42a2f311b70b32d9cb1e8cca28f5f33368eb2bd46d7712765c22b5",
+        "crop": [
+          627,
+          0,
+          1254,
+          548
+        ],
+        "normalizedPng": "trophy-split/02.png",
+        "normalizedPngSha256": "80289dc6cd9dc3945176baaf5b14cfc33c297e0b16e164b76ee1864c39db8f5e",
+        "adoptedWebP": "trophy-q/q95/02.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉"
+    },
+    {
+      "id": "trophy-icon-runnerup",
+      "type": "trophy-icon",
+      "path": "assets/ui/icons/trophies/runnerup.webp",
+      "name": "亞軍獎盃",
+      "format": "WebP",
+      "width": 512,
+      "height": 512,
+      "bytes": 86470,
+      "sha256": "e320eadb4e3a7ef7e85d8ad61ba9f760db86ba56035a334f0e781027cd7d19b8",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Trophies.zip",
+        "archiveSha256": "fe370284cf9fb48a789c39c75157bb82706f5ae068e910a527c81a9671704eae",
+        "sourceSheet": "trophy-sheet.png",
+        "sourceSheetSha256": "7403b7c57b42a2f311b70b32d9cb1e8cca28f5f33368eb2bd46d7712765c22b5",
+        "crop": [
+          0,
+          548,
+          627,
+          1254
+        ],
+        "normalizedPng": "trophy-split/03.png",
+        "normalizedPngSha256": "9cc6cde37deb180ff56db88f65246d5c4330a3550293959e4ef0263ba0e84d9f",
+        "adoptedWebP": "trophy-q/q95/03.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉"
+    },
+    {
+      "id": "trophy-icon-champion",
+      "type": "trophy-icon",
+      "path": "assets/ui/icons/trophies/champion.webp",
+      "name": "冠軍獎盃",
+      "format": "WebP",
+      "width": 512,
+      "height": 512,
+      "bytes": 123310,
+      "sha256": "3d13ff3ccfcfa672b3ee5aa3a2386c01ae981cc8604c19be52dce3fd1fcdf8ce",
+      "status": "正式完成",
+      "reviewStatus": "ChatGPT外部A級通過、使用者正式採用",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "commit": "1d7ee74e581c62cd25a6eafff17e9fea8e27959c",
+        "evidenceArchive": "WanDao-IconTrial-Trophies.zip",
+        "archiveSha256": "fe370284cf9fb48a789c39c75157bb82706f5ae068e910a527c81a9671704eae",
+        "sourceSheet": "trophy-sheet.png",
+        "sourceSheetSha256": "7403b7c57b42a2f311b70b32d9cb1e8cca28f5f33368eb2bd46d7712765c22b5",
+        "crop": [
+          627,
+          548,
+          1254,
+          1254
+        ],
+        "normalizedPng": "trophy-split/04.png",
+        "normalizedPngSha256": "eb6683ad5b80bf91578117876dc6bdb70c3466ae97db2c4e27a71adf81d83710",
+        "adoptedWebP": "trophy-q/q95/04.webp"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": "第一、二階段外部A級通過；2026-12-26 20:56:36使用者裁決13張原Q95候選全部採用，直接匯入不重轉"
     }
   ]
 }

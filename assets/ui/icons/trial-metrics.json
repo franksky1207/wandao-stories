@@ -1,5 +1,5 @@
 {
-  "status": "代表性試作，未正式採用；所有Q候選待裁決",
+  "status": "歷史代表性試作比較，外部A級通過；使用者正式採用全部13張Q95，數據保留但不重跑壓縮研究。",
   "imagegen": "OpenAI ImageGen",
   "initial_calls": 2,
   "targeted_sheet_edit_calls": 1,
@@ -9,10 +9,6 @@
     "math_first_call": 100.573,
     "trophy_first_call": 39.13,
     "targeted_sheet_edit_call": 45.585
-  },
-  "recommended_pending": {
-    "skill_item_quality": 90,
-    "trophy_quality": 95
   },
   "math_initial": {
     "split": {
@@ -1706,5 +1702,19 @@
       },
       "note": "Visual review at each exact display size required; MSE is supplemental only."
     }
+  },
+  "formalDecision": {
+    "timestamp": "2026-12-26 20:56:36 UTC+08:00",
+    "externalReview": "A",
+    "quality": 95,
+    "adopted": 13,
+    "bytes": 428288,
+    "initial_calls": 2,
+    "targeted_sheet_edit_calls": 1,
+    "additional_generation_or_conversion": 0
+  },
+  "historical_recommendation": {
+    "skill_item_quality": 90,
+    "trophy_quality": 95
   }
 }
