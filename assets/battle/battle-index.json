@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；269完成／73待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；273完成／69待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -17661,7 +17661,7 @@
     {
       "id": "battle-enemy-33",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/33.webp",
       "number": 33,
       "name": "銅麥六靈",
@@ -17678,12 +17678,82 @@
       "size_class": "large",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "多足成三對、中央殼與鏡頭不偏側"
+      "mirror_note": "多足成三對、中央殼與鏡頭不偏側",
+      "visible_bbox": [
+        12,
+        12,
+        558,
+        598
+      ],
+      "anchor": {
+        "x": 278,
+        "y": 495
+      },
+      "shadow": {
+        "width": 0.84,
+        "height": 0.31,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          60,
+          466
+        ],
+        [
+          150,
+          548
+        ],
+        [
+          359,
+          583
+        ],
+        [
+          506,
+          496
+        ],
+        [
+          431,
+          437
+        ]
+      ],
+      "anchor_note": "高鼓腹麥穗銅片、雙銀前甲、綠觀測窗與短機械足，五實見足第六遮蔽；高膨輪廓不同於低甲殼蟲。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 570,
+      "height": 610,
+      "format": "WebP",
+      "bytes": 148392,
+      "sha256": "caa17767b709278bc682216b2ab28b75637cd58419981e0c7f02ecd86f8d713e",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "36cc7d4ada0d0294e816d797061407ec02d73531c1ce4823e03e35af27f4e329",
+        "crop": [
+          0,
+          0,
+          628,
+          598
+        ],
+        "normalized_png_sha256": "7b8853fcd1ea6801567525e26d2e2ec76275b023c09d4e58acdf3cbb69b55854",
+        "evidence": "WanDao-Battle-B4-enemy-33-36.zip",
+        "evidence_sha256": "7bf9704dc31a3a3681b26fa3555a69dbcf1ce867c4bba6cb092a97254a6ddaac",
+        "candidate_sha256": "caa17767b709278bc682216b2ab28b75637cd58419981e0c7f02ecd86f8d713e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "高鼓腹麥穗銅片、雙銀前甲、綠觀測窗與短機械足，五實見足第六遮蔽；高膨輪廓不同於低甲殼蟲。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-34",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/34.webp",
       "number": 34,
       "name": "蘭舷雙鰭",
@@ -17700,12 +17770,74 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "兩片側鰭對稱"
+      "mirror_note": "兩片側鰭對稱",
+      "visible_bbox": [
+        9,
+        9,
+        586,
+        435
+      ],
+      "anchor": {
+        "x": 298,
+        "y": 357
+      },
+      "shadow": {
+        "width": 0.86,
+        "height": 0.32,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          76,
+          292
+        ],
+        [
+          277,
+          411
+        ],
+        [
+          551,
+          376
+        ]
+      ],
+      "anchor_note": "紫黑短鱗、金直背鰭、兩側肉鰭及短粗四足輪廓；三實見爪第四被躯體遮蔽，與21長身莓紅外鰓區別。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 595,
+      "height": 444,
+      "format": "WebP",
+      "bytes": 113118,
+      "sha256": "06f2a37d8b232b43c17d8f532f04c531893d401a33c5d1d1423502aee121614d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "36cc7d4ada0d0294e816d797061407ec02d73531c1ce4823e03e35af27f4e329",
+        "crop": [
+          628,
+          0,
+          1254,
+          598
+        ],
+        "normalized_png_sha256": "7974a0d9e7caa53213b16f8c8be9060f92ffe6bf0f71db14e6f5f7985ee1bc29",
+        "evidence": "WanDao-Battle-B4-enemy-33-36.zip",
+        "evidence_sha256": "7bf9704dc31a3a3681b26fa3555a69dbcf1ce867c4bba6cb092a97254a6ddaac",
+        "candidate_sha256": "06f2a37d8b232b43c17d8f532f04c531893d401a33c5d1d1423502aee121614d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紫黑短鱗、金直背鰭、兩側肉鰭及短粗四足輪廓；三實見爪第四被躯體遮蔽，與21長身莓紅外鰓區別。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-35",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/35.webp",
       "number": 35,
       "name": "空頁棲影",
@@ -17722,12 +17854,61 @@
       "size_class": "medium",
       "locomotion": "float",
       "mirror_allowed": false,
-      "mirror_note": "右側葉片缺一角是個體辨識，保持基準側向"
+      "mirror_note": "右側葉片缺一角是個體辨識，保持基準側向",
+      "visible_bbox": [
+        9,
+        9,
+        564,
+        457
+      ],
+      "anchor": {
+        "x": 291,
+        "y": 452
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0.03
+      },
+      "contact_points": [],
+      "anchor_note": "三米白扇葉以墨色脈連一體、中央眼與右葉缺角均忠實，略偏正面但扇狀非月牙晶核，保持不鏡像。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0.13,
+      "width": 573,
+      "height": 466,
+      "format": "WebP",
+      "bytes": 117214,
+      "sha256": "1d80d81cf80d0de29eae6f9493ae27979d2138132cbc5dd83e3b706cc42eb0f4",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "36cc7d4ada0d0294e816d797061407ec02d73531c1ce4823e03e35af27f4e329",
+        "crop": [
+          0,
+          598,
+          669,
+          1254
+        ],
+        "normalized_png_sha256": "14f29951327558ad5a2cc02cfd19f268c6576ff7acf43f2f49023e601a23da94",
+        "evidence": "WanDao-Battle-B4-enemy-33-36.zip",
+        "evidence_sha256": "7bf9704dc31a3a3681b26fa3555a69dbcf1ce867c4bba6cb092a97254a6ddaac",
+        "candidate_sha256": "1d80d81cf80d0de29eae6f9493ae27979d2138132cbc5dd83e3b706cc42eb0f4"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "三米白扇葉以墨色脈連一體、中央眼與右葉缺角均忠實，略偏正面但扇狀非月牙晶核，保持不鏡像。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-36",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/36.webp",
       "number": 36,
       "name": "杜蘭蹄客",
@@ -17744,7 +17925,65 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "背帶與肩布色塊可反轉，無徽章"
+      "mirror_note": "背帶與肩布色塊可反轉，無徽章",
+      "visible_bbox": [
+        13,
+        13,
+        393,
+        653
+      ],
+      "anchor": {
+        "x": 197,
+        "y": 614
+      },
+      "shadow": {
+        "width": 0.78,
+        "height": 0.12,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          53,
+          598
+        ],
+        [
+          326,
+          635
+        ]
+      ],
+      "anchor_note": "蒼灰羚羊短雙角、磚紅分片長背心與米寬褲、雙蹄空手，面部比一般斜正略側，仍見俯視肩/頭與清楚服裝。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 406,
+      "height": 666,
+      "format": "WebP",
+      "bytes": 116406,
+      "sha256": "7a59a3e872f669858ee1084fbf48b288cade3f5e35c3425c05c9190af26c9113",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "36cc7d4ada0d0294e816d797061407ec02d73531c1ce4823e03e35af27f4e329",
+        "crop": [
+          669,
+          598,
+          1254,
+          1254
+        ],
+        "normalized_png_sha256": "0aa1fa731393c840ce2e0446f2bf395557d9750f4f4b6721a3cf74c80cd0c871",
+        "evidence": "WanDao-Battle-B4-enemy-33-36.zip",
+        "evidence_sha256": "7bf9704dc31a3a3681b26fa3555a69dbcf1ce867c4bba6cb092a97254a6ddaac",
+        "candidate_sha256": "7a59a3e872f669858ee1084fbf48b288cade3f5e35c3425c05c9190af26c9113"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "蒼灰羚羊短雙角、磚紅分片長背心與米寬褲、雙蹄空手，面部比一般斜正略側，仍見俯視肩/頭與清楚服裝。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-37",
