@@ -7862,7 +7862,7 @@
     {
       "id": "battle-background-05",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/05.webp",
       "number": 5,
       "name": "赤土殘石地",
@@ -7880,7 +7880,28 @@
         "trial_source": null
       },
       "stage_from": 41,
-      "stage_to": 50
+      "stage_to": 50,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 298194,
+      "sha256": "481b159a87ebf332662c7da6916a4b998c9af71038a8e7af316eb93f7d26ddf6",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "exec-45e39e99-8504-49cb-a12d-3541c940246c.png",
+        "source_sha256": "1efe04b57a0c0cfaa906bd9cadb2aa87cc9c710c8fb953121e02557ffa4bc962",
+        "evidence": "WanDao-Battle-Batch1-bg-05.zip",
+        "evidence_sha256": "a4fa9d2b122e34f748edafd21e317e4e2ddce49672283ee960fdf55b1a194a03",
+        "candidate_sha256": "481b159a87ebf332662c7da6916a4b998c9af71038a8e7af316eb93f7d26ddf6"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "磚紅陶土與淺石英細脈、平嵌石片；四角低矮風化方石及赭色疏植（相較04褐綠林下明確不同），開闊對比適中。斜俯視全幅地表，無地平線；原圖與Q90原生尺寸、480px並排含中央原像素區及360px實看無明顯退化。無人物、文字、特效、中央障礙或新世界設定。"
     },
     {
       "id": "battle-background-06",
