@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼素材；120張院景、40張住宅、80位NPC及2張封版男女母體，共242筆，99,609,190 bytes。原全校一般品質外部複核及正式結案為歷史；2026-12-26文化專項第三階段40候選施工、獨立擇優、38新圖匯入（18院景、20NPC）、2保留及全校橫向驗收，待ChatGPT外部複核與使用者正式結案。cultureArtReview記錄新圖獨立文化及技術結果；既有artReview/horizontalArtReview為前期個別或橫向一般品質歷史。初始母體M3/F3封版，為後續造型唯一直接參考。配置索引不鎖定遊戲執行階段schema，不更名。",
+  "purpose": "items 登記實際存在且已驗證可解碼素材；120張院景、40張住宅、80位NPC及2張封版男女母體，共242筆，99,609,190 bytes，外部複核及使用者正式結案。2026-12-26文化專項第三階段40候選施工、38新圖匯入（18院景、20NPC）、2保留，全校橫向驗收外部A並使用者正式結案。cultureArtReview保留新圖獨立文化及技術結果、外部及使用者裁決；既有artReview/horizontalArtReview為前期個別或橫向一般品質歷史。初始母體M3/F3封版為後續造型唯一直接參考；120款學院造型240張正面圖僅預定配置，未生成、不登記本表。配置索引不鎖定遊戲執行階段schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -203,8 +203,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -215,7 +215,9 @@
         "currentPrimary": "X",
         "note": "木瓦屋改高地厚石錯縫梯形牆、深壁窄窗及短實木遮雨架；與別院木石格窗明顯區隔。；原深巷、石橋拱、階梯與三層山城、上下通路及明暗均保；不畫新增時序設備。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -524,8 +526,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -536,7 +538,9 @@
         "currentPrimary": "U",
         "note": "由瓦屋木梁改固定張弦帆面、斜收石肋支柱、繩索及銅雨水構件，風影院生活建造語彙而非僅換瓦。；保深天井、石橋、座台長廊、豎管及通道；帆是固定棚，沒有新增可操作構件。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -623,8 +627,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -635,7 +639,9 @@
         "currentPrimary": "U",
         "note": "第二版延續陶肋薄殼遮光長廊並轉上層屋瓦、門窗收邊，遮光機能塑造實體構造，已不依賴格窗灰瓦。；保原燈、遮條位置、白牆暖光帶、長廊視線與座台；上層局修後全景實看，不新增光效。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -1031,8 +1037,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -1043,7 +1049,9 @@
         "currentPrimary": "M",
         "note": "連續東式紅木瓦挑簷改曲面磨石厚框、植物彩釉嵌片及窄切窗，近現代裝飾藝術工藝語言鮮明。；三門各自有水平拉桿、環與門閂，接合環窗及真桌座、左近門右遠街、光影保留，非傳送門。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -1124,8 +1132,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "B",
         "decision": "adopt",
@@ -1136,7 +1144,9 @@
         "currentPrimary": "H",
         "note": "瓦屋改厚土凹窗、織紋短棚與織物包覆的翻角屋簷；厚牆切面與窗形實際轉變，屋面翻角仍有東方聯想，混合主類合理。；保空戲埕、四列弧架、獨立通行與舞台階梯、被角意象及午後光照；保這種混合文化而非強求全部去東方。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -1295,8 +1305,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -1307,7 +1317,9 @@
         "currentPrimary": "U",
         "note": "由木格灰瓦轉為互扣陶花瓣屋殼及弧肋窗框；花瓣照光、材質與整體文明一致，並非裝飾而已。；保透明花瓣棚、雙門、真門及店窗、石巷與溫光，支點清楚。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -1541,8 +1553,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -1553,7 +1565,9 @@
         "currentPrimary": "X",
         "note": "厚砂泥牆、深凹窗、幾何壓刻與灰石厚柱取代瓦屋紅柱格窗，低厚建造語彙；花鳥空門仍可辨。；保前景空椅桌、白崖空窗、真正階道、暖窗與冷暮氛圍；不增加鬼怪或動態。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -1718,8 +1732,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -1730,7 +1744,9 @@
         "currentPrimary": "I",
         "note": "材料試片本身形成遮棚，金屬框與孔胎板、分段釉面店牆、橫向窄窗其實材結構取代原連排木瓦。；試片、真攤位、店窗、空桌椅與通道保留，光色一致；沒有運轉機械，既定分層不變。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -1814,8 +1830,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -1826,7 +1842,9 @@
         "currentPrimary": "U",
         "note": "銅盒大棚下由東方瓦屋格窗改斜切厚岩面及銅陶殼，孔窗凹凸連接，與巨棚原創工藝統一。；保原仰視、夕光、棚孔、立柱斜撐、真门與店臺台階、茶座、通行；不加魔力。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -1910,8 +1928,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -1922,7 +1940,9 @@
         "currentPrimary": "U",
         "note": "大型赤棚保留，內側住店從瓦挑簷改可見拼接幾何薄殼、三角凹窗、分支陶肋支點，原創借簷建築工藝可辨。；保真正巨大棚承重、左右入口、寬直通行、右階與店座，暖光及尺度一致。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -2003,8 +2023,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -2015,7 +2035,9 @@
         "currentPrimary": "U",
         "note": "陸側店面從木瓦簷改咬合殼體、織膜支撐及異形洞口，茶字替等義無字杯徽；右側水窗與陸水鄰居生活並存。；保乾側桌座、玄湯水窗、銅匙和共飲軌道式物件、原鏡位暖光；無添加異界法則。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -2096,8 +2118,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -2108,7 +2130,9 @@
         "currentPrimary": "M",
         "note": "原木格斜簷街改為拼接厚板、纖細銅節線、複材肋柱、實體箱窗；可見現代模組建造語彙，非光科技，保岩壁、三街及凹匣。；構圖、赤崖、秋光、有效開門窗口及通行保持；原竹簾架等非核心街設可轉譯。視覺近現代較強，F為次分類，不硬湊預估。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -2270,8 +2294,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -2282,7 +2306,9 @@
         "currentPrimary": "X",
         "note": "從白牆木格窗轉具實用織材、纖維綁接、陶嵌接頭與編格窗的工藝住戶建造法，花穴魚形管與多形式樣完整。；保接合孔穴、固定管道、門、店徽、牆角視角日光與巷道；遠方原風格可作混合文明。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -2513,8 +2539,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -2525,7 +2551,9 @@
         "currentPrimary": "M",
         "note": "原紅磚瓦及臺式老市場改現代切面雙異材住屋、可見金屬分界線、平板支撐騎樓、不同砌造與低反差窗框，維持兩側法律分界概念。；保切面界線、合法雙側實體通路、暖夕市場生活、布簾與遠門，最終局修茶攤桌未畫入另層茶具；不增契約能力。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -2606,8 +2634,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -2618,7 +2646,9 @@
         "currentPrimary": "I",
         "note": "把舊木瓦與翹簷轉成曲面明肋雙翼屋、挑窗與水岸彩磚牆；實體屋頂銅軸與連軌承重明顯，復古水運民居。；保河道與石墩、左右生活通道、遠山與暖水光，橋墩仍空以供分層；不成工廠。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -2933,8 +2963,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -2945,7 +2975,9 @@
         "currentPrimary": "M",
         "note": "近現代舞台後場工棚取代東式瓦臺，具薄金屬屋面、鋼木桁架及X支撐、平窗通氣；門與庭院佈局保留。；前景空層架/工作平台及側向視角未退回長廊，對面實門和側路保持；原暖色光影仍相容。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -3107,8 +3139,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -3119,7 +3151,9 @@
         "currentPrimary": "M",
         "note": "由仿舊木磚街變低懸挑實材曲面外殼、承重扇柱、方形落地窗和實物透光織面；呈近現代水路社區。；水道、低側真小門、兩斜路、現成座台與步道仍分清，開放空間與原色暖窗及水光維持。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -3200,8 +3234,8 @@
         "quality": 90,
         "method": 6
       },
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "cultureArtReview": {
         "grade": "A",
         "decision": "adopt",
@@ -3212,7 +3246,9 @@
         "currentPrimary": "X",
         "note": "石楣凹門、斜壁厚砌級差宅、幾何彩紋及岩壁門廊取代灰瓦木街；建造原理及尺度實質改變。；長拱、坡道、真階、山崖與石支點亦保沿路通行和空前景，暖斜光一致。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -5294,8 +5330,8 @@
       "height": 1570,
       "bytes": 341728,
       "sha256": "2f390a56b5f0b919a377a919a01c0df0d5d937a7ee4c29d7344a1647e3c5cecb",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -5341,7 +5377,9 @@
         "currentPrimary": "X",
         "note": "無翻領橫裁織物、砂岩層色條紋、斜片衣襬與斜裁寬褲、編織便鞋，衣料文化由交領繫腰改成異域地方手藝。；保石質皮膚、石髮、空框吊飾、筆、表情與站姿，布巾仍有工作用途；非人構造不變。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -5356,8 +5394,8 @@
       "height": 1570,
       "bytes": 290824,
       "sha256": "fe40a1f9c3c18856bed9e92660253c5c0fff4a60a0b046a2b37700c935fb71ba",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -5403,7 +5441,9 @@
         "currentPrimary": "I",
         "note": "由盤扣紅襯與結繩純圍裙改套頭粗布、交叉承重胸帶、鉚扣分片工作裙與皮帶工具槽；保職人功能，雖同職業輪廓仍有實質工裝結構變化。；老年髮臉、耳粉筆、雙圓遮片、手巾和指向動作不變；無科技或魔法新增，輕微同職業圍裙輪廓不影響區隔。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -6061,8 +6101,8 @@
       "height": 1563,
       "bytes": 429132,
       "sha256": "8a084044fad555ddb08632ca30d2105eb7f308a23bd89e08c13211e4409ef775",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -6108,7 +6148,9 @@
         "currentPrimary": "X",
         "note": "藍交襟灰裙改多色拼塊方領寬罩、幾何下襬和異紋束褲、厚底鞋文化轉譯，旗幟販售及手剪布樣相合。；保淺紫挑髮、笑臉、旗、身形、手勢與旗袋，原厚底鞋用途保留，非同質制服。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -6190,8 +6232,8 @@
       "height": 1559,
       "bytes": 302130,
       "sha256": "dec2bb33c22401dd11d4bffd5bbb783b5dc490c602028cd8ec58ec9f9e357800",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -6237,7 +6279,9 @@
         "currentPrimary": "X",
         "note": "由交領布衫、素長圍裙改為方領橫織上衣、幾何織帶袖套、分幅工裙與直長褲，實質裁片與紡織工藝差異。；保黑厚短髮偏側梳理、杏布、月牙梳墜與梳具、指節染痕、姿勢氣質；雙底可讀。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -6252,8 +6296,8 @@
       "height": 1571,
       "bytes": 405188,
       "sha256": "9e15e5ccaf5c9b647fd71fa793ab15421bd551e22b20e8ce9e63dac4113ec173",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -6299,7 +6343,9 @@
         "currentPrimary": "U",
         "note": "原大襟盤扣鬆衫改放射幾何布片及側扣、肩部扇折構造為耳形留空，窄口長褲；非只換鈕扣。；保兩個生物折扇耳、茜紅邊、舉指與敦厚成年男性體態，席墊、包破扣和腕縫繫帶可辨，無額外人耳。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -6314,8 +6360,8 @@
       "height": 1580,
       "bytes": 319904,
       "sha256": "3ce6d4db25ee1b7185132b9bb070f440a5ae89a0431d13bbc1d6997519c8aba5",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -6361,7 +6407,9 @@
         "currentPrimary": "H",
         "note": "原深紅交襟盤扣與素裙改多幅垂紋深淺交錯長裙、方領工作短衣與實用斜幅織帶，具異域和西方民藝混合語彙，非奢華宮廷。；原成年偏年長臉、工具髮夾、叉腰與布樣、米布巾、鞋和沉著神情皆保。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -6424,8 +6472,8 @@
       "height": 1536,
       "bytes": 183846,
       "sha256": "e0d61c5226ca04515df4617bb30ac068e5d9e90947aaf7855435ff20c922c308",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -6471,7 +6519,9 @@
         "currentPrimary": "M",
         "note": "v1僅鬆身盤扣改隱縫不足；v2重製為短腰身分片綠藍工作背心、沙色肩育克、針織袖、高腰灰卡其褲與實用拉鍊，衣形材色皆具近現代生活語彙。；保杯店身分、原臉束髮和耳夾、端杯手勢、布巾、身體姿勢及完整鞋底；v2獨立複驗A，v1留證不採。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -6552,8 +6602,8 @@
       "height": 1552,
       "bytes": 427606,
       "sha256": "978b4386b86547b4857ac63a8c49cf029537e9355985c242dbe9f52ce1ef09c1",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -6599,7 +6649,9 @@
         "currentPrimary": "X",
         "note": "保船長實用長防水外衣但變為交錯材片斜切、異幅防雨肩片及帶扣束腰，袖段與裹腿帶適合海潮工作；原長袍輪廓仍可辨。；珊瑚短角、深膚黑辮、修補槳、肩巾、豪爽笑容、身形站姿及生活職分保持，服色非硬限。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -6681,8 +6733,8 @@
       "height": 1559,
       "bytes": 300308,
       "sha256": "2654d21851b69ae5a8384df64678f99b964dd5c71cb20027cd4a125b47e9ca3a",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -6728,7 +6780,9 @@
         "currentPrimary": "I",
         "note": "由盤扣長工衣改短工藝背心、實體工具腰帶、矩形補片、剪裁較直的耐磨工作褲，黃花趣味換工裝繡片。；銀髮、皺紋、笑眼與手持木柄、腰掛舊木把刷具完整，無不必要機械或美型化。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -6927,8 +6981,8 @@
       "height": 1583,
       "bytes": 291326,
       "sha256": "39b7cc02661047165d8aacb9d40982c1d07583fffadd5f608a1988cd64e0f810",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -6974,7 +7028,9 @@
         "currentPrimary": "U",
         "note": "畫匠原交襟與盤扣改方領短罩織紋、異幅肩片、側小繫扣與原窗格繡痕，工裝本身由本地手藝發想。；保紅頭巾、側臉注視畫板、手稿、布袋、年齡與站姿，手口透明邊緣完整。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -6989,8 +7045,8 @@
       "height": 1275,
       "bytes": 273446,
       "sha256": "01b1897d7303586a683b5d5ee4a44afdf6c9f223059864062046148bbb2a3041",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -7036,7 +7092,9 @@
         "currentPrimary": "U",
         "note": "v1四臂剪裁達效益但暖淺皮不符核心；v2定點恢復暗灰膚，以雙組實臂洞、重疊肩支承裁片和雙側結扣取代普通交襟，異種族真正適形工藝。；L155暗灰皮、年長短鈍雙角、四手四臂兩腿、布包門匙、笑容和原姿勢保留；實看冷灰皮全身恢復，無融合或裁切。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -7311,8 +7369,8 @@
       "height": 1546,
       "bytes": 338362,
       "sha256": "a8f1f30a25cf07d62c094df3d783f109835e216ea8554c38a0e9ca5d4c583dbe",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -7358,7 +7416,9 @@
         "currentPrimary": "F",
         "note": "由斜襟繫帶和粗補布改非發光反光縫、複材分段裁片、直閉合槽與模組化工具袋及護膝，未來感以衣料工藝表現。；原深髮橘挑染、斜橙帶、小工具、魚形扳手、橙抹布、姿勢及笑容不變，非科技設備。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -7440,8 +7500,8 @@
       "height": 1593,
       "bytes": 338580,
       "sha256": "8b77ea4cf870f6c928490f0ab682e66050e3258321d19f7eb76348e55d46210a",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -7487,7 +7547,9 @@
         "currentPrimary": "U",
         "note": "非核心長圍裙改多裁片重疊襟及功能性工器格、功能側扣；手套系列與材色延續。服裝工藝有實質層次，部分扣法仍近民藝混合。；原臉髮束、缝手套动作、紅手套花形及多色掛件齊全，未新增魔法；腰間新小型修補用品屬日常服裝口袋，不新增機制。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -7562,8 +7624,8 @@
       "height": 1557,
       "bytes": 211786,
       "sha256": "0113b8d1fab2e30cfbec248b2ac50635eabcef61b15f3ed96d734e1abdec3262",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -7609,7 +7671,9 @@
         "currentPrimary": "I",
         "note": "短耐磨分片衣改成不對稱護片及實用短外套、口袋組與直縫長褲，非傳統交襟盤扣；色系克制且符合取材料工作。；保瓷髮夾、臉部已修特徵、褐試片及透明樣材袋、冷靜神情與姿勢；不加機械。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -7994,8 +8058,8 @@
       "height": 1555,
       "bytes": 316094,
       "sha256": "1f6617e0fc1aa54776ce9c46509bc941fa8384fd88d165e1494d7000de573b66",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -8041,7 +8105,9 @@
         "currentPrimary": "X",
         "note": "方領拼塊、接口式前襟與分片工具袋取代原鬆繫腰綠罩衫，布片結構具異域工作服辨識。；保角盤扳手形、橙巾、笑臉、靴補丁、原姿勢及木凳；不改種族或手持用途，深淺底完整。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -8117,8 +8183,8 @@
       "height": 1564,
       "bytes": 263142,
       "sha256": "b1e45256442219e2fad83658d328b609a8cfecbe6943ce5163aa945b1aa84fb6",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -8164,7 +8230,9 @@
         "currentPrimary": "U",
         "note": "獨立翼根包邊與肩片開口、縱襟細褶片、雙側束帶取代斜襟盤扣，服裝服從短翼物種的實體機能。；保短翼羽毛、臉和髮、翻卡及木器、手勢、袍輪廓和正確鞋，邊緣腳底窄但完整。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -8398,8 +8466,8 @@
       "height": 1802,
       "bytes": 415282,
       "sha256": "6d39c68e8346909962c59efd2cbe91b26f4bdcfebc73ef88284e565db7c29804",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -8445,7 +8513,9 @@
         "currentPrimary": "U",
         "note": "原單片圍裙改偏肩斜綁片、畫布裁片錯層與長工具縫、染料痕延續；實際造型仍是勞作繪者而非冒險家。；原像素觀看確認左頰方形淺斑是皮膚色差，非貼膜；臉、斜姿勢、雙刮刀與色泥、掛布物、手足完整；小低alpha邊需實景驗收。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -8570,8 +8640,8 @@
       "height": 1543,
       "bytes": 336340,
       "sha256": "706eeecffedc36d1e5218c8bf9e708cc28f22c40970651ca357e74ded4bad20d",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -8617,7 +8687,9 @@
         "currentPrimary": "X",
         "note": "由素衣紅圍裙改自然纖維織片、排水袖、側扣與尾段開口工裝，比單換領口有實質材質及構造差異。；保水生種族、頭型、尾巴、蹼足、持烤魚及站姿，深淺底輪廓無明顯缺失。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -9252,8 +9324,8 @@
       "height": 1576,
       "bytes": 426172,
       "sha256": "84c44cca80481fe4736bbd376598fca8d0cf8a1f1a0380135216f873d5db612c",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -9299,7 +9371,9 @@
         "currentPrimary": "U",
         "note": "原交襟工服及圍裙改為互疊貝殼裁片、側鉤與分區工具袋、窄長褲，站姿手勢與輪廓不漂移。；疤、雙環髮結、丈量尺及布包、異色鞋與中年氣質均實見保留，深淺底輪廓完整。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
@@ -9381,8 +9455,8 @@
       "height": 1557,
       "bytes": 300350,
       "sha256": "96a20d885d8578034364070a0c57f42fe0039538fef95f46dfbbbf536c1d4aef",
-      "status": "internal_art_review_completed",
-      "reviewStatus": "pending_external_art_review",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_passed",
       "source": {
         "tool": "OpenAI ImageGen（內建）",
         "generationDate": "2026-12-26",
@@ -9428,7 +9502,9 @@
         "currentPrimary": "I",
         "note": "原繫腰單片深藍圍裙與交襟內衣改實用工作短袍及多材質防磨片、工具縫、分片別扣和修補層，屬再利用工藝語彙。；保紫髮、年齡手勢、木器零片與多件腰掛材料；原像素鞋底完整、窄留邊留待實景驗收，不改成工程師。",
         "technicalReview": "passed",
-        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持。",
+        "externalReview": "A",
+        "userDecision": "2026-12-26 09:12:32 正式結案"
       }
     },
     {
