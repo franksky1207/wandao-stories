@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；314完成／28待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；320完成／22待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -14167,7 +14167,7 @@
     {
       "id": "battle-player-32-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/32/01/male-battle.webp",
       "name": "拾音的天空毯",
       "academy": "32",
@@ -14179,12 +14179,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        20,
+        20,
+        484,
+        1014
+      ],
+      "anchor": {
+        "x": 255,
+        "y": 975.5
+      },
+      "shadow": {
+        "width": 0.926724,
+        "height": 0.112404,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          98,
+          1009
+        ],
+        [
+          412,
+          942
+        ]
+      ],
+      "anchor_note": "織毯山形與彩繩、流蘇、芥黃束腿及紅襪套皮草鞋忠實，後視完整。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 504,
+      "height": 1034,
+      "format": "WebP",
+      "bytes": 211476,
+      "sha256": "c5399421aa6a270093da9025df34d112a8f40772fd606aa9e02a59c22a6afda9",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "a38a5ec0a1c18219cf9be7aa34ecbcb22be833cd5e815bd581f61e42c41b0ad5",
+        "crop": [
+          0,
+          0,
+          520,
+          1024
+        ],
+        "normalized_png_sha256": "b2249ac77d9272acc0bada3cc798a7056c59eafc2bca25fb89d453c25dd300ff",
+        "evidence": "WanDao-Battle-B4-32-male.zip",
+        "evidence_sha256": "700ec44733120a8b3ab588cb5fb2adb5757b7f835869031f27cfe08101f980ba",
+        "candidate_sha256": "c5399421aa6a270093da9025df34d112a8f40772fd606aa9e02a59c22a6afda9"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "織毯山形與彩繩、流蘇、芥黃束腿及紅襪套皮草鞋忠實，後視完整。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-32-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/32/01/female-battle.webp",
       "name": "拾音的天空毯",
       "academy": "32",
@@ -14196,12 +14254,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        19,
+        19,
+        443,
+        986
+      ],
+      "anchor": {
+        "x": 234.5,
+        "y": 953
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          101,
+          969
+        ],
+        [
+          368,
+          937
+        ]
+      ],
+      "anchor_note": "橘棕幾何織披肩及流蘇、深藍裙和紅襪綁鞋、雙辮飾與頭帶完整。",
+      "floating_offset": 0,
+      "width": 462,
+      "height": 1005,
+      "format": "WebP",
+      "bytes": 175200,
+      "sha256": "ac6633ce5b316ddb3598019b477035e73b322f5b12df0b981d3bf85aa0087e56",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "e72330c3049d18a7db9bdfcfb467b695a109364457aed3964d26bd7fae64578d",
+        "crop": [
+          0,
+          0,
+          475,
+          1024
+        ],
+        "normalized_png_sha256": "460708d00fd105b55bfda28b06567ef49ba6976fb948e7dcdffd623f0f20600f",
+        "evidence": "WanDao-Battle-B4-32-female.zip",
+        "evidence_sha256": "0dbca0a83643f887694191edff1930423138ef3eab0bc92431ea6284223edd98",
+        "candidate_sha256": "ac6633ce5b316ddb3598019b477035e73b322f5b12df0b981d3bf85aa0087e56"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "橘棕幾何織披肩及流蘇、深藍裙和紅襪綁鞋、雙辮飾與頭帶完整。"
     },
     {
       "id": "battle-player-32-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/32/02/male-battle.webp",
       "name": "醜聲俱樂部",
       "academy": "32",
@@ -14213,12 +14329,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        20,
+        20,
+        452,
+        1010
+      ],
+      "anchor": {
+        "x": 265,
+        "y": 969
+      },
+      "shadow": {
+        "width": 0.898148,
+        "height": 0.125808,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          125,
+          1009
+        ],
+        [
+          405,
+          929
+        ]
+      ],
+      "anchor_note": "酒紅絨短衣、灰白內衣與黑靛喇叭牛仔褲、厚底靴清楚；背面合理縫線。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 472,
+      "height": 1030,
+      "format": "WebP",
+      "bytes": 128954,
+      "sha256": "a94839ef5fc886f610aacb66c6db5fa366fcaa90cf844368d6dedb2d2ca2e75c",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "a38a5ec0a1c18219cf9be7aa34ecbcb22be833cd5e815bd581f61e42c41b0ad5",
+        "crop": [
+          520,
+          0,
+          1003,
+          1024
+        ],
+        "normalized_png_sha256": "7450c39ff9e87aa23546fe1bfbc6e8bc0493c58d3f9231a0f598aac1929bce73",
+        "evidence": "WanDao-Battle-B4-32-male.zip",
+        "evidence_sha256": "700ec44733120a8b3ab588cb5fb2adb5757b7f835869031f27cfe08101f980ba",
+        "candidate_sha256": "a94839ef5fc886f610aacb66c6db5fa366fcaa90cf844368d6dedb2d2ca2e75c"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "酒紅絨短衣、灰白內衣與黑靛喇叭牛仔褲、厚底靴清楚；背面合理縫線。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-32-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/32/02/female-battle.webp",
       "name": "醜聲俱樂部",
       "academy": "32",
@@ -14230,12 +14404,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        20,
+        20,
+        416,
+        997
+      ],
+      "anchor": {
+        "x": 221,
+        "y": 964
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          82,
+          980
+        ],
+        [
+          360,
+          948
+        ]
+      ],
+      "anchor_note": "黑絲絨短西裝的細飾邊、紅喇叭褲、深鞋及高馬尾保存，輪廓與服裝忠實。",
+      "floating_offset": 0,
+      "width": 436,
+      "height": 1017,
+      "format": "WebP",
+      "bytes": 125964,
+      "sha256": "d38571f6b766bf09b5ace67356d0bd3dfac37b1421e4644c17c54538fe7e991b",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "e72330c3049d18a7db9bdfcfb467b695a109364457aed3964d26bd7fae64578d",
+        "crop": [
+          475,
+          0,
+          932,
+          1024
+        ],
+        "normalized_png_sha256": "b264d113a1562587dd9c54ebacb5876a1d7d6ea151f24a18477d78eaf51f0ddd",
+        "evidence": "WanDao-Battle-B4-32-female.zip",
+        "evidence_sha256": "0dbca0a83643f887694191edff1930423138ef3eab0bc92431ea6284223edd98",
+        "candidate_sha256": "d38571f6b766bf09b5ace67356d0bd3dfac37b1421e4644c17c54538fe7e991b"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "黑絲絨短西裝的細飾邊、紅喇叭褲、深鞋及高馬尾保存，輪廓與服裝忠實。"
     },
     {
       "id": "battle-player-32-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/32/03/male-battle.webp",
       "name": "天空銀弦典樂",
       "academy": "32",
@@ -14247,12 +14479,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        20,
+        20,
+        511,
+        1021
+      ],
+      "anchor": {
+        "x": 285,
+        "y": 991.5
+      },
+      "shadow": {
+        "width": 0.930244,
+        "height": 0.099945,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          118,
+          1019
+        ],
+        [
+          452,
+          964
+        ]
+      ],
+      "anchor_note": "巨大銀霜月牙肩刺繡與垂束銀線、孔雀藍金絲立褶長衣、紫紅襪及金尖履保留；輪廓完整。預覽的背景RGB實際被透明alpha屏蔽，深淺底實看通過。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 531,
+      "height": 1041,
+      "format": "WebP",
+      "bytes": 250078,
+      "sha256": "2f158c8f865ce9d30c3b69c1d73212192dd1151f55071fa1aa669345816df7f8",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "a38a5ec0a1c18219cf9be7aa34ecbcb22be833cd5e815bd581f61e42c41b0ad5",
+        "crop": [
+          1003,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "3a0dcafea65fc9b465c48e5d9d547b67bdf259792a15f30d668be887f9b5005b",
+        "evidence": "WanDao-Battle-B4-32-male.zip",
+        "evidence_sha256": "700ec44733120a8b3ab588cb5fb2adb5757b7f835869031f27cfe08101f980ba",
+        "candidate_sha256": "2f158c8f865ce9d30c3b69c1d73212192dd1151f55071fa1aa669345816df7f8"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "巨大銀霜月牙肩刺繡與垂束銀線、孔雀藍金絲立褶長衣、紫紅襪及金尖履保留；輪廓完整。預覽的背景RGB實際被透明alpha屏蔽，深淺底實看通過。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-32-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/32/03/female-battle.webp",
       "name": "天空銀弦典樂",
       "academy": "32",
@@ -14264,7 +14554,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        20,
+        20,
+        563,
+        1007
+      ],
+      "anchor": {
+        "x": 272,
+        "y": 987.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          131,
+          992
+        ],
+        [
+          413,
+          983
+        ]
+      ],
+      "anchor_note": "銀冠、真透紗後罩、銀線垂鏈及兩開口大袖、藍綠刺繡長裙和金鞋完整；深淺底實看冠紗和袖部開口與細構件清楚，無不透化問題。",
+      "floating_offset": 0,
+      "width": 583,
+      "height": 1027,
+      "format": "WebP",
+      "bytes": 268872,
+      "sha256": "cd144ce80f74ed49acc1a789fdb453b0c7d193bcbe87208050039f169ac2f7fe",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "e72330c3049d18a7db9bdfcfb467b695a109364457aed3964d26bd7fae64578d",
+        "crop": [
+          932,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "8750627761eb56a35af49661b9742eb07d8f2df6aae16bb62d1b8f5e32ed1112",
+        "evidence": "WanDao-Battle-B4-32-female.zip",
+        "evidence_sha256": "0dbca0a83643f887694191edff1930423138ef3eab0bc92431ea6284223edd98",
+        "candidate_sha256": "cd144ce80f74ed49acc1a789fdb453b0c7d193bcbe87208050039f169ac2f7fe"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "銀冠、真透紗後罩、銀線垂鏈及兩開口大袖、藍綠刺繡長裙和金鞋完整；深淺底實看冠紗和袖部開口與細構件清楚，無不透化問題。"
     },
     {
       "id": "battle-player-33-01-male",
