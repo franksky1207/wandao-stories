@@ -1,0 +1,107 @@
+{
+  "group_counts": {
+    "A": {
+      "P4": 205,
+      "P3": 19,
+      "P2": 16
+    },
+    "B": {
+      "P4": 222,
+      "P2": 7,
+      "P3": 11
+    },
+    "C": {
+      "P4": 220,
+      "P2": 5,
+      "P3": 15
+    }
+  },
+  "final_P": {
+    "P4": 223,
+    "P2": 6,
+    "P3": 11
+  },
+  "final_R": {
+    "R0": 223,
+    "R2": 6,
+    "R1": 9,
+    "R4": 2
+  },
+  "reviewed": 42,
+  "unanimousP4": 198,
+  "P_change_from_D": 0,
+  "scenarios": [
+    {
+      "name": "P1",
+      "n": 0,
+      "themes": 0,
+      "academies": 0,
+      "male": 0,
+      "female": 0,
+      "general": 0,
+      "advanced": 0,
+      "R": {},
+      "ids": [],
+      "gen_historical_nominal": 0,
+      "gen_scenario_buffer": 0,
+      "gen_without_R4": 0
+    },
+    {
+      "name": "P1+P2",
+      "n": 6,
+      "themes": 5,
+      "academies": 5,
+      "male": 5,
+      "female": 1,
+      "general": 0,
+      "advanced": 6,
+      "R": {
+        "R2": 6
+      },
+      "ids": [
+        "outfit-01-03-male-front",
+        "outfit-10-03-male-front",
+        "outfit-22-03-female-front",
+        "outfit-22-03-male-front",
+        "outfit-25-03-male-front",
+        "outfit-40-03-male-front"
+      ],
+      "gen_historical_nominal": 7,
+      "gen_scenario_buffer": 9,
+      "gen_without_R4": 6
+    },
+    {
+      "name": "P1+P2+high-P3",
+      "n": 14,
+      "themes": 12,
+      "academies": 12,
+      "male": 7,
+      "female": 7,
+      "general": 8,
+      "advanced": 6,
+      "R": {
+        "R2": 6,
+        "R1": 8
+      },
+      "ids": [
+        "outfit-01-03-male-front",
+        "outfit-03-02-female-front",
+        "outfit-05-02-female-front",
+        "outfit-05-02-male-front",
+        "outfit-10-03-male-front",
+        "outfit-12-02-male-front",
+        "outfit-17-02-female-front",
+        "outfit-22-03-female-front",
+        "outfit-22-03-male-front",
+        "outfit-23-02-female-front",
+        "outfit-25-03-male-front",
+        "outfit-31-02-female-front",
+        "outfit-33-02-female-front",
+        "outfit-40-03-male-front"
+      ],
+      "gen_historical_nominal": 15,
+      "gen_scenario_buffer": 21,
+      "gen_without_R4": 14
+    }
+  ]
+}
