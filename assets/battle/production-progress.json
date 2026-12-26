@@ -6,8 +6,8 @@
   "active_batch": 3,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T16:45:31.376Z",
-    "expires_utc": "2026-12-26T17:30:31.376Z"
+    "heartbeat_utc": "2026-12-26T16:45:53.382Z",
+    "expires_utc": "2026-12-26T17:30:53.382Z"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
@@ -2318,6 +2318,44 @@
       ],
       "parent": "4d594642ed1cf5e1ea29a3d173b0efbcb377d946",
       "review": "生成者自檢及主協調者實際圖像比對通過"
+    },
+    {
+      "unit": "enemy-29-32",
+      "batch": 3,
+      "started_at": "2026-12-26T16:38:14.885Z",
+      "ended_at": "2026-12-26T16:43:06.594688+00:00",
+      "first": 1,
+      "repair": 0,
+      "regenerate": 0,
+      "failed": 0,
+      "evidence": {
+        "name": "WanDao-Battle-B3-enemy-29-32.zip",
+        "sha256": "70381d82463956c24998801e99c7fbc5a68c3e76a5e989cd275af7e1867a2b06"
+      },
+      "assets": [
+        {
+          "id": "battle-enemy-29",
+          "sha256": "0e274c5dade034468703ac24a5620bf0b4fcf944ad6e2c1b9827846136e23e2b",
+          "grade": "A"
+        },
+        {
+          "id": "battle-enemy-30",
+          "sha256": "1770482cdd7f9540940ed9ba70ad712b70d22bc31acb345b367342da916f01dc",
+          "grade": "A"
+        },
+        {
+          "id": "battle-enemy-31",
+          "sha256": "ec6e2d572d1833c75850fa890f1ac6a75320523f1e65316b004635cd0f5c9167",
+          "grade": "B"
+        },
+        {
+          "id": "battle-enemy-32",
+          "sha256": "51d228bb8a92d3c0edffacdd6b7bc4a3487a779a16f1b6fcf9098d2ed46984ee",
+          "grade": "A"
+        }
+      ],
+      "parent": "7100cbd531d9e3d1fa5b4021d9b40770fe29fd82",
+      "review": "生成者自檢及主協調者實際圖像比對通過"
     }
   ],
   "batches": [
@@ -2374,5 +2412,5 @@
   ],
   "interruption_history": [],
   "notes": "原846非戰鬥及18試作SHA禁止修改；只更新正式配置/主表，進度依實際遠端及私人Library證據承接。單一主協調者CAS提交；若lease逾時且原任務已停，CAS接管。",
-  "formal_count": 218
+  "formal_count": 222
 }

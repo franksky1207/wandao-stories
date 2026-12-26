@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；218完成／124待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；222完成／120待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -15267,7 +15267,7 @@
     {
       "id": "battle-enemy-29",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/29.webp",
       "number": 29,
       "name": "布洛短鬚牛",
@@ -15284,12 +15284,74 @@
       "size_class": "large",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "兩角短直、兩側鬃毛可鏡像"
+      "mirror_note": "兩角短直、兩側鬃毛可鏡像",
+      "visible_bbox": [
+        11,
+        11,
+        565,
+        551
+      ],
+      "anchor": {
+        "x": 290,
+        "y": 483
+      },
+      "shadow": {
+        "width": 0.85,
+        "height": 0.32,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          59,
+          394
+        ],
+        [
+          296,
+          535
+        ],
+        [
+          490,
+          477
+        ]
+      ],
+      "anchor_note": "灰藍高厚肩、紫褐背鬃、鈍黑角及低頭長鬚完整，三實見蹄，第四由身體遮蔽。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 576,
+      "height": 562,
+      "format": "WebP",
+      "bytes": 143658,
+      "sha256": "0e274c5dade034468703ac24a5620bf0b4fcf944ad6e2c1b9827846136e23e2b",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "00e23e854a2ac140463259195a91747b404ff7aa384f36c0e4916155e7893f7b",
+        "crop": [
+          0,
+          0,
+          652,
+          587
+        ],
+        "normalized_png_sha256": "61ce45c4fd65ce0ce9d3e9b40274c231532e0fb8efadd4d6d6fbe03f0ee7dd61",
+        "evidence": "WanDao-Battle-B3-enemy-29-32.zip",
+        "evidence_sha256": "70381d82463956c24998801e99c7fbc5a68c3e76a5e989cd275af7e1867a2b06",
+        "candidate_sha256": "0e274c5dade034468703ac24a5620bf0b4fcf944ad6e2c1b9827846136e23e2b"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "灰藍高厚肩、紫褐背鬃、鈍黑角及低頭長鬚完整，三實見蹄，第四由身體遮蔽。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-30",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/30.webp",
       "number": 30,
       "name": "艾頓巡杯",
@@ -15306,12 +15368,61 @@
       "size_class": "small",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "中央圓眼及兩簇邊翼可鏡像"
+      "mirror_note": "中央圓眼及兩簇邊翼可鏡像",
+      "visible_bbox": [
+        8,
+        8,
+        521,
+        400
+      ],
+      "anchor": {
+        "x": 271,
+        "y": 394
+      },
+      "shadow": {
+        "width": 0.62,
+        "height": 0.14,
+        "offset_x": 0,
+        "offset_y": 0.03
+      },
+      "contact_points": [],
+      "anchor_note": "灰青瓷杯、實心翻口雙翼、琥珀圓鏡與底短錐原創機械；浮游造型不同於晶核群。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0.13,
+      "width": 529,
+      "height": 408,
+      "format": "WebP",
+      "bytes": 84292,
+      "sha256": "1770482cdd7f9540940ed9ba70ad712b70d22bc31acb345b367342da916f01dc",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "00e23e854a2ac140463259195a91747b404ff7aa384f36c0e4916155e7893f7b",
+        "crop": [
+          652,
+          0,
+          1254,
+          587
+        ],
+        "normalized_png_sha256": "d4da20362d0eec1e0826d5ae5a747cd493dd9adbbf512f2f92d535ee0d608975",
+        "evidence": "WanDao-Battle-B3-enemy-29-32.zip",
+        "evidence_sha256": "70381d82463956c24998801e99c7fbc5a68c3e76a5e989cd275af7e1867a2b06",
+        "candidate_sha256": "1770482cdd7f9540940ed9ba70ad712b70d22bc31acb345b367342da916f01dc"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "灰青瓷杯、實心翻口雙翼、琥珀圓鏡與底短錐原創機械；浮游造型不同於晶核群。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-31",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/31.webp",
       "number": 31,
       "name": "菱冠石覘",
@@ -15328,12 +15439,70 @@
       "size_class": "large",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "菱角冠及雙肩護片保持左右相稱"
+      "mirror_note": "菱角冠及雙肩護片保持左右相稱",
+      "visible_bbox": [
+        12,
+        12,
+        565,
+        629
+      ],
+      "anchor": {
+        "x": 286,
+        "y": 591
+      },
+      "shadow": {
+        "width": 0.82,
+        "height": 0.13,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          145,
+          575
+        ],
+        [
+          405,
+          614
+        ]
+      ],
+      "anchor_note": "靛灰岩皮菱角冠、麻白長背心及赭帶忠實，雙腳完整；與15、19石皮人形有材質相似，輪廓和服裝仍有區別，待全校複核。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 577,
+      "height": 641,
+      "format": "WebP",
+      "bytes": 179652,
+      "sha256": "ec6e2d572d1833c75850fa890f1ac6a75320523f1e65316b004635cd0f5c9167",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "00e23e854a2ac140463259195a91747b404ff7aa384f36c0e4916155e7893f7b",
+        "crop": [
+          0,
+          587,
+          613,
+          1254
+        ],
+        "normalized_png_sha256": "cf9fe58d2d19d2e25292d7f0835888a0db36434ce688bc8a4382059754ee8092",
+        "evidence": "WanDao-Battle-B3-enemy-29-32.zip",
+        "evidence_sha256": "70381d82463956c24998801e99c7fbc5a68c3e76a5e989cd275af7e1867a2b06",
+        "candidate_sha256": "ec6e2d572d1833c75850fa890f1ac6a75320523f1e65316b004635cd0f5c9167"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "靛灰岩皮菱角冠、麻白長背心及赭帶忠實，雙腳完整；與15、19石皮人形有材質相似，輪廓和服裝仍有區別，待全校複核。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-32",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/32.webp",
       "number": 32,
       "name": "疊羽鈴蛾",
@@ -15350,7 +15519,56 @@
       "size_class": "medium",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "兩翼花紋不用方向文字或識別符號"
+      "mirror_note": "兩翼花紋不用方向文字或識別符號",
+      "visible_bbox": [
+        10,
+        10,
+        577,
+        528
+      ],
+      "anchor": {
+        "x": 292,
+        "y": 516
+      },
+      "shadow": {
+        "width": 0.74,
+        "height": 0.16,
+        "offset_x": 0,
+        "offset_y": 0.03
+      },
+      "contact_points": [],
+      "anchor_note": "奶白麥黃雙對圓翅與黑觸鬚、蜂鐘形腹端清楚，六足細部有自然遮擋，整體浮游不接地。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0.13,
+      "width": 587,
+      "height": 538,
+      "format": "WebP",
+      "bytes": 154704,
+      "sha256": "51d228bb8a92d3c0edffacdd6b7bc4a3487a779a16f1b6fcf9098d2ed46984ee",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "00e23e854a2ac140463259195a91747b404ff7aa384f36c0e4916155e7893f7b",
+        "crop": [
+          613,
+          587,
+          1254,
+          1254
+        ],
+        "normalized_png_sha256": "882746fb623f0ad1a20a5999fff94892eb45dd1efde5801330d9931a24e5d022",
+        "evidence": "WanDao-Battle-B3-enemy-29-32.zip",
+        "evidence_sha256": "70381d82463956c24998801e99c7fbc5a68c3e76a5e989cd275af7e1867a2b06",
+        "candidate_sha256": "51d228bb8a92d3c0edffacdd6b7bc4a3487a779a16f1b6fcf9098d2ed46984ee"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "奶白麥黃雙對圓翅與黑觸鬚、蜂鐘形腹端清楚，六足細部有自然遮擋，整體浮游不接地。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-33",
