@@ -1,6 +1,6 @@
 # 03 時間學院｜三款造型美術規劃及生產紀錄
 
-**狀態：第四及第五階段已獲ChatGPT外部A、使用者正式結案；三款完整男女文字設計封版。學院造型圖片0／6。** 三款正式名稱已依第六階段外部A及使用者裁決封版；第七階段實圖試作待授權。
+**第二批正式量產試驗：03院三款6／6內部美術及技術驗收合格、正式匯入，待外部複核及使用者正式裁決。** 封版名稱和核心設計不變。
 
 來源：[唯一正式學院完整創作稿](../../../world/academies/03-時間學院/完整創作稿.md)；[造型共同規範](../README.md)、[配置索引](../outfit-index.json)、[玩家母體](../00/README.md)及[全校橫向研究](../../../research/art/全校120款造型橫向美術研究.md)。本文件管理本院三主題設計與生產，不重複共同規則或另建平行索引。預定圖不等於可用素材；正式可用資料以[素材主表](../../manifest.json)為準。
 
@@ -25,18 +25,18 @@
 
 - 本輪裁決及文字終驗：P2；來源 new-C-03-01；錯拍在整個腿部與肩襟的中世節慶競跑視覺，相比三色小丑長斗衣分流；保留03透明雨衣及季相高階漸染衣的獨立方向；全校終驗 A：A A：男女不等布量褲襪、腰尾帶實現錯拍競技，民間節裝差異可讀；真腿等長。；B A：男女腿量不等且固定旗尾，真正慢摔競裝，無需改真實肢體即有笑點。；C A：一鬆一收褲襪和錯拍束帶從衣體表達節典，不是貼圖。前案及新競案原稿由[全校研究](../../../research/art/全校120款造型橫向美術研究.md)的固定Git紀錄追溯。
 
-### 預定圖片及後續生產紀錄（第七階段填寫）
+### 第二批正式圖片及生產紀錄
 
-|版本|正式素材ID|預定檔案路徑|生成狀態|
-|---|---|---|---|
-|男|`outfit-03-01-male-front`|`01/male-front.webp`|未生成|
-|女|`outfit-03-01-female-front`|`01/female-front.webp`|未生成|
+|版本|正式素材ID及路徑|初自檢／最終自檢|獨審首次／終審|尺寸|WebP bytes|SHA-256|
+|---|---|---|---|---|---:|---|
+|男|[outfit-03-01-male-front](01/male-front.webp)|B/B|A/A|1024×1536|277,492|`0f34a2cd0ed0ab0c14e7046026f59e7796694798ae7577ce699e63a2a5329996`|
+|女|[outfit-03-01-female-front](01/female-front.webp)|A/A|A/A|1024×1536|306,328|`0ad287e081fe0f8107f3d4fbb360593a0e7103775ed30f22172848d0018278b3`|
 
-- 生成批次、日期、工具與實際提示詞：待實作
-- 兩版來源、原生尺寸、透明度、轉檔參數、容量與SHA-256：待實作，勿預填
-- 生成側自檢、與各自M3/F3比對、男女一致性：待實作
-- 獨立審查、實際評級與擇優、局修／重製及複驗：待實作
-- 全校造型差異與實景展示、正式匯入、遠端讀回及結案：待實作
+- 正式Q95、method6、alpha_quality100、exact=True、lossless=False；Pillow 13.0.0 / libwebp 1.6.0。保原生尺寸，Alpha差異0像素、最大差0；逐張實看轉檔前後深淺底。
+- male：生成側M3銀髮骨相與自然立姿保持，肩襟紅色錯拍短尾、腰雙扣旗、雙腿一鬆一收很清楚。帽頂距畫布僅5px可見邊距，實際完整無裁切；尖鞋呈較圓的軟皮繫帶鞋，輕微視覺轉譯。；獨審M3臉與暖銀髮體態一致；雙色斜帽、米麻交領、紅織帶、雙扣與旗垂、鼠尾草緊褲與杏紅膝球褲明確異形同長肢體，手全且鞋完整。深淺底輪廓乾淨，頭帽留白偏窄但實體未裁。可用。；原PNG 1,894,819 bytes、SHA-256 `9e6cc1552be563716e48a445633a1d0ed2840e967bf043b6eb11eebf05441571`；alpha≥8邊距[265, 5, 270, 28]。住宅03,10（58%／50%／93%，可見高度729px、bounds=[508, 437, 745, 1166]、無越界）。
+  - 實際生成提示詞：Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 错拍競跑衣 asymmetrical medieval folk festival competition outfit, a humorous delayed-action runner's outfit. Apricot yellow, pomegranate red, sage, beige brown; elastic wool, canvas and hemp ties. Short warm-silver hair visible, slanted round cap worn back. Cross-collared beige short fitted upper garment, red diagonal shoulder sash folds down to a short tail. Two small belt buckles at intentionally offset positions, and two tiny fixed little flags of differing drop lengths. Left knee has a visibly broad puffed trouser leg to just below knee, right trouser leg narrow close-fitting hose; these are deliberately two different fabric volumes but both legs anatomically same length. Both shoes same-color soft brown pointed leather. Offset wrist bands. No floating effects; repeat short-long cloth geometry visibly.
+- female：生成側F3臉型及銀紫長髮固定，編辮、杏髮帶、左右不同褲筒布量、紅束帶與綠膝護片可讀，結構自然，深淺底完整。；獨審F3灰藍眼、原頷線與銀紫長髮保持，雙編髮與長短杏帶、斜覆米色衣片、石榴袖帶、異體量褲管與同長雙腿、鼠尾草雙膝補布與旗幟均清楚；自然手足、無裁切、暗淺底乾淨。男女同主題不同襟法且民俗織紋一致。；原PNG 1,995,954 bytes、SHA-256 `b1e48384cba1b637015fa3d6428f651d2c9a830f5bfac8564a16a102c2fa2cfb`；alpha≥8邊距[255, 17, 271, 19]。住宅03,10（58%／50%／93%，可見高度727px、bounds=[506, 439, 748, 1166]、無越界）。
+  - 實際生成提示詞：Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 错拍競跑衣 asymmetrical medieval folk festival competition outfit, a humorous delayed-action runner's outfit. Apricot yellow, pomegranate red, sage, beige brown; elastic wool, canvas and hemp ties. Silver-lavender long hair two soft braids running behind ears, maintain length; apricot textile headband with two tails of different length. Cream-yellow high-neck diagonal shoulder wrap fastening at right hip, fitted waist. Two red textile bands fix the two trouser legs into visibly different amounts of fabric, one fuller puff and one fitted hose, both actual legs anatomically equal length. Sage green knee guards stitched diagonally, thin brown lace-up soft shoes. Two offset buckles, offset wrist bands, two small fixed waist flags with different lengths. No magic effect.
 
 ## 02｜一般造型
 
@@ -59,18 +59,18 @@
 
 - 本輪裁決及文字終驗：P4；來源 current；全校裁決：保留真正可見的衣體特色與收藏用途，不能只為比例更換。三組具體理由見下方，對應同院其餘重創方向形成差異；全校終驗 B：A B：透明層前短後長，雙版雨靴罩衣完整契合懸雨，但都市雨具與其他兩題透明布量需區隔。；B B：透明雨罩及兩式雨靴可繪但仍是城市雨具，延遲意涵偏前後襬；普通可留。；C B：透明前短後長罩與及膝雨裙可畫；雨珠偏常見，與差異欄所稱箱衣不符。前案及新競案原稿由[全校研究](../../../research/art/全校120款造型橫向美術研究.md)的固定Git紀錄追溯。
 
-### 預定圖片及後續生產紀錄（第七階段填寫）
+### 第二批正式圖片及生產紀錄
 
-|版本|正式素材ID|預定檔案路徑|生成狀態|
-|---|---|---|---|
-|男|`outfit-03-02-male-front`|`02/male-front.webp`|未生成|
-|女|`outfit-03-02-female-front`|`02/female-front.webp`|未生成|
+|版本|正式素材ID及路徑|初自檢／最終自檢|獨審首次／終審|尺寸|WebP bytes|SHA-256|
+|---|---|---|---|---|---:|---|
+|男|[outfit-03-02-male-front](02/male-front.webp)|B/B|B/B|1024×1536|279,382|`f88293e66d998abe41b758ee541c41ddf0bcb12674cce3319801cee6086b64c8`|
+|女|[outfit-03-02-female-front](02/female-front.webp)|B/B|B/B|1024×1536|256,308|`24932cdad5f75aaba434a03f9bdf56b3b5d6117683875d05688a681d900bc7df`|
 
-- 生成批次、日期、工具與實際提示詞：待實作
-- 兩版來源、原生尺寸、透明度、轉檔參數、容量與SHA-256：待實作，勿預填
-- 生成側自檢、與各自M3/F3比對、男女一致性：待實作
-- 獨立審查、實際評級與擇優、局修／重製及複驗：待實作
-- 全校造型差異與實景展示、正式匯入、遠端讀回及結案：待實作
+- 正式Q95、method6、alpha_quality100、exact=True、lossless=False；Pillow 13.0.0 / libwebp 1.6.0。保原生尺寸，Alpha差異0像素、最大差0；逐張實看轉檔前後深淺底。
+- male：生成側M3瀏海、臉部辨識保持，青色霧面短雨外套、透明拖尾腰罩、灰褲、橙棕靴具高度服裝差異。帽頂最低可見距邊0px、alpha≥128距3px，實看帽體弧形完整未截切；不為邊距重新生成。；獨審原M3臉／短髮辨識保留，透明小帽、湖青短防雨外套、橘色拉繩內襯、煙銀前短後長透明材質尾片、灰長褲及橘短雨靴完整。尾片有實際透明質感及前後長短差；帽頂α≥8觸畫布、α≥128距約3像素，頂弧仍可見但留白實在偏窄；手鞋均完整，不須僅因留白重抽。；原PNG 1,849,990 bytes、SHA-256 `4af853a916647a29fc21454da7147f7b3c31dbc2e59808d423c65475fbe1a760`；alpha≥8邊距[256, 0, 283, 20]。住宅03,10,37（58%／50%／93%，可見高度728px、bounds=[511, 438, 744, 1166]、無越界）。
+  - 實際生成提示詞：Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 拖尾晴雨衣 contemporary Dutch urban waterproof excursion garment, not a fantasy medieval coat. Smoky silver, lake teal, vivid orange. Silver-gray fringe remains visible beneath small upturned brim cap worn back. Lake teal short matte nylon rain jacket, a conspicuously thin clear polyester overskirt/waterproof waist guard, sharply shorter in front and hanging longer behind, transparent through material with visible rain-stripe seams of differing length down shoulders, silver tint. Gray straight trousers and orange-brown short rain boots. Two tiny glass raindrop details earrings and sleeve buttons. Clear fabric has no captured rain or magic; preserve garment shape and material, never expose underwear.
+- female：生成側F3銀紫髮低束、容貌與身形一致，煙銀雨裙、青腰帶、橙雨靴及透明拖尾明確；前襬略高於及膝描述，但內搭僅露短防雨褲邊、非內衣，後襬接近及膝，符合核心前短後長設計。；獨審F3銀紫低束長髮、眼色、五官及年齡一致；煙銀連帽雨裙及前短後長透明尾片、湖青腰帶、橘色細條與高雨靴有自然穿著工藝，異於男性腰部獨立罩片。灰短褲略從透明前裙可辨，頭部小帽簷未呈現，衣色亦稍偏暖灰，均為非核心視覺微差；手足完整、透明邊乾淨，無重大問題。；原PNG 1,804,446 bytes、SHA-256 `5eea3f5712493f2f07830dda757f503fd6eedb37f91bdc444173046d380fd983`；alpha≥8邊距[259, 19, 279, 23]。住宅03,10,37（58%／50%／93%，可見高度727px、bounds=[508, 439, 746, 1166]、無越界）。
+  - 實際生成提示詞：Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 拖尾晴雨衣 contemporary Dutch urban waterproof outing garment, not fantasy medieval. Smoky silver, lake teal, vivid orange; matte nylon and transparent polyester. Silver-lavender long hair tied low with a long tail, face uncovered. Tiny transparent visor brim with hood worn back; smoky silver hooded knee-length rain dress with clear polyester outer hem shorter in front, extended rear hem; lake teal belt and discreet grey waterproof modest inner shorts, no underwear exposed. Orange patchwork knee-high waterproof boots. Shoulder rain-stripe seams of different lengths, tiny pair of glass raindrop earrings and sleeve buttons. Clearly realistic translucent fabric over modest opaque material. No actual falling rain or magic effects.
 
 ## 03｜進階造型
 
@@ -93,15 +93,136 @@
 
 - 本輪裁決及文字終驗：P4；來源 current；全校裁決：保留真正可見的衣體特色與收藏用途，不能只為比例更換。三組具體理由見下方，對應同院其餘重創方向形成差異；全校終驗 B：A B：男交領與三片單側長衣女錯弧裙共享三層實染，時間殘影有因；韓式摺衣主要為男上衣，仍近高訂斜側。；B B：雙版長褶染層及三段殘影清晰，技藝珍貴但男長褲、女長側裙的同向腰弧仍重複。；C B：側腰三段弧褶確有時間殘影，卻依舊男窄褲女長裙，三帶外片重複風險。前案及新競案原稿由[全校研究](../../../research/art/全校120款造型橫向美術研究.md)的固定Git紀錄追溯。
 
-### 預定圖片及後續生產紀錄（第七階段填寫）
+### 第二批正式圖片及生產紀錄
 
-|版本|正式素材ID|預定檔案路徑|生成狀態|
-|---|---|---|---|
-|男|`outfit-03-03-male-front`|`03/male-front.webp`|未生成|
-|女|`outfit-03-03-female-front`|`03/female-front.webp`|未生成|
+|版本|正式素材ID及路徑|初自檢／最終自檢|獨審首次／終審|尺寸|WebP bytes|SHA-256|
+|---|---|---|---|---|---:|---|
+|男|[outfit-03-03-male-front](03/male-front.webp)|A/A|A/A|1024×1536|274,844|`c945f1c7008f99193687e4a73467802448294b0007e25485a5a9f34b00e0b7e6`|
+|女|[outfit-03-03-female-front](03/female-front.webp)|A/A|A/A|1024×1536|329,726|`9a126b3b1695a11df3ec39c64fb4a54f7ab9f088d7b8a5bf0a2f9a25fe2c560e`|
 
-- 生成批次、日期、工具與實際提示詞：待實作
-- 兩版來源、原生尺寸、透明度、轉檔參數、容量與SHA-256：待實作，勿預填
-- 生成側自檢、與各自M3/F3比對、男女一致性：待實作
-- 獨立審查、實際評級與擇優、局修／重製及複驗：待實作
-- 全校造型差異與實景展示、正式匯入、遠端讀回及結案：待實作
+- 正式Q95、method6、alpha_quality100、exact=True、lossless=False；Pillow 13.0.0 / libwebp 1.6.0。保原生尺寸，Alpha差異0像素、最大差0；逐張實看轉檔前後深淺底。
+- male：生成側M3臉與銀髮辨識度穩定，琥珀胭脂茶褐霜白交領長片、三層同向錯弧、雙紗與絲絨對比明確，收藏工藝可讀，完整皮靴。；獨審M3原髮臉眼、身形及自然站姿保留；霜白交領短袖襯、琥珀胭脂雙色絲絨繡工、右腰果形扣牽引三層錯位薄紗弧擺、茶褲及秋色靴完整。衣紋垂勢自然，薄紗無誤作殘影分身或魔法光暈，手足清楚、無重大透明瑕疵。；原PNG 1,880,305 bytes、SHA-256 `ffcaaf5e1a40648ea4e0118773589097c4ee37102aee326261a7fb6f6b3e6421`；alpha≥8邊距[273, 11, 283, 21]。住宅03,10（58%／50%／93%，可見高度726px、bounds=[514, 440, 740, 1166]、無越界）。
+  - 實際生成提示詞：Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 餘暉三疊, advanced collectible Korean traditional folded wrap garment combined with contemporary couture pleating. Amber, rouge, tea-brown, frost white; ombré silk velvet, layered chiffon, wool yarn. Warm silver short hair tidy without hat. Frost-white short wrap-collar shirt, three FIXED layered long curving pleated panels sweeping from the right waist to the left side, in same direction but three visible different lengths and gradated colors, each rich amber, rouge, tea brown, like a static echo of step. Tea-brown long slim trousers visible and amber leather boots. One subtle half-ripe fruit shaped clasp. No clock gears, no hands, no floating mystical echoes or duplication; the layers are actual materially attached draped textile craftsmanship. Elegant prestige collectible, silhouette distinct from other two.
+- female：生成側F3核心五官、瞳色、銀紫長髮、自然身形維持；三疊錯弧裙、琥珀腰線、霜白細領、半熟果釦精緻且完整，裙下咖色靴露出，深淺底無明顯殘色。；獨審F3五官／眼色／長銀紫髮完整保留，淡赭紅絨短褂、霜白交領、果形扣及琥珀高腰帶，三段杏、胭脂、茶漸層大弧薄紗疊裙，內霜白及踝裙與咖啡靴可辨，形成合理同主題高階工藝。裙幅及雙手都完整，未見角色漂移或異常透明殘邊。；原PNG 2,108,571 bytes、SHA-256 `9598c7ca2079eb51607a9cc76018afdeccbb525c67e4e2017de4a5a050bd5f36`；alpha≥8邊距[202, 16, 266, 18]。住宅03,10（58%／50%／93%，可見高度728px、bounds=[492, 438, 762, 1166]、無越界）。
+  - 實際生成提示詞：Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 餘暉三疊, advanced collectible Korean traditional folded garment combined with contemporary couture pleating. Amber, rouge, tea-brown, frost white; ombré silk velvet, layered chiffon, wool yarn. Long silver-lavender hair beautifully gathered behind, still visibly long, one tiny rouge hair comb. Frost-white slender collar and amber high waist. Three FIXED sweeping arc-shaped pleated long skirt layers flowing from right waist toward left, each visibly different length, color and opacity; graded amber to rouge to tea-brown, sculptural drapery like static step echoes. Fixed ankle-length inner layer, both coffee-colored shoes visible. Subtle half-ripe fruit clasp. No clock gears, animated effect, time clones, or floating pieces. Premium craft collectible; preserve recognizably F3 and natural consistent body.
+
+
+## 生成者原始紀錄
+
+# 03 時間學院｜生成側原始生產紀錄
+
+- 開始六個平行ImageGen請求：2026-12-26T04:20:35.540Z（UTC）
+- 生成側自檢及紀錄完成：2026-12-26T04:26:08.040196+00:00（UTC）
+- 6個獨立生成請求、6次成功、0局修、0整圖重製、0工具失敗；原圖均直接參考對應封版母體WebP之無損像素解碼PNG，沒有串接其他換裝。
+- 同批工具請求耗時包含等待，並行耗時不得相加。
+- 自檢實際觀看每一張深、淺底整圖及臉部衣著局部；下述評級只屬生成者自檢，獨立審查另行執行。
+
+## 01-male｜首次及最後自檢 B/B
+- M3銀髮骨相與自然立姿保持，肩襟紅色錯拍短尾、腰雙扣旗、雙腿一鬆一收很清楚。帽頂距畫布僅5px可見邊距，實際完整無裁切；尖鞋呈較圓的軟皮繫帶鞋，輕微視覺轉譯。
+- 首次請求實際耗時（含排隊）：256.901秒。
+- 原生PNG：1,894,819 bytes，1024×1536，RGBA；alpha (0, 254)，alpha≥8 bbox=(265, 5, 754, 1508)，alpha≥128 bbox=(267, 7, 753, 1507)。
+- 原圖 SHA-256：`9e6cc1552be563716e48a445633a1d0ed2840e967bf043b6eb11eebf05441571`。
+- 原始輸出來源：`/workspace/scratch/8b2e2125c72e/generated_images/exec-696a0b22-b15a-4ed7-bf11-2fdca4e1efab.png`。
+
+實際提示詞：
+
+~~~text
+Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 错拍競跑衣 asymmetrical medieval folk festival competition outfit, a humorous delayed-action runner's outfit. Apricot yellow, pomegranate red, sage, beige brown; elastic wool, canvas and hemp ties. Short warm-silver hair visible, slanted round cap worn back. Cross-collared beige short fitted upper garment, red diagonal shoulder sash folds down to a short tail. Two small belt buckles at intentionally offset positions, and two tiny fixed little flags of differing drop lengths. Left knee has a visibly broad puffed trouser leg to just below knee, right trouser leg narrow close-fitting hose; these are deliberately two different fabric volumes but both legs anatomically same length. Both shoes same-color soft brown pointed leather. Offset wrist bands. No floating effects; repeat short-long cloth geometry visibly.
+~~~
+
+## 01-female｜首次及最後自檢 A/A
+- F3臉型及銀紫長髮固定，編辮、杏髮帶、左右不同褲筒布量、紅束帶與綠膝護片可讀，結構自然，深淺底完整。
+- 首次請求實際耗時（含排隊）：166.217秒。
+- 原生PNG：1,995,954 bytes，1024×1536，RGBA；alpha (0, 254)，alpha≥8 bbox=(255, 17, 753, 1517)，alpha≥128 bbox=(256, 18, 752, 1515)。
+- 原圖 SHA-256：`b1e48384cba1b637015fa3d6428f651d2c9a830f5bfac8564a16a102c2fa2cfb`。
+- 原始輸出來源：`/workspace/scratch/8b2e2125c72e/generated_images/exec-d5f059c5-4e74-494b-aeaf-ef1611f0f5a1.png`。
+
+實際提示詞：
+
+~~~text
+Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 错拍競跑衣 asymmetrical medieval folk festival competition outfit, a humorous delayed-action runner's outfit. Apricot yellow, pomegranate red, sage, beige brown; elastic wool, canvas and hemp ties. Silver-lavender long hair two soft braids running behind ears, maintain length; apricot textile headband with two tails of different length. Cream-yellow high-neck diagonal shoulder wrap fastening at right hip, fitted waist. Two red textile bands fix the two trouser legs into visibly different amounts of fabric, one fuller puff and one fitted hose, both actual legs anatomically equal length. Sage green knee guards stitched diagonally, thin brown lace-up soft shoes. Two offset buckles, offset wrist bands, two small fixed waist flags with different lengths. No magic effect.
+~~~
+
+## 02-male｜首次及最後自檢 B/B
+- M3瀏海、臉部辨識保持，青色霧面短雨外套、透明拖尾腰罩、灰褲、橙棕靴具高度服裝差異。帽頂最低可見距邊0px、alpha≥128距3px，實看帽體弧形完整未截切；不為邊距重新生成。
+- 首次請求實際耗時（含排隊）：120.872秒。
+- 原生PNG：1,849,990 bytes，1024×1536，RGBA；alpha (0, 254)，alpha≥8 bbox=(256, 0, 741, 1516)，alpha≥128 bbox=(257, 3, 740, 1516)。
+- 原圖 SHA-256：`4af853a916647a29fc21454da7147f7b3c31dbc2e59808d423c65475fbe1a760`。
+- 原始輸出來源：`/workspace/scratch/8b2e2125c72e/generated_images/exec-5f205576-78e8-4d36-8ab8-2293742f7c94.png`。
+
+實際提示詞：
+
+~~~text
+Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 拖尾晴雨衣 contemporary Dutch urban waterproof excursion garment, not a fantasy medieval coat. Smoky silver, lake teal, vivid orange. Silver-gray fringe remains visible beneath small upturned brim cap worn back. Lake teal short matte nylon rain jacket, a conspicuously thin clear polyester overskirt/waterproof waist guard, sharply shorter in front and hanging longer behind, transparent through material with visible rain-stripe seams of differing length down shoulders, silver tint. Gray straight trousers and orange-brown short rain boots. Two tiny glass raindrop details earrings and sleeve buttons. Clear fabric has no captured rain or magic; preserve garment shape and material, never expose underwear.
+~~~
+
+## 02-female｜首次及最後自檢 B/B
+- F3銀紫髮低束、容貌與身形一致，煙銀雨裙、青腰帶、橙雨靴及透明拖尾明確；前襬略高於及膝描述，但內搭僅露短防雨褲邊、非內衣，後襬接近及膝，符合核心前短後長設計。
+- 首次請求實際耗時（含排隊）：48.457秒。
+- 原生PNG：1,804,446 bytes，1024×1536，RGBA；alpha (0, 254)，alpha≥8 bbox=(259, 19, 745, 1513)，alpha≥128 bbox=(259, 22, 745, 1512)。
+- 原圖 SHA-256：`5eea3f5712493f2f07830dda757f503fd6eedb37f91bdc444173046d380fd983`。
+- 原始輸出來源：`/workspace/scratch/8b2e2125c72e/generated_images/exec-ba0683a1-2248-4009-b878-7091d1f5d3ae.png`。
+
+實際提示詞：
+
+~~~text
+Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 拖尾晴雨衣 contemporary Dutch urban waterproof outing garment, not fantasy medieval. Smoky silver, lake teal, vivid orange; matte nylon and transparent polyester. Silver-lavender long hair tied low with a long tail, face uncovered. Tiny transparent visor brim with hood worn back; smoky silver hooded knee-length rain dress with clear polyester outer hem shorter in front, extended rear hem; lake teal belt and discreet grey waterproof modest inner shorts, no underwear exposed. Orange patchwork knee-high waterproof boots. Shoulder rain-stripe seams of different lengths, tiny pair of glass raindrop earrings and sleeve buttons. Clearly realistic translucent fabric over modest opaque material. No actual falling rain or magic effects.
+~~~
+
+## 03-male｜首次及最後自檢 A/A
+- M3臉與銀髮辨識度穩定，琥珀胭脂茶褐霜白交領長片、三層同向錯弧、雙紗與絲絨對比明確，收藏工藝可讀，完整皮靴。
+- 首次請求實際耗時（含排隊）：83.757秒。
+- 原生PNG：1,880,305 bytes，1024×1536，RGBA；alpha (0, 254)，alpha≥8 bbox=(273, 11, 741, 1515)，alpha≥128 bbox=(274, 14, 740, 1514)。
+- 原圖 SHA-256：`ffcaaf5e1a40648ea4e0118773589097c4ee37102aee326261a7fb6f6b3e6421`。
+- 原始輸出來源：`/workspace/scratch/8b2e2125c72e/generated_images/exec-dbddb9ef-dfe4-4885-b342-67c70bc4d55c.png`。
+
+實際提示詞：
+
+~~~text
+Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 餘暉三疊, advanced collectible Korean traditional folded wrap garment combined with contemporary couture pleating. Amber, rouge, tea-brown, frost white; ombré silk velvet, layered chiffon, wool yarn. Warm silver short hair tidy without hat. Frost-white short wrap-collar shirt, three FIXED layered long curving pleated panels sweeping from the right waist to the left side, in same direction but three visible different lengths and gradated colors, each rich amber, rouge, tea brown, like a static echo of step. Tea-brown long slim trousers visible and amber leather boots. One subtle half-ripe fruit shaped clasp. No clock gears, no hands, no floating mystical echoes or duplication; the layers are actual materially attached draped textile craftsmanship. Elegant prestige collectible, silhouette distinct from other two.
+~~~
+
+## 03-female｜首次及最後自檢 A/A
+- F3核心五官、瞳色、銀紫長髮、自然身形維持；三疊錯弧裙、琥珀腰線、霜白細領、半熟果釦精緻且完整，裙下咖色靴露出，深淺底無明顯殘色。
+- 首次請求實際耗時（含排隊）：216.055秒。
+- 原生PNG：2,108,571 bytes，1024×1536，RGBA；alpha (0, 254)，alpha≥8 bbox=(202, 16, 758, 1518)，alpha≥128 bbox=(203, 17, 758, 1518)。
+- 原圖 SHA-256：`9598c7ca2079eb51607a9cc76018afdeccbb525c67e4e2017de4a5a050bd5f36`。
+- 原始輸出來源：`/workspace/scratch/8b2e2125c72e/generated_images/exec-8b3b6383-1031-4c6d-b1c2-484ea38a8217.png`。
+
+實際提示詞：
+
+~~~text
+Create a NEW single full-body front-facing transparent RGBA portrait sprite for the fantasy academy RPG, directly referencing the precise attached LOCKED player mother image only. Preserve unmistakably the exact same person: face bone structure, feature placement, gray-blue eyes, base silver hair color, skin tone, 18–20 youthful adult appearance, natural realistic head/body proportions, natural relaxed expression, refined semi-realistic Japanese fantasy illustration paint, textile detail. Replace the entire outfit according to design, not face or body. Standing relaxed, empty anatomically complete hands visible, all head/hair/headgear, arms, both shoes and every cloth tip fully within canvas. Keep 3% long-edge transparent safety margin around topmost accessory and shoe soles, with side margins as needed, preserve normal height not disproportionately small. Portrait 2:3, true transparent alpha outside the person, no matte, fog, floor shadow, frame, text, logos, watermark, other objects or characters. Keep human leg length equal and ordinary. Design: 餘暉三疊, advanced collectible Korean traditional folded garment combined with contemporary couture pleating. Amber, rouge, tea-brown, frost white; ombré silk velvet, layered chiffon, wool yarn. Long silver-lavender hair beautifully gathered behind, still visibly long, one tiny rouge hair comb. Frost-white slender collar and amber high waist. Three FIXED sweeping arc-shaped pleated long skirt layers flowing from right waist toward left, each visibly different length, color and opacity; graded amber to rouge to tea-brown, sculptural drapery like static step echoes. Fixed ankle-length inner layer, both coffee-colored shoes visible. Subtle half-ripe fruit clasp. No clock gears, animated effect, time clones, or floating pieces. Premium craft collectible; preserve recognizably F3 and natural consistent body.
+~~~
+
+## 獨立美術審查紀錄
+
+## 03 獨立美術審查（獨立單元 batch2_review_a）
+
+未參與生成、不讀生成者自評。事前讀取封版之兩院README、共同規範、母體紀錄，實看M3/F3及01-01、18-01、25-02、32-01代表NPC。現行候選來源逐張實際看原PNG的深淺底、全身與母體局部臉部對照、手足、透明邊；另建立六圖院內比較（同母體及男女主題）。
+
+準備約12:20起；各張實際審查時間見表，完成：12:27:11 (UTC+8)。本階段兩院審查穿插，不能加總為整批牆鐘耗時。
+
+|造型|性別|首次|最終|觀看紀錄時間|具體理由|
+|---|---|---|---|---|---|
+|01|male|A|A|12:25:42|M3臉與暖銀髮體態一致；雙色斜帽、米麻交領、紅織帶、雙扣與旗垂、鼠尾草緊褲與杏紅膝球褲明確異形同長肢體，手全且鞋完整。深淺底輪廓乾淨，頭帽留白偏窄但實體未裁。可用。|
+|01|female|A|A|12:25:49|F3灰藍眼、原頷線與銀紫長髮保持，雙編髮與長短杏帶、斜覆米色衣片、石榴袖帶、異體量褲管與同長雙腿、鼠尾草雙膝補布與旗幟均清楚；自然手足、無裁切、暗淺底乾淨。男女同主題不同襟法且民俗織紋一致。|
+|02|male|B|B|12:25:58|原M3臉／短髮辨識保留，透明小帽、湖青短防雨外套、橘色拉繩內襯、煙銀前短後長透明材質尾片、灰長褲及橘短雨靴完整。尾片有實際透明質感及前後長短差；帽頂α≥8觸畫布、α≥128距約3像素，頂弧仍可見但留白實在偏窄；手鞋均完整，不須僅因留白重抽。|
+|02|female|B|B|12:26:07|F3銀紫低束長髮、眼色、五官及年齡一致；煙銀連帽雨裙及前短後長透明尾片、湖青腰帶、橘色細條與高雨靴有自然穿著工藝，異於男性腰部獨立罩片。灰短褲略從透明前裙可辨，頭部小帽簷未呈現，衣色亦稍偏暖灰，均為非核心視覺微差；手足完整、透明邊乾淨，無重大問題。|
+|03|male|A|A|12:26:15|M3原髮臉眼、身形及自然站姿保留；霜白交領短袖襯、琥珀胭脂雙色絲絨繡工、右腰果形扣牽引三層錯位薄紗弧擺、茶褲及秋色靴完整。衣紋垂勢自然，薄紗無誤作殘影分身或魔法光暈，手足清楚、無重大透明瑕疵。|
+|03|female|A|A|12:26:24|F3五官／眼色／長銀紫髮完整保留，淡赭紅絨短褂、霜白交領、果形扣及琥珀高腰帶，三段杏、胭脂、茶漸層大弧薄紗疊裙，內霜白及踝裙與咖啡靴可辨，形成合理同主題高階工藝。裙幅及雙手都完整，未見角色漂移或異常透明殘邊。|
+
+### 院內橫向/男女配對
+
+競跑款異寬同長雙腿剪裁，短帽和旗幟民俗織造；晴雨現代機能款有透明長後尾與橘／青色亮點；餘暉進階為三色分層斜弧薄紗＋交領絨布、果扣，高階工藝而非雨尾重複。男女競跑各自異形剪裁，雨裝為男短衣獨立腰罩與女束腰連雨裙，餘暉為男三層單側腰披配褲與女連續及踝裙。六圖與母體並排確認五官／年齡／身形未漂移；三主題文化、時代、材料、剪裁有實質差別。進階的暖漸層和優雅垂勢比兩個一般款更像收藏主題。首次六圖與最終PNG逐檔cmp完全相同。
+
+首次與最終評級A4／B2／C0／D0；無必要局修、重製。B為具體可接受輕微不足，無需追求全A而變更合格作品。住宅實景及正式WebP技術驗收由其他獨立工作單元承接，不在此宣稱完成。
+
+## 住宅合成與正式技術驗收
+
+主協調者實看6張原PNG/正式WebP深淺底前後對照、03／10各六張、37追加02男女半透明雨罩，共14張通過。錯拍左右不同褲腿、餘暉層疊衣及雨罩在亮室內及暗暖夜底均可辨，37海宅冷灰地板上透明下襬邊緣和橘靴清楚，無異常殘留或遮蓋；03男帽與雨衣罩式剪裁實際不影響臉、人體比例與足端，無越界、不需調整58%／50%／93%。原生PNG與正式WebP的視覺、Alpha零差異、格式尺寸、容量雜湊均合格，非實機驗證。
+
+
+## 院別統計
+
+首生6、局修0、重製0、工具失敗0；初次自檢A3/B3/C0/D0、最終自檢A3/B3/C0/D0；獨立初審A4/B2/C0/D0、終審A4/B2/C0/D0。初次生成合格率100.00%。原PNG 11,534,085 bytes，WebP 1,724,080 bytes；12張基本住宅合成加2張追加，共14。生成單元實際起止2026-12-26T04:20:35.540Z～2026-12-26T04:26:08.040196+00:00，其餘時間見上述原始紀錄與整批統整。平行工作不加總為牆鐘。六張合格正式匯入；等待外部複核及使用者裁決。
