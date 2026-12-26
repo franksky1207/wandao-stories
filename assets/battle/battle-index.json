@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；206完成／136待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；212完成／130待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -11077,7 +11077,7 @@
     {
       "id": "battle-player-29-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/29/01/male-battle.webp",
       "name": "鹽路郵衣",
       "academy": "29",
@@ -11089,12 +11089,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        17,
+        17,
+        378,
+        873
+      ],
+      "anchor": {
+        "x": 214.5,
+        "y": 837
+      },
+      "shadow": {
+        "width": 0.765706,
+        "height": 0.099766,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          116,
+          869
+        ],
+        [
+          313,
+          805
+        ]
+      ],
+      "anchor_note": "紅白長條紋背心、青衣袖褲、圍巾與中腰扣和棕鞋均忠實，斜背方向與身高一致。",
+      "floating_offset": 0,
+      "width": 395,
+      "height": 890,
+      "format": "WebP",
+      "bytes": 124058,
+      "sha256": "9a7f8e8e2e61aa4757eefd4773f85dbaffee499ce4448c5c3de2b45bac83a24a",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "1fdf3af96e39eb8b85f6eaf2b7b4791b6a635271849c22b2971452e1d1e935ac",
+        "crop": [
+          0,
+          0,
+          598,
+          887
+        ],
+        "normalized_png_sha256": "05551ec8905edb69b4ab66b59514ac2da6f8c51c9cef1b03b8faf48f5e082dfd",
+        "evidence": "WanDao-Battle-29-male.zip",
+        "evidence_sha256": "53b88082126da2acf9d3b0ce6c4b252fe388cf8e09190d6f3327f2fa8f7c2855",
+        "candidate_sha256": "9a7f8e8e2e61aa4757eefd4773f85dbaffee499ce4448c5c3de2b45bac83a24a"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紅白長條紋背心、青衣袖褲、圍巾與中腰扣和棕鞋均忠實，斜背方向與身高一致。"
     },
     {
       "id": "battle-player-29-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/29/01/female-battle.webp",
       "name": "鹽路郵衣",
       "academy": "29",
@@ -11106,12 +11164,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        20,
+        20,
+        420,
+        1009
+      ],
+      "anchor": {
+        "x": 247.5,
+        "y": 981.5
+      },
+      "shadow": {
+        "width": 0.8375,
+        "height": 0.098589,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          130,
+          1008
+        ],
+        [
+          365,
+          955
+        ]
+      ],
+      "anchor_note": "磚紅短身衣、青白直條長裙、青短靴及低長辮綠巾忠實，保留首生。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 440,
+      "height": 1029,
+      "format": "WebP",
+      "bytes": 151536,
+      "sha256": "64a986d994424a79283a3ab1cdd91f8febdb711685692812bca8ca78c183fbcd",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "b6ba3f16eae8f06a8068e5b505c172a613253014c11947e8a4d09db9a929ac30",
+        "crop": [
+          0,
+          0,
+          509,
+          1024
+        ],
+        "normalized_png_sha256": "91577d1cd1f143201ac3a32467552474eb74179da5da721d84c6688ea084d485",
+        "evidence": "WanDao-Battle-B3-29-female.zip",
+        "evidence_sha256": "c1821042d832b6420c4f5eaadc0ba8715f1c38f0d045efd11f56163f004d8fcd",
+        "candidate_sha256": "64a986d994424a79283a3ab1cdd91f8febdb711685692812bca8ca78c183fbcd"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "磚紅短身衣、青白直條長裙、青短靴及低長辮綠巾忠實，保留首生。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-29-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/29/02/male-battle.webp",
       "name": "斜斜掛個招牌",
       "academy": "29",
@@ -11123,12 +11239,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        17,
+        17,
+        373,
+        872
+      ],
+      "anchor": {
+        "x": 211.5,
+        "y": 837
+      },
+      "shadow": {
+        "width": 0.773371,
+        "height": 0.097515,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          113,
+          868
+        ],
+        [
+          310,
+          806
+        ]
+      ],
+      "anchor_note": "黑白黃色塊幾何不對稱西式短衣保留正面語言，朱紅長褲黑鞋完整，無不必要裝飾。",
+      "floating_offset": 0,
+      "width": 390,
+      "height": 889,
+      "format": "WebP",
+      "bytes": 102536,
+      "sha256": "28d91f9c3451ed3005dc4126d1c98b7bbb185298a1acb059351b2ec2f97ef64e",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "1fdf3af96e39eb8b85f6eaf2b7b4791b6a635271849c22b2971452e1d1e935ac",
+        "crop": [
+          598,
+          0,
+          1150,
+          887
+        ],
+        "normalized_png_sha256": "57c3943084df9e3e62d5df3d2246d6fbfb232f401819dce01cb2b47ee1cc08b9",
+        "evidence": "WanDao-Battle-29-male.zip",
+        "evidence_sha256": "53b88082126da2acf9d3b0ce6c4b252fe388cf8e09190d6f3327f2fa8f7c2855",
+        "candidate_sha256": "28d91f9c3451ed3005dc4126d1c98b7bbb185298a1acb059351b2ec2f97ef64e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "黑白黃色塊幾何不對稱西式短衣保留正面語言，朱紅長褲黑鞋完整，無不必要裝飾。"
     },
     {
       "id": "battle-player-29-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/29/02/female-battle.webp",
       "name": "斜斜掛個招牌",
       "academy": "29",
@@ -11140,12 +11314,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        19,
+        19,
+        414,
+        988
+      ],
+      "anchor": {
+        "x": 245,
+        "y": 950
+      },
+      "shadow": {
+        "width": 0.781646,
+        "height": 0.117239,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          140,
+          985
+        ],
+        [
+          350,
+          915
+        ]
+      ],
+      "anchor_note": "黑白黃朱大色塊短A字裙及白短襪黑鞋、背束長銀髮與方夾完整，保留首生。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 433,
+      "height": 1007,
+      "format": "WebP",
+      "bytes": 106938,
+      "sha256": "8b030ace2793ed4f69c5988b8bf635aa14aff7819dbb2f6ddfcf5dff2a46d2ac",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "b6ba3f16eae8f06a8068e5b505c172a613253014c11947e8a4d09db9a929ac30",
+        "crop": [
+          509,
+          0,
+          999,
+          1024
+        ],
+        "normalized_png_sha256": "87f780c076a05d38124db16a9b4b95ac68bc5d4615c1b33024a743738f20c6d9",
+        "evidence": "WanDao-Battle-B3-29-female.zip",
+        "evidence_sha256": "c1821042d832b6420c4f5eaadc0ba8715f1c38f0d045efd11f56163f004d8fcd",
+        "candidate_sha256": "8b030ace2793ed4f69c5988b8bf635aa14aff7819dbb2f6ddfcf5dff2a46d2ac"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "黑白黃朱大色塊短A字裙及白短襪黑鞋、背束長銀髮與方夾完整，保留首生。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-29-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/29/03/male-battle.webp",
       "name": "八面遠聲",
       "academy": "29",
@@ -11157,12 +11389,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        17,
+        17,
+        411,
+        872
+      ],
+      "anchor": {
+        "x": 210.5,
+        "y": 827.5
+      },
+      "shadow": {
+        "width": 0.730152,
+        "height": 0.105702,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          110,
+          862
+        ],
+        [
+          311,
+          793
+        ]
+      ],
+      "anchor_note": "八區經絣織面以茜紅蜜金靛青苔綠等區塊換向，寬袖與長外袍不簡化、深藍寬褲織邊和苔綠鞋留存；頭束露出側額，後部自然被頭髮擋。",
+      "floating_offset": 0,
+      "width": 428,
+      "height": 889,
+      "format": "WebP",
+      "bytes": 145234,
+      "sha256": "52c03a8392efa783984a4c82d4536d92038d2145f9b82aaeeb487d9538291cb8",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "1fdf3af96e39eb8b85f6eaf2b7b4791b6a635271849c22b2971452e1d1e935ac",
+        "crop": [
+          1150,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "af306e223816da3753f0d063730a1b3e9fe3f96e6ea552ae3914e1f335e7a19a",
+        "evidence": "WanDao-Battle-29-male.zip",
+        "evidence_sha256": "53b88082126da2acf9d3b0ce6c4b252fe388cf8e09190d6f3327f2fa8f7c2855",
+        "candidate_sha256": "52c03a8392efa783984a4c82d4536d92038d2145f9b82aaeeb487d9538291cb8"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "八區經絣織面以茜紅蜜金靛青苔綠等區塊換向，寬袖與長外袍不簡化、深藍寬褲織邊和苔綠鞋留存；頭束露出側額，後部自然被頭髮擋。"
     },
     {
       "id": "battle-player-29-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/29/03/female-battle.webp",
       "name": "八面遠聲",
       "academy": "29",
@@ -11174,7 +11464,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-3"
+      "batch": "batch-3",
+      "visible_bbox": [
+        20,
+        20,
+        414,
+        997
+      ],
+      "anchor": {
+        "x": 240,
+        "y": 968.5
+      },
+      "shadow": {
+        "width": 0.808376,
+        "height": 0.086965,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          130,
+          989
+        ],
+        [
+          350,
+          948
+        ]
+      ],
+      "anchor_note": "寬方領茜粉靛青經絣上衣、深靛長筒裙的連續苔綠蜜金下緣及紅織帶鞋，背辮完整，保留首生。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 434,
+      "height": 1017,
+      "format": "WebP",
+      "bytes": 142046,
+      "sha256": "21f06892e5db54dfc6ed57106e9bbf84ffeca4f251248288bb5430fe008a1481",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "b6ba3f16eae8f06a8068e5b505c172a613253014c11947e8a4d09db9a929ac30",
+        "crop": [
+          999,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "3b546aed4b2849aa32eea879d968c42414c382c0988dfc1d29a66638c5b18087",
+        "evidence": "WanDao-Battle-B3-29-female.zip",
+        "evidence_sha256": "c1821042d832b6420c4f5eaadc0ba8715f1c38f0d045efd11f56163f004d8fcd",
+        "candidate_sha256": "21f06892e5db54dfc6ed57106e9bbf84ffeca4f251248288bb5430fe008a1481"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "寬方領茜粉靛青經絣上衣、深靛長筒裙的連續苔綠蜜金下緣及紅織帶鞋，背辮完整，保留首生。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-30-01-male",
