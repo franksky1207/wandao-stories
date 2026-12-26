@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items登記實際存在且驗證可解碼素材。2026-12-26 14:28:33第六批外部A、13張B全部接受；六批240張正式學院造型量產全部正式結案（40院、120款，A193／B47／C0／D0，482張正式素材共172,998,024 bytes）。已授權全校240張正式橫向美術研究；不生成或修改圖片，第七階段尚未正式結案，改善須另待使用者裁決。 所有482張圖片及其技術資料不變；配置索引不鎖定遊戲執行schema。",
+  "purpose": "items登記實際存在且驗證可解碼素材。2026-12-26 18:33使用者正式採用方案B，授權Dot以OpenAI ImageGen重做28張（原14＋新增14；新舊獨立擇優，不強制替換）。Antigravity 11張已退役，原482張與159e9a9323307dd9897652373360a9a95ae878df逐一SHA-256一致，共172,998,024 bytes。施工0／28，第七階段未結案。 配置索引不鎖定遊戲執行schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -9960,23 +9960,23 @@
       "gender": "male",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 209828,
-      "sha256": "6ca21142d7009c53ccc3da0e73b505858e5e9e41e8bbed9a787f3cd73a02ac96",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 216096,
+      "sha256": "8169f0daf0190b5d8835b3ec98803e150652fe1ece1c32f1228b2890ddfe19ba",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1603150,
-        "originalSha256": "d4b2f46e40b43de441c7e53ddb74af65c5af52a9c8852346c52e4848f5cb2b24",
+        "originalBytes": 1695898,
+        "originalSha256": "abb689455f4ca8cf230dcc2b64f7b9587b7fc3931156727ca1fcfdeb4b36197d",
         "designCommit": "3ff86299f2ce506b64223320fbb3dedd734dc5b9",
         "designPath": "assets/outfits/01/README.md",
         "referencePath": "assets/outfits/00/male-front.webp",
         "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；首生採用。原PNG及視覺驗收證據保存在私人Library，非正式Git素材。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -9987,11 +9987,11 @@
         "exact": true
       },
       "artReview": {
-        "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "grade": "B",
+        "decision": "adopt_trial_candidate",
         "basisCommit": "3ff86299f2ce506b64223320fbb3dedd734dc5b9",
         "report": "assets/outfits/01/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：R2結構改善：腰側扁平衣片改為立體珊瑚紅／鈷藍藤骨與真正側方透空三角，深淺底與住宅03實證背景穿透，M3臉與比例穩定。"
+        "note": "M3穩定，斜肩禮衣、實接肩腰硬骨與木扣、腰片墨藍褲；腰骨架透空較低調、捲袖稍近初始母體，仍具收藏特色，B可採。 PNG與WebP Alpha逐像素一致，四住宅實景離線合成通過；ChatGPT外部A、使用者2026-12-26 12:18:46正式接受全部3張B並結案，不補修。"
       }
     },
     {
@@ -10180,23 +10180,23 @@
       "gender": "female",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 225466,
-      "sha256": "e2e80a86a3c625b7c95a3006feda3e4295ce6f557c94856d805eed000545072e",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 238400,
+      "sha256": "38fca0b4ee61127c77e8be1242588490c481e3a46e97251f596115e237ef913e",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1688432,
-        "originalSha256": "40b418978516e4ae47eb2789edb42cc96974f67e8a916c8776af6ea3b1e7a37b",
+        "originalBytes": 1805422,
+        "originalSha256": "1dda4d44569ade2c7e5fcf199712a2c019a127b7fd8c6b37dca38b63f87b9777",
         "designCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
         "designPath": "assets/outfits/05/README.md",
         "referencePath": "assets/outfits/00/female-front.webp",
         "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及修正見院別README，原PNG及視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -10208,10 +10208,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
         "report": "assets/outfits/05/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：R1+H1改善：卵石口袋外縫加厚、大小石扣對比清楚，單側辮改為雙股後低鬆束、兩側肩後露短段長尾。"
+        "note": "F3臉與側辮自然，陶橘方領短衫、圓袋、青瓷A裙忠實，剪裁自然。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A、使用者2026-12-26 12:36:32正式接受8張B並結案，原圖不補修。"
       }
     },
     {
@@ -10444,23 +10444,23 @@
       "gender": "female",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 230586,
-      "sha256": "443ce027ad1823ea8460948383165d038c07e373bf47257e46af0d4059cf8315",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 246360,
+      "sha256": "9652d21b881f85e8ab378b97e19921c8dca4e8cb59fd83ce23747e151035f829",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1764244,
-        "originalSha256": "efc9ea9a6e700c536c3f0a12d3a6c063f60ff4d2e8943fa766a7482aa4acf795",
+        "originalBytes": 1800885,
+        "originalSha256": "458b547b081d39e6ccc47056c9a4644b43a898782434a78495460ed368233b01",
         "designCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
         "designPath": "assets/outfits/02/README.md",
         "referencePath": "assets/outfits/00/female-front.webp",
         "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及修正見院別README，原PNG及視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -10471,11 +10471,11 @@
         "exact": true
       },
       "artReview": {
-        "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
         "report": "assets/outfits/02/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：H1髮型改善：側披長浪乾淨收進後頸軟囊並露出細長編尾，透明頭罩與背包尺寸完整保留。"
+        "note": "F3原骨相、灰藍眼、銀紫髮和年齡相容，露面透明罩、偏石墨連身密織服、斜跨霜白結構與酸橙細點、圓胸表、厚肘膝與厚底艙靴構成獨立女性剪裁而非換頭男裝。手套清楚，深淺底輪廓完整；髮尾束法略偏鬆散而非原案嚴格袋裝，帽頂距畫布僅約4–7像素，兩處輕微不足不影響人物辨識和核心設計，可用。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A、使用者2026-12-26 12:36:32正式接受8張B並結案，原圖不補修。"
       }
     },
     {
@@ -10708,23 +10708,23 @@
       "gender": "female",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 235842,
-      "sha256": "c80a5577dbc44e076787bc47a7fad353904bd2a19c5bfc4a86a4f3c57c4a7650",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 256308,
+      "sha256": "24932cdad5f75aaba434a03f9bdf56b3b5d6117683875d05688a681d900bc7df",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1733221,
-        "originalSha256": "3b666f789246e5734d87774e675af46fd672dc513e3b0e419f367d70d656336c",
+        "originalBytes": 1804446,
+        "originalSha256": "5eea3f5712493f2f07830dda757f503fd6eedb37f91bdc444173046d380fd983",
         "designCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
         "designPath": "assets/outfits/03/README.md",
         "referencePath": "assets/outfits/00/female-front.webp",
         "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及修正見院別README，原PNG及視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -10735,11 +10735,11 @@
         "exact": true
       },
       "artReview": {
-        "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
         "report": "assets/outfits/03/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：R1+H1改善：改為低馬尾長背束，青腰帶透明帽口外緣清楚露出，煙銀透明雨衣半透疊層完整保留。"
+        "note": "F3銀紫低束長髮、眼色、五官及年齡一致；煙銀連帽雨裙及前短後長透明尾片、湖青腰帶、橘色細條與高雨靴有自然穿著工藝，異於男性腰部獨立罩片。灰短褲略從透明前裙可辨，頭部小帽簷未呈現，衣色亦稍偏暖灰，均為非核心視覺微差；手足完整、透明邊乾淨，無重大問題。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A、使用者2026-12-26 12:36:32正式接受8張B並結案，原圖不補修。"
       }
     },
     {
@@ -11588,23 +11588,23 @@
       "gender": "female",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 187098,
-      "sha256": "992d5415474963bb5ddfc8fdd3de6b450d3356c0fe0eebc7e3043572acdc5847",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 194218,
+      "sha256": "e97639028c377814254e5cf56420c34d947d3124731f49fde2837850ea84b54d",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1587096,
-        "originalSha256": "dcee9173238ccfb0b84535e867433e9d057511a9a8aa68e552a5016794366f39",
+        "originalBytes": 1625053,
+        "originalSha256": "5e5d9385504b0a37b9b6f976b99b89d0e71063ee184585b51687d4ac12cc7abc",
         "designCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
         "designPath": "assets/outfits/08/README.md",
         "referencePath": "assets/outfits/00/female-front.webp",
         "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG及視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -11616,10 +11616,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
         "report": "assets/outfits/08/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：H1髮型改善：黑絨銀白緞水滴斜裁禮服100%保留，側披長浪移至後枕低束＋背後長彎尾，肩頸線更俐落。"
+        "note": "F3原灰藍眼、淡銀紫髮及窄頷保持，低束髮與銀髮帶不遮正面；黑絨V領長袖、銀白緞連續水滴曲面、銀黑中低跟包趾鞋精緻，男短燕宴衣與女斜裁裙同吸反光工藝卻截然不同衣體；手足、邊界完整，沒有光效或裝飾堆砌。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A；使用者2026-12-26 12:56:53正式接受全部6張B並結案，不補修。"
       }
     },
     {
@@ -12072,23 +12072,23 @@
       "gender": "male",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 212724,
-      "sha256": "5db9075e14bb0c0c63340cffd0602169794778eaec8653af1af83e002b8bdf89",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 225374,
+      "sha256": "324e22867e9e645002625363be82f11485e538430ed32f85d4854a7640c47aa6",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1611935,
-        "originalSha256": "c3b6170045df485a9814086877df9d8bfd428d39027dca2eda3f3e04a432e8ea",
+        "originalBytes": 1686887,
+        "originalSha256": "69b8a6d0227f2f2d89c14e003e401d6d35cf7e38d63835148ad3411f70123f33",
         "designCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
         "designPath": "assets/outfits/10/README.md",
         "referencePath": "assets/outfits/00/male-front.webp",
         "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG及視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -12100,10 +12100,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "5fca2794ce99ba948b7f8aea44daa9388535371b",
         "report": "assets/outfits/10/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：R2結構改善：肩胸薄片擴為連續漸疏珠母薄鱗至錦腰，銀鱗透明薄邊與銀至琥珀漸層清晰細緻，無護甲或長尾。"
+        "note": "薄珠母銀鱗自肩到腰轉琥珀，單向垂片不同02厚鉤織，灰青高領織錦非重甲，M3髮梳略蓬但精緻，完整身形。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A；使用者2026-12-26 12:56:53正式接受全部6張B並結案，不補修。"
       }
     },
     {
@@ -14668,23 +14668,23 @@
       "gender": "female",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 202310,
-      "sha256": "eba1e98ee6287aed83937e1fe5f82cfbd836ea18ee28f17f1af382e56b4e4005",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 210440,
+      "sha256": "3265c6a2bf022a881912f5edc1b453726c13db3527a9ede5c1a9ce6f92095438",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1623682,
-        "originalSha256": "b95d3b4547e91f0b42ee67fb7d611e73c1866524b7f8d7fbd6a6574ddad030ac",
+        "originalBytes": 1640533,
+        "originalSha256": "16ef135dc20ca4e7c51c00f5fcdcc11dde8b42a0878c8f4696d8c117289a188b",
         "designCommit": "90c69d6ef115167b7a6d0a66265ed5571c9135b3",
         "designPath": "assets/outfits/17/README.md",
         "referencePath": "assets/outfits/00/female-front.webp",
         "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -14695,11 +14695,11 @@
         "exact": true
       },
       "artReview": {
-        "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "90c69d6ef115167b7a6d0a66265ed5571c9135b3",
         "report": "assets/outfits/17/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：R1+H2改善：銀白織線線徑與花扣止點更清晰，後髮整理為居中清鬆低辮，簡約針織連衣裙未改。"
+        "note": "杏白圓領袖、深藍綠長針織裙及肩腰銀線小花、深莓靴清楚；較簡約低調符合寂聲庭，內衫層次略弱、髮束合理且F3可辨，合格。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A；使用者2026-12-26 13:31:07正式接受全部8張B並結案，不補修。"
       }
     },
     {
@@ -15240,23 +15240,23 @@
       "gender": "male",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 274760,
-      "sha256": "b93eb541694d4394fbd1b28425db921aa07921728489add232a57f83d8afbd89",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 349842,
+      "sha256": "d3c93f3b2e6d5e936579125e58e2755b5307a6a5b7c417cc7e4f90afaa11f221",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1821559,
-        "originalSha256": "9741278e004a706dbb89266031038f5ca8f304a66e5f1f26adab9cd0bdb41e7e",
+        "originalBytes": 2023928,
+        "originalSha256": "52d9c5e60b9ba21c87e37000b03b9ef3555f31f892670dbf6edc094d3f8f6220",
         "designCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
         "designPath": "assets/outfits/22/README.md",
         "referencePath": "assets/outfits/00/male-front.webp",
         "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -15268,10 +15268,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
         "report": "assets/outfits/22/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：R2結構改善：胸中央五段織面由窄至寬放展至腰底，與雙腿孔雀青寬褲真實褶面連續對應，男女配對一致。"
+        "note": "梅紅短領織衣、淡金中心和青藍前幅等五段節褶、腕收束、孔雀青大褶雙褲腿與刺繡鞋完整。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A；使用者2026-12-26 14:01:59正式接受全部9張B並結案，不補修。"
       }
     },
     {
@@ -15284,23 +15284,23 @@
       "gender": "female",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 319190,
-      "sha256": "84965778fccfebfbf85278176fb1679f481512f3eb7d9d093d3423ab0bc1d28d",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 392804,
+      "sha256": "9790414c9a19dbf59956b046bfdb0a8e77910dcd87600680788fe266a755b125",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1978870,
-        "originalSha256": "f3a8d9e3dcb15c4132a32791ea7294d1cd9c5664a75e37963ae9fc99c4eb349b",
+        "originalBytes": 2222139,
+        "originalSha256": "c39b913efeac19cce26eb5b16d819112ffe9f87ed79fd7ad68063558a8692269",
         "designCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
         "designPath": "assets/outfits/22/README.md",
         "referencePath": "assets/outfits/00/female-front.webp",
         "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -15312,10 +15312,10 @@
       },
       "artReview": {
         "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
         "report": "assets/outfits/22/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：R2結構改善：頸下五段窄褶腹部漸展並以自然明暗與漸層色界連續接入下身寬褲裙褶面，無硬花瓣架。"
+        "note": "朱梅方領上衣色織前褶、寬袖收腕、孔雀青寬裙褲真左右兩腿分離，薑黃鞋、半編後披F3天然髮色及身分保持。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A；使用者2026-12-26 14:01:59正式接受全部9張B並結案，不補修。"
       }
     },
     {
@@ -15768,23 +15768,23 @@
       "gender": "male",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 239758,
-      "sha256": "6dbedf936c9657a48fab18a34ce3fa3cacf55108b5e6ec689e6ec10731448670",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 259086,
+      "sha256": "16f4bc83e6fc891edbba36327e2f87cd06b3a1fb5dc8f505b02b039b0c1b4ed5",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1781111,
-        "originalSha256": "688e509b9471f7b52b3e37273f64191f5bd275ed18b8ae84403d35a56fff8403",
+        "originalBytes": 1865061,
+        "originalSha256": "015bbd058980273362e488672045759bc2c65a6141637bfefd62c77b28877418",
         "designCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
         "designPath": "assets/outfits/25/README.md",
         "referencePath": "assets/outfits/00/male-front.webp",
         "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -15795,11 +15795,11 @@
         "exact": true
       },
       "artReview": {
-        "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "c27e653e7a0a4724d47090c00a206347a1a771fb",
         "report": "assets/outfits/25/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：R2結構改善：胸部主流線內明確分出三種織密度（網孔、斜紋浮線、密織）藍青同色層級，橙雙密袖與鞋褲接續保留。"
+        "note": "青藍弧形針織、橙肘帶、石墨收腳褲具無縫機能服輪廓，織密度分區較細微、近現代休閒感較多，仍忠實不透明編織核心。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A；使用者2026-12-26 14:01:59正式接受全部9張B並結案，不補修。"
       }
     },
     {
@@ -20256,23 +20256,23 @@
       "gender": "male",
       "view": "front",
       "format": "WebP",
-      "width": 832,
-      "height": 1248,
-      "bytes": 264312,
-      "sha256": "02844d532bee0326fc3851f5df01235e59bc6f14aa79872bab884eff084cd591",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 350316,
+      "sha256": "acf2bbcb319f323875de337c0ac996b82f798688d4ba5860cee0f79d8ee1bed0",
       "status": "formal_art_review_completed",
-      "reviewStatus": "second_round_same_worker_passed_pending_external",
+      "reviewStatus": "external_art_review_passed",
       "source": {
-        "tool": "Antigravity generate_image (gemini-nano-banana-3)",
+        "tool": "OpenAI ImageGen",
         "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1854810,
-        "originalSha256": "181437d166dfa0fc073b29df5458357dc7dae2553b6900575f06853f787c2405",
+        "originalBytes": 2161727,
+        "originalSha256": "2e5a8902c9b4c4e06570d0fecd3110bc3d0cc19b8b8da6a8e5adb0060aff177b",
         "designCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
         "designPath": "assets/outfits/40/README.md",
         "referencePath": "assets/outfits/00/male-front.webp",
         "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
-        "note": "第七階段28張合併改善工程第一波（11/28張）：同時參考封版母體WebP無損解碼PNG與原正式圖進行局部改善；首生採用。原PNG及比較證據包另存，非正式Git素材。"
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及必要修正見院README，原PNG、比較圖與視覺證據不入Git。"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -20283,11 +20283,11 @@
         "exact": true
       },
       "artReview": {
-        "grade": "A",
-        "decision": "adopt_improvement_candidate",
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
         "basisCommit": "00d108a45d17e8e9613adcc86cb114a0a57d6cbf",
         "report": "assets/outfits/40/README.md",
-        "note": "同一工作者第二輪複核通過（如實標示非獨立第三人），新舊擇優採用：R2結構改善：三道立體實縫谷由鎖骨胸下引出粗圈紗、中棉絲、細縐三種大片布料工藝，衣底三個分開終點間距清楚。"
+        "note": "煙栗、苔綠和赭黃粗細織面、三根立體縫由各自起點伸向下幅，中線、左線清楚，右線自然近臂且不交疊；右線部分可見性弱，保留B。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；ChatGPT外部A；使用者2026-12-26 14:28:33正式接受全部13張B並結案，不補修。"
       }
     },
     {
