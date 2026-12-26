@@ -8577,7 +8577,7 @@
     {
       "id": "battle-background-02",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/02.webp",
       "number": 2,
       "name": "風過金穗坪",
@@ -8595,7 +8595,28 @@
         "trial_source": null
       },
       "stage_from": 11,
-      "stage_to": 20
+      "stage_to": 20,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 411190,
+      "sha256": "0ea8c7ad22c9a2dce81c56e91cf10e6aa312c600383dc8424b876a847e66366b",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "exec-3377f4c1-31b0-4022-825f-200fb11d4d2e.png",
+        "source_sha256": "f675b7e196667dc91306ef61985445a2187b0ef2cf8a5229a389f38af7cb351e",
+        "evidence": "WanDao-Battle-Batch1-bg-02.zip",
+        "evidence_sha256": "da787962143047d264dbc21975a5885f0eb61c20e4d1ecdf2478e9f4cefc3017",
+        "candidate_sha256": "0ea8c7ad22c9a2dce81c56e91cf10e6aa312c600383dc8424b876a847e66366b"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "金綠矮草、曬乾淺赭土、低對比青灰扁石；外角風草高密與右上少量濕綠／水色提示03，無動態粒子。比淺試作01顯著更金黃乾燥，無彎石／粉花重複。全幅地表斜俯視無天際，中央平面約七成以上、三前方入口及下中均開闊；原圖與Q90並排、中央原像素及360px縮圖實看無明顯退化。"
     },
     {
       "id": "battle-background-03",
