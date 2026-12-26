@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；148完成／194待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；152完成／190待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -11169,7 +11169,7 @@
     {
       "id": "battle-enemy-17",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/17.webp",
       "number": 17,
       "name": "霧檉折足鹿",
@@ -11186,12 +11186,78 @@
       "size_class": "large",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "一對枝角同構，細端皆留安全距離"
+      "mirror_note": "一對枝角同構，細端皆留安全距離",
+      "visible_bbox": [
+        11,
+        11,
+        503,
+        560
+      ],
+      "anchor": {
+        "x": 261,
+        "y": 470
+      },
+      "shadow": {
+        "width": 0.8,
+        "height": 0.3,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          39,
+          380
+        ],
+        [
+          201,
+          350
+        ],
+        [
+          235,
+          510
+        ],
+        [
+          437,
+          545
+        ]
+      ],
+      "anchor_note": "淡灰長腿鹿、短珊瑚雙角、纖維灰毛，4蹄均可見；前後腿姿勢呈動態不全等高，接觸點依最低蹄及透視擬定。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 514,
+      "height": 571,
+      "format": "WebP",
+      "bytes": 125100,
+      "sha256": "60559fb0f2257415ab538939262daf921e1f2e51b4bbb1fe644fac663bbec8a2",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "2c1ba69fb9c6a3133e1d59826eaa25b3491eb72d4d135d46beb6debcfa386ec0",
+        "crop": [
+          0,
+          0,
+          606,
+          623
+        ],
+        "normalized_png_sha256": "e88767141c25ac0a0fc252f29cbc3725f624c81485a8a5769fb87c15400e93c1",
+        "evidence": "WanDao-Battle-B2-enemy-17-20.zip",
+        "evidence_sha256": "1757af74aeab1cc556df79c6b11f6e1b5ef1462b854c44981afa8876edcdbece",
+        "candidate_sha256": "60559fb0f2257415ab538939262daf921e1f2e51b4bbb1fe644fac663bbec8a2"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "淡灰長腿鹿、短珊瑚雙角、纖維灰毛，4蹄均可見；前後腿姿勢呈動態不全等高，接觸點依最低蹄及透視擬定。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-18",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/18.webp",
       "number": 18,
       "name": "希德洛抬匣",
@@ -11208,12 +11274,78 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "正面空格與兩手對稱，無銘牌"
+      "mirror_note": "正面空格與兩手對稱，無銘牌",
+      "visible_bbox": [
+        9,
+        9,
+        576,
+        472
+      ],
+      "anchor": {
+        "x": 281,
+        "y": 403
+      },
+      "shadow": {
+        "width": 0.88,
+        "height": 0.35,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          51,
+          318
+        ],
+        [
+          113,
+          379
+        ],
+        [
+          209,
+          450
+        ],
+        [
+          531,
+          414
+        ]
+      ],
+      "anchor_note": "木方匣鋼帶、窄琥珀窗、六足設計中四足實見、後足遮蔽；不當作道具。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 585,
+      "height": 481,
+      "format": "WebP",
+      "bytes": 115366,
+      "sha256": "75dfb55a8625b10acc823f8780633f50d94b87075ef343e13b7d854380f51e27",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "2c1ba69fb9c6a3133e1d59826eaa25b3491eb72d4d135d46beb6debcfa386ec0",
+        "crop": [
+          606,
+          0,
+          1254,
+          623
+        ],
+        "normalized_png_sha256": "1fd27b74ce1335e889f7ea9bc2c9c39469501c8c7ce6b1131f0e70a4a9698716",
+        "evidence": "WanDao-Battle-B2-enemy-17-20.zip",
+        "evidence_sha256": "1757af74aeab1cc556df79c6b11f6e1b5ef1462b854c44981afa8876edcdbece",
+        "candidate_sha256": "75dfb55a8625b10acc823f8780633f50d94b87075ef343e13b7d854380f51e27"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "木方匣鋼帶、窄琥珀窗、六足設計中四足實見、後足遮蔽；不當作道具。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-19",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/19.webp",
       "number": 19,
       "name": "哨石矮客",
@@ -11230,12 +11362,70 @@
       "size_class": "small",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "雙手空手、兜帽與鞋同側性無關"
+      "mirror_note": "雙手空手、兜帽與鞋同側性無關",
+      "visible_bbox": [
+        11,
+        11,
+        443,
+        570
+      ],
+      "anchor": {
+        "x": 225,
+        "y": 536
+      },
+      "shadow": {
+        "width": 0.7,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          105,
+          551
+        ],
+        [
+          339,
+          494
+        ]
+      ],
+      "anchor_note": "灰黑石皮圓鼻、赭紅短袍和灰藍綁腿，成人矮身種族視覺；雙手足完整，與15異色異剪裁。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 454,
+      "height": 581,
+      "format": "WebP",
+      "bytes": 117212,
+      "sha256": "bb9c8002e6e0023956c93830b79149ec19df71fdbad83b74c37982c013c4ce4d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "2c1ba69fb9c6a3133e1d59826eaa25b3491eb72d4d135d46beb6debcfa386ec0",
+        "crop": [
+          0,
+          623,
+          606,
+          1254
+        ],
+        "normalized_png_sha256": "efff4b1500667daf312ea48a777fde88c144637d5d08440e2a127dc365203ece",
+        "evidence": "WanDao-Battle-B2-enemy-17-20.zip",
+        "evidence_sha256": "1757af74aeab1cc556df79c6b11f6e1b5ef1462b854c44981afa8876edcdbece",
+        "candidate_sha256": "bb9c8002e6e0023956c93830b79149ec19df71fdbad83b74c37982c013c4ce4d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "灰黑石皮圓鼻、赭紅短袍和灰藍綁腿，成人矮身種族視覺；雙手足完整，與15異色異剪裁。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-20",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/20.webp",
       "number": 20,
       "name": "月盞浮觴",
@@ -11252,7 +11442,56 @@
       "size_class": "small",
       "locomotion": "float",
       "mirror_allowed": true,
-      "mirror_note": "中央凹盞及環足呈對稱"
+      "mirror_note": "中央凹盞及環足呈對稱",
+      "visible_bbox": [
+        8,
+        8,
+        513,
+        408
+      ],
+      "anchor": {
+        "x": 261,
+        "y": 402
+      },
+      "shadow": {
+        "width": 0.68,
+        "height": 0.15,
+        "offset_x": 0,
+        "offset_y": 0.03
+      },
+      "contact_points": [],
+      "anchor_note": "紫玉橫碟、白眼冠與三短垂骨瓣造型符合，不再是月牙晶種，與前批顯著差異。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0.14,
+      "width": 521,
+      "height": 416,
+      "format": "WebP",
+      "bytes": 94970,
+      "sha256": "b6ae67fc9429abf1667db5e5c5aeb22df0fe50ed3f195e6d6be8adb7855d420f",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "2c1ba69fb9c6a3133e1d59826eaa25b3491eb72d4d135d46beb6debcfa386ec0",
+        "crop": [
+          606,
+          623,
+          1254,
+          1254
+        ],
+        "normalized_png_sha256": "2f1777adf448923006acf7988ac8fa3bb80d32b5819e45c698f0f2416a751707",
+        "evidence": "WanDao-Battle-B2-enemy-17-20.zip",
+        "evidence_sha256": "1757af74aeab1cc556df79c6b11f6e1b5ef1462b854c44981afa8876edcdbece",
+        "candidate_sha256": "b6ae67fc9429abf1667db5e5c5aeb22df0fe50ed3f195e6d6be8adb7855d420f"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紫玉橫碟、白眼冠與三短垂骨瓣造型符合，不再是月牙晶種，與前批顯著差異。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-21",
