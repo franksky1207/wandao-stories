@@ -1,6 +1,6 @@
 # 25 資訊學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/25-資訊學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -77,3 +77,19 @@ Native 1:1 square WanDao Academy of Information production background, 白草溪
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/25/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,281,028 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 百萬屜城・斜簷三街（bg-25-02；P1）
+
+- 施工：25資訊完整創作稿二IN2；原院README 25-02原生A。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/25/25-02.webp)；新舊原稿非核心差異：原木柱、竹簾、深灰木斜簷改霧面陶複材房體/柱槽與板簷、接框仍真實空框及遮擋，不添加能力。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：原三街前方交會、左/右支路、原厚赤岩壁與黑白巨大天然矩形岩框可辨，房屋真凸接框仍厚實、錯落且完全無電子特效。具接縫的霧面陶複材模組牆、直長覆板斜簷與實體成型立柱、暗縫框口/金屬細縫取代木樑竹簾格窗。近生活店面與座具盆栽、路面生活感和暖日照保留；無電子科技、光纖傳送或監控設施。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。原木格斜簷街改為拼接厚板、纖細銅節線、複材肋柱、實體箱窗；可見現代模組建造語彙，非光科技，保岩壁、三街及凹匣。；構圖、赤崖、秋光、有效開門窗口及通行保持；原竹簾架等非核心街設可轉譯。視覺近現代較強，F為次分類，不硬湊預估。。
+- 採用新PNG 1254×1254，3,200,199 bytes，SHA-256 `78d2d90c9791befac948a26c947a7641a690293c56df3a91a1cc0d2462891076`；正式WebP 1254×1254，473,938 bytes，SHA-256 `df5982155b13fdadfe3313196e62597393046fb83682b93db6bd30f58a8c0c7b`；原圖 656,556 bytes，SHA-256 `9cd1394e6f32d281d0fd761451b5ae3a38bb9ed8b0351c3fd448dd192b105791`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:46+00:00 → 2026-12-26T00:48:26+00:00）：
+
+> Use case: stylized-concept. Create one native square 1:1 refined semi-realistic hand-painted premium fantasy RPG environment illustration, faithful painterly detail, physical materials, grounded perspective and complete square composition. Input image is the original asset and must guide the exact camera, perspective, foreground usable spaces, fixed story landmarks and time-of-day. Redesign the civilizational built-form itself, not just color or ornaments. Keep original high-quality composed framing. No people, figures, readable text, UI, borders, watermark, active moving props or supernatural effects. Preserve street geography and the huge natural mineral frames in the red cliff behind, near street splits left and right/three branches clearly readable; true functioning protruding rectangular hollow intake attachment frames staggered on the homes’ facades must remain distinct and physically attached, some overlapping and shielded by practical cantilever shades. Rebuild the architecture entirely into a restrained future-looking fantasy housing culture made using non-electronic industrialized craftsmanship: sculptural modular matte warm-white ceramic-composite cuboid wall units with interlocking joints, deep graphite narrow inset windows, extruded angled slab canopy screens supported by substantial real ribbed posts, thin copper nonluminous joint seams, ceramic composite stacked panels flush-mounted without timber beams, wood lattices, bamboo shades or traditional roof-tile silhouettes. The real small homes and shops appear lived-in; stepped entrances, simple benches and stone display basins, muted clay planters can be preserved or translated in same composite material. Keep an open walkable paving and current perspective, warm morning natural sunlight, composition and orange cliff/natural black-and-white gigantic rectangular geological frames. The houses are not a shipping center; no computer screens, electronics, holograms, data streams, automatic devices, neon, fantasy light. Distinct material engineering and practical civilian building silhouettes should clearly look culturally different from old East Asian timber-and-plaster street.

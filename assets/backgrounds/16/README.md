@@ -1,6 +1,6 @@
 # 16 命運學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/16-命運學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -84,3 +84,19 @@ UTC：2026-12-25T05:19:35Z 至 2026-12-25T05:19:55Z。實看三PNG，依原稿�
 
 - 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
 - 轉檔開始／完成（UTC）：2026-12-25T05:21:22.692863+00:00／2026-12-25T05:21:30.353088+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,676,074 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 留角城・藍瓦雙口街（bg-16-02；P1）
+
+- 施工：16命運完整創作稿二16-F2；原院README 16-02自檢/獨審/原提示詞。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/16/16-02.webp)；新舊原稿非核心差異：原藍黑泥瓦、方格窗、木柱及紅石非核心設計變為藍灰/奶橘礦釉花瓣咬合牆、弧玻璃杯窗與曲肋實支承。保杯店、真雙門、劇場五瓣掌冠、暖透角物性。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：礦釉花瓣構架、弧曲連續實肋、咬合 keram tile/slab 牆屋一體，橘紅透光角依實肋支承；左杯店保普通杯具及實際玻璃窗（上沿改弧形，非必要方框外型轉譯），右實雙門、雙空白號牌與長椅、中央雙口劇場掌形五瓣冠、朝陽暖投光與通路完整。原圖的藍黑普通瓦/方窗被結構性改造，並非換色。無人物、傳送門、活花或附加能力。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。由木格灰瓦轉為互扣陶花瓣屋殼及弧肋窗框；花瓣照光、材質與整體文明一致，並非裝飾而已。；保透明花瓣棚、雙門、真門及店窗、石巷與溫光，支點清楚。。
+- 採用新PNG 1254×1254，3,673,050 bytes，SHA-256 `07f1231551c197089cf8cece8ad4c9fd1bb639367db89c9de6e9a2fdcdfee811`；正式WebP 1254×1254，593,464 bytes，SHA-256 `a33e571accfd1593e6bf77b1d8923c5b540fcb819c3f8be48c8e3fc769d3063d`；原圖 619,238 bytes，SHA-256 `684bfd4646ce6a7d3a8f12aaa0b1964e06f5fe650c024e2e8d403744f1937019`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:46+00:00 → 2026-12-26T00:49:15+00:00）：
+
+> Use case: stylized-concept. Create one native square 1:1 refined semi-realistic hand-painted premium fantasy RPG environment illustration, faithful painterly detail, physical materials, grounded perspective and complete square composition. Input image is the original asset and must guide the exact camera, perspective, foreground usable spaces, fixed story landmarks and time-of-day. Redesign the civilizational built-form itself, not just color or ornaments. Keep original high-quality composed framing. No people, figures, readable text, UI, borders, watermark, active moving props or supernatural effects. Transform this specific street into a distinctive original mineral-glaze shell civilization. Replace the conventional East Asian tiled roofs, visible rectilinear wooden lattice and red-stone timber framing with an authentic local architecture built around physically supported scalloped interlocking thin but sturdy ceramic-petal slabs, uneven tessellated warm ochre/blue-gray mineral wall panels, curved narrow windows and folded structural stone ribs. Some building walls are carved red-rock where appropriate; no generic castle, Victorian house, modern city, or giant living flower. Keep and enlarge the existing translucent amber-orange RED-RIMMED hollow petal-like eaves with natural stone ribs anchored into projecting beams, their warm morning sun patches, the original cup shop on LEFT with its large ordinary cup display window, the original two separate true adjacent ordinary doors on RIGHT with small blank plaques and wooden bench, the central small theatre's pair of ordinary door openings and unmistakable five-finger palm-shaped old amber glaze crest. Keep the intimate walkable street and clear ground. Nature's mineral glaze remains inert, physically supported, translucent rather than glowing; no portals, no animated blossoms. New buildings need distinct petal-shell engineering, not merely patterns pasted onto old roof tiles. Preserve local morning realism.

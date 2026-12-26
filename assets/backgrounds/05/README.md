@@ -1,6 +1,6 @@
 # 05 大地學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；保留既有實際驗收紀錄）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式WebP已匯入；保留既有實際驗收紀錄）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/05-大地學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -61,3 +61,19 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 - 原四院共用起時12:26:53，該院由共同送出至最後母圖回傳 8分19秒（請求等待加總15分48秒）。非獨立完整生產工時；四院平行，不能累加。全批12:24:41～12:40:38實際15分57秒（含前置、自檢、獨審、轉檔、原整批提交讀回及清理），獨審約2分36秒；無可靠逐院獨審／轉檔／提交分項工時。
 - 原正式設定固定提交 `67776a341c2cb5b2b0fa9e12bbce040171da8483`；OpenAI ImageGen暫存母圖未進Git，雜湊如上及主表，無虛構PNG路徑。[本院原量產試驗及當時整批紀錄](https://github.com/franksky1207/wandao-stories/blob/e76ec612848fc069e745041eef262be16ab22eee/assets/backgrounds/README.md)、[正式匯入提交](https://github.com/franksky1207/wandao-stories/commit/e76ec612848fc069e745041eef262be16ab22eee)。
 - 本次僅分流及整理原紀錄，不重新驗收或生成／轉檔，不改正式圖片。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,418,994 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 石廊城・懸山擔下街（bg-05-01；P2）
+
+- 施工：大地學院完整創作稿§二 DE1（原紅山腹、承岩接觸、早餐劇場、真矮門與階道），原05-01 README初次提示詞。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/05/05-01.webp)；新舊原稿非核心差異：褐石街屋白簷、紅木窗、綠布棚改沙岩泥面厚石楣／幾何織紋，真實岩肋承重與生活功能完全保留；與時間山城灰岩冷暖階差不同。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：自檢A；實看：巨紅山腹及粗岩肋互抵、白山與藍天、原地畫面暖光、真街路和長階、左右早餐與劇場、左近矮門及大門相伴均保留，外觀變岩鑿土紅牆、粗厚水平石楣、幾何岩紋與張布遮棚，無魔法或浮岩。
+- 主協調者未參與生成而獨立實看原新圖：**B；擇優保留原圖**。候選厚土幾何裝飾與深洞門具改善，但原圖本已以粗石承岩及巨拱為主要識別，保留原白簷、綠布與異材店面混合，在新38-02厚土梯形牆完成後避免兩院赤岩住區再次同模板。；P2候選兩圖功能及構圖均合格；新圖偏單一赤土色、損失原材色對照，跨院綜合效益不足，擇優原圖不變。分類以原圖為準。。
+- 正式原圖未改：1254×1254，542,288 bytes，SHA-256 `77741ace481fd4cfdc7c163233a7138e89ceef1a59e8e0153a8045aece942d4f`。未轉檔／未改主表該項。
+
+第1次（first，UTC 2026-12-26T00:51:09+00:00 → 2026-12-26T00:52:45+00:00）：
+
+> Edit the referenced WanDao academy official 2D game environment into ONE native square finely painted semi-realistic fantasy background, same realistic painterly detail and coherent perspective, lighting and grounded scene composition. Actual cultural architectural improvement, not just recoloring. No people, text, watermark, interface, borders, logos, independent moving props or magic effects. Preserve original scene, landmarks, gameplay layer separation and NPC standing spaces. Earth academy. Preserve colossal red flat slanted mountain underside, concrete overlapping angled giant natural stone ribs visibly load bearing physically interlocked against distant valley wall, glimpses of pale blue sky and chalk-white mountains; no floating rocks or change to giant geology. Maintain original viewpoint, warm diagonal sun and dark shelter, human scale stable street, central long stone stairs and arch, near left tiny 60cm commemorative door next to normal full height door and small fixed stone plinth, separate breakfast storefront on left and small theatre facade right, clear dry paving forecourt. Rebuild local human-scale buildings into a distinctive rock-carved indigenous terracotta canyon architecture: warm sandstone/adobe façades cut as part of the massive supporting rock, simple flat horizontal heavy stone lintels; deeply cut rectangular door and window openings, masonry built into cliff instead of tiled East Asian wooden eaves, occasional geometrically carved bands in stone, sturdy stone openings and woven shade strips with fixed practical ties, authentic densely textured geology. No East Asian grid window, no pagoda or European decorative arch or industrial steampunk, no surface-only repaint, no stalls full of loose items, no movable stools or people. Rock-carved construction contrasting the original wooden town, but small scale and human.

@@ -1,6 +1,6 @@
 # 22 魔法學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：周青霓 A、阿湯 A；現行正式兩圖共761,862 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：周青霓 A、阿湯 A；目前兩圖共815,124 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -88,3 +88,19 @@
 ### 全校80位最終橫向審查承接
 
 周青霓（22-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。ChatGPT最終外部複核A級通過、使用者正式裁決結案。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共815,124 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 周青霓（npc-22-01；P2）
+
+- 施工：22院完整創作稿L150–155；22院README、既有正式圖實看；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/22/22-01.webp)；新舊原稿非核心差異：深靛外套杏圍裙轉譯為金棕/紫灰多幅工具格，修器身份及原手套、票根留存；需待非核心衣著描述對齊。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看：短棕髮銅夾、專注表情、試紅手套姿勢、袖掛彩手套、胸前票根皆同。桃杏圍裙改斜幅可折工作衣與分格縫製工作裙、有工具袋的實際工裝輪廓；增加普通修器小工具，無魔法或盔甲。全身透明，bbox 166,31,832,1565。
+- 主協調者未參與生成而獨立實看原新圖：**B；採用新圖**。非核心長圍裙改多裁片重疊襟及功能性工器格、功能側扣；手套系列與材色延續。服裝工藝有實質層次，部分扣法仍近民藝混合。；原臉髮束、缝手套动作、紅手套花形及多色掛件齊全，未新增魔法；腰間新小型修補用品屬日常服裝口袋，不新增機制。。
+- 採用新PNG 987×1593，1,413,112 bytes，SHA-256 `b0f7fcddc6f6392b8a924e13d33a9c418f223f2430a16bb977e8d38fa2328437`；正式WebP 987×1593，338,580 bytes，SHA-256 `8b77ea4cf870f6c928490f0ab682e66050e3258321d19f7eb76348e55d46210a`；原圖 285,318 bytes，SHA-256 `685bf80f64cadafa4eb9f65018dfaff0aa47b7d6f095892bd92eed3023fc898e`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:48:46+00:00 → 2026-12-26T00:50:17+00:00）：
+
+> Identity-preserving outfit redesign of this game NPC. Keep the exact identity, face, age, body proportions, pose, detailed mature semi-realistic Japanese-fantasy game illustration texture and established naturalistic lighting of the supplied canonical reference. Keep actual transparent alpha background, absolutely no scene, no floor or shadow, no typing, fully visible full body head to toes including props and transparent gaps, with free margin; original portrait ratio. The new outfit must be unmistakably different in construction, not mere recoloring. Everyday local worker, not fashionable young adventurer. No new magic, technology props or species traits. Adult short-haired woman repair-stall worker, small copper hair clip, original serious focused expression; her pose fitting the original red sample glove, other small colorful glove samples hung on left arm, tickets in chest pouch remain recognizable. Replace existing belted tan apron on indigo cropped wrap jacket with an ORIGINAL practical folding tool-garment: an asymmetrical short working coat with broad folded canvas sections integrated into a segmented utility apron-skirt (front folds into a series of visibly different size tool compartments), side split offset panels and cloth locking loops, sewing seam logic, textured ochre tan and dark plum/navy with tiny colorful accents matching gloves, neutral tapered trousers, sandals. Rectangular pocket construction based around how glove-fitting/repair tools are used. Preserve copper clasp in hair, hands and exact sample glove arrangements. Not armory, no metal armor or fantasy magic. Avoid generic wrap robe, waist tie bow, generic rectangular plain apron, buttons-only modification.

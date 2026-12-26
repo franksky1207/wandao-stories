@@ -1,6 +1,6 @@
 # 28 歷史學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：彭映河 A、阿拓 A；現行正式兩圖共595,596 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：彭映河 A、阿拓 A；目前兩圖共625,084 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -63,3 +63,19 @@
 本院工作起始UTC 2026-12-25T13:25:53Z；自檢完 2026-12-25T13:29:59.801Z；獨立審查 2026-12-25T13:30:49.755983+00:00；正式轉檔及合成 2026-12-25T13:30:49.844261+00:00～2026-12-25T13:31:05.712782+00:00（15.87秒）；最後實看 2026-12-25T13:31:40.437183+00:00。內容封存 2026-12-25T13:33:46.993174+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計595,596 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；整批橫向辨識度檢查及外部複核已完成。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共625,084 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 阿拓（npc-28-02；P2）
+
+- 施工：28院完整創作稿L181–185；28院README及正式圖實看；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/28/28-02.webp)；新舊原稿非核心差異：淡綠寬罩衫改褐灰方領榫接裁片；大口袋、深褐褲、補靴保留；非核心服裝描述建議後續改。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看：兩側深灰分岔扁角、橘色繩帽、笑臉、展示小木凳與攤掌動作、長手腳與補靴皆保留；方領重疊織幅與榫接幾何拼塊、大接口袋呈獨特地方木作語彙，側扣而非交襟腰繩。真透明，全身bbox 168,21,863,1534。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。方領拼塊、接口式前襟與分片工具袋取代原鬆繫腰綠罩衫，布片結構具異域工作服辨識。；保角盤扳手形、橙巾、笑臉、靴補丁、原姿勢及木凳；不改種族或手持用途，深淺底完整。。
+- 採用新PNG 1012×1555，1,390,021 bytes，SHA-256 `186b5662915150d989f7786a08120005615996746e6a95c8c458941249ecf426`；正式WebP 1012×1555，316,094 bytes，SHA-256 `1f6617e0fc1aa54776ce9c46509bc941fa8384fd88d165e1494d7000de573b66`；原圖 286,606 bytes，SHA-256 `031474f074c14a793b6ea69c56a7ddc69dfd76e131d2041f2e4fd42420b43f46`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:48:46+00:00 → 2026-12-26T00:50:57+00:00）：
+
+> Identity-preserving outfit redesign of this game NPC. Keep the exact identity, face, age, body proportions, pose, detailed mature semi-realistic Japanese-fantasy game illustration texture and established naturalistic lighting of the supplied canonical reference. Keep actual transparent alpha background, absolutely no scene, no floor or shadow, no typing, fully visible full body head to toes including props and transparent gaps, with free margin; original portrait ratio. The new outfit must be unmistakably different in construction, not mere recoloring. Everyday local worker, not fashionable young adventurer. No new magic, technology props or species traits. The canonical adult male horn-disc resident Ah Tuo, his two flat dark grey branching side horns like bowl handles, broad round nose, grin, slim long limbs and narrow orange cap/dangle attached loose cord on one horn are unmistakable. Keep exact open palm gesture and small solid wood bench balanced on other hand. Change simple green robe and tied waist apron silhouette into an Other Region vernacular wooden furniture maker's clothing: structured square-neck short oversmock woven from rough sage ochre and warm neutral cotton, distinct blocky geometric inset panels, diagonal construction seams resembling mortise joints, big angular joint-shaped functional pouches fixed by one leather side tie. Underlayer simple tan, trousers deep brown tailored for standing, original patched boots retained. Textile patterns inspired by craft but understated, no ethnic costume caricature; airy functional shoulder fit. Avoid rope-tied wrap shirt, loose rectangular apron, metal fantasy armor. Full branching horns and bench visible.

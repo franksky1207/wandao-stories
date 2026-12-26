@@ -1,6 +1,6 @@
 # 21 鍊金學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：林若棠 A、方尾 A；現行正式兩圖共378,136 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：林若棠 A、方尾 A；目前兩圖共390,464 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -92,3 +92,19 @@
 ### 全校80位最終橫向審查承接
 
 林若棠（21-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。ChatGPT最終外部複核A級通過、使用者正式裁決結案。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共390,464 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 林若棠（npc-21-01；P2）
+
+- 施工：固定正式原稿 21院、既有正式NPC圖及院README（19-01、21-01前次改善結案圖為參照）；choices.tsv 最終承接；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/21/21-01.webp)；新舊原稿非核心差異：本輪非核心衣料、剪裁、媒材轉譯見逐項獨立評語；身份與識別、用具與功能保。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看整圖，長顏方頷、平直眉顴窄直鼻、斜看樣材、深酒窩與原短黑髮白瓷夾辨識仍在，手持原樣材、腰前透明裂革及普通布鞋姿勢保留。灰工外套與深青衣改為工業耐磨短截多片結構，斜矩形可閉合布護片、實用金屬扣、拉鍊、深青內衣變短，肩袖接縫和褲版型亦更新。無裝甲或額外儀器。非核心：淺灰／深青衣型、原盤扣與工褲接縫重新裁片。
+- 主協調者未參與生成而獨立實看原新圖：**B；採用新圖**。短耐磨分片衣改成不對稱護片及實用短外套、口袋組與直縫長褲，非傳統交襟盤扣；色系克制且符合取材料工作。；保瓷髮夾、臉部已修特徵、褐試片及透明樣材袋、冷靜神情與姿勢；不加機械。。
+- 採用新PNG 1010×1557，1,086,683 bytes，SHA-256 `674388a0d8205f2e7cc8b2f210f1eff0e4f616f3b836394b863a8abbe753735e`；正式WebP 1010×1557，211,786 bytes，SHA-256 `0113b8d1fab2e30cfbec248b2ac50635eabcef61b15f3ed96d734e1abdec3262`；原圖 199,458 bytes，SHA-256 `0c73421f806b357b4bfa7530cc81d3d593bf8c9ff473a0a4adae0ce87f42c40f`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:52:40+00:00 → 2026-12-26T00:55:26+00:00）：
+
+> Use case: identity-preserve. Edit the provided existing official full-body transparent fantasy game NPC sprite. Retain the SAME face shapes, age, complexion, hairstyle, anatomy/species, actual body silhouette, pose, facial expression, and relationship to each held prop, and overall refined semi-realistic Japanese fantasy RPG illustration style exactly. Preserve the character identity; replace the culture-conveying clothing structure with a genuinely distinct new garment design so this world doesn't repeat the same Eastern toggle jacket/work apron look. Fine dimensional directional painted light, natural textures, not photo, not vector/cartoon. Actual transparent RGBA alpha background; no scenery, visible ground, floor shadow, color halo, text or UI. Entire head, all limbs, shoes and props inside the canvas with modest transparent safety margin. No new supernatural power, electronic device, weapon, additional person. 林若棠 is reference adult ordinary female materials sample stabilization specialist, EXACT SAME distinctive long angular softly squared face, straight cheek/eyebrows, narrow straight nose, skeptical sidelong evaluation of sample and dimple, short asymmetric black hair with bright opaque white single asymmetrical ceramic clip, same human shape and exact posture, one hand holding plain square material sample, other down by side, waist front transparent pouch showing the beloved deeply cracked brown leather piece and ordinary canvas shoes. Make substantial workwear redesign in retro industrial field materials-testing language, not sci-fi scientist costume or military: a short practical boxy matte woven gray or slate jacket with angled reinforced seams, asymmetrical durable heat-safe flat cloth protective panel, simple metal tab lock and hidden zip, sewn inset rectangular pockets, no dangling toggles; plain underwork-shirt with short simple collar in muted teal, flat front straight panel work trousers. Keep canvas shoes and stance natural, protect both identity props ceramic clip and precisely visible cracked leather in transparent pouch, zero magic or gizmos. Leave face and neck, hair, hands, held sample and historical face repair identical. No generic face change, glamorous makeup or youth.

@@ -1,6 +1,6 @@
 # 22 魔法學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/22-魔法學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -73,3 +73,19 @@ Native square 1:1 polished semi-realistic fantasy environment illustration. New 
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/22/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,451,420 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 百帳城・飛款巷的大銅盒棚（bg-22-02；P1）
+
+- 施工：22魔法完整創作稿二22-M2；原院README 22-02前次D構圖光照改善A。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/22/22-02.webp)；新舊原稿非核心差異：非核心炭紫瓦、朱紅格窗、奶白木牆可轉譯為斜切銅陶殼/岩面門窗、窄曲窗固定面。單銅板支承、暮光、生活街功能不變。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：大銅盒單整片實板、板緣鉚孔、原木柱斜撐、銅綠與暮紫天空/暖銅反射位置和原近距離仰視完整。下方街屋以斜切岩殼、薄陶片與曲凹窄窗重建實構，不是僅換瓦、窗色，不變成工廠；固定矮木凳、旗架空框、裝卸台與階梯、空攤及街口通路均現。未新增法瓣或魔力供電。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。銅盒大棚下由東方瓦屋格窗改斜切厚岩面及銅陶殼，孔窗凹凸連接，與巨棚原創工藝統一。；保原仰視、夕光、棚孔、立柱斜撐、真门與店臺台階、茶座、通行；不加魔力。。
+- 採用新PNG 1254×1254，2,902,911 bytes，SHA-256 `85fe66abc50703606bbf648770a23027207a6ef42780e7415b66b65418073597`；正式WebP 1254×1254，416,648 bytes，SHA-256 `3719505fa8c8e4d87c717d5c9858a58e70d1d4120ed64482977f73bc3e408a3e`；原圖 375,002 bytes，SHA-256 `12dc49a55b6b1afa090aee5a2433a7cdf8aee60ed64d4e11ef2c613aa8f6952f`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:46+00:00 → 2026-12-26T00:49:51+00:00）：
+
+> Use case: stylized-concept. Create one native square 1:1 refined semi-realistic hand-painted premium fantasy RPG environment illustration, faithful painterly detail, physical materials, grounded perspective and complete square composition. Input image is the original asset and must guide the exact camera, perspective, foreground usable spaces, fixed story landmarks and time-of-day. Redesign the civilizational built-form itself, not just color or ornaments. Keep original high-quality composed framing. No people, figures, readable text, UI, borders, watermark, active moving props or supernatural effects. A complete cultural reimagining of the small everyday lane beneath the giant copper box canopy. Keep EXACT previous intimate low camera standing under the massive SINGLE weathered dark reddish copper sheet overhead, dominant upper half with thick edge and one row drilled round rivet holes, patina, real heavy grounded timber posts and bracing. Keep muted violet slice sky and warm copper evening reflected light. Redesign the background street and facing low homes into a distinct original copper-ceramic shell culture: substantial earth-colored irregular carved stone walls that step in and out, curved or diagonal slotted inset window openings with translucent shell/stone-glaze framed edges, interlocking thin folded terracotta and copper-shell facade panels, nonuniform folded cap roof slabs. Architectural shapes are practical solid rooted material, not decorative stamped fantasy motifs, not Victorian industrial factory. Use small humble domestic door openings and varied niche shop facades instead of repeated East Asian wooden lattice, curved upturned clay roof tiles or plaster-timber post grid. Copper overhead stays ONE old solid salvaged box panel with actual holes and supports, no decorative segmented ceiling, no machinery, no electronic light. Retain fixed low benches along left wall, short empty flag stand (no fabric), wall-side loading platform with steps and plain fixed empty stall, open paved area under roof, right lane visibly open to sky and traversable. No fixed active spell effects, no moving goods, no modern city or lab. Preserve original camera and important twilight visual identity.

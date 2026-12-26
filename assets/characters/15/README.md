@@ -1,6 +1,6 @@
 # 15 記憶學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：沈阿沫 A、阮大環 A；現行正式兩圖共833,428 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：沈阿沫 A、阮大環 A；目前兩圖共909,722 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -63,3 +63,19 @@
 本院工作起始UTC 2026-12-25T12:57:32Z；自檢完 2026-12-25T13:01:28.909Z；獨立審查 2026-12-25T13:02:42.880221+00:00；正式轉檔及合成 2026-12-25T13:02:49.583384+00:00～2026-12-25T13:03:17.422049+00:00（27.84秒）；最後實看 2026-12-25T13:07:28.956055+00:00。內容封存 2026-12-25T13:08:06.558574+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計833,428 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；整批橫向辨識度檢查及外部複核已完成。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共909,722 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 沈阿沫（npc-15-01；P2）
+
+- 施工：15記憶完整稿L177–186；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/15/15-01.webp)；新舊原稿非核心差異：淡藍盤扣短圍裙改方領多色拼片裙身與一體旗袋、厚底木屐改厚木底雙皮帶鞋。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：原新深底實看，清楚的方領多色幅寬拼接、裙腰旗袋一體剪裁、束腳織邊、厚實皮帶底鞋形成不同地方織片工藝；保黑短髮單紫挑染、壯年爽朗笑、所有歪三角旗、手持旗和支腰姿勢，未見異常。頂底近邊僅透明補邊.
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。藍交襟灰裙改多色拼塊方領寬罩、幾何下襬和異紋束褲、厚底鞋文化轉譯，旗幟販售及手剪布樣相合。；保淺紫挑髮、笑臉、旗、身形、手勢與旗袋，原厚底鞋用途保留，非同質制服。。
+- 採用新PNG 1016×1563，1,631,830 bytes，SHA-256 `889dac8df7094c62a90f5348804f5fed14d3ecf79aced0e2154d1fb642156f3c`；正式WebP 1016×1563，429,132 bytes，SHA-256 `8a084044fad555ddb08632ca30d2105eb7f308a23bd89e08c13211e4409ef775`；原圖 352,838 bytes，SHA-256 `7ba9265823a93232ebfdbe9e42741c2cf57425ca4b61930ca44b785608a043fc`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:17+00:00 → 2026-12-26T00:52:02+00:00）：
+
+> Use the reference as an actual full-body sprite edit and identity source. Refined painterly semi-realistic Japanese fantasy RPG character art identical lighting and detailed natural texture; keep exact mature face, age, hairstyle, body species and stance/pose, existing signature tools, no costume glamour. Rebuild practical garment tailoring into a materially different original regional culture; no stereotyped East Asian mandarin collars, crossed kimono neckline, frog closures, generic tied apron. Do not introduce devices, magic, glowing or combat gear. Transparent RGBA native full-body sprite, no floor, colored halo, shadows, environment, text or watermark, visible hairs, visible complete shoes and props, proper safe margins. Exact sturdy middle-aged ice dessert vendor woman, short black wavy hair with one lavender streak, rounded warm expressive smile, raised hand displaying one crooked handmade triangular colorful paper pennant, other hand on hip, many crooked handmade brightly-patterned triangular pennants visible protruding from large accessible front garment pocket. Do not alter face or posture, humble market merchant not glamorous. Distinct lively alternative-region patchwork textile tailoring inspired by modular pieces: short loose square-neck wide-sleeved rectangular paneled smock built from several differently dyed bold broad blocks of cool teal blue, dusty lavender and ochre fabrics; visible vertical and horizontal patchwork seams, no cross collar. Large accessible apron pocket integrated into a waist/hip-mounted tool sash panel with angled differently colored sections, flags unchanged. Practical dark rolled cropped trousers with broad contrasting woven leg cuff; raised thick wooden or cork sole sandals with functional geometric leather crossing straps retaining characteristic thick height and everyday humorous appearance. No ornamental costume, no replacing many flags with jewelry, keep full toes and heel in frame.

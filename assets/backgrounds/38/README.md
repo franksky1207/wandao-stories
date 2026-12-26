@@ -1,6 +1,6 @@
 # 38 武術學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/38-武術學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -80,3 +80,19 @@ Original high-quality, refined semi-realistic hand-painted fantasy landscape, fu
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/38/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,631,230 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 搭手城・長拱半步街（bg-38-02；P1）
+
+- 施工：repo/assets/backgrounds/38/38-02.webp；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/38/38-02.webp)；新舊原稿非核心差異：本輪候選實見非核心轉譯見逐項獨立評語，場景原稿及院別生產紀錄為依據。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：A／實看原新：赤壁、大跨度真石拱、上方斜坡、並排實石階、高低住宅門、寬前景及斜日照均不動；房屋新文化為厚泥石斜壁、深梯形門、平臺女兒牆及節制幾何嵌飾，沒有灰藍瓦或木窗。實體支點結構未改、無活動層與人物。保38-S2路徑、半步及支點功能；色瓦木窗原稿只非核心改。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。石楣凹門、斜壁厚砌級差宅、幾何彩紋及岩壁門廊取代灰瓦木街；建造原理及尺度實質改變。；長拱、坡道、真階、山崖與石支點亦保沿路通行和空前景，暖斜光一致。。
+- 採用新PNG 1254×1254，3,622,502 bytes，SHA-256 `8d244970b6cd7503e62c6e5dbc6c70e47193a31e2642276c1f6033612c684456`；正式WebP 1254×1254，628,250 bytes，SHA-256 `0ae77e5a04a0eec5f4829fa35670b6120742aab3cdd2f9c0e96c69e547bfaca4`；原圖 640,174 bytes，SHA-256 `93887713ef65095a9de337d7675ad0677b196e0cc4c8c4e23dfad98c4ea625ea`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:36+00:00 → 2026-12-26T00:49:02+00:00）：
+
+> Reconstruct the supplied exact square refined semi-realistic fantasy game environment into a radically different cliff-dwelling civilization while maintaining the open street at eye level, the cliff's huge striated warm red wall, SAME sweeping long stone arch supports spanning the pedestrian street, genuine passable tunnel, integrated gentle ramp ABOVE and narrow true masonry staircase alongside; staggered houses on elevated terraces have actual doors accessible from stairs or level landings, use real stone supports (no floating). Keep the quiet warm golden afternoon and clear broad foreground game interaction space, cliff foliage, depth. New cultural vernacular: red-sandstone highland houses sculpted with thick earthen walls, deep trapezoid recessed entrance niches and straight broad stone lintels, low parapets over FLAT stepped terrace roofs, protruding thick angular sandstone buttresses and adobe accents with small geometric ochre-and-turquoise masonry inlays, occasional long woven horizontal band, narrow angular recessed openings cut deeply into stony facades (not timber grid windows or tiled upturned eaves). Houses should distinctively be slope-supported, integrate with massive real cliff and step/half-step walking teaching function, not generic desert bazaars, no domes or minarets, no European castle, no East Asian roof, no stone carving excess. Keep the central long open arch, true multiple usable stair, ramp and landings, grounded retaining walls, simple stalls at edges only if fixed structure; foreground path unobstructed. High detail same project painterly semi-realistic fantasy style, no people, signage, legible text, UI, magical effect or fog covering spatial structure. Native 1:1 full square.

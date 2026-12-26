@@ -1,6 +1,6 @@
 # 35 表演學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/35-表演學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -84,3 +84,19 @@ Create a truly new square 1:1 refined semi-realistic fantasy game environment pa
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/35/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,346,562 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 下場城・雙面長街（bg-35-02；P1）
+
+- 施工：repo/assets/backgrounds/35/35-02.webp；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/35/35-02.webp)；新舊原稿非核心差異：本輪候選實見非核心轉譯見逐項獨立評語，場景原稿及院別生產紀錄為依據。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：A／實看原新：左固定三層貨架及交叉X撐實接地、雙門和虎眼窗、右通口仍真實；近現代工作棚結構鋼木薄板、斜向桁架、覆纖面與金屬平斜屋頂窗帶，確實替代東方曲瓦木柱構造但保暖暗與見日庭坪。整體無活動景板或人字。手工房複合結構及生活性合理。原墨紅柱保部分配色而灰瓦及台灣提示改為低斜金屬板及木纖維表面；PF2固定研習不變。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。近現代舞台後場工棚取代東式瓦臺，具薄金屬屋面、鋼木桁架及X支撐、平窗通氣；門與庭院佈局保留。；前景空層架/工作平台及側向視角未退回長廊，對面實門和側路保持；原暖色光影仍相容。。
+- 採用新PNG 1254×1254，2,923,227 bytes，SHA-256 `e36a3d97e5f0d9de097f6b3cb31535a30f30757db71766b618e5f605eb697e71`；正式WebP 1254×1254，397,692 bytes，SHA-256 `3a28c1e478ab83f56af223065674b1dca6322688cb1357f359fc4ac91b77b0ec`；原圖 428,460 bytes，SHA-256 `6bd73b1809ccd2b330684f8224279ac7b878852f10f6e5ab07c641e0cff8b662`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:36+00:00 → 2026-12-26T00:49:39+00:00）：
+
+> Edit/reconstruct supplied original square refined semi-realistic fantasy RPG background with a materially different near-modern theater-workshop vernacular, preserving this exact side-on working-courtyard camera and atmosphere, not a generic street. Foreground left enormous three horizontal EMPTY rigid loading shelves, physically useful platforms with real firmly grounded corner supports, cross X braces and repaired pinned joints on stone foundations; camera shows shelf back and side, preserve X braces and real shelves. Overhead and two close columns enclose open side corridor; across broad clear EMPTY flagstone courtyard, true back-of-house workrooms with real tall loading double door and small walk-in door, tiger-eye shaped ventilation window, and far right genuine deep masonry passage reveals town street/green mountain to side. New construction must not read East Asian wood tiled eaves: light laminated planar-beam workshop canopy with diagonal web truss and wide flat shallow roof planes, pale sand-colored fiber-composite panels, soft dark petrol and muted rust support accents, large geometric modern recessed flush wood doors, thin casement framed windows, one distinctive tiger-eye window constructed as a folded oval faceted ventilator; distant roofscape with staggered standing-seam shallow roof and modern work-shed glass/wood fiber panels. Ground plane tactile not concrete factory; warm late afternoon sun across open court and cool shaded foreground, a few autumn leaves, keep settled inhabited but unpopulated stage-workers' life. No East Asian roof-curves, pagoda, ornate classical arches, factory machinery/steampunk gears, movable scenery/props/crates, fixed people, activity stage, curtains, lettering or UI. Preserve real circulation, same composition, foreground ratio and function, exquisite hand-painted warm stone material and atmospheric depth. Native 1:1 square.

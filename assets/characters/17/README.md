@@ -1,6 +1,6 @@
 # 17 心靈學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：岑浪 A、阿辭 A；現行正式兩圖共847,752 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：岑浪 A、阿辭 A；目前兩圖共789,392 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -63,3 +63,19 @@
 本院工作起始UTC 2026-12-25T13:01:51Z；自檢完 2026-12-25T13:05:48.869Z；獨立審查 2026-12-25T13:07:55.792348+00:00；正式轉檔及合成 2026-12-25T13:08:47.474118+00:00～2026-12-25T13:09:10.630971+00:00（23.16秒）；最後實看 2026-12-25T13:10:40.719362+00:00。內容封存 2026-12-25T13:11:49.082725+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計847,752 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；整批橫向辨識度檢查及外部複核已完成。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共789,392 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 岑浪（npc-17-01；P2）
+
+- 施工：固定正式原稿 17院、既有正式NPC圖及院README（19-01、21-01前次改善結案圖為參照）；choices.tsv 最終承接；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/17/17-01.webp)；新舊原稿非核心差異：本輪非核心衣料、剪裁、媒材轉譯見逐項獨立評語；身份與識別、用具與功能保。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看整圖，潮角雙短珊瑚角、深棕皮膚、長粗辮、強壯體態、開朗笑容、修補短槳、肩巾、腰上原姿均保留。防水工衣改為大型異色帆布塊、斜接縫、不同織布的護肩與高領雨披結構，窄扣腰帶代替布腰封、包腿靴，保水上工作。非核心：改材色、衣襟與腰封、肩線、靴形。
+- 主協調者未參與生成而獨立實看原新圖：**B；採用新圖**。保船長實用長防水外衣但變為交錯材片斜切、異幅防雨肩片及帶扣束腰，袖段與裹腿帶適合海潮工作；原長袍輪廓仍可辨。；珊瑚短角、深膚黑辮、修補槳、肩巾、豪爽笑容、身形站姿及生活職分保持，服色非硬限。。
+- 採用新PNG 1013×1552，1,713,167 bytes，SHA-256 `39e9ac3e09126cc3a377cfe9155f116680503865dc535ed29c64a3825e5e6764`；正式WebP 1013×1552，427,606 bytes，SHA-256 `978b4386b86547b4857ac63a8c49cf029537e9355985c242dbe9f52ce1ef09c1`；原圖 485,966 bytes，SHA-256 `dfeae1d2789b87b320413b3a81f0dd657a9f6833dcfe7bc2b4c25b6886a49162`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:52:40+00:00 → 2026-12-26T00:54:01+00:00）：
+
+> Use case: identity-preserve. Edit the provided existing official full-body transparent fantasy game NPC sprite. Retain the SAME face shapes, age, complexion, hairstyle, anatomy/species, actual body silhouette, pose, facial expression, and relationship to each held prop, and overall refined semi-realistic Japanese fantasy RPG illustration style exactly. Preserve the character identity; replace the culture-conveying clothing structure with a genuinely distinct new garment design so this world doesn't repeat the same Eastern toggle jacket/work apron look. Fine dimensional directional painted light, natural textures, not photo, not vector/cartoon. Actual transparent RGBA alpha background; no scenery, visible ground, floor shadow, color halo, text or UI. Entire head, all limbs, shoes and props inside the canvas with modest transparent safety margin. No new supernatural power, electronic device, weapon, additional person. Tidehorn boat captain Cen Lang: keep identical confident joyful grin, deep brown skin, tall strong female build, coral short horn pair curving backward, black long thick braid, one hand gripping exact weathered repaired wooden paddle at viewer left, other on hip, white faded shoulder towel. This is a civilian harbor pilot, not adventurer pirate. Give her a distinct original oceanic and island sailmaker's practical working outfit: a tough waxed waterproof woven stormcoat constructed from broad interlocking sailcloth panels and a short draped storm-yoke over one shoulder, restrained weathered sea-gray/turquoise/indigo and muted rust fabric, straight concealed asymmetrically placed closure and simple cord-lock flap, narrow webbing belt with actual utilitarian clasp, shaping seams and hem split for free movement, cropped cuff tabs and fitted wrapped waterproof shin boots. Underlayer a plain rounded neckline, no overlapping V-shaped oriental robe collar, no long scarf sash, no knot waist or metal ornamental armor. Keep big strong natural silhouette and captain identity, the same reference paddle and towel visible. Coat remains everyday practical and weatherproof, not superhero, pirate costume, uniform or ceremonial robe.

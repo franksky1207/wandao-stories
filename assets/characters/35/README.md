@@ -1,6 +1,6 @@
 # 35 表演學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：莊阿芒 A、盧六口 A；現行正式兩圖共601,372 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：莊阿芒 A、盧六口 A；目前兩圖共670,998 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -86,3 +86,19 @@
 ### 全校80位最終橫向審查承接
 
 莊阿芒（35-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。ChatGPT最終外部複核A級通過、使用者正式裁決結案。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共670,998 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 盧六口（npc-35-02；P2）
+
+- 施工：35院完整創作稿L261–265；35院README及正式圖實看；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/35/35-02.webp)；新舊原稿非核心差異：深紅普通半身圍裙和素布短領改河岸排水編織背心及有尾開口的雙片裙，保烤魚工作、尾段自然構造。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看：青藍水棲身形寬嘴、銀線、魚串、兩隻足蹼、長尾連續由腰後伸到白尾尖、原擺姿保存。改粗編排水衣、織褶斜縫與側扣；腰下應尾部開口真實避尾，不再整片紅圍裙，雙片編壁構架與短袖不同織法。仍有斜襟線但新剪裁及尾部結構有實質差異。透明完整，bbox 73,20,885,1524。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。由素衣紅圍裙改自然纖維織片、排水袖、側扣與尾段開口工裝，比單換領口有實質材質及構造差異。；保水生種族、頭型、尾巴、蹼足、持烤魚及站姿，深淺底輪廓無明顯缺失。。
+- 採用新PNG 1019×1543，1,439,065 bytes，SHA-256 `d19fb185aff3e267f05ff75384301674300090d0a7c9c9a6572cce66e025d6ca`；正式WebP 1019×1543，336,340 bytes，SHA-256 `706eeecffedc36d1e5218c8bf9e708cc28f22c40970651ca357e74ded4bad20d`；原圖 266,714 bytes，SHA-256 `349b7cde6335af07e710b21872918e18e93292eca4462b1ed5715af95f758c2b`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:48:46+00:00 → 2026-12-26T00:54:18+00:00）：
+
+> Identity-preserving outfit redesign of this game NPC. Keep the exact identity, face, age, body proportions, pose, detailed mature semi-realistic Japanese-fantasy game illustration texture and established naturalistic lighting of the supplied canonical reference. Keep actual transparent alpha background, absolutely no scene, no floor or shadow, no typing, fully visible full body head to toes including props and transparent gaps, with free margin; original portrait ratio. The new outfit must be unmistakably different in construction, not mere recoloring. Everyday local worker, not fashionable young adventurer. No new magic, technology props or species traits. Canonical older/tall mature amphibious male river fish seller and former scene handler, elongated narrow shoulders, bluegreen skin, pale belly, wide calm smiling mouth (one mouth), subtle silver face lines, webbed feet with exact toes and fingers. Keep original skewer with single grilled fish held up in left-viewer hand, long thick tail curves out from lower back and right downward completely visible with natural white tip. Replace plain linen button shirt/red straight apron and brown trousers with other-region river working clothing shaped for wet-bodied anatomy: light woven charcoal teal or natural reed-colored breezy short sleeves with diagonal woven fibers, side-closed practical wrap-free work vest with angled woven seam, split wrap-free half apron of dark terracotta and reed fiber panels attached by side hooks, actual obvious opening specifically tailored around tail base in rear/side, flexible knee-length fitted work trousers independent of the tail opening, quick-drain tough material. Feet webbed and bare. Tail emerges NATURALLY and unobstructed, no trouser leg around it. Preserve tail tip and face exactly; no jewelry, armor, water magic or additional appendages. Real visible culture change through construction and river-fabric engineering.

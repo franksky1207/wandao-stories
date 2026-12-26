@@ -1,6 +1,6 @@
 # 13 靈魂學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/13-靈魂學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -75,3 +75,19 @@ Use case: stylized-concept. Original game environmental background, native 1:1 s
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/13/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,666,464 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 萬身之城・三門把藍瓦街（bg-13-02；P1）
+
+- 施工：靈魂學院完整創作稿§二 13-S2（三類真門把、傘舖竹環、共桌、老樹），原13-02 README前次近景改善。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/13/13-02.webp)；新舊原稿非核心差異：藍瓦棗紅木框改成厚石／石灰厚框、細彩釉嵌片與整實門面，門本體木材仍可；三門把、傘舖功能及實際物體接件不變。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：自檢A；實看：三真門各一清晰橫桿、圓環、扁扣，右方竹環傘舖藍布、雙側長凳共桌、遠端大樹與斜距透視齊全；溫暖細緻雕塑感淡石厚框及近現代手工彩釉嵌片形成不同材質建築、非東式格窗藍瓦，並無傳送器。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。連續東式紅木瓦挑簷改曲面磨石厚框、植物彩釉嵌片及窄切窗，近現代裝飾藝術工藝語言鮮明。；三門各自有水平拉桿、環與門閂，接合環窗及真桌座、左近門右遠街、光影保留，非傳送門。。
+- 採用新PNG 1254×1254，3,278,538 bytes，SHA-256 `c34f565afdf6425c936ebbdfc5afa8ce86c76be3986430ce289b1c772f7a96ed`；正式WebP 1254×1254，517,804 bytes，SHA-256 `2d83f462dad6b8011c5735ccc502617c36837ac858f08b3993c21ed263d561a7`；原圖 535,468 bytes，SHA-256 `4394016da4c4f44a11f94477e24acf6e1d86dada8d062e931079d64239b1afd0`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:23+00:00 → 2026-12-26T00:50:20+00:00）：
+
+> Edit the referenced original WanDao academy square 2D game background into ONE full native square premium finely painted semi-realistic fantasy background, matching rendering fidelity, painterly realistic details, lighting, grounded geometry, composition and perspective of the source. This is a substantive cultural architecture redesign, not just recoloring; no people, labels, signage, readable text, UI, watermark, logos, mobile props, or magic effects. No interface/border/collage. Maintain original scene layout and recognisable necessary landmarks, clear NPC and interactive foreground. Soul academy lived-in door-handle street. Use the same close low pedestrian angle exactly. Rebuild the old dark red wood framed tile facades into locally hand-crafted early modernist neighborhood housing with thick pale limestone/plaster reveals, colorful matte glazed enamel panels and richly varied actual architectural recesses, different angled slim window cuts and inset tangible hardware, integrated sun hoods without East Asian roof tiles or lattice (not futuristic shining plastic, not generic factory). Preserve THREE distinct adjacent full-size practical doors visible right next to one another in left foreground, each exactly one clearly legible different handle matching original (first horizontal long rod/bar, second circular pull ring, third flat bent tab/lever), none is a portal. Preserve the right umbrella workshop shopfront displaying visibly different sized fixed wooden/rattan hoops plus blue fabric, and actual outdoor empty table with TWO benches positioned on each side and clear path. Far giant spreading shade tree remains, sunlight dappled on worn stone pavement, warm familiar human scale. No extra doors blocking the three symbols, no loose tabletop objects, no people. Materials and size must be credible and finely lit.

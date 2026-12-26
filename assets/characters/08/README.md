@@ -1,6 +1,6 @@
 # 08 光影學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：高碗根 A、翟砂羽 A；現行正式兩圖共582,676 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：高碗根 A、翟砂羽 A；目前兩圖共597,902 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第三批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -63,3 +63,19 @@
 本院工作起始UTC 2026-12-25T12:41:22.120Z；自檢完 2026-12-25T12:44:27.854Z；獨立審查 2026-12-25T12:45:12.057488+00:00；正式轉檔及合成 2026-12-25T12:45:25.630694+00:00～2026-12-25T12:45:39.499721+00:00（13.87秒）；最後實看 2026-12-25T12:46:44.983515+00:00。內容封存 2026-12-25T12:47:01.412242+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計582,676 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；整批橫向辨識度檢查及外部複核已完成。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共597,902 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 高碗根（npc-08-01；P2）
+
+- 施工：08光影完整稿L170–176；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/08/08-01.webp)；新舊原稿非核心差異：墨色打結圍裙與深紅直襟改復古工業分片護布、交叉織帶、功能腰工具格，色澤與工作身份維持。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：原新深底實看，新圖耐磨工裝分片、功能性雙背帶、腰工具懸掛與鉚接側防磨片替原深紅盤扣及打結圍裙，呈復古工業日常工服。保成熟鬍臉、右耳粉筆、兩真圓遮片、布巾手勢，偵測服飾並未添裝置或魔法。完整透明輪廓，僅透明補邊。
+- 主協調者未參與生成而獨立實看原新圖：**B；採用新圖**。由盤扣紅襯與結繩純圍裙改套頭粗布、交叉承重胸帶、鉚扣分片工作裙與皮帶工具槽；保職人功能，雖同職業輪廓仍有實質工裝結構變化。；老年髮臉、耳粉筆、雙圓遮片、手巾和指向動作不變；無科技或魔法新增，輕微同職業圍裙輪廓不影響區隔。。
+- 採用新PNG 1024×1570，1,988,980 bytes，SHA-256 `805c2fe9e6a4b311de6d26d384955da2e83325e7a2e3397d8a2b487e7541cc9f`；正式WebP 1024×1570，290,824 bytes，SHA-256 `fe40a1f9c3c18856bed9e92660253c5c0fff4a60a0b046a2b37700c935fb71ba`；原圖 275,598 bytes，SHA-256 `fbdf7bc7779ea04748933f2a473eed6e70a6e49d1a7772c0ad9deddfe400e421`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:17+00:00 → 2026-12-26T00:52:45+00:00）：
+
+> Use the reference as an actual full-body sprite edit and identity source. Refined painterly semi-realistic Japanese fantasy RPG character art identical lighting and detailed natural texture; keep exact mature face, age, hairstyle, body species and stance/pose, existing signature tools, no costume glamour. Rebuild practical garment tailoring into a materially different original regional culture; no stereotyped East Asian mandarin collars, crossed kimono neckline, frog closures, generic tied apron. Do not introduce devices, magic, glowing or combat gear. Transparent RGBA native full-body sprite, no floor, colored halo, shadows, environment, text or watermark, visible hairs, visible complete shoes and props, proper safe margins. Exact middle-aged slightly older lean male eatery owner, short swept greying black hair, scruffy little goatee, white chalk visibly tucked behind his RIGHT ear (viewer left), confident friendly eyes and expressive open raised hand, other hand holds old towel. Two separate flat round shade discs, each attached by a practical cord to his working outfit, used to shade a hot noodle pot, both must be fully visible. Replace ancient robe + tied long apron by distinctly practical RETRO INDUSTRIAL cook's wear: sturdy short sleeve workshirt with broad flat simple collarless cut, tapered cotton underlayers, separate deep navy washable reinforced canvas protective knee-length work bib with crossed heavy shoulder webbing, segmented protective side panels and functional flat riveted seams, tool loops on separate structured waistband; worn grease/flour stains subtle; straight practical grey work trousers and worn grounded leather shoes. Colors aged slate, brick red and muted cedar optional. No modern electronics, no chef's hat, no fantasy armor, no uniform badge. Keep exact face, stance and tools. Whole outfit distinctly constructed, not just change buttons.

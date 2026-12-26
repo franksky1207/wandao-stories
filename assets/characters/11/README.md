@@ -1,6 +1,6 @@
 # 11 生態學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：簡佩芝 A、黎步冬 A；現行正式兩圖共620,592 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：簡佩芝 A、黎步冬 A；目前兩圖共707,318 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -63,3 +63,30 @@
 本院工作起始UTC 2026-12-25T12:57:09.828Z；自檢完 2026-12-25T13:02:07.300677+00:00；獨立審查 2026-12-25T13:03:48.290081+00:00；正式轉檔及合成 2026-12-25T13:03:48.354418+00:00～2026-12-25T13:04:05.100869+00:00（16.75秒）；最後實看 2026-12-25T13:07:34.613298+00:00。內容封存 2026-12-25T13:08:52.255324+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計620,592 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；整批橫向辨識度檢查及外部複核已完成。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類2候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共707,318 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 簡佩芝（npc-11-01；P1）
+
+- 施工：11生態完整稿L239–251；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/11/11-01.webp)；新舊原稿非核心差異：方領拼接、雙面工作布、護腕纏織替原交襟袖套及淺圍裙；杏肩布與職具保留。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實視整圖及淺底，方領幾何織片、雙片工作布、交叉織腕與實際多幅結構，原厚不對稱短髮、成熟臉、肩碎布、月牙梳與手梳、染痕、站姿完整。文化區異域工藝織物實質增益；未見剪裁或手部顯著問題。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。由交領布衫、素長圍裙改為方領橫織上衣、幾何織帶袖套、分幅工裙與直長褲，實質裁片與紡織工藝差異。；保黑厚短髮偏側梳理、杏布、月牙梳墜與梳具、指節染痕、姿勢氣質；雙底可讀。。
+- 採用新PNG 1010×1559，1,299,872 bytes，SHA-256 `f5552370dddc8bfba2adadfac941ac75d22f28e26bef18e0094f5b1c43e1e743`；正式WebP 1010×1559，302,130 bytes，SHA-256 `dec2bb33c22401dd11d4bffd5bbb783b5dc490c602028cd8ec58ec9f9e357800`；原圖 243,390 bytes，SHA-256 `23aa0aae2d78b4f27c46650d724d82bcbf1910b9dc92e3581b1100bc2ddeded0`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:50+00:00 → 2026-12-26T00:49:52+00:00）：
+
+> Create ONE native transparent RGBA full-body sprite for this established refined painterly semi-realistic Japanese fantasy RPG, preserve exact original face, age, build, head-to-toe pose, distinctive accessories, proportions and subject's lighting/quality. Original image is identity/pose reference, not a constraint on outfit culture. Redesign the entire garment construction, not merely fastenings or color; ordinary local working person not a warrior or entertainer costume. No repeated East Asian mandarin collar, frog buttons, kimono crossover or simple tied waist apron. No text, magic glow, background, floor, colored halo, or drop shadow. Keep complete silhouette and safe transparent margins, high-res native portrait, genuine alpha. Exact mature forty-ish human hairdresser with short thick black hair combed on her left (viewer right) and falling on her right (viewer left), skeptical brow and direct wry warm expression, keep crescent-handled comb pendant, small shoulder towel, hand comb and dye stains on finger joints, original stance. Design an everyday textile-working culture drawing on distinctive highland geometric woven smocks: wide shallow square neckline cut from a rectangular textile, offset side-seamed body panels with restrained irregular angular woven borders, separate washable detachable forearm covers cross-wrapped from flat woven bands; build a split two-panel apron (waist divided vertically into separate overlapping protected halves) suspended from a broad woven side band, practical full straight trousers. Color muted spruce, flax, deep indigo and amber accents, not necessary to keep previous colors. Utility and free movement apparent, actual textile texture. Keep both hands and shoes fully visible.
+
+### 黎步冬（npc-11-02；P1）
+
+- 施工：11生態完整稿L252–265；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/11/11-02.webp)；新舊原稿非核心差異：扇式肩片與放射斜褶替珊瑚紅罩衫的直襟盤扣；褲改橄欖灰棕。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實視整圖及淺底，扇片放射裁片、低領、防壓耳的低折肩與側扣形成原創異種適形；兩片耳、無額外人耳、破扣包、卷席墊、腕縫短帶、提醒手指及原臉體態完整，鞋完整。原生頂12px，僅透明補邊。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。原大襟盤扣鬆衫改放射幾何布片及側扣、肩部扇折構造為耳形留空，窄口長褲；非只換鈕扣。；保兩個生物折扇耳、茜紅邊、舉指與敦厚成年男性體態，席墊、包破扣和腕縫繫帶可辨，無額外人耳。。
+- 採用新PNG 1010×1571，1,690,559 bytes，SHA-256 `128a0908cd5c27d97e4c18a71715522f35d3188afa6b4c56386277c013371cf5`；正式WebP 1010×1571，405,188 bytes，SHA-256 `9e15e5ccaf5c9b647fd71fa793ab15421bd551e22b20e8ce9e63dac4113ec173`；原圖 377,202 bytes，SHA-256 `8ee75778f6f7f3f5a3412b69af1d8b95c584aafe10afc502df04a5e3d978a7e6`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:50+00:00 → 2026-12-26T00:48:31+00:00）：
+
+> Create ONE native transparent RGBA full-body sprite for this established refined painterly semi-realistic Japanese fantasy RPG, preserve exact original face, age, build, head-to-toe pose, distinctive accessories, proportions and subject's lighting/quality. Original image is identity/pose reference, not a constraint on outfit culture. Redesign the entire garment construction, not merely fastenings or color; ordinary local working person not a warrior or entertainer costume. No repeated East Asian mandarin collar, frog buttons, kimono crossover or simple tied waist apron. No text, magic glow, background, floor, colored halo, or drop shadow. Keep complete silhouette and safe transparent margins, high-res native portrait, genuine alpha. Exact adult male fan-ear resident, broad gentle face with warm tan and messy brown hair, exactly TWO broad drooping living folded fan-shaped ears with madder-red edge markings attach directly at sides of head; NO ordinary human ears. One index finger raised like original, worn stitched wrist band, flat shoulder tote with clearly broken buckle, other hand supporting bag strap and rolled striped picnic mat. Completely new invented local fan-ear folk tailoring designed for wide ears: wide low square open neck and low-volume fan-fold shoulders well below the ears, alternating overlapping wedge-shaped fabric panels radiating across upper torso, woven V-seams inspired by unfolding leaf ribs, lateral side fastening, a trapezoid lower tunic split at hips, separate modest tapered utility trousers and plain shoes. Distinct fan-shaped cloth construction not stereotyped oriental robe, no raised collar, no frog closures; use terracotta, pale golden-brown, muted olive and tan as appropriate. No new props or biological additions.

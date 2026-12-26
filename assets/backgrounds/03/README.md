@@ -1,6 +1,6 @@
 # 03 時間學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；保留既有實際驗收紀錄）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式WebP已匯入；保留既有實際驗收紀錄）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/03-時間學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -63,3 +63,19 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 - 原四院共用起時12:26:53，該院由共同送出至最後母圖回傳 7分38秒（請求等待加總17分39秒）。非獨立完整生產工時；四院平行，不能累加。全批12:24:41～12:40:38實際15分57秒（含前置、自檢、獨審、轉檔、原整批提交讀回及清理），獨審約2分36秒；無可靠逐院獨審／轉檔／提交分項工時。
 - 原正式設定固定提交 `67776a341c2cb5b2b0fa9e12bbce040171da8483`；OpenAI ImageGen暫存母圖未進Git，雜湊如上及主表，無虛構PNG路徑。[本院原量產試驗及當時整批紀錄](https://github.com/franksky1207/wandao-stories/blob/e76ec612848fc069e745041eef262be16ab22eee/assets/backgrounds/README.md)、[正式匯入提交](https://github.com/franksky1207/wandao-stories/commit/e76ec612848fc069e745041eef262be16ab22eee)。
 - 本次僅分流及整理原紀錄，不重新驗收或生成／轉檔，不改正式圖片。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,403,382 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 晚刻城・階差慢拍巷（bg-03-02；P1）
+
+- 施工：時間學院完整創作稿§二 TM2（三級實體通路、深巷騎樓、真實麵攤與酒館），原03-02 README初次提示詞。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/03/03-02.webp)；新舊原稿非核心差異：原稿灰瓦木石山城、青石深巷改成山地灰岩厚石平頂、獨立木遮陽格，保留核心高差、石拱、可行走實巷與市井機能。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：自檢A；實看：階差三層山城原視點完整，上暖下冷、石階、中段石拱左深巷、右真實厚木門與相鄰空麵攤均保留。深凹梯形入口、土灰厚石平頂及厚木遮陽格替代東式木門窗瓦簷。無人物、鐘械、郵筒、煙等獨立層。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。木瓦屋改高地厚石錯縫梯形牆、深壁窄窗及短實木遮雨架；與別院木石格窗明顯區隔。；原深巷、石橋拱、階梯與三層山城、上下通路及明暗均保；不畫新增時序設備。。
+- 採用新PNG 1254×1254，3,515,032 bytes，SHA-256 `3d284640db7367f05e469dc9301ef279eaaf79a8372ca0691c1f233a53e83ad7`；正式WebP 1254×1254，574,310 bytes，SHA-256 `309c7991747f05ecf91a55cfb72789c735f452905f26f5ae400012623e13bbb2`；原圖 563,398 bytes，SHA-256 `3a51113c980188ba53c8a25dcaa984c93a7b74cf556c4bc0082827c268c2b03e`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:22+00:00 → 2026-12-26T00:50:18+00:00）：
+
+> Edit the referenced original WanDao academy square 2D game background into ONE full native square premium finely painted semi-realistic fantasy background, matching rendering fidelity, painterly realistic details, lighting, grounded geometry, composition and perspective of the source. This is a substantive cultural architecture redesign, not just recoloring; no people, labels, signage, readable text, UI, watermark, logos, mobile props, or magic effects. No interface/border/collage. Maintain original scene layout and recognisable necessary landmarks, clear NPC and interactive foreground. Time academy three-height mountain town. Rebuild all the repeated East Asian timber tiled/eaved houses into a coherent highland civilisation of massive earth-toned ashlar masonry, tapered trapezoidal recessed entrances on visibly thick irregular rock walls, squat terraced flat or very low-angle stone slab roofs, compact cantilevered geometrical wood sunshades and deep narrow window niches. Distinct indigenous high-altitude earthy terraced urban architecture, not European Gothic or Mediterranean or generic industrial fantasy. No ornate roof tiles and wooden grid lattice. Preserve precisely the upper exposed sunny hill and higher houses, intermediate visible stone stairs and market terrace connected to upper, lower blue-gray shadowed paved alley and visible stone arch/arcade passage on left, thick grounded masonry supports; right near door remains thick real wooden tavern door, next to empty recessed noodle shop frontage and enough free paved area for movable three-number table later. Warm gold upper sun and cool deep shade lower, cliff/foliage skyline. No clocks/gears, time devices, time effects, cloth, smoke, steam, bowls, tables, postal box.

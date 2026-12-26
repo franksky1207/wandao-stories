@@ -1,6 +1,6 @@
 # 23 建築學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/23-建築學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -95,3 +95,19 @@ Use case: stylized-concept. One native square 1:1 PNG fantasy RPG environment pa
 
 - 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
 - 轉檔開始／完成（UTC）：2026-12-25T05:38:55.606109+00:00／2026-12-25T05:39:00.968818+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,248,800 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 無牆城・百院大棚借簷巷（bg-23-02；P2）
+
+- 施工：23建築完整創作稿二BA2；原院README 23-02原A。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/23/23-02.webp)；新舊原稿非核心差異：原低層瓦簷木店轉譯薄陶肋折簷、實嵌孔窗及小屋門框；核心紅巨棚、實扶壁、真開天空長洞、階與店無異。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：巨栗紅拱、灰石真扶壁、真開天長洞、光影與視角未改，中央留通路右真階與近凳完整。下層紅粉真民居不再木椽瓦屋，改咬合薄殼折簷、實體陶肋鑲線及深燕尾形孔窗；近四開口小店/居人尺度及原大棚落差保護。拱架主造型留原始優點，下層材料構法顯著文化區隔，無活動物件和人物。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。大型赤棚保留，內側住店從瓦挑簷改可見拼接幾何薄殼、三角凹窗、分支陶肋支點，原創借簷建築工藝可辨。；保真正巨大棚承重、左右入口、寬直通行、右階與店座，暖光及尺度一致。。
+- 採用新PNG 1254×1254，2,906,601 bytes，SHA-256 `0d98a44ce490d065c77cbf50330132f7e7fdea566dc92ed9c8f22b561632fb2d`；正式WebP 1254×1254，385,322 bytes，SHA-256 `443264ac4d167589a2bca212f01bc1d613034ccde9d51ba6bab07b7b6d5a5687`；原圖 415,586 bytes，SHA-256 `b97535b0955eeae3c88bcf22bd3db54b28f2e88fe50a4309be4cbf02c0b7def1`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:49+00:00 → 2026-12-26T00:53:27+00:00）：
+
+> Use case: precise-object-edit. Refined semi-realistic hand-painted premium fantasy RPG environment art. Use provided original image as edit target. Preserve native square 1:1 overall perspective and composition, fixed world landmark and usable open ground, current daylight direction, believable architecture and tactile materials. Improve cultural diversity by truly redesigning only built form indicated; not merely change color. No text, UI, watermark, people, flowing dynamic rain water or movable props. Preserve the huge red-chestnut solid overhead vault exactly, the true blue-gray masonry buttresses supporting it, the real long central open skylight slot exposing blue sky, its scale relative to mundane street, all upper giant arches and current light, open pedestrian street, broad stone freight stair and bench on right. The SMALL houses on BOTH sides beneath the vast covering need a new culturally distinct original building tradition: replace tiny East-Asian curved roof tiles and flat conventional timber shop frames with modest interlocking thin structural ceramic-rib shells and varied angular protective molded earthen slab caps. Balconies/different depth shopfronts can genuinely borrow each other's narrow eaves. Use sophisticated clay-colored ceramic wall slabs with visible pale seams, compressed shallow faceted door jambs and purposeful swallowtail-inspired openings (actual visible voids, shapes not ethnic ornaments). Keep the original nearby four-opening shop visibly four distinct useable openings, grounded stone plinth, tiny everyday fixed storefront counters, true functioning doors, far end lane. The structural roof of the small homes should be an inventive thin curved or angular composite ceramic eave typology rather than old wooden rafters with upswept tiles; not simply more giant identical arches and not brutalist concrete. Quiet humble residential market, open street unobstructed. Original warm reds may be translated into muted terracotta, pale rose and ochre, while big roof and physical daylight remain clearly red and unchanged. Preserve right stair, stone bench, vegetation, camera and giant long vault. No goods or other event overlays.

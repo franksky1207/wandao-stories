@@ -1,6 +1,6 @@
 # 07 氣象學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/07-氣象學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -75,3 +75,19 @@ Original native square 1:1 premium refined semi-realistic fantasy RPG game envir
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/07/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,148,568 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 風巷城・天井長廊（bg-07-02；P2）
+
+- 施工：氣象學院完整創作稿§二 WE2（真低井及石橋、背風廊、銅柱、聚雨牙及空桌欄）；原07-02 README初次生成。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/07/07-02.webp)；新舊原稿非核心差異：原赭瓦小店／低簷屋面改固定張帆結構與銅集雨支撐，真井、橋、生活通道與遮陽防風效果不變，不增加新氣象能力。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：自檢A；實看：真實深井、石橋及欄牆、銅柱、暖窗、右背風廊和固定圓桌全數與原構圖相合。建物改以真受力拉弦帆面、斜腹石柱及實體聚水銅管頭，固定風雨遮蔽工藝不是裝飾；井內不畫白霧、風袋等另層。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。由瓦屋木梁改固定張弦帆面、斜收石肋支柱、繩索及銅雨水構件，風影院生活建造語彙而非僅換瓦。；保深天井、石橋、座台長廊、豎管及通道；帆是固定棚，沒有新增可操作構件。。
+- 採用新PNG 1254×1254，3,278,168 bytes，SHA-256 `aa1cba734e9b262db06d4efcba79e0cb1853ec66eae619f36ad0dfe4932e11c2`；正式WebP 1254×1254，509,570 bytes，SHA-256 `de3c63fadb2f8c09b51b30ceebbbe5563d85f3a57df60935c7e9945ba87f8385`；原圖 524,948 bytes，SHA-256 `adf28991810f0228b7df25a8e658fa6a9aa05eb679721cb3ebcc4ef6fb10cee4`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:09+00:00 → 2026-12-26T00:53:42+00:00）：
+
+> Edit the referenced WanDao academy official 2D game environment into ONE native square finely painted semi-realistic fantasy background, same realistic painterly detail and coherent perspective, lighting and grounded scene composition. Actual cultural architectural improvement, not just recoloring. No people, text, watermark, interface, borders, logos, independent moving props or magic effects. Preserve original scene, landmarks, gameplay layer separation and NPC standing spaces. Meteorological academy's Wind Lane City sinkhole courtyard. Preserve entire giant deeply sunken open-rock pit, its exact outline and deep visible floor, the stone arched bridge crossing with safe solid parapets against the white-wall shops in the midground, original copper vertical post front left on stone pedestal and small fixed hat cap, fixed table at right foreground, dry open back-wind corridor along pit right and warm windows, sunny sky and intimate perspective. Redesign whole repetitive gable/roof and eave structures along both sides as a culturally original wind-oriented craft settlement: practical asymmetrical fixed tensioned curved sail roof surfaces visibly anchored with tensile ropes, graceful angled stone buttresses and copper rainwater collecting support heads under the lowest roof edge, compact facades with softened deep stone openings and separate short eave flaps; canopy cloth can look thick canvas with seams, taut and truly structurally supported, not floating or magically animated. Distinct material culture from generic Mediterranean white stucco red roofs; design buildings as entirely solid functional architecture with shelter, not tents or floating airships. Keep bridge walking access and foreground table. No fog, weather effects, windbag, flag, floating clouds within pit, moveable chairs, people, wind or rain effects.

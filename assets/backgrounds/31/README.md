@@ -1,6 +1,6 @@
 # 31 經濟學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件、索引及流程複核A通過，使用者正式結案（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件、索引及流程複核A通過，使用者正式結案（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/31-經濟學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -85,3 +85,19 @@ Use case: stylized-concept. One original square 1:1 game environment background 
 
 - 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
 - 轉檔開始／完成（UTC）：2026-12-25T05:56:57.054432+00:00／2026-12-25T05:57:00.609198+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,463,024 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 千流城・流光河與滑軌橋市（bg-31-02；P1）
+
+- 施工：repo/assets/backgrounds/31/31-02.webp；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/31/31-02.webp)；新舊原稿非核心差異：本輪候選實見非核心轉譯見逐項獨立評語，場景原稿及院別生產紀錄為依據。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：A／実見原新：兩岸等臂雙翼結構、中央實軸及上層滑軌、淡琥珀河與兩橋墩留空均保留；瓦式斜簷及格木窗可替換為鉚接低弧葉形雙翼金屬殼、圓角大窗、石灰灰泥與河運居家廊，文化結構改變明確，非工廠；陽光、前景沿岸活動空間維持。遠景及主屋煙囪不侵占獨立滑軌，無文字人物。原稿灰瓦／格窗描述可轉譯；保EC2固定路基、橋墩、動態屋頂砝碼及橋面另層。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。把舊木瓦與翹簷轉成曲面明肋雙翼屋、挑窗與水岸彩磚牆；實體屋頂銅軸與連軌承重明顯，復古水運民居。；保河道與石墩、左右生活通道、遠山與暖水光，橋墩仍空以供分層；不成工廠。。
+- 採用新PNG 1254×1254，3,222,223 bytes，SHA-256 `a43fe3c4cefb0c0f6ad23c89c1f2f3051581c32b66ad85181853392f2d896a44`；正式WebP 1254×1254，538,220 bytes，SHA-256 `0350282015cc9179aea10b998f5446186c5ca5a4aac6103a6fe6aa4207025ef1`；原圖 528,642 bytes，SHA-256 `41cdfc8cefb88caf003188b42d2c7df22eaabe23d59d5426857e1f1cd4325ed6`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:36+00:00 → 2026-12-26T00:48:21+00:00）：
+
+> Edit/reconstruct the actual supplied square game background into a substantially different cultural architectural vocabulary, not simply repaint. Keep the original lofty three-quarter camera over the amber flowing canal, same warm hazy clear day, left foreground empty stone pedestrian platform and two banks, bridgeheads and TWO masonry piers with open gap for separately rendered bridge deck (do not bridge them), background green hill. Crucial economic-law structures: domestic scale-beam roofs with clear DOUBLE WINGS balanced around visible CENTRAL pivot/axle support on every principal house; overhead sliding rails on firm supports, but no sliding chimneys, adjustable weights, lit moving objects or bridge deck (separately overlaid). New visual language: a distinctive retro river-port craft civilization, roofs are TWO horizontal gently curved convex metal-vault planes like wide scale pans on central physical bearings, riveted zinc/bronze ribbing, not traditional upturned eaves and not factories. Non-East Asian domestic façades: rough terracotta and lime rendered modular masonry, large simple round-cornered bays with curved glass segmented casements, deep square recessed loggias with slender cast-metal lintels, modest terraces, woven canvas shade canopy and stone steps descending to water; subtle different shades across buildings. Buildings are warmly habitable low-rise households, not classical palace, factories, or steampunk gears. Rail and pivot posts are real solid engineering; retain depth, lively uninhabited homes, elegant atmospheric hills, amber water, sunlit cobbles. Same highly polished fine painterly semi-realistic fantasy illustration, not photoreal or cartoon, no words, no people, no signage, no UI or watermarks. Native 1:1 full square.

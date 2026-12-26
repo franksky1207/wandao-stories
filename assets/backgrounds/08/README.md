@@ -1,6 +1,6 @@
 # 08 光影學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/08-光影學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -75,3 +75,23 @@ Single complete 1:1 native square game environment concept illustration, exquisi
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/08/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,169,908 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 背光城・長簷街（bg-08-02；P1）
+
+- 施工：光影學院完整創作稿§二 L2（遮光長廊、白牆相容表面、固定遮欄／活動物件分層），原08-02 README及先前構圖改善。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/08/08-02.webp)；新舊原稿非核心差異：原稿靛青瓦、窗間門料與普通木式騎樓，改薄陶殼覆件、金屬承端、實體分段門片與狹槽；保留白牆、長廊遮光功能及暖冷光、真正通道。。初生1、追加局修1、完整重製0、工具失敗重抽0。
+- 自檢：自檢A（第一次保留上排東式瓦屋頂與格窗，第二次定點改屋簷及門面，二次均實看）；薄陶殼簷架及銅支撐成自成一格原創光影工藝；白牆、欄杆、空桌和長廊透視、深山、金色光斑完整，沒有掛影及新法則。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。第二版延續陶肋薄殼遮光長廊並轉上層屋瓦、門窗收邊，遮光機能塑造實體構造，已不依賴格窗灰瓦。；保原燈、遮條位置、白牆暖光帶、長廊視線與座台；上層局修後全景實看，不新增光效。。
+- 採用新PNG 1254×1254，2,855,453 bytes，SHA-256 `fff605dd37b13abaf7fc59f7f22cf0291eeb6edb1772076ef564e9fe0759bc4e`；正式WebP 1254×1254，388,640 bytes，SHA-256 `7a04e1b9dd7a54d279ed5a1d6ffea1624dc06ffb1c1e78610e1ed17adcd2b458`；原圖 362,728 bytes，SHA-256 `12b01dbba95c72ae0571e27630abe3a89914d2252c7247e4e9976cb4b36a1e1a`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:22+00:00 → 2026-12-26T00:50:19+00:00）：
+
+> Edit the referenced original WanDao academy square 2D game background into ONE full native square premium finely painted semi-realistic fantasy background, matching rendering fidelity, painterly realistic details, lighting, grounded geometry, composition and perspective of the source. This is a substantive cultural architecture redesign, not just recoloring; no people, labels, signage, readable text, UI, watermark, logos, mobile props, or magic effects. No interface/border/collage. Maintain original scene layout and recognisable necessary landmarks, clear NPC and interactive foreground. Lighting academy's long-shade arcade. Rebuild the repetitive East Asian tiled overhanging wooden shopfronts and repetitive grid windows as a distinct original local architectural craft system: overlapping finely textured thin shell-like ceramic panels forming intriguing long broad functional shade canopies, visibly grounded slender ceramic ribs and bronze brackets following true light geometry, textured matte plaster facades, depth-framed rectangular and softly trapezoid shop openings with deep recesses, cut glass clerestory panels and unobtrusive fixed light control slats placed between shop windows. Not a Western industrial factory or futuristic neon. Preserve original viewpoint and very broad long walkable sheltered arcade, dark looming mountain above in background, the large clean matte white blank wall on right behind a low railing as light-shadow receptive surface (do not cover it with windows, decorations or patterns), opening of walkway to lower shade pavilion in deep left, empty table at left foreground and two-row clear passage. Keep warm lantern/daylight against blue-gray shade and dark mountain. Real light and physical slats, no arbitrary radiant power, no projecting shadow figure, independent movable light apparatus omitted.
+
+第2次（local，UTC 2026-12-26T00:51:09+00:00 → 2026-12-26T00:52:02+00:00）：
+
+> Edit the referenced WanDao academy official 2D game environment into ONE native square finely painted semi-realistic fantasy background, same realistic painterly detail and coherent perspective, lighting and grounded scene composition. Actual cultural architectural improvement, not just recoloring. No people, text, watermark, interface, borders, logos, independent moving props or magic effects. Preserve original scene, landmarks, gameplay layer separation and NPC standing spaces. TARGETED localized revision. Keep existing excellent shell-like long shade canopy, massive blank white wall right, rail, table, pavement, lanterns, deeply shaded porch, mountain, sun and original viewpoint unchanged. Revise remaining repeated East Asian curved tiled roofs and lattice sliding doors ONLY on the upper right row and on the shop façade farther down corridor: replace the curved tiled upturned roof edges with a quiet sculpted integral shell-drape roofing made of broad thin ceramic segments, ending in squared sloped fascia not East Asian upturned ends. Replace repetitive thin wooden grid panels in shopfront with deep solid asymmetric hand-finished slab doors, simple narrow inset glass strips and alternating vertical solid relief fins, which act as physical light louvers. Thin copper framing and wood grain for character, genuine hand worked materials not futuristic tech. Keep doors genuine and open path; leave large blank light-shadow receptive wall completely untouched. Preserve rendering quality original look and no visual clutter.

@@ -1,6 +1,6 @@
 # 33 美術學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：謝大白 B、蘇釉 A；現行正式兩圖共583,850 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：謝大白 B、蘇釉 A；目前兩圖共682,762 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -95,3 +95,19 @@
 ### 全校80位最終橫向審查承接
 
 謝大白（33-01）B，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。ChatGPT最終外部複核A級通過、使用者正式裁決結案。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共682,762 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 謝大白（npc-33-01；P2）
+
+- 施工：33院完整創作稿L128–133；33院README既有P1臉頰修復；原圖及兩臉原像素實看；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/33/33-01.webp)；新舊原稿非核心差異：帆布圍裙由普通繫腰改偏肩不等幅叠片，灰白及乾彩泥仍有辨識；無核心設定差異。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看全身及原像素新舊臉對照：左頰（畫面右）方形淺斑仍自然且可辨，不是白貼；疲憊臉、髮型、單手入袋姿勢、肩掛兩刮刀和粉撲、黃藍彩泥留存。新工作衣偏肩斜搭寬帆布、多幅錯落剪片與拼布工具袋非單色圍裙；透明完整，bbox 154,24,730,1783。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。原單片圍裙改偏肩斜綁片、畫布裁片錯層與長工具縫、染料痕延續；實際造型仍是勞作繪者而非冒險家。；原像素觀看確認左頰方形淺斑是皮膚色差，非貼膜；臉、斜姿勢、雙刮刀與色泥、掛布物、手足完整；小低alpha邊需實景驗收。。
+- 採用新PNG 872×1802，1,706,988 bytes，SHA-256 `17c46f866e0882df5d6469d5c14d4267f66c8403a83fa3b5d99639683217b434`；正式WebP 872×1802，415,282 bytes，SHA-256 `6d39c68e8346909962c59efd2cbe91b26f4bdcfebc73ef88284e565db7c29804`；原圖 316,370 bytes，SHA-256 `44c6475181ef8b8ecd5240b140c3778f7cef136fb1954bf702e4c0eb0c3d7ab9`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:48:46+00:00 → 2026-12-26T00:53:34+00:00）：
+
+> Identity-preserving outfit redesign of this game NPC. Keep the exact identity, face, age, body proportions, pose, detailed mature semi-realistic Japanese-fantasy game illustration texture and established naturalistic lighting of the supplied canonical reference. Keep actual transparent alpha background, absolutely no scene, no floor or shadow, no typing, fully visible full body head to toes including props and transparent gaps, with free margin; original portrait ratio. The new outfit must be unmistakably different in construction, not mere recoloring. Everyday local worker, not fashionable young adventurer. No new magic, technology props or species traits. Keep the same tall lanky slightly hunched 30-ish human male painter Xie Dabai, messy dark hair, exact face and original hand-in-pocket stance, crucial flat small SQUARE pale patch on HIS LEFT cheek (viewer right, naturally flush with skin, noticeably two values lighter, not a bandage, not pigment detail on other cheek). Preserve two iron paint scrapers and large round powder puff hanging at shoulder/chest, dried blue and yellow pigment dust and stains on fingernails and trousers. Redesign his generic grey apron to an ORIGINAL canvas-work culture: bias shoulder-mounted asymmetric broad canvas pieces across torso, slanted folded canvas edge contour, visibly distinct width/seam panel constructions crossing front from shoulder into a broad lower work skirt with multiple practical stained fabric patches, asymmetric upper seam and slit to reach pockets. Worn raw canvas, work denim and subdued slate-grey/tan with yellow/ultramarine paint splashes. Original coarse-texture working class, practical not decorative or heroic. Make actual garment structure materially differentiated; retain skin patch accurately, left-right stance and scrapers/puff.

@@ -1,6 +1,6 @@
 # 12 植物學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：甘阿雀 A、季蓬 B；現行正式兩圖共608,660 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：甘阿雀 A、季蓬 B；目前兩圖共608,660 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -89,3 +89,27 @@ Targeted edit of this exact existing character portrait. Preserve identical face
 ### 全校80位最終橫向審查承接
 
 季蓬（12-02）B，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。ChatGPT最終外部複核A級通過、使用者正式裁決結案。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共608,660 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 季蓬（npc-12-02；P2）
+
+- 施工：12植物完整稿L156–161及院README前次80人橫向透明翼膜改善；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/12/12-02.webp)；新舊原稿非核心差異：原翻領舊棉衫及束腰換為側接織物與翼根開槽、菱形工藝裁片；翼膜偏實非允許改動，保留原圖建議。。初生1、追加局修2、完整重製0、工具失敗重抽0。
+- 自檢：首次新圖的翼根分肩開槽、側襟繫扣、纖維菱形縫片及前垂片改善原襯衫剪裁，原臉、瘦高體、藤絲、白殼、包與鬆懶姿勢穩定。惟兩翼膜顯示偏白近實體，深底可見明顯退步，取六個同座標樣點（原146/252/114/133/122/163，新228/252/237/224/225/218；僅相近位置比較）確認非一般透明抗鋸齒。兩次局修以原圖透明翼參照，回傳實看仍更不透明（首次修正251/253/251/251/252/250，次次253/253/252/253/253/253）；故不降低原前次改善成果，提交首次較優新候選供獨審但建議保留正式原圖。P2未達改善且生理辨識退步，兩修未成功。
+- 主協調者未參與生成而獨立實看原新圖：**C；擇優保留原圖**。新衣葉片繞體、翼根專用開槽與菱紋剪裁有實質文化增益；但實見原圖深底可透薄紗翅，新圖翅膜近白實面，種族辨識與前次透明成果退步；生成側兩次局修皆未恢復透底。；P2候選拒絕匯入，擇優保留原立繪，身份、薄翅、繩具與臉不變；非名稱限制。實際原分類依基準維持。。
+- 正式原圖未改：1010×1557，285,704 bytes，SHA-256 `9d256e7b788a02f16235b86b38a864c16ec8279cd2d0844bb70a887dea287c4b`。未轉檔／未改主表該項。
+
+第1次（first，UTC 2026-12-26T00:51:17+00:00 → 2026-12-26T00:53:26+00:00）：
+
+> Use the reference as an actual full-body sprite edit and identity source. Refined painterly semi-realistic Japanese fantasy RPG character art identical lighting and detailed natural texture; keep exact mature face, age, hairstyle, body species and stance/pose, existing signature tools, no costume glamour. Rebuild practical garment tailoring into a materially different original regional culture; no stereotyped East Asian mandarin collars, crossed kimono neckline, frog closures, generic tied apron. Do not introduce devices, magic, glowing or combat gear. Transparent RGBA native full-body sprite, no floor, colored halo, shadows, environment, text or watermark, visible hairs, visible complete shoes and props, proper safe margins. Exact slim sleepy twenties young male cicada-silk folk with tousled taupe hair and white shell fragment, narrow sleepy eyes, very slim tall anatomy, folded exactly TWO light SILVER nearly transparent seed-husk wings growing biologically from his back clearly visible behind shoulders and down each side, vein network, pale translucency, do not change wing silhouette or lose alpha: wing membranes should visibly show background through midtone alpha in dark and light composites. The wings are not garment, not bird wings, not solid white fabric. Preserve green vine-silk coils on both sleeve cuffs, coil held loosely in left side hand, pocket hand stance, worn shoulder bag. Rework old collared shirt and drawstring waist to distinct wing-adapted original artisan garment: open broad collarless recessed neckline, two separate cloth shoulder channels intentionally leave wing roots unobstructed, sleeveless central lightweight overlapping fitted panels above separate cloth sleeves (organic rhombic weave and curved seam), side-tensioned fiber links/tie hooks at ribs, a deep-slit central hip panel and roomy lightweight trousers; natural woven flax, soft fern and oat greys with restrained slightly darker accents. Keep shirt plain and practical, no chest armor or ornamental wings, no new props. Original fashion is material input not identity lock.
+
+第2次（local，UTC 2026-12-26T00:55:14+00:00 → 2026-12-26T00:55:48+00:00）：
+
+> Targeted LOCAL alpha/transparency correction of FIRST image only. Preserve EXACT same visible new clothing, face, pose, hair, tools, body shape, sleeves, and species; do not redesign the costume. The TWO biological seed-husk wings behind the shoulders have become too opaque, nearly solid white, which is incorrect for this character. Use SECOND ORIGINAL image solely as the exact example of the same character's previously validated wing-membrane transparency. Keep the two wings' size, shape, attached roots, thin silver lightly translucent seed-husk appearance and delicately raised veins. Make actual transparent RGBA wing membrane between veins much more transparent (alpha approximately 100–160/255 in broad membrane cells, with naturally more opaque delicate darker veins). Their background must visibly show through the wing membrane, not a painted fake transparency, both against light and dark backgrounds. No extra wings or wing glow. Edges of wings thin and clean with true transparent alpha, don't change any other pixels except wings as far as feasible. Whole figure fully visible on genuine transparent PNG background, no floor, no halo, no backdrop or dropped shadows. Keep established refined painterly semi-realistic Japanese fantasy style and the new garment unchanged. Output native full-body true RGBA transparent.
+
+第3次（local，UTC 2026-12-26T00:56:10+00:00 → 2026-12-26T00:56:45+00:00）：
+
+> Precise costume-only EDIT of FIRST original established transparent character image. DO NOT touch the wings at all. Crucial: use existing actual very translucent silver thin cicada-seed-husk wing alpha and RGB from Image 1, including see-through membranes and veins exactly as they already exist. DO NOT redraw wings, recolor them, make them white, increase opacity, change shape, or alter any pixels beyond garment. Do not make a new interpretation of the character. The original physically translucent wings are biological and visibly translucent through alpha. Keep original face, hands, hair, body, vine coils, shoulder bag, shoes, stance, head-to-toe proportion and two wings entirely unchanged. Only replace old shirt and belt with the distinct new collarless split-shoulder tailored layered textile design seen in SECOND image; match fabric seams of reference 2, but use FIRST image as actual edit target keeping its wing alpha and body exactly. Preserve full transparent native PNG and all wing translucency. No extra props, no background, no lighting changes. This is localized clothing redesign, not a new skin, and original wing transparency is the highest priority.

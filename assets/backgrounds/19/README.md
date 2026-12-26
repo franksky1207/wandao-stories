@@ -1,6 +1,6 @@
 # 19 怪談學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/19-怪談學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -82,3 +82,19 @@ Use case: stylized-concept, polished semi-realistic fantasy game environment ill
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/19/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,623,134 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 萬戶城・空椅長街（bg-19-02；P2）
+
+- 施工：repo/assets/backgrounds/19/19-02.webp；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/19/19-02.webp)；新舊原稿非核心差異：本輪候選實見非核心轉譯見逐項獨立評語，場景原稿及院別生產紀錄為依據。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：A／實看原新，前景桌椅、側廊、對面花鳥浮雕盲門、石階、白崖不亮真窗形方印、暮光暖窗均在；原格木窗、灰瓦紅柱改為深灰黑砂砌牆柱、深凹梯形窗、厚泥灰柔曲牆、平坡屋面和草莖類雕帶，文化結構差明確，非歐宮或東方。真實通行保留，無鬼影與額外法則。原G2空椅長街、前次近景構圖保留，灰瓦紅黑柱等非核心文字提轉譯。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。厚砂泥牆、深凹窗、幾何壓刻與灰石厚柱取代瓦屋紅柱格窗，低厚建造語彙；花鳥空門仍可辨。；保前景空椅桌、白崖空窗、真正階道、暖窗與冷暮氛圍；不增加鬼怪或動態。。
+- 採用新PNG 1254×1254，3,295,304 bytes，SHA-256 `ee5c71b6c6a972d56cd335933ffba6a7cf2e266e08101380bac982cfbe28fe71`；正式WebP 1254×1254，512,816 bytes，SHA-256 `6f7ecd6f3b510b0dc8511a76fe52e541066aedd1cfa9e92c62abd4aca35d72e1`；原圖 453,794 bytes，SHA-256 `ceb685046c0d50f4b4b825db69986eb007932931a721b4051b5e37659eb4e01c`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:19+00:00 → 2026-12-26T00:52:15+00:00）：
+
+> Reinterpret the provided square game background image's architecture into a distinctive mysterious non-East-Asian hillside dwelling culture, using the existing image as exact camera/composition, lighting and landmarks reference. Keep foreground oblique wide ordinary empty wooden table and chair(s) at left/bottom beneath protective veranda with sturdy posts, a very wide CLEAR paved courtyard in middle right, true stone staircase uphill between dwellings, focal blind ornamental flower-and-bird EMPTY DOOR plaque on right (not a functioning portal; relief of bird and plant, no writing), warm glowing inhabited windows contrasted against dark empty square WINDOW-SHAPED rock marks on same white cliff at upper right, rock marks not glowing. The late twilight sky is soft mauve/lavender, cliffs cold, amber warm windows, peaceful life, not a haunted plot event. Architectural change throughout all dwellings: a basalt-and-clay hillside settlement of robust black-gray roughly coursed stone plinths, sculpted pale gray warm lime-earth walls with gently rounded massing, flat slab roof edges and stepped low parapets, deep inset amber glass in wide rounded-trapezoid thick wall recesses, heavy simple stone lintels and locally carved linear reed-and-vine ornament in a matte gray band, deeply recessed dark wooden entry frames. Foreground shelter use solid squared/rough stone posts and simple flat timber beam canopy (no Asian bracketwork or upturned tiled eaves, no grid lattices, no pagoda, no Gothic or European palace). Keep decorative empty door recognizable as false sealed relief with local stylized floral bird motif not a normal door. Three-dimensional physical supports and believable walkability. Keep cozy warm inhabited sense and beautiful subtle plant life; no people, lettering, supernatural effects, movable props on table, sign text, UI, or watermark. Same high-detail semi-realistic richly painted fantasy game illustration, native full 1:1 square.

@@ -1,6 +1,6 @@
 # 39 遺物學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：陳芋靛 A、祁大禾 A；現行正式兩圖共695,828 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：陳芋靛 A、祁大禾 A；目前兩圖共721,772 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -94,3 +94,19 @@ Pose as if theatrically announcing a ridiculous film to the customer, one hand l
 ### 全校80位最終橫向審查承接
 
 陳芋靛（39-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。ChatGPT最終外部複核A級通過、使用者正式裁決結案。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共721,772 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 陳芋靛（npc-39-01；P2）
+
+- 施工：39院完整創作稿L137–142；39院README及原圖與新圖實看；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/39/39-01.webp)；新舊原稿非核心差異：深藍長圍裙重新設計為分片重縫工作背心及多重補片，保紫髮、灰綠短衣、大量木楔與身份。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看：紫靛斜短髮、成熟短壯身形、低頭比較木片、原腰掛多形木楔與黃褐左拇指、姿勢保持。深藍長圍裙改多片工作長背心（下襬分片）、不對稱厚帆布防磨肩片/大腿補片、縫線與窄工具槽；無機器設備。真透明，bbox 208,21,776,1554，底3px餘量，腳底完整；不裁切不縮放。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。原繫腰單片深藍圍裙與交襟內衣改實用工作短袍及多材質防磨片、工具縫、分片別扣和修補層，屬再利用工藝語彙。；保紫髮、年齡手勢、木器零片與多件腰掛材料；原像素鞋底完整、窄留邊留待實景驗收，不改成工程師。。
+- 採用新PNG 1010×1557，1,434,548 bytes，SHA-256 `bd753e103ed8b77f8633de28cd1c84a514b1464f8a4ab419fa60f3fbc67bcc74`；正式WebP 1010×1557，300,350 bytes，SHA-256 `96a20d885d8578034364070a0c57f42fe0039538fef95f46dfbbbf536c1d4aef`；原圖 274,406 bytes，SHA-256 `455230403cf03d2fafe2a0ce6b424715d966bb50f448a464aa13de9279b2cede`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:48:46+00:00 → 2026-12-26T00:55:45+00:00）：
+
+> Identity-preserving outfit redesign of this game NPC. Keep the exact identity, face, age, body proportions, pose, detailed mature semi-realistic Japanese-fantasy game illustration texture and established naturalistic lighting of the supplied canonical reference. Keep actual transparent alpha background, absolutely no scene, no floor or shadow, no typing, fully visible full body head to toes including props and transparent gaps, with free margin; original portrait ratio. The new outfit must be unmistakably different in construction, not mere recoloring. Everyday local worker, not fashionable young adventurer. No new magic, technology props or species traits. Canonical compact adult human female restoration shopkeeper Chen Yudian, exact thick asymmetrical deep violet-blue bob, middle-aged compact build and calm concentrated face, downward gaze, exact pose comparing two little wooden furniture wedges in hands, a bundle of assorted wood shims at waist and paint yellow-brown stained left thumb. Change plain long darkblue tied apron and grey-green top into an early Industrial revival functional clothing style: sleeveless asymmetrical panelled work overcoat/open tabard using indigo heavy twill, oatmeal repair canvas and muted slate-green underlayer, strong offset shoulder reinforcement seams, broad visible asymmetric replaceable reinforced wear panel at one hip and thigh, dull brown waxed canvas edging, vertical narrow tool slit pockets, belt concealed under work panels rather than generic tied bow, practical fitted sleeves, neutral work trousers patched and worn, boots. No clockwork/steampunk brass gadgets/armor, keep ordinary wood repair shims and no extra machinery. Clearly different silhouette and garment construction, practical lived-in repaired workwear. Keep violet hair, body, pose, maturity and wood props exactly.

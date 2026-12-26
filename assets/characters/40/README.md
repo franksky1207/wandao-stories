@@ -1,6 +1,6 @@
 # 40 創世學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：邵茵 A、江小榭 A；現行正式兩圖共644,696 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：邵茵 A、江小榭 A；目前兩圖共657,360 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -87,3 +87,19 @@
 ### 全校80位最終橫向審查承接
 
 邵茵（40-01）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。ChatGPT最終外部複核A級通過、使用者正式裁決結案。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共657,360 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 邵茵（npc-40-01；P1）
+
+- 施工：完整創作稿40院L183–186；院README既有改善；原圖實看；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/40/40-01.webp)；新舊原稿非核心差異：原文窄赭橘圍裙改多片貝殼工作衣，靛衣/高低袋/短尺/異鞋色保留；建議日後文字對齊，不改本次原稿。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實圖檢查：雙環髮結與眉疤、成熟略不屑臉、量尺布包雙手姿勢及異色鞋完整；四段弧殼重疊布片、側扣、上下不對稱工作袋及窄褲替代原交領綁帶圍裙。alpha 0–255，≥8 bbox(77,26,935,1557)，完整。畫風質地一致，無新增魔法或種族更改。送獨審。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。原交襟工服及圍裙改為互疊貝殼裁片、側鉤與分區工具袋、窄長褲，站姿手勢與輪廓不漂移。；疤、雙環髮結、丈量尺及布包、異色鞋與中年氣質均實見保留，深淺底輪廓完整。。
+- 採用新PNG 998×1576，1,815,357 bytes，SHA-256 `6928287d25a580cc4a588378f4c1f0cb4a1c28eae90158d3305e752fb23e21be`；正式WebP 998×1576，426,172 bytes，SHA-256 `84c44cca80481fe4736bbd376598fca8d0cf8a1f1a0380135216f873d5db612c`；原圖 413,508 bytes，SHA-256 `6009ecf313fab84878547852ca48108f7cc3d9d7e78e4e410315def608896fa6`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:48:06+00:00 → 2026-12-26T00:48:52+00:00）：
+
+> Identity-preserving game character outfit redesign. Reference is the canonical 40-01 character; keep her exact mature human female face, compact stocky stature, brown black hair in two unmistakable adjacent looped hair bundles behind the head, tiny scar crossing eyebrow tail, skepticism, age and the exact practical pose measuring shoulder strap on a little canvas bag with an ordinary tape ruler stretched between hands. Two mismatched-color sensible shoes remain. Redesign entire civilian bag/shoe repair craft outfit to an ORIGINAL valley shell-architecture craft culture, substantially distinct from east Asian wrap blouse, trousers plus waist-tied plain apron. Design a tailored asymmetrical shell-overlapping protective work tabard made of 3–4 broad softly curved stiff woven canvas panels, curved seams shaped like overlapping shell leaves, staggered top-to-bottom offset side hook-and-webbing closures, fitted plain indigo work underlayer with a rounded collar and fitted working sleeves (not wrap collar), rust and indigo or subtle warm gray contrast; two unmistakable asymmetrical different sized and HIGH/LOW pocket shapes integrated in shell panel design, visible short measuring tape and ordinary sewing clips in pockets. Replace balloon trousers by practical straight tapered work trousers with reinforced side stitching. Distinct construction and fabric material, everyday worn manual workwear, no armor, costume effects, ornaments or supernatural shell materials. Respect exact original robust anatomy, established pose, facial identity, original objects, hairstyle, slightly sardonic unpretentious expression and semi-realistic Japanese-fantasy game illustration texture, softly naturalistic light. Match detailed mature painted portrait quality and silhouette. No background at all, actual transparent alpha RGBA, no ground shadows, no lettering, completely full head-to-feet and full bag with transparent margin. Keep same portrait proportions and scene-facing angle as reference, no extra fingers or limbs.

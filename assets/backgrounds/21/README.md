@@ -1,6 +1,6 @@
 # 21 鍊金學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/21-鍊金學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -77,3 +77,19 @@ Create ONE native square 1:1, exquisite semi-realistic painterly fantasy RPG nat
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/21/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,450,740 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 破壺城・舊胎長簷街（bg-21-02；P1）
+
+- 施工：21鍊金完整創作稿二AL2；原院README 21-02前次C構圖改善與B獨審。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/21/21-02.webp)；新舊原稿非核心差異：深木長簷由可接合鉚框及真實材料簷片構成，原宋式木格窗及瓦變成寬金屬框窗。固定試片、電影入口、空座、街坡、白狗標誌保留。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：從戲院門框側面橫看對街原構圖及暖午光完整，舊胎試片從懸飾/色胎變成鉚接厚格與孔胎/紅粗面/琥珀薄片本身形成真實遮棚，厚白石墻與水平金屬窗架取代原木格、瓦簷，衣食小街保持。左膠卷/可換片單空框、對側固定空座、低弧花岩、白狗旅店標識可見；細雀斑非手機尺度硬限，無人物、動態樣件/發光、工廠。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。材料試片本身形成遮棚，金屬框與孔胎板、分段釉面店牆、橫向窄窗其實材結構取代原連排木瓦。；試片、真攤位、店窗、空桌椅與通道保留，光色一致；沒有運轉機械，既定分層不變。。
+- 採用新PNG 1254×1254，3,422,723 bytes，SHA-256 `c0665f43ebc326cd9102db9de88471b60bb09179572f8d26c44734fc97a891e1`；正式WebP 1254×1254，584,194 bytes，SHA-256 `3fc831e66d1524132f8fdaf2021b6275ffa7810418121670321a39356529fee8`；原圖 514,314 bytes，SHA-256 `b903e488d2dfc635b396281cbc0eff6d15cc53e2077bd88c2a597c7d5f981e5a`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:46+00:00 → 2026-12-26T00:50:49+00:00）：
+
+> Use case: stylized-concept. Create one native square 1:1 refined semi-realistic hand-painted premium fantasy RPG environment illustration, faithful painterly detail, physical materials, grounded perspective and complete square composition. Input image is the original asset and must guide the exact camera, perspective, foreground usable spaces, fixed story landmarks and time-of-day. Redesign the civilizational built-form itself, not just color or ornaments. Keep original high-quality composed framing. No people, figures, readable text, UI, borders, watermark, active moving props or supernatural effects. Redesign only the architectural language in this warm old downhill market street; camera still outside the small cinema at extreme left edge, looking almost broadside across a walkable street at shops opposite, NEVER return to centered canyon perspective. Aim for tactile retro-industrial artisanal material construction: pale thick masonry walls, dark bronze/brass practical fasteners, light riveted structured iron T-frame awnings bearing large individual fixed old inert mineral-skin sample panels that themselves form durable canopy infill (perforated ivory, rusty granular red, thin amber translucent patch, pale holes). Roof shape is low straight stepped industrial shed infill/stone cap with visible real posts, not Japanese/Chinese tiled eaves, not steam machinery. Window shape becomes softened horizontal/wide inset clean metal-framed transom windows, not grid wood lattices; building material as articulated masonry and visible attachment. Retain theater film-reel sculptural sign at left and blank changeable list frame, old material fragments fixed below opposite windows, breakfast counter and old ordinary shop, fixed tables/chairs along pavement, lower sloping lane bends left toward low arc flower-rock rack, inn white dog sign with six freckles/no text. Retain warm sunlight and dappled shadows, cozy civilian living not factory gallery. Leave clear lower pedestrian ground and ordinary shops. No loose experimental objects, no luminous magic.

@@ -1,6 +1,6 @@
 # 05 大地學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：彭春福 A、柯映璧 A；現行正式兩圖共614,792 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：彭春福 A、柯映璧 A；目前兩圖共680,286 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第二批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -67,3 +67,19 @@ Wardrobe: practical warm APRICOT-YELLOW gathered/cuffed-sleeve work blouse, sing
 本院生產UTC起始 2026-12-25T12:24:10Z；兩人自檢完成 2026-12-25T12:27:35.584Z；獨審 2026-12-25T12:30:10.551770+00:00；工具轉檔及合成 2026-12-25T12:31:29.015584+00:00～2026-12-25T12:31:35.768003+00:00（6.75秒）；實際看圖驗收 2026-12-25T12:33:13.557098+00:00。同院兩個角色生成可交錯／並行，不累加為實際院別牆鐘。內容封存：2026-12-25T12:33:21.571737+00:00；提交與實際遠端讀回耗時由整批統整紀錄補記。
 
 採用WebP 2張共614,792 bytes；主協調者集中更新主表與院別README、單院提交及遠端讀回；不寫共用索引配置、不提交PNG、比較圖或暫存物。待整批橫向辨識度檢查及ChatGPT外部複核，不自行開始下一批。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共680,286 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 柯映璧（npc-05-02；P2）
+
+- 施工：05大地完整稿L218–230；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/05/05-02.webp)；新舊原稿非核心差異：原襯衫和垂畫布改橫織角片船領罩衣與單側掛布，粉污破布和裁框辨識保留。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：原新深底實看，新圖橫織條紋與角片縫、平船領、側插扣掛顏料布及織鞋，與原翻領襯衫腰大結顯著差異。保石髮、白紋手背、炭筆與紙框、顏料布、姿勢與臉；深淺底輪廓完整，頂底近邊僅透明補邊。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。無翻領橫裁織物、砂岩層色條紋、斜片衣襬與斜裁寬褲、編織便鞋，衣料文化由交領繫腰改成異域地方手藝。；保石質皮膚、石髮、空框吊飾、筆、表情與站姿，布巾仍有工作用途；非人構造不變。。
+- 採用新PNG 1024×1570，2,197,110 bytes，SHA-256 `c19fff87b40e3ec997ba8276694ec9e52e8c0d1f192b79a5fd6a88b828aee837`；正式WebP 1024×1570，341,728 bytes，SHA-256 `2f390a56b5f0b919a377a919a01c0df0d5d937a7ee4c29d7344a1647e3c5cecb`；原圖 276,234 bytes，SHA-256 `d7dfc6b8e3f0136d0bd8ee176957f2788e79105df238aa19592600f4b2749ab1`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:17+00:00 → 2026-12-26T00:54:11+00:00）：
+
+> Use the reference as an actual full-body sprite edit and identity source. Refined painterly semi-realistic Japanese fantasy RPG character art identical lighting and detailed natural texture; keep exact mature face, age, hairstyle, body species and stance/pose, existing signature tools, no costume glamour. Rebuild practical garment tailoring into a materially different original regional culture; no stereotyped East Asian mandarin collars, crossed kimono neckline, frog closures, generic tied apron. Do not introduce devices, magic, glowing or combat gear. Transparent RGBA native full-body sprite, no floor, colored halo, shadows, environment, text or watermark, visible hairs, visible complete shoes and props, proper safe margins. Exact 30-year-old female stone-bodied landscape artist, soft blue-gray actual stone skin and natural little white hand-back vein, distinctive black-grey asymmetrical slab hair, calm slight smile, raised hand holding charcoal, other hand on hip, rectangular plain paper viewfinder hangs at chest and separate visibly stained red/blue powder rag hanging at hip. Transform outfit into an understated stone-region crafts culture: a single shoulder-seamed horizontally woven sleeved tunic with wide straight slit boat neckline (no folded shirt collar), overlapping angular seam panels echoed from strata, subtle parallel narrow woven horizontal stripes cut from heavy fabric, wide practical stone-grey trousers with angular reinforced seam (not wrapped robe), the loose stained work rag hooked to a flat hip clasp rather than the former large waist knot. Distinguish from 11-01's geometric broad double apron: no full apron or large diamond-pattern borders; use muted ochre/stone-charcoal and teal, rough mineral-friendly woven mat, contemporary rustic woven shoes. Keep skin and stone hair uncropped and face identity.

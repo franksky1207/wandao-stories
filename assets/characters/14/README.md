@@ -1,6 +1,6 @@
 # 14 夢境學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：陸秋眉 A、游小闊 A；現行正式兩圖共767,194 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：陸秋眉 A、游小闊 A；目前兩圖共837,020 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -68,3 +68,19 @@ Wears a small ORANGE-RED fabric cap with a real fabric hat strap (no helmet); or
 本院工作起始UTC 2026-12-25T12:57:27Z；自檢完 2026-12-25T13:01:36.816Z；獨立審查 2026-12-25T13:03:21.263765+00:00；正式轉檔及合成 2026-12-25T13:03:48.354050+00:00～2026-12-25T13:04:10.896441+00:00（22.54秒）；最後實看 2026-12-25T13:08:30+00:00。內容封存 2026-12-25T13:09:21.586439+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計767,194 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；整批橫向辨識度檢查及外部複核已完成。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共837,020 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 陸秋眉（npc-14-01；P1）
+
+- 施工：14夢境完整稿L213–224；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/14/14-01.webp)；新舊原稿非核心差異：圓方領拼片背心與不等幅分層裙替磚紅交襟及深灰素裙，縫線與工具保留。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：整圖及淺底實看，寬淺領前胸片、側繫與多幅垂裙、不同織帶構成異域手作語彙；原臉、兩木夾、髮型、成熟瘦長體態、粉筆布條及手持布、單袖捲、原姿勢完整。頂底狹但輪廓可見，透明補邊不縮不裁。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。原深紅交襟盤扣與素裙改多幅垂紋深淺交錯長裙、方領工作短衣與實用斜幅織帶，具異域和西方民藝混合語彙，非奢華宮廷。；原成年偏年長臉、工具髮夾、叉腰與布樣、米布巾、鞋和沉著神情皆保。。
+- 採用新PNG 1024×1580，2,095,565 bytes，SHA-256 `51cc925d8e99dd7c7c40359373465e1f9abc9a058e15b1b6216b68f47311f377`；正式WebP 1024×1580，319,904 bytes，SHA-256 `3ce6d4db25ee1b7185132b9bb070f440a5ae89a0431d13bbc1d6997519c8aba5`；原圖 250,078 bytes，SHA-256 `e6f74aa445078a766b332f2e156d0d39bfe0673d48477250cbbe9286ad7039ad`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:50+00:00 → 2026-12-26T00:49:12+00:00）：
+
+> Create ONE native transparent RGBA full-body sprite for this established refined painterly semi-realistic Japanese fantasy RPG, preserve exact original face, age, build, head-to-toe pose, distinctive accessories, proportions and subject's lighting/quality. Original image is identity/pose reference, not a constraint on outfit culture. Redesign the entire garment construction, not merely fastenings or color; ordinary local working person not a warrior or entertainer costume. No repeated East Asian mandarin collar, frog buttons, kimono crossover or simple tied waist apron. No text, magic glow, background, floor, colored halo, or drop shadow. Keep complete silhouette and safe transparent margins, high-res native portrait, genuine alpha. Exact tall thin middle-aged human backstage theatre artisan with chin-length dark bob, two mismatched wooden barrettes, natural furrowed mature warm-dry expression, one hand at hip, other holding cloth, one sleeve rolled, pouch containing unequal strips of fabric and chalk. Redesign clothes as an everyday alternative-region textile worker silhouette: short rustic bodice made of separate flat geometric chest and side pieces with a broad shallow round or soft square neckline, side wrap closure only at lower flank (not Eastern crossed collar), broad visible hand-sewn pale topstitch joins, asymmetrical layered ankle-length skirt with distinct alternating vertical narrow and wide woven panels, offset flat hanging cloth-tool girdle. Keep thin silhouette, not a princess, not glamorous dress, no high heels; subdued brick, olive-grey, earthy cream and charcoal, small geometric patterned bands, materially credible felt, linen, woven cotton. Match the existing face and original relaxed slightly skeptical pose, hair and props.

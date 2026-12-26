@@ -1,6 +1,6 @@
 # 29 語言學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：蔡阿宜 A、圓生 A；現行正式兩圖共553,812 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：蔡阿宜 A、圓生 A；目前兩圖共570,982 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -87,3 +87,19 @@
 ### 全校80位最終橫向審查承接
 
 圓生（29-02）A，新圖；本輪最終橫向評級不同於先前生產評級，歷史紀錄不改。全校最終驗收、獨立原評及個別理由見[全校80位NPC橫向美術研究](../../../research/art/全校80位NPC橫向美術研究.md)。ChatGPT最終外部複核A級通過、使用者正式裁決結案。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共570,982 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 圓生（npc-29-02；P2）
+
+- 施工：29院完整創作稿L222–225；29院README及原圖實看；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/29/29-02.webp)；新舊原稿非核心差異：深青長工作衣與翼縫保留，交襟改縱褶式翼族裁片，無核心設定差異。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看：青年臉、頸後灰絨、淡杏深邊短翼、左臂木翻片架與雲片、原手勢、衣角白膜和腰袋工具保留；雙翼根可見獨立開口，正面縱褶多片與側拉帶確實替交襟盤扣。頭腳完整，原始下緣距4px（透明邊距非硬門檻；無裁切）。alpha 0–255，bbox 184,10,793,1560。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。獨立翼根包邊與肩片開口、縱襟細褶片、雙側束帶取代斜襟盤扣，服裝服從短翼物種的實體機能。；保短翼羽毛、臉和髮、翻卡及木器、手勢、袍輪廓和正確鞋，邊緣腳底窄但完整。。
+- 採用新PNG 1006×1564，1,244,213 bytes，SHA-256 `c05abac616c4be8ee9e3a88b74e8fa2e405f6b820ff9e9389b5edca97170e5d2`；正式WebP 1006×1564，263,142 bytes，SHA-256 `b1e45256442219e2fad83658d328b609a8cfecbe6943ce5163aa945b1aa84fb6`；原圖 245,972 bytes，SHA-256 `07c5c960cb09b2aa7b86945abb35fc7e0d8647e76ccad2c2308adb3c55942c40`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:48:46+00:00 → 2026-12-26T00:52:19+00:00）：
+
+> Identity-preserving outfit redesign of this game NPC. Keep the exact identity, face, age, body proportions, pose, detailed mature semi-realistic Japanese-fantasy game illustration texture and established naturalistic lighting of the supplied canonical reference. Keep actual transparent alpha background, absolutely no scene, no floor or shadow, no typing, fully visible full body head to toes including props and transparent gaps, with free margin; original portrait ratio. The new outfit must be unmistakably different in construction, not mere recoloring. Everyday local worker, not fashionable young adventurer. No new magic, technology props or species traits. The original thin adult male winged craftsman Yuan Sheng; exact stern quiet youthful adult face, brown hair and gray neck down, two short pale apricot feather wings with dark brown edges folded down and attached at shoulder blades. Preserve exact original hand pose turning the cloud tile on the distinctive wooden thick flipping frame on LEFT forearm, wood tools/pouch, a small white membrane stuck at hem. Redesign long bluegreen overlapping East-style frock into an ORIGINAL wing-tailor guild work garment with TWO visibly isolated sleeve-like back wing-root openings fitted in cloth, genuinely free feathers and air, vertical wide sewn pleated front panel from collar to split skirt, side-adjustment webbing and simple cloth-covered buckle, wrap-free neck, fitted arm sleeves, upper back designed around wing anatomy. Dark teal and soft textured linen, optional earthy stitching, tapered pants; different silhouette, not standard robe with changed fasteners. Wings remain short, exactly two and no added flight harness, never hidden or positioned on the arms. Keep cloud-tile flipping wrist frame intact and full-body silhouette.

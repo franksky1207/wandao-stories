@@ -1,6 +1,6 @@
 # 27 工藝學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/27-工藝學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -79,3 +79,19 @@ Square 1:1 semi-realistic fantasy environment concept illustration for WanDao cr
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/27/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,629,546 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 有縫之城・花穴長街（bg-27-02；P2）
+
+- 施工：27工藝完整創作稿二CR2；原院README 27-02前次近牆C/改版移除流水後B。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/27/27-02.webp)；新舊原稿非核心差異：白牆栗色骨架與窗瓦改編纖牆、陶接點與蘆編門窗，花穴實接點、魚形排水槽、街尾平台均保留。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：原近左仰牆、右遠平台空間與暖日照不變，花穴深淺凸凹、垂花和魚嘴兩乾排水器及實槽完整。屋表實質成編藤/蘆纖壓泥、陶嵌鎖榫、交織門窗板及結實綁榫柱，折簷陶片/張編遮罩取代木石框架與瓦，工藝文明本體明顯。三固定符號店招（椅腳、黑環、銀尾企鵝）與實地通路同在，沒有畫固定雨水、臨時十二魚或人物。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。從白牆木格窗轉具實用織材、纖維綁接、陶嵌接頭與編格窗的工藝住戶建造法，花穴魚形管與多形式樣完整。；保接合孔穴、固定管道、門、店徽、牆角視角日光與巷道；遠方原風格可作混合文明。。
+- 採用新PNG 1254×1254，3,727,426 bytes，SHA-256 `a024c290962206d2e163268fd0b7a46fa04cbb8a29f6d7fd3deec80169298a60`；正式WebP 1254×1254，650,648 bytes，SHA-256 `895e9c29de0288311b8f79d2fd6f421c3c199bded6b5a2f16b4ea3982fd55cbc`；原圖 449,866 bytes，SHA-256 `2b55185b967350fd330fd9a8397d542f0682c2421be03f54c38c29b3d223b11a`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:49+00:00 → 2026-12-26T00:54:28+00:00）：
+
+> Use case: precise-object-edit. Refined semi-realistic hand-painted premium fantasy RPG environment art. Use provided original image as edit target. Preserve native square 1:1 overall perspective and composition, fixed world landmark and usable open ground, current daylight direction, believable architecture and tactile materials. Improve cultural diversity by truly redesigning only built form indicated; not merely change color. No text, UI, watermark, people, flowing dynamic rain water or movable props. Preserve EXACT original side-on upward near-wall view (near huge façade occupies left/center, sunlit street bends to level end platform at right), warm noon light, small colorful flower niches, true door openings, and two top-to-bottom dry fish-shaped drain spouts with real channels and apertures (NO flowing water). Redesign this specific Craft Academy street into a new distinct woven earthen fiber architectural tradition: interlocked thick split-cane/raffia woven screens and compressed clay panels with visible crafted reed lattice infill (not wooden grid windows), flexible woven shading strips secured by real poles, rustic clay-and-natural-fiber framed recesses and different-sized interlocking ceramic plug/joint elements, tangible visible earthen-fiber splices and pegged joining geometry, practical window shutters with distinctive woven textures, molded shallow rough terracotta shading slabs rather than East-Asian roof tiles. Keep some visible strong fabric/cane load-bearing structure with grounded support; old wooden skeleton need not remain. Distinctive functional circular/deep and protruding flower-hole niches with actual colorful trailing yellow/pink flowers, clay nest-like holders, rough tactile surface. Preserve actual separate shop signs: a single wooden chair leg, an undecorated black ring, a quirky silver-tailed penguin emblem, all mounted on real supports. Keep route to far right sunny platform and true stairs; no composition regression to deep centered street. No fantasy ornaments unrelated to craft, no temporary hanging festival fish or flags, no people, no readable text. Retain local street scale and artisanal warmth; architectural structure is now craft woven shell/clay joints, not old European/East Asian half timber or just pottery attached to white walls.

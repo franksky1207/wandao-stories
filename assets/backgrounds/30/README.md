@@ -1,6 +1,6 @@
 # 30 法律學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/30-法律學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -87,3 +87,23 @@ Use case: stylized-concept. Original square 1:1 fantasy RPG environmental illust
 
 - 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
 - 轉檔開始／完成（UTC）：2026-12-25T05:42:51.974482+00:00／2026-12-25T05:42:55.712981+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,386,046 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 萬線城・切面街市（bg-30-02；P2）
+
+- 施工：repo/assets/backgrounds/30/30-02.webp；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/30/30-02.webp)；新舊原稿非核心差異：本輪候選實見非核心轉譯見逐項獨立評語，場景原稿及院別生產紀錄為依據。。初生1、追加局修1、完整重製0、工具失敗重抽0。
+- 自檢：初次看圖文化改善A但前景茶攤有茶具被畫死，按固定/互動分層標C須局修。一次局修後實看A：木桌已完整清空，保留紅椅，近左同屋陶磚暖面－青灰磨光板冷面及豎直銅縫、對街真切面與通行、夕照、遠門和生活晾布，模塊化近現代平板／棱線／圓角寬窗立面替掉古典瓦、木掛簷和拱柱；棚有真正支柱，無額外文字人物或約定物。提原稿紅磚青石與台灣騎樓非核心轉譯；J2法則不變。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。原紅磚瓦及臺式老市場改現代切面雙異材住屋、可見金屬分界線、平板支撐騎樓、不同砌造與低反差窗框，維持兩側法律分界概念。；保切面界線、合法雙側實體通路、暖夕市場生活、布簾與遠門，最終局修茶攤桌未畫入另層茶具；不增契約能力。。
+- 採用新PNG 1254×1254，2,824,990 bytes，SHA-256 `c90bf69ff219f2614371c0f767119975218cd89f76b22e9cb92ebd3e6ba1e19b`；正式WebP 1254×1254，426,040 bytes，SHA-256 `402c6283868d7aa0575e24a4ed6cd7f14063af44da1e36f2a46522e2306e44a8`；原圖 601,164 bytes，SHA-256 `59dfddedcb38e8f069a0a0fb09a25499b512ad600f13966a12dc215852786146`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:19+00:00 → 2026-12-26T00:54:15+00:00）：
+
+> Redesign the supplied square refined semi-realistic fantasy game background, keeping its precise street-level one-point camera, broad open foreground walkway, close split facade dominating left, both flanking covered market fronts, cloth lines overhead and open distant real street gateway, warm late-afternoon amber lights and peach sky. The legal world's unusual material partition: LEFT side of that SAME building a warm orange textured cast-ceramic panel and deeply recessed terracotta block facade; RIGHT half cool ash-teal large smooth polished stone/composite panels; a fine LUMINOUS copper vertical seam exactly joins the two half facade materials from ground through roof crest, vivid but not neon; windows and architectural details adapted to each material. Several subtler split structures deeper; neighboring right building with visibly sharply sliced-off facade and projecting cornice (like a flat clean vertical plane cutting a loaf), openings/window boxes on its bare cut surface, supported and lived-in. Architectural culture changed from both old tiled east/west forms into tactile modest near-modern craft district: broad rectangular projecting shade slab, shallow flat or gently slanted roof plane with no tiled eaves, rounded-rectangular geometric frameless window surrounds, stepped art-deco-like low masonry silhouettes but no classic pediments/palace or columns, asymmetric ledges and slender rectangular pillars holding an actual continuous accessible arcade. Real thin lintels; boxlike open storefronts and small cozy canopies integrated along sides rather than old scalloped awnings and lanterns. A few ordinary warm lamps of simple opaque glass forms by shops, small tea pavilion at left, colored laundry remains overhead. Gateway distant a functional bevel-edged rectangular arch in real masonry. Warm human everyday shopping district, not corporate glass city or courtroom. Retain two red tea stools off path if appropriate; no movable game pieces, seal stone, oranges, characters, readable marks, no UI or watermark. Same project precise hand-painted material craftsmanship and warm reflected sunlight; native 1:1 full square.
+
+第2次（local，UTC 2026-12-26T00:54:43+00:00 → 2026-12-26T00:55:23+00:00）：
+
+> Precision local edit only: using the supplied image, remove the black teapots, kettle, bowls, cups, tea service and any movable objects from the small near-left tea pavilion's wooden countertop. Keep tabletop completely empty, natural unbroken wooden surface, no kettles or cups. Preserve identical 1:1 scene and material boundary copper stripe, warm light, architecture, pavement, red stools, laundry, distant gateway, vegetation, all camera and framing; DO NOT change any other area. No characters or text. No extra objects. The tea service will be rendered separately in the game.

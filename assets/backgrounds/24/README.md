@@ -1,6 +1,6 @@
 # 24 異界學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/24-異界學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -91,3 +91,19 @@ Use case: stylized-concept. A refined semi-realistic fantasy environment paintin
 
 - 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
 - 轉檔開始／完成（UTC）：2026-12-25T05:39:01.146741+00:00／2026-12-25T05:39:04.783999+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,424,702 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 半餐城・銅匙雙窗街（bg-24-02；P2）
+
+- 施工：24異界完整創作稿二24-X2；原院README 24-02初C局修補雙段桌/最終A。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/24/24-02.webp)；新舊原稿非核心差異：乾面棗紅瓦、木窗與大茶字可轉譯成殼牆、膜帆和無字茶杯徽；三銅匙、實雙段桌及隔界銅槽不變。原稿大『茶』字需後續描述性調整為茶具形徽，未改原稿/名稱。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：原雙段木桌與深青石桌各座、乾/薄玄湯側真正石材分隔、短彎銅交接槽、沿界半圓窗深青近/黑遠水及真支架保持。乾側店屋重建成分層陶殼牆、深凹異形門、張弦遮布，原木格及紅瓦已實質去除；遠側三支銅匙同在，中文字變無字茶杯徽，仍示茶攤。暖亮砂街、盆栽、橙墊、通路原樣。無人物/穿膜物件、電子、傳送或法則新增。近側界面仍依原圖視覺，無額外光效。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。陸側店面從木瓦簷改咬合殼體、織膜支撐及異形洞口，茶字替等義無字杯徽；右側水窗與陸水鄰居生活並存。；保乾側桌座、玄湯水窗、銅匙和共飲軌道式物件、原鏡位暖光；無添加異界法則。。
+- 採用新PNG 1254×1254，3,039,472 bytes，SHA-256 `16009f55aaf8ae64a693a71ff995578222834ed4201cc94b5d7660b178d60032`；正式WebP 1254×1254，459,346 bytes，SHA-256 `0182a43b59b82db9b905fd2053bccdcd36457083f8fd3fffdb2aedea5ebd5d84`；原圖 479,618 bytes，SHA-256 `427967dd05c6a12ac8628cb121371718994f9389b303e4b9261a491fddc77999`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:49+00:00 → 2026-12-26T00:52:41+00:00）：
+
+> Use case: precise-object-edit. Refined semi-realistic hand-painted premium fantasy RPG environment art. Use provided original image as edit target. Preserve native square 1:1 overall perspective and composition, fixed world landmark and usable open ground, current daylight direction, believable architecture and tactile materials. Improve cultural diversity by truly redesigning only built form indicated; not merely change color. No text, UI, watermark, people, flowing dynamic rain water or movable props. In this physically adjacent dry-side city and thick near-black teal fluid habitat, preserve the original exact view along the dry-side road beside the opaque dense teal habitat, the actual thick ivory curved wall with repeated supported HALF-ROUND windows, near thin teal fluid translucency and far thick dark opacity, rail, the actual half-meal table with TWO separately supported contiguous tabletop sections (dry-side tabletop with dry seats and teal stone side underwater with curve seat), and the short copper downward transfer chute straddling the actual framed divider (not a portal), their geometry and usable space, the three oversized hanging real copper spoons (must remain three). Redesign the DRY-side ordinary houses along the left and behind into an original local boundary-shell architecture: earthen molded or laminated ceramic curved wall plates with layered shell thickness and joints, deeply recessed varied asymmetric door openings, framed shade canopies made of visibly woven tensioned fabric with real shell/rib support, low smoothly joined slab roofs, translucent NON-magical thin marine-like ceramic/glassy portholes on houses only, no conventional timber lattice or East-Asia roof tiles, no Western stone arch template on that side. The fixed big tea-shop mark originally printed as a Chinese character can become an elegant simple raised pictogram of a cup or tea leaf without letters; keep three spoon sign. The far visible houses follow this locally evolved practical folded-shell construction, never science lab, never future screens. Keep warm sun, orange dry seating, walkable rust-red daylight street, greens, clear cyan/ivory boundary. No direct object passage through fluid boundary. Do not change the table or membrane geometry. No people, no creatures, no other text; no luminous sci-fi. Clear coherent separated environments.

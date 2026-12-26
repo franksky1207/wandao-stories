@@ -1,6 +1,6 @@
 # 20 機械學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：鄭阿枝 A、方冬 A；現行正式兩圖共594,492 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：鄭阿枝 A、方冬 A；目前兩圖共598,830 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -63,3 +63,19 @@
 本院工作起始UTC 2026-12-25T13:03:34.019Z；自檢完 2026-12-25T13:06:52.434Z；獨立審查 2026-12-25T13:10:00.395204+00:00；正式轉檔及合成 2026-12-25T13:10:20.576156+00:00～2026-12-25T13:10:34.117851+00:00（13.54秒）；最後實看 2026-12-25T13:11:35.076722+00:00。內容封存 2026-12-25T13:12:28.457027+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計594,492 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；整批橫向辨識度檢查及外部複核已完成。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共598,830 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 鄭阿枝（npc-20-01；P1）
+
+- 施工：固定正式原稿 20院、既有正式NPC圖及院README；choices.tsv 最終承接；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/20/20-01.webp)；新舊原稿非核心差異：本輪非核心衣料、剪裁、媒材轉譯見逐項獨立評語；身份與識別、用具與功能保。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看整圖，灰髮、六十多歲真實笑紋、老木把手與掛腰多木把、小刷、站姿及鞋完整；工作背心改短截耐磨分片、肩育克、異材色與鉚釘袋、實用金屬閉扣、工具皮帶、褲部護膝修補；花朵趣味保留。非核心：靛藍配色改耐磨赭色／灰綠，花圖位置、皮帶與褲剪裁改。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。由盤扣長工衣改短工藝背心、實體工具腰帶、矩形補片、剪裁較直的耐磨工作褲，黃花趣味換工裝繡片。；銀髮、皺紋、笑眼與手持木柄、腰掛舊木把刷具完整，無不必要機械或美型化。。
+- 採用新PNG 1009×1559，1,344,564 bytes，SHA-256 `95141cdd7879719c05e7a86f7c9d3d0211cdafbcefcd024dab28661e74965d34`；正式WebP 1009×1559，300,308 bytes，SHA-256 `2654d21851b69ae5a8384df64678f99b964dd5c71cb20027cd4a125b47e9ca3a`；原圖 295,970 bytes，SHA-256 `447ac49ec9ee6fca0c29d6c77019b9da6aa60e70a058a2810dc83d6d5d469258`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:48:13+00:00 → 2026-12-26T00:50:56+00:00）：
+
+> Use case: identity-preserve and stylized-concept. Existing reference is the official game character sprite, not a proposed new face. Re-render one complete full-body native transparent RGBA character asset for the same established premium refined semi-realistic Japanese fantasy RPG. Preserve the actual character's recognizable facial structure, age, hair, skin tone, body proportions, posture, hands and all essential held/carry props; keep existing painterly dimensional natural light, finely textured believable textiles and soft contours. The new culture must primarily be expressed by a genuinely different garment silhouette and construction, not decorative buttons. No environment, floor shadow, checkerboard, aura, text, border or watermark. True transparent alpha, entire silhouette intact, including shoes and tools, actual skin and clothing boundaries, clear 2% safety margin. No alteration of person identity, story function, magical powers, equipment functions. 鄭阿枝 is a kindly but impatient human craftswoman in her sixties with the reference image's deep authentic expression wrinkles, clearly elderly not rejuvenated, gray loose tied ponytail, rounder humble working build, holding one old turned wooden handle proudly in her right hand, other hand relaxed against waist, belt with a hanging collection of differently sized old wooden handles plus small brush. Reconstruct entire everyday garment in distinctive retro industrial artisan language: cropped boxy sleeveless sturdy faded ochre or slate-green workshop waistcoat with low short stand collar, broad reinforced shoulder yoke and segmented fabric panels with hidden metal clip or flush fastener, round workwear patch-pocket shapes and a charming yellow floral single stitched maker's mark reinterpreting her original floral taste. Rolled cream workshirt, durable broad slightly tapered trousers with reinforced knee and hem, practical modest sturdy shoes, wooden handles separately hung from leather tool rail with brush. Distinct real garment structure, NOT eastern long vest, frog button row, tied sash, ornate steampunk gadgets, goggles, machinery limbs or weapons. Retain personality and original warm gentle proud smile, actual gray hair and aged face, full figure.

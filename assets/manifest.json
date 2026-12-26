@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items 登記實際存在且已驗證可解碼的素材；120張院景、40張住宅背景、80張核心NPC及2張男女免費初始母體均獲ChatGPT外部複核及使用者正式美術結案（共242筆，99,005,996 bytes）。初始母體外部A及使用者2026-12-26正式裁決M3/F3優化版，為後續造型唯一直接參考。NPC artReview保存個別生產或改善擇優歷史評級，horizontalArtReview記錄全校最終橫向評級及正式接受結果。4代表住宅疊圖樣本已驗，實機及正式學院造型待後續。配置另依原索引，不鎖定遊戲執行階段schema。",
+  "purpose": "items 登記實際存在且已驗證可解碼素材；120張院景、40張住宅、80位NPC及2張封版男女母體，共242筆，99,609,190 bytes。原全校一般品質外部複核及正式結案為歷史；2026-12-26文化專項第三階段40候選施工、獨立擇優、38新圖匯入（18院景、20NPC）、2保留及全校橫向驗收，待ChatGPT外部複核與使用者正式結案。cultureArtReview記錄新圖獨立文化及技術結果；既有artReview/horizontalArtReview為前期個別或橫向一般品質歷史。初始母體M3/F3封版，為後續造型唯一直接參考。配置索引不鎖定遊戲執行階段schema，不更名。",
   "documentation": "README.md",
   "items": [
     {
@@ -182,22 +182,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 563398,
-      "sha256": "3a51113c980188ba53c8a25dcaa984c93a7b74cf556c4bc0082827c268c2b03e",
+      "bytes": 574310,
+      "sha256": "309c7991747f05ecf91a55cfb72789c735f452905f26f5ae400012623e13bbb2",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "355818b9381180a3c9cadd9ea972014d1125710adc36af1d2241723adc324b8f",
-        "originalBytes": 3406082,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見背景資源規格",
-        "sceneSourceCommit": "67776a341c2cb5b2b0fa9e12bbce040171da8483"
+        "originalBytes": 3515032,
+        "originalSha256": "3d284640db7367f05e469dc9301ef279eaaf79a8372ca0691c1f233a53e83ad7",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "3a51113c980188ba53c8a25dcaa984c93a7b74cf556c4bc0082827c268c2b03e",
+        "designPath": "world/academies/03-時間學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "X",
+        "note": "木瓦屋改高地厚石錯縫梯形牆、深壁窄窗及短實木遮雨架；與別院木石格窗明顯區隔。；原深巷、石橋拱、階梯與三層山城、上下通路及明暗均保；不畫新增時序設備。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -485,22 +503,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 524948,
-      "sha256": "adf28991810f0228b7df25a8e658fa6a9aa05eb679721cb3ebcc4ef6fb10cee4",
+      "bytes": 509570,
+      "sha256": "de3c63fadb2f8c09b51b30ceebbbe5563d85f3a57df60935c7e9945ba87f8385",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "7d8fc63494a322794d36655d3800bc02021cd9327948004a87bf10c401287773",
-        "originalBytes": 3262891,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見本院README",
-        "sceneSourceCommit": "a4ecc559dc059e7815cdfe436b1e9a79fcdd6211"
+        "originalBytes": 3278168,
+        "originalSha256": "aa1cba734e9b262db06d4efcba79e0cb1853ec66eae619f36ad0dfe4932e11c2",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "adf28991810f0228b7df25a8e658fa6a9aa05eb679721cb3ebcc4ef6fb10cee4",
+        "designPath": "world/academies/07-氣象學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "U",
+        "note": "由瓦屋木梁改固定張弦帆面、斜收石肋支柱、繩索及銅雨水構件，風影院生活建造語彙而非僅換瓦。；保深天井、石橋、座台長廊、豎管及通道；帆是固定棚，沒有新增可操作構件。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -566,25 +602,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 362728,
-      "sha256": "12b01dbba95c72ae0571e27630abe3a89914d2252c7247e4e9976cb4b36a1e1a",
+      "bytes": 388640,
+      "sha256": "7a04e1b9dd7a54d279ed5a1d6ffea1624dc06ffb1c1e78610e1ed17adcd2b458",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "33291869d83c0dac91f0bd0c296c1c9983f368e7e85b51a93aa6e2e23d8901f8",
-        "originalBytes": 2730393,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞、原圖比較及驗收見本院README",
-        "sceneSourceCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "replacesSha256": "88e155db6e6087edd4753b5686232a7586fa5260dbe613cd0e8f9bbfbbdc644a",
-        "previousImageCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "improvementClass": "B"
+        "originalBytes": 2855453,
+        "originalSha256": "fff605dd37b13abaf7fc59f7f22cf0291eeb6edb1772076ef564e9fe0759bc4e",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "12b01dbba95c72ae0571e27630abe3a89914d2252c7247e4e9976cb4b36a1e1a",
+        "designPath": "world/academies/08-光影學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "U",
+        "note": "第二版延續陶肋薄殼遮光長廊並轉上層屋瓦、門窗收邊，遮光機能塑造實體構造，已不依賴格窗灰瓦。；保原燈、遮條位置、白牆暖光帶、長廊視線與座台；上層局修後全景實看，不新增光效。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -959,25 +1010,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 535468,
-      "sha256": "4394016da4c4f44a11f94477e24acf6e1d86dada8d062e931079d64239b1afd0",
+      "bytes": 517804,
+      "sha256": "2d83f462dad6b8011c5735ccc502617c36837ac858f08b3993c21ed263d561a7",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "9ebf794e2bb5b6afb698bf7fd398dacfa96ad3c57bd161562489ae8402131800",
-        "originalBytes": 3327519,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞、原圖比較及驗收見本院README",
-        "sceneSourceCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "replacesSha256": "42760148d3ddfb0fbde77f7aa14d99c828fa6cf63c3dcf141f04ce3a92df1828",
-        "previousImageCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "improvementClass": "C"
+        "originalBytes": 3278538,
+        "originalSha256": "c34f565afdf6425c936ebbdfc5afa8ce86c76be3986430ce289b1c772f7a96ed",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "4394016da4c4f44a11f94477e24acf6e1d86dada8d062e931079d64239b1afd0",
+        "designPath": "world/academies/13-靈魂學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "M",
+        "note": "連續東式紅木瓦挑簷改曲面磨石厚框、植物彩釉嵌片及窄切窗，近現代裝飾藝術工藝語言鮮明。；三門各自有水平拉桿、環與門閂，接合環窗及真桌座、左近門右遠街、光影保留，非傳送門。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -1037,25 +1103,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 364694,
-      "sha256": "b3873bda4a1029110e0e59f6668a18e046ef4ebd9b7e0ff393cb415dbde6bce2",
+      "bytes": 451144,
+      "sha256": "a29d1777c122e7b942e9e17fc6317dbeb1cca83fd55abebceb1e145e4ea5b000",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "251e9b8eca7a63cc13b43758b9d311f81589e309d09eda7b49d34be3660888b1",
-        "originalBytes": 2716843,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞、原圖比較及驗收見本院README",
-        "sceneSourceCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "replacesSha256": "1639bcab49919acee1ab3c29ff902baa8c29e5662ef6ec73562a4d4d4920ce23",
-        "previousImageCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "improvementClass": "C"
+        "originalBytes": 2991351,
+        "originalSha256": "4f3731d31f8409e30556dcb4c9743ae3bde561241e609f5314b412031ab75153",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "b3873bda4a1029110e0e59f6668a18e046ef4ebd9b7e0ff393cb415dbde6bce2",
+        "designPath": "world/academies/14-夢境學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "H",
+        "note": "瓦屋改厚土凹窗、織紋短棚與織物包覆的翻角屋簷；厚牆切面與窗形實際轉變，屋面翻角仍有東方聯想，混合主類合理。；保空戲埕、四列弧架、獨立通行與舞台階梯、被角意象及午後光照；保這種混合文化而非強求全部去東方。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -1193,22 +1274,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 619238,
-      "sha256": "684bfd4646ce6a7d3a8f12aaa0b1964e06f5fe650c024e2e8d403744f1937019",
+      "bytes": 593464,
+      "sha256": "a33e571accfd1593e6bf77b1d8923c5b540fcb819c3f8be48c8e3fc769d3063d",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "4bbd17ac56dcf8e1737c7e3a579cc6c7713f65022be9479135e26c13ec4f5a2c",
-        "originalBytes": 3654636,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見本院README",
-        "sceneSourceCommit": "a4424fc1bc7aa1511d1146e74c50e5bae213c039"
+        "originalBytes": 3673050,
+        "originalSha256": "07f1231551c197089cf8cece8ad4c9fd1bb639367db89c9de6e9a2fdcdfee811",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "684bfd4646ce6a7d3a8f12aaa0b1964e06f5fe650c024e2e8d403744f1937019",
+        "designPath": "world/academies/16-命運學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "U",
+        "note": "由木格灰瓦轉為互扣陶花瓣屋殼及弧肋窗框；花瓣照光、材質與整體文明一致，並非裝飾而已。；保透明花瓣棚、雙門、真門及店窗、石巷與溫光，支點清楚。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -1421,25 +1520,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 453794,
-      "sha256": "ceb685046c0d50f4b4b825db69986eb007932931a721b4051b5e37659eb4e01c",
+      "bytes": 512816,
+      "sha256": "6f7ecd6f3b510b0dc8511a76fe52e541066aedd1cfa9e92c62abd4aca35d72e1",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "c7d6e92c8fc9516fae5fbcca2fb9c233975f21dc02b401330935eb128533dbb9",
-        "originalBytes": 3039802,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞、原圖比較及驗收見本院README",
-        "sceneSourceCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "replacesSha256": "cb33aa2e982e5f7f9f9d05c159ba64c4e1fb4a90023947297701be0422239a4f",
-        "previousImageCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "improvementClass": "D"
+        "originalBytes": 3295304,
+        "originalSha256": "ee5c71b6c6a972d56cd335933ffba6a7cf2e266e08101380bac982cfbe28fe71",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "ceb685046c0d50f4b4b825db69986eb007932931a721b4051b5e37659eb4e01c",
+        "designPath": "world/academies/19-怪談學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "X",
+        "note": "厚砂泥牆、深凹窗、幾何壓刻與灰石厚柱取代瓦屋紅柱格窗，低厚建造語彙；花鳥空門仍可辨。；保前景空椅桌、白崖空窗、真正階道、暖窗與冷暮氛圍；不增加鬼怪或動態。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -1583,25 +1697,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 514314,
-      "sha256": "b903e488d2dfc635b396281cbc0eff6d15cc53e2077bd88c2a597c7d5f981e5a",
+      "bytes": 584194,
+      "sha256": "3fc831e66d1524132f8fdaf2021b6275ffa7810418121670321a39356529fee8",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "bd5b5958d3016ae9dc1c67f97e674de3688840de97dbc565fb4c994791e21e74",
-        "originalBytes": 3178427,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞、原圖比較及驗收見本院README",
-        "sceneSourceCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "replacesSha256": "df8e2c9f46b8038e81654c8a5b78bd0f53622080fa456b7c6304da902825420a",
-        "previousImageCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "improvementClass": "C"
+        "originalBytes": 3422723,
+        "originalSha256": "c0665f43ebc326cd9102db9de88471b60bb09179572f8d26c44734fc97a891e1",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "b903e488d2dfc635b396281cbc0eff6d15cc53e2077bd88c2a597c7d5f981e5a",
+        "designPath": "world/academies/21-鍊金學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "I",
+        "note": "材料試片本身形成遮棚，金屬框與孔胎板、分段釉面店牆、橫向窄窗其實材結構取代原連排木瓦。；試片、真攤位、店窗、空桌椅與通道保留，光色一致；沒有運轉機械，既定分層不變。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -1664,25 +1793,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 375002,
-      "sha256": "12dc49a55b6b1afa090aee5a2433a7cdf8aee60ed64d4e11ef2c613aa8f6952f",
+      "bytes": 416648,
+      "sha256": "3719505fa8c8e4d87c717d5c9858a58e70d1d4120ed64482977f73bc3e408a3e",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "1957f7c7307b39a1f17405d54f2c30c7fad362b6259b1c7cc016a40f83b0a109",
-        "originalBytes": 2725127,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞、原圖比較及驗收見本院README",
-        "sceneSourceCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "replacesSha256": "54e37082067574e83a07c4022a0beaa9b11fb475e93ad46db3b7c95b5989fe93",
-        "previousImageCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "improvementClass": "D"
+        "originalBytes": 2902911,
+        "originalSha256": "85fe66abc50703606bbf648770a23027207a6ef42780e7415b66b65418073597",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "12dc49a55b6b1afa090aee5a2433a7cdf8aee60ed64d4e11ef2c613aa8f6952f",
+        "designPath": "world/academies/22-魔法學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "U",
+        "note": "銅盒大棚下由東方瓦屋格窗改斜切厚岩面及銅陶殼，孔窗凹凸連接，與巨棚原創工藝統一。；保原仰視、夕光、棚孔、立柱斜撐、真门與店臺台階、茶座、通行；不加魔力。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -1745,22 +1889,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 415586,
-      "sha256": "b97535b0955eeae3c88bcf22bd3db54b28f2e88fe50a4309be4cbf02c0b7def1",
+      "bytes": 385322,
+      "sha256": "443264ac4d167589a2bca212f01bc1d613034ccde9d51ba6bab07b7b6d5a5687",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "a1a2198cbfb3b0cd690c633df8788b981899ce6062d68dfa1c9b989634f32f42",
-        "originalBytes": 2960599,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見本院README",
-        "sceneSourceCommit": "a8e1b1672f37040a9f455b0f9b0d1147b4415853"
+        "originalBytes": 2906601,
+        "originalSha256": "0d98a44ce490d065c77cbf50330132f7e7fdea566dc92ed9c8f22b561632fb2d",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "b97535b0955eeae3c88bcf22bd3db54b28f2e88fe50a4309be4cbf02c0b7def1",
+        "designPath": "world/academies/23-建築學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "U",
+        "note": "大型赤棚保留，內側住店從瓦挑簷改可見拼接幾何薄殼、三角凹窗、分支陶肋支點，原創借簷建築工藝可辨。；保真正巨大棚承重、左右入口、寬直通行、右階與店座，暖光及尺度一致。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -1820,22 +1982,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 479618,
-      "sha256": "427967dd05c6a12ac8628cb121371718994f9389b303e4b9261a491fddc77999",
+      "bytes": 459346,
+      "sha256": "0182a43b59b82db9b905fd2053bccdcd36457083f8fd3fffdb2aedea5ebd5d84",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "f7c5fa607a439be45a1ad0edfd65c5d1d1b142bfedc660993cb648c936df2e45",
-        "originalBytes": 3070291,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見本院README",
-        "sceneSourceCommit": "a8e1b1672f37040a9f455b0f9b0d1147b4415853"
+        "originalBytes": 3039472,
+        "originalSha256": "16009f55aaf8ae64a693a71ff995578222834ed4201cc94b5d7660b178d60032",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "427967dd05c6a12ac8628cb121371718994f9389b303e4b9261a491fddc77999",
+        "designPath": "world/academies/24-異界學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "U",
+        "note": "陸側店面從木瓦簷改咬合殼體、織膜支撐及異形洞口，茶字替等義無字杯徽；右側水窗與陸水鄰居生活並存。；保乾側桌座、玄湯水窗、銅匙和共飲軌道式物件、原鏡位暖光；無添加異界法則。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -1895,22 +2075,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 656556,
-      "sha256": "9cd1394e6f32d281d0fd761451b5ae3a38bb9ed8b0351c3fd448dd192b105791",
+      "bytes": 473938,
+      "sha256": "df5982155b13fdadfe3313196e62597393046fb83682b93db6bd30f58a8c0c7b",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "5e40ce98f9674a75b307ef4c9c002db06594f5bc39784349881116017af8dfc9",
-        "originalBytes": 3725620,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見本院README",
-        "sceneSourceCommit": "a8e1b1672f37040a9f455b0f9b0d1147b4415853"
+        "originalBytes": 3200199,
+        "originalSha256": "78d2d90c9791befac948a26c947a7641a690293c56df3a91a1cc0d2462891076",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "9cd1394e6f32d281d0fd761451b5ae3a38bb9ed8b0351c3fd448dd192b105791",
+        "designPath": "world/academies/25-資訊學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "M",
+        "note": "原木格斜簷街改為拼接厚板、纖細銅節線、複材肋柱、實體箱窗；可見現代模組建造語彙，非光科技，保岩壁、三街及凹匣。；構圖、赤崖、秋光、有效開門窗口及通行保持；原竹簾架等非核心街設可轉譯。視覺近現代較強，F為次分類，不硬湊預估。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -2051,25 +2249,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 449866,
-      "sha256": "2b55185b967350fd330fd9a8397d542f0682c2421be03f54c38c29b3d223b11a",
+      "bytes": 650648,
+      "sha256": "895e9c29de0288311b8f79d2fd6f421c3c199bded6b5a2f16b4ea3982fd55cbc",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "ca3fdbf388b7bab574dbd4a8e95a561d07fffe5d989765e7afbad1f7b471494c",
-        "originalBytes": 2964757,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞、原圖比較及驗收見本院README",
-        "sceneSourceCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "replacesSha256": "eb330e17235ccb71845dacdf8d394edb219c22214712534c46f64dc618c5bcc0",
-        "previousImageCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "improvementClass": "C"
+        "originalBytes": 3727426,
+        "originalSha256": "a024c290962206d2e163268fd0b7a46fa04cbb8a29f6d7fd3deec80169298a60",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "2b55185b967350fd330fd9a8397d542f0682c2421be03f54c38c29b3d223b11a",
+        "designPath": "world/academies/27-工藝學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "X",
+        "note": "從白牆木格窗轉具實用織材、纖維綁接、陶嵌接頭與編格窗的工藝住戶建造法，花穴魚形管與多形式樣完整。；保接合孔穴、固定管道、門、店徽、牆角視角日光與巷道；遠方原風格可作混合文明。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -2279,22 +2492,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 601164,
-      "sha256": "59dfddedcb38e8f069a0a0fb09a25499b512ad600f13966a12dc215852786146",
+      "bytes": 426040,
+      "sha256": "402c6283868d7aa0575e24a4ed6cd7f14063af44da1e36f2a46522e2306e44a8",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "bb8f132626eb70b0b6a26befa81356cb280a6c0c86eb8c6e715fc5a37fe092d2",
-        "originalBytes": 3445364,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見本院README",
-        "sceneSourceCommit": "a8e1b1672f37040a9f455b0f9b0d1147b4415853"
+        "originalBytes": 2824990,
+        "originalSha256": "c90bf69ff219f2614371c0f767119975218cd89f76b22e9cb92ebd3e6ba1e19b",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "59dfddedcb38e8f069a0a0fb09a25499b512ad600f13966a12dc215852786146",
+        "designPath": "world/academies/30-法律學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "M",
+        "note": "原紅磚瓦及臺式老市場改現代切面雙異材住屋、可見金屬分界線、平板支撐騎樓、不同砌造與低反差窗框，維持兩側法律分界概念。；保切面界線、合法雙側實體通路、暖夕市場生活、布簾與遠門，最終局修茶攤桌未畫入另層茶具；不增契約能力。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -2354,22 +2585,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 528642,
-      "sha256": "41cdfc8cefb88caf003188b42d2c7df22eaabe23d59d5426857e1f1cd4325ed6",
+      "bytes": 538220,
+      "sha256": "0350282015cc9179aea10b998f5446186c5ca5a4aac6103a6fe6aa4207025ef1",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "be1897ed522c58aea0b39a418374d7c50115763dd3e28e268d847b72c3e9c7a2",
-        "originalBytes": 3109382,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見本院README",
-        "sceneSourceCommit": "663d6e20be2eb0cef93790c854f9f3e9af0aa5d8"
+        "originalBytes": 3222223,
+        "originalSha256": "a43fe3c4cefb0c0f6ad23c89c1f2f3051581c32b66ad85181853392f2d896a44",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "41cdfc8cefb88caf003188b42d2c7df22eaabe23d59d5426857e1f1cd4325ed6",
+        "designPath": "world/academies/31-經濟學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "I",
+        "note": "把舊木瓦與翹簷轉成曲面明肋雙翼屋、挑窗與水岸彩磚牆；實體屋頂銅軸與連軌承重明顯，復古水運民居。；保河道與石墩、左右生活通道、遠山與暖水光，橋墩仍空以供分層；不成工廠。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -2663,25 +2912,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 428460,
-      "sha256": "6bd73b1809ccd2b330684f8224279ac7b878852f10f6e5ab07c641e0cff8b662",
+      "bytes": 397692,
+      "sha256": "3a28c1e478ab83f56af223065674b1dca6322688cb1357f359fc4ac91b77b0ec",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "0b6a53e417376e604da86f3b036dbf730085e7ae3fdd9b7aed52f71ff6f2e55b",
-        "originalBytes": 3008427,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞、原圖比較及驗收見本院README",
-        "sceneSourceCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "replacesSha256": "e248b8afbfb9344c3ee23c16cf28dcbe8f4c347b2ab270469cc06742c6f31e28",
-        "previousImageCommit": "1a7b11aab596cd01d328ef5dddd43f1396e3caf9",
-        "improvementClass": "C"
+        "originalBytes": 2923227,
+        "originalSha256": "e36a3d97e5f0d9de097f6b3cb31535a30f30757db71766b618e5f605eb697e71",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "6bd73b1809ccd2b330684f8224279ac7b878852f10f6e5ab07c641e0cff8b662",
+        "designPath": "world/academies/35-表演學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "M",
+        "note": "近現代舞台後場工棚取代東式瓦臺，具薄金屬屋面、鋼木桁架及X支撐、平窗通氣；門與庭院佈局保留。；前景空層架/工作平台及側向視角未退回長廊，對面實門和側路保持；原暖色光影仍相容。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -2822,22 +3086,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 582786,
-      "sha256": "f7743a7922e673765c38f0ab545e128f0e45bd8fb94fc204666fcb5f6798a9d3",
+      "bytes": 547728,
+      "sha256": "f3a041d4dfada31ab84686ea62c25f1f297daff000f271c32215c18254b1e097",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "66b9c9aedacdbe5bc869f96cd5b792169e9f4cd7613f14de1eed2baadd7406eb",
-        "originalBytes": 3454199,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見本院README",
-        "sceneSourceCommit": "663d6e20be2eb0cef93790c854f9f3e9af0aa5d8"
+        "originalBytes": 3386209,
+        "originalSha256": "1caf0f75d1d2a0769e9ec8f9d25a0a917dcae0042af111898f63ab8bbf5d30d0",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "f7743a7922e673765c38f0ab545e128f0e45bd8fb94fc204666fcb5f6798a9d3",
+        "designPath": "world/academies/37-競技學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "M",
+        "note": "由仿舊木磚街變低懸挑實材曲面外殼、承重扇柱、方形落地窗和實物透光織面；呈近現代水路社區。；水道、低側真小門、兩斜路、現成座台與步道仍分清，開放空間與原色暖窗及水光維持。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -2897,22 +3179,40 @@
       "format": "WebP",
       "width": 1254,
       "height": 1254,
-      "bytes": 640174,
-      "sha256": "93887713ef65095a9de337d7675ad0677b196e0cc4c8c4e23dfad98c4ea625ea",
+      "bytes": 628250,
+      "sha256": "0ae77e5a04a0eec5f4829fa35670b6120742aab3cdd2f9c0e96c69e547bfaca4",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalSha256": "92cb2fd69de913b599ef4421f511410c16802fc820168e1d715c1e26fecf7cb2",
-        "originalBytes": 3576813,
-        "originalRetention": "母圖僅工作環境暫存，未提交Git；提示詞及驗收見本院README",
-        "sceneSourceCommit": "663d6e20be2eb0cef93790c854f9f3e9af0aa5d8"
+        "originalBytes": 3622502,
+        "originalSha256": "8d244970b6cd7503e62c6e5dbc6c70e47193a31e2642276c1f6033612c684456",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "93887713ef65095a9de337d7675ad0677b196e0cc4c8c4e23dfad98c4ea625ea",
+        "designPath": "world/academies/38-武術學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
         "lossless": false,
         "quality": 90,
         "method": 6
+      },
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "X",
+        "note": "石楣凹門、斜壁厚砌級差宅、幾何彩紋及岩壁門廊取代灰瓦木街；建造原理及尺度實質改變。；長拱、坡道、真階、山崖與石支點亦保沿路通行和空前景，暖斜光一致。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -4991,21 +5291,23 @@
       "npcNumber": "02",
       "format": "WebP",
       "width": 1024,
-      "height": 1536,
-      "bytes": 276234,
-      "sha256": "d7dfc6b8e3f0136d0bd8ee176957f2788e79105df238aa19592600f4b2749ab1",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "height": 1570,
+      "bytes": 341728,
+      "sha256": "2f390a56b5f0b919a377a919a01c0df0d5d937a7ee4c29d7344a1647e3c5cecb",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 2005559,
-        "originalSha256": "b80267daa7b6fcc7df937e0d61cf7357fd59a5f48378318334b74953d3512c08",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/05-大地學院/完整創作稿.md#L218",
-        "productionBasisCommit": "27befe9aa868415f3342dc9ad41490abda49e7e0",
-        "note": "原生PNG未提交Git；依正式SOP原生解析度透明WebP轉檔。"
+        "originalBytes": 2197110,
+        "originalSha256": "c19fff87b40e3ec997ba8276694ec9e52e8c0d1f192b79a5fd6a88b828aee837",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "d7dfc6b8e3f0136d0bd8ee176957f2788e79105df238aa19592600f4b2749ab1",
+        "designPath": "world/academies/05-大地學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5028,6 +5330,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "X",
+        "note": "無翻領橫裁織物、砂岩層色條紋、斜片衣襬與斜裁寬褲、編織便鞋，衣料文化由交領繫腰改成異域地方手藝。；保石質皮膚、石髮、空框吊飾、筆、表情與站姿，布巾仍有工作用途；非人構造不變。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -5039,21 +5353,23 @@
       "npcNumber": "01",
       "format": "WebP",
       "width": 1024,
-      "height": 1536,
-      "bytes": 275598,
-      "sha256": "fbdf7bc7779ea04748933f2a473eed6e70a6e49d1a7772c0ad9deddfe400e421",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "height": 1570,
+      "bytes": 290824,
+      "sha256": "fe40a1f9c3c18856bed9e92660253c5c0fff4a60a0b046a2b37700c935fb71ba",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1954654,
-        "originalSha256": "f919b6437b2a98ccd7e1298639086f1adb4772500b0bbeff5b665bec3011eac9",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/08-光影學院/完整創作稿.md#L170",
-        "productionBasisCommit": "bfc67dff87759bc45db8d5bc4e4f73f4667b8004",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+        "originalBytes": 1988980,
+        "originalSha256": "805c2fe9e6a4b311de6d26d384955da2e83325e7a2e3397d8a2b487e7541cc9f",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "fbdf7bc7779ea04748933f2a473eed6e70a6e49d1a7772c0ad9deddfe400e421",
+        "designPath": "world/academies/08-光影學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5076,6 +5392,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "I",
+        "note": "由盤扣紅襯與結繩純圍裙改套頭粗布、交叉承重胸帶、鉚扣分片工作裙與皮帶工具槽；保職人功能，雖同職業輪廓仍有實質工裝結構變化。；老年髮臉、耳粉筆、雙圓遮片、手巾和指向動作不變；無科技或魔法新增，輕微同職業圍裙輪廓不影響區隔。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -5729,41 +6057,24 @@
       "academyNumber": "15",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1560,
-      "bytes": 352838,
-      "sha256": "7ba9265823a93232ebfdbe9e42741c2cf57425ca4b61930ca44b785608a043fc",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 1016,
+      "height": 1563,
+      "bytes": 429132,
+      "sha256": "8a084044fad555ddb08632ca30d2105eb7f308a23bd89e08c13211e4409ef775",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 2215362,
-        "originalSha256": "ac576b3963db3bb4d743a90fb8d84ba25318e4f82194fd6a5af86ebf8f48606b",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/15-記憶學院/完整創作稿.md#L177",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "de89a19c051c90c27f5b10b825446cfdc2f37fe42b77d728a3a4bc2e56907590",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 2236602,
-        "transparentCanvasAdjustment": {
-          "top": 12,
-          "bottom": 12,
-          "left": 0,
-          "right": 0,
-          "result_size": [
-            1024,
-            1560
-          ],
-          "rgba_inner_identical": true,
-          "borders_all_zero": true,
-          "candidate_bytes": 2215362
-        }
+        "originalBytes": 1631830,
+        "originalSha256": "889dac8df7094c62a90f5348804f5fed14d3ecf79aced0e2154d1fb642156f3c",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "7ba9265823a93232ebfdbe9e42741c2cf57425ca4b61930ca44b785608a043fc",
+        "designPath": "world/academies/15-記憶學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5786,6 +6097,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "X",
+        "note": "藍交襟灰裙改多色拼塊方領寬罩、幾何下襬和異紋束褲、厚底鞋文化轉譯，旗幟販售及手剪布樣相合。；保淺紫挑髮、笑臉、旗、身形、手勢與旗袋，原厚底鞋用途保留，非同質制服。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -5863,39 +6186,24 @@
       "academyNumber": "11",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1580,
-      "bytes": 243390,
-      "sha256": "23aa0aae2d78b4f27c46650d724d82bcbf1910b9dc92e3581b1100bc2ddeded0",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 1010,
+      "height": 1559,
+      "bytes": 302130,
+      "sha256": "dec2bb33c22401dd11d4bffd5bbb783b5dc490c602028cd8ec58ec9f9e357800",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1854216,
-        "originalSha256": "ad1d2c619fe5bd10869895f504487c0862fbe572da1c094ab17152adf6827e3b",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/11-生態學院/完整創作稿.md#L239",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "6119b05f7aedd86299c1482ea89e04b2567e6fea955f328c5cdeedf9088ad87d",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 1876849,
-        "transparentCanvasAdjustment": {
-          "top": 22,
-          "bottom": 22,
-          "left": 0,
-          "right": 0,
-          "native_rgba_pixels_identical": true,
-          "candidate_size": [
-            1024,
-            1580
-          ]
-        }
+        "originalBytes": 1299872,
+        "originalSha256": "f5552370dddc8bfba2adadfac941ac75d22f28e26bef18e0094f5b1c43e1e743",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "23aa0aae2d78b4f27c46650d724d82bcbf1910b9dc92e3581b1100bc2ddeded0",
+        "designPath": "world/academies/11-生態學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5918,6 +6226,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "X",
+        "note": "由交領布衫、素長圍裙改為方領橫織上衣、幾何織帶袖套、分幅工裙與直長褲，實質裁片與紡織工藝差異。；保黑厚短髮偏側梳理、杏布、月牙梳墜與梳具、指節染痕、姿勢氣質；雙底可讀。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -5928,39 +6248,24 @@
       "academyNumber": "11",
       "npcNumber": "02",
       "format": "WebP",
-      "width": 1024,
-      "height": 1580,
-      "bytes": 377202,
-      "sha256": "8ee75778f6f7f3f5a3412b69af1d8b95c584aafe10afc502df04a5e3d978a7e6",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 1010,
+      "height": 1571,
+      "bytes": 405188,
+      "sha256": "9e15e5ccaf5c9b647fd71fa793ab15421bd551e22b20e8ce9e63dac4113ec173",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 2290469,
-        "originalSha256": "ad853ef8bf25f0a6480bd09fff2dca76af0f8d8a601618d00b7310138dd282bb",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/11-生態學院/完整創作稿.md#L252",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "aa4e58dc517ac810c255d36dec1779b95e108765295fa914f700f29ae2035a6c",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 2311258,
-        "transparentCanvasAdjustment": {
-          "top": 22,
-          "bottom": 22,
-          "left": 0,
-          "right": 0,
-          "native_rgba_pixels_identical": true,
-          "candidate_size": [
-            1024,
-            1580
-          ]
-        }
+        "originalBytes": 1690559,
+        "originalSha256": "128a0908cd5c27d97e4c18a71715522f35d3188afa6b4c56386277c013371cf5",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "8ee75778f6f7f3f5a3412b69af1d8b95c584aafe10afc502df04a5e3d978a7e6",
+        "designPath": "world/academies/11-生態學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -5983,6 +6288,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "U",
+        "note": "原大襟盤扣鬆衫改放射幾何布片及側扣、肩部扇折構造為耳形留空，窄口長褲；非只換鈕扣。；保兩個生物折扇耳、茜紅邊、舉指與敦厚成年男性體態，席墊、包破扣和腕縫繫帶可辨，無額外人耳。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -5994,21 +6311,23 @@
       "npcNumber": "01",
       "format": "WebP",
       "width": 1024,
-      "height": 1536,
-      "bytes": 250078,
-      "sha256": "e6f74aa445078a766b332f2e156d0d39bfe0673d48477250cbbe9286ad7039ad",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "height": 1580,
+      "bytes": 319904,
+      "sha256": "3ce6d4db25ee1b7185132b9bb070f440a5ae89a0431d13bbc1d6997519c8aba5",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1844069,
-        "originalSha256": "a40475013beadf616146c83ec5f4d642ca7eb4ba8ec7be5fcc91dc85a7213745",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/14-夢境學院/完整創作稿.md#L213",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+        "originalBytes": 2095565,
+        "originalSha256": "51cc925d8e99dd7c7c40359373465e1f9abc9a058e15b1b6216b68f47311f377",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "e6f74aa445078a766b332f2e156d0d39bfe0673d48477250cbbe9286ad7039ad",
+        "designPath": "world/academies/14-夢境學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -6031,6 +6350,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "H",
+        "note": "原深紅交襟盤扣與素裙改多幅垂紋深淺交錯長裙、方領工作短衣與實用斜幅織帶，具異域和西方民藝混合語彙，非奢華宮廷。；原成年偏年長臉、工具髮夾、叉腰與布樣、米布巾、鞋和沉著神情皆保。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -6091,20 +6422,22 @@
       "format": "WebP",
       "width": 1024,
       "height": 1536,
-      "bytes": 165546,
-      "sha256": "ef59e2587fd9d15092f72a4ed77e13bc07687d115933b17602c5100d7f33906a",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "bytes": 183846,
+      "sha256": "e0d61c5226ca04515df4617bb30ac068e5d9e90947aaf7855435ff20c922c308",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1487043,
-        "originalSha256": "7e0d266dfac1476c21cacd8d4277f3aec3438a118679ce7083630c82f146c9fc",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/16-命運學院/完整創作稿.md#L145",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。"
+        "originalBytes": 1600350,
+        "originalSha256": "31e141bf2a31fc3ce411f804965ed59d6f94faf54df0ae895931e6c4c31c8e8d",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "ef59e2587fd9d15092f72a4ed77e13bc07687d115933b17602c5100d7f33906a",
+        "designPath": "world/academies/16-命運學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -6127,6 +6460,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "M",
+        "note": "v1僅鬆身盤扣改隱縫不足；v2重製為短腰身分片綠藍工作背心、沙色肩育克、針織袖、高腰灰卡其褲與實用拉鍊，衣形材色皆具近現代生活語彙。；保杯店身分、原臉束髮和耳夾、端杯手勢、布巾、身體姿勢及完整鞋底；v2獨立複驗A，v1留證不採。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -6203,41 +6548,24 @@
       "academyNumber": "17",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1570,
-      "bytes": 485966,
-      "sha256": "dfeae1d2789b87b320413b3a81f0dd657a9f6833dcfe7bc2b4c25b6886a49162",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 1013,
+      "height": 1552,
+      "bytes": 427606,
+      "sha256": "978b4386b86547b4857ac63a8c49cf029537e9355985c242dbe9f52ce1ef09c1",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 2423932,
-        "originalSha256": "4ae136ff96411ddd0725e156cfbd58235d0e9d8077d5b69ebf819c88c079cc15",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/17-心靈學院/完整創作稿.md#L147",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "068ef9a122d5e2b59ba3b573e3eec17ad438bbacbd3ee95b469cb302126759d9",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 2446660,
-        "transparentCanvasAdjustment": {
-          "top": 16,
-          "bottom": 18,
-          "left": 0,
-          "right": 0,
-          "result_size": [
-            1024,
-            1570
-          ],
-          "rgba_inner_identical": true,
-          "borders_all_zero": true,
-          "candidate_bytes": 2423932
-        }
+        "originalBytes": 1713167,
+        "originalSha256": "39e9ac3e09126cc3a377cfe9155f116680503865dc535ed29c64a3825e5e6764",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "dfeae1d2789b87b320413b3a81f0dd657a9f6833dcfe7bc2b4c25b6886a49162",
+        "designPath": "world/academies/17-心靈學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -6260,6 +6588,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "X",
+        "note": "保船長實用長防水外衣但變為交錯材片斜切、異幅防雨肩片及帶扣束腰，袖段與裹腿帶適合海潮工作；原長袍輪廓仍可辨。；珊瑚短角、深膚黑辮、修補槳、肩巾、豪爽笑容、身形站姿及生活職分保持，服色非硬限。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -6337,36 +6677,24 @@
       "academyNumber": "20",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1584,
-      "bytes": 295970,
-      "sha256": "447ac49ec9ee6fca0c29d6c77019b9da6aa60e70a058a2810dc83d6d5d469258",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 1009,
+      "height": 1559,
+      "bytes": 300308,
+      "sha256": "2654d21851b69ae5a8384df64678f99b964dd5c71cb20027cd4a125b47e9ca3a",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1958380,
-        "originalSha256": "ebdf3136d9dbad15faa264b6b290131246d6312b08596e8875d37cbb353a5232",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/20-機械學院/完整創作稿.md#L157",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "cf3f01dff2f45459c1e1e91138718521fca27bcf47e76c7f07a839a85fc22ec6",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 1980882,
-        "transparentCanvasAdjustment": {
-          "left": 0,
-          "top": 24,
-          "right": 0,
-          "bottom": 24,
-          "native_pixels_identical": true,
-          "no_scale": true
-        }
+        "originalBytes": 1344564,
+        "originalSha256": "95141cdd7879719c05e7a86f7c9d3d0211cdafbcefcd024dab28661e74965d34",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "447ac49ec9ee6fca0c29d6c77019b9da6aa60e70a058a2810dc83d6d5d469258",
+        "designPath": "world/academies/20-機械學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -6389,6 +6717,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "I",
+        "note": "由盤扣長工衣改短工藝背心、實體工具腰帶、矩形補片、剪裁較直的耐磨工作褲，黃花趣味換工裝繡片。；銀髮、皺紋、笑眼與手持木柄、腰掛舊木把刷具完整，無不必要機械或美型化。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -6583,23 +6923,24 @@
       "academyNumber": "19",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1009,
-      "height": 1607,
-      "bytes": 280988,
-      "sha256": "2b46e35cf796d7d8a7b513d62dfca468410c6ddc449b54d68bca45b051d95bda",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 993,
+      "height": 1583,
+      "bytes": 291326,
+      "sha256": "39b7cc02661047165d8aacb9d40982c1d07583fffadd5f608a1988cd64e0f810",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1217428,
-        "originalSha256": "d063045224d4aabdc40afb691fa75028749fc2b33755d4e3d1ed9de90df18aae",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/19-怪談學院/完整創作稿.md#L139",
-        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
-        "priorWebpSha256": "b4deec2ebcae3505443e7165e16d960f92b0f302d56a86b3f6fa38f924f89474",
-        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
+        "originalBytes": 1330500,
+        "originalSha256": "ef8a4ce904824546b2ac3d81d0181fc17f199d2a925d40a7359297fd198b4c3c",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "2b46e35cf796d7d8a7b513d62dfca468410c6ddc449b54d68bca45b051d95bda",
+        "designPath": "world/academies/19-怪談學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -6622,6 +6963,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "U",
+        "note": "畫匠原交襟與盤扣改方領短罩織紋、異幅肩片、側小繫扣與原窗格繡痕，工裝本身由本地手藝發想。；保紅頭巾、側臉注視畫板、手稿、布袋、年齡與站姿，手口透明邊緣完整。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -6632,39 +6985,24 @@
       "academyNumber": "19",
       "npcNumber": "02",
       "format": "WebP",
-      "width": 1254,
-      "height": 1294,
-      "bytes": 253080,
-      "sha256": "7da4c0d4e87a60e76cbbd18aaeb7427228906229500691a3f54483615407e2f2",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 1234,
+      "height": 1275,
+      "bytes": 273446,
+      "sha256": "01b1897d7303586a683b5d5ee4a44afdf6c9f223059864062046148bbb2a3041",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1133145,
-        "originalSha256": "006c0a12b0fa4c53dacd7b2c15250346d3d5b8307815c4f52fc5630270de9f20",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/19-怪談學院/完整創作稿.md#L153",
-        "productionBasisCommit": "74d9d437af61eab291eeb5509753666e23051993",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "61a5d56dfa1b11c432b91f881ad6859310ba87f8abb9b7cb1573a7529447b3aa",
-        "nativeOriginalSize": [
-          1254,
-          1254
-        ],
-        "nativeOriginalBytes": 1215727,
-        "transparentCanvasAdjustment": {
-          "top": 20,
-          "bottom": 20,
-          "left": 0,
-          "right": 0,
-          "native_rgba_pixels_identical": true,
-          "candidate_size": [
-            1254,
-            1294
-          ]
-        }
+        "originalBytes": 1304263,
+        "originalSha256": "f6996f181b8a4f3415a482cd7c4793ac3eed647ae9281b186a59fe2f2ffe8e0f",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "7da4c0d4e87a60e76cbbd18aaeb7427228906229500691a3f54483615407e2f2",
+        "designPath": "world/academies/19-怪談學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -6687,6 +7025,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "U",
+        "note": "v1四臂剪裁達效益但暖淺皮不符核心；v2定點恢復暗灰膚，以雙組實臂洞、重疊肩支承裁片和雙側結扣取代普通交襟，異種族真正適形工藝。；L155暗灰皮、年長短鈍雙角、四手四臂兩腿、布包門匙、笑容和原姿勢保留；實看冷灰皮全身恢復，無融合或裁切。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -6957,41 +7307,24 @@
       "academyNumber": "25",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1024,
-      "height": 1556,
-      "bytes": 322448,
-      "sha256": "f97ef559f2cd1df10c8a74f9ae4e4fafa5eb39f91751fe8b573fc5be35793f04",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 1017,
+      "height": 1546,
+      "bytes": 338362,
+      "sha256": "a8f1f30a25cf07d62c094df3d783f109835e216ea8554c38a0e9ca5d4c583dbe",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 2047260,
-        "originalSha256": "6281e6ec724d21cd3a0c91273617fee21f31b48adce8adf99c32a3fd30890de0",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/25-資訊學院/完整創作稿.md#L186",
-        "productionBasisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "e4885efe4c34ee96af6db88054f5aaca0b0c342fb83ea005b338fbf3c3f0c1f6",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 2068819,
-        "transparentCanvasAdjustment": {
-          "top": 8,
-          "bottom": 12,
-          "left": 0,
-          "right": 0,
-          "result_size": [
-            1024,
-            1556
-          ],
-          "rgba_inner_identical": true,
-          "borders_all_zero": true,
-          "candidate_bytes": 2047260
-        }
+        "originalBytes": 1420794,
+        "originalSha256": "dc3fc3b6cdb9dc46684f45aa2617c7c974b89373deae06df99ccc620d38c17a0",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "f97ef559f2cd1df10c8a74f9ae4e4fafa5eb39f91751fe8b573fc5be35793f04",
+        "designPath": "world/academies/25-資訊學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7014,6 +7347,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "F",
+        "note": "由斜襟繫帶和粗補布改非發光反光縫、複材分段裁片、直閉合槽與模組化工具袋及護膝，未來感以衣料工藝表現。；原深髮橘挑染、斜橙帶、小工具、魚形扳手、橙抹布、姿勢及笑容不變，非科技設備。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -7091,23 +7436,24 @@
       "academyNumber": "22",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1007,
-      "height": 1626,
-      "bytes": 285318,
-      "sha256": "685bf80f64cadafa4eb9f65018dfaff0aa47b7d6f095892bd92eed3023fc898e",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 987,
+      "height": 1593,
+      "bytes": 338580,
+      "sha256": "8b77ea4cf870f6c928490f0ab682e66050e3258321d19f7eb76348e55d46210a",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1247459,
-        "originalSha256": "dd29e572b9307a4893b11859ab30539590181fcb7a3d622bf0071ec1bb5579d3",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/22-魔法學院/完整創作稿.md#L150",
-        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
-        "priorWebpSha256": "0d550323042425652a40c88511c5af1fac1b911f9f8715e9ce81342844221393",
-        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
+        "originalBytes": 1413112,
+        "originalSha256": "b0f7fcddc6f6392b8a924e13d33a9c418f223f2430a16bb977e8d38fa2328437",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "685bf80f64cadafa4eb9f65018dfaff0aa47b7d6f095892bd92eed3023fc898e",
+        "designPath": "world/academies/22-魔法學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7130,6 +7476,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "M",
+        "currentPrimary": "U",
+        "note": "非核心長圍裙改多裁片重疊襟及功能性工器格、功能側扣；手套系列與材色延續。服裝工藝有實質層次，部分扣法仍近民藝混合。；原臉髮束、缝手套动作、紅手套花形及多色掛件齊全，未新增魔法；腰間新小型修補用品屬日常服裝口袋，不新增機制。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -7201,22 +7559,23 @@
       "npcNumber": "01",
       "format": "WebP",
       "width": 1010,
-      "height": 1558,
-      "bytes": 199458,
-      "sha256": "0c73421f806b357b4bfa7530cc81d3d593bf8c9ff473a0a4adae0ce87f42c40f",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "height": 1557,
+      "bytes": 211786,
+      "sha256": "0113b8d1fab2e30cfbec248b2ac50635eabcef61b15f3ed96d734e1abdec3262",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1088296,
-        "originalSha256": "07297d8bf9ff273192cb1f128fa61d8e67c84588dff92773d005a8e7ff4931aa",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/21-鍊金學院/完整創作稿.md#L181",
-        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
-        "priorWebpSha256": "3ee3f3948f573238ec35c4a39dd175f59fc6e5ddd8086898bcd7080702324107",
-        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
+        "originalBytes": 1086683,
+        "originalSha256": "674388a0d8205f2e7cc8b2f210f1eff0e4f616f3b836394b863a8abbe753735e",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "0c73421f806b357b4bfa7530cc81d3d593bf8c9ff473a0a4adae0ce87f42c40f",
+        "designPath": "world/academies/21-鍊金學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7239,6 +7598,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "I",
+        "note": "短耐磨分片衣改成不對稱護片及實用短外套、口袋組與直縫長褲，非傳統交襟盤扣；色系克制且符合取材料工作。；保瓷髮夾、臉部已修特徵、褐試片及透明樣材袋、冷靜神情與姿勢；不加機械。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -7619,41 +7990,24 @@
       "academyNumber": "28",
       "npcNumber": "02",
       "format": "WebP",
-      "width": 1024,
-      "height": 1575,
-      "bytes": 286606,
-      "sha256": "031474f074c14a793b6ea69c56a7ddc69dfd76e131d2041f2e4fd42420b43f46",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 1012,
+      "height": 1555,
+      "bytes": 316094,
+      "sha256": "1f6617e0fc1aa54776ce9c46509bc941fa8384fd88d165e1494d7000de573b66",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1994467,
-        "originalSha256": "879a426f758646b1f4b7bdaf8e7c0f551c490954e27ae506efcbd3bf84e3ad18",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/28-歷史學院/完整創作稿.md#L181",
-        "productionBasisCommit": "4c1b8bbfecd5a531f3c3c380b11e869149b1231a",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "b3a199e6b6a0c0365477ceca626653beb77ffe5b45da44632dbc01cbaa9132b1",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 2017195,
-        "transparentCanvasAdjustment": {
-          "top": 21,
-          "bottom": 18,
-          "left": 0,
-          "right": 0,
-          "result_size": [
-            1024,
-            1575
-          ],
-          "rgba_inner_identical": true,
-          "borders_all_zero": true,
-          "candidate_bytes": 1994467
-        }
+        "originalBytes": 1390021,
+        "originalSha256": "186b5662915150d989f7786a08120005615996746e6a95c8c458941249ecf426",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "031474f074c14a793b6ea69c56a7ddc69dfd76e131d2041f2e4fd42420b43f46",
+        "designPath": "world/academies/28-歷史學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7676,6 +8030,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "X",
+        "note": "方領拼塊、接口式前襟與分片工具袋取代原鬆繫腰綠罩衫，布片結構具異域工作服辨識。；保角盤扳手形、橙巾、笑臉、靴補丁、原姿勢及木凳；不改種族或手持用途，深淺底完整。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -7749,21 +8115,22 @@
       "format": "WebP",
       "width": 1006,
       "height": 1564,
-      "bytes": 245972,
-      "sha256": "07c5c960cb09b2aa7b86945abb35fc7e0d8647e76ccad2c2308adb3c55942c40",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "bytes": 263142,
+      "sha256": "b1e45256442219e2fad83658d328b609a8cfecbe6943ce5163aa945b1aa84fb6",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1215346,
-        "originalSha256": "2dec445085299668f56bd087c822cb06e0beb917b61f9564f7ac290a1d7e08c6",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/29-語言學院/完整創作稿.md#L222",
-        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
-        "priorWebpSha256": "9956d7842528f9f41440d390cb4d1c5f8b93988efd002376e9177806a4337a3a",
-        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
+        "originalBytes": 1244213,
+        "originalSha256": "c05abac616c4be8ee9e3a88b74e8fa2e405f6b820ff9e9389b5edca97170e5d2",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "07c5c960cb09b2aa7b86945abb35fc7e0d8647e76ccad2c2308adb3c55942c40",
+        "designPath": "world/academies/29-語言學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -7786,6 +8153,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "U",
+        "note": "獨立翼根包邊與肩片開口、縱襟細褶片、雙側束帶取代斜襟盤扣，服裝服從短翼物種的實體機能。；保短翼羽毛、臉和髮、翻卡及木器、手勢、袍輪廓和正確鞋，邊緣腳底窄但完整。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -8015,23 +8394,24 @@
       "academyNumber": "33",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 874,
-      "height": 1804,
-      "bytes": 316370,
-      "sha256": "44c6475181ef8b8ecd5240b140c3778f7cef136fb1954bf702e4c0eb0c3d7ab9",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 872,
+      "height": 1802,
+      "bytes": 415282,
+      "sha256": "6d39c68e8346909962c59efd2cbe91b26f4bdcfebc73ef88284e565db7c29804",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1432045,
-        "originalSha256": "c5c5c3e52dff1bed70b101f97cdb6c0e488abf55357cb43b68a4ea95e4a03b7e",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/33-美術學院/完整創作稿.md#L128",
-        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
-        "priorWebpSha256": "0fafa18d5bbdcda72d5980065e01b7e98843c851fd745eb272d07e14349b4e95",
-        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
+        "originalBytes": 1706988,
+        "originalSha256": "17c46f866e0882df5d6469d5c14d4267f66c8403a83fa3b5d99639683217b434",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "44c6475181ef8b8ecd5240b140c3778f7cef136fb1954bf702e4c0eb0c3d7ab9",
+        "designPath": "world/academies/33-美術學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -8054,6 +8434,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。B級輕微限制已正式接受。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "M",
+        "currentPrimary": "U",
+        "note": "原單片圍裙改偏肩斜綁片、畫布裁片錯層與長工具縫、染料痕延續；實際造型仍是勞作繪者而非冒險家。；原像素觀看確認左頰方形淺斑是皮膚色差，非貼膜；臉、斜姿勢、雙刮刀與色泥、掛布物、手足完整；小低alpha邊需實景驗收。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -8174,41 +8566,24 @@
       "academyNumber": "35",
       "npcNumber": "02",
       "format": "WebP",
-      "width": 1024,
-      "height": 1552,
-      "bytes": 266714,
-      "sha256": "349b7cde6335af07e710b21872918e18e93292eca4462b1ed5715af95f758c2b",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 1019,
+      "height": 1543,
+      "bytes": 336340,
+      "sha256": "706eeecffedc36d1e5218c8bf9e708cc28f22c40970651ca357e74ded4bad20d",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1889707,
-        "originalSha256": "508405bfb7833411bdec9b1c744917cdf5ca55075d2fbc7ecb626374b6a3e13d",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/35-表演學院/完整創作稿.md#L261",
-        "productionBasisCommit": "f4dc6a3dc4648ee0a58a4307d7621143661bde06",
-        "note": "原生PNG未提交Git；依正式SOP原生有效解析度透明WebP轉檔。",
-        "nativeOriginalSha256": "5d2d13e61f4d6c51f5cb34369f4ebfcff5735b6ce2388fbc7d4f1376de289f74",
-        "nativeOriginalSize": [
-          1024,
-          1536
-        ],
-        "nativeOriginalBytes": 1912918,
-        "transparentCanvasAdjustment": {
-          "top": 11,
-          "bottom": 5,
-          "left": 0,
-          "right": 0,
-          "result_size": [
-            1024,
-            1552
-          ],
-          "rgba_inner_identical": true,
-          "borders_all_zero": true,
-          "candidate_bytes": 1889707
-        }
+        "originalBytes": 1439065,
+        "originalSha256": "d19fb185aff3e267f05ff75384301674300090d0a7c9c9a6572cce66e025d6ca",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "349b7cde6335af07e710b21872918e18e93292eca4462b1ed5715af95f758c2b",
+        "designPath": "world/academies/35-表演學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -8231,6 +8606,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "H",
+        "currentPrimary": "X",
+        "note": "由素衣紅圍裙改自然纖維織片、排水袖、側扣與尾段開口工裝，比單換領口有實質材質及構造差異。；保水生種族、頭型、尾巴、蹼足、持烤魚及站姿，深淺底輪廓無明顯缺失。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -8861,23 +9248,24 @@
       "academyNumber": "40",
       "npcNumber": "01",
       "format": "WebP",
-      "width": 1013,
-      "height": 1600,
-      "bytes": 413508,
-      "sha256": "6009ecf313fab84878547852ca48108f7cc3d9d7e78e4e410315def608896fa6",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "width": 998,
+      "height": 1576,
+      "bytes": 426172,
+      "sha256": "84c44cca80481fe4736bbd376598fca8d0cf8a1f1a0380135216f873d5db612c",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1741079,
-        "originalSha256": "2695689280d8566fa0e23b6061dcefa58567a4cad2a143f61cbcfd45a645667d",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/40-創世學院/完整創作稿.md#L183",
-        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
-        "priorWebpSha256": "004cb929e51693ad82f6629d78144b560ef93ce3a83cd8e164ef2ceab75db0c4",
-        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
+        "originalBytes": 1815357,
+        "originalSha256": "6928287d25a580cc4a588378f4c1f0cb4a1c28eae90158d3305e752fb23e21be",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "6009ecf313fab84878547852ca48108f7cc3d9d7e78e4e410315def608896fa6",
+        "designPath": "world/academies/40-創世學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -8900,6 +9288,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P1",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "E",
+        "currentPrimary": "U",
+        "note": "原交襟工服及圍裙改為互疊貝殼裁片、側鉤與分區工具袋、窄長褲，站姿手勢與輪廓不漂移。；疤、雙環髮結、丈量尺及布包、異色鞋與中年氣質均實見保留，深淺底輪廓完整。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {
@@ -8979,21 +9379,22 @@
       "format": "WebP",
       "width": 1010,
       "height": 1557,
-      "bytes": 274406,
-      "sha256": "455230403cf03d2fafe2a0ce6b424715d966bb50f448a464aa13de9279b2cede",
-      "status": "formal_art_review_completed",
-      "reviewStatus": "external_art_review_passed",
+      "bytes": 300350,
+      "sha256": "96a20d885d8578034364070a0c57f42fe0039538fef95f46dfbbbf536c1d4aef",
+      "status": "internal_art_review_completed",
+      "reviewStatus": "pending_external_art_review",
       "source": {
-        "tool": "OpenAI ImageGen",
-        "generationDate": "2026-12-25",
+        "tool": "OpenAI ImageGen（內建）",
+        "generationDate": "2026-12-26",
         "originalFormat": "PNG",
-        "originalBytes": 1398524,
-        "originalSha256": "1b9e15a45228b24554cf7d3984d813236d59116e8650bb65c7b93c87979d6165",
-        "designCommit": "a8c579ba27d6608e926c38ba58d780482710d452",
-        "designPath": "world/academies/39-遺物學院/完整創作稿.md#L137",
-        "productionBasisCommit": "99ba8cbd91820854540e60c4673c58b4b7bf14b1",
-        "priorWebpSha256": "cff1abc57f151e65e165aa8115345c9e1c0299272b26527fcfbc103d85df9aa4",
-        "note": "第二輪改善正式授權；候選原生透明PNG依Q95轉檔，生成／補邊歷史見院別紀錄；原PNG及未採用候選不提交。"
+        "originalBytes": 1434548,
+        "originalSha256": "bd753e103ed8b77f8633de28cd1c84a514b1464f8a4ab419fa60f3fbc67bcc74",
+        "originalRetention": "原生候選PNG僅工作暫存，未提交Git；各次提示及實際採用紀錄見院別README及專項研究。",
+        "productionBasisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "previousImageCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "replacesSha256": "455230403cf03d2fafe2a0ce6b424715d966bb50f448a464aa13de9279b2cede",
+        "designPath": "world/academies/39-遺物學院/完整創作稿.md",
+        "report": "research/art/全校文化美術多樣性專項研究.md"
       },
       "conversion": {
         "tool": "Pillow 13.0.0 / libwebp 1.6.0",
@@ -9016,6 +9417,18 @@
         "basisCommit": "c2a259e43c441670068df1f8be296655b87c891c",
         "report": "research/art/全校80位NPC橫向美術研究.md",
         "note": "ChatGPT最終外部複核A級通過；使用者2026-12-25 23:24:32正式裁決接受現行圖並結案，不再改善。"
+      },
+      "cultureArtReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "priority": "P2",
+        "basisCommit": "54cf7f2987d1221dcd743d10effc3d93b199ee7d",
+        "report": "research/art/全校文化美術多樣性專項研究.md",
+        "previousPrimary": "M",
+        "currentPrimary": "I",
+        "note": "原繫腰單片深藍圍裙與交襟內衣改實用工作短袍及多材質防磨片、工具縫、分片別扣和修補層，屬再利用工藝語彙。；保紫髮、年齡手勢、木器零片與多件腰掛材料；原像素鞋底完整、窄留邊留待實景驗收，不改成工程師。",
+        "technicalReview": "passed",
+        "previousReviewStatus": "已結案之原圖一般品質歷史評級及外部裁決維持；本輪文化改善新圖待外部複核及使用者正式結案。"
       }
     },
     {

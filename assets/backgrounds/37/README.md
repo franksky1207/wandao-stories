@@ -1,6 +1,6 @@
 # 37 競技學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件、索引及流程複核A通過，使用者正式結案（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件、索引及流程複核A通過，使用者正式結案（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/37-競技學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -87,3 +87,19 @@
 
 - 上列生成側時間為各圖實際記錄；本院生成及自檢、獨審與轉檔分時記錄見各節，交錯與等待不重複相加。
 - 轉檔開始／完成（UTC）：2026-12-25T06:03:09.000196+00:00／2026-12-25T06:03:12.502881+00:00。單院最後提交及讀回耗時記於整批結案，取得遠端確認才清理本院暫存。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,640,006 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 雙尾城・斜簷雙路街（bg-37-02；P2）
+
+- 施工：repo/assets/backgrounds/37/37-02.webp；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/37/37-02.webp)；新舊原稿非核心差異：本輪候選實見非核心轉譯見逐項獨立評語，場景原稿及院別生產紀錄為依據。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：A／實看原新：左低藍渠、右高乾街、中夾雙面共棚店鋪；水側低門、座槽、乾側大窗、圍砂圃與共享屋簷近景及暖光俱在，無活動物件。新造型固定低懸挑複材扇肋殼、分層大小窗／帶座臺、薄纖條支點，不再西方古典紅瓦拱柱；高低通路辨識更直接。保37-S2地理通行、雙面店家功能與獨立層；紅瓦灰白陶飾則可轉譯。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。由仿舊木磚街變低懸挑實材曲面外殼、承重扇柱、方形落地窗和實物透光織面；呈近現代水路社區。；水道、低側真小門、兩斜路、現成座台與步道仍分清，開放空間與原色暖窗及水光維持。。
+- 採用新PNG 1254×1254，3,386,209 bytes，SHA-256 `1caf0f75d1d2a0769e9ec8f9d25a0a917dcae0042af111898f63ab8bbf5d30d0`；正式WebP 1254×1254，547,728 bytes，SHA-256 `f3a041d4dfada31ab84686ea62c25f1f297daff000f271c32215c18254b1e097`；原圖 582,786 bytes，SHA-256 `f7743a7922e673765c38f0ab545e128f0e45bd8fb94fc204666fcb5f6798a9d3`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:51:19+00:00 → 2026-12-26T00:53:18+00:00）：
+
+> Reinterpret the actual reference image's architecture into a wholly different near-modern imaginative living neighborhood for residents with differing bodies, keeping the reference exact eye-level viewpoint under the shared deep roof, and the clear bifurcation: LEFT lower wet blue navigable canal with low receiving doors/low docking seats, RIGHT clearly higher dry stone pedestrian street. The central row is SHARED TWO-FRONT real shops with larger and smaller openings at two heights, faces both canal and dry path, all doors functional. Do not join two paths or turn into ordinary canal. Maintain close little stone-bounded sand/grass bed outside both paths, unobstructed dry street and canal, elegant golden late afternoon and blue reflection. New built culture: modern low shared shell shade roof with refined asymmetrical cantilever, ribbed white/gray/light tan mineral composite, a smoothly folded low roof envelope spanning the two elevations without tiled eaves and no classic arch/pillar or Gothic palace forms. On canal side real low semi rounded rectangular doors and docking seats in wall niches; on upper pedestrian side large rectangular service windows at standing heights with translucent amber glazing, thin wood/composite divider strips and vents, broad built-in benches, ridged tactile building blocks. Canopies in low sweeping planar geometric shapes, a few warm earth ceramic inlays and fixed woven shade inserts, no industrial bulk or mechanical devices. Way in distance more original modern masonry residential buildings with interlocking terraces and a long usable covered chat walkway, no church dome or classic arcade bridges. True support piers and weight-bearing columns, real circulation, waterline steps, cozy everyday life not arena, resort, Venetian palace or generic marketplace. Preserve warm light, tactile stone paving, plants, and existing viewpoint over both routes. Same refined semi-realistic fantasy painterly game asset (not glossy architecture render), no people, animals, signage, interactive items, magical path effect, letters/UI/watermark. Native 1:1 square full image.

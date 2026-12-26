@@ -1,6 +1,6 @@
 # 14 夢境學院｜背景美術生產紀錄
 
-**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
+**完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/14-夢境學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
 
@@ -83,3 +83,19 @@ Generate native square 1:1 full scene fantasy JRPG background, sophisticated hig
 ## 實際生產耗時及Git來源
 
 各景實際生成、審查時間見上，整批同時進行，時間不可相加。單院提交與遠端讀回記錄於[本次研究結案](../../../research/art/全校120景橫向美術研究.md)；原版生產紀錄見[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/1a7b11aab596cd01d328ef5dddd43f1396e3caf9/assets/backgrounds/14/README.md)。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,338,884 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 白簷街・翻面戲埕（bg-14-02；P1）
+
+- 施工：夢境學院完整創作稿§二 DR2（真木舞臺、空弧架、餐館、縫布店、草原、雙簷生活功能及夢物另層），原14-02 README改善構圖。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/14/14-02.webp)；新舊原稿非核心差異：白牆藍瓦改暖泥牆幾何陶緣及轉折厚織物簷，窗型與屋簷材料可調；保外角如棉被、遮陽生活與真木臺功能。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：自檢A；實看：左餐館、布舖與街屋，近右有真木台支架、台階及一排空弧框、外角如簷被翻起，右側金草原與暖暮光、空地皆完整；泥面深窗與幾何織物彎簷、實際張布遮陽有異域織物文明感，保留原有屋簷曲線作棉被意象而非瓦製屋檐，被動功能無夢影。
+- 主協調者未參與生成而獨立實看原新圖：**B；採用新圖**。瓦屋改厚土凹窗、織紋短棚與織物包覆的翻角屋簷；厚牆切面與窗形實際轉變，屋面翻角仍有東方聯想，混合主類合理。；保空戲埕、四列弧架、獨立通行與舞台階梯、被角意象及午後光照；保這種混合文化而非強求全部去東方。。
+- 採用新PNG 1254×1254，2,991,351 bytes，SHA-256 `4f3731d31f8409e30556dcb4c9743ae3bde561241e609f5314b412031ab75153`；正式WebP 1254×1254，451,144 bytes，SHA-256 `a29d1777c122e7b942e9e17fc6317dbeb1cca83fd55abebceb1e145e4ea5b000`；原圖 364,694 bytes，SHA-256 `b3873bda4a1029110e0e59f6668a18e046ef4ebd9b7e0ff393cb415dbde6bce2`。Q90／method6；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:47:23+00:00 → 2026-12-26T00:50:21+00:00）：
+
+> Edit the referenced original WanDao academy square 2D game background into ONE full native square premium finely painted semi-realistic fantasy background, matching rendering fidelity, painterly realistic details, lighting, grounded geometry, composition and perspective of the source. This is a substantive cultural architecture redesign, not just recoloring; no people, labels, signage, readable text, UI, watermark, logos, mobile props, or magic effects. No interface/border/collage. Maintain original scene layout and recognisable necessary landmarks, clear NPC and interactive foreground. Dream academy ordinary open-air street theatre, original regional culture redesign. Rebuild the left shops and residential buildings into an original textile-and-plaster culture with thick light earthy/adobe walls, recessed deep-cut small arched or angled windows, strong geometric fine ceramic edge-band details, broad roofs with a recognisable fold-over corner like a turned quilt: functional layered curved fabric-like solid thick eaves/real supported textile shade over entrances, visually convincing tensioned short shade panels anchored to visible posts and wall supports, non-East-Asian architecture inspired by cross-cultural arid plaster craftsmanship yet warm, not generic European stone or market tents. Preserve airy open right golden meadow and low gentle distant landscape, ordinary timber stage middle-right/foreground with safe visible support legs and steps, aligned empty half-human-high wooden arc frames on back part of stage exactly recognisable, left shops include open little restaurant seating window and textile store with ordinary fabric stocks, no active show. Retain tree foliage at upper left, natural soft peach sun illuminating dappled stone pavement, clear accessible courtyard for NPC placement. No dream effects/dream clothes/characters/performers, no overlay text, no magic.

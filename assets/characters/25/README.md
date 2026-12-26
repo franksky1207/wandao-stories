@@ -1,6 +1,6 @@
 # 25 資訊學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：唐映秋 A、闕米洛 A；現行正式兩圖共641,946 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：唐映秋 A、闕米洛 A；目前兩圖共657,860 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -63,3 +63,19 @@
 本院工作起始UTC 2026-12-25T13:21:06Z；自檢完 2026-12-25T13:25:39.115Z；獨立審查 2026-12-25T13:26:36.630Z；正式轉檔及合成 2026-12-25T13:26:37.181250+00:00～2026-12-25T13:26:56.335108+00:00（19.15秒）；最後實看 2026-12-25T13:29:30.106Z。內容封存 2026-12-25T13:31:01.787468+00:00，提交與遠端讀回耗時整批統整補記；不累加平行工時。
 
 正式WebP2張合計641,946 bytes。主協調者集中提交及實際遠端讀回，不提交PNG、候選、合成與縮圖；整批橫向辨識度檢查及外部複核已完成。
+
+
+## 2026-12-26｜文化多樣性第三階段（待外部複核／使用者結案）
+
+第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共657,860 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
+
+### 唐映秋（npc-25-01；P1）
+
+- 施工：固定正式原稿 25院、既有正式NPC圖及院README；choices.tsv 最終承接；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/25/25-01.webp)；新舊原稿非核心差異：本輪非核心衣料、剪裁、媒材轉譯見逐項獨立評語；身份與識別、用具與功能保。。初生1、追加局修0、完整重製0、工具失敗重抽0。
+- 自檢：實看整圖，深銅挑染、熟齡表情、短馬尾、工匠體態、金魚形普通木柄扳手、兩橘片、實際膝護與口袋原姿勢均保；外衣技術裁片、有清楚模組袋、暗扣拉鍊、無發光的縫線，短褲與護膝連貫版型，無電子裝置。非核心：盤扣／腰布／工袋改結構性外套和模組袋；維持斜橘片識別。
+- 主協調者未參與生成而獨立實看原新圖：**A；採用新圖**。由斜襟繫帶和粗補布改非發光反光縫、複材分段裁片、直閉合槽與模組化工具袋及護膝，未來感以衣料工藝表現。；原深髮橘挑染、斜橙帶、小工具、魚形扳手、橙抹布、姿勢及笑容不變，非科技設備。。
+- 採用新PNG 1017×1546，1,420,794 bytes，SHA-256 `dc3fc3b6cdb9dc46684f45aa2617c7c974b89373deae06df99ccc620d38c17a0`；正式WebP 1017×1546，338,362 bytes，SHA-256 `a8f1f30a25cf07d62c094df3d783f109835e216ea8554c38a0e9ca5d4c583dbe`；原圖 322,448 bytes，SHA-256 `f97ef559f2cd1df10c8a74f9ae4e4fafa5eb39f91751fe8b573fc5be35793f04`。Q95／method6／alpha_quality100／exact True，alpha逐像素一致；原生有效解析度，PNG/WebP實圖比較及實景疊圖獨立技術驗收通過（總研究§十三）。
+
+第1次（first，UTC 2026-12-26T00:48:13+00:00 → 2026-12-26T00:51:37+00:00）：
+
+> Use case: identity-preserve and stylized-concept. Existing reference is the official game character sprite, not a proposed new face. Re-render one complete full-body native transparent RGBA character asset for the same established premium refined semi-realistic Japanese fantasy RPG. Preserve the actual character's recognizable facial structure, age, hair, skin tone, body proportions, posture, hands and all essential held/carry props; keep existing painterly dimensional natural light, finely textured believable textiles and soft contours. The new culture must primarily be expressed by a genuinely different garment silhouette and construction, not decorative buttons. No environment, floor shadow, checkerboard, aura, text, border or watermark. True transparent alpha, entire silhouette intact, including shoes and tools, actual skin and clothing boundaries, clear 2% safety margin. No alteration of person identity, story function, magical powers, equipment functions. 唐映秋 is the reference middle-aged human female slope-cart repair worker, athletic sturdy everyday proportions, blunt but friendly confident crooked smile, dark hair tied short behind head with prominent deep copper streak. Preserve the original practical stance: left hand (viewer right) hanging gold fish-shaped wooden-handled wrench and exactly two unequal orange patch pieces attached to tool loop; right hand rests at pocket; tools and small wheel parts plus paper roll visible. Reconstruct entire outfit into low-tech FUTURE-CRAFT visual language: hip-length streamlined technical fabric jacket, geometrically segmented abrasion-resistant colored matte panels, high neck, concealed flat closure, one clear diagonal orange inset textile repair panel, flexible articulated elbow reinforcement, fitted straps and modular asymmetric waist pockets, zip or tab pockets, narrow reinforced knee-length shorts, separately visible actual functional low-profile knee pads, sturdy boots. Fine non-glowing reflective pale seams on edges optional, actual materials, no electronic controls or screens, hologram, armor weapon, sci-fi cybernetics or magical effects. No toggles, robe-like lap-over layers or cloth sash. It is simply well-cut practical workwear, not soldier or engineer superhero, reference face and pose intact.
