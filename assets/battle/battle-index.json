@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；282完成／60待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；283完成／59待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -22048,7 +22048,7 @@
     {
       "id": "battle-background-17",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/17.webp",
       "number": 17,
       "name": "霧藍凝冰原",
@@ -22066,7 +22066,28 @@
         "trial_source": null
       },
       "stage_from": 161,
-      "stage_to": 170
+      "stage_to": 170,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 157460,
+      "sha256": "50b31c6c839785875e353bd28c16d388c6434a09b810acf72be903c29387958f",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "d71f0613ba67d7106248f628b39581841279bbc23df7f2e0aeef22dc2083e187",
+        "evidence": "WanDao-Battle-B4-bg-17.zip",
+        "evidence_sha256": "240c9d8f6e967a8f73eb7621e2d806f3f1c92f766bd2cbabc3aa00a904202dea",
+        "candidate_sha256": "50b31c6c839785875e353bd28c16d388c6434a09b810acf72be903c29387958f"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "霧藍凝冰平面、淡青細冰紋及霧白膜，周角低冰晶與深灰扁岩；無亮裂洞和障礙。實看原圖/Q90與360/720合成，青白晶種在冷底輪廓仍清晰，玩家及其他角色易辨。原生1254² RGB Q90、不透明地形，固定45°斜俯視。僅離線合成，無實機效能或判定承諾。"
     },
     {
       "id": "battle-background-18",
