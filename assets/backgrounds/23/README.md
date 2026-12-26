@@ -1,5 +1,7 @@
 # 23 建築學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部文件及流程複核A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/23-建築學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,9 +10,9 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|雁盞原・碗海曬房坪|`bg-23-01`|[`assets/backgrounds/23/23-01.webp`](23-01.webp)|是|
-|02|無牆城・百院大棚借簷巷|`bg-23-02`|[`assets/backgrounds/23/23-02.webp`](23-02.webp)|否|
-|03|白簷海・池頂雨巷|`bg-23-03`|[`assets/backgrounds/23/23-03.webp`](23-03.webp)|否|
+|01|曬房間的地方|`bg-23-01`|[`assets/backgrounds/23/23-01.webp`](23-01.webp)|是|
+|02|百院借簷|`bg-23-02`|[`assets/backgrounds/23/23-02.webp`](23-02.webp)|否|
+|03|蓮池在屋頂|`bg-23-03`|[`assets/backgrounds/23/23-03.webp`](23-03.webp)|否|
 
 ## 學院整體美術方向
 
@@ -26,7 +28,7 @@
 
 依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
-### bg-23-01｜雁盞原・碗海曬房坪
+### bg-23-01｜曬房間的地方
 
 - 自檢初次→送審：C→A。
 - 自檢實際判斷：第一景初生薄膜右側誤含真掃把，屋白不得包含普通物件，必須局部移除；木架、石盞、栗土、遠塔與半透材質本身成立。 局修後掃把完全消失，原凹角薄形保留，六道孔窗、半透柔膜下緣、固定木架托扣、遠白塔、成片青石盞和空地均清楚，無實體膜地板、人物與活動效果；重新看圖通過。
@@ -45,7 +47,7 @@ Use case: stylized-concept. Create one native square 1:1 PNG environment illustr
 提示詞：Use case: precise-object-edit. Edit the existing square fantasy game background ONLY to remove the actual brown broom in the arched recess at the center-right translucent white hanging architectural membrane. It must show the empty translucent milky paper-thin recess outline, with the natural landscape visible faintly through the thin membrane. No actual object, furniture, or broom can be embedded in the membrane; it records only empty interior-wall contour. Preserve every other part of the scene exactly: native 1:1 square, both existing paper-thin hanging silhouettes, original six arched cutouts on nearest curved membrane, timber racks and fasteners, stone bowls, natural soil, distant white towers, lighting palette, painterly detail, no text, no people. No further changes.
 
 
-### bg-23-02｜無牆城・百院大棚借簷巷
+### bg-23-02｜百院借簷
 
 - 自檢初次→送審：A→A。
 - 自檢實際判斷：紅栗色巨拱、實質青灰扶壁與長形開天採光孔清晰，近處小店紅牆、燕尾孔窗與四開口、寬階及長凳均可辨；拱架及街巷透視一致，動物人物、活動道具及文字均未固化。
@@ -60,7 +62,7 @@ Use case: stylized-concept. One native square 1:1 PNG environment illustration f
 沒有局修或重製。
 
 
-### bg-23-03｜白簷海・池頂雨巷
+### bg-23-03｜蓮池在屋頂
 
 - 自檢初次→送審：A→A。
 - 自檢實際判斷：灰白實厚弧簷、前景圓葉池、實欄、樓下一條真街與相連階梯清楚，波狀白簷及紅瓦、遠方落瓦岸湖邊弧口皆在；晴景無雨、無人，承重由實體柱拱及邊支表達。
@@ -101,7 +103,7 @@ Use case: stylized-concept. One native square 1:1 PNG fantasy RPG environment pa
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,248,800 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 無牆城・百院大棚借簷巷（bg-23-02；P2）
+### 百院借簷（bg-23-02；P2）
 
 - 施工：23建築完整創作稿二BA2；原院README 23-02原A。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/23/23-02.webp)；新舊原稿非核心差異：原低層瓦簷木店轉譯薄陶肋折簷、實嵌孔窗及小屋門框；核心紅巨棚、實扶壁、真開天空長洞、階與店無異。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：巨栗紅拱、灰石真扶壁、真開天長洞、光影與視角未改，中央留通路右真階與近凳完整。下層紅粉真民居不再木椽瓦屋，改咬合薄殼折簷、實體陶肋鑲線及深燕尾形孔窗；近四開口小店/居人尺度及原大棚落差保護。拱架主造型留原始優點，下層材料構法顯著文化區隔，無活動物件和人物。

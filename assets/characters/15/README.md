@@ -1,6 +1,8 @@
 # 15 記憶學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：沈阿沫 A、阮大環 A；目前兩圖共909,722 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：娜碧 A、巴爾多 A；目前兩圖共909,722 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,8 +10,8 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|沈阿沫|`npc-15-01`|`assets/characters/15/15-01.webp`|[L177–186](../../../world/academies/15-記憶學院/完整創作稿.md#L177)；第07批 15:1|
-|02|阮大環|`npc-15-02`|`assets/characters/15/15-02.webp`|[L187–197](../../../world/academies/15-記憶學院/完整創作稿.md#L187)；第07批 15:2|
+|01|娜碧|`npc-15-01`|`assets/characters/15/15-01.webp`|[L177–186](../../../world/academies/15-記憶學院/完整創作稿.md#L177)；第07批 15:1|
+|02|巴爾多|`npc-15-02`|`assets/characters/15/15-02.webp`|[L187–197](../../../world/academies/15-記憶學院/完整創作稿.md#L187)；第07批 15:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/15-記憶學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 15:1、15:2），以及[本院既有背景美術紀錄](../../backgrounds/15/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -21,7 +23,7 @@
 
 固定基準 74d9d437af61eab291eeb5509753666e23051993；生成者：15院獨立生成單元；獨立審查者：獨立審查乙（主協調者，未參與本院生成或讀取生成自評／提示）。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 沈阿沫（npc-15-01）
+### 娜碧（npc-15-01）
 - 實際生成：初生1、局修0、重製0；UTC UTC 2026-12-25T12:58:23.821Z 初生呼叫，2026-12-25T12:59:45.248Z 回傳，2026-12-25T13:01:28.909Z 自檢完成；純透明補邊非生成局部修正。。
 - 原稿依據：world/academies/15-記憶學院/完整創作稿.md L177–186；原稿L177–186與07研究15:1；原生1024×1536 RGBA alpha0–254、alpha>=8 bbox[192,13,827,1524]；候選1024×1560 bbox[192,25,827,1536]，四側安全邊[192,25,197,24]。
 - 實際生成及必要修正提示詞：Use case: stylized-concept. Create ONE isolated full body transparent PNG sprite for a refined semi-realistic Japanese fantasy game, art direction like finely painted JRPG adventure illustrations with detailed convincing skin/cloth/textures and dimensional lighting, ordinary people not stylized toy. Character Shen Amo, HUMAN middle-aged woman (roughly late forties to fifties), an everyday ice dessert cart vendor and occasional outdoor show ticket attendant from a warm village of white mineral shells, smoke-purple tiles, wooden storefronts. Distinct compact sturdy middle-aged build and gently broad cheekbones, subtle laugh lines, lively practical no-nonsense smile, short black hair with ONE clearly visible light lavender streak on one front lock. Loose pale SKY-BLUE fabric blouse, sleeves comfortably rolled, short warm cream/sand apron ending around knees with a prominent front pocket full of many handmade intentionally crooked asymmetric triangular colorful paper flags (visible irregular cut paper pennants with simple playful invented non-letter patterns, several separate flags, not neat perfect flags) and plain dark slate cropped trousers; BOTH feet wear thick wooden clogs with solid visible raised wooden soles, not platform shoes or regular shoes. One hand holds one newly cut crooked paper flag between natural fingers as if showing a funny design to player, other hand rests casually at apron side, shoulders lively turned a little, feet realistically planted. A kindly but brisk vendor, not magician, not glamorous or young model. Slightly rounded expressive facial structure distinct from former dark-haired slim young woman portraits; pale blue, oat linen, lavender accent, no dark apron or cooking ladle. Fully visible head-to-feet including all flag tips and wooden clogs, substantial transparent safe margin ~3–5% on all sides; native genuine transparent alpha, no scenery, cart, ice bowl, furniture, floor, ground shadow, other people, text or watermark. Fine material rendering of paper and woven fabric, authentic subtle folds, soft warm daylight, recognizably anime-influenced human face without hard black outline.
@@ -30,7 +32,7 @@
 - 採用來源PNG 1024×1560、2,215,362 bytes、SHA-256 `ac576b3963db3bb4d743a90fb8d84ba25318e4f82194fd6a5af86ebf8f48606b`；alpha範圍[0, 254]，完全透明980,394像素、alpha≥8可見bbox [192, 25, 827, 1536]，安全邊距（左上右下）[192, 25, 197, 24] px；低alpha不等同瑕疵。
 - 正式[WebP](15-01.webp) 352,838 bytes、SHA-256 `7ba9265823a93232ebfdbe9e42741c2cf57425ca4b61930ca44b785608a043fc`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 阮大環（npc-15-02）
+### 巴爾多（npc-15-02）
 - 實際生成：初生1、局修0、重製0；UTC UTC 2026-12-25T12:58:23.822Z 初生呼叫，2026-12-25T12:59:04.001Z 回傳，2026-12-25T13:01:28.909Z 自檢完成；純透明補邊非生成局部修正。。
 - 原稿依據：world/academies/15-記憶學院/完整創作稿.md L187–197；原稿L187–197與07研究15:2；原生1536×1024 RGBA alpha0–254、alpha>=8 bbox[78,4,1445,1015]；候選1536×1060 bbox[78,24,1445,1035]、安全邊[78,24,91,25]。特殊寬體後續可用低於一般人形的顯示高度並依實景調整位置，不變形。
 - 實際生成及必要修正提示詞：Use case: stylized-concept. Single original isolated game NPC full body on GENUINE transparent alpha background. Ruan Dahuang, an adult MALE BROAD-JAW SPECIES (寬顎裔), real living evolved fantasy nonhuman villager, chair and handle fit-and-adjust artisan. Absolutely NOT rock creature, ghost, centaur, human in costume, spirit, clay statue or humanoid biped. The species has exactly SIX limbs: TWO independent strong dexterous arms and FOUR short powerful walking legs arranged in a stable quadrupedal base. Explicit anatomy: one broad barrel-shaped horizontal low pelvis/abdomen extending backwards, with front-left and front-right pairs of short thick legs under the front and rear-left and rear-right short thick legs under rear, exactly four individual intact broad planted feet separated by transparent gaps. Upper torso rises naturally only a little from the front portion of his own quadrupedal body, shoulders and one separate pair of moderate arms above four legs. Graceful three-quarter FRONT/SIDE view, body axis runs diagonally away to screen right, head and face mainly facing camera; show BOTH arms, all four UNOBSCURED legs and feet in slightly staggered stance, short rounded tail visibly attached at far right rear rump and fully visible. Low broad flattened wide lower jaw and wide gentle mouth, broad rounded cheeks, dark small intelligent eyes, realistic living soft mottled gray-green skin with fine indigo line patterns along cheek, forearms and exposed lower flank/legs, no scales or rock cracks, no spikes, no armor. Broad heavy stable quadrupedal creature but approachable, patient taciturn craftsman, serious warm thoughtful look rather than goofy monster. A genuinely wearable simple tailor-made dusty rust-brown/tan real cloth vest placed over upper torso and back, with clearly visible ROW of real functional buttons along exposed rib SIDE (not central front); short plain cotton fabric strip around neck with a SMALL short flat wooden ruler piece hanging on it, plainly edged ruler marks not letters. One hand casually holds a small unfinished plain wooden handgrip for testing, other arm resting by his own body, natural fingers not clutter, no chair or other giant props. His four bare feet are natural short strong padded feet not hooves, tail remains visibly attached. Full six-limb silhouette readable, no hidden fifth leg, no extra arms/legs, no floating. Wide square-ish framing or landscape adequate for unique horizontal body, stable ground-contact four-foot stance; 3–5% transparent safety margin around ALL silhouette edges, head to four foot soles and entire short tail. Refined semi-realistic Japanese fantasy character art matching established finely rendered JRPG art and natural materials, subtle realistic warm directional light, characterful facial features and soft skin shading, not cartoon mascot, no hard black outlines, no backdrop, no UI/text/watermark/ground shadow.
@@ -69,7 +71,7 @@
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共909,722 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 沈阿沫（npc-15-01；P2）
+### 娜碧（npc-15-01；P2）
 
 - 施工：15記憶完整稿L177–186；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/15/15-01.webp)；新舊原稿非核心差異：淡藍盤扣短圍裙改方領多色拼片裙身與一體旗袋、厚底木屐改厚木底雙皮帶鞋。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：原新深底實看，清楚的方領多色幅寬拼接、裙腰旗袋一體剪裁、束腳織邊、厚實皮帶底鞋形成不同地方織片工藝；保黑短髮單紫挑染、壯年爽朗笑、所有歪三角旗、手持旗和支腰姿勢，未見異常。頂底近邊僅透明補邊.

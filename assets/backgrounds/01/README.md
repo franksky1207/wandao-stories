@@ -1,5 +1,7 @@
 # 01 數學學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式WebP已匯入；保留既有實際驗收紀錄）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/01-數學學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,9 +10,9 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|萬象大廣場|`bg-01-01`|[`assets/backgrounds/01/01-01.webp`](01-01.webp)|否|
-|02|萬象立證宮|`bg-01-02`|[`assets/backgrounds/01/01-02.webp`](01-02.webp)|是|
-|03|萬形原野|`bg-01-03`|[`assets/backgrounds/01/01-03.webp`](01-03.webp)|否|
+|01|空王廣場|`bg-01-01`|[`assets/backgrounds/01/01-01.webp`](01-01.webp)|否|
+|02|立證萬物館|`bg-01-02`|[`assets/backgrounds/01/01-02.webp`](01-02.webp)|是|
+|03|白結草海|`bg-01-03`|[`assets/backgrounds/01/01-03.webp`](01-03.webp)|否|
 
 ## 學院整體美術方向
 原試作半寫實奇幻插畫，象牙白、暖金、皇家藍；精緻手繪材質與自然光影。城市公共廣場、室內高穹頂、戶外地貌各有辨識。原始試作是當時方向；本次整理不追溯新的審查制度。
@@ -19,7 +21,7 @@
 
 早期制度：曾實際逐張觀看選定三母圖、六裁切及比較圖，檢查原稿地標、無人背景、材質光影與明顯瑕疵；正式匯入再看全圖、原像素細節及解碼。**未採ABCD評級、未有獨立美術審查，不補造等級。** 歷史裁切試驗與現行完整1:1無強制裁切規格分開。
 
-### bg-01-01｜萬象大廣場
+### bg-01-01｜空王廣場
 - 構圖及必要固定元素：雙白釘各有紅寶石、環陸海景、象牙白石、金色幾何、皇家藍屋頂、空王座及十二尊金像（末尊背身）；公共廣場與遊行。
 - 獨立層：花車、攤位、餐桌、表演道具、遊戲器具、彩帶、煙火另層。
 - 實際自檢、修正及結果：第1輪紅寶石靠上且裁切失去地標，重製較遠構圖；第2輪金像抽象，第3輪局修後仍只有11尊，第4輪加入缺少一尊，最終完整方圖可辨兩釘、空王座與十二尊金像。直式裁切不能數完整，舊裁切方案已退役。
@@ -45,7 +47,7 @@ undefined
 Make a single extremely localized edit to this EXACT existing square image of a fantasy plaza. Keep the entire scene, view, two pegs, red gemstones, continents, empty throne, all existing golden statues, all geometry and lighting exactly as is. There are FIVE gold statues on the left of the throne and SIX on the right in this image. Add ONE additional small gilded humanoid statue on a matching pedestal in the space immediately to the LEFT of the throne, between the winged golden statue and the throne's left architectural support. It may be a slender inanimate sculpture facing the throne. Do not remove, obscure, replace or merge the existing five left-hand statues. The result must visibly show six distinct golden humanoid statues on the left and six on the right; the last rightmost one retains its back toward the throne. No people or other new objects. Nothing else changes.
 ```
 
-### bg-01-02｜萬象立證宮
+### bg-01-02｜立證萬物館
 - 構圖及必要固定元素：彩玻璃穹頂、懸浮金環、透明柱、拱橋、空展示臺；金龍為靜態雕飾試呈，不宣告造物真實外形。唯一固定研習。
 - 獨立層：規晶、猜想箱、王冠、圓規、木偶、反例收藏、凝結、光線折轉與造物變形另層。
 - 實際自檢、修正及結果：首圖保留；舊橫直裁切均可見核心，直式部分外環與遠左樓梯出畫；明亮室內實機研習文字可讀性仍需驗證。
@@ -60,7 +62,7 @@ Square 1:1 master environment background, highest native resolution supported. S
 SCENE 01:2 萬象立證宮 (Palace of Proof), fixed study background, indoor exhibition and public proof hall, not classroom or library. Vast luminous interior with a soaring ornate ivory and royal-blue ribbed dome, suspended golden architectural rings, transparent crystal columns that genuinely read as glass, staggered arched suspended bridges and luminous architectural staircases, fixed empty display plinths. In the middle distance a gold dragon motif rendered as a permanently mounted architectural sculptural relief with luminous translucent portions, not a living dragon or moving independent exhibit; avoid active proof particles. Emphasize spectacular colored stained glass, elegant slender metal frames, gold-trimmed ivory stone, subtle prismatic reflected light, cozy peaceful scholarly wonder with spacious uncluttered floor and clear layered depth. Oblique view, curved passage and stair framing one side; main dome ring cluster and arched bridge remain recognizable in both crops. Do not draw crowns, dice, crystals on shelves, puppet exhibits, tools or movable game objects. Calm daylight with soft warm golden accents, not overwhelming brightness.
 ```
 
-### bg-01-03｜萬形原野
+### bg-01-03｜白結草海
 - 構圖及必要固定元素：紅三角岩、金菱形草地、藍色多邊湖、剝殼花瓣山、巨大白結；戶外探索競賽與奇幻生命場景。
 - 獨立層：野生相、大數獸、玩具、競賽器具、局部地形變化與生命聚散另層。
 - 實際自檢、修正及結果：第1輪白結太高、湖太低，重製將白結、湖、山群集中以改善當時裁切；完整正方形可呈現地貌。湖岸透視為藝術呈現非精確平面圖。

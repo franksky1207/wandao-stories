@@ -1,6 +1,8 @@
 # 32 音樂學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：溫岑 A、白塔 A；現行正式兩圖共705,368 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：伊列 A、白塔 A；現行正式兩圖共705,368 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,7 +10,7 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|溫岑|`npc-32-01`|`assets/characters/32/32-01.webp`|[L148–170](../../../world/academies/32-音樂學院/完整創作稿.md#L148)；第07批 32:1|
+|01|伊列|`npc-32-01`|`assets/characters/32/32-01.webp`|[L148–170](../../../world/academies/32-音樂學院/完整創作稿.md#L148)；第07批 32:1|
 |02|白塔|`npc-32-02`|`assets/characters/32/32-02.webp`|[L171–189](../../../world/academies/32-音樂學院/完整創作稿.md#L171)；第07批 32:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/32-音樂學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 32:1、32:2），以及[本院既有背景美術紀錄](../../backgrounds/32/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
@@ -21,7 +23,7 @@
 
 固定基準 f4dc6a3dc4648ee0a58a4307d7621143661bde06；生成者：32院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 溫岑（npc-32-01）
+### 伊列（npc-32-01）
 - 實際生成：初生1、局修0、重製0；UTC 初生 2026-12-25T13:43:01.885Z，回傳 2026-12-25T13:44:19.614Z；原像素及深淺底驗收、透明補邊完成 2026-12-25T13:45:03.092330+00:00。。
 - 原稿依據：world/academies/32-音樂學院/完整創作稿.md L148–170；固定來源 a8c579ba27d6608e926c38ba58d780482710d452；完整創作稿 L148–170；第07批32:1；原生RGBA 1024×1536，α0–254，α≥8 bbox [163, 3, 871, 1533]；候選 1024×1596，bbox [163, 33, 871, 1563]；僅純透明加邊，原像素完全同一。
 - 實際生成及必要修正提示詞：One original FULL BODY dialogue NPC sprite, isolated TRUE TRANSPARENT PNG alpha, refined semi-realistic Japanese fantasy RPG, realistic tactile painterly materials, soft dimensional lighting. Wen Cen (溫岑), human male about 32, a curious sound-recording worker and frequent visitor of an eccentric ugly-sound exhibition in a windy mountain plateau city. Mandatory design: DARK BLUE short jacket, broad roomy ORANGE pants (warm burnt orange/rust ochre, NOT brown/gray), a long noticeably CROOKED scarf loosely knotted at an angle with deliberately uneven lengths, and an old soft worn LEATHER shoulder satchel visibly stuffed with loose sketch paper, pencils and an inconspicuous wrapped snack. His appearance should feel like a slightly eccentric, clever, independent ordinary adult with a bit of humorous self-importance; a lean medium build, angular slightly asymmetrical face, short-to-medium light ash-brown messy wind-swept hair (distinct from existing dark-haired townfolk), subtle scruff if appropriate, attentive eyebrows, expression of deadpan fascination and secret amusement rather than broad grin. High altitude practical layered clothing, faded cream shirt, sturdy dark ankle boots, not heroic or formal musician. Natural stance three-quarter facing player, weight relaxed to one hip, one hand holding up and thoughtfully examining a small chipped everyday ceramic CUP with a clear missing piece at rim (not weapon, no magic); other hand resting on satchel flap or comfortably at side. Show distinct scarf, orange wide-leg trousers, old satchel, cup and both hands clearly; no instruments, sheet music symbols, magical glow or other props. Warm orange trousers with fine textured woven cloth, blue jacket, muted faded burgundy or slate asymmetric scarf, worn leather; hues compatible with red canyon walls, alabaster hollow mountains, white stone colonnade and sapphire blue tiled evening market. Natural realistic human anatomy, delicate painterly face, high-quality RPG illustration, no black outlines, no photorealism, no chibi. Full silhouette including head, scarf tails, satchel/papers, chipped cup, complete fingers and both shoe soles, uncropped, native portrait aspect. True transparent alpha, NO painted checkerboard, backdrop, floor, shadow, light halo, labels/UI. Leave about 2% of the canvas long side as real transparent safety margin on every edge.

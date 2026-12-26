@@ -1,5 +1,7 @@
 # 13 靈魂學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/13-靈魂學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,9 +10,9 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|有無丘・白架斜湖望坡|`bg-13-01`|[`assets/backgrounds/13/13-01.webp`](13-01.webp)|是|
-|02|萬身之城・三門把藍瓦街|`bg-13-02`|[`assets/backgrounds/13/13-02.webp`](13-02.webp)|否|
-|03|老釉坡・白釉半棚|`bg-13-03`|[`assets/backgrounds/13/13-03.webp`](13-03.webp)|否|
+|01|見身湖岸|`bg-13-01`|[`assets/backgrounds/13/13-01.webp`](13-01.webp)|是|
+|02|三把手街|`bg-13-02`|[`assets/backgrounds/13/13-02.webp`](13-02.webp)|否|
+|03|醜鴨釉棚|`bg-13-03`|[`assets/backgrounds/13/13-03.webp`](13-03.webp)|否|
 
 ## 學院整體美術方向
 
@@ -18,7 +20,7 @@
 
 ## 各景構圖、生成提示詞與品質驗收
 
-### bg-13-01｜有無丘・白架斜湖望坡
+### bg-13-01｜見身湖岸
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
@@ -32,7 +34,7 @@
 
 Generate native square 1:1 full scene fantasy JRPG background, sophisticated highly detailed semi-realistic painterly environment art, natural material texture, believable fixed geology and carpentry, inviting light, no humans or creatures, text, interface, frame, watermark, magic effects, movable story props. Soul Academy, 有無丘・白架斜湖望坡. New medium-high oblique downward viewpoint from grassy side end of existing low semicircular hillside, not from a lookout facing a lake. Strong central foreground-to-midground three distinct naturally embedded indigo stone rims in grass, different sizes (large, medium, small) in visible separate positions, each curved low band with actual grass gaps of generous width. Do not connect them or draw anything resembling outlines of a creature or human. Semi-circular ochre slope reads as real terrain; diagonal blue slanted lake flowing laterally across one side, shore reflected warm orange sand, distant broken arcs of white open shell-like rock arch ribs entering honey-colored rolling hills. Two modest wooden benches and a low stone lookout platform placed off one side, partly seen, not dominant. Warm honey-yellow grass and Indigo rock textures contrast with cool bright blue clear water; crisp cheerful early afternoon light. Subtle breeze implied by still grasses. No visible giant spirit motif, glowing joins, magical body marks, resident characters or specimen. Entire view depth connects local low separated rock edges to repeated distant white arc landforms, avoiding foreground table/bench overlook formula.
 
-### bg-13-02｜萬身之城・三門把藍瓦街
+### bg-13-02｜三把手街
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
@@ -46,7 +48,7 @@ Generate native square 1:1 full scene fantasy JRPG background, sophisticated hig
 
 Generate native square 1:1 full scene fantasy JRPG background, sophisticated highly detailed semi-realistic painterly environment art, natural material texture, believable fixed geology and carpentry, inviting light, no humans or creatures, text, interface, frame, watermark, magic effects, movable story props. Soul Academy, 萬身之城・三門把藍瓦街. New street-side camera eye-level looking ALMOST ALONG the wall of existing stone houses from close by, but not down a symmetrical shopping street: on left and center near plane, three separate genuine ordinary doorways fitted at usable hand heights with distinctive physical real handles, first straight horizontal bar, second round ring, third flat latch/tab, all of human scale, close enough to see woodworking and mounting. Yellow-white stone walls, jujube-red stained wood frames, deep indigo short roof tiles, street slopes gently; each clearly distinct handle design is part of doors rather than decorative sign. On right midground nearby old umbrella shop with fixed bamboo hoops of several diameters hanging latched to shop front and rolled indigo-cloth shade; leave shop clear of portable objects. Nearby low paving stone edges, modest bare wooden table shared by two opposite-facing benches, no tableware; open old broad tree visible in distance off-center. Warm sunny daylight and organic texture. Offset wide-angle composition, door facades dominant and diagonally receding short distance, umbrella hoops opposing as visual rhythm, ordinary paving open for interaction. Do not give shrine feeling or giant ornamental handles, no glowing glazes, no changing fabric, no people, no nonsense text.
 
-### bg-13-03｜老釉坡・白釉半棚
+### bg-13-03｜醜鴨釉棚
 
 - 自檢初次→送審：B→B。
 - 自檢實際判斷：青黛老岩窄白光、六只透明空瓶原物及自然折射、深藍石槽、淡釉圓台及實木空棚、右方暖色果林出口，均清楚成立。鴨釉扣固定於入口桌緣可辨，形貌較可愛而非非常醜，屬微小趣味差異，不妨礙場所辨識；瓶內細紋、滴液、試件未烘焙，符合前景分層。
@@ -81,7 +83,7 @@ Use case: stylized-concept. Original game environmental background, native 1:1 s
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,666,464 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 萬身之城・三門把藍瓦街（bg-13-02；P1）
+### 三把手街（bg-13-02；P1）
 
 - 施工：靈魂學院完整創作稿§二 13-S2（三類真門把、傘舖竹環、共桌、老樹），原13-02 README前次近景改善。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/13/13-02.webp)；新舊原稿非核心差異：藍瓦棗紅木框改成厚石／石灰厚框、細彩釉嵌片與整實門面，門本體木材仍可；三門把、傘舖功能及實際物體接件不變。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：自檢A；實看：三真門各一清晰橫桿、圓環、扁扣，右方竹環傘舖藍布、雙側長凳共桌、遠端大樹與斜距透視齊全；溫暖細緻雕塑感淡石厚框及近現代手工彩釉嵌片形成不同材質建築、非東式格窗藍瓦，並無傳送器。

@@ -1,6 +1,8 @@
 # 24 異界學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：田珊 A、樊寬 A；現行正式兩圖共668,024 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：田珊 A、芮翁 A；現行正式兩圖共668,024 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -9,7 +11,7 @@
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
 |01|田珊|`npc-24-01`|`assets/characters/24/24-01.webp`|[L146–153](../../../world/academies/24-異界學院/完整創作稿.md#L146)；第07批 24:1|
-|02|樊寬|`npc-24-02`|`assets/characters/24/24-02.webp`|[L154–161](../../../world/academies/24-異界學院/完整創作稿.md#L154)；第07批 24:2|
+|02|芮翁|`npc-24-02`|`assets/characters/24/24-02.webp`|[L154–161](../../../world/academies/24-異界學院/完整創作稿.md#L154)；第07批 24:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/24-異界學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 24:1、24:2），以及[本院既有背景美術紀錄](../../backgrounds/24/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -31,7 +33,7 @@
 - 採用來源PNG 1024×1592、1,964,653 bytes、SHA-256 `17073b66c12018fb01e26c1460ca12ec47fcb6e9a8032bbc2b0ce4f1da98ef64`；alpha範圍[0, 254]，完全透明1,049,848像素、alpha≥8可見bbox [136, 28, 789, 1563]，安全邊距（左上右下）[136, 28, 235, 29] px；低alpha不等同瑕疵。
 - 正式[WebP](24-01.webp) 311,130 bytes、SHA-256 `1ec493cb2157d6afaefe5164e9e48284993f3cac0f11f2aeda0ae12c95c12033`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 樊寬（npc-24-02）
+### 芮翁（npc-24-02）
 - 實際生成：初生1、局修0、重製0；UTC 初生開始 2026-12-25T13:21:49.206Z；回傳 2026-12-25T13:24:02.780Z；自檢及透明補邊 2026-12-25T13:24:48.001926+00:00。
 - 原稿依據：world/academies/24-異界學院/完整創作稿.md L154–161；完整創作稿L154–161及種族段、L164–176；07研究24:2 L167、628起 原生 (1402, 1122) RGBA，可見bbox (1, 0, 1401, 1078)，純透明補邊後 (1456, 1149) 可見bbox (28, 27, 1428, 1105)，原生有效像素完全一致。
 - 實際生成及必要修正提示詞：Generate ONE full-body NON-HUMANOID adult living fantasy NPC on true native transparent RGBA PNG, with an appropriately square or landscape crop, refined semi-realistic Japanese fantasy RPG painterly asset, finely detailed tactile organic tissue and weathered handmade cloth, natural warm light, no ground plane or shadow, no labels/checkerboard/background. Entire body with all appendages and ordinary black hat visible. Leave clear alpha safe edge ~2% longest side.

@@ -1,5 +1,7 @@
 # 21 鍊金學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/21-鍊金學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,8 +10,8 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|破壺丘・半輪胎庭|`bg-21-01`|[`assets/backgrounds/21/21-01.webp`](21-01.webp)|是|
-|02|破壺城・舊胎長簷街|`bg-21-02`|[`assets/backgrounds/21/21-02.webp`](21-02.webp)|否|
+|01|破壺礦材環廊|`bg-21-01`|[`assets/backgrounds/21/21-01.webp`](21-01.webp)|是|
+|02|百質簷下|`bg-21-02`|[`assets/backgrounds/21/21-02.webp`](21-02.webp)|否|
 |03|泡石灘・白孔斜岸|`bg-21-03`|[`assets/backgrounds/21/21-03.webp`](21-03.webp)|否|
 
 ## 學院整體美術方向
@@ -18,7 +20,7 @@
 
 ## 各景構圖、生成提示詞與品質驗收
 
-### bg-21-01｜破壺丘・半輪胎庭
+### bg-21-01｜破壺礦材環廊
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：C；最終自檢：A；初次生成／局修／重製：1／1／0。
@@ -34,7 +36,7 @@ A native square 1:1 background for WanDao Academy of Alchemy, 破壺丘・半輪
 
 - {'type': 'local', 'prompt': 'Targeted edit only: keep the entire half-wheel testing hood, ribs, fixed individually divided stone trays with stable mineral material sample surfaces, open floor, immense Broken Pot mountain, mineral film, camera and light EXACTLY as provided. Remove all loose objects sitting on the dark wooden worktable in the bottom-left foreground (mortar and pestle, small tray, loose stones), so the dark wood work surface is completely empty and ready for separate interactive assets. Do not change its position, size, shape, or anything else. Preserve original square image.', 'reason': '空工作檯需移除可分離的研缽、石塊及小托盤。', 'startUtc': '2026-12-25T06:47:08.636Z', 'endUtc': '2026-12-25T06:47:31.580Z'}
 
-### bg-21-02｜破壺城・舊胎長簷街
+### bg-21-02｜百質簷下
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
@@ -83,7 +85,7 @@ Create ONE native square 1:1, exquisite semi-realistic painterly fantasy RPG nat
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,450,740 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 破壺城・舊胎長簷街（bg-21-02；P1）
+### 百質簷下（bg-21-02；P1）
 
 - 施工：21鍊金完整創作稿二AL2；原院README 21-02前次C構圖改善與B獨審。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/21/21-02.webp)；新舊原稿非核心差異：深木長簷由可接合鉚框及真實材料簷片構成，原宋式木格窗及瓦變成寬金屬框窗。固定試片、電影入口、空座、街坡、白狗標誌保留。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：從戲院門框側面橫看對街原構圖及暖午光完整，舊胎試片從懸飾/色胎變成鉚接厚格與孔胎/紅粗面/琥珀薄片本身形成真實遮棚，厚白石墻與水平金屬窗架取代原木格、瓦簷，衣食小街保持。左膠卷/可換片單空框、對側固定空座、低弧花岩、白狗旅店標識可見；細雀斑非手機尺度硬限，無人物、動態樣件/發光、工廠。

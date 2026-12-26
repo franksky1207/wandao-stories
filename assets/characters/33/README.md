@@ -1,6 +1,8 @@
 # 33 美術學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：謝大白 B、蘇釉 A；目前兩圖共682,762 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：謝大白 B、珀釉 A；目前兩圖共682,762 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -9,7 +11,7 @@
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
 |01|謝大白|`npc-33-01`|`assets/characters/33/33-01.webp`|[L128–135](../../../world/academies/33-美術學院/完整創作稿.md#L128)；第07批 33:1|
-|02|蘇釉|`npc-33-02`|`assets/characters/33/33-02.webp`|[L136–143](../../../world/academies/33-美術學院/完整創作稿.md#L136)；第07批 33:2|
+|02|珀釉|`npc-33-02`|`assets/characters/33/33-02.webp`|[L136–143](../../../world/academies/33-美術學院/完整創作稿.md#L136)；第07批 33:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/33-美術學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 33:1、33:2），以及[本院既有背景美術紀錄](../../backgrounds/33/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -30,7 +32,7 @@
 - 採用來源PNG 1024×1596、2,019,089 bytes、SHA-256 `b5eb3f38d0bf6f5ace27f4ec6c1e521c700e81357da73b03168d565cb0cdae09`；alpha範圍[0, 254]，完全透明1,118,912像素、alpha≥8可見bbox [235, 38, 789, 1565]，安全邊距（左上右下）[235, 38, 235, 31] px；低alpha不等同瑕疵。
 - 正式[WebP](33-01.webp) 338,102 bytes、SHA-256 `0fafa18d5bbdcda72d5980065e01b7e98843c851fd745eb272d07e14349b4e95`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 蘇釉（npc-33-02）
+### 珀釉（npc-33-02）
 - 實際生成：初生1、局修0、重製0；UTC 首圖 2026-12-25T13:43:01.343Z 至 2026-12-25T13:43:44.939Z；最終候選自檢 2026-12-25T13:45:08.711137+00:00。
 - 原稿依據：world/academies/33-美術學院/完整創作稿.md L136–143；固定原稿a8c579ba27d6608e926c38ba58d780482710d452，完整創作稿L136–143、第07研究33:2 L185、L790–796及三景、前60人縮圖。 原生真透明RGBA (1024, 1536)，alpha≥8 bbox (244, 7, 750, 1531)，原生上下窄邊距，補透明至 (1024, 1596)，有效像素完整不變。
 - 實際生成及必要修正提示詞：Native transparent isolated full-length NPC game sprite, truly clear RGBA background, no floor shadow, no scenery, no UI or labels, no border. Entire figure, complete feet and accessories with at least 2% long side clear safety margins. Polished detailed semi-realistic Japanese fantasy character art, recognizable anime features combined with mature human expressions, subtle painterly tactile fabric and natural grounded dimensional soft illumination, no chibi, no plastic CGI. WanDao Academy Art region where unfinished pale paper lands and thick ultramarine, vermilion and gamboge pigment strata are real materials. Everyday civilian, not a fighter, no magical aura. Su You, adult female ceramic-skin Glaze-porcelain kin, late twenties appearance, actual living humanoid with continuous fine white porcelain skin on face, neck, fingers and exposed arms/legs, pearl white subtle baked ceramic sheen, NOT human flesh, not a doll or robotic ball joints. Fine deliberate subtle ice-crackle glaze veining at elbow wrists, knees and visible finger joints, subtle ultramarine or russet glaze only at outer eye corners and fingertips. Hair composed of many fine translucent glassy silklike strands, elegant medium bob with some swept-back wisps, soft clear pale opaline iridescent colors of pale lavender, honey and aqua shifting across strands through translucency, no glowing magical aura, hair should unmistakably look like translucent vitreous hair rather than white human hair or solid crystal helmet. Calm dry almost expressionless confident eyes, quiet cold humor, no smile. Loose ivory-beige sleeveless linen overshirt that hangs over muted stone-grey culottes, practical flat cloth sandals, understated fit for grinding pigment and gathering debris. Waist belt with many securely attached small clear glass vials of mineral powders (subdued ultramarine, gamboge, rust, white pigment) individually distinguishable, physical cork stoppers, no glow; anatomical RIGHT hand (image left) lightly holds small smooth black obsidian glass scraping blade, short noncombat rounded triangle scraper clearly held in fingers like a tool, left hand naturally down. Stand slightly three-quarter but look at player, quiet uncluttered silhouette. No ornate porcelain dress, no hair ornaments, no wing, no spirit powers, no disembodied floating pieces. Preserve white porcelain as body, distinguish from stone or metallic species. Full figure.

@@ -1,6 +1,8 @@
 # 18 神話學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：鍾燕歸 A、陶果 A；現行正式兩圖共578,552 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：鍾燕歸 A、扣扣 A；現行正式兩圖共578,552 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -9,7 +11,7 @@
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
 |01|鍾燕歸|`npc-18-01`|`assets/characters/18/18-01.webp`|[L166–182](../../../world/academies/18-神話學院/完整創作稿.md#L166)；第07批 18:1|
-|02|陶果|`npc-18-02`|`assets/characters/18/18-02.webp`|[L183–197](../../../world/academies/18-神話學院/完整創作稿.md#L183)；第07批 18:2|
+|02|扣扣|`npc-18-02`|`assets/characters/18/18-02.webp`|[L183–197](../../../world/academies/18-神話學院/完整創作稿.md#L183)；第07批 18:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/18-神話學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 18:1、18:2），以及[本院既有背景美術紀錄](../../backgrounds/18/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -31,7 +33,7 @@ Subject: 鍾燕歸, ordinary human female late-middle-aged (approx 50), former m
 - 採用來源PNG 1024×1580、1,756,006 bytes、SHA-256 `d2b73feaedc4da36e2e5e75b70c0e0008dbfe8238ee4ac962ddcc07ff63c0998`；alpha範圍[0, 254]，完全透明1,110,587像素、alpha≥8可見bbox [215, 32, 765, 1550]，安全邊距（左上右下）[215, 32, 259, 30] px；低alpha不等同瑕疵。
 - 正式[WebP](18-01.webp) 233,112 bytes、SHA-256 `bf1054f9e4f7d0f8839523d020f3362a7ff1c4b550794ac20bfdeeea95825f40`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 陶果（npc-18-02）
+### 扣扣（npc-18-02）
 - 實際生成：初生1、局修0、重製0；UTC 初生開始 2026-12-25T13:03:02.213Z；回傳 2026-12-25T13:03:45.238Z；實看自檢及純透明補邊 2026-12-25T13:06:07.402554+00:00。
 - 原稿依據：world/academies/18-神話學院/完整創作稿.md L183–197；完整創作稿L183–197；07研究18:2。 原生1024×1536 RGBA，a≥8 bbox (169, 8, 802, 1530)，原像素完全保留僅上下各補22px純透明，候選1024×1580，a≥8 bbox (169, 30, 802, 1552)。
 - 實際生成及必要修正提示詞：Create one original full-body native transparent PNG game character sprite, refined semi-realistic Japanese fantasy RPG painted character, expressive anime-influenced lively face, believable three-dimensional natural living skin and detailed worn textiles, coherent recognizable silhouette. Real RGBA alpha, no backdrop, no floor shadow, no frame or labels. Entire head to feet including ears, hat, fingertips and all hanging objects within canvas, leave approx 1.5–2% longest edge transparent margin (~24–32px) all round. Single grounded standing character.

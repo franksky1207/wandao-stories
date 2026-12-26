@@ -1,6 +1,8 @@
 # 07 氣象學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：夏無晴 A、程啟風 A；現行正式兩圖共472,848 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：夏無晴 A、斐洛安 A；現行正式兩圖共472,848 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第三批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -9,7 +11,7 @@
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
 |01|夏無晴|`npc-07-01`|`assets/characters/07/07-01.webp`|[L245–254](../../../world/academies/07-氣象學院/完整創作稿.md#L245)；第07批 07:1|
-|02|程啟風|`npc-07-02`|`assets/characters/07/07-02.webp`|[L255–264](../../../world/academies/07-氣象學院/完整創作稿.md#L255)；第07批 07:2|
+|02|斐洛安|`npc-07-02`|`assets/characters/07/07-02.webp`|[L255–264](../../../world/academies/07-氣象學院/完整創作稿.md#L255)；第07批 07:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/07-氣象學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 07:1、07:2），以及[本院既有背景美術紀錄](../../backgrounds/07/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -30,7 +32,7 @@
 - 採用來源PNG 1024×1536、2,002,671 bytes、SHA-256 `df26a848bc247aea1ba4b6a8700d7402de134103d876dcc96130207f0deecd93`；alpha範圍[0, 254]，完全透明959,230像素、alpha≥8可見bbox [143, 8, 826, 1529]，安全邊距（左上右下）[143, 8, 198, 7] px；低alpha不等同瑕疵。
 - 正式[WebP](07-01.webp) 277,772 bytes、SHA-256 `3b78d9fbc298b0e07212bb27a01f7d1e5e12b64c312ede05c03eaf0c298ccbc7`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 程啟風（npc-07-02）
+### 斐洛安（npc-07-02）
 - 實際生成：初生1、局修0、重製0；UTC 並行首圖UTC 2026-12-25T12:42:01.923Z → 2026-12-25T12:42:38.567Z；自檢完成UTC 2026-12-25T12:44:20.912Z。
 - 原稿依據：world/academies/07-氣象學院/完整創作稿.md L255–264；world/academies/07-氣象學院/完整創作稿.md L255–264; 第07批核心NPC研究 07:2；正式人物24項/17步SOP；原生1024×1536 PNG RGBA，1610384 bytes，alpha 0–254、0像素=1182396；alpha≥8 bbox=(267, 5, 719, 1525)，安全邊LTRB=[267, 5, 305, 11]，alpha>127 bbox=(267, 7, 718, 1524)；完整原生保留，無裁、補邊、縮放與去背。
 - 實際生成及必要修正提示詞：Use case stylized-concept. Create one original professional full-body game character portrait sprite for a premium refined semi-realistic Japanese fantasy RPG, mature painterly character illustration with believable material texture, softly modeled natural volume, anime-inspired facial acting rather than live action photography or flat cartoon. Compatible with the game's grassland golden-ochre weather academy, terracotta roof stone town and dark rock shelter. This is a practical ordinary resident in an extraordinary fantasy place, not a glamorous adventurer, wizard, uniformed student or superhero. One figure, native portrait ratio, complete head to toes, beautiful silhouette and stance, visibly STOP BEFORE the image edge with about 2% of long edge clear transparent safety margin surrounding all hair, fingers, clothes, accessories and feet. True transparent RGBA background including inside open gaps, no floor, shadow, backdrop, smoke, checkerboard, aura, frame, stage, signage, lettering or watermark. 程啟風, an adult male long-eared goat-descended being (長耳山羊裔), tall very slim lanky elongated proportions, adult non-human goat people, not a human in animal cosplay and not a full quadruped goat. Distinct genuine pair of short charcoal gray-black goat horns curving backward from hairline, exactly TWO short horns (not giant ram curls), actual long floppy drooping goat ears on both sides hanging downward, gray-brown distinct sideburn fur emerging from cheeks and jaw, expressive gentle distinctive animal lineage face with slightly goat-like profile and warm eyes; no elf ears, no costume horns. Short orange jacket ending just at waist (very short, vivid ochre orange woven textile) over simple understated shirt, long muted slate blue-gray trousers for tall legs, sensible footwear. At neck a SINGLE loose long fabric scarf/band passing through EXACTLY TWO big round visible warm copper buckles, not necklace jewelry, draped long enough to plausibly catch a horn, one floppy goat ear visible from beneath scarf. He is an independent traveling weather portrait sketch artist and observer, not a mage or researcher with instruments. At waist side several long thin folded WHITE sketch sheets, narrow shape, worn fuzzy corners frayed from fingers, neatly tucked into belt or soft pouch. Small everyday weathered sketch satchel if needed, no oversized equipment. One hand holding a modest long-folded sketch paper and a short graphite pencil as if considering a scene, thoughtful proud subtle half smile toward viewer, other relaxed, tall lean elegant posture with one knee slightly bent. Make his silhouette distinctive as a lanky visibly goat-descended artistic person, with short horns, pendulous ears and long narrow limbs. Natural texture and warm expressive painterly artwork. Ensure both horns and ears, scarf ends, paper/equipment, hands, and both feet complete with generous safety margin, no magic, no brushes floating, no lightning.

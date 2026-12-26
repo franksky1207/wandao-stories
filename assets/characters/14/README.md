@@ -1,6 +1,8 @@
 # 14 夢境學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：陸秋眉 A、游小闊 A；目前兩圖共837,020 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：陸秋眉 A、喬比 A；目前兩圖共837,020 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -9,7 +11,7 @@
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
 |01|陸秋眉|`npc-14-01`|`assets/characters/14/14-01.webp`|[L213–224](../../../world/academies/14-夢境學院/完整創作稿.md#L213)；第07批 14:1|
-|02|游小闊|`npc-14-02`|`assets/characters/14/14-02.webp`|[L225–248](../../../world/academies/14-夢境學院/完整創作稿.md#L225)；第07批 14:2|
+|02|喬比|`npc-14-02`|`assets/characters/14/14-02.webp`|[L225–248](../../../world/academies/14-夢境學院/完整創作稿.md#L225)；第07批 14:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/14-夢境學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 14:1、14:2），以及[本院既有背景美術紀錄](../../backgrounds/14/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -33,7 +35,7 @@ Pose: standing upright and slightly turned as if quietly observing a play, one h
 - 採用來源PNG 1024×1536、1,844,069 bytes、SHA-256 `a40475013beadf616146c83ec5f4d642ca7eb4ba8ec7be5fcc91dc85a7213745`；alpha範圍[0, 254]，完全透明1,068,706像素、alpha≥8可見bbox [242, 3, 736, 1533]，安全邊距（左上右下）[242, 3, 288, 3] px；低alpha不等同瑕疵。
 - 正式[WebP](14-01.webp) 250,078 bytes、SHA-256 `e6f74aa445078a766b332f2e156d0d39bfe0673d48477250cbbe9286ad7039ad`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 游小闊（npc-14-02）
+### 喬比（npc-14-02）
 - 實際生成：初生1、局修0、重製0；UTC 兩位並行初生 2026-12-25T12:58:45.096Z，回傳 2026-12-25T13:00:02.801Z，完成原像素自檢 2026-12-25T13:01:36.816Z。
 - 原稿依據：world/academies/14-夢境學院/完整創作稿.md L225–248；原稿L225–248，關係L249–266；第07批14:2 L147、L448起；原生1254×1254 RGBA，alpha0–255，alpha≥8 bbox[11,9,1243,1244]，可見邊距L11/T9/R11/B10，無裁縮；完整尾、帽、趾墊。
 - 實際生成及必要修正提示詞：Create ONE original full-body native TRANSPARENT PNG game character sprite, refined semi-realistic Japanese fantasy RPG art, expressive anime-inspired character styling with natural 3D painting, detailed living skin and sturdy woven canvas. Single genuine living person, no environment, no floor shadow, no text/frame, actual RGBA alpha. Fit the character's short VERY WIDE body AND thin long tail fully within a wider portrait or square canvas, tail tip and both feet entirely visible, about 1.5–2% long-edge transparent safety margin on all sides; avoid clipping. 

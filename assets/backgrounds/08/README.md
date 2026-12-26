@@ -1,5 +1,7 @@
 # 08 光影學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/08-光影學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,8 +10,8 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|千尺薄晝・薄翼觀坪|`bg-08-01`|[`assets/backgrounds/08/08-01.webp`](08-01.webp)|是|
-|02|背光城・長簷街|`bg-08-02`|[`assets/backgrounds/08/08-02.webp`](08-02.webp)|否|
+|01|日光之翼|`bg-08-01`|[`assets/backgrounds/08/08-01.webp`](08-01.webp)|是|
+|02|掛影騎樓|`bg-08-02`|[`assets/backgrounds/08/08-02.webp`](08-02.webp)|否|
 |03|古海洞・白螺回廊|`bg-08-03`|[`assets/backgrounds/08/08-03.webp`](08-03.webp)|否|
 
 ## 學院整體美術方向
@@ -18,7 +20,7 @@
 
 ## 各景構圖、生成提示詞與品質驗收
 
-### bg-08-01｜千尺薄晝・薄翼觀坪
+### bg-08-01｜日光之翼
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
@@ -32,7 +34,7 @@
 
 Generate native square 1:1 full scene fantasy JRPG background, sophisticated highly detailed semi-realistic painterly environment art, natural material texture, believable fixed geology and carpentry, inviting light, no humans or creatures, text, interface, frame, watermark, magic effects, movable story props. Light/Shadow Academy, 千尺薄晝・薄翼觀坪. Completely new viewpoint at the outer side of the existing black ink shading pavilion on a wide white-rock observation terrace over a rift valley: looking diagonally upward along and almost underneath the massive silver-white rib-like wing facets naturally jutting from the right-hand mountainside. Large wing rock faceted edges in right foreground/midground are striking and tangible, repeated staggered wing rock plates diminishing away into the deep gorge, real fixed stone and physical geology; dark blue mountains are visible across the rift on left. Open air not an indoor room. Pavilion is grounded dark timber with slender columns and dark eaves at left, framing the wings in an alternating depth; two empty plain long study tables retreat on the left beneath the pavilion, not looming across the bottom; stone seat, low wooden rail, a few fixed polished small angled reflective surfaces as part of terrace fixtures. White stone standing/working area in the center bottom, safe established platforms and rails. Bright diffuse midday silver sunlight with deep indigo shadows and soft reflections, no golden light burst, no light fans, bird shadows, luminous crystals or floating effects. Clear architecture and rocks, not an angled terrace vista from behind a table looking into a distant landscape.
 
-### bg-08-02｜背光城・長簷街
+### bg-08-02｜掛影騎樓
 
 - **本次研究分類：B；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
@@ -81,7 +83,7 @@ Single complete 1:1 native square game environment concept illustration, exquisi
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,169,908 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 背光城・長簷街（bg-08-02；P1）
+### 掛影騎樓（bg-08-02；P1）
 
 - 施工：光影學院完整創作稿§二 L2（遮光長廊、白牆相容表面、固定遮欄／活動物件分層），原08-02 README及先前構圖改善。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/08/08-02.webp)；新舊原稿非核心差異：原稿靛青瓦、窗間門料與普通木式騎樓，改薄陶殼覆件、金屬承端、實體分段門片與狹槽；保留白牆、長廊遮光功能及暖冷光、真正通道。。初生1、追加局修1、完整重製0、工具失敗重抽0。
 - 自檢：自檢A（第一次保留上排東式瓦屋頂與格窗，第二次定點改屋簷及門面，二次均實看）；薄陶殼簷架及銅支撐成自成一格原創光影工藝；白牆、欄杆、空桌和長廊透視、深山、金色光斑完整，沒有掛影及新法則。

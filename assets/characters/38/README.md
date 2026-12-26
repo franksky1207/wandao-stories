@@ -1,6 +1,8 @@
 # 38 武術學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：麥秋澄 A、柚小珊 A；現行正式兩圖共576,112 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：麥秋澄 A、尤茵卡 A；現行正式兩圖共576,112 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -9,7 +11,7 @@
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
 |01|麥秋澄|`npc-38-01`|`assets/characters/38/38-01.webp`|[L198–208](../../../world/academies/38-武術學院/完整創作稿.md#L198)；第07批 38:1|
-|02|柚小珊|`npc-38-02`|`assets/characters/38/38-02.webp`|[L209–219](../../../world/academies/38-武術學院/完整創作稿.md#L209)；第07批 38:2|
+|02|尤茵卡|`npc-38-02`|`assets/characters/38/38-02.webp`|[L209–219](../../../world/academies/38-武術學院/完整創作稿.md#L209)；第07批 38:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/38-武術學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 38:1、38:2），以及[本院既有背景美術紀錄](../../backgrounds/38/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -30,7 +32,7 @@
 - 採用來源PNG 1024×1584、2,009,017 bytes、SHA-256 `f68a1922942321a580b7d36097ccef2d303acfbfc5c207aaaec75f3481578e67`；alpha範圍[0, 254]，完全透明1,059,231像素、alpha≥8可見bbox [185, 33, 852, 1560]，安全邊距（左上右下）[185, 33, 172, 24] px；低alpha不等同瑕疵。
 - 正式[WebP](38-01.webp) 306,576 bytes、SHA-256 `71b1cecfacf8bc1b9fe4a60d2178e58fe08f2498db1808462f227eb53e5050ba`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 柚小珊（npc-38-02）
+### 尤茵卡（npc-38-02）
 - 實際生成：初生1、局修0、重製0；UTC 初生 2026-12-25T13:46:30.324Z～2026-12-25T13:47:16.992Z；自檢 2026-12-25T13:48:55.468Z。
 - 原稿依據：world/academies/38-武術學院/完整創作稿.md L209–219；原稿L209–219、L220–225、第07鍵38:2。原生橫向1355×1161 RGBA alpha0–255，可見bbox(18,7,1149,1154)，上下各22、左右各10px純透明補邊，不裁尾或縮放。
 - 實際生成及必要修正提示詞：Single full-body fantasy RPG portrait cutout of YOU Xiaoshan 柚小珊, a lively young adult female Tail-Web species (尾蹼裔), 20s, works as traveling rental counter coordinator for old movie projection equipment, a witty enthusiastic movie fan. Refined semi-realistic Japanese fantasy game illustration, beautiful hand-painted believable materials and soft warm dimensional light, anime-influenced expressive adult facial proportions but not cartoon. Her most prominent species anatomy is one very LONG and BROAD powerful dark TEAL BLUE-GREEN webbed tail emerging naturally from lower back/hips, sweeping to side, curving downward and broad flat finlike tail end rests against floor as potentially third physical support; entire tail including tip clearly unobstructed. Subtle pale light golden organic line PATTERN specifically along both tail edges (not jewelry or magic, not shiny metal, not emitting light). Anatomically living tissue, wide muscular fin-tail not thin lizard tail, not fish mermaid, she has TWO legs and two arms. Short fluffy BLACK-GREEN hair, young confident cheerful face and clear lively eyes. Skin natural warm medium tan with slight fantasy teal undertone; actual tail is integrated visible living body. Yellow-white short jacket with genuinely UNEQUAL sleeve lengths (one sleeve wrist-length and other upper-arm length, distinctly asymmetrical tailoring), simple light inner top, DARK NAVY wide trousers and ordinary brown flat town shoes. Visible practical small waist pouch at front hip with unmistakable clip clasp holding SEVERAL aged paper TICKET STUBS, small rectangular aged cream paper with torn perforated edges. No extra cinematic props except may hold a compact rolled movie program in hand; no weapon. Dynamic casual stance with one hand gesturing expressively inviting viewer to a movie and other near bag, friendly very decisive, not martial arts practitioner. Tail is attached to the body and visually complete, not an extra leg. Entire hair, hands, two legs, shoes and wide tail silhouette within canvas, landscape-ish or square aspect if needed for width, approx 2% long-edge transparent safe margin all sides; fully native real alpha transparent background, no shadow, no ground platform, no scenery, no words, no watermark, no frames, no magical aura or sparks. High-quality semi-realistic anime-inspired fantasy illustration compatible with canyon market and warm river sunset landscape.

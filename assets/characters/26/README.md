@@ -1,6 +1,8 @@
 # 26 教育學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：林冬匙 B、裘望浦 A；現行正式兩圖共835,624 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：冬栗 B、達默 A；現行正式兩圖共835,624 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,8 +10,8 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|林冬匙|`npc-26-01`|`assets/characters/26/26-01.webp`|[L155–164](../../../world/academies/26-教育學院/完整創作稿.md#L155)；第07批 26:1|
-|02|裘望浦|`npc-26-02`|`assets/characters/26/26-02.webp`|[L165–177](../../../world/academies/26-教育學院/完整創作稿.md#L165)；第07批 26:2|
+|01|冬栗|`npc-26-01`|`assets/characters/26/26-01.webp`|[L155–164](../../../world/academies/26-教育學院/完整創作稿.md#L155)；第07批 26:1|
+|02|達默|`npc-26-02`|`assets/characters/26/26-02.webp`|[L165–177](../../../world/academies/26-教育學院/完整創作稿.md#L165)；第07批 26:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/26-教育學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 26:1、26:2），以及[本院既有背景美術紀錄](../../backgrounds/26/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -21,7 +23,7 @@
 
 固定基準 4c1b8bbfecd5a531f3c3c380b11e869149b1231a；生成者：26院獨立生成單元；獨立審查者：獨立審查乙（未參與26生產）。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 林冬匙（npc-26-01）
+### 冬栗（npc-26-01）
 - 實際生成：初生1、局修0、重製0；UTC 初生開始 2026-12-25T13:26:00.761Z；回傳 2026-12-25T13:27:17.639Z；自檢及透明補邊 2026-12-25T13:28:52.819418+00:00。
 - 原稿依據：world/academies/26-教育學院/完整創作稿.md L155–164；完整創作稿L155–164；07研究26:1 L170、657–663 原生最終 (1024, 1536) RGBA，可見bbox (151, 6, 829, 1532)，純透明補邊後 (1024, 1582) 可見bbox (151, 29, 829, 1555)，原生有效像素完全一致。
 - 實際生成及必要修正提示詞：Create one full-body character sprite of an original fantasy game NPC, native true transparent RGBA PNG, exquisite refined semi-realistic Japanese fantasy painterly style with subtle anime character features, realistic fabric/wood and volumetric natural light, compatible with polished fantasy settings, no floor or cast shadow, no background/checkerboard, no labels, no frame. Full person with head, both shoes, arms and hung spoon completely inside frame, leave 1.5–2% longest-edge clear alpha margins.
@@ -33,7 +35,7 @@ One small purposely clumsy PAPER BIRD BADGE pinned to apron chest, obviously ord
 - 採用來源PNG 1024×1582、2,104,323 bytes、SHA-256 `a0f531503d273bd363fe6825ce5f95da6167300e09deca49b1d92eb8ce7200f6`；alpha範圍[0, 254]，完全透明1,029,781像素、alpha≥8可見bbox [151, 29, 829, 1555]，安全邊距（左上右下）[151, 29, 195, 27] px；低alpha不等同瑕疵。
 - 正式[WebP](26-01.webp) 320,580 bytes、SHA-256 `96d718fc120ca9ba92625fe13ff71465252c4fca3e6625eab99b5c87d9da4f2d`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 裘望浦（npc-26-02）
+### 達默（npc-26-02）
 - 實際生成：初生1、局修1、重製0；UTC 初生開始 2026-12-25T13:26:00.761Z；回傳 2026-12-25T13:26:36.133Z；首次實看後局修開始 2026-12-25T13:27:35.902Z；局修回傳 2026-12-25T13:28:14.365Z；自檢及透明補邊 2026-12-25T13:28:52.819418+00:00。
 - 原稿依據：world/academies/26-教育學院/完整創作稿.md L165–177；完整創作稿L165–177、種族段兩排細腳及甲背薄鰭；07研究26:2 L171、664起 原生最終 (1536, 1024) RGBA，可見bbox (7, 39, 1530, 1009)，純透明補邊後 (1582, 1040) 可見bbox (30, 39, 1553, 1009)，原生有效像素完全一致。
 - 實際生成及必要修正提示詞：Create ONE complete genuinely NON-HUMANOID character illustration of a living resident of a fantasy riverside mountain town, native transparent PNG true RGBA alpha, refined semi-realistic Japanese fantasy RPG art, detailed organic shell, soft animal-like skin, hand-made cloth and wood, subtle expressive character not a monster. Single full-body isolated sprite, landscape or square proportion suited to wide low broad body. All legs, fins, shell, short hanging wooden handle fully visible within frame, leave around 1.5–2% longest edge pure transparent margin, no ground or painted shadow, no environment, text or checklist.
@@ -77,7 +79,7 @@ Perform a precise local revision ONLY on the two rear fins of the creature in th
 
 使用者22:45:06依第二輪外部A正式授權，基準 `99ba8cbd91820854540e60c4673c58b4b7bf14b1`。[全校研究及第二輪規格](../../../research/art/全校80位NPC橫向美術研究.md)。本節保存本輪初次候選、局修與整張重製操作紀錄；上方六批生產歷史不覆蓋。未列入本輪者不修改。
 
-### 林冬匙（npc-26-01）
+### 冬栗（npc-26-01）
 - 首輪C／第二輪P1，原建議整張重製。實際嘗試1次：整張重製1、局修0；UTC 2026-12-25T14:47:30.276Z至2026-12-25T14:49:03.803Z（生成與自檢，並行時間不相加）。
 - 嘗試1（整張重製）：Create a completely new full-body game character portrait of the SAME identified NPC in the reference, using the reference only for character identity, costume colors, object design, and refined semi-realistic Japanese fantasy game art direction, not its pose or youthful face. Lin Dongchi is a human woman around 30 years old, a baked dough shop counter clerk and secondhand illustrated instruction-paper vendor. Her face clearly reads as a mature 30-year-old adult: natural refined adult midface, slightly longer oval lower face, subtle cheekbone definition, natural small laugh line and firm gentle eyes (no heavy wrinkles, no teenage doll face), short black hair with a distinct one-side leftward flick. A confident practical half-smile, warm but direct. Her long deep berry-purple worn canvas apron, pale practical shirt and brown work trousers, sturdy boots, flour marks and unpretentious cloth textures. The large backward-curved handled wooden spoon is firmly strapped diagonally across her back, handle projecting above shoulder and long bowl visible on opposite side beyond torso; full spoon silhouette visible. Keep authentic ordinary wood grain. New pose: she stands naturally with weight slightly settled, neither hand on hip. LEFT hand low near abdomen holding TWO slightly folded sheets with rough diagrams of simple paper folding, right hand holds a comically crude little handmade paper bird badge outward at slightly below waist level, as if showing a visitor how badly it was made. Badge is tangible folded paper and not a bird creature. No high raised boards, no dramatic action. Natural clear five-finger physical grips and believable paper/to hand contact. Show her entire body, boots and both arms and props, 2% safety margin around all visible silhouette and hair; subject entirely isolated on TRUE native transparent alpha background; no dark background, backdrop, gradient, halo, shadow, floor, decorative frame or text. Highly crafted painterly semi-real Japanese fantasy RPG character art matching reference, lifelike fabric, subtle natural skin shading, detailed but not photographic. Single character. Keep likeness in broad identity but distinguish notably from original teen-like face and generic hand-on-hip posture.；UTC 依生成者總起始→依生成者總結束。
 - 生成自檢：成年眼周鼻頰有自然立體結構，保留短黑左側翹髮及乾脆半笑，較原圖成人成熟；深莓紫圍裙與真木逆彎巨匙完整背負，兩張說明紙低持，右手展示紙鳥且無叉腰，兩手與道具接觸自然，完整雙靴與輪廓。實際原圖及深淺底檢查正常，像素alpha≥8 bbox原(80,10,878,1550)，原生上下留白偏窄已透明補邊。原圖視圖中低alpha RGB亮色於實際兩底不可見。符合候選待獨審。；透明補邊：{"top": 24, "bottom": 24, "left": 0, "right": 0, "description": "未裁切縮放，原生RGBA逐像素不變；上下各24px純透明安全邊距"}。

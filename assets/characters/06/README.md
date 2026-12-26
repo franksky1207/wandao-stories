@@ -1,6 +1,8 @@
 # 06 海洋學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：葉添海 A、烏岬 A；現行正式兩圖共520,656 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：添伯 A、烏岬 A；現行正式兩圖共520,656 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第三批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,7 +10,7 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|葉添海|`npc-06-01`|`assets/characters/06/06-01.webp`|[L211–219](../../../world/academies/06-海洋學院/完整創作稿.md#L211)；第07批 06:1|
+|01|添伯|`npc-06-01`|`assets/characters/06/06-01.webp`|[L211–219](../../../world/academies/06-海洋學院/完整創作稿.md#L211)；第07批 06:1|
 |02|烏岬|`npc-06-02`|`assets/characters/06/06-02.webp`|[L220–228](../../../world/academies/06-海洋學院/完整創作稿.md#L220)；第07批 06:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/06-海洋學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 06:1、06:2），以及[本院既有背景美術紀錄](../../backgrounds/06/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
@@ -21,7 +23,7 @@
 
 固定基準 bfc67dff87759bc45db8d5bc4e4f73f4667b8004；生成者：06院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 葉添海（npc-06-01）
+### 添伯（npc-06-01）
 - 實際生成：初生1、局修0、重製0；UTC 初圖 2026-12-25T12:42:04.272Z → 2026-12-25T12:43:23.002Z；無必要修正。 自檢完成 2026-12-25T12:45:49.168943+00:00。。
 - 原稿依據：world/academies/06-海洋學院/完整創作稿.md L211–219；固定原稿 L211–219；第07批06:1。 原生PNG RGBA 1024×1536；2010840 bytes；alpha(0, 254)，alpha=0 975139；全非零bbox (0, 0, 994, 1536)，>=8有效bbox (152, 9, 815, 1533)；有效透明安全距左上右下 (152, 9, 209, 3)。原PNG位元組保持一致，不裁、不縮放、不改alpha。
 - 實際生成及必要修正提示詞：Create a single original full-body game character sprite isolated on TRUE transparent PNG alpha (no scenery, floor, cast-shadow, vignette or checkerboard). Refined semi-realistic Japanese fantasy RPG art, expressive anime-informed but physically believable faces, finely hand-painted real fabric, natural human anatomy, competent professional illustration. The character Ye Tianhai, ordinary male HUMAN, older middle age (late 50s to early 60s in appearance), retired long-haul seagoing inn cook who now runs a tiny tea-food stall in a seaside mountain port. NOT a ship captain, NOT handsome model or hero. Thick sturdy shoulders and back, slightly broad mature torso, salt-white temples contrasting with mostly iron-gray hair in a practical short combed-back cut, distinct sun-aged fine crow's-feet around eyes, restrained dry serious expression with faint warmth, no broad grin. He habitually stands as if a railing were beside him: slight comfortable off-center weight, one elbow bent with forearm relaxed on his own waist/hip, other hand holds a small ordinary well-used tea kettle by a correctly connected handle down at his side. No actual railing. Worn faded deep-navy SHORT jacket washed almost pale at seams with hem around hip, OPEN so that his very old-fashioned LARGE floral-print shirt is the focal point (clearly visible few big cream/honey or faded coral blossoms with dark muted olive leaves on subdued blue-green background, not tiny motifs); mundane charcoal or warm brown full trousers, comfortable simple brown slip-on canvas shoes rather than military boots. ONE faded old ship-rope tied visibly around his exposed wrist (not metal bracelet), half a small ordering pencil visibly protruding from the CHEST pocket of jacket (not pen or knife). Slightly stooped comfortable posture, hands anatomically correct and calm, faces viewer in three-quarter direction, unpretentious and practical at a port. Clothes are civilian, no apron, no uniform, no hat, no boat wheel, no fantasy armor. Rich material detail of worn linen, salt and ordinary stitching, consistent semi-realistic fantasy game art. Entire head, kettle, hands, trouser hems, both soles all inside canvas, leave approximately 2% of long canvas edge transparent safe margin above and below all figure and around entire silhouette. One person only, no text or UI. Use native portrait aspect ratio and transparent_background true.

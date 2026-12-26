@@ -1,6 +1,8 @@
 # 12 植物學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：甘阿雀 A、季蓬 B；目前兩圖共608,660 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：雀姨 A、季蓬 B；目前兩圖共608,660 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,7 +10,7 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|甘阿雀|`npc-12-01`|`assets/characters/12/12-01.webp`|[L149–155](../../../world/academies/12-植物學院/完整創作稿.md#L149)；第07批 12:1|
+|01|雀姨|`npc-12-01`|`assets/characters/12/12-01.webp`|[L149–155](../../../world/academies/12-植物學院/完整創作稿.md#L149)；第07批 12:1|
 |02|季蓬|`npc-12-02`|`assets/characters/12/12-02.webp`|[L156–162](../../../world/academies/12-植物學院/完整創作稿.md#L156)；第07批 12:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/12-植物學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 12:1、12:2），以及[本院既有背景美術紀錄](../../backgrounds/12/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
@@ -21,7 +23,7 @@
 
 固定基準 74d9d437af61eab291eeb5509753666e23051993；生成者：12院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 甘阿雀（npc-12-01）
+### 雀姨（npc-12-01）
 - 實際生成：初生1、局修0、重製0；UTC 並行首圖UTC 2026-12-25T12:58:08.964Z → 2026-12-25T12:59:43.622Z；完成自檢UTC 2026-12-25T13:03:03.335Z。
 - 原稿依據：world/academies/12-植物學院/完整創作稿.md L149–155；world/academies/12-植物學院/完整創作稿.md L149–155; 第07批核心NPC研究 12:1；正式人物24項17步SOP；原生1024×1536 RGBA PNG，2078005 bytes，alphaExtrema=(0, 254)，alpha≥8 bbox=(213, 2, 838, 1535)；透明上下各補24px後候選1024×1584，2057375 bytes、alpha≥8 bbox=(213, 26, 838, 1559)；原生全部RGBA像素逐一證明一致，無縮放、裁切或色彩修改。
 - 實際生成及必要修正提示詞：Original single complete full-body transparent game character portrait for premium stylized semi-realistic Japanese fantasy RPG, distinctive expressive anime-inspired portrait and refined painterly believable materials and natural 3-D light, NOT live-action photo or flat cartoon, consistent with established characters. Natural world of giant living vines suspending street markets, inverted white roots in the sky, pale-green silver plant fiber, ochre earthen fabrics, practical everyday local workers rather than druid or elf clichés. Neutral soft natural light, full silhouette head to both feet and accessories, fit whole figure with generous blank TRANSPARENT safety margin around all tips (at least 2% long canvas side), native portrait canvas suited to figure, true RGBA transparency including open gaps, no opaque/checkerboard background, floor, ground shadow, aura, nearby plants, other characters, framing, text, or watermark. 甘阿雀, HUMAN Taiwanese-market-style woman visibly aged in her late fifties to early sixties, short stature, lean wiry nimble weathered build, strong warm copper sun-tanned skin, crow's feet from years squinting in wind, sharp eyes, wry slightly skeptical expression with warmth underneath, shrewd protective and blunt. She is a neighborhood inspector who taps house pillars to tell living vine houses to stop growing; NOT gardener, not herbal witch, not warrior. Dark teal GREEN durable SHORT-SLEEVED working shirt, slightly loose, and faded multi-pocket heavy tan canvas APRON (clear separate pocket stitching), understated practical rolled trousers and comfortable work shoes appropriate for navigating living wooden bridges. Gray-black mixed hair tied up into a messy low bun at BACK of head, secured by EXACTLY TWO slender weathered natural dry twig hair sticks, EACH with its own visibly small fresh little green bud sprout near end, crossed naturally through bun. Behind her anatomical LEFT ear (viewer right), precisely ONE small dry brown mint sprig with a few recognizable dry crinkled leaves, unlit, not a cigarette, not confused with hair sticks. At one side of waist a polished dark reddish jujube-wood LENGTH-STOPPING MALLET clipped to belt, physical small everyday wooden tapping implement with compact cylindrical wooden head and handle; other side of waist several realistic loops/coils of fine silvery green tough vine silk used as rope, secured by a belt loop, no floating magic vine. Both items visible silhouette. Pose compact standing slightly leaning forward, raised brow and knowing impatient half-smile, one hand on apron pocket and other casually on hip or near mallet, no pose like recent shopkeepers holding ladle; a visibly practical, no-nonsense senior neighborhood inspector. All twigs, sprouts, mint, hands, mallet, rope, feet fully shown in native transparent safety margin.

@@ -1,5 +1,7 @@
 # 05 大地學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式WebP已匯入；保留既有實際驗收紀錄）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/05-大地學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,9 +10,9 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|石廊城・懸山擔下街|`bg-05-01`|[`assets/backgrounds/05/05-01.webp`](05-01.webp)|否|
-|02|千脊地・雙碑望臺|`bg-05-02`|[`assets/backgrounds/05/05-02.webp`](05-02.webp)|是|
-|03|倒扣盆・金殼砂庭|`bg-05-03`|[`assets/backgrounds/05/05-03.webp`](05-03.webp)|否|
+|01|山擔底下|`bg-05-01`|[`assets/backgrounds/05/05-01.webp`](05-01.webp)|否|
+|02|兩碑等山|`bg-05-02`|[`assets/backgrounds/05/05-02.webp`](05-02.webp)|是|
+|03|斗笠底下|`bg-05-03`|[`assets/backgrounds/05/05-03.webp`](05-03.webp)|否|
 
 ## 學院整體美術方向
 05大地：暗紅赭橘、灰白岩、紅木及綠棚；巨大相接承重岩肋、露天斜接岩幕、灰白倒扣殼與金膜砂庭，不把岩石畫成無接觸漂浮物、黃金礦或魔法。
@@ -19,7 +21,7 @@
 ## 各場景構圖、驗收與生成紀錄
 本批使用OpenAI內建ImageGen；逐圖自檢、局修後重檢，再以分離的獨立審查上下文實際逐張看PNG，未讀生成提示詞或自檢作為評判依據。獨審C/D為0；未為全A重做B。試驗已獲ChatGPT外部複核及使用者裁決通過。
 
-### bg-05-01｜石廊城・懸山擔下街
+### bg-05-01｜山擔底下
 - 自檢初次→送審：A→A。獨審首次→最終：A→A。
 - 初生／局修／重製：1／0／0；獨審後修正0、重製0。
 - 自檢：巨大相接岩肋、深紅山腹、白峰天光、紅木綠棚、矮門與正常門、臨岩長階均清楚。 獨審：巨大深紅山腹居上、交疊斜抵岩肋可辨連接承重，縫隙可見藍天與白色峰岩；褐石屋、紅木窗、白簷、綠布棚、店面與小劇場、臨岩長階完整。左下矮門對照正常大門清楚，近景空間可擺獨立互動物，無人物或可動石凳。岩肋真實接觸，光影和尺度可信。
@@ -28,7 +30,7 @@
 
 Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Earth academy art direction: tactile immense deep red and ochre sandstone, blue-gray and chalk-white strata, green awnings, dark red wood and warm amber light, credible load-bearing interconnected rock forms, tiny human-scale architecture for comparison. Natural geology, warm rustic fantasy, no glowing magic or floating rocks. Scene 05-01 (石廊城・懸山擔下街): Street under the colossal slanted deep red flat mountain underside, dominant upper-left landmass supported physically by overlapping diagonal enormous rough rock ribs pressing against each other and distant solid valley walls, roots visibly connect to bedrock; through gaps see pale blue sky and chalk-white mountain. Warm shafts of light across stable street below, brown stone houses with red wooden window frames, white eaves and green cloth fixed awnings; low breakfast storefront and small theater facade, long stone stairs. Near side one visibly tiny low 60cm memorial door next to normal full-height doorway, fixed small stone plinth but no movable stool, market goods or people. Awe of impossible-looking but genuinely load-bearing massive rock and intimate rustic life; no floating rocks.
 
-### bg-05-02｜千脊地・雙碑望臺
+### bg-05-02｜兩碑等山
 - 自檢初次→送審：B→B。獨審首次→最終：B→B。
 - 初生／局修／重製：1／0／0；獨審後修正0、重製0。
 - 自檢：多重斜岩幕、兩座大小碑、低牆、石桌淺槽及岩剖面清楚；小碑免票文字不畫死，添少量固定棚與燈作畫面框景。 獨審：斜接暗紅赭橘灰白岩脊、薄白石稜與谷地辨識，遠望臺低石牆、一大一小雙碑、近景固定石桌帶側面剖層與空槽均到位，中央開闊。小碑未硬畫『本座沒有觀賞券』字樣，降低生成中文假字風險，雙碑本體與故事辨識仍完整；如故事需讀字另以正式文案呈現，不必改底圖。
@@ -37,7 +39,7 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 
 Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Earth academy art direction: tactile immense deep red and ochre sandstone, blue-gray and chalk-white strata, green awnings, dark red wood and warm amber light, credible load-bearing interconnected rock forms, tiny human-scale architecture for comparison. Natural geology, warm rustic fantasy, no glowing magic or floating rocks. Scene 05-02 (千脊地・雙碑望臺): Wide open flat observation terrace looking out over magnificent ranks of interlocking tilted enormous rock ridges slicing blue sky, dark red, ochre-orange and grey-white alternating layered stone, narrow white blades seen edge-on, deep valleys and clear contact/grounding. Midground low stone boundary wall and exactly two fixed memorial stone steles, one visibly tall and another visibly smaller beside it, carved blank relief/no readable text; two quiet exposed rock outcrops. Near side fixed low stone research table with shallow empty sample groove and visible polished natural cross-section in side, open central forecourt. No loose stone samples, tools, equipment, rising ridges, dust, people, quarry, giant buildings. Distinct outdoor geology panorama, no gold palace.
 
-### bg-05-03｜倒扣盆・金殼砂庭
+### bg-05-03｜斗笠底下
 - 自檢初次→送審：A→A。獨審首次→最終：A→A。
 - 初生／局修／重製：1／0／0；獨審後修正0、重製0。
 - 自檢：天然倒扣岩殼中暖金晶膜與天洞、砂庭、岸坡、遠山、低棚固定石槽；金色自然反光、不作黃金或礦場。 獨審：灰白倒扣岩殼、暖金晶膜與小晶簇、圓形天洞藍天、右方外側山景、左側杏黃砂與暗紅細脊俱全；近景木架矮棚、固定石槽、開闊砂庭完整。無採金工具或道具、人獸與神像，穩定天然形態和光束材質合適。
@@ -67,7 +69,7 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,418,994 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 石廊城・懸山擔下街（bg-05-01；P2）
+### 山擔底下（bg-05-01；P2）
 
 - 施工：大地學院完整創作稿§二 DE1（原紅山腹、承岩接觸、早餐劇場、真矮門與階道），原05-01 README初次提示詞。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/05/05-01.webp)；新舊原稿非核心差異：褐石街屋白簷、紅木窗、綠布棚改沙岩泥面厚石楣／幾何織紋，真實岩肋承重與生活功能完全保留；與時間山城灰岩冷暖階差不同。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：自檢A；實看：巨紅山腹及粗岩肋互抵、白山與藍天、原地畫面暖光、真街路和長階、左右早餐與劇場、左近矮門及大門相伴均保留，外觀變岩鑿土紅牆、粗厚水平石楣、幾何岩紋與張布遮棚，無魔法或浮岩。

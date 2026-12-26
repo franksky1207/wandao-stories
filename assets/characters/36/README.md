@@ -1,6 +1,8 @@
 # 36 美食學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：沈米 A、石小滿 A；現行正式兩圖共890,456 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：里昂 A、石小滿 A；現行正式兩圖共890,456 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,7 +10,7 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|沈米|`npc-36-01`|`assets/characters/36/36-01.webp`|[L150–156](../../../world/academies/36-美食學院/完整創作稿.md#L150)；第07批 36:1|
+|01|里昂|`npc-36-01`|`assets/characters/36/36-01.webp`|[L150–156](../../../world/academies/36-美食學院/完整創作稿.md#L150)；第07批 36:1|
 |02|石小滿|`npc-36-02`|`assets/characters/36/36-02.webp`|[L157–171](../../../world/academies/36-美食學院/完整創作稿.md#L157)；第07批 36:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/36-美食學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 36:1、36:2），以及[本院既有背景美術紀錄](../../backgrounds/36/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
@@ -21,7 +23,7 @@
 
 固定基準 f4dc6a3dc4648ee0a58a4307d7621143661bde06；生成者：36院獨立生成單元；獨立審查者：獨立審查丙（33/37生產單元，未參與36生成）。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 沈米（npc-36-01）
+### 里昂（npc-36-01）
 - 實際生成：初生1、局修0、重製0；UTC 初生 2026-12-25T13:46:07.047Z，回傳 2026-12-25T13:47:26.576Z；原像素及深淺底驗收、透明補邊完成 2026-12-25T13:48:02.906379+00:00。。
 - 原稿依據：world/academies/36-美食學院/完整創作稿.md L150–156；固定來源 a8c579ba27d6608e926c38ba58d780482710d452；完整創作稿 L150–156；第07批36:1；原生RGBA 1024×1536，α0–254，α≥8 bbox [124, 2, 864, 1527]；候選 1024×1592，bbox [124, 32, 864, 1557]；僅純透明加邊，原像素完全同一。
 - 實際生成及必要修正提示詞：One original FULL BODY dialogue NPC transparent PNG for refined semi-realistic Japanese fantasy RPG, a practical friendly human male named Shen Mi (沈米), late thirties, former local traveling food-ingredient interviewer, currently small-scale food crafts and travel-note writer in warm red-rock highland valley. Required details from source: WHITE SLEEVELESS inner shirt, over it a short open BROWN shirt decorated with distinctly DARK RED FLORAL pattern (subtle deep crimson stylized flowers on brown woven short-sleeved garment; NOT red overall or apron); hair generally TIED UP (dark brown or black hair in short tied-back knot, clear small ponytail or bun, not loose hair); a small everyday CLOTH CLIP (a practical little natural wooden spring clothespin) hanging from a thin loop on his WRIST, clearly visible; a CLEAN BUT OLD washed cloth BAG carried on his back/over shoulder, off-white or beige fabric with worn seams, recognizable cloth not leather, a few folded paper envelopes and ordinary small parcels partially visible at opening. Modest everyday warm-valley clothing, knee-length muted olive or sand-brown work shorts, plain sturdy woven sandals or shoes, not chef uniform, no apron, fancy armor, utensils or magic. Mature warm tan complexion, softly broad cheeks, slightly rounded ordinary build not handsome glamor, natural lines and gentle thoughtful expression, quietly listening attentively to the player, mild bemusement. Body posture three-quarter facing player with one hand naturally holding the cloth bag's strap near shoulder, showing bag behind side of torso, other hand loosely open downward with visible wrist clothespin, no exaggerated gesture, genuine relaxed adult body language. Could have small paper envelope in hand only if it does not obscure clip. Palette textured cream and brown with deep red floral accents, compatible with pale stone, red cliffs and warm sunset terraces. Polished hand-painted Japanese semi-realistic fantasy, subtle natural fabric and skin details, same visual tone as fantasy NPC dialogue portraits, no black outlines, photorealism, mascot or caricature. Complete full-body silhouette including tied-up hair, hands, wrist clip, bag and all visible paper, both feet. Native portrait aspect, approximately 2% long-edge true transparent safety margin. True native RGBA alpha, NO setting, backdrop, ground, shade or checker pattern, no text/UI.

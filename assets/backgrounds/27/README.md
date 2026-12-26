@@ -1,5 +1,7 @@
 # 27 工藝學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/27-工藝學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -9,8 +11,8 @@
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
 |01|大衣底下・百孔庭|`bg-27-01`|[`assets/backgrounds/27/27-01.webp`](27-01.webp)|是|
-|02|有縫之城・花穴長街|`bg-27-02`|[`assets/backgrounds/27/27-02.webp`](27-02.webp)|否|
-|03|石織海・方河馬灘|`bg-27-03`|[`assets/backgrounds/27/27-03.webp`](27-03.webp)|否|
+|02|花穴織街|`bg-27-02`|[`assets/backgrounds/27/27-02.webp`](27-02.webp)|否|
+|03|方河馬在發呆|`bg-27-03`|[`assets/backgrounds/27/27-03.webp`](27-03.webp)|否|
 
 ## 學院整體美術方向
 
@@ -34,7 +36,7 @@ Original polished semi-realistic fantasy environment illustration for a square 1
 
 - 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-### bg-27-02｜有縫之城・花穴長街
+### bg-27-02｜花穴織街
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：C；最終自檢：B；初次生成／局修／重製：1／1／0。
@@ -50,7 +52,7 @@ A NEW square 1:1 production game environment illustration, WanDao Craft Academy 
 
 - {'type': 'local', 'prompt': 'Precise localized edit. Keep all architecture, framing, perspective, wood joinery, stone fish drainage spouts and their open mouths, wooden gutters, flowering recessed niches, sculptural signs, platform, atmosphere and color exactly as provided. ONLY remove the two streams of flowing water pouring out of the fish-shaped stone spouts and any visibly wet sheen in the small gutters. They must remain intact dry drainage channels under the same bright sunny weather, ready for separate rain effects. Nothing else changes. Original native square composition.', 'reason': '雨水另層，從魚嘴排水槽移除底圖烙入流水。', 'startUtc': '2026-12-25T06:48:07.296Z', 'endUtc': '2026-12-25T06:48:50.665Z'}
 
-### bg-27-03｜石織海・方河馬灘
+### bg-27-03｜方河馬在發呆
 
 - 自檢初次→送審：A→A。
 - 自檢實際判斷：原圖實際檢查：淺湖清澈，乳白、青灰與赭黃斜向層岩從岸面延入水下，兩片黑色近方形露岩分開且有真實反射、未提前透露湖底輪廓。遠處暗紅蘆葦、草洲、分離稜線與前景空草坡均可見；沒有建築、花片、生物、人物或採集裝置。透視、地質質感與水岸接觸合理。
@@ -85,7 +87,7 @@ Square 1:1 semi-realistic fantasy environment concept illustration for WanDao cr
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,629,546 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 有縫之城・花穴長街（bg-27-02；P2）
+### 花穴織街（bg-27-02；P2）
 
 - 施工：27工藝完整創作稿二CR2；原院README 27-02前次近牆C/改版移除流水後B。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/27/27-02.webp)；新舊原稿非核心差異：白牆栗色骨架與窗瓦改編纖牆、陶接點與蘆編門窗，花穴實接點、魚形排水槽、街尾平台均保留。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：原近左仰牆、右遠平台空間與暖日照不變，花穴深淺凸凹、垂花和魚嘴兩乾排水器及實槽完整。屋表實質成編藤/蘆纖壓泥、陶嵌鎖榫、交織門窗板及結實綁榫柱，折簷陶片/張編遮罩取代木石框架與瓦，工藝文明本體明顯。三固定符號店招（椅腳、黑環、銀尾企鵝）與實地通路同在，沒有畫固定雨水、臨時十二魚或人物。

@@ -1,6 +1,8 @@
 # 39 遺物學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：陳芋靛 A、祁大禾 A；目前兩圖共721,772 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：陳芋靛 A、葛蒙特 A；目前兩圖共721,772 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -9,7 +11,7 @@
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
 |01|陳芋靛|`npc-39-01`|`assets/characters/39/39-01.webp`|[L137–144](../../../world/academies/39-遺物學院/完整創作稿.md#L137)；第07批 39:1|
-|02|祁大禾|`npc-39-02`|`assets/characters/39/39-02.webp`|[L145–152](../../../world/academies/39-遺物學院/完整創作稿.md#L145)；第07批 39:2|
+|02|葛蒙特|`npc-39-02`|`assets/characters/39/39-02.webp`|[L145–152](../../../world/academies/39-遺物學院/完整創作稿.md#L145)；第07批 39:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/39-遺物學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 39:1、39:2），以及[本院既有背景美術紀錄](../../backgrounds/39/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -34,7 +36,7 @@ CRITICAL her LEFT HAND (viewer right) has clearly visible localized old YELLOW-B
 - 採用來源PNG 1024×1580、1,987,501 bytes、SHA-256 `ba6f097079e7e0cba01039f418d9251cfa07e276c703f1a4767f47fba4c443db`；alpha範圍[0, 254]，完全透明986,090像素、alpha≥8可見bbox [178, 28, 768, 1550]，安全邊距（左上右下）[178, 28, 256, 30] px；低alpha不等同瑕疵。
 - 正式[WebP](39-01.webp) 279,154 bytes、SHA-256 `cff1abc57f151e65e165aa8115345c9e1c0299272b26527fcfbc103d85df9aa4`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 祁大禾（npc-39-02）
+### 葛蒙特（npc-39-02）
 - 實際生成：初生1、局修0、重製0；UTC 初生開始 2026-12-25T13:46:42.163Z；回傳 2026-12-25T13:47:30.316Z；自檢及透明補邊 2026-12-25T13:49:00.413547+00:00。
 - 原稿依據：world/academies/39-遺物學院/完整創作稿.md L145–152；完整創作稿L145–152、相處L153–156；07研究39:2 L197、898起 原生 (1024, 1536) RGBA，可見bbox (38, 12, 969, 1530)，純透明補邊後 (1024, 1580) 可見bbox (38, 34, 969, 1552)，原生有效像素完全一致。
 - 實際生成及必要修正提示詞：Create a single full-body original fantasy game NPC, true native RGBA transparent PNG, exquisitely refined semi-realistic Japanese fantasy character art, finely rendered organic skin and cloth/material with believable dimensional painterly natural light, lively readable face not cartoon mascot, no backdrop/checkerboard, no floor cast shadow or border, no labels. Whole head to soles and both fins fully in frame, 1.5–2% long-edge clear transparent margins. 

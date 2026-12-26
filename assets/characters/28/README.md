@@ -1,6 +1,8 @@
 # 28 歷史學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：彭映河 A、阿拓 A；目前兩圖共625,084 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：維妲 A、扳凳 A；目前兩圖共625,084 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,8 +10,8 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|彭映河|`npc-28-01`|`assets/characters/28/28-01.webp`|[L163–180](../../../world/academies/28-歷史學院/完整創作稿.md#L163)；第07批 28:1|
-|02|阿拓|`npc-28-02`|`assets/characters/28/28-02.webp`|[L181–195](../../../world/academies/28-歷史學院/完整創作稿.md#L181)；第07批 28:2|
+|01|維妲|`npc-28-01`|`assets/characters/28/28-01.webp`|[L163–180](../../../world/academies/28-歷史學院/完整創作稿.md#L163)；第07批 28:1|
+|02|扳凳|`npc-28-02`|`assets/characters/28/28-02.webp`|[L181–195](../../../world/academies/28-歷史學院/完整創作稿.md#L181)；第07批 28:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/28-歷史學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 28:1、28:2），以及[本院既有背景美術紀錄](../../backgrounds/28/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -21,7 +23,7 @@
 
 固定基準 4c1b8bbfecd5a531f3c3c380b11e869149b1231a；生成者：28院獨立生成單元；獨立審查者：獨立審查丙（23/29生產單元，未參與28生成）。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 彭映河（npc-28-01）
+### 維妲（npc-28-01）
 - 實際生成：初生1、局修0、重製0；UTC UTC 2026-12-25T13:26:38.428Z 初生，2026-12-25T13:28:59.114Z 回傳，2026-12-25T13:29:59.801Z 自檢完成；純透明補邊非局部修正。。
 - 原稿依據：world/academies/28-歷史學院/完整創作稿.md L163–180；原稿L163–180、07研究28:1；原生1024×1536；最終1024×1578，alpha≥8邊距163/24/247/24；純透明補邊，原像素完整。
 - 實際生成及必要修正提示詞：Full-body isolated transparent PNG character game sprite. Premium refined Japanese fantasy RPG character illustration, semi-realistic facial structure with restrained anime readability and finely rendered natural textile and leather materials, careful volumetric soft daylight, matching everyday fantasy citizens rather than fashion models. True transparent background, no ground plane, no shadow, no letters, no graphics. Entire head, hair, accessories, all fingertips and both shoes intact, 2% clear transparent safety border all around. Natural anatomical proportions. The world is a coastal hillside city built upon layers of old roads and buildings in terracotta, cream, green roof tile, with contemporary daily life; no history magic or ancient costume. Female human Peng Yinghe, approximately 40, a local small-publication editor and photographic/rubbing record worker. Visibly middle-aged, attentive discerning understated face, straight shoulder-length dark hair loosely tied low, subtle knowing closed-mouth smile, understated dignified and practical, NOT young or glamorous. Her hair clip is a small physical unusual comb, clearly sticking up with multiple short flattened comb teeth facing sky like a little angry bird (not an actual bird). One pair large perfectly round clear-lens glasses; different-colored temples, left temple muted teal, right temple rusty orange, both visible at three-quarter angle, frame fronts transparent neutral. A deep red cropped work jacket worn over faded but still bright blue bib overalls (bib and both suspenders legible, not skirt or trousers alone), light cream shirt, practical plain shoes. Across shoulder a long slim FLAT fabric document pouch, resting vertically against hip, not a bulky bag. She holds two loose printed photo cards showing ordinary mismatched door handles and street architecture, unlettered, in one hand at chest height; other hand holds the strap by hip. Open stance, slight turn of torso, looking to player with observant quiet dry amusement. Distinguish from stereotypical archivist and no books, robes, gloves, fantasy light. Cropped jacket + bright dusty blue bib overalls + comb clip define distinctive silhouette. Render full figure native portrait ratio.
@@ -30,7 +32,7 @@
 - 採用來源PNG 1024×1578、2,027,144 bytes、SHA-256 `20c3132ae13bc3d7af68a7245c193620defffc55e69dcae6b03e1575caadec37`；alpha範圍[0, 254]，完全透明1,065,478像素、alpha≥8可見bbox [163, 24, 777, 1554]，安全邊距（左上右下）[163, 24, 247, 24] px；低alpha不等同瑕疵。
 - 正式[WebP](28-01.webp) 308,990 bytes、SHA-256 `45fbcde9f07b4eb5b50bb4766aeee2b26540644b1eb76caca3afbf464f2d69e0`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 阿拓（npc-28-02）
+### 扳凳（npc-28-02）
 - 實際生成：初生1、局修0、重製0；UTC UTC 2026-12-25T13:26:38.428Z 初生，2026-12-25T13:27:22.154Z 回傳，2026-12-25T13:29:59.801Z 自檢完成；純透明補邊非局部修正。。
 - 原稿依據：world/academies/28-歷史學院/完整創作稿.md L181–195；原稿L181–208、07研究28:2；原生1024×1536；最終1024×1575，alpha≥8邊距170/24/152/24；純透明補邊，原像素完整。
 - 實際生成及必要修正提示詞：Full-body isolated transparent PNG character game sprite. Premium refined Japanese fantasy RPG character illustration, semi-realistic facial structure with restrained anime readability and finely rendered natural textile and leather materials, careful volumetric soft daylight, matching everyday fantasy citizens rather than fashion models. True transparent background, no ground plane, no shadow, no letters, no graphics. Entire head, hair, accessories, all fingertips and both shoes intact, 2% clear transparent safety border all around. Natural anatomical proportions. The world is a coastal hillside city built upon layers of old roads and buildings in terracotta, cream, green roof tile, with contemporary daily life; no history magic or ancient costume. Male A-Tuo, approximately thirty-five, a local horn-plate species artisan who makes ordinary chairs and civilian model supports. Long limbs and relaxed lanky but sturdy craftsman anatomy, broad slightly rounded nose tip, friendly self-respecting face with a wry big relaxed smile, short side-swept dark hair and a little natural chin stubble. Most crucial: exactly TWO unmistakable flattened dark-gray horns projecting outward from the sides of his forehead, each a thick flat lateral plate with a forked outer tip, shaped like the two handles of a large ceramic bowl, NOT tall pointed horns, not curled goat horns, not antlers or ears. Both flat horns clearly visible against transparency. A very narrow ordinary orange fabric cap (much too narrow for both horns) dangles comically from ONLY his left horn on a visibly loose cord loop; cap hangs beside that horn, NOT worn centrally on his head, not orange hair, not ribbon alone. Pale sage-green loose work smock with spacious front pockets, deep dark brown long trousers, matching sturdy boots each patched once in a distinguishable spot. One hand holds a small simple wooden chair seat/support sample, actual practical furniture joinery with small wooden legs, not an elaborate tool or full chair; other hand slightly extended as if offering a quick practical suggestion. Relaxed stance with long legs and feet firmly planted, gaze toward player. No weapons, fantasy aura, jewelry, animal body or added appendages. Keep horns, dangling cap, full long-limbed silhouette the focus, clear negative space to show horns and shoes. Native portrait ratio.
@@ -69,7 +71,7 @@
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共625,084 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 阿拓（npc-28-02；P2）
+### 扳凳（npc-28-02；P2）
 
 - 施工：28院完整創作稿L181–185；28院README及正式圖實看；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/28/28-02.webp)；新舊原稿非核心差異：淡綠寬罩衫改褐灰方領榫接裁片；大口袋、深褐褲、補靴保留；非核心服裝描述建議後續改。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：實看：兩側深灰分岔扁角、橘色繩帽、笑臉、展示小木凳與攤掌動作、長手腳與補靴皆保留；方領重疊織幅與榫接幾何拼塊、大接口袋呈獨特地方木作語彙，側扣而非交襟腰繩。真透明，全身bbox 168,21,863,1534。

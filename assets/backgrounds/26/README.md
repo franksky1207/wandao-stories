@@ -1,5 +1,7 @@
 # 26 教育學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/26-教育學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,8 +10,8 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|萬階鯨・鯨腹試階坪|`bg-26-01`|[`assets/backgrounds/26/26-01.webp`](26-01.webp)|是|
-|02|八腳巷・手套館側街|`bg-26-02`|[`assets/backgrounds/26/26-02.webp`](26-02.webp)|否|
+|01|萬階鯨岸|`bg-26-01`|[`assets/backgrounds/26/26-01.webp`](26-01.webp)|是|
+|02|八腳手套坊|`bg-26-02`|[`assets/backgrounds/26/26-02.webp`](26-02.webp)|否|
 |03|半窟坡・七十二碟雨岸|`bg-26-03`|[`assets/backgrounds/26/26-03.webp`](26-03.webp)|否|
 
 ## 學院整體美術方向
@@ -18,7 +20,7 @@
 
 ## 各景構圖、生成提示詞與品質驗收
 
-### bg-26-01｜萬階鯨・鯨腹試階坪
+### bg-26-01｜萬階鯨岸
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。
@@ -32,7 +34,7 @@
 
 Native square WanDao Education Academy game background, 萬階鯨・鯨腹試階坪, elegant semi-realistic fantasy painting. Shift camera to a slightly raised looking-down diagonal composition standing on SAME rock trial terrace near river, NOT across the river and NOT looking from a veranda. The enormous layered exposed cream rock of terrace itself dominates foreground, several clear natural accessible short ledges with actual rough edges, a few egg-sized smooth rounded exposed mineral rims and already-spent old protruding stones embedded in the stone face. Clearly the fixed local geology not a newly growing shape. The terrace ledges visibly cascade diagonally to the right along a low red copper safety rail anchored to actual rock, leaving enough real flat walking and seated activity area; a humble timber shade shelter and stone study table in one side midground only, not large foreground. Beyond the real sweeping river bend see the iconic massive cream-white stepped whale-belly mountain across water, thick strata like stairs, dark reddish rock and real water-eroded black recesses and subtle fine natural golden seam inside cave mouths, NOT a literal whale or glowing whale fins. Early soft warm hazy sunrise, cream rock, red copper and dark russet cave, reflective quiet water. Make new spatial focus on tangible study ledges, three-quarter NEAR elevated angle, not horizontal foreground seats and far mountain. No people, birds, moving samples, paper dolls, magic, text or UI. Fixed scenery, no alteration to distant whale mountain.
 
-### bg-26-02｜八腳巷・手套館側街
+### bg-26-02｜八腳手套坊
 
 - 自檢初次→送審：B→B。
 - 自檢實際判斷：初生B：老旅館奶白立面、茄紫釉瓦、赭紅街道、豆綠門窗、紅銅連桿與普通木門有明顯區分，固定石凸台形同手套及糖塊，低水窗、二樓廊及掛衣陽台、麵糰店窗、說明圖角均清楚。左攤位保留空架，雨傘可另層；連桿可見但閂內接點未展開，不影響固定背景使用。未畫人、可操作小物或文字。

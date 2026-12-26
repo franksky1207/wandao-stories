@@ -1,6 +1,8 @@
 # 17 心靈學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：岑浪 A、阿辭 A；目前兩圖共789,392 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：瑪塔船長 A、阿辭 A；目前兩圖共789,392 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第四批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,7 +10,7 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|岑浪|`npc-17-01`|`assets/characters/17/17-01.webp`|[L147–162](../../../world/academies/17-心靈學院/完整創作稿.md#L147)；第07批 17:1|
+|01|瑪塔船長|`npc-17-01`|`assets/characters/17/17-01.webp`|[L147–162](../../../world/academies/17-心靈學院/完整創作稿.md#L147)；第07批 17:1|
 |02|阿辭|`npc-17-02`|`assets/characters/17/17-02.webp`|[L163–178](../../../world/academies/17-心靈學院/完整創作稿.md#L163)；第07批 17:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/17-心靈學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 17:1、17:2），以及[本院既有背景美術紀錄](../../backgrounds/17/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
@@ -21,7 +23,7 @@
 
 固定基準 74d9d437af61eab291eeb5509753666e23051993；生成者：17院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 岑浪（npc-17-01）
+### 瑪塔船長（npc-17-01）
 - 實際生成：初生1、局修0、重製0；UTC UTC 2026-12-25T13:02:38.656Z 初生，2026-12-25T13:04:09.492Z 回傳，2026-12-25T13:05:48.869Z 自檢完成。純透明補邊非生成局部修正。。
 - 原稿依據：world/academies/17-心靈學院/完整創作稿.md L147–162；原稿L147–162、07研究17:1；原生1024×1536 RGBA alpha0–254、alpha>=8 bbox[140,9,900,1530]；候選1024×1570 bbox[140,25,900,1546]、安全邊LTRB[140,25,124,24]。
 - 實際生成及必要修正提示詞：Use case: stylized-concept. ONE isolated full-body true-transparent alpha RPG NPC character sprite for established refined semi-realistic Japanese fantasy illustration, detailed natural materials, believable anatomy and painterly dimensional light. CEN LANG (岑浪), adult female Tidehorn species (潮角族) harbor tide pilot and small sightseeing-boat captain, tall athletic sturdy woman, beautiful deep dark brown sun-warmed skin, muscular/strong shoulders, mature friendly bold broad grin and observant brown eyes, acts like a familiar old friend, loves a good spectacle, no grand formal pose. Exactly TWO short CORAL-PINK backward-curving horns rooted at the temples/outer forehead, one on either side, visible from forehead and curving backwards, not towering antlers, no extra horns or animal ears. Long black hair tied into ONE prominent thick long braid visibly draped down over the shoulder or along one side to torso, braid not hidden. An indigo-blue long waterproof working coat with weathered waxed fabric and practical dark trousers and deck boots; coat not ceremonial armor, long coat hem roughly calves. Worn burnt-orange fabric waist belt clearly visible, a simple FADED WHITE towel actually lying on one shoulder, hanging a little and folded. Hold ONE SHORT wooden boat paddle, with one broad paddle blade, handle and shaft all fully visible, many visible real repair patches, wrapping, pegs and weathered grain, not spear or weapon. Comfortable captain's stance with weight on one leg, casually resting the paddle blade near one side, one hand holding the shaft naturally and other gesturing or resting naturally, whole person oriented toward player. No boat, no companion beast, no captains hat, no jewelry/ornate epaulettes; no magic aura, no abilities or glowing water. Distinct from established slender male sea creature in purple coat: she is deeply brown-skinned and broad-shouldered, dark indigo/ocher contrast, coral short horns, coarse braid, white towel and patched short paddle. Warm reflected coral and golden light subtle, realistic skin, refined semi-realistic JRPG anime character styling with delicate cloth, lifelike fingers. Full body with all horn tips, braid, coat, paddle, hands, boots all within image, true blank transparent alpha background, native portrait composition with generous real transparent safe margins 3–5% every edge, no backdrop, no floor, no ground shadow, no watermark or text.
@@ -69,7 +71,7 @@
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共789,392 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 岑浪（npc-17-01；P2）
+### 瑪塔船長（npc-17-01；P2）
 
 - 施工：固定正式原稿 17院、既有正式NPC圖及院README（19-01、21-01前次改善結案圖為參照）；choices.tsv 最終承接；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/17/17-01.webp)；新舊原稿非核心差異：本輪非核心衣料、剪裁、媒材轉譯見逐項獨立評語；身份與識別、用具與功能保。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：實看整圖，潮角雙短珊瑚角、深棕皮膚、長粗辮、強壯體態、開朗笑容、修補短槳、肩巾、腰上原姿均保留。防水工衣改為大型異色帆布塊、斜接縫、不同織布的護肩與高領雨披結構，窄扣腰帶代替布腰封、包腿靴，保水上工作。非核心：改材色、衣襟與腰封、肩線、靴形。

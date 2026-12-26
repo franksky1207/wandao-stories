@@ -1,5 +1,7 @@
 # 03 時間學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式WebP已匯入；保留既有實際驗收紀錄）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/03-時間學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,9 +10,9 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|滯汐原・懸雨斷崖|`bg-03-01`|[`assets/backgrounds/03/03-01.webp`](03-01.webp)|是|
-|02|晚刻城・階差慢拍巷|`bg-03-02`|[`assets/backgrounds/03/03-02.webp`](03-02.webp)|否|
-|03|沉刻谷・未定砂岸|`bg-03-03`|[`assets/backgrounds/03/03-03.webp`](03-03.webp)|否|
+|01|懸雨崖|`bg-03-01`|[`assets/backgrounds/03/03-01.webp`](03-01.webp)|是|
+|02|三拍子巷|`bg-03-02`|[`assets/backgrounds/03/03-02.webp`](03-02.webp)|否|
+|03|未定砂岸|`bg-03-03`|[`assets/backgrounds/03/03-03.webp`](03-03.webp)|否|
 
 ## 學院整體美術方向
 03時間：灰銀與琥珀、灰瓦木石、玄武岩、砂岸，時間物性用靜態地形承載，雨絲、蒸氣、懸葉、砂浪另層；拒絕鐘錶齒輪及穿越意象。
@@ -19,7 +21,7 @@
 ## 各場景構圖、驗收與生成紀錄
 本批使用OpenAI內建ImageGen；逐圖自檢、局修後重檢，再以分離的獨立審查上下文實際逐張看PNG，未讀生成提示詞或自檢作為評判依據。獨審C/D為0；未為全A重做B。試驗已獲ChatGPT外部複核及使用者裁決通過。
 
-### bg-03-01｜滯汐原・懸雨斷崖
+### bg-03-01｜懸雨崖
 - 自檢初次→送審：C→A。獨審首次→最終：A→A。
 - 初生／局修／重製：1／1／0；獨審後修正0、重製0。
 - 自檢：首圖兩側出現未要求的醒目村舍；局修移除，保留玄武岩、灰銀琥珀草地、遠峽及淡霧輪廓，懸雨另層。 獨審：深灰玄武岩斷崖立於左側，灰銀與琥珀草原、遠端遲風峽谷及淡白霧團層次可辨。懸雨絲、紅葉、野果和鳥巢等應另層故不入固定圖；沒有鐘塔、人物或多餘房舍。長時間研習畫面安靜，地貌有良好空間感。
@@ -30,7 +32,7 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 
 局部修正提示詞：Localized edit to the existing square image only: REMOVE every house, roof, wooden fence, wall, and all man-made architecture at both left and right edges. Replace them with natural gray-dark basalt terraces, rough stone, pale silver and amber grass consistent with adjacent terrain. Keep the existing huge dark basalt cliff above left, distant gorge, misty silver and golden plain, cloudy sky, neutral light and viewpoint unchanged; retain spacious foreground for later interactions. Completely natural scenery, no village, people, clocks, rain threads, waterfalls or props. The legendary hanging rain will be a separate effect later. Preserve native square and high-quality semi-realistic artwork.
 
-### bg-03-02｜晚刻城・階差慢拍巷
+### bg-03-02｜三拍子巷
 - 自檢初次→送審：A→A。獨審首次→最終：A→A。
 - 初生／局修／重製：1／0／0；獨審後修正0、重製0。
 - 自檢：上層日照、中段階梯、下層陰巷具明確高差，木石灰瓦與厚木門、空店面。 獨審：上層迎風向陽的木石灰瓦屋舍、中段石階及下層陰影藍石板騎樓巷道有清楚高低與光色分工，厚木門、空店面呈現生活尺度。煙、布、食物、郵筒與其他會動物件未固定；不靠鐘錶齒輪表時間。光線與材質自然且可留後續道具。
@@ -39,7 +41,7 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 
 Create ONE complete square 1:1 native-resolution background illustration, not a collage, not a frame or interface. Premium semi-realistic stylized fantasy 2D game environment, painterly fine details, coherent perspective, attractive compositions with layers of foreground, middle ground and distance, refined authentic light and texture. No artificial borders, UI, watermark, logo, text, labels, live characters or creatures; no separate moveable props or interactive objects or effects baked into background. Full square composition, not designed for any crop. Follow exact fixed elements and exclusion requirements. Time academy art direction: moist gray-silver and amber landscapes, charcoal basalt, weathered dark warm timber and gray roof tiles, cool slate shadows contrasting gentle golden daylight. Tangible weathered fantasy villages and natural sediment. No clocks, gears, clock tower, portals, time vortex, glowing runes, time machines. Scene 03-02 (晚刻城・階差慢拍巷): Lived-in mountain town in three visibly layered elevations: upper exposed sunny hillside, middle market stone stairs, lower shaded blue-gray stone-paved narrow arcade and eaves. Meandering multi-level terraces of informal weathered timber and stone, gray tiled roofs, old thick wooden tavern/shop door at corner, empty recessed noodle shop frontage and space for movable tables later. Depth through stone risers, roof beams and alleys, natural cool shade contrasting high warm light; no cloth, smoke, steam, bowls, table, postal box, text signs, people, time effects or clocks. Do not repeat astronomy's red-brick copper architecture; use slate, timber and amber plaster, compact vertical composition.
 
-### bg-03-03｜沉刻谷・未定砂岸
+### bg-03-03｜未定砂岸
 - 自檢初次→送審：B→B。獨審首次→最終：B→B。
 - 初生／局修／重製：1／0／0；獨審後修正0、重製0。
 - 自檢：淡金灰白砂紋、礁岩、木棚、海岸清楚；遠方高坡少數屋舍屬次要生活輪廓，不涉及新地點與機制，保留空砂岸。 獨審：灰白與淡金相間砂岸、右方海線低礁、左側帆布木棚和充足砂面完整，砂浪、足跡、壺、篩具及日晷未畫死。有少量遠處山坡居民房舍不在固定景觀明列，但屬非互動性的陪景，不影響砂岸工坊主體，亦與03-02相符；無人物。
@@ -69,7 +71,7 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,403,382 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 晚刻城・階差慢拍巷（bg-03-02；P1）
+### 三拍子巷（bg-03-02；P1）
 
 - 施工：時間學院完整創作稿§二 TM2（三級實體通路、深巷騎樓、真實麵攤與酒館），原03-02 README初次提示詞。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/03/03-02.webp)；新舊原稿非核心差異：原稿灰瓦木石山城、青石深巷改成山地灰岩厚石平頂、獨立木遮陽格，保留核心高差、石拱、可行走實巷與市井機能。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：自檢A；實看：階差三層山城原視點完整，上暖下冷、石階、中段石拱左深巷、右真實厚木門與相鄰空麵攤均保留。深凹梯形入口、土灰厚石平頂及厚木遮陽格替代東式木門窗瓦簷。無人物、鐘械、郵筒、煙等獨立層。

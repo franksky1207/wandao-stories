@@ -1,6 +1,8 @@
 # 30 法律學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：陳阿滿 A、喀噠 A；現行正式兩圖共555,718 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：滿姐 A、喀噠 A；現行正式兩圖共555,718 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,7 +10,7 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|陳阿滿|`npc-30-01`|`assets/characters/30/30-01.webp`|[L161–175](../../../world/academies/30-法律學院/完整創作稿.md#L161)；第07批 30:1|
+|01|滿姐|`npc-30-01`|`assets/characters/30/30-01.webp`|[L161–175](../../../world/academies/30-法律學院/完整創作稿.md#L161)；第07批 30:1|
 |02|喀噠|`npc-30-02`|`assets/characters/30/30-02.webp`|[L176–190](../../../world/academies/30-法律學院/完整創作稿.md#L176)；第07批 30:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/30-法律學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 30:1、30:2），以及[本院既有背景美術紀錄](../../backgrounds/30/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
@@ -21,7 +23,7 @@
 
 固定基準 4c1b8bbfecd5a531f3c3c380b11e869149b1231a；生成者：30院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 陳阿滿（npc-30-01）
+### 滿姐（npc-30-01）
 - 實際生成：初生1、局修2、重製0；UTC 初生 2026-12-25T13:28:38.540Z～2026-12-25T13:30:06.321Z；局修1 2026-12-25T13:30:32.403Z～2026-12-25T13:31:05.636Z；局修2 2026-12-25T13:31:29.362Z～2026-12-25T13:32:06.764Z；自檢 2026-12-25T13:32:43.907Z。
 - 原稿依據：world/academies/30-法律學院/完整創作稿.md L161–175；原稿L161–175、兩人關係至218、第07鍵30:1。原生1024×1536 alpha0–254；可見bbox98,8,894,1531；原生完整，純透明上下各24px保留全部原始像素。
 - 實際生成及必要修正提示詞：初生：One isolated full-body transparent PNG character cutout for WanDao fantasy RPG, refined semi-realistic Japanese game illustration with anime-influenced adult expressive face but realistic anatomy and richly rendered textiles, physically believable warm soft daylight, no scenery or ground. Chen Aman, Taiwanese human woman in her LATE THIRTIES, a quick-witted streetwise loophole ghostwriter and seller of expired contract boxes at a night market, never an official lawyer or judge. Relaxed stocky-ish average woman, warm skin, expressive laughing eyes, sharp sly amused slightly exasperated smile, natural mature face. Messy dark brown-black hair roughly twisted into a casual bun SECURED WITH a clearly visible SINGLE well-chewed RED-and-BLUE dual-color ballpoint pen (red and blue halves of one pen; not chopsticks, pencil or hairpin). Wears a weathered ordinary tailored old brown-gray blazer with HUGELY OBVIOUS UNEQUAL sleeve lengths: one sleeve cut off above the elbow and intentionally raw hem; other sleeve extends to wrist, also visibly cut; NOT rolled up. Large slightly bulging pockets visibly stuffed with FIVE OR SIX DIFFERENT rubber stamps, chunky colored rectangular rubber stamp handles protruding, clearly distinct colors and shapes. Loose plain faded light muted terracotta or cream casual T-shirt underneath, loose plain casual charcoal cropped trousers, unmistakable basic rubber THONG FLIP-FLOPS, toes and Y straps visible, no socks. On her LEFT HAND LITTLE FINGER (character's left, viewer-right) a SINGLE old tarnished copper ring with a tiny ROUND watchlike dial but NO pointer hands, visibly on the pinky. Gesture: left hand held slightly forward with all five distinct anatomically plausible fingers and ring clearly visible to viewer, right hand casually holding one of those little rubber stamps ready to use; expression friendly but sharp calculating. No magic effects, no magical glowing seals, no weapons, no fancy formal clothes, no legal robe, no wig, no briefcase, no written lettering, no title, no text, no watermark. Everyday Taiwan market personality, precise distinct character design, not photograph nor caricature. Full human including all hair, ballpoint, hands and feet safely inside portrait canvas with 2% native transparent safety margin on all sides, real native transparency, no background, no shadows, no floor.
@@ -70,7 +72,7 @@
 
 使用者22:45:06依第二輪外部A正式授權，基準 `99ba8cbd91820854540e60c4673c58b4b7bf14b1`。[全校研究及第二輪規格](../../../research/art/全校80位NPC橫向美術研究.md)。本節保存本輪初次候選、局修與整張重製操作紀錄；上方六批生產歷史不覆蓋。未列入本輪者不修改。
 
-### 陳阿滿（npc-30-01）
+### 滿姐（npc-30-01）
 - 首輪C／第二輪P1，原建議整張重製。實際嘗試1次：整張重製1、局修0；UTC 2026-12-25T14:47:26.591Z至2026-12-25T14:50:58.531Z（生成與自檢，並行時間不相加）。
 - 嘗試1（整張重製）：Create one standalone full-body transparent-background game NPC character sprite, complete body with safe space around every edge. Recompose the character from the attached reference, NOT the original pose: same recognizable woman, late thirties, natural mature face, same somewhat messy black hair up in a casual knot held by a visibly two-color red-and-blue ballpoint pen, similar lively crafty amused expression with warm real facial structure, not beautified or younger. Fine detailed Japanese semi-realistic fantasy RPG, tactile worn cloth, nuanced materials and dimensional lighting as the reference; not cell-shaded, photo or 3D plastic. She is a fast-talking market contract loophole writer and secondhand seal seller. Worn grey brown old lapelled blazer with deliberate unequal sleeve lengths, one sleeve roughly short above elbow, the other down to wrist; plain loose faded salmon-colored T-shirt, ordinary dark charcoal calf-length pants and flip flops. Show 5-6 colorful ordinary rubber stamps, distributed in bulging pockets and one in hand. New stance: weight on one foot, body three-quarter toward the viewer, both hands BELOW CHEST LEVEL, right hand grasping a red rubber stamp in the act of stamping a small plain receipt supported in her LEFT hand low in front of her abdomen; the stamp and paper touch naturally, fingers hold paper edges and her LEFT PINKY visibly has one old copper round watch-like ring without hands. No raised bare palm, no waving, not one-arm-hip pose. She glances toward viewer with a knowing closed-mouth smirk while actually working, short straightforward market-person energy. Clear natural human anatomy and five digits, correct hands, shoulders, fabric and contact. Maintain her ordinary approachable real proportions, no glamour. Exactly ONE full body including head toes/stamp/receipt, no crops, no duplicate figure, no environment, no shadows outside the silhouette, no scenery, no gradients or halo, native genuine transparent alpha background. Leave visible transparent padding about 2% on all sides. Original image for identity and art style only; change the entire posture.；UTC 2026-12-25T14:47:26.591Z→2026-12-25T14:49:46.186Z。
 - 生成自檢：完整女性成人全身，保持紅藍原子筆盤髮、舊翻領西裝不等袖、素T、拖鞋、六顆口袋印章加手中紅印章。原像素手部檢查：右手握紅印章向下接觸普通單據，左手掌托紙並讓最下方小指舊銅無指針戒可見；原先大張舉裸掌改為低位雙手工作，與29-01手心舉高明顯區分。臉自然精明而非變年輕。深淺底無可見殘色；手指、衣袖、紙張和印章接觸未見明顯瑕疵；保持完整細髮與鞋。；透明補邊：原生1010×1558；上下各16px透明畫布補邊，1010×1590，不縮放不裁切；原圖區域RGBA逐像素相同。。

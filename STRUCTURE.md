@@ -16,3 +16,5 @@
 |接手|[AGENTS](AGENTS.md)、[README](README.md)、[HANDOVER](HANDOVER.md)、[進度](docs/15-開發計畫與進度.md)、[未定事項](docs/16-待研究與未定案事項.md)、[CHANGELOG](CHANGELOG.md)|
 
 固定名冊40院的詳細目錄統一由[學院入口](world/academies/README.md)定位，不再列重複逐院檔案表。全校16批正式結案，後續工作須另案授權。原初始化完整目錄及責任、各退役文件仍可在[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/26005a9304b4e24ac3fbf6d21bc22fb7e8caa48a/STRUCTURE.md)回查；不建archive、backup或平行資料庫。
+
+第六階段前置研究外部A、使用者2026-12-26授權299項P1～P3雙作者擇優（181項P4鎖定）；598初始新候選、897匿名審查案、6定點補創，實際更名255／480、保留225，W2逐項31／31、W3四項核對、無核心變更；名稱施工及內部獨立終驗完成、等待ChatGPT外部複核與使用者正式結案裁決。242張正式圖及99,609,190 bytes不變，學院造型圖0／240；未啟動第七階段。 [全校480項正式命名研究及新舊對照](research/art/全校480項命名優化暨世界觀美術相容性研究.md)。

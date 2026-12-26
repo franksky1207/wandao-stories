@@ -1,5 +1,7 @@
 # 14 夢境學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/14-夢境學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,9 +10,9 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|白石夢臺・千折坡|`bg-14-01`|[`assets/backgrounds/14/14-01.webp`](14-01.webp)|是|
-|02|白簷街・翻面戲埕|`bg-14-02`|[`assets/backgrounds/14/14-02.webp`](14-02.webp)|否|
-|03|軟稜河・空帆渡坪|`bg-14-03`|[`assets/backgrounds/14/14-03.webp`](14-03.webp)|否|
+|01|夢折白崖|`bg-14-01`|[`assets/backgrounds/14/14-01.webp`](14-01.webp)|是|
+|02|織簷戲埕|`bg-14-02`|[`assets/backgrounds/14/14-02.webp`](14-02.webp)|否|
+|03|空帆渡口|`bg-14-03`|[`assets/backgrounds/14/14-03.webp`](14-03.webp)|否|
 
 ## 學院整體美術方向
 
@@ -18,7 +20,7 @@
 
 ## 各景構圖、生成提示詞與品質驗收
 
-### bg-14-01｜白石夢臺・千折坡
+### bg-14-01｜夢折白崖
 
 - 自檢初次→送審：A→A。
 - 自檢實際判斷：A：白石天然岩架有山頭尺度，層層上升而非人造梯級，金草、晴藍天空與突出岩棚符合露夢原。白石弧坪、低木欄與兩座真布襯研究架清楚，空坪可研習及後續疊夢形；近景架為真布襯而非夢衣。未畫深藍夢夜、巨夢或人物符合獨立層。岩石、欄杆及木架透視和陰影一致，未見影響使用瑕疵。
@@ -34,7 +36,7 @@
 
 - 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-### bg-14-02｜白簷街・翻面戲埕
+### bg-14-02｜織簷戲埕
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：C；最終自檢：A；初次生成／局修／重製：1／1／0。
@@ -52,7 +54,7 @@ Generate native square 1:1 full scene fantasy JRPG background, sophisticated hig
 
 {'type': '局部修正', 'prompt': "Local edit only the row of five arched wooden standing frames on the stage. Reduce their actual physical heights to about HALF an ordinary adult's height (roughly 85–95 cm above the wooden stage), narrower proportional compact arch curves, retaining their exact evenly grounded positions in the same row, actual small foot braces, orientation, and wood texture. Presently the frames look almost as tall as doorways; they are small waist-high presentation props fixed to the stage, not gateways. Keep the entire stage boards, grounded braces, stairs, perspective, cream plaster blue-tile two-tier village houses, little restaurant and cloth shop, open prairie, light and scenery unchanged. No objects inside the arches, no effect or people. Preserve square format, light and artistic finish.", 'reason': '初次弧框近於成人門高，原稿明定半人高，須縮尺寸。'}
 
-### bg-14-03｜軟稜河・空帆渡坪
+### bg-14-03｜空帆渡口
 
 - **本次研究分類：C；結論：合理嘗試後保留舊圖。** 研究分流非原生產ABCD等級。
 - 初次自檢：B；最終自檢：A；初次生成／局修／重製：1／0／1。
@@ -89,7 +91,7 @@ Generate native square 1:1 full scene fantasy JRPG background, sophisticated hig
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,338,884 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 白簷街・翻面戲埕（bg-14-02；P1）
+### 織簷戲埕（bg-14-02；P1）
 
 - 施工：夢境學院完整創作稿§二 DR2（真木舞臺、空弧架、餐館、縫布店、草原、雙簷生活功能及夢物另層），原14-02 README改善構圖。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/14/14-02.webp)；新舊原稿非核心差異：白牆藍瓦改暖泥牆幾何陶緣及轉折厚織物簷，窗型與屋簷材料可調；保外角如棉被、遮陽生活與真木臺功能。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：自檢A；實看：左餐館、布舖與街屋，近右有真木台支架、台階及一排空弧框、外角如簷被翻起，右側金草原與暖暮光、空地皆完整；泥面深窗與幾何織物彎簷、實際張布遮陽有異域織物文明感，保留原有屋簷曲線作棉被意象而非瓦製屋檐，被動功能無夢影。

@@ -1,6 +1,8 @@
 # 05 大地學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：彭春福 A、柯映璧 A；目前兩圖共680,286 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：春福叔 A、伊蓓 A；目前兩圖共680,286 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第二批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,8 +10,8 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|彭春福|`npc-05-01`|`assets/characters/05/05-01.webp`|[L194–217](../../../world/academies/05-大地學院/完整創作稿.md#L194)；第07批 05:1|
-|02|柯映璧|`npc-05-02`|`assets/characters/05/05-02.webp`|[L218–241](../../../world/academies/05-大地學院/完整創作稿.md#L218)；第07批 05:2|
+|01|春福叔|`npc-05-01`|`assets/characters/05/05-01.webp`|[L194–217](../../../world/academies/05-大地學院/完整創作稿.md#L194)；第07批 05:1|
+|02|伊蓓|`npc-05-02`|`assets/characters/05/05-02.webp`|[L218–241](../../../world/academies/05-大地學院/完整創作稿.md#L218)；第07批 05:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/05-大地學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 05:1、05:2），以及[本院既有背景美術紀錄](../../backgrounds/05/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -21,7 +23,7 @@
 
 本院為第二批獨立生產單元（固定基準 27befe9aa868415f3342dc9ad41490abda49e7e0）。生成者：05院獨立生成單元；獨立審查者：獨立審查乙。兩位均自檢合格後才交獨審，審查者未參與本院生成且未事先讀取自評。來源與場景依上表及完整稿；未自行更改正式角色。
 
-### 彭春福（npc-05-01）
+### 春福叔（npc-05-01）
 - 實際生成：初生1、局修0、重製0；UTC 2026-12-25T12:25:13.144Z～2026-12-25T12:26:31.198Z，自檢 2026-12-25T12:27:35.584Z。
 - 原稿依據：world/academies/05-大地學院/完整創作稿.md L194–217；world/academies/05-大地學院/完整創作稿.md L194–217；第07批05:1 L128、279起；關係L242–261
 - 實際生成提示詞：Create ONE original full-body transparent PNG character sprite, premium Japanese fantasy game character illustration, refined semi-realistic painted anime stylization, natural dimensional shading, tactile textile and leather details, carefully articulated realistic hands, clean but not thick illustrative edges. Match the polish, natural face rendering and material detail of the established game world, NOT the existing characters' appearance or outfits. Single grounded character only, no environment, no text, no frame, no shadows on background. Genuine transparent alpha, not checkerboard or backdrop. Full silhouette head to toes including sandals, leave about 1.5–2% of long canvas edge transparent all around, do not crop. Portrait canvas suitable to this stout human body.
@@ -32,7 +34,7 @@ Pose: believable slightly relaxed wide stance, asymmetrical weight on one foot, 
 - 原生PNG 1024×1536，2,215,394 bytes，SHA-256 `e94e50fc82277af3c84f6b20ce81c233641b4760f33a440187d2cc2cfed885db`。alpha範圍[0, 254]，完全透明922,979像素，可見bbox [44, 9, 901, 1531]，安全邊距（左上右下）[44, 9, 123, 5] px；低alpha不等同瑕疵。
 - 正式[WebP](05-01.webp) 338,558 bytes，SHA-256 `7fb285162770755bee3cb396804a150fc0512b856eebea1601abcebf1cc95d58`；與PNG尺寸及alpha逐像素相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖，見以下驗收。
 
-### 柯映璧（npc-05-02）
+### 伊蓓（npc-05-02）
 - 實際生成：初生1、局修0、重製0；UTC 2026-12-25T12:25:13.144Z～2026-12-25T12:25:53.112Z，自檢 2026-12-25T12:27:35.584Z。
 - 原稿依據：world/academies/05-大地學院/完整創作稿.md L218–241；world/academies/05-大地學院/完整創作稿.md L218–241；第07批05:2 L129、286起；關係L242–261
 - 實際生成提示詞：Create ONE original full-body transparent PNG character sprite, premium refined semi-realistic Japanese fantasy game art, expressive anime-inspired face with delicate realistic three-dimensional rendering, tactile materials and sophisticated painting, natural proportions, soft neutral key light, sharp readable silhouette. Single character only, real alpha transparency, no checkerboard or painted backdrop, no background shadow, no text, no border, no frame. Complete head-to-shoe silhouette, preserve natural hair and all necessary object edges, leave roughly 1.5–2% of canvas long edge transparency on all sides. Vertical portrait canvas.
@@ -73,7 +75,7 @@ Wardrobe: practical warm APRICOT-YELLOW gathered/cuffed-sleeve work blouse, sing
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共680,286 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 柯映璧（npc-05-02；P2）
+### 伊蓓（npc-05-02；P2）
 
 - 施工：05大地完整稿L218–230；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/05/05-02.webp)；新舊原稿非核心差異：原襯衫和垂畫布改橫織角片船領罩衣與單側掛布，粉污破布和裁框辨識保留。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：原新深底實看，新圖橫織條紋與角片縫、平船領、側插扣掛顏料布及織鞋，與原翻領襯衫腰大結顯著差異。保石髮、白紋手背、炭筆與紙框、顏料布、姿勢與臉；深淺底輪廓完整，頂底近邊僅透明補邊。

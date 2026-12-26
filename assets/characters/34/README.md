@@ -1,6 +1,8 @@
 # 34 文學學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：許穿雨 A、梁鹿 A；現行正式兩圖共504,090 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：羅莎・雨頁 A、奧布 A；現行正式兩圖共504,090 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第六批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,8 +10,8 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|許穿雨|`npc-34-01`|`assets/characters/34/34-01.webp`|[L159–178](../../../world/academies/34-文學學院/完整創作稿.md#L159)；第07批 34:1|
-|02|梁鹿|`npc-34-02`|`assets/characters/34/34-02.webp`|[L179–195](../../../world/academies/34-文學學院/完整創作稿.md#L179)；第07批 34:2|
+|01|羅莎・雨頁|`npc-34-01`|`assets/characters/34/34-01.webp`|[L159–178](../../../world/academies/34-文學學院/完整創作稿.md#L159)；第07批 34:1|
+|02|奧布|`npc-34-02`|`assets/characters/34/34-02.webp`|[L179–195](../../../world/academies/34-文學學院/完整創作稿.md#L179)；第07批 34:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/34-文學學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 34:1、34:2），以及[本院既有背景美術紀錄](../../backgrounds/34/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -21,7 +23,7 @@
 
 固定基準 f4dc6a3dc4648ee0a58a4307d7621143661bde06；生成者：34院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 許穿雨（npc-34-01）
+### 羅莎・雨頁（npc-34-01）
 - 實際生成：初生1、局修0、重製0；UTC 初生開始 2026-12-25T13:43:23.252Z；回傳 2026-12-25T13:44:40.093Z；自檢及透明補邊 2026-12-25T13:45:21.614297+00:00。
 - 原稿依據：world/academies/34-文學學院/完整創作稿.md L159–178；完整創作稿L159–178、196–211及07研究34:1 L186、801–807 原生 (1024, 1536) RGBA，可見bbox (190, 6, 806, 1531)，純透明補邊後 (1024, 1580) 可見bbox (190, 28, 806, 1553)，原生有效像素完全一致。
 - 實際生成及必要修正提示詞：Create one full-body original fantasy RPG character illustration, true native RGBA transparent PNG, exquisite refined semi-realistic Japanese fantasy character art, painterly detailed natural material and soft volumetric lighting, adult expressive anime-influenced face suitable beside detailed fantasy backgrounds. Whole character head to both shoes, hair, fingers and props fully inside frame, 1.5–2% longest-edge clear alpha safe margin, no floor cast shadow, backdrop/painted checkerboard, border or labels.
@@ -32,7 +34,7 @@ The MOST iconic item is her LONG DEEP RED OVERCOAT, worn, faded whitish at cuffs
 - 採用來源PNG 1024×1580、1,910,132 bytes、SHA-256 `0c10758b5f517daca3f93018229c88043477ee129256f2a3735aeb32e06a406a`；alpha範圍[0, 254]，完全透明1,035,202像素、alpha≥8可見bbox [190, 28, 806, 1553]，安全邊距（左上右下）[190, 28, 218, 27] px；低alpha不等同瑕疵。
 - 正式[WebP](34-01.webp) 279,022 bytes、SHA-256 `fb645cfd307e2fa5ddc9c6234c43d28841a782abf5667206171bc535c1b99325`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 梁鹿（npc-34-02）
+### 奧布（npc-34-02）
 - 實際生成：初生1、局修0、重製0；UTC 初生開始 2026-12-25T13:43:23.252Z；回傳 2026-12-25T13:43:59.868Z；自檢及透明補邊 2026-12-25T13:45:21.614297+00:00。
 - 原稿依據：world/academies/34-文學學院/完整創作稿.md L179–195；完整創作稿L179–195、196–211及07研究34:2 L187、808起 原生 (1024, 1536) RGBA，可見bbox (229, 8, 824, 1527)，純透明補邊後 (1024, 1580) 可見bbox (229, 30, 824, 1549)，原生有效像素完全一致。
 - 實際生成及必要修正提示詞：Create ONE original adult fantasy RPG character full-body sprite, refined semi-realistic Japanese fantasy painted art with organic real skin/wood/linen, dimensional soft clear light, native transparent RGBA PNG, all antlers, fingers, clothing and both footwear contained within image with ~1.5–2% long-edge alpha margin; no floor, no cast shadow on transparent space, no backdrop/checkerboard, border, no labels.

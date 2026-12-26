@@ -1,6 +1,8 @@
 # 09 醫學學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：邱雅絃 A、紀長橙 B；現行正式兩圖共507,992 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：安莉 A、提諾斯 B；現行正式兩圖共507,992 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第三批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,8 +10,8 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|邱雅絃|`npc-09-01`|`assets/characters/09/09-01.webp`|[L199–214](../../../world/academies/09-醫學學院/完整創作稿.md#L199)；第07批 09:1|
-|02|紀長橙|`npc-09-02`|`assets/characters/09/09-02.webp`|[L215–232](../../../world/academies/09-醫學學院/完整創作稿.md#L215)；第07批 09:2|
+|01|安莉|`npc-09-01`|`assets/characters/09/09-01.webp`|[L199–214](../../../world/academies/09-醫學學院/完整創作稿.md#L199)；第07批 09:1|
+|02|提諾斯|`npc-09-02`|`assets/characters/09/09-02.webp`|[L215–232](../../../world/academies/09-醫學學院/完整創作稿.md#L215)；第07批 09:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/09-醫學學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 09:1、09:2），以及[本院既有背景美術紀錄](../../backgrounds/09/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -21,7 +23,7 @@
 
 固定基準 bfc67dff87759bc45db8d5bc4e4f73f4667b8004；生成者：09院獨立生成單元；獨立審查者：獨立審查甲。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 邱雅絃（npc-09-01）
+### 安莉（npc-09-01）
 - 實際生成：初生1、局修0、重製0；UTC 並行初生UTC 2026-12-25T12:42:28.193Z，回傳 2026-12-25T12:43:07.682Z，完成複核自檢 2026-12-25T12:47:09.292Z。
 - 原稿依據：world/academies/09-醫學學院/完整創作稿.md L199–214；原稿L199–214、關係L233起，第07批09:1 L136及L351起。原生1024×1536 RGBA，alpha0–254，bbox>=8 [133,11,772,1525]；安全邊距L133,T11,R252,B11，原圖未縮放未裁。
 - 實際生成及必要修正提示詞：Create one original PNG game character full-body sprite with genuine native transparent background. Premium refined semi-realistic Japanese fantasy character illustration, anime-influenced painted features (not photographic), dimensional but soft material shading, sophisticated brush detail in textile, coherent human anatomy, attractive clear silhouette. Single grounded character facing the player, no painted backdrop, no frame, no floor, no shadow cast on background, no text. Leave approximately 24–32 pixels (1.5–2% long canvas edge) transparent on every side; entire silhouette, hands, hair, shoes and objects must remain fully within image. Natural upright full-body portrait canvas.
@@ -32,7 +34,7 @@ Pose: body turned a little, relaxed standing, one elbow bent loosely holding a s
 - 採用來源PNG 1024×1536、1,946,346 bytes、SHA-256 `d2bdf595bac0ce7b24d3b916c6708a2695a0fe3121485b1e2c52cfe752a88042`；alpha範圍[0, 254]，完全透明1,041,725像素、alpha≥8可見bbox [133, 11, 772, 1525]，安全邊距（左上右下）[133, 11, 252, 11] px；低alpha不等同瑕疵。
 - 正式[WebP](09-01.webp) 291,722 bytes、SHA-256 `0f6c880cfa8649adc9031ecac6de1e684d137cae692273c482e00efa71d9cfed`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 紀長橙（npc-09-02）
+### 提諾斯（npc-09-02）
 - 實際生成：初生1、局修2、重製0；UTC 並行初生 2026-12-25T12:42:28.193Z，回傳 2026-12-25T12:43:45.009Z，局修1 2026-12-25T12:44:16.703Z→2026-12-25T12:45:01.092Z，局修2 2026-12-25T12:45:29.314Z→2026-12-25T12:46:04.251Z，完成自檢 2026-12-25T12:47:09.292Z。
 - 原稿依據：world/academies/09-醫學學院/完整創作稿.md L215–232；原稿L215–232及關係L233起，第07批09:2 L137及L358起。原生1024×1536 RGBA，alpha0–254，bbox>=8 [218,9,755,1523]；安全邊L218,T9,R269,B13；沒有縮放、裁切，雙底、髮手、鞋尖原像素實看。
 - 實際生成及必要修正提示詞：初次：Create one original PNG full-body character sprite with genuine native transparent background, premium semi-realistic Japanese fantasy painted RPG character illustration. Delicately expressive anime-style face, tactile natural fabrics, sculptural shading and anatomically coherent unusual hands. Single character, entire full-length body visible from hair to both shoes, no painted background or shadows, no text or frame. Leave 24–32px approx 1.5–2% canvas long edge genuinely transparent on every side including any hand, fingers, clothing and shoe tips. Portrait canvas appropriate for tall slim physique.
@@ -76,7 +78,7 @@ Pose: weight settled, feet separated naturally, torso turned just slightly; one 
 
 使用者22:45:06依第二輪外部A正式授權，基準 `99ba8cbd91820854540e60c4673c58b4b7bf14b1`。[全校研究及第二輪規格](../../../research/art/全校80位NPC橫向美術研究.md)。本節保存本輪初次候選、局修與整張重製操作紀錄；上方六批生產歷史不覆蓋。未列入本輪者不修改。
 
-### 紀長橙（npc-09-02）
+### 提諾斯（npc-09-02）
 - 首輪B／第二輪P2，原建議局部修正。實際嘗試1次：整張重製0、局修1；UTC 2026-12-25T14:47:24.301Z至2026-12-25T14:48:55.173Z（生成與自檢，並行時間不相加）。
 - 嘗試1（局部修正）：Edit locally the attached full-body transparent NPC, keeping same pose, height/proportion, body, orange-brown cropped jacket, charcoal high-waist loose trousers, yellow and dark green mismatched shoes, red/blue hip pouch, map and used drawing stylus, and the exact refined semi-realistic Japanese fantasy painted rendering. This is a late-young-adult male articulated ringfolk surveyor. ONLY modify eyes, brow, facial proportions, hair details, and stylus holding hand. Face: give slightly straighter brows, somewhat higher cheekbones and a slightly broader lower jaw, distinct straight hair swept a little back with one separated lock on the forehead, without making him older, adding facial hair, or removing the friendly calm expression. Hand holding stylus: show exactly five long fingers, clearly segmented natural articulated finger joints and flexible wrist, slightly spread toward the player, believable stable pen grip at the map edge, with subtly contrasted materials/light clarifying each joint, no extra finger or joint, no odd bend. Keep map-holding hand anatomically coherent too. No other redesign. Keep the same full-body composition and entire silhouette, transparent actual alpha background. NO colored glow or gradient behind character, no drop shadow, no lettering, no background, no clipping.；UTC 2026-12-25T14:47:24.301Z→2026-12-25T14:48:55.173Z。
 - 生成自檢：實看輸出全身及深底合成：眉形較直、下顎稍方、單前額髮束、髮型向後梳與10/33/40清瘦組差異增強；持筆手降至地圖緣且五指可推知、四指分節輪廓可辨、拇指於持筆遮擋面，另一手指節亦完整；保留橙褐短外套、灰高腰褲、異色鞋、窄紅藍袋、原比例及地圖。RGBA實際背景為透明，非預覽中的RGB光暈，alpha>=8非零占27%，邊緣高alpha髮絲完整，極低alpha至頂邊屬抗鋸齒，未裁切縮放。待獨審比較是否淨提升。；透明補邊：無，保留原生1024×1536。

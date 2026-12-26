@@ -1,6 +1,8 @@
 # 04 空間學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：黎飛 A、白肚 A；現行正式兩圖共729,154 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：蕾卡 A、白肚 A；現行正式兩圖共729,154 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第二批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,7 +10,7 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|黎飛|`npc-04-01`|`assets/characters/04/04-01.webp`|[L195–214](../../../world/academies/04-空間學院/完整創作稿.md#L195)；第07批 04:1|
+|01|蕾卡|`npc-04-01`|`assets/characters/04/04-01.webp`|[L195–214](../../../world/academies/04-空間學院/完整創作稿.md#L195)；第07批 04:1|
 |02|白肚|`npc-04-02`|`assets/characters/04/04-02.webp`|[L215–236](../../../world/academies/04-空間學院/完整創作稿.md#L215)；第07批 04:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/04-空間學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 04:1、04:2），以及[本院既有背景美術紀錄](../../backgrounds/04/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
@@ -21,7 +23,7 @@
 
 本院為第二批獨立生產單元（固定基準 27befe9aa868415f3342dc9ad41490abda49e7e0）。生成者：04院獨立生成單元；獨立審查者：獨立審查乙。兩位均自檢合格後才交獨審，審查者未參與本院生成且未事先讀取自評。來源與場景依上表及完整稿；未自行更改正式角色。
 
-### 黎飛（npc-04-01）
+### 蕾卡（npc-04-01）
 - 實際生成：初生1、局修0、重製0；UTC 2026-12-25T12:25:01.607Z～2026-12-25T12:26:23.246Z，自檢 2026-12-25T12:26:55.413Z。
 - 原稿依據：world/academies/04-空間學院/完整創作稿.md L195–214；{"commit": "a8c579ba27d6608e926c38ba58d780482710d452", "path": "world/academies/04-空間學院/完整創作稿.md", "line": "195–214", "researchKey": "04:1"}
 - 實際生成提示詞：Generate exactly ONE original standalone transparent full-body character sprite for WanDao Academy fantasy RPG. Premium refined semi-realistic Japanese fantasy illustration, mature anime-style facial design, believable anatomy, fine painterly textures, layered believable fabrics, soft dimensional light, no exaggerated cartoon or photorealism. Transparent actual alpha background, no opaque canvas, floor, cast shadow, text, graphic symbols, logo, border or scene. Tall portrait canvas suitable for character silhouette. Entire head, hair, feet, garment, hands, cape edges, fringe complete within frame, ~1.5–2% of the long canvas side transparent safe margin. Character: 黎飛, adult human WOMAN, skilled athletic STAGE STUNT PERFORMER, former competitive cross-surface ball athlete. She has cropped jet-black hair extraordinarily SHORT, practically neat boyish textured pixie close to scalp; show hairline and full face. Alert determined dark eyes and self-assured serious almost wry expression, NOT a grinning clown or superhero; her ambition is to perform a serious tragedy. A balanced dynamic grounded stage-bow/preparatory stance rather than exaggerated acrobatics; face player, torso slightly rotated, one boot set out toward side, weight on planted rear foot. Show both hands clearly. CHARACTER'S LEFT hand (viewer RIGHT in front-facing view) wears precisely a single off-white fitted glove with FIVE clearly different colored fingertips, one per digit: red thumb, orange index, teal middle, cobalt ring, violet little finger; left palm naturally held forward at mid-waist/upper waist with all five distinct fingers visibly separated and naturally proportioned, not held up near face; every finger individually anatomically correct. CHARACTER'S RIGHT hand (viewer LEFT) wears COMPLETELY pure WHITE fitted stage glove, no colored fingers at all, resting visibly lightly near waist or hip without gripping. Exactly two hands, five fingers each. She has a ONE-SHOULDER asymmetrical SHORT cape on her right shoulder falling onto upper arm and back, richly fringed with hanging fine GOLD tassels, only one side of the cape, not full long cape. Stage costume is individually designed with fitted dark PETROL-TEAL and muted copper-rust performance jacket/vest made of soft woven fabric, tasteful small antiqued copper fastening and angular geometric seamwork inspired by blue-green tiled roofs and red ochre stone of her city, tailored comfortable trousers permitting stunt movement and neat flexible dark ankle boots, a little warm ochre lining. Stage entertainer with distinctive elegant asymmetric silhouette, athletic full adult build, modest functional clothing, not wealthy adventurer robes, armor, magician, clown, jester or princess. No objects that imply magic or spatial powers, no weapons, props, ball, detached parts, no extra accessories hiding the mandatory gloves. Transparent silhouette with sharp but antialiased edges. She faces player, expressive and ready to perform seriously.

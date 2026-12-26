@@ -1,5 +1,7 @@
 # 04 空間學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式WebP已匯入；保留既有實際驗收紀錄）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/04-空間學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -10,7 +12,7 @@
 |---|---|---|---|---|
 |01|天裙觀坡臺|`bg-04-01`|[`assets/backgrounds/04/04-01.webp`](04-01.webp)|是|
 |02|展城大東西廣場|`bg-04-02`|[`assets/backgrounds/04/04-02.webp`](04-02.webp)|否|
-|03|遠空白石坪|`bg-04-03`|[`assets/backgrounds/04/04-03.webp`](04-03.webp)|否|
+|03|一扇荒原|`bg-04-03`|[`assets/backgrounds/04/04-03.webp`](04-03.webp)|否|
 
 ## 學院整體美術方向
 04空間：暖赭、白石、藍綠瓦、紫草；相接不同朝向的真實地表、正常廣場及狹口通往真實遠空；非幻象、傳送門或漂浮孤島。
@@ -41,7 +43,7 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 
 局部修正提示詞：Make a focused local edit of this exact square fantasy plaza. Keep the one stone statue, normal flat open red brick plaza, blue-green roofs, arched windows, flowers, left lane, right steep folded lane, distant slanted cliffs, lighting and all other architecture. The formal scene calls for THREE distinct lanes opening behind the central statue in different directions. Add a third visibly open narrow pedestrian lane in the middle distance directly behind and slightly to the left or right of the statue, by creating a credible clear passage between the two central buildings: it should visibly extend away and show a different view, not a closed door or glowing portal. Keep the left and right existing lanes unchanged. No people, no exhibition props, no text. Preserve complete native square composition.
 
-### bg-04-03｜遠空白石坪
+### bg-04-03｜一扇荒原
 - 自檢初次→送審：C→A。獨審首次→最終：B→B。
 - 初生／局修／重製：1／1／0；獨審後修正0、重製0。
 - 自檢：首圖左遠處誤生大型宮殿；局修全移除，確認小岩口、白石坪、紫草海及真實遼闊遠山。 獨審：近側粗糙岩口框住遼闊真實紫色草地、白石坪、白岩群及遠處細稜線，內外尺度對比清楚；沒有建築、人物、鳥、風箏、書或測量工具。入口透過近距框景可辨但畫面開口視域偏寬，極小尺度不如文字強烈；紫草帶少量花狀紋理，仍不妨礙設定或使用。

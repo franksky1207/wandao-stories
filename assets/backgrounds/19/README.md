@@ -1,5 +1,7 @@
 # 19 怪談學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/19-怪談學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,9 +10,9 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|敲門山・七十二靜門坡|`bg-19-01`|[`assets/backgrounds/19/19-01.webp`](19-01.webp)|是|
+|01|七十二扇沒開的門|`bg-19-01`|[`assets/backgrounds/19/19-01.webp`](19-01.webp)|是|
 |02|萬戶城・空椅長街|`bg-19-02`|[`assets/backgrounds/19/19-02.webp`](19-02.webp)|否|
-|03|白皮林・白痕溪|`bg-19-03`|[`assets/backgrounds/19/19-03.webp`](19-03.webp)|否|
+|03|紫幕溪橋|`bg-19-03`|[`assets/backgrounds/19/19-03.webp`](19-03.webp)|否|
 
 ## 學院整體美術方向
 
@@ -18,7 +20,7 @@
 
 ## 各景構圖、生成提示詞與品質驗收
 
-### bg-19-01｜敲門山・七十二靜門坡
+### bg-19-01｜七十二扇沒開的門
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：C；最終自檢：B；初次生成／局修／重製：1／1／0。
@@ -53,7 +55,7 @@ Edit this exact square illustration only to remove ALL movable objects from the 
 Native square 1:1 refined semi-realistic painterly fantasy game background. Entirely NEW composition of WanHu town Empty Chair Street: camera on inn's side porch looking TRANSVERSE AND slightly uphill across an open courtyard and staggered stone stair landings at an oblique angle, NOT framed axial lane. An inviting ivory plaster residence across courtyard with red-black timber columns, a distinctive ornate carved flower-and-bird decoration shaped as a blind empty door (not functioning door), wooden lattice windows glowing warm orange inside homes, stone steps and an actual open-to-sky small central courtyard. In upper diagonal distance through opening between roofs stand a conspicuous tall white rock bluff with a precise grouping of dark shallow square WINDOW-SHAPED ROCK MARKS, pale cool limestone illuminated by mild ambient dusk, do not light up rock windows or make them actual buildings. Warm domestic occupied windows contrast distant empty markings, like two settlements looking toward one another. Sky soft warm lavender evening, grey cool cliff, orange and red real window light. Close side under porch a wide wooden table and a couple empty ordinary chairs in corner, leave most foreground courtyard open. No people, no supernatural entities, no glowing patterns, no lantern props, no movable cloth, signage or writing. Realistic architecture and believable circulation. Distinct close architectural space, not repeating generic street.",
 
 
-### bg-19-03｜白皮林・白痕溪
+### bg-19-03｜紫幕溪橋
 
 - 自檢初次→送審：A→A。
 - 自檢實際判斷：實際觀看：近景石盤、細砂、寬木棧台與白鐘花，中景小溪銀白水面及跨兩岸的木橋、白皮樹黑紫冠、紫花，遠景淺綠山岔及斜白崖。日照溫柔，橋腳及平台支撐、石水接觸可信，林溪材質細節完整；水面只有常態自然水紋，無紅傘、爪痕、異象、人物或動物。

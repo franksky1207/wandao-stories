@@ -1,5 +1,7 @@
 # 20 機械學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/20-機械學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,9 +10,9 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|雙日谷・巨掌岸台|`bg-20-01`|[`assets/backgrounds/20/20-01.webp`](20-01.webp)|是|
-|02|百幕山・接幕坡|`bg-20-02`|[`assets/backgrounds/20/20-02.webp`](20-02.webp)|否|
-|03|千臂原・走物長巷|`bg-20-03`|[`assets/backgrounds/20/20-03.webp`](20-03.webp)|否|
+|01|巨人捧著一座湖|`bg-20-01`|[`assets/backgrounds/20/20-01.webp`](20-01.webp)|是|
+|02|倒城劇場|`bg-20-02`|[`assets/backgrounds/20/20-02.webp`](20-02.webp)|否|
+|03|走物巷|`bg-20-03`|[`assets/backgrounds/20/20-03.webp`](20-03.webp)|否|
 
 ## 學院整體美術方向
 
@@ -18,7 +20,7 @@
 
 ## 各景構圖、生成提示詞與品質驗收
 
-### bg-20-01｜雙日谷・巨掌岸台
+### bg-20-01｜巨人捧著一座湖
 
 - 自檢初次→送審：A→A。
 - 自檢實際判斷：全圖實際觀看：無頭白巨人雙掌真實承托湖盆、樹屋露台；金框、腹部青銅圓軸與橋梁清楚；遠處金白燈球由六道長臂托舉，晨光柔和。前景固定岸台、石桌長椅和欄杆有完整留白，空間層次、接合、材質可辨，無人物與文字介面。真日出方向由晨光示意、光效可另層。各掌固定代表輪廓與負載沒有漂浮；符合研習用途。
@@ -34,7 +36,7 @@ Use case stylized-concept. Native square 1:1 full canvas, detailed semi-realisti
 
 - 本次研究A（保留），原圖逐位元組不變，不重做原品質評級。
 
-### bg-20-02｜百幕山・接幕坡
+### bg-20-02｜倒城劇場
 
 - **本次研究分類：B；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
@@ -48,7 +50,7 @@ Use case stylized-concept. Native square 1:1 full canvas, detailed semi-realisti
 
 IMAGE EDIT: keep the provided entire exact square image and its camera, geometry, shapes, materials, linework and composition. Only relight to a beautiful quiet late night BEFORE a performance: a dusky muted aubergine-gray sky with soft pale moonlit ambient light on red cliffs, rich recognizable deep royal blue curtains and pale upside-down castle clearly readable, copper and steel rails unchanged. Low warm amber practical passage illumination at stair/base and side white village windows, subtle warm bounce on stage and metal edges. No show spotlights, illuminated stage effects or gold-red glowing contours, no new objects or figures, no moon disc or lettering. Do not reframe, crop or alter geometry, retain lion relief, all rails, curtain cords, inverted castle, stage book panels, side white houses, stone platform and stairs. Preserve every element and physical support. Refined painterly atmosphere, clear readable main architecture, not over-dark or uniformly blue. Return native square PNG.
 
-### bg-20-03｜千臂原・走物長巷
+### bg-20-03｜走物巷
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：B；最終自檢：B；初次生成／局修／重製：1／0／0。

@@ -1,5 +1,7 @@
 # 22 魔法學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式背景已完成多樣性改善與擇優；整批外部A及使用者正式結案）。本文件為院別生產紀錄，非平行配置或可用素材索引。文化美術專項第三階段結果見下方，先前一般品質結案與各階段容量均為歷史。
 
 正式設定：[完整創作稿](../../../world/academies/22-魔法學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,8 +10,8 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|百面山・黃草望掌臺|`bg-22-01`|[`assets/backgrounds/22/22-01.webp`](22-01.webp)|是|
-|02|百帳城・飛款巷的大銅盒棚|`bg-22-02`|[`assets/backgrounds/22/22-02.webp`](22-02.webp)|否|
+|01|兩掌間的風|`bg-22-01`|[`assets/backgrounds/22/22-01.webp`](22-01.webp)|是|
+|02|銅盒底下|`bg-22-02`|[`assets/backgrounds/22/22-02.webp`](22-02.webp)|否|
 |03|吹花湖・白口柳岸|`bg-22-03`|[`assets/backgrounds/22/22-03.webp`](22-03.webp)|否|
 
 ## 學院整體美術方向
@@ -18,7 +20,7 @@
 
 ## 各景構圖、生成提示詞與品質驗收
 
-### bg-22-01｜百面山・黃草望掌臺
+### bg-22-01｜兩掌間的風
 
 - **本次研究分類：C；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
@@ -32,7 +34,7 @@
 
 Native square 1:1 polished semi-realistic fantasy painterly game background. NEW CAMERA: from elevated end of a long rectangular dark grey study table at original spacious golden yellow-grass safe hillside (not near the remote magical phenomenon). Show table foreshortened along RIGHT SIDE of scene, with a few fixed round empty sample pedestals and separate decommissioned natural pale bud-stone with a distinct circular notch cut from upper edge. Low white stone railing visible along side near edge, leave open golden-grass foreground center and left. Dominant middle-to-far landscape: two gigantic remote mountain ridges resembling opposing cupped palms, geological rather than literal hands, with layered grey-blue outer rock and ochre-golden fan-rib ridges, visible from asymmetrical more elevated oblique side view; one ridge occupies foreground side of distant valley, other retreats behind; geological fan ribs converge and bend along opposing ridges, valley and horizon open. Strong atmospheric depth and warm low sunlight, grey-blue rock vs golden grass; avoid generic symmetric valley vista and big table/barrier cutting across foreground. Safe viewing location, no giant visible magical petals, no violet or gold glowing magical effects, no movable samples or tools, no people, no text/UI. Distinctive palm mountain landscape and optional gameplay space with required fixed table, stone and railing.
 
-### bg-22-02｜百帳城・飛款巷的大銅盒棚
+### bg-22-02｜銅盒底下
 
 - **本次研究分類：D；結論：正式替換。** 研究分流非原生產ABCD等級。
 - 初次自檢：A；最終自檢：A；初次生成／局修／重製：1／0／0。
@@ -79,7 +81,7 @@ Native square 1:1 polished semi-realistic fantasy environment illustration. New 
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院3圖共1,451,420 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 百帳城・飛款巷的大銅盒棚（bg-22-02；P1）
+### 銅盒底下（bg-22-02；P1）
 
 - 施工：22魔法完整創作稿二22-M2；原院README 22-02前次D構圖光照改善A。；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/backgrounds/22/22-02.webp)；新舊原稿非核心差異：非核心炭紫瓦、朱紅格窗、奶白木牆可轉譯為斜切銅陶殼/岩面門窗、窄曲窗固定面。單銅板支承、暮光、生活街功能不變。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：大銅盒單整片實板、板緣鉚孔、原木柱斜撐、銅綠與暮紫天空/暖銅反射位置和原近距離仰視完整。下方街屋以斜切岩殼、薄陶片與曲凹窄窗重建實構，不是僅換瓦、窗色，不變成工廠；固定矮木凳、旗架空框、裝卸台與階梯、空攤及街口通路均現。未新增法瓣或魔力供電。

@@ -1,6 +1,8 @@
 # 02 天文學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：許見月 A、羅小石 A；現行正式兩圖共692,664 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2結案；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：米拉・赫恩 A、羅小石 A；現行正式兩圖共692,664 bytes。B級已正式接受，不再改善。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第二批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,7 +10,7 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|許見月|`npc-02-01`|`assets/characters/02/02-01.webp`|[L133–142](../../../world/academies/02-天文學院/完整創作稿.md#L133)；第07批 02:1|
+|01|米拉・赫恩|`npc-02-01`|`assets/characters/02/02-01.webp`|[L133–142](../../../world/academies/02-天文學院/完整創作稿.md#L133)；第07批 02:1|
 |02|羅小石|`npc-02-02`|`assets/characters/02/02-02.webp`|[L143–150](../../../world/academies/02-天文學院/完整創作稿.md#L143)；第07批 02:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/02-天文學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 02:1、02:2），以及[本院既有背景美術紀錄](../../backgrounds/02/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
@@ -21,7 +23,7 @@
 
 本院為第二批獨立生產單元（固定基準 27befe9aa868415f3342dc9ad41490abda49e7e0）。生成者：02院獨立生成單元；獨立審查者：獨立審查甲。兩位均自檢合格後才交獨審，審查者未參與本院生成且未事先讀取自評。來源與場景依上表及完整稿；未自行更改正式角色。
 
-### 許見月（npc-02-01）
+### 米拉・赫恩（npc-02-01）
 - 實際生成：初生1、局修1、重製0；UTC initial 2026-12-25T12:24:40.836Z～2026-12-25T12:26:07.790Z，原始SHA-256 4a57d437bbac5120f39cdc262304680f652fe29f26fdf95e5d83bb727236b7cf；local-edit 2026-12-25T12:26:48.289Z～2026-12-25T12:28:14.684Z，原始SHA-256 419babccc410ad458904555d38c4ae9b0cc03ab18f42be119822a6e7541f24d6。
 - 原稿依據：world/academies/02-天文學院/完整創作稿.md L133–142；L133–142
 - 實際生成提示詞：initial：One single full-body transparent RGBA game character sprite, refined semi-realistic Japanese fantasy roleplaying game illustration, grounded cinematic soft light, expressive anime-informed facial design, painterly high-detail real material texture like fine JRPG game art. NO background, NO floor, NO shadow, no checkerboard or vignette, true alpha channel. Character Xu Jian-yue, human woman of apparent age 35–40, professional long-term astronomical observer of the white-ring terrace; not a glamorous princess, wizard or student. Black hair distinctly asymmetric: one side neatly pinned with ordinary clips and tucked away, opposite side a single obvious unruly tuft sticking out. Mature expressive features, direct mildly impatient raised eyebrow and wry smile, observant warmth underneath. EXACTLY THREE DIFFERENT ORDINARY PAIRS OF EYEGLASSES are simultaneously worn: one everyday thin round prescription frame on her eyes, one obvious narrow rectangular glasses frame perched visibly high on the top LEFT of her head, and a third distinct oval or slightly angular glasses frame perched on the top RIGHT of her head, offset from each other so all THREE separate complete pairs can be counted at a glance. The two spare pairs must be recognizable as spectacles with actual two lenses and bridges, not goggles, not extra lenses, not jewels. Wear a practical faded gray-blue short jacket with clearly visible patches of varying gray-blue fabric tones sewn at elbow/shoulder/sides, a warm ordinary knit top, loose charcoal hiking trousers and sturdy cloth/laced walking boots. A thin flat WOODEN-FRAMED observation clipboard with paper fastened, attached on a worn strap from HER RIGHT SHOULDER and resting outside her right side/hanging behind, visible wood frame; strap visibly over right shoulder. Could have one small secondhand practical satchel, not ornate armor and not mathematical gold patterns. Pose facing player slightly turned, one hand casually adjusting the eyeglasses on face, other relaxed resting against clipboard or hip, natural five fingers per hand, no extra limbs. Astronomer who has lived in a highland mountain town, understated and practical clothes with muted gray-blue and warm earthy accents, not royal blue-gold finery. Full length standing figure, every hair tuft, fingertips, clothing, clipboard, boot soles totally inside frame; leave approx 2% of canvas long dimension TRUE transparent safe margin on all sides. No written text, no celestial effects, no inset or multiple poses. Native portrait resolution and pure transparent background.

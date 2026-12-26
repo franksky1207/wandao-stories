@@ -1,5 +1,7 @@
 # 06 海洋學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/06-海洋學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,9 +10,9 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|白砂港・雙門長街|`bg-06-01`|[`assets/backgrounds/06/06-01.webp`](06-01.webp)|否|
-|02|越山潮坡・百帆望台|`bg-06-02`|[`assets/backgrounds/06/06-02.webp`](06-02.webp)|是|
-|03|古海床・螺林沉窗|`bg-06-03`|[`assets/backgrounds/06/06-03.webp`](06-03.webp)|否|
+|01|白砂雙門|`bg-06-01`|[`assets/backgrounds/06/06-01.webp`](06-01.webp)|否|
+|02|翻山的海|`bg-06-02`|[`assets/backgrounds/06/06-02.webp`](06-02.webp)|是|
+|03|深潭螺窗|`bg-06-03`|[`assets/backgrounds/06/06-03.webp`](06-03.webp)|否|
 
 ## 學院整體美術方向
 
@@ -29,7 +31,7 @@
 
 依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
-### bg-06-01｜白砂港・雙門長街
+### bg-06-01｜白砂雙門
 
 - 自檢初次→送審：C→B。
 - 自檢實際判斷：實際觀看原圖：港街高低門、白石階、銅欄、砂水交界、長堤清楚；兩古門形式不同但門面過於同向並排，未清楚呈現正面相對，列重要地標C待局部修正。 修正後實際觀看：暖白圓拱門與靛藍瓦尖拱門傾向對方，中間狹窄水道明確，雙門高低錯位與屋簷相近；兩高低旅店入口、白石平台、銅欄、遠山長堤皆保留，右門牆可見磨痕。對向以三分之四視角表達，仍有透視壓縮且錨鏈痕跡不突出，但不影響場景辨識、固定地標及正式用途，B可採用。未加入船、旗、人物、文字。
@@ -48,7 +50,7 @@ One complete square 1:1 native-resolution game environment illustration, no coll
 提示詞：Edit this existing 1:1 illustration only to correct the two ancient city gates in the midground: the pale rounded arch on the left and the blue-roofed older golden-stone pointed arch on the right must FACE EACH OTHER, in a narrow gap across the sand-water passage. Rotate their architectural gate-opening axes so the left rounded gate's opening faces toward screen-right and the right pointed gate's opening faces toward screen-left, with both faces visible at opposing three-quarter angles, their eave edges almost touching above the narrow passage. Make this facing relation obvious through visible opposite gate face orientations, not two parallel facades facing the viewer. Keep them different ancient architectural styles, close but not colliding. Retain the original foreground white stairs, spacious landing, copper rail, high and low inn entries, lower water channel and sand margin, warm white/indigo/copper visual identity, mountain and high fixed levee in the background. Natural weathered white stone and copper, charming detailed stylized semi-realistic fantasy environment painting. No people, no ships, no moveable flags, no floating signs, no words, no additional objects, no UI. Preserve square full composition and native quality. Only fix the gate orientation, and harmonize their foundation geometry and coastal passage.
 
 
-### bg-06-02｜越山潮坡・百帆望台
+### bg-06-02｜翻山的海
 
 - 自檢初次→送審：A→A。
 - 自檢實際判斷：實際觀看原圖：高半圓石望台、繩欄、寬階、巨大舊錨輪廓斜槽及刻線可辨。穩定斜海坡跨低山，前緣透出礁脊，天空、山口、古海床遠景清楚；未畫船、鯨或活動。構圖完整，無明顯瑕疵。
@@ -63,7 +65,7 @@ One complete square 1:1 native-resolution game environment illustration, no coll
 沒有局修或重製。
 
 
-### bg-06-03｜古海床・螺林沉窗
+### bg-06-03｜深潭螺窗
 
 - 自檢初次→送審：A→A。
 - 自檢實際判斷：實際觀看原圖：露出古海床而非全水下，白礁骨林、潮池、固定沉船殘板、半埋古石拱門與深潭、護欄清楚。潭內遠層深藍可見淡巨貝輪廓，前景僅固定化石紋理、無獨立可動生物。與港城和海坡明顯不同，無明顯瑕疵。

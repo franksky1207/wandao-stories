@@ -1,5 +1,7 @@
 # 17 心靈學院｜背景美術生產紀錄
 
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
 **完成狀態：3／3**（正式WebP已匯入；所屬批次ChatGPT外部A通過（既有美術證據不變））。本文件為院別生產紀錄，非平行配置或可用素材索引。
 
 正式設定：[完整創作稿](../../../world/academies/17-心靈學院/完整創作稿.md)、[第06批代表場景研究](../../../research/全校橫向研究/06-代表場景研究.md)。正式名稱與研習指定以[scene-index.json](../scene-index.json)為準，可用素材以[manifest.json](../../manifest.json)為準；遵循[全校量產SOP](../README.md)。
@@ -8,8 +10,8 @@
 
 |順序|場景名稱|素材識別碼|正式路徑（相對儲存庫根目錄）|固定研習背景|
 |---|---|---|---|---|
-|01|心潮港・萬心潮庭|`bg-17-01`|[`assets/backgrounds/17/17-01.webp`](17-01.webp)|否|
-|02|半心街・半心劇場|`bg-17-02`|[`assets/backgrounds/17/17-02.webp`](17-02.webp)|否|
+|01|懸浪港|`bg-17-01`|[`assets/backgrounds/17/17-01.webp`](17-01.webp)|否|
+|02|半心露臺劇場|`bg-17-02`|[`assets/backgrounds/17/17-02.webp`](17-02.webp)|否|
 |03|寂聲森林・聽花庭|`bg-17-03`|[`assets/backgrounds/17/17-03.webp`](17-03.webp)|是|
 
 ## 學院整體美術方向
@@ -20,7 +22,7 @@
 
 依封版SOP，以各景固定層為準，生成者每張實際看圖自檢、修正重檢；三景自檢合格才交分離的獨立審查者，後者依原稿逐張看圖，不使用生成者評級作判定。
 
-### bg-17-01｜心潮港・萬心潮庭
+### bg-17-01｜懸浪港
 
 - 自檢初次→送審：C→B。
 - 自檢實際判斷：初生水脊過於像普通貼水浪，未明顯懸起，重要日常辨識輪廓須局修，初判C。重檢：三條遠中水脊已獨立成薄透懸弧且可辨低於浮島規模，近景潮紋、赭堤觀潮階、繫纜柱、泊台、浮島銀絲與執山旅店保留。遠景執山姿態為靜止遠觀，未綁定事件；懸浪左右曲線略趨同、懸起幅度偏小，但常態與祭演巨浪尺度區別清楚、不影響使用，B。
@@ -39,7 +41,7 @@ Generate a single native square 1:1 PNG fantasy videogame background, full-bleed
 提示詞：Edit the provided square illustration of the Mind Academy 心潮港・萬心潮庭 only at the midground and distant water ridges. Preserve all architecture, perspective, coral floating islands, strings, warm lanterns, inn and tree-backed beast, foreground steps, dock, viewing scaffold, water lighting and color. The current three far/mid water ridges look like ordinary waves, but the setting's signature is ordinary-day magically SUSPENDED water ridges above the calm inland sea. Make the distant thin elongated ridge and exactly two mid-distance differently oriented curved ridges visibly gently hover a little above sea surface, with narrow visible clear gap under their central arcs and transparent watery surfaces, ends nearer water; gently raised elongated ribbons of flowing teal-indigo water, not giant arches or tsunami, substantially LOWER than islands. Keep the nearby water ripple by stair exactly as is. The three ridges' direction/length/scale should differ and the floating effect should be instantly recognizable without becoming festival event. Do not change any other details. Keep exact full square framing, hand-painted semi-realistic fantasy art, no text and no new figures.
 
 
-### bg-17-02｜半心街・半心劇場
+### bg-17-02｜半心露臺劇場
 
 - 自檢初次→送審：A→A。
 - 自檢實際判斷：實際看圖：半月黃銅框、暗紅側幕、中央木台留空且後方露出暮天與珊瑚浮島銀絲，雙側扇形看台、奶白棕木商舖、陽台、牽引環均可辨，光色溫暖。近遠透視與階梯合理，無人群或固定劇目；可直接採用A。

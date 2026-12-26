@@ -1,6 +1,8 @@
 # 25 資訊學院｜NPC美術生產紀錄
 
-**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：唐映秋 A、闕米洛 A；目前兩圖共657,860 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
+**名稱承接：**正式配置及現行名稱見對應索引；下方生產當時的提示詞、舊名稱、原審與容量均為歷史紀錄，未重新生成或驗收。第六階段僅名稱及必要非核心圖文同步。
+
+**本院正式NPC美術2／2原一般品質結案（歷史）；ChatGPT最終外部複核A級通過、使用者2026-12-25正式通過。最終橫向：秋亞 A、米洛 A；目前兩圖共657,860 bytes。原一般品質B級當時已接受。文化改善為本輪獨立維度，見下方。** [全校最終結案及逐位理由](../../../research/art/全校80位NPC橫向美術研究.md)。下方各次生產及改善記錄均為歷史；當時獨審評級、容量及停止點不等同現行最終評級。
 
 **第五批院別正式完成2／2；已通過生成者自檢、獨立美術審查與透明WebP、三景實際合成驗收，整批外部複核已A級通過。**[NPC配置索引](../npc-index.json)是正式預定位置，[素材主表](../../manifest.json)才是實際可用素材；本紀錄不是平行索引。依[共同美術規格及正式SOP](../README.md)。
 
@@ -8,8 +10,8 @@
 
 |順序|正式姓名|素材ID|預定路徑（相對儲存庫根目錄）|原稿定位及研究鍵|
 |---|---|---|---|---|
-|01|唐映秋|`npc-25-01`|`assets/characters/25/25-01.webp`|[L186–195](../../../world/academies/25-資訊學院/完整創作稿.md#L186)；第07批 25:1|
-|02|闕米洛|`npc-25-02`|`assets/characters/25/25-02.webp`|[L196–203](../../../world/academies/25-資訊學院/完整創作稿.md#L196)；第07批 25:2|
+|01|秋亞|`npc-25-01`|`assets/characters/25/25-01.webp`|[L186–195](../../../world/academies/25-資訊學院/完整創作稿.md#L186)；第07批 25:1|
+|02|米洛|`npc-25-02`|`assets/characters/25/25-02.webp`|[L196–203](../../../world/academies/25-資訊學院/完整創作稿.md#L196)；第07批 25:2|
 
 文字權威：[本院完整創作稿](../../../world/academies/25-資訊學院/完整創作稿.md)、[第07批核心NPC研究](../../../research/全校橫向研究/07-核心NPC研究.md)（研究鍵 25:1、25:2），以及[本院既有背景美術紀錄](../../backgrounds/25/README.md)、[場景配置](../../backgrounds/scene-index.json)。來源固定提交 `a8c579ba27d6608e926c38ba58d780482710d452`。不得改名、換序或擅改原稿設定。
 
@@ -21,7 +23,7 @@
 
 固定基準 4c1b8bbfecd5a531f3c3c380b11e869149b1231a；生成者：25院獨立生成單元；獨立審查者：獨立審查乙（主協調者，未參與本院生成及未讀自檢評級）。同院兩位自檢通過後才交獨審；審查者未參與本院生成、先不讀自檢評級及提示詞。
 
-### 唐映秋（npc-25-01）
+### 秋亞（npc-25-01）
 - 實際生成：初生1、局修0、重製0；UTC UTC 2026-12-25T13:22:00.220Z 初生，2026-12-25T13:23:25.890Z 回傳，2026-12-25T13:25:39.115Z 自檢完成；純透明補邊非局部修正。。
 - 原稿依據：world/academies/25-資訊學院/完整創作稿.md L186–195；原稿唐映秋人物段、07研究25:1；原生1024×1536；最終1024×1556，alpha≥8邊距139/24/153/25；純透明補邊，原像素完整。
 - 實際生成及必要修正提示詞：Use case: stylized-concept. ONE single original full-body RPG NPC asset, genuine native transparent alpha, refined semi-realistic Japanese fantasy character illustration with recognizable anime-inspired facial expression, lifelike rendered material and soft dimensional light. Tang Yingqiu (唐映秋), middle-aged human woman, a slope cart repair stall owner and physical frame installer in Dao Xia Yuan, a red sandstone/white stone/black timber inland village. Adult mid-forties, sturdy practical angular face with slightly weathered cheekbones, direct assertive friendly expression, not glamorous, not young; practical active build. Hair dark charcoal-brown tied into a visible short ponytail at BACK OF HEAD, with exactly one distinctive deep COPPER-RED tuft/streak visible against the darker hair. Old dark charcoal-gray outer jacket with an unmistakable broad ORANGE PATCH sewn DIAGONALLY across her upper chest, not just orange collar or entire orange jacket; underlayer neutral. Tough knee-short work pants, two visibly worn functional knee protectors, work shoes, wide deep utility pockets (some small wheel parts or rolled paper may peek). Her own LEFT HAND (screen right in front-facing pose) visibly hangs/grips one GOLDEN WOOD FISH-SHAPED WRENCH HANDLE, clearly a simple physical wooden tool with carved fish body and tail as handle and small practical wrench tip or socket, not living fish, weapon or glowing magic. At same left-hand loop, TWO thick orange offcut pieces of CLEARLY DIFFERENT sizes suspended by small work cord or held without obscuring the fish wrench. Right hand casually tucked at pocket or relaxed at waist, stance grounded leaning forward with practical confident energy rather than hands-on-hips fashion pose. Ordinary mechanic, not magical engineer or cyberpunk. Clothing faded and patched, dark slate vs burnt orange against sandstone, realistic worn canvas stitching, no metallic armor. Distinct from prior older female green-overalls mechanic and orange-shirt male map worker; short ponytail, angled orange chest cloth, knee pads, goldfish wrench. Full body head to both boot soles and every tool, portrait framing with true transparent safety margin 3–5% all sides, no clipping. No cart, vehicle, magical effects, scenery, background, ground shadow, text or watermark.
@@ -30,7 +32,7 @@
 - 採用來源PNG 1024×1556、2,047,260 bytes、SHA-256 `6281e6ec724d21cd3a0c91273617fee21f31b48adce8adf99c32a3fd30890de0`；alpha範圍[0, 254]，完全透明984,272像素、alpha≥8可見bbox [139, 24, 871, 1531]，安全邊距（左上右下）[139, 24, 153, 25] px；低alpha不等同瑕疵。
 - 正式[WebP](25-01.webp) 322,448 bytes、SHA-256 `f97ef559f2cd1df10c8a74f9ae4e4fafa5eb39f91751fe8b573fc5be35793f04`；與來源PNG尺寸與alpha逐像素完全相同（差異0、最大0），Q95、method=6、alpha_quality=100、exact=True、lossless=False；轉檔後實際看圖見以下。
 
-### 闕米洛（npc-25-02）
+### 米洛（npc-25-02）
 - 實際生成：初生1、局修0、重製0；UTC UTC 2026-12-25T13:22:00.221Z 初生，2026-12-25T13:22:43.747Z 回傳，2026-12-25T13:25:39.115Z 自檢完成；純透明補邊非局部修正。。
 - 原稿依據：world/academies/25-資訊學院/完整創作稿.md L196–203；原稿闕米洛人物段、07研究25:2；原生1024×1536；最終1024×1580，alpha≥8邊距230/24/244/24；純透明補邊，原像素完整。
 - 實際生成及必要修正提示詞：Use case: stylized-concept. ONE isolated full-body original transparent RGBA NPC sprite for a finely rendered semi-realistic Japanese fantasy JRPG. Que Miluo (闕米洛), youthful adult male narrow-fin species (窄鰭裔), an ordinary amphibious inland village resident, makes small wood models and household drawing plates; thoughtful artisan, not information monitor, not sea voyager. Slender compact humanoid nonhuman with warm desaturated slate-gray/brown living smooth skin lightly textured like an amphibious resident, elongated narrow eyes and deeply furrowed eyebrows, focused serious slight perplexed expression rather than cheerful pose. Main physical feature MUST be visible: on OUTER SIDES of BOTH forearms, a pair of very NARROW LONG thin fins of living fin-skin, each extending lengthwise along outer arm and tapering to a thin edge, dark chestnut-brown with clear SMALL WHITE SPOTS. Fins anatomically attached to forearm, not separate feathers, sleeves, armor or wing, both fully visible even if drawing. No large head fins, horns, big sail, spines, tail, gills added or animal head, distinctly different from marine academy's elongated purple-coated head-fin creature. Each ear wears ONE plain WOODEN dangling chip: character's left ear has a conspicuously thick stout wooden chip, right ear slender thin flat wooden sliver (opposite thicknesses clearly recognizable), both visibly attached. Exaggeratedly WIDE sunflower-yellow soft woven SCARF around neck, draping in a broad wide band down torso without covering forearm fins, mustard/yellow dominant accent. Humble cream/earth brown simple rolled-short-sleeve artisan shirt under muted olive/smoke-purple short vest, loose trousers and cloth work shoes in warm weathered tones, plain non-glowing fabric, no high-tech panels. One hand holding ordinary pencil with a couple of small visible fresh curled wood shavings between fingers (clearly distinct from extra fingers), other hand holding a single small unfinished carved wooden object/model, proportion-conscious thoughtful body posture facing slightly three-quarter toward player. No hat so wooden ear chips visible, no additional objects or magic, no scenery. Fully visible head to soles including both arm-fin edges and all objects, actual transparent margins 3–5% every side, native portrait or square canvas, no floor, ground shadow, logos or text. Finely rendered fabrics, fin texture, wood grain, believable anatomy, characterful anime-like expression, warm soft daylight.
@@ -69,7 +71,7 @@
 
 第一、二階段外部A及使用者08:44:45裁決P1＋P2最終40候選；本院本類1候選實做。固定基準 `54cf7f2987d1221dcd743d10effc3d93b199ee7d`、[40案施工及獨立驗收總表](../../../research/art/全校文化美術多樣性專項研究.md)，外部複核A級通過及使用者2026-12-26 09:12:32正式結案；不執行更名；本院原索引、正式名稱與路徑不變。現行本院2圖共657,860 bytes，原一般品質評級、歷史容量及先前SOP結果不改寫。
 
-### 唐映秋（npc-25-01；P1）
+### 秋亞（npc-25-01；P1）
 
 - 施工：固定正式原稿 25院、既有正式NPC圖及院README；choices.tsv 最終承接；固定原圖[Git追溯](https://github.com/franksky1207/wandao-stories/blob/54cf7f2987d1221dcd743d10effc3d93b199ee7d/assets/characters/25/25-01.webp)；新舊原稿非核心差異：本輪非核心衣料、剪裁、媒材轉譯見逐項獨立評語；身份與識別、用具與功能保。。初生1、追加局修0、完整重製0、工具失敗重抽0。
 - 自檢：實看整圖，深銅挑染、熟齡表情、短馬尾、工匠體態、金魚形普通木柄扳手、兩橘片、實際膝護與口袋原姿勢均保；外衣技術裁片、有清楚模組袋、暗扣拉鍊、無發光的縫線，短褲與護膝連貫版型，無電子裝置。非核心：盤扣／腰布／工袋改結構性外套和模組袋；維持斜橘片識別。
