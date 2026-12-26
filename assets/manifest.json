@@ -1,6 +1,6 @@
 {
   "status": "正式素材管理主表",
-  "purpose": "items登記實際存在且已驗證可解碼素材；原242張99,609,190 bytes均已結案且不變；01院6張外部A及使用者正式結案（1,680,224 bytes），原248張圖不變。第二批02～05院單院匯入，已完成學院造型12／240；主表254筆共102,919,376 bytes，其餘預定路徑不登記。第二批內部驗收圖待外部複核與使用者裁決；原文化專項cultureArtReview及一般歷史評級保留。配置索引不鎖定遊戲執行schema。",
+  "purpose": "items登記實際存在且已驗證可解碼素材；原242張99,609,190 bytes均已結案且不變；01院6張外部A及使用者正式結案（1,680,224 bytes），原248張圖不變。第二批02～05院單院匯入，已完成學院造型18／240；主表260筆共104,645,972 bytes，其餘預定路徑不登記。第二批內部驗收圖待外部複核與使用者裁決；原文化專項cultureArtReview及一般歷史評級保留。配置索引不鎖定遊戲執行schema。",
   "documentation": "README.md",
   "items": [
     {
@@ -10300,6 +10300,270 @@
         "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
         "report": "assets/outfits/05/README.md",
         "note": "F3臉及雙股背側辮穩，厚針織、寬背帶鐘裙、岩層浮織與厚皮靴真實高階。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-02-01-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/02/01/male-front.webp",
+      "name": "早餐觀月人",
+      "academyNumber": "02",
+      "themeId": "outfit-02-01",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 247422,
+      "sha256": "fe69a8d3b96b80f2d3e2b4c0b151b32ced0f99dd09ec8a863f2f9449bc8a732f",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1775319,
+        "originalSha256": "397a5a67cbb64f70345f71855fef617c35a8066ce3b03c0a9c32178f03359d4b",
+        "designCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "designPath": "assets/outfits/02/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及修正見院別README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "report": "assets/outfits/02/README.md",
+        "note": "M3原微笑、灰藍瞳、暖銀灰髮、年齡和比例高度一致；湖藍圓肩粗針開襟、白橘條衫、深藍燈芯絨直褲、橘襪白帆布鞋及淡藍拼邊、圓袋和月織弧清楚，非文字或貼紙堆疊。手足完整，深淺底清潔；alpha≥8 bbox(274,12,741,1516)，頂部安全距離短於建議但無裁切。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-02-01-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/02/01/female-front.webp",
+      "name": "早餐觀月人",
+      "academyNumber": "02",
+      "themeId": "outfit-02-01",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 250960,
+      "sha256": "7f99693111e3039b317ba4173568068ea3bfe9c52e95fdd66cd0f0588d33728d",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1771719,
+        "originalSha256": "f3dcae9248e9ac162bc63a03e0307c331dae226b330a39dfd7ae6a62e1b24311",
+        "designCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "designPath": "assets/outfits/02/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及修正見院別README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "report": "assets/outfits/02/README.md",
+        "note": "F3髮色、眼睛、骨相與體態相符；奶白髮帶、橘領白針織、湖藍高腰A裙、米襪及藍踝帶鞋、半圓袋和月面扣俱在。額外湖藍圓肩披片及較大單一月相織紋是非核心轉譯，與男性開襟羅紋工藝共通而不換頭；原案較小月弧略加重，列B。手足及整體透明邊清楚可用。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-02-02-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/02/02/male-front.webp",
+      "name": "出艙散步",
+      "academyNumber": "02",
+      "themeId": "outfit-02-02",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 299256,
+      "sha256": "b78e55b3babf9d77dfe03da6e66d304abf9f1278b74116561c2764ddba805a58",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2050764,
+        "originalSha256": "e9f9d0a9976cda2a0c5f53ece2a6384e8cd1d37392c7e56ae4cc9208f33493e0",
+        "designCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "designPath": "assets/outfits/02/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及修正見院別README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "report": "assets/outfits/02/README.md",
+        "note": "開面掀起盔保暖銀灰短髮及M3臉，短背囊、圓胸儀表、石墨胸腹橫節、粗手套及波紋肘膝圓盤、霜白銀陶厚艙靴、酸橙色拼點都成立。衣體科技性鮮明且仍同人。α≥8 bbox(253,0,760,1509)，α≥128 bbox(253,6,759,1508)：帽頂全形可見、低α觸頂但實體未裁切，留白偏窄列B；深淺底無殘底或重大手足異常，可用。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-02-02-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/02/02/female-front.webp",
+      "name": "出艙散步",
+      "academyNumber": "02",
+      "themeId": "outfit-02-02",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 246360,
+      "sha256": "9652d21b881f85e8ab378b97e19921c8dca4e8cb59fd83ce23747e151035f829",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 1800885,
+        "originalSha256": "458b547b081d39e6ccc47056c9a4644b43a898782434a78495460ed368233b01",
+        "designCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "designPath": "assets/outfits/02/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及修正見院別README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "report": "assets/outfits/02/README.md",
+        "note": "F3原骨相、灰藍眼、銀紫髮和年齡相容，露面透明罩、偏石墨連身密織服、斜跨霜白結構與酸橙細點、圓胸表、厚肘膝與厚底艙靴構成獨立女性剪裁而非換頭男裝。手套清楚，深淺底輪廓完整；髮尾束法略偏鬆散而非原案嚴格袋裝，帽頂距畫布僅約4–7像素，兩處輕微不足不影響人物辨識和核心設計，可用。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-02-03-male-front",
+      "type": "outfit",
+      "path": "assets/outfits/02/03/male-front.webp",
+      "name": "披一身月亮",
+      "academyNumber": "02",
+      "themeId": "outfit-02-03",
+      "gender": "male",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 319922,
+      "sha256": "f28257f4f586f31553f753fae692b68c943c9fd4d5d54cb77dfc59d0d01ee927",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2039997,
+        "originalSha256": "dbf7ebb9eb01c0b23618a1adee070d88ffcec7269e99dabac8dae12c1e571356",
+        "designCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "designPath": "assets/outfits/02/README.md",
+        "referencePath": "assets/outfits/00/male-front.webp",
+        "referenceSha256": "be85e86777bbc5347957e2fc9d22201e9924d0d615e9e309ecca044598a3355d",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及修正見院別README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "report": "assets/outfits/02/README.md",
+        "note": "M3臉骨、眼色、髮色、微笑及成年人比例穩定；雙月高帽、冰銀月箔、青金頸石、深靛紫斜垂絲絨和肌理、銀絲腰 Wrap、暗色內長衣及尖鞋符合三層式裹褶。雙手完整、無舞台特效，深淺底無明顯殘色，帽頂安全距離偏短但全輪廓完整。此款男女性古西亞月裹工藝一致但各自剪裁。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
+      }
+    },
+    {
+      "id": "outfit-02-03-female-front",
+      "type": "outfit",
+      "path": "assets/outfits/02/03/female-front.webp",
+      "name": "披一身月亮",
+      "academyNumber": "02",
+      "themeId": "outfit-02-03",
+      "gender": "female",
+      "view": "front",
+      "format": "WebP",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 362676,
+      "sha256": "e1677ac5e49cab28a3bae6951d9cf5eaa04323f500dd73d12b24a4c2308b8460",
+      "status": "formal_art_review_completed",
+      "reviewStatus": "external_art_review_pending",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "generationDate": "2026-12-26",
+        "originalFormat": "PNG",
+        "originalBytes": 2170892,
+        "originalSha256": "2217ec867a31a0e290887c2e5286804a296a89b166c54c405da15b7f8678719c",
+        "designCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "designPath": "assets/outfits/02/README.md",
+        "referencePath": "assets/outfits/00/female-front.webp",
+        "referenceSha256": "348b4245de1c4e18a8707ef6e1e7d82a2193c53fb1d24148efad56302cc41f33",
+        "note": "直接參考唯一封版母體WebP無損解碼PNG，不串接；實際生成及修正見院別README，原PNG及視覺證據不入Git。"
+      },
+      "conversion": {
+        "tool": "Pillow 13.0.0 / libwebp 1.6.0",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_batch_candidate",
+        "basisCommit": "ea7b61ce42218cc5359a5cba2292a33d3613f40c",
+        "report": "assets/outfits/02/README.md",
+        "note": "F3灰藍眼、原顴頷與柔和微笑穩定，銀紫長髮單束垂背可見。九顆大小月石頭冠、月耳飾、細珠項圈、青金玻璃戒、靛紫絲絨及銀箔月相、胸斜繞兩層及踝圓裙、銀珠邊與綁踝銀鞋均明確；實際布幅工藝構成夜宴收藏價值。手足全，深淺底未見背景殘留；α≥8 bbox(187,9,811,1520)，冠與鞋實體完整。；PNG與WebP Alpha逐像素相同，完成深淺及必要追加住宅離線驗收；待ChatGPT外部複核及使用者裁決。"
       }
     }
   ]
