@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；153完成／189待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；154完成／188待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -14557,7 +14557,7 @@
     {
       "id": "battle-background-08",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/08.webp",
       "number": 8,
       "name": "潮礫灰岸",
@@ -14575,7 +14575,28 @@
         "trial_source": null
       },
       "stage_from": 71,
-      "stage_to": 80
+      "stage_to": 80,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 247884,
+      "sha256": "0ae35bb3217a96a5d50d7e1f019122e92cf53910eb56249c29e69afca6aa97bc",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "d93caaf1c4615952f1e62f17ca98729e0581e6dc31af91c4a4394d387ebe8861",
+        "evidence": "WanDao-Battle-B2-bg-08.zip",
+        "evidence_sha256": "b8d7923a101e5ec4f324718cb3607b72b3561e717ed070df0da67ea8e530950a",
+        "candidate_sha256": "0ae35bb3217a96a5d50d7e1f019122e92cf53910eb56249c29e69afca6aa97bc"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "冷灰礫地、低彩青灰岸緣水色與深青海藻、外角圓石；中央為開闊乾露碎礫平面，無水道、波浪或垂直障礙。360/720玩家與敵人輪廓清楚，原圖及Q90實看一致。原生1254² RGB Q90、不透明地形，固定45°斜俯視。僅離線合成，無實機效能或判定承諾。"
     },
     {
       "id": "battle-background-09",
