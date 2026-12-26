@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；289完成／53待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；295完成／47待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -15025,7 +15025,7 @@
     {
       "id": "battle-player-37-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/37/01/male-battle.webp",
       "name": "金灘白鞋短裝",
       "academy": "37",
@@ -15037,12 +15037,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        362,
+        875
+      ],
+      "anchor": {
+        "x": 198.5,
+        "y": 842.5
+      },
+      "shadow": {
+        "width": 0.796812,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          99,
+          868
+        ],
+        [
+          298,
+          817
+        ]
+      ],
+      "anchor_note": "紅額巾尾、裸臂白內衣、銅紅單肩短袍、琥珀鼓褲、白綁腿草底鞋保留，運動員自然備戰。",
+      "floating_offset": 0,
+      "width": 379,
+      "height": 892,
+      "format": "WebP",
+      "bytes": 189146,
+      "sha256": "b468de8c56deb26b20b984998914adfc2090bcc8822c7a8c717bb2cf2c4d920d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "e09b7eaba67dc186c79aa1e68e14a4ec1c5be3e94bbe39e5b797de0152a441f1",
+        "crop": [
+          0,
+          0,
+          600,
+          887
+        ],
+        "normalized_png_sha256": "dd715a8018be7456711749afa5c085b334e6f1f3ed696bdeb2f35c503aa00840",
+        "evidence": "WanDao-Battle-37-male.zip",
+        "evidence_sha256": "15fc172d278ba300cb08890f28854321e531c04f43bda73fcff7dd4f205be323",
+        "candidate_sha256": "b468de8c56deb26b20b984998914adfc2090bcc8822c7a8c717bb2cf2c4d920d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紅額巾尾、裸臂白內衣、銅紅單肩短袍、琥珀鼓褲、白綁腿草底鞋保留，運動員自然備戰。"
     },
     {
       "id": "battle-player-37-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/37/01/female-battle.webp",
       "name": "金灘白鞋短裝",
       "academy": "37",
@@ -15054,12 +15112,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        377,
+        886
+      ],
+      "anchor": {
+        "x": 225,
+        "y": 854.5
+      },
+      "shadow": {
+        "width": 0.805556,
+        "height": 0.112894,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          125,
+          884
+        ],
+        [
+          325,
+          825
+        ]
+      ],
+      "anchor_note": "高銀馬尾、琥珀額帶、白灰覆腹胸衣與銅紅短袖、泥粉交裹膝裙白內短褲及白革交帶鞋忠實。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 394,
+      "height": 903,
+      "format": "WebP",
+      "bytes": 147114,
+      "sha256": "ce0851e2e1d827b08883083d6d6c1cba6ac69bf37d1e3252f711f9ca7f503732",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "285b95d389a4de7e876ce2a890359db75ccb974acf3a6f6285416b2eccf2ef5f",
+        "crop": [
+          0,
+          0,
+          579,
+          887
+        ],
+        "normalized_png_sha256": "162dfc9685f213765f84f62c176731bd89354e12423fe3e01de12c9c254649aa",
+        "evidence": "WanDao-Battle-B4-37-female.zip",
+        "evidence_sha256": "0306c7ca94dad9b68ba0a81fdc3d14106337ecb51f0f3176ef2e2b530b24e591",
+        "candidate_sha256": "ce0851e2e1d827b08883083d6d6c1cba6ac69bf37d1e3252f711f9ca7f503732"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "高銀馬尾、琥珀額帶、白灰覆腹胸衣與銅紅短袖、泥粉交裹膝裙白內短褲及白革交帶鞋忠實。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-37-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/37/02/male-battle.webp",
       "name": "半帽旁觀",
       "academy": "37",
@@ -15071,12 +15187,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        362,
+        875
+      ],
+      "anchor": {
+        "x": 203.5,
+        "y": 841
+      },
+      "shadow": {
+        "width": 0.831594,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          98,
+          865
+        ],
+        [
+          309,
+          817
+        ]
+      ],
+      "anchor_note": "白小帽後戴、鵝黃開領短衫、霧灰藍百褶短褲、灰藍領巾及白襪皮鞋忠實，姿勢自然。",
+      "floating_offset": 0,
+      "width": 379,
+      "height": 892,
+      "format": "WebP",
+      "bytes": 180636,
+      "sha256": "1c6201079aa07f03f880c9ec2dc3e65bde9ae79fa5622f8e79d8e95e5302bcde",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "e09b7eaba67dc186c79aa1e68e14a4ec1c5be3e94bbe39e5b797de0152a441f1",
+        "crop": [
+          600,
+          0,
+          1124,
+          887
+        ],
+        "normalized_png_sha256": "c37c4bed92bb53f69be4515c61fd171ef7644dc61ef39c13f009f228eb9fe107",
+        "evidence": "WanDao-Battle-37-male.zip",
+        "evidence_sha256": "15fc172d278ba300cb08890f28854321e531c04f43bda73fcff7dd4f205be323",
+        "candidate_sha256": "1c6201079aa07f03f880c9ec2dc3e65bde9ae79fa5622f8e79d8e95e5302bcde"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "白小帽後戴、鵝黃開領短衫、霧灰藍百褶短褲、灰藍領巾及白襪皮鞋忠實，姿勢自然。"
     },
     {
       "id": "battle-player-37-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/37/02/female-battle.webp",
       "name": "半帽旁觀",
       "academy": "37",
@@ -15088,12 +15262,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        378,
+        887
+      ],
+      "anchor": {
+        "x": 222.5,
+        "y": 855
+      },
+      "shadow": {
+        "width": 0.817867,
+        "height": 0.113966,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          120,
+          885
+        ],
+        [
+          325,
+          825
+        ]
+      ],
+      "anchor_note": "霧藍側帽、白短外衣及鵝黃裙，銀背長辮、白低跟鞋，正式正面配色完整。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 395,
+      "height": 904,
+      "format": "WebP",
+      "bytes": 135612,
+      "sha256": "861d8440501a8e7987c702630a66b5b0dfcd4873fc73c0792b1109531ba5ab5f",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "285b95d389a4de7e876ce2a890359db75ccb974acf3a6f6285416b2eccf2ef5f",
+        "crop": [
+          579,
+          0,
+          1125,
+          887
+        ],
+        "normalized_png_sha256": "009cadd00d66fc5f661a9c3eb96c5c68aa5803280850f55ed068faabbeacc119",
+        "evidence": "WanDao-Battle-B4-37-female.zip",
+        "evidence_sha256": "0306c7ca94dad9b68ba0a81fdc3d14106337ecb51f0f3176ef2e2b530b24e591",
+        "candidate_sha256": "861d8440501a8e7987c702630a66b5b0dfcd4873fc73c0792b1109531ba5ab5f"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "霧藍側帽、白短外衣及鵝黃裙，銀背長辮、白低跟鞋，正式正面配色完整。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-37-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/37/03/male-battle.webp",
       "name": "終棒戰車禮裝",
       "academy": "37",
@@ -15105,12 +15337,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        367,
+        880
+      ],
+      "anchor": {
+        "x": 198,
+        "y": 848
+      },
+      "shadow": {
+        "width": 0.808571,
+        "height": 0.085,
+        "offset_x": -0.02,
+        "offset_y": -0.004
+      },
+      "contact_points": [
+        [
+          95,
+          872
+        ],
+        [
+          301,
+          824
+        ]
+      ],
+      "anchor_note": "金桂冠、赤紅短披與白銀革胸衣、青腰帶、酒紅分垂條、白綁腿及銅綠鞋留存，無武器或新裝飾，鞋帽完整。",
+      "floating_offset": 0,
+      "width": 384,
+      "height": 897,
+      "format": "WebP",
+      "bytes": 172540,
+      "sha256": "3046044ca605d8dea6b4a4ee57b465be61055e8bdfa128fbce1933710c41eb5d",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "e09b7eaba67dc186c79aa1e68e14a4ec1c5be3e94bbe39e5b797de0152a441f1",
+        "crop": [
+          1124,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "c44aa4baa505e58856a77fdf585e6c8c9208dba40fdd98458f849e6d426d44ea",
+        "evidence": "WanDao-Battle-37-male.zip",
+        "evidence_sha256": "15fc172d278ba300cb08890f28854321e531c04f43bda73fcff7dd4f205be323",
+        "candidate_sha256": "3046044ca605d8dea6b4a4ee57b465be61055e8bdfa128fbce1933710c41eb5d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "金桂冠、赤紅短披與白銀革胸衣、青腰帶、酒紅分垂條、白綁腿及銅綠鞋留存，無武器或新裝飾，鞋帽完整。"
     },
     {
       "id": "battle-player-37-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/37/03/female-battle.webp",
       "name": "終棒戰車禮裝",
       "academy": "37",
@@ -15122,7 +15412,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-4"
+      "batch": "batch-4",
+      "visible_bbox": [
+        17,
+        17,
+        381,
+        887
+      ],
+      "anchor": {
+        "x": 225,
+        "y": 857.5
+      },
+      "shadow": {
+        "width": 0.799451,
+        "height": 0.108218,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          125,
+          885
+        ],
+        [
+          325,
+          830
+        ]
+      ],
+      "anchor_note": "金白冠環、青胸腹甲、酒紅肩披、白銀分條短甲裳與青底短褲、銅護脛交繩鞋皆忠實；冠尖接近源邊，實體完整列B。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 398,
+      "height": 904,
+      "format": "WebP",
+      "bytes": 149986,
+      "sha256": "ad3964c983b292f01874f5a5f0cea3d67c2e828c1c760f2e9f2bf4a475f81290",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "285b95d389a4de7e876ce2a890359db75ccb974acf3a6f6285416b2eccf2ef5f",
+        "crop": [
+          1125,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "31913c0802a11f210e0278840037ae34823a80e14bc499f7304589764768cf27",
+        "evidence": "WanDao-Battle-B4-37-female.zip",
+        "evidence_sha256": "0306c7ca94dad9b68ba0a81fdc3d14106337ecb51f0f3176ef2e2b530b24e591",
+        "candidate_sha256": "ad3964c983b292f01874f5a5f0cea3d67c2e828c1c760f2e9f2bf4a475f81290"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "金白冠環、青胸腹甲、酒紅肩披、白銀分條短甲裳與青底短褲、銅護脛交繩鞋皆忠實；冠尖接近源邊，實體完整列B。；雙足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-38-01-male",
