@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；262完成／80待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；263完成／79待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -21065,7 +21065,7 @@
     {
       "id": "battle-background-20",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/20.webp",
       "number": 20,
       "name": "彩脈石穹坪",
@@ -21083,7 +21083,28 @@
         "trial_source": null
       },
       "stage_from": 191,
-      "stage_to": 200
+      "stage_to": 200,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 289866,
+      "sha256": "415df5c1a6f9e9cd2e9ebbe3226df48b3f91b4732aff80b04064628082f570c0",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "source.png",
+        "source_sha256": "1da9934e8ba029a6cb0ade4e9508c6278aac886962534190eb4a12a33a9e1abf",
+        "evidence": "WanDao-Battle-B4-bg-20.zip",
+        "evidence_sha256": "c3777c4cc7cd59b4613b664257163c58d2d47d519a86d02c76c0d6021ec7eb1a",
+        "candidate_sha256": "415df5c1a6f9e9cd2e9ebbe3226df48b3f91b4732aff80b04064628082f570c0"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "淡暖銀灰地面帶霧紫、淡綠及不發光細赭金脈，四角低層疊石片；色帶柔和而非彩虹，中央廣闊完整無障礙，終段異質地貌可辨。Q90原圖對照與360/720角色合成實看皆清晰。"
     }
   ]
 }
