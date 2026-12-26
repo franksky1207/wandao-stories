@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；80完成／262待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；86完成／256待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -1975,7 +1975,7 @@
     {
       "id": "battle-player-05-01-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/05/01/male-battle.webp",
       "name": "虎背砂步",
       "academy": "05",
@@ -1987,12 +1987,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        379,
+        1009
+      ],
+      "anchor": {
+        "x": 189,
+        "y": 962.5
+      },
+      "shadow": {
+        "width": 0.756964,
+        "height": 0.094545,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          98,
+          987
+        ],
+        [
+          280,
+          938
+        ]
+      ],
+      "anchor_note": "沙黃織衫、深棕膝補片、頭帶尾結及皮靴忠實，山形下緣與中段深紋合理延續。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 399,
+      "height": 1029,
+      "format": "WebP",
+      "bytes": 122952,
+      "sha256": "d6c007e6e44afdd64031889007ca6cd5b913b187309fcef60b26d7fffad5dd8b",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "77cc10211c91355308d2716cd58e7e7db5243423d13851af2534af3dcd344888",
+        "crop": [
+          0,
+          0,
+          531,
+          1024
+        ],
+        "normalized_png_sha256": "3cb6abecedc9922a756c2a867dcbe3d684a13d273af291dabd2d4e4838619fce",
+        "evidence": "WanDao-Battle-B1-05-male.zip",
+        "evidence_sha256": "4ba93601ae5108b975782fa66c9e069bfce09756c35d7c623910ccfea4913dc2",
+        "candidate_sha256": "d6c007e6e44afdd64031889007ca6cd5b913b187309fcef60b26d7fffad5dd8b"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "沙黃織衫、深棕膝補片、頭帶尾結及皮靴忠實，山形下緣與中段深紋合理延續。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-05-01-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/05/01/female-battle.webp",
       "name": "虎背砂步",
       "academy": "05",
@@ -2004,12 +2062,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        386,
+        888
+      ],
+      "anchor": {
+        "x": 214,
+        "y": 868.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          85,
+          876
+        ],
+        [
+          343,
+          861
+        ]
+      ],
+      "anchor_note": "短棕披肩、米色分片衣與棕褲金織紋、腰纏繩及米褐鞋完整，原生輪廓安全。",
+      "floating_offset": 0,
+      "width": 403,
+      "height": 905,
+      "format": "WebP",
+      "bytes": 139748,
+      "sha256": "fbea88c89964a51602d8a94eec54e2c8d83e9459ebbc724358a23815c6211499",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "882185d267c8802ddcc7867d80c172ad3c39c232346f7178538b840d69f43816",
+        "crop": [
+          0,
+          0,
+          577,
+          887
+        ],
+        "normalized_png_sha256": "8b60ad74b129076e4a31cc5e37fed521cf8fa84a2b099b7bda0e8abd7b86c01d",
+        "evidence": "WanDao-Battle-B1-05-female.zip",
+        "evidence_sha256": "eca58ff69975519eea9723c825f78bc1402ac8bc7223ebca9a0d9ff0e24a4983",
+        "candidate_sha256": "fbea88c89964a51602d8a94eec54e2c8d83e9459ebbc724358a23815c6211499"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "短棕披肩、米色分片衣與棕褲金織紋、腰纏繩及米褐鞋完整，原生輪廓安全。"
     },
     {
       "id": "battle-player-05-02-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/05/02/male-battle.webp",
       "name": "石廊早餐",
       "academy": "05",
@@ -2021,12 +2137,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        347,
+        1006
+      ],
+      "anchor": {
+        "x": 175.5,
+        "y": 945
+      },
+      "shadow": {
+        "width": 0.772936,
+        "height": 0.120051,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          90,
+          982
+        ],
+        [
+          261,
+          908
+        ]
+      ],
+      "anchor_note": "淡灰綠短袖、橘織帶、米褲棕鞋主色及剪裁維持，正面兩枚石扣口袋因背視不應硬搬到背部。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 367,
+      "height": 1026,
+      "format": "WebP",
+      "bytes": 100930,
+      "sha256": "aea9f54da2cc3b890f18217e9fa3e1558490b89ac0bc3a98a4baab8479029223",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "77cc10211c91355308d2716cd58e7e7db5243423d13851af2534af3dcd344888",
+        "crop": [
+          531,
+          0,
+          974,
+          1024
+        ],
+        "normalized_png_sha256": "95cf71a05f99fced079f0d19e09df0b754842c6ef8562006a991abe6a2186b62",
+        "evidence": "WanDao-Battle-B1-05-male.zip",
+        "evidence_sha256": "4ba93601ae5108b975782fa66c9e069bfce09756c35d7c623910ccfea4913dc2",
+        "candidate_sha256": "aea9f54da2cc3b890f18217e9fa3e1558490b89ac0bc3a98a4baab8479029223"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "淡灰綠短袖、橘織帶、米褲棕鞋主色及剪裁維持，正面兩枚石扣口袋因背視不應硬搬到背部。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-05-02-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/05/02/female-battle.webp",
       "name": "石廊早餐",
       "academy": "05",
@@ -2038,12 +2212,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        455,
+        886
+      ],
+      "anchor": {
+        "x": 234,
+        "y": 864.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          102,
+          874
+        ],
+        [
+          366,
+          855
+        ]
+      ],
+      "anchor_note": "赭紅短袖、鼠尾草綠長裙、米白鞋及後束髮保真，口袋位置從後側合理轉譯但與正面不是一一對照，B可採。",
+      "floating_offset": 0,
+      "width": 472,
+      "height": 903,
+      "format": "WebP",
+      "bytes": 135766,
+      "sha256": "4a616cd5096d4f7b23dc2ed622a4511f195995418d9f62575cbdc93b5487755e",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "882185d267c8802ddcc7867d80c172ad3c39c232346f7178538b840d69f43816",
+        "crop": [
+          577,
+          0,
+          1175,
+          887
+        ],
+        "normalized_png_sha256": "fbe52f8d4b53496f1e1ca68c529ee064a0b869821c9d3c570687baba6deb1183",
+        "evidence": "WanDao-Battle-B1-05-female.zip",
+        "evidence_sha256": "eca58ff69975519eea9723c825f78bc1402ac8bc7223ebca9a0d9ff0e24a4983",
+        "candidate_sha256": "4a616cd5096d4f7b23dc2ed622a4511f195995418d9f62575cbdc93b5487755e"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "赭紅短袖、鼠尾草綠長裙、米白鞋及後束髮保真，口袋位置從後側合理轉譯但與正面不是一一對照，B可採。"
     },
     {
       "id": "battle-player-05-03-male",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/05/03/male-battle.webp",
       "name": "穿進金砂山裡",
       "academy": "05",
@@ -2055,12 +2287,70 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        20,
+        20,
+        380,
+        1008
+      ],
+      "anchor": {
+        "x": 199,
+        "y": 957
+      },
+      "shadow": {
+        "width": 0.733333,
+        "height": 0.10168,
+        "offset_x": -0.02,
+        "offset_y": -0.005
+      },
+      "contact_points": [
+        [
+          112,
+          985
+        ],
+        [
+          286,
+          929
+        ]
+      ],
+      "anchor_note": "暗灰厚長外套與岩層斜紋、金棕線、赭內折袖、黑寬褲及靴保留，背視衣襬自然。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。",
+      "floating_offset": 0,
+      "width": 400,
+      "height": 1028,
+      "format": "WebP",
+      "bytes": 123448,
+      "sha256": "484008a4a0cf62b26467cfe36db1b74bf762d3862275e2da57891fb15967ec70",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "77cc10211c91355308d2716cd58e7e7db5243423d13851af2534af3dcd344888",
+        "crop": [
+          974,
+          0,
+          1536,
+          1024
+        ],
+        "normalized_png_sha256": "60d0810aa6c1c3e0d5cbcb47e13378d5330d9ceaf2e10826d980e1d8522b77f3",
+        "evidence": "WanDao-Battle-B1-05-male.zip",
+        "evidence_sha256": "4ba93601ae5108b975782fa66c9e069bfce09756c35d7c623910ccfea4913dc2",
+        "candidate_sha256": "484008a4a0cf62b26467cfe36db1b74bf762d3862275e2da57891fb15967ec70"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "暗灰厚長外套與岩層斜紋、金棕線、赭內折袖、黑寬褲及靴保留，背視衣襬自然。；兩足支承x依實看手選、y為相應鞋底alpha≥128最低點，錨點雙足平均。"
     },
     {
       "id": "battle-player-05-03-female",
       "type": "player",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/outfits/05/03/female-battle.webp",
       "name": "穿進金砂山裡",
       "academy": "05",
@@ -2072,7 +2362,65 @@
       "mirror_note": "固定玩家斜背朝畫面上偏左，不另製方向圖",
       "locomotion": "ground",
       "size_class": "player",
-      "batch": "batch-1"
+      "batch": "batch-1",
+      "visible_bbox": [
+        17,
+        17,
+        508,
+        887
+      ],
+      "anchor": {
+        "x": 240.5,
+        "y": 868.5
+      },
+      "shadow": {
+        "width": 0.72,
+        "height": 0.078,
+        "offset_x": 0,
+        "offset_y": -0.007
+      },
+      "contact_points": [
+        [
+          96,
+          877
+        ],
+        [
+          385,
+          860
+        ]
+      ],
+      "anchor_note": "地層波紋針織、棕灰長裙裙襬波層、背帶與鞋及銀髮保留，深淺背景可辨。",
+      "floating_offset": 0,
+      "width": 525,
+      "height": 904,
+      "format": "WebP",
+      "bytes": 160606,
+      "sha256": "610d432ec7867c53aacd12e0714cca84917dc9bf53fc26ed2045ae845cb747f5",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "original.png",
+        "source_sha256": "882185d267c8802ddcc7867d80c172ad3c39c232346f7178538b840d69f43816",
+        "crop": [
+          1175,
+          0,
+          1774,
+          887
+        ],
+        "normalized_png_sha256": "4f6d9753b6a6a54d8609dcd84adf042c3b6c8ec0d3bfaefe4a7e0a26f091b671",
+        "evidence": "WanDao-Battle-B1-05-female.zip",
+        "evidence_sha256": "eca58ff69975519eea9723c825f78bc1402ac8bc7223ebca9a0d9ff0e24a4983",
+        "candidate_sha256": "610d432ec7867c53aacd12e0714cca84917dc9bf53fc26ed2045ae845cb747f5"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "地層波紋針織、棕灰長裙裙襬波層、背帶與鞋及銀髮保留，深淺背景可辨。"
     },
     {
       "id": "battle-player-06-01-male",
