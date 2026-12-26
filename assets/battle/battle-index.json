@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；230完成／112待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；231完成／111待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -19080,7 +19080,7 @@
     {
       "id": "battle-background-13",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/13.webp",
       "number": 13,
       "name": "銅綠構造坪",
@@ -19098,7 +19098,28 @@
         "trial_source": null
       },
       "stage_from": 121,
-      "stage_to": 130
+      "stage_to": 130,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 187686,
+      "sha256": "babd2b907058266f99642aadbeb0853dfa364cf73fc2be74e1af47e384068704",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "9ceb3b7cb2f295b7425230b792270fb1fe575e171eae6b08462d3734a126ab86",
+        "evidence": "WanDao-Battle-B3-bg-13.zip",
+        "evidence_sha256": "dbd8f0a3d5410497cfa32e44ac619d27075f80bcc6d9724dd0ffc0df68256bf3",
+        "candidate_sha256": "babd2b907058266f99642aadbeb0853dfa364cf73fc2be74e1af47e384068704"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "銅綠灰綠地坪平坦開闊、邊角舊薄銹片和少量低植物/岩片，無連續障礙。原圖及Q90、360/720實看角色辨識正常。原生1254² RGB Q90、不透明地形，固定45°斜俯視。僅離線合成，無實機效能或判定承諾。"
     },
     {
       "id": "battle-background-14",
