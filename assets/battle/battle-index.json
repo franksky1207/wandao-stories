@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；152完成／190待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；153完成／189待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -14469,7 +14469,7 @@
     {
       "id": "battle-background-06",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/06.webp",
       "number": 6,
       "name": "赭岩風蝕坪",
@@ -14487,7 +14487,28 @@
         "trial_source": null
       },
       "stage_from": 51,
-      "stage_to": 60
+      "stage_to": 60,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 239300,
+      "sha256": "be96214e625fd55f6dbd4a1c06423c9a2bb87e5660ff0d077f91a4a01f52da5a",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "bf37c846b990ec0be6a56057d8b8e225b971e7bd768e93d9efee50e42c617407",
+        "evidence": "WanDao-Battle-B2-bg-06.zip",
+        "evidence_sha256": "2bdd6cc0a7828b9bc972d1d49dd8e6274fe6d7eb501e899b57a24c43e5faf147",
+        "candidate_sha256": "be96214e625fd55f6dbd4a1c06423c9a2bb87e5660ff0d077f91a4a01f52da5a"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "赭金風化砂岩低對比層理，外角低岩片與右上細白鹽帶；中央開闊，無谷壁、路障。暖地背景赤甲獸與暖岩Boss仍具清楚輪廓，360/720實看成立。原圖與Q90一致。原生1254² RGB Q90、不透明地形，固定45°斜俯視。僅離線合成，無實機效能或判定承諾。"
     },
     {
       "id": "battle-background-07",
