@@ -1,5 +1,5 @@
 {
-  "status": "2026-12-27 00:00:31使用者授權四批連續量產；144完成／198待製作，整體橫向終驗待全部量產完成。",
+  "status": "2026-12-27 00:00:31使用者授權四批連續量產；148完成／194待製作，整體橫向終驗待全部量產完成。",
   "purpose": "戰鬥342筆美術配置唯一權威；正式存在圖仍以主表共同驗證；不等於遊戲戰鬥schema。",
   "manifest": "assets/manifest.json",
   "outfit_index": "assets/outfits/outfit-index.json",
@@ -10841,7 +10841,7 @@
     {
       "id": "battle-enemy-13",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/13.webp",
       "number": 13,
       "name": "米亞虹嘴鶴",
@@ -10858,12 +10858,70 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "長嘴與簇羽沒有固定側色"
+      "mirror_note": "長嘴與簇羽沒有固定側色",
+      "visible_bbox": [
+        11,
+        11,
+        404,
+        577
+      ],
+      "anchor": {
+        "x": 174,
+        "y": 531
+      },
+      "shadow": {
+        "width": 0.6,
+        "height": 0.17,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          145,
+          561
+        ],
+        [
+          263,
+          492
+        ]
+      ],
+      "anchor_note": "紫羽珊瑚釉嘴及雙足長頸完整；鳥較側面，羽冠初始貼原生上邊但alpha≥8無接觸，補安全透明不是補繪。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 415,
+      "height": 588,
+      "format": "WebP",
+      "bytes": 91530,
+      "sha256": "2a184d8dfe70976c08c45e007f2d7549594b6a9dfc9489a1bcc4efb8b7360f0d",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "70b40a3bfbd0ef6ebe574fd9ea4c1c10c0fcb3252991c3ad1e65e4d00bf4dc80",
+        "crop": [
+          0,
+          0,
+          596,
+          596
+        ],
+        "normalized_png_sha256": "75807b7c74e1487428bd6de1413e62e19570e7d737968be85d6c708e30cea29b",
+        "evidence": "WanDao-Battle-B2-enemy-13-16.zip",
+        "evidence_sha256": "3eede73f803e87b0b38ab2f2a9b172a3ec104f2b640b94fecd3237a4c972e271",
+        "candidate_sha256": "2a184d8dfe70976c08c45e007f2d7549594b6a9dfc9489a1bcc4efb8b7360f0d"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "紫羽珊瑚釉嘴及雙足長頸完整；鳥較側面，羽冠初始貼原生上邊但alpha≥8無接觸，補安全透明不是補繪。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-14",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/14.webp",
       "number": 14,
       "name": "鉚節狸",
@@ -10880,12 +10938,74 @@
       "size_class": "small",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "雙前肢同型、中央鉚釘對稱"
+      "mirror_note": "雙前肢同型、中央鉚釘對稱",
+      "visible_bbox": [
+        10,
+        10,
+        500,
+        506
+      ],
+      "anchor": {
+        "x": 278,
+        "y": 439
+      },
+      "shadow": {
+        "width": 0.8,
+        "height": 0.29,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          65,
+          337
+        ],
+        [
+          229,
+          484
+        ],
+        [
+          465,
+          417
+        ]
+      ],
+      "anchor_note": "桶匣狸形、鉚釘與兩對履帶，三履帶可見，遠端一具被桶身遮蔽；與08雙輪區別。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 510,
+      "height": 516,
+      "format": "WebP",
+      "bytes": 107958,
+      "sha256": "239c2dc0658d4a4c5078c6fee3afc3a91cf2be0ea1a3380e9525ec50de82110c",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "70b40a3bfbd0ef6ebe574fd9ea4c1c10c0fcb3252991c3ad1e65e4d00bf4dc80",
+        "crop": [
+          596,
+          0,
+          1254,
+          596
+        ],
+        "normalized_png_sha256": "cfa545b6ed8472c8e3d25fd510854ccab21b4bd85fbeefae6451d909ebe552b6",
+        "evidence": "WanDao-Battle-B2-enemy-13-16.zip",
+        "evidence_sha256": "3eede73f803e87b0b38ab2f2a9b172a3ec104f2b640b94fecd3237a4c972e271",
+        "candidate_sha256": "239c2dc0658d4a4c5078c6fee3afc3a91cf2be0ea1a3380e9525ec50de82110c"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "桶匣狸形、鉚釘與兩對履帶，三履帶可見，遠端一具被桶身遮蔽；與08雙輪區別。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-15",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/15.webp",
       "number": 15,
       "name": "席瓦幔行者",
@@ -10902,12 +11022,70 @@
       "size_class": "medium",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "頭巾褶形可反轉，無文字或實際文明聖物"
+      "mirror_note": "頭巾褶形可反轉，無文字或實際文明聖物",
+      "visible_bbox": [
+        12,
+        12,
+        405,
+        616
+      ],
+      "anchor": {
+        "x": 204,
+        "y": 562
+      },
+      "shadow": {
+        "width": 0.69,
+        "height": 0.16,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          110,
+          603
+        ],
+        [
+          325,
+          528
+        ]
+      ],
+      "anchor_note": "暖銅石皮短角、頭巾和藍染米白印紋、赤陶護腕及雙足；服裝剪裁尚忠實，體形較厚重。與19石皮同語彙但衣裝/石色/比例不同。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 417,
+      "height": 628,
+      "format": "WebP",
+      "bytes": 126628,
+      "sha256": "6f8852fa349cedea7e2e0bd740f32a37df1bbb70a657c6482d167d4f4f225647",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "70b40a3bfbd0ef6ebe574fd9ea4c1c10c0fcb3252991c3ad1e65e4d00bf4dc80",
+        "crop": [
+          0,
+          596,
+          602,
+          1254
+        ],
+        "normalized_png_sha256": "2481d32cbd9870a3a2878ef2db5027a49c30c177de2e21649a6339f55fdd6cff",
+        "evidence": "WanDao-Battle-B2-enemy-13-16.zip",
+        "evidence_sha256": "3eede73f803e87b0b38ab2f2a9b172a3ec104f2b640b94fecd3237a4c972e271",
+        "candidate_sha256": "6f8852fa349cedea7e2e0bd740f32a37df1bbb70a657c6482d167d4f4f225647"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "暖銅石皮短角、頭巾和藍染米白印紋、赤陶護腕及雙足；服裝剪裁尚忠實，體形較厚重。與19石皮同語彙但衣裝/石色/比例不同。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-16",
       "type": "enemy",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/enemies/16.webp",
       "number": 16,
       "name": "露瓣旋葵",
@@ -10924,7 +11102,69 @@
       "size_class": "small",
       "locomotion": "ground",
       "mirror_allowed": true,
-      "mirror_note": "花瓣成對，不限定旋向"
+      "mirror_note": "花瓣成對，不限定旋向",
+      "visible_bbox": [
+        10,
+        10,
+        460,
+        496
+      ],
+      "anchor": {
+        "x": 246,
+        "y": 421
+      },
+      "shadow": {
+        "width": 0.88,
+        "height": 0.28,
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "contact_points": [
+        [
+          37,
+          372
+        ],
+        [
+          261,
+          474
+        ],
+        [
+          433,
+          356
+        ]
+      ],
+      "anchor_note": "杏紅厚瓣、暗綠核心及三根短根足一體，色塊清晰、不借用既有穹殼模板。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。",
+      "floating_offset": 0,
+      "width": 470,
+      "height": 506,
+      "format": "WebP",
+      "bytes": 99710,
+      "sha256": "cffe83094cf89e006a9a3a853fe536e2298d1f9529f99287568d17a0afb8b169",
+      "grade": "A",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "master.png",
+        "source_sha256": "70b40a3bfbd0ef6ebe574fd9ea4c1c10c0fcb3252991c3ad1e65e4d00bf4dc80",
+        "crop": [
+          602,
+          596,
+          1254,
+          1254
+        ],
+        "normalized_png_sha256": "3a8d22cf34263d0a3a8dce5933617122d89c8451d6eeccc0a610f8aa1b7c7fbf",
+        "evidence": "WanDao-Battle-B2-enemy-13-16.zip",
+        "evidence_sha256": "3eede73f803e87b0b38ab2f2a9b172a3ec104f2b640b94fecd3237a4c972e271",
+        "candidate_sha256": "cffe83094cf89e006a9a3a853fe536e2298d1f9529f99287568d17a0afb8b169"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "art_review": "杏紅厚瓣、暗綠核心及三根短根足一體，色塊清晰、不借用既有穹殼模板。 目視原生canvas像素及影比例為原型初值而非碰撞數值。已實看原圖、個別cut、深淺底，Q95同源alpha逐像素一致。"
     },
     {
       "id": "battle-enemy-17",
