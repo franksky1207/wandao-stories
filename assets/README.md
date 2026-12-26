@@ -11,7 +11,7 @@
 - [emblems](emblems/README.md)：院徽及學園符號
 - [items](items/README.md)：道具與可讀物件視覺
 - [residences](residences/README.md)：住宅背景規格、[40棟配置索引](residences/residence-index.json)及生產紀錄，40／40已匯入、外部A及使用者正式美術結案；不與學院一對一。
-- [outfits](outfits/README.md)：玩家母體與造型工程；[00初始配置](outfits/outfit-index.json)M3/F3優化版兩張初始母體正式封版及結案；第4階段外部A正式結案；第五階段前案外部B（整體多樣性未過），本輪已重新逐題三組研究、78款三作者競案、全校擇優修訂及120款240男女文字獨立終驗，待ChatGPT外部複核與使用者正式結案；學院造型0／240。
+- [outfits](outfits/README.md)：玩家母體與造型工程；[00初始配置](outfits/outfit-index.json)M3/F3優化版兩張初始母體正式封版及結案；第4階段外部A正式結案；第五階段補修已獲ChatGPT外部A及使用者正式結案（120款／240男女文字設計，累計594候選主題／1,188男女候選版，最終內部A60／B60／C0／D0，主要執行累計48分05秒）；不再追加文字美術研究，餘實圖風險留第七階段；學院造型0／240。
 - [music](music/README.md)：配樂與音樂控制相關素材
 - [sound-effects](sound-effects/README.md)：音效素材
 - [ui](ui/README.md)：介面視覺資源
