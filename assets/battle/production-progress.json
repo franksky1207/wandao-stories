@@ -6,8 +6,8 @@
   "active_batch": 4,
   "lease": {
     "owner": "battle-prod-20261226160300978",
-    "heartbeat_utc": "2026-12-26T17:04:51.743108+00:00",
-    "expires_utc": "2026-12-26T17:49:51.770778+00:00"
+    "heartbeat_utc": "2026-12-26T17:15:22.235Z",
+    "expires_utc": "2026-12-26T18:00:22.235Z"
   },
   "schedule": {
     "first": "2026-12-27 05:30 +08:00",
@@ -3712,6 +3712,29 @@
       ],
       "parent": "011b383cd82d93b4dd014e58c3c8e092e5e310e3",
       "review": "生成者自檢及主協調者實際圖像比對通過"
+    },
+    {
+      "unit": "24-male-repair",
+      "batch": 5,
+      "started_at": "2026-12-26T17:09:15.549Z",
+      "ended_at": "2026-12-26T17:14:00.706116+00:00",
+      "first": 0,
+      "repair": 2,
+      "regenerate": 0,
+      "failed": 0,
+      "evidence": {
+        "name": "WanDao-Battle-Final-24-male-repair.zip",
+        "sha256": "5b40d8e2f88064c8dbd5f2fdec574973bfbbaf817a630b86eb9801e5f32c4fd3"
+      },
+      "assets": [
+        {
+          "id": "battle-player-24-01-male",
+          "sha256": "4b4e0270cca805208058da07f8e5e2bc10b5fa457a0d636c42e60be60a8e80cb",
+          "grade": "A"
+        }
+      ],
+      "parent": "b7457edc468ca0d43a60c8e273a13785ee9c27c2",
+      "review": "獨立審查發現C，真透明修正實際新舊擇優通過"
     }
   ],
   "batches": [
