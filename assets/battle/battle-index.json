@@ -7774,7 +7774,7 @@
     {
       "id": "battle-background-03",
       "type": "background",
-      "status": "planned",
+      "status": "complete",
       "path": "assets/battle/backgrounds/03.webp",
       "number": 3,
       "name": "蘆影河灘",
@@ -7792,7 +7792,28 @@
         "trial_source": null
       },
       "stage_from": 21,
-      "stage_to": 30
+      "stage_to": 30,
+      "width": 1254,
+      "height": 1254,
+      "format": "WebP",
+      "bytes": 222682,
+      "sha256": "17b79074b088085d98eee91af6c51a9739da1d0353e0e64055a77d803ddfbdde",
+      "grade": "B",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "exec-835e3b24-efca-4b0d-90e4-05f9ffa1f27d.png",
+        "source_sha256": "ebdcb5b84af794feac2acd756f38a2cda76d787c014bad1595cdae0972655e3a",
+        "evidence": "WanDao-Battle-Batch1-bg-03.zip",
+        "evidence_sha256": "e5c53b01227602fc36f679de35510ed9bc37e3ea9075df088be35bd684bc4987",
+        "candidate_sha256": "17b79074b088085d98eee91af6c51a9739da1d0353e0e64055a77d803ddfbdde"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "art_review": "暖灰砂泥與淺圓礫、極外角短蘆草及水色，地面低反差且貼地，中央、底中、上中及側前方皆乾實開闊；全幅斜俯視無地平線。原設計水色極外角，實成四角均有少量水色、較對稱（B輕微構圖差異），未延伸至通行區、不形成涉水或障礙，沒有重製效益。原圖與Q90並排、中央原像素區及360px縮圖無明顯退化。"
     },
     {
       "id": "battle-background-04",

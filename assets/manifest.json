@@ -34376,6 +34376,34 @@
       "status": "正式完成",
       "reviewStatus": "正式量產逐張驗收B",
       "artReview": "藍纖維縫線與雙眼及右端缺角明確；月牙形與03部分相近，但質材、雙眼與邊緣縫線差異充分；限制鏡像。 目視原生像素錨點與影比例非碰撞值；已檢查雙底與原圖。 alpha逐像素一致。"
+    },
+    {
+      "id": "battle-background-03",
+      "path": "assets/battle/backgrounds/03.webp",
+      "name": "蘆影河灘",
+      "format": "WebP",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 222682,
+      "sha256": "17b79074b088085d98eee91af6c51a9739da1d0353e0e64055a77d803ddfbdde",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "source_image": "exec-835e3b24-efca-4b0d-90e4-05f9ffa1f27d.png",
+        "source_sha256": "ebdcb5b84af794feac2acd756f38a2cda76d787c014bad1595cdae0972655e3a",
+        "evidence": "WanDao-Battle-Batch1-bg-03.zip",
+        "evidence_sha256": "e5c53b01227602fc36f679de35510ed9bc37e3ea9075df088be35bd684bc4987",
+        "candidate_sha256": "17b79074b088085d98eee91af6c51a9739da1d0353e0e64055a77d803ddfbdde"
+      },
+      "conversion": {
+        "tool": "Pillow / libwebp (sealed battle_art.py)",
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "type": "battle-background",
+      "status": "正式完成",
+      "reviewStatus": "正式量產逐張驗收B",
+      "artReview": "暖灰砂泥與淺圓礫、極外角短蘆草及水色，地面低反差且貼地，中央、底中、上中及側前方皆乾實開闊；全幅斜俯視無地平線。原設計水色極外角，實成四角均有少量水色、較對稱（B輕微構圖差異），未延伸至通行區、不形成涉水或障礙，沒有重製效益。原圖與Q90並排、中央原像素區及360px縮圖無明顯退化。"
     }
   ]
 }
