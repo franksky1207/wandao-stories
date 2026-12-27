@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "a937af02b19fb369f00db082c4e82f1f249cd01b",
-  "stage": "HORDE",
+  "sourceCommit": "4353d8d98677579fded9e4983046f157f613e8ff",
+  "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/a937af02b19fb369f00db082c4e82f1f249cd01b/",
-  "generatedAt": "2026-12-27T22:21:34.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/4353d8d98677579fded9e4983046f157f613e8ff/",
+  "generatedAt": "2026-12-27T23:55:06.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -76,6 +76,126 @@
       "kills": 32
     }
   },
+  "contest": {
+    "competitionCount": 13,
+    "sourceArtFiles": 208,
+    "sourceArtBytes": 19832995,
+    "gallery": {
+      "logical": 1798,
+      "files": 3242,
+      "existingFiles": 3034,
+      "contestFiles": 208,
+      "counts": {
+        "scene": {
+          "logical": 120,
+          "files": 120,
+          "label": "學院場景"
+        },
+        "npc": {
+          "logical": 80,
+          "files": 80,
+          "label": "學院 NPC"
+        },
+        "residence": {
+          "logical": 40,
+          "files": 40,
+          "label": "住宅背景"
+        },
+        "player": {
+          "logical": 2,
+          "files": 2,
+          "label": "玩家母體"
+        },
+        "outfit": {
+          "logical": 240,
+          "files": 240,
+          "label": "收藏造型"
+        },
+        "skill-icon": {
+          "logical": 320,
+          "files": 320,
+          "label": "技能圖示"
+        },
+        "item-icon": {
+          "logical": 40,
+          "files": 40,
+          "label": "學院道具圖示"
+        },
+        "trophy-icon": {
+          "logical": 4,
+          "files": 4,
+          "label": "競賽獎盃圖示"
+        },
+        "battle-player": {
+          "logical": 242,
+          "files": 242,
+          "label": "背面戰鬥造型"
+        },
+        "battle-enemy": {
+          "logical": 40,
+          "files": 40,
+          "label": "一般怪物"
+        },
+        "battle-boss": {
+          "logical": 40,
+          "files": 40,
+          "label": "魔王"
+        },
+        "battle-background": {
+          "logical": 20,
+          "files": 20,
+          "label": "校外戰鬥背景"
+        },
+        "battle-effect": {
+          "logical": 402,
+          "files": 1846,
+          "label": "戰鬥特效"
+        },
+        "contest-accessory": {
+          "logical": 12,
+          "files": 12,
+          "label": "競賽配件"
+        },
+        "contest-background": {
+          "logical": 13,
+          "files": 13,
+          "label": "競賽背景"
+        },
+        "contest-beast": {
+          "logical": 8,
+          "files": 8,
+          "label": "競賽幻獸"
+        },
+        "contest-body": {
+          "logical": 88,
+          "files": 88,
+          "label": "競賽衣體姿勢"
+        },
+        "contest-head": {
+          "logical": 14,
+          "files": 14,
+          "label": "競賽頭部"
+        },
+        "contest-hair": {
+          "logical": 4,
+          "files": 4,
+          "label": "競賽後髮"
+        },
+        "contest-mask": {
+          "logical": 33,
+          "files": 33,
+          "label": "競賽配色遮罩"
+        },
+        "contest-prop": {
+          "logical": 36,
+          "files": 36,
+          "label": "競賽物件"
+        }
+      }
+    },
+    "candidateTracks": 12,
+    "policy": "新競賽正式採用及音樂裁決由使用者另行確認。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。"
+  },
   "files": [
     {
       "path": "assets/battle/battle-index.json",
@@ -86,6 +206,21 @@
       "path": "assets/battle/effects/index.json",
       "bytes": 1732565,
       "sha256": "1d5a897f70391db966490d4a335a2834c9f6e26d986c0984b014cc7e6e513bc8"
+    },
+    {
+      "path": "assets/contest/index.json",
+      "bytes": 119782,
+      "sha256": "42eac51dd7f8b7676d77c3fcd9ca6654a84e15edb0631bd0bdc67d016cd8ddbe"
+    },
+    {
+      "path": "assets/gallery-index.json",
+      "bytes": 825471,
+      "sha256": "136df75312b5c11aeb0acaa984d1a61c632e32dd0031aee87e775f09e49c36fa"
+    },
+    {
+      "path": "assets/music/contest-candidates/index.json",
+      "bytes": 21306,
+      "sha256": "8f96769d1aa42f2c10591ae70db03a520244fe2ef980e5d28038846442999c52"
     },
     {
       "path": "assets/music/music-index.json",
@@ -104,8 +239,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 1793,
-      "sha256": "4b08ab7927cf7bfbc4b77923cea66c350e5a6f63fe95d70cc4b725739afded37"
+      "bytes": 4740,
+      "sha256": "169b46e7f3c980f05b26c4667ff069f62b0557704adc96d23e618ff25b3d38b7"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -303,9 +438,24 @@
       "sha256": "4deeced550c234ec9b81becfaa534fa2f441a43b08ae3d36ed34cda077688d7f"
     },
     {
+      "path": "src/contest/authority.mjs",
+      "bytes": 9128,
+      "sha256": "d9190fc718095439ed1e0afa6c7db452e496bbb8b4420957698474d4fd002259"
+    },
+    {
+      "path": "src/contest/presentation.mjs",
+      "bytes": 7655,
+      "sha256": "080d82c7e696ace07ef26ef8b8dbc8706160b868e0943815b1e70da4c904945f"
+    },
+    {
+      "path": "src/contest/scene.mjs",
+      "bytes": 20260,
+      "sha256": "94f64e01348ffadb8781d35e1bcc1d893e3fb499c582d17f11214a14d8f279a8"
+    },
+    {
       "path": "web/development-center/app.mjs",
-      "bytes": 33297,
-      "sha256": "fd74963fdee2db3a2f4b9af7899ae58d7675933633d82b3b148e2eb09f48d039"
+      "bytes": 35613,
+      "sha256": "a2ae57135e4a60dce9728d1a21a424cf1d493741ab4b5b445d60dec6e55732d3"
     },
     {
       "path": "web/development-center/audio-workshop.css",
@@ -324,8 +474,33 @@
     },
     {
       "path": "web/development-center/battle-workshop.mjs",
-      "bytes": 87356,
-      "sha256": "db26c0d62b060a155f3dd5cd2960b71a04807151717074dfb17338d71e675087"
+      "bytes": 87376,
+      "sha256": "a3fecbc3291461f526cfdc304079c01b509547de26a4afa3e40091766559100c"
+    },
+    {
+      "path": "web/development-center/contest-music-workshop.mjs",
+      "bytes": 10900,
+      "sha256": "111984bc42428a63a78e37306ba50109f6ccc57a8da8d5543642975d901c0939"
+    },
+    {
+      "path": "web/development-center/contest-workshop.css",
+      "bytes": 5273,
+      "sha256": "f414fc7dd9198e6000d397e0263930e427eca72d2da5449ba3c04f111d26b691"
+    },
+    {
+      "path": "web/development-center/contest-workshop.mjs",
+      "bytes": 24949,
+      "sha256": "fee135ab8e2a89c07567cc39f0395e5780bac8dfda2a26c131e5b37ec220e3d5"
+    },
+    {
+      "path": "web/development-center/gallery.css",
+      "bytes": 4100,
+      "sha256": "dd1b6d62ae5c51146a87feeb5f727fb8246cc3f8dbd0210b07c03d9d06f32f1d"
+    },
+    {
+      "path": "web/development-center/gallery.mjs",
+      "bytes": 12516,
+      "sha256": "0667b242cb70c045b9ea5f0d58ae786c7bc7638dcbae0f66fce758673379754b"
     },
     {
       "path": "web/development-center/horde-profiles.mjs",
@@ -334,8 +509,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 17785,
-      "sha256": "fce3801aafa7a026dca16513a726a3989eca76a095a7ced7a56bf3322412e5df"
+      "bytes": 20887,
+      "sha256": "139ea43c88f1e22d573b04128a38243e0cc4f731110cca35fb41c5eab6892872"
     },
     {
       "path": "web/development-center/prototype.mjs",
@@ -344,8 +519,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 1793,
-      "sha256": "4b08ab7927cf7bfbc4b77923cea66c350e5a6f63fe95d70cc4b725739afded37"
+      "bytes": 4740,
+      "sha256": "169b46e7f3c980f05b26c4667ff069f62b0557704adc96d23e618ff25b3d38b7"
     },
     {
       "path": "web/development-center/studio.css",
@@ -380,8 +555,8 @@
       }
     },
     "formalManifest": {
-      "files": 3168,
-      "bytes": 298096605,
+      "files": 3376,
+      "bytes": 317929600,
       "pathMembership": "all records checked against exact git commit; publication dependencies byte-verified; unrelated sparse-checkout originals not downloaded"
     },
     "formalEffects": {
@@ -392,6 +567,12 @@
       "audioRequirements": 369,
       "mappedSounds": 123
     },
-    "pinnedDigest": "3649c12845f537943d9b5afc8c5383219087608bbb243907a27fc800099982e2"
+    "pinnedDigest": "3649c12845f537943d9b5afc8c5383219087608bbb243907a27fc800099982e2",
+    "schoolGallery": {
+      "logical": 1798,
+      "files": 3242,
+      "existingFiles": 3034,
+      "contestFiles": 208
+    }
   }
 }

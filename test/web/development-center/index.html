@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11171d">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="萬道學園永久開發測試中心：戰鬥演出、音訊與權威引擎的正式視聽演出與隔離測試。">
+  <meta name="description" content="萬道學園永久開發測試中心：全校美術、校內競賽、音訊與正式權威校外對戰的隔離測試。">
   <title>萬道學園｜開發測試中心</title>
   <link rel="stylesheet" href="./studio.css">
   <link rel="stylesheet" href="./battle-workshop.css">
   <link rel="stylesheet" href="./audio-workshop.css">
+  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./contest-workshop.css">
 </head>
 <body>
   <header class="appbar">
@@ -18,7 +20,7 @@
       <span><strong>萬道學園</strong><small>開發測試中心</small></span>
     </a>
     <div class="appbar-end">
-      <span class="stage-pill"><i></i> <span data-stage-label>校外對戰・開發測試</span></span>
+      <span class="stage-pill"><i></i> <span data-stage-label>全校資源・開發測試</span></span>
       <span class="version-label" id="version-label">開發測試版</span>
     </div>
   </header>
@@ -30,6 +32,9 @@
         <a href="#effects" data-nav="effects"><span class="nav-icon" aria-hidden="true">✦</span>戰鬥特效工作室 <span class="nav-tag" id="effects-nav-count">296</span></a>
         <a href="#audio" data-nav="audio"><span class="nav-icon" aria-hidden="true">♫</span>音訊工作室 <span class="nav-tag">試聽</span></a>
         <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag">實戰</span></a>
+        <a href="#art" data-nav="art"><span class="nav-icon" aria-hidden="true">▧</span>美術資料館 <span class="nav-tag">檢閱</span></a>
+        <a href="#contest" data-nav="contest"><span class="nav-icon" aria-hidden="true">♜</span>校內競賽測試 <span class="nav-tag">13項</span></a>
+        <a href="#contest-music" data-nav="contest-music"><span class="nav-icon" aria-hidden="true">♪</span>競賽音樂候選 <span class="nav-tag">試聽</span></a>
       </nav>
       <section id="profile-browser" class="profile-browser" hidden>
         <button type="button" class="profile-toggle mobile-only" id="profile-toggle" aria-expanded="true" aria-controls="profile-controls">進階搜尋 <span id="profile-total-mobile">—</span><span>⌄</span></button>
@@ -57,19 +62,35 @@
         <div class="hero">
           <div class="hero-copy">
             <div class="eyebrow"><span class="small-line"></span> WANDAO DEVELOPMENT LAB</div>
-            <h1>萬道學園<br><em>戰鬥演出測試</em></h1>
-            <p class="hero-description">使用正式視聽素材，直接觀察校外對戰、單獨預覽各學院的特效，或試聽音樂和音效。測試與玩家存檔完全隔離。</p>
-            <a href="#battle" class="primary-button hero-button">開始戰鬥測試 <span aria-hidden="true">↗</span></a>
+            <h1>萬道學園<br><em>全校美術與演出</em></h1>
+            <p class="hero-description">集中檢閱正式美術、觀察13項競賽及校外對戰、選聽音樂和音效。新競賽演出與音樂候選待使用者裁決；測試與玩家存檔完全隔離。</p>
+            <a href="#art" class="primary-button hero-button">檢閱美術資料館 <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-emblem" aria-hidden="true">
             <div class="orbital ring-one"></div><div class="orbital ring-two"></div><div class="orbital ring-three"></div>
             <div class="emblem-core"><span>萬</span></div>
-            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">REBUILD · 4</span>
+            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">CAMPUS · LAB</span>
             <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i>
           </div>
         </div>
         <div class="section-heading"><div><span class="eyebrow">開放模組</span><h2>測試工具</h2></div><span class="subnote">分階段發布 · 資源按需載入</span></div>
         <div class="home-grid">
+          <a class="module-card available" href="#art">
+            <span class="card-icon">▧</span><span class="card-status"><i></i> 已開放</span>
+            <h3>美術資料館</h3><p>依正式素材索引檢閱學院、住宅、收藏造型、圖示、怪物、特效與競賽模組。依類型分頁，原圖按需放大。</p>
+            <span class="card-bottom"><span>不複製素材・按需載入</span><span>進入 ↗</span></span>
+          </a>
+          <a class="module-card available" href="#contest">
+            <span class="card-icon">♜</span><span class="card-status"><i></i> 開發測試</span>
+            <h3>校內競賽測試</h3><p>13項競賽的共用結果演出、玩家與隨機對手配色、姿勢及各輪隔離測試。</p>
+            <span class="card-bottom"><span>等待使用者驗收</span><span>進入 ↗</span></span>
+          </a>
+          <a class="module-card available" href="#contest-music">
+            <span class="card-icon">♪</span><span class="card-status"><i></i> 待選曲</span>
+            <h3>競賽音樂候選</h3><p>集中試聽輕快與熱血兩類候選，檢閱來源及授權。未正式採用。</p>
+            <span class="card-bottom"><span>候選試聽・不影響正式索引</span><span>進入 ↗</span></span>
+          </a>
+
           <a class="module-card available" href="#effects">
             <span class="card-icon">✦</span><span class="card-status"><i></i> 已開放</span>
             <h3>戰鬥特效工作室</h3>
@@ -87,7 +108,7 @@
             <span class="card-bottom"><span>正式引擎・隔離測試</span><span>進入 ↗</span></span>
           </a>
         </div>
-        <div class="release-note"><span class="release-icon">i</span><div><strong data-release-title>目前階段：校外對戰開發測試</strong><p data-release-note>正式視聽素材已接入，測試中心仍是獨立開發環境。正式玩家存檔及真機驗收不因測試發布而視為結案。</p></div></div>
+        <div class="release-note"><span class="release-icon">i</span><div><strong data-release-title>目前階段：全校資源及競賽開發測試</strong><p data-release-note>正式視聽素材已接入，測試中心仍是獨立開發環境。正式玩家存檔及真機驗收不因測試發布而視為結案。</p></div></div>
       </section>
 
       <section id="effects-view" class="view studio-view" hidden>
@@ -191,9 +212,24 @@
         <div id="live-battle-workshop" class="battle-live-workshop"><p class="subnote">本頁按需讀取正式引擎與素材配置，不會在首頁執行戰鬥。</p></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
       </section>
+      <section id="art-view" class="view pending-view" hidden>
+        <div class="eyebrow">ART / SCHOOL COLLECTION</div><h1>美術資料館</h1>
+        <div id="school-gallery" aria-live="polite"><p class="subnote">進入此頁後讀取公開索引，不會一次載入全校素材。</p></div>
+        <a href="#home" class="secondary-button return-link">← 回首頁</a>
+      </section>
+      <section id="contest-view" class="view pending-view" hidden>
+        <div class="eyebrow">CAMPUS / COMPETITION TEST</div><h1>校內競賽測試</h1>
+        <div id="contest-workshop"><p class="subnote">實際競賽結果與呈現隔離；整合演出待使用者驗收。</p></div>
+        <a href="#home" class="secondary-button return-link">← 回首頁</a>
+      </section>
+      <section id="contest-music-view" class="view pending-view" hidden>
+        <div class="eyebrow">CAMPUS / MUSIC AUDITION</div><h1>競賽音樂候選</h1>
+        <div id="contest-music-workshop"><p class="subnote">候選音樂於試聽後裁決；不視為正式採用。</p></div>
+        <a href="#home" class="secondary-button return-link">← 回首頁</a>
+      </section>
     </main>
   </div>
-  <noscript>此測試中心需要 JavaScript 才能操作戰鬥呈現工具。</noscript>
+  <noscript>此測試中心需要 JavaScript 才能操作美術資料館及呈現工具。</noscript>
   <script type="module" src="./app.mjs"></script>
 </body>
 </html>

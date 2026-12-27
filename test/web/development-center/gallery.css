@@ -1,0 +1,43 @@
+.gallery-shell{min-width:0;--gallery-card:#1b272e;--gallery-muted:#96a8ad;color:var(--text,#f1ede0)}
+.gallery-summary,.gallery-status{font-size:12px;color:var(--gallery-muted);line-height:1.7;margin:8px 0 14px}
+.gallery-group-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.gallery-tab{display:inline-flex;align-items:center;border:1px solid #43575a;border-radius:8px;background:#1a252b;padding:9px 12px;color:#c3d1d1;min-height:34px;font:inherit;font-size:12px;cursor:pointer}
+.gallery-tab[aria-pressed=true]{border-color:#a4b6a0;background:#2b4441;color:#fff4d8}
+.gallery-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;padding:13px;background:#162027;border:1px solid #34434a;border-radius:10px}
+.gallery-field{min-width:0;display:grid;gap:5px;font-size:12px;color:#afc0c0}
+.gallery-field input,.gallery-field select{min-width:0;width:100%;height:36px;font-size:12px;color:#eee8d8;background:#10171d;border:1px solid #45555c;border-radius:6px;padding:5px 8px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;align-items:start}
+.gallery-card{appearance:none;min-width:0;display:block;text-align:left;cursor:pointer;color:#e5e1d2;border:1px solid #344850;background:var(--gallery-card);padding:0;border-radius:10px;overflow:hidden;width:100%}
+.gallery-card:hover,.gallery-card:focus-visible{border-color:#d5c18d;outline:2px solid #d5c18d;outline-offset:-2px}
+.gallery-thumbnail{aspect-ratio:1;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:9px 9px 0 0}
+.checker{background-color:#39454d;background-image:conic-gradient(#29343c 25%,#39454d 0 50%,#29343c 0 75%,#39454d 0);background-size:24px 24px}
+.gallery-thumbnail img{display:block;width:100%;height:100%;object-fit:contain}
+.gallery-thumbnail.gallery-load-error img{height:auto;padding:10px;color:#f0bbaa;font-size:12px}
+.gallery-frames-badge{position:absolute;right:5px;bottom:5px;font-size:10px;line-height:1;padding:4px 6px;color:#fff4d8;border-radius:5px;background:#111a22d9}
+.gallery-card-copy{display:grid;padding:8px 10px 10px;gap:4px;min-width:0}
+.gallery-card-copy strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.gallery-card-meta{font-size:10px;color:#a1b0b3;line-height:1.45;overflow-wrap:anywhere}
+.gallery-pagination,.gallery-modal-controls,.gallery-backdrops{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gallery-pagination span,.gallery-modal-controls span{font-size:12px;color:#d0dad6}
+.gallery-empty{grid-column:1/-1;color:#c6c5be}
+.gallery-dialog{width:min(92vw,900px);max-height:90dvh;color:#eae5d7;background:#171f27;border:1px solid #5b716f;border-radius:13px;padding:13px;overflow:auto}
+.gallery-dialog::backdrop{background:#070b10d9}
+.gallery-modal-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.gallery-modal-head h2{margin:0;min-width:0;font-size:clamp(15px,3vw,21px);overflow-wrap:anywhere}
+.gallery-large-preview{display:grid;place-items:center;height:min(58dvh,650px);min-height:140px;overflow:hidden;border-radius:8px}
+.gallery-large-preview img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.gallery-large-preview.dark{background:#11191f}.gallery-large-preview.light{background:#f1f1e4}
+.gallery-modal-info{font-size:11px;color:#c5ceca;overflow-wrap:anywhere}
+.gallery-modal-controls input[type=range]{flex:1;min-width:80px;accent-color:#d3bd86}
+@media(max-width:860px){
+  .module-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .module-nav a{min-width:0}
+  .module-nav a .nav-tag{display:none}
+}
+@media(max-width:525px){
+  .gallery-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .gallery-card-copy{padding:7px}.gallery-card-copy strong{font-size:12px}
+  .gallery-dialog{padding:9px}.gallery-dialog .secondary-button{font-size:11px;padding:7px 9px}
+  .gallery-tab{padding:7px 9px;font-size:11px}.gallery-group-tabs{gap:6px}
+}

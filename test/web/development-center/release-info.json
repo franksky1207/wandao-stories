@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "a937af02b19fb369f00db082c4e82f1f249cd01b",
-  "stage": "HORDE",
+  "sourceCommit": "4353d8d98677579fded9e4983046f157f613e8ff",
+  "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/a937af02b19fb369f00db082c4e82f1f249cd01b/",
-  "generatedAt": "2026-12-27T22:21:34.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/4353d8d98677579fded9e4983046f157f613e8ff/",
+  "generatedAt": "2026-12-27T23:55:06.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -75,5 +75,125 @@
       "outcome": "loss",
       "kills": 32
     }
+  },
+  "contest": {
+    "competitionCount": 13,
+    "sourceArtFiles": 208,
+    "sourceArtBytes": 19832995,
+    "gallery": {
+      "logical": 1798,
+      "files": 3242,
+      "existingFiles": 3034,
+      "contestFiles": 208,
+      "counts": {
+        "scene": {
+          "logical": 120,
+          "files": 120,
+          "label": "學院場景"
+        },
+        "npc": {
+          "logical": 80,
+          "files": 80,
+          "label": "學院 NPC"
+        },
+        "residence": {
+          "logical": 40,
+          "files": 40,
+          "label": "住宅背景"
+        },
+        "player": {
+          "logical": 2,
+          "files": 2,
+          "label": "玩家母體"
+        },
+        "outfit": {
+          "logical": 240,
+          "files": 240,
+          "label": "收藏造型"
+        },
+        "skill-icon": {
+          "logical": 320,
+          "files": 320,
+          "label": "技能圖示"
+        },
+        "item-icon": {
+          "logical": 40,
+          "files": 40,
+          "label": "學院道具圖示"
+        },
+        "trophy-icon": {
+          "logical": 4,
+          "files": 4,
+          "label": "競賽獎盃圖示"
+        },
+        "battle-player": {
+          "logical": 242,
+          "files": 242,
+          "label": "背面戰鬥造型"
+        },
+        "battle-enemy": {
+          "logical": 40,
+          "files": 40,
+          "label": "一般怪物"
+        },
+        "battle-boss": {
+          "logical": 40,
+          "files": 40,
+          "label": "魔王"
+        },
+        "battle-background": {
+          "logical": 20,
+          "files": 20,
+          "label": "校外戰鬥背景"
+        },
+        "battle-effect": {
+          "logical": 402,
+          "files": 1846,
+          "label": "戰鬥特效"
+        },
+        "contest-accessory": {
+          "logical": 12,
+          "files": 12,
+          "label": "競賽配件"
+        },
+        "contest-background": {
+          "logical": 13,
+          "files": 13,
+          "label": "競賽背景"
+        },
+        "contest-beast": {
+          "logical": 8,
+          "files": 8,
+          "label": "競賽幻獸"
+        },
+        "contest-body": {
+          "logical": 88,
+          "files": 88,
+          "label": "競賽衣體姿勢"
+        },
+        "contest-head": {
+          "logical": 14,
+          "files": 14,
+          "label": "競賽頭部"
+        },
+        "contest-hair": {
+          "logical": 4,
+          "files": 4,
+          "label": "競賽後髮"
+        },
+        "contest-mask": {
+          "logical": 33,
+          "files": 33,
+          "label": "競賽配色遮罩"
+        },
+        "contest-prop": {
+          "logical": 36,
+          "files": 36,
+          "label": "競賽物件"
+        }
+      }
+    },
+    "candidateTracks": 12,
+    "policy": "新競賽正式採用及音樂裁決由使用者另行確認。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。"
   }
 }

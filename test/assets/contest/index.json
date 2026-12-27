@@ -1,0 +1,5189 @@
+{
+  "version": 1,
+  "status": "校內競賽開發測試；正式量產素材待外部複核及使用者裁決",
+  "assets": [
+    {
+      "id": "brooch",
+      "path": "assets/contest/accessories/brooch.webp",
+      "kind": "accessory",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9811
+        ],
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 279,
+      "height": 265,
+      "sha256": "aad103aca8f5336998bbd6af1b3463b2cafb8847b67e9d3fcfeef99b67957722",
+      "bytes": 48220,
+      "role": "brooch",
+      "target": "chest"
+    },
+    {
+      "id": "cap",
+      "path": "assets/contest/accessories/cap.webp",
+      "kind": "accessory",
+      "anchor": {
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 306,
+      "height": 242,
+      "sha256": "c008c1eda6f75a7f6210962ee4c7dcb6e572a104e38cf1769f9e12f68f3aaa2c",
+      "bytes": 33368,
+      "role": "cap",
+      "headIds": [
+        "opp-m-05"
+      ],
+      "target": "crown",
+      "placements": {
+        "opp-m-05": [
+          0.52,
+          0.11
+        ]
+      },
+      "scale": 0.86,
+      "scaleBasis": "head-width"
+    },
+    {
+      "id": "ear-clips",
+      "path": "assets/contest/accessories/ear-clips.webp",
+      "kind": "accessory",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.978
+        ],
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 287,
+      "height": 227,
+      "sha256": "ddaa96b02955ff27039033023055f0c744ce046bfdeb420cbc42c40d2947785e",
+      "bytes": 48844,
+      "role": "ear-clips",
+      "target": "ears"
+    },
+    {
+      "id": "goggles",
+      "path": "assets/contest/accessories/goggles.webp",
+      "kind": "accessory",
+      "anchor": {
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 300,
+      "height": 204,
+      "sha256": "e65f59c23ad81cca73ab45da0cec1b068f75c79cd661b046d76148308f1dd867",
+      "bytes": 37274,
+      "role": "goggles",
+      "headIds": [
+        "opp-m-03"
+      ],
+      "target": "forehead",
+      "placements": {
+        "opp-m-03": [
+          0.52,
+          0.34
+        ]
+      },
+      "scale": 0.67,
+      "scaleBasis": "head-width"
+    },
+    {
+      "id": "hairband",
+      "path": "assets/contest/accessories/hairband.webp",
+      "kind": "accessory",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9734
+        ],
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 288,
+      "height": 188,
+      "sha256": "27bd73cfb359bf402c82e7d89c4ce3d7fa661f0f7d0228e7f8ef1b43b18ca20b",
+      "bytes": 33906,
+      "role": "hairband",
+      "target": "forehead"
+    },
+    {
+      "id": "hairclip",
+      "path": "assets/contest/accessories/hairclip.webp",
+      "kind": "accessory",
+      "anchor": {
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 256,
+      "height": 206,
+      "sha256": "d23e2b89733ed5db474d6833166a2090fac9cbc3994e6c897779b35a62c28596",
+      "bytes": 30316,
+      "role": "hairclip",
+      "headIds": [
+        "opp-f-01"
+      ],
+      "target": "side-hair",
+      "placements": {
+        "opp-f-01": [
+          0.24,
+          0.34
+        ]
+      },
+      "scale": 0.29,
+      "scaleBasis": "head-width"
+    },
+    {
+      "id": "horn",
+      "path": "assets/contest/accessories/horn.webp",
+      "kind": "accessory",
+      "anchor": {
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 283,
+      "height": 210,
+      "sha256": "560252e39569223f6a412e8c4de167acf0d90d591126041db6d435b7fafa91f4",
+      "bytes": 36260,
+      "role": "horn",
+      "headIds": [
+        "opp-m-04"
+      ],
+      "target": "crown",
+      "placements": {
+        "opp-m-04": [
+          0.52,
+          0.13
+        ]
+      },
+      "scale": 0.78,
+      "scaleBasis": "head-width"
+    },
+    {
+      "id": "ribbon",
+      "path": "assets/contest/accessories/ribbon.webp",
+      "kind": "accessory",
+      "anchor": {
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 277,
+      "height": 264,
+      "sha256": "0efafa20d39f07774401475a915917c2ef2c507f66db0345f16dcaf7c6eb0eff",
+      "bytes": 38334,
+      "role": "ribbon",
+      "headIds": [
+        "opp-f-02"
+      ],
+      "target": "hair",
+      "placements": {
+        "opp-f-02": [
+          0.68,
+          0.16
+        ]
+      },
+      "scale": 0.38,
+      "scaleBasis": "head-width"
+    },
+    {
+      "id": "scarf",
+      "path": "assets/contest/accessories/scarf.webp",
+      "kind": "accessory",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9829
+        ],
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 257,
+      "height": 292,
+      "sha256": "6a767a75588356b2fe35a4fe1f767b9d47ee2fc2757ed1ab4fa26d9e6d865202",
+      "bytes": 43654,
+      "role": "scarf",
+      "target": "neck"
+    },
+    {
+      "id": "shoulder-badge",
+      "path": "assets/contest/accessories/shoulder-badge.webp",
+      "kind": "accessory",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.981
+        ],
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 219,
+      "height": 263,
+      "sha256": "95028751f0c80a84c4172f3ae0d05eb137413841a47a1c1abdb773c88e16f5ca",
+      "bytes": 34602,
+      "role": "shoulder-badge",
+      "target": "shoulder"
+    },
+    {
+      "id": "waist-pouch",
+      "path": "assets/contest/accessories/waist-pouch.webp",
+      "kind": "accessory",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.977
+        ],
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 281,
+      "height": 217,
+      "sha256": "bf4d378228dc6f8ec75f6c1256b9c72b419ec7e1110d96ee1bbeb5e41a81acd5",
+      "bytes": 35826,
+      "role": "waist-pouch",
+      "target": "waist"
+    },
+    {
+      "id": "wristband",
+      "path": "assets/contest/accessories/wristband.webp",
+      "kind": "accessory",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9747
+        ],
+        "attach": [
+          0.5,
+          0.5
+        ]
+      },
+      "grade": "A",
+      "width": 265,
+      "height": 198,
+      "sha256": "c1bc57099f37efbcc0599c00fd413178018bf4a5681f60be6dc100e9d8e03f52",
+      "bytes": 35662,
+      "role": "wristband",
+      "target": "wrist"
+    },
+    {
+      "id": "bg-contest-01",
+      "path": "assets/contest/backgrounds/01.webp",
+      "kind": "background",
+      "contest": "01",
+      "anchor": {
+        "stand": [
+          [
+            0.27,
+            0.79
+          ],
+          [
+            0.73,
+            0.79
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.27,
+          0.79
+        ],
+        [
+          0.73,
+          0.79
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "3794bf920ab6fb9ca2b188fee1d24ffa126a91af80eccf7edc4dedc17bf03dc6",
+      "bytes": 519180,
+      "name": "學術辯論大賽"
+    },
+    {
+      "id": "bg-contest-02",
+      "path": "assets/contest/backgrounds/02.webp",
+      "kind": "background",
+      "contest": "02",
+      "anchor": {
+        "stand": [
+          [
+            0.27,
+            0.79
+          ],
+          [
+            0.73,
+            0.79
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.27,
+          0.79
+        ],
+        [
+          0.73,
+          0.79
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "08772db9146f71e4dd82db7299960a370cd7f322d096a3d12d05e24944c3f23a",
+      "bytes": 542020,
+      "name": "神射手大賽"
+    },
+    {
+      "id": "bg-contest-03",
+      "path": "assets/contest/backgrounds/03.webp",
+      "kind": "background",
+      "contest": "03",
+      "anchor": {
+        "stand": [
+          [
+            0.24,
+            0.77
+          ],
+          [
+            0.76,
+            0.77
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.76,
+          0.77
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "35019fc1b20347a567c1e37968545d21d601abfa15f9139393d0db7679b0fac9",
+      "bytes": 528110,
+      "name": "料理大賽"
+    },
+    {
+      "id": "bg-contest-04",
+      "path": "assets/contest/backgrounds/04.webp",
+      "kind": "background",
+      "contest": "04",
+      "anchor": {
+        "stand": [
+          [
+            0.24,
+            0.77
+          ],
+          [
+            0.76,
+            0.77
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.76,
+          0.77
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "007680de34ef752bde49846861f1923f4683268031115916b4c2e2949341e269",
+      "bytes": 517842,
+      "name": "商業經營大賽"
+    },
+    {
+      "id": "bg-contest-05",
+      "path": "assets/contest/backgrounds/05.webp",
+      "kind": "background",
+      "contest": "05",
+      "anchor": {
+        "stand": [
+          [
+            0.27,
+            0.79
+          ],
+          [
+            0.73,
+            0.79
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.27,
+          0.79
+        ],
+        [
+          0.73,
+          0.79
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "6797d28fee2bb7f8c603e4290672ffd5ea7544feb3093b939978e66416eee7bc",
+      "bytes": 468418,
+      "name": "音樂演奏大賽"
+    },
+    {
+      "id": "bg-contest-06",
+      "path": "assets/contest/backgrounds/06.webp",
+      "kind": "background",
+      "contest": "06",
+      "anchor": {
+        "stand": [
+          [
+            0.24,
+            0.77
+          ],
+          [
+            0.76,
+            0.77
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.76,
+          0.77
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "3b392fbd076daee475c406be4e49b20c4d390af2bf7edaf0a0c448984ac86381",
+      "bytes": 541296,
+      "name": "機械發明大賽"
+    },
+    {
+      "id": "bg-contest-07",
+      "path": "assets/contest/backgrounds/07.webp",
+      "kind": "background",
+      "contest": "07",
+      "anchor": {
+        "stand": [
+          [
+            0.24,
+            0.77
+          ],
+          [
+            0.76,
+            0.77
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.76,
+          0.77
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "fe6630c181ec65c262304649ab267c8208d4dab83d7fbbaab155068a103bcf0b",
+      "bytes": 363458,
+      "name": "棋王爭霸賽"
+    },
+    {
+      "id": "bg-contest-08",
+      "path": "assets/contest/backgrounds/08.webp",
+      "kind": "background",
+      "contest": "08",
+      "anchor": {
+        "stand": [
+          [
+            0.24,
+            0.77
+          ],
+          [
+            0.76,
+            0.77
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.76,
+          0.77
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "fbbe5fe608285d9f789a1d641e744fbc6fcf0c2b1ce938a3c05cefb478948f65",
+      "bytes": 356538,
+      "name": "極限救護大賽"
+    },
+    {
+      "id": "bg-contest-09",
+      "path": "assets/contest/backgrounds/09.webp",
+      "kind": "background",
+      "contest": "09",
+      "anchor": {
+        "stand": [
+          [
+            0.24,
+            0.77
+          ],
+          [
+            0.76,
+            0.77
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.76,
+          0.77
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d77518d3b23fed1fb04eaaa8b7bb5b4136ed3ba335e86b3e787227e8d2959f20",
+      "bytes": 527750,
+      "name": "生態造景大賽"
+    },
+    {
+      "id": "bg-contest-10",
+      "path": "assets/contest/backgrounds/10.webp",
+      "kind": "background",
+      "contest": "10",
+      "anchor": {
+        "stand": [
+          [
+            0.27,
+            0.79
+          ],
+          [
+            0.73,
+            0.79
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.27,
+          0.79
+        ],
+        [
+          0.73,
+          0.79
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "26fb9d98ec8a17aabe3888b9958fcef3d5f03b2281414993a62c8cd1825087f8",
+      "bytes": 407094,
+      "name": "魔法決鬥大賽"
+    },
+    {
+      "id": "bg-contest-11",
+      "path": "assets/contest/backgrounds/11.webp",
+      "kind": "background",
+      "contest": "11",
+      "anchor": {
+        "stand": [
+          [
+            0.24,
+            0.77
+          ],
+          [
+            0.76,
+            0.77
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.76,
+          0.77
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "07fafc3671eda5fde6c7dc86a77570c7af7cb63ea9dfc48a600e270370542b99",
+      "bytes": 368880,
+      "name": "雕塑創作大賽"
+    },
+    {
+      "id": "bg-contest-12",
+      "path": "assets/contest/backgrounds/12.webp",
+      "kind": "background",
+      "contest": "12",
+      "anchor": {
+        "stand": [
+          [
+            0.2,
+            0.53
+          ],
+          [
+            0.2,
+            0.77
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.2,
+          0.53
+        ],
+        [
+          0.2,
+          0.77
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c9a69692c2a680e44283f76df4bbe1fb346860e18cce696d871e6b4cf0c7d674",
+      "bytes": 581318,
+      "name": "幻獸競速大賽"
+    },
+    {
+      "id": "bg-contest-13",
+      "path": "assets/contest/backgrounds/13.webp",
+      "kind": "background",
+      "contest": "13",
+      "anchor": {
+        "stand": [
+          [
+            0.24,
+            0.91
+          ],
+          [
+            0.76,
+            0.91
+          ]
+        ]
+      },
+      "anchors": [
+        [
+          0.24,
+          0.91
+        ],
+        [
+          0.76,
+          0.91
+        ]
+      ],
+      "grade": "A",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "8ae5f6192da840e1b885cf4f5de2cae4d26a9e415f3eb916ea9315fabd7f1a08",
+      "bytes": 151092,
+      "name": "煙火藝術大賽"
+    },
+    {
+      "id": "azure-stag-1",
+      "path": "assets/contest/beasts/azure-stag-1.webp",
+      "kind": "beast",
+      "contest": "12",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9886
+        ],
+        "mount": [
+          0.5056,
+          0.4738
+        ]
+      },
+      "grade": "B",
+      "width": 532,
+      "height": 439,
+      "sha256": "71bedef68716daa9d36c856b8ba7fc978b6e8143ac1def9f820d5f0b4a723358",
+      "bytes": 96794,
+      "frame": 1,
+      "species": "azure-stag"
+    },
+    {
+      "id": "azure-stag-2",
+      "path": "assets/contest/beasts/azure-stag-2.webp",
+      "kind": "beast",
+      "contest": "12",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9886
+        ],
+        "mount": [
+          0.4981,
+          0.4989
+        ]
+      },
+      "grade": "B",
+      "width": 532,
+      "height": 439,
+      "sha256": "3810f073d9e52b0009409cfbf1ff0f5580db4709ce6d01a119ebb5f8a9369a84",
+      "bytes": 86348,
+      "frame": 2,
+      "species": "azure-stag"
+    },
+    {
+      "id": "azure-stag-3",
+      "path": "assets/contest/beasts/azure-stag-3.webp",
+      "kind": "beast",
+      "contest": "12",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9886
+        ],
+        "mount": [
+          0.4887,
+          0.5011
+        ]
+      },
+      "grade": "B",
+      "width": 532,
+      "height": 439,
+      "sha256": "5a39ef878ee8a44c236630ba3008a21da7ea77a20cc2587a6b66fa8d02585beb",
+      "bytes": 95190,
+      "frame": 3,
+      "species": "azure-stag"
+    },
+    {
+      "id": "azure-stag-4",
+      "path": "assets/contest/beasts/azure-stag-4.webp",
+      "kind": "beast",
+      "contest": "12",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9886
+        ],
+        "mount": [
+          0.5,
+          0.5376
+        ]
+      },
+      "grade": "B",
+      "width": 532,
+      "height": 439,
+      "sha256": "4a51c59f3f6dda53ddcd12c9dbedd70498c87dc4483c6aaffdf46f68bf9033dd",
+      "bytes": 88856,
+      "frame": 4,
+      "species": "azure-stag"
+    },
+    {
+      "id": "prairie-cat-1",
+      "path": "assets/contest/beasts/prairie-cat-1.webp",
+      "kind": "beast",
+      "contest": "12",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9885
+        ],
+        "mount": [
+          0.4632,
+          0.4286
+        ]
+      },
+      "grade": "B",
+      "width": 557,
+      "height": 434,
+      "sha256": "1e02f432607834f813357578020d6eeb0ef1f76a3c60cf57fa8a8601dd870cf0",
+      "bytes": 141228,
+      "frame": 1,
+      "species": "prairie-cat"
+    },
+    {
+      "id": "prairie-cat-2",
+      "path": "assets/contest/beasts/prairie-cat-2.webp",
+      "kind": "beast",
+      "contest": "12",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9885
+        ],
+        "mount": [
+          0.4722,
+          0.3756
+        ]
+      },
+      "grade": "B",
+      "width": 557,
+      "height": 434,
+      "sha256": "8f620020336163e34e1dab148bf3b696f34baeb0adbdc8abc7d0600cf4f0ca24",
+      "bytes": 118776,
+      "frame": 2,
+      "species": "prairie-cat"
+    },
+    {
+      "id": "prairie-cat-3",
+      "path": "assets/contest/beasts/prairie-cat-3.webp",
+      "kind": "beast",
+      "contest": "12",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9885
+        ],
+        "mount": [
+          0.4722,
+          0.4217
+        ]
+      },
+      "grade": "B",
+      "width": 557,
+      "height": 434,
+      "sha256": "8d70149af49c1f7954fef67e388c6a2f239b84c441f82df428edbc431a994395",
+      "bytes": 137052,
+      "frame": 3,
+      "species": "prairie-cat"
+    },
+    {
+      "id": "prairie-cat-4",
+      "path": "assets/contest/beasts/prairie-cat-4.webp",
+      "kind": "beast",
+      "contest": "12",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9885
+        ],
+        "mount": [
+          0.4722,
+          0.4424
+        ]
+      },
+      "grade": "B",
+      "width": 557,
+      "height": 434,
+      "sha256": "ee2719418b86a204696c012f18d989ecbcf940273966410a1cbb073711c0af2e",
+      "bytes": 127664,
+      "frame": 4,
+      "species": "prairie-cat"
+    },
+    {
+      "id": "01-f-action",
+      "path": "assets/contest/bodies/01-f-action.webp",
+      "kind": "body",
+      "contest": "01",
+      "gender": "F",
+      "pose": "action",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.350806,
+          0.033727
+        ],
+        "neckWidth": 0.155914,
+        "foot": [
+          0.395161,
+          0.989882
+        ]
+      },
+      "grade": "B",
+      "width": 372,
+      "height": 593,
+      "sha256": "40282afcf365d35caba53b44d50bdf2cb8f8b8d9081f5001154b9cc26aa5ce87",
+      "bytes": 80880
+    },
+    {
+      "id": "01-f-neutral",
+      "path": "assets/contest/bodies/01-f-neutral.webp",
+      "kind": "body",
+      "contest": "01",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.491071,
+          0.03204
+        ],
+        "neckWidth": 0.214286,
+        "foot": [
+          0.533929,
+          0.988196
+        ]
+      },
+      "grade": "B",
+      "width": 280,
+      "height": 593,
+      "sha256": "41703f1a0b34b8406fae74516553809c97a6a449b4c69af24997b1b829e6d90f",
+      "bytes": 73508
+    },
+    {
+      "id": "01-m-action",
+      "path": "assets/contest/bodies/01-m-action.webp",
+      "kind": "body",
+      "contest": "01",
+      "gender": "M",
+      "pose": "action",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.354839,
+          0.034188
+        ],
+        "neckWidth": 0.19086,
+        "foot": [
+          0.395161,
+          0.989744
+        ]
+      },
+      "grade": "B",
+      "width": 372,
+      "height": 585,
+      "sha256": "85506da9b2d1f797f759068dca3d2b0208e8fd4fcd6142f700d5d13a16cf0070",
+      "bytes": 77370
+    },
+    {
+      "id": "01-m-neutral",
+      "path": "assets/contest/bodies/01-m-neutral.webp",
+      "kind": "body",
+      "contest": "01",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.494444,
+          0.034188
+        ],
+        "neckWidth": 0.266667,
+        "foot": [
+          0.533333,
+          0.988034
+        ]
+      },
+      "grade": "B",
+      "width": 270,
+      "height": 585,
+      "sha256": "24551e0818ed226a7ce946276d24fd125131c18ba9fd33de2188e4c5309444b3",
+      "bytes": 70470
+    },
+    {
+      "id": "02-f-action",
+      "path": "assets/contest/bodies/02-f-action.webp",
+      "kind": "body",
+      "contest": "02",
+      "gender": "F",
+      "pose": "action",
+      "family": "A",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.309255,
+          0.031429
+        ],
+        "neckWidth": 0.128668,
+        "foot": [
+          0.334086,
+          0.991429
+        ],
+        "hand": [
+          0.9007,
+          0.1429
+        ]
+      },
+      "grade": "B",
+      "width": 443,
+      "height": 700,
+      "sha256": "b93e61b713fbd16d4a174e1719a64c251342b41461da8606d2c2628215a061cf",
+      "bytes": 96894
+    },
+    {
+      "id": "02-f-finish",
+      "path": "assets/contest/bodies/02-f-finish.webp",
+      "kind": "body",
+      "contest": "02",
+      "gender": "F",
+      "pose": "finish",
+      "family": "A",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.304175,
+          0.031429
+        ],
+        "neckWidth": 0.11332,
+        "foot": [
+          0.342942,
+          0.991429
+        ],
+        "hand": [
+          0.8926,
+          0.1714
+        ]
+      },
+      "grade": "B",
+      "width": 503,
+      "height": 700,
+      "sha256": "58fa399c1bc05957afc7b61b7dd95c19d955d6fed8c4005c1763787ffc68aa75",
+      "bytes": 105260
+    },
+    {
+      "id": "02-f-neutral",
+      "path": "assets/contest/bodies/02-f-neutral.webp",
+      "kind": "body",
+      "contest": "02",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "A",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.461818,
+          0.031474
+        ],
+        "neckWidth": 0.2,
+        "foot": [
+          0.510909,
+          0.991416
+        ]
+      },
+      "grade": "A",
+      "width": 275,
+      "height": 699,
+      "sha256": "3e42b499ce8290d10fd664a49856bc6525e24c4392452366ce7ffe6114278d46",
+      "bytes": 91278
+    },
+    {
+      "id": "02-m-action",
+      "path": "assets/contest/bodies/02-m-action.webp",
+      "kind": "body",
+      "contest": "02",
+      "gender": "M",
+      "pose": "action",
+      "family": "A",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.315152,
+          0.033046
+        ],
+        "neckWidth": 0.119192,
+        "foot": [
+          0.345455,
+          0.991379
+        ],
+        "hand": [
+          0.8848,
+          0.1537
+        ]
+      },
+      "maskPath": "assets/contest/masks/02-m-action.png",
+      "grade": "B",
+      "width": 495,
+      "height": 696,
+      "sha256": "9be7b391fa76aa4151e4eafe5c05b121caeeba643a7a907dc1444c1ec3f5bb87",
+      "bytes": 111618,
+      "approvedColors": [
+        "#703d59"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "02-m-finish",
+      "path": "assets/contest/bodies/02-m-finish.webp",
+      "kind": "body",
+      "contest": "02",
+      "gender": "M",
+      "pose": "finish",
+      "family": "A",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.35118,
+          0.033046
+        ],
+        "neckWidth": 0.105263,
+        "foot": [
+          0.402904,
+          0.991379
+        ],
+        "hand": [
+          0.8966,
+          0.1595
+        ]
+      },
+      "maskPath": "assets/contest/masks/02-m-finish.png",
+      "grade": "B",
+      "width": 551,
+      "height": 696,
+      "sha256": "82544eb49bc5491b9fdd872b6ddd94bc19c557bb2df172c3d7c9fda49a23fcdc",
+      "bytes": 120436,
+      "approvedColors": [
+        "#703d59"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "02-m-neutral",
+      "path": "assets/contest/bodies/02-m-neutral.webp",
+      "kind": "body",
+      "contest": "02",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "A",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.459547,
+          0.031609
+        ],
+        "neckWidth": 0.177994,
+        "foot": [
+          0.503236,
+          0.991379
+        ]
+      },
+      "maskPath": "assets/contest/masks/02-m-neutral.png",
+      "grade": "A",
+      "width": 309,
+      "height": 696,
+      "sha256": "0c0369c112bc1846271d0e7cf050b2f835e71513d2f8d9a90f53662d2336c2b8",
+      "bytes": 104428,
+      "approvedColors": [
+        "#703d59"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "03-f-action",
+      "path": "assets/contest/bodies/03-f-action.webp",
+      "kind": "body",
+      "contest": "03",
+      "gender": "F",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.368876,
+          0.032368
+        ],
+        "neckWidth": 0.135447,
+        "foot": [
+          0.399135,
+          0.988075
+        ]
+      },
+      "maskPath": "assets/contest/masks/03-f-action-fabric.png",
+      "grade": "A",
+      "width": 347,
+      "height": 587,
+      "sha256": "0729aee20c741f564b720651e03abf0a5c912230cf452ccb2eb9616d8bd8410b",
+      "bytes": 73842,
+      "approvedColors": [
+        "#3b6e63",
+        "#6e457d"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "03-f-neutral",
+      "path": "assets/contest/bodies/03-f-neutral.webp",
+      "kind": "body",
+      "contest": "03",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.456107,
+          0.032368
+        ],
+        "neckWidth": 0.175573,
+        "foot": [
+          0.54771,
+          0.988075
+        ]
+      },
+      "maskPath": "assets/contest/masks/03-f-neutral-fabric.png",
+      "grade": "A",
+      "width": 262,
+      "height": 587,
+      "sha256": "8ca0ce55e3c1602eeada1f5713d4c165f61f8742d7615002dddacae3efa197db",
+      "bytes": 74840,
+      "approvedColors": [
+        "#3b6e63",
+        "#6e457d"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "03-m-action",
+      "path": "assets/contest/bodies/03-m-action.webp",
+      "kind": "body",
+      "contest": "03",
+      "gender": "M",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.397651,
+          0.032646
+        ],
+        "neckWidth": 0.154362,
+        "foot": [
+          0.437919,
+          0.987973
+        ]
+      },
+      "maskPath": "assets/contest/masks/03-m-action-fabric.png",
+      "grade": "A",
+      "width": 298,
+      "height": 582,
+      "sha256": "530f0a7c48a5f4c4834cc23da4fd03a88b94dc22e888df4c73b25d797ecf6381",
+      "bytes": 68950,
+      "approvedColors": [
+        "#703d59"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "skinMaskPath": "assets/contest/masks/03-m-action-skin.png",
+      "approvedSkinGains": [
+        0.86
+      ],
+      "skinCompatibleHeadIds": [
+        "opp-m-05"
+      ],
+      "skinAlgorithm": "gain-mask-v1"
+    },
+    {
+      "id": "03-m-neutral",
+      "path": "assets/contest/bodies/03-m-neutral.webp",
+      "kind": "body",
+      "contest": "03",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.5,
+          0.032646
+        ],
+        "neckWidth": 0.164875,
+        "foot": [
+          0.544803,
+          0.987973
+        ]
+      },
+      "maskPath": "assets/contest/masks/03-m-neutral-fabric.png",
+      "grade": "A",
+      "width": 279,
+      "height": 582,
+      "sha256": "54bb8c28cbbca83e5be9a0247fdd686ac12f438babdddeab462630c2c8d50a6c",
+      "bytes": 73740,
+      "approvedColors": [
+        "#703d59"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "skinMaskPath": "assets/contest/masks/03-m-neutral-skin.png",
+      "approvedSkinGains": [
+        0.86
+      ],
+      "skinCompatibleHeadIds": [
+        "opp-m-05"
+      ],
+      "skinAlgorithm": "gain-mask-v1"
+    },
+    {
+      "id": "04-f-action",
+      "path": "assets/contest/bodies/04-f-action.webp",
+      "kind": "body",
+      "contest": "04",
+      "gender": "F",
+      "pose": "action",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.344353,
+          0.035117
+        ],
+        "neckWidth": 0.157025,
+        "foot": [
+          0.409091,
+          0.988294
+        ]
+      },
+      "grade": "A",
+      "width": 363,
+      "height": 598,
+      "sha256": "74d6684f094f3e5077816c6c462522410bbfc3f29e6792adf7e25bb270804ffa",
+      "bytes": 80470,
+      "palettes": [
+        [
+          0.25,
+          0.43,
+          0.42
+        ],
+        [
+          0.46,
+          0.27,
+          0.45
+        ]
+      ]
+    },
+    {
+      "id": "04-f-neutral",
+      "path": "assets/contest/bodies/04-f-neutral.webp",
+      "kind": "body",
+      "contest": "04",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.46875,
+          0.035117
+        ],
+        "neckWidth": 0.213235,
+        "foot": [
+          0.542279,
+          0.989967
+        ]
+      },
+      "grade": "A",
+      "width": 272,
+      "height": 598,
+      "sha256": "72be6e9ea01464000ac810925bd3688c3b13f1bb1336e27b2e09153df93cf2a7",
+      "bytes": 74418,
+      "palettes": [
+        [
+          0.25,
+          0.43,
+          0.42
+        ],
+        [
+          0.46,
+          0.27,
+          0.45
+        ]
+      ]
+    },
+    {
+      "id": "04-m-action",
+      "path": "assets/contest/bodies/04-m-action.webp",
+      "kind": "body",
+      "contest": "04",
+      "gender": "M",
+      "pose": "action",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.331117,
+          0.032149
+        ],
+        "neckWidth": 0.175532,
+        "foot": [
+          0.405585,
+          0.988156
+        ]
+      },
+      "maskPath": "assets/contest/masks/04-m-action.png",
+      "grade": "A",
+      "width": 376,
+      "height": 591,
+      "sha256": "611a0e372b5a336c1912a0dc75b0c465ad1bdc7172746b3530574aabfe80b825",
+      "bytes": 82184,
+      "approvedColors": [
+        "#854d47",
+        "#456340"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "04-m-neutral",
+      "path": "assets/contest/bodies/04-m-neutral.webp",
+      "kind": "body",
+      "contest": "04",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.466667,
+          0.032149
+        ],
+        "neckWidth": 0.240741,
+        "foot": [
+          0.553704,
+          0.988156
+        ]
+      },
+      "maskPath": "assets/contest/masks/04-m-neutral.png",
+      "grade": "A",
+      "width": 270,
+      "height": 591,
+      "sha256": "35f61190a72ce521e47a7515e3ae518a8cb9a87b588c6a2182c0ec241fa506f0",
+      "bytes": 77688,
+      "approvedColors": [
+        "#854d47",
+        "#456340"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "05-f-action",
+      "path": "assets/contest/bodies/05-f-action.webp",
+      "kind": "body",
+      "contest": "05",
+      "gender": "F",
+      "pose": "action",
+      "family": "S",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.384943,
+          0.030354
+        ],
+        "neckWidth": 0.136364,
+        "foot": [
+          0.40625,
+          0.989882
+        ]
+      },
+      "maskPath": "assets/contest/masks/05-f-action.png",
+      "grade": "A",
+      "width": 352,
+      "height": 593,
+      "sha256": "7069f685abf3d0d68a1c25ed18c223bc167fb20df43003a113184140ca4a1603",
+      "bytes": 77390,
+      "approvedColors": [
+        "#544a80",
+        "#336959"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "05-f-neutral",
+      "path": "assets/contest/bodies/05-f-neutral.webp",
+      "kind": "body",
+      "contest": "05",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "S",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.498195,
+          0.033613
+        ],
+        "neckWidth": 0.184116,
+        "foot": [
+          0.527076,
+          0.989916
+        ]
+      },
+      "maskPath": "assets/contest/masks/05-f-neutral.png",
+      "grade": "A",
+      "width": 277,
+      "height": 595,
+      "sha256": "6358d98e69a9bf5d4c9567f0ac4bb15227e2f7470cffa138146232a3d0befea2",
+      "bytes": 72482,
+      "approvedColors": [
+        "#544a80",
+        "#336959"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "05-m-action",
+      "path": "assets/contest/bodies/05-m-action.webp",
+      "kind": "body",
+      "contest": "05",
+      "gender": "M",
+      "pose": "action",
+      "family": "S",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.360947,
+          0.032203
+        ],
+        "neckWidth": 0.150888,
+        "foot": [
+          0.400888,
+          0.988136
+        ]
+      },
+      "maskPath": "assets/contest/masks/05-m-action.png",
+      "grade": "A",
+      "width": 338,
+      "height": 590,
+      "sha256": "0d3b7281ae7becd13b45709c35226f1e5d04477f090eb75081161eddca52c5c6",
+      "bytes": 73012,
+      "approvedColors": [
+        "#592e73",
+        "#306657"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "05-m-neutral",
+      "path": "assets/contest/bodies/05-m-neutral.webp",
+      "kind": "body",
+      "contest": "05",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "S",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.487132,
+          0.033841
+        ],
+        "neckWidth": 0.205882,
+        "foot": [
+          0.53125,
+          0.988156
+        ]
+      },
+      "maskPath": "assets/contest/masks/05-m-neutral.png",
+      "grade": "A",
+      "width": 272,
+      "height": 591,
+      "sha256": "2b862323670afb50ec782297d3ef4445ead6bd8c5a7ae70c63a8978175a9864b",
+      "bytes": 68644,
+      "approvedColors": [
+        "#592e73",
+        "#306657"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "06-f-action",
+      "path": "assets/contest/bodies/06-f-action.webp",
+      "kind": "body",
+      "contest": "06",
+      "gender": "F",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.368732,
+          0.033784
+        ],
+        "neckWidth": 0.162242,
+        "foot": [
+          0.39233,
+          0.989865
+        ]
+      },
+      "grade": "A",
+      "width": 339,
+      "height": 592,
+      "sha256": "c7cf18049a00903d77ad8bc0a472a91105b6e05780025264acab9780cf86e701",
+      "bytes": 74392
+    },
+    {
+      "id": "06-f-neutral",
+      "path": "assets/contest/bodies/06-f-neutral.webp",
+      "kind": "body",
+      "contest": "06",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.467925,
+          0.033784
+        ],
+        "neckWidth": 0.207547,
+        "foot": [
+          0.498113,
+          0.989865
+        ]
+      },
+      "grade": "A",
+      "width": 265,
+      "height": 592,
+      "sha256": "78bce36e7468c9fdb47cf285e278b8e5e10d254764780296e1ddfe985978680d",
+      "bytes": 68800
+    },
+    {
+      "id": "06-m-action",
+      "path": "assets/contest/bodies/06-m-action.webp",
+      "kind": "body",
+      "contest": "06",
+      "gender": "M",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.378655,
+          0.034014
+        ],
+        "neckWidth": 0.157895,
+        "foot": [
+          0.415205,
+          0.989796
+        ]
+      },
+      "maskPath": "assets/contest/masks/06-m-action.png",
+      "grade": "A",
+      "width": 342,
+      "height": 588,
+      "sha256": "e1a376c8318028b8de93e0a100dfbb676cd5c5db6e018e49155d4980f26f8775",
+      "bytes": 75580,
+      "approvedColors": [
+        "#694a4f",
+        "#335975"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "06-m-neutral",
+      "path": "assets/contest/bodies/06-m-neutral.webp",
+      "kind": "body",
+      "contest": "06",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.488722,
+          0.032313
+        ],
+        "neckWidth": 0.191729,
+        "foot": [
+          0.528195,
+          0.989796
+        ]
+      },
+      "maskPath": "assets/contest/masks/06-m-neutral.png",
+      "grade": "A",
+      "width": 266,
+      "height": 588,
+      "sha256": "c6ddfefe4f5393724c109e72fe398aeaeade04b9d5c254a59deccf29adaf1ec7",
+      "bytes": 71036,
+      "approvedColors": [
+        "#694a4f",
+        "#335975"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "07-f-action",
+      "path": "assets/contest/bodies/07-f-action.webp",
+      "kind": "body",
+      "contest": "07",
+      "gender": "F",
+      "pose": "action",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.342618,
+          0.031667
+        ],
+        "neckWidth": 0.158774,
+        "foot": [
+          0.364903,
+          0.99
+        ]
+      },
+      "maskPath": "assets/contest/masks/07-f-action.png",
+      "grade": "A",
+      "width": 359,
+      "height": 600,
+      "sha256": "28cc47cfe38ce7924ecfd53f451e54d5bd8af6d187b722f9227577989347fc91",
+      "bytes": 78336,
+      "approvedColors": [
+        "#474a75",
+        "#7a454f"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "07-f-neutral",
+      "path": "assets/contest/bodies/07-f-neutral.webp",
+      "kind": "body",
+      "contest": "07",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.459559,
+          0.034884
+        ],
+        "neckWidth": 0.209559,
+        "foot": [
+          0.487132,
+          0.990033
+        ]
+      },
+      "maskPath": "assets/contest/masks/07-f-neutral.png",
+      "grade": "A",
+      "width": 272,
+      "height": 602,
+      "sha256": "8d372ca0b96019044538a68ce9449e61a5cddd92215232bc47b3a71c107d9d3b",
+      "bytes": 70730,
+      "approvedColors": [
+        "#474a75",
+        "#7a454f"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "07-m-action",
+      "path": "assets/contest/bodies/07-m-action.webp",
+      "kind": "body",
+      "contest": "07",
+      "gender": "M",
+      "pose": "action",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.356183,
+          0.033557
+        ],
+        "neckWidth": 0.139785,
+        "foot": [
+          0.385753,
+          0.989933
+        ]
+      },
+      "maskPath": "assets/contest/masks/07-m-action.png",
+      "grade": "A",
+      "width": 372,
+      "height": 596,
+      "sha256": "c2a02c8bfd07d0411ae8b94465c07c366403f1e20ff45b63ce881fdf3bafc4b7",
+      "bytes": 76714,
+      "approvedColors": [
+        "#4a6645",
+        "#664045"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "07-m-neutral",
+      "path": "assets/contest/bodies/07-m-neutral.webp",
+      "kind": "body",
+      "contest": "07",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.498148,
+          0.030303
+        ],
+        "neckWidth": 0.192593,
+        "foot": [
+          0.524074,
+          0.989899
+        ]
+      },
+      "maskPath": "assets/contest/masks/07-m-neutral.png",
+      "grade": "A",
+      "width": 270,
+      "height": 594,
+      "sha256": "55538432c0b04681dba6b2b9faace64a2a8bc9894dfaeba885bbd2ee62d02894",
+      "bytes": 69384,
+      "approvedColors": [
+        "#4a6645",
+        "#664045"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "08-f-action",
+      "path": "assets/contest/bodies/08-f-action.webp",
+      "kind": "body",
+      "contest": "08",
+      "gender": "F",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.317439,
+          0.035413
+        ],
+        "neckWidth": 0.163488,
+        "foot": [
+          0.36376,
+          0.989882
+        ]
+      },
+      "grade": "B",
+      "width": 367,
+      "height": 593,
+      "sha256": "b2c21299b65af5b91439a2965bdb33efa9bd8b7eeadf745429948f57ecd127bf",
+      "bytes": 79214
+    },
+    {
+      "id": "08-f-neutral",
+      "path": "assets/contest/bodies/08-f-neutral.webp",
+      "kind": "body",
+      "contest": "08",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.453358,
+          0.035473
+        ],
+        "neckWidth": 0.223881,
+        "foot": [
+          0.550373,
+          0.989865
+        ]
+      },
+      "grade": "B",
+      "width": 268,
+      "height": 592,
+      "sha256": "a3705da68b073eae46fe5baeff2483842a5b93f0ecd3b16f35e6bff03bafcce8",
+      "bytes": 76282
+    },
+    {
+      "id": "08-m-action",
+      "path": "assets/contest/bodies/08-m-action.webp",
+      "kind": "body",
+      "contest": "08",
+      "gender": "M",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.354037,
+          0.034072
+        ],
+        "neckWidth": 0.208075,
+        "foot": [
+          0.416149,
+          0.988075
+        ]
+      },
+      "grade": "B",
+      "width": 322,
+      "height": 587,
+      "sha256": "884219de3d7247344a120471f1558f1304a8b3d3d53f9e6b6c536f6aae10751b",
+      "bytes": 77096
+    },
+    {
+      "id": "08-m-neutral",
+      "path": "assets/contest/bodies/08-m-neutral.webp",
+      "kind": "body",
+      "contest": "08",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.460573,
+          0.034072
+        ],
+        "neckWidth": 0.243728,
+        "foot": [
+          0.539427,
+          0.988075
+        ]
+      },
+      "grade": "B",
+      "width": 279,
+      "height": 587,
+      "sha256": "5d4f0f07313472c97b6f6e94817dba0d22ec96f6c58d919cb32fadca6d0d9c77",
+      "bytes": 78748
+    },
+    {
+      "id": "09-f-action",
+      "path": "assets/contest/bodies/09-f-action.webp",
+      "kind": "body",
+      "contest": "09",
+      "gender": "F",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.38209,
+          0.033841
+        ],
+        "neckWidth": 0.176119,
+        "foot": [
+          0.438806,
+          0.988156
+        ]
+      },
+      "grade": "B",
+      "width": 335,
+      "height": 591,
+      "sha256": "51b39f143de773740e092fbd4c8b8425f5575698d090dc9de0e38e952f8ede18",
+      "bytes": 85016
+    },
+    {
+      "id": "09-f-neutral",
+      "path": "assets/contest/bodies/09-f-neutral.webp",
+      "kind": "body",
+      "contest": "09",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.421429,
+          0.033841
+        ],
+        "neckWidth": 0.203571,
+        "foot": [
+          0.5375,
+          0.988156
+        ]
+      },
+      "grade": "B",
+      "width": 280,
+      "height": 591,
+      "sha256": "da20f6c6ffd869e442e36830de29361f30eadebebb7422be2ea097aa6cddfb05",
+      "bytes": 83614
+    },
+    {
+      "id": "09-m-action",
+      "path": "assets/contest/bodies/09-m-action.webp",
+      "kind": "body",
+      "contest": "09",
+      "gender": "M",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.357367,
+          0.034904
+        ],
+        "neckWidth": 0.166144,
+        "foot": [
+          0.384013,
+          0.989529
+        ]
+      },
+      "grade": "B",
+      "width": 319,
+      "height": 573,
+      "sha256": "5fa32086fe5f2c215f112904b19a5bcc8c6252b2cbc589b25aebdd56d79db448",
+      "bytes": 70728
+    },
+    {
+      "id": "09-m-neutral",
+      "path": "assets/contest/bodies/09-m-neutral.webp",
+      "kind": "body",
+      "contest": "09",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.475564,
+          0.034843
+        ],
+        "neckWidth": 0.203008,
+        "foot": [
+          0.531955,
+          0.989547
+        ]
+      },
+      "grade": "B",
+      "width": 266,
+      "height": 574,
+      "sha256": "37a9a3e7fb02728c2a55e78578fb336a5b03e0badf2a7c22d68edb2b9fd6b8fa",
+      "bytes": 72602
+    },
+    {
+      "id": "10-f-action",
+      "path": "assets/contest/bodies/10-f-action.webp",
+      "kind": "body",
+      "contest": "10",
+      "gender": "F",
+      "pose": "action",
+      "family": "C",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.388535,
+          0.031206
+        ],
+        "neckWidth": 0.149682,
+        "foot": [
+          0.437898,
+          0.988652
+        ],
+        "hand": [
+          0.8726,
+          0.2199
+        ]
+      },
+      "maskPath": "assets/contest/masks/10-f-action.png",
+      "grade": "A",
+      "width": 314,
+      "height": 705,
+      "sha256": "0f3b056fd23ee52b6773568b89acfb13d8b2e2f9f1fe3c13c5b66d9dc387188b",
+      "bytes": 79550,
+      "approvedColors": [
+        "#7b4f82"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "10-f-finish",
+      "path": "assets/contest/bodies/10-f-finish.webp",
+      "kind": "body",
+      "contest": "10",
+      "gender": "F",
+      "pose": "finish",
+      "family": "C",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.279043,
+          0.031294
+        ],
+        "neckWidth": 0.109339,
+        "foot": [
+          0.313212,
+          0.991465
+        ],
+        "hand": [
+          0.8861,
+          0.0967
+        ]
+      },
+      "maskPath": "assets/contest/masks/10-f-finish.png",
+      "grade": "A",
+      "width": 439,
+      "height": 703,
+      "sha256": "3ac03707da6363e63a839e3a5976960a53689c1edc6737f7e5ea4f5ae30153fb",
+      "bytes": 89824,
+      "approvedColors": [
+        "#7b4f82"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "10-f-neutral",
+      "path": "assets/contest/bodies/10-f-neutral.webp",
+      "kind": "body",
+      "contest": "10",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "C",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.467925,
+          0.03125
+        ],
+        "neckWidth": 0.177358,
+        "foot": [
+          0.522642,
+          0.990057
+        ]
+      },
+      "maskPath": "assets/contest/masks/10-f-neutral.png",
+      "grade": "A",
+      "width": 265,
+      "height": 704,
+      "sha256": "c56e32fe30fdf44d3e8e69d680f68dc13e040609c2ef7c54744d8bfa3785a014",
+      "bytes": 78874,
+      "approvedColors": [
+        "#7b4f82"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "10-m-action",
+      "path": "assets/contest/bodies/10-m-action.webp",
+      "kind": "body",
+      "contest": "10",
+      "gender": "M",
+      "pose": "action",
+      "family": "C",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.453968,
+          0.031474
+        ],
+        "neckWidth": 0.149206,
+        "foot": [
+          0.490476,
+          0.991416
+        ],
+        "hand": [
+          0.8571,
+          0.1917
+        ]
+      },
+      "maskPath": "assets/contest/masks/10-m-action.png",
+      "grade": "A",
+      "width": 315,
+      "height": 699,
+      "sha256": "2a363888fdbb7c484ac83a0a7826b1d4616ce41f92be4568f50a993770d846ee",
+      "bytes": 91818,
+      "approvedColors": [
+        "#386c5d"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "10-m-finish",
+      "path": "assets/contest/bodies/10-m-finish.webp",
+      "kind": "body",
+      "contest": "10",
+      "gender": "M",
+      "pose": "finish",
+      "family": "C",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.397839,
+          0.02983
+        ],
+        "neckWidth": 0.090373,
+        "foot": [
+          0.424361,
+          0.991477
+        ],
+        "hand": [
+          0.9018,
+          0.0611
+        ]
+      },
+      "maskPath": "assets/contest/masks/10-m-finish.png",
+      "grade": "A",
+      "width": 509,
+      "height": 704,
+      "sha256": "b0389c290366e6e49beef9329162ca5178c284597f1f897c001f3951d7a4941d",
+      "bytes": 106418,
+      "approvedColors": [
+        "#386c5d"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "10-m-neutral",
+      "path": "assets/contest/bodies/10-m-neutral.webp",
+      "kind": "body",
+      "contest": "10",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "C",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.5,
+          0.031429
+        ],
+        "neckWidth": 0.166134,
+        "foot": [
+          0.546326,
+          0.991429
+        ]
+      },
+      "maskPath": "assets/contest/masks/10-m-neutral.png",
+      "grade": "A",
+      "width": 313,
+      "height": 700,
+      "sha256": "83c456834059fccec3420cc3464b313ff3f6544b7f753043823bb7ae6626e0c1",
+      "bytes": 88344,
+      "approvedColors": [
+        "#386c5d"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "11-f-action",
+      "path": "assets/contest/bodies/11-f-action.webp",
+      "kind": "body",
+      "contest": "11",
+      "gender": "F",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.408555,
+          0.033784
+        ],
+        "neckWidth": 0.141593,
+        "foot": [
+          0.441003,
+          0.988176
+        ]
+      },
+      "grade": "B",
+      "width": 339,
+      "height": 592,
+      "sha256": "f3051189a4a4e68b57ced1d9bf78df861e21d2d39ed6e665fe6487b987d1c1c9",
+      "bytes": 85154
+    },
+    {
+      "id": "11-f-neutral",
+      "path": "assets/contest/bodies/11-f-neutral.webp",
+      "kind": "body",
+      "contest": "11",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.480072,
+          0.033784
+        ],
+        "neckWidth": 0.173913,
+        "foot": [
+          0.548913,
+          0.988176
+        ]
+      },
+      "grade": "B",
+      "width": 276,
+      "height": 592,
+      "sha256": "2b458664d2921a8555fb3d6addccb76d9ae0cf7c7b39ac56b7569ab38ebc50ff",
+      "bytes": 84516
+    },
+    {
+      "id": "11-m-action",
+      "path": "assets/contest/bodies/11-m-action.webp",
+      "kind": "body",
+      "contest": "11",
+      "gender": "M",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.350153,
+          0.032368
+        ],
+        "neckWidth": 0.207951,
+        "foot": [
+          0.41896,
+          0.989779
+        ]
+      },
+      "grade": "B",
+      "width": 327,
+      "height": 587,
+      "sha256": "f748191e1678c807bf68961b8eb115b39e4718f9b21b3557c43ae79b71be0f23",
+      "bytes": 87198
+    },
+    {
+      "id": "11-m-neutral",
+      "path": "assets/contest/bodies/11-m-neutral.webp",
+      "kind": "body",
+      "contest": "11",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.477966,
+          0.032258
+        ],
+        "neckWidth": 0.220339,
+        "foot": [
+          0.544068,
+          0.988115
+        ]
+      },
+      "grade": "B",
+      "width": 295,
+      "height": 589,
+      "sha256": "3e311002f05b73166e6efdcf2aff408e36f9c73d0c10c8965359550840126ed3",
+      "bytes": 87564
+    },
+    {
+      "id": "12-f-action",
+      "path": "assets/contest/bodies/12-f-action.webp",
+      "kind": "body",
+      "contest": "12",
+      "gender": "F",
+      "pose": "action",
+      "family": "R",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.415954,
+          0.034826
+        ],
+        "neckWidth": 0.150997,
+        "foot": [
+          0.539886,
+          0.988391
+        ],
+        "hand": [
+          0.9174,
+          0.3284
+        ],
+        "mount": [
+          0.3533,
+          0.5705
+        ]
+      },
+      "maskPath": "assets/contest/masks/12-f-action.png",
+      "grade": "B",
+      "width": 351,
+      "height": 603,
+      "sha256": "9b878d93b7c8d3fc93f00f41d0bc1f0a31ea9684edacf51fa89e52adae3673ef",
+      "bytes": 77996,
+      "heightScale": 0.859,
+      "rideCompatible": true,
+      "approvedColors": [
+        "#3d7169"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "12-f-finish",
+      "path": "assets/contest/bodies/12-f-finish.webp",
+      "kind": "body",
+      "contest": "12",
+      "gender": "F",
+      "pose": "finish",
+      "family": "R",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.517582,
+          0.032203
+        ],
+        "neckWidth": 0.127473,
+        "foot": [
+          0.396703,
+          0.989831
+        ],
+        "hand": [
+          0.9209,
+          0.3034
+        ],
+        "mount": [
+          0.2747,
+          0.5525
+        ]
+      },
+      "maskPath": "assets/contest/masks/12-f-finish.png",
+      "grade": "B",
+      "width": 455,
+      "height": 590,
+      "sha256": "dbd49c6461e3a3666623a750f7e5025fe78eaeb86a49027fec743266b6db6d52",
+      "bytes": 84118,
+      "heightScale": 0.8405,
+      "rideCompatible": true,
+      "approvedColors": [
+        "#3d7169"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "12-f-neutral",
+      "path": "assets/contest/bodies/12-f-neutral.webp",
+      "kind": "body",
+      "contest": "12",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "R",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.46337,
+          0.031339
+        ],
+        "neckWidth": 0.212454,
+        "foot": [
+          0.52381,
+          0.991453
+        ]
+      },
+      "maskPath": "assets/contest/masks/12-f-neutral.png",
+      "grade": "A",
+      "width": 273,
+      "height": 702,
+      "sha256": "56c4de3795faa2f563c6251478f71e844dd301a193ee64a982366dd49fd0eca4",
+      "bytes": 83760,
+      "approvedColors": [
+        "#3d7169"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "12-m-action",
+      "path": "assets/contest/bodies/12-m-action.webp",
+      "kind": "body",
+      "contest": "12",
+      "gender": "M",
+      "pose": "action",
+      "family": "R",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.405523,
+          0.031898
+        ],
+        "neckWidth": 0.174419,
+        "foot": [
+          0.501453,
+          0.990431
+        ],
+        "hand": [
+          0.8983,
+          0.3748
+        ],
+        "mount": [
+          0.2587,
+          0.5853
+        ]
+      },
+      "grade": "B",
+      "width": 344,
+      "height": 627,
+      "sha256": "9c8cc36d92562ca6afbd6c5390f00aa91b16cfecc73fb5a7ad124abbbd1d6e4e",
+      "bytes": 84432,
+      "heightScale": 0.8894,
+      "rideCompatible": true
+    },
+    {
+      "id": "12-m-finish",
+      "path": "assets/contest/bodies/12-m-finish.webp",
+      "kind": "body",
+      "contest": "12",
+      "gender": "M",
+      "pose": "finish",
+      "family": "R",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.471963,
+          0.034202
+        ],
+        "neckWidth": 0.151869,
+        "foot": [
+          0.346963,
+          0.988599
+        ],
+        "hand": [
+          0.9112,
+          0.342
+        ],
+        "mount": [
+          0.2009,
+          0.5423
+        ]
+      },
+      "grade": "B",
+      "width": 428,
+      "height": 614,
+      "sha256": "3eb6bce332d67cf9213b6e4e8932cd746ca006f5b0f29885fb7cc5d4bccdb961",
+      "bytes": 88260,
+      "heightScale": 0.8709,
+      "rideCompatible": true
+    },
+    {
+      "id": "12-m-neutral",
+      "path": "assets/contest/bodies/12-m-neutral.webp",
+      "kind": "body",
+      "contest": "12",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "R",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.478964,
+          0.029787
+        ],
+        "neckWidth": 0.197411,
+        "foot": [
+          0.508091,
+          0.992908
+        ]
+      },
+      "grade": "A",
+      "width": 309,
+      "height": 705,
+      "sha256": "e94979b23163d2ab3f948091c873bd6240c8f9f3ab12b13f6a94b5335a1c630e",
+      "bytes": 95098
+    },
+    {
+      "id": "13-f-action",
+      "path": "assets/contest/bodies/13-f-action.webp",
+      "kind": "body",
+      "contest": "13",
+      "gender": "F",
+      "pose": "action",
+      "family": "S",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.37069,
+          0.033956
+        ],
+        "neckWidth": 0.123563,
+        "foot": [
+          0.405172,
+          0.989813
+        ]
+      },
+      "grade": "B",
+      "width": 348,
+      "height": 589,
+      "sha256": "460134e20927805bfedf8bc906386f8748e049e656119a96fc948a103f84cacc",
+      "bytes": 78216
+    },
+    {
+      "id": "13-f-neutral",
+      "path": "assets/contest/bodies/13-f-neutral.webp",
+      "kind": "body",
+      "contest": "13",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "S",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.477186,
+          0.032313
+        ],
+        "neckWidth": 0.159696,
+        "foot": [
+          0.558935,
+          0.989796
+        ]
+      },
+      "grade": "B",
+      "width": 263,
+      "height": 588,
+      "sha256": "6ea46d042b746e4c0f59f0532d48b290bde84186991d2bb8b7b89d10061f1027",
+      "bytes": 77782
+    },
+    {
+      "id": "13-m-action",
+      "path": "assets/contest/bodies/13-m-action.webp",
+      "kind": "body",
+      "contest": "13",
+      "gender": "M",
+      "pose": "action",
+      "family": "S",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.357812,
+          0.032423
+        ],
+        "neckWidth": 0.15625,
+        "foot": [
+          0.407813,
+          0.989761
+        ]
+      },
+      "grade": "B",
+      "width": 320,
+      "height": 586,
+      "sha256": "786791125207013e786c447c91e8ef9ff0353743736e68bbc46415792b1264e4",
+      "bytes": 74640
+    },
+    {
+      "id": "13-m-neutral",
+      "path": "assets/contest/bodies/13-m-neutral.webp",
+      "kind": "body",
+      "contest": "13",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "S",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.490842,
+          0.032423
+        ],
+        "neckWidth": 0.201465,
+        "foot": [
+          0.554945,
+          0.989761
+        ]
+      },
+      "grade": "B",
+      "width": 273,
+      "height": 586,
+      "sha256": "20afee24c9fc83d6ece2521f4cd860bbb2f42baa004207264edf65ec7bf36469",
+      "bytes": 78818
+    },
+    {
+      "id": "body-alt-a-f-action",
+      "path": "assets/contest/bodies/body-alt-a-f-action.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "action",
+      "family": "A",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.290646,
+          0.033033
+        ],
+        "neckWidth": 0.120267,
+        "foot": [
+          0.347439,
+          0.990991
+        ],
+        "hand": [
+          0.93,
+          0.1
+        ]
+      },
+      "grade": "A",
+      "width": 449,
+      "height": 666,
+      "sha256": "7e2eef77e1d21e56980bc851f377968777cb9cf575e371ae62f6bbfaeb581292",
+      "bytes": 85426
+    },
+    {
+      "id": "body-alt-a-f-finish",
+      "path": "assets/contest/bodies/body-alt-a-f-finish.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "finish",
+      "family": "A",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.319338,
+          0.033033
+        ],
+        "neckWidth": 0.137405,
+        "foot": [
+          0.386768,
+          0.990991
+        ],
+        "hand": [
+          0.88,
+          0.43
+        ]
+      },
+      "grade": "A",
+      "width": 393,
+      "height": 666,
+      "sha256": "3fa64102850fdf676994dd9dbd977cd0998f570f9d577920df381589a6566c16",
+      "bytes": 89182
+    },
+    {
+      "id": "body-alt-a-f-neutral",
+      "path": "assets/contest/bodies/body-alt-a-f-neutral.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "A",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.440767,
+          0.033033
+        ],
+        "neckWidth": 0.188153,
+        "foot": [
+          0.5,
+          0.990991
+        ]
+      },
+      "grade": "A",
+      "width": 287,
+      "height": 666,
+      "sha256": "8e77489a2bc771f6681751eac99eda1f15babde0b57229b8c1f5c3d57a540d1e",
+      "bytes": 84264
+    },
+    {
+      "id": "body-alt-a-m-action",
+      "path": "assets/contest/bodies/body-alt-a-m-action.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "action",
+      "family": "A",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.334012,
+          0.034024
+        ],
+        "neckWidth": 0.112016,
+        "foot": [
+          0.354379,
+          0.989645
+        ],
+        "hand": [
+          0.93,
+          0.1
+        ]
+      },
+      "grade": "A",
+      "width": 491,
+      "height": 676,
+      "sha256": "d6ad96d9582513784c2c51606b6c778a3f715ae55cb6e2032e82ac43a0ddb24b",
+      "bytes": 103424
+    },
+    {
+      "id": "body-alt-a-m-finish",
+      "path": "assets/contest/bodies/body-alt-a-m-finish.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "finish",
+      "family": "A",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.410539,
+          0.032544
+        ],
+        "neckWidth": 0.132353,
+        "foot": [
+          0.452206,
+          0.989645
+        ],
+        "hand": [
+          0.88,
+          0.43
+        ]
+      },
+      "grade": "A",
+      "width": 408,
+      "height": 676,
+      "sha256": "46fe173607979cee1c5c3855702d78b4a99c808f9e6c7ba7460e9eaa27271b2d",
+      "bytes": 106044
+    },
+    {
+      "id": "body-alt-a-m-neutral",
+      "path": "assets/contest/bodies/body-alt-a-m-neutral.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "A",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.448553,
+          0.034074
+        ],
+        "neckWidth": 0.173633,
+        "foot": [
+          0.495177,
+          0.98963
+        ]
+      },
+      "grade": "A",
+      "width": 311,
+      "height": 675,
+      "sha256": "7a9068a532307335f6420652b757d7ef30a3441505e66d864991afbe6dea67d9",
+      "bytes": 99706
+    },
+    {
+      "id": "body-alt-c-f-action",
+      "path": "assets/contest/bodies/body-alt-c-f-action.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "action",
+      "family": "C",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.486025,
+          0.039492
+        ],
+        "neckWidth": 0.142857,
+        "foot": [
+          0.540373,
+          0.988717
+        ],
+        "hand": [
+          0.86,
+          0.17
+        ]
+      },
+      "grade": "B",
+      "width": 322,
+      "height": 709,
+      "sha256": "5e8c488d3e3e62317d173e8cd4053a47e7450a9f4d0037940bf7e9e142a8c180",
+      "bytes": 103758
+    },
+    {
+      "id": "body-alt-c-f-finish",
+      "path": "assets/contest/bodies/body-alt-c-f-finish.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "finish",
+      "family": "C",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.331579,
+          0.038136
+        ],
+        "neckWidth": 0.096842,
+        "foot": [
+          0.366316,
+          0.987288
+        ],
+        "hand": [
+          0.94,
+          0.12
+        ]
+      },
+      "grade": "B",
+      "width": 475,
+      "height": 708,
+      "sha256": "7ff13563614dfc8e77e782c52af254ca63c74af912acaff5ae804de2d7f6110e",
+      "bytes": 112306
+    },
+    {
+      "id": "body-alt-c-f-neutral",
+      "path": "assets/contest/bodies/body-alt-c-f-neutral.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "C",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.478723,
+          0.041667
+        ],
+        "neckWidth": 0.139818,
+        "foot": [
+          0.530395,
+          0.976389
+        ]
+      },
+      "grade": "B",
+      "width": 329,
+      "height": 720,
+      "sha256": "36aeb87f8060f8aefe2ccbcefad74a6e256efa0191d6c4df3d539a8437e74c58",
+      "bytes": 103316
+    },
+    {
+      "id": "body-alt-c-m-action",
+      "path": "assets/contest/bodies/body-alt-c-m-action.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "action",
+      "family": "C",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.441538,
+          0.034024
+        ],
+        "neckWidth": 0.178462,
+        "foot": [
+          0.515385,
+          0.989645
+        ],
+        "hand": [
+          0.86,
+          0.17
+        ]
+      },
+      "grade": "B",
+      "width": 325,
+      "height": 676,
+      "sha256": "230a2bcee497a3ec91b3f5d3059a54d653f1760d2d2c2725ea3c737c723773ae",
+      "bytes": 96528
+    },
+    {
+      "id": "body-alt-c-m-finish",
+      "path": "assets/contest/bodies/body-alt-c-m-finish.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "finish",
+      "family": "C",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.307312,
+          0.034024
+        ],
+        "neckWidth": 0.114625,
+        "foot": [
+          0.365613,
+          0.989645
+        ],
+        "hand": [
+          0.94,
+          0.12
+        ]
+      },
+      "grade": "B",
+      "width": 506,
+      "height": 676,
+      "sha256": "619017550312e45c14ea65734642ea574a97285a6bf72c97206f115057b15423",
+      "bytes": 108042
+    },
+    {
+      "id": "body-alt-c-m-neutral",
+      "path": "assets/contest/bodies/body-alt-c-m-neutral.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "C",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.460784,
+          0.034024
+        ],
+        "neckWidth": 0.186275,
+        "foot": [
+          0.537582,
+          0.989645
+        ]
+      },
+      "grade": "B",
+      "width": 306,
+      "height": 676,
+      "sha256": "b52a08f30ec202f418c5e6bcfda809dab1d038ab10210669e341aae20fc21213",
+      "bytes": 96470
+    },
+    {
+      "id": "body-alt-r-f-action",
+      "path": "assets/contest/bodies/body-alt-r-f-action.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "action",
+      "family": "R",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.352785,
+          0.032308
+        ],
+        "neckWidth": 0.151194,
+        "foot": [
+          0.506631,
+          0.990769
+        ],
+        "hand": [
+          0.88,
+          0.38
+        ],
+        "mount": [
+          0.45,
+          0.54
+        ]
+      },
+      "grade": "B",
+      "width": 377,
+      "height": 650,
+      "sha256": "96dd9662261d1567888a2fec1edd5dbebe584b727bdd3492d84a5cc30b356423",
+      "bytes": 96110,
+      "heightScale": 0.9517,
+      "rideCompatible": true
+    },
+    {
+      "id": "body-alt-r-f-finish",
+      "path": "assets/contest/bodies/body-alt-r-f-finish.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "finish",
+      "family": "R",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.454853,
+          0.033333
+        ],
+        "neckWidth": 0.126411,
+        "foot": [
+          0.18623,
+          0.988889
+        ],
+        "hand": [
+          0.9,
+          0.42
+        ],
+        "mount": [
+          0.38,
+          0.53
+        ]
+      },
+      "grade": "B",
+      "width": 443,
+      "height": 630,
+      "sha256": "7c8967c55b1ffd2fd5d8e420fc1561f1802b06b3e690ca70c312d1103ca00d28",
+      "bytes": 97708,
+      "heightScale": 0.9224,
+      "rideCompatible": true
+    },
+    {
+      "id": "body-alt-r-f-neutral",
+      "path": "assets/contest/bodies/body-alt-r-f-neutral.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "R",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.443262,
+          0.032211
+        ],
+        "neckWidth": 0.265957,
+        "foot": [
+          0.503546,
+          0.989751
+        ]
+      },
+      "grade": "B",
+      "width": 282,
+      "height": 683,
+      "sha256": "e0bbb6709af60d881ae74dece7714ff258201b5204d798ceacff18abf72eab5b",
+      "bytes": 96014
+    },
+    {
+      "id": "body-alt-r-m-action",
+      "path": "assets/contest/bodies/body-alt-r-m-action.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "action",
+      "family": "R",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.487047,
+          0.032313
+        ],
+        "neckWidth": 0.147668,
+        "foot": [
+          0.563472,
+          0.988095
+        ],
+        "hand": [
+          0.88,
+          0.38
+        ],
+        "mount": [
+          0.51,
+          0.55
+        ]
+      },
+      "grade": "B",
+      "width": 386,
+      "height": 588,
+      "sha256": "9dedab89c5dd6eafd31d8c450c36ead72270f3716570fc9837efd67c30cb146e",
+      "bytes": 98716,
+      "heightScale": 0.8448,
+      "rideCompatible": true
+    },
+    {
+      "id": "body-alt-r-m-finish",
+      "path": "assets/contest/bodies/body-alt-r-m-finish.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "finish",
+      "family": "R",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.525918,
+          0.035398
+        ],
+        "neckWidth": 0.168467,
+        "foot": [
+          0.470842,
+          0.987611
+        ],
+        "hand": [
+          0.9,
+          0.42
+        ],
+        "mount": [
+          0.42,
+          0.57
+        ]
+      },
+      "grade": "B",
+      "width": 463,
+      "height": 565,
+      "sha256": "290e25a2b53c3dd6ae016185e0c9ceef2640cb784835721873703d3b2e498ae9",
+      "bytes": 100480,
+      "heightScale": 0.8118,
+      "rideCompatible": true
+    },
+    {
+      "id": "body-alt-r-m-neutral",
+      "path": "assets/contest/bodies/body-alt-r-m-neutral.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "R",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.498428,
+          0.033046
+        ],
+        "neckWidth": 0.18239,
+        "foot": [
+          0.559748,
+          0.991379
+        ]
+      },
+      "grade": "B",
+      "width": 318,
+      "height": 696,
+      "sha256": "5c6199274b026dde0bc43f24d7b470de6c966f83a7da48dc89675288b1938f96",
+      "bytes": 108718
+    },
+    {
+      "id": "body-alt-s-f-action",
+      "path": "assets/contest/bodies/body-alt-s-f-action.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "action",
+      "family": "S",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.345938,
+          0.035461
+        ],
+        "neckWidth": 0.134454,
+        "foot": [
+          0.404762,
+          0.989362
+        ],
+        "hand": [
+          0.91,
+          0.3
+        ]
+      },
+      "grade": "A",
+      "width": 357,
+      "height": 564,
+      "sha256": "f4b83d36a80205991e992bd6c68102e9ed6ee6fd9efe21e7d7e5ef7c9be3de3f",
+      "bytes": 78340
+    },
+    {
+      "id": "body-alt-s-f-neutral",
+      "path": "assets/contest/bodies/body-alt-s-f-neutral.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "S",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.473684,
+          0.035461
+        ],
+        "neckWidth": 0.184211,
+        "foot": [
+          0.545113,
+          0.989362
+        ]
+      },
+      "grade": "A",
+      "width": 266,
+      "height": 564,
+      "sha256": "7619244fe5b0bb0859ac1cc2920ae95de057522ec72392d03b5b8652cd883a84",
+      "bytes": 76502
+    },
+    {
+      "id": "body-alt-s-m-action",
+      "path": "assets/contest/bodies/body-alt-s-m-action.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "action",
+      "family": "S",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.33795,
+          0.035714
+        ],
+        "neckWidth": 0.146814,
+        "foot": [
+          0.393352,
+          0.9875
+        ],
+        "hand": [
+          0.91,
+          0.3
+        ]
+      },
+      "grade": "A",
+      "width": 361,
+      "height": 560,
+      "sha256": "97c3cb6e9b41d0cb01cf1872c994868db809d9327a78d05d804444d778c54dc2",
+      "bytes": 74144
+    },
+    {
+      "id": "body-alt-s-m-neutral",
+      "path": "assets/contest/bodies/body-alt-s-m-neutral.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "S",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.465517,
+          0.035714
+        ],
+        "neckWidth": 0.206897,
+        "foot": [
+          0.54023,
+          0.9875
+        ]
+      },
+      "grade": "A",
+      "width": 261,
+      "height": 560,
+      "sha256": "abd5fe3583573cdf3e5dd9256c15864eb4cc54200e2d2e9c498c8632286cebf3",
+      "bytes": 73756
+    },
+    {
+      "id": "body-alt-t-f-action",
+      "path": "assets/contest/bodies/body-alt-t-f-action.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "action",
+      "family": "T",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.358904,
+          0.033808
+        ],
+        "neckWidth": 0.134247,
+        "foot": [
+          0.365753,
+          0.989324
+        ],
+        "hand": [
+          0.89,
+          0.2
+        ]
+      },
+      "grade": "A",
+      "width": 365,
+      "height": 562,
+      "sha256": "3cdd55420cea74112e21fc725afaedfd1f904e5ebfa317472e144fe3fe448542",
+      "bytes": 82740
+    },
+    {
+      "id": "body-alt-t-f-neutral",
+      "path": "assets/contest/bodies/body-alt-t-f-neutral.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.479323,
+          0.035461
+        ],
+        "neckWidth": 0.18797,
+        "foot": [
+          0.483083,
+          0.989362
+        ]
+      },
+      "grade": "A",
+      "width": 266,
+      "height": 564,
+      "sha256": "9b01df9535107280f72cdfb3237771f93968f7149e1e43fd8375eed6f92b6dca",
+      "bytes": 78298
+    },
+    {
+      "id": "body-alt-t-m-action",
+      "path": "assets/contest/bodies/body-alt-t-m-action.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "action",
+      "family": "T",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.31571,
+          0.034234
+        ],
+        "neckWidth": 0.151057,
+        "foot": [
+          0.39426,
+          0.987387
+        ],
+        "hand": [
+          0.89,
+          0.2
+        ]
+      },
+      "grade": "A",
+      "width": 331,
+      "height": 555,
+      "sha256": "136126206620634cc7c59a194b0a327ba9cd5ae6f7c279b417fd750343b2dffe",
+      "bytes": 73332
+    },
+    {
+      "id": "body-alt-t-m-neutral",
+      "path": "assets/contest/bodies/body-alt-t-m-neutral.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.466165,
+          0.034234
+        ],
+        "neckWidth": 0.191729,
+        "foot": [
+          0.552632,
+          0.987387
+        ]
+      },
+      "grade": "A",
+      "width": 266,
+      "height": 555,
+      "sha256": "340fbed5aac692c1b3ba0ff4044712b2169669977b9b367fe77a7d8fbb86692d",
+      "bytes": 73776
+    },
+    {
+      "id": "body-alt-w-f-action",
+      "path": "assets/contest/bodies/body-alt-w-f-action.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "action",
+      "family": "W",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.394172,
+          0.033043
+        ],
+        "neckWidth": 0.128834,
+        "foot": [
+          0.411043,
+          0.987826
+        ],
+        "hand": [
+          0.91,
+          0.39
+        ]
+      },
+      "grade": "B",
+      "width": 326,
+      "height": 575,
+      "sha256": "56f364ac19f5908470a7745d0eaa4e7bd0e917984aa43056a6a7a18e1ec3fb60",
+      "bytes": 71394
+    },
+    {
+      "id": "body-alt-w-f-neutral",
+      "path": "assets/contest/bodies/body-alt-w-f-neutral.webp",
+      "kind": "body",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.479323,
+          0.033043
+        ],
+        "neckWidth": 0.157895,
+        "foot": [
+          0.535714,
+          0.987826
+        ]
+      },
+      "grade": "B",
+      "width": 266,
+      "height": 575,
+      "sha256": "e01c1fd53d932c8fc81ad5710af3096f818bc881bc395e5a74faced0a004b58f",
+      "bytes": 71438
+    },
+    {
+      "id": "body-alt-w-m-action",
+      "path": "assets/contest/bodies/body-alt-w-m-action.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "action",
+      "family": "W",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.336826,
+          0.03351
+        ],
+        "neckWidth": 0.131737,
+        "foot": [
+          0.389222,
+          0.987654
+        ],
+        "hand": [
+          0.91,
+          0.39
+        ]
+      },
+      "grade": "B",
+      "width": 334,
+      "height": 567,
+      "sha256": "280c4150980ebd09d36fd48d73f1a231dea7b2f0af2a1d6bd4521013b85ab364",
+      "bytes": 71008
+    },
+    {
+      "id": "body-alt-w-m-neutral",
+      "path": "assets/contest/bodies/body-alt-w-m-neutral.webp",
+      "kind": "body",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.492647,
+          0.033333
+        ],
+        "neckWidth": 0.165441,
+        "foot": [
+          0.547794,
+          0.987719
+        ]
+      },
+      "grade": "B",
+      "width": 272,
+      "height": 570,
+      "sha256": "6fdf7be3e4a80091c29d96e58dccd7f9c05144385a818fe2189f5be97ce4451b",
+      "bytes": 72426
+    },
+    {
+      "id": "opp-f-01",
+      "path": "assets/contest/heads/opp-f-01.webp",
+      "kind": "head",
+      "gender": "F",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.549398,
+          0.954148
+        ],
+        "neckWidth": 0.281928
+      },
+      "grade": "B",
+      "width": 415,
+      "height": 458,
+      "sha256": "9dc4f8896f623db7bae98cb600fa74eb51df6a12c4f5e6a07b39322530e636cf",
+      "bytes": 80210
+    },
+    {
+      "id": "opp-f-02",
+      "path": "assets/contest/heads/opp-f-02.webp",
+      "kind": "head",
+      "gender": "F",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.542394,
+          0.956067
+        ],
+        "neckWidth": 0.279302
+      },
+      "grade": "A",
+      "width": 401,
+      "height": 478,
+      "sha256": "83e4370be58e464d453b5680e57a6b134fdbffc09392252f3763b7427d1335a7",
+      "bytes": 78344
+    },
+    {
+      "id": "opp-f-03",
+      "path": "assets/contest/heads/opp-f-03.webp",
+      "kind": "head",
+      "gender": "F",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.551316,
+          0.953586
+        ],
+        "neckWidth": 0.294737
+      },
+      "maskPath": "assets/contest/masks/opp-f-03-hair.png",
+      "grade": "B",
+      "width": 380,
+      "height": 474,
+      "sha256": "8b01b9d794e46be0b27c986624f52bac5f616b5d6bcd0f966e91f64045ddde4d",
+      "bytes": 69048,
+      "approvedColors": [
+        "#646d99",
+        "#895064"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "opp-f-04-backhair",
+      "path": "assets/contest/heads/opp-f-04-backhair.webp",
+      "kind": "back-hair",
+      "gender": "F",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.53,
+          0.53
+        ],
+        "neckWidth": 0.792405
+      },
+      "grade": "B",
+      "width": 395,
+      "height": 711,
+      "sha256": "c95a5de1c4d475d835bb92c0a05e8d6e37304d833294cbd50e55fe4b794c8c39",
+      "bytes": 146990,
+      "headId": "opp-f-04",
+      "scaleHeightToHead": 1.8
+    },
+    {
+      "id": "opp-f-04",
+      "path": "assets/contest/heads/opp-f-04.webp",
+      "kind": "head",
+      "gender": "F",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.538168,
+          0.956341
+        ],
+        "neckWidth": 0.315522
+      },
+      "grade": "B",
+      "width": 393,
+      "height": 481,
+      "sha256": "a8999427c17724bb12193b1ddce2627a1743cfe18ed316c6806902f3ecf8d9bf",
+      "bytes": 83668,
+      "backHairId": "opp-f-04-backhair"
+    },
+    {
+      "id": "opp-f-05-backhair",
+      "path": "assets/contest/heads/opp-f-05-backhair.webp",
+      "kind": "back-hair",
+      "gender": "F",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.53,
+          0.51
+        ],
+        "neckWidth": 0.867374
+      },
+      "grade": "B",
+      "width": 377,
+      "height": 711,
+      "sha256": "0ea3cc632b3a08bbfd3c714561b6329d82a46de939a325a5a97ccfa2dbd75a72",
+      "bytes": 129216,
+      "headId": "opp-f-05",
+      "scaleHeightToHead": 1.9
+    },
+    {
+      "id": "opp-f-05",
+      "path": "assets/contest/heads/opp-f-05.webp",
+      "kind": "head",
+      "gender": "F",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.53912,
+          0.956341
+        ],
+        "neckWidth": 0.298289
+      },
+      "grade": "B",
+      "width": 409,
+      "height": 481,
+      "sha256": "0fe60ef1f2b873bcda8f4b5cb6c7b2e248ff3c00f30ca2799b18067e6383edca",
+      "bytes": 83368,
+      "backHairId": "opp-f-05-backhair"
+    },
+    {
+      "id": "opp-f-06-backhair",
+      "path": "assets/contest/heads/opp-f-06-backhair.webp",
+      "kind": "back-hair",
+      "gender": "F",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.53,
+          0.52
+        ],
+        "neckWidth": 0.822281
+      },
+      "grade": "B",
+      "width": 377,
+      "height": 713,
+      "sha256": "f50055e6e8178b70e5a29e726ff243b78e083a32ea44ec82a37b4b2e7c84cb2b",
+      "bytes": 124902,
+      "headId": "opp-f-06",
+      "scaleHeightToHead": 1.83
+    },
+    {
+      "id": "opp-f-06",
+      "path": "assets/contest/heads/opp-f-06.webp",
+      "kind": "head",
+      "gender": "F",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.53,
+          0.947
+        ],
+        "neckWidth": 0.220109
+      },
+      "grade": "B",
+      "width": 368,
+      "height": 498,
+      "sha256": "de1b2811b289b3fa83d80941dc14cf428478c0d118324745bc98bbf037f9845e",
+      "bytes": 77690,
+      "backHairId": "opp-f-06-backhair",
+      "headHeightBasis": 0.97
+    },
+    {
+      "id": "opp-m-01",
+      "path": "assets/contest/heads/opp-m-01.webp",
+      "kind": "head",
+      "gender": "M",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.55814,
+          0.955789
+        ],
+        "neckWidth": 0.295349
+      },
+      "grade": "B",
+      "width": 430,
+      "height": 475,
+      "sha256": "b1cf9b890ae80445512f9c3c6b0831b42ec2704f20650d8a322b79e66bae03dd",
+      "bytes": 77858
+    },
+    {
+      "id": "opp-m-02",
+      "path": "assets/contest/heads/opp-m-02.webp",
+      "kind": "head",
+      "gender": "M",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.5358,
+          0.955882
+        ],
+        "neckWidth": 0.305489
+      },
+      "grade": "B",
+      "width": 419,
+      "height": 476,
+      "sha256": "ed4d8679714a03f84967429de0899ffad6fd1c2ec82ee14f525d4b43da59cc57",
+      "bytes": 83254
+    },
+    {
+      "id": "opp-m-03",
+      "path": "assets/contest/heads/opp-m-03.webp",
+      "kind": "head",
+      "gender": "M",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.51943,
+          0.955414
+        ],
+        "neckWidth": 0.321244
+      },
+      "maskPath": "assets/contest/masks/opp-m-03-hair.png",
+      "grade": "B",
+      "width": 386,
+      "height": 471,
+      "sha256": "f71b0e06e5d2773e19caf5a2add11f310673a9b7481e274fae2e890d6b08e89b",
+      "bytes": 65214,
+      "approvedColors": [
+        "#646d99",
+        "#895064"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "opp-m-04",
+      "path": "assets/contest/heads/opp-m-04.webp",
+      "kind": "head",
+      "gender": "M",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.5775,
+          0.956522
+        ],
+        "neckWidth": 0.3125
+      },
+      "grade": "B",
+      "width": 400,
+      "height": 483,
+      "sha256": "50eec13592feca0160f8b4df84969f0535395f4673701c7d781f5b4318167e1e",
+      "bytes": 74142,
+      "earStyle": "pointed"
+    },
+    {
+      "id": "opp-m-05",
+      "path": "assets/contest/heads/opp-m-05.webp",
+      "kind": "head",
+      "gender": "M",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.546703,
+          0.954825
+        ],
+        "neckWidth": 0.365385
+      },
+      "grade": "B",
+      "width": 364,
+      "height": 487,
+      "sha256": "db48b82f67875f7275cf6fcca946fb7f67587f974c300bcad149c29cf3bb6020",
+      "bytes": 65958,
+      "skinMaskPath": "assets/contest/masks/opp-m-05-skin.png",
+      "approvedSkinGains": [
+        0.86
+      ],
+      "skinCompatibleBodyIds": [
+        "03-m-neutral",
+        "03-m-action"
+      ],
+      "skinAlgorithm": "gain-mask-v1"
+    },
+    {
+      "id": "opp-m-06",
+      "path": "assets/contest/heads/opp-m-06.webp",
+      "kind": "head",
+      "gender": "M",
+      "variant": "opponent",
+      "anchor": {
+        "neck": [
+          0.52,
+          0.871
+        ],
+        "neckWidth": 0.39
+      },
+      "grade": "B",
+      "width": 400,
+      "height": 532,
+      "sha256": "a68cd451743fdddf4702e00c37b08524524ff83470a3c11dd6c00753277fc8fd",
+      "bytes": 86412,
+      "headHeightBasis": 0.9,
+      "hairStyle": "tied-back-integral"
+    },
+    {
+      "id": "player-f3-backhair",
+      "path": "assets/contest/heads/player-f3-backhair.webp",
+      "kind": "back-hair",
+      "gender": "F",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.53,
+          0.53
+        ],
+        "neckWidth": 0.540609
+      },
+      "grade": "B",
+      "width": 394,
+      "height": 690,
+      "sha256": "813e3bfc28ad4358b352aa7f6bfa372fd9ec5db0abf794223a571b0efadb75c2",
+      "bytes": 123884,
+      "scaleHeightToHead": 1.8
+    },
+    {
+      "id": "player-f3",
+      "path": "assets/contest/heads/player-f3.webp",
+      "kind": "head",
+      "gender": "F",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.536517,
+          0.954861
+        ],
+        "neckWidth": 0.258427
+      },
+      "grade": "B",
+      "width": 534,
+      "height": 576,
+      "sha256": "4c3793b540db03b31003272239ed747ed403a4c7bb2d7517846e67ef752c3c28",
+      "bytes": 119594,
+      "backHairId": "player-f3-backhair"
+    },
+    {
+      "id": "player-m3",
+      "path": "assets/contest/heads/player-m3.webp",
+      "kind": "head",
+      "gender": "M",
+      "variant": "player",
+      "anchor": {
+        "neck": [
+          0.549257,
+          0.958621
+        ],
+        "neckWidth": 0.267658
+      },
+      "grade": "B",
+      "width": 538,
+      "height": 580,
+      "sha256": "7500d618c07d2a7d6d5b2fbc248aa1e1d9639b3abde967c66b349d0f9a1cc35d",
+      "bytes": 114054
+    },
+    {
+      "id": "02-m-action-mask",
+      "path": "assets/contest/masks/02-m-action.png",
+      "kind": "mask",
+      "contest": "02",
+      "gender": "M",
+      "pose": "action",
+      "family": "A",
+      "variant": "player",
+      "grade": "A",
+      "width": 495,
+      "height": 696,
+      "sha256": "e8563b1fc738bc02b474c2b631cd3ffc98e638ffbd7eccba8de912d447485487",
+      "bytes": 5922,
+      "targetId": "02-m-action"
+    },
+    {
+      "id": "02-m-finish-mask",
+      "path": "assets/contest/masks/02-m-finish.png",
+      "kind": "mask",
+      "contest": "02",
+      "gender": "M",
+      "pose": "finish",
+      "family": "A",
+      "variant": "player",
+      "grade": "A",
+      "width": 551,
+      "height": 696,
+      "sha256": "470e35eceab72866dfc2e1fbc81c6bd3ed054874f14008bc759659b6cb0d8f1a",
+      "bytes": 6567,
+      "targetId": "02-m-finish"
+    },
+    {
+      "id": "02-m-neutral-mask",
+      "path": "assets/contest/masks/02-m-neutral.png",
+      "kind": "mask",
+      "contest": "02",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "A",
+      "variant": "player",
+      "grade": "A",
+      "width": 309,
+      "height": 696,
+      "sha256": "2015a0b363b617e1f3f405746a4f57c57756eb6957c9609342b7283cf51090bf",
+      "bytes": 5781,
+      "targetId": "02-m-neutral"
+    },
+    {
+      "id": "03-f-action-fabric-mask",
+      "path": "assets/contest/masks/03-f-action-fabric.png",
+      "kind": "mask",
+      "contest": "03",
+      "gender": "F",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 347,
+      "height": 587,
+      "sha256": "31194f8e93e568722ce73b5ae61848a84d4e544a4efb1e587d5f4bbd4b3cc7c0",
+      "bytes": 6697,
+      "channel": "fabric",
+      "targetId": "03-f-action"
+    },
+    {
+      "id": "03-f-neutral-fabric-mask",
+      "path": "assets/contest/masks/03-f-neutral-fabric.png",
+      "kind": "mask",
+      "contest": "03",
+      "gender": "F",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 262,
+      "height": 587,
+      "sha256": "2f574411fad222df84b4b9d25621aba19c47d62e702accf62b25c63168db053f",
+      "bytes": 8564,
+      "channel": "fabric",
+      "targetId": "03-f-neutral"
+    },
+    {
+      "id": "03-m-action-fabric-mask",
+      "path": "assets/contest/masks/03-m-action-fabric.png",
+      "kind": "mask",
+      "contest": "03",
+      "gender": "M",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 298,
+      "height": 582,
+      "sha256": "189163942673e3f7ea765869b135aefbe061e43a9a2179b1bc76bd517c700eda",
+      "bytes": 5946,
+      "channel": "fabric",
+      "targetId": "03-m-action"
+    },
+    {
+      "id": "03-m-action-skin-mask",
+      "path": "assets/contest/masks/03-m-action-skin.png",
+      "kind": "mask",
+      "gender": "M",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 298,
+      "height": 582,
+      "sha256": "22978f340e8ffe21f7e45db7ca0acce83bd55490202ccec48593abb5cdda6feb",
+      "bytes": 7477,
+      "channel": "skin",
+      "targetId": "03-m-action"
+    },
+    {
+      "id": "03-m-neutral-fabric-mask",
+      "path": "assets/contest/masks/03-m-neutral-fabric.png",
+      "kind": "mask",
+      "contest": "03",
+      "gender": "M",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 279,
+      "height": 582,
+      "sha256": "c49695f9266b844e7a5090c5e4512d868d66d0c0f4c575577406c6c4bc5fbba8",
+      "bytes": 5951,
+      "channel": "fabric",
+      "targetId": "03-m-neutral"
+    },
+    {
+      "id": "03-m-neutral-skin-mask",
+      "path": "assets/contest/masks/03-m-neutral-skin.png",
+      "kind": "mask",
+      "gender": "M",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 279,
+      "height": 582,
+      "sha256": "4082f68852748737e616e6b028fe0c35d00bba3a254fea580896d6978e234eb4",
+      "bytes": 7759,
+      "channel": "skin",
+      "targetId": "03-m-neutral"
+    },
+    {
+      "id": "04-m-action-mask",
+      "path": "assets/contest/masks/04-m-action.png",
+      "kind": "mask",
+      "contest": "04",
+      "gender": "M",
+      "pose": "action",
+      "family": "T",
+      "variant": "player",
+      "grade": "A",
+      "width": 376,
+      "height": 591,
+      "sha256": "8da4fd92fea56d75d382735973b52a74edeef86c1ac3a109ea84fbb227d31497",
+      "bytes": 8956,
+      "targetId": "04-m-action"
+    },
+    {
+      "id": "04-m-neutral-mask",
+      "path": "assets/contest/masks/04-m-neutral.png",
+      "kind": "mask",
+      "contest": "04",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "player",
+      "grade": "A",
+      "width": 270,
+      "height": 591,
+      "sha256": "2a7b982dab604ed69055429e3d4ffe85e14ed4fb984f3cf33b6089fcd8efcd4e",
+      "bytes": 8882,
+      "targetId": "04-m-neutral"
+    },
+    {
+      "id": "05-f-action-mask",
+      "path": "assets/contest/masks/05-f-action.png",
+      "kind": "mask",
+      "contest": "05",
+      "gender": "F",
+      "pose": "action",
+      "family": "S",
+      "variant": "player",
+      "grade": "A",
+      "width": 352,
+      "height": 593,
+      "sha256": "b7c1be0a4e4a829afa116a0ef6724173be6835481653d40f6ba3803361444615",
+      "bytes": 25733,
+      "targetId": "05-f-action"
+    },
+    {
+      "id": "05-f-neutral-mask",
+      "path": "assets/contest/masks/05-f-neutral.png",
+      "kind": "mask",
+      "contest": "05",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "S",
+      "variant": "player",
+      "grade": "A",
+      "width": 277,
+      "height": 595,
+      "sha256": "3afe645d219910c8cf32e864a736b2b7cef267930b74cb43978b9b086eba494d",
+      "bytes": 26215,
+      "targetId": "05-f-neutral"
+    },
+    {
+      "id": "05-m-action-mask",
+      "path": "assets/contest/masks/05-m-action.png",
+      "kind": "mask",
+      "contest": "05",
+      "gender": "M",
+      "pose": "action",
+      "family": "S",
+      "variant": "player",
+      "grade": "A",
+      "width": 338,
+      "height": 590,
+      "sha256": "316202f0d0e273f90b5f9ad6ab8f1bc7c1a27c273d2475fb3c9ed1861803912a",
+      "bytes": 16228,
+      "targetId": "05-m-action"
+    },
+    {
+      "id": "05-m-neutral-mask",
+      "path": "assets/contest/masks/05-m-neutral.png",
+      "kind": "mask",
+      "contest": "05",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "S",
+      "variant": "player",
+      "grade": "A",
+      "width": 272,
+      "height": 591,
+      "sha256": "16662b57315f039d92654713c1ad0d159fd03cbceaba6b6bb2ba41183e277162",
+      "bytes": 14901,
+      "targetId": "05-m-neutral"
+    },
+    {
+      "id": "06-m-action-mask",
+      "path": "assets/contest/masks/06-m-action.png",
+      "kind": "mask",
+      "contest": "06",
+      "gender": "M",
+      "pose": "action",
+      "family": "W",
+      "variant": "player",
+      "grade": "A",
+      "width": 342,
+      "height": 588,
+      "sha256": "69d3d8b41252f3339635f1640115a05cefcce8c7584b4216f2b6bf7699de3666",
+      "bytes": 16671,
+      "targetId": "06-m-action"
+    },
+    {
+      "id": "06-m-neutral-mask",
+      "path": "assets/contest/masks/06-m-neutral.png",
+      "kind": "mask",
+      "contest": "06",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "W",
+      "variant": "player",
+      "grade": "A",
+      "width": 266,
+      "height": 588,
+      "sha256": "ef1a50c4a350b84c05013648e74fa7ea1b0aca74d4ffe27b9ded715dbff8d24c",
+      "bytes": 15782,
+      "targetId": "06-m-neutral"
+    },
+    {
+      "id": "07-f-action-mask",
+      "path": "assets/contest/masks/07-f-action.png",
+      "kind": "mask",
+      "contest": "07",
+      "gender": "F",
+      "pose": "action",
+      "family": "T",
+      "variant": "player",
+      "grade": "A",
+      "width": 359,
+      "height": 600,
+      "sha256": "29fb41ae981e290f4aac9592f90351b8c01084d858a0a62be320b84ec52ed62a",
+      "bytes": 23402,
+      "targetId": "07-f-action"
+    },
+    {
+      "id": "07-f-neutral-mask",
+      "path": "assets/contest/masks/07-f-neutral.png",
+      "kind": "mask",
+      "contest": "07",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "player",
+      "grade": "A",
+      "width": 272,
+      "height": 602,
+      "sha256": "fbe328d0c7e666dfdadc61b91697025a06a9eb496eba0a49fc43e841ad0379a3",
+      "bytes": 22684,
+      "targetId": "07-f-neutral"
+    },
+    {
+      "id": "07-m-action-mask",
+      "path": "assets/contest/masks/07-m-action.png",
+      "kind": "mask",
+      "contest": "07",
+      "gender": "M",
+      "pose": "action",
+      "family": "T",
+      "variant": "player",
+      "grade": "A",
+      "width": 372,
+      "height": 596,
+      "sha256": "aa4acc102995e93d47b18fae5f45d08769db914d8f99e990b6ad7fa763ec618d",
+      "bytes": 25432,
+      "targetId": "07-m-action"
+    },
+    {
+      "id": "07-m-neutral-mask",
+      "path": "assets/contest/masks/07-m-neutral.png",
+      "kind": "mask",
+      "contest": "07",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "T",
+      "variant": "player",
+      "grade": "A",
+      "width": 270,
+      "height": 594,
+      "sha256": "9c858122e494d261bb88287c4fad0940c88ff633f852b26aa18210b9b44e279d",
+      "bytes": 24780,
+      "targetId": "07-m-neutral"
+    },
+    {
+      "id": "10-f-action-mask",
+      "path": "assets/contest/masks/10-f-action.png",
+      "kind": "mask",
+      "contest": "10",
+      "gender": "F",
+      "pose": "action",
+      "family": "C",
+      "variant": "player",
+      "grade": "A",
+      "width": 314,
+      "height": 705,
+      "sha256": "6f24fe60347944bc0d7bfd5f0e9fa65de81ffe265b7ac6c9790cba65f4fef8c3",
+      "bytes": 10152,
+      "targetId": "10-f-action"
+    },
+    {
+      "id": "10-f-finish-mask",
+      "path": "assets/contest/masks/10-f-finish.png",
+      "kind": "mask",
+      "contest": "10",
+      "gender": "F",
+      "pose": "finish",
+      "family": "C",
+      "variant": "player",
+      "grade": "A",
+      "width": 439,
+      "height": 703,
+      "sha256": "510aa5cb119ebba7d01e5f7d9dbaa4c5ea756c7f5446283f56f81d498e9235ab",
+      "bytes": 11367,
+      "targetId": "10-f-finish"
+    },
+    {
+      "id": "10-f-neutral-mask",
+      "path": "assets/contest/masks/10-f-neutral.png",
+      "kind": "mask",
+      "contest": "10",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "C",
+      "variant": "player",
+      "grade": "A",
+      "width": 265,
+      "height": 704,
+      "sha256": "dca851f822a0e7735955fc83d5df34d89468ca9193f31e57f39ccefe521e7411",
+      "bytes": 9757,
+      "targetId": "10-f-neutral"
+    },
+    {
+      "id": "10-m-action-mask",
+      "path": "assets/contest/masks/10-m-action.png",
+      "kind": "mask",
+      "contest": "10",
+      "gender": "M",
+      "pose": "action",
+      "family": "C",
+      "variant": "player",
+      "grade": "A",
+      "width": 315,
+      "height": 699,
+      "sha256": "121894e3dc04cd75f7c2e565cb8f848ff256105204919b7139e4da6050d854fd",
+      "bytes": 10130,
+      "targetId": "10-m-action"
+    },
+    {
+      "id": "10-m-finish-mask",
+      "path": "assets/contest/masks/10-m-finish.png",
+      "kind": "mask",
+      "contest": "10",
+      "gender": "M",
+      "pose": "finish",
+      "family": "C",
+      "variant": "player",
+      "grade": "A",
+      "width": 509,
+      "height": 704,
+      "sha256": "dac647691e4f044d45b30f20ba267bc338a276fea302d117a25b143a75649982",
+      "bytes": 11166,
+      "targetId": "10-m-finish"
+    },
+    {
+      "id": "10-m-neutral-mask",
+      "path": "assets/contest/masks/10-m-neutral.png",
+      "kind": "mask",
+      "contest": "10",
+      "gender": "M",
+      "pose": "neutral",
+      "family": "C",
+      "variant": "player",
+      "grade": "A",
+      "width": 313,
+      "height": 700,
+      "sha256": "8936932517e850a7ef39afe0e58debd189e36406056fc88e440708aabd9a4100",
+      "bytes": 8999,
+      "targetId": "10-m-neutral"
+    },
+    {
+      "id": "12-f-action-mask",
+      "path": "assets/contest/masks/12-f-action.png",
+      "kind": "mask",
+      "contest": "12",
+      "gender": "F",
+      "pose": "action",
+      "family": "R",
+      "variant": "player",
+      "grade": "A",
+      "width": 351,
+      "height": 603,
+      "sha256": "d6c49c4bd4fb2f3f5b7265e3a44ba070392ec3412543e07bba1d5abc0e6066b9",
+      "bytes": 21286,
+      "targetId": "12-f-action"
+    },
+    {
+      "id": "12-f-finish-mask",
+      "path": "assets/contest/masks/12-f-finish.png",
+      "kind": "mask",
+      "contest": "12",
+      "gender": "F",
+      "pose": "finish",
+      "family": "R",
+      "variant": "player",
+      "grade": "A",
+      "width": 455,
+      "height": 590,
+      "sha256": "515b5878ae80b243efb36d9aeb1da06ee8ccab2968dadac4abd04098b9ea81aa",
+      "bytes": 23200,
+      "targetId": "12-f-finish"
+    },
+    {
+      "id": "12-f-neutral-mask",
+      "path": "assets/contest/masks/12-f-neutral.png",
+      "kind": "mask",
+      "contest": "12",
+      "gender": "F",
+      "pose": "neutral",
+      "family": "R",
+      "variant": "player",
+      "grade": "A",
+      "width": 273,
+      "height": 702,
+      "sha256": "4b3ab1787f37cf1875f1efeee57df7e5f409258ade18f08d4279405077c74a6f",
+      "bytes": 24613,
+      "targetId": "12-f-neutral"
+    },
+    {
+      "id": "opp-f-03-hair-mask",
+      "path": "assets/contest/masks/opp-f-03-hair.png",
+      "kind": "mask",
+      "gender": "F",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 380,
+      "height": 474,
+      "sha256": "5b5fda4832823cb0681ff1ae77863e247d0b017989bcabf4ebdec5571e6f1c32",
+      "bytes": 19289,
+      "channel": "hair",
+      "targetId": "opp-f-03"
+    },
+    {
+      "id": "opp-m-03-hair-mask",
+      "path": "assets/contest/masks/opp-m-03-hair.png",
+      "kind": "mask",
+      "gender": "M",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 386,
+      "height": 471,
+      "sha256": "4a23e9ebd652c81a4676db0190b875e46c4d63757fbb7c3d000ebc9a1d0b43d3",
+      "bytes": 15155,
+      "channel": "hair",
+      "targetId": "opp-m-03"
+    },
+    {
+      "id": "opp-m-05-skin-mask",
+      "path": "assets/contest/masks/opp-m-05-skin.png",
+      "kind": "mask",
+      "gender": "M",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 364,
+      "height": 487,
+      "sha256": "1f62eb6bbf23d8d0dadbfb0ce40f94b8ce2ad0f5eab2ca429cceb972e940dbb0",
+      "bytes": 14215,
+      "channel": "skin",
+      "targetId": "opp-m-05"
+    },
+    {
+      "id": "01-lectern",
+      "path": "assets/contest/props/01-lectern.webp",
+      "kind": "prop",
+      "contest": "01",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9912
+        ]
+      },
+      "grade": "A",
+      "width": 393,
+      "height": 569,
+      "sha256": "df7349943a026ea4df04775b28a335955fb79b24987925e55d252179a9800300",
+      "bytes": 119550,
+      "role": "lectern"
+    },
+    {
+      "id": "01-scroll",
+      "path": "assets/contest/props/01-scroll.webp",
+      "kind": "prop",
+      "contest": "01",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9857
+        ]
+      },
+      "grade": "A",
+      "width": 392,
+      "height": 350,
+      "sha256": "3964b5571e7fc0fa115bf36a6dd4016b2478ee91754eb567b56908bf56bfa154",
+      "bytes": 80818,
+      "role": "scroll"
+    },
+    {
+      "id": "02-arrow-glow",
+      "path": "assets/contest/props/02-arrow-glow.webp",
+      "kind": "prop",
+      "contest": "02",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9772
+        ]
+      },
+      "grade": "B",
+      "width": 375,
+      "height": 219,
+      "sha256": "1d9ee2b97aa5b849e0285dd8e6cf6bc93101cca1c24f513b60a3f7239cb3edb3",
+      "bytes": 43944,
+      "role": "arrow-glow"
+    },
+    {
+      "id": "02-bow",
+      "path": "assets/contest/props/02-bow.webp",
+      "kind": "prop",
+      "contest": "02",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9878
+        ],
+        "hand": [
+          0.41,
+          0.54
+        ]
+      },
+      "grade": "B",
+      "width": 335,
+      "height": 409,
+      "sha256": "bbc89baefd6b39143b51a19bfe0712ced5bae9f4c43ffcade895afb749487cfe",
+      "bytes": 74298,
+      "role": "bow"
+    },
+    {
+      "id": "02-target",
+      "path": "assets/contest/props/02-target.webp",
+      "kind": "prop",
+      "contest": "02",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9919
+        ]
+      },
+      "grade": "A",
+      "width": 490,
+      "height": 617,
+      "sha256": "b2d973c59800cf0b833a1c8db9b46b63642d50d1b3f8d9b96954c57bc12ba303",
+      "bytes": 137974,
+      "role": "target"
+    },
+    {
+      "id": "03-dish",
+      "path": "assets/contest/props/03-dish.webp",
+      "kind": "prop",
+      "contest": "03",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9885
+        ]
+      },
+      "grade": "A",
+      "width": 578,
+      "height": 436,
+      "sha256": "abb06d2a61c181fb448c55fccc26c332dbbac17dba941df26ca48e74644fa8ac",
+      "bytes": 161796,
+      "role": "dish"
+    },
+    {
+      "id": "03-ingredients",
+      "path": "assets/contest/props/03-ingredients.webp",
+      "kind": "prop",
+      "contest": "03",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9843
+        ]
+      },
+      "grade": "A",
+      "width": 397,
+      "height": 319,
+      "sha256": "8bdde763a6928363ce98af512dfcf63d047b12d2224f09f7fe8f8fea196db586",
+      "bytes": 78868,
+      "role": "ingredients"
+    },
+    {
+      "id": "03-pot",
+      "path": "assets/contest/props/03-pot.webp",
+      "kind": "prop",
+      "contest": "03",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9881
+        ]
+      },
+      "grade": "A",
+      "width": 567,
+      "height": 420,
+      "sha256": "e63fbd10b67c99636e6a222ba73f2b2c15e8441701f08793b602343b05eae5a3",
+      "bytes": 109968,
+      "role": "pot"
+    },
+    {
+      "id": "03-tool",
+      "path": "assets/contest/props/03-tool.webp",
+      "kind": "prop",
+      "contest": "03",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9865
+        ],
+        "hand": [
+          0.8,
+          0.12
+        ]
+      },
+      "grade": "A",
+      "width": 349,
+      "height": 371,
+      "sha256": "7ae4101b6da4841e7b59a2539678538d8efd026f42d09a7164a09b2c5e6773f0",
+      "bytes": 70632,
+      "role": "tool"
+    },
+    {
+      "id": "04-coins",
+      "path": "assets/contest/props/04-coins.webp",
+      "kind": "prop",
+      "contest": "04",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9834
+        ]
+      },
+      "grade": "A",
+      "width": 368,
+      "height": 301,
+      "sha256": "815cf831d618f370e260413fb61d0464263e29db291c0c8401ff84e74582a14e",
+      "bytes": 68374,
+      "role": "coins"
+    },
+    {
+      "id": "04-crate",
+      "path": "assets/contest/props/04-crate.webp",
+      "kind": "prop",
+      "contest": "04",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9862
+        ]
+      },
+      "grade": "A",
+      "width": 373,
+      "height": 363,
+      "sha256": "8c58e6fb64c9bda53123af3297a7ff4c0dd17e7687410a89de9d82b1cedf373f",
+      "bytes": 78880,
+      "role": "crate"
+    },
+    {
+      "id": "04-scale",
+      "path": "assets/contest/props/04-scale.webp",
+      "kind": "prop",
+      "contest": "04",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9917
+        ]
+      },
+      "grade": "A",
+      "width": 560,
+      "height": 601,
+      "sha256": "b2dadc929afd58635cfc64a81b13e90a74ca58ec7cac0902937a3a466d38e3a7",
+      "bytes": 139006,
+      "role": "scale"
+    },
+    {
+      "id": "05-drum",
+      "path": "assets/contest/props/05-drum.webp",
+      "kind": "prop",
+      "contest": "05",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9896
+        ],
+        "hand": [
+          0.5,
+          0.48
+        ]
+      },
+      "grade": "A",
+      "width": 524,
+      "height": 482,
+      "sha256": "d169d8b235efcc24189c752fdcfb5c2d501e33afad98a537019c90353fef79c5",
+      "bytes": 118622,
+      "role": "drum"
+    },
+    {
+      "id": "05-lute",
+      "path": "assets/contest/props/05-lute.webp",
+      "kind": "prop",
+      "contest": "05",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9919
+        ],
+        "hand": [
+          0.6,
+          0.35
+        ]
+      },
+      "grade": "A",
+      "width": 542,
+      "height": 615,
+      "sha256": "5438bf8449ef9fe01755c5eb2492c51043bd7d9666045e40ef8da109bc7c2026",
+      "bytes": 104932,
+      "role": "lute"
+    },
+    {
+      "id": "06-core",
+      "path": "assets/contest/props/06-core.webp",
+      "kind": "prop",
+      "contest": "06",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9872
+        ]
+      },
+      "grade": "A",
+      "width": 328,
+      "height": 392,
+      "sha256": "db85c85ac6fb6475fd43ee62fa739aa1ec9bda21f7dbb1b43440d951322a9337",
+      "bytes": 80622,
+      "role": "core"
+    },
+    {
+      "id": "06-gear",
+      "path": "assets/contest/props/06-gear.webp",
+      "kind": "prop",
+      "contest": "06",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9863
+        ]
+      },
+      "grade": "A",
+      "width": 365,
+      "height": 364,
+      "sha256": "94c6d9b3f3c107a9b08f15d40575369821ca9f67aedb4b924cbea383be0507c2",
+      "bytes": 80442,
+      "role": "gear"
+    },
+    {
+      "id": "06-housing",
+      "path": "assets/contest/props/06-housing.webp",
+      "kind": "prop",
+      "contest": "06",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9874
+        ]
+      },
+      "grade": "A",
+      "width": 340,
+      "height": 397,
+      "sha256": "44504100d13ff2ed2b8e0a6d2b1892dfd01fa3e7a8643678752034e7c66cd0be",
+      "bytes": 66500,
+      "role": "housing"
+    },
+    {
+      "id": "06-machine",
+      "path": "assets/contest/props/06-machine.webp",
+      "kind": "prop",
+      "contest": "06",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9909
+        ]
+      },
+      "grade": "A",
+      "width": 469,
+      "height": 550,
+      "sha256": "ba92a463c11a8691b3c6566312b3364294e0eee7c7db5de962a7582514179445",
+      "bytes": 129946,
+      "role": "machine"
+    },
+    {
+      "id": "07-board",
+      "path": "assets/contest/props/07-board.webp",
+      "kind": "prop",
+      "contest": "07",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9892
+        ]
+      },
+      "grade": "A",
+      "width": 622,
+      "height": 463,
+      "sha256": "c23d2457a7d7426e05a1cd76102c33494b96342c7388093c094b62684ffaedd1",
+      "bytes": 141858,
+      "role": "board"
+    },
+    {
+      "id": "07-piece-a",
+      "path": "assets/contest/props/07-piece-a.webp",
+      "kind": "prop",
+      "contest": "07",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9867
+        ]
+      },
+      "grade": "A",
+      "width": 213,
+      "height": 377,
+      "sha256": "47fd8340b072401b7d1f3910d79face96adafebeeac38ef979559d6c67113b3e",
+      "bytes": 40330,
+      "role": "piece-a"
+    },
+    {
+      "id": "07-piece-b",
+      "path": "assets/contest/props/07-piece-b.webp",
+      "kind": "prop",
+      "contest": "07",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.987
+        ]
+      },
+      "grade": "A",
+      "width": 223,
+      "height": 386,
+      "sha256": "9bd99d52e9d218740e42ccf2f14e509ecff3b782cd84b4a81b2a7c1f8151843e",
+      "bytes": 43212,
+      "role": "piece-b"
+    },
+    {
+      "id": "08-crystal",
+      "path": "assets/contest/props/08-crystal.webp",
+      "kind": "prop",
+      "contest": "08",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.986
+        ]
+      },
+      "grade": "A",
+      "width": 203,
+      "height": 356,
+      "sha256": "90f737ac9fb904fffaf470588b9f492b7c8805f808c1515986b399962e3e9d34",
+      "bytes": 41492,
+      "role": "crystal"
+    },
+    {
+      "id": "08-dummy",
+      "path": "assets/contest/props/08-dummy.webp",
+      "kind": "prop",
+      "contest": "08",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.992
+        ]
+      },
+      "grade": "A",
+      "width": 427,
+      "height": 628,
+      "sha256": "7a18c5fa4c5e929ac5de845406ffe54b6ce6badb468f7ca03f4961784885edf5",
+      "bytes": 122280,
+      "role": "dummy"
+    },
+    {
+      "id": "08-kit",
+      "path": "assets/contest/props/08-kit.webp",
+      "kind": "prop",
+      "contest": "08",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9862
+        ]
+      },
+      "grade": "B",
+      "width": 418,
+      "height": 362,
+      "sha256": "6b61f8b0cc624967bcb4d768ae05229d56db674ffa7edfcae37834f58f52ec51",
+      "bytes": 87684,
+      "role": "kit"
+    },
+    {
+      "id": "09-plant",
+      "path": "assets/contest/props/09-plant.webp",
+      "kind": "prop",
+      "contest": "09",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9849
+        ]
+      },
+      "grade": "B",
+      "width": 360,
+      "height": 332,
+      "sha256": "d361d946d6773eda73b9448cf736d9727f231150bf8a62485457699d70575f5c",
+      "bytes": 65832,
+      "role": "plant"
+    },
+    {
+      "id": "09-planter",
+      "path": "assets/contest/props/09-planter.webp",
+      "kind": "prop",
+      "contest": "09",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9811
+        ]
+      },
+      "grade": "A",
+      "width": 394,
+      "height": 264,
+      "sha256": "f1ecbf1072ef7d1481f97c91af945ce55a8401cc495ecaaf075aeffb6e0d41b7",
+      "bytes": 55934,
+      "role": "planter"
+    },
+    {
+      "id": "09-sprout",
+      "path": "assets/contest/props/09-sprout.webp",
+      "kind": "prop",
+      "contest": "09",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9831
+        ]
+      },
+      "grade": "A",
+      "width": 298,
+      "height": 296,
+      "sha256": "4e0560a64a64de067eee80c13d9c29c7586a8869a2accbaf12e2c3e9bfcdf652",
+      "bytes": 58162,
+      "role": "sprout"
+    },
+    {
+      "id": "09-stone",
+      "path": "assets/contest/props/09-stone.webp",
+      "kind": "prop",
+      "contest": "09",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9848
+        ]
+      },
+      "grade": "A",
+      "width": 367,
+      "height": 328,
+      "sha256": "770ee909553ec511eecd46330c0e4d0e6c6a94f8666b86151943cb79e6e103dc",
+      "bytes": 58518,
+      "role": "stone"
+    },
+    {
+      "id": "11-half",
+      "path": "assets/contest/props/11-half.webp",
+      "kind": "prop",
+      "contest": "11",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9871
+        ]
+      },
+      "grade": "A",
+      "width": 323,
+      "height": 388,
+      "sha256": "d6dbe3847255037e5e964cea4f1f725c89359793e9457b9dcc006e7ed0d9d05e",
+      "bytes": 58138,
+      "role": "half"
+    },
+    {
+      "id": "11-raw",
+      "path": "assets/contest/props/11-raw.webp",
+      "kind": "prop",
+      "contest": "11",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9844
+        ]
+      },
+      "grade": "A",
+      "width": 350,
+      "height": 320,
+      "sha256": "b33141916ff3044c13c5f1db55ecd4b5073ac00e0e147e372728e3916f6cbf36",
+      "bytes": 45954,
+      "role": "raw"
+    },
+    {
+      "id": "11-statue",
+      "path": "assets/contest/props/11-statue.webp",
+      "kind": "prop",
+      "contest": "11",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9922
+        ]
+      },
+      "grade": "A",
+      "width": 421,
+      "height": 638,
+      "sha256": "acd49a682f5f351317668154db49d14de0d3e9423c0be620781549b32ed7f43e",
+      "bytes": 139398,
+      "role": "statue"
+    },
+    {
+      "id": "12-flag",
+      "path": "assets/contest/props/12-flag.webp",
+      "kind": "prop",
+      "contest": "12",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9867
+        ]
+      },
+      "grade": "A",
+      "width": 306,
+      "height": 377,
+      "sha256": "557bafc548e3ca02257c27f26a079aee04cce2ae9cf967089c66e29531c558fb",
+      "bytes": 43198,
+      "role": "flag"
+    },
+    {
+      "id": "13-launcher",
+      "path": "assets/contest/props/13-launcher.webp",
+      "kind": "prop",
+      "contest": "13",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9861
+        ]
+      },
+      "grade": "B",
+      "width": 339,
+      "height": 361,
+      "sha256": "41747722087d5be9467b5b915255622df58ff04aaadfc76974c0276c4fea7ae4",
+      "bytes": 62282,
+      "role": "launcher"
+    },
+    {
+      "id": "13-petal",
+      "path": "assets/contest/props/13-petal.webp",
+      "kind": "prop",
+      "contest": "13",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9874
+        ]
+      },
+      "grade": "B",
+      "width": 406,
+      "height": 398,
+      "sha256": "f1481e150e8c45f77afbcec7c00add8227da0148ebde786d6dfebe5319bd6975",
+      "bytes": 75424,
+      "role": "petal"
+    },
+    {
+      "id": "shared-pedestal",
+      "path": "assets/contest/props/shared-pedestal.webp",
+      "kind": "prop",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.983
+        ]
+      },
+      "grade": "A",
+      "width": 328,
+      "height": 294,
+      "sha256": "06d1ccd714ccdb07b99c70b1976c85f76e16a3170344bba46e5e64ddf7d18ddf",
+      "bytes": 44204,
+      "role": "pedestal"
+    },
+    {
+      "id": "shared-workbench",
+      "path": "assets/contest/props/shared-workbench.webp",
+      "kind": "prop",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.988
+        ]
+      },
+      "grade": "A",
+      "width": 588,
+      "height": 416,
+      "sha256": "a0ce6e82cb2d4d9a94fc318db542f6d7ea2b6e1f106c64b3a7188028af3de8dc",
+      "bytes": 105468,
+      "role": "workbench"
+    }
+  ],
+  "contests": [
+    {
+      "id": "01",
+      "name": "學術辯論大賽",
+      "background": "bg-contest-01",
+      "family": "T"
+    },
+    {
+      "id": "02",
+      "name": "神射手大賽",
+      "background": "bg-contest-02",
+      "family": "A"
+    },
+    {
+      "id": "03",
+      "name": "料理大賽",
+      "background": "bg-contest-03",
+      "family": "W"
+    },
+    {
+      "id": "04",
+      "name": "商業經營大賽",
+      "background": "bg-contest-04",
+      "family": "T"
+    },
+    {
+      "id": "05",
+      "name": "音樂演奏大賽",
+      "background": "bg-contest-05",
+      "family": "S"
+    },
+    {
+      "id": "06",
+      "name": "機械發明大賽",
+      "background": "bg-contest-06",
+      "family": "W"
+    },
+    {
+      "id": "07",
+      "name": "棋王爭霸賽",
+      "background": "bg-contest-07",
+      "family": "T"
+    },
+    {
+      "id": "08",
+      "name": "極限救護大賽",
+      "background": "bg-contest-08",
+      "family": "W"
+    },
+    {
+      "id": "09",
+      "name": "生態造景大賽",
+      "background": "bg-contest-09",
+      "family": "W"
+    },
+    {
+      "id": "10",
+      "name": "魔法決鬥大賽",
+      "background": "bg-contest-10",
+      "family": "C"
+    },
+    {
+      "id": "11",
+      "name": "雕塑創作大賽",
+      "background": "bg-contest-11",
+      "family": "W"
+    },
+    {
+      "id": "12",
+      "name": "幻獸競速大賽",
+      "background": "bg-contest-12",
+      "family": "R"
+    },
+    {
+      "id": "13",
+      "name": "煙火藝術大賽",
+      "background": "bg-contest-13",
+      "family": "S"
+    }
+  ]
+}

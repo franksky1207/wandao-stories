@@ -111,7 +111,7 @@ function stageDescription(stage){
 
 export async function createBattleWorkshop({container,repoBase,assetBase,releaseInfo={}}={}){
   if(!container||!repoBase)throw TypeError('battle workshop needs container and repository URL');
-  if(releaseInfo.stage==='HORDE'&&releaseInfo.formalBattle?.formalVersion!==formalStageConfig.version)throw Error('公開發布資訊與正式關卡版本不一致；中止測試以避免誤用舊資料。');
+  if(['HORDE','CONTEST'].includes(releaseInfo.stage)&&releaseInfo.formalBattle?.formalVersion!==formalStageConfig.version)throw Error('公開發布資訊與正式關卡版本不一致；中止測試以避免誤用舊資料。');
   const base=assetBase||repoBase.href;
   const assetURL=path=> typeof path==='string'&&!/^(https?:|blob:|data:)/i.test(path)?new URL(path.replace(/^\/+/,''),base.endsWith('/')?base:base+'/').href:path;
   const getJson=async p=>{let r=await fetch(new URL(p,repoBase).href);if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json();};
