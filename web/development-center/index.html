@@ -8,6 +8,7 @@
   <meta name="description" content="萬道學園永久開發測試中心：戰鬥演出、音訊與權威引擎的階段性實驗工具。">
   <title>萬道學園｜開發測試中心</title>
   <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./audio-workshop.css">
 </head>
 <body>
   <header class="appbar">
@@ -16,7 +17,7 @@
       <span><strong>萬道學園</strong><small>開發測試中心</small></span>
     </a>
     <div class="appbar-end">
-      <span class="stage-pill"><i></i> <span data-stage-label>4B・效果工作室</span></span>
+      <span class="stage-pill"><i></i> <span data-stage-label>4B／4C・效果與音訊</span></span>
       <span class="version-label" id="version-label">開發測試版</span>
     </div>
   </header>
@@ -26,7 +27,7 @@
       <nav class="module-nav">
         <a href="#home" data-nav="home" aria-current="page"><span class="nav-icon" aria-hidden="true">◇</span>首頁</a>
         <a href="#effects" data-nav="effects"><span class="nav-icon" aria-hidden="true">✦</span>戰鬥特效工作室 <span class="nav-tag" id="effects-nav-count">296</span></a>
-        <a href="#audio" data-nav="audio"><span class="nav-icon" aria-hidden="true">♫</span>音訊工作室 <span class="nav-tag muted">待4C</span></a>
+        <a href="#audio" data-nav="audio"><span class="nav-icon" aria-hidden="true">♫</span>音訊工作室 <span class="nav-tag">4C</span></a>
         <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag muted">待第7批</span></a>
       </nav>
       <section id="profile-browser" class="profile-browser" hidden>
@@ -60,7 +61,7 @@
           <div class="hero-emblem" aria-hidden="true">
             <div class="orbital ring-one"></div><div class="orbital ring-two"></div><div class="orbital ring-three"></div>
             <div class="emblem-core"><span>萬</span></div>
-            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">DEVELOPMENT · 4B</span>
+            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">DEVELOPMENT · 4B / 4C</span>
             <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i>
           </div>
         </div>
@@ -72,10 +73,10 @@
             <p>完整296種技能／階級／道具效果、角色及背景、品質、倍速與高密度合成測試。</p>
             <span class="card-bottom"><span id="home-profile-count">載入正式效果配置</span><span>進入 ↗</span></span>
           </a>
-          <a class="module-card" href="#audio">
-            <span class="card-icon">♫</span><span class="card-status pending">待4C</span>
-            <h3>音訊工作室</h3><p>正式10首BGM及後續共用音效管理；目前尚未接入正式共用音訊模組。</p>
-            <span class="card-bottom"><span>規劃已確立</span><span>詳細 ↗</span></span>
+          <a class="module-card available" href="#audio">
+            <span class="card-icon">♫</span><span class="card-status"><i></i> 已開放</span>
+            <h3>音訊工作室</h3><p>正式10首BGM與共用戰鬥音效已接入；單獨試聽、混播、音量、優先權與重要音效壓低測試。</p>
+            <span class="card-bottom"><span>共用音訊模組</span><span>進入 ↗</span></span>
           </a>
           <a class="module-card" href="#battle">
             <span class="card-icon">◎</span><span class="card-status pending">待第7批</span>
@@ -83,7 +84,7 @@
             <span class="card-bottom"><span>尚未施工</span><span>詳細 ↗</span></span>
           </a>
         </div>
-        <div class="release-note"><span class="release-icon">i</span><div><strong>目前階段：4B・全296種效果接入</strong><p>已接入全部296種正式效果配置及2項系統演出。畫面仍由隔離的合成權威事件驅動，不代表正式戰鬥勝負、數值、倍速一致性或真機效能已驗收。第7批承接唯一正式戰鬥引擎。</p></div></div>
+        <div class="release-note"><span class="release-icon">i</span><div><strong>目前階段：4B全296種效果與4C共用音訊接入</strong><p>已接入全部296種正式效果配置及2項系統演出。畫面仍由隔離的合成權威事件驅動，音訊工作室已使用共用正式模組，但尚未接線正式戰鬥引擎。不得據此宣稱正式戰鬥勝負、數值、倍速一致性或真機效能已驗收。</p></div></div>
       </section>
 
       <section id="effects-view" class="view studio-view" hidden>
@@ -167,8 +168,8 @@
 
       <section id="audio-view" class="view pending-view" hidden>
         <div class="eyebrow">06 / AUDIO WORKSPACE</div><h1>音訊工作室</h1>
-        <div class="pending-card"><span class="pending-icon">♫</span><div><span class="card-status pending">4C 尚未施工</span><h2>正式音樂已備妥</h2><p>現階段可從已有正式索引試聽10首戰鬥BGM。全遊戲共用音訊管理、音效合成、重要音效壓低音樂、獨立音量與實戰同步暫停等功能，將在4C以正式模組接線。下方試聽僅為既有素材檢閱，不作正式音訊管理驗收。</p></div></div>
-        <div id="bgm-library" class="bgm-library"><p class="subnote">進入此頁後才讀取正式音樂索引，不自動播放。</p></div>
+        <div class="release-note audio-intro"><span class="release-icon">♫</span><div><strong>正式共用音訊模組・隔離試聽</strong><p>完整10首正式BGM、共用戰鬥音效與混播診斷。本頁所有播放、音量、靜音、速度、循環、優先權、音槽及重要音效壓低均使用同一套正式音訊模組；僅音訊演出測試，不是戰鬥引擎或勝負判定。</p></div></div>
+        <div id="bgm-library" class="bgm-library"><p class="subnote">進入此頁後才載入正式音訊索引；不自動播放。</p></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
       </section>
       <section id="battle-view" class="view pending-view" hidden>

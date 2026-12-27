@@ -229,37 +229,26 @@ function refreshMetrics(){
   const rows=[['畫面時間',fmt(s.frameMs)+' ms'],['效果峰值',s.peakEffects],['裝飾峰值',s.peakDecorations],['傷害數字',s.visibleNumbers],['完成事件',s.eventsRendered],['資產失敗',s.assetFailures],['速度',s.speed+'×'],['資料來源','合成權威樣本']];
   const dl=$('debug-stats');dl.replaceChildren(...rows.map(([key,value])=>{const div=element('div');div.append(element('dt','',key),element('dd','',value??'—'));return div;}));
 }
+// 4C: load only when the user opens the audio workshop; dispose on route change.
+let audioWorkshop=null,audioLoadPromise=null,audioRouteToken=0;
 function stopBgm(){
-  state.bgmToken++;if(state.bgm){state.bgm.audio.pause();state.bgm.audio.removeAttribute('src');state.bgm.audio.load();state.bgm.button.textContent='▶ 試聽';state.bgm=null;}
+  audioRouteToken++;audioLoadPromise=null;if(audioWorkshop){audioWorkshop.dispose();audioWorkshop=null;}
 }
-let bgmPromise=null;
 async function loadBgm(){
-  if(bgmPromise)return bgmPromise;
-  bgmPromise=(async()=>{
+  if(audioWorkshop)return audioWorkshop;if(audioLoadPromise)return audioLoadPromise;
+  const token=++audioRouteToken;
+  audioLoadPromise=(async()=>{
     await getReleaseInfo();
-    try {
-      const res=await fetch(localURL('assets/music/music-index.json'));if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();
-      const box=$('bgm-library');box.replaceChildren();
-      let status=element('p','audio-status','選擇曲目開始播放。試聽不受戰鬥速度影響。');box.append(status);
-      for(const [cat,label] of [['general','一般戰鬥'],['boss','魔王戰鬥']]){
-        box.append(element('h2','',label));
-        for(const track of (data.tracks||[]).filter(x=>x.category===cat)){
-          const card=element('article','track-card'),copy=element('div');
-          copy.append(element('strong','',track.order+' · '+track.title),element('span','',[track.author,track.style,Number.isFinite(track.durationSeconds)?Math.round(track.durationSeconds)+' 秒':''].filter(Boolean).join(' · ')));
-          const btn=element('button','secondary-button','▶ 試聽');btn.type='button';
-          btn.onclick=async()=>{
-            if(state.bgm?.track.id===track.id){stopBgm();status.textContent='已停止。';return;}
-            stopBgm();const token=++state.bgmToken;const audio=new Audio();audio.preload='none';audio.volume=.55;
-            const p=track.playback||{},intro=p.intro,lp=p.loop;let phase=intro?'intro':'loop';
-            const setSrc=()=>{const part=phase==='intro'?intro:lp;if(!part?.path)throw Error('正式音軌路徑缺漏');audio.src=assetURL(part.path);audio.loop=false;};
-            state.bgm={track,audio,button:btn};btn.textContent='■ 停止';status.textContent='試聽中：'+track.title+'（僅正式素材檢閱）';
-            audio.addEventListener('ended',()=>{if(token!==state.bgmToken)return;if(phase==='intro'){phase='loop';try{setSrc();audio.play().catch(e=>{status.textContent='無法試聽：'+e.message;stopBgm();});}catch(e){status.textContent=e.message;stopBgm();}}else{stopBgm();status.textContent='已播放完畢。';}});
-            try{setSrc();await audio.play();if(token!==state.bgmToken)audio.pause();}catch(error){if(token===state.bgmToken){status.textContent='無法試聽：'+error.message;stopBgm();}}
-          };card.append(copy,btn);box.append(card);
-        }
-      }
-    }catch(error){$('bgm-library').textContent='正式音樂索引載入失敗：'+error.message;}
-  })();return bgmPromise;
+    const box=$('bgm-library');box.replaceChildren(element('p','audio-status','正在載入共用音訊工作室…'));
+    try{
+      const {createAudioWorkshop}=await import('./audio-workshop.mjs');
+      if(token!==audioRouteToken||state.view!=='audio')return null;
+      const result=await createAudioWorkshop({container:box,repoBase,assetBase,stage:'4C'});
+      if(token!==audioRouteToken||state.view!=='audio'){result?.dispose();return null;}
+      audioWorkshop=result;return result;
+    }catch(error){if(token===audioRouteToken){box.textContent='音訊工作室載入失敗：'+error.message;audioLoadPromise=null;}console.error(error);return null;}
+  })();
+  return audioLoadPromise;
 }
 async function navigate(){
   const route=location.hash.replace(/^#/,'');

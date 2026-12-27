@@ -1,0 +1,61 @@
+/* 4C sound workbench; same central studio shell; no second UI framework. */
+.audio-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 0 15px}
+.audio-summary .audio-meta{font-size:11px;color:var(--dim);margin-left:auto}
+.audio-control-panel,.audio-list-panel,.audio-diagnostics{border:1px solid #35454a;background:#172229;border-radius:12px;padding:17px}
+.audio-control-panel{background:linear-gradient(135deg,#203430,#18282d 50%,#152128);margin-bottom:15px}
+.audio-section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}
+.audio-section-heading h2{font-size:18px;font-weight:650;line-height:1.3;color:#e7e5d4;margin:0}
+.audio-section-heading small{font-size:10px;line-height:1.4;color:var(--dim);text-align:right}
+.audio-now-playing{padding:12px;border:1px solid #38514f;border-radius:8px;background:#101b20}
+.audio-now-playing strong{display:block;color:var(--gold);font-size:17px;line-height:1.4;white-space:normal}
+.audio-now-playing>span{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.5}
+.audio-timeline{display:flex;gap:10px;align-items:center;margin:12px 0;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.audio-timeline>span{min-width:28px;text-align:center}
+#audio-seek{flex:1;min-width:0;width:100%}
+#audio-seek:disabled{opacity:.55}
+.audio-transport,.audio-pool-controls,.audio-mix-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.audio-transport button,.audio-pool-controls button,.audio-mix-actions button{padding:9px 10px;font-size:12px}
+.audio-check{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);cursor:pointer;white-space:normal}
+.audio-check input{accent-color:#8acabb;min-width:15px;min-height:15px}
+.audio-mixer{display:grid;grid-template-columns:1fr 1fr auto minmax(110px,1fr);gap:12px;margin:15px 0 13px;padding-top:14px;border-top:1px solid var(--line);align-items:center}
+.audio-field{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--muted);min-width:0}
+.audio-field input[type="range"]{width:100%;accent-color:var(--teal);margin:0}
+.audio-field output{font-size:10px;color:var(--teal);font-variant-numeric:tabular-nums}
+.audio-field select,.audio-filter-row select,#audio-family-filter{font:inherit;background:#111b21;color:var(--text);border:1px solid var(--line-strong);border-radius:6px;padding:8px 7px;min-width:0;width:100%}
+#audio-seek{accent-color:var(--teal)}
+.audio-pool-controls{margin-top:9px;padding-top:12px;border-top:1px solid var(--line)}
+.audio-status{margin:14px 0 0;color:var(--teal);font-size:12px;line-height:1.55;min-height:18px}
+.audio-status.error{color:var(--danger)}
+.audio-workshop-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:13px;align-items:start}
+.audio-list-panel{min-width:0}
+.audio-list-panel input[type="search"]{width:100%;border:1px solid var(--line-strong);background:#10191f;color:var(--text);border-radius:7px;padding:9px 11px;font-size:12px;min-width:0}
+.audio-filter-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:7px}
+.audio-filter-row select{font-size:11px}
+.audio-sfx-settings{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:7px;margin:10px 0}
+.audio-list-panel .audio-mix-actions .primary-button,.audio-list-panel .audio-mix-actions .secondary-button{font-size:10px;padding:8px}
+.audio-mix-actions{flex-wrap:wrap;margin-top:11px}
+.audio-track-list,.audio-sfx-list{overflow-y:auto;scrollbar-width:thin;max-height:510px;padding-right:3px;margin-top:12px}
+.audio-sfx-list{max-height:415px}
+.audio-list-group{font-size:12px;letter-spacing:.025em;color:var(--gold);margin:11px 0 7px;padding:4px 2px;border-bottom:1px solid #43504b}
+.audio-item{display:flex;gap:6px;align-items:center;padding:8px 9px;margin:5px 0;border:1px solid #2d3c44;background:#141f27;border-radius:7px;min-width:0}
+.audio-item.selected{background:#293830;border-color:#807957}
+.audio-item-copy{min-width:0;flex:1}
+.audio-item-copy strong,.audio-item-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.audio-item-copy strong{font-size:12px;color:#e1e8df;margin-bottom:3px}
+.audio-item-copy small{font-size:10px;color:var(--dim)}
+.audio-item button{flex:0 0 auto;font-size:11px}
+.audio-item .small-button{min-width:33px;padding:7px 8px}
+.audio-select-track,.audio-select-sound{border:1px solid var(--line-strong);border-radius:5px;background:#1c2b32;color:var(--muted);padding:6px 7px}
+.audio-select-track[aria-pressed="true"],.audio-select-sound[aria-pressed="true"]{color:#dccb91;background:#414332;border-color:#827b55}
+.audio-diagnostics{margin-top:14px}
+.audio-diagnostics summary{font-size:14px;font-weight:650;color:var(--gold);cursor:pointer;line-height:1.4;margin-bottom:12px}
+.audio-diag-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.audio-diag-cell{padding:10px;background:#111d24;border:1px solid #2c3e47;border-radius:7px;min-width:0}
+.audio-diag-cell>span{display:block;font-size:10px;color:var(--muted);line-height:1.4}
+.audio-diag-cell>strong{display:block;font-size:18px;font-variant-numeric:tabular-nums;color:var(--teal);margin-top:5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.audio-workshop-grid{grid-template-columns:1fr}.audio-track-list,.audio-sfx-list{max-height:380px}.audio-control-panel,.audio-list-panel,.audio-diagnostics{padding:13px}}
+@media(max-width:525px){.audio-summary .audio-meta{margin-left:0;font-size:10px;width:100%}.audio-mixer{grid-template-columns:1fr 1fr;gap:10px}.audio-transport,.audio-pool-controls{gap:5px}.audio-transport button,.audio-pool-controls button{font-size:10px;padding:8px}.audio-transport .primary-button{flex:1}.audio-section-heading h2{font-size:15px}.audio-section-heading small{font-size:9px}.audio-now-playing strong{font-size:14px}.audio-track-list,.audio-sfx-list{max-height:390px}.audio-item-copy strong{font-size:11px}.audio-item-copy small{font-size:9px}.audio-item button{font-size:10px}.audio-diag-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.audio-diag-cell{padding:8px}.audio-diag-cell>span{font-size:9px}.audio-diag-cell>strong{font-size:16px}}
+.audio-audit-bar{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.audio-audit-bar .primary-button{flex:0 0 auto;padding:9px 12px;font-size:12px}
+.audio-audit-bar .field-note{margin:0;font-size:10px}
+.audio-audit-result{white-space:pre-wrap;overflow-wrap:anywhere;max-height:390px;overflow:auto;border:1px solid #415751;background:#0f191d;border-radius:7px;padding:11px;color:#d2eade;font:11px/1.5 ui-monospace,monospace}
