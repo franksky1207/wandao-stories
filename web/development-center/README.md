@@ -21,3 +21,6 @@
 
 ## 第7批正式引擎測試中心
 直接使用 [共用權威核心](../../src/battle/engine/ENGINE-MIGRATION.md) 和 [正式關卡／資格介面](../../src/battle/engine/GATE.md)，真實逐時間點結算，不預播預算好的戰鬥；開發任選正式關卡／造型／能力裝備或明示隔離敵方覆寫。正式C安全預設；開發場次無真正玩家存檔。實際Chrome [驗收摘要](../../research/art/battle-7-browser-audit.json)；4倍禁用，真機待驗。
+
+## 第8批整合驗收狀態
+[獨立證據與限制](../../research/art/battle-8-evidence/README.md)；所有原正式資料及音圖保護。第一關實際成功、魔王與隔離敵方能力可操作；精度敏感仍未解，4×正式未開放。發布物從已讀回source commit生成，**指定 GitHub Pages 尚無遠端可用發布repo，未公開**。不以本地Chrome、合成小屏幕或headless冒稱真機驗收。

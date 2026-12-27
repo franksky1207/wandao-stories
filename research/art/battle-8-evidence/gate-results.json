@@ -1,0 +1,52 @@
+{
+  "scope": "isolated true runtime + explicitly injected atomic memory store only; not full-game save integration",
+  "modelHash": "681c95d745c032533a239b42db36267c442e6998dcf9abdea112524df74903fe",
+  "sourceHash": "1aad21d98544a7998c2ea7ab89aed5ff38603b8bf146e23942c97b6494a5ac7c",
+  "rows": [
+    {
+      "name": "actual rank damage and ownership witness",
+      "wallMs": 1.3109389999999905
+    },
+    {
+      "name": "exact unlocked speeds and no 4x by research",
+      "wallMs": 0.8013300000000072
+    },
+    {
+      "name": "no skip or debug persistence and no partial abandon commit",
+      "detail": {
+        "debugWin": true,
+        "debugDigest": "b525d6a6512404d23368086eec6e8d67d219ea1452ef52a2ccba970c0ebecb60",
+        "progress": {
+          "firstClearWeeks": []
+        }
+      },
+      "wallMs": 43.128423999999995
+    },
+    {
+      "name": "atomic retry and two concurrent legal same-stage runs do not double advance",
+      "detail": {
+        "after": {
+          "firstClearWeeks": [
+            20
+          ]
+        },
+        "first": "b525d6a6512404d23368086eec6e8d67d219ea1452ef52a2ccba970c0ebecb60",
+        "second": "b525d6a6512404d23368086eec6e8d67d219ea1452ef52a2ccba970c0ebecb60",
+        "firstSettlement": {
+          "status": "committed",
+          "stage": 1,
+          "firstClearWeek": 20,
+          "runId": "battle-2132b68f-56f11066"
+        },
+        "secondSettlement": {
+          "status": "already-cleared",
+          "stage": 1,
+          "firstClearWeek": 20,
+          "runId": "battle-885c9a3d-9aafefde"
+        }
+      },
+      "wallMs": 32.169959000000006
+    }
+  ],
+  "failures": []
+}

@@ -175,14 +175,18 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   const end=Math.max(start,maxT,finite(candidate)?candidate:start);
   const measured=options.realDeltaSeconds??Math.max(0,(now()-lastReal)/1000);lastReal=now();
   const realDelta=Math.max(0,finite(measured)?measured:0);
-  let prev=start,spent=0;
+  let prev=start,spent=0,firstTimestamp=true;
   // Core already delivers in timestamp, priority, seq order. Do not resort equal timestamps.
   for(const e of incoming){
    const t=tOf(e);if(t===null||t<start-1e-8||t<prev-1e-8){stats.ignored++;continue}
    const id=e.eventId;const key=id==null?null:String(id)+'|'+e.type+'|'+(e.targetId??'');
    if(key&&seen.has(key)){stats.ignored++;continue}
    if(key){seen.add(key);if(seen.size>65536)seen.delete(seen.values().next().value)}
-   const rt=end>start?realDelta*(t-prev)/(end-start):0;spent+=rt;setClock(t,rt);prev=t;logicalTime=t;stats.consumed++;route(e)
+   const rt=end>start?realDelta*(t-prev)/(end-start):0;spent+=rt;
+   // The renderer only needs to expire effects/numbers once at a drained timestamp.
+   // Every authority event is still routed in original priority/seq order.
+   if(firstTimestamp||t!==prev||rt>0){setClock(t,rt);firstTimestamp=false;}
+   prev=t;logicalTime=t;stats.consumed++;route(e)
   }
   logicalTime=end;setClock(end,Math.max(0,realDelta-spent));updateActors(snapshot);synchronizeVisualActors();guard(()=>renderer.render?.());guard(()=>onSnapshot(clone(snapshot),getStatus()));return getStatus();
  }
