@@ -737,8 +737,8 @@
       "configHash": "758204d68b6e25f13b3202522647395882a3b341eeb032a601dfd054e3ce7005",
       "modelHash": "05875f5bbbea86565b7c66a624785e4e22e9c0ce4109d321d1e9f7e5210b10d7",
       "sourceHash": "9d83fb227ffbd39e6308ed9a72286c5c4fd6da8b8ed061d9c694297d03caefe9",
-      "trueProgress": 151,
-      "actualAttempts": 159,
+      "trueProgress": 178,
+      "actualAttempts": 186,
       "losses": 8,
       "holds": 2,
       "lossDistribution": {
@@ -964,7 +964,14 @@
         "142": 1,
         "145": 1,
         "146": 1,
-        "150": 1
+        "150": 1,
+        "152": 1,
+        "155": 1,
+        "157": 1,
+        "161": 1,
+        "173": 1,
+        "177": 1,
+        "178": 1
       },
       "firstClearMilestones": [
         {
@@ -1381,34 +1388,95 @@
           ],
           "inputHash": "15dd4846290d868253470f32f5bbeaeeff5f0768e1dbd43cf1696badaf6ead94",
           "authorityDigest": "353d46c80347931169c97f7d1cc4e0f743ee6372eb0baf16d32ab85706ca8746"
+        },
+        {
+          "stage": 175,
+          "week": 308,
+          "step": 0.0125,
+          "counts": {
+            "planned": 1329,
+            "spawned": 1329,
+            "killed": 1329,
+            "spawnedWaves": 83
+          },
+          "time": 120.260227146,
+          "hp": 1566.0926830009382,
+          "maxHp": 1566.0926830009382,
+          "active": [
+            0,
+            0,
+            64,
+            0
+          ],
+          "nonCombat": [
+            0,
+            0,
+            16,
+            0
+          ],
+          "items": 40,
+          "equipment": [
+            {
+              "kind": "W",
+              "tier": 3,
+              "rollQuality": [
+                0.941776,
+                0.984415,
+                0.99076,
+                1.018642
+              ]
+            },
+            {
+              "kind": "A",
+              "tier": 3,
+              "rollQuality": [
+                1.040232,
+                1.110048,
+                1.07086,
+                0.934121
+              ]
+            },
+            {
+              "kind": "X",
+              "tier": 3,
+              "rollQuality": [
+                1.045004,
+                1.04808,
+                1.189982,
+                0.920396
+              ]
+            }
+          ],
+          "inputHash": "1304762979a1f03c7eb70fabe638fe0c90eb1872ba9ef1a785bd7655b36c2410",
+          "authorityDigest": "dc379be494d61d798a79f198325ee941df025f09db6773cd76a286593c2ea105"
         }
       ],
       "latestTrueWin": {
-        "stage": 151,
-        "week": 284,
-        "step": 0.0125,
+        "stage": 178,
+        "week": 311,
+        "step": 0.00625,
         "counts": {
-          "planned": 1166,
-          "spawned": 1166,
-          "killed": 1166,
-          "spawnedWaves": 78
+          "planned": 1349,
+          "spawned": 1349,
+          "killed": 1349,
+          "spawnedWaves": 81
         },
-        "time": 112.3677317,
-        "hp": 1559.4364867077509,
+        "time": 116.83125,
+        "hp": 1566.0926830009382,
         "maxHp": 1566.0926830009382,
         "active": [
           0,
-          18,
-          46,
+          0,
+          64,
           0
         ],
         "nonCombat": [
           0,
-          4,
-          12,
+          0,
+          16,
           0
         ],
-        "items": 24,
+        "items": 40,
         "equipment": [
           {
             "kind": "W",
@@ -1441,20 +1509,20 @@
             ]
           }
         ],
-        "inputHash": "d0b115ead912076835ba94c6c96d209c93ac0d2b42f9a34e954a1efcc9681f5e",
-        "authorityDigest": "ae8e07ebd12bc2421ba2b0c7a5b9002462818d33e6dbdd9074097a2f94c2d3f9"
+        "inputHash": "d71351fcc5fbdae5d5cbef111096759721a642d52444ac686f339ac5cc6e1d0e",
+        "authorityDigest": "c1e4dc66ff870bfb72cc7a0c196f859c8f9b2d8e88ebedaefdce7673513c4e6a"
       },
-      "gameplayTimeSecs": 13708.233223652,
-      "allSimulationRows": 421,
+      "gameplayTimeSecs": 16843.979933915,
+      "allSimulationRows": 486,
       "exactReuseRows": 0,
       "simulationByStep": {
-        "0.0125": 162,
-        "0.025": 159,
-        "0.00625": 100
+        "0.0125": 189,
+        "0.025": 186,
+        "0.00625": 111
       },
-      "simulationCpuSecs": 1639.4681329999999,
-      "sumIndividualWallSecs": 1902.0697651440012,
-      "processWallMsThisRun": 1877601.669497
+      "simulationCpuSecs": 2432.2638620000002,
+      "sumIndividualWallSecs": 2705.942714183001,
+      "processWallMsThisRun": 2415717.877802
     }
   }
 }
