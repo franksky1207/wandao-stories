@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "status": "正式10曲配置，正式遊戲未接線",
+  "manifest": "assets/manifest.json",
+  "scope": "全遊戲共用音樂；目前僅正式校外對戰2池。未有資產分類不登記。",
+  "format": "AAC-LC M4A",
+  "playbackPolicy": {
+    "selection": "randomByEncounterCategory",
+    "retry": "redrawAllowSame",
+    "bossStage": "boss pool at entry, no switch on boss spawn or death",
+    "speedIndependent": true,
+    "pause": "synchronized resume position",
+    "finish": "fadeOutAndCue; never delays result",
+    "loop": "same track; intro only once on selected split track",
+    "mixing": "independent music/sfx volume, global mute, important sfx ducking then restore",
+    "failure": "never blocks authoritative game; media support verified on target device later"
+  },
+  "pools": {
+    "battle-general": [
+      "bgm-battle-general-01",
+      "bgm-battle-general-02",
+      "bgm-battle-general-03",
+      "bgm-battle-general-04",
+      "bgm-battle-general-05"
+    ],
+    "battle-boss": [
+      "bgm-battle-boss-01",
+      "bgm-battle-boss-02",
+      "bgm-battle-boss-03",
+      "bgm-battle-boss-04",
+      "bgm-battle-boss-05"
+    ]
+  },
+  "tracks": [
+    {
+      "id": "bgm-battle-general-01",
+      "category": "general",
+      "order": 1,
+      "candidateId": "N01",
+      "title": "Jazzy Battle Theme",
+      "author": "MintoDog",
+      "style": "爵士戰鬥",
+      "sourcePage": "https://opengameart.org/content/jazzy-battle-theme",
+      "durationSeconds": 81.23077097505669,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "manifestId": "bgm-battle-general-01",
+          "path": "assets/music/battle/general/01.m4a",
+          "durationSeconds": 81.23077097505669,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 3582277,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 81.23077097505669
+        }
+      }
+    },
+    {
+      "id": "bgm-battle-general-02",
+      "category": "general",
+      "order": 2,
+      "candidateId": "N02",
+      "title": "Battle Theme A",
+      "author": "cynicmusic",
+      "style": "史詩奇幻管弦（弦樂、號角）",
+      "sourcePage": "https://opengameart.org/content/battle-theme-a",
+      "durationSeconds": 95.85183673469388,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "manifestId": "bgm-battle-general-02",
+          "path": "assets/music/battle/general/02.m4a",
+          "durationSeconds": 95.85183673469388,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 4227066,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 95.85183673469388
+        }
+      }
+    },
+    {
+      "id": "bgm-battle-general-03",
+      "category": "general",
+      "order": 3,
+      "candidateId": "N03",
+      "title": "JRPG Epic Rock Battle Theme #1",
+      "author": "HydroGene",
+      "style": "JRPG史詩搖滾",
+      "sourcePage": "https://opengameart.org/content/jrpg-epic-rock-battle-theme-1",
+      "durationSeconds": 115.2928798185941,
+      "playback": {
+        "mode": "intro-once-then-loop",
+        "loop": {
+          "manifestId": "bgm-battle-general-03-loop",
+          "path": "assets/music/battle/general/03-loop.m4a",
+          "durationSeconds": 113.66893424036282,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 5012800,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 113.66893424036282
+        },
+        "intro": {
+          "manifestId": "bgm-battle-general-03-intro",
+          "path": "assets/music/battle/general/03-intro.m4a",
+          "durationSeconds": 1.6239455782312926,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 71616,
+          "sampleRateHz": 44100
+        }
+      }
+    },
+    {
+      "id": "bgm-battle-general-04",
+      "category": "general",
+      "order": 4,
+      "candidateId": "N07",
+      "title": "RPG Battle Theme II",
+      "author": "CleytonKauffman",
+      "style": "JRPG／復古動作",
+      "sourcePage": "https://opengameart.org/content/rpg-battle-theme-ii",
+      "durationSeconds": 70.2477097505669,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "manifestId": "bgm-battle-general-04",
+          "path": "assets/music/battle/general/04.m4a",
+          "durationSeconds": 70.2477097505669,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 3097924,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 70.2477097505669
+        }
+      }
+    },
+    {
+      "id": "bgm-battle-general-05",
+      "category": "general",
+      "order": 5,
+      "candidateId": "N11",
+      "title": "Trance Battle",
+      "author": "MintoDog",
+      "style": "Trance／電子合成器、140 BPM",
+      "sourcePage": "https://opengameart.org/content/trance-battle",
+      "durationSeconds": 164.57142857142858,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "manifestId": "bgm-battle-general-05",
+          "path": "assets/music/battle/general/05.m4a",
+          "durationSeconds": 164.57142857142858,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 7257600,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 164.57142857142858
+        }
+      }
+    },
+    {
+      "id": "bgm-battle-boss-01",
+      "category": "boss",
+      "order": 1,
+      "candidateId": "B01",
+      "title": "Boss Battle Music",
+      "author": "SubspaceAudio",
+      "style": "史詩管弦",
+      "sourcePage": "https://opengameart.org/content/boss-battle-music",
+      "durationSeconds": 123.428005,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "manifestId": "bgm-battle-boss-01",
+          "path": "assets/music/battle/boss/01.m4a",
+          "durationSeconds": 123.428005,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 5443175,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 123.4280045351474
+        }
+      }
+    },
+    {
+      "id": "bgm-battle-boss-02",
+      "category": "boss",
+      "order": 2,
+      "candidateId": "B02",
+      "title": "Boss Battle Theme",
+      "author": "CleytonKauffman",
+      "style": "JRPG／交響搖滾",
+      "sourcePage": "https://opengameart.org/content/boss-battle-theme",
+      "durationSeconds": 114.337007,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "manifestId": "bgm-battle-boss-02",
+          "path": "assets/music/battle/boss/02.m4a",
+          "durationSeconds": 114.337007,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 5042262,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 114.33700680272109
+        }
+      }
+    },
+    {
+      "id": "bgm-battle-boss-03",
+      "category": "boss",
+      "order": 3,
+      "candidateId": "B05",
+      "title": "Urban Boss Battle",
+      "author": "MintoDog",
+      "style": "爵士銅管／都市節奏",
+      "sourcePage": "https://opengameart.org/content/urban-boss-battle",
+      "durationSeconds": 126.221995,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "manifestId": "bgm-battle-boss-03",
+          "path": "assets/music/battle/boss/03.m4a",
+          "durationSeconds": 126.221995,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 5566390,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 126.22199546485261
+        }
+      }
+    },
+    {
+      "id": "bgm-battle-boss-04",
+      "category": "boss",
+      "order": 4,
+      "candidateId": "B06",
+      "title": "Heat Boss Battle",
+      "author": "MintoDog",
+      "style": "電吉他搖滾",
+      "sourcePage": "https://opengameart.org/content/heat-boss-battle",
+      "durationSeconds": 98.909002,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "manifestId": "bgm-battle-boss-04",
+          "path": "assets/music/battle/boss/04.m4a",
+          "durationSeconds": 98.909002,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 4361887,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 98.9090022675737
+        }
+      }
+    },
+    {
+      "id": "bgm-battle-boss-05",
+      "category": "boss",
+      "order": 5,
+      "candidateId": "B13",
+      "title": "The Final Battle",
+      "author": "skrjablin",
+      "style": "史詩管弦／終王",
+      "sourcePage": "https://opengameart.org/content/the-final-battle",
+      "durationSeconds": 145.820998,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "manifestId": "bgm-battle-boss-05",
+          "path": "assets/music/battle/boss/05.m4a",
+          "durationSeconds": 145.820998,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 6430706,
+          "sampleRateHz": 44100,
+          "startSeconds": 0,
+          "endSeconds": 145.8209977324263
+        }
+      }
+    }
+  ]
+}
