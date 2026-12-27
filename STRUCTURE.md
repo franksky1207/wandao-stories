@@ -28,6 +28,7 @@
 |一般介面規格|[docs/11 介面設計規格](docs/11-介面設計規格.md)：75項及共同場景配置的唯一詳細介面規格與追溯，核心規則仍依主規劃、精確元件待原型|
 |後續開發責任|[src](src/README.md)、[web](web/README.md)、[tools](tools/README.md)、[scripts](scripts/README.md)、[tests](tests/README.md)；僅責任說明，不代表架構、子目錄或施工已定|
 |填寫及驗收工具|[templates](templates/README.md)為非正式資料格式之參考；按後續授權使用，不生成實例空殼|
+|校外對戰專項管理|[18 校外對戰後續開發路線圖](docs/18-校外對戰後續開發路線圖.md)（40項、4A～4D與八批依存；不取代玩法正式權威、不授權施工）|
 |接手|[AGENTS](AGENTS.md)、[README](README.md)、[HANDOVER](HANDOVER.md)、[進度](docs/15-開發計畫與進度.md)、[未定事項](docs/16-待研究與未定案事項.md)、[CHANGELOG](CHANGELOG.md)|
 
 固定名冊40院的詳細目錄統一由[學院入口](world/academies/README.md)定位，不再列重複逐院檔案表。全校16批正式結案，後續工作須另案授權。原初始化完整目錄及責任、各退役文件仍可在[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/26005a9304b4e24ac3fbf6d21bc22fb7e8caa48a/STRUCTURE.md)回查；不建archive、backup或平行資料庫。
