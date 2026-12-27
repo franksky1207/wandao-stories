@@ -1,15 +1,21 @@
 {
-  "status": "research recommendation awaiting ChatGPT external review and user adjudication; not sealed",
-  "scope": "3A supplemental time-step research; no 3B-F authorization",
+  "status": "formally adopted research precision standard; ChatGPT external A review and user adjudication 2026-12-27 11:48:08 UTC+08; 3A formally closed",
+  "scope": "3A closed research precision contract; revised 3B–3F planning awaiting external review and user adjudication; no subsequent execution authorization",
   "stepSeconds": {
     "0.05": "Low-risk exploratory scheduling and coarse prioritization only; never numerical acceptance or elimination, except independently established structural illegality unrelated to simulation.",
-    "0.025": "Default initial high-risk and formal preliminary paired comparison; not sufficient for decisive comparison solely because .05 agrees.",
+    "0.025": "General research and initial high-risk paired comparison; not sufficient for decisive comparison solely because .05 agrees.",
     "0.0125": "Mandatory for finalists, consequential/close rankings, threshold results, and any potentially discarded high-risk candidate; paired with .025 and not assumed ground truth.",
     "0.00625": "Targeted reference only on material .025/.0125 discrepancy or sensitive boundary; if still materially different, resolve with exact isolated reference or explicitly hold the conclusion."
   },
   "reviewThresholds": {
-    "status": "proposed screening flags, not guarantees of accuracy or formal battle balance tolerances",
-    "automaticEscalation": ["win/loss/timeout or failure reason changes","spawn or kill count changes","illegal hit/source/target/control/event precedence or suspected missed legal event","decision/ranking reversal or uncertainty intervals overlap","high-risk mechanism, even if coarse outcome agrees"],
+    "status": "formally adopted research escalation flags, not guarantees of accuracy or formal battle balance tolerances",
+    "automaticEscalation": [
+      "win/loss/timeout or failure reason changes",
+      "spawn or kill count changes",
+      "illegal hit/source/target/control/event precedence or suspected missed legal event",
+      "decision/ranking reversal or uncertainty intervals overlap",
+      "high-risk mechanism, even if coarse outcome agrees"
+    ],
     "timeAbsoluteSecondsFloor": 0.05,
     "timeRelativeFraction": 0.02,
     "playerRemainingOrMinimumHpFractionOfMaxHp": 0.02,
@@ -30,5 +36,6 @@
     "3F": "Use .025 initial lawful careers only with explicit acceptance; .0125 for consequential/high-risk battles before advancement or branch. If refinement changes outcome or acquisition, recompute affected downstream trajectory from an exact checkpoint. Do not simply replace encounter statistics or cache coarse results as refined."
   },
   "cacheContract": "Cache requires same complete model/source/params/input fingerprints including actual step, seed and RNG version. Observation schema must contain required metrics for reuse; authority-only hash equality does not establish input identity. Timing comparisons must same environment, observation and warmup. Different steps are paired comparisons, never exact cache hits. Prior 3A rows omit full input fingerprint and required HP/control/received damage details; only use them for historic digest verification, not as complete supplemental measurements.",
-  "unresolved": "Nonmonotonic risk and outcome flips observed; .0125 is not proven exact; .00625 targeted six cases still materially different in some metrics. Before 3B numeric selection, obtain explicit external review/user approval of conditional use and unresolved-case hold rule; more precision is not automatic formal adoption."
+  "unresolved": "Nonmonotonic risk and outcome flips observed; .0125 is not proven exact; .00625 targeted six cases still materially different in some metrics. Conditional use and unresolved-case hold rule formally adopted; before any affected numeric decision, resolve material discrepancies through necessary localized evidence or hold that conclusion. More precision is not automatic formal numeric or engine adoption.",
+  "planning": "3B–3F revised formula-first and evidence-adaptive plan: consult ../../battle-balance-plan/README.md. Historical cost-estimate.json and precision-cost-estimate.json are preserved measured-source comparisons, no longer current execution budgets. Do not assume legal growth and battle progress independent; use actual legal dependencies and exact checkpoints. No further whole-3A research or blanket rerun."
 }
