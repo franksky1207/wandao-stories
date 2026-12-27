@@ -129,3 +129,5 @@
 .battle-result-actions button{min-width:110px;min-height:37px}
 @media(max-width:525px){.battle-quick-stages{gap:4px}.battle-quick-stages button{min-width:35px;padding:5px 7px}.battle-result-actions{gap:5px}.battle-result-actions button{min-width:0;flex:1;padding:8px;font-size:11px}.battle-advanced-grid{grid-template-columns:1fr}}
 .battle-advanced-state{width:100%;color:#d7c79e;margin:0 0 5px}
+.battle-prototype-mode{padding:10px;border:1px solid #7d6b49;background:#272824;border-radius:9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:center}.battle-prototype-mode .battle-note{margin:0;color:#dacaab}.battle-prototype-mode .battle-field{min-width:0}
+@media(max-width:560px){.battle-prototype-mode{grid-template-columns:1fr;gap:6px}}

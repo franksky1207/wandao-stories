@@ -2,6 +2,7 @@
 // with later batches; this UI never computes damage, AI, timing, or victory.
 import {BattlePresentation,MODULES} from '../../src/battle/presentation/renderer.mjs';
 import * as fixtures from '../../src/battle/presentation/fixtures.mjs';
+import {loadVisualPrototype,prototypeCoverage,coverageLabel,mappedCount} from './prototype.mjs';
 
 const $=id=>document.getElementById(id);
 const repoBase=new URL('../../',import.meta.url);
@@ -20,7 +21,7 @@ function getReleaseInfo(){
     if(!window.WANDAO_ASSET_BASE&&releaseInfo.assetBase)assetBase=new URL(releaseInfo.assetBase,repoBase).href;
     let stamp=releaseInfo.commit || releaseInfo.sourceCommit || releaseInfo.sha || '';
     $('version-label').textContent=stamp?('版本 '+String(stamp).slice(0,7)):'開發測試版';
-    if(releaseInfo.stage){for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent=releaseInfo.stage==='8'?'第8批・整合驗收':releaseInfo.stage==='7'?'第7批・正式引擎':x.textContent;}
+    if(releaseInfo.stage){for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent='戰鬥演出重建・第二階段';}
     $('version-label').title=stamp?('來源提交 '+stamp+(releaseInfo.publishedAt?' · '+releaseInfo.publishedAt:'')):'本地開發環境';
     return releaseInfo;
   });
@@ -36,6 +37,7 @@ const moduleNames=MODULES;
 const glyphs={V01:'➶',V02:'◉',V03:'ϟ',V04:'⟐',V05:'✺',V06:'▧',V07:'✚',V08:'✧',V09:'♟',V10:'✿',V11:'↔',V12:'✹',V13:'◇',V14:'⬡',V15:'✦',V16:'◈'};
 const state={view:'home',active:profiles.find(p=>p.id==='01A-I')?.id||profiles[0]?.id||'',combo:[],mode:'single',loop:false,paused:false,renderer:null,fixture:null,battleIndex:null,assetsLoaded:null,serial:0,bgm:null,bgmToken:0,mobileFilterOpen:false};
 let resourceError='';
+let prototypeManifest=null,coverageMap=new Map(),visualMode='rebuild',prototypeChosen=false;
 function setStatus(message='',error=false){$('studio-alert').textContent=message;$('studio-alert').classList.toggle('error',error);}
 function schoolOf(p){return typeof p.school==='object'?(p.school?.name||p.school?.id||''):String(p.school||p.academy||'');}
 function modulesOf(p){return [...new Set([...(p.moduleIds||p.modules||[]),...(p.optionalModuleIds||[])].map(m=>typeof m==='string'?m:(m.id||m.name)).filter(Boolean))];}
@@ -143,8 +145,54 @@ function profileDetail(){
   const enemySupported=teams?Array.isArray(teams)?teams.some(t=>t==='enemy'||t?.id==='enemy'||t?.value==='enemy'):Boolean(teams.enemy):((p.previewKind==='representative'||!p.previewKind)&&['01A','04B','07A','40A'].includes(skill));
   $('actor-side').querySelector('option[value="enemy"]').disabled=!enemySupported;if(!enemySupported)$('actor-side').value='player';
 }
+function selectedPrototypeAsset(){return (prototypeManifest?.assets||[]).find(a=>a.id===$('prototype-asset-select').value);}
+function updatePrototypeFrame(reset=false){
+  const a=selectedPrototypeAsset(),frames=a?.frames||[],input=$('prototype-asset-frame');
+  input.max=String(Math.max(1,frames.length));if(reset)input.value='1';input.disabled=frames.length<=1;
+  const frame=frames[Math.max(0,Number(input.value)-1)];$('prototype-asset-image').hidden=!frame;
+  if(frame){$('prototype-asset-image').src=assetURL(frame.path);$('prototype-asset-image').alt=(a.name||a.id)+' 原型圖 '+input.value;}
+  else $('prototype-asset-image').removeAttribute('src');
+  $('prototype-asset-frame-label').textContent=frames.length?input.value+'／'+frames.length:'無可用素材';
+}
+function updatePrototypeAssetViewer(){
+  const panel=$('prototype-assets'),row=coverageMap.get(state.active),ids=row?.readyAssets||[];
+  panel.hidden=ids.length===0;
+  if(!panel.open||panel.hidden)return;
+  const select=$('prototype-asset-select'),previous=select.value;select.replaceChildren();
+  for(const id of ids){const asset=(prototypeManifest?.assets||[]).find(a=>a.id===id);if(asset)addOption(select,id,asset.name||id);}
+  select.value=[...select.options].some(o=>o.value===previous)?previous:select.options[0]?.value||'';
+  updatePrototypeFrame(true);
+}
+function fixtureHasMappedEvent(fixture,effectId){
+  const mapping=(prototypeManifest?.mappings||[]).filter(m=>m.effectId===effectId);
+  return (fixture?.events||[]).some(e=>!e.cueOnly&&e.effectId===effectId&&mapping.some(m=>e.type===m.phase&&(m.segmentIndex==null||m.segmentIndex===(e.segmentIndex??e.segment))));
+}
+function updatePrototypeUI(){
+  const row=coverageMap.get(state.active);const count=mappedCount(prototypeManifest);
+  $('prototype-count').textContent=count+'／296 效果具原型素材';
+  $('prototype-status').textContent=visualMode==='legacy'?'舊版特效比較｜場景、角色動態、合成事件保持相同。':'新版｜'+coverageLabel(row)+(prototypeManifest?.error?'；索引讀取失敗，未套用原型。':'');
+  $('prototype-new').setAttribute('aria-pressed',String(visualMode==='rebuild'));
+  $('prototype-old').setAttribute('aria-pressed',String(visualMode==='legacy'));
+  if([...$('prototype-sample').options].some(o=>o.value===state.active))$('prototype-sample').value=state.active;else $('prototype-sample').value='';
+  $('active-effect-kind').textContent+=' · '+(visualMode==='legacy'?'舊版':coverageLabel(row));updatePrototypeAssetViewer();
+}
+async function initPrototype(){
+  if(!prototypeManifest){
+    prototypeManifest=await loadVisualPrototype(repoBase);coverageMap=prototypeCoverage(prototypeManifest);
+    const picker=$('prototype-sample');picker.replaceChildren();addOption(picker,'','選擇已具備原型素材的效果');
+    const rows=[...coverageMap.values()].filter(r=>getProfile(r.effectId)&&(r.complete||r.readyAssets?.length)).sort((a,b)=>Number(b.complete)-Number(a.complete)||Number(tierOf(getProfile(b.effectId))==='IV')-Number(tierOf(getProfile(a.effectId))==='IV')||a.effectId.localeCompare(b.effectId,'en',{numeric:true}));
+    for(const r of rows){const p=getProfile(r.effectId);addOption(picker,p.id,p.name+' '+(tierOf(p)?tierOf(p)+'階':'道具')+' · '+(r.complete?'素材齊備':'部分'));}
+    picker.disabled=!rows.length;
+    if(rows.length&&!prototypeChosen){state.active=rows[0].effectId;prototypeChosen=true;syncQuickSelector(getProfile(state.active));}
+  }
+  return prototypeManifest;
+}
+function setVisualMode(mode){
+  visualMode=mode;state.renderer?.setVisualMode?.(mode);profileDetail();updatePrototypeUI();
+  if(state.fixture){if(mode==='rebuild'&&coverageMap.has(state.active)&&state.mode==='single'&&!fixtureHasMappedEvent(state.fixture,state.active))$('prototype-status').textContent+='；此樣本沒有對應合法觸發，可單獨檢視原型素材，不宣稱已發動。';replayCurrent({loop:false});}else showFixture({autoplay:true,loop:false});
+}
 async function selectProfile(id){
-  if(!getProfile(id))return;state.active=id;state.mode='single';profileDetail();syncQuickSelector(getProfile(id));updateFilterActive();
+  if(!getProfile(id))return;state.active=id;state.mode='single';profileDetail();updatePrototypeUI();syncQuickSelector(getProfile(id));updateFilterActive();
   const row=$('effect-list').querySelector('.active');if(row)row.scrollIntoView({block:'nearest'});
   if(matchMedia('(max-width:860px)').matches)setMobileProfile(false);
   return showFixture({autoplay:true,loop:false});
@@ -199,7 +247,7 @@ function decorateActor(actor){
   if(!type)return {...actor};
   const a=assetMap.get($(type+'-select').value)||assetGroups[type]?.[0];
   if(!a)return {...actor};
-  const result={...actor,image:a.path,name:a.name,sizeClass:a.size_class||a.sizeClass||actor.sizeClass,shadow:a.shadow,locomotion:a.locomotion,mirrorAllowed:a.mirror_allowed};
+  const result={...actor,image:a.path,name:a.name,sizeClass:a.size_class||a.sizeClass||actor.sizeClass,shadow:a.shadow,locomotion:a.locomotion,floatingOffset:a.floating_offset,mirrorAllowed:a.mirror_allowed};
   if(a.anchor&&a.width&&a.height)result.anchor={x:a.anchor.x/a.width,y:a.anchor.y/a.height};
   if(a.visible_bbox&&a.width&&a.height){
     const [x1,y1,x2,y2]=a.visible_bbox;result.visibleBounds={x:x1/a.width,y:y1/a.height,width:(x2-x1)/a.width,height:(y2-y1)/a.height};
@@ -223,6 +271,7 @@ function ensureRenderer(){
   if(state.renderer)return state.renderer;
   state.renderer=new BattlePresentation($('battle-canvas'),{quality:$('quality').value,speed:Number($('speed').value),damageMode:$('damage-mode').value,shake:$('shake').checked,assetResolver:assetURL});
   state.renderer.setProfiles(profiles);
+  state.renderer.setVisualManifest?.(prototypeManifest);state.renderer.setVisualMode?.(visualMode);
   return state.renderer;
 }
 function setLoop(on){state.loop=on;$('loop-play').setAttribute('aria-pressed',String(on));$('loop-play').textContent=on?'⇄ 停止連續':'⇄ 連續播放';}
@@ -232,11 +281,13 @@ async function showFixture({autoplay=true,loop=state.loop}={}){
   let token=++state.serial;
   setStatus('準備隔離事件樣本…');$('battle-loading').hidden=false;
   try{
-    await loadAssets();if(token!==state.serial)return;
-    let renderer=ensureRenderer();renderer.stop();renderer.clear();setPaused(false);setLoop(loop);
+    await Promise.all([loadAssets(),initPrototype()]);if(token!==state.serial)return;profileDetail();updatePrototypeUI();
+    let renderer=ensureRenderer();renderer.setVisualManifest?.(prototypeManifest);renderer.setVisualMode?.(visualMode);renderer.stop();renderer.clear();setPaused(false);setLoop(loop);
     const fixture=buildCurrent();state.fixture=fixture;renderer.start();
+    if(visualMode==='rebuild'&&coverageMap.has(state.active)&&state.mode==='single'&&!fixtureHasMappedEvent(fixture,state.active))$('prototype-status').textContent+='；此樣本沒有對應合法觸發，可單獨檢視原型素材，不宣稱已發動。';
     $('scene-name').textContent=fixture.backgroundName+' · '+fixture.scene.actors.length+' 名角色';
     await renderer.setScene(fixture.scene);if(token!==state.serial)return;
+    renderer.preloadVisualEffects?.(state.mode==='single'?[state.active]:state.mode==='combined'?state.combo:[]);
     $('battle-loading').hidden=true;
     if(autoplay)renderer.play(fixture.events,{duration:fixture.duration,loop});else renderer.render();
     const modeNote=state.mode==='stress'?'高密度合成壓測（額外角色不產生權威事件）':state.mode==='combined'?'多效果組合（合成樣本）':(previewName(getProfile(state.active)||{})+' · '+(getProfile(state.active)?.name||state.active));
@@ -258,15 +309,17 @@ function renderCombo(){
 }
 function refreshMetrics(){
   if(state.view!=='effects'||!state.renderer)return;
-  const s=state.renderer.getStats();const fmt=x=>Number.isFinite(x)?Number(x).toFixed(2):'—';
+  const s=state.renderer.getStats();
+  $('prototype-scene-label').textContent=visualMode==='legacy'?'舊版比較':s.spriteRendered>0?(s.legacyRendered>0?'原型＋部分暫行':'原型已繪製'):s.spritePending>0?'等待原型素材':'尚未出現原型畫面';
+  const fmt=x=>Number.isFinite(x)?Number(x).toFixed(2):'—';
   $('playback-time').textContent=fmt(s.time)+' / '+fmt(s.duration)+' 秒';
   const ratio=s.duration?Math.max(0,Math.min(100,100*s.time/s.duration)):0;
   $('timeline-fill').style.width=ratio+'%';document.querySelector('.timeline')?.setAttribute('aria-valuenow',String(Math.round(ratio)));
   $('play-status').textContent=state.paused?'暫停':s.playing?(state.loop?'循環中':'播放中'):s.completed?'完成':'待播放';
   $('metric-fps').textContent=Number.isFinite(s.fps)?Math.round(s.fps):'—';
   $('metric-effects').textContent=s.activeEffects??'—';$('metric-decorations').textContent=s.activeDecorations??'—';$('metric-events').textContent=s.eventsRendered??'—';
-  const rows=[['畫面時間',fmt(s.frameMs)+' ms'],['效果峰值',s.peakEffects],['裝飾峰值',s.peakDecorations],['傷害數字',s.visibleNumbers],['完成事件',s.eventsRendered],['資產失敗',s.assetFailures],['速度',s.speed+'×'],['資料來源','合成權威樣本']];
-  const dl=$('debug-stats');dl.replaceChildren(...rows.map(([key,value])=>{const div=element('div');div.append(element('dt','',key),element('dd','',value??'—'));return div;}));
+  if(!$('inspector').hidden&&document.querySelector('.inspector-section.diagnostics')?.open){const rows=[['畫面時間',fmt(s.frameMs)+' ms'],['效果峰值',s.peakEffects],['裝飾峰值',s.peakDecorations],['傷害數字',s.visibleNumbers],['完成事件',s.eventsRendered],['原型已對應',s.spriteMapped],['原型已繪製',s.spriteRendered],['原型待載入',s.spritePending],['舊版暫行',s.legacyRendered],['資產失敗',s.assetFailures],['速度',s.speed+'×'],['資料來源','合成權威樣本']];
+  const dl=$('debug-stats');dl.replaceChildren(...rows.map(([key,value])=>{const div=element('div');div.append(element('dt','',key),element('dd','',value??'—'));return div;}));}
 }
 // 4C: load only when the user opens the audio workshop; dispose on route change.
 let audioWorkshop=null,audioLoadPromise=null,audioRouteToken=0;
@@ -329,6 +382,9 @@ async function navigate(){
     if(view==='audio')await loadBgm();else {stopBgm();if(view==='battle')await loadBattleWorkshop();}
   }
 }
+$('prototype-assets').ontoggle=updatePrototypeAssetViewer;$('prototype-asset-select').onchange=()=>updatePrototypeFrame(true);$('prototype-asset-frame').oninput=()=>updatePrototypeFrame(false);
+$('prototype-sample').onchange=()=>{if($('prototype-sample').value)selectProfile($('prototype-sample').value);};
+$('prototype-new').onclick=()=>setVisualMode('rebuild');$('prototype-old').onclick=()=>setVisualMode('legacy');
 for(const id of ['quick-school','quick-ability','quick-tier'])$(id).addEventListener('change',()=>changeQuick(id.replace('quick-','')));
 for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter','preview-kind-filter'])$(id).addEventListener(id==='effect-search'?'input':'change',showProfiles);
 $('reset-filters').onclick=()=>{for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter','preview-kind-filter'])$(id).value='';showProfiles();};
@@ -355,4 +411,4 @@ window.addEventListener('keydown',event=>{if(event.key==='/'&&state.view==='effe
 window.addEventListener('pagehide',()=>{stopBgm();stopBattleWorkshop();state.renderer?.destroy();});
 initFilters();syncQuickSelector(getProfile(state.active));showProfiles();renderCombo();profileDetail();getReleaseInfo();navigate();setInterval(refreshMetrics,140);
 // Safe read-only debug hook for automated workbench verification, not player state.
-window.WandaoDevelopmentCenter={getStats:()=>state.renderer?.getStats()||null,getFixture:()=>state.fixture,getProfiles:()=>profiles.map(({id,name,category,tier,school,previewKind})=>({id,name,category,tier,school,previewKind})),getRelease:()=>({...releaseInfo}),getView:()=>state.view};
+window.WandaoDevelopmentCenter={getStats:()=>state.renderer?.getStats()||null,getFixture:()=>state.fixture,getProfiles:()=>profiles.map(({id,name,category,tier,school,previewKind})=>({id,name,category,tier,school,previewKind})),getRelease:()=>({...releaseInfo}),getVisualMode:()=>visualMode,getPrototypeCoverage:()=>[...coverageMap.values()],getView:()=>state.view};

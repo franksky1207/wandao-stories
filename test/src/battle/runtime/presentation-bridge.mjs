@@ -1,3 +1,4 @@
+import {syncVisualMotion} from '../presentation/actor-motion.mjs';
 // Read-only authoritative event adapter. No damage, target, RNG, movement or result calculation.
 // Normalized positions are already in the core's square field; never reapply a scale.
 const ROMAN=['I','II','III','IV'];
@@ -82,7 +83,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
  function synchronizeVisualActors(){
   if(!renderer.actors?.get)return;
   for(const [id,a] of actors){const v=renderer.actors.get(id);
-   if(alive(a)){if(!v){imageActor(visual(a));continue}for(const key of ['x','y','hp','maxHp'])if(finite(a[key]))v[key]=a[key]}
+   if(alive(a)){if(!v){imageActor(visual(a));continue}syncVisualMotion(v,a.x,a.y,logicalTime);for(const key of ['hp','maxHp'])if(finite(a[key]))v[key]=a[key];if(a.state)v.state=clone(a.state)}
    else if(v&&finite(v._deadAt)&&logicalTime-v._deadAt>.9){renderer.actors.delete(id);visuals.delete(id);actors.delete(id)}
    else if(v){if(finite(a.hp))v.hp=a.hp;else if(a.alive===false)v.hp=0}
   }
@@ -127,7 +128,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   if(type==='segment'){
    const geometry=authorityGeometry(e.geometry);
    if(!geometry.length){stats.geometryUnavailable++;return {...common,type:'segment',geometryParts:[],geometry:null}}
-   return {...common,type:'segment',geometryParts:geometry,geometry:geometry[0],point:point??geometry[0].point??geometry[0].center};
+   return {...common,type:'segment',geometryRawKind:kindOf(e.geometry),geometryParts:geometry,geometry:geometry[0],point:point??geometry[0].point??geometry[0].center};
   }
   if(type==='spawn'){
    const a=e.actor??actors.get(e.actorId);if(!a)return null;const v=visual(a);if(!v)return null;
