@@ -1,0 +1,234 @@
+{
+  "scope": "Short actual formal WebP atlas and standalone cropped source-over blending on headless SwiftShader; same visual commands, no combat or FPS claim",
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+  "rows": [
+    {
+      "label": "cold-fit-mixed",
+      "sprites": 157,
+      "exactSamePixels": true,
+      "comparison": {
+        "differingBytes": 0,
+        "maxChannelError": 0,
+        "meanAbsoluteChannelError": 0
+      },
+      "before": {
+        "ms": 618.3000000002794,
+        "pixelSha": "2c06033b73a474a4db926fffa04afaf950f2c4750a42d32a3d049935d0bc348c",
+        "backend": "webgl2",
+        "sprites": 157,
+        "drawCalls": 157,
+        "atlasPages": 7,
+        "textureBytes": 24193856,
+        "uploads": 8,
+        "fallbacks": 0,
+        "adaptiveCanvas": false,
+        "error": null
+      },
+      "after": {
+        "ms": 419.5,
+        "pixelSha": "2c06033b73a474a4db926fffa04afaf950f2c4750a42d32a3d049935d0bc348c",
+        "backend": "webgl2",
+        "sprites": 157,
+        "drawCalls": 157,
+        "atlasPages": 7,
+        "textureBytes": 24193856,
+        "uploads": 8,
+        "fallbacks": 0,
+        "adaptiveCanvas": false,
+        "capacityPreflightCanvas": false,
+        "capacityReason": null,
+        "error": null
+      }
+    },
+    {
+      "label": "warm-fit-mixed",
+      "sprites": 157,
+      "exactSamePixels": true,
+      "comparison": {
+        "differingBytes": 0,
+        "maxChannelError": 0,
+        "meanAbsoluteChannelError": 0
+      },
+      "before": {
+        "ms": 51.39999999990687,
+        "pixelSha": "3eafc9e26f7716280bb1ece710e7eb26ebe061b80a38cef05f862c0c380e245e",
+        "backend": "webgl2",
+        "sprites": 157,
+        "drawCalls": 157,
+        "atlasPages": 7,
+        "textureBytes": 24193856,
+        "uploads": 0,
+        "fallbacks": 0,
+        "adaptiveCanvas": false,
+        "error": null
+      },
+      "after": {
+        "ms": 34,
+        "pixelSha": "3eafc9e26f7716280bb1ece710e7eb26ebe061b80a38cef05f862c0c380e245e",
+        "backend": "webgl2",
+        "sprites": 157,
+        "drawCalls": 157,
+        "atlasPages": 7,
+        "textureBytes": 24193856,
+        "uploads": 0,
+        "fallbacks": 0,
+        "adaptiveCanvas": false,
+        "capacityPreflightCanvas": false,
+        "capacityReason": null,
+        "error": null
+      }
+    },
+    {
+      "label": "over-capacity-24-pages",
+      "sprites": 384,
+      "exactSamePixels": true,
+      "comparison": {
+        "differingBytes": 0,
+        "maxChannelError": 0,
+        "meanAbsoluteChannelError": 0
+      },
+      "before": {
+        "ms": 184.60000000009313,
+        "pixelSha": "505b6c387caf1c8850be962c4f5c30a527fe9b1070c062a4d28ff2c954d59449",
+        "backend": "canvas2d",
+        "sprites": 384,
+        "drawCalls": 384,
+        "atlasPages": 16,
+        "textureBytes": 48743424,
+        "uploads": 13,
+        "fallbacks": 1,
+        "adaptiveCanvas": false,
+        "error": "sprite atlas frame capacity"
+      },
+      "after": {
+        "ms": 42.200000000186265,
+        "pixelSha": "505b6c387caf1c8850be962c4f5c30a527fe9b1070c062a4d28ff2c954d59449",
+        "backend": "canvas2d",
+        "sprites": 384,
+        "drawCalls": 384,
+        "atlasPages": 7,
+        "textureBytes": 24193856,
+        "uploads": 0,
+        "fallbacks": 0,
+        "adaptiveCanvas": true,
+        "capacityPreflightCanvas": true,
+        "capacityReason": "sprite atlas frame capacity",
+        "error": null
+      }
+    },
+    {
+      "label": "over-capacity-repeat",
+      "sprites": 384,
+      "exactSamePixels": true,
+      "comparison": {
+        "differingBytes": 0,
+        "maxChannelError": 0,
+        "meanAbsoluteChannelError": 0
+      },
+      "before": {
+        "ms": 138.39999999990687,
+        "pixelSha": "dab7768e3865ec17425495b8dea20f1b06b063e473d64f10f27e17674de4ad44",
+        "backend": "canvas2d",
+        "sprites": 384,
+        "drawCalls": 384,
+        "atlasPages": 16,
+        "textureBytes": 57349184,
+        "uploads": 5,
+        "fallbacks": 1,
+        "adaptiveCanvas": false,
+        "error": "sprite atlas frame capacity"
+      },
+      "after": {
+        "ms": 50.90000000037253,
+        "pixelSha": "dab7768e3865ec17425495b8dea20f1b06b063e473d64f10f27e17674de4ad44",
+        "backend": "canvas2d",
+        "sprites": 384,
+        "drawCalls": 384,
+        "atlasPages": 7,
+        "textureBytes": 24193856,
+        "uploads": 0,
+        "fallbacks": 0,
+        "adaptiveCanvas": true,
+        "capacityPreflightCanvas": true,
+        "capacityReason": "sprite atlas frame capacity",
+        "error": null
+      }
+    },
+    {
+      "label": "warm-fit-post-capacity",
+      "sprites": 157,
+      "exactSamePixels": false,
+      "comparison": {
+        "differingBytes": 18,
+        "maxChannelError": 2,
+        "meanAbsoluteChannelError": 0.000024956597222222224
+      },
+      "before": {
+        "ms": 127.3000000002794,
+        "pixelSha": "d0498a6d0bd8d8c949cfd1c2b260006c415c0a1a796fe761ea10875c5389ed2e",
+        "backend": "webgl2",
+        "sprites": 157,
+        "drawCalls": 157,
+        "atlasPages": 16,
+        "textureBytes": 55251008,
+        "uploads": 4,
+        "fallbacks": 0,
+        "adaptiveCanvas": false,
+        "error": null
+      },
+      "after": {
+        "ms": 58.799999999813735,
+        "pixelSha": "95153c4187cf32672becac912cdbf7880126b89463b2dfdce5edc4c532d8b56a",
+        "backend": "webgl2",
+        "sprites": 157,
+        "drawCalls": 157,
+        "atlasPages": 7,
+        "textureBytes": 24193856,
+        "uploads": 0,
+        "fallbacks": 0,
+        "adaptiveCanvas": false,
+        "capacityPreflightCanvas": false,
+        "capacityReason": null,
+        "error": null
+      }
+    },
+    {
+      "label": "over-capacity-mixed",
+      "sprites": 457,
+      "exactSamePixels": true,
+      "comparison": {
+        "differingBytes": 0,
+        "maxChannelError": 0,
+        "meanAbsoluteChannelError": 0
+      },
+      "before": {
+        "ms": 173.5,
+        "pixelSha": "794dd779310f107b6bad0405d6d578e4e8f14f9b689628d445d74d03ede56175",
+        "backend": "canvas2d",
+        "sprites": 457,
+        "drawCalls": 457,
+        "atlasPages": 16,
+        "textureBytes": 50770688,
+        "uploads": 5,
+        "fallbacks": 1,
+        "adaptiveCanvas": false,
+        "error": "sprite atlas frame capacity"
+      },
+      "after": {
+        "ms": 66.39999999990687,
+        "pixelSha": "794dd779310f107b6bad0405d6d578e4e8f14f9b689628d445d74d03ede56175",
+        "backend": "canvas2d",
+        "sprites": 457,
+        "drawCalls": 457,
+        "atlasPages": 7,
+        "textureBytes": 24193856,
+        "uploads": 0,
+        "fallbacks": 0,
+        "adaptiveCanvas": true,
+        "capacityPreflightCanvas": true,
+        "capacityReason": "sprite atlas frame capacity",
+        "error": null
+      }
+    }
+  ]
+}

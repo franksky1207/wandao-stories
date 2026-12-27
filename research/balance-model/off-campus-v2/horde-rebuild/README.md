@@ -52,3 +52,6 @@
 - 獨立私人證據zip已存：horde-independent-proof.zip（4,571,776 bytes，SHA256 e54f01398f23e536b552d6fbe870ef0eb07558591a3b2bd27e9ca31024156aa4），不進公開發布範圍。
 
 - 00:19 手動返回資源清理定點真Chrome 16/16；GPU/解碼/壓縮及音訊cache歸零、queue/inflight0、activeEffects/voices0。重試仍沿用有界快取，退出才釋放，不改權威。UI線完整證據[README](ui/README.md)，私人證據horde-ui-proof.zip（5,079,653 bytes，SHA256 043191c42b9687a5364264d34d89891c0bec9070e3d042c2b6f2f0f4d770f687）。200整場已證真勝，軟GPU C保留；不為漂亮數字重跑。隨興主路已到140關週273，待全真生涯及獨立驗證。
+
+- 00:24 由200／198共載的GL容量回退實測定位浪費紋理上傳，獨立技術線完成保序metadata預檢（[容量證據](performance/sprite-capacity.md)）。真Chrome固定正式圖24張／384 sprite超容量，舊201.7→36.6ms，冗餘上傳13→0，三種超限測例同幀像素SHA完全相同；可容納畫面仍GL，保持16頁64MiB。因舊fallback重排紋理，後續fit僅18/921600色道最大2/255取樣微差（同圖源、無截切、透明順序不變）；並非正式完整戰鬥FPS。最終53/53呈現/橋接／音訊單測通過。只在真正不可容納時先走原正確Canvas備援，無須盲目上傳後再退，不改權威、不新造素材。待單一Chrome隔離198長場驗證，不重跑200整場。
+- [遠端保護證明](verification/protected-remote.json)：原基準完整assets及world Git樹、正式技能、道具數值、能力與研習文件、80敵配置、原事件契約與既有正式技能實作等12個資料／程式保護入口逐SHA未變。
