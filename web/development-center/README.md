@@ -1,4 +1,6 @@
 # 萬道學園｜開發測試中心
+
+**首次公開發布驗收（2026-12-27）：** [正式入口](https://franksky1207.github.io/wandao-stories/test/)；[Pages 首次成功記錄](https://github.com/franksky1207/wandao-stories/actions/runs/52099594992)，發布分支首版 `7e2c1886bc5ffd1b105cbd9f77bc9dd7d11d5ec3` 的43檔遠端 Git 物件一致。公開桌面 Chrome 實開首頁、296效果＋2系統（40A-IV實際真圖方場）、10 BGM/42 音效（代表曲、音效播放成功、失敗0）、200關6範本，starter/seed42 第1關 14.4遊戲秒真勝、4/4擊殺、第5關魔王及血條實際呈現、4×仍鎖。正式圖音按需載入且無正式玩家存檔接入；手機窄屏公開互動及真機 Safari 未能在本次遠端環境完成，保留待驗。來源與發布版本以 `/test/release-info.json` 完整 SHA 為準，不把首次固定 SHA 誤當後續版本。
 本目錄為長期開發工具的唯一正式來源，隨 4A/4B/4C/7/8 分階段擴充。它不是正式玩家入口，也不讀寫正式玩家存檔。
 
 - 4A 戰鬥特效工作室：共用 `src/battle/presentation/` 的 Canvas2D renderer、代表合成權威事件及角色/背景正式配置。合成事件僅測呈現，不是另一套傷害、AI、生成或勝敗引擎。
@@ -23,4 +25,4 @@
 直接使用 [共用權威核心](../../src/battle/engine/ENGINE-MIGRATION.md) 和 [正式關卡／資格介面](../../src/battle/engine/GATE.md)，真實逐時間點結算，不預播預算好的戰鬥；開發任選正式關卡／造型／能力裝備或明示隔離敵方覆寫。正式C安全預設；開發場次無真正玩家存檔。實際Chrome [驗收摘要](../../research/art/battle-7-browser-audit.json)；4倍禁用，真機待驗。
 
 ## 第8批整合驗收狀態
-[獨立證據與限制](../../research/art/battle-8-evidence/README.md)；所有原正式資料及音圖保護。第一關實際成功、魔王與隔離敵方能力可操作；精度敏感仍未解，4×正式未開放。發布物從已讀回source commit生成，**同庫 GitHub Pages／test/ 發布狀態以實際遠端驗證為準**。不以本地Chrome、合成小屏幕或headless冒稱真機驗收。
+[獨立證據與限制](../../research/art/battle-8-evidence/README.md)；所有原正式資料及音圖保護。第一關實際成功、魔王與隔離敵方能力可操作；精度敏感仍未解，4×正式未開放。發布物從已讀回source commit生成，**同庫 GitHub Pages／test/ 已首次發布，後續版本以實際遠端驗證為準**。不以本地Chrome、合成小屏幕或headless冒稱真機驗收。
