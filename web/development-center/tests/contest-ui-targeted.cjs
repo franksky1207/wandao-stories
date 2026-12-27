@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const fs=require('node:fs');const out=process.env.CONTEST_EVIDENCE||'/tmp/contest-ui-evidence';fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM||'/tmp/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});const p=await browser.newPage({viewport:{width:1366,height:900}});const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ await p.goto(process.env.CONTEST_URL||'http://127.0.0.1:8861/web/development-center/#contest');await p.getByRole('button',{name:'參加海選'}).waitFor();
+ await p.getByLabel('競賽項目',{exact:true}).selectOption('07');
+ await p.getByRole('button',{name:'參加海選'}).click();
+ await p.waitForFunction(()=>{const s=window.WandaoDevelopmentCenter.getContest();return s.view?.phase==='round-ready'&&s.scene.pending===0});
+ const before=await p.evaluate(()=>window.WandaoDevelopmentCenter.getContest().appearance);
+ await p.getByRole('button',{name:'開始本輪'}).click();await p.waitForTimeout(1350);await p.locator('.contest-stage').first().screenshot({path:out+'/07-chess-grounded-action.png'});
+ await p.getByRole('button',{name:'立即跳過'}).click();const after=await p.evaluate(()=>window.WandaoDevelopmentCenter.getContest());assert.deepEqual(after.appearance,before);assert.deepEqual(after.scene.missing,[]);assert.deepEqual(after.scene.failures,[]);
+ await p.getByText('Q版頭身、姿勢、配件及配色合成試看（不影響競賽）',{exact:true}).click();
+ await p.getByLabel('合成試看性別',{exact:true}).selectOption('M');
+ const head=p.getByLabel('合成試看頭部',{exact:true}),body=p.getByLabel('合成試看衣體姿勢',{exact:true}),skin=p.getByLabel('合成試看膚色',{exact:true}),hair=p.getByLabel('合成試看髮色',{exact:true}),color=p.getByLabel('合成試看衣料配色',{exact:true});
+ await head.selectOption('opp-m-05');await body.selectOption('03-m-neutral');await p.waitForTimeout(350);
+ await color.selectOption('#703d59');await p.waitForTimeout(300);
+ const image=p.locator('.contest-module-layout canvas');
+ const source=await image.evaluate(c=>c.toDataURL());await image.screenshot({path:out+'/module-skin-original.png'});
+ await skin.selectOption('0.86');await p.waitForTimeout(450);const shaded=await image.evaluate(c=>c.toDataURL());assert.notEqual(shaded,source);await image.screenshot({path:out+'/module-paired-skin.png'});
+ await head.selectOption('opp-m-03');await p.waitForTimeout(300);assert.equal(await skin.locator('option').count(),1);
+ await p.getByLabel('合成試看配件',{exact:true}).selectOption('goggles');await p.waitForTimeout(300);
+ const original=await image.evaluate(c=>c.toDataURL());await hair.selectOption('#646d99');await p.waitForTimeout(400);assert.notEqual(await image.evaluate(c=>c.toDataURL()),original);await image.screenshot({path:out+'/module-hair-accessory.png'});
+ const unchanged=await p.evaluate(()=>window.WandaoDevelopmentCenter.getContest());assert.deepEqual(unchanged.appearance,before);assert.deepEqual(unchanged.view,after.view);
+ await browser.close();assert.deepEqual(errors,[]);const evidence={chess:'single supported tabletop; no missing/failed resources',appearanceStable:true,garmentHairSkinActualCanvas:true,manualPreviewNoAuthorityChange:true,errors};
+ fs.writeFileSync(out+'/targeted-final.json',JSON.stringify(evidence,null,2));console.log(evidence);
+})().catch(e=>{console.error(e);process.exit(1)});

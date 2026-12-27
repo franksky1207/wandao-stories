@@ -22,9 +22,10 @@ function getReleaseInfo(){
     let stamp=releaseInfo.commit || releaseInfo.sourceCommit || releaseInfo.sha || '';
     $('version-label').textContent=stamp?('版本 '+String(stamp).slice(0,7)):'開發測試版';
     if(releaseInfo.stage){
-      const horde=releaseInfo.stage==='HORDE',label=horde?'大規模校外對戰・新版200關':releaseInfo.stage==='AV4'?'戰鬥演出重建・第四階段':'校外對戰・開發測試';
+      const horde=releaseInfo.stage==='HORDE',contest=releaseInfo.stage==='CONTEST',label=contest?'全校資源・校內競賽開發測試':horde?'大規模校外對戰・新版200關':releaseInfo.stage==='AV4'?'戰鬥演出重建・第四階段':'校外對戰・開發測試';
       for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent=label;
       for(const x of document.querySelectorAll('[data-release-title]'))x.textContent='目前階段：'+label;
+      if(contest)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='全校正式素材、校外對戰和競賽測試入口集中管理。新競賽演出及音樂候選待使用者驗收；正式玩家存檔及實機限制均不變。';
       if(horde)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='新版正式200關、同版合法代表養成及第1關不足養成體驗均已接入。正式玩家存檔仍隔離，等待使用者遊玩驗收；手機真機及Safari相容性不冒稱已通過。';
     }
     $('version-label').title=stamp?('來源提交 '+stamp+(releaseInfo.publishedAt?' · '+releaseInfo.publishedAt:'')):'本地開發環境';
@@ -362,12 +363,41 @@ async function loadBattleWorkshop(){
   })();
   return battleLoadPromise;
 }
+// Every new workshop is lazily mounted, and separate route tokens prevent
+// late imports from leaving an active animation or audio player off-screen.
+const extendedRoutes={
+  art:{id:'school-gallery',title:'美術資料館',load:()=>import('./gallery.mjs').then(m=>m.createGallery)},
+  contest:{id:'contest-workshop',title:'校內競賽測試',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)},
+  'contest-music':{id:'contest-music-workshop',title:'競賽音樂候選',load:()=>import('./contest-music-workshop.mjs').then(m=>m.createContestMusicWorkshop)}
+};
+let extension=null,extensionRoute='',extensionToken=0;
+function stopExtension(){
+  extensionToken++;if(extension){extension.dispose();extension=null;}
+  if(extensionRoute)$(extendedRoutes[extensionRoute].id).replaceChildren();
+  extensionRoute='';
+}
+async function loadExtension(view){
+  if(extensionRoute===view)return;
+  stopExtension();extensionRoute=view;
+  const spec=extendedRoutes[view],box=$(spec.id),token=extensionToken;
+  // Isolated early mount avoids a stale async constructor altering a re-opened route.
+  const mount=element('div','extension-mount');box.replaceChildren(mount);mount.append(element('p','subnote','正在載入'+spec.title+'…'));
+  try{
+    await getReleaseInfo();
+    const create=await spec.load();if(token!==extensionToken||state.view!==view)return;
+    const result=await create({container:mount,repoBase,assetBase,releaseInfo});
+    if(token!==extensionToken||state.view!==view){result?.dispose();return;}
+    extension=result;
+  }catch(error){if(token===extensionToken){mount.textContent=spec.title+'載入失敗：'+error.message;extensionRoute='';}console.error(error);}
+}
 async function navigate(){
   const route=location.hash.replace(/^#/,'');
-  const view=['home','effects','audio','battle'].includes(route)?route:'home';
+  const views=['home','effects','audio','battle',...Object.keys(extendedRoutes)];
+  const view=views.includes(route)?route:'home';
   state.view=view;
   if(view!=='battle')stopBattleWorkshop();
-  for(const id of ['home','effects','audio','battle']){$(id+'-view').hidden=id!==view;}
+  if(extensionRoute!==view)stopExtension();
+  for(const id of views){$(id+'-view').hidden=id!==view;}
   for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   $('profile-browser').hidden=view!=='effects';
   if(view==='effects'){
@@ -377,7 +407,7 @@ async function navigate(){
     profileDetail();await showFixture({autoplay:true,loop:false});
   }else{
     state.serial++;state.renderer?.stop();state.renderer?.clear();
-    if(view==='audio')await loadBgm();else {stopBgm();if(view==='battle')await loadBattleWorkshop();}
+    if(view==='audio')await loadBgm();else {stopBgm();if(view==='battle')await loadBattleWorkshop();else if(extendedRoutes[view])await loadExtension(view);}
   }
 }
 $('prototype-assets').ontoggle=updatePrototypeAssetViewer;$('prototype-asset-select').onchange=()=>updatePrototypeFrame(true);$('prototype-asset-frame').oninput=()=>updatePrototypeFrame(false);
@@ -404,7 +434,7 @@ $('play-combination').onclick=()=>{if(state.combo.length){state.mode='combined';
 $('stress-test').onclick=()=>{state.mode='stress';showFixture({autoplay:true,loop:false});};
 window.addEventListener('hashchange',navigate);
 window.addEventListener('keydown',event=>{if(event.key==='/'&&state.view==='effects'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){event.preventDefault();setMobileProfile(true);$('advanced-catalog').open=true;$('effect-search').focus();}});
-window.addEventListener('pagehide',()=>{stopBgm();stopBattleWorkshop();state.renderer?.destroy();});
+window.addEventListener('pagehide',()=>{stopBgm();stopBattleWorkshop();stopExtension();state.renderer?.destroy();});
 initFilters();syncQuickSelector(getProfile(state.active));showProfiles();renderCombo();profileDetail();getReleaseInfo();navigate();setInterval(refreshMetrics,140);
 // Safe read-only debug hook for automated workbench verification, not player state.
-window.WandaoDevelopmentCenter={getStats:()=>state.renderer?.getStats()||null,getFixture:()=>state.fixture,getProfiles:()=>profiles.map(({id,name,category,tier,school,previewKind})=>({id,name,category,tier,school,previewKind})),getRelease:()=>({...releaseInfo}),getVisualMode:()=>visualMode,getPrototypeCoverage:()=>[...coverageMap.values()],getView:()=>state.view};
+window.WandaoDevelopmentCenter={getStats:()=>state.renderer?.getStats()||null,getFixture:()=>state.fixture,getProfiles:()=>profiles.map(({id,name,category,tier,school,previewKind})=>({id,name,category,tier,school,previewKind})),getRelease:()=>({...releaseInfo}),getVisualMode:()=>visualMode,getPrototypeCoverage:()=>[...coverageMap.values()],getView:()=>state.view,getExtensionStats:()=>extension?.getStats?.()||null,getContest:()=>state.view==='contest'?(extension?.getState?.()||null):null};

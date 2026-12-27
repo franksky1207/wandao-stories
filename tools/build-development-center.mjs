@@ -4,13 +4,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import {buildSchoolGallery} from './build-school-gallery.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function arg(name) { const i=process.argv.indexOf('--'+name); return i<0?undefined:process.argv[i+1]; }
 const commit=arg('source-commit'),stage=arg('stage'),outArg=arg('out');
-if (!/^[a-f0-9]{40}$/.test(commit??'') || !['4A','4B','4C','7','8','AV2','AV4','HORDE'].includes(stage) || !outArg) throw Error('Usage: node tools/build-development-center.mjs --source-commit <full sha> --stage 4A|4B|4C|7|8|AV2|AV4|HORDE --out <new empty dir>');
+if (!/^[a-f0-9]{40}$/.test(commit??'') || !['4A','4B','4C','7','8','AV2','AV4','HORDE','CONTEST'].includes(stage) || !outArg) throw Error('Usage: node tools/build-development-center.mjs --source-commit <full sha> --stage 4A|4B|4C|7|8|AV2|AV4|HORDE|CONTEST --out <new empty dir>');
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim();
 if(head!==commit)throw Error('Source checkout HEAD must match --source-commit');
-if(['AV2','AV4','HORDE'].includes(stage))execFileSync(process.execPath,[path.join(ROOT,'tools/compile-visual-observation.mjs'),'--check'],{cwd:ROOT,stdio:'inherit'});
+if(['AV2','AV4','HORDE','CONTEST'].includes(stage))execFileSync(process.execPath,[path.join(ROOT,'tools/compile-visual-observation.mjs'),'--check'],{cwd:ROOT,stdio:'inherit'});
 if(execFileSync('git',['status','--porcelain','--untracked-files=all'],{cwd:ROOT,encoding:'utf8'}).trim())throw Error('Build from a clean, exact source checkout');
 const overlay=path.resolve(outArg),out=path.join(overlay,'test');
 if(overlay===ROOT || overlay.startsWith(ROOT+path.sep))throw Error('Output must be outside the source checkout');
@@ -28,7 +29,7 @@ async function copyTree(rel) {
 async function put(rel,value){const p=path.join(out,rel);await mkdir(path.dirname(p),{recursive:true});await writeFile(p,typeof value==='string'?value:JSON.stringify(value,null,2)+'\n')}
 // AV4 is fail-closed: publish only the actual browser entry's reachable code,
 // not every file that happens to have a browser-compatible extension.
-const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
+const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
 const codeFiles=new Set();
 function dependencySpecifiers(source,ext){
  const found=new Set();
@@ -54,7 +55,7 @@ async function copyRuntime(rel){
   await copyRuntime(dep);
  }
 }
-if(['AV4','HORDE'].includes(stage))await copyRuntime('web/development-center/index.html');
+if(['AV4','HORDE','CONTEST'].includes(stage))await copyRuntime('web/development-center/index.html');
 else for(const rel of ['web/development-center','src/battle','src/audio','src/shared','src/game'])await copyTree(rel);
 await stat(path.join(out,'web/development-center/index.html'));
 const battleIndex=JSON.parse(await readFile(path.join(ROOT,'assets/battle/battle-index.json'),'utf8'));
@@ -65,7 +66,7 @@ await put('assets/battle/battle-index.json',{status:'發布用公開配置投影
 
 let formalReleaseSummary=null;
 if(stage==='AV4'&&codeFiles.has('web/development-center/horde-profiles.mjs'))throw Error('New horde workbench source requires --stage HORDE, not legacy AV4');
-if(stage==='HORDE'){
+if(['HORDE','CONTEST'].includes(stage)){
  execFileSync(process.execPath,[path.join(ROOT,'web/development-center/tests/generate-horde-quick.mjs'),'--check'],{cwd:ROOT,stdio:'inherit'});
  const [{formalStageConfig,listStages,buildFormalEncounter}, {HORDE_QUICK_PROFILES:quick}, {validateDebugBuild},{QUICK_OBSERVATION_PROFILES:historicalC}]=await Promise.all([
   import(new URL('../src/battle/engine/formal-stages.mjs',import.meta.url).href),
@@ -88,7 +89,8 @@ if(stage==='HORDE'){
 const music=JSON.parse(await readFile(path.join(ROOT,'assets/music/music-index.json'),'utf8'));
 const effects=JSON.parse(await readFile(path.join(ROOT,'assets/battle/effects/index.json'),'utf8'));
 let deploymentAssetSummary=null;
-if(['AV4','HORDE'].includes(stage)){
+let contestReleaseSummary=null;
+if(['AV4','HORDE','CONTEST'].includes(stage)){
  const sfx=JSON.parse(await readFile(path.join(ROOT,'assets/sound-effects/sound-index.json'),'utf8'));
  const formalManifest=JSON.parse(await readFile(path.join(ROOT,'assets/manifest.json'),'utf8'));
  const atlas=effects.runtimeAtlas;
@@ -196,6 +198,66 @@ if(['AV4','HORDE'].includes(stage)){
   formalEffects:{kinds:assetIDs.size,frames:frameByPath.size,segments,coverage:coverage.length,audioRequirements,mappedSounds:mappedSounds.size},
   pinnedDigest:sha(Buffer.from(JSON.stringify([...pinned.values()].sort((a,b)=>a.path.localeCompare(b.path)))))};
  deploymentAssetSummary.formalEffects.audioRequirements=audioRequirements.size;
+ if(stage==='CONTEST'){
+  const contest=JSON.parse(await readFile(path.join(ROOT,'assets/contest/index.json'),'utf8'));
+  assert(Array.isArray(contest.assets)&&contest.contests?.length===13,'13-competition public source index required');
+  const contestAssetIDs=new Set(),contestPaths=new Set(),contestBinary=[];
+  for(const a of contest.assets){
+    assert(a.id&&!contestAssetIDs.has(a.id)&&!contestPaths.has(a.path),'duplicate competition art ID/path '+a.id);
+    contestAssetIDs.add(a.id);contestPaths.add(a.path);
+    assert(safe(a.path)&&/^assets\/contest\/(?:backgrounds|bodies|heads|accessories|props|beasts|masks|hair)\/.+\.(?:webp|png)$/i.test(a.path)&&trackedAssets.has(a.path),'non-public/untracked competition art '+a.path);
+    const b=await readFile(path.join(ROOT,a.path));
+    const rec=manifestByPath.get(a.path);
+    assert(a.sha256===sha(b)&&Number.isSafeInteger(a.width)&&Number.isSafeInteger(a.height)&&a.width>0&&a.height>0,'competition image metadata/hash '+a.path);
+    if(rec)for(const k of ['width','height','sha256'])assert(rec[k]===a[k],'contest manifest/index '+k+' mismatch '+a.path);
+    // Generated colour masks may be derived rather than independent assets.
+    assert(rec||a.kind==='mask'||a.path.startsWith('assets/contest/masks/'),'competition source absent from formal manifest '+a.path);
+    assert(a.grade==='A'||a.grade==='B'||a.kind==='mask'||a.path.startsWith('assets/contest/masks/'),'unaccepted contest asset '+a.id);
+    contestBinary.push({path:a.path,bytes:b.length,sha256:a.sha256});
+  }
+  for(const a of contest.assets)for(const ref of [a.maskPath,a.skinMaskPath].filter(Boolean))assert(contestPaths.has(ref),'unindexed mask '+ref);
+  const cids=contest.contests.map(c=>c.id);
+  assert(new Set(cids).size===13&&Array.from({length:13},(_,i)=>String(i+1).padStart(2,'0')).every(id=>cids.includes(id)),'contest IDs mismatch');
+  const publicContest={
+    version:contest.version,schemaVersion:contest.schemaVersion,status:'校內競賽開發測試；正式量產素材待外部複核及使用者裁決',
+    assets:contest.assets.map(a=>fields(a,['id','path','kind','contest','gender','pose','family','variant','anchor','anchors','maskPath','grade','width','height','sha256','bytes','name','label','frame','frames','headSocket','foot','hand','bodyType','skinTone','palette','colorRegions','tags','mirror','backHair','backHairId','z','requiredPose','sequence','role','species','group','outfit','headId','relativeHeight','scaleHeightToHead','heightScale','rideCompatible','approvedColors','headIds','target','colorAlgorithm','skinMaskPath','approvedSkinGains','skinCompatibleHeadIds','skinCompatibleBodyIds','skinAlgorithm','placements','scale','scaleBasis','headHeightBasis','earStyle','hairStyle','channel','palettes','targetId'])),
+    // Contest descriptors form the public runtime interface; retain explicit
+    // names/positions/IDs but strip research or private provenance.
+    contests:contest.contests.map(c=>fields(c,['id','name','title','background','family','poses','props','beasts','layout','anchors','variant','description','backgroundId','playerBodies','opponentBodies','requiredProps','positions','stages','motion','theme','layoutType'])),
+    ...fields(contest,['palettes','bodyFamilies','schema','defaults','composition','animations','categories'])
+  };
+  await put('assets/contest/index.json',publicContest);
+  const gallery=await buildSchoolGallery({root:ROOT,manifest:formalManifest,trackedAssets,contest:publicContest});
+  await put('assets/gallery-index.json',gallery);
+  // Candidates stay strictly outside formal music index / manifest. Only the
+  // explicit, rights-verified candidate index can make these reachable in test.
+  const candidatePath='assets/music/contest-candidates/index.json';
+  let candidateIndex;
+  try{candidateIndex=JSON.parse(await readFile(path.join(ROOT,candidatePath),'utf8'));}
+  catch(e){if(e.code!=='ENOENT')throw e;candidateIndex={schemaVersion:1,status:'候選音樂尚未備齊',defaults:{},pools:{},tracks:[]};}
+  const candidateIDs=new Set(),candidatePaths=new Set();
+  for(const t of candidateIndex.tracks??[]){
+    assert(typeof t.id==='string'&&!candidateIDs.has(t.id)&&!candidatePaths.has(t.path),'duplicate candidate music '+t.id);
+    assert(['light','heat'].includes(t.category)&&/^assets\/music\/contest-candidates\/(?:light|heat)\/[0-9]{2}\.m4a$/.test(t.path)&&trackedAssets.has(t.path),'untracked/non-candidate audio '+t.path);
+    assert(!manifestByPath.has(t.path)&&t.license==='CC0-1.0'&&/^https?:\/\//.test(t.sourcePage||'')&&t.author&&t.title,'no verified public-domain candidate rights '+t.id);
+    const b=await readFile(path.join(ROOT,t.path));assert(Number.isFinite(t.durationSeconds)&&t.durationSeconds>0&&t.sha256===sha(b)&&(!t.bytes||t.bytes===b.length),'candidate bytes / SHA / duration '+t.id);
+    assert(t.playback?.loop?.path===t.path,'unregistered candidate playback '+t.id);
+    candidateIDs.add(t.id);candidatePaths.add(t.path);
+  }
+  assert(candidateIDs.size<=12,'candidate pool larger than intended');
+  const pooledCandidates=Object.values(candidateIndex.pools??{}).flat();
+  assert(pooledCandidates.length===candidateIDs.size&&new Set(pooledCandidates).size===candidateIDs.size&&pooledCandidates.every(id=>candidateIDs.has(id)),'candidate pool membership mismatch');
+  for(const category of ['light','heat']){const pool=candidateIndex.pools?.['contest-'+category]??[];assert(pool.length<=6&&pool.every(id=>candidateIndex.tracks.some(t=>t.id===id&&t.category===category)),'candidate pool category/count mismatch');}
+  for(const [category,id] of Object.entries(candidateIndex.defaults??{}))if(id)assert(candidateIndex.tracks.some(t=>t.id===id&&t.category===category),'candidate default not in matching pool');
+  await put(candidatePath,{...fields(candidateIndex,['schemaVersion','status','defaults','pools']),
+    tracks:(candidateIndex.tracks??[]).map(t=>fields(t,['id','category','title','author','durationSeconds','path','playback','sourcePage','license','style','usage','licenseUrl','licenseURL','licenseEvidence','sourceDownloadURL','loopEvidence','qualityEvidence','codec','profile','sampleRateHz','channels','lufs','truePeakDbTP','restrictions','licenseConditions','attribution','recommendation','sha256','bytes']))});
+  contestReleaseSummary={competitionCount:13,sourceArtFiles:contestBinary.length,sourceArtBytes:sum(contestBinary),
+    gallery:gallery.statistics,candidateTracks:candidateIDs.size,policy:'新競賽正式採用及音樂裁決由使用者另行確認。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。'};
+  // No school art was decoded, copied, rejudged, or re-downloaded in order to
+  // produce this public index. All old formal rows checked against exact Git tree.
+  deploymentAssetSummary.schoolGallery={logical:gallery.statistics.logical,files:gallery.statistics.files,existingFiles:gallery.statistics.existingFiles,contestFiles:gallery.statistics.contestFiles};
+ }
+
 }else{
  await put('assets/music/music-index.json',music);
  try {const sfx=JSON.parse(await readFile(path.join(ROOT,'assets/sound-effects/sound-index.json'),'utf8'));await put('assets/sound-effects/sound-index.json',sfx)} catch(e){if(e.code!=='ENOENT')throw e}
@@ -203,7 +265,7 @@ if(['AV4','HORDE'].includes(stage)){
  try {const proto=JSON.parse(await readFile(path.join(ROOT,'assets/sound-effects/prototype/prototype-index.json'),'utf8'));await put('assets/sound-effects/prototype/prototype-index.json',proto)}
  catch(e){if(e.code!=='ENOENT')throw e;if(stage==='AV2')throw Error('Missing required AV2 prototype index');}
 }
-const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {})};
+const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
 await put('index.html','<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=web/development-center/"><title>萬道學園｜開發測試中心</title><body style="background:#131820;color:#eae9dc;font-family:system-ui;padding:2rem"><h1>萬道學園｜開發測試中心</h1><p><a style="color:#88dce0" href="web/development-center/">進入開發測試中心</a></p></body></html>');
 const records=[];async function walk(rel=''){for(const e of await readdir(path.join(out,rel),{withFileTypes:true})){const r=path.posix.join(rel,e.name);if(e.isDirectory())await walk(r);else {const b=await readFile(path.join(out,r));records.push({path:r,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}}}

@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "browser": "158.0.8127.0",
+  "scope": "Actual Chromium WebAudio playback via real user-authorized CC0 assets; no subjective listening or physical Safari/phone test.",
+  "checks": [
+    {
+      "name": "12候選曲目與授權連結集中展示",
+      "ok": true
+    },
+    {
+      "name": "未試聽前不下載音訊",
+      "ok": true,
+      "detail": [
+        "http://127.0.0.1:8079/assets/music/contest-candidates/light/01.m4a",
+        "http://127.0.0.1:8079/assets/music/contest-candidates/heat/01.m4a"
+      ]
+    },
+    {
+      "name": "CL01真實WebAudio開始且播放位置前進",
+      "ok": true,
+      "detail": [
+        "http://127.0.0.1:8079/assets/music/contest-candidates/light/01.m4a"
+      ]
+    },
+    {
+      "name": "CH01真實WebAudio開始且播放位置前進",
+      "ok": true,
+      "detail": [
+        "http://127.0.0.1:8079/assets/music/contest-candidates/light/01.m4a",
+        "http://127.0.0.1:8079/assets/music/contest-candidates/heat/01.m4a"
+      ]
+    },
+    {
+      "name": "暫停後無仍播放候選",
+      "ok": true
+    },
+    {
+      "name": "繼續仍為同一首候選",
+      "ok": true
+    },
+    {
+      "name": "停止清除目前播放",
+      "ok": true
+    },
+    {
+      "name": "設定本裝置候選偏好",
+      "ok": true
+    },
+    {
+      "name": "desktop候選試聽無橫向溢出",
+      "ok": true,
+      "detail": {
+        "width": 1366,
+        "document": 1366
+      }
+    },
+    {
+      "name": "portrait候選試聽無橫向溢出",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "document": 390
+      }
+    },
+    {
+      "name": "landscape候選試聽無橫向溢出",
+      "ok": true,
+      "detail": {
+        "width": 844,
+        "document": 844
+      }
+    },
+    {
+      "name": "離開清除試聽工作室及音訊生命週期",
+      "ok": true
+    },
+    {
+      "name": "返回仍保留本地測試偏好",
+      "ok": true
+    },
+    {
+      "name": "無頁面JS例外",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "ok": true,
+  "browser": "158.0.8127.0",
+  "scope": "Chromium desktop and simulated portrait/landscape viewport; no full battle, physical iPhone or Safari NOT tested.",
+  "checks": [
+    {
+      "name": "全校來源索引與分頁",
+      "ok": true,
+      "detail": {
+        "total": 1798,
+        "files": 3242,
+        "filtered": 240,
+        "page": 0,
+        "rendered": 24
+      }
+    },
+    {
+      "name": "真實正式院景載圖",
+      "ok": true,
+      "detail": {
+        "url": "http://127.0.0.1:8079/assets/backgrounds/01/01-01.webp",
+        "width": 1254
+      }
+    },
+    {
+      "name": "依學院篩選，三張數學院景",
+      "ok": true,
+      "detail": {
+        "total": 1798,
+        "files": 3242,
+        "filtered": 3,
+        "page": 0,
+        "rendered": 3
+      }
+    },
+    {
+      "name": "放大原圖，模態檢閱",
+      "ok": true,
+      "detail": "bg-01-01 ・ 學院場景 ・ 1254 × 1254"
+    },
+    {
+      "name": "透明素材檢閱底色可切換",
+      "ok": true
+    },
+    {
+      "name": "關閉釋放原圖來源",
+      "ok": true
+    },
+    {
+      "name": "特效群組／編號搜尋",
+      "ok": true,
+      "detail": {
+        "total": 1798,
+        "files": 3242,
+        "filtered": 12,
+        "page": 0,
+        "rendered": 12
+      }
+    },
+    {
+      "name": "逐影格載圖",
+      "ok": true,
+      "detail": {
+        "old": "http://127.0.0.1:8079/assets/battle/effects/fx-01-A-cast-f01.webp",
+        "now": "http://127.0.0.1:8079/assets/battle/effects/fx-01-A-cast-f02.webp"
+      }
+    },
+    {
+      "name": "女性收藏造型120套，分頁24張",
+      "ok": true,
+      "detail": {
+        "total": 1798,
+        "files": 3242,
+        "filtered": 120,
+        "page": 0,
+        "rendered": 24
+      }
+    },
+    {
+      "name": "換頁真實移除舊預覽",
+      "ok": true,
+      "detail": {
+        "total": 1798,
+        "files": 3242,
+        "filtered": 120,
+        "page": 1,
+        "rendered": 24
+      }
+    },
+    {
+      "name": "desktop無橫向溢出",
+      "ok": true,
+      "detail": {
+        "window": 1366,
+        "document": 1366,
+        "grid": 1028.96875
+      }
+    },
+    {
+      "name": "portrait無橫向溢出",
+      "ok": true,
+      "detail": {
+        "window": 390,
+        "document": 390,
+        "grid": 368
+      }
+    },
+    {
+      "name": "landscape無橫向溢出",
+      "ok": true,
+      "detail": {
+        "window": 844,
+        "document": 844,
+        "grid": 816
+      }
+    },
+    {
+      "name": "競賽清冊可瀏覽",
+      "ok": true,
+      "detail": {
+        "total": 1798,
+        "files": 3242,
+        "filtered": 208,
+        "page": 0,
+        "rendered": 24
+      }
+    },
+    {
+      "name": "13張競賽背景索引完整",
+      "ok": true,
+      "detail": {
+        "total": 1798,
+        "files": 3242,
+        "filtered": 13,
+        "page": 0,
+        "rendered": 13
+      }
+    },
+    {
+      "name": "競賽正式背景實際解碼",
+      "ok": true
+    },
+    {
+      "name": "派生遮罩獨立分類",
+      "ok": true,
+      "detail": {
+        "total": 1798,
+        "files": 3242,
+        "filtered": 33,
+        "page": 0,
+        "rendered": 24
+      }
+    },
+    {
+      "name": "離開工作室釋放素材DOM",
+      "ok": true
+    },
+    {
+      "name": "返回資料館可重新載入",
+      "ok": true
+    },
+    {
+      "name": "既有戰鬥與音訊入口保留",
+      "ok": true
+    },
+    {
+      "name": "無頁面 JS 例外",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}
