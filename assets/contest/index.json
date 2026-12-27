@@ -1,6 +1,402 @@
 {
   "version": 1,
   "status": "production-in-progress",
-  "assets": [],
-  "contests": []
+  "assets": [
+    {
+      "id": "bg-contest-01",
+      "contest": "01",
+      "name": "學術辯論大賽",
+      "path": "assets/contest/backgrounds/01.webp",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "3794bf920ab6fb9ca2b188fee1d24ffa126a91af80eccf7edc4dedc17bf03dc6",
+      "bytes": 519180,
+      "quality": "A",
+      "review": "白石議廳、光窗與浮書；兩站位和可動講臺佈置區留白充足",
+      "anchors": [
+        [
+          0.27,
+          0.79
+        ],
+        [
+          0.73,
+          0.79
+        ]
+      ],
+      "kind": "background",
+      "grade": "A",
+      "anchor": {
+        "stand": [
+          [
+            0.27,
+            0.79
+          ],
+          [
+            0.73,
+            0.79
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bg-contest-03",
+      "contest": "03",
+      "name": "料理大賽",
+      "path": "assets/contest/backgrounds/03.webp",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "35019fc1b20347a567c1e37968545d21d601abfa15f9139393d0db7679b0fac9",
+      "bytes": 528110,
+      "quality": "A",
+      "review": "暖釉陶、銅鍋背景與北非拱棚，雙工位完整可放置獨立工作臺",
+      "anchors": [
+        [
+          0.24,
+          0.77
+        ],
+        [
+          0.76,
+          0.77
+        ]
+      ],
+      "kind": "background",
+      "grade": "A",
+      "anchor": {
+        "stand": [
+          [
+            0.24,
+            0.77
+          ],
+          [
+            0.76,
+            0.77
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bg-contest-10",
+      "contest": "10",
+      "name": "魔法決鬥大賽",
+      "path": "assets/contest/backgrounds/10.webp",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "26fb9d98ec8a17aabe3888b9958fcef3d5f03b2281414993a62c8cd1825087f8",
+      "bytes": 407094,
+      "quality": "A",
+      "review": "靛紫晶石異界競技臺，雙人站位和中央施法路徑通暢",
+      "anchors": [
+        [
+          0.27,
+          0.79
+        ],
+        [
+          0.73,
+          0.79
+        ]
+      ],
+      "kind": "background",
+      "grade": "A",
+      "anchor": {
+        "stand": [
+          [
+            0.27,
+            0.79
+          ],
+          [
+            0.73,
+            0.79
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bg-contest-12",
+      "contest": "12",
+      "name": "幻獸競速大賽",
+      "path": "assets/contest/backgrounds/12.webp",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c9a69692c2a680e44283f76df4bbe1fb346860e18cce696d871e6b4cf0c7d674",
+      "bytes": 581318,
+      "quality": "A",
+      "review": "晴空草海與兩條完整水平賽道；遠道略高 y=.53，近道約.77",
+      "anchors": [
+        [
+          0.2,
+          0.53
+        ],
+        [
+          0.2,
+          0.77
+        ]
+      ],
+      "kind": "background",
+      "grade": "A",
+      "anchor": {
+        "stand": [
+          [
+            0.2,
+            0.53
+          ],
+          [
+            0.2,
+            0.77
+          ]
+        ]
+      }
+    },
+    {
+      "id": "azure-stag-1",
+      "path": "assets/contest/beasts/azure-stag-1.webp",
+      "kind": "beast",
+      "grade": "B",
+      "width": 532,
+      "height": 439,
+      "sha256": "71bedef68716daa9d36c856b8ba7fc978b6e8143ac1def9f820d5f0b4a723358",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9886
+        ],
+        "mount": [
+          0.5056,
+          0.4738
+        ]
+      },
+      "contest": "12",
+      "species": "azure-stag",
+      "frame": 1,
+      "bytes": 96794
+    },
+    {
+      "id": "azure-stag-2",
+      "path": "assets/contest/beasts/azure-stag-2.webp",
+      "kind": "beast",
+      "grade": "B",
+      "width": 532,
+      "height": 439,
+      "sha256": "3810f073d9e52b0009409cfbf1ff0f5580db4709ce6d01a119ebb5f8a9369a84",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9886
+        ],
+        "mount": [
+          0.4981,
+          0.4989
+        ]
+      },
+      "contest": "12",
+      "species": "azure-stag",
+      "frame": 2,
+      "bytes": 86348
+    },
+    {
+      "id": "azure-stag-3",
+      "path": "assets/contest/beasts/azure-stag-3.webp",
+      "kind": "beast",
+      "grade": "B",
+      "width": 532,
+      "height": 439,
+      "sha256": "5a39ef878ee8a44c236630ba3008a21da7ea77a20cc2587a6b66fa8d02585beb",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9886
+        ],
+        "mount": [
+          0.4887,
+          0.5011
+        ]
+      },
+      "contest": "12",
+      "species": "azure-stag",
+      "frame": 3,
+      "bytes": 95190
+    },
+    {
+      "id": "azure-stag-4",
+      "path": "assets/contest/beasts/azure-stag-4.webp",
+      "kind": "beast",
+      "grade": "B",
+      "width": 532,
+      "height": 439,
+      "sha256": "4a51c59f3f6dda53ddcd12c9dbedd70498c87dc4483c6aaffdf46f68bf9033dd",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9886
+        ],
+        "mount": [
+          0.5,
+          0.5376
+        ]
+      },
+      "contest": "12",
+      "species": "azure-stag",
+      "frame": 4,
+      "bytes": 88856
+    },
+    {
+      "id": "01-lectern",
+      "path": "assets/contest/props/01-lectern.webp",
+      "kind": "prop",
+      "grade": "A",
+      "width": 393,
+      "height": 569,
+      "sha256": "df7349943a026ea4df04775b28a335955fb79b24987925e55d252179a9800300",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9912
+        ]
+      },
+      "contest": "01",
+      "role": "lectern",
+      "bytes": 119550
+    },
+    {
+      "id": "03-dish",
+      "path": "assets/contest/props/03-dish.webp",
+      "kind": "prop",
+      "grade": "A",
+      "width": 578,
+      "height": 436,
+      "sha256": "abb06d2a61c181fb448c55fccc26c332dbbac17dba941df26ca48e74644fa8ac",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9885
+        ]
+      },
+      "contest": "03",
+      "role": "dish",
+      "bytes": 161796
+    },
+    {
+      "id": "03-pot",
+      "path": "assets/contest/props/03-pot.webp",
+      "kind": "prop",
+      "grade": "A",
+      "width": 567,
+      "height": 420,
+      "sha256": "e63fbd10b67c99636e6a222ba73f2b2c15e8441701f08793b602343b05eae5a3",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.9881
+        ]
+      },
+      "contest": "03",
+      "role": "pot",
+      "bytes": 109968
+    },
+    {
+      "id": "shared-workbench",
+      "path": "assets/contest/props/shared-workbench.webp",
+      "kind": "prop",
+      "grade": "A",
+      "width": 588,
+      "height": 416,
+      "sha256": "a0ce6e82cb2d4d9a94fc318db542f6d7ea2b6e1f106c64b3a7188028af3de8dc",
+      "anchor": {
+        "foot": [
+          0.5,
+          0.988
+        ]
+      },
+      "role": "workbench",
+      "bytes": 105468
+    }
+  ],
+  "contests": [
+    {
+      "id": "01",
+      "name": "學術辯論大賽",
+      "background": "bg-contest-01",
+      "family": "T"
+    },
+    {
+      "id": "02",
+      "name": "神射手大賽",
+      "background": "bg-contest-02",
+      "family": "A"
+    },
+    {
+      "id": "03",
+      "name": "料理大賽",
+      "background": "bg-contest-03",
+      "family": "W"
+    },
+    {
+      "id": "04",
+      "name": "商業經營大賽",
+      "background": "bg-contest-04",
+      "family": "T"
+    },
+    {
+      "id": "05",
+      "name": "音樂演奏大賽",
+      "background": "bg-contest-05",
+      "family": "S"
+    },
+    {
+      "id": "06",
+      "name": "機械發明大賽",
+      "background": "bg-contest-06",
+      "family": "W"
+    },
+    {
+      "id": "07",
+      "name": "棋王爭霸賽",
+      "background": "bg-contest-07",
+      "family": "T"
+    },
+    {
+      "id": "08",
+      "name": "極限救護大賽",
+      "background": "bg-contest-08",
+      "family": "W"
+    },
+    {
+      "id": "09",
+      "name": "生態造景大賽",
+      "background": "bg-contest-09",
+      "family": "W"
+    },
+    {
+      "id": "10",
+      "name": "魔法決鬥大賽",
+      "background": "bg-contest-10",
+      "family": "C"
+    },
+    {
+      "id": "11",
+      "name": "雕塑創作大賽",
+      "background": "bg-contest-11",
+      "family": "W"
+    },
+    {
+      "id": "12",
+      "name": "幻獸競速大賽",
+      "background": "bg-contest-12",
+      "family": "R"
+    },
+    {
+      "id": "13",
+      "name": "煙火藝術大賽",
+      "background": "bg-contest-13",
+      "family": "S"
+    }
+  ],
+  "statistics": {
+    "files": 12,
+    "bytes": 2899672,
+    "kinds": {
+      "background": 4,
+      "beast": 4,
+      "prop": 4
+    }
+  }
 }
