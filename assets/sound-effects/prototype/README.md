@@ -1,6 +1,6 @@
-# 視聽重建第2階段｜音效原型候選，非正式採納
+# 視聽重建第2階段｜音效比較原型及第三階段採用原檔
 
-原42個聲音、舊索引及10首正式BGM原樣保留。此處42個候選逐個提供同用途比較，不是量產719聲，不取代正式素材主表、不另做遊戲機制。聲音不以新或舊、來自外部或程式合成作為採用優先順序。
+原42個聲音、舊索引及10首正式BGM原樣保留。2026-12-27 22:37第三階段正式採用本目錄中30個原檔（IDs見prototype-index.json的stage3Adoption及rebuild/index.json），餘12個為未採候選與現行原型相依，第四階段正式引用驗收後清理。原目錄及內容不搬移、不改。此處42個原型逐個提供同用途歷史比較，不是量產719聲；30採用原檔已原路徑登入正式素材主表、不另做遊戲機制。聲音不以新或舊、來自外部或程式合成作為採用優先順序。
 
 - [prototype-index.json](prototype-index.json)：42個舊／新對照、候選配置、來源／授權、容量SHA、受限制的峰值／短窗active RMS試聽增益（非人耳等響度保證）。
 - [逐檔取得及加工證據](../../../research/art/battle-av-rebuild/audio-prototype-evidence.json)：每個源檔、包SHA、源檔SHA、頁面、著作權、處理參數與原新實測PCM。來源為OpenGameArt的StarNinjas、artisticdude、rubberduck、Kenney及faxcorp本人CC0釋出；Kenney包內亦有CC0條款。原始包／原檔不部署，只保留取材證據。Freesound既有FS44～47等原始候選頁有CC0標記，但實際連線逾時，未取得、不冒稱試聽。

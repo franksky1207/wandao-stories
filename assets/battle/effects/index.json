@@ -1,5 +1,5 @@
 {
-  "status": "rebuild-stage2-prototype-candidates-not-final",
+  "status": "formal-stage3-material-assets-stage2-runtime-mappings-retained",
   "schemaVersion": 1,
   "sourceCatalog": "research/art/battle-av-rebuild/asset-catalog.json",
   "assets": [
@@ -71651,9 +71651,9 @@
       "D": 0
     }
   },
-  "review_status": "本索引為第二階段原型候選，A/B候選可用；完整欄位僅表示第一階段資產需求及映射素材完整，非全正式引擎/視聽或使用者裁決。",
+  "review_status": "第三階段外部階段性A級與使用者正式採用；A/B素材正式，原第二階段映射保留現行公開原型。",
   "stage3": {
-    "status": "materials-complete-awaiting-external-review-and-user-verdict",
+    "status": "formal-materials-adopted-stage3-closed-stage4-not-authorized",
     "coverage": [
       {
         "effectId": "01A-I",
@@ -97364,6 +97364,14 @@
       "sequenceFrames": 1773,
       "baselineUnchangedUnits": 141
     },
-    "note": "402素材種類、1846獨立WebP全覆蓋296效果/829來源段。A/B素材層採用，第四階段正式接線及實際高密整合未授權；原有根mappings/coverage/counts保留為第二階段公開runtime原型口徑，不應混為第3階段。"
+    "note": "402類1846獨立WebP正式素材層採用；全量296效果829來源段完整材料配置，不是第四階段正式接線。根mappings／coverage／counts仍保留第二階段公開runtime原型口徑，不修改既有事件映射。",
+    "closure": {
+      "externalReview": "A（階段性／素材層）",
+      "userDecisionTW": "2026-12-27T22:37:26+08:00",
+      "formalAssets": true,
+      "runtimeIntegration": false,
+      "materialIndex": "assets/manifest.json",
+      "notes": "實戰聽感、音效共用程度、圖集載入及真機效能留第四階段；不重跑第三階段。"
+    }
   }
 }

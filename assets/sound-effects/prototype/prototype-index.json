@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "第二階段原型／候選音效，非正式採納。正式42音效及10首BGM不變。",
+  "status": "第二階段42個比較原型；第三階段正式素材已採用其中30個，剩12個保留工作候選／現行原型依賴，第四階段確認引用後清理。",
   "pairs": [
     {
       "id": "S01-a",
@@ -1914,5 +1914,55 @@
     "S16": "P-S16-a",
     "S17": "P-S17-a",
     "S18": "P-S18-a"
+  },
+  "stage3Adoption": {
+    "formalIndex": "assets/sound-effects/rebuild/index.json",
+    "selectedIds": [
+      "P-G02",
+      "P-S01-a",
+      "P-S01-b",
+      "P-S02-a",
+      "P-S02-b",
+      "P-S04-a",
+      "P-S04-b",
+      "P-S05-a",
+      "P-S05-b",
+      "P-S06-b",
+      "P-S07-a",
+      "P-S07-b",
+      "P-S08-a",
+      "P-S08-b",
+      "P-S09-a",
+      "P-S09-b",
+      "P-S10-a",
+      "P-S10-b",
+      "P-S11-a",
+      "P-S12-a",
+      "P-S12-b",
+      "P-S13-a",
+      "P-S13-b",
+      "P-S14-a",
+      "P-S14-b",
+      "P-S15-a",
+      "P-S15-b",
+      "P-S16-a",
+      "P-S18-a",
+      "P-S18-b"
+    ],
+    "notSelectedIds": [
+      "P-G01",
+      "P-G03",
+      "P-G04",
+      "P-G05",
+      "P-G06",
+      "P-S03-a",
+      "P-S03-b",
+      "P-S06-a",
+      "P-S11-b",
+      "P-S16-b",
+      "P-S17-a",
+      "P-S17-b"
+    ],
+    "runtimeBindingsUnchanged": true
   }
 }
