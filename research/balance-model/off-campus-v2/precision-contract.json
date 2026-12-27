@@ -1,0 +1,34 @@
+{
+  "status": "research recommendation awaiting ChatGPT external review and user adjudication; not sealed",
+  "scope": "3A supplemental time-step research; no 3B-F authorization",
+  "stepSeconds": {
+    "0.05": "Low-risk exploratory scheduling and coarse prioritization only; never numerical acceptance or elimination, except independently established structural illegality unrelated to simulation.",
+    "0.025": "Default initial high-risk and formal preliminary paired comparison; not sufficient for decisive comparison solely because .05 agrees.",
+    "0.0125": "Mandatory for finalists, consequential/close rankings, threshold results, and any potentially discarded high-risk candidate; paired with .025 and not assumed ground truth.",
+    "0.00625": "Targeted reference only on material .025/.0125 discrepancy or sensitive boundary; if still materially different, resolve with exact isolated reference or explicitly hold the conclusion."
+  },
+  "reviewThresholds": {
+    "status": "proposed screening flags, not guarantees of accuracy or formal battle balance tolerances",
+    "automaticEscalation": ["win/loss/timeout or failure reason changes","spawn or kill count changes","illegal hit/source/target/control/event precedence or suspected missed legal event","decision/ranking reversal or uncertainty intervals overlap","high-risk mechanism, even if coarse outcome agrees"],
+    "timeAbsoluteSecondsFloor": 0.05,
+    "timeRelativeFraction": 0.02,
+    "playerRemainingOrMinimumHpFractionOfMaxHp": 0.02,
+    "effectiveDamageTakenHealedRelativeFraction": 0.03,
+    "effectiveDamageTakenHealedAbsoluteFloorFractionOfPlayerMaxHp": 0.01,
+    "castsOrHitsAbsoluteFloor": 1,
+    "castsOrHitsRelativeFraction": 0.02,
+    "playerHardControlTimeAbsoluteSecondsFloor": 0.05,
+    "playerHardControlTimeRelativeFraction": 0.02,
+    "convergence": "Use maximum applicable absolute/relative floor to FLAG a discrepancy; compare per paired seed, not only medians. Counts of accepted periodic refreshes and raw collision-pair corrections vary by discretization: interpret union of accepted intervals and legal contact, not raw refresh count as independent effectiveness. Any relevant event legality issue overrides all numeric tolerances. A smaller next-step difference is evidence only, not proof.",
+    "ranking": "Use same model, source, step, parameters (except tested candidate), and paired seeds. If rank margin is no greater than the sum of paired step-sensitivity envelopes and sampling uncertainty, treat as tied/unresolved; never eliminate solely on coarse score. Test all finalists at .0125 and preserve high-risk near-discarded candidates even when .05/.025 agree; the measured near-win flip had 718 HP remaining at coarse step, so no HP-only safe margin. If .00625 and .0125 still disagree materially, hold decision and investigate bounded exact event reference."
+  },
+  "stageUse": {
+    "3B": "Coarse low-risk prioritization; .025 initial high-risk, .0125 on finalists/possible incorrect discard; targeted .00625 on flags.",
+    "3C": "Same precision for paired timing/wave candidates. Any spawn/kill or win/timeout discrepancy requires finer reference before selecting.",
+    "3D": "Early workload prioritization only at .05; first-stage eligibility and win/loss conclusions by paired .025/.0125; no full coarse elimination.",
+    "3E": "Boss/dense stress at .025, then .0125 for decision; .00625 on nonconvergence.",
+    "3F": "Use .025 initial lawful careers only with explicit acceptance; .0125 for consequential/high-risk battles before advancement or branch. If refinement changes outcome or acquisition, recompute affected downstream trajectory from an exact checkpoint. Do not simply replace encounter statistics or cache coarse results as refined."
+  },
+  "cacheContract": "Cache requires same complete model/source/params/input fingerprints including actual step, seed and RNG version. Observation schema must contain required metrics for reuse; authority-only hash equality does not establish input identity. Timing comparisons must same environment, observation and warmup. Different steps are paired comparisons, never exact cache hits. Prior 3A rows omit full input fingerprint and required HP/control/received damage details; only use them for historic digest verification, not as complete supplemental measurements.",
+  "unresolved": "Nonmonotonic risk and outcome flips observed; .0125 is not proven exact; .00625 targeted six cases still materially different in some metrics. Before 3B numeric selection, obtain explicit external review/user approval of conditional use and unresolved-case hold rule; more precision is not automatic formal adoption."
+}

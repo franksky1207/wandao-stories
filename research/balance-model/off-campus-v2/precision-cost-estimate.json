@@ -1,0 +1,712 @@
+{
+  "scope": "Conditional debug-mode cost sensitivity, not official time, no .00625 global rate. 3F assumed old attempt-scale only; replays/changed suffix excluded. 120s linear not a bound. No count of repeated exact fine results; initial .025 already supplies important comparison if converged. All flagged rows require additional targeted work, not fixed quota.",
+  "metrics": {
+    "early": {
+      "0.05": {
+        "cpuMs": 18.3295,
+        "wallMs": 13.38783750000016,
+        "perGameCpuMs": 1.0782058823529412,
+        "perGameWallMs": 0.7875198529411859,
+        "time": 17.0,
+        "cpuRatio": 1.0,
+        "wallRatio": 1.0
+      },
+      "0.025": {
+        "cpuMs": 58.001000000000005,
+        "wallMs": 28.500570499999867,
+        "perGameCpuMs": 3.4118235294117647,
+        "perGameWallMs": 1.6765041470588158,
+        "time": 17.0,
+        "cpuRatio": 3.164352546441529,
+        "wallRatio": 2.128840486747731
+      },
+      "0.0125": {
+        "cpuMs": 67.743,
+        "wallMs": 41.54823750000014,
+        "perGameCpuMs": 3.9848823529411765,
+        "perGameWallMs": 2.4440139705882435,
+        "time": 17.0,
+        "cpuRatio": 3.6958454949671293,
+        "wallRatio": 3.103431566150967
+      }
+    },
+    "mid": {
+      "0.05": {
+        "cpuMs": 125.59,
+        "wallMs": 105.92399449999994,
+        "perGameCpuMs": 11.288445388802595,
+        "perGameWallMs": 9.524756351525538,
+        "time": 10.629999999999999,
+        "cpuRatio": 1.0,
+        "wallRatio": 1.0
+      },
+      "0.025": {
+        "cpuMs": 179.2815,
+        "wallMs": 148.80434200000036,
+        "perGameCpuMs": 17.17302529069987,
+        "perGameWallMs": 14.231868657015733,
+        "time": 10.912,
+        "cpuRatio": 1.427514133290867,
+        "wallRatio": 1.4048218508224823
+      },
+      "0.0125": {
+        "cpuMs": 467.28600000000006,
+        "wallMs": 289.77530300000035,
+        "perGameCpuMs": 44.65425496614777,
+        "perGameWallMs": 28.106132832784475,
+        "time": 10.605,
+        "cpuRatio": 3.720726172465961,
+        "wallRatio": 2.735690854256828
+      }
+    },
+    "late": {
+      "0.05": {
+        "cpuMs": 451.79949999999997,
+        "wallMs": 346.9451060000001,
+        "perGameCpuMs": 50.082592391304345,
+        "perGameWallMs": 38.22080167788452,
+        "time": 9.475,
+        "cpuRatio": 1.0,
+        "wallRatio": 1.0
+      },
+      "0.025": {
+        "cpuMs": 681.713,
+        "wallMs": 535.0793780000004,
+        "perGameCpuMs": 69.60210612468313,
+        "perGameWallMs": 54.63581026017037,
+        "time": 9.65,
+        "cpuRatio": 1.5088839186409015,
+        "wallRatio": 1.5422594777860916
+      },
+      "0.0125": {
+        "cpuMs": 905.6379999999999,
+        "wallMs": 796.5236375000004,
+        "perGameCpuMs": 109.69367935485647,
+        "perGameWallMs": 83.63775036605844,
+        "time": 9.525,
+        "cpuRatio": 2.004513063870146,
+        "wallRatio": 2.2958203581058734
+      }
+    },
+    "boss": {
+      "0.05": {
+        "cpuMs": 181.267,
+        "wallMs": 137.3619549999994,
+        "perGameCpuMs": 18.705841484873744,
+        "perGameWallMs": 14.17015046298508,
+        "time": 9.692499999999999,
+        "cpuRatio": 1.0,
+        "wallRatio": 1.0
+      },
+      "0.025": {
+        "cpuMs": 308.206,
+        "wallMs": 236.8438115000008,
+        "perGameCpuMs": 31.603659457203204,
+        "perGameWallMs": 24.287441027756046,
+        "time": 9.752500000000001,
+        "cpuRatio": 1.7002874213177248,
+        "wallRatio": 1.7242315130124775
+      },
+      "0.0125": {
+        "cpuMs": 464.3345,
+        "wallMs": 328.1254044999987,
+        "perGameCpuMs": 48.45650926167493,
+        "perGameWallMs": 34.24215022175828,
+        "time": 9.67375,
+        "cpuRatio": 2.561605256334578,
+        "wallRatio": 2.388764811188077
+      }
+    },
+    "peak": {
+      "0.05": {
+        "cpuMs": 1180.2435,
+        "wallMs": 1002.6206684999997,
+        "perGameCpuMs": 95.20012099213551,
+        "perGameWallMs": 80.87281052631576,
+        "time": 12.27875,
+        "cpuRatio": 1.0,
+        "wallRatio": 1.0
+      },
+      "0.025": {
+        "cpuMs": 1741.833,
+        "wallMs": 1328.0850795000006,
+        "perGameCpuMs": 145.4476038519809,
+        "perGameWallMs": 111.10781653198207,
+        "time": 12.18,
+        "cpuRatio": 1.4758251157494195,
+        "wallRatio": 1.3246137060857937
+      },
+      "0.0125": {
+        "cpuMs": 2465.3715,
+        "wallMs": 1979.6735100000005,
+        "perGameCpuMs": 202.4608766430182,
+        "perGameWallMs": 161.1452699550601,
+        "time": 12.18,
+        "cpuRatio": 2.088866831293712,
+        "wallRatio": 1.9744990026604474
+      }
+    }
+  },
+  "plans": [
+    {
+      "stage": "3B",
+      "basePlannedEncounters": 2304,
+      "loadWeights": {
+        "early": 0.25,
+        "mid": 0.3,
+        "late": 0.2,
+        "boss": 0.2,
+        "peak": 0.05
+      },
+      "assumedPhaseFractions": {
+        "early": [
+          [
+            "initial",
+            0.05,
+            1
+          ],
+          [
+            "important",
+            0.025,
+            0.5
+          ],
+          [
+            "final",
+            0.0125,
+            0.2
+          ]
+        ],
+        "mid": [
+          [
+            "initial",
+            0.05,
+            1
+          ],
+          [
+            "important",
+            0.025,
+            0.5
+          ],
+          [
+            "final",
+            0.0125,
+            0.2
+          ]
+        ],
+        "late": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            0.5
+          ]
+        ],
+        "boss": [
+          [
+            "initial",
+            0.05,
+            1
+          ],
+          [
+            "important",
+            0.025,
+            0.5
+          ],
+          [
+            "final",
+            0.0125,
+            0.2
+          ]
+        ],
+        "peak": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            0.5
+          ]
+        ]
+      },
+      "phases": {
+        "initial": {
+          "shortCpuHr": 0.193246096,
+          "shortWallHr": 0.15105067411200002,
+          "120sCpuHr": 2.1957162087735886,
+          "120sWallHr": 1.718084339706098,
+          "sampleEquivalent": 2303.9999999999995
+        },
+        "important": {
+          "shortCpuHr": 0.041576288,
+          "shortWallHr": 0.03172326640800008,
+          "120sCpuHr": 0.473302861862536,
+          "120sWallHr": 0.3665731138337523,
+          "sampleEquivalent": 863.9999999999999
+        },
+        "final": {
+          "shortCpuHr": 0.1294052976,
+          "shortWallHr": 0.10350921455040002,
+          "120sCpuHr": 1.6010994921710606,
+          "120sWallHr": 1.1958268003468153,
+          "sampleEquivalent": 633.6
+        }
+      },
+      "total": {
+        "shortCpuHr": 0.3642276816,
+        "shortWallHr": 0.28628315507040014,
+        "120sCpuHr": 4.270118562807185,
+        "120sWallHr": 3.280484253886666,
+        "sampleEquivalent": 3801.5999999999995
+      }
+    },
+    {
+      "stage": "3C",
+      "basePlannedEncounters": 1440,
+      "loadWeights": {
+        "early": 0.1,
+        "mid": 0.25,
+        "late": 0.2,
+        "boss": 0.4,
+        "peak": 0.05
+      },
+      "assumedPhaseFractions": {
+        "early": [
+          [
+            "initial",
+            0.05,
+            1
+          ],
+          [
+            "important",
+            0.025,
+            0.5
+          ],
+          [
+            "final",
+            0.0125,
+            0.2
+          ]
+        ],
+        "mid": [
+          [
+            "initial",
+            0.05,
+            1
+          ],
+          [
+            "important",
+            0.025,
+            0.5
+          ],
+          [
+            "final",
+            0.0125,
+            0.2
+          ]
+        ],
+        "late": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            0.5
+          ]
+        ],
+        "boss": [
+          [
+            "initial",
+            0.05,
+            1
+          ],
+          [
+            "important",
+            0.025,
+            0.5
+          ],
+          [
+            "final",
+            0.0125,
+            0.2
+          ]
+        ],
+        "peak": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            0.5
+          ]
+        ]
+      },
+      "phases": {
+        "initial": {
+          "shortCpuHr": 0.1316686,
+          "shortWallHr": 0.10247387757999994,
+          "120sCpuHr": 1.5170433574522133,
+          "120sWallHr": 1.1813065985761302,
+          "sampleEquivalent": 1440.0
+        },
+        "important": {
+          "shortCpuHr": 0.034780575,
+          "shortWallHr": 0.026957733430000082,
+          "120sCpuHr": 0.41462165900393816,
+          "120sWallHr": 0.32257425576149357,
+          "sampleEquivalent": 540.0
+        },
+        "final": {
+          "shortCpuHr": 0.08562560300000001,
+          "shortWallHr": 0.06828558550399999,
+          "120sCpuHr": 1.0665514074173428,
+          "120sWallHr": 0.7961263547651519,
+          "sampleEquivalent": 396.0
+        }
+      },
+      "total": {
+        "shortCpuHr": 0.252074778,
+        "shortWallHr": 0.19771719651400002,
+        "120sCpuHr": 2.9982164238734943,
+        "120sWallHr": 2.300007209102776,
+        "sampleEquivalent": 2376.0
+      }
+    },
+    {
+      "stage": "3D",
+      "basePlannedEncounters": 5792,
+      "loadWeights": {
+        "early": 0.35,
+        "mid": 0.25,
+        "late": 0.2,
+        "boss": 0.15,
+        "peak": 0.05
+      },
+      "assumedPhaseFractions": {
+        "early": [
+          [
+            "initial",
+            0.05,
+            1
+          ],
+          [
+            "important",
+            0.025,
+            0.5
+          ],
+          [
+            "final",
+            0.0125,
+            0.2
+          ]
+        ],
+        "mid": [
+          [
+            "initial",
+            0.05,
+            1
+          ],
+          [
+            "important",
+            0.025,
+            0.5
+          ],
+          [
+            "final",
+            0.0125,
+            0.2
+          ]
+        ],
+        "late": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            0.5
+          ]
+        ],
+        "boss": [
+          [
+            "initial",
+            0.05,
+            1
+          ],
+          [
+            "important",
+            0.025,
+            0.5
+          ],
+          [
+            "final",
+            0.0125,
+            0.2
+          ]
+        ],
+        "peak": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            0.5
+          ]
+        ]
+      },
+      "phases": {
+        "initial": {
+          "shortCpuHr": 0.46406328555555565,
+          "shortWallHr": 0.36230756256066676,
+          "120sCpuHr": 5.251058292670566,
+          "120sWallHr": 4.105542681272539,
+          "sampleEquivalent": 5792.000000000001
+        },
+        "important": {
+          "shortCpuHr": 0.08957619611111112,
+          "shortWallHr": 0.06652985377288902,
+          "120sCpuHr": 0.9873374769362513,
+          "120sWallHr": 0.7517880631198477,
+          "sampleEquivalent": 2172.0
+        },
+        "final": {
+          "shortCpuHr": 0.3125016202888889,
+          "shortWallHr": 0.25160625848186674,
+          "120sCpuHr": 3.86060733363078,
+          "120sWallHr": 2.895239107221872,
+          "sampleEquivalent": 1592.8
+        }
+      },
+      "total": {
+        "shortCpuHr": 0.8661411019555556,
+        "shortWallHr": 0.6804436748154226,
+        "120sCpuHr": 10.099003103237596,
+        "120sWallHr": 7.7525698516142585,
+        "sampleEquivalent": 9556.800000000001
+      }
+    },
+    {
+      "stage": "3E",
+      "basePlannedEncounters": 512,
+      "loadWeights": {
+        "early": 0,
+        "mid": 0,
+        "late": 0,
+        "boss": 0.3,
+        "peak": 0.7
+      },
+      "assumedPhaseFractions": {
+        "early": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            1
+          ]
+        ],
+        "mid": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            1
+          ]
+        ],
+        "late": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            1
+          ]
+        ],
+        "boss": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            1
+          ]
+        ],
+        "peak": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            1
+          ]
+        ]
+      },
+      "phases": {
+        "initial": {
+          "shortCpuHr": 0.18655927466666666,
+          "shortWallHr": 0.1423235838720001,
+          "120sCpuHr": 1.8994247771058785,
+          "120sWallHr": 1.4517197462308566,
+          "sampleEquivalent": 512.0
+        },
+        "important": {
+          "shortCpuHr": 0,
+          "shortWallHr": 0,
+          "120sCpuHr": 0,
+          "120sWallHr": 0,
+          "sampleEquivalent": 0
+        },
+        "final": {
+          "shortCpuHr": 0.26525303466666666,
+          "shortWallHr": 0.21108751336533332,
+          "120sCpuHr": 2.6668299337150327,
+          "120sWallHr": 2.10046863419852,
+          "sampleEquivalent": 512.0
+        }
+      },
+      "total": {
+        "shortCpuHr": 0.45181230933333333,
+        "shortWallHr": 0.35341109723733344,
+        "120sCpuHr": 4.566254710820911,
+        "120sWallHr": 3.552188380429377,
+        "sampleEquivalent": 1024.0
+      }
+    },
+    {
+      "stage": "3F示例",
+      "basePlannedEncounters": 11261,
+      "loadWeights": {
+        "early": 0.2,
+        "mid": 0.3,
+        "late": 0.25,
+        "boss": 0.2,
+        "peak": 0.05
+      },
+      "assumedPhaseFractions": {
+        "early": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            0.4
+          ]
+        ],
+        "mid": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            0.4
+          ]
+        ],
+        "late": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            1
+          ]
+        ],
+        "boss": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            0.4
+          ]
+        ],
+        "peak": [
+          [
+            "initial",
+            0.025,
+            1
+          ],
+          [
+            "final",
+            0.0125,
+            1
+          ]
+        ]
+      },
+      "phases": {
+        "initial": {
+          "shortCpuHr": 1.202880469652778,
+          "shortWallHr": 0.9317985690683275,
+          "120sCpuHr": 13.823970157946588,
+          "120sWallHr": 10.764274671333048,
+          "sampleEquivalent": 11261.0
+        },
+        "important": {
+          "shortCpuHr": 0,
+          "shortWallHr": 0,
+          "120sCpuHr": 0,
+          "120sWallHr": 0,
+          "sampleEquivalent": 0
+        },
+        "final": {
+          "shortCpuHr": 1.402365471748611,
+          "shortWallHr": 1.13379974814786,
+          "120sCpuHr": 17.67987720320804,
+          "120sWallHr": 13.2408077327814,
+          "sampleEquivalent": 6531.38
+        }
+      },
+      "total": {
+        "shortCpuHr": 2.605245941401389,
+        "shortWallHr": 2.0655983172161876,
+        "120sCpuHr": 31.503847361154627,
+        "120sWallHr": 24.005082404114447,
+        "sampleEquivalent": 17792.38
+      }
+    }
+  ]
+}
