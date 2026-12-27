@@ -16,7 +16,7 @@
       <span><strong>萬道學園</strong><small>開發測試中心</small></span>
     </a>
     <div class="appbar-end">
-      <span class="stage-pill"><i></i> <span data-stage-label>4A・呈現原型</span></span>
+      <span class="stage-pill"><i></i> <span data-stage-label>4B・效果工作室</span></span>
       <span class="version-label" id="version-label">開發測試版</span>
     </div>
   </header>
@@ -25,7 +25,7 @@
       <div class="nav-header"><span>開發模組</span><span>WORKSPACE</span></div>
       <nav class="module-nav">
         <a href="#home" data-nav="home" aria-current="page"><span class="nav-icon" aria-hidden="true">◇</span>首頁</a>
-        <a href="#effects" data-nav="effects"><span class="nav-icon" aria-hidden="true">✦</span>戰鬥特效工作室 <span class="nav-tag" id="effects-nav-count">4A</span></a>
+        <a href="#effects" data-nav="effects"><span class="nav-icon" aria-hidden="true">✦</span>戰鬥特效工作室 <span class="nav-tag" id="effects-nav-count">296</span></a>
         <a href="#audio" data-nav="audio"><span class="nav-icon" aria-hidden="true">♫</span>音訊工作室 <span class="nav-tag muted">待4C</span></a>
         <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag muted">待第7批</span></a>
       </nav>
@@ -39,6 +39,7 @@
             <label><span>類型</span><select id="category-filter"><option value="">全部效果</option></select></label>
             <label><span>階級</span><select id="tier-filter"><option value="">不限階級</option></select></label>
             <label><span>特效模組</span><select id="module-filter"><option value="">不限模組</option></select></label>
+            <label class="full-filter"><span>測試樣本</span><select id="preview-kind-filter"><option value="">不限樣本</option><option value="representative">高風險代表樣本</option><option value="nominal">名目合法呈現</option><option value="conditional">條件式樣本</option></select></label>
           </div>
           <div class="result-banner"><span id="filter-result-count">—</span><button type="button" class="link-button" id="reset-filters">清除篩選</button></div>
           <div id="effect-list" class="effect-list" role="list" aria-label="可預覽效果列表"></div>
@@ -59,7 +60,7 @@
           <div class="hero-emblem" aria-hidden="true">
             <div class="orbital ring-one"></div><div class="orbital ring-two"></div><div class="orbital ring-three"></div>
             <div class="emblem-core"><span>萬</span></div>
-            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">DEVELOPMENT · 4A</span>
+            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">DEVELOPMENT · 4B</span>
             <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i>
           </div>
         </div>
@@ -68,8 +69,8 @@
           <a class="module-card available" href="#effects">
             <span class="card-icon">✦</span><span class="card-status"><i></i> 已開放</span>
             <h3>戰鬥特效工作室</h3>
-            <p>代表性效果、背景與角色、各階級、品質及高密度場景的呈現測試。</p>
-            <span class="card-bottom"><span id="home-profile-count">載入代表性配置</span><span>進入 ↗</span></span>
+            <p>完整296種技能／階級／道具效果、角色及背景、品質、倍速與高密度合成測試。</p>
+            <span class="card-bottom"><span id="home-profile-count">載入正式效果配置</span><span>進入 ↗</span></span>
           </a>
           <a class="module-card" href="#audio">
             <span class="card-icon">♫</span><span class="card-status pending">待4C</span>
@@ -82,7 +83,7 @@
             <span class="card-bottom"><span>尚未施工</span><span>詳細 ↗</span></span>
           </a>
         </div>
-        <div class="release-note"><span class="release-icon">i</span><div><strong>目前階段：4A・共用戰鬥特效呈現原型</strong><p>工作室現階段僅由隔離的合成權威事件驅動，不能代表正式戰鬥勝負、數值、倍速一致性或真機效能已驗收。4B與4C完成後依序更新工具，第7批承接唯一正式戰鬥引擎。</p></div></div>
+        <div class="release-note"><span class="release-icon">i</span><div><strong>目前階段：4B・全296種效果接入</strong><p>已接入全部296種正式效果配置及2項系統演出。畫面仍由隔離的合成權威事件驅動，不代表正式戰鬥勝負、數值、倍速一致性或真機效能已驗收。第7批承接唯一正式戰鬥引擎。</p></div></div>
       </section>
 
       <section id="effects-view" class="view studio-view" hidden>
@@ -90,7 +91,7 @@
           <div><div class="eyebrow">04 / BATTLE PRESENTATION</div><h1>戰鬥特效工作室</h1></div>
           <span class="demo-badge">隔離合成事件 · 非正式引擎</span>
         </div>
-        <div class="selection-title"><div class="selected-identity"><span id="active-effect-id" class="id-badge">—</span><h2 id="active-effect-name">選擇效果</h2></div><span id="active-effect-kind" class="subnote">代表性配置</span></div>
+        <div class="selection-title"><div class="selected-identity"><span id="active-effect-id" class="id-badge">—</span><h2 id="active-effect-name">選擇效果</h2></div><span id="active-effect-kind" class="subnote">正式效果配置</span></div>
         <div class="studio-grid">
           <section class="scene-column" aria-label="戰鬥畫面與播放控制">
             <div class="stage-toolbar">
@@ -149,7 +150,7 @@
               </div>
               <div class="scenario-actions"><button type="button" class="secondary-button" id="add-combination">＋ 加入組合</button><button type="button" class="secondary-button" id="stress-test">⚑ 高密度測試</button></div>
               <div class="combination-box"><div><span>多效果組合</span><button type="button" class="link-button" id="clear-combination">清除</button></div><div id="combination-list" class="combination-list">尚未加入效果</div><button type="button" id="play-combination" class="secondary-button" disabled>播放組合</button></div>
-              <p class="field-note">使用預先建立的合法合成事件樣本，不產生真正傷害結算。情境須由各效果配置支援。</p>
+              <p class="field-note">使用預先建立的合法合成事件樣本，不產生真正傷害結算。只提供該效果配置明示的合法情境。未證明的觸發僅示意必要資訊，不虛構正式事件。</p>
             </details>
             <details open class="inspector-section">
               <summary>效果資訊 <span>04</span></summary>
@@ -172,7 +173,7 @@
       </section>
       <section id="battle-view" class="view pending-view" hidden>
         <div class="eyebrow">07 / AUTHORITATIVE COMBAT</div><h1>戰鬥測試中心</h1>
-        <div class="pending-card"><span class="pending-icon">◎</span><div><span class="card-status pending">第7批 尚未開放</span><h2>等待唯一正式戰鬥引擎</h2><p>本模組將承接正式的200關、合法玩家配置、敵人行為、權威事件與勝敗結算。目前4A僅提供特效工作室呈現測試；未建立第二套簡化戰鬥引擎或假冒正式可玩流程。</p><a href="#effects" class="primary-button">先觀看效果原型 ↗</a></div></div>
+        <div class="pending-card"><span class="pending-icon">◎</span><div><span class="card-status pending">第7批 尚未開放</span><h2>等待唯一正式戰鬥引擎</h2><p>本模組將承接正式的200關、合法玩家配置、敵人行為、權威事件與勝敗結算。目前特效工作室提供全296種效果呈現測試；未建立第二套簡化戰鬥引擎或假冒正式可玩流程。</p><a href="#effects" class="primary-button">先觀看效果原型 ↗</a></div></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
       </section>
     </main>

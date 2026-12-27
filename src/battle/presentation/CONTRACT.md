@@ -9,3 +9,9 @@
 - 權威只讀事件 `{t,type:'cast'|'segment'|'hit'|'control'|'heal'|'spawn'|'summonEnd'|'death'|'bossEnter'|'end'|'move', effectId?,module?, actorId?,targetId?,team?,point?,sourcePoint?,geometry?,amount?,critical?,major?,duration?,actor?,accepted?,status?,hp?,hpAfter?,maxHp?,label?}`。`t,duration`秒；`point`為`{x,y}`；`geometry`支援`{kind:'line',start,end,width?}`、`{kind:'area',center,radius}`、`{kind:'cone',center,direction,range,halfAngle}`、`{kind:'path',points,width?}`、`{kind:'point',point}`；`kind`亦可由`type`欄位給定。線半寬、圓半徑及扇形角度僅依來源傳入，不依特效預設自造攻擊判定。合法的實際投射位置、路徑及碰撞結果，由事件明示；沒有geometry的cast只能顯示非判定裝飾。hit只顯示明載的有效amount；heal同。血線若權威傳`hpAfter`（優先）或`hp`才更新，renderer不由amount反推生命。`control.accepted=false`顯示拒控提示，不造狀態。`spawn.actor`為合法召物或角色外殼描述；`summonEnd`與`death`同步停止其外殼，不自造第二段命中。`move.point`改視覺地錨（有targetId先移合法目標，沒有才用actorId；accepted=false不移動），不產生位移權威。末刻、播完等均不新增權威結算。
 - `module`依研究V01…V16指定；若不提供，使用profile第一個moduleId（只用風格渲染，不更改事件形狀）。V12命中/療、V16共同角色層為所有技能通用。V15純裝飾可動態節流、必要資料不節流。敵我配色透過地面/邊緣提示，不另建技能版本。場景及事件更新不改使用者資料、正式技能/傷害/規則、亂數或模擬時鐘。
 - 流程：4A合成權威樣本；正式第7批事件轉接使用同一renderer/contract，不重寫現行渲染引擎。4B配置從研究矩陣正式ID填寫，所有幾何/時序以正式權威事件為準。
+
+### 4B 共同視覺擴充
+
+`motifKind` 可使用45種可重用的程序造型（詳 `motifs.mjs`），新增 `hourglass/orbit/beast/arch/ink/coin/mask/book/circuit/loom/relic/vial/spark/scale/seed/eye`。明示 ID 優先於文字推測，同一幾何仍按權威事件原樣描繪；小型非命中裝飾不參與碰撞、覆蓋區、目標與數值。低密度時適度放大具象母題，過高密度仍使用保留機制線的簡化呈現。細線及不填色 path 增加固定畫面解析度下的暗色對比描邊，沒有改動權威 width、座標、面域或 13A／33A 正式機制。無新增圖像，無圖集或圖檔登記當作完成成果。
+
+4B 工作室合成預覽允許 `type:cast, cueOnly:true, previewOnly:true, decorative:true, point, sourcePoint, candidateSegmentIndex, geometryHint?`。`geometryHint` 可為 line/path/cone/area/square/orbit/summon 或物件 `{kind}`，只畫固定小尺寸虛線提示符號，不生成實際大小的命中範圍。只在指定 `point` 顯示較淡非判定母題，不啟動施法者動作／傷害／震動／額外粒子、沒有幾何與合法命中。這是尚未發生條件效果的設計預覽，不代表正式戰鬥實際施法；未來正式事件轉接禁止使用這類預覽代替權威命中。

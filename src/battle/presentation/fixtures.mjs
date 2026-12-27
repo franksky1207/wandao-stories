@@ -1,1 +1,1 @@
-export {profiles,getProfile,buildFixture,buildCombinedFixture,buildStressFixture} from './profiles.mjs';
+export {profiles,getProfile,buildFixture,buildCombinedFixture,buildStressFixture} from './compiler.mjs';

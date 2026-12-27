@@ -35,3 +35,9 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,sel
   .selection-title{padding-bottom:8px;margin-bottom:8px}
   .battle-frame{width:min(100%,max(280px,calc(100dvh - 310px)))}
 }
+/* 4B fixture provenance and full effect catalog */
+.filter-grid .full-filter{grid-column:1/-1}
+.preview-kind{display:inline-block;font-size:10px;padding:4px 7px;border-radius:5px;border:1px solid #45615e;background:#213732;color:#c2e5dc;margin:1px 0 7px}
+.preview-kind.conditional{border-color:#806e42;color:#eed7a1;background:#373124}
+.preview-kind.representative{border-color:#6a7589;color:#cedcf4;background:#26313f}
+.profile-detail .fixture-note{padding:7px 9px;border-left:2px solid #9d8559;background:#282b26;color:#d2c7a7;font-size:11px}

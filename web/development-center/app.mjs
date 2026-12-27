@@ -29,6 +29,8 @@ const profiles=Array.isArray(fixtures.profiles)?fixtures.profiles:Object.values(
 const getProfile=id=>fixtures.getProfile?.(id)||profiles.find(p=>p.id===id);
 const tierNames={I:'I',II:'II',III:'III',IV:'IV',1:'I',2:'II',3:'III',4:'IV'};
 const typeNames={skill:'技能',item:'學院道具',system:'系統演出',ability:'技能'};
+const previewNames={representative:'高風險代表樣本',nominal:'名目合法呈現',conditional:'條件式樣本'};
+const previewName=p=>previewNames[p.previewKind]||(typeOf(p)==='system'?'系統事件':'合成呈現樣本');
 const moduleNames=MODULES;
 const glyphs={V01:'➶',V02:'◉',V03:'ϟ',V04:'⟐',V05:'✺',V06:'▧',V07:'✚',V08:'✧',V09:'♟',V10:'✿',V11:'↔',V12:'✹',V13:'◇',V14:'⬡',V15:'✦',V16:'◈'};
 const state={view:'home',active:profiles.find(p=>p.id==='01A-IV')?.id||profiles[0]?.id||'',combo:[],mode:'single',loop:false,paused:false,renderer:null,fixture:null,battleIndex:null,assetsLoaded:null,serial:0,bgm:null,bgmToken:0,mobileFilterOpen:false};
@@ -41,9 +43,9 @@ function tierOf(p){return p.tier==null?'':tierNames[p.tier]||String(p.tier);}
 function addOption(select,value,label){const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);return option;}
 function replaceOptions(select,values,label,value=select.value){select.replaceChildren();addOption(select,'',label);for(const [key,name] of values)addOption(select,key,name);select.value=values.some(([k])=>k===value)?value:'';}
 function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=String(text);return e;}
-function profileSearchText(p){return [p.id,p.name,p.skillId,schoolOf(p),typeNames[typeOf(p)],tierOf(p),p.motif,p.style,p.description,p.sourceID,p.tierCue,...modulesOf(p).map(m=>m+' '+(moduleNames[m]||''))].filter(Boolean).join(' ').toLocaleLowerCase();}
+function profileSearchText(p){return [p.id,p.name,p.skillId,schoolOf(p),typeNames[typeOf(p)],tierOf(p),p.motif,p.style,p.description,p.sourceID,p.tierCue,p.fixtureNote,p.previewKind,previewName(p),...modulesOf(p).map(m=>m+' '+(moduleNames[m]||''))].filter(Boolean).join(' ').toLocaleLowerCase();}
 function initFilters(){
-  const schoolEntries=[...new Set(profiles.map(schoolOf).filter(Boolean))].map(s=>[s,s]);
+  const schoolEntries=[...new Set(profiles.map(schoolOf).filter(Boolean))].map(s=>{const first=profiles.find(p=>schoolOf(p)===s);const number=String(first?.id||'').match(/^\d{2}/)?.[0];return [s,number?number+' · '+s:s];});
   replaceOptions($('school-filter'),schoolEntries,'全部學院');
   replaceOptions($('category-filter'),[...new Set(profiles.map(typeOf))].map(x=>[x,typeNames[x]||x]),'全部效果');
   replaceOptions($('tier-filter'),['I','II','III','IV'].filter(x=>profiles.some(p=>tierOf(p)===x)).map(x=>[x,x+' 階']),'不限階級');
@@ -52,11 +54,11 @@ function initFilters(){
   $('profile-total-mobile').textContent=profiles.length+' 項';
   const skillItems=profiles.filter(p=>typeOf(p)!=='system').length;
   $('effects-nav-count').textContent=String(skillItems);
-  $('home-profile-count').textContent=skillItems+' 項效果＋系統演出';
+  $('home-profile-count').textContent=skillItems+' 項效果＋'+(profiles.length-skillItems)+' 項系統演出';
 }
 function visibleProfiles(){
-  const query=$('effect-search').value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean), school=$('school-filter').value, type=$('category-filter').value, tier=$('tier-filter').value,mod=$('module-filter').value;
-  return profiles.filter(p=>(!school||schoolOf(p)===school)&&(!type||typeOf(p)===type)&&(!tier||tierOf(p)===tier)&&(!mod||modulesOf(p).includes(mod))&&query.every(q=>profileSearchText(p).includes(q)));
+  const query=$('effect-search').value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean), school=$('school-filter').value, type=$('category-filter').value, tier=$('tier-filter').value,mod=$('module-filter').value,kind=$('preview-kind-filter').value;
+  return profiles.filter(p=>(!school||schoolOf(p)===school)&&(!type||typeOf(p)===type)&&(!tier||tierOf(p)===tier)&&(!mod||modulesOf(p).includes(mod))&&(!kind||p.previewKind===kind)&&query.every(q=>profileSearchText(p).includes(q)));
 }
 function showProfiles(){
   const list=$('effect-list');list.replaceChildren();
@@ -64,7 +66,7 @@ function showProfiles(){
   if(!shown.length){list.append(element('p','effect-empty','沒有符合條件的效果。嘗試清除篩選或縮短關鍵字。'));return;}
   for(const p of shown){
     const row=element('button','effect-row'+(p.id===state.active?' active':''));row.type='button';row.dataset.effectId=p.id;row.setAttribute('role','listitem');row.setAttribute('aria-pressed',String(p.id===state.active));row.title=p.name+' · '+p.id;
-    const glyph=element('span','glyph',glyphs[modulesOf(p)[0]]||'✦');const copy=element('span','effect-copy');copy.append(element('strong','',p.name||p.id),element('small','',[p.id,schoolOf(p),typeNames[typeOf(p)]||typeOf(p)].filter(Boolean).join(' · ')));
+    const glyph=element('span','glyph',glyphs[modulesOf(p)[0]]||'✦');const copy=element('span','effect-copy');copy.append(element('strong','',p.name||p.id),element('small','',[p.id,schoolOf(p),typeNames[typeOf(p)]||typeOf(p),p.previewKind==='conditional'?'條件式':''].filter(Boolean).join(' · ')));
     row.append(glyph,copy); if(tierOf(p))row.append(element('span','tier-chip',tierOf(p)));
     row.addEventListener('click',()=>selectProfile(p.id));list.append(row);
   }
@@ -73,26 +75,34 @@ function updateFilterActive(){for(const row of $('effect-list').querySelectorAll
 function profileDetail(){
   const p=getProfile(state.active);if(!p)return;
   $('active-effect-id').textContent=p.id;$('active-effect-name').textContent=p.name||p.id;
-  $('active-effect-kind').textContent=[schoolOf(p),typeNames[typeOf(p)]||typeOf(p),tierOf(p)?tierOf(p)+' 階':''].filter(Boolean).join(' · ');
+  $('active-effect-kind').textContent=[schoolOf(p),typeNames[typeOf(p)]||typeOf(p),tierOf(p)?tierOf(p)+' 階':'',previewName(p)].filter(Boolean).join(' · ');
   const target=$('profile-detail');target.replaceChildren();
   const desc=element('p','',p.description||p.motif||'隔離權威事件樣本。');target.append(desc);
+  const previewBadge=element('span','preview-kind '+(p.previewKind||'nominal'),previewName(p));target.append(previewBadge);
+  if(p.fixtureNote)target.append(element('p','fixture-note',p.fixtureNote));
   for(const [name,value] of [['風格',p.style||p.motif],['階級特徵',p.tierCue],['權威來源',p.source||p.sourceID]]){
     if(value){const paragraph=element('p');paragraph.append(element('strong','',name+'：'),document.createTextNode(String(value)));target.append(paragraph);}
   }
   const chips=element('div','module-chips');for(const m of modulesOf(p))chips.append(element('span','module-chip',m+' '+(moduleNames[m]||'')+((p.optionalModuleIds||[]).includes(m)?'（選用）':'')));target.append(chips);
-  // Only expose variants actually supplied by the chosen 4A fixture; avoid suggesting an unimplemented test.
+  // The compiler is the owner of legal fixture variants and roles. Do not invent authority.
   const skill=p.skillId||p.id.split('-')[0];
-  const supported=new Set(['normal']);
-  if(typeOf(p)!=='system'&& !['09A','36A','38D'].includes(skill))supported.add('miss');
-  if(['04B','35A','30D'].includes(skill))supported.add('boss');
-  if(['07A','11A'].includes(skill))supported.add('solo');
-  if(skill==='35A')supported.add('earlyDeath');
-  if(skill==='30D')supported.add('wall');
-  if(['09A','36A','38D'].includes(skill))supported.add('fullHp');
-  const labels={normal:'標準',miss:'未命中',boss:'魔王／免疫',earlyDeath:'召物提早死亡',wall:'邊界／阻擋',solo:'單一目標',fullHp:'完整生命'};
+  const configured=p.supportedVariants||p.variants;
+  let supported=new Set(configured?[]:['normal']);
+  if(configured){for(const v of Array.isArray(configured)?configured:Object.keys(configured))if(typeof v==='string')supported.add(v);else if(v?.id||v?.value||v?.key)supported.add(v.id||v.value||v.key);}
+  else if(p.previewKind==='representative'||!p.previewKind){
+    if(typeOf(p)!=='system'&& !['09A','36A','38D'].includes(skill))supported.add('miss');
+    if(['04B','35A','30D'].includes(skill))supported.add('boss');
+    if(['07A','11A'].includes(skill))supported.add('solo');
+    if(skill==='35A')supported.add('earlyDeath');
+    if(skill==='30D')supported.add('wall');
+    if(['09A','36A','38D'].includes(skill))supported.add('fullHp');
+  }
+  const labels={default:'標準',normal:'標準',miss:'未命中',boss:'魔王／免疫',earlyDeath:'召物提早死亡',wall:'邊界／阻擋',solo:'單一目標',fullHp:'完整生命',triggered:'已具備合法觸發事件',untriggered:'未具備合法觸發',rejected:'拒絕／免疫反例',terminal:'合法終端',accepted:'合法觸發'};
   const variant=$('variant');const v=variant.value;variant.replaceChildren();
-  for(const key of supported)addOption(variant,key,labels[key]);variant.value=supported.has(v)?v:'normal';
-  const enemySupported=['01A','04B','07A','40A'].includes(skill);$('actor-side').querySelector('option[value="enemy"]').disabled=!enemySupported;if(!enemySupported)$('actor-side').value='player';
+  for(const key of supported){const descriptor=Array.isArray(configured)?configured.find(d=>typeof d==='object'&&(d.id||d.value||d.key)===key):configured&&typeof configured==='object'?configured[key]:null;addOption(variant,key,(typeof descriptor==='string'?descriptor:descriptor?.label)||labels[key]||key);}variant.value=supported.has(v)?v:(supported.has('default')?'default':(supported.has('normal')?'normal':variant.options[0]?.value||''));
+  const teams=p.supportedTeams||p.teams||p.legalTeams;
+  const enemySupported=teams?Array.isArray(teams)?teams.some(t=>t==='enemy'||t?.id==='enemy'||t?.value==='enemy'):Boolean(teams.enemy):((p.previewKind==='representative'||!p.previewKind)&&['01A','04B','07A','40A'].includes(skill));
+  $('actor-side').querySelector('option[value="enemy"]').disabled=!enemySupported;if(!enemySupported)$('actor-side').value='player';
 }
 async function selectProfile(id){
   if(!getProfile(id))return;state.active=id;state.mode='single';profileDetail();updateFilterActive();
@@ -158,11 +168,11 @@ function decorateActor(actor){
   return result;
 }
 function buildCurrent(){
-  const variant=$('variant').value||'normal';
-  const opts={variant:variant==='fullHp'?'normal':variant,fullHp:variant==='fullHp',team:$('actor-side').value||'player',density:Number($('density').value)||67};
+  const variant=$('variant').value||'default';
+  const opts={variant:variant==='fullHp'?'default':variant,fullHp:variant==='fullHp',team:$('actor-side').value||'player',density:Number($('density').value)||67};
   let fixture;
-  if(state.mode==='stress')fixture=fixtures.buildStressFixture({...opts,variant:'normal',team:'player'});
-  else if(state.mode==='combined'&&state.combo.length)fixture=fixtures.buildCombinedFixture(state.combo,{...opts,variant:'normal',team:'player'});
+  if(state.mode==='stress')fixture=fixtures.buildStressFixture({...opts,variant:'default',team:'player'});
+  else if(state.mode==='combined'&&state.combo.length)fixture=fixtures.buildCombinedFixture(state.combo,{...opts,variant:'default',team:'player'});
   else fixture=fixtures.buildFixture(state.active,opts);
   if(!fixture||!Array.isArray(fixture.events)||!Array.isArray(fixture.scene?.actors))throw new Error('代表性事件配置資料不完整');
   const bg=assetMap.get($('background-select').value)||assetGroups.background[0];
@@ -190,8 +200,8 @@ async function showFixture({autoplay=true,loop=state.loop}={}){
     await renderer.setScene(fixture.scene);if(token!==state.serial)return;
     $('battle-loading').hidden=true;
     if(autoplay)renderer.play(fixture.events,{duration:fixture.duration,loop});else renderer.render();
-    const modeNote=state.mode==='stress'?'高密度合成壓測（額外角色不產生權威事件）':state.mode==='combined'?'多效果組合（合成樣本）':('代表性樣本 · '+(getProfile(state.active)?.name||state.active));
-    setStatus((resourceError?resourceError+'；':'')+modeNote+'，'+fixture.events.length+' 個合成事件。'+(fixture.events.length===0?'此情境沒有合法事件。':''));
+    const modeNote=state.mode==='stress'?'高密度合成壓測（額外角色不產生權威事件）':state.mode==='combined'?'多效果組合（合成樣本）':(previewName(getProfile(state.active)||{})+' · '+(getProfile(state.active)?.name||state.active));
+    setStatus((resourceError?resourceError+'；':'')+modeNote+'，'+fixture.events.length+' 個合成事件。'+(fixture.events.length===0?'此情境沒有合法事件。':'')+(fixture.fixtureNote||fixture.description?' '+(fixture.fixtureNote||fixture.description):''));
   }catch(error){if(token!==state.serial)return;$('battle-loading').hidden=true;setStatus('無法載入或播放樣本：'+error.message,true);console.error(error);}
 }
 function replayCurrent({loop=false}={}){
@@ -268,8 +278,8 @@ async function navigate(){
     if(view==='audio')await loadBgm();else stopBgm();
   }
 }
-for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter'])$(id).addEventListener(id==='effect-search'?'input':'change',showProfiles);
-$('reset-filters').onclick=()=>{for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter'])$(id).value='';showProfiles();};
+for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter','preview-kind-filter'])$(id).addEventListener(id==='effect-search'?'input':'change',showProfiles);
+$('reset-filters').onclick=()=>{for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter','preview-kind-filter'])$(id).value='';showProfiles();};
 $('profile-toggle').onclick=()=>setMobileProfile(!state.mobileFilterOpen);
 $('toggle-inspector').onclick=()=>setInspector($('inspector').hidden);
 $('quality').onchange=()=>ensureRenderer().setQuality($('quality').value);
@@ -293,4 +303,4 @@ window.addEventListener('keydown',event=>{if(event.key==='/'&&state.view==='effe
 window.addEventListener('pagehide',()=>{stopBgm();state.renderer?.destroy();});
 initFilters();showProfiles();renderCombo();profileDetail();getReleaseInfo();navigate();setInterval(refreshMetrics,140);
 // Safe read-only debug hook for automated workbench verification, not player state.
-window.WandaoDevelopmentCenter={getStats:()=>state.renderer?.getStats()||null,getFixture:()=>state.fixture,getProfiles:()=>profiles.map(({id,name,category,tier})=>({id,name,category,tier})),getRelease:()=>({...releaseInfo}),getView:()=>state.view};
+window.WandaoDevelopmentCenter={getStats:()=>state.renderer?.getStats()||null,getFixture:()=>state.fixture,getProfiles:()=>profiles.map(({id,name,category,tier,school,previewKind})=>({id,name,category,tier,school,previewKind})),getRelease:()=>({...releaseInfo}),getView:()=>state.view};
