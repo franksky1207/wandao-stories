@@ -1,6 +1,6 @@
 # 既有素材可用性及新增背景成本
 
-- [校外對戰BGM獨立候選研究](battle-bgm-candidates/README.md)：一般與魔王各5首的正式方向、OpenGameArt候選、授權與試聽證據；候選未正式採用，不啟動4A～4D或音效。
+- [校外對戰BGM獨立候選研究](battle-bgm-candidates/README.md)：一般與魔王各5首的正式方向、OpenGameArt候選、授權與試聽證據；第一輪保留10首、第二輪新增6首；16首仍未正式採用，不啟動4A～4D或音效。
 
 **校外對戰第3批正式結案（2026-12-27 13:45:20，臺灣）：** C終極難度最終整合獲ChatGPT外部A級及使用者正式採納，[正式200關數值與名單唯一入口](../balance-model/off-campus-v2/formal-200.json)、[完整驗證及13A局修](../balance-model/off-campus-v2/study3-bf/endgame/final-c/README.md)。原極密厚王C、v3c及A/B僅歷史比較。校外對戰3／8批正式結案；105/170/175/180剩餘旗標、5組終局勝敗翻轉、13A飛行等待及時序交第7、8批引擎與驗收，研究模型非正式引擎驗收。第4～8批未授權。
 

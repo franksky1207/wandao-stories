@@ -1,19 +1,24 @@
 {
-  "schema_version": 1,
-  "status": "候選未正式採用；獨立BGM研究非4A～4D正式施工",
+  "schema_version": 2,
+  "status": "第二輪16首候選：10首使用者保留＋6首新增；尚無正式採用，非4A～4D施工",
   "source": "OpenGameArt",
   "selection_scope": {
-    "searched_general": 27,
-    "searched_boss": 28,
-    "candidates_general": 10,
-    "candidates_boss": 10
+    "round1_basis_commit": "6ab2e37af4235c4df5db1c77a75d697c54bca50b",
+    "retained_general": 5,
+    "retained_boss": 5,
+    "new_general": 3,
+    "new_boss": 3,
+    "candidates_general": 8,
+    "candidates_boss": 8,
+    "round2_original_pages_general": 12,
+    "round2_original_pages_boss": 17
   },
   "tracks": [
     {
       "id": "N01",
       "category": "general",
       "rank": 1,
-      "recommended": true,
+      "recommended": false,
       "title": "Jazzy Battle Theme",
       "author": "MintoDog",
       "page": "https://opengameart.org/content/jazzy-battle-theme",
@@ -56,13 +61,15 @@
       "loop_author_claim": true,
       "technical_flags": [],
       "play_url": "https://opengameart.org/sites/default/files/jazzy_battle_theme_bpm130_0.ogg",
-      "library_original": "originals/N01-jazzy-battle-theme.ogg"
+      "library_original": "originals/N01-jazzy-battle-theme.ogg",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
       "id": "N02",
       "category": "general",
       "rank": 2,
-      "recommended": true,
+      "recommended": false,
       "title": "Battle Theme A",
       "author": "cynicmusic",
       "page": "https://opengameart.org/content/battle-theme-a",
@@ -105,13 +112,15 @@
       "loop_author_claim": false,
       "technical_flags": [],
       "play_url": "https://opengameart.org/sites/default/files/battleThemeA.mp3",
-      "library_original": "originals/N02-battle-theme-a.mp3"
+      "library_original": "originals/N02-battle-theme-a.mp3",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
       "id": "N03",
       "category": "general",
       "rank": 3,
-      "recommended": true,
+      "recommended": false,
       "title": "JRPG Epic Rock Battle Theme #1",
       "author": "HydroGene",
       "page": "https://opengameart.org/content/jrpg-epic-rock-battle-theme-1",
@@ -157,13 +166,15 @@
         "本次是完整曲（intro+loop），正式循環宜保留前奏/循環雙段，不可假設完整曲天然無縫"
       ],
       "play_url": "https://opengameart.org/sites/default/files/jrpg_battle_full_0.mp3",
-      "library_original": "originals/N03-jrpg-epic-rock-battle-theme-1.mp3"
+      "library_original": "originals/N03-jrpg-epic-rock-battle-theme-1.mp3",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
       "id": "N04",
       "category": "general",
       "rank": 4,
-      "recommended": true,
+      "recommended": false,
       "title": "Medieval: Battle",
       "author": "RandomMind",
       "page": "https://opengameart.org/content/medieval-battle",
@@ -208,110 +219,9 @@
         "結尾低於-50 dBFS約7.92s，直接全曲循環可能冷場"
       ],
       "play_url": "https://opengameart.org/sites/default/files/battle_8.mp3",
-      "library_original": "originals/N04-medieval-battle.mp3"
-    },
-    {
-      "id": "N05",
-      "category": "general",
-      "rank": 5,
-      "recommended": true,
-      "title": "Noisy Battle",
-      "author": "Some Weirdo",
-      "page": "https://opengameart.org/content/noisy-battle",
-      "source_download_url": "https://opengameart.org/sites/default/files/noisy_battle_4.ogg",
-      "source_name": "noisy_battle_4.ogg",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution_required": false,
-      "credit": "Some Weirdo｜Noisy Battle｜https://opengameart.org/content/noisy-battle｜CC0 1.0",
-      "attribution_notes": "",
-      "reuse": "CC0 1.0 原則允許修改、再散布及商業使用，不要求署名；仍保留原作者與來源，未授權第三方權利不因此消失。",
-      "obtained_date": "2026-12-27",
-      "style": "電子噪音／funky tech",
-      "reason": "作者明示為電子 funky tech battle，未取用所述參考遊戲採樣；實際疲勞與人聲樣效果須試聽確認。；注意：作者描述含 rhythmic echo vox 樣效果，非保證完全無人聲；噪音耐聽度須親聽 作者提到 vox 音色，是否有人聲及疲勞仍待親聽。",
-      "duration": 99.99673,
-      "technical": {
-        "format": "ogg",
-        "codec": "vorbis",
-        "duration_seconds": 99.99673,
-        "sample_rate_hz": 44100,
-        "channels": 2,
-        "bytes": 4040769,
-        "sha256": "d09d84341fc6de6051a574c84e06495946575dea883505ab56f33d23abf10823",
-        "fully_decoded": true,
-        "finite_samples": true,
-        "integrated_lufs": -15.29,
-        "lra_lu": 4.0,
-        "true_peak_dbtp": -2.22,
-        "sample_peak_dbfs": -2.2148,
-        "at_or_above_full_scale_samples": 0,
-        "silence_threshold_dbfs": -50,
-        "leading_silence_ms": 0,
-        "trailing_silence_ms": 0,
-        "max_first_last_sample_jump": 0.121028,
-        "p95_within_track_adjacent_sample_jump": 0.135731,
-        "seam_jump_over_p95": 0.89168,
-        "loop_assessment": "數值僅作音量/突跳線索；不等於聽感無縫循環"
-      },
-      "source_page_sha256": "4d5856784c2f5a85ea184f08ef7bf5341146d1b5dfc269fcc5fe0a011398dfb8",
-      "loop_author_claim": false,
-      "technical_flags": [
-        "作者描述含 rhythmic echo vox 樣效果，非保證完全無人聲；噪音耐聽度須親聽"
-      ],
-      "play_url": "https://opengameart.org/sites/default/files/noisy_battle_4.ogg",
-      "library_original": "originals/N05-noisy-battle.ogg"
-    },
-    {
-      "id": "N06",
-      "category": "general",
-      "rank": 6,
-      "recommended": false,
-      "title": "QaziJamJam (orchestral battle theme)",
-      "author": "Emma_MA",
-      "page": "https://opengameart.org/content/qazijamjam-orchestral-battle-theme",
-      "source_download_url": "https://opengameart.org/sites/default/files/QaziJamJam.wav",
-      "source_name": "QaziJamJam.wav",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution_required": false,
-      "credit": "Emma_MA｜QaziJamJam (orchestral battle theme)｜https://opengameart.org/content/qazijamjam-orchestral-battle-theme｜CC0 1.0",
-      "attribution_notes": "",
-      "reuse": "CC0 1.0 原則允許修改、再散布及商業使用，不要求署名；仍保留原作者與來源，未授權第三方權利不因此消失。",
-      "obtained_date": "2026-12-27",
-      "style": "多配器史詩管弦",
-      "reason": "作者描述為約四分鐘、含弦樂銅管吉他木管史詩鼓，並有循環變化，可能降低重複疲勞；原WAV容量較大。；注意：true peak +0.04 dBTP，浮點解碼滿刻度以上樣本 0；不等於已確認母帶削波，正式採用須預留音量裕度；原WAV約41MB，技術上完整但正式選用後需另裁決容量；本次不加工",
-      "duration": 234.11501,
-      "technical": {
-        "format": "wav",
-        "codec": "pcm_s16le",
-        "duration_seconds": 234.11501,
-        "sample_rate_hz": 44100,
-        "channels": 2,
-        "bytes": 41298176,
-        "sha256": "120613c07f8c4a20604d7be2a4be1ea9743a9a1c690aefedfb16a1639f7e2bce",
-        "fully_decoded": true,
-        "finite_samples": true,
-        "integrated_lufs": -12.84,
-        "lra_lu": 6.3,
-        "true_peak_dbtp": 0.04,
-        "sample_peak_dbfs": -0.0003,
-        "at_or_above_full_scale_samples": 0,
-        "silence_threshold_dbfs": -50,
-        "leading_silence_ms": 90,
-        "trailing_silence_ms": 940,
-        "max_first_last_sample_jump": 0.000275,
-        "p95_within_track_adjacent_sample_jump": 0.062927,
-        "seam_jump_over_p95": 0.00436,
-        "loop_assessment": "數值僅作音量/突跳線索；不等於聽感無縫循環"
-      },
-      "source_page_sha256": "5d6a897c03f56634d1eb5880dd140a1fbe522db4fce15fde3ec0a840b3d16788",
-      "loop_author_claim": true,
-      "technical_flags": [
-        "true peak +0.04 dBTP，浮點解碼滿刻度以上樣本 0；不等於已確認母帶削波，正式採用須預留音量裕度",
-        "原WAV約41MB，技術上完整但正式選用後需另裁決容量；本次不加工"
-      ],
-      "play_url": "https://opengameart.org/sites/default/files/QaziJamJam.wav",
-      "library_original": "originals/N06-qazijamjam-orchestral-battle-theme.wav"
+      "library_original": "originals/N04-medieval-battle.mp3",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
       "id": "N07",
@@ -362,167 +272,174 @@
         "true peak +0.68 dBTP，浮點解碼滿刻度以上樣本 190；不等於已確認母帶削波，正式採用須預留音量裕度"
       ],
       "play_url": "https://opengameart.org/sites/default/files/Fighting%20is%20not%20an%20option.ogg",
-      "library_original": "originals/N07-rpg-battle-theme-ii.ogg"
+      "library_original": "originals/N07-rpg-battle-theme-ii.ogg",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
-      "id": "N08",
+      "id": "N11",
       "category": "general",
-      "rank": 8,
+      "rank": 11,
+      "round": 2,
+      "selection_status": "第二輪新增候選",
       "recommended": false,
-      "title": "Battle Theme",
-      "author": "Loyalty Freak Music",
-      "page": "https://opengameart.org/content/battle-theme-3",
-      "source_download_url": "https://opengameart.org/sites/default/files/Komiku%20-%20It%27s%20time%20for%20adventure%20vol%202%20-%2003%20Battle%20Theme_0.mp3",
-      "source_name": "Komiku - It's time for adventure vol 2 - 03 Battle Theme_0.mp3",
+      "title": "Trance Battle",
+      "author": "MintoDog",
+      "page": "https://opengameart.org/content/trance-battle",
+      "source_download_url": "https://opengameart.org/sites/default/files/trance_battle_bpm140_0.ogg",
+      "source_name": "trance_battle_bpm140_0.ogg",
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "attribution_required": false,
-      "credit": "Loyalty Freak Music｜Battle Theme｜https://opengameart.org/content/battle-theme-3｜CC0 1.0",
+      "credit": "MintoDog｜Trance Battle｜https://opengameart.org/content/trance-battle｜CC0 1.0",
       "attribution_notes": "",
-      "reuse": "CC0 1.0 原則允許修改、再散布及商業使用，不要求署名；仍保留原作者與來源，未授權第三方權利不因此消失。",
+      "reuse": "CC0 1.0 原則允許修改、再散布及商業用途，不要求署名；仍保留原作者、來源。第三方權利不因此消失。",
       "obtained_date": "2026-12-27",
-      "style": "冒險原聲配樂（細節待試聽）",
-      "reason": "完整冒險專輯原創曲，作為較長篇結構候選；具體節奏與配器僅能由試聽確認。；注意：結尾低於-50 dBFS約1.98s，直接全曲循環可能冷場",
-      "duration": 165.32608,
-      "technical": {
-        "format": "mp3",
-        "codec": "mp3",
-        "duration_seconds": 165.32608,
-        "sample_rate_hz": 44100,
-        "channels": 2,
-        "bytes": 6771930,
-        "sha256": "f6b7ca969ba34c5557fe7512e8dab76b50564391f5829ff1f6fa0ca65b5e8c84",
-        "fully_decoded": true,
-        "finite_samples": true,
-        "integrated_lufs": -12.53,
-        "lra_lu": 4.2,
-        "true_peak_dbtp": -0.03,
-        "sample_peak_dbfs": -0.0328,
-        "at_or_above_full_scale_samples": 0,
-        "silence_threshold_dbfs": -50,
-        "leading_silence_ms": 20,
-        "trailing_silence_ms": 1980,
-        "max_first_last_sample_jump": 3e-06,
-        "p95_within_track_adjacent_sample_jump": 0.081279,
-        "seam_jump_over_p95": 3e-05,
-        "loop_assessment": "數值僅作音量/突跳線索；不等於聽感無縫循環"
-      },
-      "source_page_sha256": "256db8dbebbf0db2bed05702cee85b124b040d4557dd0e333befd97e643f076c",
-      "loop_author_claim": false,
-      "technical_flags": [
-        "結尾低於-50 dBFS約1.98s，直接全曲循環可能冷場"
-      ],
-      "play_url": "https://opengameart.org/sites/default/files/Komiku%20-%20It%27s%20time%20for%20adventure%20vol%202%20-%2003%20Battle%20Theme_0.mp3",
-      "library_original": "originals/N08-battle-theme-3.mp3"
-    },
-    {
-      "id": "N09",
-      "category": "general",
-      "rank": 9,
-      "recommended": false,
-      "title": "Jungle Battle Loop",
-      "author": "omfgdude",
-      "page": "https://opengameart.org/content/jungle-battle-loop",
-      "source_download_url": "https://opengameart.org/sites/default/files/BattleLoop2_0.ogg",
-      "source_name": "BattleLoop2_0.ogg",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution_required": false,
-      "credit": "omfgdude｜Jungle Battle Loop｜https://opengameart.org/content/jungle-battle-loop｜CC0 1.0",
-      "attribution_notes": "",
-      "reuse": "CC0 1.0 原則允許修改、再散布及商業使用，不要求署名；仍保留原作者與來源，未授權第三方權利不因此消失。",
-      "obtained_date": "2026-12-27",
-      "style": "叢林主題鍵盤配器",
-      "reason": "作者使用 Yamaha CVP701 製作並實際用於自家遊戲叢林場景；原檔容量小，但需確認反覆播放疲勞。；注意：短曲約37秒且接縫波形差略大，需親聽確認循環與疲勞",
-      "duration": 37.25841,
+      "style": "Trance／電子合成器、140 BPM",
+      "reason": "作者明示為可循環電子戰鬥曲；相對已保留爵士及現代搖滾，提供持續節拍及電子曲風。MintoDog作者已在保留曲目出現，因風格差異不以作者配額排除。；注意：MintoDog已在保留作品出現，作者集中但風格差異明確",
+      "duration": 164.57143,
       "technical": {
         "format": "ogg",
         "codec": "vorbis",
-        "duration_seconds": 37.25841,
+        "duration_seconds": 164.57143,
         "sample_rate_hz": 44100,
         "channels": 2,
-        "bytes": 780203,
-        "sha256": "6c848f6f8781fff87559b2c3109db59b0fff23c2fa2ae11df3560ab5f6fa1822",
+        "bytes": 5713398,
+        "sha256": "fa0bc54c9681c3acfb6a9725f1c72d208b6950f35de588c98afc3b0e1466e370",
         "fully_decoded": true,
         "finite_samples": true,
-        "integrated_lufs": -15.33,
-        "lra_lu": 0.9,
-        "true_peak_dbtp": -0.04,
-        "sample_peak_dbfs": -0.0434,
+        "integrated_lufs": -11.03,
+        "lra_lu": 1.9,
+        "true_peak_dbtp": -0.82,
+        "sample_peak_dbfs": -0.9176,
         "at_or_above_full_scale_samples": 0,
         "silence_threshold_dbfs": -50,
         "leading_silence_ms": 0,
         "trailing_silence_ms": 0,
-        "max_first_last_sample_jump": 0.03333,
-        "p95_within_track_adjacent_sample_jump": 0.021195,
-        "seam_jump_over_p95": 1.57252,
+        "max_first_last_sample_jump": 0.007285,
+        "p95_within_track_adjacent_sample_jump": 0.120677,
+        "seam_jump_over_p95": 0.06037,
         "loop_assessment": "數值僅作音量/突跳線索；不等於聽感無縫循環"
       },
-      "source_page_sha256": "c3659d12c55294aa0333b9a4c33220e61d23cd5c289069c3c32be1adf326d480",
+      "source_page_sha256": "30143bbe18d861f2b66ea606a23fc39603bd6d82fa71f03f26c24ec89dd97f9d",
       "loop_author_claim": true,
       "technical_flags": [
-        "短曲約37秒且接縫波形差略大，需親聽確認循環與疲勞"
+        "MintoDog已在保留作品出現，作者集中但風格差異明確"
       ],
-      "play_url": "https://opengameart.org/sites/default/files/BattleLoop2_0.ogg",
-      "library_original": "originals/N09-jungle-battle-loop.ogg"
+      "play_url": "https://opengameart.org/sites/default/files/trance_battle_bpm140_0.ogg",
+      "library_original": "originals/N11-trance-battle.ogg"
     },
     {
-      "id": "N10",
+      "id": "N12",
       "category": "general",
-      "rank": 10,
+      "rank": 12,
+      "round": 2,
+      "selection_status": "第二輪新增候選",
       "recommended": false,
-      "title": "Battle Theme",
-      "author": "Wolfgang_",
-      "page": "https://opengameart.org/content/battle-theme-0",
-      "source_download_url": "https://opengameart.org/sites/default/files/Battle.mp3",
-      "source_name": "Battle.mp3",
+      "title": "Epic Combat",
+      "author": "Chester01",
+      "page": "https://opengameart.org/content/epic-combat",
+      "source_download_url": "https://opengameart.org/sites/default/files/epic_combat.ogg",
+      "source_name": "epic_combat.ogg",
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "attribution_required": false,
-      "credit": "Wolfgang_｜Battle Theme｜https://opengameart.org/content/battle-theme-0｜CC0 1.0｜作者頁署名說明：You do not have to credit me.",
-      "attribution_notes": "You do not have to credit me.",
-      "reuse": "CC0 1.0 原則允許修改、再散布及商業使用，不要求署名；仍保留原作者與來源，未授權第三方權利不因此消失。",
+      "credit": "Chester01｜Epic Combat｜https://opengameart.org/content/epic-combat｜CC0 1.0",
+      "attribution_notes": "",
+      "reuse": "CC0 1.0 原則允許修改、再散布及商業用途，不要求署名；仍保留原作者、來源。第三方權利不因此消失。",
       "obtained_date": "2026-12-27",
-      "style": "管弦／緊張",
-      "reason": "配器方向符合戰鬥緊張感，可作偏電影化而非重搖滾的備選；並非作者承諾循環。；注意：true peak +0.31 dBTP，浮點解碼滿刻度以上樣本 75；不等於已確認母帶削波，正式採用須預留音量裕度；結尾低於-50 dBFS約2.81s，直接全曲循環可能冷場",
-      "duration": 116.11429,
+      "style": "8-bit／復古戰鬥、chiptune",
+      "reason": "作者自述製作作為音樂研究，原頁標示8-bit、retro、loop、action及boss；在已保留曲目之外補上像素戰鬥語彙，亦適合與傳統配器比較。；注意：單聲道，−20.96 LUFS，LRA 10.1 LU，較安靜且動態大，試聽時可調整音量。",
+      "duration": 93.191,
       "technical": {
-        "format": "mp3",
-        "codec": "mp3",
-        "duration_seconds": 116.11429,
+        "format": "ogg",
+        "codec": "vorbis",
+        "duration_seconds": 93.191,
         "sample_rate_hz": 44100,
-        "channels": 2,
-        "bytes": 4646747,
-        "sha256": "dde7bd4f10bde031800ba8e22151fad591b7c13e1c9ae51920341b4e4ae37be5",
+        "channels": 1,
+        "bytes": 2268031,
+        "sha256": "1cc85b8ab0c98c2844d33df16565650ea29b0193f39bea919e2102e42ecb9483",
         "fully_decoded": true,
         "finite_samples": true,
-        "integrated_lufs": -12.06,
-        "lra_lu": 3.5,
-        "true_peak_dbtp": 0.31,
-        "sample_peak_dbfs": 0.3148,
-        "at_or_above_full_scale_samples": 75,
+        "integrated_lufs": -20.96,
+        "lra_lu": 10.1,
+        "true_peak_dbtp": -3.01,
+        "sample_peak_dbfs": -3.0108,
+        "at_or_above_full_scale_samples": 0,
         "silence_threshold_dbfs": -50,
-        "leading_silence_ms": 20,
-        "trailing_silence_ms": 2810,
-        "max_first_last_sample_jump": 0.0,
-        "p95_within_track_adjacent_sample_jump": 0.053163,
-        "seam_jump_over_p95": 0.0,
+        "leading_silence_ms": 0,
+        "trailing_silence_ms": 0,
+        "max_first_last_sample_jump": 0.008859,
+        "p95_within_track_adjacent_sample_jump": 0.038888,
+        "seam_jump_over_p95": 0.22782,
         "loop_assessment": "數值僅作音量/突跳線索；不等於聽感無縫循環"
       },
-      "source_page_sha256": "513c40fceb95f0deded0625334e9b35e2dc063075e3fac956642c973b281a25d",
+      "source_page_sha256": "56ebc7b838f67efd47414044459c3da52f8a25d80ffabb4918185096fb0ca0b4",
+      "loop_author_claim": true,
+      "technical_flags": [
+        "單聲道；−20.96 LUFS，LRA 10.1 LU，較安靜且動態大；後續採用時須驗證混音差距"
+      ],
+      "play_url": "https://opengameart.org/sites/default/files/epic_combat.ogg",
+      "library_original": "originals/N12-epic-combat.ogg"
+    },
+    {
+      "id": "N13",
+      "category": "general",
+      "rank": 13,
+      "round": 2,
+      "selection_status": "第二輪新增候選",
+      "recommended": false,
+      "title": "Fight for Better Future [Rock/Metal]",
+      "author": "nene",
+      "page": "https://opengameart.org/content/fight-for-better-future-rockmetal",
+      "source_download_url": "https://opengameart.org/sites/default/files/fight_for_better_future.wav",
+      "source_name": "fight_for_better_future.wav",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "credit": "nene｜Fight for Better Future [Rock/Metal]｜https://opengameart.org/content/fight-for-better-future-rockmetal｜CC0 1.0",
+      "attribution_notes": "",
+      "reuse": "CC0 1.0 原則允許修改、再散布及商業用途，不要求署名；仍保留原作者、來源。第三方權利不因此消失。",
+      "obtained_date": "2026-12-27",
+      "style": "Rock/Metal／電吉他、鼓、貝斯、合成器",
+      "reason": "作者原創新曲，明示搖滾／金屬樂與電吉他、鼓、貝斯；雖與保留的JRPG Epic Rock同屬搖滾相關方向，採更偏金屬的候選增加風格可選性。；注意：原作者未宣稱無縫循環；本次僅保留原WAV，容量及循環須正式裁決",
+      "duration": 68.12902,
+      "technical": {
+        "format": "wav",
+        "codec": "pcm_s16le",
+        "duration_seconds": 68.12902,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "bytes": 12018106,
+        "sha256": "d1ac9def24045a9a1f53054350ee6ec60abc71e707cf935d3a379f1dc6fd153a",
+        "fully_decoded": true,
+        "finite_samples": true,
+        "integrated_lufs": -13.49,
+        "lra_lu": 5.2,
+        "true_peak_dbtp": -2.31,
+        "sample_peak_dbfs": -2.8111,
+        "at_or_above_full_scale_samples": 0,
+        "silence_threshold_dbfs": -50,
+        "leading_silence_ms": 0,
+        "trailing_silence_ms": 0,
+        "max_first_last_sample_jump": 0.044891,
+        "p95_within_track_adjacent_sample_jump": 0.091522,
+        "seam_jump_over_p95": 0.4905,
+        "loop_assessment": "數值僅作音量/突跳線索；不等於聽感無縫循環"
+      },
+      "source_page_sha256": "714c2e26b439c28976f86bb25217e57bd28542c60f442c86167219b4d902a4d3",
       "loop_author_claim": false,
       "technical_flags": [
-        "true peak +0.31 dBTP，浮點解碼滿刻度以上樣本 75；不等於已確認母帶削波，正式採用須預留音量裕度",
-        "結尾低於-50 dBFS約2.81s，直接全曲循環可能冷場"
+        "原作者未宣稱無縫循環；本次僅保留原WAV，容量及循環須正式裁決"
       ],
-      "play_url": "https://opengameart.org/sites/default/files/Battle.mp3",
-      "library_original": "originals/N10-battle-theme-0.mp3"
+      "play_url": "https://opengameart.org/sites/default/files/fight_for_better_future.wav",
+      "library_original": "originals/N13-fight-for-better-future-rockmetal.wav"
     },
     {
       "id": "B01",
       "category": "boss",
       "rank": 1,
-      "recommended": true,
+      "recommended": false,
       "title": "Boss Battle Music",
       "author": "SubspaceAudio",
       "page": "https://opengameart.org/content/boss-battle-music",
@@ -577,13 +494,15 @@
       "archive_note": null,
       "archive_members": [],
       "play_url": "https://opengameart.org/sites/default/files/Juhani%20Junkala%20-%20Epic%20Boss%20Battle%20%5BSeamlessly%20Looping%5D.wav",
-      "library_original": "originals/B01-01-boss-battle-music.wav"
+      "library_original": "originals/B01-01-boss-battle-music.wav",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
       "id": "B02",
       "category": "boss",
       "rank": 2,
-      "recommended": true,
+      "recommended": false,
       "title": "Boss Battle Theme",
       "author": "CleytonKauffman",
       "page": "https://opengameart.org/content/boss-battle-theme",
@@ -643,175 +562,15 @@
       "archive_note": null,
       "archive_members": [],
       "play_url": "https://opengameart.org/sites/default/files/CleytonRX%20-%20Battle%20RPG%20Theme%20Var_0.ogg",
-      "library_original": "originals/B02-02-boss-battle-theme.ogg"
-    },
-    {
-      "id": "B03",
-      "category": "boss",
-      "rank": 3,
-      "recommended": true,
-      "title": "Boss Battle #2 [Symphonic Metal]",
-      "author": "nene",
-      "page": "https://opengameart.org/content/boss-battle-2-symphonic-metal",
-      "source_download_url": "https://opengameart.org/sites/default/files/boss_battle_%232_metal_pack.zip",
-      "source_name": "boss_battle_#2_metal_pack.zip",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "alternative_licenses": [
-        "http://creativecommons.org/publicdomain/zero/1.0/"
-      ],
-      "attribution_required": false,
-      "credit": "Boss Battle #2 [Symphonic Metal] — nene | https://opengameart.org/content/boss-battle-2-symphonic-metal | CC0 1.0",
-      "attribution_notes": "可自由使用、修改及再散布，無強制署名；建議保留作者 nene 與來源。",
-      "reuse": "CC0權利人專屬權利可自由使用、修改、再散布；無強制署名。保留來源及作者資訊；第三方權利不因CC0消失。",
-      "obtained_date": "2026-12-27",
-      "style": "交響金屬",
-      "reason": "無人聲，具獨立開場及循環段；作者提醒 ZIP 檔名互換，將真正循環段列候選。",
-      "duration": 26.482766,
-      "technical": {
-        "sha256": "485326bbc833a9255d8080279d7f8a4448ee7ded569baff03276f0ee497886bd",
-        "bytes": 4683660,
-        "duration_s": 26.482766,
-        "codec": "pcm_s16le",
-        "sample_rate": 44100,
-        "channels": 2,
-        "lufs_i": -15.6,
-        "true_peak_dbfs": -3.4,
-        "peak_ge_0_warning": false,
-        "intro_silence_s": 0,
-        "outro_silence_s": 0,
-        "silence_threshold_db": -50,
-        "silence_min_s": 0.05,
-        "silence_ranges": [],
-        "decode_ok": true,
-        "decoded_sample_count": 2335780,
-        "near_fullscale_sample_count_abs_ge_0_9999": 0,
-        "overshoot_sample_count_abs_gt_1_00001": 0,
-        "sample_peak_abs": 0.672943115234375,
-        "decoded_audio_sha256_f32le": "a9ea8097691ee1e6bc3ff0fca192d39a00219684e6b2ed9592c0992c593c4551",
-        "loop_boundary_rms_step": 0.03008884635182457,
-        "near_boundary_rms_sample_step": 0.02941541807673018,
-        "boundary_to_local_step_ratio": 1.0228937176190305,
-        "loop_caution": "首末樣點差僅連接跳變的客觀參考；不是聽感或完整無縫認定。",
-        "fingerprint_sha256": "2cb2e05a9450905cbc8403011ed206060deba1b90296fe07b680c28c4438b9f1",
-        "fingerprint_words": 192
-      },
-      "source_archive_or_audio": {
-        "sha256": "27845e601593ec3348488b0479111cda656a97127ef69a066256f7c967e125ab",
-        "bytes": 11010042,
-        "downloaded_date": "2026-12-27"
-      },
-      "archive_note": "作者原頁註記檔名互換，opening/intro 實為loop；未裁切或轉檔。若標籤仍不明，需使用者試聽確認。",
-      "archive_members": [
-        {
-          "sha256": "485326bbc833a9255d8080279d7f8a4448ee7ded569baff03276f0ee497886bd",
-          "bytes": 4683660,
-          "duration_s": 26.482766,
-          "codec": "pcm_s16le",
-          "sample_rate": 44100,
-          "channels": 2,
-          "lufs_i": -15.6,
-          "true_peak_dbfs": -3.4,
-          "peak_ge_0_warning": false,
-          "intro_silence_s": 0,
-          "outro_silence_s": 0,
-          "silence_threshold_db": -50,
-          "silence_min_s": 0.05,
-          "silence_ranges": [],
-          "decode_ok": true,
-          "member_name": "boss_battle_#2_metal_opening.wav"
-        },
-        {
-          "sha256": "b16db84a69f6609b02480083f993c4e31e9b221bd1c8394a34fcc58c32131e09",
-          "bytes": 7019428,
-          "duration_s": 39.72415,
-          "codec": "pcm_s16le",
-          "sample_rate": 44100,
-          "channels": 2,
-          "lufs_i": -16.0,
-          "true_peak_dbfs": -3.5,
-          "peak_ge_0_warning": false,
-          "intro_silence_s": 0,
-          "outro_silence_s": 0,
-          "silence_threshold_db": -50,
-          "silence_min_s": 0.05,
-          "silence_ranges": [],
-          "decode_ok": true,
-          "member_name": "boss_battle_#2_metal_loop.wav"
-        }
-      ],
-      "play_url": "audio/B03-original-loop.wav",
-      "library_original": "originals/B03-03-boss-battle-2-symphonic-metal.zip",
-      "alternate_play_url": "audio/B03-original-intro.wav",
-      "alternate_play_label": "另外試聽原作開場段",
-      "alternate_duration": 39.72415
-    },
-    {
-      "id": "B04",
-      "category": "boss",
-      "rank": 4,
-      "recommended": true,
-      "title": "The Final Mega Boss!",
-      "author": "Umplix",
-      "page": "https://opengameart.org/content/the-final-mega-boss",
-      "source_download_url": "https://opengameart.org/sites/default/files/the_final_mega_boss.wav",
-      "source_name": "the_final_mega_boss.wav",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "alternative_licenses": [
-        "http://creativecommons.org/publicdomain/zero/1.0/"
-      ],
-      "attribution_required": false,
-      "credit": "The Final Mega Boss! — Umplix | https://opengameart.org/content/the-final-mega-boss | CC0 1.0",
-      "attribution_notes": "可自由使用、修改及再散布，無強制署名；建議保留作者 Umplix 與來源。",
-      "reuse": "CC0權利人專屬權利可自由使用、修改、再散布；無強制署名。保留來源及作者資訊；第三方權利不因CC0消失。",
-      "obtained_date": "2026-12-27",
-      "style": "電子／Dubstep",
-      "reason": "原作者為藝術挑戰創作，聲明無縫循環；增添科幻魔王曲庫風格。 真峰值達0 dBFS或以上，正式採用須確認削波及峰值裕量。",
-      "duration": 198.857143,
-      "technical": {
-        "sha256": "47496398c1b1007cc1e0769db4052f35eb32f3ec383258e90edddd5329c7a2d1",
-        "bytes": 52689120,
-        "duration_s": 198.857143,
-        "codec": "pcm_s24le",
-        "sample_rate": 44100,
-        "channels": 2,
-        "lufs_i": -12.7,
-        "true_peak_dbfs": -0.0,
-        "peak_ge_0_warning": true,
-        "intro_silence_s": 0,
-        "outro_silence_s": 0,
-        "silence_threshold_db": -50,
-        "silence_min_s": 0.05,
-        "silence_ranges": [],
-        "decode_ok": true,
-        "decoded_sample_count": 17539200,
-        "near_fullscale_sample_count_abs_ge_0_9999": 0,
-        "overshoot_sample_count_abs_gt_1_00001": 0,
-        "sample_peak_abs": 0.9884999990463257,
-        "decoded_audio_sha256_f32le": "3e15ea3d3e5e9f777a9d1e349759fa0049d4ce06e144137b40ad0a218f3e8477",
-        "loop_boundary_rms_step": 0.08293230167199772,
-        "near_boundary_rms_sample_step": 0.12565444348071297,
-        "boundary_to_local_step_ratio": 0.6600029364240287,
-        "loop_caution": "首末樣點差僅連接跳變的客觀參考；不是聽感或完整無縫認定。",
-        "fingerprint_sha256": "ea7f726fe2e6bd985a7938e55d1e1415cf9916af86337b1d0ba285080f450d47",
-        "fingerprint_words": 1585
-      },
-      "source_archive_or_audio": {
-        "sha256": "47496398c1b1007cc1e0769db4052f35eb32f3ec383258e90edddd5329c7a2d1",
-        "bytes": 52689120,
-        "downloaded_date": "2026-12-27"
-      },
-      "archive_note": null,
-      "archive_members": [],
-      "play_url": "https://opengameart.org/sites/default/files/the_final_mega_boss.wav",
-      "library_original": "originals/B04-04-the-final-mega-boss.wav"
+      "library_original": "originals/B02-02-boss-battle-theme.ogg",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
       "id": "B05",
       "category": "boss",
       "rank": 5,
-      "recommended": true,
+      "recommended": false,
       "title": "Urban Boss Battle",
       "author": "MintoDog",
       "page": "https://opengameart.org/content/urban-boss-battle",
@@ -866,7 +625,9 @@
       "archive_note": null,
       "archive_members": [],
       "play_url": "https://opengameart.org/sites/default/files/urban_boss_battle_bpm135_0.ogg",
-      "library_original": "originals/B05-05-urban-boss-battle.ogg"
+      "library_original": "originals/B05-05-urban-boss-battle.ogg",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
       "id": "B06",
@@ -927,7 +688,9 @@
       "archive_note": null,
       "archive_members": [],
       "play_url": "https://opengameart.org/sites/default/files/heat_boss_battle_bpm165_0.ogg",
-      "library_original": "originals/B06-06-heat-boss-battle.ogg"
+      "library_original": "originals/B06-06-heat-boss-battle.ogg",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
       "id": "B07",
@@ -990,40 +753,172 @@
       "archive_note": null,
       "archive_members": [],
       "play_url": "https://opengameart.org/sites/default/files/egyptian%20fortress%20boss_0.ogg",
-      "library_original": "originals/B07-07-egyptian-fortress-boss.ogg"
+      "library_original": "originals/B07-07-egyptian-fortress-boss.ogg",
+      "round": 1,
+      "selection_status": "第一輪使用者保留候選"
     },
     {
-      "id": "B08",
+      "id": "B11",
       "category": "boss",
-      "rank": 8,
+      "rank": 11,
+      "round": 2,
+      "selection_status": "第二輪新增候選",
       "recommended": false,
-      "title": "Basilisk Boss Battle Loop",
-      "author": "beardalaxy",
-      "page": "https://opengameart.org/content/basilisk-boss-battle-loop",
-      "source_download_url": "https://opengameart.org/sites/default/files/basilisk_boss_battle_in_game.ogg",
-      "source_name": "basilisk_boss_battle_in_game.ogg",
+      "title": "Baby Steps: Final Steps",
+      "author": "iamoneabe",
+      "page": "https://opengameart.org/content/baby-steps-final-steps",
+      "source_download_url": "https://opengameart.org/sites/default/files/final_steps.wav",
+      "source_name": "final_steps.wav",
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "alternative_licenses": [
         "http://creativecommons.org/publicdomain/zero/1.0/"
       ],
       "attribution_required": false,
-      "credit": "Basilisk Boss Battle Loop — beardalaxy | https://opengameart.org/content/basilisk-boss-battle-loop | CC0 1.0",
-      "attribution_notes": "可自由使用、修改及再散布，無強制署名；建議保留作者 beardalaxy 與來源。",
-      "reuse": "CC0權利人專屬權利可自由使用、修改、再散布；無強制署名。保留來源及作者資訊；第三方權利不因CC0消失。",
+      "credit": "iamoneabe｜Baby Steps: Final Steps｜https://opengameart.org/content/baby-steps-final-steps｜CC0 1.0",
+      "attribution_notes": "可自由使用、修改及再散布，無強制署名；建議保留作者 iamoneabe 與來源。",
+      "reuse": "CC0 1.0 原則允許修改、再散布及商業用途，不要求署名；仍保留原作者、來源。第三方權利不因此消失。",
       "obtained_date": "2026-12-27",
-      "style": "奇幻戰鬥循環",
-      "reason": "原作者未完遊戲的原創魔王曲；原頁標示 loop，輕量替補。",
-      "duration": 33.413515,
+      "style": "RPG終戰／勝利感",
+      "reason": "作者標示適合尾王戰，具勝利感且可循環。與原保留主曲相容又補入不同作曲家。；注意：作者標示可循環，首尾接合突跳比12.16，仍須試聽循環",
+      "duration": 48.0,
       "technical": {
-        "sha256": "3ca99a4fdc962bbb7a2ef314f0eaafd153cae2ff2220aadd32071348bae5d6b2",
-        "bytes": 657516,
-        "duration_s": 33.413515,
+        "sha256": "efa8052fbe1afe78ea6086c87502c6d6f9d137d06b9262db5d7ec041e4148ea3",
+        "bytes": 8467934,
+        "duration_s": 48.0,
+        "codec": "pcm_s16le",
+        "sample_rate": 44100,
+        "channels": 2,
+        "lufs_i": -12.7,
+        "true_peak_dbfs": -3.0,
+        "peak_ge_0_warning": false,
+        "intro_silence_s": 0,
+        "outro_silence_s": 0,
+        "silence_threshold_db": -50,
+        "silence_min_s": 0.05,
+        "silence_ranges": [],
+        "decode_ok": true,
+        "decoded_sample_count": 4233600,
+        "near_fullscale_sample_count_abs_ge_0_9999": 0,
+        "overshoot_sample_count_abs_gt_1_00001": 0,
+        "sample_peak_abs": 0.688812255859375,
+        "decoded_audio_sha256_f32le": "fd62ae21c47f985140ce953876305978db1f392ba23732657c49869691e96295",
+        "loop_boundary_rms_step": 0.1485884065624986,
+        "near_boundary_rms_sample_step": 0.012215093751420089,
+        "boundary_to_local_step_ratio": 12.1643279688479,
+        "loop_caution": "首末樣點差僅連接跳變客觀參考，不是聽感或完整無縫認定。",
+        "fingerprint_sha256": "dc643362f72e990ee307fae0a95d67e01e524389603b015a847477c61b08988a",
+        "fingerprint_words": 366
+      },
+      "source_page_sha256": "d4ae6d334e9b1a6ccbae80da2da74a2a12a62b94907cb92a6dde6a82fc08f525",
+      "loop_author_claim": true,
+      "technical_flags": [
+        "作者標示可循環，首尾接合突跳比12.16，仍須試聽循環"
+      ],
+      "play_url": "https://opengameart.org/sites/default/files/final_steps.wav",
+      "library_original": "originals/B11-baby-steps-final-steps.wav"
+    },
+    {
+      "id": "B12",
+      "category": "boss",
+      "rank": 12,
+      "round": 2,
+      "selection_status": "第二輪新增候選",
+      "recommended": false,
+      "title": "Dark Forces(Loop)",
+      "author": "Pro Sensory",
+      "page": "https://opengameart.org/content/dark-forcesloop",
+      "source_download_url": "https://opengameart.org/sites/default/files/dark_forces_loop_0.mp3",
+      "source_name": "dark_forces_loop.mp3",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alternative_licenses": [
+        "http://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "attribution_required": false,
+      "credit": "Pro Sensory｜Dark Forces(Loop)｜https://opengameart.org/content/dark-forcesloop｜CC0 1.0",
+      "attribution_notes": "可自由使用、修改及再散布，無強制署名；建議保留作者 Pro Sensory 與來源。",
+      "reuse": "CC0 1.0 原則允許修改、再散布及商業用途，不要求署名；仍保留原作者、來源。第三方權利不因此消失。",
+      "obtained_date": "2026-12-27",
+      "style": "黑暗電子／科幻",
+      "reason": "作者明示其音樂為公有領域；獨立電子風格與黑暗Boss戰定位，原作者提供循環版。；注意：真峰值 +0.5 dBTP，11個解碼超幅樣點，正式混音須留裕量；開頭靜音約0.355秒",
+      "duration": 123.428571,
+      "technical": {
+        "sha256": "b0d2e354e5c6dcbc8124892a386c87bdc9d912d75e2bd6531fd5cabbbfde7f73",
+        "bytes": 2964098,
+        "duration_s": 123.428571,
+        "codec": "mp3",
+        "sample_rate": 44100,
+        "channels": 2,
+        "lufs_i": -11.1,
+        "true_peak_dbfs": 0.5,
+        "peak_ge_0_warning": true,
+        "intro_silence_s": 0.35487,
+        "outro_silence_s": 0,
+        "silence_threshold_db": -50,
+        "silence_min_s": 0.05,
+        "silence_ranges": [
+          [
+            0.0,
+            0.354875
+          ]
+        ],
+        "decode_ok": true,
+        "decoded_sample_count": 10882556,
+        "near_fullscale_sample_count_abs_ge_0_9999": 11,
+        "overshoot_sample_count_abs_gt_1_00001": 11,
+        "sample_peak_abs": 1.0456655025482178,
+        "decoded_audio_sha256_f32le": "bd769aceebfac5378e665c5919685a8fedc6578f83c7fd7def5974dedb82860e",
+        "loop_boundary_rms_step": 0.08346529556633944,
+        "near_boundary_rms_sample_step": 0.07211655613198728,
+        "boundary_to_local_step_ratio": 1.1573666303973495,
+        "loop_caution": "首末樣點差僅連接跳變客觀參考，不是聽感或完整無縫認定。",
+        "fingerprint_sha256": "a386219c3cfe5135ae6c1b873c4a0a7efd65703da64453f75be597e8f0b187e9",
+        "fingerprint_words": 975
+      },
+      "source_page_sha256": "4be5b27b6ddefc4857efae10bcd7200f3f9c22b5bc1ba6265872b454c92b53d6",
+      "loop_author_claim": false,
+      "technical_flags": [
+        "真峰值 +0.5 dBTP，11個解碼超幅樣點，正式混音須留裕量",
+        "開頭靜音約0.355秒"
+      ],
+      "play_url": "https://opengameart.org/sites/default/files/dark_forces_loop_0.mp3",
+      "library_original": "originals/B12-dark-forcesloop.mp3"
+    },
+    {
+      "id": "B13",
+      "category": "boss",
+      "rank": 13,
+      "round": 2,
+      "selection_status": "第二輪新增候選",
+      "recommended": false,
+      "title": "The Final Battle",
+      "author": "skrjablin",
+      "page": "https://opengameart.org/content/the-final-battle",
+      "source_download_url": "https://opengameart.org/sites/default/files/the_final_battle.ogg",
+      "source_name": "the_final_battle.ogg",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alternative_licenses": [
+        "http://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "attribution_required": false,
+      "credit": "skrjablin｜The Final Battle｜https://opengameart.org/content/the-final-battle｜CC0 1.0",
+      "attribution_notes": "作者表示希望能署名 skrjablin（自願）",
+      "reuse": "CC0 1.0 原則允許修改、再散布及商業用途，不要求署名；仍保留原作者、來源。第三方權利不因此消失。",
+      "obtained_date": "2026-12-27",
+      "style": "史詩管弦／終王",
+      "reason": "作者明確釋出公有領域，提供OGG；管弦轉折與戲劇氣氛適合終局。作者提醒循環中有可聞停頓，未自行剪裁。；注意：作者明示循環有可聞停頓，保留原始音檔",
+      "duration": 145.821315,
+      "technical": {
+        "sha256": "401fa62b9ed9bb2eea5821bdbe245e3eb991a89ecd1509c3742f7b5393b0df1c",
+        "bytes": 2822466,
+        "duration_s": 145.821315,
         "codec": "vorbis",
         "sample_rate": 44100,
         "channels": 2,
-        "lufs_i": -13.4,
-        "true_peak_dbfs": -1.2,
+        "lufs_i": -13.8,
+        "true_peak_dbfs": -0.1,
         "peak_ge_0_warning": false,
         "intro_silence_s": 0,
         "outro_silence_s": 0,
@@ -1031,738 +926,249 @@
         "silence_min_s": 0.05,
         "silence_ranges": [],
         "decode_ok": true,
-        "decoded_sample_count": 2947072,
+        "decoded_sample_count": 12861440,
         "near_fullscale_sample_count_abs_ge_0_9999": 0,
         "overshoot_sample_count_abs_gt_1_00001": 0,
-        "sample_peak_abs": 0.8764495253562927,
-        "decoded_audio_sha256_f32le": "78f1731e5824477a039ffdb4ffe1dc1b989c9015aa471c7c5bee9502a6d76ba9",
-        "loop_boundary_rms_step": 0.00042572030038231633,
-        "near_boundary_rms_sample_step": 0.02252747560839189,
-        "boundary_to_local_step_ratio": 0.018897825383671834,
-        "loop_caution": "首末樣點差僅連接跳變的客觀參考；不是聽感或完整無縫認定。",
-        "fingerprint_sha256": "7a81b44472e1a250f686676eff1272e14dfd2b27ed1b9d205f8d5f3778a1d4ac",
-        "fingerprint_words": 248
+        "sample_peak_abs": 0.9873420596122742,
+        "decoded_audio_sha256_f32le": "03ddbd62a37d22cdb77fd195800aaaef1baa162dd10581ffab8681d20cd99731",
+        "loop_boundary_rms_step": 0.0008099942503583728,
+        "near_boundary_rms_sample_step": 0.013747823802575899,
+        "boundary_to_local_step_ratio": 0.05891799764022332,
+        "loop_caution": "首末樣點差僅連接跳變客觀參考，不是聽感或完整無縫認定。",
+        "fingerprint_sha256": "f48303b4278130f521241f0c8d03407904ed9cacd65d3b62c3d1550ed6554eb3",
+        "fingerprint_words": 1156
       },
-      "source_archive_or_audio": {
-        "sha256": "3ca99a4fdc962bbb7a2ef314f0eaafd153cae2ff2220aadd32071348bae5d6b2",
-        "bytes": 657516,
-        "downloaded_date": "2026-12-27"
-      },
-      "archive_note": null,
-      "archive_members": [],
-      "play_url": "https://opengameart.org/sites/default/files/basilisk_boss_battle_in_game.ogg",
-      "library_original": "originals/B08-08-basilisk-boss-battle-loop.ogg"
-    },
-    {
-      "id": "B09",
-      "category": "boss",
-      "rank": 9,
-      "recommended": false,
-      "title": "Boss Fight Bounce",
-      "author": "Locomule",
-      "page": "https://opengameart.org/content/boss-fight-bounce",
-      "source_download_url": "https://opengameart.org/sites/default/files/Boss%20Fight%20Bounce.mp3",
-      "source_name": "Boss Fight Bounce.mp3",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "alternative_licenses": [
-        "http://www.gnu.org/licenses/gpl-3.0.html",
-        "http://creativecommons.org/publicdomain/zero/1.0/"
+      "source_page_sha256": "9978a44d42c92c2b5949ccc983ae4c1922227bdab10fd984964c317b731d6f80",
+      "loop_author_claim": true,
+      "technical_flags": [
+        "作者明示循環有可聞停頓，保留原始音檔"
       ],
-      "attribution_required": false,
-      "credit": "Boss Fight Bounce — Locomule | https://opengameart.org/content/boss-fight-bounce | CC0 1.0",
-      "attribution_notes": "可自由使用、修改及再散布，無強制署名；建議保留作者 Locomule 與來源。",
-      "reuse": "CC0權利人專屬權利可自由使用、修改、再散布；無強制署名。保留來源及作者資訊；第三方權利不因CC0消失。",
-      "obtained_date": "2026-12-27",
-      "style": "晶片音樂",
-      "reason": "BeepBox原作，原頁描述緊張又活躍的循環，作為復古風備選。",
-      "duration": 72.019592,
-      "technical": {
-        "sha256": "6924408a1c8ef79ed3ea1e9cbc929526c125010277db6f250c671054ac7fb5eb",
-        "bytes": 2881861,
-        "duration_s": 72.019592,
-        "codec": "mp3",
-        "sample_rate": 44100,
-        "channels": 2,
-        "lufs_i": -20.5,
-        "true_peak_dbfs": -8.7,
-        "peak_ge_0_warning": false,
-        "intro_silence_s": 0,
-        "outro_silence_s": 0,
-        "silence_threshold_db": -50,
-        "silence_min_s": 0.05,
-        "silence_ranges": [],
-        "decode_ok": true,
-        "decoded_sample_count": 6352128,
-        "near_fullscale_sample_count_abs_ge_0_9999": 0,
-        "overshoot_sample_count_abs_gt_1_00001": 0,
-        "sample_peak_abs": 0.36828744411468506,
-        "decoded_audio_sha256_f32le": "bf7bf5ad7f387db014cf664f9bbff9688df5da784040f1dfa4ebeb6a7a810964",
-        "loop_boundary_rms_step": 3.7778052501380444e-05,
-        "near_boundary_rms_sample_step": 0.0037432210006643875,
-        "boundary_to_local_step_ratio": 0.010092391684775007,
-        "loop_caution": "首末樣點差僅連接跳變的客觀參考；不是聽感或完整無縫認定。",
-        "fingerprint_sha256": "3c5316e5d3606bd13241f0487132e4b1fd1b16dc0f2e857a755f655c75e2c531",
-        "fingerprint_words": 560
-      },
-      "source_archive_or_audio": {
-        "sha256": "6924408a1c8ef79ed3ea1e9cbc929526c125010277db6f250c671054ac7fb5eb",
-        "bytes": 2881861,
-        "downloaded_date": "2026-12-27"
-      },
-      "archive_note": null,
-      "archive_members": [],
-      "play_url": "https://opengameart.org/sites/default/files/Boss%20Fight%20Bounce.mp3",
-      "library_original": "originals/B09-09-boss-fight-bounce.mp3"
-    },
-    {
-      "id": "B10",
-      "category": "boss",
-      "rank": 10,
-      "recommended": false,
-      "title": "Epic Fight Theme/Boss Battle",
-      "author": "Tarush Singhal",
-      "page": "https://opengameart.org/content/epic-fight-themeboss-battle",
-      "source_download_url": "https://opengameart.org/sites/default/files/epc.mp3",
-      "source_name": "epc.mp3",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "alternative_licenses": [
-        "http://creativecommons.org/publicdomain/zero/1.0/"
-      ],
-      "attribution_required": false,
-      "credit": "Epic Fight Theme/Boss Battle — Tarush Singhal | https://opengameart.org/content/epic-fight-themeboss-battle | CC0 1.0",
-      "attribution_notes": "可自由使用、修改及再散布，無強制署名；建議保留作者 Tarush Singhal 與來源。",
-      "reuse": "CC0權利人專屬權利可自由使用、修改、再散布；無強制署名。保留來源及作者資訊；第三方權利不因CC0消失。",
-      "obtained_date": "2026-12-27",
-      "style": "史詩戰鬥",
-      "reason": "作者聲稱循環順暢；獨立作者備選。 真峰值達0 dBFS或以上，正式採用須確認削波及峰值裕量。",
-      "duration": 87.312,
-      "technical": {
-        "sha256": "7c0fe914d3adf64a59e39d419f13541503c3c68112d9570aae83c13ef6df77e7",
-        "bytes": 2095558,
-        "duration_s": 87.312,
-        "codec": "mp3",
-        "sample_rate": 48000,
-        "channels": 2,
-        "lufs_i": -12.0,
-        "true_peak_dbfs": 0.6,
-        "peak_ge_0_warning": true,
-        "intro_silence_s": 0,
-        "outro_silence_s": 0,
-        "silence_threshold_db": -50,
-        "silence_min_s": 0.05,
-        "silence_ranges": [],
-        "decode_ok": true,
-        "decoded_sample_count": 8381952,
-        "near_fullscale_sample_count_abs_ge_0_9999": 111,
-        "overshoot_sample_count_abs_gt_1_00001": 111,
-        "sample_peak_abs": 1.059442162513733,
-        "decoded_audio_sha256_f32le": "552265464694b827bd47df5e8750e5e9184e8710db9cc5f927952acd4ab297e8",
-        "loop_boundary_rms_step": 0.00045011885231360885,
-        "near_boundary_rms_sample_step": 0.03217648136051001,
-        "boundary_to_local_step_ratio": 0.013989063852893401,
-        "loop_caution": "首末樣點差僅連接跳變的客觀參考；不是聽感或完整無縫認定。",
-        "fingerprint_sha256": "d4b6dd706eec00bf9934382d47a170f13bcc7fc83a140ef1107ba94216693d9e",
-        "fingerprint_words": 684
-      },
-      "source_archive_or_audio": {
-        "sha256": "7c0fe914d3adf64a59e39d419f13541503c3c68112d9570aae83c13ef6df77e7",
-        "bytes": 2095558,
-        "downloaded_date": "2026-12-27"
-      },
-      "archive_note": null,
-      "archive_members": [],
-      "play_url": "https://opengameart.org/sites/default/files/epc.mp3",
-      "library_original": "originals/B10-10-epic-fight-themeboss-battle.mp3"
+      "play_url": "https://opengameart.org/sites/default/files/the_final_battle.ogg",
+      "library_original": "originals/B13-the-final-battle.ogg"
     }
   ],
-  "duplicate_checks": {
-    "method": "Chromaprint raw first 120s, ±48 fingerprint frames, aligned minimum 100 frames, bit similarity (heuristic only; not an exhaustive melody or copyright detector)",
-    "pairs": 190,
-    "fingerprint_lengths": {
-      "N01": 635,
-      "N02": 753,
-      "N03": 910,
-      "N04": 616,
-      "N05": 786,
-      "N06": 948,
-      "N07": 546,
-      "N08": 948,
-      "N09": 279,
-      "N10": 916,
-      "B01": 948,
-      "B02": 902,
-      "B03": 192,
-      "B04": 948,
-      "B05": 948,
-      "B06": 777,
-      "B07": 625,
-      "B08": 248,
-      "B09": 560,
-      "B10": 684
+  "decision_history": {
+    "round1_retained": [
+      "B01",
+      "B02",
+      "B05",
+      "B06",
+      "B07",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N07"
+    ],
+    "round1_rejected": [
+      {
+        "id": "N05",
+        "title": "Noisy Battle",
+        "author": "Some Weirdo"
+      },
+      {
+        "id": "N06",
+        "title": "QaziJamJam (orchestral battle theme)",
+        "author": "Emma_MA"
+      },
+      {
+        "id": "N08",
+        "title": "Battle Theme",
+        "author": "Loyalty Freak Music"
+      },
+      {
+        "id": "N09",
+        "title": "Jungle Battle Loop",
+        "author": "omfgdude"
+      },
+      {
+        "id": "N10",
+        "title": "Battle Theme",
+        "author": "Wolfgang_"
+      },
+      {
+        "id": "B03",
+        "title": "Boss Battle #2 [Symphonic Metal]",
+        "author": "nene"
+      },
+      {
+        "id": "B04",
+        "title": "The Final Mega Boss!",
+        "author": "Umplix"
+      },
+      {
+        "id": "B08",
+        "title": "Basilisk Boss Battle Loop",
+        "author": "beardalaxy"
+      },
+      {
+        "id": "B09",
+        "title": "Boss Fight Bounce",
+        "author": "Locomule"
+      },
+      {
+        "id": "B10",
+        "title": "Epic Fight Theme/Boss Battle",
+        "author": "Tarush Singhal"
+      }
+    ],
+    "round1_extra_rejected": {
+      "title": "Heavy battle music",
+      "author": "Davieplier"
     },
+    "first_round_full_evidence": "Git 6ab2e37af4235c4df5db1c77a75d697c54bca50b; 歷史原清冊；不再納入現行試聽。"
+  },
+  "limitations": [
+    "新增候選依原作者CC0標示、描述、風格和實際解碼信號篩選，非主觀試聽驗收。",
+    "CC0只涵蓋授權人自身權利，第三方權利不因此消失。",
+    "首輪保留10曲沿用原檢查；第二輪比較只重算必要指紋。",
+    "沒有加工、正式採用或4A～4D施工。"
+  ],
+  "duplicate_checks": {
+    "method": "Chromaprint raw first 120s, ±48 fingerprint frames, aligned minimum 100 frames; only comparisons touching new round2 candidates; not a subjective or exhaustive similarity detector",
+    "count": 16,
+    "pairs": 75,
+    "fingerprint_lengths": {
+      "N07": 546,
+      "N04": 616,
+      "B07": 625,
+      "N02": 753,
+      "B05": 948,
+      "B01": 948,
+      "B06": 777,
+      "N01": 635,
+      "N03": 910,
+      "B02": 902,
+      "N11": 948,
+      "B12": 948,
+      "N13": 529,
+      "N12": 731,
+      "B13": 948,
+      "B11": 366
+    },
+    "identical_fingerprints": 0,
     "max_pairs": [
       {
-        "a": "B02",
-        "b": "B03",
-        "max_bit_similarity": 0.64512,
-        "offset_fingerprint_frames": -46
-      },
-      {
-        "a": "B03",
-        "b": "B07",
-        "max_bit_similarity": 0.61426,
-        "offset_fingerprint_frames": -40
-      },
-      {
-        "a": "B03",
-        "b": "B06",
-        "max_bit_similarity": 0.5754,
-        "offset_fingerprint_frames": 37
-      },
-      {
-        "a": "B04",
-        "b": "B08",
-        "max_bit_similarity": 0.56212,
-        "offset_fingerprint_frames": 30
-      },
-      {
-        "a": "N08",
-        "b": "B03",
-        "max_bit_similarity": 0.55773,
-        "offset_fingerprint_frames": -15
-      },
-      {
-        "a": "N07",
-        "b": "B03",
-        "max_bit_similarity": 0.55759,
-        "offset_fingerprint_frames": -33
-      },
-      {
-        "a": "N09",
-        "b": "B09",
-        "max_bit_similarity": 0.55585,
-        "offset_fingerprint_frames": 11
-      },
-      {
         "a": "B01",
-        "b": "B03",
-        "max_bit_similarity": 0.5558,
-        "offset_fingerprint_frames": -38
+        "b": "B12",
+        "max_bit_similarity": 0.55799,
+        "offset_fingerprint_frames": -40,
+        "aligned_frames": 908,
+        "identical": false
+      },
+      {
+        "a": "B07",
+        "b": "B12",
+        "max_bit_similarity": 0.5535,
+        "offset_fingerprint_frames": -24,
+        "aligned_frames": 625,
+        "identical": false
+      },
+      {
+        "a": "B13",
+        "b": "N02",
+        "max_bit_similarity": 0.55169,
+        "offset_fingerprint_frames": -45,
+        "aligned_frames": 708,
+        "identical": false
+      },
+      {
+        "a": "B06",
+        "b": "B11",
+        "max_bit_similarity": 0.54952,
+        "offset_fingerprint_frames": 37,
+        "aligned_frames": 366,
+        "identical": false
+      },
+      {
+        "a": "B06",
+        "b": "N13",
+        "max_bit_similarity": 0.54649,
+        "offset_fingerprint_frames": 48,
+        "aligned_frames": 529,
+        "identical": false
       },
       {
         "a": "N02",
-        "b": "N10",
-        "max_bit_similarity": 0.55241,
-        "offset_fingerprint_frames": 25
+        "b": "N11",
+        "max_bit_similarity": 0.54366,
+        "offset_fingerprint_frames": -32,
+        "aligned_frames": 753,
+        "identical": false
       },
       {
-        "a": "N09",
-        "b": "B08",
-        "max_bit_similarity": 0.5509,
-        "offset_fingerprint_frames": -27
+        "a": "N11",
+        "b": "N13",
+        "max_bit_similarity": 0.54352,
+        "offset_fingerprint_frames": -35,
+        "aligned_frames": 494,
+        "identical": false
+      },
+      {
+        "a": "B12",
+        "b": "N07",
+        "max_bit_similarity": 0.54321,
+        "offset_fingerprint_frames": -39,
+        "aligned_frames": 507,
+        "identical": false
+      },
+      {
+        "a": "B07",
+        "b": "N13",
+        "max_bit_similarity": 0.54206,
+        "offset_fingerprint_frames": 4,
+        "aligned_frames": 529,
+        "identical": false
       },
       {
         "a": "N07",
-        "b": "B02",
-        "max_bit_similarity": 0.54939,
-        "offset_fingerprint_frames": -16
+        "b": "N12",
+        "max_bit_similarity": 0.54144,
+        "offset_fingerprint_frames": -21,
+        "aligned_frames": 546,
+        "identical": false
       },
       {
-        "a": "B02",
-        "b": "B07",
-        "max_bit_similarity": 0.5473,
-        "offset_fingerprint_frames": 1
+        "a": "B12",
+        "b": "N12",
+        "max_bit_similarity": 0.54104,
+        "offset_fingerprint_frames": 28,
+        "aligned_frames": 731,
+        "identical": false
+      },
+      {
+        "a": "B05",
+        "b": "N12",
+        "max_bit_similarity": 0.54087,
+        "offset_fingerprint_frames": 48,
+        "aligned_frames": 731,
+        "identical": false
       }
     ],
-    "identical_fingerprints": 0
+    "sha256": {
+      "N07": "9730739f83f47247eb55d8acd7bac8e77725662c58adeb2d2cee3b48932d4b9f",
+      "N04": "0e7b681b9c29657deb31b96a19b716e339e0d11535dbd4f12641597b4c95522f",
+      "B07": "33c52db0d806a1733ec7901eda7456901f238331b9aa660b0ce891744f230eba",
+      "N02": "6042399782e581d753d616bc703e66483d5eccb5fb687a20c9a552d68c49e620",
+      "B05": "d818a487cabffac9e5f5823a2d106cfbd4710032767133453cfd18975722cff4",
+      "B01": "35f75b4381dfbb053992876f7dfc567d9fd959d61b73954d5b1cd519753e7df1",
+      "B06": "2d3df5f1d65de4c487c970e74d01779cd162290d1da83696d7453adca9f52a6c",
+      "N01": "3608f68da4cc5c73aeb717761de75043c111b7d1f57b8bab8366b3f71fc73247",
+      "N03": "811ae1740c3f4875f860f5f22e415bd56674605aa856de6d1bb09634b951729f",
+      "B02": "9a63f74305f5cbce8374a72a027a645c07c97663255aba0b817bc1f70c432ed5",
+      "N11": "fa0bc54c9681c3acfb6a9725f1c72d208b6950f35de588c98afc3b0e1466e370",
+      "B12": "b0d2e354e5c6dcbc8124892a386c87bdc9d912d75e2bd6531fd5cabbbfde7f73",
+      "N13": "d1ac9def24045a9a1f53054350ee6ec60abc71e707cf935d3a379f1dc6fd153a",
+      "N12": "1cc85b8ab0c98c2844d33df16565650ea29b0193f39bea919e2102e42ecb9483",
+      "B13": "401fa62b9ed9bb2eea5821bdbe245e3eb991a89ecd1509c3742f7b5393b0df1c",
+      "B11": "efa8052fbe1afe78ea6086c87502c6d6f9d137d06b9262db5d7ec041e4148ea3"
+    }
   },
-  "extra_download_not_ranked": {
-    "slug": "heavy-battle-music",
-    "title": "Heavy battle music",
-    "author": "Davieplier",
-    "page": "https://opengameart.org/content/heavy-battle-music",
-    "licenses_displayed": "CC0",
-    "license_links": [
-      "http://creativecommons.org/publicdomain/zero/1.0/"
-    ],
-    "attribution_instructions": "",
-    "source_page_sha256": "d097cac19025957bf35e3c7f60a301504602449e05f0065568d5d6abca99be13",
-    "category": "general",
-    "source_download_url": "https://opengameart.org/sites/default/files/battle1.mp3",
-    "source_file": "heavy-battle-music.mp3",
-    "license": "CC0 1.0 Universal (public domain dedication)",
-    "credit_suggestion": "Davieplier｜Heavy battle music｜https://opengameart.org/content/heavy-battle-music｜CC0 1.0",
-    "attribution_required": false,
-    "modification_redistribution": "CC0 1.0 原則允許修改、再散布及商業使用，不要求署名；仍保留原作者與來源，未授權第三方權利不因此消失。",
-    "obtained_date": "2026-12-27",
-    "style": "重節奏戰鬥／短循環",
-    "recommendation_reason": "自家遊戲短循環，由作者明示釋出；作為超大WAV下載尚未完成時啟動的第11首下載備援。",
-    "loop_author_claim": true,
-    "technical_metrics": {
-      "format": "mp3",
-      "codec": "mp3",
-      "duration_seconds": 18.9649,
-      "sample_rate_hz": 44100,
-      "channels": 2,
-      "bytes": 758666,
-      "sha256": "922f1f34c11013765ce5ae27a8ed8e6f0c01af77608b74e5ec6b7d0d93180c0a",
-      "fully_decoded": true,
-      "finite_samples": true,
-      "integrated_lufs": -12.12,
-      "lra_lu": 0.3,
-      "true_peak_dbtp": 0.89,
-      "sample_peak_dbfs": 0.2998,
-      "at_or_above_full_scale_samples": 70,
-      "silence_threshold_dbfs": -50,
-      "leading_silence_ms": 20,
-      "trailing_silence_ms": 10,
-      "max_first_last_sample_jump": 0.0,
-      "p95_within_track_adjacent_sample_jump": 0.227013,
-      "seam_jump_over_p95": 0.0,
-      "loop_assessment": "數值僅作音量/突跳線索；不等於聽感無縫循環"
-    },
-    "exclusion_reason": "QaziJamJam（41MB）下載較久，同步啟動備援；兩者皆成功，保留Qazi的四分鐘多配器差異及十首主要清單，因此此首不列入正式試聽排序。"
-  },
-  "screening_pages": {
-    "general": [
-      {
-        "title": "aboriginal battle",
-        "author": "Bobjt",
-        "page": "https://opengameart.org/content/aboriginal-battle",
-        "licenses_displayed": "CC-BY 3.0 CC0",
-        "source_page_sha256": "aa4693c4d3e725a4040042b4cb634c31f07050d35c9f8ffa37852c3d1ffb064b"
-      },
-      {
-        "title": "battle at greyrock",
-        "author": "Bobjt",
-        "page": "https://opengameart.org/content/battle-at-greyrock",
-        "licenses_displayed": "CC-BY 3.0 CC0",
-        "source_page_sha256": "e1f071af32f20b371a864b6966fbf701d689904b710bdf99cffc480352be8b9d"
-      },
-      {
-        "title": "Battle on Huck Finn's raft",
-        "author": "Bobjt",
-        "page": "https://opengameart.org/content/battle-on-huck-finns-raft-0",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "60d5d6f716d558d04d8bd05e177cf30c576c7a182a5a1b8aa1eb3980fcd4815e"
-      },
-      {
-        "title": "Battle! (Rocky Cliffs Full Cut)",
-        "author": "Umplix",
-        "page": "https://opengameart.org/content/battle-rocky-cliffs-full-cut",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "edeebe064b7d64a70ea902ece28f71c78c71bcc8e3abc554b2dc70ad9ec5aaf5"
-      },
-      {
-        "title": "Battle Theme",
-        "author": "Wolfgang_",
-        "page": "https://opengameart.org/content/battle-theme-0",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "513c40fceb95f0deded0625334e9b35e2dc063075e3fac956642c973b281a25d"
-      },
-      {
-        "title": "Battle Theme",
-        "author": "Loyalty Freak Music",
-        "page": "https://opengameart.org/content/battle-theme-3",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "256db8dbebbf0db2bed05702cee85b124b040d4557dd0e333befd97e643f076c"
-      },
-      {
-        "title": "Battle Theme A",
-        "author": "cynicmusic",
-        "page": "https://opengameart.org/content/battle-theme-a",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "5a087b9152786e5e0337cfc3d5b4a7b8f1c87c79e19c1966068967b2f64cf015"
-      },
-      {
-        "title": "Battle Theme B for RPG",
-        "author": "cynicmusic",
-        "page": "https://opengameart.org/content/battle-theme-b-for-rpg",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "1d777c927810abd9aba2e427d4274f3ffe8ed2a5db91c245e528f5b7b89228a7"
-      },
-      {
-        "title": "Battle! vs Minor Gyokaijuu",
-        "author": "Spring Spring",
-        "page": "https://opengameart.org/content/battle-vs-minor-gyokaijuu",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "30476f70b2edb8f45f25e1fe1de975c3ee0d674b5aa93162a32bfeefb55beb8e"
-      },
-      {
-        "title": "Battle! Wazeel!",
-        "author": "Spring Spring",
-        "page": "https://opengameart.org/content/battle-wazeel",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "550c3fc326d3a5816872ead5103002d46dc4021f0c83ce86e3e54ac7c6863b04"
-      },
-      {
-        "title": "chamber battle",
-        "author": "Bobjt",
-        "page": "https://opengameart.org/content/chamber-battle",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "0e30c2a21889d0c72dbf52acbcb73f1e14628c4d44293f434ffe6ebebb187238"
-      },
-      {
-        "title": "Cynic Battle Loop",
-        "author": "Ferk",
-        "page": "https://opengameart.org/content/cynic-battle-loop",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "449da0c3e7314ca108fb9974a84b2e5019cba03ad851062dedb88a44b36dcc78"
-      },
-      {
-        "title": "Evil Battle",
-        "author": "KarateStudios",
-        "page": "https://opengameart.org/content/evil-battle",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "b9e8c6c054ff8a66b58c93c8758b104cc8c0cc13fdc588093efb08141dc136a0"
-      },
-      {
-        "title": "Fast fight / battle music (looped)",
-        "author": "XCVG",
-        "page": "https://opengameart.org/content/fast-fight-battle-music-looped",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "b3b676b868779b04697de8c28c758d3db16867ed70e2671f343f1b40bf92fa2c"
-      },
-      {
-        "title": "Fast fight / battle music",
-        "author": "Ville Nousiainen / Xythe / mutkanto(Submitted by Bonsaiheldin)",
-        "page": "https://opengameart.org/content/fast-fight-battle-music",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "a1b06628004e751036a9f18d57b2c2bbdf4ebfed6d0ccd01cd14edf8107a3d3c"
-      },
-      {
-        "title": "Heavy battle music",
-        "author": "Davieplier",
-        "page": "https://opengameart.org/content/heavy-battle-music",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "d097cac19025957bf35e3c7f60a301504602449e05f0065568d5d6abca99be13"
-      },
-      {
-        "title": "Jazzy Battle Theme",
-        "author": "MintoDog",
-        "page": "https://opengameart.org/content/jazzy-battle-theme",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "97f559a0e2a3ac5b7ead5631e6aef5bcabbaae8828d4588bdae0fe5f685290dc"
-      },
-      {
-        "title": "JRPG Epic Rock Battle Theme #1",
-        "author": "HydroGene",
-        "page": "https://opengameart.org/content/jrpg-epic-rock-battle-theme-1",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "47bcf3960ee24a73584a75b6ce8dd8226556242ced95302f887bc2292bdea732"
-      },
-      {
-        "title": "Jungle Battle Loop",
-        "author": "omfgdude",
-        "page": "https://opengameart.org/content/jungle-battle-loop",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "c3659d12c55294aa0333b9a4c33220e61d23cd5c289069c3c32be1adf326d480"
-      },
-      {
-        "title": "Medieval: Battle",
-        "author": "RandomMind",
-        "page": "https://opengameart.org/content/medieval-battle",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "5d667257886731a7504d098f73f8899a237a6e6323fe5fc7307de542e6b336b6"
-      },
-      {
-        "title": "Noisy Battle",
-        "author": "Some Weirdo",
-        "page": "https://opengameart.org/content/noisy-battle",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "4d5856784c2f5a85ea184f08ef7bf5341146d1b5dfc269fcc5fe0a011398dfb8"
-      },
-      {
-        "title": "QaziJamJam (orchestral battle theme)",
-        "author": "Emma_MA",
-        "page": "https://opengameart.org/content/qazijamjam-orchestral-battle-theme",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "5d6a897c03f56634d1eb5880dd140a1fbe522db4fce15fde3ec0a840b3d16788"
-      },
-      {
-        "title": "Random Battle",
-        "author": "controllerhead",
-        "page": "https://opengameart.org/content/random-battle",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "090f7b4b291891d70d32dcdfb583ba8ab83c715fddb6a3c1045da4bfc640c6bf"
-      },
-      {
-        "title": "RiderQuest Battle Theme",
-        "author": "lordlittlepants",
-        "page": "https://opengameart.org/content/riderquest-battle-theme",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "3fc2ede8bbab6afb8e06f0460518653f5d7a9d30fda64460ad1100cd4c070625"
-      },
-      {
-        "title": "RPG Battle Theme II",
-        "author": "CleytonKauffman",
-        "page": "https://opengameart.org/content/rpg-battle-theme-ii",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "2bd365cb553987f3123df195ff3aa4ad84873a72bc3af16d85c4ea449f1c008a"
-      },
-      {
-        "title": "SNES RPG Battle Theme Kinda",
-        "author": "Spring Spring",
-        "page": "https://opengameart.org/content/snes-rpg-battle-theme-kinda",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "c65266c4e509a188adb4e1ad8c34e0de8064bdadb40e30a0241687dfe143815a"
-      },
-      {
-        "title": "winter courtyard battle",
-        "author": "Bobjt",
-        "page": "https://opengameart.org/content/winter-courtyard-battle",
-        "licenses_displayed": "CC0",
-        "source_page_sha256": "5edd87286d48c8cf30f2a00968e8e85397c3cd5d32eac6dbeb12569d3ab8e761"
-      }
-    ],
-    "boss": [
-      {
-        "title": "Boss Battle #6 Metal",
-        "author": "nene",
-        "url": "https://opengameart.org/content/boss-battle-6-metal",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Boss 8",
-        "author": "Spring Spring",
-        "url": "https://opengameart.org/content/boss-8",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Boss Battle",
-        "author": "Pro Sensory",
-        "url": "https://opengameart.org/content/boss-battle-3",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Sinister Boss Appears!",
-        "author": "cynicmusic",
-        "url": "https://opengameart.org/content/sinister-boss-appears",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Boss Fight",
-        "author": "Lisboa",
-        "url": "https://opengameart.org/content/boss-fight-0",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Evil boss music",
-        "author": "Kosmo The Cat",
-        "url": "https://opengameart.org/content/evil-boss-music",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Boss Battle",
-        "author": "Frenchyboy",
-        "url": "https://opengameart.org/content/boss-battle-4",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Boss Battle Music",
-        "author": "SubspaceAudio",
-        "url": "https://opengameart.org/content/boss-battle-music",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "chamber battle",
-        "author": "Bobjt",
-        "url": "https://opengameart.org/content/chamber-battle",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Hey Boss!",
-        "author": "megupets",
-        "url": "https://opengameart.org/content/hey-boss",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Most Stereotypical Boss Theme Ever",
-        "author": "Spring Spring",
-        "url": "https://opengameart.org/content/most-stereotypical-boss-theme-ever",
-        "lic": [
-          "http://creativecommons.org/licenses/by/3.0/",
-          "https://creativecommons.org/licenses/by/4.0/",
-          "http://creativecommons.org/publicdomain/zero/1.0/",
-          "http://creativecommons.org/licenses/by-sa/4.0/",
-          "http://creativecommons.org/licenses/by-sa/3.0/"
-        ]
-      },
-      {
-        "title": "Boss Battle #2 [Symphonic Metal]",
-        "author": "nene",
-        "url": "https://opengameart.org/content/boss-battle-2-symphonic-metal",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Boss Fight Bounce",
-        "author": "Locomule",
-        "url": "https://opengameart.org/content/boss-fight-bounce",
-        "lic": [
-          "http://www.gnu.org/licenses/gpl-3.0.html",
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Dramatic Boss Encounter",
-        "author": "cynicmusic",
-        "url": "https://opengameart.org/content/dramatic-boss-encounter",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Egyptian Fortress Boss",
-        "author": "Spring Spring",
-        "url": "https://opengameart.org/content/egyptian-fortress-boss",
-        "lic": [
-          "http://creativecommons.org/licenses/by/3.0/",
-          "http://creativecommons.org/publicdomain/zero/1.0/",
-          "http://creativecommons.org/licenses/by-sa/3.0/"
-        ]
-      },
-      {
-        "title": "Boss Battle Theme",
-        "author": "CleytonKauffman",
-        "url": "https://opengameart.org/content/boss-battle-theme",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "The Final Mega Boss!",
-        "author": "Umplix",
-        "url": "https://opengameart.org/content/the-final-mega-boss",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "BOSS fight music",
-        "author": "moskowa2",
-        "url": "https://opengameart.org/content/boss-fight-music",
-        "lic": [
-          "http://creativecommons.org/licenses/by/3.0/",
-          "http://opengameart.org/content/oga-by-30-faq",
-          "http://opengameart.org/content/oga-by-40-faq",
-          "https://creativecommons.org/licenses/by/4.0/",
-          "http://www.gnu.org/licenses/gpl-3.0.html",
-          "http://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
-          "http://creativecommons.org/publicdomain/zero/1.0/",
-          "http://creativecommons.org/licenses/by-sa/4.0/",
-          "http://creativecommons.org/licenses/by-sa/3.0/"
-        ]
-      },
-      {
-        "title": "Heat Boss Battle",
-        "author": "MintoDog",
-        "url": "https://opengameart.org/content/heat-boss-battle",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Boss Stage Synth Track",
-        "author": "killerfishred",
-        "url": "https://opengameart.org/content/boss-stage-synth-track",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Boss Fight 2",
-        "author": "ansimuz",
-        "url": "https://opengameart.org/content/boss-fight-2",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Great Boss",
-        "author": "Spring Spring",
-        "url": "https://opengameart.org/content/great-boss",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Epic Fight Theme/Boss Battle",
-        "author": "Tarush Singhal",
-        "url": "https://opengameart.org/content/epic-fight-themeboss-battle",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Project Mass(Boss Battle)",
-        "author": "Umplix",
-        "url": "https://opengameart.org/content/project-massboss-battle",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Basilisk Boss Battle Loop",
-        "author": "beardalaxy",
-        "url": "https://opengameart.org/content/basilisk-boss-battle-loop",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Trance Boss Battle",
-        "author": "MintoDog",
-        "url": "https://opengameart.org/content/trance-boss-battle",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Space Boss Battle",
-        "author": "MintoDog",
-        "url": "https://opengameart.org/content/space-boss-battle",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      },
-      {
-        "title": "Urban Boss Battle",
-        "author": "MintoDog",
-        "url": "https://opengameart.org/content/urban-boss-battle",
-        "lic": [
-          "http://creativecommons.org/publicdomain/zero/1.0/"
-        ]
-      }
-    ]
-  },
-  "limitations": [
-    "原作者CC0聲明及來源已核對；不表示網站或助理能獨立認證全部第三方權利。",
-    "未具主觀聽感驗收；風格標籤與推薦理由由來源描述、技術指標及曲庫差異推斷，不能宣稱聽過每一首。",
-    "響度、峰值與靜音實測，首尾訊號不等於無縫循環；未做重新壓縮、裁切、音量正規化。",
-    "一般線靜音為10ms RMS窗-50dBFS；魔王線以ffmpeg silencedetect -50dBFS持續50ms，統計口徑有差異。"
-  ]
+  "capacity": {
+    "retained_original_bytes": 48704666,
+    "new_original_bytes": 34254033,
+    "active_original_bytes": 82958699,
+    "active_general_bytes": 33514639,
+    "active_boss_bytes": 49444060
+  }
 }
