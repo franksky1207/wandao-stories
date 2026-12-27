@@ -1,0 +1,145 @@
+{
+  "purpose": "Geometry only, not production game, real device, battle speed or 200-stage numerical balance; fixed seed, query+index build timings, not engine benchmark",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "visibleLogicalCpus": 9,
+  "seed": 20261227,
+  "querySampleRepeats": 5,
+  "queryRows": [
+    {
+      "n": 16,
+      "cluster": false,
+      "pairCandidatesGrid": 10,
+      "brutePairs": 120,
+      "actualIntersectingPairs": 2,
+      "queryCounts": [
+        3,
+        1,
+        2
+      ],
+      "gridMedianMs": 0.33814999999999884,
+      "bruteMedianMs": 0.1656899999999979,
+      "exactEqual": true
+    },
+    {
+      "n": 16,
+      "cluster": true,
+      "pairCandidatesGrid": 86,
+      "brutePairs": 120,
+      "actualIntersectingPairs": 25,
+      "queryCounts": [
+        16,
+        8,
+        10
+      ],
+      "gridMedianMs": 0.39855200000000934,
+      "bruteMedianMs": 0.14571000000000822,
+      "exactEqual": true
+    },
+    {
+      "n": 64,
+      "cluster": false,
+      "pairCandidatesGrid": 182,
+      "brutePairs": 2016,
+      "actualIntersectingPairs": 42,
+      "queryCounts": [
+        9,
+        7,
+        4
+      ],
+      "gridMedianMs": 1.1334310000000016,
+      "bruteMedianMs": 0.21576600000000212,
+      "exactEqual": true
+    },
+    {
+      "n": 64,
+      "cluster": true,
+      "pairCandidatesGrid": 1351,
+      "brutePairs": 2016,
+      "actualIntersectingPairs": 402,
+      "queryCounts": [
+        64,
+        24,
+        32
+      ],
+      "gridMedianMs": 3.2881029999999924,
+      "bruteMedianMs": 0.2679040000000015,
+      "exactEqual": true
+    },
+    {
+      "n": 128,
+      "cluster": false,
+      "pairCandidatesGrid": 784,
+      "brutePairs": 8128,
+      "actualIntersectingPairs": 157,
+      "queryCounts": [
+        18,
+        17,
+        15
+      ],
+      "gridMedianMs": 0.743662999999998,
+      "bruteMedianMs": 0.19382300000000896,
+      "exactEqual": true
+    },
+    {
+      "n": 128,
+      "cluster": true,
+      "pairCandidatesGrid": 5692,
+      "brutePairs": 8128,
+      "actualIntersectingPairs": 1763,
+      "queryCounts": [
+        128,
+        50,
+        63
+      ],
+      "gridMedianMs": 5.392850999999979,
+      "bruteMedianMs": 0.5562800000000152,
+      "exactEqual": true
+    },
+    {
+      "n": 256,
+      "cluster": false,
+      "pairCandidatesGrid": 3045,
+      "brutePairs": 32640,
+      "actualIntersectingPairs": 679,
+      "queryCounts": [
+        41,
+        31,
+        31
+      ],
+      "gridMedianMs": 1.481946999999991,
+      "bruteMedianMs": 0.30529999999998836,
+      "exactEqual": true
+    },
+    {
+      "n": 256,
+      "cluster": true,
+      "pairCandidatesGrid": 22714,
+      "brutePairs": 32640,
+      "actualIntersectingPairs": 6787,
+      "queryCounts": [
+        256,
+        100,
+        119
+      ],
+      "gridMedianMs": 7.688144999999992,
+      "bruteMedianMs": 1.3846300000000156,
+      "exactEqual": true
+    }
+  ],
+  "movementComparison": {
+    "n": 128,
+    "steps": 12,
+    "dt": 0.05,
+    "gridMs": 114.72548,
+    "bruteMs": 66.20725199999998,
+    "stateExactEqual": true
+  },
+  "wallMs": 376.213503,
+  "cpuMicros": {
+    "user": 630924,
+    "system": 112748
+  }
+}
