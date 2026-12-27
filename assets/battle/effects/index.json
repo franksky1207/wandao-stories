@@ -25256,6 +25256,558 @@
       }
     },
     {
+      "id": "fx-34-A-splitword",
+      "name": "兩側墨裂",
+      "mode": "sequence",
+      "display_px": [
+        42,
+        100
+      ],
+      "required_content_px": 130,
+      "peak_source_content_px": 377,
+      "source_frames": 5,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-34-A-splitword-f01.webp",
+          "width": 163,
+          "height": 132,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.104294,
+            "y": 0.333333,
+            "width": 0.785276,
+            "height": 0.416667
+          },
+          "sha256": "b9cfe7bd7951faf8b98a6c91f9899ab208a85be6d5fb56b546173df5f7d39f50",
+          "bytes": 7354,
+          "sourceSheet": "S3-34-40-last",
+          "sourceRect": [
+            0,
+            0,
+            397,
+            396
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.38726790450928383,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.060606,
+            "width": 0.901841,
+            "height": 0.80303
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-splitword-f02.webp",
+          "width": 163,
+          "height": 132,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.055215,
+            "y": 0.136364,
+            "width": 0.883436,
+            "height": 0.636364
+          },
+          "sha256": "4f480e276ff6ea15df7bd97bebd22b6403467d791d77f1fd406de5f937d09aef",
+          "bytes": 10622,
+          "sourceSheet": "S3-34-40-last",
+          "sourceRect": [
+            397,
+            0,
+            793,
+            396
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.38726790450928383,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.060606,
+            "width": 0.901841,
+            "height": 0.80303
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-splitword-f03.webp",
+          "width": 163,
+          "height": 132,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.055215,
+            "y": 0.060606,
+            "width": 0.895706,
+            "height": 0.795455
+          },
+          "sha256": "5a742e04c5b5d6d5ca033f3d912804e7949aa4852a091241037cda635b5839b7",
+          "bytes": 12700,
+          "sourceSheet": "S3-34-40-last",
+          "sourceRect": [
+            793,
+            0,
+            1190,
+            396
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.38726790450928383,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.060606,
+            "width": 0.901841,
+            "height": 0.80303
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-splitword-f04.webp",
+          "width": 163,
+          "height": 132,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.067485,
+            "y": 0.121212,
+            "width": 0.889571,
+            "height": 0.742424
+          },
+          "sha256": "ef43af5f6ac184e123bc474d229ae9d595b5e5211397214b6edb417096857f60",
+          "bytes": 10712,
+          "sourceSheet": "S3-34-40-last",
+          "sourceRect": [
+            1190,
+            0,
+            1586,
+            396
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.38726790450928383,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.060606,
+            "width": 0.901841,
+            "height": 0.80303
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-splitword-f05.webp",
+          "width": 163,
+          "height": 132,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.153374,
+            "y": 0.280303,
+            "width": 0.766871,
+            "height": 0.560606
+          },
+          "sha256": "7a0135f70b2ad0ac98585e7d84c2f23fd04cc149d9fa67352e60fa0c94a5a767",
+          "bytes": 5372,
+          "sourceSheet": "S3-34-40-last",
+          "sourceRect": [
+            1586,
+            0,
+            1983,
+            396
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.38726790450928383,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.060606,
+            "width": 0.901841,
+            "height": 0.80303
+          }
+        }
+      ],
+      "quality": "B",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "B",
+        "reviewer": "independent-coordinator",
+        "reason": "重作後左右短筆裂亮邊與紅墨飛絲在深底清楚，五幀展開再退；造型較筆墨化，合法位置使用。",
+        "board": "audit31-batch5-000.jpg"
+      }
+    },
+    {
+      "id": "fx-34-A-wordbreak",
+      "name": "破字飛墨",
+      "mode": "sequence",
+      "display_px": [
+        40,
+        95
+      ],
+      "required_content_px": 124,
+      "peak_source_content_px": 332,
+      "source_frames": 6,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-34-A-wordbreak-f01.webp",
+          "width": 163,
+          "height": 136,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.128834,
+            "y": 0.345588,
+            "width": 0.742331,
+            "height": 0.588235
+          },
+          "sha256": "0d5560e73fb6ebf8eefe68ed135e9ae384280f2824432b6e3ec96fcf4b9bbf93",
+          "bytes": 6310,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            0,
+            362,
+            362,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.42168674698795183,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.058824,
+            "width": 0.858896,
+            "height": 0.882352
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-wordbreak-f02.webp",
+          "width": 163,
+          "height": 136,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.171779,
+            "y": 0.169118,
+            "width": 0.668712,
+            "height": 0.764706
+          },
+          "sha256": "34c8499f5bb7e919f66efbe3cbb590bdc1a3e423fea0ea6cb6118017e2516185",
+          "bytes": 9376,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            362,
+            362,
+            724,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.42168674698795183,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.058824,
+            "width": 0.858896,
+            "height": 0.882352
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-wordbreak-f03.webp",
+          "width": 163,
+          "height": 136,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.159509,
+            "y": 0.176471,
+            "width": 0.687117,
+            "height": 0.75
+          },
+          "sha256": "8bfab5ff89d407dbc2d4d77210a89daac5c4802273b8bc0aa07fa188e297f22b",
+          "bytes": 10418,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            724,
+            362,
+            1086,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.42168674698795183,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.058824,
+            "width": 0.858896,
+            "height": 0.882352
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-wordbreak-f04.webp",
+          "width": 163,
+          "height": 136,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.055215,
+            "y": 0.058824,
+            "width": 0.858896,
+            "height": 0.860294
+          },
+          "sha256": "f3353bcc79d856b191eee7d2c267b564a408bc4c737195f8a8d5e3c26a105193",
+          "bytes": 15792,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            1086,
+            362,
+            1448,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.42168674698795183,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.058824,
+            "width": 0.858896,
+            "height": 0.882352
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-wordbreak-f05.webp",
+          "width": 163,
+          "height": 136,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.092025,
+            "y": 0.470588,
+            "width": 0.797546,
+            "height": 0.470588
+          },
+          "sha256": "be1faf90d5183d2d8217430de571d4d31095e5ecd779458e02c16cdabb0a9faf",
+          "bytes": 7162,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            1448,
+            362,
+            1810,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.42168674698795183,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.058824,
+            "width": 0.858896,
+            "height": 0.882352
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-wordbreak-f06.webp",
+          "width": 163,
+          "height": 136,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.177914,
+            "y": 0.705882,
+            "width": 0.656442,
+            "height": 0.220588
+          },
+          "sha256": "25e2ec68cb001ef4692dc94b10fdefe37078d179976ece5e436929fb8400b39c",
+          "bytes": 2936,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            1810,
+            362,
+            2172,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.42168674698795183,
+          "visibleBounds": {
+            "x": 0.055215,
+            "y": 0.058824,
+            "width": 0.858896,
+            "height": 0.882352
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "厚銅木活字由整到裂至碎片衰退六姿，墨筆雕紋清楚。",
+        "board": "audit31-batch3-000.jpg"
+      }
+    },
+    {
+      "id": "fx-34-A-wordpin",
+      "name": "活字釘",
+      "mode": "hybrid",
+      "display_px": [
+        32,
+        75
+      ],
+      "required_content_px": 98,
+      "peak_source_content_px": 292,
+      "source_frames": 4,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-34-A-wordpin-f01.webp",
+          "width": 130,
+          "height": 145,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.292308,
+            "y": 0.110345,
+            "width": 0.5,
+            "height": 0.6
+          },
+          "sha256": "11ef3e6730b871c89844cd1eec99b35871c8d2fc0863b9fbd0fdfe2157b5ee27",
+          "bytes": 4860,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            0,
+            0,
+            362,
+            362
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.3904109589041096,
+          "visibleBounds": {
+            "x": 0.061538,
+            "y": 0.110345,
+            "width": 0.884616,
+            "height": 0.834483
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-wordpin-f02.webp",
+          "width": 130,
+          "height": 145,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.253846,
+            "y": 0.337931,
+            "width": 0.538462,
+            "height": 0.572414
+          },
+          "sha256": "4fa2ec48f899deca36cf41313ddc6169eaa10c77b551b3e27ff485eb93772c97",
+          "bytes": 5786,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            362,
+            0,
+            724,
+            362
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.3904109589041096,
+          "visibleBounds": {
+            "x": 0.061538,
+            "y": 0.110345,
+            "width": 0.884616,
+            "height": 0.834483
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-wordpin-f03.webp",
+          "width": 130,
+          "height": 145,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.069231,
+            "y": 0.434483,
+            "width": 0.876923,
+            "height": 0.503448
+          },
+          "sha256": "143be3a39176f17568853ebc5693342f73266857fd055986ac48c867358ad817",
+          "bytes": 6714,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            724,
+            0,
+            1086,
+            362
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.3904109589041096,
+          "visibleBounds": {
+            "x": 0.061538,
+            "y": 0.110345,
+            "width": 0.884616,
+            "height": 0.834483
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-34-A-wordpin-f04.webp",
+          "width": 130,
+          "height": 145,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.061538,
+            "y": 0.468966,
+            "width": 0.869231,
+            "height": 0.475862
+          },
+          "sha256": "5cbd0275b0a6a3b75f63dd491306f000d36234395edf3e055c414395715c5698",
+          "bytes": 5440,
+          "sourceSheet": "S3-34-01b",
+          "sourceRect": [
+            1086,
+            0,
+            1448,
+            362
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.3904109589041096,
+          "visibleBounds": {
+            "x": 0.061538,
+            "y": 0.110345,
+            "width": 0.884616,
+            "height": 0.834483
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "同一活字釘由懸起落地、豎立及局部墨溢四姿，與碎裂組母題一致。",
+        "board": "audit31-batch3-000.jpg"
+      }
+    },
+    {
       "id": "fx-34-B-direct",
       "name": "墨刀首列",
       "mode": "hybrid",
@@ -27301,6 +27853,126 @@
         "reviewer": "independent-coordinator",
         "reason": "木框劇場布景、紅布、輪軸具象且四姿有震布收束，材質清楚。",
         "board": "audit31-batch2-000.jpg"
+      }
+    },
+    {
+      "id": "fx-35-B-edge",
+      "name": "首緣鋼刮",
+      "mode": "hybrid",
+      "display_px": [
+        46,
+        110
+      ],
+      "required_content_px": 143,
+      "peak_source_content_px": 314,
+      "source_frames": 3,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-35-B-edge-f01.webp",
+          "width": 182,
+          "height": 182,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.247253,
+            "y": 0.076923,
+            "width": 0.43956,
+            "height": 0.879121
+          },
+          "sha256": "e52cd506d223dcad198b7f4f73098f9e3c486b62f38fb3359879b5efa2b2c0a9",
+          "bytes": 10394,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            0,
+            0,
+            324,
+            325
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5063694267515924,
+          "visibleBounds": {
+            "x": 0.049451,
+            "y": 0.076923,
+            "width": 0.901099,
+            "height": 0.879121
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-35-B-edge-f02.webp",
+          "width": 182,
+          "height": 182,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.236264,
+            "y": 0.082418,
+            "width": 0.714286,
+            "height": 0.873626
+          },
+          "sha256": "fb34b34038ebf29329c47326117b45b20ff6d8deae4312749ace872ce075a930",
+          "bytes": 12274,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            324,
+            0,
+            648,
+            325
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5063694267515924,
+          "visibleBounds": {
+            "x": 0.049451,
+            "y": 0.076923,
+            "width": 0.901099,
+            "height": 0.879121
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-35-B-edge-f03.webp",
+          "width": 182,
+          "height": 182,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.049451,
+            "y": 0.082418,
+            "width": 0.824176,
+            "height": 0.873626
+          },
+          "sha256": "9b3b056c28ae0abafb46bffbab7a034a92966e9b158e6269947a40a9bca08d2b",
+          "bytes": 11782,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            648,
+            0,
+            971,
+            325
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5063694267515924,
+          "visibleBounds": {
+            "x": 0.049451,
+            "y": 0.076923,
+            "width": 0.901099,
+            "height": 0.879121
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "木格景板窄刃由小伸出、最大再收刀，與背景板獨立辨識。",
+        "board": "audit31-batch4-000.jpg"
       }
     },
     {
@@ -30877,6 +31549,406 @@
       }
     },
     {
+      "id": "fx-38-A-finisher",
+      "name": "回捲地震",
+      "mode": "sequence",
+      "display_px": [
+        61,
+        145
+      ],
+      "required_content_px": 188,
+      "peak_source_content_px": 230,
+      "source_frames": 6,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-38-A-finisher-f01.webp",
+          "width": 235,
+          "height": 263,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.153191,
+            "y": 0.136882,
+            "width": 0.710638,
+            "height": 0.581749
+          },
+          "sha256": "aa9250cf79b8385f8014dcb6e988e279bb8f8dab47dcc2c2635992722089be2a",
+          "bytes": 13348,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            0,
+            341,
+            256,
+            683
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.8869565217391304,
+          "visibleBounds": {
+            "x": 0.080851,
+            "y": 0.041825,
+            "width": 0.86383,
+            "height": 0.86692
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-finisher-f02.webp",
+          "width": 235,
+          "height": 263,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.106383,
+            "y": 0.072243,
+            "width": 0.761702,
+            "height": 0.657795
+          },
+          "sha256": "de786ea469eeca1088d6871f519f92caa79ea09d9b39bd6b1ffd44d13a38dfff",
+          "bytes": 18516,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            256,
+            341,
+            512,
+            683
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.8869565217391304,
+          "visibleBounds": {
+            "x": 0.080851,
+            "y": 0.041825,
+            "width": 0.86383,
+            "height": 0.86692
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-finisher-f03.webp",
+          "width": 235,
+          "height": 263,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.106383,
+            "y": 0.041825,
+            "width": 0.804255,
+            "height": 0.771863
+          },
+          "sha256": "b6e9160a7e81c0477939fae48f74e301b18b93fdae52906d00a17b729a8ecb9c",
+          "bytes": 25806,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            512,
+            341,
+            768,
+            683
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.8869565217391304,
+          "visibleBounds": {
+            "x": 0.080851,
+            "y": 0.041825,
+            "width": 0.86383,
+            "height": 0.86692
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-finisher-f04.webp",
+          "width": 235,
+          "height": 263,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.080851,
+            "y": 0.1673,
+            "width": 0.86383,
+            "height": 0.741445
+          },
+          "sha256": "17b082ae2e6c575fc4be4a61eb3c30c2c519e690115c67565aea860159e80008",
+          "bytes": 31136,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            768,
+            341,
+            1024,
+            683
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.8869565217391304,
+          "visibleBounds": {
+            "x": 0.080851,
+            "y": 0.041825,
+            "width": 0.86383,
+            "height": 0.86692
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-finisher-f05.webp",
+          "width": 235,
+          "height": 263,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.085106,
+            "y": 0.18251,
+            "width": 0.838298,
+            "height": 0.69962
+          },
+          "sha256": "e44857816fd8d73065dbb3794959ee190470175171afce240ee76069f59d941d",
+          "bytes": 26050,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            1024,
+            341,
+            1280,
+            683
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.8869565217391304,
+          "visibleBounds": {
+            "x": 0.080851,
+            "y": 0.041825,
+            "width": 0.86383,
+            "height": 0.86692
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-finisher-f06.webp",
+          "width": 235,
+          "height": 263,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.165957,
+            "y": 0.235741,
+            "width": 0.638298,
+            "height": 0.61597
+          },
+          "sha256": "28a315ced91cb5a34675f219fc1bb4cd30aaef29f4113c44f4a7926e8ae027a5",
+          "bytes": 10082,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            1280,
+            341,
+            1536,
+            683
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.8869565217391304,
+          "visibleBounds": {
+            "x": 0.080851,
+            "y": 0.041825,
+            "width": 0.86383,
+            "height": 0.86692
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "同纏腕拳掌收拳旋落、金色回卷及沙土震擊、微屑衰退六姿，實落點完整。",
+        "board": "audit31-batch6-000.jpg"
+      }
+    },
+    {
+      "id": "fx-38-A-grapple",
+      "name": "擒握掌影",
+      "mode": "hybrid",
+      "display_px": [
+        47,
+        112
+      ],
+      "required_content_px": 146,
+      "peak_source_content_px": 395,
+      "source_frames": 5,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-38-A-grapple-f01.webp",
+          "width": 188,
+          "height": 162,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.101064,
+            "y": 0.08642,
+            "width": 0.861702,
+            "height": 0.864198
+          },
+          "sha256": "e1a99ee8bd935a7fc58965095381624ae59d33e7939be46cb82d5da297085404",
+          "bytes": 14054,
+          "sourceSheet": "S3-38-01b",
+          "sourceRect": [
+            0,
+            0,
+            434,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.41012658227848103,
+          "visibleBounds": {
+            "x": 0.047872,
+            "y": 0.08642,
+            "width": 0.914894,
+            "height": 0.864198
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-grapple-f02.webp",
+          "width": 188,
+          "height": 162,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.111702,
+            "y": 0.123457,
+            "width": 0.81383,
+            "height": 0.820988
+          },
+          "sha256": "9174ebd8c59a1ff15308ea90101cdbdcef343fdd5fae2a8a94f2bf1dc717e4e4",
+          "bytes": 13900,
+          "sourceSheet": "S3-38-01b",
+          "sourceRect": [
+            434,
+            0,
+            869,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.41012658227848103,
+          "visibleBounds": {
+            "x": 0.047872,
+            "y": 0.08642,
+            "width": 0.914894,
+            "height": 0.864198
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-grapple-f03.webp",
+          "width": 188,
+          "height": 162,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.101064,
+            "y": 0.111111,
+            "width": 0.760638,
+            "height": 0.82716
+          },
+          "sha256": "0a8ed37fa6f0e7ecddf45a356461f5135a8a465fb75fcf34d80bb4afba4929e9",
+          "bytes": 14904,
+          "sourceSheet": "S3-38-01b",
+          "sourceRect": [
+            869,
+            0,
+            1303,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.41012658227848103,
+          "visibleBounds": {
+            "x": 0.047872,
+            "y": 0.08642,
+            "width": 0.914894,
+            "height": 0.864198
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-grapple-f04.webp",
+          "width": 188,
+          "height": 162,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.095745,
+            "y": 0.166667,
+            "width": 0.75,
+            "height": 0.685185
+          },
+          "sha256": "69c101c926db8727b383820624538e0f5f506f9180308ba7e9c6fa882be0b7ec",
+          "bytes": 13276,
+          "sourceSheet": "S3-38-01b",
+          "sourceRect": [
+            1303,
+            0,
+            1738,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.41012658227848103,
+          "visibleBounds": {
+            "x": 0.047872,
+            "y": 0.08642,
+            "width": 0.914894,
+            "height": 0.864198
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-grapple-f05.webp",
+          "width": 188,
+          "height": 162,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.047872,
+            "y": 0.253086,
+            "width": 0.755319,
+            "height": 0.623457
+          },
+          "sha256": "886455a7f38e5f12afdd900ba61389f8459279eb88fb285d18a1604323cd641d",
+          "bytes": 10274,
+          "sourceSheet": "S3-38-01b",
+          "sourceRect": [
+            1738,
+            0,
+            2172,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.41012658227848103,
+          "visibleBounds": {
+            "x": 0.047872,
+            "y": 0.08642,
+            "width": 0.914894,
+            "height": 0.864198
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "纏布手掌伸指逐漸握拳，紅布尾連續，五姿完整且不新增實位移。",
+        "board": "audit31-batch4-000.jpg"
+      }
+    },
+    {
       "id": "fx-38-A-grappleimpact",
       "name": "落點震塵",
       "mode": "sequence",
@@ -31090,6 +32162,190 @@
         "reviewer": "independent-coordinator",
         "reason": "護腕掌拳落地與粉塵碎裂六幀，接觸重心一致。",
         "board": "audit31-batch1-010.jpg"
+      }
+    },
+    {
+      "id": "fx-38-A-palmseal",
+      "name": "外接掌印",
+      "mode": "sequence",
+      "display_px": [
+        44,
+        105
+      ],
+      "required_content_px": 136,
+      "peak_source_content_px": 249,
+      "source_frames": 5,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-38-A-palmseal-f01.webp",
+          "width": 169,
+          "height": 174,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.171598,
+            "y": 0.143678,
+            "width": 0.668639,
+            "height": 0.764368
+          },
+          "sha256": "228278aca9f615256d3e71689d487a2751dc572d9f73a300b6f00f0e76377659",
+          "bytes": 11308,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            0,
+            0,
+            256,
+            341
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6104417670682731,
+          "visibleBounds": {
+            "x": 0.08284,
+            "y": 0.057471,
+            "width": 0.857989,
+            "height": 0.873563
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-palmseal-f02.webp",
+          "width": 169,
+          "height": 174,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.16568,
+            "y": 0.143678,
+            "width": 0.680473,
+            "height": 0.775862
+          },
+          "sha256": "3b10c2941a2becf3dfc3f2911ab193a21c4453fde4350b1d028dfd3926e109c7",
+          "bytes": 14432,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            256,
+            0,
+            512,
+            341
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6104417670682731,
+          "visibleBounds": {
+            "x": 0.08284,
+            "y": 0.057471,
+            "width": 0.857989,
+            "height": 0.873563
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-palmseal-f03.webp",
+          "width": 169,
+          "height": 174,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.153846,
+            "y": 0.126437,
+            "width": 0.674556,
+            "height": 0.798851
+          },
+          "sha256": "7f46a069e61d4f38892af167be81232f060f889728cf9332d3cc50a3bf4e05fd",
+          "bytes": 14646,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            512,
+            0,
+            768,
+            341
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6104417670682731,
+          "visibleBounds": {
+            "x": 0.08284,
+            "y": 0.057471,
+            "width": 0.857989,
+            "height": 0.873563
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-palmseal-f04.webp",
+          "width": 169,
+          "height": 174,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.08284,
+            "y": 0.057471,
+            "width": 0.804734,
+            "height": 0.873563
+          },
+          "sha256": "5f6d2650ff36a15a7968a192dea242a9b57cb214ae21eca194db18917adfcc86",
+          "bytes": 17596,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            768,
+            0,
+            1024,
+            341
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6104417670682731,
+          "visibleBounds": {
+            "x": 0.08284,
+            "y": 0.057471,
+            "width": 0.857989,
+            "height": 0.873563
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-A-palmseal-f05.webp",
+          "width": 169,
+          "height": 174,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.130178,
+            "y": 0.132184,
+            "width": 0.810651,
+            "height": 0.781609
+          },
+          "sha256": "e8dd73488e28a62606725006cf03c019624e17eea8a004b8ec55010e3cac57c0",
+          "bytes": 18624,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            1024,
+            0,
+            1280,
+            341
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6104417670682731,
+          "visibleBounds": {
+            "x": 0.08284,
+            "y": 0.057471,
+            "width": 0.857989,
+            "height": 0.873563
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "掌紋骨節獨立金色飛掌由點凝聚、勾掌至峰擊和裂印五姿，明確與肉身拳影區別。",
+        "board": "audit31-batch6-000.jpg"
       }
     },
     {
@@ -31458,6 +32714,190 @@
         "reviewer": "independent-coordinator",
         "reason": "曲臂橫掃與直拳辨識不同，護肘細節較弱但五幀橫掃動勢合格。",
         "board": "audit31-batch1-010.jpg"
+      }
+    },
+    {
+      "id": "fx-38-B-sametarget2",
+      "name": "轉腕切",
+      "mode": "sequence",
+      "display_px": [
+        39,
+        92
+      ],
+      "required_content_px": 120,
+      "peak_source_content_px": 257,
+      "source_frames": 5,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-38-B-sametarget2-f01.webp",
+          "width": 148,
+          "height": 169,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.141892,
+            "y": 0.112426,
+            "width": 0.716216,
+            "height": 0.710059
+          },
+          "sha256": "6dfc3fc4d01c66888575878845d30bb2cfc792c1c9f7055fe684b0de8499f28e",
+          "bytes": 7734,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            0,
+            683,
+            256,
+            1024
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5291828793774319,
+          "visibleBounds": {
+            "x": 0.054054,
+            "y": 0.053254,
+            "width": 0.864865,
+            "height": 0.804734
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-B-sametarget2-f02.webp",
+          "width": 148,
+          "height": 169,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.108108,
+            "y": 0.12426,
+            "width": 0.702703,
+            "height": 0.656805
+          },
+          "sha256": "a3d965c5900df8f88ebe30cbd8138b55667f5ce4dc0c1fd83a2c555ffac55d7a",
+          "bytes": 10172,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            256,
+            683,
+            512,
+            1024
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5291828793774319,
+          "visibleBounds": {
+            "x": 0.054054,
+            "y": 0.053254,
+            "width": 0.864865,
+            "height": 0.804734
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-B-sametarget2-f03.webp",
+          "width": 148,
+          "height": 169,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.054054,
+            "y": 0.053254,
+            "width": 0.864865,
+            "height": 0.804734
+          },
+          "sha256": "bd2f6ac9b19e9066f5abd0cb7f79fd8f5c2dfaca1336441fa6e7a17c1e80e58b",
+          "bytes": 15128,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            512,
+            683,
+            768,
+            1024
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5291828793774319,
+          "visibleBounds": {
+            "x": 0.054054,
+            "y": 0.053254,
+            "width": 0.864865,
+            "height": 0.804734
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-B-sametarget2-f04.webp",
+          "width": 148,
+          "height": 169,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.081081,
+            "y": 0.076923,
+            "width": 0.837838,
+            "height": 0.710059
+          },
+          "sha256": "b534eb7c52de434020481c8c7954eddb317215bfd09ec39d442b766ceed87c90",
+          "bytes": 12650,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            768,
+            683,
+            1024,
+            1024
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5291828793774319,
+          "visibleBounds": {
+            "x": 0.054054,
+            "y": 0.053254,
+            "width": 0.864865,
+            "height": 0.804734
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-38-B-sametarget2-f05.webp",
+          "width": 148,
+          "height": 169,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.101351,
+            "y": 0.218935,
+            "width": 0.77027,
+            "height": 0.526627
+          },
+          "sha256": "f87aff55896157a0faf64ef521bb89c6303c373177114d6e54f20cf49cdc6470",
+          "bytes": 9228,
+          "sourceSheet": "S3-38-last",
+          "sourceRect": [
+            1024,
+            683,
+            1280,
+            1024
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5291828793774319,
+          "visibleBounds": {
+            "x": 0.054054,
+            "y": 0.053254,
+            "width": 0.864865,
+            "height": 0.804734
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "纏腕開掌斜旋成細長掌刀，白色破空弧五姿呈展、擊、收，異於直拳、曲臂與落掌。",
+        "board": "audit31-batch6-000.jpg"
       }
     },
     {
@@ -32749,6 +34189,558 @@
       }
     },
     {
+      "id": "fx-40-A-dot",
+      "name": "盒域玻璃層",
+      "mode": "hybrid",
+      "display_px": [
+        64,
+        152
+      ],
+      "required_content_px": 198,
+      "peak_source_content_px": 319,
+      "source_frames": 4,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-40-A-dot-f01.webp",
+          "width": 244,
+          "height": 105,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.065574,
+            "y": 0.104762,
+            "width": 0.864754,
+            "height": 0.8
+          },
+          "sha256": "1e5272c3a0a5feab13c353b679e321839859329033adf05c18e299b4af56029a",
+          "bytes": 11316,
+          "sourceSheet": "S3-34-40-last",
+          "sourceRect": [
+            0,
+            396,
+            397,
+            793
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.670846394984326,
+          "visibleBounds": {
+            "x": 0.065574,
+            "y": 0.095238,
+            "width": 0.897541,
+            "height": 0.819048
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-dot-f02.webp",
+          "width": 244,
+          "height": 105,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.065574,
+            "y": 0.095238,
+            "width": 0.877049,
+            "height": 0.819048
+          },
+          "sha256": "561541de774fd1eba55fec5f7587c4609702a937651e515fd2265eedce678d9b",
+          "bytes": 12758,
+          "sourceSheet": "S3-34-40-last",
+          "sourceRect": [
+            397,
+            396,
+            793,
+            793
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.670846394984326,
+          "visibleBounds": {
+            "x": 0.065574,
+            "y": 0.095238,
+            "width": 0.897541,
+            "height": 0.819048
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-dot-f03.webp",
+          "width": 244,
+          "height": 105,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.081967,
+            "y": 0.104762,
+            "width": 0.872951,
+            "height": 0.8
+          },
+          "sha256": "873076407afa8cc7bb7a3daa53d4baa29cc075423c36e517af82058a4a72fe26",
+          "bytes": 13566,
+          "sourceSheet": "S3-34-40-last",
+          "sourceRect": [
+            793,
+            396,
+            1190,
+            793
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.670846394984326,
+          "visibleBounds": {
+            "x": 0.065574,
+            "y": 0.095238,
+            "width": 0.897541,
+            "height": 0.819048
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-dot-f04.webp",
+          "width": 244,
+          "height": 105,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.090164,
+            "y": 0.104762,
+            "width": 0.872951,
+            "height": 0.8
+          },
+          "sha256": "885158ae7636a39ac7d417fb3376dad60c7016e903f5267236558c088f818356",
+          "bytes": 12482,
+          "sourceSheet": "S3-34-40-last",
+          "sourceRect": [
+            1190,
+            396,
+            1586,
+            793
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.670846394984326,
+          "visibleBounds": {
+            "x": 0.065574,
+            "y": 0.095238,
+            "width": 0.897541,
+            "height": 0.819048
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "重作低矮半透明貼地晶磚、折射及微屑脈動四姿，真正無高牆遮擋，與wall/wallmerge明確區別。",
+        "board": "audit31-batch5-000.jpg"
+      }
+    },
+    {
+      "id": "fx-40-A-floortile",
+      "name": "沉地晶磚",
+      "mode": "sequence",
+      "display_px": [
+        46,
+        110
+      ],
+      "required_content_px": 143,
+      "peak_source_content_px": 330,
+      "source_frames": 6,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-40-A-floortile-f01.webp",
+          "width": 181,
+          "height": 166,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.149171,
+            "y": 0.054217,
+            "width": 0.740331,
+            "height": 0.668675
+          },
+          "sha256": "895bb7fd8744fc222f5e63e230b7fd0cc5fd21248b980aebebf553552e2d958d",
+          "bytes": 12126,
+          "sourceSheet": "S3-40-01",
+          "sourceRect": [
+            0,
+            362,
+            362,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.4818181818181818,
+          "visibleBounds": {
+            "x": 0.049724,
+            "y": 0.048193,
+            "width": 0.878453,
+            "height": 0.885542
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-floortile-f02.webp",
+          "width": 181,
+          "height": 166,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.066298,
+            "y": 0.168675,
+            "width": 0.861878,
+            "height": 0.76506
+          },
+          "sha256": "bf751fcd865f16d163bc74509a5fca0e0ec12ebc0525a9f793b06414269421a4",
+          "bytes": 17464,
+          "sourceSheet": "S3-40-01",
+          "sourceRect": [
+            362,
+            362,
+            724,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.4818181818181818,
+          "visibleBounds": {
+            "x": 0.049724,
+            "y": 0.048193,
+            "width": 0.878453,
+            "height": 0.885542
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-floortile-f03.webp",
+          "width": 181,
+          "height": 166,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.066298,
+            "y": 0.13253,
+            "width": 0.856354,
+            "height": 0.789157
+          },
+          "sha256": "b1324f4d7fe92f51e8f49a2919c3ffae5aade1b0f53d1257a81975f00ab9ff2d",
+          "bytes": 19220,
+          "sourceSheet": "S3-40-01",
+          "sourceRect": [
+            724,
+            362,
+            1086,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.4818181818181818,
+          "visibleBounds": {
+            "x": 0.049724,
+            "y": 0.048193,
+            "width": 0.878453,
+            "height": 0.885542
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-floortile-f04.webp",
+          "width": 181,
+          "height": 166,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.049724,
+            "y": 0.048193,
+            "width": 0.878453,
+            "height": 0.879518
+          },
+          "sha256": "7b219aa112f2b726c11c3b9bf2119a17575821aec1a09792f49a8ca57785fab7",
+          "bytes": 24072,
+          "sourceSheet": "S3-40-01",
+          "sourceRect": [
+            1086,
+            362,
+            1448,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.4818181818181818,
+          "visibleBounds": {
+            "x": 0.049724,
+            "y": 0.048193,
+            "width": 0.878453,
+            "height": 0.885542
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-floortile-f05.webp",
+          "width": 181,
+          "height": 166,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.060773,
+            "y": 0.108434,
+            "width": 0.867403,
+            "height": 0.777108
+          },
+          "sha256": "841df24be18af249402c0fba05d44449ac4c9eeb0848bc9ed8635cb7d6e1468c",
+          "bytes": 20090,
+          "sourceSheet": "S3-40-01",
+          "sourceRect": [
+            1448,
+            362,
+            1810,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.4818181818181818,
+          "visibleBounds": {
+            "x": 0.049724,
+            "y": 0.048193,
+            "width": 0.878453,
+            "height": 0.885542
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-floortile-f06.webp",
+          "width": 181,
+          "height": 166,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.104972,
+            "y": 0.156627,
+            "width": 0.773481,
+            "height": 0.704819
+          },
+          "sha256": "c6239ff698a2ae4f4a4cc98b2c1dc3c8a9041e6258297f3c50401f3f48466232",
+          "bytes": 14954,
+          "sourceSheet": "S3-40-01",
+          "sourceRect": [
+            1810,
+            362,
+            2172,
+            724
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.4818181818181818,
+          "visibleBounds": {
+            "x": 0.049724,
+            "y": 0.048193,
+            "width": 0.878453,
+            "height": 0.885542
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "透明厚晶磚下墜、從地面裂出碎晶至片落，六姿完整。",
+        "board": "audit31-batch3-000.jpg"
+      }
+    },
+    {
+      "id": "fx-40-A-wall",
+      "name": "平推晶槌壁",
+      "mode": "hybrid",
+      "display_px": [
+        59,
+        140
+      ],
+      "required_content_px": 182,
+      "peak_source_content_px": 299,
+      "source_frames": 5,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-40-A-wall-f01.webp",
+          "width": 220,
+          "height": 236,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.136364,
+            "y": 0.097458,
+            "width": 0.368182,
+            "height": 0.788136
+          },
+          "sha256": "4695dbad53737fe82f238c26b564d78c74d96dbfa98c5cdde51cc8ca4cf8931b",
+          "bytes": 14268,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            0,
+            325,
+            324,
+            647
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6622073578595318,
+          "visibleBounds": {
+            "x": 0.095455,
+            "y": 0.09322,
+            "width": 0.863636,
+            "height": 0.800848
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-wall-f02.webp",
+          "width": 220,
+          "height": 236,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.113636,
+            "y": 0.097458,
+            "width": 0.590909,
+            "height": 0.79661
+          },
+          "sha256": "f54f896842e4c6e7da2a07ce00945ab4cc4548c9dc93246f1f5cdb5ae2ec5f72",
+          "bytes": 19408,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            324,
+            325,
+            648,
+            647
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6622073578595318,
+          "visibleBounds": {
+            "x": 0.095455,
+            "y": 0.09322,
+            "width": 0.863636,
+            "height": 0.800848
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-wall-f03.webp",
+          "width": 220,
+          "height": 236,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.1,
+            "y": 0.09322,
+            "width": 0.831818,
+            "height": 0.792373
+          },
+          "sha256": "58fa9a968a1f371ff149d7a97b95a16dedd0bc061603357fc08d63e78bdecf68",
+          "bytes": 27766,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            648,
+            325,
+            971,
+            647
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6622073578595318,
+          "visibleBounds": {
+            "x": 0.095455,
+            "y": 0.09322,
+            "width": 0.863636,
+            "height": 0.800848
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-wall-f04.webp",
+          "width": 220,
+          "height": 236,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.095455,
+            "y": 0.105932,
+            "width": 0.863636,
+            "height": 0.779661
+          },
+          "sha256": "88e355f9646a92073d8026baf2ba7f89bddb8cd6a0d7d4621d10f9a6568a255f",
+          "bytes": 30988,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            971,
+            325,
+            1295,
+            647
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6622073578595318,
+          "visibleBounds": {
+            "x": 0.095455,
+            "y": 0.09322,
+            "width": 0.863636,
+            "height": 0.800848
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-A-wall-f05.webp",
+          "width": 220,
+          "height": 236,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.186364,
+            "y": 0.097458,
+            "width": 0.718182,
+            "height": 0.792373
+          },
+          "sha256": "f4c2580967f424e27cc36cb6227fc16282e34987275e89382b9b015f9e307edf",
+          "bytes": 20318,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            1295,
+            325,
+            1619,
+            647
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.6622073578595318,
+          "visibleBounds": {
+            "x": 0.095455,
+            "y": 0.09322,
+            "width": 0.863636,
+            "height": 0.800848
+          }
+        }
+      ],
+      "quality": "B",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "B",
+        "reviewer": "independent-coordinator",
+        "reason": "玻璃雕紋壁凝成向外撞擊的獸面晶槌，碎片後由渲染淡出；末幀仍有壁，需依權威生命週期回透明。",
+        "board": "audit31-batch4-000.jpg"
+      }
+    },
+    {
       "id": "fx-40-A-wallmerge",
       "name": "合牆坍縮",
       "mode": "sequence",
@@ -33642,6 +35634,190 @@
         "reviewer": "independent-coordinator",
         "reason": "掌背骨節紋理、旋向後再拍落五姿，與掌面起擊辨識差異明確。",
         "board": "audit31-batch2-010.jpg"
+      }
+    },
+    {
+      "id": "fx-40-B-sidepalm",
+      "name": "兩側造形手",
+      "mode": "hybrid",
+      "display_px": [
+        55,
+        132
+      ],
+      "required_content_px": 172,
+      "peak_source_content_px": 320,
+      "source_frames": 5,
+      "frames": [
+        {
+          "path": "assets/battle/effects/fx-40-B-sidepalm-f01.webp",
+          "width": 210,
+          "height": 196,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.047619,
+            "y": 0.137755,
+            "width": 0.895238,
+            "height": 0.77551
+          },
+          "sha256": "91bd968480a41528c85d068f9a7bdb9d745f0f0689ec951133bef3c1fc8880f6",
+          "bytes": 25132,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            0,
+            647,
+            324,
+            971
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5875,
+          "visibleBounds": {
+            "x": 0.047619,
+            "y": 0.045918,
+            "width": 0.895238,
+            "height": 0.867347
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-B-sidepalm-f02.webp",
+          "width": 210,
+          "height": 196,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.07619,
+            "y": 0.147959,
+            "width": 0.866667,
+            "height": 0.729592
+          },
+          "sha256": "d8a4c72fb2235ed80cc07d7381fb0a0c16f7b0e1a27731d516e87f00f29d7335",
+          "bytes": 20860,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            324,
+            647,
+            648,
+            971
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5875,
+          "visibleBounds": {
+            "x": 0.047619,
+            "y": 0.045918,
+            "width": 0.895238,
+            "height": 0.867347
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-B-sidepalm-f03.webp",
+          "width": 210,
+          "height": 196,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.090476,
+            "y": 0.137755,
+            "width": 0.828571,
+            "height": 0.739796
+          },
+          "sha256": "baf598a8f4629d719f483a36a382c791bce27fdb1913144c83472aa4aa5a4c40",
+          "bytes": 18570,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            648,
+            647,
+            971,
+            971
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5875,
+          "visibleBounds": {
+            "x": 0.047619,
+            "y": 0.045918,
+            "width": 0.895238,
+            "height": 0.867347
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-B-sidepalm-f04.webp",
+          "width": 210,
+          "height": 196,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.104762,
+            "y": 0.045918,
+            "width": 0.804762,
+            "height": 0.841837
+          },
+          "sha256": "ece1391fe87b96ba49c207f87e85817723f7731fe49e79384dd3adca5f93698d",
+          "bytes": 21274,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            971,
+            647,
+            1295,
+            971
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5875,
+          "visibleBounds": {
+            "x": 0.047619,
+            "y": 0.045918,
+            "width": 0.895238,
+            "height": 0.867347
+          }
+        },
+        {
+          "path": "assets/battle/effects/fx-40-B-sidepalm-f05.webp",
+          "width": 210,
+          "height": 196,
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "actualVisibleBounds": {
+            "x": 0.080952,
+            "y": 0.086735,
+            "width": 0.838095,
+            "height": 0.806122
+          },
+          "sha256": "1307a34def2a785ad7a20bb45f206f919e301b8963de1a0ffc18975c1ecfdb42",
+          "bytes": 25014,
+          "sourceSheet": "S3-35-40-fix",
+          "sourceRect": [
+            1295,
+            647,
+            1619,
+            971
+          ],
+          "sourceScale": 1,
+          "outputScale": 0.5875,
+          "visibleBounds": {
+            "x": 0.047619,
+            "y": 0.045918,
+            "width": 0.895238,
+            "height": 0.867347
+          }
+        }
+      ],
+      "quality": "A",
+      "anchor": "底部接地或權威命中中心；移動方向由事件切線，不偏移碰撞中心",
+      "alpha": "獨立透明 WebP Q95，Alpha 對轉檔前一致；2px安全邊與低Alpha雜訊檢查",
+      "visualReview": "A：全幀深淺底實看，材質、主體及階段演變清楚，安全透明邊界通過，完整序列候選待獨立複核。",
+      "productionReview": {
+        "grade": "A",
+        "reviewer": "independent-coordinator",
+        "reason": "兩側銀象牙掌從線框凝實至方向夾拍，碎片終幀清楚且不自行位移。",
+        "board": "audit31-batch4-000.jpg"
       }
     },
     {
@@ -62520,12 +64696,12 @@
       },
       {
         "effectId": "34A-I",
-        "completeMaterialCoverage": false,
-        "readyAssets": [],
-        "missingAssets": [
+        "completeMaterialCoverage": true,
+        "readyAssets": [
           "fx-34-A-wordbreak",
           "fx-34-A-wordpin"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -62534,9 +64710,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -62545,9 +64719,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -62556,9 +64728,7 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -62567,9 +64737,7 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -62579,9 +64747,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -62589,21 +64755,19 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "34A-II",
-        "completeMaterialCoverage": false,
-        "readyAssets": [],
-        "missingAssets": [
+        "completeMaterialCoverage": true,
+        "readyAssets": [
           "fx-34-A-wordbreak",
           "fx-34-A-wordpin"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -62612,9 +64776,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -62623,9 +64785,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -62634,9 +64794,7 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -62645,9 +64803,7 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -62657,9 +64813,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -62667,22 +64821,20 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "34A-III",
-        "completeMaterialCoverage": false,
-        "readyAssets": [],
-        "missingAssets": [
+        "completeMaterialCoverage": true,
+        "readyAssets": [
           "fx-34-A-splitword",
           "fx-34-A-wordbreak",
           "fx-34-A-wordpin"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -62691,9 +64843,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -62702,9 +64852,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -62713,9 +64861,7 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -62724,9 +64870,7 @@
             "assetIds": [
               "fx-34-A-splitword"
             ],
-            "missingAssets": [
-              "fx-34-A-splitword"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -62735,9 +64879,7 @@
             "assetIds": [
               "fx-34-A-splitword"
             ],
-            "missingAssets": [
-              "fx-34-A-splitword"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 5,
@@ -62746,9 +64888,7 @@
             "assetIds": [
               "fx-34-A-splitword"
             ],
-            "missingAssets": [
-              "fx-34-A-splitword"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -62758,9 +64898,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -62768,9 +64906,7 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 2,
@@ -62778,9 +64914,7 @@
             "assetIds": [
               "fx-34-A-splitword"
             ],
-            "missingAssets": [
-              "fx-34-A-splitword"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -62788,24 +64922,21 @@
             "assetIds": [
               "fx-34-A-splitword"
             ],
-            "missingAssets": [
-              "fx-34-A-splitword"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "34A-IV",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
-          "fx-34-A-closingword"
-        ],
-        "missingAssets": [
+          "fx-34-A-closingword",
           "fx-34-A-splitword",
           "fx-34-A-wordbreak",
           "fx-34-A-wordpin"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -62814,9 +64945,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -62825,9 +64954,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -62836,9 +64963,7 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -62847,9 +64972,7 @@
             "assetIds": [
               "fx-34-A-splitword"
             ],
-            "missingAssets": [
-              "fx-34-A-splitword"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -62858,9 +64981,7 @@
             "assetIds": [
               "fx-34-A-splitword"
             ],
-            "missingAssets": [
-              "fx-34-A-splitword"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 5,
@@ -62888,9 +65009,7 @@
             "assetIds": [
               "fx-34-A-wordpin"
             ],
-            "missingAssets": [
-              "fx-34-A-wordpin"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -62898,9 +65017,7 @@
             "assetIds": [
               "fx-34-A-wordbreak"
             ],
-            "missingAssets": [
-              "fx-34-A-wordbreak"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 2,
@@ -62908,9 +65025,7 @@
             "assetIds": [
               "fx-34-A-splitword"
             ],
-            "missingAssets": [
-              "fx-34-A-splitword"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -62918,9 +65033,7 @@
             "assetIds": [
               "fx-34-A-splitword"
             ],
-            "missingAssets": [
-              "fx-34-A-splitword"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 4,
@@ -63856,13 +65969,12 @@
       },
       {
         "effectId": "35B-II",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
-          "fx-35-B-direct"
-        ],
-        "missingAssets": [
+          "fx-35-B-direct",
           "fx-35-B-edge"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -63889,9 +66001,7 @@
             "assetIds": [
               "fx-35-B-edge"
             ],
-            "missingAssets": [
-              "fx-35-B-edge"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -63900,9 +66010,7 @@
             "assetIds": [
               "fx-35-B-edge"
             ],
-            "missingAssets": [
-              "fx-35-B-edge"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -63920,23 +66028,20 @@
             "assetIds": [
               "fx-35-B-edge"
             ],
-            "missingAssets": [
-              "fx-35-B-edge"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "35B-III",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
           "fx-35-B-center",
-          "fx-35-B-direct"
-        ],
-        "missingAssets": [
+          "fx-35-B-direct",
           "fx-35-B-edge"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -63963,9 +66068,7 @@
             "assetIds": [
               "fx-35-B-edge"
             ],
-            "missingAssets": [
-              "fx-35-B-edge"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -64001,9 +66104,7 @@
             "assetIds": [
               "fx-35-B-edge"
             ],
-            "missingAssets": [
-              "fx-35-B-edge"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 2,
@@ -64018,15 +66119,14 @@
       },
       {
         "effectId": "35B-IV",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
           "fx-35-B-center",
           "fx-35-B-direct",
+          "fx-35-B-edge",
           "fx-35-B-folded"
         ],
-        "missingAssets": [
-          "fx-35-B-edge"
-        ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -64053,9 +66153,7 @@
             "assetIds": [
               "fx-35-B-edge"
             ],
-            "missingAssets": [
-              "fx-35-B-edge"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -64109,9 +66207,7 @@
             "assetIds": [
               "fx-35-B-edge"
             ],
-            "missingAssets": [
-              "fx-35-B-edge"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 2,
@@ -65793,13 +67889,12 @@
       },
       {
         "effectId": "38A-I",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
+          "fx-38-A-grapple",
           "fx-38-A-grappleimpact"
         ],
-        "missingAssets": [
-          "fx-38-A-grapple"
-        ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -65808,9 +67903,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -65819,9 +67912,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -65849,9 +67940,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -65866,13 +67955,12 @@
       },
       {
         "effectId": "38A-II",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
+          "fx-38-A-grapple",
           "fx-38-A-grappleimpact"
         ],
-        "missingAssets": [
-          "fx-38-A-grapple"
-        ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -65881,9 +67969,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -65892,9 +67978,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -65922,9 +68006,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -65939,14 +68021,13 @@
       },
       {
         "effectId": "38A-III",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
-          "fx-38-A-grappleimpact"
-        ],
-        "missingAssets": [
           "fx-38-A-grapple",
+          "fx-38-A-grappleimpact",
           "fx-38-A-palmseal"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -65955,9 +68036,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -65966,9 +68045,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -65986,9 +68063,7 @@
             "assetIds": [
               "fx-38-A-palmseal"
             ],
-            "missingAssets": [
-              "fx-38-A-palmseal"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -65997,9 +68072,7 @@
             "assetIds": [
               "fx-38-A-palmseal"
             ],
-            "missingAssets": [
-              "fx-38-A-palmseal"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -66009,9 +68082,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -66027,24 +68098,21 @@
             "assetIds": [
               "fx-38-A-palmseal"
             ],
-            "missingAssets": [
-              "fx-38-A-palmseal"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "38A-IV",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
-          "fx-38-A-grappleimpact"
-        ],
-        "missingAssets": [
           "fx-38-A-finisher",
           "fx-38-A-grapple",
+          "fx-38-A-grappleimpact",
           "fx-38-A-palmseal"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -66053,9 +68121,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -66064,9 +68130,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -66084,9 +68148,7 @@
             "assetIds": [
               "fx-38-A-palmseal"
             ],
-            "missingAssets": [
-              "fx-38-A-palmseal"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -66095,9 +68157,7 @@
             "assetIds": [
               "fx-38-A-finisher"
             ],
-            "missingAssets": [
-              "fx-38-A-finisher"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 5,
@@ -66106,9 +68166,7 @@
             "assetIds": [
               "fx-38-A-finisher"
             ],
-            "missingAssets": [
-              "fx-38-A-finisher"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -66118,9 +68176,7 @@
             "assetIds": [
               "fx-38-A-grapple"
             ],
-            "missingAssets": [
-              "fx-38-A-grapple"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -66136,9 +68192,7 @@
             "assetIds": [
               "fx-38-A-palmseal"
             ],
-            "missingAssets": [
-              "fx-38-A-palmseal"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -66146,9 +68200,7 @@
             "assetIds": [
               "fx-38-A-finisher"
             ],
-            "missingAssets": [
-              "fx-38-A-finisher"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
@@ -66269,14 +68321,13 @@
       },
       {
         "effectId": "38B-III",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
           "fx-38-B-sametarget0",
-          "fx-38-B-sametarget1"
-        ],
-        "missingAssets": [
+          "fx-38-B-sametarget1",
           "fx-38-B-sametarget2"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -66312,9 +68363,7 @@
             "assetIds": [
               "fx-38-B-sametarget2"
             ],
-            "missingAssets": [
-              "fx-38-B-sametarget2"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -66323,9 +68372,7 @@
             "assetIds": [
               "fx-38-B-sametarget2"
             ],
-            "missingAssets": [
-              "fx-38-B-sametarget2"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -66351,24 +68398,21 @@
             "assetIds": [
               "fx-38-B-sametarget2"
             ],
-            "missingAssets": [
-              "fx-38-B-sametarget2"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "38B-IV",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
           "fx-38-B-sametarget0",
           "fx-38-B-sametarget1",
+          "fx-38-B-sametarget2",
           "fx-38-B-sametarget3"
         ],
-        "missingAssets": [
-          "fx-38-B-sametarget2"
-        ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -66404,9 +68448,7 @@
             "assetIds": [
               "fx-38-B-sametarget2"
             ],
-            "missingAssets": [
-              "fx-38-B-sametarget2"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -66450,9 +68492,7 @@
             "assetIds": [
               "fx-38-B-sametarget2"
             ],
-            "missingAssets": [
-              "fx-38-B-sametarget2"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -66843,11 +68883,11 @@
       },
       {
         "effectId": "40A-I",
-        "completeMaterialCoverage": false,
-        "readyAssets": [],
-        "missingAssets": [
+        "completeMaterialCoverage": true,
+        "readyAssets": [
           "fx-40-A-dot"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -66856,9 +68896,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -66867,9 +68905,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -66878,9 +68914,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -66889,9 +68923,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -66900,9 +68932,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 5,
@@ -66911,9 +68941,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 6,
@@ -66922,9 +68950,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -66934,9 +68960,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -66944,9 +68968,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 2,
@@ -66954,9 +68976,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -66964,9 +68984,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 4,
@@ -66974,21 +68992,19 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "40A-II",
-        "completeMaterialCoverage": false,
-        "readyAssets": [],
-        "missingAssets": [
+        "completeMaterialCoverage": true,
+        "readyAssets": [
           "fx-40-A-dot",
           "fx-40-A-floortile"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -66997,9 +69013,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -67008,9 +69022,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -67019,9 +69031,7 @@
             "assetIds": [
               "fx-40-A-floortile"
             ],
-            "missingAssets": [
-              "fx-40-A-floortile"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -67030,9 +69040,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -67041,9 +69049,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 5,
@@ -67052,9 +69058,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 6,
@@ -67063,9 +69067,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 7,
@@ -67074,9 +69076,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -67086,9 +69086,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -67096,9 +69094,7 @@
             "assetIds": [
               "fx-40-A-floortile"
             ],
-            "missingAssets": [
-              "fx-40-A-floortile"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 2,
@@ -67106,9 +69102,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -67116,9 +69110,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 4,
@@ -67126,9 +69118,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 5,
@@ -67136,22 +69126,20 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "40A-III",
-        "completeMaterialCoverage": false,
-        "readyAssets": [],
-        "missingAssets": [
+        "completeMaterialCoverage": true,
+        "readyAssets": [
           "fx-40-A-dot",
           "fx-40-A-floortile",
           "fx-40-A-wall"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -67160,9 +69148,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -67171,9 +69157,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -67182,9 +69166,7 @@
             "assetIds": [
               "fx-40-A-floortile"
             ],
-            "missingAssets": [
-              "fx-40-A-floortile"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -67193,9 +69175,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -67204,9 +69184,7 @@
             "assetIds": [
               "fx-40-A-wall"
             ],
-            "missingAssets": [
-              "fx-40-A-wall"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 5,
@@ -67215,9 +69193,7 @@
             "assetIds": [
               "fx-40-A-wall"
             ],
-            "missingAssets": [
-              "fx-40-A-wall"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 6,
@@ -67226,9 +69202,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 7,
@@ -67237,9 +69211,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 8,
@@ -67248,9 +69220,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 9,
@@ -67259,9 +69229,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -67271,9 +69239,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -67281,9 +69247,7 @@
             "assetIds": [
               "fx-40-A-floortile"
             ],
-            "missingAssets": [
-              "fx-40-A-floortile"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 2,
@@ -67291,9 +69255,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -67301,9 +69263,7 @@
             "assetIds": [
               "fx-40-A-wall"
             ],
-            "missingAssets": [
-              "fx-40-A-wall"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 4,
@@ -67311,9 +69271,7 @@
             "assetIds": [
               "fx-40-A-wall"
             ],
-            "missingAssets": [
-              "fx-40-A-wall"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 5,
@@ -67321,9 +69279,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 6,
@@ -67331,9 +69287,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 7,
@@ -67341,24 +69295,21 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "40A-IV",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
-          "fx-40-A-wallmerge"
-        ],
-        "missingAssets": [
           "fx-40-A-dot",
           "fx-40-A-floortile",
-          "fx-40-A-wall"
+          "fx-40-A-wall",
+          "fx-40-A-wallmerge"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -67367,9 +69318,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 1,
@@ -67378,9 +69327,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 2,
@@ -67389,9 +69336,7 @@
             "assetIds": [
               "fx-40-A-floortile"
             ],
-            "missingAssets": [
-              "fx-40-A-floortile"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 3,
@@ -67400,9 +69345,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -67411,9 +69354,7 @@
             "assetIds": [
               "fx-40-A-wall"
             ],
-            "missingAssets": [
-              "fx-40-A-wall"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 5,
@@ -67422,9 +69363,7 @@
             "assetIds": [
               "fx-40-A-wall"
             ],
-            "missingAssets": [
-              "fx-40-A-wall"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 6,
@@ -67433,9 +69372,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 7,
@@ -67444,9 +69381,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 8,
@@ -67455,9 +69390,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 9,
@@ -67485,9 +69418,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 1,
@@ -67495,9 +69426,7 @@
             "assetIds": [
               "fx-40-A-floortile"
             ],
-            "missingAssets": [
-              "fx-40-A-floortile"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 2,
@@ -67505,9 +69434,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -67515,9 +69442,7 @@
             "assetIds": [
               "fx-40-A-wall"
             ],
-            "missingAssets": [
-              "fx-40-A-wall"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 4,
@@ -67525,9 +69450,7 @@
             "assetIds": [
               "fx-40-A-wall"
             ],
-            "missingAssets": [
-              "fx-40-A-wall"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 5,
@@ -67535,9 +69458,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 6,
@@ -67545,9 +69466,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 7,
@@ -67555,9 +69474,7 @@
             "assetIds": [
               "fx-40-A-dot"
             ],
-            "missingAssets": [
-              "fx-40-A-dot"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 8,
@@ -67686,14 +69603,13 @@
       },
       {
         "effectId": "40B-III",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
           "fx-40-B-direct",
-          "fx-40-B-repeat"
-        ],
-        "missingAssets": [
+          "fx-40-B-repeat",
           "fx-40-B-sidepalm"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -67729,9 +69645,7 @@
             "assetIds": [
               "fx-40-B-sidepalm"
             ],
-            "missingAssets": [
-              "fx-40-B-sidepalm"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -67740,9 +69654,7 @@
             "assetIds": [
               "fx-40-B-sidepalm"
             ],
-            "missingAssets": [
-              "fx-40-B-sidepalm"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 5,
@@ -67751,9 +69663,7 @@
             "assetIds": [
               "fx-40-B-sidepalm"
             ],
-            "missingAssets": [
-              "fx-40-B-sidepalm"
-            ]
+            "missingAssets": []
           }
         ],
         "segments": [
@@ -67779,9 +69689,7 @@
             "assetIds": [
               "fx-40-B-sidepalm"
             ],
-            "missingAssets": [
-              "fx-40-B-sidepalm"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -67789,24 +69697,21 @@
             "assetIds": [
               "fx-40-B-sidepalm"
             ],
-            "missingAssets": [
-              "fx-40-B-sidepalm"
-            ]
+            "missingAssets": []
           }
         ],
         "authorityIntegration": "stage4-pending"
       },
       {
         "effectId": "40B-IV",
-        "completeMaterialCoverage": false,
+        "completeMaterialCoverage": true,
         "readyAssets": [
           "fx-40-B-direct",
           "fx-40-B-finishingpalm",
-          "fx-40-B-repeat"
-        ],
-        "missingAssets": [
+          "fx-40-B-repeat",
           "fx-40-B-sidepalm"
         ],
+        "missingAssets": [],
         "sequence": [
           {
             "sequenceIndex": 0,
@@ -67842,9 +69747,7 @@
             "assetIds": [
               "fx-40-B-sidepalm"
             ],
-            "missingAssets": [
-              "fx-40-B-sidepalm"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 4,
@@ -67853,9 +69756,7 @@
             "assetIds": [
               "fx-40-B-sidepalm"
             ],
-            "missingAssets": [
-              "fx-40-B-sidepalm"
-            ]
+            "missingAssets": []
           },
           {
             "sequenceIndex": 5,
@@ -67899,9 +69800,7 @@
             "assetIds": [
               "fx-40-B-sidepalm"
             ],
-            "missingAssets": [
-              "fx-40-B-sidepalm"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 3,
@@ -67909,9 +69808,7 @@
             "assetIds": [
               "fx-40-B-sidepalm"
             ],
-            "missingAssets": [
-              "fx-40-B-sidepalm"
-            ]
+            "missingAssets": []
           },
           {
             "segmentIndex": 4,
@@ -67949,15 +69846,15 @@
     "baselinePrototypeKinds": 37,
     "baselinePrototypeUnits": 141,
     "counts": {
-      "kinds": 220,
-      "units": 984,
-      "bytes": 16186650,
-      "completeEffectMaterialCoverage": 139,
+      "kinds": 232,
+      "units": 1043,
+      "bytes": 17047164,
+      "completeEffectMaterialCoverage": 158,
       "plannedKinds": 402,
-      "missingKinds": 182,
+      "missingKinds": 170,
       "qualityKinds": {
-        "A": 152,
-        "B": 68
+        "A": 162,
+        "B": 70
       }
     },
     "note": "Only independently reviewed asset families and exact preserved prototypes. Stage2 mappings/coverage are historical current test runtime. Stage3 coverage is material readiness, not stage4 event wiring/render/audio verification. No new damage or mechanic."
