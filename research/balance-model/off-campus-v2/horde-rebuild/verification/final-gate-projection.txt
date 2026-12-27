@@ -1,0 +1,25 @@
+✔ all pinned formal stage data/80 enemy configurations and exact coverage (2.843555ms)
+✔ independent geometric interpolation for every actor across all 200 official stages (1816.703447ms)
+✔ reject corrupted roster, stage and authority params; independent debug precision only (13.495602ms)
+✔ all 248 damage tiers enter; pure heal, noncombat, fake stats and gear/items not eligible (8.73091ms)
+✔ official actual ranks witness/free activity/next-stage and no replay/seed override (7.842092ms)
+✔ loss, timeout, abandoned run and invalid terminal do not commit; debug has no storage path (18.477162ms)
+✔ win commits immediately once, concurrent duplicate victory is idempotent and first week immutable (16.304695ms)
+✔ transaction failure exposes no terminal result; retry commits exactly once and no partial progress (3.649651ms)
+✔ invalid sparse/rewound progress rejected; final stage unlocks line completion but no new mode or reward (17.185302ms)
+✔ debug enemy menu supports all 80 official identities, preserves formal stage wave structure and explicit isolation (382.80622ms)
+✔ custom enemy IDs, legal slot/family/link restrictions, no raw attacks, no unlisted targets/hidden config (6.275326ms)
+✔ formal kernel/gate/catalog identity bytes unchanged; generated projection check passes (217.687748ms)
+✔ explicit matching visual markers only; formal gate and original engine unaffected (21.194442ms)
+✔ repeated lethal hits keep positive floor, normal raw/actual, legal hits and no death or fake healing (20.556333ms)
+✔ legal control and hit hooks still run; ordinary enemy death settles observation win and separate fingerprint (14.625063ms)
+✔ renderer gets calculated observation damage without changing formal actual amount (9.099001ms)
+✔ real Node worker RPC and direct observation agree; next formal session does not inherit immortality (294.581812ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3515.201043
