@@ -1,5 +1,5 @@
 {
-  "status": "第2批外部A級、23項正式裁決通過及正式結案（2026-12-27 10:50:16 臺灣）；3A～3F未授權、未執行。機制已裁決，初始數值候選不等於正式平衡。",
+  "status": "第2批23項正式裁決結案；2026-12-27 13:45:20第3批C終極難度亦外部A級及使用者正式採納、正式結案（3／8）。以下batch3_variables與batch3_research_inputs為歷史前置候選，當前正式取值以formal_config為準。",
   "fixed_rules": {
     "source_commit": "30a899b09c13c9cd690142bb88a169ec73b720ae",
     "battlefield": {
@@ -25,10 +25,16 @@
       "ground_anchor": true,
       "display_independent": true,
       "player_position_fixed": true,
-      "exact_player_position_not_sealed": true,
+      "exact_player_position_not_sealed": false,
       "front_and_diagonal_spawn": true,
       "partial_sprite_clipping_allowed": true,
-      "no_sprite_safety_zone": true
+      "no_sprite_safety_zone": true,
+      "player_position": {
+        "x": 0.5,
+        "y": 0.85,
+        "source": "../balance-model/off-campus-v2/formal-200.json#parameters",
+        "scope": "第3批正式採納的地面座標基準，非視覺像素位置"
+      }
     },
     "player_initial": {
       "hp": 1150,
@@ -711,5 +717,12 @@
         "other_presentation_detail_status": "浮字壽命、短提示、合併鍵等研究建議仍依後續4A/7/8驗證；非本次封版數值。"
       }
     }
+  },
+  "formal_config": {
+    "path": "../balance-model/off-campus-v2/formal-200.json",
+    "status": "唯一正式數值及波次入口，不以舊候選直接接入",
+    "handoff": "../balance-model/off-campus-v2/precision-contract.json",
+    "batch2_decisions": "原23項當時文字保留；其中待3的數值已結案，正式值依formal_config",
+    "noFurtherBatch3Simulation": true
   }
 }

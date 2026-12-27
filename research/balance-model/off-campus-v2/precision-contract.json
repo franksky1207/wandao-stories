@@ -1,6 +1,6 @@
 {
   "status": "formally adopted research precision standard; ChatGPT external A review and user adjudication 2026-12-27 11:48:08 UTC+08; 3A formally closed",
-  "scope": "3A adopted and closed; 3B–3F original research and independent review completed and externally A-rated; the user withheld adoption of its low-difficulty numeric and stage configuration. Endgame A/B/C supplemental research passed external A review; user selected C as sole integration-validation basis on 2026-12-27 13:25:39 Taiwan. Authorized C-only integrated research completed awaiting final external review and user adjudication; no formal numeric adoption, batch 3 closure or subsequent engineering authorization.",
+  "scope": "3A and all batch 3 research formally closed; external A and user adopts C on 2026-12-27 13:45:20 Taiwan. Formal numeric authority: formal-200.json. Prior v3c/A/B/older C are historical comparisons. No new batch 3 simulations or authorization for batch 4–8.",
   "stepSeconds": {
     "0.05": "Low-risk exploratory scheduling and coarse prioritization only; never numerical acceptance or elimination, except independently established structural illegality unrelated to simulation.",
     "0.025": "General research and initial high-risk paired comparison; not sufficient for decisive comparison solely because .05 agrees.",
@@ -37,5 +37,26 @@
   },
   "cacheContract": "Cache requires same complete model/source/params/input fingerprints including actual step, seed and RNG version. Observation schema must contain required metrics for reuse; authority-only hash equality does not establish input identity. Timing comparisons must same environment, observation and warmup. Different steps are paired comparisons, never exact cache hits. Prior 3A rows omit full input fingerprint and required HP/control/received damage details; only use them for historic digest verification, not as complete supplemental measurements.",
   "unresolved": "Nonmonotonic risk and outcome flips observed; .0125 is not proven exact; .00625 targeted six cases still materially different in some metrics. Conditional use and unresolved-case hold rule formally adopted; before any affected numeric decision, resolve material discrepancies through necessary localized evidence or hold that conclusion. More precision is not automatic formal numeric or engine adoption.",
-  "planning": "3B–3F revised formula-first and evidence-adaptive plan: consult ../../battle-balance-plan/README.md. Historical cost-estimate.json and precision-cost-estimate.json are preserved measured-source comparisons, no longer current execution budgets. Do not assume legal growth and battle progress independent; use actual legal dependencies and exact checkpoints. No further whole-3A research or blanket rerun."
+  "planning": "3B–3F revised formula-first and evidence-adaptive plan: consult ../../battle-balance-plan/README.md. Historical cost-estimate.json and precision-cost-estimate.json are preserved measured-source comparisons, no longer current execution budgets. Do not assume legal growth and battle progress independent; use actual legal dependencies and exact checkpoints. No further whole-3A research or blanket rerun.",
+  "postBatch3Handoff": {
+    "formalData": "formal-200.json",
+    "validatedCommit": "f70374cb481bcaca65aac4e32dbcc10ef094e05a",
+    "remainingStageFlags": [
+      105,
+      170,
+      175,
+      180
+    ],
+    "terminalOutcomeUnresolvedCases": [
+      "Q-reasonable-1 seed2026122721",
+      "Q-reasonable-2 seed2026122722",
+      "Q-high-0 seed2026122720",
+      "Q-theory seed2026122720",
+      "G-casual-2026122701-520 seed2026122720"
+    ],
+    "skill13A": "IV第三段需真正完成合法去回飛行；守門基於實際往返時間，不以固定step數截斷合法返航。",
+    "owners": "batch 7 works 19,22–25,28; batch 8 works 31–36,38–40; no batch 3 reruns",
+    "evidence": "study3-bf/endgame/final-c/README.md",
+    "precisionNote": "No automatic formal timestep, no majority vote / false convergence; model accepted for study, engine validation deferred."
+  }
 }

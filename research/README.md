@@ -1,5 +1,7 @@
 # 正式結案研究、歷史證據及方案驗證（非施工授權）
 
+**2026-12-27校外對戰第3批正式結案：** [正式200關唯一入口](balance-model/off-campus-v2/formal-200.json)、[C整合實證](balance-model/off-campus-v2/study3-bf/endgame/final-c/README.md)；3／8結案，原C/v3c/A/B歷史比較。精度承接第7、8批，群魔亂舞為未啟動構想；其餘批未授權。
+
 ## 用途、內容與管理
 保留可追查的證據、比較、限制及後續裁決。初始化只匯入仍適用的容量摘要與各院精選資料，不存原始Word。
 

@@ -1,0 +1,212 @@
+{
+  "status": "formal-adopted",
+  "decisionAt": "2026-12-27T13:45:20+08:00",
+  "decision": "ChatGPT external A; user formally adopts C ultimate and closes batch 3; not formal engine acceptance.",
+  "authority": "Single formal entry for stages 1–200. Read formula, overrides, parameters and pinned roster below. Historical A/B/v3c and prior dense C are not current. No extension-mode numbers.",
+  "version": "off-campus-200-C-20261227",
+  "adoptedResearchVersion": "endgame-C-ultimate-p1",
+  "adoptedEvidenceCommit": "f70374cb481bcaca65aac4e32dbcc10ef094e05a",
+  "formula": {
+    "anchors": [
+      1,
+      35,
+      50,
+      100,
+      125,
+      150,
+      175,
+      190,
+      200
+    ],
+    "regular": {
+      "hp": [
+        100,
+        214.320507,
+        348,
+        1107,
+        1837.149967,
+        2772,
+        4454.772721,
+        6142.604775,
+        7560
+      ],
+      "attack": [
+        3,
+        4.852876,
+        6.24,
+        10.8,
+        14.758049,
+        19.26,
+        26.026448,
+        31.42024,
+        36
+      ]
+    },
+    "boss": {
+      "hp": [
+        1000,
+        4768.924653,
+        10640,
+        49400,
+        97696.335653,
+        170300,
+        350499.643366,
+        548115.453883,
+        750000
+      ],
+      "attack": [
+        8,
+        17.145641,
+        24.72,
+        48.15,
+        65.605,
+        86.92,
+        121.995902,
+        151.544657,
+        178.26087
+      ]
+    },
+    "classFactors": {
+      "small": {
+        "hp": 0.8,
+        "attack": 0.85
+      },
+      "medium": {
+        "hp": 1,
+        "attack": 1
+      },
+      "large": {
+        "hp": 1.45,
+        "attack": 1.2
+      }
+    }
+  },
+  "stageOverrides": {
+    "195": {
+      "enemies": {
+        "battle-boss-38": {
+          "attack": 0.85
+        }
+      }
+    },
+    "200": {
+      "enemies": {
+        "battle-boss-40": {
+          "hp": 1.2,
+          "attack": 1.15
+        }
+      }
+    }
+  },
+  "parameters": {
+    "scale": 0.07,
+    "movementBase": 0.12,
+    "speedMultiplier": {
+      "small": 1.15,
+      "medium": 1,
+      "large": 0.8,
+      "boss": 0.7
+    },
+    "stopGap": 0.005,
+    "basicGap": 0.012,
+    "basicInterval": {
+      "small": 2.6,
+      "medium": 2.8,
+      "large": 3.2,
+      "boss": 2.8
+    },
+    "basicCoefficient": 1,
+    "dr": [
+      1,
+      0.5,
+      0.25,
+      0
+    ],
+    "recovery": 5,
+    "decoyHpRatio": 1,
+    "playerX": 0.5,
+    "playerY": 0.85,
+    "enemySkillCooldownMultiplier": 1.25,
+    "enemySkillDamageMultiplier": 0.85,
+    "bossSlowFactor": 0.4,
+    "repulsionCellSize": 0.12,
+    "repulsionPasses": 2,
+    "repulsionBudget": 0.06,
+    "enemyHealMultiplier": 0.75,
+    "playerHardResistance": 0.25
+  },
+  "geometry": {
+    "radiusByClass": {
+      "player": 0.032,
+      "small": 0.021,
+      "medium": 0.03,
+      "large": 0.04,
+      "boss": 0.06
+    },
+    "movementBase": 0.12,
+    "speedMultiplier": {
+      "small": 1.15,
+      "medium": 1,
+      "large": 0.8,
+      "boss": 0.7
+    },
+    "stopGap": 0.005,
+    "basicGap": 0.012,
+    "repulsionSpeed": 0.06,
+    "repulsionPasses": 2,
+    "gridCell": 0.12
+  },
+  "stageRoster": {
+    "path": "study3-bf/candidate-roster.json",
+    "sha256": "06ec026d08f7d8a498b8e98feda95494a46d48d18fbefae18d1180b4d4645bdb",
+    "gitBlob": "0d587dffdd99547a9e69a08284b74c05b9ecf905",
+    "status": "唯一正式200關波次／座標／敵人名單資料。檔名承接歷史研究以保護重現；以本入口選定C數值。"
+  },
+  "enemyAbilities": {
+    "path": "../../enemy-ability/battle-enemy-ability-candidates.json",
+    "sha256": "93079ccfe57cb02ac99bb8486b30406244d459a30f60e3d84e22122be9ab20a2",
+    "gitBlob": "968ffe6d407f9fec63a61d805730476e6b7a3d7b",
+    "groups": 80,
+    "skillSlots": 177,
+    "itemSlots": 23
+  },
+  "abilityNumerics": {
+    "path": "../battle-integrated-candidates.json",
+    "sha256": "f5f01dc2194f55f9ea9ec934e86a88a99c5f0b5a96742f36b30c59d98ffac3af",
+    "gitBlob": "9fbfbf2659bdee76d2a6fdf0ecfb1bbafd5d0be4",
+    "scope": "既有已採納研究數值與正式效果；不改原矩陣或技能道具機制"
+  },
+  "statistics": {
+    "stages": 200,
+    "regular": 160,
+    "boss": 40,
+    "plannedEnemies": 9772,
+    "waves": 1052,
+    "regularInRegularStages": 8986,
+    "regularInBossStages": 746,
+    "bossCount": 40
+  },
+  "timing": {
+    "regularLimitGameSeconds": 120,
+    "bossLimitGameSeconds": 180,
+    "minimumClearTime": null,
+    "spawn": "有限預定波；合法清場提前下一邏輯步，未清按原定時間/個別觸發; 末王200前波清場後才登場，不固定90秒",
+    "win": "當刻合法事件結清後玩家存活且全部預定敵已生成且死亡；同死敗；末刻合法全滅勝，否則逾時敗"
+  },
+  "statCalculation": "逐段幾何插值；依類別與個別敵倍率各乘一次；HP取最近整數且至少1，ATK取4位小數。王200 900000/205已含個別倍率，請勿重乘。",
+  "finalStage": {
+    "regularMediumHP": 7560,
+    "regularMediumATK": 36,
+    "bossId": "battle-boss-40",
+    "bossHP": 900000,
+    "bossATK": 205,
+    "includesStageOverrides": true
+  },
+  "researchPrecision": {
+    "path": "precision-contract.json",
+    "validatedModelSha256": "7fb20ef3c59ec964ee3ad4cb5380929854851ca34b14e2cfaaa624d4de1879f2",
+    "sourceHash": "7b7f424dfb77c7f1f49cf9135ca30223b6ecde238a869f65706ba2f5e336fdf2",
+    "note": "研究step不直接定成正式引擎固定步長；未決與13A承接見第7/8批路線圖。 驗證指紋固定在f70374c原研究證據，結案更新玩法/數值與契約文字可能使catalog集合指紋不同，不得偽稱新指紋實測或快取；未重跑。"
+  },
+  "evidence": "study3-bf/endgame/final-c/README.md"
+}
