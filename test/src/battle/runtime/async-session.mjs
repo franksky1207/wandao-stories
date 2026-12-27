@@ -1,8 +1,8 @@
 // Async facade; worker use changes scheduling, never authoritative results.
 // No transparent restart after an active worker fails (would duplicate events).
-import {createBattleSession} from '../engine/model.mjs';
-function direct(input){
- const s=createBattleSession(input);
+import {createDevelopmentBattleSession} from './development-session.mjs';
+async function direct(input){
+ const s=await createDevelopmentBattleSession(input);
  let disposed=false,lastResult=null,busy=false;
  const initial={snapshot:s.snapshot(),events:s.drainEvents()};
  return {backend:'direct',initial,result:()=>lastResult,async advanceTo(target,options={}){
@@ -29,6 +29,6 @@ export async function createAsyncBattleSession(input,{preferWorker=true,WorkerCl
   try{initial=await Promise.race([rpc('init',{input}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('authority worker initialization timeout')),initTimeoutMs);})]);}finally{clearTimeout(timer);}
   return {backend:'worker',initial,result:()=>lastResult,async advanceTo(target,options={}){const v=await rpc('advance',{target,options});if(v.result)lastResult=v.result;return v;},dispose(){if(disposed)return;fail(Error('authority session disposed'));}};
  }catch(e){
-  fail(e);const d=direct(input);d.workerInitError=e?.message??String(e);return d;
+  fail(e);const d=await direct(input);d.workerInitError=e?.message??String(e);return d;
  }
 }

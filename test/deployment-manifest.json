@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "bbc643e4344ed0556f96ccc65cfc66a7213feec3",
+  "sourceCommit": "5e5ff8de63179a6f41e84496c94a277fe117cd51",
   "stage": "AV2",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/bbc643e4344ed0556f96ccc65cfc66a7213feec3/",
-  "generatedAt": "2026-12-27T13:06:57.071Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/5e5ff8de63179a6f41e84496c94a277fe117cd51/",
+  "generatedAt": "2026-12-27T13:29:53.382Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "files": [
     {
@@ -41,7 +41,7 @@
     {
       "path": "release-info.json",
       "bytes": 442,
-      "sha256": "1e079faee8b8ad83ed2bc01cb579b33d58f3a031bb98b7158fe6613ddb16f811"
+      "sha256": "aba4b2e2e2754a4bb1f272524d64565bc7abed40969a4a39422b3b5f35c88ab0"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -129,6 +129,11 @@
       "sha256": "e11e276678d85bb2e33930c81110bca67d34537c73abf6bdf2543943dc360601"
     },
     {
+      "path": "src/battle/engine/visual-observation-model.generated.mjs",
+      "bytes": 42125,
+      "sha256": "9c5de885274e31952707036bfee01961270cc2194b9ef5e50c2a158a4627d3ca"
+    },
+    {
       "path": "src/battle/presentation/actor-motion.mjs",
       "bytes": 2719,
       "sha256": "0add7b9429bc65bfb8fe73940550965213b3dd30b9a6bdfd55be2669ad1621d1"
@@ -190,18 +195,23 @@
     },
     {
       "path": "src/battle/runtime/async-session.mjs",
-      "bytes": 2627,
-      "sha256": "3dd88e332945a5a837bfd3a72c4ce66035c392ff7cec535754677de35b165a62"
+      "bytes": 2673,
+      "sha256": "4539bfcc66f0a9c4176a65e2ab856d95d898484eab8cb7958797a57c0465b92f"
+    },
+    {
+      "path": "src/battle/runtime/development-session.mjs",
+      "bytes": 903,
+      "sha256": "a6ab914bf00b8e21f62b699aa48af537d363b36079c2b955547b9e8e4b328684"
     },
     {
       "path": "src/battle/runtime/presentation-bridge.mjs",
-      "bytes": 15698,
-      "sha256": "d42fd77dcf15fd9dde8d0c4898b24ce1e1626253142669d5e30e0667be1e76ec"
+      "bytes": 15983,
+      "sha256": "57c99680633173698726ad485fc91059d8cb431abb68777ea5de6520bfd6f75d"
     },
     {
       "path": "src/battle/runtime/session-worker.mjs",
-      "bytes": 1056,
-      "sha256": "6c24bfe19cc0bf3070a6f0e9d1517c4590fc0d43430f49eb035e4c5de6dba1d6"
+      "bytes": 1096,
+      "sha256": "4deeced550c234ec9b81becfaa534fa2f441a43b08ae3d36ed34cda077688d7f"
     },
     {
       "path": "web/development-center/app.mjs",
@@ -220,18 +230,18 @@
     },
     {
       "path": "web/development-center/battle-workshop.css",
-      "bytes": 18114,
-      "sha256": "d0481e1c33ae5fc8d28162adc57693400043d3a2ce263aae88ceca14757d6c18"
+      "bytes": 18773,
+      "sha256": "693eb780d188e76cde16f07c91702dfbff6ef24187cac84e9d5e53523cb1cd3c"
     },
     {
       "path": "web/development-center/battle-workshop.mjs",
-      "bytes": 78601,
-      "sha256": "0c48cce125a63249e71265bc1889cb5410f3420a9b4a2a1ef09ac2f08ba3d5f1"
+      "bytes": 83038,
+      "sha256": "f18abe41d7f37acac8e5a30dc1bb7b768ee16c640d801ea6c984816338c823b2"
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 19045,
-      "sha256": "e6dbe92cdfe65866a948de46500f7457d607192a1b7cd8bfd015943f2e5a3ac5"
+      "bytes": 19101,
+      "sha256": "17c2d7f33ab837c0750eccf44ce33559a405ea31272e3a7e2a50899311785f08"
     },
     {
       "path": "web/development-center/prototype.mjs",
@@ -239,9 +249,14 @@
       "sha256": "2b7d3489f35c054477147d23dfa772908cb74a5a02da08408a95c65a39499c88"
     },
     {
+      "path": "web/development-center/quick-observation-profiles.mjs",
+      "bytes": 23271,
+      "sha256": "7afeed82b72cc15a7208439b84b2fc018dba0f9d14dc3b23d1152b20d5b66130"
+    },
+    {
       "path": "web/development-center/release-info.json",
       "bytes": 442,
-      "sha256": "1e079faee8b8ad83ed2bc01cb579b33d58f3a031bb98b7158fe6613ddb16f811"
+      "sha256": "aba4b2e2e2754a4bb1f272524d64565bc7abed40969a4a39422b3b5f35c88ab0"
     },
     {
       "path": "web/development-center/studio.css",
