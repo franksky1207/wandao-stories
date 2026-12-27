@@ -34,7 +34,7 @@ const previewNames={representative:'高風險代表樣本',nominal:'名目合法
 const previewName=p=>previewNames[p.previewKind]||(typeOf(p)==='system'?'系統事件':'合成呈現樣本');
 const moduleNames=MODULES;
 const glyphs={V01:'➶',V02:'◉',V03:'ϟ',V04:'⟐',V05:'✺',V06:'▧',V07:'✚',V08:'✧',V09:'♟',V10:'✿',V11:'↔',V12:'✹',V13:'◇',V14:'⬡',V15:'✦',V16:'◈'};
-const state={view:'home',active:profiles.find(p=>p.id==='01A-IV')?.id||profiles[0]?.id||'',combo:[],mode:'single',loop:false,paused:false,renderer:null,fixture:null,battleIndex:null,assetsLoaded:null,serial:0,bgm:null,bgmToken:0,mobileFilterOpen:false};
+const state={view:'home',active:profiles.find(p=>p.id==='01A-I')?.id||profiles[0]?.id||'',combo:[],mode:'single',loop:false,paused:false,renderer:null,fixture:null,battleIndex:null,assetsLoaded:null,serial:0,bgm:null,bgmToken:0,mobileFilterOpen:false};
 let resourceError='';
 function setStatus(message='',error=false){$('studio-alert').textContent=message;$('studio-alert').classList.toggle('error',error);}
 function schoolOf(p){return typeof p.school==='object'?(p.school?.name||p.school?.id||''):String(p.school||p.academy||'');}
@@ -57,6 +57,44 @@ function initFilters(){
   $('effects-nav-count').textContent=String(skillItems);
   $('home-profile-count').textContent=skillItems+' 項效果＋'+(profiles.length-skillItems)+' 項系統演出';
 }
+
+// Direct hierarchical selector independent of optional advanced catalogue filters.
+const quickSchoolKey=p=>typeOf(p)==='system'?'SYS':String(p.id).slice(0,2);
+const quickAbilityKey=p=>p.skillId||p.id;
+const quickSchools=[...new Map(profiles.map(p=>[quickSchoolKey(p),schoolOf(p)])).entries()];
+function fillQuickOptions(node,entries,preferred){
+  node.replaceChildren();
+  for(const [value,label] of entries)addOption(node,value,label);
+  node.value=entries.some(([v])=>v===preferred)?preferred:entries[0]?.[0]||'';
+}
+function quickRows(school,ability){
+  return profiles.filter(p=>quickSchoolKey(p)===school&&(!ability||quickAbilityKey(p)===ability));
+}
+function syncQuickSelector(p,{school,ability,tier}={}){
+  school=school??quickSchoolKey(p);ability=ability??quickAbilityKey(p);tier=tier??tierOf(p);
+  fillQuickOptions($('quick-school'),quickSchools.map(([id,name])=>[id,id==='SYS'?'系統演出':id+'．'+name]),school);
+  const rows=quickRows($('quick-school').value);
+  const abilities=[...new Map(rows.map(x=>[quickAbilityKey(x),(typeOf(x)==='item'?'道具｜':typeOf(x)==='system'?'':'技能｜')+x.name])).entries()];
+  fillQuickOptions($('quick-ability'),abilities,ability);
+  const choices=quickRows($('quick-school').value,$('quick-ability').value);
+  const tiers=choices.map(x=>[tierOf(x),tierOf(x)?tierOf(x)+' 階':'不分階級']);
+  fillQuickOptions($('quick-tier'),tiers,tier);
+  $('quick-tier').disabled=tiers.length<2;
+  return choices.find(x=>tierOf(x)===$('quick-tier').value);
+}
+async function changeQuick(level){
+  const current=getProfile(state.active)||profiles[0];
+  const school=$('quick-school').value;
+  const ability=level==='school'?'':$('quick-ability').value;
+  const tier=level==='school'||level==='ability'?'':$('quick-tier').value;
+  const next=syncQuickSelector(current,{school,ability,tier});
+  if(!next)return;
+  // Moving to a new effect should show its default representative context rather than
+  // carrying over a forced enemy side or a specialised branch from the previous effect.
+  $('variant').value='';$('actor-side').value='player';
+  return selectProfile(next.id);
+}
+
 function visibleProfiles(){
   const query=$('effect-search').value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean), school=$('school-filter').value, type=$('category-filter').value, tier=$('tier-filter').value,mod=$('module-filter').value,kind=$('preview-kind-filter').value;
   return profiles.filter(p=>(!school||schoolOf(p)===school)&&(!type||typeOf(p)===type)&&(!tier||tierOf(p)===tier)&&(!mod||modulesOf(p).includes(mod))&&(!kind||p.previewKind===kind)&&query.every(q=>profileSearchText(p).includes(q)));
@@ -106,7 +144,7 @@ function profileDetail(){
   $('actor-side').querySelector('option[value="enemy"]').disabled=!enemySupported;if(!enemySupported)$('actor-side').value='player';
 }
 async function selectProfile(id){
-  if(!getProfile(id))return;state.active=id;state.mode='single';profileDetail();updateFilterActive();
+  if(!getProfile(id))return;state.active=id;state.mode='single';profileDetail();syncQuickSelector(getProfile(id));updateFilterActive();
   const row=$('effect-list').querySelector('.active');if(row)row.scrollIntoView({block:'nearest'});
   if(matchMedia('(max-width:860px)').matches)setMobileProfile(false);
   return showFixture({autoplay:true,loop:false});
@@ -284,13 +322,14 @@ async function navigate(){
   if(view==='effects'){
     stopBgm();
     setMobileProfile(!matchMedia('(max-width:860px)').matches);
-    if(matchMedia('(max-width:860px)').matches)setInspector(false);else setInspector(true);
+    setInspector(false);$('advanced-catalog').open=false;
     profileDetail();await showFixture({autoplay:true,loop:false});
   }else{
     state.serial++;state.renderer?.stop();state.renderer?.clear();
     if(view==='audio')await loadBgm();else {stopBgm();if(view==='battle')await loadBattleWorkshop();}
   }
 }
+for(const id of ['quick-school','quick-ability','quick-tier'])$(id).addEventListener('change',()=>changeQuick(id.replace('quick-','')));
 for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter','preview-kind-filter'])$(id).addEventListener(id==='effect-search'?'input':'change',showProfiles);
 $('reset-filters').onclick=()=>{for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter','preview-kind-filter'])$(id).value='';showProfiles();};
 $('profile-toggle').onclick=()=>setMobileProfile(!state.mobileFilterOpen);
@@ -312,8 +351,8 @@ $('clear-combination').onclick=()=>{state.combo=[];renderCombo();};
 $('play-combination').onclick=()=>{if(state.combo.length){state.mode='combined';showFixture({autoplay:true,loop:false});}};
 $('stress-test').onclick=()=>{state.mode='stress';showFixture({autoplay:true,loop:false});};
 window.addEventListener('hashchange',navigate);
-window.addEventListener('keydown',event=>{if(event.key==='/'&&state.view==='effects'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){event.preventDefault();setMobileProfile(true);$('effect-search').focus();}});
+window.addEventListener('keydown',event=>{if(event.key==='/'&&state.view==='effects'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){event.preventDefault();setMobileProfile(true);$('advanced-catalog').open=true;$('effect-search').focus();}});
 window.addEventListener('pagehide',()=>{stopBgm();stopBattleWorkshop();state.renderer?.destroy();});
-initFilters();showProfiles();renderCombo();profileDetail();getReleaseInfo();navigate();setInterval(refreshMetrics,140);
+initFilters();syncQuickSelector(getProfile(state.active));showProfiles();renderCombo();profileDetail();getReleaseInfo();navigate();setInterval(refreshMetrics,140);
 // Safe read-only debug hook for automated workbench verification, not player state.
 window.WandaoDevelopmentCenter={getStats:()=>state.renderer?.getStats()||null,getFixture:()=>state.fixture,getProfiles:()=>profiles.map(({id,name,category,tier,school,previewKind})=>({id,name,category,tier,school,previewKind})),getRelease:()=>({...releaseInfo}),getView:()=>state.view};

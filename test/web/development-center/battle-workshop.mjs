@@ -25,6 +25,15 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const actualSkillId=s=>typeof s==='string'?s.replace(/-(I|II|III|IV)$/,''):s?.id||s?.skillId;
 const exactQualificationHint='學會任一具傷害能力的主動技能後，即可參加校外對戰。';
 const stages=Array.from(listStages()),profiles=Array.from(getLegalProfiles());
+// UI-only quick profiles reuse legal research snapshots; every run still passes the same gate.
+// Representative-200 archived C snapshot stages 100/150; complete profile is research Q-high-1.
+const quickResearchProfiles=[{"id":"career-mid","name":"中期｜技能逐步累積","description":"第100關合法歷史養成快照：51項I階、5項II階主動技，三件I階裝備（僅隔離測試）。","player":{"ranks":{"01A":1,"01B":2,"02A":1,"03A":1,"04A":1,"04B":1,"05A":1,"06A":1,"07A":1,"07B":1,"08A":1,"09A":2,"09B":1,"10A":1,"11A":2,"12A":1,"16A":1,"16B":1,"17B":1,"18A":1,"19A":1,"20A":1,"21A":1,"22A":1,"22B":1,"23A":1,"24A":1,"24B":1,"25A":2,"25B":1,"26A":1,"26B":1,"27A":1,"28A":1,"28B":1,"29A":1,"29B":1,"30A":1,"30B":1,"31A":1,"32A":1,"32B":1,"33A":1,"34A":1,"34B":1,"35A":1,"35B":1,"36A":1,"36B":1,"37A":1,"37B":1,"38A":1,"38B":2,"39A":1,"40A":1,"40B":1},"nonCombatRanks":{"02N":1,"03N":1,"05N":2,"06N":1,"08N":1,"10N":1,"11N":1,"12N":2,"20N":1,"21N":2,"23N":1,"27N":1,"31N":1,"33N":1,"39N":1},"items":[],"equipment":[{"tier":1,"kind":"W","rolls":[{"id":"dmg","q":1.1261330155489955,"main":true},{"id":"boss","q":1.1852515920343316,"main":false}]},{"tier":1,"kind":"A","rolls":[{"id":"hp","q":1.1478232613547208,"main":true},{"id":"hpp","q":1.134263937005676,"main":false}]},{"tier":1,"kind":"X","rolls":[{"id":"cd","q":1.1188899217238024,"main":true},{"id":"area","q":1.155787266607234,"main":false}]}],"spec":"直擊","progress":{"storyByRoute":{"01A":10,"01B":20,"02A":10,"02N":10,"03A":10,"03N":10,"04A":10,"04B":10,"05A":10,"05N":20,"06A":10,"06N":10,"07A":10,"07B":10,"08A":10,"08N":10,"09A":20,"09B":10,"10A":10,"10N":10,"11A":20,"11N":10,"12A":10,"12N":20,"13A":10,"13N":10,"14A":10,"14B":10,"15A":10,"15B":10,"16A":10,"16B":10,"17A":10,"17B":10,"18A":10,"18B":10,"19A":10,"19B":10,"20A":10,"20N":20,"21A":10,"21N":20,"22A":10,"22B":10,"23A":10,"23N":20,"24A":10,"24B":10,"25A":20,"25B":10,"26A":10,"26B":10,"27A":10,"27N":20,"28A":10,"28B":10,"29A":10,"29B":10,"30A":10,"30B":10,"31A":20,"31N":20,"32A":10,"32B":10,"33A":10,"33N":10,"34A":10,"34B":10,"35A":10,"35B":10,"36A":10,"36B":10,"37A":10,"37B":10,"38A":10,"38B":20,"39A":10,"39N":10,"40A":10,"40B":10},"attainedStudy":{"推理":137,"感知":126,"操控":124,"構造":92,"轉化":125,"生命":124,"精神":36,"時序":141,"協調":66,"策略":64}}}},{"id":"career-late","name":"後期｜多技能與裝備","description":"第150關合法歷史養成快照：34項II階、30項III階主動技，9道具、三件II階裝備（僅隔離測試）。","player":{"ranks":{"01A":3,"01B":3,"02A":3,"03A":3,"04A":2,"04B":2,"05A":2,"06A":3,"07A":3,"07B":3,"08A":3,"09A":3,"09B":3,"10A":2,"11A":3,"12A":3,"13A":2,"14A":2,"14B":2,"15A":2,"15B":2,"16A":2,"16B":2,"17A":2,"17B":3,"18A":2,"18B":2,"19A":3,"19B":2,"20A":2,"21A":3,"22A":3,"22B":2,"23A":2,"24A":3,"24B":2,"25A":3,"25B":2,"26A":2,"26B":3,"27A":2,"28A":2,"28B":2,"29A":3,"29B":3,"30A":3,"30B":2,"31A":2,"32A":2,"32B":3,"33A":2,"34A":3,"34B":3,"35A":2,"35B":2,"36A":3,"36B":3,"37A":3,"37B":2,"38A":3,"38B":3,"39A":2,"40A":2,"40B":2},"nonCombatRanks":{"02N":3,"03N":3,"05N":3,"06N":3,"08N":3,"10N":3,"11N":3,"12N":3,"13N":2,"20N":2,"21N":3,"23N":2,"27N":2,"31N":2,"33N":3,"39N":2},"items":["01D","02D","03D","06D","07D","08D","09D","11D","12D"],"equipment":[{"tier":2,"kind":"W","rolls":[{"id":"dmg","q":1.152188564244682,"main":true},{"id":"typ","q":1.1311680019744688,"main":false},{"id":"crit","q":1.1934242373868087,"main":false}]},{"tier":2,"kind":"A","rolls":[{"id":"hp","q":1.1075510542045832,"main":true},{"id":"hpp","q":1.1261021015552648,"main":false},{"id":"regen","q":1.2396137154918554,"main":false}]},{"tier":2,"kind":"X","rolls":[{"id":"cd","q":1.102487829407787,"main":true},{"id":"reach","q":1.1133828216824764,"main":false},{"id":"dur","q":1.224822699170275,"main":false}]}],"spec":"直擊","progress":{"storyByRoute":{"01A":30,"01B":30,"02A":30,"02N":30,"03A":30,"03N":30,"04A":30,"04B":30,"05A":30,"05N":30,"06A":30,"06N":30,"07A":30,"07B":30,"08A":30,"08N":30,"09A":30,"09B":30,"10A":30,"10N":30,"11A":30,"11N":30,"12A":30,"12N":30,"13A":30,"13N":30,"14A":30,"14B":30,"15A":30,"15B":30,"16A":30,"16B":30,"17A":30,"17B":30,"18A":30,"18B":30,"19A":30,"19B":30,"20A":30,"20N":30,"21A":30,"21N":30,"22A":30,"22B":30,"23A":30,"23N":30,"24A":30,"24B":30,"25A":30,"25B":30,"26A":30,"26B":30,"27A":30,"27N":30,"28A":30,"28B":30,"29A":30,"29B":30,"30A":30,"30B":30,"31A":30,"31N":30,"32A":30,"32B":30,"33A":30,"33N":30,"34A":30,"34B":30,"35A":30,"35B":30,"36A":30,"36B":30,"37A":30,"37B":30,"38A":30,"38B":30,"39A":30,"39N":30,"40A":30,"40B":30,"01D":40,"02D":40,"03D":40,"04D":40,"05D":40,"06D":40,"07D":40,"08D":40,"09D":40,"10D":40,"11D":40,"12D":40,"13D":40,"14D":40,"15D":40},"attainedStudy":{"推理":371,"感知":379,"操控":371,"構造":282,"轉化":364,"生命":364,"精神":209,"時序":431,"協調":265,"策略":229}}}},{"id":"career-complete","name":"完全體｜全IV階高品質裝備","description":"合法研究範本 Q-high-1：64主動技與16非戰鬥技能全IV階、40道具、三件IV階高品質裝備；不是正式玩家持有或通關保證。","player":{"ranks":{"01A":4,"01B":4,"02A":4,"03A":4,"04A":4,"04B":4,"05A":4,"06A":4,"07A":4,"07B":4,"08A":4,"09A":4,"09B":4,"10A":4,"11A":4,"12A":4,"13A":4,"14A":4,"14B":4,"15A":4,"15B":4,"16A":4,"16B":4,"17A":4,"17B":4,"18A":4,"18B":4,"19A":4,"19B":4,"20A":4,"21A":4,"22A":4,"22B":4,"23A":4,"24A":4,"24B":4,"25A":4,"25B":4,"26A":4,"26B":4,"27A":4,"28A":4,"28B":4,"29A":4,"29B":4,"30A":4,"30B":4,"31A":4,"32A":4,"32B":4,"33A":4,"34A":4,"34B":4,"35A":4,"35B":4,"36A":4,"36B":4,"37A":4,"37B":4,"38A":4,"38B":4,"39A":4,"40A":4,"40B":4},"nonCombatRanks":{"02N":4,"03N":4,"05N":4,"06N":4,"08N":4,"10N":4,"11N":4,"12N":4,"13N":4,"20N":4,"21N":4,"23N":4,"27N":4,"31N":4,"33N":4,"39N":4},"items":["01D","02D","03D","04D","05D","06D","07D","08D","09D","10D","11D","12D","13D","14D","15D","16D","17D","18D","19D","20D","21D","22D","23D","24D","25D","26D","27D","28D","29D","30D","31D","32D","33D","34D","35D","36D","37D","38D","39D","40D"],"spec":"直擊","progress":{"storyByRoute":{"01A":40,"01B":40,"02A":40,"03A":40,"04A":40,"04B":40,"05A":40,"06A":40,"07A":40,"07B":40,"08A":40,"09A":40,"09B":40,"10A":40,"11A":40,"12A":40,"13A":40,"14A":40,"14B":40,"15A":40,"15B":40,"16A":40,"16B":40,"17A":40,"17B":40,"18A":40,"18B":40,"19A":40,"19B":40,"20A":40,"21A":40,"22A":40,"22B":40,"23A":40,"24A":40,"24B":40,"25A":40,"25B":40,"26A":40,"26B":40,"27A":40,"28A":40,"28B":40,"29A":40,"29B":40,"30A":40,"30B":40,"31A":40,"32A":40,"32B":40,"33A":40,"34A":40,"34B":40,"35A":40,"35B":40,"36A":40,"36B":40,"37A":40,"37B":40,"38A":40,"38B":40,"39A":40,"40A":40,"40B":40,"02N":40,"03N":40,"05N":40,"06N":40,"08N":40,"10N":40,"11N":40,"12N":40,"13N":40,"20N":40,"21N":40,"23N":40,"27N":40,"31N":40,"33N":40,"39N":40,"01D":40,"02D":40,"03D":40,"04D":40,"05D":40,"06D":40,"07D":40,"08D":40,"09D":40,"10D":40,"11D":40,"12D":40,"13D":40,"14D":40,"15D":40,"16D":40,"17D":40,"18D":40,"19D":40,"20D":40,"21D":40,"22D":40,"23D":40,"24D":40,"25D":40,"26D":40,"27D":40,"28D":40,"29D":40,"30D":40,"31D":40,"32D":40,"33D":40,"34D":40,"35D":40,"36D":40,"37D":40,"38D":40,"39D":40,"40D":40},"attainedStudy":{"推理":1080,"時序":1080,"感知":1080,"轉化":1080,"操控":1080,"構造":1080,"策略":1080,"生命":1080,"協調":1080,"精神":1080}},"equipment":[{"kind":"W","tier":4,"lines":[{"id":"dmg","main":true,"baseline":0.25,"value":0.3110731261202785},{"id":"crit","main":false,"baseline":0.0625,"value":0.07265879489484808},{"id":"dmg","main":false,"baseline":0.125,"value":0.14046258690451216},{"id":"boss","main":false,"baseline":0.22499999999999998,"value":0.25947675650441193},{"id":"mob","main":false,"baseline":0.1875,"value":0.22664921152748352}]},{"kind":"A","tier":4,"lines":[{"id":"hp","main":true,"baseline":500,"value":612.4095721103428},{"id":"regen","main":false,"baseline":0.0045,"value":0.0053316423531018274},{"id":"onkill","main":false,"baseline":0.01875,"value":0.02146463672361942},{"id":"hpp","main":false,"baseline":0.15,"value":0.17991769754398915},{"id":"dodge","main":false,"baseline":0.0625,"value":0.07230126486555111}]},{"kind":"X","tier":4,"lines":[{"id":"qty","main":true,"baseline":1.1500000000000001,"value":1.3001992801988067},{"id":"qty","main":false,"baseline":0.5750000000000001,"value":0.6768464676444372},{"id":"cd","main":false,"baseline":0.1375,"value":0.1613470325092469},{"id":"reach","main":false,"baseline":0.17500000000000002,"value":0.20495483734311756},{"id":"speed","main":false,"baseline":0.3,"value":0.31409166297456764}]}]}}];
+for(const p of quickResearchProfiles){const checked=validateDebugBuild(p.player);if(!checked.ok||!checked.eligible)throw Error('不合法快速測試範本 '+p.id);profiles.push(p);}
+const quickProfileIds=['starter','career-mid','career-late','career-complete'];
+// Living module stores advanced test choices only for route transitions. Three basic UI preferences
+// can persist in the current tab's isolated sessionStorage; never store player data or authority.
+const testPreferenceKey='wandao.development-center.battle-ui.v1';
+let lastWorkshopSettings=null;
 const debugEnemies=Array.from(listDebugEnemyChoices()),debugEnemyMap=new Map(debugEnemies.map(e=>[e.id,e]));
 const skillFamilies=[...new Map(catalog.skills.map(s=>[s.id,s])).values()];
 const itemMap=new Map(catalog.items.map(x=>[x.id,x]));
@@ -77,15 +86,25 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const setupBody=el('div','battle-setup-body');
   const topControls=el('div','battle-config-grid');
   const stageSel=select('battle-stage',stages.map(s=>[s.stage,'第'+String(s.stage).padStart(3,'0')+'關 · '+(s.bossName||((s.kind==='boss'||s.bossId)?'魔王':'一般戰鬥'))]));
-  const profileSel=select('battle-profile',profiles.map(p=>[p.id,p.name||p.id]));
-  const outfitSel=select('battle-player-outfit',playerAssets.map(a=>[a.id,(a.academy||'00')+' · '+(a.name||a.id)+'（'+((a.gender==='female'||a.id.endsWith('female'))?'女':'男')+'）']));
-  outfitSel.value=state.selectedPlayerAsset;
+  const orderedProfiles=[...quickProfileIds.map(id=>profileById.get(id)),...profiles.filter(p=>!quickProfileIds.includes(p.id))];
+  const profileSel=select('battle-profile',orderedProfiles.map(p=>[p.id,p.id==='starter'?'初期｜入門直擊 I':p.name||p.id]));
+  const outfitSel=select('battle-player-outfit',[['random','每場隨機造型（預設）'],...playerAssets.map(a=>[a.id,(a.academy||'00')+' · '+(a.name||a.id)+'（'+((a.gender==='female'||a.id.endsWith('female'))?'女':'男')+'）'])]);
+  outfitSel.value='random';
   const seedField=input('battle-seed','number',{min:'0',max:'4294967295',step:'1',value:'',placeholder:'自動獨立種子'});
   const fixedSeed=createCheck('battle-fixed-seed','重試使用指定種子',false);
-  topControls.append(lbl('正式關卡（開發可任選）',stageSel),lbl('測試養成範本',profileSel),lbl('戰鬥造型（不影響數值）',outfitSel),lbl('種子（留白則獨立抽選）',seedField));
+  topControls.append(lbl('選擇關卡（1–200）',stageSel),lbl('測試戰力',profileSel),lbl('角色造型',outfitSel));
+  const quickStages=el('div','battle-quick-stages');quickStages.id='battle-quick-stages';quickStages.setAttribute('aria-label','快速跳至代表關卡');
+  quickStages.append(el('span','battle-quick-label','快速關卡'));
+  for(const n of [1,5,25,50,75,100,125,150,175,198,200]){const b=btn('battle-stage-quick-'+n,String(n));b.dataset.stage=String(n);b.onclick=()=>{stageSel.value=String(n);stageSel.onchange();};quickStages.append(b);}
+  const advanced=el('details','battle-custom battle-advanced');advanced.id='battle-advanced';advanced.append(el('summary','','進階設定與除錯（選用）'));
+  const advancedBasics=el('div','battle-config-grid battle-advanced-grid');
+  advancedBasics.append(lbl('種子（留白則獨立抽選）',seedField));
+  const advancedNotice=el('p','battle-note','展開可選額外戰力範本、自訂技能／道具／裝備／敵人、固定種子及時間精度。全部仍由正式共用守門驗證。');
+  function syncProfileOptions(){for(const o of profileSel.options)o.hidden=!advanced.open&&!quickProfileIds.includes(o.value)&&o.value!==profileSel.value;}
+  advanced.ontoggle=syncProfileOptions;syncProfileOptions();
   const setupMeta=el('div','battle-setup-meta');const stageInfo=el('p','battle-note','');stageInfo.id='battle-stage-info';
   const buildInfo=el('p','battle-note','');buildInfo.id='battle-profile-info';
-  setupMeta.append(stageInfo,buildInfo,fixedSeed.l);
+  setupMeta.append(stageInfo,buildInfo);const advancedState=el('p','battle-note battle-advanced-state','');advancedState.id='battle-advanced-state';advancedState.hidden=true;setupMeta.append(advancedState);
   const configure=el('details','battle-custom');configure.id='battle-custom';
   const customSummary=el('summary','','自訂技能、道具及裝備（開發除錯）');configure.append(customSummary);
   const customBody=el('div','battle-custom-body');
@@ -131,9 +150,9 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const enemyValidation=el('p','battle-note enemy-config-message','未啟用時使用正式關卡C數值、波次及80組敵方能力配置。');enemyValidation.id='battle-enemy-config-validation';
   enemyConfigArea.append(el('p','battle-note','覆寫只存在本次隔離場次，使用相同正式引擎；不得更動正式C配置或正式玩家進度。選擇既有敵人或能力後，由權威gate驗證敵方技能數、階級、道具依存與真實波次合法性。'),replaceGrid,lbl('覆寫能力的對象（本場實際存在）',overrideTarget),enemySkillOverride.l,enemyItemOverride.l,abilityGrid,enemyValidation);
   enemyDebug.append(el('p','battle-note','預設完全承接正式C。只有明確勾選才允許測試覆寫。'),enemyEnable.l,enemyConfigArea);
-  setupBody.append(topControls,setupMeta,rosterDetails,lbl('時間精度（僅測試工具，正式研究候選不可擅改）',precision),configure,enemyDebug);setup.append(setupBody);
+  advanced.append(advancedNotice,advancedBasics,fixedSeed.l,lbl('時間精度（僅測試工具，正式研究候選不可擅改）',precision),rosterDetails,configure,enemyDebug);setupBody.append(topControls,quickStages,setupMeta,advanced);setup.append(setupBody);
   const eligibility=el('div','battle-eligibility');eligibility.id='battle-eligibility';eligibility.setAttribute('role','status');eligibility.setAttribute('aria-live','polite');
-  const setupActions=el('div','battle-start-row');const begin=btn('battle-begin','▶ 開始正式引擎測試',true), retry=btn('battle-retry','↻ 免費重試'), abandon=btn('battle-abandon','離開場次');
+  const setupActions=el('div','battle-start-row');const begin=btn('battle-begin','▶ 開始測試',true), retry=btn('battle-retry','↻ 重試同關'), abandon=btn('battle-abandon','返回設定');
   retry.disabled=true;abandon.disabled=true;setupActions.append(begin,retry,abandon);
   const battleStatus=el('p','battle-note battle-status','待開始；測試不會授予正式通關。');battleStatus.id='battle-workshop-status';battleStatus.setAttribute('role','status');
   container.append(setup,eligibility,setupActions,battleStatus);
@@ -180,7 +199,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     for(const w of encounter.waves)for(const a of w.actors){let r=rows.get(a.enemyId);if(!r){r={id:a.enemyId,hp:a.hp,attack:a.attack,count:0};rows.set(a.enemyId,r);}r.count++;}
     for(const info of rows.values()){const enemy=enemyMap.get(info.id);const card=el('div','battle-roster-card');card.append(el('strong','',(enemy?.name||info.id)+' × '+info.count),el('span','','HP '+fmt(info.hp)+' · ATK '+fmt(info.attack)));const skills=(enemy?.skills||[]).map(x=>skillName(x.id||x.skillId||x)+' '+tierName(x.tier||x.rank));const items=(enemy?.items||[]).map(x=>skillName(x.id||x));card.append(el('small','',(skills.length?'技能：'+skills.join('、'):'')+(items.length?'｜道具：'+items.join('、'):'')));rosterBody.append(card);}
     rosterBody.append(el('p','battle-note','上列依正式 encounters 與敵方能力配置讀取，不修改 C 數值與敵人技能。')); }
-  function updateSetupMeta(){const stage=stageMeta(),profile=currentProfile();stageInfo.textContent=stageDescription(stage);buildInfo.textContent=state.custom?'自訂除錯配置；不聲稱真實養成路徑或正式玩家所有權。':(profile.description||profile.name||'合法測試範本，非目前真實玩家存檔。');if(rosterDetails.open)renderRoster();}
+  function updateSetupMeta(){const stage=stageMeta(),profile=currentProfile();stageInfo.textContent=stageDescription(stage);buildInfo.textContent=state.custom?'自訂除錯配置；不聲稱真實養成路徑或正式玩家所有權。':(profile.description||profile.name||'合法測試範本，非目前真實玩家存檔。');for(const b of quickStages.querySelectorAll('button[data-stage]'))b.setAttribute('aria-pressed',String(b.dataset.stage===String(stage.stage)));if(rosterDetails.open)renderRoster();}
   function debugEnemyConfig(){
     if(!enemyEnable.i.checked)return null;
     const out={enabled:true};
@@ -216,12 +235,14 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     syncEnemyAbilityControls({reset:reset||overrideTarget.value!==old});
   }
   function checkBuild(){
+    const advancedFlags=[state.custom?'自訂玩家':null,enemyEnable.i.checked?'敵方覆寫':null,precision.value?'時間步長 '+precision.value+'s':null,fixedSeed.i.checked?'固定種子':null,!quickProfileIds.includes(profileSel.value)?'進階範本':null].filter(Boolean);
+    advancedState.hidden=advancedFlags.length===0;advancedState.textContent=advancedFlags.length?'目前啟用進階設定：'+advancedFlags.join('／'):'';
     let result;try{result=validateDebugBuild(playerInput());}catch(e){result={ok:false,eligible:false,error:e.message};}
     state.checked=result;
     const enemyOk=checkEnemyConfig();
     const ok=Boolean(result.ok&&result.eligible&&enemyOk);
     eligibility.classList.toggle('eligible',ok);eligibility.classList.toggle('ineligible',!ok);
-    eligibility.textContent=ok?'可參戰｜此配置經共用守門確認可造成傷害（僅開發測試）；資格不代表可通關。':(!result.ok?('配置未通過驗證：'+(result.error||result.hint||'請核對正式階級、道具與裝備。')+' '+exactQualificationHint):(!result.eligible?exactQualificationHint:'敵方除錯覆寫未通過權威驗證，請修正或解除啟用。'));
+    eligibility.textContent=ok?'可開始挑戰（測試不影響正式進度）。':(!result.ok?('配置未通過驗證：'+(result.error||result.hint||'請核對正式階級、道具與裝備。')+' '+exactQualificationHint):(!result.eligible?exactQualificationHint:'敵方除錯覆寫未通過權威驗證，請修正或解除啟用。'));
     begin.disabled=state.running||state.lockedConfig||!ok;return result;
   }
   function touchDraft(){if(!state.custom)return;raw.value=JSON.stringify(state.draft,null,2);checkBuild();}
@@ -266,7 +287,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   }
   function renderDraft(){if(!state.draft)return;specSel.value=state.draft.spec;renderRankGrid();renderItemGrid();renderNonRanks();renderGear();raw.value=JSON.stringify(state.draft,null,2);checkBuild();}
   function resetDraft(){state.draft=cleanDraft(currentProfile().player);renderDraft();}
-  function lockSetup(yes){state.lockedConfig=yes;for(const c of setupBody.querySelectorAll('input,select,button,textarea'))c.disabled=yes;begin.disabled=yes||!(state.checked?.ok&&state.checked?.eligible);retry.disabled=yes||!state.lastResult;abandon.disabled=!yes;if(!yes){syncEnemyTargets(false);checkBuild();}}
+  function lockSetup(yes){state.lockedConfig=yes;for(const c of setupBody.querySelectorAll('input,select,button,textarea'))c.disabled=yes;begin.disabled=yes||!(state.checked?.ok&&state.checked?.eligible);retry.disabled=yes||!state.lastResult;abandon.disabled=!yes&&!state.lastResult;if(!yes){syncEnemyTargets(false);checkBuild();}}
   function clearBoss(){bossBar.hidden=true;bossToast.hidden=true;}
   function visualResolver(actor){
     let a;if(actor.kind==='player'||actor.team==='player'&&actor.id==='player')a=byAsset.get(state.selectedPlayerAsset);
@@ -290,7 +311,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     resetController();try{state.session?.dispose();}catch(e){console.warn(e);}
     try{state.bridge?.stop();}catch(e){console.warn(e);}
     state.session=null;state.lastSnapshot=null;
-    if(abandonResult){state.lastResult=null;state.done=false;endPanel.hidden=true;endPanel.replaceChildren();clearBoss();placeholder.hidden=false;stageTitle.textContent='尚未進入場次';liveTime.textContent='0:00';}
+    if(abandonResult){state.lastResult=null;state.done=false;state.activeRanks=null;state.activeStageMeta=null;state.activePrecision=null;state.frameCosts=null;fullList.replaceChildren();recentList.textContent='尚未有合法施放事件。';debugStats.replaceChildren();diagLog.replaceChildren();endPanel.hidden=true;endPanel.replaceChildren();clearBoss();placeholder.hidden=false;stageTitle.textContent='尚未進入場次';liveTime.textContent='0:00';}
     pause.disabled=true;resume.disabled=true;abandon.disabled=true;
     lockSetup(false);refreshFrameDiagnostics();
   }
@@ -311,23 +332,26 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     const stage=stageMeta();
     try{
       const seed=getActualSeed(retryRun);
-      const inputData=prepareDebugBattle({profileId:state.profileId,stage:Number(stage.stage),seed,...(precision.value?{step:Number(precision.value)}:{}),...(state.custom?{player:state.draft}:{}),...(enemyEnable.i.checked?{enemyConfig:debugEnemyConfig()}:{})});
+      const uiProfile=currentProfile();
+      const chosenPlayer=state.custom?state.draft:(quickResearchProfiles.some(p=>p.id===uiProfile.id)?uiProfile.player:undefined);
+      const inputData=prepareDebugBattle({profileId:state.profileId,stage:Number(stage.stage),seed,...(precision.value?{step:Number(precision.value)}:{}),...(chosenPlayer?{player:chosenPlayer}:{}),...(enemyEnable.i.checked?{enemyConfig:debugEnemyConfig()}:{})});
       // Factory returns actual legal normalized input and exact formal stage roster.
       // The only session is created from that factory. It advances incrementally below.
-      state.seed=seed;state.session=createBattleSession(inputData);state.stage=Number(stage.stage);state.sframe=0;
+      state.selectedPlayerAsset=outfitSel.value==='random'?(playerAssets[crypto.getRandomValues(new Uint32Array(1))[0]%playerAssets.length]?.id||'battle-player-00-male'):outfitSel.value;
+      state.seed=seed;state.session=createBattleSession(inputData);state.stage=Number(stage.stage);state.activeStageMeta=stage;state.activePrecision=inputData.params?.step??(precision.value||BATTLE_PRECISION_STEP);state.activeRanks=clone(checked.normalized?.ranks||rawRanks(playerInput()));state.sframe=0;
       const snapshot=state.session.snapshot();
       if(!state.renderer){state.renderer=new BattlePresentation(canvas,{showBossWorldBar:false,quality:quality.value,speed:state.speed,damageMode:numbers.value,shake:shake.i.checked,autoStart:false,assetResolver:assetURL});state.renderer.setProfiles(presentationProfiles);}
       if(!state.bridge)state.bridge=createPresentationBridge({renderer:state.renderer,audio,actorVisualResolver:visualResolver});
       state.bridge.setSpeed(state.speed);
       const background=stage.backgroundPath||byAsset.get(stage.backgroundId)?.path;
       const cat=stage.kind==='boss'||stage.bossId?'boss':'general';
-      state.recent=[];state.debugEvents=[];state.done=false;state.lastResult=null;state.lastSnapshot=snapshot;state.lastUiTime=-Infinity;state.target=Number(snapshot.time)||0;state.actualWallMs=0;
+      state.recent=[];state.debugEvents=[];state.done=false;state.lastResult=null;state.lastSnapshot=snapshot;state.lastUiTime=-Infinity;state.target=Number(snapshot.time)||0;state.actualWallMs=0;state.frameCosts={frames:0,authorityMs:0,presentationMs:0,domMs:0,maxBacklog:0};
       clearBoss();placeholder.hidden=true;endPanel.hidden=true;endPanel.replaceChildren();
       stageTitle.textContent='第 '+stage.stage+' 關｜'+(enemyEnable.i.checked?'隔離敵方覆寫':stage.bossName||'一般戰鬥');
       setup.open=false;lockSetup(true);pause.disabled=false;resume.disabled=true;
       // Keep scene header and fixed boss HP below the sticky app bar when setup collapses.
       layout.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
-      battleStatus.textContent='真實正式引擎運行中（'+(enemyEnable.i.checked?'隔離敵方覆寫':'正式C配置')+'，不寫入正式通關）｜seed '+seed+(audioNote?'｜'+audioNote:'');
+      battleStatus.textContent=(enemyEnable.i.checked?'隔離敵方設定測試中':'戰鬥進行中')+'｜不影響正式進度'+(audioNote?'｜'+audioNote:'');
       state.running=true;state.paused=false;state.hiddenPause=false;state.runStartWall=performance.now();state.lastWall=null;
       // Do not await BGM/audio/asset fetch. These operations must never delay authority.
       Promise.resolve(state.bridge.beginBattle(cat,{background,snapshot})).catch(e=>{if(token===state.serial)battleStatus.textContent='呈現資源尚未完整載入，不阻擋權威：'+e.message;});
@@ -350,7 +374,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     if(player&&Number.isFinite(player.hp)&&Number.isFinite(player.maxHp)){hp.max=Math.max(1,player.maxHp);hp.value=clamp(player.hp,0,player.maxHp);playerValue.textContent=fmt(player.hp)+' / '+fmt(player.maxHp);const low=player.hp/player.maxHp<=.25;lowWarning.hidden=!low;square.classList.toggle('low-hp',low);}
     liveTime.textContent=clock(time);
     const boss=(snapshot?.actors||[]).find(a=>a.kind==='boss'&&a.alive!==false&&a.hp>0);
-    if(boss){bossBar.hidden=false;bossName.textContent=visualResolver(boss).name||stageMeta().bossName||'魔王';bossProgress.max=Math.max(1,valnum(boss.maxHp,1));bossProgress.value=clamp(valnum(boss.hp),0,bossProgress.max);bossValue.textContent=fmt(boss.hp)+' / '+fmt(boss.maxHp);}else bossBar.hidden=true;
+    if(boss){bossBar.hidden=false;bossName.textContent=visualResolver(boss).name||(state.activeStageMeta||stageMeta()).bossName||'魔王';bossProgress.max=Math.max(1,valnum(boss.maxHp,1));bossProgress.value=clamp(valnum(boss.hp),0,bossProgress.max);bossValue.textContent=fmt(boss.hp)+' / '+fmt(boss.maxHp);}else bossBar.hidden=true;
     for(const event of events||[]){
       const typ=event.type||event.kind;
       const key=event.skillId||event.effectId;
@@ -359,7 +383,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
         if(activeMap.has(id)){state.recent=state.recent.filter(x=>x.id!==id);state.recent.unshift({id,tier:event.tier??event.rank??event.effectId?.split('-')[1],at:valnum(event.t,time)});state.recent=state.recent.slice(0,8);}
       }
       if(typ==='bossEnter'||typ==='boss-enter'||(typ==='spawn'&&(event.actor?.kind==='boss'||event.kind==='boss'))){
-        bossToast.textContent='魔王登場｜'+(event.name||visualResolver(event.actor||{}).name||stageMeta().bossName||'魔王');bossToast.hidden=false;bossToast.dataset.until=String(time+1.25);
+        bossToast.textContent='魔王登場｜'+(event.name||visualResolver(event.actor||{}).name||(state.activeStageMeta||stageMeta()).bossName||'魔王');bossToast.hidden=false;bossToast.dataset.until=String(time+1.25);
       }
       if(['root','cast','hit','heal','control','death','spawn','bossEnter','boss-enter','summon-end','summonEnd','terminal','end'].includes(typ)){
         state.debugEvents.unshift({time:event.t??event.time??time,type:typ,id:event.itemId||event.skillId||event.effectId||event.actorId||'',target:event.targetId||event.actor?.id||'',amount:event.actual??event.amount,accepted:event.accepted,reason:event.reason});
@@ -371,7 +395,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     state.lastUiTime=time;
     const counts=snapshot?.counts||{};
     const alive=Array.isArray(snapshot?.actors)?snapshot.actors.filter(a=>a.team==='enemy'&&a.alive!==false&&a.hp>0&&(a.kind==='enemy'||a.kind==='boss')).length:null;
-    counters.planned.textContent=fmt(counts.planned??stageMeta().plannedEnemies);
+    counters.planned.textContent=fmt(counts.planned??(state.activeStageMeta||stageMeta()).plannedEnemies);
     counters.spawned.textContent=fmt(counts.spawned??snapshot?.spawned);
     counters.killed.textContent=fmt(counts.killed??snapshot?.killed);
     counters.alive.textContent=fmt(alive);
@@ -379,15 +403,21 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     recentList.replaceChildren();
     if(!state.recent.length)recentList.textContent='尚未有合法施放事件。';
     for(const entry of state.recent){const item=el('div','battle-recent-item');item.append(el('span','',skillName(entry.id)),el('small','',entry.id+(entry.tier?' · '+tierName(entry.tier):'')));const cd=dueMap.get(entry.id);const remaining=Number.isFinite(cd?.remaining)?cd.remaining:Number.isFinite(cd?.due)?Math.max(0,cd.due-time):null;if(remaining!==null)item.append(el('b','',remaining.toFixed(1)+'s'));recentList.append(item);}
-    const ranks=state.checked?.normalized?.ranks||rawRanks(playerInput());
-    fullList.replaceChildren();
-    for(const [id,rank] of Object.entries(ranks||{}).filter(([id])=>activeMap.has(id)).sort(([a],[b])=>a.localeCompare(b))){const row=el('div','battle-monitor-row');row.append(el('span','',id+' · '+skillName(id)+' '+tierName(rank)));const cd=dueMap.get(id);
-      const remaining=Number.isFinite(cd?.remaining)?cd.remaining:Number.isFinite(cd?.due)?Math.max(0,cd.due-time):null;
-      row.append(el('span','',remaining===null?'尚未提供權威冷卻':remaining<=0?'已準備':remaining.toFixed(2)+' 秒'));fullList.append(row);}
-    if(!fullList.children.length)fullList.textContent='尚無合法已習得主動技能。';
+    // A collapsed monitor stays out of the render loop. Opening it reads the latest
+    // actual snapshot via ontoggle; no cooldown, event, or effect is omitted.
+    if(allSkills.open){
+      const ranks=state.activeRanks||state.checked?.normalized?.ranks||rawRanks(playerInput());
+      fullList.replaceChildren();
+      for(const [id,rank] of Object.entries(ranks||{}).filter(([id])=>activeMap.has(id)).sort(([a],[b])=>a.localeCompare(b))){const row=el('div','battle-monitor-row');row.append(el('span','',id+' · '+skillName(id)+' '+tierName(rank)));const cd=dueMap.get(id);
+        const remaining=Number.isFinite(cd?.remaining)?cd.remaining:Number.isFinite(cd?.due)?Math.max(0,cd.due-time):null;
+        row.append(el('span','',remaining===null?'尚未提供權威冷卻':remaining<=0?'已準備':remaining.toFixed(2)+' 秒'));fullList.append(row);}
+      if(!fullList.children.length)fullList.textContent='尚無合法已習得主動技能。';
+    }
     const stats=state.renderer?.getStats?.()||{},bridgeStatus=state.bridge?.getStatus?.()||{};
-    const debugFields=[['seed',state.seed],['權威時間',time.toFixed(3)+'s'],['時間精度',(precision.value||BATTLE_PRECISION_STEP)+'s'],['目標時間',state.target.toFixed(3)+'s'],['追趕差',Math.max(0,state.target-time).toFixed(3)+'s'],['實際 UI RAF FPS',frameDiagnostic().text],['活動效果',fmt(stats.activeEffects)],['音訊狀態',audio?.getStatus?.().playing?'播放':'未播放'],['橋接事件',fmt(bridgeStatus.stats?.consumed??bridgeStatus.consumed??bridgeStatus.eventsConsumed??bridgeStatus.events)]];
-    debugStats.replaceChildren(...debugFields.map(([n,v])=>{const d=el('div');const value=el('strong','',v??'—');if(n==='實際 UI RAF FPS')value.id='battle-observed-fps';d.append(el('span','',n),value);return d;}));
+    const debugFields=[['seed',state.seed],['權威時間',time.toFixed(3)+'s'],['時間精度',(state.activePrecision??(precision.value||BATTLE_PRECISION_STEP))+'s'],['目標時間',state.target.toFixed(3)+'s'],['追趕差',Math.max(0,state.target-time).toFixed(3)+'s'],['實際 UI RAF FPS',frameDiagnostic().text],['活動效果',fmt(stats.activeEffects)],['音訊狀態',audio?.getStatus?.().playing?'播放':'未播放'],['橋接事件',fmt(bridgeStatus.stats?.consumed??bridgeStatus.consumed??bridgeStatus.eventsConsumed??bridgeStatus.events)]];
+    // Stable diagnostics nodes avoid rebuilding the hidden DOM on every authority frame.
+    for(const [n,v] of debugFields){let d=[...debugStats.children].find(el=>el.dataset.metric===n);if(!d){d=el('div');d.dataset.metric=n;const value=el('strong','',v??'—');if(n==='實際 UI RAF FPS')value.id='battle-observed-fps';d.append(el('span','',n),value);debugStats.append(d);}else d.lastElementChild.textContent=v??'—';}
+    refreshCostDiagnostics();
     if(diagnostics.open){diagLog.replaceChildren(...state.debugEvents.map(e=>el('li','',fmt(e.time)+' · '+e.type+' '+e.id+(e.target?' → '+e.target:'')+(e.amount!=null?' '+fmt(e.amount):'')+(e.accepted===false?'／拒絕 '+(e.reason||''):''))));}
   }
   function frameDiagnostic(){
@@ -400,6 +430,11 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     return meanMs>0?{status:'running',fps:1000/meanMs,meanMs,text:(1000/meanMs).toFixed(1)+' FPS · '+meanMs.toFixed(1)+' ms'}:{status:'measuring',fps:null,meanMs:null,text:'量測中'};
   }
   function refreshFrameDiagnostics(){const v=debugStats.querySelector('#battle-observed-fps');if(v)v.textContent=frameDiagnostic().text;}
+  function refreshCostDiagnostics(){
+    const cost=state.frameCosts;if(!cost||!diagnostics.open)return;
+    const fields=[['計量幀數',cost.frames],['權威運算／快照 ms',cost.authorityMs.toFixed(1)],['橋接／Canvas／音訊路由 ms',cost.presentationMs.toFixed(1)],['介面更新 ms',cost.domMs.toFixed(1)],['最大追趕差 s',cost.maxBacklog.toFixed(3)]];
+    for(const [n,v] of fields){let d=[...debugStats.children].find(el=>el.dataset.metric===n);if(!d){d=el('div');d.dataset.metric=n;d.append(el('span','',n),el('strong','','—'));debugStats.append(d);}d.lastElementChild.textContent=v;}
+  }
   function frame(now){
     if(state.disposed||!state.running||state.paused||!state.session)return;
     const dt=state.lastWall==null?0:Math.max(0,(now-state.lastWall)/1000);state.lastWall=now;
@@ -407,12 +442,17 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     // cannot keep up, continue draining the same integral authority timestamps.
     state.target+=dt*state.speed;
     try{
+      const started=performance.now();
       const update=state.session.advanceTo(state.target,{maxTimestamps:120});
       const snapshot=state.session.snapshot();const events=state.session.drainEvents();
+      const afterAuthority=performance.now();
       state.bridge.consume(events,snapshot,{realDeltaSeconds:dt});
+      const afterPresentation=performance.now();
       if(dt>0){state.frameIntervals.push(dt*1000);if(state.frameIntervals.length>30)state.frameIntervals.shift();}
       observe(events,snapshot,Boolean(update.done));
-      if(update.done){finish();return;}
+      const afterDom=performance.now(),cost=state.frameCosts;
+      if(cost){cost.frames++;cost.authorityMs+=afterAuthority-started;cost.presentationMs+=afterPresentation-afterAuthority;cost.domMs+=afterDom-afterPresentation;cost.maxBacklog=Math.max(cost.maxBacklog,Math.max(0,state.target-snapshot.time));}
+      if(update.done){refreshCostDiagnostics();finish();return;}
       state.raf=requestAnimationFrame(frame);
     }catch(error){state.lastError=error.message;battleStatus.textContent='權威引擎發生錯誤，中止本測試場。'+error.message;console.error(error);stopSession({abandonResult:true});}
   }
@@ -433,6 +473,13 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     const grid=el('div','battle-result-grid'),counts=result?.counts||{};
     for(const [n,v] of [['遊戲時間',fmt(result?.time)+' 秒'],['實際遊玩時間',(state.actualWallMs/1000).toFixed(2)+' 秒'],['已擊殺',fmt(counts.killed)+' / '+fmt(counts.planned)],['剩餘生命',fmt(result?.playerHp)+' / '+fmt(result?.playerMaxHp)]]){const d=el('div');d.append(el('span','',n),el('strong','',v));grid.append(d);}
     endPanel.append(grid);
+    const actions=el('div','battle-result-actions');
+    const resultRetry=btn('battle-result-retry','↻ 重試同關'),resultSetup=btn('battle-result-setup','返回設定'),next=btn('battle-result-next','下一關測試 →',true);
+    resultRetry.onclick=()=>{const prior=state.activeStageMeta?.stage??state.stage;stageSel.value=String(prior);stageSel.onchange();beginRun(true);};
+    resultSetup.onclick=()=>{returnToSetup();};
+    next.disabled=state.stage>=stages.at(-1).stage;
+    next.onclick=()=>{const selected=state.activeStageMeta?.stage??state.stage;if(selected>=stages.at(-1).stage)return;stopSession({abandonResult:true});stageSel.value=String(Number(selected)+1);setup.open=true;stageSel.onchange();beginRun(false);};
+    actions.append(resultRetry,resultSetup,next);endPanel.append(actions);
     const stats=result?.stats||{},c=result?.contributions||{};const sourceKeys=new Set([...Object.keys(stats.damageBySource||{}),...Object.keys(stats.healingBySource||{}),...Object.keys(stats.controlBySource||{}),...Object.keys(c.castsBySource||{}),...Object.keys(c.hitsBySource||{}),...Object.keys(c.killsBySource||{})]);const rows=[...sourceKeys].map(key=>({key,damage:stats.damageBySource?.[key],heal:stats.healingBySource?.[key],control:stats.controlBySource?.[key],healCount:c.healsBySource?.[key],controlCount:c.controlsBySource?.[key],casts:c.castsBySource?.[key],hits:c.hitsBySource?.[key],kills:c.killsBySource?.[key]}));
     const playerKeys=rows.filter(r=>r.key.split('|')[0]==='player');
     const contribution=el('div','battle-contribution');contribution.append(el('h3','','玩家有效傷害、治療、控場（戰後權威統計）'));
@@ -448,21 +495,24 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   function finish(){
     if(state.done||!state.session)return;state.done=true;accumulateWall();
     const result=state.session.result();state.lastResult=result;
-    resetController();state.paused=false;pause.disabled=true;resume.disabled=true;lockSetup(false);retry.disabled=false;abandon.disabled=true;refreshFrameDiagnostics();
+    const endingTarget=state.target;resetController();state.target=endingTarget;state.paused=false;pause.disabled=true;resume.disabled=true;lockSetup(false);retry.disabled=false;abandon.disabled=false;refreshFrameDiagnostics();
     // Terminal event has already been sent to the bridge. No duplicate audio cue or victory logic.
     battleStatus.textContent='正式引擎已輸出終局結果（不保存測試通關）';
     showResults(result);try{state.session.dispose();}catch(e){console.warn(e);}state.session=null;
   }
   function onVisibility(){if(document.hidden&&state.running&&!state.paused)doPause('hidden');else if(!document.hidden&&state.running&&state.hiddenPause)doResume();}
   rosterDetails.ontoggle=()=>{if(rosterDetails.open)renderRoster();};
-  stageSel.onchange=()=>{state.stage=Number(stageSel.value);syncEnemyTargets(false);updateSetupMeta();checkBuild();};
+  allSkills.ontoggle=()=>{if(allSkills.open&&state.lastSnapshot)observe([],state.lastSnapshot,true);};
+  diagnostics.ontoggle=()=>{if(diagnostics.open&&state.lastSnapshot)observe([],state.lastSnapshot,true);};
+  stageSel.onchange=()=>{state.stage=Number(stageSel.value);syncEnemyTargets(false);updateSetupMeta();checkBuild();saveSimplePreferences();};
   enemyEnable.i.onchange=()=>{enemyConfigArea.hidden=!enemyEnable.i.checked;syncEnemyTargets(false);checkBuild();};
   enemyMobSelector.onchange=enemyBossSelector.onchange=()=>{syncEnemyTargets(false);checkBuild();};
   overrideTarget.onchange=()=>{syncEnemyAbilityControls({reset:true});checkBuild();};
   enemySkillOverride.i.onchange=enemyItemOverride.i.onchange=()=>{syncEnemyAbilityControls();checkBuild();};
   for(const c of [...skillRows,...itemRows])c.onchange=checkBuild;
-  profileSel.onchange=()=>{state.profileId=profileSel.value;if(state.custom)resetDraft();updateSetupMeta();checkBuild();};
-  outfitSel.onchange=()=>{state.selectedPlayerAsset=outfitSel.value;};
+  profileSel.onchange=()=>{state.profileId=profileSel.value;if(state.custom)resetDraft();syncProfileOptions();updateSetupMeta();checkBuild();saveSimplePreferences();};
+  outfitSel.onchange=()=>{if(outfitSel.value!=='random')state.selectedPlayerAsset=outfitSel.value;saveSimplePreferences();};
+  precision.onchange=fixedSeed.i.onchange=checkBuild;
   customToggle.i.onchange=()=>{state.custom=customToggle.i.checked;customControls.hidden=!state.custom;if(state.custom)resetDraft();updateSetupMeta();checkBuild();};
   specSel.onchange=()=>{state.draft.spec=specSel.value;touchDraft();};
   skillSearch.oninput=renderRankGrid;itemSearch.oninput=renderItemGrid;restore.onclick=resetDraft;
@@ -471,14 +521,33 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     if(!result.ok){eligibility.textContent='自訂JSON未套用，舊配置保留；驗證失敗：'+(result.error||result.hint||'不合法配置');eligibility.classList.add('ineligible');begin.disabled=true;return;}
     state.draft=cleanDraft(x);renderDraft();
   }catch(error){eligibility.textContent='JSON 格式或配置錯誤：'+error.message;eligibility.classList.add('ineligible');begin.disabled=true;}};
-  begin.onclick=()=>beginRun(false);retry.onclick=()=>beginRun(true);abandon.onclick=()=>{accumulateWall();stopSession({abandonResult:true});battleStatus.textContent='已離開本場。未保存任何局中進度，無週次或資源懲罰。';setup.open=true;};pause.onclick=()=>doPause('manual');resume.onclick=doResume;
+  function returnToSetup(){accumulateWall();stopSession({abandonResult:true});battleStatus.textContent='已返回設定。保留測試選項，不保存局中進度或正式玩家資料。';setup.open=true;setup.scrollIntoView({block:'start',behavior:'instant'});}
+  begin.onclick=()=>beginRun(false);retry.onclick=()=>beginRun(true);abandon.onclick=returnToSetup;pause.onclick=()=>doPause('manual');resume.onclick=doResume;
   speed.onchange=()=>{const v=Number(speed.value);if(v===4){speed.value=String(state.speed);return;}state.speed=[1,2,3].includes(v)?v:1;state.bridge?.setSpeed(state.speed);};
   quality.onchange=()=>state.renderer?.setQuality(quality.value);numbers.onchange=()=>state.renderer?.setDamageMode(numbers.value);shake.i.onchange=()=>state.renderer?.setShakeEnabled(shake.i.checked);
   mute.i.onchange=()=>audio?.setMuted(mute.i.checked);musicVolume.oninput=()=>audio?.setMusicVolume(Number(musicVolume.value)/100);sfxVolume.oninput=()=>audio?.setSfxVolume(Number(sfxVolume.value)/100);
   fullscreen.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await square.requestFullscreen();}catch(e){battleStatus.textContent='全螢幕不支援或無法切換：'+e.message;}};
   document.addEventListener('visibilitychange',onVisibility);
-  audio?.setMusicVolume(.55);audio?.setSfxVolume(.55);
-  syncEnemyTargets(true);updateSetupMeta();checkBuild();
-  const api={getStatus:()=>({running:state.running,paused:state.paused,done:state.done,stage:state.stage,seed:state.seed,target:state.target,snapshot:state.lastSnapshot,result:state.lastResult,error:state.lastError,stats:state.renderer?.getStats?.(),uiFrame:frameDiagnostic(),audio:audio?.getStatus?.()}),getStageList:()=>stages,getProfiles:()=>profiles.map(({id,name,description})=>({id,name,description})),getBuildValidation:()=>state.checked,getEnemyValidation:()=>state.enemyChecked,getEnemyConfig:debugEnemyConfig,dispose(){if(state.disposed)return;state.disposed=true;document.removeEventListener('visibilitychange',onVisibility);state.serial++;resetController();try{state.session?.dispose();}catch{}try{state.bridge?.dispose?.();}catch{}try{state.renderer?.destroy?.();}catch{}try{void Promise.resolve(audio?.dispose()).catch(()=>{});}catch{}if(window.WandaoBattleWorkshop===api)delete window.WandaoBattleWorkshop;}};
+  function rememberWorkshopSettings(){
+    saveSimplePreferences();lastWorkshopSettings={stage:stageSel.value,profile:profileSel.value,outfit:outfitSel.value,seed:seedField.value,fixedSeed:fixedSeed.i.checked,precision:precision.value,custom:state.custom,draft:state.custom?clone(state.draft):null,enemyEnabled:enemyEnable.i.checked,enemyMob:enemyMobSelector.value,enemyBoss:enemyBossSelector.value,overrideTarget:overrideTarget.value,enemySkillOverride:enemySkillOverride.i.checked,enemyItemOverride:enemyItemOverride.i.checked,skills:skillRows.map(r=>r.value),items:itemRows.map(r=>r.value),speed:speed.value,quality:quality.value,numbers:numbers.value,shake:shake.i.checked,mute:mute.i.checked,music:musicVolume.value,sfx:sfxVolume.value};
+  }
+  function saveSimplePreferences(){try{sessionStorage.setItem(testPreferenceKey,JSON.stringify({stage:stageSel.value,profile:quickProfileIds.includes(profileSel.value)?profileSel.value:'starter',outfit:outfitSel.value}));}catch{/* unavailable private/storage mode: defaults still work */}}
+  setupBody.addEventListener('change',saveSimplePreferences);
+  const memory=lastWorkshopSettings;
+  if(memory){
+    stageSel.value=memory.stage;state.stage=Number(stageSel.value);profileSel.value=memory.profile;state.profileId=profileSel.value;syncProfileOptions();outfitSel.value=memory.outfit;seedField.value=memory.seed;fixedSeed.i.checked=memory.fixedSeed;precision.value=memory.precision;
+    state.custom=memory.custom;customToggle.i.checked=memory.custom;customControls.hidden=!memory.custom;
+    if(memory.custom&&memory.draft){state.draft=clone(memory.draft);renderDraft();}
+    enemyEnable.i.checked=memory.enemyEnabled;enemyConfigArea.hidden=!memory.enemyEnabled;enemyMobSelector.value=memory.enemyMob;enemyBossSelector.value=memory.enemyBoss;
+    syncEnemyTargets(true);
+    if([...overrideTarget.options].some(o=>o.value===memory.overrideTarget)){overrideTarget.value=memory.overrideTarget;syncEnemyAbilityControls({reset:true});enemySkillOverride.i.checked=memory.enemySkillOverride;enemyItemOverride.i.checked=memory.enemyItemOverride;skillRows.forEach((r,i)=>r.value=memory.skills[i]||'');itemRows.forEach((r,i)=>r.value=memory.items[i]||'');syncEnemyAbilityControls();}
+    speed.value=memory.speed;state.speed=[1,2,3].includes(Number(memory.speed))?Number(memory.speed):1;speed.value=String(state.speed);quality.value=memory.quality;numbers.value=memory.numbers;shake.i.checked=memory.shake;mute.i.checked=memory.mute;musicVolume.value=memory.music;sfxVolume.value=memory.sfx;
+  }else{
+    try{const p=JSON.parse(sessionStorage.getItem(testPreferenceKey)||'null');if(p&&[...stageSel.options].some(o=>o.value===p.stage))stageSel.value=p.stage;if(p&&quickProfileIds.includes(p.profile))profileSel.value=p.profile;if(p&&[...outfitSel.options].some(o=>o.value===p.outfit))outfitSel.value=p.outfit;}catch{/* invalid/stale test preference: default values */}
+    state.stage=Number(stageSel.value);state.profileId=profileSel.value;syncProfileOptions();syncEnemyTargets(true);
+  }
+  audio?.setMusicVolume(Number(musicVolume.value)/100);audio?.setSfxVolume(Number(sfxVolume.value)/100);audio?.setMuted(mute.i.checked);
+  updateSetupMeta();checkBuild();
+  const api={getStatus:()=>({running:state.running,paused:state.paused,done:state.done,stage:state.stage,seed:state.seed,target:state.target,snapshot:state.lastSnapshot,result:state.lastResult,error:state.lastError,stats:state.renderer?.getStats?.(),uiFrame:frameDiagnostic(),audio:audio?.getStatus?.()}),getStageList:()=>stages,getProfiles:()=>profiles.map(({id,name,description})=>({id,name,description})),getBuildValidation:()=>state.checked,getEnemyValidation:()=>state.enemyChecked,getEnemyConfig:debugEnemyConfig,dispose(){if(state.disposed)return;rememberWorkshopSettings();state.disposed=true;document.removeEventListener('visibilitychange',onVisibility);state.serial++;resetController();try{state.session?.dispose();}catch{}try{state.bridge?.dispose?.();}catch{}try{state.renderer?.destroy?.();}catch{}try{void Promise.resolve(audio?.dispose()).catch(()=>{});}catch{}if(window.WandaoBattleWorkshop===api)delete window.WandaoBattleWorkshop;}};
   window.WandaoBattleWorkshop=api;return api;
 }

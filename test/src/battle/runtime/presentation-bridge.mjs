@@ -56,7 +56,7 @@ const tOf=e=>finite(e.t)?e.t:finite(e.time)?e.time:null;
 function alive(a){return a&&a.alive!==false&&!(finite(a.hp)&&a.hp<=0)}
 const categoryKey=c=>c==='boss'||c==='battle-boss'?'boss':'general';
 function relativePoint(a){return pt(a)}
-export function createPresentationBridge({renderer,audio,actorVisualResolver=()=>({}),onSnapshot=()=>{},onEvent=()=>{},onError=()=>{},onTerminal=()=>{},now=()=>globalThis.performance?.now?.()??Date.now()}={}){
+export function createPresentationBridge({renderer,audio,actorVisualResolver=()=>({}),onSnapshot,onEvent,onError=()=>{},onTerminal,now=()=>globalThis.performance?.now?.()??Date.now()}={}){
  if(!renderer)throw new Error('presentation renderer required');
  let active=false,paused=true,finished=false,category='general',logicalTime=0,speed=1,epoch=0,lastReal=0,terminalCount=0,idCounter=0;
  let roots=new Map(),actors=new Map(),seen=new Set(),visuals=new Map(),stats={consumed:0,visualEvents:0,audioEvents:0,ignored:0,geometryUnavailable:0,errors:0,terminalCount:0};
@@ -149,7 +149,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   }
   const n=normalize(e);if(!n){stats.ignored++;return}
   if(n.type==='terminal'){
-   if(finished)return;finished=true;terminalCount++;stats.terminalCount=terminalCount;guard(()=>audio?.finishBattle?.(n.result));guard(()=>onTerminal(clone(n),clone(e)));return
+   if(finished)return;finished=true;terminalCount++;stats.terminalCount=terminalCount;guard(()=>audio?.finishBattle?.(n.result));if(typeof onTerminal==='function')guard(()=>onTerminal(clone(n),clone(e)));return
   }
   if(n.type==='segment'){
    // Split composite shapes for drawing only; never duplicate semantic audio or damage.
@@ -162,7 +162,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
     vPush({...n,type:'move',point:n.to,geometry:null}); // accepted authority displacement only; audio is the control event.
    }
   }
-  guard(()=>onEvent(clone(n),clone(e)))
+  if(typeof onEvent==='function')guard(()=>onEvent(clone(n),clone(e)))
  }
  function consume(events=[],snapshot,options={}){
   if(!active||paused||finished)return getStatus();
@@ -188,7 +188,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
    if(firstTimestamp||t!==prev||rt>0){setClock(t,rt);firstTimestamp=false;}
    prev=t;logicalTime=t;stats.consumed++;route(e)
   }
-  logicalTime=end;setClock(end,Math.max(0,realDelta-spent));updateActors(snapshot);synchronizeVisualActors();guard(()=>renderer.render?.());guard(()=>onSnapshot(clone(snapshot),getStatus()));return getStatus();
+  logicalTime=end;setClock(end,Math.max(0,realDelta-spent));updateActors(snapshot);synchronizeVisualActors();guard(()=>renderer.render?.());if(typeof onSnapshot==='function')guard(()=>onSnapshot(clone(snapshot),getStatus()));return getStatus();
  }
  function pause(){if(!active||paused)return;paused=true;renderer.stop?.();guard(()=>audio?.pause?.());lastReal=now()}
  function resume(){if(!active||finished||!paused)return;paused=false;renderer.paused=false;guard(()=>audio?.resume?.());lastReal=now()}

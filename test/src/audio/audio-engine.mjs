@@ -35,7 +35,12 @@ export function mapBattleAudioEvent(e) {
  let f,priority=p;
  switch(type){
   case 'bossEnter':return {family:'G03',priority:0};
-  case 'death':return {family:'G02',priority:e.major?1:2};
+  case 'death':{
+   // G02 marks a true enemy defeat; player loss uses G05, and summon/decoy removal has its own exit route.
+   const victimTeam=e.targetTeam??e.team,victimKind=e.targetKind;
+   if(victimTeam!=='enemy'||targetPlayer||!['enemy','boss'].includes(victimKind))return null;
+   return {family:'G02',priority:victimKind==='boss'||e.major?1:2};
+  }
   case 'heal':if(!(Number(e.amount??e.effectiveHeal??e.heal)>0)||e.accepted===false)return null;f='S17';priority=e.major?0:1;break;
   case 'hit':case 'damage':if(!(damage>0)||e.accepted===false||e.hit===false||purelyRestorative||purelyControl)return null; if(targetPlayer)return {family:'G01',priority:e.major||e.critical||e.hpRatio<=.25?0:1}; if(semantic){f=semantic;break} f=first(['S04','S05','S02','S03','S06','S08','S09','S10','S11','S12','S13','S16'],'S04');break;
   case 'control':if(purelyRestorative)return null;if(e.accepted===false){const reason=String(e.reason??e.status??'');if(falseStatus.has(reason)||!rejectStatus.has(reason))return null;return {family:'G06',priority:1}}if(e.accepted!==true)return null; f='S18';priority=1;break;
@@ -54,17 +59,17 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
  const families=new Map();for(const t of sounds.values()){if(!families.has(t.family))families.set(t.family,[]);families.get(t.family).push(t)}
  const metrics={requested:0,played:0,merged:0,dropped:0,failed:0,peakVoices:0,ducks:0,cacheBytes:0,errors:0};
  let cacheEpoch=0;
- let ctx=null,master=null,musicGain=null,duckGain=null,sfxGain=null,locked=true,disposed=false,muted=Boolean(settings.muted),musicVolume=volume(settings.musicVolume??.7),sfxVolume=volume(settings.sfxVolume??.75),speed=1,track=null,parts=null,nodes=[],fading=[],paused=true,elapsed=0,started=0,loop=true,epoch=0,voiceEpoch=0,duckUntil=0,lastError=null,cache=new Map(),pending=new Map(),sfxCache=new Map(),sfxPending=new Map(),recent=new Map(),seen=new Map(),voices=new Set(),subscribers=new Set(),currentLoader=null;
+ let ctx=null,master=null,musicGain=null,duckGain=null,sfxGain=null,settlementGain=null,settled=false,locked=true,disposed=false,muted=Boolean(settings.muted),musicVolume=volume(settings.musicVolume??.7),sfxVolume=volume(settings.sfxVolume??.75),speed=1,track=null,parts=null,nodes=[],fading=[],paused=true,elapsed=0,started=0,loop=true,epoch=0,voiceEpoch=0,duckUntil=0,lastError=null,cache=new Map(),pending=new Map(),sfxCache=new Map(),sfxPending=new Map(),recent=new Map(),seen=new Map(),voices=new Set(),subscribers=new Set(),currentLoader=null;
  const err=e=>{metrics.errors++;lastError=String(e?.message??e);emit()};
  const emit=()=>{for(const cb of subscribers){try{cb(getStatus())}catch{}}};
  const stopNode=n=>{try{n.onended=null;n.stop()}catch{}try{n.disconnect()}catch{}};
  const killVoice=(v)=>{if(!voices.has(v))return;voices.delete(v);try{v.source.stop()}catch{}try{v.source.disconnect()}catch{}try{v.gain.disconnect()}catch{}};
  const sweepVoices=()=>{for(const v of [...voices])if(ctx.currentTime>=v.end+0.05)killVoice(v)};
  const setGain=(node,v)=>{if(!node||!ctx)return;const p=node.gain,t=ctx.currentTime;try{p.cancelScheduledValues(t);p.setTargetAtTime(v,t,.015)}catch{p.value=v}};
- function applyVolumes(){setGain(master,muted?0:1);setGain(musicGain,musicVolume);setGain(sfxGain,sfxVolume*.40)}
+ function applyVolumes(){setGain(master,muted?0:1);setGain(musicGain,musicVolume);setGain(sfxGain,sfxVolume*.40);setGain(settlementGain,sfxVolume*.92)}
  function makeContext(){
-  if(ctx)return ctx;ctx=contextFactory();master=ctx.createGain();musicGain=ctx.createGain();duckGain=ctx.createGain();sfxGain=ctx.createGain();
-  if(ctx.createDynamicsCompressor){const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-7;limiter.knee.value=3;limiter.ratio.value=12;limiter.attack.value=.003;limiter.release.value=.12;master.connect(limiter);limiter.connect(ctx.destination)}else master.connect(ctx.destination);musicGain.connect(duckGain);duckGain.connect(master);sfxGain.connect(master);duckGain.gain.value=1;applyVolumes();return ctx;
+  if(ctx)return ctx;ctx=contextFactory();master=ctx.createGain();musicGain=ctx.createGain();duckGain=ctx.createGain();sfxGain=ctx.createGain();settlementGain=ctx.createGain();
+  if(ctx.createDynamicsCompressor){const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-7;limiter.knee.value=3;limiter.ratio.value=12;limiter.attack.value=.003;limiter.release.value=.12;master.connect(limiter);limiter.connect(ctx.destination)}else master.connect(ctx.destination);musicGain.connect(duckGain);duckGain.connect(master);sfxGain.connect(master);settlementGain.connect(master);duckGain.gain.value=1;applyVolumes();return ctx;
  }
  async function unlock(){
   if(disposed)return false;
@@ -102,9 +107,9 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
  function detachMusic(remember=true){if(remember)elapsed=activeElapsed();for(const n of nodes)stopNode(n);nodes=[]}
  function clearVoices(){voiceEpoch++;for(const v of [...voices])killVoice(v);recent.clear();duckUntil=0;if(duckGain&&ctx){duckGain.gain.cancelScheduledValues(ctx.currentTime);duckGain.gain.value=1}}
  function terminateFading(){for(const n of fading)stopNode(n);fading=[]}
- function stop(){epoch++;currentLoader?.abort();pending.clear();terminateFading();currentLoader=null;detachMusic(false);elapsed=0;paused=true;track=null;parts=null;clearVoices();seen.clear();emit()}
+ function stop(){settled=false;epoch++;currentLoader?.abort();pending.clear();terminateFading();currentLoader=null;detachMusic(false);elapsed=0;paused=true;track=null;parts=null;clearVoices();seen.clear();emit()}
  async function playTrack(id,options={}){
-  if(disposed)return false;const t=tracks.get(id);if(!t)return false;
+  if(disposed)return false;const t=tracks.get(id);if(!t)return false;settled=false;
   epoch++;let token=epoch;currentLoader?.abort();pending.clear();terminateFading();const ctrl=new AbortController();currentLoader=ctrl; // context created only after UI/entry gesture via unlock
   detachMusic(false);clearVoices();setGain(musicGain,musicVolume);track=t;parts=null;paused=false;elapsed=0;loop=options.loop??true;emit();if(!ctx||locked||muted)return false;
   try{const pb=t.playback,lb=await decode(pb.loop.path,cache,pending,ctrl.signal);if(token!==epoch)return false;
@@ -122,7 +127,7 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
  function setSfxVolume(x){sfxVolume=volume(x);applyVolumes();emit()}
  function setMuted(x){muted=Boolean(x);if(muted){detachMusic(true);clearVoices()}applyVolumes();if(!muted&&!paused){if(parts)schedule();else void ensureMusicLoaded()}emit()}
  function setSpeed(x){speed=clamp(x,1,4);emit()}
- function duck(){if(!ctx||!duckGain||muted)return;const t=ctx.currentTime;duckUntil=Math.max(duckUntil,t+.30);const p=duckGain.gain;p.cancelScheduledValues(t);p.setTargetAtTime(db(-4.5),t,.012);p.setTargetAtTime(1,duckUntil,.08);metrics.ducks++}
+ function duck(terminalDuration=0){if(!ctx||!duckGain||muted)return;const t=ctx.currentTime;duckUntil=Math.max(duckUntil,t+Math.max(.30,terminalDuration));const p=duckGain.gain;p.cancelScheduledValues(t);p.setTargetAtTime(db(terminalDuration?-12:-4.5),t,.012);p.setTargetAtTime(1,duckUntil,.08);metrics.ducks++}
  function chooseVoice(family,priority){
   sweepVoices();const cap=priority<=1?voiceLimit:Math.max(1,voiceLimit-4);const same=[...voices].filter(v=>v.family===family);
   if(same.length>=3){const low=same.filter(v=>v.priority>priority).sort((a,b)=>b.priority-a.priority)[0];if(low)killVoice(low);else return false}
@@ -132,29 +137,32 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
  async function playEffect(id,opts={}){
   metrics.requested++;if(disposed||muted||locked||!ctx||sfxVolume<=0){metrics.dropped++;return false}
   const choices=families.get(id);const sound=sounds.get(id)??choices?.[Math.min(choices.length-1,Math.floor(clamp(random(),0,.999999)*choices.length))];if(!sound){metrics.failed++;return false}
-  const priority=clamp(opts.priority??sound.priority??2,0,3),tok=voiceEpoch,t0=now(),bucket=opts.mergeKey;
+  const terminalCue=sound.id==='G04'||sound.id==='G05';const priority=terminalCue?0:clamp(opts.priority??sound.priority??2,0,3),tok=voiceEpoch,t0=now(),bucket=opts.mergeKey;
   if(bucket){const prev=recent.get(bucket);if(prev!==undefined&&t0-prev<mergeWindowMs&&priority>0){metrics.merged++;return false}recent.set(bucket,t0);if(recent.size>1024)recent.delete(recent.keys().next().value)}
   try{const b=await decode(sound.path,sfxCache,sfxPending);if(tok!==voiceEpoch||disposed||muted||locked||(now()-t0>180&&priority>1)){metrics.dropped++;return false}
-   if(!chooseVoice(sound.family,priority)){metrics.dropped++;return false}
-   const source=ctx.createBufferSource(),gain=ctx.createGain(),rate=2**((clamp(opts.tier??1,1,4)-1)*.39/12)*(opts.side==='enemy'?.97:1);source.buffer=b;source.playbackRate.value=rate;gain.gain.value=(priority===0?.85:priority===1?.69:priority===2?.43:.25)*(opts.side==='enemy'?.92:1);
-   source.connect(gain);gain.connect(sfxGain);const v={source,gain,family:sound.family,priority,end:ctx.currentTime+b.duration/rate};voices.add(v);source.onended=()=>{voices.delete(v);try{source.disconnect();gain.disconnect()}catch{};emit()};source.start();metrics.played++;metrics.peakVoices=Math.max(metrics.peakVoices,voices.size);if(priority<=1)duck();emit();return true
+   if(terminalCue){sweepVoices();for(const v of [...voices])if(v.family==='G04'||v.family==='G05')killVoice(v);if(voices.size>=voiceLimit){const victim=[...voices].sort((a,b)=>b.priority-a.priority||a.end-b.end)[0];if(victim)killVoice(victim)}}else if(!chooseVoice(sound.family,priority)){metrics.dropped++;return false}
+   const source=ctx.createBufferSource(),gain=ctx.createGain(),rate=terminalCue?1:2**((clamp(opts.tier??1,1,4)-1)*.39/12)*(opts.side==='enemy'?.97:1);source.buffer=b;source.playbackRate.value=rate;gain.gain.value=terminalCue?1:(priority===0?.85:priority===1?.69:priority===2?.43:.25)*(opts.side==='enemy'?.92:1);
+   source.connect(gain);gain.connect(terminalCue?settlementGain:sfxGain);const v={source,gain,family:sound.family,priority,end:ctx.currentTime+b.duration/rate};voices.add(v);source.onended=()=>{voices.delete(v);try{source.disconnect();gain.disconnect()}catch{};emit()};source.start();metrics.played++;metrics.peakVoices=Math.max(metrics.peakVoices,voices.size);if(priority<=1)duck(terminalCue?b.duration:0);emit();return true
   }catch(e){metrics.failed++;err(e);return false}
  }
  async function beginBattle(category){
   const key=category==='boss'||category==='battle-boss'?'battle-boss':'battle-general',pool=musicIndex?.pools?.[key]??[];
-  if(!pool.length)return false;seen.clear();return playTrack(pool[Math.floor(clamp(random(),0,.999999)*pool.length)],{loop:true})
+  if(!pool.length)return false;seen.clear();
+  // Warm just the two terminal UI cues at an unlocked battle entry; regular voice assets remain lazy.
+  if(ctx&&!locked&&!muted){for(const id of ['G04','G05']){const cue=sounds.get(id);if(cue)void decode(cue.path,sfxCache,sfxPending).catch(()=>{});}}
+  return playTrack(pool[Math.floor(clamp(random(),0,.999999)*pool.length)],{loop:true})
  }
  function handleEvent(e){
   if(!e||typeof e!=='object')return false;
-  const type=resolvedType(e);if(type==='end'){const outcome=e.result??e.outcome??e.label;if(outcome==='win'||outcome==='victory'||outcome==='lose'||outcome==='loss'||outcome==='defeat')finishBattle(outcome);return false}
+  if(settled)return false;const type=resolvedType(e);if(type==='end'){const outcome=e.result??e.outcome??e.label;if(outcome==='win'||outcome==='victory'||outcome==='lose'||outcome==='loss'||outcome==='defeat')finishBattle(outcome);return false}
   const m=mapBattleAudioEvent(e);if(!m)return false;const key=normKey(e);if(seen.has(key)){metrics.merged++;return false}seen.set(key,now());if(seen.size>4096)seen.delete(seen.keys().next().value);
   const side=e.team==='enemy'?'enemy':'player',p=e.point??{},zone=[Math.floor((p.x??.5)*6),Math.floor((p.y??.5)*6)].join(':');
   const tier=({I:1,II:2,III:3,IV:4})[EFFECT_SOUND_MAP[e.effectId]?.tier]??1;
   return playEffect(m.family,{priority:m.priority,side,tier,mergeKey:m.family+'|'+type+'|'+side+'|'+zone})
  }
  function finishBattle(result){
-  epoch++;currentLoader?.abort();pending.clear();terminateFading();clearVoices();const fade=.22;if(ctx&&nodes.length){const t=ctx.currentTime;musicGain.gain.cancelScheduledValues(t);musicGain.gain.setTargetAtTime(0,t,.055);for(const n of nodes){fading.push(n);n.onended=()=>{fading=fading.filter(x=>x!==n);try{n.disconnect()}catch{}};try{n.stop(t+fade)}catch{}}nodes=[]}
-  track=null;parts=null;elapsed=0;paused=true;seen.clear();void playEffect(['win','victory'].includes(result)?'G04':'G05',{priority:0});emit();
+  const isWin=['win','victory'].includes(result),isLoss=['lose','loss','defeat'].includes(result);if(!isWin&&!isLoss)return Promise.resolve(false);settled=true;epoch++;currentLoader?.abort();pending.clear();terminateFading();clearVoices();const fade=.12;if(ctx&&nodes.length){const t=ctx.currentTime;musicGain.gain.cancelScheduledValues(t);musicGain.gain.setTargetAtTime(0,t,.022);for(const n of nodes){fading.push(n);n.onended=()=>{fading=fading.filter(x=>x!==n);try{n.disconnect()}catch{}};try{n.stop(t+fade)}catch{}}nodes=[]}
+  track=null;parts=null;elapsed=0;paused=true;seen.clear();const finished=playEffect(isWin?'G04':'G05',{priority:0});emit();return finished;
  }
  function getStatus(){return {trackId:track?.id??null,playing:!paused&&!!track,paused,muted,musicVolume,sfxVolume,position:position(),duration:track?.durationSeconds??0,unlocked:!locked,activeVoices:voices.size,speed,loop,lastError,metrics:{...metrics,sfxCache:sfxCache.size,musicCache:cache.size,ducking:!!ctx&&ctx.currentTime<duckUntil}}}
  function subscribe(cb){subscribers.add(cb);return()=>subscribers.delete(cb)}
