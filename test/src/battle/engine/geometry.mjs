@@ -142,12 +142,12 @@ export class SpatialGrid{
  // Each actor is in one center bucket; query the maximum possible center reach
  // and test actual pair radii in narrow phase. Bounding-box cells above are retained
  // for area/line/cone queries. Rebuild after any actor position change.
- pairs(){
+ pairs(movable){
   const out=[],cell=this.cellSize,f=x=>Math.floor(x/cell);let candidateCount=0;
   for(const a of this.actors){
    const aid=idOf(a),ar=this.radiusBy.get(aid),reach=ar+this.maxR+EPS,local=[];
    const x0=f(a.x-reach),x1=f(a.x+reach),y0=f(a.y-reach),y1=f(a.y+reach);
-   const consider=b=>{const bid=idOf(b);if(aid<bid){candidateCount++;if(sq(a.x-b.x)+sq(a.y-b.y)<=sq(ar+this.radiusBy.get(bid)+EPS))local.push(b);}};
+   const consider=b=>{const bid=idOf(b);if(aid<bid&&(!movable||movable.has(aid)||movable.has(bid))){candidateCount++;if(sq(a.x-b.x)+sq(a.y-b.y)<=sq(ar+this.radiusBy.get(bid)+EPS))local.push(b);}};
    if((x1-x0+1)*(y1-y0+1)>Math.max(16,this.centerCells.size*4)){
     for(const [key,bucket] of this.centerCells){
      const [x,y]=key.split(',').map(Number);
@@ -161,9 +161,9 @@ export class SpatialGrid{
  }
 
 }
-export function brutePairs(actors){
+export function brutePairs(actors,movable){
  const a=actorList(actors).sort(stableId),r=a.map(x=>radius(validPoint(x))),out=[];
- for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(sq(a[i].x-a[j].x)+sq(a[i].y-a[j].y)<=sq(r[i]+r[j]+EPS))out.push([a[i],a[j]]);
+ for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if((!movable||movable.has(idOf(a[i]))||movable.has(idOf(a[j])))&&sq(a[i].x-a[j].x)+sq(a[i].y-a[j].y)<=sq(r[i]+r[j]+EPS))out.push([a[i],a[j]]);
  return out;
 }
 // Candidate player exclusion for ordinary moves only; force effects are handled separately.
@@ -238,7 +238,7 @@ export function moveActors(ctx,dt){
  if(dt===0)return {moved:0,pairCorrections:0};
  const params={...DEFAULT_GEOMETRY,...ctx.params};
  if(!Number.isFinite(params.movementBase)||params.movementBase<0||!Number.isInteger(params.repulsionPasses)||params.repulsionPasses<0||!(params.repulsionSpeed>=0))throw new RangeError('invalid movement parameters');
- const actors=actorList(ctx.actors).filter(live);
+ const actors=(typeof ctx.living==='function'?ctx.living():actorList(ctx.actors)).filter(live);
  const player=actors.find(a=>a.kind==='player');
  if(!player)return {moved:0,pairCorrections:0};
  const opponents=actors.filter(a=>ordinaryEnemy(a)&&a.team!==player.team).sort(stableId);
@@ -271,26 +271,35 @@ export function moveActors(ctx,dt){
  // or 35A decoy unless an explicit future approved authority adds obstacle behavior.
  // Bounded per-actor displacement is not a cap on neighbors and never drops hits.
  let pairCorrections=0;
- for(let pass=0;pass<params.repulsionPasses;pass++){
-  const mode=params.spatialMode??'grid';
-  let pairs;if(mode==='brute'||mode==='auto'&&opponents.length<64)pairs=brutePairs(opponents);else{const grid=new SpatialGrid(opponents,params.gridCell);pairs=mode==='auto'&&grid.centerCells.size<Math.max(4,opponents.length/5)?brutePairs(opponents):grid.pairs();}
-  for(const [a,b] of pairs){
-   const dist=distance(a,b),over=radius(a)+radius(b)-dist;if(over<=EPS)continue;
-   const dx=dist>EPS?(b.x-a.x)/dist:1,dy=dist>EPS?(b.y-a.y)/dist:0;
-   const aw=eligible.has(a.id)&&normalBudget.get(a.id)>EPS?1/Math.max(EPS,sq(radius(a))):0;
-   const bw=eligible.has(b.id)&&normalBudget.get(b.id)>EPS?1/Math.max(EPS,sq(radius(b))):0;
-   const w=aw+bw;if(!(w>0))continue;
-   let changed=false;
-   for(const [actor,weight,sign] of [[a,aw,-1],[b,bw,1]]){
-    if(!(weight>0))continue;
+ // Exact pairs involving two exhausted displacement budgets cannot contribute.
+ // Take the same per-pass geometric candidate snapshot and preserve its stable
+ // order; filter only those incapable of moving for the entire pass.
+ const separate=(actor,weight,sign,over,dx,dy,w)=>{
+    if(!(weight>0))return false;
     const old=point(actor),budget=Math.max(0,normalBudget.get(actor.id)??0);
-    const n=Math.max(0,Math.min(budget,over*weight/w));if(n<=EPS)continue;
+    const n=Math.max(0,Math.min(budget,over*weight/w));if(n<=EPS)return false;
     const q=clampGround(actor,old.x+sign*dx*n,old.y+sign*dy*n);
     const next=clipOrdinaryToPlayer(old,q,actor,player);
     const diff=distance(old,next);put(actor,next);normalBudget.set(actor.id,Math.max(0,budget-diff));
-    if(diff>EPS)changed=true;
-   }
-   if(changed)pairCorrections++;
+    return diff>EPS;
+ };
+ for(let pass=0;pass<params.repulsionPasses&&eligible.size>0&&opponents.length>1;pass++){
+  const budgeted=new Set([...eligible].filter(id=>normalBudget.get(id)>EPS));
+  if(!budgeted.size)break;
+  const movable=budgeted.size===opponents.length?undefined:budgeted;
+  const mode=params.spatialMode??'grid';
+  // Exact brute/grid pair enumerators have identical sorted pair order; low-N/high-density avoids bucket overhead.
+  let pairs;if(mode==='brute'||opponents.length<64)pairs=brutePairs(opponents,movable);else{const grid=new SpatialGrid(opponents,params.gridCell);pairs=grid.centerCells.size<Math.max(4,opponents.length/5)?brutePairs(opponents,movable):grid.pairs(movable);}
+  for(const [a,b] of pairs){
+   const ar=radius(a),br=radius(b);
+   const aw=normalBudget.get(a.id)>EPS?1/Math.max(EPS,sq(ar)):0;
+   const bw=normalBudget.get(b.id)>EPS?1/Math.max(EPS,sq(br)):0;
+   const w=aw+bw;if(!(w>0))continue;
+   const dist=distance(a,b),over=ar+br-dist;if(over<=EPS)continue;
+   const dx=dist>EPS?(b.x-a.x)/dist:1,dy=dist>EPS?(b.y-a.y)/dist:0;
+   const first=separate(a,aw,-1,over,dx,dy,w);
+   const second=separate(b,bw,1,over,dx,dy,w);
+   if(first||second)pairCorrections++;
   }
  }
  return {moved,pairCorrections};

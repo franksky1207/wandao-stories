@@ -75,14 +75,19 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   // sprite/anchor from resolver, all gameplay and positional properties from authority.
   return {...extra,...a,id,x:a.x,y:a.y,hp:a.hp,maxHp:a.maxHp,team:a.team,kind:a.kind,sizeClass:a.sizeClass??extra.sizeClass, image:extra.image??extra.path??a.image}
  }
- function updateActors(snapshot){
-  if(!snapshot)return;for(const a of arr(snapshot.actors??snapshot.state?.actors)){const id=actorId(a);if(id)actors.set(id,clone(a))}
+ // Copy each committed snapshot once. Event routing replaces actor records
+ // rather than mutating them; the same copies can be reinstated at the end,
+ // preserving the prior semantics that the committed snapshot wins.
+ function copiedActors(snapshot){
+  const rows=[];if(snapshot)for(const a of arr(snapshot.actors??snapshot.state?.actors)){const id=actorId(a);if(id)rows.push([id,clone(a)]);}return rows;
  }
+ function applyActors(rows){for(const [id,a] of rows)actors.set(id,a);}
+ function updateActors(snapshot){applyActors(copiedActors(snapshot));}
  function imageActor(v){
   if(!renderer.actors?.set||!v?.id)return;const a={...v};
   if(!a.anchor)a.anchor={x:.5,y:1};
   renderer.actors.set(a.id,a);
-  if(renderer._image&&a.image){const token=epoch;guard(()=>renderer._image(a.image).then(img=>{if(epoch===token&&renderer.actors.get(a.id)===a)a._image=img}))}
+  if(renderer._image&&a.image){const ready=renderer.decodedSceneAssets?.get(a.image);if(ready)a._image=ready;else{const token=epoch;guard(()=>renderer._image(a.image).then(img=>{if(epoch===token&&renderer.actors.get(a.id)===a)a._image=img}))}}
  }
  // Compare successive committed position snapshots, never interpolated render coordinates.
  // A batch containing an accepted displacement cannot support a separate ordinary footstep.
@@ -126,8 +131,8 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   renderer.time=t;renderer.realTime=(renderer.realTime??0)+Math.max(0,realDelta);
   renderer.paused=false;renderer.update?.(0);
  }
- const vPush=e=>guard(()=>{renderer.push?.(clone(e));stats.visualEvents++});
- const aPush=e=>{stats.audioEvents++;guard(()=>audio?.handleEvent?.(clone(e)))};
+ const vPush=e=>guard(()=>{if(typeof renderer.pushCommitted==='function')renderer.pushCommitted(e);else renderer.push?.(clone(e));stats.visualEvents++});
+ const aPush=e=>{stats.audioEvents++;guard(()=>typeof audio?.handleCommittedEvent==='function'?audio.handleCommittedEvent(e):audio?.handleEvent?.(clone(e)))};
  function normalize(e){
   const type=e.type,actor=actors.get(e.actorId??e.sourceId),target=actors.get(e.targetId),owner=actors.get(e.ownerId);
   const sourceTeam=e.team??actor?.team??owner?.team;
@@ -135,7 +140,9 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   const effectId=effectOf(e,roots,actors);
   const eventId=e.eventId!==undefined?['runtime',epoch,e.eventId,type,e.targetId??''].join('|'):'runtime-'+epoch+'-'+(++idCounter);
   const targetMeta=target?staticVisual(target):null;
-  const common={...clone(e),targetLocomotion:target?.locomotion??targetMeta?.locomotion??e.targetLocomotion,targetSizeClass:target?.sizeClass??targetMeta?.sizeClass??e.targetSizeClass,authorityEventId:e.eventId,eventId,t:tOf(e),actorId:e.actorId??e.sourceId??e.ownerId,targetId:e.targetId,team:sourceTeam,targetTeam:e.targetTeam??target?.team,targetKind:e.targetKind??target?.kind,sourcePoint,point,effectId,segmentIndex:segIndex(e),segment:e.segment,kind:e.kind,rootId:e.rootId};
+  // All external recipients below receive detached copies. The normalizer
+  // only reads nested source fields, so copying them a third time is wasteful.
+  const common={...e,targetLocomotion:target?.locomotion??targetMeta?.locomotion??e.targetLocomotion,targetSizeClass:target?.sizeClass??targetMeta?.sizeClass??e.targetSizeClass,authorityEventId:e.eventId,eventId,t:tOf(e),actorId:e.actorId??e.sourceId??e.ownerId,targetId:e.targetId,team:sourceTeam,targetTeam:e.targetTeam??target?.team,targetKind:e.targetKind??target?.kind,sourcePoint,point,effectId,segmentIndex:segIndex(e),segment:e.segment,kind:e.kind,rootId:e.rootId};
   // Never reuse coefficientPct/raw as actual damage or infer it from a health delta.
   if(type==='hit'||type==='heal'){
    const amount=visualObservation&&type==='hit'&&e.visualImmortalPlayer===true&&target?.kind==='player'&&finite(e.observationDamage)?e.observationDamage:(e.actual??e.amount);if(!(finite(amount)&&amount>0)||e.accepted===false)return null;
@@ -192,7 +199,8 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   const incoming=arr(events),start=logicalTime;displacedInBatch.clear();
   // Actor state snapshot contains final committed values. Use it only for identifier/metadata;
   // event point/amount fields win, and final positions/HP apply once after all this batch's events.
-  updateActors(snapshot);
+  const committedActors=copiedActors(snapshot);
+  applyActors(committedActors);
   const maxT=incoming.reduce((m,e)=>Math.max(m,tOf(e)??m),start);
   const candidate=snapshot?.time??snapshot?.t??snapshot?.now??snapshot?.logicalTime;
   const end=Math.max(start,maxT,finite(candidate)?candidate:start);
@@ -211,7 +219,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
    if(firstTimestamp||t!==prev||rt>0){setClock(t,rt);firstTimestamp=false;}
    prev=t;logicalTime=t;stats.consumed++;route(e)
   }
-  logicalTime=end;setClock(end,Math.max(0,realDelta-spent));updateActors(snapshot);sampleAudioMovement(snapshot,end);synchronizeVisualActors();guard(()=>renderer.render?.());if(typeof onSnapshot==='function')guard(()=>onSnapshot(clone(snapshot),getStatus()));return getStatus();
+  logicalTime=end;setClock(end,Math.max(0,realDelta-spent));applyActors(committedActors);sampleAudioMovement(snapshot,end);synchronizeVisualActors();guard(()=>renderer.render?.());if(typeof onSnapshot==='function')guard(()=>onSnapshot(clone(snapshot),getStatus()));return getStatus();
  }
  function pause(){if(!active||paused)return;paused=true;renderer.stop?.();guard(()=>audio?.pause?.());lastReal=now()}
  function resume(){if(!active||finished||!paused)return;paused=false;renderer.paused=false;guard(()=>audio?.resume?.());lastReal=now()}

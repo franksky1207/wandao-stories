@@ -1,4 +1,4 @@
-import {mapFormalAudioEvent,movementCues} from './formal-event-audio.mjs';
+import {mapFormalAudioEvent,movementCues,createFormalAudioResolver} from './formal-event-audio.mjs';
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,Number(n)||0));
 const db=n=>10**(n/20);
 const volume=n=>clamp(n,0,1);
@@ -13,6 +13,7 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
  const tracks=new Map((musicIndex?.tracks??[]).map(t=>[t.id,t])),sounds=new Map((soundIndex?.sounds??[]).map(t=>[t.id,t]));
  const terminalKind=t=>t?.terminalKind??(['G04','G05'].includes(t?.id)?t.id:null);
  const families=new Map();for(const t of sounds.values()){if(!families.has(t.family))families.set(t.family,[]);families.get(t.family).push(t)}
+ const routeResolver=createFormalAudioResolver();
  const metrics={requested:0,played:0,merged:0,dropped:0,failed:0,peakVoices:0,ducks:0,cacheBytes:0,errors:0};
  let cacheEpoch=0,battleSuspended=false,battleActive=false; const movementLast=new Map();
  let ctx=null,master=null,musicGain=null,duckGain=null,sfxGain=null,settlementGain=null,settled=false,locked=true,disposed=false,muted=Boolean(settings.muted),musicVolume=volume(settings.musicVolume??.7),sfxVolume=volume(settings.sfxVolume??.75),speed=1,track=null,parts=null,nodes=[],fading=[],paused=true,elapsed=0,started=0,loop=true,epoch=0,voiceEpoch=0,duckUntil=0,lastError=null,cache=new Map(),pending=new Map(),sfxCache=new Map(),sfxPending=new Map(),recent=new Map(),seen=new Map(),voices=new Set(),subscribers=new Set(),currentLoader=null;
@@ -63,7 +64,7 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
  function detachMusic(remember=true){if(remember)elapsed=activeElapsed();for(const n of nodes)stopNode(n);nodes=[]}
  function clearVoices(){voiceEpoch++;for(const v of [...voices])killVoice(v);recent.clear();duckUntil=0;if(duckGain&&ctx){duckGain.gain.cancelScheduledValues(ctx.currentTime);duckGain.gain.value=1}}
  function terminateFading(){for(const n of fading)stopNode(n);fading=[]}
- function stop(){settled=false;battleActive=false;battleSuspended=false;movementLast.clear();epoch++;currentLoader?.abort();pending.clear();terminateFading();currentLoader=null;detachMusic(false);elapsed=0;paused=true;track=null;parts=null;clearVoices();seen.clear();emit()}
+ function stop(){settled=false;battleActive=false;battleSuspended=false;movementLast.clear();epoch++;currentLoader?.abort();pending.clear();terminateFading();currentLoader=null;detachMusic(false);elapsed=0;paused=true;track=null;parts=null;clearVoices();seen.clear();routeResolver.clear();emit()}
  async function playTrack(id,options={}){
   if(disposed)return false;const t=tracks.get(id);if(!t)return false;settled=false;
   epoch++;let token=epoch;currentLoader?.abort();pending.clear();terminateFading();const ctrl=new AbortController();currentLoader=ctrl; // context created only after UI/entry gesture via unlock
@@ -115,12 +116,13 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
   const tier=({I:1,II:2,III:3,IV:4})[String(e.effectId??'').split('-')[1]]??1;
   // Group identical assets across simultaneous hits, casts and repeated ticks. Keep material contrast,
   // critical alerts and terminal cues distinct. Priority gates decorative layers first.
+  if(cues.length===1){const c=cues[0];return playEffect(c.id,{priority:c.priority,side,tier,mergeKey:c.id+'|'+side});}
   return Promise.all(cues.map(c=>playEffect(c.id,{priority:c.priority,side,tier,mergeKey:c.id+'|'+side}))).then(xs=>xs.some(Boolean));
  }
  function handleEvent(e){
   if(!e||typeof e!=='object'||settled||battleSuspended)return false;
   const type=resolvedType(e);if(type==='end'||type==='terminal'){const outcome=e.result??e.outcome??e.label;if(['win','victory','lose','loss','defeat'].includes(outcome))void finishBattle(outcome);return false}
-  return dispatchCues(mapFormalAudioEvent(e),e,normKey(e));
+  return dispatchCues(routeResolver.resolve(e),e,normKey(e));
  }
  function handleMovement(e){
   if(!battleActive||battleSuspended||settled||!e?.actorId)return false;
@@ -133,9 +135,9 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
   const isWin=['win','victory'].includes(result),isLoss=['lose','loss','defeat'].includes(result);if(!isWin&&!isLoss||settled)return Promise.resolve(false);settled=true;battleActive=false;battleSuspended=false;movementLast.clear();epoch++;currentLoader?.abort();pending.clear();terminateFading();clearVoices();const fade=.12;if(ctx&&nodes.length){const t=ctx.currentTime;musicGain.gain.cancelScheduledValues(t);musicGain.gain.setTargetAtTime(0,t,.022);for(const n of nodes){fading.push(n);n.onended=()=>{fading=fading.filter(x=>x!==n);try{n.disconnect()}catch{}};try{n.stop(t+fade)}catch{}}nodes=[]}
   track=null;parts=null;elapsed=0;paused=true;seen.clear();const finished=playEffect(isWin?'G04':'G05',{priority:0});emit();return finished;
  }
- function getStatus(){return {trackId:track?.id??null,playing:!paused&&!!track,paused,muted,musicVolume,sfxVolume,position:position(),duration:track?.durationSeconds??0,unlocked:!locked,activeVoices:voices.size,speed,loop,lastError,metrics:{...metrics,sfxCache:sfxCache.size,musicCache:cache.size,ducking:!!ctx&&ctx.currentTime<duckUntil}}}
+ function getStatus(){return {trackId:track?.id??null,playing:!paused&&!!track,paused,muted,musicVolume,sfxVolume,position:position(),duration:track?.durationSeconds??0,unlocked:!locked,activeVoices:voices.size,speed,loop,lastError,metrics:{...metrics,routeCache:routeResolver.getStats(),sfxCache:sfxCache.size,musicCache:cache.size,ducking:!!ctx&&ctx.currentTime<duckUntil}}}
  function subscribe(cb){subscribers.add(cb);return()=>subscribers.delete(cb)}
  function clearCache(){cacheEpoch++;cache.clear();sfxCache.clear();pending.clear();sfxPending.clear();metrics.cacheBytes=0}
  async function dispose(){if(disposed)return;stop();disposed=true;clearCache();subscribers.clear();try{await ctx?.close()}catch{}ctx=null;locked=true}
- return {unlock,playTrack,playEffect,beginBattle,handleEvent,handleMovement,finishBattle,pause,resume,seek,stop,setMusicVolume,setSfxVolume,setMuted,setSpeed,getStatus,subscribe,clearCache,dispose};
+ return {unlock,playTrack,playEffect,beginBattle,handleEvent,handleCommittedEvent:handleEvent,handleMovement,finishBattle,pause,resume,seek,stop,setMusicVolume,setSfxVolume,setMuted,setSpeed,getStatus,subscribe,clearCache,dispose};
 }

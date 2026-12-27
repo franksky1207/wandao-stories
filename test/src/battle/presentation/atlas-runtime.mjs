@@ -24,7 +24,7 @@ export class EffectAtlasCache {
  constructor({resolve=x=>x,loadImage=browserImage,fetcher=globalThis.fetch?.bind(globalThis),onEvict=()=>{},maxDecodedBytes=64*MIB,maxPages=16,maxFrames=384,maxInflight=3,maxQueue=32,maxBlobBytes=32*MIB,adaptive=true}={}){
   this.resolve=resolve;this.loadImage=loadImage;this.fetcher=fetcher;this.onEvict=onEvict;
   this.maxDecodedBytes=Math.max(1,maxDecodedBytes);this.maxPages=Math.max(1,maxPages);this.maxFrames=Math.max(1,maxFrames);this.maxInflight=Math.max(1,maxInflight);this.maxQueue=Math.max(1,maxQueue);this.maxBlobBytes=Math.max(0,maxBlobBytes);this.adaptive=adaptive;
-  this.resident=new Map();this.inflight=new Map();this.queued=new Map();this.failedResources=new Set();this.pinned=new Set();this.manifest=null;this.generation=0;
+  this.resident=new Map();this.inflight=new Map();this.queued=new Map();this.usage={bytes:0,pages:0,frames:0};this.failedResources=new Set();this.pinned=new Set();this.manifest=null;this.generation=0;
   this.blobs=new Map();this.blobBytes=0;this.pageEvictions=new Map();this.hybrid=false;this.hybridReason=null;this.sequence=0;
   this.stats={requests:0,loads:0,pageLoads:0,frameLoads:0,evictions:0,pageEvictions:0,frameEvictions:0,failures:0,pressure:0,hits:0,misses:0,decodedSourceBytes:0,pageSourceBytes:0,frameSourceBytes:0,fetchCalls:0,fetchedBlobBytes:0,blobHits:0,blobEvictions:0,peakBlobBytes:0,peakDecodedBytes:0,peakPages:0,peakFrames:0,hybridTransitions:0};
  }
@@ -79,7 +79,7 @@ export class EffectAtlasCache {
   if(this.queued.has(key)){const item=this.queued.get(key);item.priority=Math.max(priority,item.priority);item.last=++this.sequence;return item.promise;}
   const limit=this.hybrid?this.maxQueue*2:this.maxQueue;
   if(this.queued.size>=limit){
-    const victim=[...this.queued.values()].sort((a,b)=>a.priority-b.priority||a.last-b.last)[0];
+    let victim=null;for(const x of this.queued.values())if(!victim||x.priority<victim.priority||x.priority===victim.priority&&x.last<victim.last)victim=x;
     if(victim.priority>priority){this.stats.pressure++;return Promise.resolve(false);}
     this.queued.delete(victim.key);victim.resolve(false);this.stats.pressure++;
   }
@@ -98,16 +98,14 @@ export class EffectAtlasCache {
    if(!this.blobs.has(src)){this.blobs.set(src,blob);this.blobBytes+=blob.size;this.stats.peakBlobBytes=Math.max(this.stats.peakBlobBytes,this.blobBytes);}
   }return blob;
  }
- _usage(){
-  let bytes=0,pages=0,frames=0;
-  for(const [k,x] of this.resident){bytes+=x.bytes;if(isPage(k))pages++;else frames++}
-  for(const [k,x] of this.inflight){bytes+=x.bytes;if(isPage(k))pages++;else frames++}
-  return {bytes,pages,frames};
- }
+ // A reservation moves from in-flight to resident without changing the
+ // decoded budget. Canceled decodes retain their reservation until they finish.
+ _changeUsage(key,bytes,sign){const u=this.usage;u.bytes+=sign*bytes;u[isPage(key)?'pages':'frames']+=sign;}
+ _usage(){return {...this.usage};}
  _recordPeak(){const u=this._usage();this.stats.peakDecodedBytes=Math.max(this.stats.peakDecodedBytes,u.bytes);this.stats.peakPages=Math.max(this.stats.peakPages,u.pages);this.stats.peakFrames=Math.max(this.stats.peakFrames,u.frames);}
  _remove(key){
   const e=this.resident.get(key);if(!e)return;
-  this.resident.delete(key);try{this.onEvict(e.image);}finally{close(e.image);}
+  this.resident.delete(key);this._changeUsage(key,e.bytes,-1);try{this.onEvict(e.image);}finally{close(e.image);}
   this.stats.evictions++;
   if(isPage(key)){this.stats.pageEvictions++;this.pageEvictions.set(key,(this.pageEvictions.get(key)??0)+1);
    if(!this._clearing&&this.adaptive&&this.stats.pageEvictions>=this.maxPages*2&&this.pageEvictions.get(key)>=2)this._enableHybrid('repeated-page-eviction');
@@ -121,15 +119,15 @@ export class EffectAtlasCache {
    // Speculative preloads never evict any decoded resources. Ready true art wins.
    if(item.priority<=0)return false;
    const countLimited=item.kind==='page'?u.pages>=this.maxPages:u.frames>=this.maxFrames;
-   const old=[...this.resident.entries()].filter(([k])=>!this.pinned.has(k)&&(!countLimited||(item.kind==='page')===isPage(k)))
-    .sort((a,b)=>a[1].last-b[1].last)[0];
-   if(!old)return false;this._remove(old[0]);u=this._usage();
+   let oldest=null;for(const [k,v] of this.resident)if(!this.pinned.has(k)&&(!countLimited||(item.kind==='page')===isPage(k))&&(!oldest||v.last<oldest.last)){oldest={key:k,last:v.last};}
+   if(!oldest)return false;this._remove(oldest.key);u=this._usage();
   }return true;
  }
  _pump(){
   if(this._pumping)return;this._pumping=true;
   try{while(this.inflight.size<(this.hybrid?this.maxInflight*2:this.maxInflight)&&this.queued.size){
-   const item=[...this.queued.values()].sort((a,b)=>b.priority-a.priority||b.last-a.last)[0],{key,rec,kind}=item,bytes=rec?.width*rec?.height*4;
+   let item=null;for(const x of this.queued.values())if(!item||x.priority>item.priority||x.priority===item.priority&&x.last>item.last)item=x;
+   const {key,rec,kind}=item,bytes=rec?.width*rec?.height*4;
    if(item.generation!==this.generation||!Number.isSafeInteger(bytes)||bytes<=0||bytes>this.maxDecodedBytes){
     this.queued.delete(key);item.resolve(false);if(rec){this.failedResources.add(key);this.stats.failures++;}continue;
    }
@@ -138,7 +136,7 @@ export class EffectAtlasCache {
     if(item.priority<=0){this.queued.delete(key);item.resolve(false);this.stats.pressure++;continue;}
     break; // pinned in current frame: retry on beginFrame
    }
-   this.queued.delete(key);item.controller=new AbortController();this.inflight.set(key,item);this._recordPeak();
+   this.queued.delete(key);item.controller=new AbortController();this.inflight.set(key,item);this._changeUsage(key,item.bytes,1);this._recordPeak();
    void (async()=>{
     let image=null,sourceBytes=rec.bytes??0;
     try{
@@ -156,7 +154,7 @@ export class EffectAtlasCache {
      close(image);if(item.generation===this.generation&&!item.controller.signal.aborted){this.failedResources.add(key);this.stats.failures++;}
      item.resolve(false);
     }finally{
-     if(this.inflight.get(key)===item)this.inflight.delete(key);this._pump();
+     if(this.inflight.get(key)===item){this.inflight.delete(key);this._changeUsage(key,item.bytes,-1);}this._pump();
     }
    })();
   }}finally{this._pumping=false}
