@@ -1,5 +1,8 @@
 # 重要變更紀錄
 
+## 2026-12-27｜C終極難度選定及整合驗證
+- 終局三案外部A級，使用者選定C為唯一驗證基準；[C最終整合研究](research/balance-model/off-campus-v2/study3-bf/endgame/final-c/README.md)。原v3c、A/B為歷史比較；C尚非正式數值、第3批尚未結案。
+
 ## 2026-12-27｜終局難度三候選專項補充研究
 - 原3B～3F外部A級、使用者暫不採納偏低難度原數值；[A／B／C公式、全200結構、代表性精度配對及獨立複核](research/balance-model/off-campus-v2/study3-bf/endgame/README.md)。原證據不覆蓋，第3批未結案，未啟動完整生涯重驗及後續開發。
 

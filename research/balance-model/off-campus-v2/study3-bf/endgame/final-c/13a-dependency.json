@@ -1,0 +1,2564 @@
+{
+  "scope": "old model full input verified; eligibility and upper bound, potential not actual timeout; no battle",
+  "candidate": "endgame-C-ultimate-p1",
+  "configHash": "b4bcf81e66886a2c3c5d12cc1473f9ce017f5dd8dd8f1847d464e0b1d3d71d30",
+  "oldModelHash": "ff6bbf64486bdba05bb4222df782b5bcd13928a022b473263bf94d6da311c010",
+  "sourceHash": "7b7f424dfb77c7f1f49cf9135ca30223b6ecde238a869f65706ba2f5e336fdf2",
+  "formula": "R/v=(8/4.5)*(1+reach)/(1+speed); source and neutral enemy gear; max(.45,R/v+step)+R/v+2step safety upper; old intersection deadline .7+300step",
+  "legalWorst": [
+    {
+      "step": 0.025,
+      "reach": 0.21875000000000003,
+      "speed": 0,
+      "range": 0.6825000000000001,
+      "velocity": 0.31500000000000006,
+      "oneWay": 2.1666666666666665,
+      "oldDeadline": 8.2,
+      "safeCompletionUpper": 4.408333333333332,
+      "canExceedOldDeadline": false
+    },
+    {
+      "step": 0.0125,
+      "reach": 0.21875000000000003,
+      "speed": 0,
+      "range": 0.6825000000000001,
+      "velocity": 0.31500000000000006,
+      "oneWay": 2.1666666666666665,
+      "oldDeadline": 4.45,
+      "safeCompletionUpper": 4.370833333333334,
+      "canExceedOldDeadline": false
+    },
+    {
+      "step": 0.00625,
+      "reach": 0.21875000000000003,
+      "speed": 0,
+      "range": 0.6825000000000001,
+      "velocity": 0.31500000000000006,
+      "oneWay": 2.1666666666666665,
+      "oldDeadline": 2.575,
+      "safeCompletionUpper": 4.352083333333334,
+      "canExceedOldDeadline": true
+    }
+  ],
+  "career": {
+    "balanced": {
+      "rows": 487,
+      "playerIV": 0,
+      "eligibleCaster": 3,
+      "safeDeadline": 2,
+      "potentiallyAffected": 1,
+      "byStep": {
+        "0.025": 0,
+        "0.0125": 0,
+        "0.00625": 1
+      },
+      "affectedStages": [
+        180
+      ],
+      "affected": [
+        {
+          "file": "endgame/final-c/balanced.results.jsonl",
+          "policy": "balanced",
+          "stage": 180,
+          "build": null,
+          "career": {
+            "policy": "balanced",
+            "seed": 2026122701,
+            "week": 264,
+            "stage": 180,
+            "ordinal": 1
+          },
+          "step": 0.00625,
+          "seed": 4079812551,
+          "purpose": "3F-balanced-reference",
+          "inputHash": "3d7b6ae1d4147bf4fa1fe17466f4c8c5573aa8e3e5ad42ed4acfbcd4593326e5",
+          "authorityDigest": "6649f6f6a5d5504e784ccbd652ce03b478826644ed51c9455eb4070806948e5e",
+          "outcome": "win",
+          "counts": {
+            "planned": 35,
+            "spawned": 35,
+            "killed": 35,
+            "spawnedWaves": 6
+          },
+          "player13ATier": 3,
+          "casters": [
+            {
+              "type": "enemy",
+              "id": "battle-boss-37",
+              "actorId": "s180-35",
+              "reach": 0,
+              "speed": 0,
+              "range": 0.56,
+              "velocity": 0.31500000000000006,
+              "oneWay": 1.7777777777777777,
+              "oldDeadline": 2.575,
+              "safeCompletionUpper": 3.5743055555555556,
+              "canExceedOldDeadline": true
+            }
+          ],
+          "potentiallyAffected": true
+        }
+      ]
+    },
+    "casual": {
+      "rows": 288,
+      "playerIV": 0,
+      "eligibleCaster": 3,
+      "safeDeadline": 2,
+      "potentiallyAffected": 1,
+      "byStep": {
+        "0.025": 0,
+        "0.0125": 0,
+        "0.00625": 1
+      },
+      "affectedStages": [
+        180
+      ],
+      "affected": [
+        {
+          "file": "endgame/final-c/casual.results.jsonl",
+          "policy": "casual",
+          "stage": 180,
+          "build": null,
+          "career": {
+            "policy": "casual",
+            "seed": 2026122701,
+            "week": 310,
+            "stage": 180,
+            "ordinal": 1
+          },
+          "step": 0.00625,
+          "seed": 3911834403,
+          "purpose": "3F-casual-reference",
+          "inputHash": "3c0c0dc4ac70cb55d4a4eebc52c2dceb16071b4cadf95b9ee53ce834679f4015",
+          "authorityDigest": "eb1c64a2c3f0adf4be1bf4ff41fdfb6af737f236c8dc9b368141efb781c9e5f9",
+          "outcome": "win",
+          "counts": {
+            "planned": 35,
+            "spawned": 35,
+            "killed": 35,
+            "spawnedWaves": 6
+          },
+          "player13ATier": 3,
+          "casters": [
+            {
+              "type": "enemy",
+              "id": "battle-boss-37",
+              "actorId": "s180-35",
+              "reach": 0,
+              "speed": 0,
+              "range": 0.56,
+              "velocity": 0.31500000000000006,
+              "oneWay": 1.7777777777777777,
+              "oldDeadline": 2.575,
+              "safeCompletionUpper": 3.5743055555555556,
+              "canExceedOldDeadline": true
+            }
+          ],
+          "potentiallyAffected": true
+        }
+      ]
+    }
+  },
+  "representative": {
+    "rows": 103,
+    "playerIV": 44,
+    "eligibleCaster": 44,
+    "safeDeadline": 30,
+    "potentiallyAffected": 14,
+    "byStep": {
+      "0.025": 0,
+      "0.0125": 0,
+      "0.00625": 14
+    },
+    "affectedStages": [
+      200
+    ],
+    "affected": [
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "G-casual-2026122701-780",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122720,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:elapsed,remainingHp,healed,playerhealed",
+        "inputHash": "564be90c5f2cc2808acfb4eb5bf371b9d209c2a3db5705c98cd81202c2b5e608",
+        "authorityDigest": "ffeb9c84064addf6e6676f6e5ad959f74bd655ff5769903f6a268eddcf9a602b",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0,
+            "speed": 0,
+            "range": 0.56,
+            "velocity": 0.31500000000000006,
+            "oneWay": 1.7777777777777777,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 3.5743055555555556,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-ordinary-1",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122721,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+        "inputHash": "52e33606aa519ccf89582c40b99a179c38ca5f4dba072138d69ab7c689db5378",
+        "authorityDigest": "c2d658533f3ca9c0ee9ee1e259f27c479cc43ab5492307300b85e7b4348cd3eb",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0,
+            "speed": 0.3483241644094744,
+            "range": 0.56,
+            "velocity": 0.4247221117889845,
+            "oneWay": 1.318509172129531,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 2.6557683442590623,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-reasonable-1",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122721,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+        "inputHash": "1ffc3f2475a17b1ce57c1304db08b50e0f0c80ba133835bac9fc48aadc9cc798",
+        "authorityDigest": "7a4df67027a34648309903be43a383515d1d4c046c9d7f5212179e8f3640247e",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0,
+            "speed": 0.30977547915447884,
+            "range": 0.56,
+            "velocity": 0.41257927593366095,
+            "oneWay": 1.35731490325763,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 2.73337980651526,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-high-1",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122721,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:remainingHp",
+        "inputHash": "53485c7048e0a2648f7dd6baf1c93d4e2efcd0fcece6e3716a33da8e95fa0c81",
+        "authorityDigest": "b6dd7f045b339637b381c40ee1f1bcf3b423df735cfdef7fe3c4d83740abb5d3",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0.20495483734311756,
+            "speed": 0.31409166297456764,
+            "range": 0.6747747089121459,
+            "velocity": 0.41393887383698885,
+            "oneWay": 1.6301312864321011,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 3.2790125728642026,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-ordinary-2",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122722,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:received,healed,roots,skillRoots,playerhealed",
+        "inputHash": "cbfcb7e3e185ae6b8e496a35ee062a9889b50017dea981cd1347c29ae3ebfd32",
+        "authorityDigest": "de5d69f4f26687665b838fa56006711e246aaee144e8c9aaabece03222ee5b62",
+        "outcome": "loss",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 38,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0,
+            "speed": 0.2875956861021723,
+            "range": 0.56,
+            "velocity": 0.40559264112218435,
+            "oneWay": 1.3806956616633994,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 2.780141323326799,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-theory",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122721,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:remainingHp,minimumHp",
+        "inputHash": "07361d510d42e295a958a905ed8b8e1b4486cfa0e665efc4b76308b47dfe3c25",
+        "authorityDigest": "f1e1232d1df40d9ccba276773682809a0218d88c469927563d5155739a200c3d",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0.21875000000000003,
+            "speed": 0,
+            "range": 0.6825000000000001,
+            "velocity": 0.31500000000000006,
+            "oneWay": 2.1666666666666665,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 4.352083333333334,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-reasonable-2",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122722,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:elapsed,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+        "inputHash": "5f16ed030259a56c37743ef234d339c718a4ac94a2eefc5a693a1a13e0589c0b",
+        "authorityDigest": "381de2881ccf21d9036f86f06f081adfd4e7deb9f7c7ba840b807079ae8df164",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0,
+            "speed": 0,
+            "range": 0.56,
+            "velocity": 0.31500000000000006,
+            "oneWay": 1.7777777777777777,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 3.5743055555555556,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-high-2",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122722,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+        "inputHash": "e9eb24aada644211818998358ad5451088af221da24872f34962fdaf5b3a0289",
+        "authorityDigest": "0e6cec4e5bc6384b4e3995493f154d2eacf9ad2c56e12473d9a5e89ae7902c4a",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0.20050271039768006,
+            "speed": 0,
+            "range": 0.6722815178227008,
+            "velocity": 0.31500000000000006,
+            "oneWay": 2.1342270407069863,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 4.2872040814139725,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-theory",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122722,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+        "inputHash": "98a03887f2561cdb654e3ac142e3cea5df7c29e91c1cd40d133e0db43016513b",
+        "authorityDigest": "9eba790a48f7d61ea54bbc055b3099ef3e9c360072b3ed516731eb31c84a3fa6",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0.21875000000000003,
+            "speed": 0,
+            "range": 0.6825000000000001,
+            "velocity": 0.31500000000000006,
+            "oneWay": 2.1666666666666665,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 4.352083333333334,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "G-balanced-2026122702-780",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122720,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:minimumHp",
+        "inputHash": "76a39c1f97e5d97d3e3da465457873bbc48c1389ac68fdc44350d735aa8e398c",
+        "authorityDigest": "28b36e19e0244db8d996beea8539473fa16057d5cc3e017a02cacd2411ca89c0",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0.21807725826859373,
+            "speed": 0,
+            "range": 0.6821232646304125,
+            "velocity": 0.31500000000000006,
+            "oneWay": 2.1654706813663886,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 4.349691362732778,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-ordinary-0",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122720,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:received,healed,playerhealed",
+        "inputHash": "0f7e60af121c38e7426feceea2fa7e7df5c6e6d94f7d8960e8595aed98ff3919",
+        "authorityDigest": "4876a8c9626eddfcd5933fe1cc4c3057e2c2f4227f165f65b5e2b97dd31ff0cb",
+        "outcome": "win",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 39,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0.1725799876136568,
+            "speed": 0,
+            "range": 0.6566447930636479,
+            "velocity": 0.31500000000000006,
+            "oneWay": 2.084586644646501,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 4.1879232892930025,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-reasonable-0",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122720,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+        "inputHash": "f0b05ac46fe4537c20b68e67d5eaee87aae9feeb6bac2baaae133331d73d550a",
+        "authorityDigest": "f45e09abef44b4fa0c243355db29a0ac3d7695e8b308a6976c7d7b69df139940",
+        "outcome": "loss",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 38,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0,
+            "speed": 0,
+            "range": 0.56,
+            "velocity": 0.31500000000000006,
+            "oneWay": 1.7777777777777777,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 3.5743055555555556,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-high-0",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122720,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:remainingHp,minimumHp",
+        "inputHash": "b34dd6db54f18f0dc48d843c8b93a0319f0eff40e6aaa6661937216f942bb5ee",
+        "authorityDigest": "bb358c6f7fcfc6cddbcefdd00121fa79881031baac217150b5923b6d7d585f07",
+        "outcome": "loss",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 38,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0,
+            "speed": 0,
+            "range": 0.56,
+            "velocity": 0.31500000000000006,
+            "oneWay": 1.7777777777777777,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 3.5743055555555556,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      },
+      {
+        "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+        "policy": null,
+        "stage": 200,
+        "build": "Q-theory",
+        "career": null,
+        "step": 0.00625,
+        "seed": 2026122720,
+        "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+        "inputHash": "543c85533c3ad7e05143fe2a79e06661ddef28b4bf3f2e90d21a24015b5d67af",
+        "authorityDigest": "8616b6ea0c4036137657b3025933b186785c2069848175befbe81d7ca942d890",
+        "outcome": "loss",
+        "counts": {
+          "planned": 39,
+          "spawned": 39,
+          "killed": 38,
+          "spawnedWaves": 6
+        },
+        "player13ATier": 4,
+        "casters": [
+          {
+            "type": "player",
+            "id": "player",
+            "reach": 0.21875000000000003,
+            "speed": 0,
+            "range": 0.6825000000000001,
+            "velocity": 0.31500000000000006,
+            "oneWay": 2.1666666666666665,
+            "oldDeadline": 2.575,
+            "safeCompletionUpper": 4.352083333333334,
+            "canExceedOldDeadline": true
+          }
+        ],
+        "potentiallyAffected": true
+      }
+    ]
+  },
+  "careerAffectedDecisions": [
+    {
+      "policy": "balanced",
+      "stage": 180,
+      "week": 264,
+      "ordinal": 1,
+      "careerSeed": 2026122701,
+      "attemptSeed": 4079812551,
+      "decision": {
+        "slotKey": "7f87aaaa5b5188d2ab6ada3253790c57f9c6f45def74c8e3923e791fb6a206d3",
+        "policy": "balanced",
+        "careerSeed": 2026122701,
+        "week": 264,
+        "stage": 180,
+        "ordinal": 1,
+        "attemptSeed": 4079812551,
+        "chapter": 3960,
+        "comparisonInputHashes": [
+          "46dc78a48fc92fa6b3a813e5069f46f3d0a7b44ba1e9a6df3e45d597c6ee258c",
+          "e4e39c23810e8c68517c79e6d33e2cf54e200efaa3575d3b7c61a0b0fec2aeb0",
+          "3d7b6ae1d4147bf4fa1fe17466f4c8c5573aa8e3e5ad42ed4acfbcd4593326e5"
+        ],
+        "reasons": [
+          "named-boss"
+        ],
+        "coarseFlags": [
+          "elapsed",
+          "remainingHp"
+        ],
+        "referenceFlags": [
+          "remainingHp",
+          "minimumHp"
+        ],
+        "defer": false,
+        "reason": null,
+        "step": 0.00625,
+        "selectedInputHash": "3d7b6ae1d4147bf4fa1fe17466f4c8c5573aa8e3e5ad42ed4acfbcd4593326e5",
+        "authorityDigest": "6649f6f6a5d5504e784ccbd652ce03b478826644ed51c9455eb4070806948e5e",
+        "outcome": "win",
+        "selectedTime": 65.05625,
+        "exactReuse": false
+      },
+      "affectedInputs": [
+        "3d7b6ae1d4147bf4fa1fe17466f4c8c5573aa8e3e5ad42ed4acfbcd4593326e5"
+      ],
+      "completionTimeMatters": true
+    },
+    {
+      "policy": "casual",
+      "stage": 180,
+      "week": 310,
+      "ordinal": 1,
+      "careerSeed": 2026122701,
+      "attemptSeed": 3911834403,
+      "decision": {
+        "slotKey": "52dcc00a67dec0eafdfc3152df20e5afffc29d4b20c6236e13fc35160b5a687e",
+        "policy": "casual",
+        "careerSeed": 2026122701,
+        "week": 310,
+        "stage": 180,
+        "ordinal": 1,
+        "attemptSeed": 3911834403,
+        "chapter": 4800,
+        "comparisonInputHashes": [
+          "930f6260c2fe22d7362e51e09601a9a136a9a3ad331ec3b42e716f5ded789609",
+          "5e4428f9464872e08904d7e994e4afeed9d46ae367cfa1f7ea86d2cd2a4cc429",
+          "3c0c0dc4ac70cb55d4a4eebc52c2dceb16071b4cadf95b9ee53ce834679f4015"
+        ],
+        "reasons": [
+          "named-boss"
+        ],
+        "coarseFlags": [
+          "remainingHp",
+          "minimumHp",
+          "roots",
+          "skillRoots"
+        ],
+        "referenceFlags": [
+          "remainingHp",
+          "minimumHp"
+        ],
+        "defer": false,
+        "reason": null,
+        "step": 0.00625,
+        "selectedInputHash": "3c0c0dc4ac70cb55d4a4eebc52c2dceb16071b4cadf95b9ee53ce834679f4015",
+        "authorityDigest": "eb1c64a2c3f0adf4be1bf4ff41fdfb6af737f236c8dc9b368141efb781c9e5f9",
+        "outcome": "win",
+        "selectedTime": 64.46875,
+        "exactReuse": false
+      },
+      "affectedInputs": [
+        "3c0c0dc4ac70cb55d4a4eebc52c2dceb16071b4cadf95b9ee53ce834679f4015"
+      ],
+      "completionTimeMatters": true
+    }
+  ],
+  "semiCompatibleRows": {
+    "careerUnaffected": 773,
+    "representativeUnaffected": 89
+  },
+  "allCasterRows": [
+    {
+      "file": "endgame/final-c/balanced.results.jsonl",
+      "policy": "balanced",
+      "stage": 180,
+      "build": null,
+      "career": {
+        "policy": "balanced",
+        "seed": 2026122701,
+        "week": 264,
+        "stage": 180,
+        "ordinal": 1
+      },
+      "step": 0.0125,
+      "seed": 4079812551,
+      "purpose": "3F-balanced-main",
+      "inputHash": "46dc78a48fc92fa6b3a813e5069f46f3d0a7b44ba1e9a6df3e45d597c6ee258c",
+      "authorityDigest": "d916c1ea70cb7969e94eeb3cb366cf39024e598bd3e0c60533a0b567c4efd0e5",
+      "outcome": "win",
+      "counts": {
+        "planned": 35,
+        "spawned": 35,
+        "killed": 35,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 3,
+      "casters": [
+        {
+          "type": "enemy",
+          "id": "battle-boss-37",
+          "actorId": "s180-35",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 3.5930555555555554,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/final-c/balanced.results.jsonl",
+      "policy": "balanced",
+      "stage": 180,
+      "build": null,
+      "career": {
+        "policy": "balanced",
+        "seed": 2026122701,
+        "week": 264,
+        "stage": 180,
+        "ordinal": 1
+      },
+      "step": 0.025,
+      "seed": 4079812551,
+      "purpose": "3F-balanced-pair",
+      "inputHash": "e4e39c23810e8c68517c79e6d33e2cf54e200efaa3575d3b7c61a0b0fec2aeb0",
+      "authorityDigest": "a2329a10dfbf1335ec36c0d3d33430453cf0f1a494e6568bdd461deda6f13e9f",
+      "outcome": "win",
+      "counts": {
+        "planned": 35,
+        "spawned": 35,
+        "killed": 35,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 3,
+      "casters": [
+        {
+          "type": "enemy",
+          "id": "battle-boss-37",
+          "actorId": "s180-35",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 3.630555555555555,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/final-c/balanced.results.jsonl",
+      "policy": "balanced",
+      "stage": 180,
+      "build": null,
+      "career": {
+        "policy": "balanced",
+        "seed": 2026122701,
+        "week": 264,
+        "stage": 180,
+        "ordinal": 1
+      },
+      "step": 0.00625,
+      "seed": 4079812551,
+      "purpose": "3F-balanced-reference",
+      "inputHash": "3d7b6ae1d4147bf4fa1fe17466f4c8c5573aa8e3e5ad42ed4acfbcd4593326e5",
+      "authorityDigest": "6649f6f6a5d5504e784ccbd652ce03b478826644ed51c9455eb4070806948e5e",
+      "outcome": "win",
+      "counts": {
+        "planned": 35,
+        "spawned": 35,
+        "killed": 35,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 3,
+      "casters": [
+        {
+          "type": "enemy",
+          "id": "battle-boss-37",
+          "actorId": "s180-35",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 3.5743055555555556,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/final-c/casual.results.jsonl",
+      "policy": "casual",
+      "stage": 180,
+      "build": null,
+      "career": {
+        "policy": "casual",
+        "seed": 2026122701,
+        "week": 310,
+        "stage": 180,
+        "ordinal": 1
+      },
+      "step": 0.0125,
+      "seed": 3911834403,
+      "purpose": "3F-casual-main",
+      "inputHash": "930f6260c2fe22d7362e51e09601a9a136a9a3ad331ec3b42e716f5ded789609",
+      "authorityDigest": "c7220e01e8c73a07a615c33ded92a39a642bf70afc3f2576baaa6d00e4a3b7c6",
+      "outcome": "win",
+      "counts": {
+        "planned": 35,
+        "spawned": 35,
+        "killed": 35,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 3,
+      "casters": [
+        {
+          "type": "enemy",
+          "id": "battle-boss-37",
+          "actorId": "s180-35",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 3.5930555555555554,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/final-c/casual.results.jsonl",
+      "policy": "casual",
+      "stage": 180,
+      "build": null,
+      "career": {
+        "policy": "casual",
+        "seed": 2026122701,
+        "week": 310,
+        "stage": 180,
+        "ordinal": 1
+      },
+      "step": 0.025,
+      "seed": 3911834403,
+      "purpose": "3F-casual-pair",
+      "inputHash": "5e4428f9464872e08904d7e994e4afeed9d46ae367cfa1f7ea86d2cd2a4cc429",
+      "authorityDigest": "6e8090ec25fde09b1c6da3ab505159c1599f5e07b0487d259560a87aab5cea26",
+      "outcome": "win",
+      "counts": {
+        "planned": 35,
+        "spawned": 35,
+        "killed": 35,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 3,
+      "casters": [
+        {
+          "type": "enemy",
+          "id": "battle-boss-37",
+          "actorId": "s180-35",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 3.630555555555555,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/final-c/casual.results.jsonl",
+      "policy": "casual",
+      "stage": 180,
+      "build": null,
+      "career": {
+        "policy": "casual",
+        "seed": 2026122701,
+        "week": 310,
+        "stage": 180,
+        "ordinal": 1
+      },
+      "step": 0.00625,
+      "seed": 3911834403,
+      "purpose": "3F-casual-reference",
+      "inputHash": "3c0c0dc4ac70cb55d4a4eebc52c2dceb16071b4cadf95b9ee53ce834679f4015",
+      "authorityDigest": "eb1c64a2c3f0adf4be1bf4ff41fdfb6af737f236c8dc9b368141efb781c9e5f9",
+      "outcome": "win",
+      "counts": {
+        "planned": 35,
+        "spawned": 35,
+        "killed": 35,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 3,
+      "casters": [
+        {
+          "type": "enemy",
+          "id": "battle-boss-37",
+          "actorId": "s180-35",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 3.5743055555555556,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "G-casual-2026122701-780",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:elapsed,remainingHp,healed,playerhealed",
+      "inputHash": "564be90c5f2cc2808acfb4eb5bf371b9d209c2a3db5705c98cd81202c2b5e608",
+      "authorityDigest": "ffeb9c84064addf6e6676f6e5ad959f74bd655ff5769903f6a268eddcf9a602b",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 3.5743055555555556,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-ordinary-1",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+      "inputHash": "52e33606aa519ccf89582c40b99a179c38ca5f4dba072138d69ab7c689db5378",
+      "authorityDigest": "c2d658533f3ca9c0ee9ee1e259f27c479cc43ab5492307300b85e7b4348cd3eb",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0.3483241644094744,
+          "range": 0.56,
+          "velocity": 0.4247221117889845,
+          "oneWay": 1.318509172129531,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 2.6557683442590623,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-reasonable-1",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+      "inputHash": "1ffc3f2475a17b1ce57c1304db08b50e0f0c80ba133835bac9fc48aadc9cc798",
+      "authorityDigest": "7a4df67027a34648309903be43a383515d1d4c046c9d7f5212179e8f3640247e",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0.30977547915447884,
+          "range": 0.56,
+          "velocity": 0.41257927593366095,
+          "oneWay": 1.35731490325763,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 2.73337980651526,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-high-1",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:remainingHp",
+      "inputHash": "53485c7048e0a2648f7dd6baf1c93d4e2efcd0fcece6e3716a33da8e95fa0c81",
+      "authorityDigest": "b6dd7f045b339637b381c40ee1f1bcf3b423df735cfdef7fe3c4d83740abb5d3",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.20495483734311756,
+          "speed": 0.31409166297456764,
+          "range": 0.6747747089121459,
+          "velocity": 0.41393887383698885,
+          "oneWay": 1.6301312864321011,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 3.2790125728642026,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-ordinary-2",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:received,healed,roots,skillRoots,playerhealed",
+      "inputHash": "cbfcb7e3e185ae6b8e496a35ee062a9889b50017dea981cd1347c29ae3ebfd32",
+      "authorityDigest": "de5d69f4f26687665b838fa56006711e246aaee144e8c9aaabece03222ee5b62",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0.2875956861021723,
+          "range": 0.56,
+          "velocity": 0.40559264112218435,
+          "oneWay": 1.3806956616633994,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 2.780141323326799,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-theory",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:remainingHp,minimumHp",
+      "inputHash": "07361d510d42e295a958a905ed8b8e1b4486cfa0e665efc4b76308b47dfe3c25",
+      "authorityDigest": "f1e1232d1df40d9ccba276773682809a0218d88c469927563d5155739a200c3d",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21875000000000003,
+          "speed": 0,
+          "range": 0.6825000000000001,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1666666666666665,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 4.352083333333334,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-reasonable-2",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:elapsed,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+      "inputHash": "5f16ed030259a56c37743ef234d339c718a4ac94a2eefc5a693a1a13e0589c0b",
+      "authorityDigest": "381de2881ccf21d9036f86f06f081adfd4e7deb9f7c7ba840b807079ae8df164",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 3.5743055555555556,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-high-2",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+      "inputHash": "e9eb24aada644211818998358ad5451088af221da24872f34962fdaf5b3a0289",
+      "authorityDigest": "0e6cec4e5bc6384b4e3995493f154d2eacf9ad2c56e12473d9a5e89ae7902c4a",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.20050271039768006,
+          "speed": 0,
+          "range": 0.6722815178227008,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1342270407069863,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 4.2872040814139725,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-theory",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+      "inputHash": "98a03887f2561cdb654e3ac142e3cea5df7c29e91c1cd40d133e0db43016513b",
+      "authorityDigest": "9eba790a48f7d61ea54bbc055b3099ef3e9c360072b3ed516731eb31c84a3fa6",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21875000000000003,
+          "speed": 0,
+          "range": 0.6825000000000001,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1666666666666665,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 4.352083333333334,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "G-balanced-2026122702-780",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:minimumHp",
+      "inputHash": "76a39c1f97e5d97d3e3da465457873bbc48c1389ac68fdc44350d735aa8e398c",
+      "authorityDigest": "28b36e19e0244db8d996beea8539473fa16057d5cc3e017a02cacd2411ca89c0",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21807725826859373,
+          "speed": 0,
+          "range": 0.6821232646304125,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1654706813663886,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 4.349691362732778,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-ordinary-0",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:received,healed,playerhealed",
+      "inputHash": "0f7e60af121c38e7426feceea2fa7e7df5c6e6d94f7d8960e8595aed98ff3919",
+      "authorityDigest": "4876a8c9626eddfcd5933fe1cc4c3057e2c2f4227f165f65b5e2b97dd31ff0cb",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.1725799876136568,
+          "speed": 0,
+          "range": 0.6566447930636479,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.084586644646501,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 4.1879232892930025,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-reasonable-0",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+      "inputHash": "f0b05ac46fe4537c20b68e67d5eaee87aae9feeb6bac2baaae133331d73d550a",
+      "authorityDigest": "f45e09abef44b4fa0c243355db29a0ac3d7695e8b308a6976c7d7b69df139940",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 3.5743055555555556,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-high-0",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:remainingHp,minimumHp",
+      "inputHash": "b34dd6db54f18f0dc48d843c8b93a0319f0eff40e6aaa6661937216f942bb5ee",
+      "authorityDigest": "bb358c6f7fcfc6cddbcefdd00121fa79881031baac217150b5923b6d7d585f07",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 3.5743055555555556,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/fine-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-theory",
+      "career": null,
+      "step": 0.00625,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|precision-flag:outcome,reason,killed,elapsed,remainingHp,minimumHp,received,healed,roots,skillRoots,appliedHits,playerdamage,playerhealed",
+      "inputHash": "543c85533c3ad7e05143fe2a79e06661ddef28b4bf3f2e90d21a24015b5d67af",
+      "authorityDigest": "8616b6ea0c4036137657b3025933b186785c2069848175befbe81d7ca942d890",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21875000000000003,
+          "speed": 0,
+          "range": 0.6825000000000001,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1666666666666665,
+          "oldDeadline": 2.575,
+          "safeCompletionUpper": 4.352083333333334,
+          "canExceedOldDeadline": true
+        }
+      ],
+      "potentiallyAffected": true
+    },
+    {
+      "file": "endgame/growth-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "G-casual-2026122701-780",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|lawful-growth-transition",
+      "inputHash": "86de1a191bf9eb8e01dda370cd6a3c1a646b41bcab2653a6c64dc62205f62539",
+      "authorityDigest": "2d713f1f3828849f2e1bd02dfebf28489bbefb07f59a1a9e7cb8b7e22843db6f",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 3.630555555555555,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/growth-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "G-casual-2026122701-780",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|lawful-growth-transition",
+      "inputHash": "d3265d7dfe60659e529284940c2c5debdbb67444a76dfda74a8c9220c1f7d607",
+      "authorityDigest": "16f3e7cbfc6d317b264da974187f5740e3135b491be21d94334e810a781bfa0e",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 3.5930555555555554,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-ordinary-1",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "f7c7c07bb059c6e4ceba8e7f0cd2b6d1baaf0155eb596e687ef27ea5a6e797f5",
+      "authorityDigest": "3a1f74869e73af98c05cf8a863bd069cdeeb509324d29efc14b9191d9014b57e",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0.3483241644094744,
+          "range": 0.56,
+          "velocity": 0.4247221117889845,
+          "oneWay": 1.318509172129531,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 2.7120183442590617,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-ordinary-1",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "0e0913e2f18e1b819e52552d96ce9d9d4b79698ed9353214ad1a97770d66d622",
+      "authorityDigest": "c67838cb015daa8cb49de42461af1025e91450b213b479714764441b2f8434e4",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0.3483241644094744,
+          "range": 0.56,
+          "velocity": 0.4247221117889845,
+          "oneWay": 1.318509172129531,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 2.6745183442590617,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-reasonable-1",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "3df60aaba0ffbc2a2fe5a2dbdfbf1786f8d2dfb81789fbc7f9d0f6289696b8c5",
+      "authorityDigest": "2dc36caa7ccd261f90ffc72357520a8d0816c37b6edfe73e242b99fbdf76a05c",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0.30977547915447884,
+          "range": 0.56,
+          "velocity": 0.41257927593366095,
+          "oneWay": 1.35731490325763,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 2.7896298065152596,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-reasonable-1",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "f965437e905f46d5c47ea37091b432d15e2dea7915d28b551734ab96db01cb3b",
+      "authorityDigest": "6b2087ce55808ff35a4738ebd71104701e52bde175f91672cdc834dda6117710",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0.30977547915447884,
+          "range": 0.56,
+          "velocity": 0.41257927593366095,
+          "oneWay": 1.35731490325763,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 2.7521298065152595,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-high-1",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "a618a60243f6a8f53554674850c2ce9d1d2da8c66b2346b28d82346a4aa3b4ae",
+      "authorityDigest": "9c3a92b4e1221fc3af078274e93b4c47b59363d45b2cde8d056c914e53584243",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.20495483734311756,
+          "speed": 0.31409166297456764,
+          "range": 0.6747747089121459,
+          "velocity": 0.41393887383698885,
+          "oneWay": 1.6301312864321011,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 3.335262572864202,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-theory",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "03bb5756b23cf7a6c0e1667fc719f051492961f8b3111b7d449e2a66e7ea8d1a",
+      "authorityDigest": "67248970e6afe5643bd3b1edb8b7f2fdd465577029e3a8de8b476c6a3444dc83",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21875000000000003,
+          "speed": 0,
+          "range": 0.6825000000000001,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1666666666666665,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 4.408333333333332,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-high-1",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "284c41f5a7b7ddc4afaad6ef429d78e8440fd39bf897cd7518d126d4054a67c8",
+      "authorityDigest": "b5af750cea90b5b67b6104ea5d51f380c14cca07b38673e4b793a1f85d774a68",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.20495483734311756,
+          "speed": 0.31409166297456764,
+          "range": 0.6747747089121459,
+          "velocity": 0.41393887383698885,
+          "oneWay": 1.6301312864321011,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 3.2977625728642024,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-ordinary-2",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "ab71e6d411084c13e624b837cc9b86f5c0b3e5a0bb90c7fc2676bb666d0bf022",
+      "authorityDigest": "a0c093dffe2d283f3514fa3f5258496e671d6cb367308ec392f18c97904e3693",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0.2875956861021723,
+          "range": 0.56,
+          "velocity": 0.40559264112218435,
+          "oneWay": 1.3806956616633994,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 2.8363913233267986,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-theory",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122721,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "c30e336c48954ae54620dc549c438ecfa8667b5b932de039dc30e2eddf216394",
+      "authorityDigest": "d3f5729fada2f6164b7de1586fc0ec67c4f6768fae9cd4277caa93eb69fcf2bb",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21875000000000003,
+          "speed": 0,
+          "range": 0.6825000000000001,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1666666666666665,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 4.370833333333334,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-ordinary-2",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "00ce83049498df28ef5e3035f85977d7b09a9758f112cfe70a7c715250c5d3e0",
+      "authorityDigest": "5476904272f48878ad172278365eba6797710aabe2518a1fec1400eb9a1f80a6",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0.2875956861021723,
+          "range": 0.56,
+          "velocity": 0.40559264112218435,
+          "oneWay": 1.3806956616633994,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 2.798891323326799,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-reasonable-2",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "0d1b7091fb4b47d222acc1db2a9e2ddc0b7a03b7155883ca27456e1ca6456846",
+      "authorityDigest": "07e313cbeba80df77235fb69f1551aa018ef998dccf091c4501174fbc6455f75",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 3.630555555555555,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-high-2",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "b136a2fa672a69e0671039688267c5a74e6a5df4cbad4abcfa459f00c06bb1ff",
+      "authorityDigest": "b724719b7b22d47900a58f68acb5681ce04bb0315fa41fbf908ccaf7380fed0b",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.20050271039768006,
+          "speed": 0,
+          "range": 0.6722815178227008,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1342270407069863,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 4.343454081413973,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-reasonable-2",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "ae2612881139a964932704a7f42bb11317a2ea3c6650b107257c424d65415bb6",
+      "authorityDigest": "9a6fff8f74f7ff12ecf54b8f39809f0d9fe8810344ad3a0d1319eba615c3e6fc",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 3.5930555555555554,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-theory",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "6065252dc1f689369f29ff0d32e0598f55ba33dd8e4c9836fab32a5000b01afc",
+      "authorityDigest": "f0bc521e5f3857e9e49d42f2c71f933c38282892b305f574215d63812999025a",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21875000000000003,
+          "speed": 0,
+          "range": 0.6825000000000001,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1666666666666665,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 4.408333333333332,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-high-2",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "f0e0ced4942a7dddedee27abce625de11d0331de59493e05d71d08a269231be2",
+      "authorityDigest": "ad32d8fde3e38464165b1f73693833c7dfb571b5dd2d161618fb207e6a32f927",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.20050271039768006,
+          "speed": 0,
+          "range": 0.6722815178227008,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1342270407069863,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 4.305954081413973,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/holdout-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-theory",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122722,
+      "purpose": "endgame-C-ultimate-p1|quality-holdout",
+      "inputHash": "29f16c331a7c7a8e77da9301759fa3e59a98e100fd83ad5e1222cdb637b5c9c9",
+      "authorityDigest": "e58811344b4cf1acb616e608de0ca933192ea5d8c7db39e10eede890bce19c09",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21875000000000003,
+          "speed": 0,
+          "range": 0.6825000000000001,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1666666666666665,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 4.370833333333334,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "G-balanced-2026122702-520",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "bdaee84ce09eeac20c4efcb9e2eb4ec5fbb353e73dac0e09f5941c4aeba199f4",
+      "authorityDigest": "26eccee24801516462598ee5f1023ca745fd7489ff8230fa7ce6b17d217f743e",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21807725826859373,
+          "speed": 0,
+          "range": 0.6821232646304125,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1654706813663886,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 4.405941362732777,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "G-balanced-2026122702-520",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "693688647f364cfb9744049fa700c08752c6cf571b41984a992a5cf01fc55463",
+      "authorityDigest": "e63023219994b14e388aaa15ff9c94fb25c20f7fe4f042856b43af180489b39e",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21807725826859373,
+          "speed": 0,
+          "range": 0.6821232646304125,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1654706813663886,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 4.368441362732778,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "G-balanced-2026122702-780",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "d6c4e893dbba48a28944d454506b17fa90d69c288ec74988f6cc3f1725d30ddd",
+      "authorityDigest": "1ffe021356daac657bb52d3e373a3e35b7259d4543b3e92a13f7da1e15ec4518",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21807725826859373,
+          "speed": 0,
+          "range": 0.6821232646304125,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1654706813663886,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 4.405941362732777,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-ordinary-0",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "fcb49c443e9ff592a77daa86fda0490daf8af583068da23da978f140b725340f",
+      "authorityDigest": "682510a67d91e6fb719298dfdfbdca68560e4be4a5f5c1ce7717017829b491d2",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.1725799876136568,
+          "speed": 0,
+          "range": 0.6566447930636479,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.084586644646501,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 4.244173289293001,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "G-balanced-2026122702-780",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "21969c183016cc414b53b99c889ea03ce3a7118b5f275c7985a42c1aab5dd9a6",
+      "authorityDigest": "d780afe24b7e2fd65bc11cb8c4cc35238b0d53d8e989fe7c72509d2bf2a40388",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21807725826859373,
+          "speed": 0,
+          "range": 0.6821232646304125,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1654706813663886,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 4.368441362732778,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-ordinary-0",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "acf46fb4580c0b983fd674263038000a5465ac29e81a512351eb822f96078086",
+      "authorityDigest": "7f6e6f0214d1b750589005dfc9224a4fab3ecf1aa25be70f304ef7c56b357c44",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.1725799876136568,
+          "speed": 0,
+          "range": 0.6566447930636479,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.084586644646501,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 4.206673289293002,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-reasonable-0",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "d49c655ea12ab8d6a6486cc8e2b2bf04c67f2822cd0771bc4310ad816bf62c5a",
+      "authorityDigest": "8d7b1777fbf17091f140037d00ff72927e702792145a2b2b01b881b5e5048044",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 3.630555555555555,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-reasonable-0",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "34e7ce161e13a02eeccb59eef3d9f481aa84bf0cc1b1a55eb02579cfbe2a62bb",
+      "authorityDigest": "15bcd2ac237d3a940f7abef86a16ac245ec991d54e558286d8f345dc28e428b2",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 3.5930555555555554,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-high-0",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "1106fea8018f4ab60a76b4095aefbc93bcf169ca8b10b966f3d64aecbdb286a0",
+      "authorityDigest": "549f9459502c540bf795f67370f691f9ca118ca44083a70c2617be1207e72a3b",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 3.630555555555555,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-theory",
+      "career": null,
+      "step": 0.025,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "530b934171b0c0af7ca7f78249c2894091f66a32c7aec696374a88ad2a5a7d25",
+      "authorityDigest": "ce6fc55272f4d6cf4bc071144d5c8affbe4eda6ae957002ca1df6ada172836c9",
+      "outcome": "loss",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 38,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21875000000000003,
+          "speed": 0,
+          "range": 0.6825000000000001,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1666666666666665,
+          "oldDeadline": 8.2,
+          "safeCompletionUpper": 4.408333333333332,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-high-0",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "da80a5090574c48b08a671e9ba2e79066e2048620120b61721c267e93822a6cc",
+      "authorityDigest": "5e1504de98f3c0770ca2731c4f2a7c4902167a0f0e8d66e9bb571feab9dd5e28",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0,
+          "speed": 0,
+          "range": 0.56,
+          "velocity": 0.31500000000000006,
+          "oneWay": 1.7777777777777777,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 3.5930555555555554,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    },
+    {
+      "file": "endgame/pilot-endgame-C-ultimate-p1.jsonl",
+      "policy": null,
+      "stage": 200,
+      "build": "Q-theory",
+      "career": null,
+      "step": 0.0125,
+      "seed": 2026122720,
+      "purpose": "endgame-C-ultimate-p1|terminal-depth-pilot",
+      "inputHash": "3e38bed88572927703320775ae315f185e1729cd3d7f42c48b994557530eaf8f",
+      "authorityDigest": "0d89b10979c8365992fd291fff99020d160b34ef0e765f33eead19a3ca0ed8e1",
+      "outcome": "win",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "player13ATier": 4,
+      "casters": [
+        {
+          "type": "player",
+          "id": "player",
+          "reach": 0.21875000000000003,
+          "speed": 0,
+          "range": 0.6825000000000001,
+          "velocity": 0.31500000000000006,
+          "oneWay": 2.1666666666666665,
+          "oldDeadline": 4.45,
+          "safeCompletionUpper": 4.370833333333334,
+          "canExceedOldDeadline": false
+        }
+      ],
+      "potentiallyAffected": false
+    }
+  ]
+}

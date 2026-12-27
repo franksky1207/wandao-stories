@@ -214,7 +214,7 @@ function helper(ctx,r,s,e){
  H.path=(points,width=r.width,pool=H.hostiles())=>{
   const out=[];for(let i=1;i<points.length;i++)out.push(...queryLine(pool,points[i-1],points[i],width));return unique(out);
  };
- H.defer=(delay=ctx.params?.step??.05)=>{const wait=(e.wait??0)+1;if(wait>(ctx.params?.maxDependencyWaitSteps??300)){H.guardReason='dependency-timeout';return false;}H.guardReason='dependency-pending';schedule(ctx,r,s,delay,e.copy??0,{variant:e.variant??0,extraPulse:e.extraPulse??false,wait});return true;};
+ H.defer=(delay=ctx.params?.step??.05,waitLimit=ctx.params?.maxDependencyWaitSteps??300)=>{const wait=(e.wait??0)+1;if(wait>waitLimit){H.guardReason='dependency-timeout';return false;}H.guardReason='dependency-pending';schedule(ctx,r,s,delay,e.copy??0,{variant:e.variant??0,extraPulse:e.extraPulse??false,wait});return true;};
  H.projectile=(start,end,opts={})=>{
   const from=clampPoint(start),to=clampPoint(end);
   const speed=(opts.speed??r.skill.numeric?.projectileSpeed??ctx.params?.projectileSpeedFallback??4.5)*r.scale*(1+value(actor,r.skill,'speed','速'));
@@ -391,7 +391,17 @@ function route01to20(ctx,r,s,e,H){
  case '13A':
   if(kind==='outbound'){H.projectile(a,clampPoint(pt(a,d,R)),{cap:s.targetCap});return true;}
   if(kind==='return'||kind==='penetration'){if(!D.flightDone?.[0]){H.defer();return true;}H.projectile(D.flightEnds?.[0]??clampPoint(pt(a,d,R)),a,{cap:s.targetCap});return true;}
-  if(kind==='intersection'){if(!D.flightDone?.[1]){H.defer();return true;}lineTo(a,pt(a,d,R),W);return true;}return false;
+  if(kind==='intersection'){if(!D.flightDone?.[1]){
+   // 13A IV has a committed outbound/return dependency. A fixed count of
+   // polling steps used to expire a legal return early at fine precision.
+   // Preserve the existing polling cadence and bound wait by the actual
+   // maximum complete round-trip time, independent of the step count.
+   const poll=ctx.params?.step??.05,flightStep=Math.max(.001,poll);
+   const speed=(r.skill.numeric.projectileSpeed??ctx.params?.projectileSpeedFallback??4.5)*u*(1+value(H.castActor,r.skill,'speed','速'));
+   const roundTripDeadline=Math.max(.45,R/speed+flightStep)+R/speed+2*flightStep;
+   const waitLimit=Math.max(ctx.params?.maxDependencyWaitSteps??300,Math.ceil(roundTripDeadline/poll)+2);
+   H.defer(poll,waitLimit);return true;
+  }lineTo(a,pt(a,d,R),W);return true;}return false;
  case '14A':{
   const p=lerp(a,b,Math.min(1,(ctx.now-r.created)/Math.max(EPS,r.skill.numeric.durationSeconds||3)));
   if(kind==='dot'){area(H,p,A);return true;}
