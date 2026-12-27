@@ -20,15 +20,21 @@ const server=http.createServer((req,res)=>{
  const entry=(args.base||'http://127.0.0.1:'+server.address().port+'/web/development-center/').replace(/#.*$/,'');
  const executablePath=process.env.CHROME_BIN||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined);
  const browser=await chromium.launch({...(executablePath?{executablePath}:{}),headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
- const evidence={browser:await browser.version(),scope:'Real Chromium; software GPU; desktop and synthetic portrait/landscape viewports; not physical phone, human listening or Safari.',entry,checks:[],pageErrors:[],httpErrors:[],failed:[],shots:[],screenshotErrors:[]};
+ const evidence={browser:await browser.version(),scope:'Real Chromium; software GPU; desktop and synthetic portrait/landscape viewports; not physical phone, human listening or Safari.',entry,checks:[],pageErrors:[],httpErrors:[],failed:[],shots:[],screenshotErrors:[],progress:[]};
  const assert=(label,ok,details)=>{evidence.checks.push({label,ok:Boolean(ok),details});if(!ok)throw Error(label+' '+JSON.stringify(details));};
  const attach=page=>{page.on('pageerror',e=>evidence.pageErrors.push(String(e)));page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('release-info.json')&&!r.url().endsWith('favicon.ico'))evidence.httpErrors.push({url:r.url(),code:r.status()});});page.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')evidence.failed.push({url:r.url(),error:r.failure()?.errorText});})};
- const shot=async(page,name)=>{try{await page.screenshot({path:path.join(out,name+'.png'),timeout:15000});evidence.shots.push(name);}catch(e){evidence.screenshotErrors.push({name,error:String(e)});}};
+ const shot=async(page,name)=>{if(args.shots==='essential'&&!/pressure|result/.test(name))return;try{await page.screenshot({path:path.join(out,name+'.png'),timeout:15000});evidence.shots.push(name);}catch(e){evidence.screenshotErrors.push({name,error:String(e)});}};
  const layout=page=>page.evaluate(()=>({width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,canvas:document.querySelector('#battle-authority-canvas')?.getBoundingClientRect().toJSON(),start:document.querySelector('#battle-begin')?.getBoundingClientRect().toJSON(),advanced:document.querySelector('#battle-advanced')?.hidden}));
  const sample=page=>page.evaluate(()=>{const s=window.WandaoBattleWorkshop.getStatus(),ids=['planned','spawned','killed','remaining','alive'];return {running:s.running,done:s.done,paused:s.paused,pausing:s.pausing,error:s.error,stage:s.stage,quickObservation:s.quickObservation,quickPreset:s.quickPreset,quickInsufficient:s.quickInsufficient,activeQuickMode:s.activeQuickMode,formalVersion:s.formalVersion,actualWallSeconds:s.actualWallSeconds,stats:s.stats,audio:s.audio,costs:s.frameCosts,counts:Object.fromEntries(ids.map(id=>[id,document.querySelector('#battle-count-'+id)?.textContent])),snapshot:s.snapshot?{time:s.snapshot.time,immortal:s.snapshot.visualImmortalPlayer,formal:s.snapshot.formalProgressEligible,counts:s.snapshot.counts}:null,result:s.result?{time:s.result.time,outcome:s.result.outcome,reason:s.result.reason,counts:s.result.counts,immortal:s.result.visualImmortalPlayer,formal:s.result.formalProgressEligible,digest:s.result.authorityDigest}:null};});
+ let heartbeat=null,currentPage=null,heartbeatBusy=false;
+ const recordProgress=async(page,name)=>{
+   if(heartbeatBusy||page.isClosed())return;
+   heartbeatBusy=true;
+   try{const progress=await page.evaluate(()=>window.WandaoBattleWorkshop?.getProgress());if(progress){let r={label:name,at:new Date().toISOString(),...progress};evidence.progress.push(r);console.log('PROGRESS '+JSON.stringify(r));}}catch{}finally{heartbeatBusy=false;}
+ };
  try{
   for(const [name,width,height,mobile] of [['desktop',1366,900,false],['portrait',390,844,true],['landscape',844,390,true]].filter(([name])=>!args.devices||args.devices.split(',').includes(name))){
-   const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});attach(page);
+   const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});attach(page);currentPage=page;
    await page.goto(entry+'#battle');await page.locator('#battle-begin').waitFor();const initial=await sample(page),set=await layout(page);
    assert(name+' 初始正式來源與預設不死',initial.quickObservation&&initial.quickPreset&&initial.formalVersion.startsWith('off-campus-200-horde-'),initial);
    assert(name+' 主操作區完整無橫向溢出',set.scrollWidth<=set.width&&set.advanced&&set.start.height>0&&(name==='landscape'||set.start.y+set.start.height<=height),set);
@@ -51,13 +57,14 @@ const server=http.createServer((req,res)=>{
     if(await mt.inputValue()!=='insufficient')await page.locator('#battle-stage-quick-'+startStage).click();
     await page.locator('#battle-begin').click();await page.waitForFunction(()=>window.WandaoBattleWorkshop?.getProgress().running,null,{timeout:120000});
     await page.waitForFunction(()=>window.WandaoBattleWorkshop?.getProgress().time>=1,null,{timeout:120000});
+    heartbeat=setInterval(()=>void recordProgress(page,name),20000);
     const during=await sample(page),active=await layout(page);
     assert(name+' 實戰正式素材正方形與無橫向溢出',active.scrollWidth<=active.width&&Math.abs(active.canvas.width-active.canvas.height)<1.1&&active.canvas.width>=180,active);
     for(const k of ['planned','spawned','killed','remaining','alive'])assert(name+' 實際計數 '+k,during.counts[k]!=='—'&&during.counts[k]!=null,during.counts);
     await shot(page,name+'-combat');
     await page.locator('#battle-pause').click();await page.waitForFunction(()=>window.WandaoBattleWorkshop?.getProgress().paused&&!window.WandaoBattleWorkshop?.getProgress().pausing);
     const paused=await sample(page);await page.waitForTimeout(200);assert(name+' 暫停權威時間凍結',(await sample(page)).snapshot.time===paused.snapshot.time,paused.snapshot);
-    await page.locator('#battle-resume').click();
+    await page.locator('#battle-resume').click();await page.waitForFunction(()=>window.WandaoBattleWorkshop?.getProgress().running&&!window.WandaoBattleWorkshop?.getProgress().paused,null,{timeout:120000});
     if(name==='desktop'){
      if(args.peak==='true'){
       const stage=Number(args.stage||1),boss=stage%5===0;
@@ -80,10 +87,17 @@ const server=http.createServer((req,res)=>{
 
     }
     if((await sample(page)).done)await page.locator('#battle-result-setup').click();else await page.locator('#battle-live-exit').click();const afterExit=await sample(page);assert(name+' 退出清除場次，不留正式進度',!afterExit.running&&!afterExit.result,afterExit);
-    await page.waitForTimeout(800);const released=await sample(page);evidence.exitResources??={};evidence.exitResources[name]={atlas:released.stats?.atlas,spriteBackend:released.stats?.spriteBackend,audio:released.audio,activeEffects:released.stats?.activeEffects};
+    // Canceled decodes may settle asynchronously, but manual exit must free
+    // both GPU/decoded/Blob and WebAudio buffers, unlike automatic retry.
+    await page.waitForFunction(()=>{const r=window.WandaoBattleWorkshop?.getStatus(),a=r?.stats?.atlas,s=r?.stats?.spriteBackend,au=r?.audio;return r&&!r.running&&(r.stats?.activeEffects||0)===0&&(!a||a.queuedPages===0&&a.queuedFrames===0&&a.inflightPages===0&&a.inflightFrames===0&&a.decodedBytes===0&&a.compressedBlobBytes===0)&&(!s||s.textureBytes===0)&&(!au||!au.playing&&au.activeVoices===0&&au.metrics.cacheBytes===0);},null,{timeout:15000,polling:500});
+    const released=await sample(page);evidence.exitResources??={};evidence.exitResources[name]={atlas:released.stats?.atlas,spriteBackend:released.stats?.spriteBackend,audio:released.audio,activeEffects:released.stats?.activeEffects};assert(name+' 手動返回釋放圖集、GPU、音訊及所有播放',true,evidence.exitResources[name]);
    }
-   await page.close();
+   clearInterval(heartbeat);heartbeat=null;await page.close();currentPage=null;
   }
   assert('無瀏覽器或必要資源錯誤',!evidence.pageErrors.length&&!evidence.httpErrors.length&&!evidence.failed.length,{pageErrors:evidence.pageErrors,httpErrors:evidence.httpErrors,failed:evidence.failed});
- }catch(e){evidence.error=e.stack||String(e);console.error(evidence.error)}finally{fs.writeFileSync(path.join(out,'horde-ui-evidence.json'),JSON.stringify(evidence,null,2));await browser.close();if(server.listening)server.close();console.log(JSON.stringify({checks:evidence.checks.map(x=>[x.label,x.ok]),error:evidence.error,httpErrors:evidence.httpErrors,pageErrors:evidence.pageErrors,failed:evidence.failed},null,2));if(evidence.error)process.exitCode=1;}
+ }catch(e){evidence.error=e.stack||String(e);console.error(evidence.error);if(currentPage&&!currentPage.isClosed()){
+   // Preserve actual last available product state even when presentation or
+   // screenshot timeout interrupts the check; never invent terminal results.
+   try{evidence.errorLastSample=await Promise.race([sample(currentPage),new Promise((_,rej)=>setTimeout(()=>rej(Error('last sample blocked')),5000))]);}catch(last){evidence.errorLastSampleError=String(last);}
+ }}finally{clearInterval(heartbeat);fs.writeFileSync(path.join(out,'horde-ui-evidence.json'),JSON.stringify(evidence,null,2));await browser.close();if(server.listening)server.close();console.log(JSON.stringify({checks:evidence.checks.map(x=>[x.label,x.ok]),error:evidence.error,httpErrors:evidence.httpErrors,pageErrors:evidence.pageErrors,failed:evidence.failed},null,2));if(evidence.error)process.exitCode=1;}
 })();

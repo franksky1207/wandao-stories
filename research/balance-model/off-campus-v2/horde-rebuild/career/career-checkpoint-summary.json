@@ -8,13 +8,15 @@
       "configHash": "758204d68b6e25f13b3202522647395882a3b341eeb032a601dfd054e3ce7005",
       "modelHash": "05875f5bbbea86565b7c66a624785e4e22e9c0ce4109d321d1e9f7e5210b10d7",
       "sourceHash": "9d83fb227ffbd39e6308ed9a72286c5c4fd6da8b8ed061d9c694297d03caefe9",
-      "trueProgress": 126,
-      "actualAttempts": 134,
-      "losses": 8,
-      "holds": 0,
+      "trueProgress": 129,
+      "actualAttempts": 149,
+      "losses": 20,
+      "holds": 2,
       "lossDistribution": {
         "1": 7,
-        "58": 1
+        "58": 1,
+        "128": 1,
+        "130": 11
       },
       "lossExamples": [
         {
@@ -160,9 +162,83 @@
           "inputHash": "efb82db9202c9cf01365d3fec6fcd6c087a9c64295729f9f5f7b2c079e32fb7a",
           "authorityDigest": "9a633ffc57826a2b607966f1d93aec355025b479445862cbf95167bab25daa81",
           "active": 45
+        },
+        {
+          "stage": 128,
+          "week": 91,
+          "step": 0.00625,
+          "counts": {
+            "planned": 1012,
+            "spawned": 468,
+            "killed": 445,
+            "spawnedWaves": 34
+          },
+          "time": 48.44375,
+          "hp": 0,
+          "maxHp": 1482.002076490734,
+          "outcome": "loss",
+          "inputHash": "d67fafcdbfda9a63eb7d81580dd90cd7249aea0200729ce9b1577ca7299ffd22",
+          "authorityDigest": "d09b3b982c9d5b7baafe099e8f8e7420e025afb2f6d9b0eb42e246d45a5021b2",
+          "active": 64
+        },
+        {
+          "stage": 130,
+          "week": 97,
+          "step": 0.00625,
+          "counts": {
+            "planned": 1025,
+            "spawned": 721,
+            "killed": 689,
+            "spawnedWaves": 52
+          },
+          "time": 74.6125,
+          "hp": 0,
+          "maxHp": 1482.002076490734,
+          "outcome": "loss",
+          "inputHash": "150cba671e1587e992c55ce2f6d3d730349c96e5d2c807f4afd04e671d573c01",
+          "authorityDigest": "a397a4ced89f86d26f991981079fdffefe3615d0c74eb10e2ee9c70858aaf7d6",
+          "active": 64
+        },
+        {
+          "stage": 130,
+          "week": 98,
+          "step": 0.00625,
+          "counts": {
+            "planned": 1025,
+            "spawned": 733,
+            "killed": 698,
+            "spawnedWaves": 53
+          },
+          "time": 75.56875,
+          "hp": 0,
+          "maxHp": 1482.002076490734,
+          "outcome": "loss",
+          "inputHash": "f85f3483878d5c71af3242cea4ac964c4ad59fd246c36143239d14808f65b8c0",
+          "authorityDigest": "ec66753f6909b9abb9e54d55eaddc736035223984b391b9d704d2722fe928c8e",
+          "active": 64
+        },
+        {
+          "stage": 130,
+          "week": 100,
+          "step": 0.00625,
+          "counts": {
+            "planned": 1025,
+            "spawned": 793,
+            "killed": 755,
+            "spawnedWaves": 57
+          },
+          "time": 81.5125,
+          "hp": 0,
+          "maxHp": 1482.002076490734,
+          "outcome": "loss",
+          "inputHash": "f7d51d564c0fc7e81164964c28e218cf5c5dc9b2a5153bda9492c2a5ce3d1d95",
+          "authorityDigest": "df715ab03ecfa7e97bb03c11055cf0afb5c4d719d78acdf78fead2035264de0b",
+          "active": 64
         }
       ],
-      "holdStages": {},
+      "holdStages": {
+        "128": 2
+      },
       "nonProgressFineFlagStages": {
         "1": 1,
         "3": 1,
@@ -188,7 +264,9 @@
         "101": 1,
         "109": 1,
         "116": 1,
-        "126": 1
+        "126": 1,
+        "128": 2,
+        "130": 10
       },
       "firstClearMilestones": [
         {
@@ -584,21 +662,21 @@
         }
       ],
       "latestTrueWin": {
-        "stage": 126,
-        "week": 90,
-        "step": 0.00625,
+        "stage": 129,
+        "week": 96,
+        "step": 0.0125,
         "counts": {
-          "planned": 998,
-          "spawned": 998,
-          "killed": 998,
-          "spawnedWaves": 76
+          "planned": 1018,
+          "spawned": 1018,
+          "killed": 1018,
+          "spawnedWaves": 74
         },
-        "time": 110.14488862,
+        "time": 107.2675,
         "hp": 1482.002076490734,
         "maxHp": 1482.002076490734,
         "active": [
-          25,
-          39,
+          16,
+          48,
           0,
           0
         ],
@@ -638,20 +716,20 @@
             ]
           }
         ],
-        "inputHash": "33cc90e87806289e5f813fa04a1755c47ed1ac7a5330a6b1b26e055770867caa",
-        "authorityDigest": "15c969f56b1a60d588cc22955a1f6369f3c4318812c86c1332e5850b0e413878"
+        "inputHash": "352b00967e62b48450c22981d7aabd6f9605acdb5e44f4ddd7e726851e4e8d4c",
+        "authorityDigest": "d1612197d761101321aca57dc8f20a003e7b117fc2551983536ac0b73ec819b0"
       },
-      "gameplayTimeSecs": 11083.952408949,
-      "allSimulationRows": 326,
+      "gameplayTimeSecs": 12359.127630641,
+      "allSimulationRows": 375,
       "exactReuseRows": 0,
       "simulationByStep": {
-        "0.0125": 135,
-        "0.025": 134,
-        "0.00625": 57
+        "0.0125": 152,
+        "0.025": 152,
+        "0.00625": 71
       },
-      "simulationCpuSecs": 919.7411500000001,
-      "sumIndividualWallSecs": 1091.6316578490002,
-      "processWallMsThisRun": 974296.413064
+      "simulationCpuSecs": 1242.792403,
+      "sumIndividualWallSecs": 1482.7600864420017,
+      "processWallMsThisRun": 1455621.1773909999
     },
     "horde-casual": {
       "status": "partial prefix only",
@@ -659,8 +737,8 @@
       "configHash": "758204d68b6e25f13b3202522647395882a3b341eeb032a601dfd054e3ce7005",
       "modelHash": "05875f5bbbea86565b7c66a624785e4e22e9c0ce4109d321d1e9f7e5210b10d7",
       "sourceHash": "9d83fb227ffbd39e6308ed9a72286c5c4fd6da8b8ed061d9c694297d03caefe9",
-      "trueProgress": 114,
-      "actualAttempts": 122,
+      "trueProgress": 133,
+      "actualAttempts": 141,
       "losses": 8,
       "holds": 2,
       "lossDistribution": {
@@ -869,7 +947,16 @@
         "105": 1,
         "108": 1,
         "110": 1,
-        "113": 1
+        "113": 1,
+        "119": 1,
+        "122": 1,
+        "123": 1,
+        "125": 1,
+        "127": 1,
+        "128": 1,
+        "130": 1,
+        "132": 1,
+        "133": 1
       },
       "firstClearMilestones": [
         {
@@ -1164,77 +1251,141 @@
           ],
           "inputHash": "210eba7e43906ac0737a2116cbd8a3d0b96ccda62cb75dbeddb28d3562ae3330",
           "authorityDigest": "a309de9b2692cf4a3a1f9e47a88065dc774b6595c3a0d9fd886321bc7baeff88"
+        },
+        {
+          "stage": 125,
+          "week": 258,
+          "step": 0.00625,
+          "counts": {
+            "planned": 992,
+            "spawned": 992,
+            "killed": 992,
+            "spawnedWaves": 76
+          },
+          "time": 107.5,
+          "hp": 1566.0926830009382,
+          "maxHp": 1566.0926830009382,
+          "active": [
+            0,
+            18,
+            46,
+            0
+          ],
+          "nonCombat": [
+            0,
+            4,
+            12,
+            0
+          ],
+          "items": 24,
+          "equipment": [
+            {
+              "kind": "W",
+              "tier": 3,
+              "rollQuality": [
+                0.941776,
+                0.984415,
+                0.99076,
+                1.018642
+              ]
+            },
+            {
+              "kind": "A",
+              "tier": 3,
+              "rollQuality": [
+                1.040232,
+                1.110048,
+                1.07086,
+                0.934121
+              ]
+            },
+            {
+              "kind": "X",
+              "tier": 3,
+              "rollQuality": [
+                1.045004,
+                1.04808,
+                1.189982,
+                0.920396
+              ]
+            }
+          ],
+          "inputHash": "468173f5b1d0128578c9d2f72349afd1df966cf77e3a1a54b6eb22fa9530ac0f",
+          "authorityDigest": "d6245007e9c5936eed984e77cd928609c08e1ca83966589b2af12a92793e9fa9"
         }
       ],
       "latestTrueWin": {
-        "stage": 114,
-        "week": 247,
-        "step": 0.0125,
+        "stage": 133,
+        "week": 266,
+        "step": 0.00625,
         "counts": {
-          "planned": 919,
-          "spawned": 919,
-          "killed": 919,
-          "spawnedWaves": 72
+          "planned": 1045,
+          "spawned": 1045,
+          "killed": 1045,
+          "spawnedWaves": 76
         },
-        "time": 104.1,
-        "hp": 1422.9468632099756,
-        "maxHp": 1422.9468632099756,
+        "time": 108.25,
+        "hp": 1566.0926830009382,
+        "maxHp": 1566.0926830009382,
         "active": [
           0,
-          38,
-          26,
+          18,
+          46,
           0
         ],
         "nonCombat": [
           0,
-          9,
-          7,
+          4,
+          12,
           0
         ],
-        "items": 10,
+        "items": 24,
         "equipment": [
           {
             "kind": "W",
-            "tier": 2,
+            "tier": 3,
             "rollQuality": [
-              0.956476,
-              1.036155,
-              1.106225
+              0.941776,
+              0.984415,
+              0.99076,
+              1.018642
             ]
           },
           {
             "kind": "A",
-            "tier": 2,
+            "tier": 3,
             "rollQuality": [
-              0.909823,
-              1.083685,
-              0.990497
+              1.040232,
+              1.110048,
+              1.07086,
+              0.934121
             ]
           },
           {
             "kind": "X",
-            "tier": 2,
+            "tier": 3,
             "rollQuality": [
-              0.985785,
-              0.97257,
-              1.037635
+              1.045004,
+              1.04808,
+              1.189982,
+              0.920396
             ]
           }
         ],
-        "inputHash": "5c9c0ff1f97e416c441cd4deb30e4365f9cffc31b307be457384caff918e05a6",
-        "authorityDigest": "dce4aeca625b05ee0afbfd4b7f31879d24dd9f1c44f1b1bf399e592c151a37bc"
+        "inputHash": "6cf7127b5a6261621bed606ba51c2e164ed294bec5247b36f83d4423d08ee4d3",
+        "authorityDigest": "b51f1303d17b7d8fcc2d91234c971cd97d2f8a0f84aef332882997a66ed5678f"
       },
-      "gameplayTimeSecs": 9701.539614196001,
-      "allSimulationRows": 324,
+      "gameplayTimeSecs": 11714.041873964,
+      "allSimulationRows": 374,
       "exactReuseRows": 0,
       "simulationByStep": {
-        "0.0125": 124,
-        "0.025": 122,
-        "0.00625": 78
+        "0.0125": 144,
+        "0.025": 141,
+        "0.00625": 89
       },
-      "simulationCpuSecs": 903.4100520000001,
-      "sumIndividualWallSecs": 1085.9061185100004,
-      "processWallMsThisRun": 1031404.120369
+      "simulationCpuSecs": 1234.919629,
+      "sumIndividualWallSecs": 1489.2516403850004,
+      "processWallMsThisRun": 1426411.211543
     }
   }
 }

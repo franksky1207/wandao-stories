@@ -46,3 +46,6 @@ node research/balance-model/off-campus-v2/horde-rebuild/career/representative.mj
 2. 以既定BplusMicro生成工具重建完整config，核對原JSON SHA256及stableJSON configHash；不以當前候選名稱相同就推定內容相同。
 3. `python pack-evidence.py --archive=career-checkpoint.json.gz --unpack=/tmp/horde-resume` 還原實際durable logs；metadata含原模型、來源、完整配置、精度標準與工具SHA。使用正確 `--policy`/原seed/同輸出prefix重播決策前綴，不能從最後週次直接跳進新進度。
 4. 若未知改動導致指紋不一致，停止錯誤續接、另用新前綴。只允許完整輸入指紋相同之結果重用，恢復已成功前綴而非虛構新勝。文件純文字等價橋接須記錄正式引擎新版本的獨立結果，不能改寫舊證據hash。後續真實結果持續原子保存。
+
+### 00:17｜雙工作線節奏調整（真實檢查點）
+為避免研究程序與Chrome高密度實測CPU競爭，先保留較成熟且無洗煉之隨興真正順序生涯；均衡在151筆已完成決策後暫停（129關真首通、20實敗、2精度hold）。第130關當時第139週再次真敗；2筆下一合法機會已完成的精度結果仍保留，尚未形成下一決策，不授予進度與勝敗。見 `balanced-pause.json` 和累計 `career-checkpoint.json.gz`。停工時工具退出碼130不是遊戲敗局，不誤算研究呼叫。另有執行中未完成呼叫則於續接時只重算未完成必要步長；已完整指紋結果精確重用，不重做129關前綴。兩策略真實進展不可用估值填補。

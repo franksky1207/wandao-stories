@@ -34,3 +34,8 @@ CHROME_BIN=<Chrome> node tools/battle-acceptance/horde-presentation-browser.mjs 
 node tools/battle-acceptance/horde-presentation-final-frame.mjs <基準暫存根> /tmp/trace.json.gz /tmp/frame-proof
 ```
 原始事件完整trace不提交；腳本、輸入指紋與必要小型摘要可重現，避免存大量逐擊與比較圖。最後Node保護hash驗證允許03D已知呈現修正，但全部數字、actor座標生命、其他合法形狀、控制及事件、音訊映射仍必須完全一致。
+
+## 正式198關實際UI：共享環境限時首場（保留未終局）
+新版正式快速權威模式、合法520週全IV、種子2026122728、0.0125秒，預定1486、預期權威終局digest 1a2c1c4438fbe4f09bd8c3d0eb3ae9acedbce8b81db55df7b4b2cc6b30b56210／120.2125秒。初場與其他高密Chrome／生涯研究worker共享CPU和軟GPU，獨審腳本原300實秒限時結束：最後有效點92.20遊戲秒／294.436牆鐘、已生成1147、實擊殺1137、餘349；玩家1996.75HP。並無權威/角色/音效/HTTP錯或legacy，屬測試工具超時，不能誤列正式輸或贏。前477實幀interval P50 449.98ms、P95 1616.60ms，最大backlog 200.72秒，權威60.16s、IPC 7.42s、呈現40.51s、DOM1.08s、RAF閒置183.68s。峰有效效果818、14599個合法03D連續狀態刷新維持單標；音訊195416請求，7092播放／178688相同材質聚合／9636既有聲道限流、0失敗。CPU decoded峰64MiB、Blob峰27,996,324 bytes、GPU 16頁峰約64MiB，全部原正式frame無降級；累計decode輸入375,630,980 bytes，不是等量網路；實際fetch 1503次／27,996,324 bytes，20,662 Blob cache hit，末抽樣queue/inflight 0。
+
+24個時間抽樣中7次觀察到GPU atlas capacity 已上傳後仍回退真Canvas（首次8.1675遊戲秒，抽樣單幀最高22次先行上傳）；可知存在實際浪費，但因GPU shelf碎片與當幀資料集合的完整可行性未證明，簡單面積下界未能證實一定能辨識，不以猜測加大記憶體/任意切換/刪減必要演出。保守保持正式架構及完整真圖Canvas備援，保留軟GPU C/P1與未來實機、GPU配置碎片定點優化。原始證據及截圖私存，摘要 `actual198-shared-timeout.json`。因首場未終局且共享環境限制，主協調授權只在其他高密Chrome／生涯worker完成後一次必要650秒容許的隔離重驗，不追求漂亮FPS反覆整場。

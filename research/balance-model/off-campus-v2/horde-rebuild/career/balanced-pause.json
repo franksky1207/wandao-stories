@@ -1,0 +1,54 @@
+{
+  "status": "balanced research worker paused after complete decision checkpoint; all completed rows preserved; no subsequent result or progression presumed",
+  "atTaipei": "2026-12-28T00:17:39+08:00",
+  "reason": "reduce concurrent CPU competition for actual public/browser stress tests and prioritize complete advanced casual pathway",
+  "completedDecisions": 151,
+  "trueProgress": 129,
+  "losses": 20,
+  "holds": 2,
+  "lastStage": 130,
+  "lastWeek": 139,
+  "lastOutcome": "loss",
+  "completedResultRows": 375,
+  "pendingDecisionRows": [
+    {
+      "stage": 130,
+      "step": 0.0125,
+      "inputHash": "1bea109e98025b81404d80797e3d73a300a388417df6581e99be636292c79d8d",
+      "authorityDigest": "dcec50603d0f104ed8c0e8bbd10d8cb07bd0b0ca7b6e5d20d1ddd5cb219c27ba",
+      "outcome": "loss"
+    },
+    {
+      "stage": 130,
+      "step": 0.025,
+      "inputHash": "c7d96312dd9f19d4d66d16f0157346c77470e9f9ca4c86777aa32892551b0d17",
+      "authorityDigest": "f57c49e597cea37ee33584e30e650632fb38f9448c3c2ec458e08d35c486b272",
+      "outcome": "loss"
+    }
+  ],
+  "processExitCode": 130,
+  "metadata": {
+    "version": 2,
+    "policy": "balanced",
+    "seed": 2026122701,
+    "weeksMax": 780,
+    "configHash": "758204d68b6e25f13b3202522647395882a3b341eeb032a601dfd054e3ce7005",
+    "modelHash": "05875f5bbbea86565b7c66a624785e4e22e9c0ce4109d321d1e9f7e5210b10d7",
+    "sourceHash": "9d83fb227ffbd39e6308ed9a72286c5c4fd6da8b8ed061d9c694297d03caefe9",
+    "historicalGrowthSha": "cad6f0eeba4d31fc5c481e347d3d306d023c2422c963391bb104151b18438f5a",
+    "growthAdapterSha": "2621935ee2d3857e8f3d3fff2b5ee7814bcd28f6531faf5f830723ace450fa4a",
+    "protocolSha": "9c7f2065339fdfd10120dd8c0074e0ab8870a0e9d9eb32e42d42b50e14bd28d6",
+    "driverSha": "a059c89104bfa04a8f64ef0eab9080dbba921d20e76d328eedb5b85ecfd7eb20",
+    "runnerSha": "d25493148e69b5bc587820cdf34d7107e9a0f023c7f08371078090b247b73363",
+    "precision": {
+      "main": 0.0125,
+      "pair": 0.025,
+      "reference": 0.00625
+    },
+    "observation": "minimal",
+    "habit": "daily",
+    "battleSpeed": 1,
+    "retryPolicy": "changed-build"
+  },
+  "resume": "Same exact config/source/model/driver prefix: run-career.mjs --config=/tmp/horde-career-frozen-config.json --out=/tmp/horde-balanced --policy=balanced. On another environment restore archive to output prefix and frozen source files; never grant pending progress. Resume at complete journal after exact hash checks."
+}
