@@ -20,6 +20,7 @@ function getReleaseInfo(){
     if(!window.WANDAO_ASSET_BASE&&releaseInfo.assetBase)assetBase=new URL(releaseInfo.assetBase,repoBase).href;
     let stamp=releaseInfo.commit || releaseInfo.sourceCommit || releaseInfo.sha || '';
     $('version-label').textContent=stamp?('版本 '+String(stamp).slice(0,7)):'開發測試版';
+    if(releaseInfo.stage){for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent=releaseInfo.stage==='8'?'第8批・整合驗收':releaseInfo.stage==='7'?'第7批・正式引擎':x.textContent;}
     $('version-label').title=stamp?('來源提交 '+stamp+(releaseInfo.publishedAt?' · '+releaseInfo.publishedAt:'')):'本地開發環境';
     return releaseInfo;
   });
@@ -250,10 +251,33 @@ async function loadBgm(){
   })();
   return audioLoadPromise;
 }
+// 7: load actual authoritative battle only when its development page is opened.
+let battleWorkshop=null,battleLoadPromise=null,battleRouteToken=0;
+function stopBattleWorkshop(){
+  battleRouteToken++;battleLoadPromise=null;
+  if(battleWorkshop){battleWorkshop.dispose();battleWorkshop=null;}
+}
+async function loadBattleWorkshop(){
+  if(battleWorkshop)return battleWorkshop;if(battleLoadPromise)return battleLoadPromise;
+  const token=++battleRouteToken;
+  battleLoadPromise=(async()=>{
+    await getReleaseInfo();
+    const box=$('live-battle-workshop');box.replaceChildren(element('p','battle-note','正在載入正式權威戰鬥引擎…'));
+    try{
+      const {createBattleWorkshop}=await import('./battle-workshop.mjs');
+      if(token!==battleRouteToken||state.view!=='battle')return null;
+      const result=await createBattleWorkshop({container:box,repoBase,assetBase,releaseInfo});
+      if(token!==battleRouteToken||state.view!=='battle'){result?.dispose();return null;}
+      battleWorkshop=result;return result;
+    }catch(error){if(token===battleRouteToken){box.textContent='正式戰鬥測試中心載入失敗：'+error.message;battleLoadPromise=null;}console.error(error);return null;}
+  })();
+  return battleLoadPromise;
+}
 async function navigate(){
   const route=location.hash.replace(/^#/,'');
   const view=['home','effects','audio','battle'].includes(route)?route:'home';
   state.view=view;
+  if(view!=='battle')stopBattleWorkshop();
   for(const id of ['home','effects','audio','battle']){$(id+'-view').hidden=id!==view;}
   for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   $('profile-browser').hidden=view!=='effects';
@@ -264,7 +288,7 @@ async function navigate(){
     profileDetail();await showFixture({autoplay:true,loop:false});
   }else{
     state.serial++;state.renderer?.stop();state.renderer?.clear();
-    if(view==='audio')await loadBgm();else stopBgm();
+    if(view==='audio')await loadBgm();else {stopBgm();if(view==='battle')await loadBattleWorkshop();}
   }
 }
 for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter','preview-kind-filter'])$(id).addEventListener(id==='effect-search'?'input':'change',showProfiles);
@@ -289,7 +313,7 @@ $('play-combination').onclick=()=>{if(state.combo.length){state.mode='combined';
 $('stress-test').onclick=()=>{state.mode='stress';showFixture({autoplay:true,loop:false});};
 window.addEventListener('hashchange',navigate);
 window.addEventListener('keydown',event=>{if(event.key==='/'&&state.view==='effects'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){event.preventDefault();setMobileProfile(true);$('effect-search').focus();}});
-window.addEventListener('pagehide',()=>{stopBgm();state.renderer?.destroy();});
+window.addEventListener('pagehide',()=>{stopBgm();stopBattleWorkshop();state.renderer?.destroy();});
 initFilters();showProfiles();renderCombo();profileDetail();getReleaseInfo();navigate();setInterval(refreshMetrics,140);
 // Safe read-only debug hook for automated workbench verification, not player state.
 window.WandaoDevelopmentCenter={getStats:()=>state.renderer?.getStats()||null,getFixture:()=>state.fixture,getProfiles:()=>profiles.map(({id,name,category,tier,school,previewKind})=>({id,name,category,tier,school,previewKind})),getRelease:()=>({...releaseInfo}),getView:()=>state.view};

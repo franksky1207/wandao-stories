@@ -1,7 +1,7 @@
 # 遊戲底層及可測讀取邏輯
 
 ## 用途、內容與管理
-4A已建立 [src/battle/presentation](battle/presentation/CONTRACT.md) 共用Canvas2D呈現模組及合法隔離事件樣本；正式權威戰鬥引擎屬後續第7批，未另造簡化引擎。
+4A/4B [共用Canvas2D呈現](battle/presentation/CONTRACT.md) 與4C [共用音訊](audio/README.md) 已完成；第7批 [唯一權威戰鬥核心](battle/engine/ENGINE-MIGRATION.md)、[正式關卡／資格／原子存檔介面](battle/engine/GATE.md)、[事件橋接](battle/runtime/presentation-bridge.mjs) 已接入開發測試中心。以正式C來源為唯一權威；全遊戲養成與持久化底座未建立，不宣稱已正式發布遊戲。
 
 ## 後續可能承接的責任（非正式目錄或施工授權）
 

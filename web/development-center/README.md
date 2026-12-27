@@ -18,3 +18,6 @@
 
 ## 4C內部驗收
 音訊工作室使用同一共用WebAudio引擎，10曲／42音效按需載入；獨立路由修正後真Chrome六項回歸通過。詳[驗收](../../research/art/battle-4c-audit.json)、[PCM證據](../../research/art/battle-4c-pcm-audit.json)。4D權威接線待第7、8批。
+
+## 第7批正式引擎測試中心
+直接使用 [共用權威核心](../../src/battle/engine/ENGINE-MIGRATION.md) 和 [正式關卡／資格介面](../../src/battle/engine/GATE.md)，真實逐時間點結算，不預播預算好的戰鬥；開發任選正式關卡／造型／能力裝備或明示隔離敵方覆寫。正式C安全預設；開發場次無真正玩家存檔。實際Chrome [驗收摘要](../../research/art/battle-7-browser-audit.json)；4倍禁用，真機待驗。

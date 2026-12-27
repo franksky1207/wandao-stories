@@ -8,6 +8,7 @@
   <meta name="description" content="萬道學園永久開發測試中心：戰鬥演出、音訊與權威引擎的階段性實驗工具。">
   <title>萬道學園｜開發測試中心</title>
   <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./battle-workshop.css">
   <link rel="stylesheet" href="./audio-workshop.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
       <span><strong>萬道學園</strong><small>開發測試中心</small></span>
     </a>
     <div class="appbar-end">
-      <span class="stage-pill"><i></i> <span data-stage-label>4B／4C・效果與音訊</span></span>
+      <span class="stage-pill"><i></i> <span data-stage-label>第7批・正式引擎</span></span>
       <span class="version-label" id="version-label">開發測試版</span>
     </div>
   </header>
@@ -28,7 +29,7 @@
         <a href="#home" data-nav="home" aria-current="page"><span class="nav-icon" aria-hidden="true">◇</span>首頁</a>
         <a href="#effects" data-nav="effects"><span class="nav-icon" aria-hidden="true">✦</span>戰鬥特效工作室 <span class="nav-tag" id="effects-nav-count">296</span></a>
         <a href="#audio" data-nav="audio"><span class="nav-icon" aria-hidden="true">♫</span>音訊工作室 <span class="nav-tag">4C</span></a>
-        <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag muted">待第7批</span></a>
+        <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag">第7批</span></a>
       </nav>
       <section id="profile-browser" class="profile-browser" hidden>
         <button type="button" class="profile-toggle mobile-only" id="profile-toggle" aria-expanded="true" aria-controls="profile-controls">效果瀏覽 <span id="profile-total-mobile">—</span><span>⌄</span></button>
@@ -61,7 +62,7 @@
           <div class="hero-emblem" aria-hidden="true">
             <div class="orbital ring-one"></div><div class="orbital ring-two"></div><div class="orbital ring-three"></div>
             <div class="emblem-core"><span>萬</span></div>
-            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">DEVELOPMENT · 4B / 4C</span>
+            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">DEVELOPMENT · 7</span>
             <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i>
           </div>
         </div>
@@ -78,13 +79,13 @@
             <h3>音訊工作室</h3><p>正式10首BGM與共用戰鬥音效已接入；單獨試聽、混播、音量、優先權與重要音效壓低測試。</p>
             <span class="card-bottom"><span>共用音訊模組</span><span>進入 ↗</span></span>
           </a>
-          <a class="module-card" href="#battle">
-            <span class="card-icon">◎</span><span class="card-status pending">待第7批</span>
-            <h3>戰鬥測試中心</h3><p>正式引擎接線後，開放自訂配置、200關及權威事件驗收。</p>
-            <span class="card-bottom"><span>尚未施工</span><span>詳細 ↗</span></span>
+          <a class="module-card available" href="#battle">
+            <span class="card-icon">◎</span><span class="card-status"><i></i> 已開放</span>
+            <h3>戰鬥測試中心</h3><p>使用唯一正式引擎執行正式200關、合法及隔離自訂養成、權威事件與結果檢查；無正式存檔寫入。</p>
+            <span class="card-bottom"><span>正式引擎・隔離測試</span><span>進入 ↗</span></span>
           </a>
         </div>
-        <div class="release-note"><span class="release-icon">i</span><div><strong>目前階段：4B全296種效果與4C共用音訊接入</strong><p>已接入全部296種正式效果配置及2項系統演出。畫面仍由隔離的合成權威事件驅動，音訊工作室已使用共用正式模組，但尚未接線正式戰鬥引擎。不得據此宣稱正式戰鬥勝負、數值、倍速一致性或真機效能已驗收。</p></div></div>
+        <div class="release-note"><span class="release-icon">i</span><div><strong>目前階段：第7批・正式戰鬥引擎接入</strong><p>已接入全部296種正式效果配置及2項系統演出。特效工作室仍以隔離合成權威事件檢閱；音訊及戰鬥測試中心則使用正式共用模組。戰鬥頁實際執行同一權威引擎並隔離正式存檔，不等同已完成第8批全面驗收或真機效能驗收。</p></div></div>
       </section>
 
       <section id="effects-view" class="view studio-view" hidden>
@@ -172,9 +173,10 @@
         <div id="bgm-library" class="bgm-library"><p class="subnote">進入此頁後才載入正式音訊索引；不自動播放。</p></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
       </section>
-      <section id="battle-view" class="view pending-view" hidden>
+      <section id="battle-view" class="view pending-view battle-workshop-view" hidden>
         <div class="eyebrow">07 / AUTHORITATIVE COMBAT</div><h1>戰鬥測試中心</h1>
-        <div class="pending-card"><span class="pending-icon">◎</span><div><span class="card-status pending">第7批 尚未開放</span><h2>等待唯一正式戰鬥引擎</h2><p>本模組將承接正式的200關、合法玩家配置、敵人行為、權威事件與勝敗結算。目前特效工作室提供全296種效果呈現測試；未建立第二套簡化戰鬥引擎或假冒正式可玩流程。</p><a href="#effects" class="primary-button">先觀看效果原型 ↗</a></div></div>
+        <div class="release-note"><span class="release-icon">◎</span><div><strong>唯一正式戰鬥引擎 · 開發隔離場次</strong><p>依正式C關卡與合法養成構築，畫面由實際權威事件及即時快照驅動；此入口不讀寫正式玩家存檔，不會授予通關、週次、資源或其他養成獎勵。4倍正式開放及第8批全面驗收另有條件。</p></div></div>
+        <div id="live-battle-workshop" class="battle-live-workshop"><p class="subnote">本頁按需讀取正式引擎與素材配置，不會在首頁執行戰鬥。</p></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
       </section>
     </main>
