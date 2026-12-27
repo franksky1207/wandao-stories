@@ -19,11 +19,11 @@ export async function runAudioBrowserAudit({musicIndex,soundIndex,assetBase='',a
   for(let i=0;i<soundIndex.sounds.length;i+=8){
    const chunk=soundIndex.sounds.slice(i,i+8);const b=await Promise.all(chunk.map(async s=>{const r=await fetch(await url(s.path));if(!r.ok)throw new Error(s.id+' 下載失敗 '+r.status);return ctx.decodeAudioData(await r.arrayBuffer())}));buffs.push(...b)
   }
-  result.decodeCount=buffs.length;requireResult(buffs.length===42,'42正式音效未全解碼');result.passes.push('42音效真AudioContext解碼');
+  result.decodeCount=buffs.length;requireResult(buffs.length===123,'123正式音效未全解碼');result.passes.push('123音效真AudioContext解碼');
   const off=new Offline(1,44100,44100),comp=off.createDynamicsCompressor();comp.threshold.value=-7;comp.knee.value=3;comp.ratio.value=12;comp.attack.value=.003;comp.release.value=.12;comp.connect(off.destination);const gain=off.createGain();gain.gain.value=.4;gain.connect(comp);
   for(let i=0;i<16;i++){const v=off.createGain(),s=off.createBufferSource();s.buffer=buffs[i];v.gain.value=.43;s.connect(v);v.connect(gain);s.start(0)}
   const mix=await off.startRendering();result.offlineMixedPeak=mix.getChannelData(0).reduce((m,x)=>Math.max(m,Math.abs(x)),0);requireResult(result.offlineMixedPeak<1,'混合聲波削波');
-  await Promise.all(Array.from({length:180},(_,i)=>engine.playEffect(soundIndex.sounds[i%42].id,{priority:2,mergeKey:'stress'+(i%12)})));
+  await Promise.all(Array.from({length:180},(_,i)=>engine.playEffect(soundIndex.sounds[i%soundIndex.sounds.length].id,{priority:2,mergeKey:'stress'+(i%12)})));
   await engine.playEffect('G03',{priority:0});let stress=engine.getStatus();requireResult(stress.activeVoices<=16,'限流超標');requireResult(stress.metrics.ducking,'重要提示未壓低BGM');result.stress=stress.metrics;result.activeVoices=stress.activeVoices;result.passes.push('高密度合併／限流、重要提示 duck、離線混音不削波');
   const beforeTerminal=engine.getStatus().metrics.played;
   requireResult(await engine.finishBattle('win'),'勝利提示未播放');let terminal=engine.getStatus();

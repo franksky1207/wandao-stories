@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "5e5ff8de63179a6f41e84496c94a277fe117cd51",
-  "stage": "AV2",
+  "sourceCommit": "c2076884f6e2a4fd4c8fae4d48b00c6236dfac2e",
+  "stage": "AV4",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/5e5ff8de63179a6f41e84496c94a277fe117cd51/",
-  "generatedAt": "2026-12-27T13:29:53.382Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/c2076884f6e2a4fd4c8fae4d48b00c6236dfac2e/",
+  "generatedAt": "2026-12-27T15:23:36.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "files": [
     {
@@ -15,8 +15,8 @@
     },
     {
       "path": "assets/battle/effects/index.json",
-      "bytes": 196768,
-      "sha256": "c518177611caca96997dcaf0ed56902b6c8f529b42fc40aaac0bc4ffd2f3d35a"
+      "bytes": 1732569,
+      "sha256": "02d31cab8ede3e5d4173334da3a42dd377606463d36265f980e80138ecba1edf"
     },
     {
       "path": "assets/music/music-index.json",
@@ -24,14 +24,9 @@
       "sha256": "91be79e48383be1799dea9c1fd7222c6d6dbf3cff2d802096afd38be4a7d5f81"
     },
     {
-      "path": "assets/sound-effects/prototype/prototype-index.json",
-      "bytes": 67136,
-      "sha256": "a0c66652828adec7f8d962e31336af3ba3d0eff6adfd557db89d9fd5f5206b9a"
-    },
-    {
       "path": "assets/sound-effects/sound-index.json",
-      "bytes": 10925,
-      "sha256": "39c93079e263a2d0ce4e3052cb71ad0825fa23c377b07d2c517063945601b335"
+      "bytes": 78156,
+      "sha256": "2f207bb7a6f599881780cee49e743787e73b355c64bbec0a2fef3b96c7eca214"
     },
     {
       "path": "index.html",
@@ -41,22 +36,27 @@
     {
       "path": "release-info.json",
       "bytes": 442,
-      "sha256": "aba4b2e2e2754a4bb1f272524d64565bc7abed40969a4a39422b3b5f35c88ab0"
+      "sha256": "86ed1ea9c95953dc1219ce2c2085e749303a3b45a76ccc8682480ab52363746a"
     },
     {
       "path": "src/audio/audio-engine.mjs",
-      "bytes": 19652,
-      "sha256": "c6b480ad66e83fa95c779794ed03e09ad394159a92a3ad6da5dad93caf87faa9"
+      "bytes": 16183,
+      "sha256": "032498b0f5fe67a9927934d379831fba43f0ecfa5420d2110c18ce1de2b7efab"
     },
     {
       "path": "src/audio/browser-audit.mjs",
-      "bytes": 5172,
-      "sha256": "175371065f511315a6b5ca42c7cd631bbc6bbeed6473b0893042a95d3dd89160"
+      "bytes": 5197,
+      "sha256": "e6d6fc0d648c828ef798be0282a83ffe9a92d61755aa79d235075c5f11166266"
     },
     {
-      "path": "src/audio/effect-sound-map.mjs",
-      "bytes": 63838,
-      "sha256": "f5c00cdd3c1f290a53e12b3fb5090612518dd4c464cddff7822c6245f2c7e7ac"
+      "path": "src/audio/formal-audio-map.generated.mjs",
+      "bytes": 188776,
+      "sha256": "2295873924d0e245c44d161f8d442c5dc349a37e971bff82835c5725b9ee4df8"
+    },
+    {
+      "path": "src/audio/formal-event-audio.mjs",
+      "bytes": 7689,
+      "sha256": "f08288f2f4664d5ebbcfe824afb4d97feb2513a793dd26f272aedc6b7161069a"
     },
     {
       "path": "src/battle/engine/battle-gate.mjs",
@@ -109,11 +109,6 @@
       "sha256": "bb4f23f2525c23879d71480b5d3e758e24ef348bd4809b758383c11d05abec5f"
     },
     {
-      "path": "src/battle/engine/official-battle.mjs",
-      "bytes": 762,
-      "sha256": "1a271762401617a4f00f7c147ae0cde4b2f10daa79a57417345ce2ba12d5233b"
-    },
-    {
       "path": "src/battle/engine/sha256.mjs",
       "bytes": 3398,
       "sha256": "ca947bc3bf87c3b99f968c7d113ae850e2737f4c8a3cd65e18b90efaf641ae02"
@@ -144,6 +139,11 @@
       "sha256": "38afe29c8624e20c4372992e2d270a9c5fe8f2a8bd45d481848f973d47925d8a"
     },
     {
+      "path": "src/battle/presentation/atlas-runtime.mjs",
+      "bytes": 12717,
+      "sha256": "311a3f278457761485cb5b31407354d2ac4f4c55ecb37c3ba6babd3bfae33186"
+    },
+    {
       "path": "src/battle/presentation/candidate-geometry.mjs",
       "bytes": 10656,
       "sha256": "bf1c69a207a623427e6464d660e7ecae83fc3e3d953b353292d3a190d33ce576"
@@ -169,6 +169,11 @@
       "sha256": "fac058e6460a7e1d3649173b9c19dc9175fae55f1d04f42a73666c6f45c1149f"
     },
     {
+      "path": "src/battle/presentation/formal-mappings.generated.mjs",
+      "bytes": 319476,
+      "sha256": "b25d5befd3424c4d782fd687e82b62502b053ec12648fa17683b39695183ee68"
+    },
+    {
       "path": "src/battle/presentation/motifs.mjs",
       "bytes": 14238,
       "sha256": "dcfa5b4788632101fc919afb9961079202e60edaaaca3348a80362d597009158"
@@ -185,13 +190,13 @@
     },
     {
       "path": "src/battle/presentation/renderer.mjs",
-      "bytes": 45932,
-      "sha256": "c2876347302bc37a9410bb130a723e4d1aad5a3310310efd64bd8ed5faeac6c0"
+      "bytes": 56810,
+      "sha256": "4f7f9755ec29817ed817bca24af1ffd01b3cabc049489e90ad4df8dd2b63996b"
     },
     {
       "path": "src/battle/presentation/sprite-renderer.mjs",
-      "bytes": 10671,
-      "sha256": "5fc34e90cde97077834f8a5801160ceb6772276ee45257c6f7de97be5c4d1deb"
+      "bytes": 12036,
+      "sha256": "833cd9d7bbc0d7ae775627a13fadc8ea62829dcc5e72b0fb7a3bb3b651aa3790"
     },
     {
       "path": "src/battle/runtime/async-session.mjs",
@@ -205,8 +210,8 @@
     },
     {
       "path": "src/battle/runtime/presentation-bridge.mjs",
-      "bytes": 15983,
-      "sha256": "57c99680633173698726ad485fc91059d8cb431abb68777ea5de6520bfd6f75d"
+      "bytes": 17849,
+      "sha256": "b9d17e24507f5b31d7f6518f052e08bc3af4998ddc6b55679e59513877531fb6"
     },
     {
       "path": "src/battle/runtime/session-worker.mjs",
@@ -215,38 +220,38 @@
     },
     {
       "path": "web/development-center/app.mjs",
-      "bytes": 34648,
-      "sha256": "bb10096b0b996a25c0494243d6c7306989f3c72615b8e60b9d62df5b6b1c7ca1"
+      "bytes": 32719,
+      "sha256": "a5a63d473445da010c4394c059cb74c5abb0782a51951894f3ec85ae800ae5a9"
     },
     {
       "path": "web/development-center/audio-workshop.css",
-      "bytes": 10111,
-      "sha256": "f8436dda4e5dddca8a26c3e3f9d6349b6ccf0eb67aa6d2054a29a97aab443134"
+      "bytes": 10534,
+      "sha256": "e0b27a5e60415739844faf52662d3a3167721e2dad5a54094c022240c69cef67"
     },
     {
       "path": "web/development-center/audio-workshop.mjs",
-      "bytes": 30910,
-      "sha256": "02e21db0a1e7868d2244ae55c46c716ce5a71593efe879bb2c90c964f394701e"
+      "bytes": 28008,
+      "sha256": "6f1fb9202647b7eb8eb7c3d2eac61310331acc247b52eca1dcca26f8e70560ea"
     },
     {
       "path": "web/development-center/battle-workshop.css",
-      "bytes": 18773,
-      "sha256": "693eb780d188e76cde16f07c91702dfbff6ef24187cac84e9d5e53523cb1cd3c"
+      "bytes": 22950,
+      "sha256": "f2f489d860a1d72715aa5b1aab5853bf07ecc583d3d247f0697d6fdc1dd3876b"
     },
     {
       "path": "web/development-center/battle-workshop.mjs",
-      "bytes": 83038,
-      "sha256": "f18abe41d7f37acac8e5a30dc1bb7b768ee16c640d801ea6c984816338c823b2"
+      "bytes": 84605,
+      "sha256": "c309b89b7f07d283f1712cfe2fbcf2083485025893ad0c0372b3eb2acf89a52b"
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 19101,
-      "sha256": "17c2d7f33ab837c0750eccf44ce33559a405ea31272e3a7e2a50899311785f08"
+      "bytes": 17805,
+      "sha256": "8c7db3d5454753744f423af32e7fa300e0401d9da2ec1e652c2430d8a76c76ad"
     },
     {
       "path": "web/development-center/prototype.mjs",
-      "bytes": 1197,
-      "sha256": "2b7d3489f35c054477147d23dfa772908cb74a5a02da08408a95c65a39499c88"
+      "bytes": 1665,
+      "sha256": "f10330043e8e2d57e843713b6cee3854c0e06c9574623896ce728d117cef954e"
     },
     {
       "path": "web/development-center/quick-observation-profiles.mjs",
@@ -256,12 +261,53 @@
     {
       "path": "web/development-center/release-info.json",
       "bytes": 442,
-      "sha256": "aba4b2e2e2754a4bb1f272524d64565bc7abed40969a4a39422b3b5f35c88ab0"
+      "sha256": "86ed1ea9c95953dc1219ce2c2085e749303a3b45a76ccc8682480ab52363746a"
     },
     {
       "path": "web/development-center/studio.css",
-      "bytes": 31153,
-      "sha256": "a645534a2e75a703c318650b77247b3bfc5c22ec2d997ea79d762ae50f38e785"
+      "bytes": 31524,
+      "sha256": "672d6870b059b5cc0f759931b40a938ac18e693ba551f965bde30fd6ce8c3610"
     }
-  ]
+  ],
+  "assetSummary": {
+    "policy": "Only runtime modules and public index projections are copied; all binary source assets including runtime atlas pages are fetched on demand from full main SHA. Total reachable bytes is NOT initial download.",
+    "pinnedResourceCount": 2432,
+    "pinnedResourceBytes": 187865787,
+    "byRole": {
+      "battle-art": {
+        "files": 342,
+        "bytes": 54740636
+      },
+      "effect-original": {
+        "files": 1846,
+        "bytes": 33075888
+      },
+      "effect-atlas": {
+        "files": 110,
+        "bytes": 67512376
+      },
+      "bgm": {
+        "files": 11,
+        "bytes": 28067159
+      },
+      "sfx": {
+        "files": 123,
+        "bytes": 4469728
+      }
+    },
+    "formalManifest": {
+      "files": 3168,
+      "bytes": 298096605,
+      "pathMembership": "all records checked against exact git commit; publication dependencies byte-verified; unrelated sparse-checkout originals not downloaded"
+    },
+    "formalEffects": {
+      "kinds": 402,
+      "frames": 1846,
+      "segments": 829,
+      "coverage": 296,
+      "audioRequirements": 369,
+      "mappedSounds": 123
+    },
+    "pinnedDigest": "3649c12845f537943d9b5afc8c5383219087608bbb243907a27fc800099982e2"
+  }
 }

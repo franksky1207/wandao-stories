@@ -21,7 +21,7 @@ function getReleaseInfo(){
     if(!window.WANDAO_ASSET_BASE&&releaseInfo.assetBase)assetBase=new URL(releaseInfo.assetBase,repoBase).href;
     let stamp=releaseInfo.commit || releaseInfo.sourceCommit || releaseInfo.sha || '';
     $('version-label').textContent=stamp?('版本 '+String(stamp).slice(0,7)):'開發測試版';
-    if(releaseInfo.stage){for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent='戰鬥演出重建・第二階段';}
+    if(releaseInfo.stage){for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent='戰鬥演出重建・第四階段';}
     $('version-label').title=stamp?('來源提交 '+stamp+(releaseInfo.publishedAt?' · '+releaseInfo.publishedAt:'')):'本地開發環境';
     return releaseInfo;
   });
@@ -37,7 +37,7 @@ const moduleNames=MODULES;
 const glyphs={V01:'➶',V02:'◉',V03:'ϟ',V04:'⟐',V05:'✺',V06:'▧',V07:'✚',V08:'✧',V09:'♟',V10:'✿',V11:'↔',V12:'✹',V13:'◇',V14:'⬡',V15:'✦',V16:'◈'};
 const state={view:'home',active:profiles.find(p=>p.id==='01A-I')?.id||profiles[0]?.id||'',combo:[],mode:'single',loop:false,paused:false,renderer:null,fixture:null,battleIndex:null,assetsLoaded:null,serial:0,bgm:null,bgmToken:0,mobileFilterOpen:false};
 let resourceError='';
-let prototypeManifest=null,coverageMap=new Map(),visualMode='rebuild',prototypeChosen=false;
+let prototypeManifest=null,coverageMap=new Map(),visualMode='rebuild';
 function setStatus(message='',error=false){$('studio-alert').textContent=message;$('studio-alert').classList.toggle('error',error);}
 function schoolOf(p){return typeof p.school==='object'?(p.school?.name||p.school?.id||''):String(p.school||p.academy||'');}
 function modulesOf(p){return [...new Set([...(p.moduleIds||p.modules||[]),...(p.optionalModuleIds||[])].map(m=>typeof m==='string'?m:(m.id||m.name)).filter(Boolean))];}
@@ -150,7 +150,7 @@ function updatePrototypeFrame(reset=false){
   const a=selectedPrototypeAsset(),frames=a?.frames||[],input=$('prototype-asset-frame');
   input.max=String(Math.max(1,frames.length));if(reset)input.value='1';input.disabled=frames.length<=1;
   const frame=frames[Math.max(0,Number(input.value)-1)];$('prototype-asset-image').hidden=!frame;
-  if(frame){$('prototype-asset-image').src=assetURL(frame.path);$('prototype-asset-image').alt=(a.name||a.id)+' 原型圖 '+input.value;}
+  if(frame){$('prototype-asset-image').src=assetURL(frame.path);$('prototype-asset-image').alt=(a.name||a.id)+' 正式素材 '+input.value;}
   else $('prototype-asset-image').removeAttribute('src');
   $('prototype-asset-frame-label').textContent=frames.length?input.value+'／'+frames.length:'無可用素材';
 }
@@ -164,32 +164,25 @@ function updatePrototypeAssetViewer(){
   updatePrototypeFrame(true);
 }
 function fixtureHasMappedEvent(fixture,effectId){
-  const mapping=(prototypeManifest?.mappings||[]).filter(m=>m.effectId===effectId);
-  return (fixture?.events||[]).some(e=>!e.cueOnly&&e.effectId===effectId&&mapping.some(m=>e.type===m.phase&&(m.segmentIndex==null||m.segmentIndex===(e.segmentIndex??e.segment))));
+  const mapping=coverageMap.get(effectId)?.formalEvents||{};
+  return (fixture?.events||[]).some(e=>{
+    if(e.cueOnly&&!e.previewOnly||e.effectId!==effectId)return false;
+    const phase=e.cueOnly&&e.previewOnly?'preview':e.type;
+    const idx=e.segmentIndex??e.segment??'*';
+    return (mapping[phase+'|'+idx]||mapping[phase+'|*']||[]).length>0;
+  });
 }
 function updatePrototypeUI(){
-  const row=coverageMap.get(state.active);const count=mappedCount(prototypeManifest);
-  $('prototype-count').textContent=count+'／296 效果具原型素材';
-  $('prototype-status').textContent=visualMode==='legacy'?'舊版特效比較｜場景、角色動態、合成事件保持相同。':'新版｜'+coverageLabel(row)+(prototypeManifest?.error?'；索引讀取失敗，未套用原型。':'');
-  $('prototype-new').setAttribute('aria-pressed',String(visualMode==='rebuild'));
-  $('prototype-old').setAttribute('aria-pressed',String(visualMode==='legacy'));
-  if([...$('prototype-sample').options].some(o=>o.value===state.active))$('prototype-sample').value=state.active;else $('prototype-sample').value='';
-  $('active-effect-kind').textContent+=' · '+(visualMode==='legacy'?'舊版':coverageLabel(row));updatePrototypeAssetViewer();
+  const row=coverageMap.get(state.active),count=mappedCount(prototypeManifest);
+  $('prototype-count').textContent=count+'／296 項正式效果配置';
+  $('prototype-status').textContent=typeOf(getProfile(state.active)||{})==='system'?'系統演出樣本；不進行實戰判定。':coverageLabel(row)+'｜選擇後自動播放代表情境，不進行實戰判定。';
+  updatePrototypeAssetViewer();
 }
 async function initPrototype(){
   if(!prototypeManifest){
     prototypeManifest=await loadVisualPrototype(repoBase);coverageMap=prototypeCoverage(prototypeManifest);
-    const picker=$('prototype-sample');picker.replaceChildren();addOption(picker,'','選擇已具備原型素材的效果');
-    const rows=[...coverageMap.values()].filter(r=>getProfile(r.effectId)&&(r.complete||r.readyAssets?.length)).sort((a,b)=>Number(b.complete)-Number(a.complete)||Number(tierOf(getProfile(b.effectId))==='IV')-Number(tierOf(getProfile(a.effectId))==='IV')||a.effectId.localeCompare(b.effectId,'en',{numeric:true}));
-    for(const r of rows){const p=getProfile(r.effectId);addOption(picker,p.id,p.name+' '+(tierOf(p)?tierOf(p)+'階':'道具')+' · '+(r.complete?'素材齊備':'部分'));}
-    picker.disabled=!rows.length;
-    if(rows.length&&!prototypeChosen){state.active=rows[0].effectId;prototypeChosen=true;syncQuickSelector(getProfile(state.active));}
   }
   return prototypeManifest;
-}
-function setVisualMode(mode){
-  visualMode=mode;state.renderer?.setVisualMode?.(mode);profileDetail();updatePrototypeUI();
-  if(state.fixture){if(mode==='rebuild'&&coverageMap.has(state.active)&&state.mode==='single'&&!fixtureHasMappedEvent(state.fixture,state.active))$('prototype-status').textContent+='；此樣本沒有對應合法觸發，可單獨檢視原型素材，不宣稱已發動。';replayCurrent({loop:false});}else showFixture({autoplay:true,loop:false});
 }
 async function selectProfile(id){
   if(!getProfile(id))return;state.active=id;state.mode='single';profileDetail();updatePrototypeUI();syncQuickSelector(getProfile(id));updateFilterActive();
@@ -284,7 +277,7 @@ async function showFixture({autoplay=true,loop=state.loop}={}){
     await Promise.all([loadAssets(),initPrototype()]);if(token!==state.serial)return;profileDetail();updatePrototypeUI();
     let renderer=ensureRenderer();renderer.setVisualManifest?.(prototypeManifest);renderer.setVisualMode?.(visualMode);renderer.stop();renderer.clear();setPaused(false);setLoop(loop);
     const fixture=buildCurrent();state.fixture=fixture;renderer.start();
-    if(visualMode==='rebuild'&&coverageMap.has(state.active)&&state.mode==='single'&&!fixtureHasMappedEvent(fixture,state.active))$('prototype-status').textContent+='；此樣本沒有對應合法觸發，可單獨檢視原型素材，不宣稱已發動。';
+    if(visualMode==='rebuild'&&coverageMap.has(state.active)&&state.mode==='single'&&!fixtureHasMappedEvent(fixture,state.active))$('prototype-status').textContent+='；此樣本未觸發對應正式事件，可單獨檢視素材，不宣稱已發動。';
     $('scene-name').textContent=fixture.backgroundName+' · '+fixture.scene.actors.length+' 名角色';
     await renderer.setScene(fixture.scene);if(token!==state.serial)return;
     renderer.preloadVisualEffects?.(state.mode==='single'?[state.active]:state.mode==='combined'?state.combo:[]);
@@ -310,7 +303,7 @@ function renderCombo(){
 function refreshMetrics(){
   if(state.view!=='effects'||!state.renderer)return;
   const s=state.renderer.getStats();
-  $('prototype-scene-label').textContent=visualMode==='legacy'?'舊版比較':s.spriteRendered>0?(s.legacyRendered>0?'原型＋部分暫行':'原型已繪製'):s.spritePending>0?'等待原型素材':'尚未出現原型畫面';
+  $('prototype-scene-label').textContent=s.spriteRendered>0?'正式特效':s.spritePending>0?'正在載入素材':'等候效果發動';
   const fmt=x=>Number.isFinite(x)?Number(x).toFixed(2):'—';
   $('playback-time').textContent=fmt(s.time)+' / '+fmt(s.duration)+' 秒';
   const ratio=s.duration?Math.max(0,Math.min(100,100*s.time/s.duration)):0;
@@ -318,7 +311,7 @@ function refreshMetrics(){
   $('play-status').textContent=state.paused?'暫停':s.playing?(state.loop?'循環中':'播放中'):s.completed?'完成':'待播放';
   $('metric-fps').textContent=Number.isFinite(s.fps)?Math.round(s.fps):'—';
   $('metric-effects').textContent=s.activeEffects??'—';$('metric-decorations').textContent=s.activeDecorations??'—';$('metric-events').textContent=s.eventsRendered??'—';
-  if(!$('inspector').hidden&&document.querySelector('.inspector-section.diagnostics')?.open){const rows=[['畫面時間',fmt(s.frameMs)+' ms'],['效果峰值',s.peakEffects],['裝飾峰值',s.peakDecorations],['傷害數字',s.visibleNumbers],['完成事件',s.eventsRendered],['原型已對應',s.spriteMapped],['原型已繪製',s.spriteRendered],['原型待載入',s.spritePending],['舊版暫行',s.legacyRendered],['資產失敗',s.assetFailures],['速度',s.speed+'×'],['資料來源','合成權威樣本']];
+  if(!$('inspector').hidden&&document.querySelector('.inspector-section.diagnostics')?.open){const rows=[['畫面時間',fmt(s.frameMs)+' ms'],['效果峰值',s.peakEffects],['裝飾峰值',s.peakDecorations],['傷害數字',s.visibleNumbers],['完成事件',s.eventsRendered],['正式素材已對應',s.spriteMapped],['正式素材已繪製',s.spriteRendered],['素材待載入',s.spritePending],['暫行提示',s.legacyRendered],['資產失敗',s.assetFailures],['速度',s.speed+'×'],['資料來源','合成權威樣本']];
   const dl=$('debug-stats');dl.replaceChildren(...rows.map(([key,value])=>{const div=element('div');div.append(element('dt','',key),element('dd','',value??'—'));return div;}));}
 }
 // 4C: load only when the user opens the audio workshop; dispose on route change.
@@ -383,8 +376,6 @@ async function navigate(){
   }
 }
 $('prototype-assets').ontoggle=updatePrototypeAssetViewer;$('prototype-asset-select').onchange=()=>updatePrototypeFrame(true);$('prototype-asset-frame').oninput=()=>updatePrototypeFrame(false);
-$('prototype-sample').onchange=()=>{if($('prototype-sample').value)selectProfile($('prototype-sample').value);};
-$('prototype-new').onclick=()=>setVisualMode('rebuild');$('prototype-old').onclick=()=>setVisualMode('legacy');
 for(const id of ['quick-school','quick-ability','quick-tier'])$(id).addEventListener('change',()=>changeQuick(id.replace('quick-','')));
 for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter','preview-kind-filter'])$(id).addEventListener(id==='effect-search'?'input':'change',showProfiles);
 $('reset-filters').onclick=()=>{for(const id of ['effect-search','school-filter','category-filter','tier-filter','module-filter','preview-kind-filter'])$(id).value='';showProfiles();};

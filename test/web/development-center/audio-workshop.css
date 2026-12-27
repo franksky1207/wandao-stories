@@ -84,3 +84,14 @@
 @media(max-width:500px){.prototype-audio-pair{align-items:stretch;flex-direction:column}.prototype-audio-actions button{flex:1}}
 .prototype-audio-quick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}.prototype-audio-quick label{min-width:0}.prototype-audio-quick button{min-height:42px}.prototype-audio-all>summary{cursor:pointer;color:var(--muted);padding:9px 0;font-size:12px}
 @media(max-width:500px){.prototype-audio-quick{grid-template-columns:1fr 1fr}.prototype-audio-quick label{grid-column:1/-1}}
+/* Direct audition, not a second layer of repeated introductory instructions. */
+@media(max-width:525px){
+  #audio-view .audio-intro{display:none}
+  #audio-view{padding-top:16px}
+  #audio-view .audio-summary{margin-top:12px}
+}
+@media(orientation:landscape) and (max-width:1024px) and (max-height:550px){
+  #audio-view .audio-intro{display:none}
+  #audio-view{padding-top:10px}
+  #audio-view .audio-summary{margin:10px 0}
+}

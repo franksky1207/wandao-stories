@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#11171d">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="萬道學園永久開發測試中心：戰鬥演出、音訊與權威引擎的階段性實驗工具。">
+  <meta name="description" content="萬道學園永久開發測試中心：戰鬥演出、音訊與權威引擎的正式視聽演出與隔離測試。">
   <title>萬道學園｜開發測試中心</title>
   <link rel="stylesheet" href="./studio.css">
   <link rel="stylesheet" href="./battle-workshop.css">
@@ -18,7 +18,7 @@
       <span><strong>萬道學園</strong><small>開發測試中心</small></span>
     </a>
     <div class="appbar-end">
-      <span class="stage-pill"><i></i> <span data-stage-label>戰鬥演出重建・第二階段</span></span>
+      <span class="stage-pill"><i></i> <span data-stage-label>戰鬥演出重建・第四階段</span></span>
       <span class="version-label" id="version-label">開發測試版</span>
     </div>
   </header>
@@ -28,8 +28,8 @@
       <nav class="module-nav">
         <a href="#home" data-nav="home" aria-current="page"><span class="nav-icon" aria-hidden="true">◇</span>首頁</a>
         <a href="#effects" data-nav="effects"><span class="nav-icon" aria-hidden="true">✦</span>戰鬥特效工作室 <span class="nav-tag" id="effects-nav-count">296</span></a>
-        <a href="#audio" data-nav="audio"><span class="nav-icon" aria-hidden="true">♫</span>音訊工作室 <span class="nav-tag">4C</span></a>
-        <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag">第7批</span></a>
+        <a href="#audio" data-nav="audio"><span class="nav-icon" aria-hidden="true">♫</span>音訊工作室 <span class="nav-tag">試聽</span></a>
+        <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag">實戰</span></a>
       </nav>
       <section id="profile-browser" class="profile-browser" hidden>
         <button type="button" class="profile-toggle mobile-only" id="profile-toggle" aria-expanded="true" aria-controls="profile-controls">進階搜尋 <span id="profile-total-mobile">—</span><span>⌄</span></button>
@@ -57,14 +57,14 @@
         <div class="hero">
           <div class="hero-copy">
             <div class="eyebrow"><span class="small-line"></span> WANDAO DEVELOPMENT LAB</div>
-            <h1>從一個效果，<br><em>驗證整個世界。</em></h1>
-            <p class="hero-description">萬道學園的永久開發工作室。依實際完成的批次開放測試工具，讓正式素材、效果配置與權威事件在共同介面中交會。</p>
-            <a href="#effects" class="primary-button hero-button">開啟戰鬥特效工作室 <span aria-hidden="true">↗</span></a>
+            <h1>萬道學園<br><em>戰鬥演出測試</em></h1>
+            <p class="hero-description">使用正式視聽素材，直接觀察校外對戰、單獨預覽各學院的特效，或試聽音樂和音效。測試與玩家存檔完全隔離。</p>
+            <a href="#battle" class="primary-button hero-button">開始戰鬥測試 <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-emblem" aria-hidden="true">
             <div class="orbital ring-one"></div><div class="orbital ring-two"></div><div class="orbital ring-three"></div>
             <div class="emblem-core"><span>萬</span></div>
-            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">REBUILD · 2</span>
+            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">REBUILD · 4</span>
             <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i>
           </div>
         </div>
@@ -73,12 +73,12 @@
           <a class="module-card available" href="#effects">
             <span class="card-icon">✦</span><span class="card-status"><i></i> 已開放</span>
             <h3>戰鬥特效工作室</h3>
-            <p>先看代表性重建特效，再比較同樣本舊版。完整296種正式機制仍可預覽（未重建部分會標示）。</p>
+            <p>選擇學院、技能／道具與階級，預覽296種正式效果的演出。</p>
             <span class="card-bottom"><span id="home-profile-count">載入正式效果配置</span><span>進入 ↗</span></span>
           </a>
           <a class="module-card available" href="#audio">
             <span class="card-icon">♫</span><span class="card-status"><i></i> 已開放</span>
-            <h3>音訊工作室</h3><p>10首正式BGM不變。單獨試聽勝敗提示及新舊音效候選，再決定正式採用。</p>
+            <h3>音訊工作室</h3><p>試聽10首正式戰鬥音樂、123個正式音效，勝敗提示可單獨播放。</p>
             <span class="card-bottom"><span>共用音訊模組</span><span>進入 ↗</span></span>
           </a>
           <a class="module-card available" href="#battle">
@@ -87,7 +87,7 @@
             <span class="card-bottom"><span>正式引擎・隔離測試</span><span>進入 ↗</span></span>
           </a>
         </div>
-        <div class="release-note"><span class="release-icon">i</span><div><strong>目前階段：戰鬥視聽重建・第二階段原型</strong><p>已接入全部296種正式機制可測，但本階段只重建代表性視聽演出。特效工作室可以同情境切換新舊版本；音訊工作室可比較新舊候選。戰鬥頁實際執行同一權威引擎並隔離正式存檔；目前高密度關卡1倍流暢度仍未全面達標；時間精度、4倍鎖定及Safari真機等未決保留。建議先從代表效果及初期／中期關卡觀察新畫面。</p></div></div>
+        <div class="release-note"><span class="release-icon">i</span><div><strong>目前階段：戰鬥視聽重建・第四階段</strong><p>正式新視聽素材已接入，測試中心仍是獨立開發環境。高密度戰鬥、新戰鬥規模及真機效能等後續驗收不因本次發布而視為結案。</p></div></div>
       </section>
 
       <section id="effects-view" class="view studio-view" hidden>
@@ -95,22 +95,16 @@
           <div><div class="eyebrow">04 / BATTLE PRESENTATION</div><h1>戰鬥特效工作室</h1></div>
           <span class="demo-badge">隔離合成事件 · 非正式引擎</span>
         </div>
-        <section class="prototype-choice" aria-label="重建原型與新舊比較">
-          <div class="prototype-title"><strong>第二階段代表性試作</strong><span id="prototype-count" aria-live="polite">確認原型素材…</span></div>
-          <div class="prototype-pick"><label for="prototype-sample">先看代表效果<select id="prototype-sample" disabled><option>載入原型資料…</option></select></label><div class="compare-buttons" role="group" aria-label="新舊版本比較"><button id="prototype-new" class="primary-button" type="button" aria-pressed="true">新版重建</button><button id="prototype-old" class="secondary-button" type="button" aria-pressed="false">舊版特效</button></div></div>
-          <p id="prototype-status" class="prototype-status" role="status">兩種版本使用同樣本、同角色動態及權威事件；比較特效素材，未完成效果不假稱新版。</p>
-          <details id="prototype-assets" class="prototype-asset-viewer"><summary>單獨檢視本效果的原型素材（非戰鬥觸發）</summary><div id="prototype-asset-controls"><label>素材<select id="prototype-asset-select"></select></label><div class="prototype-asset-frame"><img id="prototype-asset-image" alt="原型特效素材預覽"></div><label>動畫幀 <input id="prototype-asset-frame" type="range" min="1" max="1" value="1" aria-label="素材動畫幀"><span id="prototype-asset-frame-label"></span></label></div><p class="field-note">僅檢視生成後拆分的原型圖片，與權威命中、施放及觸發結算無關。</p></details>
-        </section>
-        <details class="full-effects-selector"><summary>其他學院、技能及階級（全部正式機制）</summary>
         <section class="quick-effects" aria-label="選擇特效">
-          <div class="quick-effects-heading"><strong>選擇要看的效果</strong><span>依學院、能力及階級選擇，預覽會套用代表情境。</span></div>
+          <div class="quick-effects-heading"><strong>選擇要看的效果</strong><span id="prototype-count" aria-live="polite">讀取正式特效資料…</span></div>
           <div class="quick-effects-grid">
             <label><span>1．學院</span><select id="quick-school"></select></label>
             <label><span>2．技能／道具</span><select id="quick-ability"></select></label>
             <label><span>3．階級</span><select id="quick-tier"></select></label>
           </div>
+          <p id="prototype-status" class="prototype-status" role="status">選擇後自動播放代表情境；此處不進行實戰判定。</p>
+          <details id="prototype-assets" class="prototype-asset-viewer"><summary>檢視本效果的素材（獨立圖像）</summary><div id="prototype-asset-controls"><label>素材<select id="prototype-asset-select"></select></label><div class="prototype-asset-frame"><img id="prototype-asset-image" alt="正式特效素材預覽"></div><label>動畫幀 <input id="prototype-asset-frame" type="range" min="1" max="1" value="1" aria-label="素材動畫幀"><span id="prototype-asset-frame-label"></span></label></div><p class="field-note">此處僅展示獨立素材；不代表正式技能已實際命中或觸發。</p></details>
         </section>
-        </details>
         <div class="selection-title"><div class="selected-identity"><span id="active-effect-id" class="id-badge">—</span><h2 id="active-effect-name">選擇效果</h2></div><span id="active-effect-kind" class="subnote">正式效果配置</span></div>
         <div class="studio-grid inspector-hidden">
           <section class="scene-column" aria-label="戰鬥畫面與播放控制">
@@ -122,7 +116,7 @@
               <canvas id="battle-canvas" width="700" height="700" aria-label="正方形戰場特效畫面"></canvas>
               <div class="battle-overlay" id="battle-loading" hidden><div class="spinner"></div><span>載入場景資源…</span></div>
               <span class="frame-corner nw"></span><span class="frame-corner ne"></span><span class="frame-corner sw"></span><span class="frame-corner se"></span>
-              <span class="scene-watermark" id="prototype-scene-label">原型預覽</span>
+              <span class="scene-watermark" id="prototype-scene-label">正式特效預覽</span>
             </div>
             <div class="transport">
               <div class="timeline-row"><span id="playback-time">0.00 / 0.00 秒</span><div class="timeline" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="timeline-fill"></i></div><span id="play-status">待播放</span></div>
@@ -187,13 +181,13 @@
 
       <section id="audio-view" class="view pending-view" hidden>
         <div class="eyebrow">06 / AUDIO WORKSPACE</div><h1>音訊工作室</h1>
-        <div class="release-note audio-intro"><span class="release-icon">♫</span><div><strong>選音樂或音效，直接試聽</strong><p>10首一般／魔王戰鬥音樂與既有42個音效。勝敗及其他新舊候選可單獨比較；混音與診斷留在進階設定。</p></div></div>
+        <div class="release-note audio-intro"><span class="release-icon">♫</span><div><strong>選音樂或音效，直接試聽</strong><p>10首一般／魔王戰鬥音樂與123個正式音效。勝敗提示可單獨試聽；混音與診斷留在進階設定。</p></div></div>
         <div id="bgm-library" class="bgm-library"><p class="subnote">進入此頁後才載入正式音訊索引；不自動播放。</p></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
       </section>
       <section id="battle-view" class="view pending-view battle-workshop-view" hidden>
         <div class="eyebrow">07 / AUTHORITATIVE COMBAT</div><h1>戰鬥測試中心</h1>
-        <div class="release-note"><span class="release-icon">◎</span><div><strong>選代表關卡，直接觀察</strong><p>預設11個代表關卡自動帶入合法歷史養成，不死模式只供視聽觀察。切換進階正式權威即可正常勝敗，兩種模式均不寫入正式存檔；4倍暫未開放。</p></div></div>
+        <div class="release-note"><span class="release-icon">◎</span><div><strong>選代表關卡，直接觀察</strong><p>預設11個代表關卡自動帶入合法歷史養成，不死模式只供視聽觀察。切換正式規則模式即可正常勝敗，兩種模式均不寫入正式存檔；4倍暫未開放。</p></div></div>
         <div id="live-battle-workshop" class="battle-live-workshop"><p class="subnote">本頁按需讀取正式引擎與素材配置，不會在首頁執行戰鬥。</p></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
       </section>
