@@ -1,11 +1,10 @@
 {
   "status": "formal-adopted",
-  "decisionAt": "2026-12-27T13:45:20+08:00",
-  "decision": "ChatGPT external A; user formally adopts C ultimate and closes batch 3; not formal engine acceptance.",
-  "authority": "Single formal entry for stages 1–200. Read formula, overrides, parameters and pinned roster below. Historical A/B/v3c and prior dense C are not current. No extension-mode numbers.",
-  "version": "off-campus-200-C-20261227",
-  "adoptedResearchVersion": "endgame-C-ultimate-p1",
-  "adoptedEvidenceCommit": "f70374cb481bcaca65aac4e32dbcc10ef094e05a",
+  "decisionAt": "2026-12-27T23:42:10+08:00",
+  "decision": "使用者授權Dot依實證選定、施工及驗收；此為新版選定執行資料，尚待本人遊玩與最終結案。",
+  "authority": "Single source of truth for new 200-stage implementation. Explicit lossless packed roster with pinned SHA; C remains historical.",
+  "version": "off-campus-200-horde-20261228",
+  "adoptedResearchVersion": "horde-B-independent-BplusMicro",
   "formula": {
     "anchors": [
       1,
@@ -20,26 +19,26 @@
     ],
     "regular": {
       "hp": [
-        100,
-        214.320507,
-        348,
-        1107,
-        1837.149967,
-        2772,
-        4454.772721,
-        6142.604775,
-        7560
+        65,
+        120,
+        180,
+        450,
+        620,
+        850,
+        1250,
+        1650,
+        2200
       ],
       "attack": [
-        3,
-        4.852876,
-        6.24,
-        10.8,
-        14.758049,
-        19.26,
-        26.026448,
-        31.42024,
-        36
+        1.5,
+        2.5,
+        3.5,
+        6,
+        8,
+        10,
+        12,
+        15,
+        19
       ]
     },
     "boss": {
@@ -47,23 +46,23 @@
         1000,
         4768.924653,
         10640,
-        49400,
-        97696.335653,
-        170300,
-        350499.643366,
-        548115.453883,
-        750000
+        46930,
+        83041.88530505,
+        136240,
+        280399.7146928,
+        438492.3631064,
+        600000
       ],
       "attack": [
         8,
         17.145641,
-        24.72,
-        48.15,
-        65.605,
-        86.92,
-        121.995902,
-        151.544657,
-        178.26087
+        22.248,
+        36.1125,
+        42.64325,
+        47.806000000000004,
+        60.997951,
+        75.7723285,
+        89.130435
       ]
     },
     "classFactors": {
@@ -157,10 +156,10 @@
     "gridCell": 0.12
   },
   "stageRoster": {
-    "path": "study3-bf/candidate-roster.json",
-    "sha256": "06ec026d08f7d8a498b8e98feda95494a46d48d18fbefae18d1180b4d4645bdb",
-    "gitBlob": "0d587dffdd99547a9e69a08284b74c05b9ecf905",
-    "status": "唯一正式200關波次／座標／敵人名單資料。檔名承接歷史研究以保護重現；以本入口選定C數值。"
+    "path": "horde-rebuild/formal-roster.packed.json",
+    "sha256": "0e9e0c14fb5d4077a6d53b72ef442969a4e2cc76a64eb7cbf7c7dac44e390b99",
+    "gitBlob": "93bb1d35bda522e6f6825ac92a38257c58eefba7",
+    "status": "固定合法敵種及精確座標、時序的無損字典編碼；expandRosterRows逐一還原，無動態難度或生成數量截斷。"
   },
   "enemyAbilities": {
     "path": "../../enemy-ability/battle-enemy-ability-candidates.json",
@@ -180,33 +179,38 @@
     "stages": 200,
     "regular": 160,
     "boss": 40,
-    "plannedEnemies": 9772,
-    "waves": 1052,
-    "regularInRegularStages": 8986,
-    "regularInBossStages": 746,
+    "plannedEnemies": 167691,
+    "waves": 13323,
+    "regularInRegularStages": 133636,
+    "regularInBossStages": 34015,
     "bossCount": 40
   },
   "timing": {
-    "regularLimitGameSeconds": 120,
-    "bossLimitGameSeconds": 180,
+    "mode": "last-spawn-plus-grace",
+    "minimumLimitGameSeconds": 180,
+    "graceGameSeconds": 150,
+    "regularLimitGameSeconds": 273,
+    "bossLimitGameSeconds": 270,
     "minimumClearTime": null,
-    "spawn": "有限預定波；合法清場提前下一邏輯步，未清按原定時間/個別觸發; 末王200前波清場後才登場，不固定90秒",
+    "spawn": "固定補軍2.5秒周期：每第四周期全波，其餘奇偶欄拆0及1.25秒。最後波不拆；王55%宏周期共場。無清場提前。上限=max(180,ceil(最後波+150))防僵局。",
     "win": "當刻合法事件結清後玩家存活且全部預定敵已生成且死亡；同死敗；末刻合法全滅勝，否則逾時敗"
   },
-  "statCalculation": "逐段幾何插值；依類別與個別敵倍率各乘一次；HP取最近整數且至少1，ATK取4位小數。王200 900000/205已含個別倍率，請勿重乘。",
+  "statCalculation": "逐段幾何插值；依類別與個別敵倍率各乘一次；HP取最近整數且至少1，ATK取4位小數。各類與Boss個別倍率只套一次。",
   "finalStage": {
-    "regularMediumHP": 7560,
-    "regularMediumATK": 36,
+    "regularMediumHP": 2200,
+    "regularMediumATK": 19,
     "bossId": "battle-boss-40",
-    "bossHP": 900000,
-    "bossATK": 205,
+    "bossHP": 720000,
+    "bossATK": 102.5,
     "includesStageOverrides": true
   },
   "researchPrecision": {
     "path": "precision-contract.json",
-    "validatedModelSha256": "7fb20ef3c59ec964ee3ad4cb5380929854851ca34b14e2cfaaa624d4de1879f2",
-    "sourceHash": "7b7f424dfb77c7f1f49cf9135ca30223b6ecde238a869f65706ba2f5e336fdf2",
-    "note": "研究step不直接定成正式引擎固定步長；未決與13A承接見第7/8批路線圖。 驗證指紋固定在f70374c原研究證據，結案更新玩法/數值與契約文字可能使catalog集合指紋不同，不得偽稱新指紋實測或快取；未重跑。"
+    "note": "保留原精度契約；新版研究結果以實際模型／來源／輸入／配置指紋記錄。正式固定步長 .0125；未決精度不得隱瞞。"
   },
-  "evidence": "study3-bf/endgame/final-c/README.md"
+  "evidence": "horde-rebuild/README.md",
+  "historicalSource": {
+    "path": "formal-200-C-20261227.json",
+    "commit": "c2076884f6e2a4fd4c8fae4d48b00c6236dfac2e"
+  }
 }

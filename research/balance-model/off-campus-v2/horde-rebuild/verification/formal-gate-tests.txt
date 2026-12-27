@@ -1,0 +1,19 @@
+✔ all pinned formal stage data/80 enemy configurations and exact coverage (2.209372ms)
+✔ independent geometric interpolation for every actor across all 200 official stages (2622.255701ms)
+✔ reject corrupted roster, stage and authority params; independent debug precision only (62.570003ms)
+✔ all 248 damage tiers enter; pure heal, noncombat, fake stats and gear/items not eligible (15.651985ms)
+✔ official actual ranks witness/free activity/next-stage and no replay/seed override (14.671942ms)
+✔ loss, timeout, abandoned run and invalid terminal do not commit; debug has no storage path (43.67253ms)
+✔ win commits immediately once, concurrent duplicate victory is idempotent and first week immutable (93.694348ms)
+✔ transaction failure exposes no terminal result; retry commits exactly once and no partial progress (40.880743ms)
+✔ invalid sparse/rewound progress rejected; final stage unlocks line completion but no new mode or reward (68.325723ms)
+✔ debug enemy menu supports all 80 official identities, preserves formal stage wave structure and explicit isolation (591.404114ms)
+✔ custom enemy IDs, legal slot/family/link restrictions, no raw attacks, no unlisted targets/hidden config (5.027608ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4732.210346

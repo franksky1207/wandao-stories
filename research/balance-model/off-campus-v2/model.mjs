@@ -30,7 +30,7 @@ function materializeActor(a){let kind=a.kind??(a.team==='player'?'player':'enemy
 const priority={spawn:0,motion:5,ready:10,skill:11,item:12,basic:13,tick:14,expire:50,observe:70};
 function emptyMetrics(){return {roots:0,skillRoots:0,basicRoots:0,hits:0,appliedHits:0,derived:0,damage:0,heal:0,healed:0,control:0,controlAccepted:0,controlRejected:0,spawned:0,killed:0,decoyKilled:0,summonCreated:0,summonEnded:0,moves:0,pairCorrections:0,collisionQueries:0,events:0,queuePeak:0,peakPending:0,peakAlive:0,peakSummons:0,blockedCooldown:0,readyNoTarget:0,miss:0,dupe:0,dodged:0,emptySeconds:0,maxHardWindow:0,damageBySource:{},healingBySource:{},controlBySource:{},family:{},segmentVisits:{},probes:{},byActor:{},spawnTimeline:[]};}
 export function createContext(opts={}){
- let params=mergeParams(opts.params??{}),metrics=emptyMetrics(), queue=new Queue(), actors=new Map(), roots=new Map(), deaths=new Set(), eventKeys=new Set(), streams=new Map(), trace=[], states=new Map(), seq=0, hitSeq=0,summonSeq=0, rootCounters=new Map(), clock=0,rosterRevision=0,teamCache=new Map();
+ let params=mergeParams(opts.params??{}),metrics=emptyMetrics(), queue=new Queue(), actors=new Map(), activeActors=new Map(), roots=new Map(), deaths=new Set(), eventKeys=new Set(), streams=new Map(), trace=[], states=new Map(), seq=0, hitSeq=0,summonSeq=0, rootCounters=new Map(), clock=0,rosterRevision=0,teamCache=new Map();
  const mode=opts.mode??opts.observation??'minimal', seed=opts.seed??1;
  const authority=createHash('sha256'),prof=mode==='profile'?{}:null;
  function timed(group,func){if(!prof)return func();let t=performance.now();try{return func();}finally{prof[group]=(prof[group]??0)+performance.now()-t;}}
@@ -38,17 +38,19 @@ export function createContext(opts={}){
   get now(){return sec(clock);},set now(x){if(!fnum(x))throw Error('invalid time');clock=q(x);},
   get nowNs(){return clock;},seed,mode,
   actor(id){return typeof id==='object'?id:actors.get(id);},profile:prof,timed,
-  addActor(input){let a=materializeActor(input);if(actors.has(a.id))throw Error('duplicate actor '+a.id);actors.set(a.id,a);rosterRevision++;return a;},
-  living(){return [...actors.values()].filter(alive);},
+  addActor(input){let a=materializeActor(input);if(actors.has(a.id))throw Error('duplicate actor '+a.id);actors.set(a.id,a);if(alive(a))activeActors.set(a.id,a);rosterRevision++;return a;},
+  // Dead historical actors remain in actors for pending committed payloads and final hashing.
+  // Ordered active-only traversal removes O(total spawns) work from each timestamp.
+  living(){return [...activeActors.values()].filter(alive);},
   legalTarget(actor,target){if(!actor||!target||!alive(target)||target.team===actor.team||target.kind==='summon'||target.id===actor.id)return false;
    // Decoy starts out a candidate legal target only for an ordinary enemy;
    // II+ may set a temporary target; player is never forcibly redirected.
    if(target.kind==='decoy')return true;
    return isBody(target);},
-  teamBodies(team){let c=teamCache.get(team);if(c?.revision===rosterRevision)return c.rows;let rows=[...actors.values()].filter(t=>alive(t)&&t.team===team&&t.kind!=='summon').sort(sorted);teamCache.set(team,{revision:rosterRevision,rows});return rows;},
+  teamBodies(team){let c=teamCache.get(team);if(c?.revision===rosterRevision)return c.rows;let rows=[...activeActors.values()].filter(t=>alive(t)&&t.team===team&&t.kind!=='summon').sort(sorted);teamCache.set(team,{revision:rosterRevision,rows});return rows;},
   hostiles(a){metrics.collisionQueries++;return ctx.teamBodies(a.team==='player'?'enemy':'player').filter(t=>ctx.legalTarget(a,t));},
   allies(a){return ctx.teamBodies(a.team).filter(alive);},
-  moveTarget(a){let d=actors.get(a.state?.decoyTargetId);if(a.kind==='enemy'&&d&&ctx.legalTarget(a,d)&&num(a.state?.decoyUntil,Infinity)>=ctx.now)return d;if(a.state?.decoyTargetId){delete a.state.decoyTargetId;delete a.state.decoyUntil;}return [...actors.values()].find(x=>alive(x)&&x.team!==(a.team)&&x.kind==='player')??null;},
+  moveTarget(a){let d=actors.get(a.state?.decoyTargetId);if(a.kind==='enemy'&&d&&ctx.legalTarget(a,d)&&num(a.state?.decoyUntil,Infinity)>=ctx.now)return d;if(a.state?.decoyTargetId){delete a.state.decoyTargetId;delete a.state.decoyUntil;}for(const x of activeActors.values())if(alive(x)&&x.team!==a.team&&x.kind==='player')return x;return null;},
   random(stream,key){let k=String(stream??'default')+(key===undefined?'':':'+String(key));let rng=streams.get(k);if(!rng){rng=seededRandom(seed,String(stream??'default'),key??null);streams.set(k,rng);}return rng();},
   newRoot(actor,skillId){if(!alive(actor)||!isBody(actor))return null;let k=actor.id+'|'+skillId,n=(rootCounters.get(k)??0)+1;rootCounters.set(k,n);let rootId=k+'|'+n;roots.set(rootId,{actorId:actor.id,skillId,team:actor.team,at:ctx.now,rootCounterKey:k,ordinal:n});return rootId;},
   discardRoot(id){let x=roots.get(id);if(x&&rootCounters.get(x.rootCounterKey)===x.ordinal)rootCounters.set(x.rootCounterKey,x.ordinal-1);roots.delete(id);},
@@ -103,7 +105,7 @@ export function createContext(opts={}){
    }
    return {...ev,source};
   },
-  kill(target,meta={},dispatch=true){target=ctx.actor(target);if(!target||deaths.has(target.id))return false;deaths.add(target.id);target.hp=0;target.alive=false;rosterRevision++;
+  kill(target,meta={},dispatch=true){target=ctx.actor(target);if(!target||deaths.has(target.id))return false;deaths.add(target.id);target.hp=0;target.alive=false;activeActors.delete(target.id);rosterRevision++;
    if(target.planned){metrics.killed++;}if(target.kind==='decoy'){metrics.decoyKilled++;ctx.endSummon(target,false);}
    let owner=ctx.actor(meta.ownerId);if(owner){let aa=metrics.byActor[owner.id]??(metrics.byActor[owner.id]={damage:0,healed:0,kill:0});aa.kill++;}
    ctx.trace({type:'death',targetId:target.id,ownerId:meta.ownerId,rootId:meta.rootId,family:meta.family});
@@ -143,9 +145,9 @@ export function createContext(opts={}){
    if(life<=0)throw Error('summon lifetime required');
    let id=opts0.id??ownerId+'|summon|'+summonSeq++,hp=kind==='decoy'?owner.maxHp*num(opts0.hpAsPlayerHpFraction,.15)*num(params.decoyHpRatio,1):Infinity;
    let a=ctx.addActor({...opts0,id,kind,team:owner.team,ownerId,planned:false,x,y,r,hp,maxHp:hp,attack:owner.attack,gear:owner.gear,skills:[],items:[],expires:ctx.now+life,skillId:opts0.skillId??meta.skillId,rootId:opts0.rootId??meta.rootId,tier:opts0.tier??meta.tier,mobile:!!opts0.mobile});
-   metrics.summonCreated++;ctx.trace({type:'spawn',actorId:a.id,ownerId,skillId:a.skillId,rootId:a.rootId,kind,point:{x,y}});metrics.peakSummons=Math.max(metrics.peakSummons,[...actors.values()].filter(b=>alive(b)&&['summon','decoy'].includes(b.kind)).length);ctx.schedule(life,'expire',{actorId:a.id,ownerId,rootId:a.rootId});ctx.hook('spawn',{...meta,actorId:a.id,sourceId:a.id,ownerId,rootId:a.rootId,skillId:a.skillId,point:{x,y},kind});return a;
+   metrics.summonCreated++;ctx.trace({type:'spawn',actorId:a.id,ownerId,skillId:a.skillId,rootId:a.rootId,kind,point:{x,y}});metrics.peakSummons=Math.max(metrics.peakSummons,[...activeActors.values()].filter(b=>alive(b)&&['summon','decoy'].includes(b.kind)).length);ctx.schedule(life,'expire',{actorId:a.id,ownerId,rootId:a.rootId});ctx.hook('spawn',{...meta,actorId:a.id,sourceId:a.id,ownerId,rootId:a.rootId,skillId:a.skillId,point:{x,y},kind});return a;
   },
-  endSummon(a,normalEnd=true){if(!a||a.state.ended)return false;a.alive=false;a.state.ended=true;rosterRevision++;metrics.summonEnded++;ctx.trace({type:'summon-end',actorId:a.id,ownerId:a.ownerId,rootId:a.rootId,skillId:a.skillId,normalEnd});ctx.hook('summonEnd',{actorId:a.id,sourceId:a.id,ownerId:a.ownerId,rootId:a.rootId,skillId:a.skillId,tier:a.tier,kind:a.kind,normalEnd,point:{x:a.x,y:a.y},sourcePoint:{x:a.x,y:a.y}});return true;},
+  endSummon(a,normalEnd=true){if(!a||a.state.ended)return false;a.alive=false;activeActors.delete(a.id);a.state.ended=true;rosterRevision++;metrics.summonEnded++;ctx.trace({type:'summon-end',actorId:a.id,ownerId:a.ownerId,rootId:a.rootId,skillId:a.skillId,normalEnd});ctx.hook('summonEnd',{actorId:a.id,sourceId:a.id,ownerId:a.ownerId,rootId:a.rootId,skillId:a.skillId,tier:a.tier,kind:a.kind,normalEnd,point:{x:a.x,y:a.y},sourcePoint:{x:a.x,y:a.y}});return true;},
   getTrace(){return trace;},
   // Probe/test dispatch; simulateBattle installs encounter-aware handlers.
   handlers:{observe:()=>{},ready:()=>{}},
@@ -158,7 +160,7 @@ export function createContext(opts={}){
     if(ctx.handlers[e.type])return timed(e.type,()=>ctx.handlers[e.type](a,e));throw Error('unhandled event '+e.type);
   },
   runUntil(limit){if(!fnum(limit)||q(limit)<clock)throw Error('invalid runUntil');while(queue.peek()&&queue.peek().t<=q(limit)){let e=timed('queuePop',()=>queue.pop());clock=e.t;ctx.dispatch(e);}clock=q(limit);},
-  clearFuture(){queue.v.length=0;for(let a of actors.values())if(a.kind==='summon'||a.kind==='decoy')a.alive=false;},
+  clearFuture(){queue.v.length=0;for(let a of activeActors.values())if(a.kind==='summon'||a.kind==='decoy'){a.alive=false;activeActors.delete(a.id);}},
   hash(){let eventHash=authority.digest('hex');return createHash('sha256').update(JSON.stringify({eventHash,actors:[...actors.values()].map(a=>[a.id,a.hp,a.alive,a.x,a.y,a.state.due,a.basicDue,a.state.stunUntil,a.state.freezeUntil,a.state.rootUntil,a.state.slows,a.state.decoyTargetId]),authority:{roots:metrics.roots,skillRoots:metrics.skillRoots,basicRoots:metrics.basicRoots,hits:metrics.hits,derived:metrics.derived,damage:metrics.damage,healed:metrics.healed,spawnTimeline:metrics.spawnTimeline,killed:metrics.killed,damageBySource:metrics.damageBySource,controlBySource:metrics.controlBySource}})).digest('hex');}
  };
  for(let a of opts.actors instanceof Map?opts.actors.values():opts.actors??[])ctx.addActor(a);
@@ -191,7 +193,8 @@ export function simulateBattle({player,encounter,params:rawParams,seed=1,mode='m
  if(encounter.stage!==undefined&&roster.some(a=>!a.enemyId))throw Error('stage roster requires official enemy ids; omit stage for synthetic probes');
  if(encounter.bossId!==undefined&&(bosses.length!==1||![bosses[0].id,bosses[0].enemyId].includes(encounter.bossId)))throw Error('bossId mismatch');
  if(encounter.stage!==undefined&&kind==='boss'){let required=bossAtStage(encounter.stage),requiredId=typeof required==='string'?required:required?.id;if(requiredId&&bosses[0].enemyId!==requiredId&&bosses[0].id!==requiredId)throw Error('boss stage identity mismatch');}
- let planned=roster.length,alivePlanned=()=>[...ctx.actors.values()].filter(a=>a.planned&&alive(a)).length,spawnedWaves=0,prevT=0,step=num(params.step,.05);if(!(step>0))throw Error('step must be >0');
+ let planned=roster.length,alivePlanned=()=>metrics.spawned-metrics.killed,spawnedWaves=0,prevT=0,step=num(params.step,.05);if(!(step>0))throw Error('step must be >0');
+ const pendingTriggers=new Set(waves.filter(w=>w.trigger));
  function trigger(w,early=false){
    if(w.spawned)return false;
    let g=w.trigger;if(!g)return true;
@@ -203,7 +206,7 @@ export function simulateBattle({player,encounter,params:rawParams,seed=1,mode='m
    throw Error('unknown wave trigger '+g.kind);
  }
  function spawn(w){
-   if(w.spawned||!trigger(w))return false;w.spawned=true;spawnedWaves++;
+   if(w.spawned||!trigger(w))return false;w.spawned=true;pendingTriggers.delete(w);spawnedWaves++;
    for(let a0 of w.actors){let a=ctx.addActor(a0);metrics.spawned++;ctx.trace({type:'spawn',actorId:a.id,ownerId:a.id,kind:a.kind,point:{x:a.x,y:a.y}});ctx.schedule(0,'ready',{actorId:a.id,ownerId:a.id});if(a.items.length)ctx.schedule(0,'tick',{actorId:a.id,ownerId:a.id});}
    metrics.spawnTimeline.push({wave:w.index,time:ctx.now,count:w.actors.length});if(alive(pp))ctx.schedule(0,'ready',{actorId:pp.id,ownerId:pp.id});
    metrics.peakAlive=Math.max(metrics.peakAlive,alivePlanned());return true;
@@ -214,7 +217,7 @@ export function simulateBattle({player,encounter,params:rawParams,seed=1,mode='m
    // Pending conditions can become true at actual current time; eligible
    // earlier first unspawned full wave steals no enemies or later wave.
    let changed=false;
-   for(let w of waves)if(!w.spawned&&w.trigger&&trigger(w)&&ctx.now>=w.at){changed=spawn(w)||changed;}
+   for(let w of pendingTriggers)if(!w.spawned&&trigger(w)&&ctx.now>=w.at){changed=spawn(w)||changed;}
    if(spawnedWaves>0&&alivePlanned()===0&&alive(pp)){
      let w=waves.find(a=>!a.spawned&&a.early&&trigger(a));
      if(w&&!w.earlyScheduled&&nextStep<T&&nextStep>ctx.nowNs){w.earlyScheduled=true;ctx.schedule(sec(nextStep-ctx.nowNs),'spawn',{waveIndex:w.index,early:true});}
@@ -239,7 +242,7 @@ export function simulateBattle({player,encounter,params:rawParams,seed=1,mode='m
  ctx.handlers.motion=({dt})=>{
    let m=moveActors(ctx,dt)??{};metrics.moves+=num(m.moved);metrics.pairCorrections+=num(m.pairCorrections);
    // Natural healing uses true seconds and never banks overheal.
-   for(let a of ctx.actors.values())if(alive(a)&&isBody(a)){
+   for(let a of ctx.living())if(alive(a)&&isBody(a)){
     if(a.gear?.regen>0)ctx.heal(a,a,0,{rawAmount:a.maxHp*a.gear.regen*dt,source:'regen'});
     let blocked=Math.max(num(a.state.stunUntil),num(a.state.freezeUntil))>ctx.now;
     if(blocked){if(a.state.hardWindowStart===undefined)a.state.hardWindowStart=ctx.now-dt;metrics.maxHardWindow=Math.max(metrics.maxHardWindow,ctx.now-a.state.hardWindowStart);}else delete a.state.hardWindowStart;
@@ -258,7 +261,7 @@ export function simulateBattle({player,encounter,params:rawParams,seed=1,mode='m
    // approximation for comparison; default is split at event boundaries.
    if(t>lastMotion&&(params.motionMode!=='fixed'||t===nextStep||t===T)){let dt=sec(t-lastMotion);ctx.timed('motion',()=>ctx.handlers.motion({dt}));lastMotion=t;}
    if(t===nextStep){nextStep=t===T?Infinity:Math.min(t+stepNs,T);
-      for(let a of ctx.actors.values())if(alive(a)&&isBody(a)){if((a.kind!=='player'&&a.basicDue<=ctx.now+1e-10)||a.skills.some(s=>(a.state.due[s.id]??0)<=ctx.now+1e-10))ctx.schedule(0,'ready',{actorId:a.id,ownerId:a.id});if(a.items.length)ctx.schedule(0,'tick',{actorId:a.id,ownerId:a.id});}}
+      for(let a of ctx.living())if(alive(a)&&isBody(a)){if((a.kind!=='player'&&a.basicDue<=ctx.now+1e-10)||a.skills.some(s=>(a.state.due[s.id]??0)<=ctx.now+1e-10))ctx.schedule(0,'ready',{actorId:a.id,ownerId:a.id});if(a.items.length)ctx.schedule(0,'tick',{actorId:a.id,ownerId:a.id});}}
    // Drain every authority event at the same integer timestamp, including
    // zero-delay derivatives and early spawn callbacks. Do not decide during drain.
    let changed=true;

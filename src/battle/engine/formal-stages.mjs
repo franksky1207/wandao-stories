@@ -14,7 +14,7 @@ export const formalParams=freeze({...C.parameters,step:BATTLE_PRECISION_STEP});
 const bounds=C.geometry.radiusByClass;
 const keysOk=(o,keys)=>Object.keys(o).every(k=>keys.includes(k));
 const stageNo=s=>{assert(Number.isInteger(s)&&s>=1&&s<=200,'invalid formal stage');return s;};
-assert(C.status==='formal-adopted'&&C.version==='off-campus-200-C-20261227','formal stage authority version mismatch');
+assert(C.status==='formal-adopted'&&['off-campus-200-C-20261227','off-campus-200-horde-20261228'].includes(C.version),'formal stage authority version mismatch');
 assert(stableJSON(C.geometry.radiusByClass)===stableJSON(RADIUS),'formal collision radii mismatch');
 const {radiusByClass:ignoredRadius,...geo}=C.geometry;assert(stableJSON(geo)===stableJSON(DEFAULT_GEOMETRY),'formal geometry defaults mismatch');
 const sourcePaths={enemyAbilities:'research/enemy-ability/battle-enemy-ability-candidates.json',abilityNumerics:'research/balance-model/battle-integrated-candidates.json'};
@@ -30,7 +30,8 @@ let total=0,waves=0,regular=0,bosses=0,ordinaryInRegular=0,ordinaryInBoss=0;
 const seenBoss=new Set(),first=new Map(),meta=[];
 for(let i=0;i<roster.length;i++){
  const r=roster[i],s=i+1,isBoss=s%5===0,configuredBoss=bossAtStage(s);
- assert(r.stage===s&&r.timeout===(isBoss?C.timing.bossLimitGameSeconds:C.timing.regularLimitGameSeconds),'formal stage timing '+s);
+ const expectedTimeout=C.timing.mode==='last-spawn-plus-grace'?Math.max(C.timing.minimumLimitGameSeconds,Math.ceil(r.waves.at(-1).at+C.timing.graceGameSeconds)):(isBoss?C.timing.bossLimitGameSeconds:C.timing.regularLimitGameSeconds);
+ assert(r.stage===s&&r.timeout===expectedTimeout,'formal stage timing '+s);
  assert((configuredBoss!=null)===isBoss&&r.waves.length>0,'stage kind mismatch '+s);
  let planned=0,kingCount=0,lastAt=-1;
  for(let j=0;j<r.waves.length;j++){
@@ -47,7 +48,7 @@ for(let i=0;i<roster.length;i++){
   }
  }
  assert(kingCount===(isBoss?1:0),'boss count '+s);
- if(s===200){const last=r.waves.at(-1);assert(last.trigger?.kind==='afterClear'&&last.trigger.waveIndex===r.waves.length-2&&last.actors.length===1&&last.actors[0].enemyId===C.finalStage.bossId,'final boss front-wave gate changed');}
+ if(s===200&&C.version==='off-campus-200-C-20261227'){const last=r.waves.at(-1);assert(last.trigger?.kind==='afterClear'&&last.trigger.waveIndex===r.waves.length-2&&last.actors.length===1&&last.actors[0].enemyId===C.finalStage.bossId,'final boss front-wave gate changed');}
  total+=planned;waves+=r.waves.length;isBoss?bosses++:regular++;
  const backgroundId=String(Math.ceil(s/10)).padStart(2,'0');
  meta.push({stage:s,kind:isBoss?'boss':'regular',timeout:r.timeout,bossId:configuredBoss?.id??null,bossName:configuredBoss?.name??null,plannedEnemies:planned,waveCount:r.waves.length,backgroundId,backgroundPath:'assets/battle/backgrounds/'+backgroundId+'.webp'});
@@ -66,6 +67,6 @@ export function formalEnemyStats(stage,id){stageNo(stage);const e=enemy(id),k=e.
  return {hp,attack};
 }
 export function buildFormalEncounter(stage){const r=roster[stageNo(stage)-1];let i=0;return {stage,kind:stage%5?'regular':'boss',timeout:r.timeout,waves:r.waves.map(w=>({at:w.at,early:w.early,...(w.trigger?{trigger:clone(w.trigger)}:{}),actors:w.actors.map(a=>({id:'s'+stage+'-'+(++i),enemyId:a.enemyId,x:a.x,y:a.y,...formalEnemyStats(stage,a.enemyId)}))}))};}
-export function validateFormalEncounter(input){assert(input&&Number.isInteger(input.stage),'formal encounter missing stage');assert(stableJSON(input)===stableJSON(buildFormalEncounter(input.stage)),'encounter differs from formal C roster or stats');return true;}
-export function validateFormalParams(input){assert(stableJSON(input)===stableJSON(formalParams),'cannot override formal C parameters or fixed logical precision');return true;}
+export function validateFormalEncounter(input){assert(input&&Number.isInteger(input.stage),'formal encounter missing stage');assert(stableJSON(input)===stableJSON(buildFormalEncounter(input.stage)),'encounter differs from formal roster or stats');return true;}
+export function validateFormalParams(input){assert(stableJSON(input)===stableJSON(formalParams),'cannot override formal parameters or fixed logical precision');return true;}
 const end=formalEnemyStats(200,C.finalStage.bossId);assert(end.hp===C.finalStage.bossHP&&end.attack===C.finalStage.bossATK,'final boss override applied incorrectly');

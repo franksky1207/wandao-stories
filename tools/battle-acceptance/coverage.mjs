@@ -4,7 +4,7 @@ const root=path.resolve(process.argv[2]??fileURLToPath(new URL('../../',import.m
 const engine=path.join(root,'src/battle/engine'),research=path.join(root,'research/balance-model/off-campus-v2'),imp=p=>import(pathToFileURL(p).href);
 const h=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const C=await imp(path.join(engine,'catalog.mjs')),M=await imp(path.join(engine,'model.mjs')),S=await imp(path.join(engine,'skills.mjs')),F=await imp(path.join(engine,'formal-stages.mjs')),H=await imp(path.join(research,'catalog.mjs'));
-const f=read(path.join(research,'formal-200.json')),roster=read(path.join(research,f.stageRoster.path));
+const f=read(path.join(research,'formal-200.json')),roster=(await imp(path.join(engine,'roster-codec.mjs'))).expandRosterRows(read(path.join(research,f.stageRoster.path)));
 const evidence={schema:'batch8-engine-independent-coverage-v1',scope:'structural all 200 stages + present-run direct fixture for 256 tiers and 80 enemy configurations; no claim that gates/conditional branches all trigger or 200 full combats were rerun',runAt:new Date().toISOString(),modelHash:C.modelFingerprint(),sourceHash:C.sourceFingerprint,formalSha:h(path.join(research,'formal-200.json')),sources:{},pureMigration:{},stageRows:[],tiers:[],enemies:[],failures:[]};
 function guard(name,fn){try{return fn()}catch(e){evidence.failures.push({name,error:e.stack??String(e)})}}
 for(const obj of [f.stageRoster,f.enemyAbilities,f.abilityNumerics])guard('pinned '+obj.path,()=>assert.equal(evidence.sources[obj.path]=h(path.join(research,obj.path)),obj.sha256));
@@ -21,7 +21,7 @@ for(const row of roster)guard('formal-stage '+row.stage,()=>{const x=F.buildForm
   }}
   const num=waves.reduce((n,w)=>n+w.actors.length,0);assert.equal(stageBoss.length,row.stage%5===0?1:0);evidence.stageRows.push({stage:row.stage,kind:x.kind,timeout:x.timeout,waves:waves.length,planned:num,bosses:stageBoss});
 });
-guard('all stage totals',()=>{assert.equal(evidence.stageRows.length,200);assert.equal(new Set(evidence.stageRows.flatMap(x=>x.bosses)).size,40);assert.equal(evidence.stageRows.reduce((s,x)=>s+x.planned,0),9772);assert.equal(evidence.stageRows.reduce((s,x)=>s+x.waves,0),1052);});
+guard('all stage totals',()=>{assert.equal(evidence.stageRows.length,200);assert.equal(new Set(evidence.stageRows.flatMap(x=>x.bosses)).size,40);assert.equal(evidence.stageRows.reduce((s,x)=>s+x.planned,0),f.statistics.plannedEnemies);assert.equal(evidence.stageRows.reduce((s,x)=>s+x.waves,0),f.statistics.waves);});
 const pts=[[.5,.59],[.44,.57],[.56,.56],[.42,.48],[.61,.48],[.52,.46],[.48,.38]],seed=20261227; 
 function drain(ctx,sec=16){let n=0;while(ctx.queue.peek()&&ctx.queue.peek().t<=Math.round(sec*1e9)){const e=ctx.queue.pop();ctx.now=e.t/1e9;if(e.type!=='ready'&&e.type!=='observe')ctx.dispatch(e);if(++n>30000)throw Error('fixture event runaway, not game limit');}return n;}
 let began=performance.now();

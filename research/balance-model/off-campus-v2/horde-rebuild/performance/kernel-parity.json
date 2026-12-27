@@ -1,0 +1,269 @@
+{
+  "scope": "舊C代表與兩個新規模隔離密度probe，精確輸出/狀態比對；非真機FPS、非新版難度驗收。牆鐘同容器但有其他研究工作線同時運算，單次樣本不可泛化。",
+  "baselineCommit": "c2076884f6e2a4fd4c8fae4d48b00c6236dfac2e",
+  "node": "v24.24.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "beforeAt": "2026-12-27T15:45:26.310Z",
+  "afterAt": "2026-12-27T15:47:58.060Z",
+  "rows": [
+    {
+      "case": "1",
+      "sameAuthorityResearchBefore": true,
+      "sameAuthorityResearchAfter": true,
+      "beforeAfterParity": {
+        "stateHash": true,
+        "counts": true,
+        "outcome": true,
+        "time": true,
+        "playerHp": true,
+        "stats": true
+      },
+      "digest": "e03bfc0d2c40afe31e378bacc9f7caec9c12e7cb614009372c33d8a3179d34c1",
+      "statsSha256CanonicalPython": "0e6f3a65eb202f4fa71a1e295fdfcf96c8d3ac1c8f6a9b1e8afde58bd9702237",
+      "counts": {
+        "planned": 4,
+        "spawned": 4,
+        "killed": 4,
+        "spawnedWaves": 2
+      },
+      "outcome": "win",
+      "gameSeconds": 5.625,
+      "playerHp": 1130.9656000000002,
+      "before": {
+        "authorityWallMs": 78.07116300000001,
+        "researchWallMs": 49.77470799999992,
+        "authorityMotionMs": 27.50363599999912,
+        "rssAtCaseEnd": 106102784
+      },
+      "after": {
+        "authorityWallMs": 54.017056999999966,
+        "researchWallMs": 56.51781999999997,
+        "authorityMotionMs": 12.018813000000534,
+        "rssAtCaseEnd": 101371904
+      },
+      "player16DActualDamage": 0
+    },
+    {
+      "case": "5",
+      "sameAuthorityResearchBefore": true,
+      "sameAuthorityResearchAfter": true,
+      "beforeAfterParity": {
+        "stateHash": true,
+        "counts": true,
+        "outcome": true,
+        "time": true,
+        "playerHp": true,
+        "stats": true
+      },
+      "digest": "838c034f6b0734302a251dafd12947fed6521efc491793e6c4bfc3509cfee339",
+      "statsSha256CanonicalPython": "a6bd92f2bed551daddff3186c69c739c41d0d91770693392290e19b25684852f",
+      "counts": {
+        "planned": 4,
+        "spawned": 4,
+        "killed": 4,
+        "spawnedWaves": 2
+      },
+      "outcome": "win",
+      "gameSeconds": 14.65,
+      "playerHp": 1089.3091827,
+      "before": {
+        "authorityWallMs": 96.526747,
+        "researchWallMs": 59.87512400000003,
+        "authorityMotionMs": 30.27349399999798,
+        "rssAtCaseEnd": 142671872
+      },
+      "after": {
+        "authorityWallMs": 80.05740000000003,
+        "researchWallMs": 35.98582400000004,
+        "authorityMotionMs": 17.655860999999845,
+        "rssAtCaseEnd": 117362688
+      },
+      "player16DActualDamage": 0
+    },
+    {
+      "case": "100",
+      "sameAuthorityResearchBefore": true,
+      "sameAuthorityResearchAfter": true,
+      "beforeAfterParity": {
+        "stateHash": true,
+        "counts": true,
+        "outcome": true,
+        "time": true,
+        "playerHp": true,
+        "stats": true
+      },
+      "digest": "93f2511594f1b829ee29a5ff415991de61d5cfb1ca907eadb8d83a5236dadc01",
+      "statsSha256CanonicalPython": "046174e1cf2e11f5763a23b54adec8faf2862cb43d91243732bc9c529f338d72",
+      "counts": {
+        "planned": 18,
+        "spawned": 18,
+        "killed": 18,
+        "spawnedWaves": 3
+      },
+      "outcome": "win",
+      "gameSeconds": 36.289768768,
+      "playerHp": 1416.701176678178,
+      "before": {
+        "authorityWallMs": 488.740999,
+        "researchWallMs": 427.4518989999999,
+        "authorityMotionMs": 101.81325299999935,
+        "rssAtCaseEnd": 206635008
+      },
+      "after": {
+        "authorityWallMs": 414.99899100000005,
+        "researchWallMs": 753.0226560000001,
+        "authorityMotionMs": 65.75592900000368,
+        "rssAtCaseEnd": 182669312
+      },
+      "player16DActualDamage": 0
+    },
+    {
+      "case": "198",
+      "sameAuthorityResearchBefore": true,
+      "sameAuthorityResearchAfter": true,
+      "beforeAfterParity": {
+        "stateHash": true,
+        "counts": true,
+        "outcome": true,
+        "time": true,
+        "playerHp": true,
+        "stats": true
+      },
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "statsSha256CanonicalPython": "f5bae6c17abfb5fd6bf5cc14a34b9c809665ede8126331c584956cd96d100155",
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "outcome": "win",
+      "gameSeconds": 33.3,
+      "playerHp": 1992.7556981467446,
+      "before": {
+        "authorityWallMs": 4863.748784,
+        "researchWallMs": 3553.999992000001,
+        "authorityMotionMs": 1682.923774000068,
+        "rssAtCaseEnd": 400904192
+      },
+      "after": {
+        "authorityWallMs": 4053.2575370000004,
+        "researchWallMs": 2892.2488700000004,
+        "authorityMotionMs": 1166.8855270000122,
+        "rssAtCaseEnd": 387977216
+      },
+      "player16DActualDamage": 589.6800000000001
+    },
+    {
+      "case": "200",
+      "sameAuthorityResearchBefore": true,
+      "sameAuthorityResearchAfter": true,
+      "beforeAfterParity": {
+        "stateHash": true,
+        "counts": true,
+        "outcome": true,
+        "time": true,
+        "playerHp": true,
+        "stats": true
+      },
+      "digest": "e63023219994b14e388aaa15ff9c94fb25c20f7fe4f042856b43af180489b39e",
+      "statsSha256CanonicalPython": "47f88816f2fee50ed9e6a6e18b5240c4540b32be0ae654b8e92c9a1d7a201da3",
+      "counts": {
+        "planned": 39,
+        "spawned": 39,
+        "killed": 39,
+        "spawnedWaves": 6
+      },
+      "outcome": "win",
+      "gameSeconds": 56.01497066,
+      "playerHp": 1993.7809075479252,
+      "before": {
+        "authorityWallMs": 2483.3611120000005,
+        "researchWallMs": 2010.0999809999994,
+        "authorityMotionMs": 495.81214500007445,
+        "rssAtCaseEnd": 402366464
+      },
+      "after": {
+        "authorityWallMs": 2184.1622340000013,
+        "researchWallMs": 1713.9172049999997,
+        "authorityMotionMs": 362.6534340000835,
+        "rssAtCaseEnd": 417251328
+      },
+      "player16DActualDamage": 1134
+    },
+    {
+      "case": "continuous",
+      "sameAuthorityResearchBefore": true,
+      "sameAuthorityResearchAfter": true,
+      "beforeAfterParity": {
+        "stateHash": true,
+        "counts": true,
+        "outcome": true,
+        "time": true,
+        "playerHp": true,
+        "stats": true
+      },
+      "digest": "7a8940472ca3d58a8d4ba914526e74270e532c1e4698608a88fd2bfcc19ed5a3",
+      "statsSha256CanonicalPython": "22c7ad5ed477a0d613604ce4fae71990709eeb58dd47f6fa5e549f1b28ac55e4",
+      "counts": {
+        "planned": 400,
+        "spawned": 400,
+        "killed": 400,
+        "spawnedWaves": 16
+      },
+      "outcome": "win",
+      "gameSeconds": 25.75,
+      "playerHp": 1992.7556981467446,
+      "before": {
+        "authorityWallMs": 632.539216000001,
+        "researchWallMs": 458.96750500000053,
+        "authorityMotionMs": 108.57921700001134,
+        "rssAtCaseEnd": 403136512
+      },
+      "after": {
+        "authorityWallMs": 425.0411269999986,
+        "researchWallMs": 422.92630500000087,
+        "authorityMotionMs": 52.81132499986961,
+        "rssAtCaseEnd": 399249408
+      },
+      "player16DActualDamage": 0
+    },
+    {
+      "case": "packed",
+      "sameAuthorityResearchBefore": true,
+      "sameAuthorityResearchAfter": true,
+      "beforeAfterParity": {
+        "stateHash": true,
+        "counts": true,
+        "outcome": true,
+        "time": true,
+        "playerHp": true,
+        "stats": true
+      },
+      "digest": "e487882dd776c514953adba4525a55f7144783a3ff71e98a0d6371c7f9d2275c",
+      "statsSha256CanonicalPython": "20c9a0f14c8f107656ee0379e17076fd508f2d18e8c96988a5f963ad9d561e6f",
+      "counts": {
+        "planned": 250,
+        "spawned": 250,
+        "killed": 9,
+        "spawnedWaves": 1
+      },
+      "outcome": "timeout",
+      "gameSeconds": 4,
+      "playerHp": 1988.6340981467447,
+      "before": {
+        "authorityWallMs": 4743.823988999999,
+        "researchWallMs": 4543.674878000002,
+        "authorityMotionMs": 3084.713133999965,
+        "rssAtCaseEnd": 405409792
+      },
+      "after": {
+        "authorityWallMs": 3583.2475350000004,
+        "researchWallMs": 3333.0087730000014,
+        "authorityMotionMs": 2116.205533999979,
+        "rssAtCaseEnd": 396476416
+      },
+      "player16DActualDamage": 0
+    }
+  ]
+}

@@ -9,22 +9,27 @@ const mockCore=(outcome='win',opts={})=>args=>{
  return {advanceTo(t){if(disposed)throw Error('disposed');done=t>=1;return {done,time:t,outcome:done?outcome:null};},step(){return this.advanceTo(1);},result(){assert.ok(done);return {outcome,win:outcome==='win',reason:outcome==='win'?'all-planned-dead':'player-dead',time:1,seed:args.seed,playerHp:outcome==='win'?100:0,counts:{planned,spawned:planned,killed:outcome==='win'?planned:0},...opts};},snapshot(){return {done};},drainEvents(){return [];},dispose(){disposed=true;}};
 };
 test('all pinned formal stage data/80 enemy configurations and exact coverage',()=>{
- assert.equal(stageCoverage.stages,200);assert.equal(stageCoverage.plannedEnemies,9772);assert.equal(stageCoverage.waves,1052);assert.equal(stageCoverage.regular,160);assert.equal(stageCoverage.bosses,40);
- assert.equal(stageCoverage.regularInRegularStages,8986);assert.equal(stageCoverage.regularInBossStages,746);assert.equal(Object.keys(stageCoverage.firstAppearance).length,80);
+ assert.equal(stageCoverage.stages,200);assert.equal(stageCoverage.plannedEnemies,167691);assert.equal(stageCoverage.waves,13323);assert.equal(stageCoverage.regular,160);assert.equal(stageCoverage.bosses,40);
+ assert.equal(stageCoverage.regularInRegularStages,133636);assert.equal(stageCoverage.regularInBossStages,34015);assert.equal(Object.keys(stageCoverage.firstAppearance).length,80);
  assert.equal(catalog.counts.enemySkillSlots,177);assert.equal(catalog.counts.enemyItemSlots,23);assert.equal(Object.keys(stageSourceFiles).length,4);
  assert.equal(new Set(listStages().filter(x=>x.bossId).map(x=>x.bossId)).size,40);
  assert.equal(listStages()[199].backgroundPath,'assets/battle/backgrounds/20.webp');assert.equal(listStages()[0].backgroundPath,'assets/battle/backgrounds/01.webp');
 });
 test('independent geometric interpolation for every actor across all 200 official stages',()=>{
  const F=formalStageConfig.formula;
- for(let s=1;s<=200;s++){let e=buildFormalEncounter(s);assert.ok(validateFormalEncounter(e));assert.equal(e.timeout,s%5===0?180:120);assert.equal(new Set(e.waves.flatMap(w=>w.actors.map(a=>a.id))).size,e.waves.flatMap(w=>w.actors).length);
- const i=F.anchors.findIndex(x=>x>=s),t=i?(s-F.anchors[i-1])/(F.anchors[i]-F.anchors[i-1]):0,formula=(kind,stat)=>i?Math.exp(Math.log(F[kind][stat][i-1])*(1-t)+Math.log(F[kind][stat][i])*t):F[kind][stat][0];
+ for(let s=1;s<=200;s++){let e=buildFormalEncounter(s);assert.ok(validateFormalEncounter(e));assert.equal(e.timeout,Math.max(180,Math.ceil(e.waves.at(-1).at+150)));assert.equal(e.waves.flatMap(w=>w.actors).length,Math.round(220+1280*((s-1)/199)**1.07));assert.ok(e.waves.every(w=>w.early===false&&!w.trigger));assert.equal(new Set(e.waves.flatMap(w=>w.actors.map(a=>a.id))).size,e.waves.flatMap(w=>w.actors).length);
+ const i=F.anchors.findIndex(x=>x>=s),t=i?(s-F.anchors[i-1])/(F.anchors[i]-F.anchors[i-1]):0,formula=(kind,stat)=>s===F.anchors[i]?F[kind][stat][i]:Math.exp(Math.log(F[kind][stat][i-1])*(1-t)+Math.log(F[kind][stat][i])*t);
  for(let a of e.waves.flatMap(w=>w.actors)){const en=enemy(a.enemyId),k=en.kind==='boss'?'boss':'regular';const maxDebugRadius=en.kind==='boss'?.06:.04;assert.ok(Math.min(a.x,1-a.x,a.y,formalStageConfig.parameters.playerY-a.y)>=maxDebugRadius-1e-9,'all official spawn sites accommodate any same-kind debug replacement');const cf=en.kind==='boss'?{hp:1,attack:1}:F.classFactors[en.sizeClass],m=formalStageConfig.stageOverrides[s]?.enemies?.[en.id]??{};
- assert.equal(a.hp,Math.round(formula(k,'hp')*cf.hp*(m.hp??1)),s+'/'+en.id);assert.equal(a.attack,Math.round(formula(k,'attack')*cf.attack*(m.attack??1)*1e4)/1e4,s+'/'+en.id);
+ // Independent log interpolation can differ for an exact .5 tie versus the approved JS ratio-power
+ // evaluation. Record only an IEEE half-integer tie, and require the research runner expression
+ // exactly; do not tolerate any other HP discrepancy.
+ const independentHp=formula(k,'hp')*cf.hp*(m.hp??1),powerHp=(i?F[k].hp[i-1]*Math.pow(F[k].hp[i]/F[k].hp[i-1],t):F[k].hp[0])*cf.hp*(m.hp??1);
+ if(a.hp!==Math.round(independentHp))assert.ok(Math.abs(independentHp-Math.floor(independentHp)-.5)<1e-8&&Math.abs(independentHp-powerHp)<1e-8,'non-tie interpolation difference');
+ assert.equal(a.hp,Math.round(powerHp),s+'/'+en.id);assert.equal(a.attack,Math.round(formula(k,'attack')*cf.attack*(m.attack??1)*1e4)/1e4,s+'/'+en.id);
  }}
- assert.deepEqual(formalEnemyStats(200,'battle-boss-40'),{hp:900000,attack:205});const medium=catalog.enemies.find(e=>e.kind==='enemy'&&e.sizeClass==='medium');assert.deepEqual(formalEnemyStats(200,medium.id),{hp:7560,attack:36});
+ assert.deepEqual(formalEnemyStats(200,'battle-boss-40'),{hp:720000,attack:102.5});const medium=catalog.enemies.find(e=>e.kind==='enemy'&&e.sizeClass==='medium');assert.deepEqual(formalEnemyStats(200,medium.id),{hp:2200,attack:19});
 });
-test('reject corrupted roster, stage and C params; independent debug precision only',()=>{
+test('reject corrupted roster, stage and authority params; independent debug precision only',()=>{
  const bad=buildFormalEncounter(1);bad.waves[0].actors[0].hp++;
  assert.throws(()=>validateFormalEncounter(bad));assert.throws(()=>buildFormalEncounter(0));assert.throws(()=>buildFormalEncounter(201));
  assert.ok(validateFormalParams({...formalParams}));assert.throws(()=>validateFormalParams({...formalParams,enemySkillDamageMultiplier:1}));
@@ -77,7 +82,7 @@ test('invalid sparse/rewound progress rejected; final stage unlocks line complet
  const store=createMemoryProgressStore({firstClearWeeks:Array(199).fill(1)}),s=await startFormalBattle({stage:200,ownershipProvider:provider('starter',2),progressStore:store,engineFactory:mockCore()});await s.step();assert.deepEqual(progressSummary(await store.read()),{completed:200,nextStage:null,lineComplete:true});assert.deepEqual(Object.keys(await store.read()),['firstClearWeeks']);await assert.rejects(()=>prepareFormalBattle({stage:200,ownershipProvider:provider(),progressStore:store}),/cleared/);
 });
 
-test('debug enemy menu supports all 80 official identities, preserves stage C wave structure and explicit isolation',()=>{
+test('debug enemy menu supports all 80 official identities, preserves formal stage wave structure and explicit isolation',()=>{
  const choices=listDebugEnemyChoices();assert.equal(choices.length,80);assert.equal(new Set(choices.map(x=>x.id)).size,80);
  for(const e of choices){const stage=e.kind==='boss'?5:1,formal=buildFormalEncounter(stage);const first=formal.waves.flatMap(w=>w.actors).filter(a=>enemy(a.enemyId).kind===e.kind);
  const opts={enabled:true,[e.kind==='boss'?'bossId':'enemyId']:e.id,overrides:[{enemyId:e.id,skills:e.skills,items:e.items}]};const validated=validateDebugEnemyConfig(stage,opts);assert.ok(validated.ok,e.id+' '+validated.error);
