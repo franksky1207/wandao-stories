@@ -8,4 +8,4 @@
 - 新檔優先CC0，來源頁、原始檔雜湊、合法裁切與加工配方見source-evidence及補充資料；全校來源庫64入口。素材來源原始包、未採檔不新納入正式目錄，原42/42不提前刪；第四階段查正式引用後清理。
 - 研究工具資料：配方及選擇TSV、建置與審查腳本。重現時需按source-evidence取用合法非音樂原始音源（或既有使用者專案檔），使用前設定工作路徑；不可直接將研究工具作遊戲正式runtime。
 
-重現前把本資料夾的配方、需求決策及來源證據複製至獨立暫存目錄，設定 `WANDAO_STAGE3_AUDIO_WORK`；原始CC0包位置設 `WANDAO_STAGE3_AUDIO_SOURCES`。如僅重驗現有採用檔，將正式音訊索引複製為暫存目錄 `index-fragment.json`，新增音效複製至暫存 `files/`；預備使用者專案既有兩首原檔及其正式manifest至 `bgm-test/`。不要覆寫正式證據或發布檔。
+歷史配方重現須以第四階段清理前已正式保存的 [5e8155d基準](https://github.com/franksky1207/wandao-stories/tree/5e8155d552064581af18d082770b9aab9293b914) 隔離checkout；現行main已故意退役原型比較索引與37未採音檔，不從現行主線重建淘汰檔。重現前把本資料夾的配方、需求決策及來源證據複製至獨立暫存目錄，設定 `WANDAO_STAGE3_AUDIO_WORK`；原始CC0包位置設 `WANDAO_STAGE3_AUDIO_SOURCES`。如僅重驗現有採用檔，將正式音訊索引複製為暫存目錄 `index-fragment.json`，新增音效複製至暫存 `files/`；預備使用者專案既有兩首原檔及其正式manifest至 `bgm-test/`。不要覆寫正式證據或發布檔。

@@ -46,7 +46,7 @@ export class SpriteBatch{
  placement(p,w,h){let x=p.x,y=p.y,row=p.row;if(x+w>p.width){x=0;y+=row;row=0;}if(x+w>p.width||y+h>p.height)return null;p.x=x+w;p.y=y;p.row=Math.max(row,h);return {x,y};}
  _dropPage(p){if(this.gl&&!this.glLost)this.gl.deleteTexture(p.texture);for(const im of p.images)this.entries.delete(im);const i=this.pages.indexOf(p);if(i>=0)this.pages.splice(i,1);}
  _makeRoom(needed){while(this.pages.length>=this.maxPages||needed+this.pages.reduce((n,p)=>n+p.width*p.height*4,0)>this.maxTextureBytes){const old=this.pages.filter(p=>p.last!==this.frame).sort((a,b)=>a.last-b.last)[0];if(!old)throw Error('sprite atlas frame capacity');this._dropPage(old);}}
- releaseImage(image){const e=this.entries.get(image);if(e)this._dropPage(e.page);this.stats.atlasPages=this.pages.length;this.stats.textureBytes=this.pages.reduce((n,p)=>n+p.width*p.height*4,0);}
+ releaseImage(image){const e=this.entries.get(image);if(e){const p=e.page;if(p.external)this._dropPage(p);else{this.entries.delete(image);p.images.delete(image);if(!p.images.size)this._dropPage(p);}}this.stats.atlasPages=this.pages.length;this.stats.textureBytes=this.pages.reduce((n,p)=>n+p.width*p.height*4,0);}
  entry(im,atlasPage=false){let e=this.entries.get(im);if(e){e.page.last=this.frame;return e;}const [w,h]=dim(im),pad=2;if(!(w>0&&h>0&&w<=this.maxSize&&h<=this.maxSize))throw Error('invalid/oversized texture');
  // Derived pages already have a transparent 4px gutter. Upload the actual trimmed
  // page once, without allocating another larger runtime-atlas or copying pixels.

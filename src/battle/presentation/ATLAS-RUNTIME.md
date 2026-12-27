@@ -40,3 +40,11 @@ CHROME_BIN=<實際 Chromium 路徑> node tools/battle-acceptance/stage4-atlas-br
 |1000|12.2|2.5|184.1|129.3|
 
 數據含同環境其他施工負載，且完成讀回會等待軟體渲染；小樣本波動大、不能推論裝置保證FPS或正式C規格敵數上限。GL在1000 sprite實際125次draw-call（8個同頁一組），Canvas1000次，無fallback；GPU頁面配置約46.9MB。按1×實戰優先，不為4×另改正式判定。更大規模仍須在未來敵軍數值方案及真機定案後驗證。
+
+## 198實戰暴露的解碼循環改善（第四階段增量）
+
+第一次198正常1×真UI完整戰：33.3遊戲秒／43.712實秒，相同權威digest，90,657事件，112,851真圖及零legacy；但64MiB頁快取反覆1,173頁載入、1,162逐出、2,990候列壓力，按全頁索引累計解碼輸入740,510,168 bytes；不是等量Internet網路傳輸。現合法完全體可觸及107頁，16頁不可能長期容納，保留整張大頁使同時動畫工作集持續碰撞。不得以壓掉合法命中或擴到521MB同時解碼掩蓋。
+
+實作可逆adaptive hybrid：低需求仍採圖集；合法工作集明顯超出配置（>32潛在頁或>128MiB潛在解碼）或運作中重複頁逐出時，未resident頁的必要現場影格依原已封版獨立WebP直接解碼、無降低畫質，普通global小圖集仍共用、已resident頁仍重用。頁與影格共同64MiB（含in-flight預留）＋16頁／384影格上限；熱需求優先，低優先預載不得逐出既有真圖。動態圖集釋放個別來源影格只解除該影格引用，不丟其他共享GPU頁上的圖；剩餘slot由頁級LRU回收。另有32MiB壓縮Blob LRU按需保留，解碼、fetch呼叫、fetch回傳Blob bytes與blob hit分開計，清理時全部釋放。 `bytesFetched` 舊欄是解碼輸入累計，非網路傳輸；實際網路需ResourceTiming transferSize（HTTP cache、瀏覽器跨域限制另註）。
+
+真正式WebP的短Node Native decode人工對照（非權威戰鬥、非Chrome）：24個實際頁、144相同影格請求，頁-only 72頁重解碼52,686,732 bytes、2.213秒；adaptive hybrid 96個獨立正式影格、2,491,386 bytes、0.226秒，全部144/144正確取得來源矩形、無淘汰；峰值decoded 28,936,320 bytes、blob 2,491,386 bytes，源圖未改。Blob LRU定點單測同一組3次decode僅2次fetch、1次compressed-memory hit；8項cache及sprite Node定點測試PASS。證據 `stage4-evidence/atlas-hybrid-pressure.json`、`atlas-unit-tests.txt`。實際198只再執行一次正式等輸入複驗，由獨立線記錄，不以此人工資料宣稱已通過真機或新數值規模流暢度。

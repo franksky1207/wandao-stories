@@ -21,3 +21,11 @@ CHROME_BIN=/path/to/chrome node tools/battle-acceptance/stage4-ui-formal-preload
 ```
 
 第一輪、第二輪及第三輪為先後不同的局部改良點，而非三次重新驗收所有正式戰鬥。結果中的Sprite繪製次數、圖集請求及瀏覽器效能數字是當次環境與已觸發場景樣本，不是正式遊戲機制數值或實體裝置效能承諾。獨立正常規則實戰及其他高風險機制的驗收由同階段其他證據承接。
+
+## 局部追加：正式戰果徽飾
+
+獨立複核發現已採用的 `fx-global-result-ribbon` 未被執行引用，將它接入既有的正常規則實際勝利／失敗結算標題。觀察模式不顯示，勝敗仍完全由權威結果決定；敗場降低飽和度，圖片出錯即移除裝飾，不阻斷結算文字及操作。使用正式透明WebP的既有索引路徑，不新增素材。局部DOM契約（最小document stub）[7/7通過](ui-result-ribbon.json)；已實看徽飾原圖，未重跑完整戰鬥、未宣稱這項追加有完整實戰截圖。
+
+```sh
+node tools/battle-acceptance/stage4-ui-result-ribbon.mjs /tmp/av4-ribbon.json
+```

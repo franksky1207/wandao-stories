@@ -10,7 +10,7 @@
 - 正式主表與原音效資源保持；原型索引獨立，測試中心明示新舊版本，本階段的質量審核不是正式素材採納。
 
 ## 素材與音訊
-- 音訊42組一對一候選（40個CC0音源裁切加工、2個原創無借用旋律之勝敗提示），1,806,506 bytes。原42個音效與10首BGM不改。獨立來源與授權、原始／衍生SHA、製作和選用理由見 [音訊索引](../../../assets/sound-effects/prototype/prototype-index.json)、[音效SOP](../../../assets/sound-effects/prototype/README.md)、[音訊證據](audio-prototype-evidence.json)。
+- 音訊42組一對一候選（40個CC0音源裁切加工、2個原創無借用旋律之勝敗提示），1,806,506 bytes。原42個音效與10首BGM不改。獨立來源與授權、原始／衍生SHA、製作和選用理由見 [音訊索引](https://github.com/franksky1207/wandao-stories/blob/5e8155d552064581af18d082770b9aab9293b914/assets/sound-effects/prototype/prototype-index.json)、[音效SOP](../../../assets/sound-effects/prototype/README.md)、[音訊證據](audio-prototype-evidence.json)。
 - 真Chrome解碼並單獨播放84/84舊／候選檔；1–4倍各80個高密度權威事件清理，普通／魔王BGM與勝敗舊新8組離線混音無削波。保留事件語義、優先權、BGM淡出與音訊生命週期，正式4倍未解鎖。網路Freesound個別音檔下載未成功，不宣稱試聽。即使播放成功仍無可驗證的主觀人耳聽感，音色和品質必須留待實際聽辨，未正式選取勝敗或其他候選。見 [瀏覽器音訊證據](audio-prototype-browser.json)。
 - 第一階段719聲檔是最終候選情境，不代表量產已提高至719；此原型42組證明原音／網路取材／新製作並存及等用途比較的路由流程。第三階段依逐效果需求自然重用成功材質，測聽後再確定各變體的實際數，未驗證聽感不武斷降低或提高全量估計。
 

@@ -1,14 +1,16 @@
-✔ page request dedupes, complete source crop and sequence geometry, bound cache by decoded bytes (3.756967ms)
-✔ error is explicit and can select standalone source fallback, clear and restart (1.321865ms)
-✔ scene exit cancels queue and inflight, rejects stale generation image (5.17171ms)
-✔ queued preload is bounded and displaced by current active request (0.435681ms)
-✔ Canvas fallback preserves consecutive source-over order and source crop (3.198006ms)
-✔ rotation and signed width preserve pivot and actual image proportions (0.670236ms)
-ℹ tests 6
+✔ page request dedupes, complete source crop and sequence geometry, bound cache by decoded bytes (4.63954ms)
+✔ error is explicit and can select standalone source fallback, clear and restart (0.999692ms)
+✔ scene exit cancels queue and inflight, rejects stale generation image (5.275967ms)
+✔ queued preload is bounded and displaced by current active request (0.865224ms)
+✔ hybrid workload hint streams exact standalone frames, ordinary common pages remain shared, memory stays bounded (1.257001ms)
+✔ blob cache actual fetch calls versus decode-input bytes and cleanup (1.029926ms)
+✔ Canvas fallback preserves consecutive source-over order and source crop (3.695325ms)
+✔ rotation and signed width preserve pivot and actual image proportions (0.651548ms)
+ℹ tests 8
 ℹ suites 0
-ℹ pass 6
+ℹ pass 8
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 631.070447
+ℹ duration_ms 537.360168

@@ -200,3 +200,10 @@
   .battle-setup-meta{margin-top:2px}.battle-setup-meta .battle-note{margin:3px 0}
   .battle-start-row .secondary-button:disabled{display:none}
 }
+
+/* The existing formal battle-result ribbon decorates an actual normal-rule
+   result; the title, reason and button actions remain the authoritative UI. */
+.battle-result-title:has(.battle-result-ribbon){grid-template-columns:auto minmax(0,1fr) auto}
+.battle-result-ribbon{grid-column:3;grid-row:1/3;width:clamp(100px,18vw,212px);height:auto;max-width:100%;pointer-events:none}
+.battle-result-title.defeat .battle-result-ribbon{filter:saturate(.35) brightness(.78);opacity:.85}
+@media(max-width:525px){.battle-result-ribbon{width:100px}}

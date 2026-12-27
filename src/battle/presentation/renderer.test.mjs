@@ -64,3 +64,24 @@ test('strictly contiguous committed projectile segments share one trail without 
  r.push({type:'hit',t:.05,actorId:'p',targetId:'e',effectId:'01A-IV',amount:12});assert.equal(r.effects.length,4);assert.equal(r.eventsRendered,5);assert.equal(r.numbers[0].amount,12);
  r.time=.46;r._refreshFlightPath(r.effects[0]);assert.deepEqual(r.effects[0].geometry,{kind:'line',start:{x:.3,y:.1},end:{x:.4,y:.1},width:.01}); // only the original first step expired
 });
+
+test('formal rejected control only reports true immunity or resistance, never dead/fixed/not-applicable',async()=>{
+ const {r,calls}=mk();await r.setScene(scene);r.formalVisual=true;
+ const e={type:'control',t:0,effectId:'01A-I',actorId:'p',targetId:'e',accepted:false,point:{x:.4,y:.3}};
+ for(const reason of ['immune','resistance','fixed-player','dead','not-movable','not-applicable',undefined]){
+  const expected=reason==='immune'?'免疫':reason==='resistance'?'抗性':null;
+  assert.deepEqual(r._spriteIds({...e,reason}),expected?['fx-global-impact-armor']:[]);
+  r.clear();r.push({...e,reason});calls.length=0;r.render();
+  const labels=calls.filter(c=>c[0]==='fillText').map(c=>c[1]);
+  assert.deepEqual(labels.filter(x=>['免疫','抗性'].includes(x)),expected?[expected]:[]);
+ }
+});
+test('formal preloading signals total mapped page demand but requests only bounded subset',()=>{
+ const {r}=mk();const assets=Array.from({length:12},(_,i)=>({id:'a'+i,frames:[{path:'p'+i}]}));
+ r._manifestRef={runtimeAtlas:{pages:assets.map(()=>({width:1024,height:1024})),frames:Object.fromEntries(assets.map((a,i)=>[a.frames[0].path,{page:i}]))}};
+ r.spriteAssets=new Map(assets.map(a=>[a.id,a]));r.spriteMapping=new Map(assets.map(a=>['01A-I|segment|'+a.id,[a.id]]));
+ let hint,requests=[];r.atlas.setDemandHint=x=>hint=x;r._loadSprite=id=>requests.push(id);
+ r.preloadVisualEffects(['01A-I']);
+ assert.deepEqual(hint,{pages:12,decodedBytes:12*1024*1024*4});
+ assert.equal(requests.length,6);
+});

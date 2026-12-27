@@ -17,6 +17,20 @@ const btn=(id,text,primary=false)=>{let e=el('button',primary?'primary-button':'
 const lbl=(caption,input)=>{const l=el('label','battle-field');l.htmlFor=input.id;l.append(el('span','',caption),input);return l;};
 const select=(id,options)=>{let e=el('select');e.id=id;for(const [value,name] of options){let o=el('option','',name);o.value=String(value);e.append(o);}return e;};
 const input=(id,type,attrs={})=>{const i=el('input');i.id=id;i.type=type;Object.assign(i,attrs);return i;};
+// Decorative UI only, triggered by the already-returned real outcome. This
+// never awards progress, alters statistics or substitutes for the result text.
+export function appendFormalResultRibbon(title,{outcome,observing,visualManifest,assetURL}={}){
+  if(observing||!['win','loss'].includes(outcome))return null;
+  const source=visualManifest?.assets?.find(a=>a.id==='fx-global-result-ribbon')?.frames?.[0]?.path;
+  if(!source||typeof assetURL!=='function')return null;
+  try{
+    const image=el('img','battle-result-ribbon');
+    image.alt='';image.setAttribute('aria-hidden','true');image.decoding='async';
+    image.onerror=()=>image.remove();
+    image.src=assetURL(source);
+    title.append(image);return image;
+  }catch{return null;}
+}
 const rankName=['未習得','I','II','III','IV'];
 const tierName=x=>rankName[Number(x)]||String(x??'');
 const valnum=(x,d=0)=>Number.isFinite(Number(x))?Number(x):d;
@@ -538,6 +552,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     const outcome=result?.outcome??(result?.win===true?'win':result?.win===false?'loss':null);
     const title=el('div','battle-result-title '+(outcome==='win'?'victory':'defeat'));
     title.append(el('span','',outcome==='win'?'✧':'◇'),el('h2','',state.activeObservation?'視聽觀察結束':resultType[outcome]||'測試結束'),el('p','',state.activeObservation?(outcome==='win'?'已清除全部預定敵人（隔離不死觀察）':'觀察時間或其他終局條件到達（隔離不死觀察）'):(reasonText[result?.reason]||result?.reason||'正式引擎已達終局。')));
+    appendFormalResultRibbon(title,{outcome,observing:state.activeObservation,visualManifest:visualPrototype,assetURL});
     endPanel.append(title);
     const grid=el('div','battle-result-grid'),counts=result?.counts||{};
     for(const [n,v] of [['遊戲時間',fmt(result?.time)+' 秒'],['實際遊玩時間',(state.actualWallMs/1000).toFixed(2)+' 秒'],['已擊殺',fmt(counts.killed)+' / '+fmt(counts.planned)],['剩餘生命',fmt(result?.playerHp)+' / '+fmt(result?.playerMaxHp)]]){const d=el('div');d.append(el('span','',n),el('strong','',v));grid.append(d);}
