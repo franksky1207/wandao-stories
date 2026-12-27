@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "production-in-progress",
+  "status": "全部採用素材已驗收；演出實際使用者驗收與最終外部複核待裁決",
   "assets": [
     {
       "id": "brooch",
@@ -33,10 +33,6 @@
       "height": 242,
       "sha256": "c008c1eda6f75a7f6210962ee4c7dcb6e572a104e38cf1769f9e12f68f3aaa2c",
       "anchor": {
-        "foot": [
-          0.5,
-          0.9793
-        ],
         "attach": [
           0.5,
           0.5
@@ -44,7 +40,18 @@
       },
       "role": "cap",
       "target": "crown",
-      "bytes": 33368
+      "bytes": 33368,
+      "headIds": [
+        "opp-m-05"
+      ],
+      "placements": {
+        "opp-m-05": [
+          0.52,
+          0.11
+        ]
+      },
+      "scale": 0.86,
+      "scaleBasis": "head-width"
     },
     {
       "id": "ear-clips",
@@ -77,10 +84,6 @@
       "height": 204,
       "sha256": "e65f59c23ad81cca73ab45da0cec1b068f75c79cd661b046d76148308f1dd867",
       "anchor": {
-        "foot": [
-          0.5,
-          0.9755
-        ],
         "attach": [
           0.5,
           0.5
@@ -88,7 +91,18 @@
       },
       "role": "goggles",
       "target": "forehead",
-      "bytes": 37274
+      "bytes": 37274,
+      "headIds": [
+        "opp-m-03"
+      ],
+      "placements": {
+        "opp-m-03": [
+          0.52,
+          0.34
+        ]
+      },
+      "scale": 0.67,
+      "scaleBasis": "head-width"
     },
     {
       "id": "hairband",
@@ -121,10 +135,6 @@
       "height": 206,
       "sha256": "d23e2b89733ed5db474d6833166a2090fac9cbc3994e6c897779b35a62c28596",
       "anchor": {
-        "foot": [
-          0.5,
-          0.9757
-        ],
         "attach": [
           0.5,
           0.5
@@ -132,7 +142,18 @@
       },
       "role": "hairclip",
       "target": "side-hair",
-      "bytes": 30316
+      "bytes": 30316,
+      "headIds": [
+        "opp-f-01"
+      ],
+      "placements": {
+        "opp-f-01": [
+          0.24,
+          0.34
+        ]
+      },
+      "scale": 0.29,
+      "scaleBasis": "head-width"
     },
     {
       "id": "horn",
@@ -143,10 +164,6 @@
       "height": 210,
       "sha256": "560252e39569223f6a412e8c4de167acf0d90d591126041db6d435b7fafa91f4",
       "anchor": {
-        "foot": [
-          0.5,
-          0.9762
-        ],
         "attach": [
           0.5,
           0.5
@@ -154,7 +171,18 @@
       },
       "role": "horn",
       "target": "crown",
-      "bytes": 36260
+      "bytes": 36260,
+      "headIds": [
+        "opp-m-04"
+      ],
+      "placements": {
+        "opp-m-04": [
+          0.52,
+          0.13
+        ]
+      },
+      "scale": 0.78,
+      "scaleBasis": "head-width"
     },
     {
       "id": "ribbon",
@@ -165,10 +193,6 @@
       "height": 264,
       "sha256": "0efafa20d39f07774401475a915917c2ef2c507f66db0345f16dcaf7c6eb0eff",
       "anchor": {
-        "foot": [
-          0.5,
-          0.9811
-        ],
         "attach": [
           0.5,
           0.5
@@ -176,7 +200,18 @@
       },
       "role": "ribbon",
       "target": "hair",
-      "bytes": 38334
+      "bytes": 38334,
+      "headIds": [
+        "opp-f-02"
+      ],
+      "placements": {
+        "opp-f-02": [
+          0.68,
+          0.16
+        ]
+      },
+      "scale": 0.38,
+      "scaleBasis": "head-width"
     },
     {
       "id": "scarf",
@@ -1454,7 +1489,15 @@
       "approvedColors": [
         "#703d59"
       ],
-      "colorAlgorithm": "luma-chroma-v1"
+      "colorAlgorithm": "luma-chroma-v1",
+      "skinMaskPath": "assets/contest/masks/03-m-action-skin.png",
+      "approvedSkinGains": [
+        0.86
+      ],
+      "skinCompatibleHeadIds": [
+        "opp-m-05"
+      ],
+      "skinAlgorithm": "gain-mask-v1"
     },
     {
       "id": "03-m-neutral",
@@ -1496,7 +1539,747 @@
       "approvedColors": [
         "#703d59"
       ],
-      "colorAlgorithm": "luma-chroma-v1"
+      "colorAlgorithm": "luma-chroma-v1",
+      "skinMaskPath": "assets/contest/masks/03-m-neutral-skin.png",
+      "approvedSkinGains": [
+        0.86
+      ],
+      "skinCompatibleHeadIds": [
+        "opp-m-05"
+      ],
+      "skinAlgorithm": "gain-mask-v1"
+    },
+    {
+      "id": "04-f-action",
+      "kind": "body",
+      "gender": "F",
+      "variant": "player",
+      "contest": "04",
+      "family": "T",
+      "pose": "action",
+      "grade": "A",
+      "path": "assets/contest/bodies/04-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.344353,
+          0.035117
+        ],
+        "neckWidth": 0.157025,
+        "foot": [
+          0.409091,
+          0.988294
+        ]
+      },
+      "width": 363,
+      "height": 598,
+      "sha256": "74d6684f094f3e5077816c6c462522410bbfc3f29e6792adf7e25bb270804ffa",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceCrop": [
+        151,
+        11,
+        514,
+        609
+      ],
+      "sourceMother": "body04",
+      "maskSha256": "4f891b6b0bf1ff41abc534cfa862a522ffd3c3a160808590b2e13f2c8eb38861",
+      "palettes": [
+        [
+          0.25,
+          0.43,
+          0.42
+        ],
+        [
+          0.46,
+          0.27,
+          0.45
+        ]
+      ],
+      "colorMaskFraction": 0.2275,
+      "colorReview": "excluded; hue overlap with leather and trousers",
+      "bytes": 80470
+    },
+    {
+      "id": "04-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "variant": "player",
+      "contest": "04",
+      "family": "T",
+      "pose": "neutral",
+      "grade": "A",
+      "path": "assets/contest/bodies/04-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.46875,
+          0.035117
+        ],
+        "neckWidth": 0.213235,
+        "foot": [
+          0.542279,
+          0.989967
+        ]
+      },
+      "width": 272,
+      "height": 598,
+      "sha256": "72be6e9ea01464000ac810925bd3688c3b13f1bb1336e27b2e09153df93cf2a7",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceCrop": [
+        178,
+        11,
+        450,
+        609
+      ],
+      "sourceMother": "body04",
+      "maskSha256": "d02c9a94b33a4799c976978ba471b856e513f9cb641ed7312f5f6ad88f6ede65",
+      "palettes": [
+        [
+          0.25,
+          0.43,
+          0.42
+        ],
+        [
+          0.46,
+          0.27,
+          0.45
+        ]
+      ],
+      "colorMaskFraction": 0.2389,
+      "colorReview": "excluded; hue overlap with leather and trousers",
+      "bytes": 74418
+    },
+    {
+      "id": "04-m-action",
+      "kind": "body",
+      "gender": "M",
+      "variant": "player",
+      "contest": "04",
+      "family": "T",
+      "pose": "action",
+      "grade": "A",
+      "path": "assets/contest/bodies/04-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.331117,
+          0.032149
+        ],
+        "neckWidth": 0.175532,
+        "foot": [
+          0.405585,
+          0.988156
+        ]
+      },
+      "width": 376,
+      "height": 591,
+      "sha256": "611a0e372b5a336c1912a0dc75b0c465ad1bdc7172746b3530574aabfe80b825",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        145,
+        17,
+        521,
+        608
+      ],
+      "sourceMother": "body04",
+      "maskPath": "assets/contest/masks/04-m-action.png",
+      "maskSha256": "8da4fd92fea56d75d382735973b52a74edeef86c1ac3a109ea84fbb227d31497",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 82184,
+      "approvedColors": [
+        "#854d47",
+        "#456340"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.0528
+    },
+    {
+      "id": "04-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "variant": "player",
+      "contest": "04",
+      "family": "T",
+      "pose": "neutral",
+      "grade": "A",
+      "path": "assets/contest/bodies/04-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.466667,
+          0.032149
+        ],
+        "neckWidth": 0.240741,
+        "foot": [
+          0.553704,
+          0.988156
+        ]
+      },
+      "width": 270,
+      "height": 591,
+      "sha256": "35f61190a72ce521e47a7515e3ae518a8cb9a87b588c6a2182c0ec241fa506f0",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        174,
+        17,
+        444,
+        608
+      ],
+      "sourceMother": "body04",
+      "maskPath": "assets/contest/masks/04-m-neutral.png",
+      "maskSha256": "2a7b982dab604ed69055429e3d4ffe85e14ed4fb984f3cf33b6089fcd8efcd4e",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 77688,
+      "approvedColors": [
+        "#854d47",
+        "#456340"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.0567
+    },
+    {
+      "id": "05-f-action",
+      "kind": "body",
+      "gender": "F",
+      "variant": "player",
+      "contest": "05",
+      "family": "S",
+      "pose": "action",
+      "grade": "A",
+      "path": "assets/contest/bodies/05-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.384943,
+          0.030354
+        ],
+        "neckWidth": 0.136364,
+        "foot": [
+          0.40625,
+          0.989882
+        ]
+      },
+      "width": 352,
+      "height": 593,
+      "sha256": "7069f685abf3d0d68a1c25ed18c223bc167fb20df43003a113184140ca4a1603",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceCrop": [
+        143,
+        13,
+        495,
+        606
+      ],
+      "sourceMother": "body05",
+      "maskPath": "assets/contest/masks/05-f-action.png",
+      "maskSha256": "b7c1be0a4e4a829afa116a0ef6724173be6835481653d40f6ba3803361444615",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 77390,
+      "approvedColors": [
+        "#544a80",
+        "#336959"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.3803
+    },
+    {
+      "id": "05-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "variant": "player",
+      "contest": "05",
+      "family": "S",
+      "pose": "neutral",
+      "grade": "A",
+      "path": "assets/contest/bodies/05-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.498195,
+          0.033613
+        ],
+        "neckWidth": 0.184116,
+        "foot": [
+          0.527076,
+          0.989916
+        ]
+      },
+      "width": 277,
+      "height": 595,
+      "sha256": "6358d98e69a9bf5d4c9567f0ac4bb15227e2f7470cffa138146232a3d0befea2",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceCrop": [
+        192,
+        11,
+        469,
+        606
+      ],
+      "sourceMother": "body05",
+      "maskPath": "assets/contest/masks/05-f-neutral.png",
+      "maskSha256": "3afe645d219910c8cf32e864a736b2b7cef267930b74cb43978b9b086eba494d",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 72482,
+      "approvedColors": [
+        "#544a80",
+        "#336959"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.4129
+    },
+    {
+      "id": "05-m-action",
+      "kind": "body",
+      "gender": "M",
+      "variant": "player",
+      "contest": "05",
+      "family": "S",
+      "pose": "action",
+      "grade": "A",
+      "path": "assets/contest/bodies/05-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.360947,
+          0.032203
+        ],
+        "neckWidth": 0.150888,
+        "foot": [
+          0.400888,
+          0.988136
+        ]
+      },
+      "width": 338,
+      "height": 590,
+      "sha256": "0d3b7281ae7becd13b45709c35226f1e5d04477f090eb75081161eddca52c5c6",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        152,
+        16,
+        490,
+        606
+      ],
+      "sourceMother": "body05",
+      "maskPath": "assets/contest/masks/05-m-action.png",
+      "maskSha256": "316202f0d0e273f90b5f9ad6ab8f1bc7c1a27c273d2475fb3c9ed1861803912a",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 73012,
+      "approvedColors": [
+        "#592e73",
+        "#306657"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.1937
+    },
+    {
+      "id": "05-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "variant": "player",
+      "contest": "05",
+      "family": "S",
+      "pose": "neutral",
+      "grade": "A",
+      "path": "assets/contest/bodies/05-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.487132,
+          0.033841
+        ],
+        "neckWidth": 0.205882,
+        "foot": [
+          0.53125,
+          0.988156
+        ]
+      },
+      "width": 272,
+      "height": 591,
+      "sha256": "2b862323670afb50ec782297d3ef4445ead6bd8c5a7ae70c63a8978175a9864b",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        195,
+        15,
+        467,
+        606
+      ],
+      "sourceMother": "body05",
+      "maskPath": "assets/contest/masks/05-m-neutral.png",
+      "maskSha256": "16662b57315f039d92654713c1ad0d159fd03cbceaba6b6bb2ba41183e277162",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 68644,
+      "approvedColors": [
+        "#592e73",
+        "#306657"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.2118
+    },
+    {
+      "id": "06-f-action",
+      "kind": "body",
+      "gender": "F",
+      "variant": "player",
+      "contest": "06",
+      "family": "W",
+      "pose": "action",
+      "grade": "A",
+      "path": "assets/contest/bodies/06-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.368732,
+          0.033784
+        ],
+        "neckWidth": 0.162242,
+        "foot": [
+          0.39233,
+          0.989865
+        ]
+      },
+      "width": 339,
+      "height": 592,
+      "sha256": "c7cf18049a00903d77ad8bc0a472a91105b6e05780025264acab9780cf86e701",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceCrop": [
+        151,
+        15,
+        490,
+        607
+      ],
+      "sourceMother": "body06",
+      "colorReview": "excluded; hue overlap with leather and trousers",
+      "bytes": 74392
+    },
+    {
+      "id": "06-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "variant": "player",
+      "contest": "06",
+      "family": "W",
+      "pose": "neutral",
+      "grade": "A",
+      "path": "assets/contest/bodies/06-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.467925,
+          0.033784
+        ],
+        "neckWidth": 0.207547,
+        "foot": [
+          0.498113,
+          0.989865
+        ]
+      },
+      "width": 265,
+      "height": 592,
+      "sha256": "78bce36e7468c9fdb47cf285e278b8e5e10d254764780296e1ddfe985978680d",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceCrop": [
+        204,
+        15,
+        469,
+        607
+      ],
+      "sourceMother": "body06",
+      "colorReview": "excluded; hue overlap with leather and trousers",
+      "bytes": 68800
+    },
+    {
+      "id": "06-m-action",
+      "kind": "body",
+      "gender": "M",
+      "variant": "player",
+      "contest": "06",
+      "family": "W",
+      "pose": "action",
+      "grade": "A",
+      "path": "assets/contest/bodies/06-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.378655,
+          0.034014
+        ],
+        "neckWidth": 0.157895,
+        "foot": [
+          0.415205,
+          0.989796
+        ]
+      },
+      "width": 342,
+      "height": 588,
+      "sha256": "e1a376c8318028b8de93e0a100dfbb676cd5c5db6e018e49155d4980f26f8775",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        145,
+        19,
+        487,
+        607
+      ],
+      "sourceMother": "body06",
+      "maskPath": "assets/contest/masks/06-m-action.png",
+      "maskSha256": "69d3d8b41252f3339635f1640115a05cefcce8c7584b4216f2b6bf7699de3666",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 75580,
+      "approvedColors": [
+        "#694a4f",
+        "#335975"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.1552
+    },
+    {
+      "id": "06-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "variant": "player",
+      "contest": "06",
+      "family": "W",
+      "pose": "neutral",
+      "grade": "A",
+      "path": "assets/contest/bodies/06-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.488722,
+          0.032313
+        ],
+        "neckWidth": 0.191729,
+        "foot": [
+          0.528195,
+          0.989796
+        ]
+      },
+      "width": 266,
+      "height": 588,
+      "sha256": "c6ddfefe4f5393724c109e72fe398aeaeade04b9d5c254a59deccf29adaf1ec7",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        199,
+        19,
+        465,
+        607
+      ],
+      "sourceMother": "body06",
+      "maskPath": "assets/contest/masks/06-m-neutral.png",
+      "maskSha256": "ef1a50c4a350b84c05013648e74fa7ea1b0aca74d4ffe27b9ded715dbff8d24c",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 71036,
+      "approvedColors": [
+        "#694a4f",
+        "#335975"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.1552
+    },
+    {
+      "id": "07-f-action",
+      "kind": "body",
+      "gender": "F",
+      "variant": "player",
+      "contest": "07",
+      "family": "T",
+      "pose": "action",
+      "grade": "A",
+      "path": "assets/contest/bodies/07-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.342618,
+          0.031667
+        ],
+        "neckWidth": 0.158774,
+        "foot": [
+          0.364903,
+          0.99
+        ]
+      },
+      "width": 359,
+      "height": 600,
+      "sha256": "28cc47cfe38ce7924ecfd53f451e54d5bd8af6d187b722f9227577989347fc91",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceCrop": [
+        144,
+        12,
+        503,
+        612
+      ],
+      "sourceMother": "body07",
+      "maskPath": "assets/contest/masks/07-f-action.png",
+      "maskSha256": "29fb41ae981e290f4aac9592f90351b8c01084d858a0a62be320b84ec52ed62a",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 78336,
+      "approvedColors": [
+        "#474a75",
+        "#7a454f"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.1427
+    },
+    {
+      "id": "07-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "variant": "player",
+      "contest": "07",
+      "family": "T",
+      "pose": "neutral",
+      "grade": "A",
+      "path": "assets/contest/bodies/07-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.459559,
+          0.034884
+        ],
+        "neckWidth": 0.209559,
+        "foot": [
+          0.487132,
+          0.990033
+        ]
+      },
+      "width": 272,
+      "height": 602,
+      "sha256": "8d372ca0b96019044538a68ce9449e61a5cddd92215232bc47b3a71c107d9d3b",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceCrop": [
+        199,
+        10,
+        471,
+        612
+      ],
+      "sourceMother": "body07",
+      "maskPath": "assets/contest/masks/07-f-neutral.png",
+      "maskSha256": "fbe328d0c7e666dfdadc61b91697025a06a9eb496eba0a49fc43e841ad0379a3",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 70730,
+      "approvedColors": [
+        "#474a75",
+        "#7a454f"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.1481
+    },
+    {
+      "id": "07-m-action",
+      "kind": "body",
+      "gender": "M",
+      "variant": "player",
+      "contest": "07",
+      "family": "T",
+      "pose": "action",
+      "grade": "A",
+      "path": "assets/contest/bodies/07-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.356183,
+          0.033557
+        ],
+        "neckWidth": 0.139785,
+        "foot": [
+          0.385753,
+          0.989933
+        ]
+      },
+      "width": 372,
+      "height": 596,
+      "sha256": "c2a02c8bfd07d0411ae8b94465c07c366403f1e20ff45b63ce881fdf3bafc4b7",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        131,
+        11,
+        503,
+        607
+      ],
+      "sourceMother": "body07",
+      "maskPath": "assets/contest/masks/07-m-action.png",
+      "maskSha256": "aa4acc102995e93d47b18fae5f45d08769db914d8f99e990b6ad7fa763ec618d",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 76714,
+      "approvedColors": [
+        "#4a6645",
+        "#664045"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.2762
+    },
+    {
+      "id": "07-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "variant": "player",
+      "contest": "07",
+      "family": "T",
+      "pose": "neutral",
+      "grade": "A",
+      "path": "assets/contest/bodies/07-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.498148,
+          0.030303
+        ],
+        "neckWidth": 0.192593,
+        "foot": [
+          0.524074,
+          0.989899
+        ]
+      },
+      "width": 270,
+      "height": 594,
+      "sha256": "55538432c0b04681dba6b2b9faace64a2a8bc9894dfaeba885bbd2ee62d02894",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        193,
+        13,
+        463,
+        607
+      ],
+      "sourceMother": "body07",
+      "maskPath": "assets/contest/masks/07-m-neutral.png",
+      "maskSha256": "9c858122e494d261bb88287c4fad0940c88ff633f852b26aa18210b9b44e279d",
+      "colorReview": "actual runtime recolorPixelsRGBA validated in both action and neutral",
+      "bytes": 69384,
+      "approvedColors": [
+        "#4a6645",
+        "#664045"
+      ],
+      "colorAlgorithm": "luma-chroma-v1",
+      "maskCoverage": 0.2893
     },
     {
       "id": "08-f-action",
@@ -2657,6 +3440,1212 @@
       "bytes": 78818
     },
     {
+      "id": "body-alt-a-f-action",
+      "kind": "body",
+      "gender": "F",
+      "family": "A",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 兩張初版母圖因過於接近料理服裝未採，重作後改為輕便戶外競賽服。",
+      "path": "assets/contest/bodies/body-alt-a-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.290646,
+          0.033033
+        ],
+        "neckWidth": 0.120267,
+        "foot": [
+          0.347439,
+          0.990991
+        ],
+        "hand": [
+          0.93,
+          0.1
+        ]
+      },
+      "width": 449,
+      "height": 666,
+      "sha256": "7e2eef77e1d21e56980bc851f377968777cb9cf575e371ae62f6bbfaeb581292",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        177,
+        34,
+        626,
+        700
+      ],
+      "sourceMother": "ALT-A-F",
+      "bytes": 85426
+    },
+    {
+      "id": "body-alt-a-f-finish",
+      "kind": "body",
+      "gender": "F",
+      "family": "A",
+      "pose": "finish",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 兩張初版母圖因過於接近料理服裝未採，重作後改為輕便戶外競賽服。",
+      "path": "assets/contest/bodies/body-alt-a-f-finish.webp",
+      "anchor": {
+        "neck": [
+          0.319338,
+          0.033033
+        ],
+        "neckWidth": 0.137405,
+        "foot": [
+          0.386768,
+          0.990991
+        ],
+        "hand": [
+          0.88,
+          0.43
+        ]
+      },
+      "width": 393,
+      "height": 666,
+      "sha256": "3fa64102850fdf676994dd9dbd977cd0998f570f9d577920df381589a6566c16",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceCrop": [
+        181,
+        34,
+        574,
+        700
+      ],
+      "sourceMother": "ALT-A-F",
+      "bytes": 89182
+    },
+    {
+      "id": "body-alt-a-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "family": "A",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 兩張初版母圖因過於接近料理服裝未採，重作後改為輕便戶外競賽服。",
+      "path": "assets/contest/bodies/body-alt-a-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.440767,
+          0.033033
+        ],
+        "neckWidth": 0.188153,
+        "foot": [
+          0.5,
+          0.990991
+        ]
+      },
+      "width": 287,
+      "height": 666,
+      "sha256": "8e77489a2bc771f6681751eac99eda1f15babde0b57229b8c1f5c3d57a540d1e",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        247,
+        34,
+        534,
+        700
+      ],
+      "sourceMother": "ALT-A-F",
+      "bytes": 84264
+    },
+    {
+      "id": "body-alt-a-m-action",
+      "kind": "body",
+      "gender": "M",
+      "family": "A",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 兩張初版母圖因過於接近料理服裝未採，重作後改為輕便戶外競賽服。",
+      "path": "assets/contest/bodies/body-alt-a-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.334012,
+          0.034024
+        ],
+        "neckWidth": 0.112016,
+        "foot": [
+          0.354379,
+          0.989645
+        ],
+        "hand": [
+          0.93,
+          0.1
+        ]
+      },
+      "width": 491,
+      "height": 676,
+      "sha256": "d6ad96d9582513784c2c51606b6c778a3f715ae55cb6e2032e82ac43a0ddb24b",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        157,
+        27,
+        648,
+        703
+      ],
+      "sourceMother": "ALT-A-M",
+      "bytes": 103424
+    },
+    {
+      "id": "body-alt-a-m-finish",
+      "kind": "body",
+      "gender": "M",
+      "family": "A",
+      "pose": "finish",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 兩張初版母圖因過於接近料理服裝未採，重作後改為輕便戶外競賽服。",
+      "path": "assets/contest/bodies/body-alt-a-m-finish.webp",
+      "anchor": {
+        "neck": [
+          0.410539,
+          0.032544
+        ],
+        "neckWidth": 0.132353,
+        "foot": [
+          0.452206,
+          0.989645
+        ],
+        "hand": [
+          0.88,
+          0.43
+        ]
+      },
+      "width": 408,
+      "height": 676,
+      "sha256": "46fe173607979cee1c5c3855702d78b4a99c808f9e6c7ba7460e9eaa27271b2d",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceCrop": [
+        151,
+        27,
+        559,
+        703
+      ],
+      "sourceMother": "ALT-A-M",
+      "bytes": 106044
+    },
+    {
+      "id": "body-alt-a-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "family": "A",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 兩張初版母圖因過於接近料理服裝未採，重作後改為輕便戶外競賽服。",
+      "path": "assets/contest/bodies/body-alt-a-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.448553,
+          0.034074
+        ],
+        "neckWidth": 0.173633,
+        "foot": [
+          0.495177,
+          0.98963
+        ]
+      },
+      "width": 311,
+      "height": 675,
+      "sha256": "7a9068a532307335f6420652b757d7ef30a3441505e66d864991afbe6dea67d9",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        269,
+        27,
+        580,
+        702
+      ],
+      "sourceMother": "ALT-A-M",
+      "bytes": 99706
+    },
+    {
+      "id": "body-alt-c-f-action",
+      "kind": "body",
+      "gender": "F",
+      "family": "C",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 原生母圖重裁時定點去除衣體外周半透明霧（無新增生圖），已雙底實見修正後輪廓完整。",
+      "path": "assets/contest/bodies/body-alt-c-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.486025,
+          0.039492
+        ],
+        "neckWidth": 0.142857,
+        "foot": [
+          0.540373,
+          0.988717
+        ],
+        "hand": [
+          0.86,
+          0.17
+        ]
+      },
+      "width": 322,
+      "height": 709,
+      "sha256": "5e8c488d3e3e62317d173e8cd4053a47e7450a9f4d0037940bf7e9e142a8c180",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        209,
+        6,
+        531,
+        715
+      ],
+      "sourceMother": "ALT-C-F",
+      "bytes": 103758
+    },
+    {
+      "id": "body-alt-c-f-finish",
+      "kind": "body",
+      "gender": "F",
+      "family": "C",
+      "pose": "finish",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 原生母圖重裁時定點去除衣體外周半透明霧（無新增生圖），已雙底實見修正後輪廓完整。",
+      "path": "assets/contest/bodies/body-alt-c-f-finish.webp",
+      "anchor": {
+        "neck": [
+          0.331579,
+          0.038136
+        ],
+        "neckWidth": 0.096842,
+        "foot": [
+          0.366316,
+          0.987288
+        ],
+        "hand": [
+          0.94,
+          0.12
+        ]
+      },
+      "width": 475,
+      "height": 708,
+      "sha256": "7ff13563614dfc8e77e782c52af254ca63c74af912acaff5ae804de2d7f6110e",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceCrop": [
+        209,
+        7,
+        684,
+        715
+      ],
+      "sourceMother": "ALT-C-F",
+      "bytes": 112306
+    },
+    {
+      "id": "body-alt-c-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "family": "C",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 原生母圖重裁時定點去除衣體外周半透明霧（無新增生圖），已雙底實見修正後輪廓完整。",
+      "path": "assets/contest/bodies/body-alt-c-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.478723,
+          0.041667
+        ],
+        "neckWidth": 0.139818,
+        "foot": [
+          0.530395,
+          0.976389
+        ]
+      },
+      "width": 329,
+      "height": 720,
+      "sha256": "36aeb87f8060f8aefe2ccbcefad74a6e256efa0191d6c4df3d539a8437e74c58",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        209,
+        4,
+        538,
+        724
+      ],
+      "sourceMother": "ALT-C-F",
+      "bytes": 103316
+    },
+    {
+      "id": "body-alt-c-m-action",
+      "kind": "body",
+      "gender": "M",
+      "family": "C",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-c-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.441538,
+          0.034024
+        ],
+        "neckWidth": 0.178462,
+        "foot": [
+          0.515385,
+          0.989645
+        ],
+        "hand": [
+          0.86,
+          0.17
+        ]
+      },
+      "width": 325,
+      "height": 676,
+      "sha256": "230a2bcee497a3ec91b3f5d3059a54d653f1760d2d2c2725ea3c737c723773ae",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        193,
+        30,
+        518,
+        706
+      ],
+      "sourceMother": "ALT-C-M",
+      "bytes": 96528
+    },
+    {
+      "id": "body-alt-c-m-finish",
+      "kind": "body",
+      "gender": "M",
+      "family": "C",
+      "pose": "finish",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-c-m-finish.webp",
+      "anchor": {
+        "neck": [
+          0.307312,
+          0.034024
+        ],
+        "neckWidth": 0.114625,
+        "foot": [
+          0.365613,
+          0.989645
+        ],
+        "hand": [
+          0.94,
+          0.12
+        ]
+      },
+      "width": 506,
+      "height": 676,
+      "sha256": "619017550312e45c14ea65734642ea574a97285a6bf72c97206f115057b15423",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceCrop": [
+        105,
+        30,
+        611,
+        706
+      ],
+      "sourceMother": "ALT-C-M",
+      "bytes": 108042
+    },
+    {
+      "id": "body-alt-c-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "family": "C",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-c-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.460784,
+          0.034024
+        ],
+        "neckWidth": 0.186275,
+        "foot": [
+          0.537582,
+          0.989645
+        ]
+      },
+      "width": 306,
+      "height": 676,
+      "sha256": "b52a08f30ec202f418c5e6bcfda809dab1d038ab10210669e341aae20fc21213",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        263,
+        30,
+        569,
+        706
+      ],
+      "sourceMother": "ALT-C-M",
+      "bytes": 96470
+    },
+    {
+      "id": "body-alt-r-f-action",
+      "kind": "body",
+      "gender": "F",
+      "family": "R",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 實測兩種正式幻獸搭配此騎姿及鞍點，合成足部與接觸面可接受。",
+      "path": "assets/contest/bodies/body-alt-r-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.352785,
+          0.032308
+        ],
+        "neckWidth": 0.151194,
+        "foot": [
+          0.506631,
+          0.990769
+        ],
+        "hand": [
+          0.88,
+          0.38
+        ],
+        "mount": [
+          0.45,
+          0.54
+        ]
+      },
+      "width": 377,
+      "height": 650,
+      "sha256": "96dd9662261d1567888a2fec1edd5dbebe584b727bdd3492d84a5cc30b356423",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        177,
+        24,
+        554,
+        674
+      ],
+      "sourceMother": "ALT-R-F",
+      "bytes": 96110,
+      "heightScale": 0.9517,
+      "rideCompatible": true
+    },
+    {
+      "id": "body-alt-r-f-finish",
+      "kind": "body",
+      "gender": "F",
+      "family": "R",
+      "pose": "finish",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 實測兩種正式幻獸搭配此騎姿及鞍點，合成足部與接觸面可接受。",
+      "path": "assets/contest/bodies/body-alt-r-f-finish.webp",
+      "anchor": {
+        "neck": [
+          0.454853,
+          0.033333
+        ],
+        "neckWidth": 0.126411,
+        "foot": [
+          0.18623,
+          0.988889
+        ],
+        "hand": [
+          0.9,
+          0.42
+        ],
+        "mount": [
+          0.38,
+          0.53
+        ]
+      },
+      "width": 443,
+      "height": 630,
+      "sha256": "7c8967c55b1ffd2fd5d8e420fc1561f1802b06b3e690ca70c312d1103ca00d28",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceCrop": [
+        107,
+        43,
+        550,
+        673
+      ],
+      "sourceMother": "ALT-R-F",
+      "bytes": 97708,
+      "heightScale": 0.9224,
+      "rideCompatible": true
+    },
+    {
+      "id": "body-alt-r-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "family": "R",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-r-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.443262,
+          0.032211
+        ],
+        "neckWidth": 0.265957,
+        "foot": [
+          0.503546,
+          0.989751
+        ]
+      },
+      "width": 282,
+      "height": 683,
+      "sha256": "e0bbb6709af60d881ae74dece7714ff258201b5204d798ceacff18abf72eab5b",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        256,
+        20,
+        538,
+        703
+      ],
+      "sourceMother": "ALT-R-F",
+      "bytes": 96014
+    },
+    {
+      "id": "body-alt-r-m-action",
+      "kind": "body",
+      "gender": "M",
+      "family": "R",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 實測兩種正式幻獸搭配此騎姿及鞍點，合成足部與接觸面可接受。",
+      "path": "assets/contest/bodies/body-alt-r-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.487047,
+          0.032313
+        ],
+        "neckWidth": 0.147668,
+        "foot": [
+          0.563472,
+          0.988095
+        ],
+        "hand": [
+          0.88,
+          0.38
+        ],
+        "mount": [
+          0.51,
+          0.55
+        ]
+      },
+      "width": 386,
+      "height": 588,
+      "sha256": "9dedab89c5dd6eafd31d8c450c36ead72270f3716570fc9837efd67c30cb146e",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        145,
+        38,
+        531,
+        626
+      ],
+      "sourceMother": "ALT-R-M",
+      "bytes": 98716,
+      "heightScale": 0.8448,
+      "rideCompatible": true
+    },
+    {
+      "id": "body-alt-r-m-finish",
+      "kind": "body",
+      "gender": "M",
+      "family": "R",
+      "pose": "finish",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。 實測兩種正式幻獸搭配此騎姿及鞍點，合成足部與接觸面可接受。",
+      "path": "assets/contest/bodies/body-alt-r-m-finish.webp",
+      "anchor": {
+        "neck": [
+          0.525918,
+          0.035398
+        ],
+        "neckWidth": 0.168467,
+        "foot": [
+          0.470842,
+          0.987611
+        ],
+        "hand": [
+          0.9,
+          0.42
+        ],
+        "mount": [
+          0.42,
+          0.57
+        ]
+      },
+      "width": 463,
+      "height": 565,
+      "sha256": "290e25a2b53c3dd6ae016185e0c9ceef2640cb784835721873703d3b2e498ae9",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceCrop": [
+        82,
+        63,
+        545,
+        628
+      ],
+      "sourceMother": "ALT-R-M",
+      "bytes": 100480,
+      "heightScale": 0.8118,
+      "rideCompatible": true
+    },
+    {
+      "id": "body-alt-r-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "family": "R",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-r-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.498428,
+          0.033046
+        ],
+        "neckWidth": 0.18239,
+        "foot": [
+          0.559748,
+          0.991379
+        ]
+      },
+      "width": 318,
+      "height": 696,
+      "sha256": "5c6199274b026dde0bc43f24d7b470de6c966f83a7da48dc89675288b1938f96",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        241,
+        16,
+        559,
+        712
+      ],
+      "sourceMother": "ALT-R-M",
+      "bytes": 108718
+    },
+    {
+      "id": "body-alt-s-f-action",
+      "kind": "body",
+      "gender": "F",
+      "family": "S",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-s-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.345938,
+          0.035461
+        ],
+        "neckWidth": 0.134454,
+        "foot": [
+          0.404762,
+          0.989362
+        ],
+        "hand": [
+          0.91,
+          0.3
+        ]
+      },
+      "width": 357,
+      "height": 564,
+      "sha256": "f4b83d36a80205991e992bd6c68102e9ed6ee6fd9efe21e7d7e5ef7c9be3de3f",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceCrop": [
+        141,
+        31,
+        498,
+        595
+      ],
+      "sourceMother": "ALT-S",
+      "bytes": 78340
+    },
+    {
+      "id": "body-alt-s-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "family": "S",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-s-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.473684,
+          0.035461
+        ],
+        "neckWidth": 0.184211,
+        "foot": [
+          0.545113,
+          0.989362
+        ]
+      },
+      "width": 266,
+      "height": 564,
+      "sha256": "7619244fe5b0bb0859ac1cc2920ae95de057522ec72392d03b5b8652cd883a84",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceCrop": [
+        178,
+        31,
+        444,
+        595
+      ],
+      "sourceMother": "ALT-S",
+      "bytes": 76502
+    },
+    {
+      "id": "body-alt-s-m-action",
+      "kind": "body",
+      "gender": "M",
+      "family": "S",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-s-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.33795,
+          0.035714
+        ],
+        "neckWidth": 0.146814,
+        "foot": [
+          0.393352,
+          0.9875
+        ],
+        "hand": [
+          0.91,
+          0.3
+        ]
+      },
+      "width": 361,
+      "height": 560,
+      "sha256": "97c3cb6e9b41d0cb01cf1872c994868db809d9327a78d05d804444d778c54dc2",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        143,
+        36,
+        504,
+        596
+      ],
+      "sourceMother": "ALT-S",
+      "bytes": 74144
+    },
+    {
+      "id": "body-alt-s-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "family": "S",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-s-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.465517,
+          0.035714
+        ],
+        "neckWidth": 0.206897,
+        "foot": [
+          0.54023,
+          0.9875
+        ]
+      },
+      "width": 261,
+      "height": 560,
+      "sha256": "abd5fe3583573cdf3e5dd9256c15864eb4cc54200e2d2e9c498c8632286cebf3",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        181,
+        36,
+        442,
+        596
+      ],
+      "sourceMother": "ALT-S",
+      "bytes": 73756
+    },
+    {
+      "id": "body-alt-t-f-action",
+      "kind": "body",
+      "gender": "F",
+      "family": "T",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-t-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.358904,
+          0.033808
+        ],
+        "neckWidth": 0.134247,
+        "foot": [
+          0.365753,
+          0.989324
+        ],
+        "hand": [
+          0.89,
+          0.2
+        ]
+      },
+      "width": 365,
+      "height": 562,
+      "sha256": "3cdd55420cea74112e21fc725afaedfd1f904e5ebfa317472e144fe3fe448542",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceCrop": [
+        125,
+        32,
+        490,
+        594
+      ],
+      "sourceMother": "ALT-T",
+      "bytes": 82740
+    },
+    {
+      "id": "body-alt-t-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "family": "T",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-t-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.479323,
+          0.035461
+        ],
+        "neckWidth": 0.18797,
+        "foot": [
+          0.483083,
+          0.989362
+        ]
+      },
+      "width": 266,
+      "height": 564,
+      "sha256": "9b01df9535107280f72cdfb3237771f93968f7149e1e43fd8375eed6f92b6dca",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceCrop": [
+        155,
+        30,
+        421,
+        594
+      ],
+      "sourceMother": "ALT-T",
+      "bytes": 78298
+    },
+    {
+      "id": "body-alt-t-m-action",
+      "kind": "body",
+      "gender": "M",
+      "family": "T",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-t-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.31571,
+          0.034234
+        ],
+        "neckWidth": 0.151057,
+        "foot": [
+          0.39426,
+          0.987387
+        ],
+        "hand": [
+          0.89,
+          0.2
+        ]
+      },
+      "width": 331,
+      "height": 555,
+      "sha256": "136126206620634cc7c59a194b0a327ba9cd5ae6f7c279b417fd750343b2dffe",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        151,
+        35,
+        482,
+        590
+      ],
+      "sourceMother": "ALT-T",
+      "bytes": 73332
+    },
+    {
+      "id": "body-alt-t-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "family": "T",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "A",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-t-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.466165,
+          0.034234
+        ],
+        "neckWidth": 0.191729,
+        "foot": [
+          0.552632,
+          0.987387
+        ]
+      },
+      "width": 266,
+      "height": 555,
+      "sha256": "340fbed5aac692c1b3ba0ff4044712b2169669977b9b367fe77a7d8fbb86692d",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        159,
+        35,
+        425,
+        590
+      ],
+      "sourceMother": "ALT-T",
+      "bytes": 73776
+    },
+    {
+      "id": "body-alt-w-f-action",
+      "kind": "body",
+      "gender": "F",
+      "family": "W",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-w-f-action.webp",
+      "anchor": {
+        "neck": [
+          0.394172,
+          0.033043
+        ],
+        "neckWidth": 0.128834,
+        "foot": [
+          0.411043,
+          0.987826
+        ],
+        "hand": [
+          0.91,
+          0.39
+        ]
+      },
+      "width": 326,
+      "height": 575,
+      "sha256": "56f364ac19f5908470a7745d0eaa4e7bd0e917984aa43056a6a7a18e1ec3fb60",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "sourceCrop": [
+        143,
+        20,
+        469,
+        595
+      ],
+      "sourceMother": "ALT-W",
+      "bytes": 71394
+    },
+    {
+      "id": "body-alt-w-f-neutral",
+      "kind": "body",
+      "gender": "F",
+      "family": "W",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-w-f-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.479323,
+          0.033043
+        ],
+        "neckWidth": 0.157895,
+        "foot": [
+          0.535714,
+          0.987826
+        ]
+      },
+      "width": 266,
+      "height": 575,
+      "sha256": "e01c1fd53d932c8fc81ad5710af3096f818bc881bc395e5a74faced0a004b58f",
+      "sourceCell": [
+        0,
+        1
+      ],
+      "sourceCrop": [
+        185,
+        20,
+        451,
+        595
+      ],
+      "sourceMother": "ALT-W",
+      "bytes": 71438
+    },
+    {
+      "id": "body-alt-w-m-action",
+      "kind": "body",
+      "gender": "M",
+      "family": "W",
+      "pose": "action",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-w-m-action.webp",
+      "anchor": {
+        "neck": [
+          0.336826,
+          0.03351
+        ],
+        "neckWidth": 0.131737,
+        "foot": [
+          0.389222,
+          0.987654
+        ],
+        "hand": [
+          0.91,
+          0.39
+        ]
+      },
+      "width": 334,
+      "height": 567,
+      "sha256": "280c4150980ebd09d36fd48d73f1a231dea7b2f0af2a1d6bd4521013b85ab364",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        160,
+        26,
+        494,
+        593
+      ],
+      "sourceMother": "ALT-W",
+      "bytes": 71008
+    },
+    {
+      "id": "body-alt-w-m-neutral",
+      "kind": "body",
+      "gender": "M",
+      "family": "W",
+      "pose": "neutral",
+      "variant": "opponent",
+      "grade": "B",
+      "review": "實看裁圖和頭身組合合格；同套衣體的姿勢紋樣一致，頸口清楚、完整足部與透明界線。",
+      "path": "assets/contest/bodies/body-alt-w-m-neutral.webp",
+      "anchor": {
+        "neck": [
+          0.492647,
+          0.033333
+        ],
+        "neckWidth": 0.165441,
+        "foot": [
+          0.547794,
+          0.987719
+        ]
+      },
+      "width": 272,
+      "height": 570,
+      "sha256": "6fdf7be3e4a80091c29d96e58dccd7f9c05144385a818fe2189f5be97ce4451b",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        180,
+        23,
+        452,
+        593
+      ],
+      "sourceMother": "ALT-W",
+      "bytes": 72426
+    },
+    {
       "id": "opp-f-01",
       "kind": "head",
       "gender": "F",
@@ -2744,7 +4733,45 @@
         492
       ],
       "sourceMother": "opp-f",
-      "bytes": 69048
+      "bytes": 69048,
+      "maskPath": "assets/contest/masks/opp-f-03-hair.png",
+      "approvedColors": [
+        "#646d99",
+        "#895064"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
+    },
+    {
+      "id": "opp-f-04-backhair",
+      "kind": "back-hair",
+      "gender": "F",
+      "variant": "opponent",
+      "grade": "B",
+      "headId": "opp-f-04",
+      "scaleHeightToHead": 1.8,
+      "path": "assets/contest/heads/opp-f-04-backhair.webp",
+      "anchor": {
+        "neck": [
+          0.53,
+          0.53
+        ],
+        "neckWidth": 0.792405
+      },
+      "width": 395,
+      "height": 711,
+      "sha256": "c95a5de1c4d475d835bb92c0a05e8d6e37304d833294cbd50e55fe4b794c8c39",
+      "sourceCell": [
+        0,
+        0
+      ],
+      "sourceCrop": [
+        184,
+        9,
+        579,
+        720
+      ],
+      "sourceMother": "opp-f-backhair",
+      "bytes": 146990
     },
     {
       "id": "opp-f-04",
@@ -2778,6 +4805,38 @@
       "bytes": 83668
     },
     {
+      "id": "opp-f-05-backhair",
+      "kind": "back-hair",
+      "gender": "F",
+      "variant": "opponent",
+      "grade": "B",
+      "headId": "opp-f-05",
+      "scaleHeightToHead": 1.9,
+      "path": "assets/contest/heads/opp-f-05-backhair.webp",
+      "anchor": {
+        "neck": [
+          0.53,
+          0.51
+        ],
+        "neckWidth": 0.867374
+      },
+      "width": 377,
+      "height": 711,
+      "sha256": "0ea3cc632b3a08bbfd3c714561b6329d82a46de939a325a5a97ccfa2dbd75a72",
+      "sourceCell": [
+        1,
+        0
+      ],
+      "sourceCrop": [
+        178,
+        13,
+        555,
+        724
+      ],
+      "sourceMother": "opp-f-backhair",
+      "bytes": 129216
+    },
+    {
       "id": "opp-f-05",
       "kind": "head",
       "gender": "F",
@@ -2807,6 +4866,38 @@
       ],
       "sourceMother": "opp-f",
       "bytes": 83368
+    },
+    {
+      "id": "opp-f-06-backhair",
+      "kind": "back-hair",
+      "gender": "F",
+      "variant": "opponent",
+      "grade": "B",
+      "headId": "opp-f-06",
+      "scaleHeightToHead": 1.83,
+      "path": "assets/contest/heads/opp-f-06-backhair.webp",
+      "anchor": {
+        "neck": [
+          0.53,
+          0.52
+        ],
+        "neckWidth": 0.822281
+      },
+      "width": 377,
+      "height": 713,
+      "sha256": "f50055e6e8178b70e5a29e726ff243b78e083a32ea44ec82a37b4b2e7c84cb2b",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "sourceCrop": [
+        170,
+        11,
+        547,
+        724
+      ],
+      "sourceMother": "opp-f-backhair",
+      "bytes": 124902
     },
     {
       "id": "opp-f-06",
@@ -2928,7 +5019,13 @@
         474
       ],
       "sourceMother": "opp-m",
-      "bytes": 65214
+      "bytes": 65214,
+      "maskPath": "assets/contest/masks/opp-m-03-hair.png",
+      "approvedColors": [
+        "#646d99",
+        "#895064"
+      ],
+      "colorAlgorithm": "luma-chroma-v1"
     },
     {
       "id": "opp-m-04",
@@ -2989,7 +5086,16 @@
         488
       ],
       "sourceMother": "opp-m",
-      "bytes": 65958
+      "bytes": 65958,
+      "skinMaskPath": "assets/contest/masks/opp-m-05-skin.png",
+      "approvedSkinGains": [
+        0.86
+      ],
+      "skinCompatibleBodyIds": [
+        "03-m-neutral",
+        "03-m-action"
+      ],
+      "skinAlgorithm": "gain-mask-v1"
     },
     {
       "id": "opp-m-06",
@@ -3212,6 +5318,20 @@
       "bytes": 5946
     },
     {
+      "id": "03-m-action-skin-mask",
+      "path": "assets/contest/masks/03-m-action-skin.png",
+      "kind": "mask",
+      "gender": "M",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 298,
+      "height": 582,
+      "sha256": "22978f340e8ffe21f7e45db7ca0acce83bd55490202ccec48593abb5cdda6feb",
+      "targetId": "03-m-action",
+      "channel": "skin",
+      "bytes": 7477
+    },
+    {
       "id": "03-m-neutral-fabric-mask",
       "path": "assets/contest/masks/03-m-neutral-fabric.png",
       "kind": "mask",
@@ -3226,6 +5346,212 @@
       "targetId": "03-m-neutral",
       "channel": "fabric",
       "bytes": 5951
+    },
+    {
+      "id": "03-m-neutral-skin-mask",
+      "path": "assets/contest/masks/03-m-neutral-skin.png",
+      "kind": "mask",
+      "gender": "M",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 279,
+      "height": 582,
+      "sha256": "4082f68852748737e616e6b028fe0c35d00bba3a254fea580896d6978e234eb4",
+      "targetId": "03-m-neutral",
+      "channel": "skin",
+      "bytes": 7759
+    },
+    {
+      "id": "04-m-action-mask",
+      "kind": "mask",
+      "targetId": "04-m-action",
+      "path": "assets/contest/masks/04-m-action.png",
+      "sha256": "8da4fd92fea56d75d382735973b52a74edeef86c1ac3a109ea84fbb227d31497",
+      "width": 376,
+      "height": 591,
+      "grade": "A",
+      "contest": "04",
+      "gender": "M",
+      "pose": "action",
+      "variant": "player",
+      "family": "T",
+      "bytes": 8956
+    },
+    {
+      "id": "04-m-neutral-mask",
+      "kind": "mask",
+      "targetId": "04-m-neutral",
+      "path": "assets/contest/masks/04-m-neutral.png",
+      "sha256": "2a7b982dab604ed69055429e3d4ffe85e14ed4fb984f3cf33b6089fcd8efcd4e",
+      "width": 270,
+      "height": 591,
+      "grade": "A",
+      "contest": "04",
+      "gender": "M",
+      "pose": "neutral",
+      "variant": "player",
+      "family": "T",
+      "bytes": 8882
+    },
+    {
+      "id": "05-f-action-mask",
+      "kind": "mask",
+      "targetId": "05-f-action",
+      "path": "assets/contest/masks/05-f-action.png",
+      "sha256": "b7c1be0a4e4a829afa116a0ef6724173be6835481653d40f6ba3803361444615",
+      "width": 352,
+      "height": 593,
+      "grade": "A",
+      "contest": "05",
+      "gender": "F",
+      "pose": "action",
+      "variant": "player",
+      "family": "S",
+      "bytes": 25733
+    },
+    {
+      "id": "05-f-neutral-mask",
+      "kind": "mask",
+      "targetId": "05-f-neutral",
+      "path": "assets/contest/masks/05-f-neutral.png",
+      "sha256": "3afe645d219910c8cf32e864a736b2b7cef267930b74cb43978b9b086eba494d",
+      "width": 277,
+      "height": 595,
+      "grade": "A",
+      "contest": "05",
+      "gender": "F",
+      "pose": "neutral",
+      "variant": "player",
+      "family": "S",
+      "bytes": 26215
+    },
+    {
+      "id": "05-m-action-mask",
+      "kind": "mask",
+      "targetId": "05-m-action",
+      "path": "assets/contest/masks/05-m-action.png",
+      "sha256": "316202f0d0e273f90b5f9ad6ab8f1bc7c1a27c273d2475fb3c9ed1861803912a",
+      "width": 338,
+      "height": 590,
+      "grade": "A",
+      "contest": "05",
+      "gender": "M",
+      "pose": "action",
+      "variant": "player",
+      "family": "S",
+      "bytes": 16228
+    },
+    {
+      "id": "05-m-neutral-mask",
+      "kind": "mask",
+      "targetId": "05-m-neutral",
+      "path": "assets/contest/masks/05-m-neutral.png",
+      "sha256": "16662b57315f039d92654713c1ad0d159fd03cbceaba6b6bb2ba41183e277162",
+      "width": 272,
+      "height": 591,
+      "grade": "A",
+      "contest": "05",
+      "gender": "M",
+      "pose": "neutral",
+      "variant": "player",
+      "family": "S",
+      "bytes": 14901
+    },
+    {
+      "id": "06-m-action-mask",
+      "kind": "mask",
+      "targetId": "06-m-action",
+      "path": "assets/contest/masks/06-m-action.png",
+      "sha256": "69d3d8b41252f3339635f1640115a05cefcce8c7584b4216f2b6bf7699de3666",
+      "width": 342,
+      "height": 588,
+      "grade": "A",
+      "contest": "06",
+      "gender": "M",
+      "pose": "action",
+      "variant": "player",
+      "family": "W",
+      "bytes": 16671
+    },
+    {
+      "id": "06-m-neutral-mask",
+      "kind": "mask",
+      "targetId": "06-m-neutral",
+      "path": "assets/contest/masks/06-m-neutral.png",
+      "sha256": "ef1a50c4a350b84c05013648e74fa7ea1b0aca74d4ffe27b9ded715dbff8d24c",
+      "width": 266,
+      "height": 588,
+      "grade": "A",
+      "contest": "06",
+      "gender": "M",
+      "pose": "neutral",
+      "variant": "player",
+      "family": "W",
+      "bytes": 15782
+    },
+    {
+      "id": "07-f-action-mask",
+      "kind": "mask",
+      "targetId": "07-f-action",
+      "path": "assets/contest/masks/07-f-action.png",
+      "sha256": "29fb41ae981e290f4aac9592f90351b8c01084d858a0a62be320b84ec52ed62a",
+      "width": 359,
+      "height": 600,
+      "grade": "A",
+      "contest": "07",
+      "gender": "F",
+      "pose": "action",
+      "variant": "player",
+      "family": "T",
+      "bytes": 23402
+    },
+    {
+      "id": "07-f-neutral-mask",
+      "kind": "mask",
+      "targetId": "07-f-neutral",
+      "path": "assets/contest/masks/07-f-neutral.png",
+      "sha256": "fbe328d0c7e666dfdadc61b91697025a06a9eb496eba0a49fc43e841ad0379a3",
+      "width": 272,
+      "height": 602,
+      "grade": "A",
+      "contest": "07",
+      "gender": "F",
+      "pose": "neutral",
+      "variant": "player",
+      "family": "T",
+      "bytes": 22684
+    },
+    {
+      "id": "07-m-action-mask",
+      "kind": "mask",
+      "targetId": "07-m-action",
+      "path": "assets/contest/masks/07-m-action.png",
+      "sha256": "aa4acc102995e93d47b18fae5f45d08769db914d8f99e990b6ad7fa763ec618d",
+      "width": 372,
+      "height": 596,
+      "grade": "A",
+      "contest": "07",
+      "gender": "M",
+      "pose": "action",
+      "variant": "player",
+      "family": "T",
+      "bytes": 25432
+    },
+    {
+      "id": "07-m-neutral-mask",
+      "kind": "mask",
+      "targetId": "07-m-neutral",
+      "path": "assets/contest/masks/07-m-neutral.png",
+      "sha256": "9c858122e494d261bb88287c4fad0940c88ff633f852b26aa18210b9b44e279d",
+      "width": 270,
+      "height": 594,
+      "grade": "A",
+      "contest": "07",
+      "gender": "M",
+      "pose": "neutral",
+      "variant": "player",
+      "family": "T",
+      "bytes": 24780
     },
     {
       "id": "10-f-action-mask",
@@ -3370,6 +5696,48 @@
       "variant": "player",
       "family": "R",
       "bytes": 24613
+    },
+    {
+      "id": "opp-f-03-hair-mask",
+      "path": "assets/contest/masks/opp-f-03-hair.png",
+      "kind": "mask",
+      "gender": "F",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 380,
+      "height": 474,
+      "sha256": "5b5fda4832823cb0681ff1ae77863e247d0b017989bcabf4ebdec5571e6f1c32",
+      "targetId": "opp-f-03",
+      "channel": "hair",
+      "bytes": 19289
+    },
+    {
+      "id": "opp-m-03-hair-mask",
+      "path": "assets/contest/masks/opp-m-03-hair.png",
+      "kind": "mask",
+      "gender": "M",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 386,
+      "height": 471,
+      "sha256": "4a23e9ebd652c81a4676db0190b875e46c4d63757fbb7c3d000ebc9a1d0b43d3",
+      "targetId": "opp-m-03",
+      "channel": "hair",
+      "bytes": 15155
+    },
+    {
+      "id": "opp-m-05-skin-mask",
+      "path": "assets/contest/masks/opp-m-05-skin.png",
+      "kind": "mask",
+      "gender": "M",
+      "variant": "opponent",
+      "grade": "B",
+      "width": 364,
+      "height": 487,
+      "sha256": "1f62eb6bbf23d8d0dadbfb0ce40f94b8ce2ad0f5eab2ca429cceb972e940dbb0",
+      "targetId": "opp-m-05",
+      "channel": "skin",
+      "bytes": 14215
     },
     {
       "id": "01-lectern",
@@ -4115,17 +6483,24 @@
     }
   ],
   "statistics": {
-    "files": 142,
-    "bytes": 15263700,
+    "files": 208,
+    "bytes": 19832995,
     "kinds": {
       "accessory": 12,
-      "back-hair": 1,
+      "back-hair": 4,
       "background": 13,
       "beast": 8,
-      "body": 42,
+      "body": 88,
       "head": 14,
-      "mask": 16,
+      "mask": 33,
       "prop": 36
-    }
+    },
+    "independentArtUnits": 175,
+    "derivedMaskFiles": 33,
+    "imageGenSuccess": 56,
+    "firstGeneration": 51,
+    "correctionGeneration": 5,
+    "toolFailures": 0,
+    "storageFailuresAfterSuccess": 3
   }
 }
