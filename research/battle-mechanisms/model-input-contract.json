@@ -1,5 +1,5 @@
 {
-  "status": "第2批研究候選；尚未取得外部複核及使用者裁決；不可作正式數值、配置、程式或第3批施工授權",
+  "status": "第2批外部A級、23項正式裁決通過及正式結案（2026-12-27 10:50:16 臺灣）；3A～3F未授權、未執行。機制已裁決，初始數值候選不等於正式平衡。",
   "fixed_rules": {
     "source_commit": "30a899b09c13c9cd690142bb88a169ec73b720ae",
     "battlefield": {
@@ -81,11 +81,167 @@
       "four_conditional": true,
       "music_rate": 1,
       "logic_independent_of_render": true
-    }
+    },
+    "batch2_decisions": {
+      "Q1": {
+        "title": "敵方移動",
+        "rule": "所有敵人共用直接追蹤固定玩家、依體型速度、合法攻擊距離、有限軟排斥、強制位移優先；移速、倍率、停走／攻擊距離、排斥參數留第3批。",
+        "status": "adopted"
+      },
+      "Q2": {
+        "title": "敵普攻",
+        "rule": "普攻與主動各獨立冷卻，可同刻合法發動；就緒無靶保持，只在合法發動後計冷卻、不積欠多次。間隔、傷害係數、距離待3；玩家無普攻。",
+        "status": "adopted"
+      },
+      "Q3": {
+        "title": "玩家控制",
+        "rule": "合法暈眩及凍結只暫阻新主動施放，冷卻照流逝，已合法施放與持續效果依各原契約。緩速、純移動束縛、擊退、拉近、嘲諷對固定玩家自然無效果，不創替代。",
+        "status": "adopted"
+      },
+      "Q4": {
+        "title": "硬控遞減",
+        "rule": "共用硬控遞減；具體倍率、抗性、恢復時間與最大連控壓力留3。",
+        "status": "adopted"
+      },
+      "Q5": {
+        "title": "一般召物",
+        "rule": "敵我一般召物不設獨立HP、不承傷、不阻路、不作一般合法攻擊目標；按原技能攻擊、存續及退場，不把具象技能效果改為可承傷實體；35A為例外。",
+        "status": "adopted"
+      },
+      "Q6": {
+        "title": "35A替身",
+        "rule": "允許合法承傷、被擊倒；II階起保留原合法誘導普通敵人改靶，不提前解鎖；HP、合法選靶、承傷及擊倒條件留3；不作通用護盾或永久嘲諷。",
+        "status": "adopted"
+      },
+      "Q7": {
+        "title": "主人死亡",
+        "rule": "合法已生成的召物按原存續／終止規則繼續存在，死亡者不開新根；正式終局統一清除剩餘召物及未來事件。",
+        "status": "adopted"
+      },
+      "Q8": {
+        "title": "不同施放者持傷",
+        "rule": "不同施放者同名合法持傷各自結算，同施放者遵守原刷新、疊加、去重、上限；原明文共用單槽、取最高及特殊限制優先。",
+        "status": "adopted"
+      },
+      "Q9": {
+        "title": "生成",
+        "rule": "有限預定敵人清單與波次；清場提前下一波，未清依原定時間正常生成，不依戰力、清怪速度、失敗次數增減預定數或強度。",
+        "status": "adopted"
+      },
+      "Q10": {
+        "title": "魔王登場",
+        "rule": "40王戰個別研究開場、首波後、中段、最後一波等合理配置，可依波次、進度、清場、時間安排；不統一也不刻意全部不同，每5關指定王各一次不變。",
+        "status": "adopted"
+      },
+      "Q11": {
+        "title": "時間上限",
+        "rule": "一般120、王180遊戲秒只作第3批起始候選，非正式秒數或最低通關時間；實際上限、波數、間隔、最後生成、數量待3。",
+        "status": "adopted"
+      },
+      "Q12": {
+        "title": "勝利",
+        "rule": "全部預定敵人均合法生成且死亡、玩家存活才勝；王死但仍有一般敵或未生成不得勝。",
+        "status": "adopted"
+      },
+      "Q13": {
+        "title": "終局效果",
+        "rule": "結清當刻合法權威事件才判勝負；一般召物、飛行物、未來持傷、非預定必殺實體不延終局，不截斷同刻合法已承諾事件。",
+        "status": "adopted"
+      },
+      "Q14": {
+        "title": "同死與末刻",
+        "rule": "玩家與最後敵同死判敗；時間上限當刻合法全滅且玩家存活判勝，否則逾時敗。",
+        "status": "adopted"
+      },
+      "Q15": {
+        "title": "重試隨機",
+        "rule": "每次重新抽合法隨機結果，正式難度、預定數量、指定王及合法配置不變，無失敗保底、動態降難或協助；研究用可重現種子配對，與正式重試分離。",
+        "status": "adopted"
+      },
+      "Q16": {
+        "title": "背景暫停",
+        "rule": "切背景自動暫停、返回恢復原場次；暫停不推進邏輯時間、冷卻、生成或傷害，獨立離線經濟不受影響。",
+        "status": "adopted"
+      },
+      "Q17": {
+        "title": "退出／重載",
+        "rule": "主動退出、關閉或重新載入放棄未完成戰鬥，不扣資源／週數、免費重試，不保存局內HP、冷卻、部分擊殺。",
+        "status": "adopted"
+      },
+      "Q18": {
+        "title": "數字合併",
+        "rule": "150ms顯示時間窗口初始設定，可依實測調整；僅畫面，四級設定保留，不改權威結果。",
+        "status": "adopted"
+      },
+      "Q19": {
+        "title": "資訊更新",
+        "rule": "一般初始10Hz；玩家生命、王登場死亡、控制、勝負即時，顯示頻率可按效能調整。",
+        "status": "adopted"
+      },
+      "Q20": {
+        "title": "近期技能",
+        "rule": "手機直向6、桌機及橫向8，可展開全部已啟用技能資訊。",
+        "status": "adopted"
+      },
+      "Q21": {
+        "title": "低血警示",
+        "rule": "玩家HP25%以下純視覺警示，不改數值。",
+        "status": "adopted"
+      },
+      "Q22": {
+        "title": "戰後統計",
+        "rule": "當場時間、擊殺、剩HP、各技／道具有效傷、療、控制貢獻；召物/技/道具不重複，無永久逐擊、排行、評級、額外獎勵。",
+        "status": "adopted"
+      },
+      "Q23": {
+        "title": "勝利保存",
+        "rule": "勝後立即唯一完整原子進度保存，不等動畫/確認，防重複結算/重載異常；只通關進度及首次週次、無實質成長獎勵。",
+        "status": "adopted"
+      }
+    },
+    "batch2_decision_source": "README.md#第2批正式裁決q1q23",
+    "boss_schedule": "40場個別研究開場/首波後/中段/末波等；可依預定時間、波次、進度、清場；每5關指定王各一次；不強制統一登場或刻意全異"
   },
-  "recommended_candidates_pending_decision": {
-    "A_movement_basic": {
-      "status": "第2批工作03–04研究候選；使用者裁決前皆非正式規格，數值第3批須校準",
+  "batch3_variables": {
+    "calibrate": [
+      "stage enemy HP/attack/number/mix/weights/timing",
+      "type speed factors and contact gap/interval/attack coefficient",
+      "skill range unit scale and real lawful geometry",
+      "enemy per-skill cooldown/damage candidate adjustments and own attribute formula",
+      "player hard-control resistance/diminishing window; legal stun/freeze applicability adopted Q3",
+      "original summon duration; 35A HP/target/damage/defeat numeric conditions pending batch3",
+      "individual boss timeline, wave schedule and cap sensitivity",
+      "spawn seed policy and player real-build samples"
+    ],
+    "required_metrics": [
+      "62 first-tier damaging skills naked first stage",
+      "four legal gear sets and mixed legal growth builds",
+      "all 80 enemy config gates preserved",
+      "clear/death elapsed distribution and true depletion",
+      "pending/alive/defeated conservation",
+      "empty field / ready no legal target fraction; spawn timing; eligible attack attempts",
+      "effect source/unique dead/terminal I, health/control/summon event correctness"
+    ],
+    "must_resolve_before_model_use": [
+      "量化移動/普通攻擊/排斥、研究距離換算及合法幾何",
+      "控制抗性、遞減、恢復窗及最大連控壓力；35A替身HP/合法選靶及承傷擊倒條件",
+      "逐關有限名單、波次/生成時間、王個別出場、時間上限及成長數值",
+      "參數及合法近似由3A驗證後才可用於3B–3F；不重開已裁決機制"
+    ],
+    "not_run": true
+  },
+  "engine_only_technical": [
+    "fixed tick precision after measured tolerance; event queue/order stability; numeric geometry ray/shape collisions; authoritative spatial hashing and density costs; persistent atomic save and replay keys; Canvas/WebGL rendering and mobile viewport, UI controls"
+  ],
+  "later_acceptance": [
+    "legal source event parity between 1/2/3 and conditional 4 speeds",
+    "real dense crowd/device/Safari efficiency and clipping legibility",
+    "4A required-effect readability on dark/light backgrounds; UI and sound never alter authoritative events",
+    "save/retry/foreground/background unique terminal transaction; no unauthorized rewards or resumed local run"
+  ],
+  "batch3_research_inputs": {
+    "movement_and_basic": {
+      "status": "Q1/Q2共同追蹤、體型差異、合法攻距、有限軟排斥/強移優先、獨立就緒鐘已裁決；所有移速、距離、排斥、間隔、傷害係數、距離換算等數值是3批初始候選，其餘細節及事件實作待驗。",
       "basis": "30a899b09c13c9cd690142bb88a169ec73b720ae",
       "inherited": {
         "battlefield": [
@@ -135,7 +291,7 @@
         "stop_distance": "r_enemy+r_player+stop_gap",
         "stop_gap": 0.005,
         "resume": "if hold and d>attack_range, resume next lawful ordinary step; no backing away simply for being within attack range",
-        "status": "movement gated by authoritative canMove and strongest effective slow; don't infer attack disable from root; hard control details cross-line",
+        "status": "正式承接canMove與最強合法緩速；束地不等於禁技；是否可移動依原權威控制",
         "forced": "legal forced displacement authority/limits and boss immunity first; normal chase and repulsion do not undo legal endpoint in same event; next step recalculates from current anchor; no visual clipping constraints",
         "boundary": "logical square ground; ordinary center clamp per disk [r,1-r], spawn entrances top and side-front candidate using legal logical center; no sprite margins; future spawn timing and lanes separate",
         "floating_or_special_silhouette": "same ground radius; no image contour or height based radius",
@@ -197,7 +353,7 @@
         "timer": "nextBasicReadyAt=spawn game time; if legal in range and alive/canBasic, emit once then next=now+interval; invalid target/out of range/control/dead consumes no attempt, no accumulated burst; legal dodge consumes attempt",
         "motion": "attack is an instantaneous logical event; art gesture no movement change/lock; range check at event time; once in range regular pursuit stop per hysteresis; may still move if state changes",
         "skill_independence": "each active skill separate own ready clock and legal range/conditions; can cast while moving, before basic contact, no basic lock; no shared GCD; skill's own explicit movement/control respected",
-        "same_time": "player authoritative damage first; legal living enemies stable ID ordering; proposed per-enemy active root(s) then basic, check conditions and death/terminal state again per event; resolve finite legal immediate reactions before next eligible root; no delayed animation affecting event time",
+        "same_time": "正式同刻玩家先、死者不新開根；敵主動及普攻各自獨立可同刻合法發動。敵穩定ID/技ID主動後普攻為第3批研究時序候選，逐事件重新驗合法性、先結清有限派生及死亡。",
         "event_source": "enemy basic unique explicit source for legal direct incoming R when actual loss qualifies; never label basic as P/S/T or original skill/skill-specific trigger; no fake recursively derived events, source/recipient rules align §7 & line B"
       },
       "legacy_distance_conversion": {
@@ -238,7 +394,7 @@
         "no reuse old C success as new pass evidence"
       ]
     },
-    "B_controls_enemy_adaptation": {
+    "control_and_adaptation": {
       "adaptation_matrix": "effect-adaptation.json",
       "coverage": {
         "matrix_coverage": 296,
@@ -259,20 +415,21 @@
         "displacement",
         "ordinary_enemy_taunt_no_player_retarget"
       ],
-      "hard_control_options": {
-        "strict": "preserve ordinary-enemy applicability gates; no player stun/freeze unless legal under actual skill text",
-        "recommended": "explicit user-adopted player-target applicability exception for legal stun/freeze only; temporarily stops new active roots; cooldown continues, already lawful scheduled effects use own source lifecycle; not an ordinary enemy and still no execute or taunt"
-      },
       "control_antiresistance": "existing hard diminishing strongest valid slow and longer nonadditive expiry, boss immunity fixed. Numerical player control resistance/recovery window and model parameters not fixed; do not manufacture Q for natural no-op, wall, illegal or miss.",
       "clock": "ready held when no legal target / blocking control; no backlog, one legal root immediately when ready and allowed",
       "source_identity": "owner/actor/team/root/segment/target/effect; normal basic source B potential direct incoming R, never P/S/T/K; I terminal; dead actor no new root; explicit lawful already committed effect lifecycle only",
-      "summons": "owner team; ordinary summons not default attackable roster; 35A puppet special legal targeting and HP requires explicit scope; no generic HP, targeting, taunt, roster or collision added.",
+      "summons": "Q5/Q7敵我一般召物無獨立HP、不承傷、不阻路、不作一般合法攻擊目標；合法原生召物主人死亡後按原壽命/終止規則續存，不新開根。終局清除；35A為例外。",
       "healing": "self-heal 09A/36A lawful living missing HP, no hostile target required. All other target eligibility and item conditions per original.",
-      "per_owner_scope": "independent per-owner effects except formal shared same target strongest/unique slots; no duplicated global proc or infinite chaining",
+      "per_owner_scope": "Q8不同施放者合法同名持傷獨立結算，同一施放者遵守原刷新/疊加/去重/上限；原明定共享槽、取最高及特殊限制優先。",
       "control_probe_count": 32,
       "special_35A": {
-        "tier_gate": "I 出場/駐場傷，II+才有普通敵下一合法可改靶動作；不能以A直接追玩家默認覆蓋。B25敵方35A-I無誘導。",
-        "model_branch": "35A例外另需使用者裁決替身可被選靶/可承傷及HP與擊倒期限，保留正式誘導事件及退場；未裁決前不可聲稱該技能完整數值建模，採明示分支候選／敏感度，不增加一般召物HP、碰撞、護盾或必殺名單。"
+        "formal": "Q6 允許替身合法承傷及被擊倒；II+保留原合法誘導普通敵改靶，I不解鎖II；不作通用護盾或永久嘲諷。",
+        "batch3_variables": [
+          "替身HP",
+          "合法選靶",
+          "合法承傷及擊倒條件"
+        ],
+        "no_roster_inflation": true
       },
       "hard_control_numeric_start_candidate": {
         "dr_factors": [
@@ -289,13 +446,14 @@
         "rule": "候選；自上次有效硬控結束，無效/拒絕不延窗，不累加期限；0不延長。玩家B方案依使用者裁決才可使用。"
       },
       "role_specific_exceptions": [
-        "35A替身合法改靶／被擊倒",
-        "R之實際S攻擊來源是否仍合法可受傷；不自動轉owner",
-        "孤王角色守門及02A中心／13A回航錨實際幾何"
-      ]
+        "35A的HP及合法選靶/承傷/擊倒參數待3批；合法承傷及可擊倒本身已定",
+        "來源R實際合法S來源仍可受傷才可反傷，不改owner；通常召物Q5不可承傷",
+        "孤王角色守門照正式語義，02A中心／13A回航錨真幾何待驗"
+      ],
+      "player_control": "Q3/Q4已裁決：合法暈/凍可阻新主動，冷卻不停止，已合法段依原規則；固定玩家慢/純束地/推拉/嘲諷自然無效果、非Q；不把玩家視為普通敵，不讓該例外擴展處決或誘導。"
     },
-    "C_stage_time_settlement": {
-      "status": "研究候選，未裁決；非正式數值或引擎",
+    "stage_time_and_settlement": {
+      "status": "Q9–Q17、Q23機制正式裁決；上限、生成資料及40王個別時間由第3批研究；無正式配表。",
       "task": "07; E40必要入口",
       "stage_contract": {
         "count": 200,
@@ -307,54 +465,6 @@
         "ordinary_pool_and_first_stage": "正式40種及候選首次，依第3批平衡裁決",
         "authority": "每場固定有限預定個體ID；無玩家戰力動態縮放，不從渲染配額漏敵"
       },
-      "time_candidates": [
-        {
-          "id": "A",
-          "recommended": true,
-          "wave_policy": "planned_time_or_live_roster_empty_next_step",
-          "start_sec": 0,
-          "regular": {
-            "latest_planned_spawn_target_sec": 60,
-            "timeout_sec": 120
-          },
-          "boss": {
-            "spawn": "opening",
-            "latest_planned_spawn_target_sec": 90,
-            "timeout_sec": 180
-          }
-        },
-        {
-          "id": "B",
-          "recommended": false,
-          "wave_policy": "fixed_planned_time",
-          "start_sec": 0,
-          "regular": {
-            "latest_planned_spawn_target_sec": 45,
-            "timeout_sec": 120
-          },
-          "boss": {
-            "spawn": "opening",
-            "latest_planned_spawn_target_sec": 75,
-            "timeout_sec": 180
-          }
-        },
-        {
-          "id": "C",
-          "recommended": false,
-          "wave_policy": "planned_time_or_live_roster_empty_next_step",
-          "start_sec": 0,
-          "regular": {
-            "latest_planned_spawn_target_sec": 60,
-            "timeout_sec": 180
-          },
-          "boss": {
-            "spawn": "first_wave_clear_or_15_whichever_earlier_or_opening_if_no_wave",
-            "max_intro_sec": 15,
-            "latest_planned_spawn_target_sec": 90,
-            "timeout_sec": 180
-          }
-        }
-      ],
       "time_sensitivity": {
         "regular_timeout_sec": [
           90,
@@ -388,7 +498,7 @@
         },
         "regular_boss_count": 0,
         "boss_boss_count": 1,
-        "blocking_target": "僅預定一般與指定王本體；場駐召物及演出物不成必殺名單，35A可承傷資格依B線特例，不增加普通HP／主靶",
+        "blocking_target": "僅預定一般及指定王本體；一般召物與35A替身均非新增預定必殺；所有合法承傷/誘導仍照技能契約",
         "summons_and_pending_tails": "未終局前，已合法承諾且來源與目標仍合法者按原生命週期；終局後回收未來段，不依動畫延遲勝負"
       },
       "settlement": {
@@ -401,15 +511,6 @@
         ],
         "inclusive_deadline": true,
         "future_event_effect_after_terminal": false
-      },
-      "pause_lifecycle_recommendation": {
-        "pause_and_background": "freeze_logic_at_safe_tick_no_catchup",
-        "foreground": "resume_existing_memory_attempt",
-        "abandon_reload_before_result": "discard_local_attempt_no_progress_no_penalty",
-        "first_win": "unique_atomic_commit_attempt_stage_expected_progress_first_clear_week",
-        "retry": "new_attempt_id_legal_seed_policy_pending",
-        "future_schema": "not_decided",
-        "note": "待正式裁決，並非既有存檔功能"
       },
       "speed": {
         "unlock_story_first_clear": {
@@ -474,10 +575,27 @@
         "seconds": 83,
         "note": "前置文件讀取10:27開始、秒級未記；83秒僅為測例工作區間，整批由主協調計時"
       },
-      "completed_at": "2026-12-27T02:32:42.442049+00:00"
+      "completed_at": "2026-12-27T02:32:42.442049+00:00",
+      "timeline_candidate_values": {
+        "regular_timeout_initial_sec": 120,
+        "boss_timeout_initial_sec": 180,
+        "earliest_clear_sec": null,
+        "wave_count_interval_last_spawn_roster": "待研究",
+        "boss_arrival": "逐王依能力/特色/難度/敵群，選開局、波後、中段、末波或按生成進度/清場/時間，非統一固定時點",
+        "historical_comparison": "舊C 90/120/180及第二批提案均歷史對照，非正式配置"
+      },
+      "pause_lifecycle_formal": {
+        "pause_and_background": "freeze_logic_at_safe_tick_no_catchup",
+        "foreground": "resume_existing_memory_attempt",
+        "abandon_reload_before_result": "discard_local_attempt_no_progress_no_penalty",
+        "first_win": "unique_atomic_commit_attempt_stage_expected_progress_first_clear_week",
+        "retry": "new attempt, freshly sampled legal random outcomes; fixed stage roster count/boss/difficulty, no pity/adaptive reduction; research paired deterministic seeds separate",
+        "future_schema": "not_decided",
+        "note": "Q15–17、Q23已正式裁決；暫停/背景凍結、前景恢復、未完成主動退出關閉重載放棄、合法每次重抽、勝利立即唯一完整原子保存，無實質獎勵。正式交易schema待引擎實作。"
+      }
     },
-    "D_ui_projection": {
-      "status": "research_candidate_pending_external_and_user_decision",
+    "ui_projection": {
+      "status": "Q18–Q23正式裁決；150ms/10Hz為已採初始顯示設定可按實測調整，6/8、低於25%純視覺警示、戰後統計及原子保存已定。尚無正式UI或真機驗收。",
       "fixed": {
         "numeric_modes": [
           "full",
@@ -505,40 +623,6 @@
           400
         ],
         "speed_4_conditional": true
-      },
-      "candidate": {
-        "merge_display_ms": 150,
-        "merge_sensitivity_ms": [
-          100,
-          200
-        ],
-        "ordinary_hud_hz": 10,
-        "recent_portrait": 6,
-        "recent_landscape": 8,
-        "low_hp_visual_threshold": 0.25,
-        "number_lifetime_ms": [
-          450,
-          700
-        ],
-        "critical_notice_ms": [
-          60,
-          100
-        ],
-        "merge_key": [
-          "battle_id",
-          "target_id",
-          "damage_heal",
-          "side",
-          "display_time_bin"
-        ],
-        "round_after_sum": true,
-        "immediate": [
-          "player_hp",
-          "boss_spawn",
-          "death",
-          "control_start_end",
-          "terminal_result"
-        ]
       },
       "authority_fields": [
         "battle_id",
@@ -589,44 +673,43 @@
         "stage_lifecycle",
         "source_attribution"
       ],
-      "test_scope": "synthetic ledger projection only, no simulated gameplay, test 96 display combinations and 6 bar states"
+      "test_scope": "synthetic ledger projection only, no simulated gameplay, test 96 display combinations and 6 bar states",
+      "adopted_display_initial": {
+        "merge_display_ms": 150,
+        "merge_sensitivity_ms": [
+          100,
+          200
+        ],
+        "ordinary_hud_hz": 10,
+        "recent_portrait": 6,
+        "recent_landscape": 8,
+        "low_hp_visual_threshold": 0.25,
+        "number_lifetime_ms": [
+          450,
+          700
+        ],
+        "critical_notice_ms": [
+          60,
+          100
+        ],
+        "merge_key": [
+          "battle_id",
+          "target_id",
+          "damage_heal",
+          "side",
+          "display_time_bin"
+        ],
+        "round_after_sum": true,
+        "immediate": [
+          "player_hp",
+          "boss_spawn",
+          "death",
+          "control_start_end",
+          "terminal_result"
+        ],
+        "low_hp_visual_threshold_comparison": "at_or_below_0.25",
+        "other_presentation_detail_status": "浮字壽命、短提示、合併鍵等研究建議仍依後續4A/7/8驗證；非本次封版數值。"
+      }
     }
-  },
-  "batch3_variables": {
-    "calibrate": [
-      "stage enemy HP/attack/number/mix/weights/timing",
-      "type speed factors and contact gap/interval/attack coefficient",
-      "skill range unit scale and real lawful geometry",
-      "enemy per-skill cooldown/damage candidate adjustments and own attribute formula",
-      "player hard-control candidate applicability, resistance/diminishing window sensitivity after ruling",
-      "summon duration and applicable special target/HP after ruling",
-      "stage timeline candidate and cap sensitivity",
-      "spawn seed policy and player real-build samples"
-    ],
-    "required_metrics": [
-      "62 first-tier damaging skills naked first stage",
-      "four legal gear sets and mixed legal growth builds",
-      "all 80 enemy config gates preserved",
-      "clear/death elapsed distribution and true depletion",
-      "pending/alive/defeated conservation",
-      "empty field / ready no legal target fraction; spawn timing; eligible attack attempts",
-      "effect source/unique dead/terminal I, health/control/summon event correctness"
-    ],
-    "must_resolve_before_model_use": [
-      "select movement & basic candidate rules",
-      "player hard-control applicability and Q gate, summon special case and lifecycle",
-      "stage wave/timeout and same-time/terminal event priority",
-      "range unit candidate conversion and control/skill numeric inputs as study parameters"
-    ],
-    "not_run": true
-  },
-  "engine_only_technical": [
-    "fixed tick precision after measured tolerance; event queue/order stability; numeric geometry ray/shape collisions; authoritative spatial hashing and density costs; persistent atomic save and replay keys; Canvas/WebGL rendering and mobile viewport, UI controls"
-  ],
-  "later_acceptance": [
-    "legal source event parity between 1/2/3 and conditional 4 speeds",
-    "real dense crowd/device/Safari efficiency and clipping legibility",
-    "4A required-effect readability on dark/light backgrounds; UI and sound never alter authoritative events",
-    "save/retry/foreground/background unique terminal transaction; no unauthorized rewards or resumed local run"
-  ]
+  }
 }
