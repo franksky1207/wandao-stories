@@ -59,3 +59,24 @@
 .audio-audit-bar .primary-button{flex:0 0 auto;padding:9px 12px;font-size:12px}
 .audio-audit-bar .field-note{margin:0;font-size:10px}
 .audio-audit-result{white-space:pre-wrap;overflow-wrap:anywhere;max-height:390px;overflow:auto;border:1px solid #415751;background:#0f191d;border-radius:7px;padding:11px;color:#d2eade;font:11px/1.5 ui-monospace,monospace}
+/* The common audition path is deliberately compact. Searchable lists and engineering controls stay available on demand. */
+.audio-simple-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.audio-simple-choice{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px;padding:11px;background:#111d24;border:1px solid #3b5353;border-radius:8px}
+.audio-simple-choice .audio-field{font-size:12px}
+.audio-simple-choice .audio-field select{font-size:12px;min-height:38px}
+.audio-simple-choice button{min-height:38px;min-width:70px;padding:7px 9px;white-space:nowrap;font-size:11px}
+.audio-terminal-preview{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:10px 12px;border:1px solid #7b7157;border-radius:8px;background:#272b26}
+.audio-terminal-label strong,.audio-terminal-label span{display:block}
+.audio-terminal-label strong{font-size:13px;color:var(--gold);margin-bottom:4px}
+.audio-terminal-label span{font-size:11px;color:var(--muted);line-height:1.45}
+.audio-terminal-actions{display:flex;gap:8px;align-items:center}
+.audio-terminal-actions button{font-size:12px;padding:9px 13px;white-space:nowrap}
+#audio-preview-win{border-color:#93805a;color:#f0d89d;background:#3a382c}
+#audio-preview-loss{border-color:#76616a;color:#e7bbbd;background:#322932}
+.audio-mixer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.audio-sfx-settings{grid-template-columns:repeat(4,minmax(0,1fr))}
+.audio-diagnostics:not([open])>summary{margin-bottom:0}
+.audio-diagnostics[open]>.audio-pool-controls{padding-top:10px;margin-top:10px}
+.audio-diagnostics[open]>.audio-section-heading{margin-top:17px}
+@media(max-width:1020px){.audio-simple-choices{grid-template-columns:1fr}.audio-simple-choice button{min-width:80px}.audio-sfx-settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:525px){.audio-terminal-preview{align-items:stretch;flex-direction:column}.audio-terminal-actions button{flex:1}.audio-simple-choice button{min-height:42px}.audio-simple-choice .audio-field select{min-height:42px}.audio-mixer{grid-template-columns:1fr 1fr}.audio-mixer .mute-control{grid-column:1/-1}}

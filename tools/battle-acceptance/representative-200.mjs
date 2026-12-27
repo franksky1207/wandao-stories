@@ -1,0 +1,37 @@
+// 200 distinct representative archived legal inputs (no cache/no random retries).
+// Historical strict proof preferred; .0125 candidate preferred; tie break by archive CPU then input SHA.
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import crypto from 'node:crypto'; import assert from 'node:assert/strict';
+import {fileURLToPath, pathToFileURL} from 'node:url'; import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'; import {performance} from 'node:perf_hooks';
+const root=path.resolve(process.argv[2]??fileURLToPath(new URL('../../',import.meta.url))), out=process.argv[3]??path.join(root,'research/art/battle-8-followup/representative-200.json'), imp=p=>import(pathToFileURL(p).href), r=path.join(root,'research/balance-model/off-campus-v2'), eng=path.join(root,'src/battle/engine'), ed=path.join(r,'study3-bf/endgame'), final=path.join(ed,'final-c');
+const C=await imp(path.join(eng,'catalog.mjs')), M=await imp(path.join(eng,'model.mjs')), F=await imp(path.join(eng,'formal-stages.mjs')), H=await imp(path.join(r,'catalog.mjs'));
+const read=p=>JSON.parse(p.endsWith('.gz')?zlib.gunzipSync(fs.readFileSync(p)):fs.readFileSync(p,'utf8')), jsonl=s=>s.trim().split('\n').map(JSON.parse), sha=v=>crypto.createHash('sha256').update(H.stableJSON(v)).digest('hex');
+const modelHash=C.modelFingerprint(), sourceHash=C.sourceFingerprint;
+function run(j){
+ const t=performance.now(),cpu=process.threadCpuUsage(), result=M.simulateBattle({player:j.player,encounter:F.buildFormalEncounter(j.stage),params:j.params,seed:j.seed,mode:'minimal'}), used=process.threadCpuUsage(cpu);
+ return {stage:j.stage,where:j.where,strict:j.strict,seed:j.seed,step:j.step,player:j.player,params:j.params,originalInputHash:j.originalInputHash,originalModelHash:j.originalModelHash,originalSourceHash:j.originalSourceHash,comparison:j.comparison,current:{outcome:result.outcome,reason:result.reason,time:result.time,hp:result.playerHp,maxHp:result.playerMaxHp,counts:result.counts,stats:{events:result.stats.events,peakAlive:result.stats.peakAlive,peakPending:result.stats.peakPending},authorityDigest:result.authorityDigest,fingerprints:result.fingerprints,cpuMs:(used.user+used.system)/1000,wallMs:performance.now()-t},sameDigest:result.authorityDigest===j.comparison.digest,win:result.outcome==='win'&&result.reason==='all-planned-dead'&&result.playerHp>0&&result.counts.planned===result.counts.spawned&&result.counts.planned===result.counts.killed};
+}
+if(!isMainThread){for(const j of workerData.jobs){try{parentPort.postMessage(run(j));}catch(e){parentPort.postMessage({stage:j.stage,error:e.stack??String(e),job:j});}}}
+else{
+ const mixed=read(path.join(final,'mixed-coverage.json.gz')), before=read(path.join(ed,'evidence.json.gz')), builds={...read(path.join(r,'study3-bf/builds-v3.json')),...read(path.join(ed,'career-builds.json'))};
+ const oldRows=[...jsonl(read(path.join(final,'balanced-evidence.json.gz'))['results.jsonl']),...jsonl(read(path.join(final,'casual-evidence.json.gz'))['results.jsonl']),...Object.entries(before.runs).filter(([k])=>k.includes('endgame-C-ultimate-p1')).flatMap(([,v])=>v.rows)];
+ const indexed=new Map(oldRows.map(row=>[row.inputHash,row])); const patched=new Map(jsonl(read(path.join(final,'13a-regression-evidence.json.gz'))['13a-regression-results.jsonl']).map(row=>[row.inputHash,row]));
+ const strict=new Map(mixed.strictCoverage.rows), jobs=[];
+ for(const [stage,proofs] of mixed.effectiveCoverage.rows){
+  let isStrict=strict.has(stage), opts=(strict.get(stage)??proofs).map(p=>({p,old:indexed.get(p.oldInputHash),prior:patched.get(p.inputHash)??indexed.get(p.oldInputHash)}));
+  assert.ok(opts.every(x=>x.old&&x.prior));
+  opts.sort((a,b)=>(a.p.step===.0125?0:1)-(b.p.step===.0125?0:1)||(a.old.cpuMs??Infinity)-(b.old.cpuMs??Infinity)||a.p.inputHash.localeCompare(b.p.inputHash));
+  const {p,old,prior}=opts[0],player=old.player??builds[old.build],encounter=F.buildFormalEncounter(stage),params={...H.defaultParams,...F.formalParams,...(old.params??{}),step:old.step};
+  assert.ok(player); assert.equal(old.stage,stage); assert.deepEqual(old.variant??{},{}); assert.equal(old.outcome,'win'); assert.equal(H.paramsFingerprint(params),old.paramsHash,'archived params mismatch at '+stage);
+  const oldInputHash=sha({version:H.modelVersion,sourceFingerprint:old.sourceHash,modelHash:old.modelHash,player,encounter,params,seed:old.seed,mode:'formal',rngVersion:H.RNG_VERSION});
+  assert.equal(oldInputHash,old.inputHash,'archive input mismatch at '+stage); assert.equal(prior.authorityDigest,p.authorityDigest); assert.equal(prior.outcome,'win'); assert.equal(prior.inputHash,p.inputHash); assert.equal(prior.paramsHash,old.paramsHash);
+  jobs.push({stage,where:p.where,strict:isStrict,seed:old.seed,step:old.step,player,params,originalInputHash:oldInputHash,originalModelHash:old.modelHash,originalSourceHash:old.sourceHash,comparison:{inputHash:prior.inputHash,modelHash:prior.modelHash,digest:prior.authorityDigest,outcome:prior.outcome,time:prior.time,hp:prior.hp,reason:prior.reason,counts:prior.counts},estimate:old.cpuMs??500});
+ }
+ assert.deepEqual(jobs.map(x=>x.stage),Array.from({length:200},(_,i)=>i+1));assert.equal(jobs.filter(x=>x.strict).length,196);
+ const workers=Number(process.env.WORKERS??2);assert.ok([1,2].includes(workers));const assignments=Array.from({length:workers},()=>({jobs:[],cost:0}));
+ for(const j of jobs.toSorted((a,b)=>b.estimate-a.estimate)){assignments.sort((a,b)=>a.cost-b.cost);assignments[0].jobs.push(j);assignments[0].cost+=j.estimate;}
+ let report={schema:'representative-200-new-runtime-v1',scope:'200 deterministic independent per-stage runs of new authority; archived legal build/seed/precision; not career replay, not population confidence, historical strict not a current convergence proof',baseline:process.env.BASELINE??'b4acc31a271ab36cf54d1bf82f469f0ec0c51a6e',node:process.version,modelHash,sourceHash,workers,estimatedHistoricalCpuMs:assignments.map(a=>a.cost),rows:[],summary:null};let start=performance.now();fs.mkdirSync(path.dirname(out),{recursive:true});
+ function checkpoint(){const total=report.rows.length,wins=report.rows.filter(x=>x.win).length,same=report.rows.filter(x=>x.sameDigest).length,errors=report.rows.filter(x=>x.error).map(x=>x.stage);report.summary={total,wins,sameDigest:same,differences:report.rows.filter(x=>!x.sameDigest&&!x.error).map(x=>x.stage),errors,strictHistorical:report.rows.filter(x=>x.strict).length,stepCounts:Object.fromEntries([.0125,.00625,.025,.05].map(s=>[s,report.rows.filter(x=>x.step===s).length])),cpuMs:report.rows.reduce((n,x)=>n+(x.current?.cpuMs??0),0),wallMs:performance.now()-start};fs.writeFileSync(out+'.tmp',JSON.stringify(report));fs.renameSync(out+'.tmp',out);if(total%10===0||total===200)console.log(JSON.stringify(report.summary));}
+ console.log('historical selected estimate',report.estimatedHistoricalCpuMs,'steps',jobs.reduce((a,x)=>(a[x.step]=(a[x.step]??0)+1,a),{}),'model',modelHash,'source',sourceHash);checkpoint();
+ await Promise.all(assignments.map(a=>new Promise((resolve,reject)=>{const w=new Worker(new URL(import.meta.url),{workerData:{jobs:a.jobs},argv:process.argv.slice(2)});w.on('message',row=>{report.rows.push(row);checkpoint();});w.on('error',reject);w.on('exit',n=>n?reject(Error('worker exit '+n)):resolve());})));
+ report.rows.sort((a,b)=>a.stage-b.stage);checkpoint();if(report.rows.length!==200||report.summary.errors.length||report.summary.wins!==200||report.summary.sameDigest!==200)process.exitCode=1;
+}

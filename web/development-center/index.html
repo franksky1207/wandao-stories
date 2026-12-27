@@ -32,8 +32,9 @@
         <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag">第7批</span></a>
       </nav>
       <section id="profile-browser" class="profile-browser" hidden>
-        <button type="button" class="profile-toggle mobile-only" id="profile-toggle" aria-expanded="true" aria-controls="profile-controls">效果瀏覽 <span id="profile-total-mobile">—</span><span>⌄</span></button>
+        <button type="button" class="profile-toggle mobile-only" id="profile-toggle" aria-expanded="true" aria-controls="profile-controls">進階搜尋 <span id="profile-total-mobile">—</span><span>⌄</span></button>
         <div id="profile-controls">
+          <details class="advanced-catalog" id="advanced-catalog"><summary>進階搜尋及篩選</summary>
           <div class="section-eyebrow">效果庫 <span class="count" id="profile-total">—</span></div>
           <label class="search-box" for="effect-search"><span aria-hidden="true">⌕</span><input id="effect-search" type="search" placeholder="搜尋技能、道具、編號…" autocomplete="off"><span class="search-shortcut">/</span></label>
           <div class="filter-grid">
@@ -45,6 +46,7 @@
           </div>
           <div class="result-banner"><span id="filter-result-count">—</span><button type="button" class="link-button" id="reset-filters">清除篩選</button></div>
           <div id="effect-list" class="effect-list" role="list" aria-label="可預覽效果列表"></div>
+          </details>
         </div>
       </section>
       <footer class="sidebar-foot"><span class="status-dot"></span> 獨立開發環境 · 不讀寫玩家存檔</footer>
@@ -93,12 +95,20 @@
           <div><div class="eyebrow">04 / BATTLE PRESENTATION</div><h1>戰鬥特效工作室</h1></div>
           <span class="demo-badge">隔離合成事件 · 非正式引擎</span>
         </div>
+        <section class="quick-effects" aria-label="選擇特效">
+          <div class="quick-effects-heading"><strong>選擇要看的效果</strong><span>依學院、能力及階級選擇，預覽會套用代表情境。</span></div>
+          <div class="quick-effects-grid">
+            <label><span>1．學院</span><select id="quick-school"></select></label>
+            <label><span>2．技能／道具</span><select id="quick-ability"></select></label>
+            <label><span>3．階級</span><select id="quick-tier"></select></label>
+          </div>
+        </section>
         <div class="selection-title"><div class="selected-identity"><span id="active-effect-id" class="id-badge">—</span><h2 id="active-effect-name">選擇效果</h2></div><span id="active-effect-kind" class="subnote">正式效果配置</span></div>
-        <div class="studio-grid">
+        <div class="studio-grid inspector-hidden">
           <section class="scene-column" aria-label="戰鬥畫面與播放控制">
             <div class="stage-toolbar">
               <div class="stage-scene"><span class="status-dot"></span><span id="scene-name">載入場景資料…</span></div>
-              <div class="stage-toolbar-actions"><button type="button" id="toggle-inspector" class="small-button" aria-expanded="true" aria-controls="inspector">參數 <span aria-hidden="true">⌁</span></button><button type="button" id="fullscreen-button" class="small-button" title="放大戰場" aria-label="放大戰場">⛶</button></div>
+              <div class="stage-toolbar-actions"><button type="button" id="toggle-inspector" class="small-button" aria-expanded="false" aria-controls="inspector">進階設定 <span aria-hidden="true">⌁</span></button><button type="button" id="fullscreen-button" class="small-button" title="放大戰場" aria-label="放大戰場">⛶</button></div>
             </div>
             <div class="battle-frame" id="battle-frame">
               <canvas id="battle-canvas" width="700" height="700" aria-label="正方形戰場特效畫面"></canvas>
@@ -121,9 +131,9 @@
             <p id="studio-alert" class="status-note" role="status" aria-live="polite"></p>
           </section>
 
-          <aside id="inspector" class="inspector" aria-label="參數與資訊">
-            <div class="inspector-heading"><span>場景及效果參數</span><span>INSPECTOR</span></div>
-            <details open class="inspector-section">
+          <aside id="inspector" class="inspector" aria-label="參數與資訊" hidden>
+            <div class="inspector-heading"><span>進階場景及效果參數</span><span>INSPECTOR</span></div>
+            <details class="inspector-section">
               <summary>顯示配置 <span>01</span></summary>
               <div class="parameter-grid">
                 <label>特效品質<select id="quality"><option value="full">完整</option><option value="standard" selected>標準（預設）</option><option value="minimal">精簡</option></select></label>
@@ -133,7 +143,7 @@
               </div>
               <p class="field-note">品質僅縮減裝飾，必要作用線與合法事件保留。4× 此處僅呈現，不代表正式解鎖。</p>
             </details>
-            <details open class="inspector-section">
+            <details class="inspector-section">
               <summary>場景素材 <span>02</span></summary>
               <div class="parameter-grid stacked">
                 <label>背景<select id="background-select"><option>資料載入中…</option></select></label>
@@ -143,7 +153,7 @@
               </div>
               <p class="field-note">此處切換正式圖片；圖片大小、地錨點依戰鬥美術配置。按需載入當前使用資產。</p>
             </details>
-            <details open class="inspector-section">
+            <details class="inspector-section">
               <summary>測試情境 <span>03</span></summary>
               <div class="parameter-grid">
                 <label>情境<select id="variant"><option value="normal">標準</option><option value="miss">未命中</option><option value="boss">魔王</option><option value="earlyDeath">提早死亡</option><option value="wall">邊界</option><option value="solo">單一目標</option></select></label>
@@ -154,7 +164,7 @@
               <div class="combination-box"><div><span>多效果組合</span><button type="button" class="link-button" id="clear-combination">清除</button></div><div id="combination-list" class="combination-list">尚未加入效果</div><button type="button" id="play-combination" class="secondary-button" disabled>播放組合</button></div>
               <p class="field-note">使用預先建立的合法合成事件樣本，不產生真正傷害結算。只提供該效果配置明示的合法情境。未證明的觸發僅示意必要資訊，不虛構正式事件。</p>
             </details>
-            <details open class="inspector-section">
+            <details class="inspector-section">
               <summary>效果資訊 <span>04</span></summary>
               <div class="profile-detail" id="profile-detail">選擇一個效果以查看權威來源及模組。</div>
             </details>
@@ -169,13 +179,13 @@
 
       <section id="audio-view" class="view pending-view" hidden>
         <div class="eyebrow">06 / AUDIO WORKSPACE</div><h1>音訊工作室</h1>
-        <div class="release-note audio-intro"><span class="release-icon">♫</span><div><strong>正式共用音訊模組・隔離試聽</strong><p>完整10首正式BGM、共用戰鬥音效與混播診斷。本頁所有播放、音量、靜音、速度、循環、優先權、音槽及重要音效壓低均使用同一套正式音訊模組；僅音訊演出測試，不是戰鬥引擎或勝負判定。</p></div></div>
+        <div class="release-note audio-intro"><span class="release-icon">♫</span><div><strong>選音樂或音效，直接試聽</strong><p>10首一般／魔王戰鬥音樂與42個共用音效。勝敗提示可單獨試聽；混音及驗收工具在進階設定。</p></div></div>
         <div id="bgm-library" class="bgm-library"><p class="subnote">進入此頁後才載入正式音訊索引；不自動播放。</p></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
       </section>
       <section id="battle-view" class="view pending-view battle-workshop-view" hidden>
         <div class="eyebrow">07 / AUTHORITATIVE COMBAT</div><h1>戰鬥測試中心</h1>
-        <div class="release-note"><span class="release-icon">◎</span><div><strong>唯一正式戰鬥引擎 · 開發隔離場次</strong><p>依正式C關卡與合法養成構築，畫面由實際權威事件及即時快照驅動；此入口不讀寫正式玩家存檔，不會授予通關、週次、資源或其他養成獎勵。4倍正式開放及第8批全面驗收另有條件。</p></div></div>
+        <div class="release-note"><span class="release-icon">◎</span><div><strong>選關卡與角色戰力，直接挑戰</strong><p>使用正式戰鬥規則，測試結果不影響正式玩家存檔。需要自訂時再開啟進階設定；4倍暫未開放。</p></div></div>
         <div id="live-battle-workshop" class="battle-live-workshop"><p class="subnote">本頁按需讀取正式引擎與素材配置，不會在首頁執行戰鬥。</p></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
       </section>

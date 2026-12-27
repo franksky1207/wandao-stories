@@ -4,24 +4,39 @@ const initial=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c
 const encoder=new TextEncoder();
 const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
 const bytes=input=>typeof input==='string'?encoder.encode(input):input instanceof ArrayBuffer?new Uint8Array(input):ArrayBuffer.isView(input)?new Uint8Array(input.buffer,input.byteOffset,input.byteLength):(()=>{throw TypeError('Expected UTF-8 string or bytes')})();
-export function sha256(input){
- const data=bytes(input),length=data.length,padded=new Uint8Array(Math.ceil((length+9)/64)*64);
- padded.set(data);padded[length]=128;
- const dv=new DataView(padded.buffer), bits=length*8;
- dv.setUint32(padded.length-8,Math.floor(bits/2**32));dv.setUint32(padded.length-4,bits>>>0);
- const h=Uint32Array.from(initial),w=new Uint32Array(64);
- for(let off=0;off<padded.length;off+=64){
-  for(let i=0;i<16;i++)w[i]=dv.getUint32(off+i*4);
-  for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=(w[i-16]+(rotr(x,7)^rotr(x,18)^(x>>>3))+w[i-7]+(rotr(y,17)^rotr(y,19)^(y>>>10)))>>>0;}
-  let [a,b,c,d,e,f,g,j]=h;
-  for(let i=0;i<64;i++){const t1=(j+(rotr(e,6)^rotr(e,11)^rotr(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0,t2=((rotr(a,2)^rotr(a,13)^rotr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;j=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
-  h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=j;
- }
- const out=new Uint8Array(32),view=new DataView(out.buffer);for(let i=0;i<8;i++)view.setUint32(i*4,h[i]);return out;
+// Process each block immediately; preserve exact UTF-8 byte sequence and digest.
+// Retain only one partial block per digest, not the full authority log.
+function compress(h,w,dv,off=0){
+ for(let i=0;i<16;i++)w[i]=dv.getUint32(off+i*4);
+ for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=(w[i-16]+(rotr(x,7)^rotr(x,18)^(x>>>3))+w[i-7]+(rotr(y,17)^rotr(y,19)^(y>>>10)))>>>0;}
+ let [a,b,c,d,e,f,g,j]=h;
+ for(let i=0;i<64;i++){const t1=(j+(rotr(e,6)^rotr(e,11)^rotr(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0,t2=((rotr(a,2)^rotr(a,13)^rotr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;j=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+ h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=j;
 }
 export const hex=arr=>Array.from(arr,v=>v.toString(16).padStart(2,'0')).join('');
 export function createHash(algorithm){
  if(algorithm!=='sha256')throw Error('Only SHA-256 is supported');
- const chunks=[];let len=0,done=false;
- return {update(input){if(done)throw Error('Digest already called');const b=bytes(input).slice();chunks.push(b);len+=b.length;return this;},digest(encoding){if(done)throw Error('Digest already called');done=true;const b=new Uint8Array(len);let off=0;for(const chunk of chunks){b.set(chunk,off);off+=chunk.length;}const result=sha256(b);if(encoding===undefined)return result;if(encoding==='hex')return hex(result);throw Error('Unsupported digest encoding');}};
+ const h=Uint32Array.from(initial),w=new Uint32Array(64),partial=new Uint8Array(64),pv=new DataView(partial.buffer);
+ let len=0,used=0,done=false;
+ return {
+  update(input){
+   if(done)throw Error('Digest already called');
+   const b=bytes(input);len+=b.length;let off=0;
+   if(used){const n=Math.min(64-used,b.length);partial.set(b.subarray(0,n),used);used+=n;off=n;
+    if(used===64){compress(h,w,pv);used=0;}else return this;
+   }
+   if(off+64<=b.length){const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);for(;off+64<=b.length;off+=64)compress(h,w,dv,off);}
+   if(off<b.length){partial.set(b.subarray(off),0);used=b.length-off;}
+   return this;
+  },
+  digest(encoding){
+   if(done)throw Error('Digest already called');done=true;
+   partial[used++]=128;partial.fill(0,used);
+   if(used>56){compress(h,w,pv);partial.fill(0);}
+   const bits=len*8;pv.setUint32(56,Math.floor(bits/2**32));pv.setUint32(60,bits>>>0);compress(h,w,pv);
+   const result=new Uint8Array(32),view=new DataView(result.buffer);for(let i=0;i<8;i++)view.setUint32(i*4,h[i]);
+   if(encoding===undefined)return result;if(encoding==='hex')return hex(result);throw Error('Unsupported digest encoding');
+  }
+ };
 }
+export function sha256(input){return createHash('sha256').update(input).digest();}

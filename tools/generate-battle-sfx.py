@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild original deterministic procedural sound effects; no samples or music."""
+"""Rebuild original deterministic procedural sound effects; no sampled material or third-party melodies."""
 import hashlib,json,math,wave,pathlib,sys
 import numpy as np
 ROOT=pathlib.Path(__file__).resolve().parent.parent
@@ -36,13 +36,30 @@ def synth(fam,v,dur,seed):
  elif fam==19:y=.7*tone(122,47,6)+.55*bp(300,3900)*np.exp(-10*x)
  elif fam==20:y=.65*bp(180,2600)*np.exp(-5*x)+.3*tone(310,70,4,1.4)
  elif fam==21:y=.55*tone(90,58,1,2)+.25*reson(172,2)+.3*bp(90,1600)*pulse(.55,.38)
- elif fam==22:y=.55*tone(420,840,2)+.30*reson(1150,4)+.12*bp(700,3000)*pulse(.05,.1)
- elif fam==23:y=.65*tone(620,125,2,1)+.18*reson(170,4)+.2*bp(240,2800)*pulse(.12,.1)
+ elif fam in (22,23):
+  # Original brief UI fanfare/stinger, intentionally unrelated to pre-existing works.
+  # Layered partials and independently articulated motif notes; no samples.
+  y=np.zeros(n)
+  def note(f,start,hold,level,bright):
+   tt=t-start;active=(tt>=0)&(tt<hold);u=np.maximum(tt,0.0)
+   env=np.minimum(1,u/.013)*np.minimum(1,np.maximum(hold-u,0)/.11)*np.exp(-.90*u)
+   harmonic=np.sin(2*np.pi*f*u)+(.36 if bright else .17)*np.sin(2*np.pi*f*2*u)+(.18 if bright else .07)*np.sin(2*np.pi*f*3*u)
+   return level*harmonic*env*active
+  # Bright ascending, staggered arpeggio -> wide resolving major chord.
+  # Loss: lower descending, dark sustained minor harmony with a dry bass accent.
+  if fam==22:
+   for f,start,hold,lev in [(440,.04,.25,.48),(554.37,.23,.27,.52),(659.25,.45,.31,.56),(830.61,.67,.30,.48),(880,.90,.66,.58),(554.37,.92,.56,.24),(659.25,.93,.56,.30),(220,.92,.62,.32)]:
+    y+=note(f,start,hold,lev,True)
+   y+=.09*bp(900,5200)*pulse(.045,.025)+.06*bp(1300,6200)*pulse(.59,.05)
+  else:
+   for f,start,hold,lev in [(349.23,.04,.34,.58),(277.18,.29,.35,.58),(207.65,.57,.54,.63),(138.59,.59,.62,.33),(82.41,.57,.70,.52)]:
+    y+=note(f,start,hold,lev,False)
+   y+=.13*bp(80,620)*pulse(.49,.035)
  else:y=.55*tone(1000,580,5,1)+.28*reson(1900,7)+.1*bp(900,5000)*pulse(.04,.06)
  # transient room and tail are synthesized from same waveform, not sampled.
  y+=.08*np.roll(y,int(SR*.013))
  fade_in=np.minimum(1,t/.003);fade_out=np.minimum(1,(dur-t)/.016);y*=fade_in*fade_out
- peak=np.max(np.abs(y));target=.48 if fam<19 else .61;y*=target/max(peak,1e-9)
+ peak=np.max(np.abs(y));target=.80 if fam in (22,23) else .48 if fam<19 else .61;y*=target/max(peak,1e-9)
  q=np.round(np.clip(y,-1,1)*32767).astype('<i2');q[0]=q[-1]=0;return q
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def generate():
@@ -52,7 +69,7 @@ def generate():
    dur=[.22,.13,.16,.21,.29,.25,.28,.25,.34,.25,.31,.36,.24,.29,.30,.36,.43,.30][i-1]*(1+(.23 if v else 0))
    sounds.append(save(fam+'-'+('a' if v==0 else 'b'),fam,name,i,v,dur))
  for i,name in enumerate(global_cues,1):
-  sounds.append(save(f'G{i:02d}',f'G{i:02d}',name,18+i,0,[.24,.28,.72,.66,.62,.18][i-1]))
+  sounds.append(save(f'G{i:02d}',f'G{i:02d}',name,18+i,0,[.24,.28,.72,1.60,1.32,.18][i-1]))
  doc={'schemaVersion':1,'scope':'全遊戲共用音訊／目前戰鬥初始42首原創非音樂音效','generator':'tools/generate-battle-sfx.py','license':'自行程式合成；無第三方錄音／旋律／外部素材','sounds':sounds}
  (OUTPUT/'sound-index.json').write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
 def save(id,family,name,fam,v,dur):

@@ -1,0 +1,1699 @@
+{
+  "scope": "B4acc31 exact source; scoped performance and parity probes, not mobile/browser FPS or 4x unlock.",
+  "runtime": {
+    "before": {
+      "outcome": "win",
+      "time": 33.3,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "fingerprints": {
+        "input": "485578454e3d1cf01f8e702b84f598191e067c9a04944e545d1d2ca0382c52d8"
+      },
+      "peakAlive": 17,
+      "peakPending": 732,
+      "events": 90657,
+      "collisionQueries": 88036,
+      "queuePeak": 732,
+      "profile": {
+        "queuePush": 23.942740000035883,
+        "queuePop": 49.709245000007286,
+        "spawn": 6.587686000000758,
+        "castSkill": 151.49053500004266,
+        "itemHook": 446.8820319999868,
+        "ready": 327.27118699997754,
+        "damage": 570.9392850000122,
+        "skill": 1609.3260969999465,
+        "item": 168.53019100003166,
+        "motion": 1395.7428820000569,
+        "observe": 1.5166819999958534
+      },
+      "wallMs": 4094.923939,
+      "cpuMs": 8021.981,
+      "memBefore": {
+        "rss": 90288128,
+        "heapTotal": 39747584,
+        "heapUsed": 24781968,
+        "external": 11345976,
+        "arrayBuffers": 212659
+      },
+      "memAfter": {
+        "rss": 372531200,
+        "heapTotal": 270139392,
+        "heapUsed": 150128400,
+        "external": 22776437,
+        "arrayBuffers": 18870308
+      },
+      "processMaxRSSKB": 377904
+    },
+    "after": {
+      "outcome": "win",
+      "time": 33.3,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "fingerprints": {
+        "input": "485578454e3d1cf01f8e702b84f598191e067c9a04944e545d1d2ca0382c52d8"
+      },
+      "peakAlive": 17,
+      "peakPending": 732,
+      "events": 90657,
+      "collisionQueries": 88036,
+      "queuePeak": 732,
+      "profile": {
+        "queuePush": 24.739697000021806,
+        "queuePop": 62.1274570000478,
+        "spawn": 6.079131999999845,
+        "castSkill": 166.35140100001172,
+        "itemHook": 509.9271549999221,
+        "ready": 366.02613100002145,
+        "damage": 658.222854000016,
+        "skill": 1783.8248189998785,
+        "item": 218.28869399999803,
+        "motion": 1552.107153999952,
+        "observe": 2.0250060000162193
+      },
+      "wallMs": 4284.7167070000005,
+      "cpuMs": 8070.272,
+      "memBefore": {
+        "rss": 92717056,
+        "heapTotal": 42369024,
+        "heapUsed": 24730968,
+        "external": 11345976,
+        "arrayBuffers": 212659
+      },
+      "memAfter": {
+        "rss": 325992448,
+        "heapTotal": 243990528,
+        "heapUsed": 118121600,
+        "external": 4359481,
+        "arrayBuffers": 453352
+      },
+      "processMaxRSSKB": 335412
+    }
+  },
+  "hashOnlyFullDraw": {
+    "before": {
+      "scope": "actual full stage198 authority + bridge + 360x360 Canvas (no bitmap art; audio dispatch counted, not WebAudio decoding; fixed 60Hz partition, not measured device FPS)",
+      "revision": "before",
+      "speed": 3,
+      "draw": true,
+      "stage": 198,
+      "seed": 1498946282,
+      "outcome": "win",
+      "time": 33.3,
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "playerHp": 1992.7556981467446,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "authorityEvents": 90657,
+      "peakAlive": 17,
+      "queuePeak": 732,
+      "profile": {
+        "queuePush": 31.570530000157305,
+        "queuePop": 87.74911299989617,
+        "spawn": 11.893434000005072,
+        "castSkill": 183.17732900010014,
+        "itemHook": 787.4369069997047,
+        "ready": 435.2730240000892,
+        "damage": 1177.1849399999337,
+        "skill": 3852.8564489999553,
+        "item": 555.3884800001033,
+        "motion": 1873.211307000107,
+        "observe": 1.5254820001136977
+      },
+      "batches": 666,
+      "presentationEvents": 70219,
+      "audioEvents": 70132,
+      "engineMs": 7455.211088000065,
+      "snapshotMs": 72.25943499992741,
+      "bridgeMs": 32055.979948000055,
+      "drawMs": 24498.754067999977,
+      "drawCalls": 666,
+      "bridgeExcludingDrawMs": 7557.225880000078,
+      "wallMs": 39595.250081,
+      "cpuMs": 46023.451,
+      "frameMedianMs": 52.07947499999864,
+      "frameP95Ms": 120.49987700000202,
+      "frameOver16": 650,
+      "peakRssKiB": 1779816,
+      "memBefore": {
+        "rss": 102060032,
+        "heapTotal": 33624064,
+        "heapUsed": 18331136,
+        "external": 4134386,
+        "arrayBuffers": 212711
+      },
+      "memAfter": {
+        "rss": 1822400512,
+        "heapTotal": 297816064,
+        "heapUsed": 60365440,
+        "external": 22764076,
+        "arrayBuffers": 18842361
+      },
+      "status": {
+        "active": true,
+        "paused": false,
+        "finished": true,
+        "category": "general",
+        "time": 33.3,
+        "speed": 1,
+        "stats": {
+          "consumed": 70219,
+          "visualEvents": 71213,
+          "audioEvents": 70132,
+          "ignored": 0,
+          "geometryUnavailable": 86,
+          "errors": 0,
+          "terminalCount": 1
+        },
+        "renderer": {
+          "playing": false,
+          "paused": false,
+          "completed": false,
+          "time": 33.3,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 852,
+          "activeDecorations": 0,
+          "visibleNumbers": 33,
+          "eventsRendered": 70335,
+          "peakEffects": 1780,
+          "peakDecorations": 180,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 0,
+          "cacheLimit": 24
+        }
+      }
+    },
+    "after": {
+      "scope": "actual full stage198 authority + bridge + 360x360 Canvas (no bitmap art; audio dispatch counted, not WebAudio decoding; fixed 60Hz partition, not measured device FPS)",
+      "revision": "after",
+      "speed": 3,
+      "draw": true,
+      "stage": 198,
+      "seed": 1498946282,
+      "outcome": "win",
+      "time": 33.3,
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "playerHp": 1992.7556981467446,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "authorityEvents": 90657,
+      "peakAlive": 17,
+      "queuePeak": 732,
+      "profile": {
+        "queuePush": 50.472693999210605,
+        "queuePop": 96.77022699944791,
+        "spawn": 12.769107000014628,
+        "castSkill": 212.11934399987513,
+        "itemHook": 883.5366230005966,
+        "ready": 510.33402099995874,
+        "damage": 1373.0236270000023,
+        "skill": 4466.942484999643,
+        "item": 596.66551300016,
+        "motion": 2161.016072999955,
+        "observe": 1.4130720000248402
+      },
+      "batches": 666,
+      "presentationEvents": 70219,
+      "audioEvents": 70132,
+      "engineMs": 8345.300866999994,
+      "snapshotMs": 122.56183999999325,
+      "bridgeMs": 34042.147545000036,
+      "drawMs": 24905.375728999985,
+      "drawCalls": 666,
+      "bridgeExcludingDrawMs": 9136.771816000051,
+      "wallMs": 42521.69691,
+      "cpuMs": 48825.665,
+      "frameMedianMs": 56.87172400000054,
+      "frameP95Ms": 124.84707200000048,
+      "frameOver16": 659,
+      "peakRssKiB": 1761356,
+      "memBefore": {
+        "rss": 102531072,
+        "heapTotal": 32837632,
+        "heapUsed": 17853928,
+        "external": 4134706,
+        "arrayBuffers": 213031
+      },
+      "memAfter": {
+        "rss": 1803628544,
+        "heapTotal": 304095232,
+        "heapUsed": 105170552,
+        "external": 4360590,
+        "arrayBuffers": 438875
+      },
+      "status": {
+        "active": true,
+        "paused": false,
+        "finished": true,
+        "category": "general",
+        "time": 33.3,
+        "speed": 1,
+        "stats": {
+          "consumed": 70219,
+          "visualEvents": 71213,
+          "audioEvents": 70132,
+          "ignored": 0,
+          "geometryUnavailable": 86,
+          "errors": 0,
+          "terminalCount": 1
+        },
+        "renderer": {
+          "playing": false,
+          "paused": false,
+          "completed": false,
+          "time": 33.3,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 852,
+          "activeDecorations": 0,
+          "visibleNumbers": 33,
+          "eventsRendered": 70335,
+          "peakEffects": 1780,
+          "peakDecorations": 180,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 0,
+          "cacheLimit": 24
+        }
+      }
+    }
+  },
+  "partition": [
+    {
+      "scope": "actual full stage198 authority + bridge + 360x360 Canvas (no bitmap art; audio dispatch counted, not WebAudio decoding; fixed 60Hz partition, not measured device FPS)",
+      "revision": "after",
+      "speed": 1,
+      "draw": false,
+      "stage": 198,
+      "seed": 1498946282,
+      "outcome": "win",
+      "time": 33.3,
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "playerHp": 1992.7556981467446,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "authorityEvents": 90657,
+      "peakAlive": 17,
+      "queuePeak": 732,
+      "profile": {
+        "queuePush": 35.805329999828245,
+        "queuePop": 94.3678980000077,
+        "spawn": 10.775494000001345,
+        "castSkill": 165.59269900010258,
+        "itemHook": 853.3657219999586,
+        "ready": 429.30936400012433,
+        "damage": 1316.0882439999841,
+        "skill": 4177.764069999917,
+        "item": 634.5727389999884,
+        "motion": 2033.7053240001333,
+        "observe": 2.1470240001108323
+      },
+      "batches": 1998,
+      "presentationEvents": 70219,
+      "audioEvents": 70132,
+      "engineMs": 7825.6544249999815,
+      "snapshotMs": 202.82632900001045,
+      "bridgeMs": 9439.197705000037,
+      "drawMs": 0,
+      "drawCalls": 0,
+      "bridgeExcludingDrawMs": 9439.197705000037,
+      "wallMs": 17484.618202999998,
+      "cpuMs": 23309.87,
+      "frameMedianMs": 6.521020000000135,
+      "frameP95Ms": 21.84455700000035,
+      "frameOver16": 170,
+      "peakRssKiB": 394748,
+      "memBefore": {
+        "rss": 101683200,
+        "heapTotal": 33361920,
+        "heapUsed": 17252136,
+        "external": 4134706,
+        "arrayBuffers": 213031
+      },
+      "memAfter": {
+        "rss": 402087936,
+        "heapTotal": 294133760,
+        "heapUsed": 181536008,
+        "external": 4338822,
+        "arrayBuffers": 417107
+      },
+      "status": {
+        "active": true,
+        "paused": false,
+        "finished": true,
+        "category": "general",
+        "time": 33.3,
+        "speed": 1,
+        "stats": {
+          "consumed": 70219,
+          "visualEvents": 71213,
+          "audioEvents": 70132,
+          "ignored": 0,
+          "geometryUnavailable": 86,
+          "errors": 0,
+          "terminalCount": 1
+        },
+        "renderer": {
+          "playing": false,
+          "paused": false,
+          "completed": false,
+          "time": 33.3,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 852,
+          "activeDecorations": 0,
+          "visibleNumbers": 10,
+          "eventsRendered": 70335,
+          "peakEffects": 1781,
+          "peakDecorations": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 0,
+          "cacheLimit": 24
+        }
+      }
+    },
+    {
+      "scope": "actual full stage198 authority + bridge + 360x360 Canvas (no bitmap art; audio dispatch counted, not WebAudio decoding; fixed 60Hz partition, not measured device FPS)",
+      "revision": "after",
+      "speed": 2,
+      "draw": false,
+      "stage": 198,
+      "seed": 1498946282,
+      "outcome": "win",
+      "time": 33.3,
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "playerHp": 1992.7556981467446,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "authorityEvents": 90657,
+      "peakAlive": 17,
+      "queuePeak": 732,
+      "profile": {
+        "queuePush": 41.691979000248466,
+        "queuePop": 80.2340819998517,
+        "spawn": 9.975598999997601,
+        "castSkill": 155.32178199992268,
+        "itemHook": 726.7318530000284,
+        "ready": 416.1190209999004,
+        "damage": 1159.4938589999838,
+        "skill": 3739.9566609999456,
+        "item": 518.0280650000041,
+        "motion": 1833.6939319999929,
+        "observe": 1.4116789999934554
+      },
+      "batches": 999,
+      "presentationEvents": 70219,
+      "audioEvents": 70132,
+      "engineMs": 7046.581004999993,
+      "snapshotMs": 104.55032200001108,
+      "bridgeMs": 7719.969294999983,
+      "drawMs": 0,
+      "drawCalls": 0,
+      "bridgeExcludingDrawMs": 7719.969294999983,
+      "wallMs": 14882.116533,
+      "cpuMs": 19931.949,
+      "frameMedianMs": 12.763777000000118,
+      "frameP95Ms": 29.666095999999925,
+      "frameOver16": 268,
+      "peakRssKiB": 389160,
+      "memBefore": {
+        "rss": 102281216,
+        "heapTotal": 32837632,
+        "heapUsed": 18118304,
+        "external": 4134706,
+        "arrayBuffers": 213031
+      },
+      "memAfter": {
+        "rss": 394354688,
+        "heapTotal": 283385856,
+        "heapUsed": 188926912,
+        "external": 4356281,
+        "arrayBuffers": 434566
+      },
+      "status": {
+        "active": true,
+        "paused": false,
+        "finished": true,
+        "category": "general",
+        "time": 33.3,
+        "speed": 1,
+        "stats": {
+          "consumed": 70219,
+          "visualEvents": 71213,
+          "audioEvents": 70132,
+          "ignored": 0,
+          "geometryUnavailable": 86,
+          "errors": 0,
+          "terminalCount": 1
+        },
+        "renderer": {
+          "playing": false,
+          "paused": false,
+          "completed": false,
+          "time": 33.3,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 852,
+          "activeDecorations": 0,
+          "visibleNumbers": 18,
+          "eventsRendered": 70335,
+          "peakEffects": 1781,
+          "peakDecorations": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 0,
+          "cacheLimit": 24
+        }
+      }
+    },
+    {
+      "scope": "actual full stage198 authority + bridge + 360x360 Canvas (no bitmap art; audio dispatch counted, not WebAudio decoding; fixed 60Hz partition, not measured device FPS)",
+      "revision": "after",
+      "speed": 4,
+      "draw": false,
+      "stage": 198,
+      "seed": 1498946282,
+      "outcome": "win",
+      "time": 33.3,
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "playerHp": 1992.7556981467446,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "authorityEvents": 90657,
+      "peakAlive": 17,
+      "queuePeak": 732,
+      "profile": {
+        "queuePush": 35.48310799986575,
+        "queuePop": 80.69336999996631,
+        "spawn": 8.963707999999315,
+        "castSkill": 153.1386920000259,
+        "itemHook": 716.4392389999321,
+        "ready": 399.8061840000082,
+        "damage": 1197.1888629998994,
+        "skill": 3746.537616000356,
+        "item": 515.3145230000246,
+        "motion": 1785.6244690000713,
+        "observe": 1.0149880000153644
+      },
+      "batches": 500,
+      "presentationEvents": 70219,
+      "audioEvents": 70132,
+      "engineMs": 6918.768447000007,
+      "snapshotMs": 68.55435299999112,
+      "bridgeMs": 7208.013362000003,
+      "drawMs": 0,
+      "drawCalls": 0,
+      "bridgeExcludingDrawMs": 7208.013362000003,
+      "wallMs": 14202.188560999999,
+      "cpuMs": 19075.516,
+      "frameMedianMs": 25.276108000000022,
+      "frameP95Ms": 52.65071500000022,
+      "frameOver16": 405,
+      "peakRssKiB": 408720,
+      "memBefore": {
+        "rss": 102281216,
+        "heapTotal": 33624064,
+        "heapUsed": 17813040,
+        "external": 4134706,
+        "arrayBuffers": 213031
+      },
+      "memAfter": {
+        "rss": 412209152,
+        "heapTotal": 299638784,
+        "heapUsed": 216761136,
+        "external": 4370402,
+        "arrayBuffers": 448687
+      },
+      "status": {
+        "active": true,
+        "paused": false,
+        "finished": true,
+        "category": "general",
+        "time": 33.3,
+        "speed": 1,
+        "stats": {
+          "consumed": 70219,
+          "visualEvents": 71213,
+          "audioEvents": 70132,
+          "ignored": 0,
+          "geometryUnavailable": 86,
+          "errors": 0,
+          "terminalCount": 1
+        },
+        "renderer": {
+          "playing": false,
+          "paused": false,
+          "completed": false,
+          "time": 33.3,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 852,
+          "activeDecorations": 0,
+          "visibleNumbers": 51,
+          "eventsRendered": 70335,
+          "peakEffects": 1780,
+          "peakDecorations": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 0,
+          "cacheLimit": 24
+        }
+      }
+    }
+  ],
+  "fixture": {
+    "scope": "isolated real Canvas renderer/bridge, synthetic committed event batches; no authority or native-device proof",
+    "sources": {
+      "before": {
+        "rendererSha": "de5b2c71abe43c0f2cf74052398665066999bcdcd6b9512d8501aae5391d4d0e",
+        "bridgeSha": "ba15830cc4a069fbc5b2e2c79f04287333fa11e73dcdbeceb1e26330cf8137a8"
+      },
+      "after": {
+        "rendererSha": "ee379e258a858d71cc0ed8918e82e54ea8e862c0aef19c3f32a9405092631078",
+        "bridgeSha": "688243a15eb5851ea831b7e975822e2b82b5472fdfbda1b925ecb33c4275553c"
+      }
+    },
+    "equality": [
+      {
+        "mode": "full",
+        "time": 0.1,
+        "events": 149,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 147,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 147,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 2,
+        "updatesAfter": 2,
+        "beforeHash": "2fc1ddc5736f90f15d2fb9dfef79fedd8f0d4356e4283faee72928d2599090b3",
+        "afterHash": "2fc1ddc5736f90f15d2fb9dfef79fedd8f0d4356e4283faee72928d2599090b3"
+      },
+      {
+        "mode": "full",
+        "time": 0.1,
+        "events": 57,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 204,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 204,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 4,
+        "updatesAfter": 4,
+        "beforeHash": "91478374822863e2dd1ec5e51ca5b3b941535d90d49c1f2240eea49fd36091bb",
+        "afterHash": "91478374822863e2dd1ec5e51ca5b3b941535d90d49c1f2240eea49fd36091bb"
+      },
+      {
+        "mode": "full",
+        "time": 0.249,
+        "events": 44,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 6,
+        "updatesAfter": 6,
+        "beforeHash": "e8d12298d92193f5be578819c1b6504e9b06faf621c56168e01052f5289cc0d5",
+        "afterHash": "e8d12298d92193f5be578819c1b6504e9b06faf621c56168e01052f5289cc0d5"
+      },
+      {
+        "mode": "full",
+        "time": 0.401,
+        "events": 44,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 8,
+        "updatesAfter": 8,
+        "beforeHash": "219f128bc029fb3e40f72e1a13269b8b0687741ac64e22ea364b05e3a3698746",
+        "afterHash": "219f128bc029fb3e40f72e1a13269b8b0687741ac64e22ea364b05e3a3698746"
+      },
+      {
+        "mode": "full",
+        "time": 0.401,
+        "events": 0,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 9,
+        "updatesAfter": 9,
+        "beforeHash": "9a4b1a27eea96b63af6b81a93a8ddddab2d4f0cf9fb5e099db0738e23717268d",
+        "afterHash": "9a4b1a27eea96b63af6b81a93a8ddddab2d4f0cf9fb5e099db0738e23717268d"
+      },
+      {
+        "mode": "full",
+        "time": 0.7,
+        "events": 1,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 118
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 118
+        },
+        "updatesBefore": 11,
+        "updatesAfter": 11,
+        "beforeHash": "31e3d3103dcb4451508454df797f60fc90cb8fbc97e8c660b7d0e83a580cb97f",
+        "afterHash": "31e3d3103dcb4451508454df797f60fc90cb8fbc97e8c660b7d0e83a580cb97f"
+      },
+      {
+        "mode": "merged",
+        "time": 0.1,
+        "events": 149,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 147,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 147,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 2,
+        "updatesAfter": 2,
+        "beforeHash": "cefcc7c01f01d69df25a318a1631c98087fbbbfba4091ae0e1ef3cfefd913a4e",
+        "afterHash": "cefcc7c01f01d69df25a318a1631c98087fbbbfba4091ae0e1ef3cfefd913a4e"
+      },
+      {
+        "mode": "merged",
+        "time": 0.1,
+        "events": 57,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 204,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 204,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 4,
+        "updatesAfter": 4,
+        "beforeHash": "c17475a354e7d63ac137c3bff41d37caafb614c2f045e3663369d9171d219d94",
+        "afterHash": "c17475a354e7d63ac137c3bff41d37caafb614c2f045e3663369d9171d219d94"
+      },
+      {
+        "mode": "merged",
+        "time": 0.249,
+        "events": 44,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 6,
+        "updatesAfter": 6,
+        "beforeHash": "254cb35de53573d08731b6a38aa069c247691a3c10f473765c3721de8dcd79fb",
+        "afterHash": "254cb35de53573d08731b6a38aa069c247691a3c10f473765c3721de8dcd79fb"
+      },
+      {
+        "mode": "merged",
+        "time": 0.401,
+        "events": 44,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 8,
+        "updatesAfter": 8,
+        "beforeHash": "e17e72343542d14bc064122ee13e0c8113d10c4f60091ff8716793c61f4fe24e",
+        "afterHash": "e17e72343542d14bc064122ee13e0c8113d10c4f60091ff8716793c61f4fe24e"
+      },
+      {
+        "mode": "merged",
+        "time": 0.401,
+        "events": 0,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 9,
+        "updatesAfter": 9,
+        "beforeHash": "6f6f8f41aaaec0580cf2c61b503c970d9b5b3fb201c19b885165baaa9a87a72c",
+        "afterHash": "6f6f8f41aaaec0580cf2c61b503c970d9b5b3fb201c19b885165baaa9a87a72c"
+      },
+      {
+        "mode": "merged",
+        "time": 0.7,
+        "events": 1,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 118
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 118
+        },
+        "updatesBefore": 11,
+        "updatesAfter": 11,
+        "beforeHash": "35ee0cfb4e9404b9983cdb4b7a83debe2121aa5c756b0e3e50ca519850043590",
+        "afterHash": "35ee0cfb4e9404b9983cdb4b7a83debe2121aa5c756b0e3e50ca519850043590"
+      },
+      {
+        "mode": "minimal",
+        "time": 0.1,
+        "events": 149,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 147,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 147,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 2,
+        "updatesAfter": 2,
+        "beforeHash": "d03c5682686d6aeb165da5673a38d8ab98c263f100eb583f7fe173412f98b7f7",
+        "afterHash": "d03c5682686d6aeb165da5673a38d8ab98c263f100eb583f7fe173412f98b7f7"
+      },
+      {
+        "mode": "minimal",
+        "time": 0.1,
+        "events": 57,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 204,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 204,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 4,
+        "updatesAfter": 4,
+        "beforeHash": "16a35ed49aed2857066c69a20a7ee76eb3dc7adb014e98dd3d016872e5cdbf9c",
+        "afterHash": "16a35ed49aed2857066c69a20a7ee76eb3dc7adb014e98dd3d016872e5cdbf9c"
+      },
+      {
+        "mode": "minimal",
+        "time": 0.249,
+        "events": 44,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 6,
+        "updatesAfter": 6,
+        "beforeHash": "01b9a4a92b614e226112774f02635b58f90cca02d43f51d65f7f6c2f7620cde6",
+        "afterHash": "01b9a4a92b614e226112774f02635b58f90cca02d43f51d65f7f6c2f7620cde6"
+      },
+      {
+        "mode": "minimal",
+        "time": 0.401,
+        "events": 44,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 8,
+        "updatesAfter": 8,
+        "beforeHash": "4b4aed3448a0fbbf793d5e3c3a859bef6e5171ed6288a75f9c4fb1508d35bf6b",
+        "afterHash": "4b4aed3448a0fbbf793d5e3c3a859bef6e5171ed6288a75f9c4fb1508d35bf6b"
+      },
+      {
+        "mode": "minimal",
+        "time": 0.401,
+        "events": 0,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 9,
+        "updatesAfter": 9,
+        "beforeHash": "ad1843323b2b363a7115369edbce45296276ee5227d0082478d9476a5c75f268",
+        "afterHash": "ad1843323b2b363a7115369edbce45296276ee5227d0082478d9476a5c75f268"
+      },
+      {
+        "mode": "minimal",
+        "time": 0.7,
+        "events": 1,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 118
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 118
+        },
+        "updatesBefore": 11,
+        "updatesAfter": 11,
+        "beforeHash": "956328c9981d163821aefd446d6b859fe726ed17487ef0c1d51d95fd381dbf9b",
+        "afterHash": "956328c9981d163821aefd446d6b859fe726ed17487ef0c1d51d95fd381dbf9b"
+      },
+      {
+        "mode": "off",
+        "time": 0.1,
+        "events": 149,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 147,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 147,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 2,
+        "updatesAfter": 2,
+        "beforeHash": "484b12f952bd7f1e1673551077a53be660ea1dfa950b5ea97207f184672baa1b",
+        "afterHash": "484b12f952bd7f1e1673551077a53be660ea1dfa950b5ea97207f184672baa1b"
+      },
+      {
+        "mode": "off",
+        "time": 0.1,
+        "events": 57,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 204,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 204,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 4,
+        "updatesAfter": 4,
+        "beforeHash": "fb8166cf451720ab9aac88a8075d5e0ada5ce641ab441785f3609a3a396ff7a7",
+        "afterHash": "fb8166cf451720ab9aac88a8075d5e0ada5ce641ab441785f3609a3a396ff7a7"
+      },
+      {
+        "mode": "off",
+        "time": 0.249,
+        "events": 44,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 6,
+        "updatesAfter": 6,
+        "beforeHash": "8627e6094631655882c60ab3c10b2bf52c9ba08ba011610e1b6b09c0c35b9292",
+        "afterHash": "8627e6094631655882c60ab3c10b2bf52c9ba08ba011610e1b6b09c0c35b9292"
+      },
+      {
+        "mode": "off",
+        "time": 0.401,
+        "events": 44,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 8,
+        "updatesAfter": 8,
+        "beforeHash": "d79112cb1a2aa44067d7388d914c06d4bbcef2930a9580000079cc13050fb3e3",
+        "afterHash": "d79112cb1a2aa44067d7388d914c06d4bbcef2930a9580000079cc13050fb3e3"
+      },
+      {
+        "mode": "off",
+        "time": 0.401,
+        "events": 0,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 50
+        },
+        "updatesBefore": 9,
+        "updatesAfter": 9,
+        "beforeHash": "2efba024dd8c5cc92791dcaf44be190b3f5b19efb5d83fcd0c680ed44ff78893",
+        "afterHash": "2efba024dd8c5cc92791dcaf44be190b3f5b19efb5d83fcd0c680ed44ff78893"
+      },
+      {
+        "mode": "off",
+        "time": 0.7,
+        "events": 1,
+        "equal": true,
+        "mismatchedKeys": [],
+        "peakBefore": {
+          "peakEffects": 248,
+          "peakDecorations": 118
+        },
+        "peakAfter": {
+          "peakEffects": 248,
+          "peakDecorations": 118
+        },
+        "updatesBefore": 11,
+        "updatesAfter": 11,
+        "beforeHash": "fba96f5acca5a128bf9c852d038802a277ec80054c40a6d1dcbc7f69aa1f086f",
+        "afterHash": "fba96f5acca5a128bf9c852d038802a277ec80054c40a6d1dcbc7f69aa1f086f"
+      }
+    ],
+    "perf": [
+      {
+        "which": "before",
+        "trial": 0,
+        "draw": false,
+        "count": 900,
+        "events": 1800,
+        "wallMs": 77.23586799999975,
+        "cpuMs": 92.847,
+        "updates": 5,
+        "stats": {
+          "consumed": 1800,
+          "visualEvents": 1800,
+          "audioEvents": 1800,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "after",
+        "trial": 0,
+        "draw": false,
+        "count": 900,
+        "events": 1800,
+        "wallMs": 42.34459799999968,
+        "cpuMs": 55.996,
+        "updates": 5,
+        "stats": {
+          "consumed": 1800,
+          "visualEvents": 1800,
+          "audioEvents": 1800,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "after",
+        "trial": 1,
+        "draw": false,
+        "count": 900,
+        "events": 1800,
+        "wallMs": 65.7818900000002,
+        "cpuMs": 71.447,
+        "updates": 5,
+        "stats": {
+          "consumed": 1800,
+          "visualEvents": 1800,
+          "audioEvents": 1800,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "before",
+        "trial": 1,
+        "draw": false,
+        "count": 900,
+        "events": 1800,
+        "wallMs": 137.13881899999978,
+        "cpuMs": 230.511,
+        "updates": 5,
+        "stats": {
+          "consumed": 1800,
+          "visualEvents": 1800,
+          "audioEvents": 1800,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "before",
+        "trial": 2,
+        "draw": false,
+        "count": 900,
+        "events": 1800,
+        "wallMs": 83.70547999999962,
+        "cpuMs": 90.499,
+        "updates": 5,
+        "stats": {
+          "consumed": 1800,
+          "visualEvents": 1800,
+          "audioEvents": 1800,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "after",
+        "trial": 2,
+        "draw": false,
+        "count": 900,
+        "events": 1800,
+        "wallMs": 60.63165500000014,
+        "cpuMs": 84.452,
+        "updates": 5,
+        "stats": {
+          "consumed": 1800,
+          "visualEvents": 1800,
+          "audioEvents": 1800,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "before",
+        "trial": 0,
+        "draw": true,
+        "count": 160,
+        "events": 321,
+        "wallMs": 31.296379000000343,
+        "cpuMs": 31.307,
+        "updates": 5,
+        "stats": {
+          "consumed": 321,
+          "visualEvents": 321,
+          "audioEvents": 321,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "after",
+        "trial": 0,
+        "draw": true,
+        "count": 160,
+        "events": 321,
+        "wallMs": 26.19105000000036,
+        "cpuMs": 27.491,
+        "updates": 5,
+        "stats": {
+          "consumed": 321,
+          "visualEvents": 321,
+          "audioEvents": 321,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "after",
+        "trial": 1,
+        "draw": true,
+        "count": 160,
+        "events": 321,
+        "wallMs": 27.058200000000397,
+        "cpuMs": 27.05,
+        "updates": 5,
+        "stats": {
+          "consumed": 321,
+          "visualEvents": 321,
+          "audioEvents": 321,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "before",
+        "trial": 1,
+        "draw": true,
+        "count": 160,
+        "events": 321,
+        "wallMs": 35.9677700000002,
+        "cpuMs": 41.758,
+        "updates": 5,
+        "stats": {
+          "consumed": 321,
+          "visualEvents": 321,
+          "audioEvents": 321,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "before",
+        "trial": 2,
+        "draw": true,
+        "count": 160,
+        "events": 321,
+        "wallMs": 29.937847000000147,
+        "cpuMs": 31.53,
+        "updates": 5,
+        "stats": {
+          "consumed": 321,
+          "visualEvents": 321,
+          "audioEvents": 321,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      },
+      {
+        "which": "after",
+        "trial": 2,
+        "draw": true,
+        "count": 160,
+        "events": 321,
+        "wallMs": 26.540171999999984,
+        "cpuMs": 26.845,
+        "updates": 5,
+        "stats": {
+          "consumed": 321,
+          "visualEvents": 321,
+          "audioEvents": 321,
+          "ignored": 0,
+          "geometryUnavailable": 0,
+          "errors": 0,
+          "terminalCount": 0
+        }
+      }
+    ]
+  },
+  "newFileShas": {
+    "engine/sha256.mjs": "ca947bc3bf87c3b99f968c7d113ae850e2737f4c8a3cd65e18b90efaf641ae02",
+    "engine/sha256-streaming.test.mjs": "8d02e9bb1411edb55cbd9a9915d7330cd3bc66bd30ed7065d1b36bf2406635d2",
+    "presentation/renderer.mjs": "ee379e258a858d71cc0ed8918e82e54ea8e862c0aef19c3f32a9405092631078",
+    "runtime/presentation-bridge.mjs": "688243a15eb5851ea831b7e975822e2b82b5472fdfbda1b925ecb33c4275553c"
+  },
+  "regression": {
+    "passed": 57,
+    "logTail": [
+      "✔ src/battle/runtime/presentation-core-integration.test.mjs (594.854925ms)",
+      "PASS actual BattlePresentation async setScene: abandoned stale image cannot revive, first batch preserved, actors/HP and sprite after image load, terminal once, replay event-ID scoped by battle epoch",
+      "✔ src/battle/runtime/presentation-renderer-race.test.mjs (228.613805ms)",
+      "ℹ tests 57",
+      "ℹ suites 0",
+      "ℹ pass 57",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 1701.278149",
+      ""
+    ]
+  },
+  "sampledDensePixel": {
+    "before": {
+      "scope": "actual full stage198 authority + bridge + 360x360 Canvas (no bitmap art; audio dispatch counted, not WebAudio decoding; fixed 60Hz partition, not measured device FPS). sampled=true renders only sample frames for exact parity, not performance benchmark.",
+      "revision": "before",
+      "speed": 3,
+      "draw": true,
+      "sampled": true,
+      "pixelSamples": [
+        {
+          "frame": 1,
+          "sha": "54439253def5238239118cc25ab3f0a4d48660940a53006438119f8c6c4fd220"
+        },
+        {
+          "frame": 37,
+          "sha": "0f8b305b2fe23bd47f6327856078e3c9406421e7d2a3ee9ed2822a9c991db25a"
+        },
+        {
+          "frame": 74,
+          "sha": "404fa64b36968633f910041eaf5eda413168aa0fae6b222cb9687e73795f1231"
+        },
+        {
+          "frame": 111,
+          "sha": "de689809456bec0dafd712a0fb14eab070db1835bb173f0cbb99901a58e7298d"
+        },
+        {
+          "frame": 148,
+          "sha": "43c014ffb69eaa25d41f56cd407457dd8d033af1eb5f1a7d574ec07affa999de"
+        },
+        {
+          "frame": 185,
+          "sha": "64d668ba8b654a690cfa779bafca375e1cfbeaa2fa619a373b8b553378959af3"
+        },
+        {
+          "frame": 222,
+          "sha": "a8be52673857e0213352ccef310b7e21f2464ca1d57ecf92c7a726a5bc423582"
+        },
+        {
+          "frame": 259,
+          "sha": "97edbd3d2fe6d88c2afb6eff2d953664eff8863331f1d2d8f5b1bd48d4b64e15"
+        },
+        {
+          "frame": 296,
+          "sha": "b825e5e3d513444b8ae75b6c43bc741faa1fe8047faaa759cdd0161f2d19d745"
+        },
+        {
+          "frame": 333,
+          "sha": "f440ba7a9e444c06f0c22bb52f1019c15239082596ec5d89e58433c6cf265015"
+        },
+        {
+          "frame": 370,
+          "sha": "50997e81b52be7a43933eebfed15e05f71459aa72ca9cbad782fff48a9149122"
+        },
+        {
+          "frame": 407,
+          "sha": "704d22e3b8b1d86f9eee952ed6ebaa8646000cdc621100ed702dcc0933476db8"
+        },
+        {
+          "frame": 444,
+          "sha": "ab33ecf4be1cf4193ee04d157e2a25cd78a3e2b432c46e7bfd239cfc05107ac1"
+        },
+        {
+          "frame": 481,
+          "sha": "6c9abd1f33724ad200e8b766d5f2d5017a2e74f8bae126ced49f47baef5c23f9"
+        },
+        {
+          "frame": 518,
+          "sha": "8807e201489333bfaf1067605d8789d614cd84beef9595d9eb0aed9dabadbfd7"
+        },
+        {
+          "frame": 555,
+          "sha": "115dd4db809c85683c4c8bbb8e705b366dad9ab190cc7024b4dd48acda5b0810"
+        },
+        {
+          "frame": 592,
+          "sha": "1bb16e18e069fbad9e7bfd95b2347233277a47ceae6b98b39dcc529688e78649"
+        },
+        {
+          "frame": 629,
+          "sha": "b1af8236a89052ecf3866a28c52424224005a5260300e1879a0103fa846f5da5"
+        },
+        {
+          "frame": 666,
+          "sha": "41497866dbfba069e6580e0d74870d501d3566a946dff9384a4ce7d1c2bc85c0"
+        }
+      ],
+      "stage": 198,
+      "seed": 1498946282,
+      "outcome": "win",
+      "time": 33.3,
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "playerHp": 1992.7556981467446,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "authorityEvents": 90657,
+      "peakAlive": 17,
+      "queuePeak": 732,
+      "profile": {
+        "queuePush": 52.3430059998318,
+        "queuePop": 122.44311600018409,
+        "spawn": 9.375618999994913,
+        "castSkill": 246.64285000001837,
+        "itemHook": 984.1952569998975,
+        "ready": 604.9876090001962,
+        "damage": 1509.935247999918,
+        "skill": 5448.67509699993,
+        "item": 638.590479999908,
+        "motion": 2511.6701790001716,
+        "observe": 1.1407930001150817
+      },
+      "batches": 666,
+      "presentationEvents": 70219,
+      "audioEvents": 70132,
+      "engineMs": 10315.668470000013,
+      "snapshotMs": 104.17096700004845,
+      "bridgeMs": 9089.239560000009,
+      "drawMs": 945.103024999996,
+      "drawCalls": 19,
+      "bridgeExcludingDrawMs": 8144.136535000013,
+      "wallMs": 22606.876708,
+      "cpuMs": 29500.313,
+      "frameMedianMs": 20.678035999999338,
+      "frameP95Ms": 72.15434699999969,
+      "frameOver16": 439,
+      "peakRssKiB": 428804,
+      "memBefore": {
+        "rss": 102768640,
+        "heapTotal": 33099776,
+        "heapUsed": 18429616,
+        "external": 4195187,
+        "arrayBuffers": 212711
+      },
+      "memAfter": {
+        "rss": 439095296,
+        "heapTotal": 287514624,
+        "heapUsed": 193713216,
+        "external": 24215372,
+        "arrayBuffers": 18863597
+      },
+      "status": {
+        "active": true,
+        "paused": false,
+        "finished": true,
+        "category": "general",
+        "time": 33.3,
+        "speed": 1,
+        "stats": {
+          "consumed": 70219,
+          "visualEvents": 71213,
+          "audioEvents": 70132,
+          "ignored": 0,
+          "geometryUnavailable": 86,
+          "errors": 0,
+          "terminalCount": 1
+        },
+        "renderer": {
+          "playing": false,
+          "paused": false,
+          "completed": false,
+          "time": 33.3,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 852,
+          "activeDecorations": 0,
+          "visibleNumbers": 33,
+          "eventsRendered": 70335,
+          "peakEffects": 1780,
+          "peakDecorations": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 0,
+          "cacheLimit": 24
+        }
+      }
+    },
+    "after": {
+      "scope": "actual full stage198 authority + bridge + 360x360 Canvas (no bitmap art; audio dispatch counted, not WebAudio decoding; fixed 60Hz partition, not measured device FPS). sampled=true renders only sample frames for exact parity, not performance benchmark.",
+      "revision": "after",
+      "speed": 3,
+      "draw": true,
+      "sampled": true,
+      "pixelSamples": [
+        {
+          "frame": 1,
+          "sha": "54439253def5238239118cc25ab3f0a4d48660940a53006438119f8c6c4fd220"
+        },
+        {
+          "frame": 37,
+          "sha": "0f8b305b2fe23bd47f6327856078e3c9406421e7d2a3ee9ed2822a9c991db25a"
+        },
+        {
+          "frame": 74,
+          "sha": "404fa64b36968633f910041eaf5eda413168aa0fae6b222cb9687e73795f1231"
+        },
+        {
+          "frame": 111,
+          "sha": "de689809456bec0dafd712a0fb14eab070db1835bb173f0cbb99901a58e7298d"
+        },
+        {
+          "frame": 148,
+          "sha": "43c014ffb69eaa25d41f56cd407457dd8d033af1eb5f1a7d574ec07affa999de"
+        },
+        {
+          "frame": 185,
+          "sha": "64d668ba8b654a690cfa779bafca375e1cfbeaa2fa619a373b8b553378959af3"
+        },
+        {
+          "frame": 222,
+          "sha": "a8be52673857e0213352ccef310b7e21f2464ca1d57ecf92c7a726a5bc423582"
+        },
+        {
+          "frame": 259,
+          "sha": "97edbd3d2fe6d88c2afb6eff2d953664eff8863331f1d2d8f5b1bd48d4b64e15"
+        },
+        {
+          "frame": 296,
+          "sha": "b825e5e3d513444b8ae75b6c43bc741faa1fe8047faaa759cdd0161f2d19d745"
+        },
+        {
+          "frame": 333,
+          "sha": "f440ba7a9e444c06f0c22bb52f1019c15239082596ec5d89e58433c6cf265015"
+        },
+        {
+          "frame": 370,
+          "sha": "50997e81b52be7a43933eebfed15e05f71459aa72ca9cbad782fff48a9149122"
+        },
+        {
+          "frame": 407,
+          "sha": "704d22e3b8b1d86f9eee952ed6ebaa8646000cdc621100ed702dcc0933476db8"
+        },
+        {
+          "frame": 444,
+          "sha": "ab33ecf4be1cf4193ee04d157e2a25cd78a3e2b432c46e7bfd239cfc05107ac1"
+        },
+        {
+          "frame": 481,
+          "sha": "6c9abd1f33724ad200e8b766d5f2d5017a2e74f8bae126ced49f47baef5c23f9"
+        },
+        {
+          "frame": 518,
+          "sha": "8807e201489333bfaf1067605d8789d614cd84beef9595d9eb0aed9dabadbfd7"
+        },
+        {
+          "frame": 555,
+          "sha": "115dd4db809c85683c4c8bbb8e705b366dad9ab190cc7024b4dd48acda5b0810"
+        },
+        {
+          "frame": 592,
+          "sha": "1bb16e18e069fbad9e7bfd95b2347233277a47ceae6b98b39dcc529688e78649"
+        },
+        {
+          "frame": 629,
+          "sha": "b1af8236a89052ecf3866a28c52424224005a5260300e1879a0103fa846f5da5"
+        },
+        {
+          "frame": 666,
+          "sha": "41497866dbfba069e6580e0d74870d501d3566a946dff9384a4ce7d1c2bc85c0"
+        }
+      ],
+      "stage": 198,
+      "seed": 1498946282,
+      "outcome": "win",
+      "time": 33.3,
+      "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "playerHp": 1992.7556981467446,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      },
+      "authorityEvents": 90657,
+      "peakAlive": 17,
+      "queuePeak": 732,
+      "profile": {
+        "queuePush": 54.26367300007041,
+        "queuePop": 149.0249700003078,
+        "spawn": 26.96475599999394,
+        "castSkill": 314.25570500017784,
+        "itemHook": 1264.1168149999285,
+        "ready": 681.0633360000538,
+        "damage": 1919.631458000149,
+        "skill": 6093.478383000282,
+        "item": 789.1448060001458,
+        "motion": 2892.7687790000928,
+        "observe": 4.77658200003134
+      },
+      "batches": 666,
+      "presentationEvents": 70219,
+      "audioEvents": 70132,
+      "engineMs": 11303.803602000033,
+      "snapshotMs": 136.12458600002583,
+      "bridgeMs": 9223.82645599997,
+      "drawMs": 682.8028270000052,
+      "drawCalls": 19,
+      "bridgeExcludingDrawMs": 8541.023628999965,
+      "wallMs": 24154.192574,
+      "cpuMs": 31939.169,
+      "frameMedianMs": 20.954259999998612,
+      "frameP95Ms": 70.08626300000105,
+      "frameOver16": 441,
+      "peakRssKiB": 401544,
+      "memBefore": {
+        "rss": 102236160,
+        "heapTotal": 32837632,
+        "heapUsed": 18506128,
+        "external": 4195507,
+        "arrayBuffers": 213031
+      },
+      "memAfter": {
+        "rss": 404160512,
+        "heapTotal": 278667264,
+        "heapUsed": 188940752,
+        "external": 5794091,
+        "arrayBuffers": 442316
+      },
+      "status": {
+        "active": true,
+        "paused": false,
+        "finished": true,
+        "category": "general",
+        "time": 33.3,
+        "speed": 1,
+        "stats": {
+          "consumed": 70219,
+          "visualEvents": 71213,
+          "audioEvents": 70132,
+          "ignored": 0,
+          "geometryUnavailable": 86,
+          "errors": 0,
+          "terminalCount": 1
+        },
+        "renderer": {
+          "playing": false,
+          "paused": false,
+          "completed": false,
+          "time": 33.3,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 852,
+          "activeDecorations": 0,
+          "visibleNumbers": 33,
+          "eventsRendered": 70335,
+          "peakEffects": 1780,
+          "peakDecorations": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 0,
+          "cacheLimit": 24
+        }
+      }
+    },
+    "equal": true
+  }
+}

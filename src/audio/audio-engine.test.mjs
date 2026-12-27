@@ -11,7 +11,7 @@ class Node{constructor(){this.gain=new Param();this.playbackRate=new Param();thi
 let ctx={state:'suspended',currentTime:0,destination:{},createGain:()=>new Node(),createBufferSource:()=>new Node(),resume:async()=>ctx.state='running',decodeAudioData:async a=>({duration:a[0]??4,length:10,numberOfChannels:1}),close:async()=>ctx.state='closed'};
 let tm=0;
 const e=createAudioEngine({musicIndex:music,soundIndex:snd,contextFactory:()=>ctx,fetcher:async path=>{downloads.push(path);return {ok:true,arrayBuffer:async()=>[path==='intro'?1:path==='loop'?4:path==='boss'?6:path==='normal'?5:.3]}},random:()=>0,now:()=>tm,voiceLimit:8});
-assert.equal(await e.unlock(),true);assert.equal(await e.beginBattle('boss'),true);assert.equal(e.getStatus().trackId,'B01');assert.equal(downloads.length,1);
+assert.equal(await e.unlock(),true);assert.equal(await e.beginBattle('boss'),true);assert.equal(e.getStatus().trackId,'B01');assert.equal(downloads.filter(x=>x==='boss').length,1);assert.equal(downloads.filter(x=>/g0[45]\.wav$/.test(x)).length,2);
 e.stop();await e.beginBattle('general');assert.equal(e.getStatus().trackId,'N03');assert.equal(all.at(-2).loop,false);assert.equal(all.at(-1).loop,true);assert.equal(all.at(-1).args[0],1);
 ctx.currentTime=.5;e.pause();assert.equal(e.getStatus().position,.5);await e.resume();assert.equal(all.at(-2).args[1],.5);assert.equal(all.at(-1).args[0],1);ctx.currentTime=3;assert.equal(e.getStatus().position,3);e.pause();await e.resume();assert.equal(all.at(-1).args[1],2);e.setSpeed(4);assert.equal(all.at(-1).playbackRate.value,1);assert.equal(e.getStatus().speed,4);
  e.stop();await e.beginBattle('general');assert.equal(e.getStatus().trackId,'N03');assert.equal(downloads.filter(x=>x==='intro').length,1);e.setMusicVolume(.13);e.setSfxVolume(.4);assert.equal(e.getStatus().musicVolume,.13);assert.equal(e.getStatus().sfxVolume,.4);
@@ -45,3 +45,9 @@ assert.equal(family('26D','control','control',0,{accepted:false,reason:'wall'}),
 assert.equal(family('26D','control','control',0,{accepted:false,reason:'immune'}),'G06');
 assert.equal(e.handleEvent(null),false);
 console.log('PASS semantic row/segment routes: 01B-IV, 35A-IV, summons, pure healing, 26D, immunity and no damage/cast false cues');
+
+assert.equal(mapBattleAudioEvent({type:'death',targetTeam:'enemy',targetKind:'enemy',targetId:'e1'}).family,'G02');
+assert.equal(mapBattleAudioEvent({type:'death',targetTeam:'enemy',targetKind:'boss',targetId:'e2'}).priority,1);
+for(const targetKind of ['player','summon','decoy'])for(const targetTeam of ['player','enemy'])assert.equal(mapBattleAudioEvent({type:'death',targetKind,targetTeam}),null);
+assert.equal(mapBattleAudioEvent({type:'death',targetTeam:'enemy'}),null);
+console.log('PASS G02 true enemy/boss death only; player terminal and summoned/decoy cleanup do not masquerade as enemy death');

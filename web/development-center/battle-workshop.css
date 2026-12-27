@@ -115,3 +115,17 @@
 .battle-workshop-grid{scroll-margin-top:82px}
 @media(max-width:860px){.battle-workshop-grid{scroll-margin-top:72px}}
 @media(min-width:861px){.battle-authority-frame:not(:fullscreen){width:min(100%,max(280px,calc(100dvh - 290px)))}}
+
+/* Quick battle test: two visible choices; all override controls remain folded. */
+.battle-setup-body>.battle-config-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:525px){.battle-setup-body>.battle-config-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.battle-setup-body>.battle-config-grid>.battle-field:last-child{grid-column:1/-1}}
+.battle-quick-stages{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 5px}
+.battle-quick-stages .battle-quick-label{font-size:10px;color:var(--muted);margin-right:3px}
+.battle-quick-stages button{min-height:30px;min-width:39px;padding:5px 9px;font-size:11px;line-height:1.4}
+.battle-quick-stages button[aria-pressed=true]{background:#344640;color:#f4dfab;border-color:#a3956d}
+.battle-advanced-grid{grid-template-columns:1fr 1fr;margin-bottom:7px}
+.battle-advanced>.battle-field{max-width:380px;margin:9px 0}
+.battle-result-actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 15px}
+.battle-result-actions button{min-width:110px;min-height:37px}
+@media(max-width:525px){.battle-quick-stages{gap:4px}.battle-quick-stages button{min-width:35px;padding:5px 7px}.battle-result-actions{gap:5px}.battle-result-actions button{min-width:0;flex:1;padding:8px;font-size:11px}.battle-advanced-grid{grid-template-columns:1fr}}
+.battle-advanced-state{width:100%;color:#d7c79e;margin:0 0 5px}

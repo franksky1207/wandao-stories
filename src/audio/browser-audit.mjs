@@ -25,7 +25,14 @@ export async function runAudioBrowserAudit({musicIndex,soundIndex,assetBase='',a
   const mix=await off.startRendering();result.offlineMixedPeak=mix.getChannelData(0).reduce((m,x)=>Math.max(m,Math.abs(x)),0);requireResult(result.offlineMixedPeak<1,'混合聲波削波');
   await Promise.all(Array.from({length:180},(_,i)=>engine.playEffect(soundIndex.sounds[i%42].id,{priority:2,mergeKey:'stress'+(i%12)})));
   await engine.playEffect('G03',{priority:0});let stress=engine.getStatus();requireResult(stress.activeVoices<=16,'限流超標');requireResult(stress.metrics.ducking,'重要提示未壓低BGM');result.stress=stress.metrics;result.activeVoices=stress.activeVoices;result.passes.push('高密度合併／限流、重要提示 duck、離線混音不削波');
-  engine.finishBattle('win');await wait(250);engine.stop();requireResult(engine.getStatus().activeVoices===0,'退出音效尾音未清理');result.passes.push('結算／退出清理');result.ok=true;
+  const beforeTerminal=engine.getStatus().metrics.played;
+  requireResult(await engine.finishBattle('win'),'勝利提示未播放');let terminal=engine.getStatus();
+  requireResult(terminal.activeVoices===1&&terminal.trackId===null&&terminal.metrics.played===beforeTerminal+1,'勝利結算未清音或被遮蔽');
+  const afterTerminal=terminal.metrics.played;await engine.handleEvent({type:'death',targetTeam:'enemy',targetKind:'enemy',eventId:'late-death'});requireResult(engine.getStatus().metrics.played===afterTerminal,'結算後晚到戰鬥事件不應播音');
+  result.terminalWin=terminal.metrics;requireResult(await engine.beginBattle('general'),'結算後重試未開始新曲');engine.setSpeed(3);
+  requireResult(await engine.finishBattle('loss'),'失敗提示未播放');requireResult(engine.getStatus().activeVoices===1&&engine.getStatus().trackId===null,'失敗提示不是唯一有效音槽');
+  result.terminalLoss=engine.getStatus().metrics;
+  await wait(250);engine.stop();requireResult(engine.getStatus().activeVoices===0,'退出音效尾音未清理');result.passes.push('3×／4×隔離結算、最高優先結算、遲到事件拒播、重試／退出清理');result.ok=true;
  }catch(e){result.ok=false;result.error=String(e.message??e)}
  finally{await engine.dispose();result.contextClosed=ctx.state==='closed'}
  return result;

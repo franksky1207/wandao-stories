@@ -1,0 +1,92 @@
+{
+  "modelHash": "ec446d8a25bf75ef9ac5dc26c70cd48908c2800a8b1854f16204402dec7ba7d3",
+  "cases": [
+    {
+      "step": 0.025,
+      "zonePollsBeforeExit": 41,
+      "zoneFirst": 0,
+      "lastRefresh": 1,
+      "expires": 1.5,
+      "exitAt": 1.001,
+      "normalSpeedAfterExpiry": true
+    },
+    {
+      "step": 0.025,
+      "hardControlEndsExactly": 1,
+      "thirdControlDuration": 1,
+      "bossStun": "immune",
+      "transferTicks": [
+        1.65,
+        2.3,
+        2.95
+      ],
+      "mutualDeath": "loss",
+      "priorCap": "timeout"
+    },
+    {
+      "step": 0.0125,
+      "zonePollsBeforeExit": 81,
+      "zoneFirst": 0,
+      "lastRefresh": 1,
+      "expires": 1.5,
+      "exitAt": 1.001,
+      "normalSpeedAfterExpiry": true
+    },
+    {
+      "step": 0.0125,
+      "hardControlEndsExactly": 1,
+      "thirdControlDuration": 1,
+      "bossStun": "immune",
+      "transferTicks": [
+        1.65,
+        2.3,
+        2.95
+      ],
+      "mutualDeath": "loss",
+      "priorCap": "timeout"
+    },
+    {
+      "step": 0.00625,
+      "zonePollsBeforeExit": 161,
+      "zoneFirst": 0,
+      "lastRefresh": 1,
+      "expires": 1.5,
+      "exitAt": 1.001,
+      "normalSpeedAfterExpiry": true
+    },
+    {
+      "step": 0.00625,
+      "hardControlEndsExactly": 1,
+      "thirdControlDuration": 1,
+      "bossStun": "immune",
+      "transferTicks": [
+        1.65,
+        2.3,
+        2.95
+      ],
+      "mutualDeath": "loss",
+      "priorCap": "timeout"
+    },
+    {
+      "sizeClass": "small",
+      "contactBoundary": "accepted tangent, rejected .001 separation",
+      "radius": 0.021
+    },
+    {
+      "sizeClass": "medium",
+      "contactBoundary": "accepted tangent, rejected .001 separation",
+      "radius": 0.03
+    },
+    {
+      "sizeClass": "large",
+      "contactBoundary": "accepted tangent, rejected .001 separation",
+      "radius": 0.04
+    },
+    {
+      "sizeClass": "boss",
+      "contactBoundary": "accepted tangent, rejected .001 separation",
+      "radius": 0.06
+    }
+  ],
+  "segmentBoundary": "exact tangent hit; .0001 beyond tangent miss"
+}
