@@ -1,0 +1,117 @@
+{
+  "status": "research complete, awaiting ChatGPT external review and user adjudication; numeric candidates not sealed",
+  "phase1New": 202,
+  "phase2New": 769,
+  "phase3RepresentativeNew": 33,
+  "phase3IntegratedNew": 735,
+  "independentNew": 3,
+  "actualTotal": 1742,
+  "exactReuse": 1,
+  "steps": {
+    "0.025": 794,
+    "0.0125": 815,
+    "0.00625": 133
+  },
+  "fullRowOutcomesBeforeIndependent": {
+    "win": 1458,
+    "loss": 278,
+    "timeout": 4
+  },
+  "duplicateActualKeysBeforeIndependent": 1,
+  "life": {
+    "balanced": {
+      "policy": "balanced",
+      "slots": 272,
+      "actualAttempts": 255,
+      "progress": 200,
+      "completed200": true,
+      "holds": 17,
+      "selectedInputCount": 255,
+      "newCallsThisRun": 447,
+      "cacheHitsThisRun": 0,
+      "prefixReplayed": 0,
+      "countsByStep": {
+        "0.0125": {
+          "calls": 272,
+          "reused": 0,
+          "cpuMs": 161947.938,
+          "wallMs": 164277.81856899997
+        },
+        "0.025": {
+          "calls": 116,
+          "reused": 0,
+          "cpuMs": 42761.335,
+          "wallMs": 43388.1597609999
+        },
+        "0.00625": {
+          "calls": 59,
+          "reused": 0,
+          "cpuMs": 75687.15299999999,
+          "wallMs": 77146.81849699997
+        }
+      },
+      "newCallsByStepThisRun": {
+        ".025": 116,
+        ".0125": 272,
+        ".00625": 59
+      },
+      "cpuMsThisRun": 280396.42599999986,
+      "simWallMsThisRun": 284812.7968269998,
+      "totalCpuMsThisRun": 394050.659,
+      "wallMsThisRun": 290175.947303,
+      "pairedSlots": 116,
+      "referenceSlots": 59,
+      "unresolvedMetricSlots": 46
+    },
+    "casual": {
+      "policy": "casual",
+      "slots": 211,
+      "actualAttempts": 210,
+      "progress": 200,
+      "completed200": true,
+      "holds": 1,
+      "selectedInputCount": 210,
+      "newCallsThisRun": 288,
+      "cacheHitsThisRun": 0,
+      "prefixReplayed": 0,
+      "countsByStep": {
+        "0.0125": {
+          "calls": 211,
+          "reused": 0,
+          "cpuMs": 147717.915,
+          "wallMs": 150503.61318499994
+        },
+        "0.025": {
+          "calls": 52,
+          "reused": 0,
+          "cpuMs": 19753.694,
+          "wallMs": 20023.698284999948
+        },
+        "0.00625": {
+          "calls": 25,
+          "reused": 0,
+          "cpuMs": 37486.297000000006,
+          "wallMs": 38165.54974900001
+        }
+      },
+      "newCallsByStepThisRun": {
+        ".025": 52,
+        ".0125": 211,
+        ".00625": 25
+      },
+      "cpuMsThisRun": 204957.9060000001,
+      "simWallMsThisRun": 208692.86121899993,
+      "totalCpuMsThisRun": 290495.287,
+      "wallMsThisRun": 213070.285439,
+      "pairedSlots": 52,
+      "referenceSlots": 25,
+      "unresolvedMetricSlots": 18
+    }
+  },
+  "date": "2026-12-27",
+  "phaseWallReadback": {
+    "phase1": "12:21:29–12:34:19, 12m50s",
+    "phase2": "12:34:19–12:45:55, 11m36s",
+    "phase3": "12:45:55 start; final remote actual wall in delivered report"
+  }
+}
