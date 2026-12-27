@@ -1,0 +1,147 @@
+PASS 296 event mappings, pools, N03 scheduling, pause/resume, rate, mute, event guards/dedup, voice limits, duck, settlement, cleanup
+✔ src/audio/audio-engine.test.mjs (190.714472ms)
+{"effects":296,"sourceSegments":829,"requirements":369,"sounds":123,"sourceRefs":123,"structuralEventCases":3772,"nonempty":3483}
+PASS bounded memoized route vs direct mapper 10540
+✔ src/audio/formal-event-audio.test.mjs (303.089095ms)
+{
+  "scope": "10-second synthetic dense fixture; fake AudioContext and indexed original durations, not actual audio or live battle; scheduled gain² s proxy excludes waveform correlation and truncation; CPU wall proxy is not browser FPS",
+  "before": null,
+  "beforeAtNewVolumes": null,
+  "after": {
+    "inputEvents": 5841,
+    "duckSamples": 6,
+    "totalSamples": 100,
+    "scheduledVoiceSeconds": 83.23814005487382,
+    "scheduledGainSquaredSeconds": 0.47940158514415215,
+    "cpuProxyMs": 28.63,
+    "ids": {
+      "AV-SAND-CLOCK": 1,
+      "P-S14-a": 25,
+      "S13-a": 25,
+      "AV-COPPER-HIT": 34,
+      "P-S02-b": 80,
+      "P-S01-b": 50,
+      "P-G02": 20,
+      "S17-b": 12,
+      "S17-a": 12,
+      "G03": 1,
+      "G01": 1,
+      "AV-BOSS-DEATH": 1
+    },
+    "requested": 861,
+    "played": 262,
+    "merged": 456,
+    "dropped": 143,
+    "failed": 0,
+    "peakVoices": 13,
+    "ducks": 3,
+    "passiveHealsSilent": 3300,
+    "zoneRefreshSilent": 1699,
+    "cacheBytes": 4000,
+    "errors": 0,
+    "routeCache": {
+      "hits": 2529,
+      "misses": 12,
+      "size": 12,
+      "limit": 8192
+    },
+    "sfxCache": 14,
+    "musicCache": 1,
+    "ducking": false
+  }
+}
+✔ src/audio/hit-feedback.test.mjs (219.555939ms)
+✔ 70/35 default, 0%, mute independent, strong; cross module/session recreation and restore (2.082756ms)
+✔ sanitizes invalid values, reduced motion initial default and explicit override (0.37331ms)
+✔ blocked storage writes or reads keep live settings working (0.257319ms)
+PASS: 1–4x isolated settlement rate and forced priority, terminal bus, BGM fade timing, predecode, saturated slots, dedup/late-event, pending decode invalidation, restart, mute, zero volume, stop/dispose
+✔ src/audio/settlement.test.mjs (191.113288ms)
+✔ render-frame budgets do not add authority events or alter state; 1/2/3 speed equivalent (95.601305ms)
+✔ same-timestamp drain completes mutual death before publication; terminal result loss (9.908879ms)
+✔ snapshot mutation cannot affect authority; pause means no advance; discard incomplete (2.959647ms)
+✔ event observers cannot mutate authority; explicit hpAfter, actual, exact actor source (21.711889ms)
+✔ 16D native reverse arrow: legacy forward-only geometry is a genuine miss, large silhouette contact is valid (6.218263ms)
+✔ terminal source contribution records only real roots/hits and is independent of observation (21.288945ms)
+✔ debug enemy substitution requires two explicit markers, canonical tier IDs, lawful slots, and immutable base catalog (11.469082ms)
+✔ single input and all block boundaries match native SHA-256 (78.685126ms)
+✔ view offset, strings, empty update, post-update mutation and finalized state (0.872004ms)
+✔ idle, casts, hits, death and movement pose differ without altering authority position (3.570856ms)
+✔ page request dedupes, complete source crop and sequence geometry, bound cache by decoded bytes (3.222222ms)
+✔ error is explicit and can select standalone source fallback, clear and restart (0.723595ms)
+✔ scene exit cancels queue and inflight, rejects stale generation image (4.425684ms)
+✔ queued preload is bounded and displaced by current active request (0.935066ms)
+✔ hybrid workload hint streams exact standalone frames, ordinary common pages remain shared, memory stays bounded (1.473479ms)
+✔ blob cache actual fetch calls versus decode-input bytes and cleanup (0.8153ms)
+✔ all 296 configured, no duplicate roster; skill 256 item 40 and 829 source segments (3.793533ms)
+✔ source IDs, tier, caps, timing, event families, item guards exact; 16 responsibilities (2.628018ms)
+✔ Every supported branch and team normalizes through actual renderer event contract; refs legal and time sorted (23.304091ms)
+✔ conditional cues are not extra cast, hit, heal, damage, spawn or authority geometry; every source segment represented (8.355458ms)
+✔ 4A high-precision events pass through without changing event semantics (13.901877ms)
+✔ combined and stress ID remap and bounded spectators; unsupported options are explicitly defaulted (7.705091ms)
+✔ formal art routing: every original effect and source segment exact; every frame family valid (7.504697ms)
+12s synthetic impact evidence {"pulses":11,"totalPulseS":1.595,"peakCssPx":2.1899983295081062}
+✔ local direct, critical, heavy and explicit periodic item/tick; stronger in-flight upgrade never restarts the envelope (1.902971ms)
+✔ ordinary and periodic contacts never shake without a qualifying distinct group (3.273268ms)
+✔ group death unique target, boss entry/death, damage from boss and no fake cues (0.315514ms)
+✔ 12-second representative high frequency synthetic groups respect rolling duty and count, cap and reset (24.116586ms)
+✔ expired backlog requests and paused cleanup never replay; unique root memory remains bounded (8.042307ms)
+✔ representative source IDs and responsibility coverage (1.387452ms)
+✔ canonical geometry, segments, target cap, chronology (12.076364ms)
+✔ tiers: one hit, penetrative 3, bent path, return extra segment only IV (0.334412ms)
+✔ 07A solo first-target return and no phantom chain (0.262546ms)
+✔ 13A actual outbound/return before intersection; true miss never crosses target (0.327873ms)
+✔ 04B only ordinary move, boss fixed (0.191241ms)
+✔ 35A taunted ordinary enemy hits true decoy, death cancels all later summon segments (0.299971ms)
+✔ 30D rejection only immune, wall not proc (0.191642ms)
+✔ heals do not exceed deficit; full health no proc (0.257098ms)
+✔ 31A only third legal root has extra stages (0.29246ms)
+✔ combined and stress retain distinct actor IDs and synthetic-only context (2.03808ms)
+✔ 40A persistent zone outline covers full legal duration independently of discrete damage events (0.477804ms)
+✔ schema accepts exact geometry; rejects unspecified segment and bad radius (1.801802ms)
+✔ all sixteen modules render independently under all qualities and no state mutation (18.523935ms)
+✔ all four modes, merged uses event timestamps and no unreported health calculation (2.545266ms)
+✔ filled square is exact, frame is open except explicit closed outline (1.044688ms)
+✔ speed/pause loop, end instance only, authoritative actor spawn/death (3.983093ms)
+✔ high density never discards geometry; decorative budget and shake controls (11.425869ms)
+✔ move updates authority target rather than caster and rejects non-accepted movement (0.578852ms)
+✔ stop preserves both clocks, start resumes and asset cache LRU bounded/destroy freed (1.300965ms)
+✔ boss enter with source and target marks only named boss, cosmetic vocabulary remains distinct (1.46076ms)
+✔ authoritative hpAfter updates hit and healing health; amount-only event cannot mutate health (0.758928ms)
+✔ thin-line and frame contrast underlay preserves exact geometry (1.482602ms)
+✔ all explicit motif vocabulary marks have distinct deterministic draw signatures (not palette-only) (5.630577ms)
+✔ representative fixtures still render with all quality modes and input unchanged (54.781342ms)
+✔ preview-only conditional cue uses own anchor, not caster animation or health/state (0.654923ms)
+✔ partial prototype frame or branch never suppresses required geometry; real rejection and conditional preview remain separate (0.810664ms)
+✔ prototype compact rank I projectile is not scaled to catalogue maximum/player height (0.333231ms)
+✔ authoritative summon image persists to real summonEnd; conditional preview uses separate mapping only (0.570089ms)
+✔ strictly contiguous committed projectile segments share one trail without losing events or hits (1.608177ms)
+✔ formal rejected control only reports true immunity or resistance, never dead/fixed/not-applicable (3.60111ms)
+✔ formal preloading signals total mapped page demand but requests only bounded subset (0.674543ms)
+✔ density coalesces only near-identical decorative contacts; actual HP, summed numbers and all protected geometry/casts/deaths remain (2.121022ms)
+✔ out-of-order standalone number event retains reverse-scan equivalence and clear resets index (0.382483ms)
+✔ 03D stationary slow reapplication follows authored one small continuous mark per actual root/target without dropping any authority event (0.980974ms)
+✔ world shake uses fixed clip before translated Canvas/WebGL composite, pause and clear remove offset, source fields unchanged (0.768622ms)
+✔ Canvas fallback preserves consecutive source-over order and source crop (2.60193ms)
+✔ rotation and signed width preserve pivot and actual image proportions (0.694953ms)
+PASS committed snapshot ground/float/light/heavy movement, no invented unknown or displaced footsteps, actual hit metadata, float death, geometry-free true source segment, paused/terminal suppression
+✔ src/battle/runtime/presentation-audio-metadata.test.mjs (115.510409ms)
+PASS read-only authority bridge: 2 targets, actual amounts, root tier, composite/ring/square, missing geometry, immune vs actual move, summon lifecycle, terminal once, clocks, pause/4x, data unchanged
+✔ src/battle/runtime/presentation-bridge.test.mjs (93.439679ms)
+{"scope":"actual migrated core, same authoritative digest as headless","digest":"fc5cd02174da33a82855d6831d267ca583979ef0d0558dcf145ea10b8b9e2058","events":141,"visual":140,"audio":140,"hits":18,"geometryUnavailable":0,"terminal":"timeout","time":4,"errors":0}
+✔ src/battle/runtime/presentation-core-integration.test.mjs (240.804222ms)
+PASS actual BattlePresentation async setScene: abandoned stale image cannot revive, first batch preserved, actors/HP and sprite after image load, terminal once, replay event-ID scoped by battle epoch
+✔ src/battle/runtime/presentation-renderer-race.test.mjs (119.609973ms)
+✔ formal kernel/gate/catalog identity bytes unchanged; generated projection check passes (83.363801ms)
+✔ explicit matching visual markers only; formal gate and original engine unaffected (14.641726ms)
+✔ repeated lethal hits keep positive floor, normal raw/actual, legal hits and no death or fake healing (11.57674ms)
+✔ legal control and hit hooks still run; ordinary enemy death settles observation win and separate fingerprint (4.590777ms)
+✔ renderer gets calculated observation damage without changing formal actual amount (2.005242ms)
+✔ real Node worker RPC and direct observation agree; next formal session does not inherit immortality (108.691421ms)
+ℹ tests 83
+ℹ suites 0
+ℹ pass 83
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1066.415575

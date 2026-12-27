@@ -95,3 +95,5 @@
   #audio-view{padding-top:10px}
   #audio-view .audio-summary{margin:10px 0}
 }
+.audio-mixer #audio-volume-defaults{min-width:0;white-space:normal;justify-self:start}
+@media(min-width:526px){.audio-mixer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}}

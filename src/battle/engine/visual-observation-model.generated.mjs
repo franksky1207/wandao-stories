@@ -1,5 +1,5 @@
 // GENERATED DEVELOPMENT-ONLY VISUAL OBSERVATION PROJECTION. DO NOT EDIT.
-// Authority source SHA-256: 2f5f4e81d3a78f54b4a3cfc40ff1237284049fb87f1f2ea35c38dce623c57e45
+// Authority source SHA-256: 416967b26a4e1f72dd024cfe6b736dba3ade800054ad7572acd17afa2699e21b
 // Transform: tools/compile-visual-observation.mjs (visual-observation-no-death-v1).
 // Not an official engine or official progress source.
 // Formal authority kernel migrated from the verified 3A/C research model.
@@ -60,6 +60,8 @@ export function createContext(opts={}){
  function present(ev){if(!publish)return;const source=actors.get(ev.actorId??ev.sourceId??ev.ownerId),owner=actors.get(ev.ownerId??source?.ownerId??source?.id),target=actors.get(ev.targetId),root=roots.get(ev.rootId),skill=ev.tier===undefined?(owner??source)?.skills?.find(x=>x.id===ev.skillId):undefined;
   const r=states.get('skillRoot:'+ev.rootId);
   let out={t:sec(clock)};for(let k of fields)if(ev[k]!==undefined)out[k]=copy(ev[k]);
+  // Read-only audio provenance for equipment life recovery; not part of authority digest.
+  if(ev.type==='heal'&&['regen','onkill'].includes(ev.source))out.source=ev.source;
   out.team=ev.team??source?.team??owner?.team??target?.team??root?.team;
   if(out.tier===undefined)out.tier=skill?.tier??r?.tier??source?.tier;
   if(out.segment!==undefined&&out.segmentIndex===undefined)out.segmentIndex=Number.parseInt(String(out.segment),10);

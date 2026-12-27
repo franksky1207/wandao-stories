@@ -1,6 +1,6 @@
 # 萬道學園
 
-**現行｜校外對戰大規模200關新版：** [正式工程、驗收與發布承接](research/balance-model/off-campus-v2/horde-rebuild/README.md)。220→1,500敵、共167,691敵、13,323波；完整隨興真200/200、484週零洗煉，11快配置與不足敗證、唯一權威、真前中後Chrome、資源清理及獨立複核。高密軟GPU C/P1、實體手機Safari與實際人耳／遊玩限制保留，使用者最終裁決尚待。公開版本以 release-info.json 完整來源SHA及Pages實際結果為準。
+**現行｜校外對戰大規模200關新版：** [正式工程、驗收與發布承接](research/balance-model/off-campus-v2/horde-rebuild/README.md)。220→1,500敵、共167,691敵、13,323波；完整隨興真200/200、484週零洗煉，11快配置與不足敗證、唯一權威、真前中後Chrome、資源清理及獨立複核。2026-12-28 使用者桌機198／200實玩與權威時間僅差0.0幾秒（同步A），接受新版敵軍規模、數值及節奏；原高密軟GPU C/P1及實體手機Safari限制保留。本次音量/降噪/打擊感/震動補強已施工定點驗收，待公開發布後使用者實玩及外部複核，不重研數值。 [補強驗收](research/balance-model/off-campus-v2/horde-rebuild/hit-feedback/README.md)。公開版本以 release-info.json 實際來源SHA為準。
 
 **戰鬥視聽重建第四階段正式結案（2026-12-27 23:42）**：[整合與驗收](research/art/battle-av-rebuild/STAGE4.md)，外部複核及使用者裁決階段A。使用者桌機198關33秒、200關82秒，視聽可接受，高密效能改評B；原軟體GPU C證據保留。真機、Safari與新敵軍規模待驗。
 

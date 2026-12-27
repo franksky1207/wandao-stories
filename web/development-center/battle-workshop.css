@@ -253,3 +253,16 @@
  .battle-eligibility{padding:5px 8px;min-height:26px;font-size:10px;margin-bottom:4px}
  .battle-start-row{margin-bottom:5px}
 }
+
+/* Compact live controls: collapsed by default, preserved canvas dimensions. */
+.battle-presentation-controls{flex:0 0 100%;min-width:0;border-top:1px solid var(--line);padding-top:7px;font-size:12px}
+.battle-presentation-controls>summary{cursor:pointer;color:#ead8a9;font-weight:650;line-height:1.6;min-height:30px;overflow-wrap:anywhere}
+.battle-audio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:end}
+.battle-live-transport .battle-audio-grid label{min-width:0;max-width:none;width:100%;position:relative}
+.battle-audio-grid input[type=range],.battle-audio-grid select{width:100%;min-width:0}
+.battle-volume-pct{font-variant-numeric:tabular-nums;color:#cbe9d7}
+.battle-audio-grid .secondary-button{min-width:0;white-space:normal}
+.battle-setup-prefs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:6px 12px;margin-bottom:12px;background:#172229;border:1px solid var(--line);border-radius:9px}
+.battle-setup-prefs[hidden]{display:none}
+.battle-setup-prefs .battle-presentation-controls{border:0;padding-top:0;flex:1 1 230px}
+.battle-setup-prefs .battle-presentation-controls[open]{flex-basis:100%}

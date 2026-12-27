@@ -122,3 +122,15 @@ test('03D stationary slow reapplication follows authored one small continuous ma
  assert.equal(r.effects.length,5);assert.equal(r.eventsRendered,45);assert.equal(r.effects.filter(x=>x.statusMarker).length,2);
  r.push({type:'death',targetId:'e',t:.5});r.update(0);assert.equal(r.effects.some(x=>x.statusMarker),false);
 });
+test('world shake uses fixed clip before translated Canvas/WebGL composite, pause and clear remove offset, source fields unchanged',async()=>{
+ const {r,calls}=mk();await r.setScene(scene);r.setShakeStrength('strong');
+ const e={type:'bossEnter',t:0,actorId:'e',targetId:'e',actor:{id:'e',kind:'boss',team:'enemy',x:.4,y:.3},point:{x:.4,y:.3}};
+ const source=JSON.stringify(e);r.push(e);calls.length=0;r.render();
+ // World-fixed square clipping precedes the translation, hence the HUD DOM
+ // and canvas/letterbox bounds never move; spriteBatch uses same host matrix.
+ const clip=calls.findIndex(c=>c[0]==='clip'),translations=calls.map((c,i)=>[c,i]).filter(([c])=>c[0]==='translate');
+ assert(clip>=0&&translations[0][1]<clip);assert(translations[1][1]>clip);assert(translations[1][0].slice(1).some(x=>x!==0));
+ assert.equal(JSON.stringify(e),source);assert.equal(r.actors.get('e').x,.4);
+ r.stop();assert.equal(r.getStats().shake.activeLevel,0);r.setShakeStrength('off');r.setShakeStrength('light');assert.equal(r.getStats().shake.activeLevel,0);
+ r.clear();assert.equal(r.getStats().shake.count,0);
+});

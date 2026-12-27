@@ -1,0 +1,353 @@
+{
+  "scope": "Independent targeted review c9cfed5 vs implementation; no formal stage completed/repeated; 8s isolated synthetic authority and actual Chromium Web Audio synthetic event fixture; no subjective listening, physical phone, Safari or software-GPU full benchmark.",
+  "baseline": "c9cfed52897dd6ca29333d928897d8d469d45501",
+  "largeBattlesRerun": 0,
+  "authorityTiny": {
+    "scope": "isolated 8s synthetic small authority encounter; NOT formal stage",
+    "before": {
+      "outcome": "timeout",
+      "time": 8,
+      "authorityDigest": "ffebca3053fbddaab2a58e7abdcab55d840dacbaa36ba2d59cb6da8416303f4e",
+      "playerHp": 916.0400000000003,
+      "counts": {
+        "planned": 9,
+        "spawned": 9,
+        "killed": 0,
+        "spawnedWaves": 2
+      },
+      "events": 245
+    },
+    "after": {
+      "outcome": "timeout",
+      "time": 8,
+      "authorityDigest": "ffebca3053fbddaab2a58e7abdcab55d840dacbaa36ba2d59cb6da8416303f4e",
+      "playerHp": 916.0400000000003,
+      "counts": {
+        "planned": 9,
+        "spawned": 9,
+        "killed": 0,
+        "spawnedWaves": 2
+      },
+      "events": 245
+    },
+    "eventStreamEqualExceptReadOnlySource": true,
+    "sourceTags": {}
+  },
+  "authorityDense": {
+    "scope": "isolated 8s synthetic small authority encounter; NOT formal stage",
+    "before": {
+      "outcome": "timeout",
+      "time": 8,
+      "authorityDigest": "b6f3c58381a81545f416c2aa4dc27021c99ab3d8859aca93a9ee949bdc59e477",
+      "playerHp": 2025.6254850655114,
+      "counts": {
+        "planned": 9,
+        "spawned": 9,
+        "killed": 1,
+        "spawnedWaves": 2
+      },
+      "events": 13056
+    },
+    "after": {
+      "outcome": "timeout",
+      "time": 8,
+      "authorityDigest": "b6f3c58381a81545f416c2aa4dc27021c99ab3d8859aca93a9ee949bdc59e477",
+      "playerHp": 2025.6254850655114,
+      "counts": {
+        "planned": 9,
+        "spawned": 9,
+        "killed": 1,
+        "spawnedWaves": 2
+      },
+      "events": 13056
+    },
+    "eventStreamEqualExceptReadOnlySource": true,
+    "sourceTags": {}
+  },
+  "sourceProjection": {
+    "scope": "createContext legitimate heals, bridge detached projection, mapper isolated; no stage",
+    "before": {
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hp": 140
+    },
+    "after": {
+      "counts": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "hp": 140,
+      "sources": [
+        "regen",
+        "onkill",
+        null,
+        null
+      ]
+    },
+    "unchangedExceptReadonlySource": true
+  },
+  "denseReplay": {
+    "scope": "same committed 8s 9-actor synthetic legal build stream, no actual rendering/audio, mock context; timing CPU proxy only",
+    "rows": {
+      "before": [
+        {
+          "elapsedMs": 383.21079299999997,
+          "authorityCount": 13056,
+          "visualEvents": 13433,
+          "audioEvents": 13055,
+          "peak": 554,
+          "errors": 0,
+          "audioDigest": "0efd4fb7e2ea44300e98d25a04071ef5f85495a059e9fa4708213a1c416658c7",
+          "actorNumberDigest": "ba975ab894ccc3fffa70b080aa5e789389468c668c8d3ee9cb68fd9d711271c4"
+        },
+        {
+          "elapsedMs": 479.25259000000005,
+          "authorityCount": 13056,
+          "visualEvents": 13433,
+          "audioEvents": 13055,
+          "peak": 554,
+          "errors": 0,
+          "audioDigest": "0efd4fb7e2ea44300e98d25a04071ef5f85495a059e9fa4708213a1c416658c7",
+          "actorNumberDigest": "ba975ab894ccc3fffa70b080aa5e789389468c668c8d3ee9cb68fd9d711271c4"
+        },
+        {
+          "elapsedMs": 439.0508329999998,
+          "authorityCount": 13056,
+          "visualEvents": 13433,
+          "audioEvents": 13055,
+          "peak": 554,
+          "errors": 0,
+          "audioDigest": "0efd4fb7e2ea44300e98d25a04071ef5f85495a059e9fa4708213a1c416658c7",
+          "actorNumberDigest": "ba975ab894ccc3fffa70b080aa5e789389468c668c8d3ee9cb68fd9d711271c4"
+        }
+      ],
+      "after": [
+        {
+          "elapsedMs": 389.3852059999999,
+          "authorityCount": 13056,
+          "visualEvents": 13433,
+          "audioEvents": 13055,
+          "peak": 554,
+          "errors": 0,
+          "audioDigest": "0efd4fb7e2ea44300e98d25a04071ef5f85495a059e9fa4708213a1c416658c7",
+          "actorNumberDigest": "ba975ab894ccc3fffa70b080aa5e789389468c668c8d3ee9cb68fd9d711271c4"
+        },
+        {
+          "elapsedMs": 383.9707070000002,
+          "authorityCount": 13056,
+          "visualEvents": 13433,
+          "audioEvents": 13055,
+          "peak": 554,
+          "errors": 0,
+          "audioDigest": "0efd4fb7e2ea44300e98d25a04071ef5f85495a059e9fa4708213a1c416658c7",
+          "actorNumberDigest": "ba975ab894ccc3fffa70b080aa5e789389468c668c8d3ee9cb68fd9d711271c4"
+        },
+        {
+          "elapsedMs": 352.24464999999964,
+          "authorityCount": 13056,
+          "visualEvents": 13433,
+          "audioEvents": 13055,
+          "peak": 554,
+          "errors": 0,
+          "audioDigest": "0efd4fb7e2ea44300e98d25a04071ef5f85495a059e9fa4708213a1c416658c7",
+          "actorNumberDigest": "ba975ab894ccc3fffa70b080aa5e789389468c668c8d3ee9cb68fd9d711271c4"
+        }
+      ]
+    }
+  },
+  "visualStress": {
+    "scope": "10s isolated helper stress (15 distinct targets / sample, 1000 samples), no live render",
+    "pulseCount": 9,
+    "maxStartsInRollingSecond": 1,
+    "maxOverlapSecondsInRollingSecond": 0.14500000000000002,
+    "offZero": true,
+    "clearReset": true,
+    "sameActorPulseOriginalStartRetained": true
+  },
+  "targetTests": {
+    "pass": 40,
+    "failed": 0,
+    "scope": "specific prefs, impact, actor-motion, renderer, bridge, presentation audio metadata/core integration/race, formal audio, settlement, hit feedback; excludes large battles"
+  },
+  "webAudio": {
+    "before": {
+      "routeChecks": {
+        "regen": {
+          "family": "S17-a",
+          "priority": 1,
+          "cues": [
+            {
+              "id": "S17-a",
+              "priority": 1,
+              "role": "heal",
+              "requirementIds": []
+            }
+          ]
+        },
+        "active": {
+          "family": "S17-b",
+          "priority": 1,
+          "cues": [
+            {
+              "id": "S17-b",
+              "priority": 1,
+              "role": "heal",
+              "requirementId": "au-09-A-second",
+              "requirementIds": [
+                "au-09-A-second"
+              ]
+            },
+            {
+              "id": "S17-a",
+              "priority": 1,
+              "role": "heal",
+              "requirementId": "au-09-A-contact",
+              "requirementIds": [
+                "au-09-A-contact"
+              ]
+            }
+          ]
+        },
+        "boss": {
+          "family": "G03",
+          "priority": 0,
+          "cues": [
+            {
+              "id": "G03",
+              "priority": 0,
+              "role": "global",
+              "requirementId": "au-global-boss-enter",
+              "requirementIds": [
+                "au-global-boss-enter"
+              ]
+            }
+          ]
+        }
+      },
+      "requests": {
+        "requested": 2417,
+        "played": 332,
+        "merged": 1934,
+        "dropped": 151,
+        "failed": 0,
+        "peakVoices": 19,
+        "ducks": 109,
+        "cacheBytes": 28657944,
+        "errors": 0,
+        "routeCache": {
+          "hits": 2405,
+          "misses": 9,
+          "size": 9,
+          "limit": 8192
+        },
+        "sfxCache": 10,
+        "musicCache": 1,
+        "ducking": true
+      },
+      "duckSamples": 80,
+      "totalSamples": 80,
+      "elapsedMs": 8000.5,
+      "zeroVoices": 13,
+      "zeroCue": false,
+      "mutedCue": false,
+      "mutedVolumes": [
+        0.7,
+        0.35
+      ],
+      "unmutedCue": true,
+      "finish": true,
+      "stopVoices": 0,
+      "contextState": "closed",
+      "pageErrors": []
+    },
+    "after": {
+      "routeChecks": {
+        "regen": null,
+        "active": {
+          "family": "S17-b",
+          "priority": 1,
+          "cues": [
+            {
+              "id": "S17-b",
+              "priority": 1,
+              "role": "heal",
+              "requirementId": "au-09-A-second",
+              "requirementIds": [
+                "au-09-A-second"
+              ]
+            },
+            {
+              "id": "S17-a",
+              "priority": 1,
+              "role": "heal",
+              "requirementId": "au-09-A-contact",
+              "requirementIds": [
+                "au-09-A-contact"
+              ]
+            }
+          ]
+        },
+        "boss": {
+          "family": "G03",
+          "priority": 0,
+          "cues": [
+            {
+              "id": "G03",
+              "priority": 0,
+              "role": "global",
+              "requirementId": "au-global-boss-enter",
+              "requirementIds": [
+                "au-global-boss-enter"
+              ]
+            }
+          ]
+        }
+      },
+      "requests": {
+        "requested": 978,
+        "played": 110,
+        "merged": 776,
+        "dropped": 92,
+        "failed": 0,
+        "peakVoices": 9,
+        "ducks": 1,
+        "passiveHealsSilent": 800,
+        "zoneRefreshSilent": 639,
+        "scheduledVoiceSeconds": 46.84713251961256,
+        "scheduledGainSquaredSeconds": 0.17479102048570644,
+        "cacheBytes": 28657944,
+        "errors": 0,
+        "routeCache": {
+          "hits": 1606,
+          "misses": 8,
+          "size": 8,
+          "limit": 8192
+        },
+        "sfxCache": 10,
+        "musicCache": 1,
+        "ducking": false
+      },
+      "duckSamples": 3,
+      "totalSamples": 80,
+      "elapsedMs": 7999.699999999953,
+      "zeroVoices": 0,
+      "zeroCue": false,
+      "mutedCue": false,
+      "mutedVolumes": [
+        0.7,
+        0.35
+      ],
+      "unmutedCue": true,
+      "finish": true,
+      "stopVoices": 0,
+      "contextState": "closed",
+      "pageErrors": []
+    }
+  }
+}

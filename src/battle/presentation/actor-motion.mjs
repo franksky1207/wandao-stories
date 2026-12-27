@@ -1,3 +1,4 @@
+import {IMPACT_POSES} from './impact-feedback.mjs';
 // Cosmetic pose transforms only. Authority x/y and contact points never change.
 // The shadow, contact anchor, hit area and HP bars are intentionally not transformed.
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -24,7 +25,12 @@ export function actorMotionPose(a,clock,realClock=clock){
  if(floating){lift+=.012*Math.sin(realClock*3+phase)+.014;}
  // Cast phase is an immediately committed authority root, not a pre-emptive windup.
  if(casting<.28&&!immobilized){const windup=casting<.075?wave(casting/.15):0;const strike=casting>=.075?wave((casting-.075)/.205):0;sx+=.06*windup-.025*strike;sy-=.09*windup;sy+=.055*strike;rotation+=a.kind==='player'?.037*strike:Math.sign(a._motionDX||1)*.05*strike;brightness+=.13*strike;}
- if(hit<.18){let recoil=wave(hit/.18);sx+=.06*recoil;sy-=.075*recoil;rotation-=.045*recoil;brightness+=.38*(1-hit/.18);}
+ const impact=a._impact,spec=IMPACT_POSES[impact?.kind];
+ if(spec&&clock>=impact.at&&clock<impact.until){
+  const elapsed=clock-impact.at,total=impact.until-impact.at;
+  const attack=Math.min(.03,total*.22),recoil=elapsed<attack?elapsed/attack:Math.max(0,1-(elapsed-attack)/(total-attack))**2;
+  sx+=spec.x*recoil;sy-=spec.y*recoil;rotation+=impact.direction*spec.rotation*recoil;brightness+=spec.brightness*Math.max(0,1-elapsed/total);
+ }else if(!impact&&hit<.18){let recoil=wave(hit/.18);sx+=.06*recoil;sy-=.075*recoil;rotation-=.045*recoil;brightness+=.38*(1-hit/.18);}
  if(displaced<.2){rotation+=Math.sign(a._motionDX??0)*.085*wave(displaced/.2);}
  if(immobilized){rotation*=.25;lift*=.2;brightness*=.86;}
  if(Number.isFinite(dead)){const a0=clamp(dead/(a.kind==='boss'?.65:.37));sx*=1+.1*a0;sy*=1-.22*a0;lift=0;rotation+=.08*a0;brightness*=1-.4*a0;}
