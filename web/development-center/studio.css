@@ -71,3 +71,15 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,sel
   .quick-effects-heading span{font-size:10px}
   .quick-effects-heading{margin-bottom:8px}
 }
+
+/* Reconstruction viewing defaults: one large scene, no engineering prerequisites. */
+.prototype-choice{display:grid;gap:10px;padding:13px 15px;margin-bottom:10px;border:1px solid #8e7549;border-radius:12px;background:linear-gradient(115deg,#292824,#171f26)}
+.prototype-title{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;color:#f3d59a}.prototype-title strong{font-size:15px}.prototype-title span{font-size:11px;color:#d8c9a5}
+.prototype-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}.prototype-pick label{display:grid;gap:5px;color:#c3d6d1}.prototype-pick select{min-width:0;width:100%;height:42px;background:#182128;color:var(--text);border:1px solid #617267;border-radius:7px;padding:5px 8px;font-size:14px}
+.compare-buttons{display:flex;gap:5px}.compare-buttons button{min-height:42px;white-space:nowrap}.compare-buttons button[aria-pressed=false]{background:#202930;color:#c8d8d6;border:1px solid #627171;box-shadow:none}.compare-buttons button[aria-pressed=true]{background:#e4c58b;color:#20221d;border:1px solid #e4c58b}
+.prototype-status{margin:0;color:#dfd5bd;line-height:1.55;font-size:12px}
+.full-effects-selector{margin-bottom:9px}.full-effects-selector>summary,.quick-diagnostics>summary{cursor:pointer;padding:8px 4px;color:#aabdbb;font-size:12px}.full-effects-selector .quick-effects{margin-top:4px}
+.quick-diagnostics{margin-top:8px}
+@media(min-width:861px){.studio-view .battle-frame{width:min(100%,max(290px,calc(100dvh - 440px)))}}
+@media(max-width:525px){.prototype-choice{padding:10px;gap:8px}.prototype-pick{grid-template-columns:1fr;gap:8px}.compare-buttons button{flex:1}.prototype-title span{font-size:10px}.prototype-status{font-size:11px}}
+.prototype-asset-viewer{border-top:1px solid #57594c;padding-top:6px}.prototype-asset-viewer>summary{cursor:pointer;color:#d9d2b9;font-size:12px;padding:5px 0}.prototype-asset-viewer #prototype-asset-controls{display:grid;gap:8px}.prototype-asset-viewer label{display:grid;gap:5px;color:#c6cfcb;font-size:12px}.prototype-asset-viewer select{min-height:38px;max-width:100%;background:#111820;color:var(--text);border:1px solid #5a6769;border-radius:6px;padding:5px}.prototype-asset-frame{max-width:min(100%,350px);height:184px;margin-inline:auto;width:100%;display:grid;place-items:center;background-color:#20282c;background-image:conic-gradient(#263036 25%,#182025 0 50%,#263036 0 75%,#182025 0);background-size:20px 20px;border-radius:8px}.prototype-asset-frame img{max-width:100%;max-height:176px;object-fit:contain}

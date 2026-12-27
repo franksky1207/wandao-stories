@@ -1,0 +1,777 @@
+{
+  "pageErrors": [],
+  "networkErrors": [
+    [
+      404,
+      "http://127.0.0.1:18767/release-info.json"
+    ]
+  ],
+  "effects": [
+    {
+      "id": "01A-IV",
+      "new": {
+        "mode": "rebuild",
+        "stats": {
+          "playing": true,
+          "paused": false,
+          "completed": false,
+          "time": 0.1,
+          "duration": 2.5,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 2,
+          "activeDecorations": 8,
+          "visibleNumbers": 0,
+          "eventsRendered": 2,
+          "peakEffects": 2,
+          "peakDecorations": 8,
+          "fps": 27.912411489181974,
+          "frameMs": 100,
+          "assetFailures": 0,
+          "cachedImages": 4,
+          "cacheLimit": 24,
+          "spriteMapped": 1,
+          "spriteRendered": 1,
+          "spritePending": 0,
+          "legacyRendered": 1,
+          "spriteBackend": {
+            "backend": "webgl2",
+            "sprites": 1,
+            "drawCalls": 1,
+            "atlasPages": 1,
+            "textureBytes": 4194304,
+            "uploads": 0,
+            "fallbacks": 0,
+            "error": null
+          },
+          "spriteAssetIds": [
+            "fx-01-A-body"
+          ],
+          "spritePhases": [
+            "01A-IV|segment|0"
+          ],
+          "legacyPhases": [
+            "01A-IV|cast|*"
+          ],
+          "visualMode": "rebuild"
+        },
+        "label": "新版｜部分原型素材（缺項沿用舊版）",
+        "fingerprint": "aabe4c0c729be295fd8008cc83bb9b4398de6493b4c1f0b62c3f5c2a372e4781"
+      },
+      "old": {
+        "mode": "legacy",
+        "stats": {
+          "playing": true,
+          "paused": false,
+          "completed": false,
+          "time": 0.41660000000000036,
+          "duration": 2.5,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 4,
+          "activeDecorations": 29,
+          "visibleNumbers": 3,
+          "eventsRendered": 5,
+          "peakEffects": 4,
+          "peakDecorations": 29,
+          "fps": 28.251420372274836,
+          "frameMs": 33.20000000000073,
+          "assetFailures": 0,
+          "cachedImages": 4,
+          "cacheLimit": 24,
+          "spriteMapped": 0,
+          "spriteRendered": 0,
+          "spritePending": 0,
+          "legacyRendered": 25,
+          "spriteBackend": {
+            "backend": "webgl2",
+            "sprites": 0,
+            "drawCalls": 0,
+            "atlasPages": 1,
+            "textureBytes": 4194304,
+            "uploads": 0,
+            "fallbacks": 0,
+            "error": null
+          },
+          "spriteAssetIds": [],
+          "spritePhases": [],
+          "legacyPhases": [
+            "01A-IV|cast|*",
+            "01A-IV|segment|0",
+            "01A-IV|hit|0"
+          ],
+          "visualMode": "legacy"
+        },
+        "label": "舊版特效比較｜場景、角色動態、合成事件保持相同。",
+        "fingerprint": "aabe4c0c729be295fd8008cc83bb9b4398de6493b4c1f0b62c3f5c2a372e4781"
+      },
+      "identical": true
+    },
+    {
+      "id": "07A-IV",
+      "new": {
+        "mode": "rebuild",
+        "stats": {
+          "playing": true,
+          "paused": false,
+          "completed": false,
+          "time": 0.1,
+          "duration": 2.5,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 5,
+          "activeDecorations": 8,
+          "visibleNumbers": 3,
+          "eventsRendered": 5,
+          "peakEffects": 5,
+          "peakDecorations": 8,
+          "fps": 18.308157164823406,
+          "frameMs": 100,
+          "assetFailures": 0,
+          "cachedImages": 11,
+          "cacheLimit": 24,
+          "spriteMapped": 4,
+          "spriteRendered": 4,
+          "spritePending": 0,
+          "legacyRendered": 1,
+          "spriteBackend": {
+            "backend": "webgl2",
+            "sprites": 4,
+            "drawCalls": 1,
+            "atlasPages": 2,
+            "textureBytes": 8388608,
+            "uploads": 0,
+            "fallbacks": 0,
+            "error": null
+          },
+          "spriteAssetIds": [
+            "fx-07-A-body",
+            "fx-07-A-contact"
+          ],
+          "spritePhases": [
+            "07A-IV|segment|0",
+            "07A-IV|hit|0"
+          ],
+          "legacyPhases": [
+            "07A-IV|cast|*"
+          ],
+          "visualMode": "rebuild"
+        },
+        "label": "新版｜部分原型素材（缺項沿用舊版）",
+        "fingerprint": "d05b255a5b648dc606b56068112c2fc5c9d8c954ef943a1a218cbf50f8b51782"
+      },
+      "old": {
+        "mode": "legacy",
+        "stats": {
+          "playing": true,
+          "paused": false,
+          "completed": false,
+          "time": 0.38329999999999936,
+          "duration": 2.5,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 2,
+          "activeDecorations": 17,
+          "visibleNumbers": 4,
+          "eventsRendered": 7,
+          "peakEffects": 5,
+          "peakDecorations": 37,
+          "fps": 58.692023696944204,
+          "frameMs": 16.599999999998545,
+          "assetFailures": 0,
+          "cachedImages": 11,
+          "cacheLimit": 24,
+          "spriteMapped": 0,
+          "spriteRendered": 0,
+          "spritePending": 0,
+          "legacyRendered": 83,
+          "spriteBackend": {
+            "backend": "webgl2",
+            "sprites": 0,
+            "drawCalls": 0,
+            "atlasPages": 2,
+            "textureBytes": 8388608,
+            "uploads": 0,
+            "fallbacks": 0,
+            "error": null
+          },
+          "spriteAssetIds": [],
+          "spritePhases": [],
+          "legacyPhases": [
+            "07A-IV|cast|*",
+            "07A-IV|segment|0",
+            "07A-IV|hit|0",
+            "07A-IV|segment|1",
+            "07A-IV|hit|1"
+          ],
+          "visualMode": "legacy"
+        },
+        "label": "舊版特效比較｜場景、角色動態、合成事件保持相同。",
+        "fingerprint": "d05b255a5b648dc606b56068112c2fc5c9d8c954ef943a1a218cbf50f8b51782"
+      },
+      "identical": true
+    },
+    {
+      "id": "15D",
+      "new": {
+        "mode": "rebuild",
+        "stats": {
+          "playing": false,
+          "paused": false,
+          "completed": true,
+          "time": 1.5000000000000004,
+          "duration": 1.5,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 0,
+          "activeDecorations": 0,
+          "visibleNumbers": 0,
+          "eventsRendered": 1,
+          "peakEffects": 1,
+          "peakDecorations": 0,
+          "fps": 44.078321425916975,
+          "frameMs": 50,
+          "assetFailures": 0,
+          "cachedImages": 16,
+          "cacheLimit": 24,
+          "spriteMapped": 0,
+          "spriteRendered": 0,
+          "spritePending": 0,
+          "legacyRendered": 21,
+          "spriteBackend": {
+            "backend": "webgl2",
+            "sprites": 0,
+            "drawCalls": 0,
+            "atlasPages": 2,
+            "textureBytes": 8388608,
+            "uploads": 0,
+            "fallbacks": 0,
+            "error": null
+          },
+          "spriteAssetIds": [],
+          "spritePhases": [],
+          "legacyPhases": [
+            "15D|cast|*"
+          ],
+          "visualMode": "rebuild"
+        },
+        "label": "新版｜部分原型素材（缺項沿用舊版）",
+        "fingerprint": "dda067b2cbc1dcb756696f974caded26a0f75846655cd82f080fa1bfcf4deafd"
+      },
+      "old": {
+        "mode": "legacy",
+        "stats": {
+          "playing": true,
+          "paused": false,
+          "completed": false,
+          "time": 0.23330000000000292,
+          "duration": 1.5,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 1,
+          "activeDecorations": 0,
+          "visibleNumbers": 0,
+          "eventsRendered": 1,
+          "peakEffects": 1,
+          "peakDecorations": 0,
+          "fps": 25.744374069526042,
+          "frameMs": 100,
+          "assetFailures": 0,
+          "cachedImages": 16,
+          "cacheLimit": 24,
+          "spriteMapped": 0,
+          "spriteRendered": 0,
+          "spritePending": 0,
+          "legacyRendered": 4,
+          "spriteBackend": {
+            "backend": "webgl2",
+            "sprites": 0,
+            "drawCalls": 0,
+            "atlasPages": 2,
+            "textureBytes": 8388608,
+            "uploads": 0,
+            "fallbacks": 0,
+            "error": null
+          },
+          "spriteAssetIds": [],
+          "spritePhases": [],
+          "legacyPhases": [
+            "15D|cast|*"
+          ],
+          "visualMode": "legacy"
+        },
+        "label": "舊版特效比較｜場景、角色動態、合成事件保持相同。",
+        "fingerprint": "dda067b2cbc1dcb756696f974caded26a0f75846655cd82f080fa1bfcf4deafd"
+      },
+      "identical": true
+    },
+    {
+      "id": "18B-IV",
+      "new": {
+        "mode": "rebuild",
+        "stats": {
+          "playing": true,
+          "paused": false,
+          "completed": false,
+          "time": 0.08340000000000146,
+          "duration": 1.5,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 2,
+          "activeDecorations": 8,
+          "visibleNumbers": 0,
+          "eventsRendered": 2,
+          "peakEffects": 2,
+          "peakDecorations": 8,
+          "fps": 24.58696606378497,
+          "frameMs": 83.40000000000146,
+          "assetFailures": 0,
+          "cachedImages": 17,
+          "cacheLimit": 24,
+          "spriteMapped": 1,
+          "spriteRendered": 1,
+          "spritePending": 0,
+          "legacyRendered": 1,
+          "spriteBackend": {
+            "backend": "webgl2",
+            "sprites": 1,
+            "drawCalls": 1,
+            "atlasPages": 2,
+            "textureBytes": 8388608,
+            "uploads": 0,
+            "fallbacks": 0,
+            "error": null
+          },
+          "spriteAssetIds": [
+            "fx-18-B-hero"
+          ],
+          "spritePhases": [
+            "18B-IV|segment|0"
+          ],
+          "legacyPhases": [
+            "18B-IV|cast|*"
+          ],
+          "visualMode": "rebuild"
+        },
+        "label": "新版｜部分原型素材（缺項沿用舊版）",
+        "fingerprint": "fd218eeb28c850f7f76ea0d996a7613d07ad2e50e348f2eba370902a0b00640b"
+      },
+      "old": {
+        "mode": "legacy",
+        "stats": {
+          "playing": true,
+          "paused": false,
+          "completed": false,
+          "time": 0.33329999999999566,
+          "duration": 1.5,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 2,
+          "activeDecorations": 22,
+          "visibleNumbers": 0,
+          "eventsRendered": 3,
+          "peakEffects": 2,
+          "peakDecorations": 22,
+          "fps": 27.658811596305615,
+          "frameMs": 100,
+          "assetFailures": 0,
+          "cachedImages": 17,
+          "cacheLimit": 24,
+          "spriteMapped": 0,
+          "spriteRendered": 0,
+          "spritePending": 0,
+          "legacyRendered": 10,
+          "spriteBackend": {
+            "backend": "webgl2",
+            "sprites": 0,
+            "drawCalls": 0,
+            "atlasPages": 2,
+            "textureBytes": 8388608,
+            "uploads": 0,
+            "fallbacks": 0,
+            "error": null
+          },
+          "spriteAssetIds": [],
+          "spritePhases": [],
+          "legacyPhases": [
+            "18B-IV|cast|*",
+            "18B-IV|segment|0",
+            "18B-IV|segment|1"
+          ],
+          "visualMode": "legacy"
+        },
+        "label": "舊版特效比較｜場景、角色動態、合成事件保持相同。",
+        "fingerprint": "fd218eeb28c850f7f76ea0d996a7613d07ad2e50e348f2eba370902a0b00640b"
+      },
+      "identical": true
+    }
+  ],
+  "samples": [
+    [
+      "01A-IV",
+      "折線截擊 IV階 · 部分"
+    ],
+    [
+      "03A-IV",
+      "遲到之刃 IV階 · 部分"
+    ],
+    [
+      "07A-IV",
+      "風雷接枝 IV階 · 部分"
+    ],
+    [
+      "07B-IV",
+      "寒雲凝霜 IV階 · 部分"
+    ],
+    [
+      "11A-IV",
+      "寄生孢潮 IV階 · 部分"
+    ],
+    [
+      "13A-IV",
+      "靈舟返航 IV階 · 部分"
+    ],
+    [
+      "14A-IV",
+      "浮夢之床 IV階 · 部分"
+    ],
+    [
+      "15A-IV",
+      "留影環掃 IV階 · 部分"
+    ],
+    [
+      "16A-IV",
+      "因果岔箭 IV階 · 部分"
+    ],
+    [
+      "17A-IV",
+      "念壓 IV階 · 部分"
+    ],
+    [
+      "17B-IV",
+      "逐拍念刺 IV階 · 部分"
+    ],
+    [
+      "18A-IV",
+      "地鳴圖騰 IV階 · 部分"
+    ],
+    [
+      "18B-IV",
+      "英雄幻斬 IV階 · 部分"
+    ],
+    [
+      "19A-IV",
+      "黑印倒數 IV階 · 部分"
+    ],
+    [
+      "20A-IV",
+      "自動砲座 IV階 · 部分"
+    ],
+    [
+      "21A-IV",
+      "裂瓶飛滴 IV階 · 部分"
+    ],
+    [
+      "22B-IV",
+      "四面收符 IV階 · 部分"
+    ],
+    [
+      "01A-I",
+      "折線截擊 I階 · 部分"
+    ],
+    [
+      "01A-II",
+      "折線截擊 II階 · 部分"
+    ],
+    [
+      "01A-III",
+      "折線截擊 III階 · 部分"
+    ],
+    [
+      "03A-I",
+      "遲到之刃 I階 · 部分"
+    ],
+    [
+      "03A-II",
+      "遲到之刃 II階 · 部分"
+    ],
+    [
+      "03A-III",
+      "遲到之刃 III階 · 部分"
+    ],
+    [
+      "07A-I",
+      "風雷接枝 I階 · 部分"
+    ],
+    [
+      "07A-II",
+      "風雷接枝 II階 · 部分"
+    ],
+    [
+      "07A-III",
+      "風雷接枝 III階 · 部分"
+    ],
+    [
+      "07B-I",
+      "寒雲凝霜 I階 · 部分"
+    ],
+    [
+      "07B-II",
+      "寒雲凝霜 II階 · 部分"
+    ],
+    [
+      "07B-III",
+      "寒雲凝霜 III階 · 部分"
+    ],
+    [
+      "11A-I",
+      "寄生孢潮 I階 · 部分"
+    ],
+    [
+      "11A-II",
+      "寄生孢潮 II階 · 部分"
+    ],
+    [
+      "11A-III",
+      "寄生孢潮 III階 · 部分"
+    ],
+    [
+      "13A-I",
+      "靈舟返航 I階 · 部分"
+    ],
+    [
+      "13A-II",
+      "靈舟返航 II階 · 部分"
+    ],
+    [
+      "13A-III",
+      "靈舟返航 III階 · 部分"
+    ],
+    [
+      "14A-I",
+      "浮夢之床 I階 · 部分"
+    ],
+    [
+      "14A-II",
+      "浮夢之床 II階 · 部分"
+    ],
+    [
+      "14A-III",
+      "浮夢之床 III階 · 部分"
+    ],
+    [
+      "15A-I",
+      "留影環掃 I階 · 部分"
+    ],
+    [
+      "15A-II",
+      "留影環掃 II階 · 部分"
+    ],
+    [
+      "15A-III",
+      "留影環掃 III階 · 部分"
+    ],
+    [
+      "15D",
+      "追憶相匣 道具 · 部分"
+    ],
+    [
+      "16A-I",
+      "因果岔箭 I階 · 部分"
+    ],
+    [
+      "16A-II",
+      "因果岔箭 II階 · 部分"
+    ],
+    [
+      "16A-III",
+      "因果岔箭 III階 · 部分"
+    ],
+    [
+      "16D",
+      "未選書籤 道具 · 部分"
+    ],
+    [
+      "17A-III",
+      "念壓 III階 · 部分"
+    ],
+    [
+      "17B-I",
+      "逐拍念刺 I階 · 部分"
+    ],
+    [
+      "17B-II",
+      "逐拍念刺 II階 · 部分"
+    ],
+    [
+      "17B-III",
+      "逐拍念刺 III階 · 部分"
+    ],
+    [
+      "18A-I",
+      "地鳴圖騰 I階 · 部分"
+    ],
+    [
+      "18A-II",
+      "地鳴圖騰 II階 · 部分"
+    ],
+    [
+      "18A-III",
+      "地鳴圖騰 III階 · 部分"
+    ],
+    [
+      "18B-I",
+      "英雄幻斬 I階 · 部分"
+    ],
+    [
+      "18B-II",
+      "英雄幻斬 II階 · 部分"
+    ],
+    [
+      "18B-III",
+      "英雄幻斬 III階 · 部分"
+    ],
+    [
+      "18D",
+      "兩面焰幣 道具 · 部分"
+    ],
+    [
+      "19A-I",
+      "黑印倒數 I階 · 部分"
+    ],
+    [
+      "19A-II",
+      "黑印倒數 II階 · 部分"
+    ],
+    [
+      "19A-III",
+      "黑印倒數 III階 · 部分"
+    ],
+    [
+      "20A-I",
+      "自動砲座 I階 · 部分"
+    ],
+    [
+      "20A-II",
+      "自動砲座 II階 · 部分"
+    ],
+    [
+      "20A-III",
+      "自動砲座 III階 · 部分"
+    ],
+    [
+      "21A-I",
+      "裂瓶飛滴 I階 · 部分"
+    ],
+    [
+      "21A-II",
+      "裂瓶飛滴 II階 · 部分"
+    ],
+    [
+      "21A-III",
+      "裂瓶飛滴 III階 · 部分"
+    ]
+  ],
+  "mobile": {
+    "width": 390,
+    "doc": 390,
+    "advanced": null
+  },
+  "audioMobile": {
+    "width": 390,
+    "doc": 390,
+    "status": "正在單獨試聽 勝利提示・原創光耀候選。"
+  },
+  "battle": {
+    "backend": "worker",
+    "time": 14.4,
+    "outcome": "win",
+    "digest": "2aeaca1b1f87d36918a25b7f093b90d1ed752870828efa61c6bed5cacb535e47",
+    "counts": {
+      "planned": 4,
+      "spawned": 4,
+      "killed": 4,
+      "spawnedWaves": 2
+    },
+    "hp": 1120.5988000000002,
+    "stats": {
+      "playing": false,
+      "paused": false,
+      "completed": false,
+      "time": 14.4,
+      "duration": 0,
+      "quality": "standard",
+      "speed": 1,
+      "damageMode": "merged",
+      "activeEffects": 0,
+      "activeDecorations": 0,
+      "visibleNumbers": 0,
+      "eventsRendered": 42,
+      "peakEffects": 12,
+      "peakDecorations": 70,
+      "fps": 0,
+      "frameMs": 0,
+      "assetFailures": 0,
+      "cachedImages": 5,
+      "cacheLimit": 24,
+      "spriteMapped": 48,
+      "spriteRendered": 48,
+      "spritePending": 0,
+      "legacyRendered": 436,
+      "spriteBackend": {
+        "backend": "webgl2",
+        "sprites": 0,
+        "drawCalls": 0,
+        "atlasPages": 1,
+        "textureBytes": 4194304,
+        "uploads": 0,
+        "fallbacks": 0,
+        "error": null
+      },
+      "spriteAssetIds": [
+        "fx-01-A-body"
+      ],
+      "spritePhases": [
+        "01A-I|segment|0"
+      ],
+      "legacyPhases": [
+        "01A-I|cast|*",
+        "01A-I|hit|0",
+        "01A-I|death|*",
+        "32B-I|cast|*",
+        "32B-I|segment|0",
+        "32B-I|hit|0",
+        "37A-I|cast|*",
+        "37A-I|segment|0",
+        "37A-I|hit|0"
+      ],
+      "visualMode": "rebuild"
+    },
+    "audio": {
+      "requested": 34,
+      "played": 25,
+      "merged": 2,
+      "dropped": 7,
+      "failed": 0,
+      "peakVoices": 9,
+      "ducks": 7,
+      "cacheBytes": 33816528,
+      "errors": 0,
+      "sfxCache": 11,
+      "musicCache": 1,
+      "ducking": false
+    }
+  },
+  "battleMobile": {
+    "width": 390,
+    "doc": 390
+  }
+}

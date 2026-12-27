@@ -1,0 +1,2138 @@
+{
+  "type": "真實合法音效實檔下載、轉碼及PCM分析；未執行主觀聽感驗收。",
+  "basis": "4dbc4b2",
+  "license": "CC0 source page verified plus where supplied archive license; all exact originals named, SHA and transform recorded.",
+  "scope": {
+    "old": 42,
+    "candidate": 42,
+    "external_derived": 40,
+    "original_synth": 2,
+    "sources_used": 9,
+    "BGM_changed": 0,
+    "selected": 0
+  },
+  "inputArchives": [
+    {
+      "sword": {
+        "file": "sword.zip",
+        "sha256": "b18c4f28ab639d2c334ab8b7f64bffd1044168d5ef1db606ee96568567e21500",
+        "author": "StarNinjas",
+        "pageURL": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+        "downloadURL": "https://opengameart.org/sites/default/files/sword_-_starninjas.zip"
+      }
+    },
+    {
+      "clash": {
+        "file": "clash.zip",
+        "sha256": "f363c80ea1627548d336370750651b0d2d092978148ecfb3642717c2efb54b6b",
+        "author": "StarNinjas",
+        "pageURL": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+        "downloadURL": "https://opengameart.org/sites/default/files/sword_clash_-_starninjas_0.zip"
+      }
+    },
+    {
+      "art": {
+        "file": "rpg-artistic.zip",
+        "sha256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+        "author": "artisticdude",
+        "pageURL": "https://opengameart.org/content/rpg-sound-pack",
+        "downloadURL": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip"
+      }
+    },
+    {
+      "rpg": {
+        "file": "rpg-rubber.zip",
+        "sha256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+        "author": "rubberduck",
+        "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+        "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip"
+      }
+    },
+    {
+      "100": {
+        "file": "rubber100.zip",
+        "sha256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+        "author": "rubberduck",
+        "pageURL": "https://opengameart.org/content/100-cc0-sfx-2",
+        "downloadURL": "https://opengameart.org/sites/default/files/sfx_100_v2.zip"
+      }
+    },
+    {
+      "ken": {
+        "file": "kenney-rpg.zip",
+        "sha256": "3ae398ad63e293f9c450bda22d5d81c3af69c74df66fc1400f33c012c0bbc231",
+        "author": "Kenney",
+        "pageURL": "https://opengameart.org/content/50-rpg-sound-effects",
+        "downloadURL": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip"
+      }
+    },
+    {
+      "electric": {
+        "file": "electric-hit.wav",
+        "sha256": "03d05a1249c45d795382f840c35563c0f151423afd47c04a4af7a81bad2f32fc",
+        "author": "faxcorp",
+        "pageURL": "https://opengameart.org/content/electricity-game-sound-pack",
+        "downloadURL": "https://opengameart.org/sites/default/files/hit.wav"
+      }
+    },
+    {
+      "teleport": {
+        "file": "teleport.wav",
+        "sha256": "93d6e931e26b93827a8980a21f203d8ca9d03ccc6dc19129e3241b900c11de49",
+        "author": "faxcorp",
+        "pageURL": "https://opengameart.org/content/electricity-game-sound-pack",
+        "downloadURL": "https://opengameart.org/sites/default/files/teleport_1.wav"
+      }
+    },
+    {
+      "shield": {
+        "file": "shieldhit.wav",
+        "sha256": "6213e372a3aaafa0a4b33cc04e2f62ca97d20f3d91cf3506464d8cc9dc899625",
+        "author": "faxcorp",
+        "pageURL": "https://opengameart.org/content/electricity-game-sound-pack",
+        "downloadURL": "https://opengameart.org/sites/default/files/shieldhit.wav"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "S01-a",
+      "old": {
+        "duration": 0.22,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -19.776,
+        "activeRmsDbfs": -19.367,
+        "activeRms": 0.1075541964498492,
+        "clippedSamples": 0,
+        "silenceRatio": 0.09091
+      },
+      "candidate": {
+        "duration": 0.127234,
+        "peak": 0.635376,
+        "peakDbfs": -3.939,
+        "rmsDbfs": -22.062,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999545359729748,
+        "clippedSamples": 0,
+        "silenceRatio": 0.71429
+      },
+      "source": [
+        {
+          "author": "artisticdude",
+          "pageURL": "https://opengameart.org/content/rpg-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+          "archive": "rpg-artistic.zip",
+          "archiveSHA256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+          "originalName": "RPG Sound Pack/battle/swing.wav",
+          "originalSHA256": "c7d50b9cb20ccda5aee6c023f4450915594061e36f3f9e78af241ca9fde0f817",
+          "originalBytes": 61462,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.42,
+        "pitch": 1.08,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "dff57d7d48582e6c31bd4423ed8bc2b8af88dce0782a40be261f3377a1c63362"
+    },
+    {
+      "pair": "S01-b",
+      "old": {
+        "duration": 0.27059,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -21.862,
+        "activeRmsDbfs": -20.984,
+        "activeRms": 0.08929208826588908,
+        "clippedSamples": 0,
+        "silenceRatio": 0.21429
+      },
+      "candidate": {
+        "duration": 0.149887,
+        "peak": 0.555969,
+        "peakDbfs": -5.099,
+        "rmsDbfs": -21.002,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999582261305868,
+        "clippedSamples": 0,
+        "silenceRatio": 0.625
+      },
+      "source": [
+        {
+          "author": "artisticdude",
+          "pageURL": "https://opengameart.org/content/rpg-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+          "archive": "rpg-artistic.zip",
+          "archiveSHA256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+          "originalName": "RPG Sound Pack/battle/swing3.wav",
+          "originalSHA256": "d725421956c9958de6d7a17c4fca299abe583a1800c59eaec358ec2e82d79bae",
+          "originalBytes": 37316,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.58,
+        "pitch": 0.84,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "4ffc4e59456cd7954ac216288eab6a0277a6c15636e4de1155e7b1e303802f3e"
+    },
+    {
+      "pair": "S02-a",
+      "old": {
+        "duration": 0.13,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -25.067,
+        "activeRmsDbfs": -20.042,
+        "activeRms": 0.09951621032194152,
+        "clippedSamples": 0,
+        "silenceRatio": 0.71429
+      },
+      "candidate": {
+        "duration": 0.29415,
+        "peak": 0.720703,
+        "peakDbfs": -2.845,
+        "rmsDbfs": -19.639,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999571334940059,
+        "clippedSamples": 0,
+        "silenceRatio": 0.46667
+      },
+      "source": [
+        {
+          "author": "StarNinjas",
+          "pageURL": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+          "downloadURL": "https://opengameart.org/sites/default/files/sword_-_starninjas.zip",
+          "archive": "sword.zip",
+          "archiveSHA256": "b18c4f28ab639d2c334ab8b7f64bffd1044168d5ef1db606ee96568567e21500",
+          "originalName": "sword - StarNinjas/sword.2.ogg",
+          "originalSHA256": "e74221f6cec0acaa7c19095618c683c3cdc1741f02193b61cb28a2ec56cbfce2",
+          "originalBytes": 19102,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.4,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "a00de09cbe29e86846d8155eefe2393e2c9eece981ae5ad145dcad1c190d27a6"
+    },
+    {
+      "pair": "S02-b",
+      "old": {
+        "duration": 0.159887,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -24.784,
+        "activeRmsDbfs": -20.56,
+        "activeRms": 0.09375275883863184,
+        "clippedSamples": 0,
+        "silenceRatio": 0.625
+      },
+      "candidate": {
+        "duration": 0.25517,
+        "peak": 0.527802,
+        "peakDbfs": -5.551,
+        "rmsDbfs": -23.201,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999586492910346,
+        "clippedSamples": 0,
+        "silenceRatio": 0.76923
+      },
+      "source": [
+        {
+          "author": "StarNinjas",
+          "pageURL": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+          "downloadURL": "https://opengameart.org/sites/default/files/sword_clash_-_starninjas_0.zip",
+          "archive": "clash.zip",
+          "archiveSHA256": "f363c80ea1627548d336370750651b0d2d092978148ecfb3642717c2efb54b6b",
+          "originalName": "sword_clash.6.ogg",
+          "originalSHA256": "4c7643dbcd813eb614a56451652987d37ba587fac3309303aa0ab9a27d3a7e71",
+          "originalBytes": 20300,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.55,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "a5da6f295a39dba2146e88969c13b223abbd906c234e073047686547687cb0e5"
+    },
+    {
+      "pair": "S03-a",
+      "old": {
+        "duration": 0.16,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -23.762,
+        "activeRmsDbfs": -17.766,
+        "activeRms": 0.12932915038487636,
+        "clippedSamples": 0,
+        "silenceRatio": 0.75
+      },
+      "candidate": {
+        "duration": 0.321202,
+        "peak": 0.716675,
+        "peakDbfs": -2.894,
+        "rmsDbfs": -19.514,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999586181278653,
+        "clippedSamples": 0,
+        "silenceRatio": 0.47059
+      },
+      "source": [
+        {
+          "author": "Kenney",
+          "pageURL": "https://opengameart.org/content/50-rpg-sound-effects",
+          "downloadURL": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+          "archive": "kenney-rpg.zip",
+          "archiveSHA256": "3ae398ad63e293f9c450bda22d5d81c3af69c74df66fc1400f33c012c0bbc231",
+          "originalName": "OGG/drawKnife2.ogg",
+          "originalSHA256": "d5df6a4130cbb016f97b4883769a418917b9629cb4c21717030b186e0c73281a",
+          "originalBytes": 12395,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.42,
+        "pitch": 1.15,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "14ad11f37a1d86bfd9d46151580d9203f596f9b14911826540d30eaf8cd0483f"
+    },
+    {
+      "pair": "S03-b",
+      "old": {
+        "duration": 0.19678,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -24.624,
+        "activeRmsDbfs": -17.762,
+        "activeRms": 0.12939553672924747,
+        "clippedSamples": 0,
+        "silenceRatio": 0.8
+      },
+      "candidate": {
+        "duration": 0.249184,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -22.129,
+        "activeRmsDbfs": -19.196,
+        "activeRms": 0.10969903660318706,
+        "clippedSamples": 0,
+        "silenceRatio": 0.53846
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "blade_02.ogg",
+          "originalSHA256": "c770afec8f62f14d3d082d5437c5cec28e2751d393df645ddd938eabc2588abd",
+          "originalBytes": 17776,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.4,
+        "pitch": 1.08,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "7f9e541529de1d0a933b39a04d7c909e8bcae72953f1dbd8f0ff18003a911cf3"
+    },
+    {
+      "pair": "S04-a",
+      "old": {
+        "duration": 0.21,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -20.58,
+        "activeRmsDbfs": -15.212,
+        "activeRms": 0.17354788379374794,
+        "clippedSamples": 0,
+        "silenceRatio": 0.72727
+      },
+      "candidate": {
+        "duration": 0.252948,
+        "peak": 0.640228,
+        "peakDbfs": -3.873,
+        "rmsDbfs": -21.855,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999563506974563,
+        "clippedSamples": 0,
+        "silenceRatio": 0.69231
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/100-cc0-sfx-2",
+          "downloadURL": "https://opengameart.org/sites/default/files/sfx_100_v2.zip",
+          "archive": "rubber100.zip",
+          "archiveSHA256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "originalName": "sfx100v2_hit_01.ogg",
+          "originalSHA256": "61b8b2a790e2c8dcf315886933aaefc89a8e4053d81c6869c264e40aa80f8233",
+          "originalBytes": 7903,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.48,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "c52240496acfe29cd1e9f036b2f64aa7d1cafd309f5228cfecbb3f589295ab33"
+    },
+    {
+      "pair": "S04-b",
+      "old": {
+        "duration": 0.258299,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -21.053,
+        "activeRmsDbfs": -16.028,
+        "activeRms": 0.15798071421321888,
+        "clippedSamples": 0,
+        "silenceRatio": 0.69231
+      },
+      "candidate": {
+        "duration": 0.170317,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -25.74,
+        "activeRmsDbfs": -19.521,
+        "activeRms": 0.10566814869064932,
+        "clippedSamples": 0,
+        "silenceRatio": 0.77778
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/100-cc0-sfx-2",
+          "downloadURL": "https://opengameart.org/sites/default/files/sfx_100_v2.zip",
+          "archive": "rubber100.zip",
+          "archiveSHA256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "originalName": "sfx100v2_hit_03.ogg",
+          "originalSHA256": "f44a40884dd13df80ef6bad1b8ca91a2566daaf9e03c25420ff018e4ba11e632",
+          "originalBytes": 6673,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.58,
+        "pitch": 0.8,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "dcd8dd5993dbc602d69b7271f66f37f3c783290abaedb348239d9c1bafec7adc"
+    },
+    {
+      "pair": "S05-a",
+      "old": {
+        "duration": 0.29,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -26.932,
+        "activeRmsDbfs": -20.324,
+        "activeRms": 0.09633778672018974,
+        "clippedSamples": 0,
+        "silenceRatio": 0.8
+      },
+      "candidate": {
+        "duration": 0.661814,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -28.974,
+        "activeRmsDbfs": -21.247,
+        "activeRms": 0.08662611491385222,
+        "clippedSamples": 0,
+        "silenceRatio": 0.88235
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "stones_02.ogg",
+          "originalSHA256": "57dc6b85ee986e68ddc4b7fb2b41cc1c885151677d32439fdb299492a3103a65",
+          "originalBytes": 35982,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.75,
+        "pitch": 0.9,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "f8eee49785f31ac18c3349a151f33ab6d930b3d510b80b8c175b1d05238264dd"
+    },
+    {
+      "pair": "S05-b",
+      "old": {
+        "duration": 0.356689,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -23.166,
+        "activeRmsDbfs": -20.277,
+        "activeRms": 0.09686666766627697,
+        "clippedSamples": 0,
+        "silenceRatio": 0.5
+      },
+      "candidate": {
+        "duration": 0.320454,
+        "peak": 0.663239,
+        "peakDbfs": -3.567,
+        "rmsDbfs": -25.636,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.1399959199253603,
+        "clippedSamples": 0,
+        "silenceRatio": 0.88235
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "stones_04.ogg",
+          "originalSHA256": "66f1cef820f66d86414d481b37a48a7b7ea11f4a5d7358372ebcfb506af0e652",
+          "originalBytes": 20176,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.9,
+        "pitch": 0.84,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "b9d2e445acbd82c5e01ba4b4dfa839944ab96cbc5d1c9f531314c85c7071c86d"
+    },
+    {
+      "pair": "S06-a",
+      "old": {
+        "duration": 0.25,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -16.745,
+        "activeRmsDbfs": -15.798,
+        "activeRms": 0.16221405002516487,
+        "clippedSamples": 0,
+        "silenceRatio": 0.23077
+      },
+      "candidate": {
+        "duration": 0.54678,
+        "peak": 0.62326,
+        "peakDbfs": -4.107,
+        "rmsDbfs": -18.408,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.1399957719511372,
+        "clippedSamples": 0,
+        "silenceRatio": 0.28571
+      },
+      "source": [
+        {
+          "author": "artisticdude",
+          "pageURL": "https://opengameart.org/content/rpg-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+          "archive": "rpg-artistic.zip",
+          "archiveSHA256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+          "originalName": "RPG Sound Pack/battle/magic1.wav",
+          "originalSHA256": "cadea162f3fe91c27666ab2a0516fa3bf156997d92d4f8145919126bca7b1e8a",
+          "originalBytes": 232576,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.7,
+        "pitch": 1.16,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "eaea1f25eb4396f11f47bdfcdc4419a41f3cc3d23588b6fee0abf287ace0796d"
+    },
+    {
+      "pair": "S06-b",
+      "old": {
+        "duration": 0.307483,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -18.701,
+        "activeRmsDbfs": -17.294,
+        "activeRms": 0.13655092745772887,
+        "clippedSamples": 0,
+        "silenceRatio": 0.3125
+      },
+      "candidate": {
+        "duration": 0.85,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -23.603,
+        "activeRmsDbfs": -19.452,
+        "activeRms": 0.10650922988749081,
+        "clippedSamples": 0,
+        "silenceRatio": 0.74419
+      },
+      "source": [
+        {
+          "author": "faxcorp",
+          "pageURL": "https://opengameart.org/content/electricity-game-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/hit.wav",
+          "archive": "electric-hit.wav",
+          "archiveSHA256": "03d05a1249c45d795382f840c35563c0f151423afd47c04a4af7a81bad2f32fc",
+          "originalName": "electric-hit.wav",
+          "originalSHA256": "03d05a1249c45d795382f840c35563c0f151423afd47c04a4af7a81bad2f32fc",
+          "originalBytes": 389140,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.85,
+        "pitch": 1.1,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "b2aa2ec90b6342e0741d55a8340f477c2ed69170521c9db73a28c478758c0fa0"
+    },
+    {
+      "pair": "S07-a",
+      "old": {
+        "duration": 0.28,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -14.445,
+        "activeRmsDbfs": -14.127,
+        "activeRms": 0.19663861537922575,
+        "clippedSamples": 0,
+        "silenceRatio": 0.07143
+      },
+      "candidate": {
+        "duration": 0.702086,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -25.11,
+        "activeRmsDbfs": -20.961,
+        "activeRms": 0.0895232624443866,
+        "clippedSamples": 0,
+        "silenceRatio": 0.66667
+      },
+      "source": [
+        {
+          "author": "faxcorp",
+          "pageURL": "https://opengameart.org/content/electricity-game-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/teleport_1.wav",
+          "archive": "teleport.wav",
+          "archiveSHA256": "93d6e931e26b93827a8980a21f203d8ca9d03ccc6dc19129e3241b900c11de49",
+          "originalName": "teleport.wav",
+          "originalSHA256": "93d6e931e26b93827a8980a21f203d8ca9d03ccc6dc19129e3241b900c11de49",
+          "originalBytes": 138768,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.8,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "b2c70030cd5ddbe0d657361a81fdd9fa77448add7b13590803eb7eb5611a8c6f"
+    },
+    {
+      "pair": "S07-b",
+      "old": {
+        "duration": 0.344399,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -14.512,
+        "activeRmsDbfs": -14.198,
+        "activeRms": 0.19503068667384857,
+        "clippedSamples": 0,
+        "silenceRatio": 0.11111
+      },
+      "candidate": {
+        "duration": 0.75,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -21.875,
+        "activeRmsDbfs": -18.109,
+        "activeRms": 0.12432526007230438,
+        "clippedSamples": 0,
+        "silenceRatio": 0.60526
+      },
+      "source": [
+        {
+          "author": "faxcorp",
+          "pageURL": "https://opengameart.org/content/electricity-game-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/teleport_1.wav",
+          "archive": "teleport.wav",
+          "archiveSHA256": "93d6e931e26b93827a8980a21f203d8ca9d03ccc6dc19129e3241b900c11de49",
+          "originalName": "teleport.wav",
+          "originalSHA256": "93d6e931e26b93827a8980a21f203d8ca9d03ccc6dc19129e3241b900c11de49",
+          "originalBytes": 138768,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.75,
+        "pitch": 0.9,
+        "reverse": true,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "0b6e031bc8138fba9116fa3e1225096c336bf895bad63262c817fd8084ad48ee"
+    },
+    {
+      "pair": "S08-a",
+      "old": {
+        "duration": 0.25,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -26.897,
+        "activeRmsDbfs": -19.268,
+        "activeRms": 0.10879495587969078,
+        "clippedSamples": 0,
+        "silenceRatio": 0.84615
+      },
+      "candidate": {
+        "duration": 0.9,
+        "peak": 0.751404,
+        "peakDbfs": -2.483,
+        "rmsDbfs": -21.22,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999570933952205,
+        "clippedSamples": 0,
+        "silenceRatio": 0.62222
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/100-cc0-sfx-2",
+          "downloadURL": "https://opengameart.org/sites/default/files/sfx_100_v2.zip",
+          "archive": "rubber100.zip",
+          "archiveSHA256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "originalName": "sfx100v2_thunder_01.ogg",
+          "originalSHA256": "8a4f1dee999546b363f989eff92174375eeae7c241dc9beaa0892fb131ef12a9",
+          "originalBytes": 51493,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.9,
+        "pitch": 1.12,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "329a9b39d15464ae4501cac4607252f3d6b1847bfa015f7a3cfdd3a9a377ea34"
+    },
+    {
+      "pair": "S08-b",
+      "old": {
+        "duration": 0.307483,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -24.38,
+        "activeRmsDbfs": -21.082,
+        "activeRms": 0.08828932124080291,
+        "clippedSamples": 0,
+        "silenceRatio": 0.5625
+      },
+      "candidate": {
+        "duration": 0.34,
+        "peak": 0.778961,
+        "peakDbfs": -2.17,
+        "rmsDbfs": -22.727,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.1399957391324229,
+        "clippedSamples": 0,
+        "silenceRatio": 0.82353
+      },
+      "source": [
+        {
+          "author": "faxcorp",
+          "pageURL": "https://opengameart.org/content/electricity-game-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/hit.wav",
+          "archive": "electric-hit.wav",
+          "archiveSHA256": "03d05a1249c45d795382f840c35563c0f151423afd47c04a4af7a81bad2f32fc",
+          "originalName": "electric-hit.wav",
+          "originalSHA256": "03d05a1249c45d795382f840c35563c0f151423afd47c04a4af7a81bad2f32fc",
+          "originalBytes": 389140,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.34,
+        "pitch": 1.34,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "ada26ec1fe423395bbd42d66548de8e60d7d6e1e9469b4fa869c6f5b92adf157"
+    },
+    {
+      "pair": "S09-a",
+      "old": {
+        "duration": 0.34,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -18.744,
+        "activeRmsDbfs": -18.203,
+        "activeRms": 0.12299051948073286,
+        "clippedSamples": 0,
+        "silenceRatio": 0.11765
+      },
+      "candidate": {
+        "duration": 0.325941,
+        "peak": 0.721497,
+        "peakDbfs": -2.835,
+        "rmsDbfs": -21.27,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.1399957457201893,
+        "clippedSamples": 0,
+        "silenceRatio": 0.64706
+      },
+      "source": [
+        {
+          "author": "artisticdude",
+          "pageURL": "https://opengameart.org/content/rpg-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+          "archive": "rpg-artistic.zip",
+          "archiveSHA256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+          "originalName": "RPG Sound Pack/inventory/bubble2.wav",
+          "originalSHA256": "fea5d8f0049a71b0a73b3086271fc18d0b5d733965b53fbfe550b6de26b1bef9",
+          "originalBytes": 116662,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.6,
+        "pitch": 1.04,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "bef5ca44df23e8aa2cd1fa825cdf9d9c4395ca0374b38b7b8536d1f3fd1b1767"
+    },
+    {
+      "pair": "S09-b",
+      "old": {
+        "duration": 0.418186,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -18.688,
+        "activeRmsDbfs": -18.288,
+        "activeRms": 0.12179184002161746,
+        "clippedSamples": 0,
+        "silenceRatio": 0.09524
+      },
+      "candidate": {
+        "duration": 0.344626,
+        "peak": 0.826843,
+        "peakDbfs": -1.652,
+        "rmsDbfs": -19.389,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999574657526012,
+        "clippedSamples": 0,
+        "silenceRatio": 0.44444
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "creature_slime_03.ogg",
+          "originalSHA256": "0edd014144dbce5ff0386647c25e0c206ae3b382a16683240ab188bd926da8eb",
+          "originalBytes": 27560,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.65,
+        "pitch": 0.98,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "0fc6b9819b77ed021fdf1e46dbe36057226745de6be7e4d05079cc12ac8c18fa"
+    },
+    {
+      "pair": "S10-a",
+      "old": {
+        "duration": 0.25,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -22.5,
+        "activeRmsDbfs": -18.701,
+        "activeRms": 0.1161309509574152,
+        "clippedSamples": 0,
+        "silenceRatio": 0.61538
+      },
+      "candidate": {
+        "duration": 0.75,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -22.835,
+        "activeRmsDbfs": -20.564,
+        "activeRms": 0.09370786365116864,
+        "clippedSamples": 0,
+        "silenceRatio": 0.47368
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "spell_fire_01.ogg",
+          "originalSHA256": "02fa3a2c6e79e868e546802f45127c5cdda69aba6d5a24ac997ea66f81a816cb",
+          "originalBytes": 39482,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.75,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "19c6c8ea8a1de442b66a4dc7c00502bb70f95dba32acf606768d1d30fcc21356"
+    },
+    {
+      "pair": "S10-b",
+      "old": {
+        "duration": 0.307483,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -22.935,
+        "activeRmsDbfs": -19.025,
+        "activeRms": 0.11187616525254501,
+        "clippedSamples": 0,
+        "silenceRatio": 0.625
+      },
+      "candidate": {
+        "duration": 0.75,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -21.961,
+        "activeRmsDbfs": -20.031,
+        "activeRms": 0.09964435378662566,
+        "clippedSamples": 0,
+        "silenceRatio": 0.42105
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "spell_fire_06.ogg",
+          "originalSHA256": "66fa753e8033d08f3837d6ef1706b0450297db68c0d4b21782a03fd9ae960d63",
+          "originalBytes": 53074,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.75,
+        "pitch": 0.95,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "9fe51436b61c9114106ffc9bfe8435427ac58e20d4937cd40411ef98a0c7d9ab"
+    },
+    {
+      "pair": "S11-a",
+      "old": {
+        "duration": 0.31,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -24.182,
+        "activeRmsDbfs": -19.46,
+        "activeRms": 0.10641488884210251,
+        "clippedSamples": 0,
+        "silenceRatio": 0.6875
+      },
+      "candidate": {
+        "duration": 0.396735,
+        "peak": 0.766357,
+        "peakDbfs": -2.311,
+        "rmsDbfs": -19.439,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999564153943636,
+        "clippedSamples": 0,
+        "silenceRatio": 0.45
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/100-cc0-sfx-2",
+          "downloadURL": "https://opengameart.org/sites/default/files/sfx_100_v2.zip",
+          "archive": "rubber100.zip",
+          "archiveSHA256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "originalName": "sfx100v2_glass_02.ogg",
+          "originalSHA256": "27464f1af8eabe2df582d17d12fd9e140e69723d87a4548123cb0ac796aded0b",
+          "originalBytes": 10592,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.6,
+        "pitch": 0.9,
+        "reverse": true,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "f490e50f3ce19aec750c83013b42b8044b0cc701b23d256b5905e857374a5fe6"
+    },
+    {
+      "pair": "S11-b",
+      "old": {
+        "duration": 0.381293,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -25.424,
+        "activeRmsDbfs": -19.732,
+        "activeRms": 0.10313146585644437,
+        "clippedSamples": 0,
+        "silenceRatio": 0.75
+      },
+      "candidate": {
+        "duration": 0.138095,
+        "peak": 0.719757,
+        "peakDbfs": -2.856,
+        "rmsDbfs": -20.436,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999569896847439,
+        "clippedSamples": 0,
+        "silenceRatio": 0.57143
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/100-cc0-sfx-2",
+          "downloadURL": "https://opengameart.org/sites/default/files/sfx_100_v2.zip",
+          "archive": "rubber100.zip",
+          "archiveSHA256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "originalName": "sfx100v2_glass_04.ogg",
+          "originalSHA256": "f639cedb7d6d2383202b37c5a55e0a81c57ab178c19f506b75ca4b3ffb118345",
+          "originalBytes": 7040,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.7,
+        "pitch": 1.12,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "5e07a43798fed62aab53161b4e55193fc70ac354f7005d0c44dfe687e751d1a6"
+    },
+    {
+      "pair": "S12-a",
+      "old": {
+        "duration": 0.36,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -23.156,
+        "activeRmsDbfs": -21.184,
+        "activeRms": 0.08726096982541091,
+        "clippedSamples": 0,
+        "silenceRatio": 0.38889
+      },
+      "candidate": {
+        "duration": 0.204308,
+        "peak": 0.652344,
+        "peakDbfs": -3.71,
+        "rmsDbfs": -20.108,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999571739285438,
+        "clippedSamples": 0,
+        "silenceRatio": 0.54545
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "wood_03.ogg",
+          "originalSHA256": "64bc25ac915ded78136ef36f71867b08ac462b9178f7db9b461dafaea0a27fdd",
+          "originalBytes": 14089,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.65,
+        "pitch": 1.0,
+        "reverse": true,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "c14138c21ca873687290eeca2782799afed313597f9b51a55ff190fb45c844d0"
+    },
+    {
+      "pair": "S12-b",
+      "old": {
+        "duration": 0.442789,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -22.952,
+        "activeRmsDbfs": -18.639,
+        "activeRms": 0.116968608147386,
+        "clippedSamples": 0,
+        "silenceRatio": 0.65217
+      },
+      "candidate": {
+        "duration": 0.235034,
+        "peak": 0.50827,
+        "peakDbfs": -5.878,
+        "rmsDbfs": -20.694,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999573461168507,
+        "clippedSamples": 0,
+        "silenceRatio": 0.58333
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/100-cc0-sfx-2",
+          "downloadURL": "https://opengameart.org/sites/default/files/sfx_100_v2.zip",
+          "archive": "rubber100.zip",
+          "archiveSHA256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "originalName": "sfx100v2_wood_hit_02.ogg",
+          "originalSHA256": "7ff0c18fafb7d025addb5d3cb586444842d8281ca9ed265eb2ac7213fa754b8a",
+          "originalBytes": 8233,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.55,
+        "pitch": 1.02,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "9c0880ddd139822ba4954c57b4d35558c5f37583825c6594fe11d1d8d2ec9c82"
+    },
+    {
+      "pair": "S13-a",
+      "old": {
+        "duration": 0.24,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -22.544,
+        "activeRmsDbfs": -17.845,
+        "activeRms": 0.12815993508984977,
+        "clippedSamples": 0,
+        "silenceRatio": 0.66667
+      },
+      "candidate": {
+        "duration": 0.243469,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -23.225,
+        "activeRmsDbfs": -17.798,
+        "activeRms": 0.1288534608897272,
+        "clippedSamples": 0,
+        "silenceRatio": 0.76923
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "item_gem_01.ogg",
+          "originalSHA256": "8a5d2964febb0c69cc4df2ee5257d173f2cae6960d9534df0001dbf356f27028",
+          "originalBytes": 14690,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.6,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "47b1a6a0fa6f1442bcdaeffd2048a7e2401a2443eb8e961a9c8c241344685ea6"
+    },
+    {
+      "pair": "S13-b",
+      "old": {
+        "duration": 0.295193,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -22.418,
+        "activeRmsDbfs": -17.794,
+        "activeRms": 0.12891068683393175,
+        "clippedSamples": 0,
+        "silenceRatio": 0.66667
+      },
+      "candidate": {
+        "duration": 0.75,
+        "peak": 0.591736,
+        "peakDbfs": -4.557,
+        "rmsDbfs": -18.119,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999579623989825,
+        "clippedSamples": 0,
+        "silenceRatio": 0.23684
+      },
+      "source": [
+        {
+          "author": "artisticdude",
+          "pageURL": "https://opengameart.org/content/rpg-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+          "archive": "rpg-artistic.zip",
+          "archiveSHA256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+          "originalName": "RPG Sound Pack/battle/spell.wav",
+          "originalSHA256": "61d79416a7cbb04e1f46618ded72386f82bb6bd9dc170170480d271f4efb3958",
+          "originalBytes": 861816,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.75,
+        "pitch": 0.88,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "4280dc8289d3e15d45cd93a0cf14487916e7c8d8e11d0e34007542e453fe93d1"
+    },
+    {
+      "pair": "S14-a",
+      "old": {
+        "duration": 0.29,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -23.587,
+        "activeRmsDbfs": -21.565,
+        "activeRms": 0.08350913200909842,
+        "clippedSamples": 0,
+        "silenceRatio": 0.4
+      },
+      "candidate": {
+        "duration": 0.183628,
+        "peak": 0.510498,
+        "peakDbfs": -5.84,
+        "rmsDbfs": -26.437,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999576180022122,
+        "clippedSamples": 0,
+        "silenceRatio": 0.9
+      },
+      "source": [
+        {
+          "author": "Kenney",
+          "pageURL": "https://opengameart.org/content/50-rpg-sound-effects",
+          "downloadURL": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip",
+          "archive": "kenney-rpg.zip",
+          "archiveSHA256": "3ae398ad63e293f9c450bda22d5d81c3af69c74df66fc1400f33c012c0bbc231",
+          "originalName": "OGG/metalLatch.ogg",
+          "originalSHA256": "ba9ba60b172b3ebc131a940f25793cd2e207aca7af73dc80d637277f060f1708",
+          "originalBytes": 10208,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.5,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "a88c350af84b687518f1185290aacae4acaa051740698e41f307b563e543413e"
+    },
+    {
+      "pair": "S14-b",
+      "old": {
+        "duration": 0.356689,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -20.799,
+        "activeRmsDbfs": -18.743,
+        "activeRms": 0.11557405632574923,
+        "clippedSamples": 0,
+        "silenceRatio": 0.38889
+      },
+      "candidate": {
+        "duration": 0.699977,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -18.648,
+        "activeRmsDbfs": -17.85,
+        "activeRms": 0.12809136058624862,
+        "clippedSamples": 0,
+        "silenceRatio": 0.2
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/100-cc0-sfx-2",
+          "downloadURL": "https://opengameart.org/sites/default/files/sfx_100_v2.zip",
+          "archive": "rubber100.zip",
+          "archiveSHA256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "originalName": "sfx100v2_loop_machine_02.ogg",
+          "originalSHA256": "098f3c6ea71eef9ccd1667f36e9bd8cfd51857603ff56f649ab742dd75d8fe98",
+          "originalBytes": 123685,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.7,
+        "pitch": 0.9,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "b078b14b4e9fcd70d635e59c140b43ee974daceb351f9ecd3a20db2f7be5e9a5"
+    },
+    {
+      "pair": "S15-a",
+      "old": {
+        "duration": 0.3,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -18.057,
+        "activeRmsDbfs": -17.445,
+        "activeRms": 0.1341939509418646,
+        "clippedSamples": 0,
+        "silenceRatio": 0.13333
+      },
+      "candidate": {
+        "duration": 0.430068,
+        "peak": 0.78363,
+        "peakDbfs": -2.118,
+        "rmsDbfs": -21.202,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.1399958739697534,
+        "clippedSamples": 0,
+        "silenceRatio": 0.63636
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "spell_02.ogg",
+          "originalSHA256": "bf9c48b76921e56aa266172d969a2c08215d6ce0ffae7c3584f23fa05d3f8bd4",
+          "originalBytes": 25118,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.85,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "85257723ed2c630ce4ac21db57c51d9cb80099c358bd36a1021541d7d3b98a65"
+    },
+    {
+      "pair": "S15-b",
+      "old": {
+        "duration": 0.36898,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -18.397,
+        "activeRmsDbfs": -17.789,
+        "activeRms": 0.12898570701372283,
+        "clippedSamples": 0,
+        "silenceRatio": 0.15789
+      },
+      "candidate": {
+        "duration": 0.290658,
+        "peak": 0.717377,
+        "peakDbfs": -2.885,
+        "rmsDbfs": -19.099,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999566229544805,
+        "clippedSamples": 0,
+        "silenceRatio": 0.4
+      },
+      "source": [
+        {
+          "author": "artisticdude",
+          "pageURL": "https://opengameart.org/content/rpg-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+          "archive": "rpg-artistic.zip",
+          "archiveSHA256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+          "originalName": "RPG Sound Pack/inventory/cloth-heavy.wav",
+          "originalSHA256": "73bbbd383b5bbc8b8313f6fee84040aecc1de09714afbe51ba4e5162cbac3528",
+          "originalBytes": 108792,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.65,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "2fd77711d8216dd99433da7a6ec376c231d662538b2defed77c270fe810cd2a0"
+    },
+    {
+      "pair": "S16-a",
+      "old": {
+        "duration": 0.36,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -22.267,
+        "activeRmsDbfs": -18.871,
+        "activeRms": 0.11388620711248269,
+        "clippedSamples": 0,
+        "silenceRatio": 0.55556
+      },
+      "candidate": {
+        "duration": 0.546304,
+        "peak": 0.564423,
+        "peakDbfs": -4.968,
+        "rmsDbfs": -19.878,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999574850248275,
+        "clippedSamples": 0,
+        "silenceRatio": 0.5
+      },
+      "source": [
+        {
+          "author": "artisticdude",
+          "pageURL": "https://opengameart.org/content/rpg-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+          "archive": "rpg-artistic.zip",
+          "archiveSHA256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+          "originalName": "RPG Sound Pack/inventory/metal-ringing.wav",
+          "originalSHA256": "55b1ba32e57070ef150c3fe88e1e04f0a4dc382f47e0bfc77249d1ac62dba517",
+          "originalBytes": 149740,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.85,
+        "pitch": 0.9,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "8ff6b98ebe4ca2505fc8a6d7e93158c151d424ac39023bf05c1251e606d698fb"
+    },
+    {
+      "pair": "S16-b",
+      "old": {
+        "duration": 0.442789,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -25.461,
+        "activeRmsDbfs": -19.193,
+        "activeRms": 0.10973738019809871,
+        "clippedSamples": 0,
+        "silenceRatio": 0.78261
+      },
+      "candidate": {
+        "duration": 0.267234,
+        "peak": 0.738678,
+        "peakDbfs": -2.631,
+        "rmsDbfs": -21.99,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999550124445637,
+        "clippedSamples": 0,
+        "silenceRatio": 0.71429
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "metal_03.ogg",
+          "originalSHA256": "e780e2c2125161ed84fad0501af74bccc19ee9075dc9fac1d7d6f292ab3e81e2",
+          "originalBytes": 18753,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.7,
+        "pitch": 1.22,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "f936f552274c0b0cf76591ba866525124392062c5d1a3c8396ef2ea9dea41609"
+    },
+    {
+      "pair": "S17-a",
+      "old": {
+        "duration": 0.43,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -16.754,
+        "activeRmsDbfs": -16.654,
+        "activeRms": 0.1469859403446118,
+        "clippedSamples": 0,
+        "silenceRatio": 0.04545
+      },
+      "candidate": {
+        "duration": 0.195283,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -27.055,
+        "activeRmsDbfs": -19.133,
+        "activeRms": 0.11049241351881654,
+        "clippedSamples": 0,
+        "silenceRatio": 0.9
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "item_gem_03.ogg",
+          "originalSHA256": "7b29674b7c8fb0069814623d86fa56a3f370eedcde73d5ce1ecc7339be3a3cba",
+          "originalBytes": 11885,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.9,
+        "pitch": 0.9,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "12f4d3009e3ecb9a1e05dcbf1d873e10f587b3ec59001e658e250f6ce3c1b75b"
+    },
+    {
+      "pair": "S17-b",
+      "old": {
+        "duration": 0.528889,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -16.624,
+        "activeRmsDbfs": -16.551,
+        "activeRms": 0.14874778275142259,
+        "clippedSamples": 0,
+        "silenceRatio": 0.03704
+      },
+      "candidate": {
+        "duration": 0.492834,
+        "peak": 0.780151,
+        "peakDbfs": -2.156,
+        "rmsDbfs": -19.749,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999572570431124,
+        "clippedSamples": 0,
+        "silenceRatio": 0.48
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "spell_01.ogg",
+          "originalSHA256": "09821a53c418c5eeeac4fa25bada9d245e822fed302eeeae9ae4151522a45ae5",
+          "originalBytes": 29121,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.9,
+        "pitch": 1.06,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "fb8cd38717189e8b4aa02abf469d4ac96beeed39a0277e504a1b99329477ed78"
+    },
+    {
+      "pair": "S18-a",
+      "old": {
+        "duration": 0.3,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -14.118,
+        "activeRmsDbfs": -13.821,
+        "activeRms": 0.20366968751702852,
+        "clippedSamples": 0,
+        "silenceRatio": 0.06667
+      },
+      "candidate": {
+        "duration": 0.316825,
+        "peak": 0.829987,
+        "peakDbfs": -1.619,
+        "rmsDbfs": -19.698,
+        "activeRmsDbfs": -17.377,
+        "activeRms": 0.13525996528796175,
+        "clippedSamples": 0,
+        "silenceRatio": 0.4375
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/100-cc0-sfx-2",
+          "downloadURL": "https://opengameart.org/sites/default/files/sfx_100_v2.zip",
+          "archive": "rubber100.zip",
+          "archiveSHA256": "0fc61b4494e2e893c0c015ced4877b3f689c7d84a48cb61daecd7ddb52db797b",
+          "originalName": "sfx100v2_air_03.ogg",
+          "originalSHA256": "df32019155c3a8b5fc77244126261695f762ba7018a4fc4c6d9ad201cedeb985",
+          "originalBytes": 8034,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.7,
+        "pitch": 0.85,
+        "reverse": true,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "73e0b388bb63914eb19c4f5a51589495588fff9ef64323fd377eaeea89082208"
+    },
+    {
+      "pair": "S18-b",
+      "old": {
+        "duration": 0.36898,
+        "peak": 0.47998,
+        "peakDbfs": -6.376,
+        "rmsDbfs": -16.566,
+        "activeRmsDbfs": -16.218,
+        "activeRms": 0.15456394996296155,
+        "clippedSamples": 0,
+        "silenceRatio": 0.10526
+      },
+      "candidate": {
+        "duration": 0.699977,
+        "peak": 0.478516,
+        "peakDbfs": -6.402,
+        "rmsDbfs": -17.46,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.1399957652407903,
+        "clippedSamples": 0,
+        "silenceRatio": 0.08571
+      },
+      "source": [
+        {
+          "author": "faxcorp",
+          "pageURL": "https://opengameart.org/content/electricity-game-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/shieldhit.wav",
+          "archive": "shieldhit.wav",
+          "archiveSHA256": "6213e372a3aaafa0a4b33cc04e2f62ca97d20f3d91cf3506464d8cc9dc899625",
+          "originalName": "shieldhit.wav",
+          "originalSHA256": "6213e372a3aaafa0a4b33cc04e2f62ca97d20f3d91cf3506464d8cc9dc899625",
+          "originalBytes": 137858,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.7,
+        "pitch": 1.05,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "5af19064ca67c45b4275eec420d990ca575360571428dbcaf6aa4bd7a29b2836"
+    },
+    {
+      "pair": "G01",
+      "old": {
+        "duration": 0.24,
+        "peak": 0.609985,
+        "peakDbfs": -4.294,
+        "rmsDbfs": -20.12,
+        "activeRmsDbfs": -15.45,
+        "activeRms": 0.16884916105322995,
+        "clippedSamples": 0,
+        "silenceRatio": 0.66667
+      },
+      "candidate": {
+        "duration": 0.471882,
+        "peak": 0.477661,
+        "peakDbfs": -6.418,
+        "rmsDbfs": -20.757,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999562494748133,
+        "clippedSamples": 0,
+        "silenceRatio": 0.58333
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "creature_hurt_01.ogg",
+          "originalSHA256": "9948f9ce067e1aae7bd780e974d51ceae03f2611a52afffb0e092ba47e9dc8e1",
+          "originalBytes": 17185,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.52,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "4b65a9baf05e9eaee90db85c8d44a0188b458b23bc05f5f0dfae986a409327f6"
+    },
+    {
+      "pair": "G02",
+      "old": {
+        "duration": 0.28,
+        "peak": 0.609985,
+        "peakDbfs": -4.294,
+        "rmsDbfs": -23.227,
+        "activeRmsDbfs": -18.97,
+        "activeRms": 0.11259184788275384,
+        "clippedSamples": 0,
+        "silenceRatio": 0.64286
+      },
+      "candidate": {
+        "duration": 0.722381,
+        "peak": 0.465363,
+        "peakDbfs": -6.644,
+        "rmsDbfs": -18.994,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999570457639748,
+        "clippedSamples": 0,
+        "silenceRatio": 0.37838
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "creature_die_01.ogg",
+          "originalSHA256": "b34a816a401c5d80c77a61dabbedef7d1918a01320bbb67286c70f22db4acd43",
+          "originalBytes": 15883,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.75,
+        "pitch": 1.0,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "49e03c3f0c752ce788febe153138f4f2e223998e0eb9880ea17cc089abd541a6"
+    },
+    {
+      "pair": "G03",
+      "old": {
+        "duration": 0.72,
+        "peak": 0.609985,
+        "peakDbfs": -4.294,
+        "rmsDbfs": -13.514,
+        "activeRmsDbfs": -13.514,
+        "activeRms": 0.21101719357921223,
+        "clippedSamples": 0,
+        "silenceRatio": 0.0
+      },
+      "candidate": {
+        "duration": 0.93449,
+        "peak": 0.513214,
+        "peakDbfs": -5.794,
+        "rmsDbfs": -19.241,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999562679599395,
+        "clippedSamples": 0,
+        "silenceRatio": 0.40426
+      },
+      "source": [
+        {
+          "author": "rubberduck",
+          "pageURL": "https://opengameart.org/content/80-cc0-rpg-sfx",
+          "downloadURL": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip",
+          "archive": "rpg-rubber.zip",
+          "archiveSHA256": "1c2f06ff4e8563b5b8b745b23cf213c1474142a69bb82bd8f5e10d9b3f7a7bbd",
+          "originalName": "creature_roar_03.ogg",
+          "originalSHA256": "3571f6372012fdebb2a38ef89e18a6137b3f17d519f1259aafeb166dbdd94195",
+          "originalBytes": 23375,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 1.15,
+        "pitch": 0.8,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.045
+      },
+      "resultSHA": "921788f27d7c8c313e56a5aafe4501da9d3afb3ef54903db312c06c7aea939d5"
+    },
+    {
+      "pair": "G04",
+      "old": {
+        "duration": 1.6,
+        "peak": 0.799988,
+        "peakDbfs": -1.938,
+        "rmsDbfs": -14.683,
+        "activeRmsDbfs": -14.293,
+        "activeRms": 0.1929144937411341,
+        "clippedSamples": 0,
+        "silenceRatio": 0.0875
+      },
+      "candidate": {
+        "duration": 1.5,
+        "peak": 0.685822,
+        "peakDbfs": -3.276,
+        "rmsDbfs": -20.471,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999573146053249,
+        "clippedSamples": 0,
+        "silenceRatio": 0.56
+      },
+      "source": [
+        {
+          "author": "萬道學園專案原創程式合成",
+          "license": "專案原創非取樣",
+          "description": "頻譜亮／暗對照、無既有旋律、無外部錄音、非BGM"
+        }
+      ],
+      "recipe": {
+        "type": "original DSP",
+        "generator": "原創和諧/不和諧泛音及瞬態，無固定旋律",
+        "durationCap": 1.5
+      },
+      "resultSHA": "4610110ccf24cee223edab58ab7bb3607edfad66cbb46df56c19fa3b66c2d185"
+    },
+    {
+      "pair": "G05",
+      "old": {
+        "duration": 1.32,
+        "peak": 0.799988,
+        "peakDbfs": -1.938,
+        "rmsDbfs": -13.543,
+        "activeRmsDbfs": -13.06,
+        "activeRms": 0.22231945937904157,
+        "clippedSamples": 0,
+        "silenceRatio": 0.10606
+      },
+      "candidate": {
+        "duration": 1.3,
+        "peak": 0.573883,
+        "peakDbfs": -4.824,
+        "rmsDbfs": -20.625,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999570522037583,
+        "clippedSamples": 0,
+        "silenceRatio": 0.56923
+      },
+      "source": [
+        {
+          "author": "萬道學園專案原創程式合成",
+          "license": "專案原創非取樣",
+          "description": "頻譜亮／暗對照、無既有旋律、無外部錄音、非BGM"
+        }
+      ],
+      "recipe": {
+        "type": "original DSP",
+        "generator": "原創和諧/不和諧泛音及瞬態，無固定旋律",
+        "durationCap": 1.3
+      },
+      "resultSHA": "a81f7778df521a7279ed76204317a183cb76ad89d155d3cb8df1ebff7f0ee747"
+    },
+    {
+      "pair": "G06",
+      "old": {
+        "duration": 0.18,
+        "peak": 0.609985,
+        "peakDbfs": -4.294,
+        "rmsDbfs": -19.563,
+        "activeRmsDbfs": -16.089,
+        "activeRms": 0.15687818972820552,
+        "clippedSamples": 0,
+        "silenceRatio": 0.55556
+      },
+      "candidate": {
+        "duration": 0.38,
+        "peak": 0.40686,
+        "peakDbfs": -7.811,
+        "rmsDbfs": -17.304,
+        "activeRmsDbfs": -17.078,
+        "activeRms": 0.13999576199548877,
+        "clippedSamples": 0,
+        "silenceRatio": 0.05263
+      },
+      "source": [
+        {
+          "author": "faxcorp",
+          "pageURL": "https://opengameart.org/content/electricity-game-sound-pack",
+          "downloadURL": "https://opengameart.org/sites/default/files/shieldhit.wav",
+          "archive": "shieldhit.wav",
+          "archiveSHA256": "6213e372a3aaafa0a4b33cc04e2f62ca97d20f3d91cf3506464d8cc9dc899625",
+          "originalName": "shieldhit.wav",
+          "originalSHA256": "6213e372a3aaafa0a4b33cc04e2f62ca97d20f3d91cf3506464d8cc9dc899625",
+          "originalBytes": 137858,
+          "license": "CC0-1.0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "modification": "可修改、商用及公開Git內獨立再散布；作者署名保存"
+        }
+      ],
+      "recipe": {
+        "type": "CC0 processed",
+        "maxDuration": 0.38,
+        "pitch": 1.35,
+        "reverse": false,
+        "sampleRate": 44100,
+        "channels": 1,
+        "highpassHz": 45,
+        "edgeFadeSeconds": 0.025
+      },
+      "resultSHA": "a0b2271b6a6a643ed231a1472f3983dc1540fc304522d360dd96d7a462f801dd"
+    }
+  ],
+  "limitations": [
+    "未能主觀播放感知，以上為技術分析與候選；不宣稱已完成聽感擇優。",
+    "Freesound連線逾時，未實際取得FS44～47原檔；不冒稱其已聽驗。",
+    "套裝未附檔內授權者以原作者OGA發布頁CC0為基礎；Kenney另核對內附license.txt。",
+    "所有候選採mono 44.1kHz PCM16，切頭尾、EQ、限制長度與峰值，原始檔案未部署。",
+    "音效播放優先級及權威事件語義仍由原音訊系統；候選切換無正式規則變更。"
+  ]
+}

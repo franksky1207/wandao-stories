@@ -22,3 +22,45 @@ test('all explicit motif vocabulary marks have distinct deterministic draw signa
 test('representative fixtures still render with all quality modes and input unchanged',async()=>{const {profiles,buildFixture}=await import('./fixtures.mjs');let {r}=mk();r.setProfiles(profiles);for(let id of ['13A-IV','33A-IV','40A-IV','35A-IV','01A-IV','07A-IV']){const fixture=buildFixture(id);const proof=JSON.stringify(fixture.events);await r.setScene(fixture.scene);for(const q of Object.keys(QUALITY)){r.setQuality(q);r.play(fixture.events,{duration:fixture.duration});for(let i=0;i<12;i++)r.update(fixture.duration/12);r.render();assert.ok(r.getStats().eventsRendered>0,id);}assert.equal(JSON.stringify(fixture.events),proof);}});
 
 test('preview-only conditional cue uses own anchor, not caster animation or health/state',async()=>{let {r}=mk();await r.setScene(scene);let p={x:.22,y:.38};r.push({t:0,type:'cast',effectId:'13A-IV',actorId:'p',targetId:'e',point:p,sourcePoint:{x:.5,y:.85},cueOnly:true,previewOnly:true,decorative:true,geometryHint:'cone',major:true,duration:.5});assert.deepEqual(r.effects.at(-1).point,p);assert.equal(r.actors.get('p')._castAt,undefined);assert.equal(r.actors.get('e').hp,100);assert.equal(r.effects.at(-1).geometry,null);assert.equal(r._shakeAt,undefined);r.render();assert.equal(r.getStats().activeDecorations,0);});
+test('partial prototype frame or branch never suppresses required geometry; real rejection and conditional preview remain separate',async()=>{
+ const {r}=mk(),frame=p=>({path:p,width:32,height:32,anchor:{x:.5,y:.5},visibleBounds:{width:1,height:1}}),img={width:32,height:32};
+ r.setVisualManifest({assets:[{id:'a',frames:[frame('a0'),frame('a1')]},{id:'b',frames:[frame('b0')]}],mappings:[{effectId:'01A-I',phase:'segment',segmentIndex:0,assetIds:['a','b'],geometryCovered:true},{effectId:'01A-I',phase:'control',assetIds:['a']}]});
+ const e={type:'segment',effectId:'01A-I',segmentIndex:0,begin:0,until:1,geometry:line};
+ r.spriteFrames.set('a0',img);
+ assert.equal(r._spriteReady(e),false);assert.equal(r._spriteCoversGeometry(e),false);
+ r.spriteFrames.set('b0',img);
+ assert.equal(r._spriteReady(e),true);assert.equal(r._spriteCoversGeometry(e),true);
+ r.time=.7;assert.equal(r._spriteReady(e),false);assert.equal(r._spriteCoversGeometry(e),false);
+ assert.deepEqual(r._spriteIds({...e,cueOnly:true}),[]);
+ assert.deepEqual(r._spriteIds({...e,type:'control',accepted:false}),[]);
+ r.setVisualMode('legacy');assert.equal(r._spriteReady(e),false);
+ r.destroy();
+});
+test('prototype compact rank I projectile is not scaled to catalogue maximum/player height',async()=>{
+ const {prototypeDisplayEdge}=await import('./renderer.mjs'),a={id:'fx-01-A-body',mode:'program-motion',display_px:[25,150]},e={type:'segment',profile:{tier:'I'},geometry:{kind:'line',width:.01}};
+ assert(prototypeDisplayEdge(a,e,720)<60);assert(prototypeDisplayEdge(a,{...e,profile:{tier:'IV'}},720)>prototypeDisplayEdge(a,e,720));
+ const hero={id:'fx-18-B-hero',mode:'program-motion',display_px:[72,150]};
+ assert(prototypeDisplayEdge(hero,e,720)>90);
+});
+test('authoritative summon image persists to real summonEnd; conditional preview uses separate mapping only',async()=>{
+ const {r}=mk();r._image=async()=>({width:32,height:32});await r.setScene(scene);
+ const frame={path:'totem.webp',width:32,height:32,anchor:{x:.5,y:1},visibleBounds:{width:1,height:1}};
+ r.setVisualManifest({assets:[{id:'fx-18-A-totem',persistentActor:true,frames:[frame]},{id:'box',frames:[frame]}],mappings:[{effectId:'18A-IV',phase:'spawn',assetIds:['fx-18-A-totem']},{effectId:'15D',phase:'preview',assetIds:['box']}]});
+ const raw={type:'spawn',t:0,effectId:'18A-IV',actorId:'s',actor:{id:'s',kind:'summon',team:'player',skillId:'18A',tier:4,x:.4,y:.4}};
+ r.push(raw);await Promise.resolve();
+ assert.equal(raw.actor.image,undefined);assert.equal(r.actors.get('s').image,'totem.webp');assert.equal(r.actors.get('s')._prototypeActorAsset,'fx-18-A-totem');
+ r.update(1);assert.equal(r.actors.get('s')._deadAt,null);
+ r.push({type:'summonEnd',t:r.time,actorId:'s'});assert.equal(r.actors.get('s')._deadAt,r.time);
+ assert.deepEqual(r._spriteIds({effectId:'15D',type:'cast',cueOnly:true,previewOnly:true}),['box']);
+ assert.deepEqual(r._spriteIds({effectId:'15D',type:'cast',cueOnly:true}),[]);
+ assert.deepEqual(r._spriteIds({effectId:'15D',type:'hit'}),[]);
+});
+test('strictly contiguous committed projectile segments share one trail without losing events or hits',async()=>{
+ const {r}=mk();await r.setScene(scene);const s=(a,b,t,extra={})=>({type:'segment',t,effectId:'01A-IV',actorId:'p',rootId:'r1',segmentIndex:2,copy:0,variant:1,geometryRawKind:'sweep-projectile',geometry:{kind:'line',start:{x:a,y:.1},end:{x:b,y:.1},width:.01},...extra});
+ let first=s(.2,.3,0);let second=s(.3,.4,.05);const proof=JSON.stringify([first,second]);
+ r.push(first);r.time=.05;r.push(second);
+ assert.equal(r.eventsRendered,2);assert.equal(r.effects.length,1);assert.deepEqual(r.effects[0].geometry.points.map(p=>p.x),[.2,.3,.4]);assert.equal(JSON.stringify([first,second]),proof);
+ r.push(s(.5,.6,.05));assert.equal(r.effects.length,2);r.push(s(.4,.5,.05,{copy:1}));assert.equal(r.effects.length,3);
+ r.push({type:'hit',t:.05,actorId:'p',targetId:'e',effectId:'01A-IV',amount:12});assert.equal(r.effects.length,4);assert.equal(r.eventsRendered,5);assert.equal(r.numbers[0].amount,12);
+ r.time=.46;r._refreshFlightPath(r.effects[0]);assert.deepEqual(r.effects[0].geometry,{kind:'line',start:{x:.3,y:.1},end:{x:.4,y:.1},width:.01}); // only the original first step expired
+});

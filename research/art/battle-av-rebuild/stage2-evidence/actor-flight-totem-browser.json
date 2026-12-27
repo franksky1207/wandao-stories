@@ -1,0 +1,285 @@
+{
+  "stats": {
+    "raw": {
+      "spawn": 6,
+      "root": 18,
+      "segment": 292,
+      "hit": 23,
+      "death": 4,
+      "summon-end": 2,
+      "terminal": 1
+    },
+    "visual": {
+      "bossEnter": 1,
+      "spawn": 5,
+      "cast": 18,
+      "segment": 292,
+      "hit": 23,
+      "death": 4,
+      "summonEnd": 2
+    },
+    "audio": {
+      "bossEnter": 1,
+      "spawn": 5,
+      "cast": 18,
+      "segment": 292,
+      "hit": 23,
+      "death": 4,
+      "summonEnd": 2
+    },
+    "snapshotMismatches": 0,
+    "observedEffects": [
+      "32B-I",
+      "01A-I",
+      "37A-I",
+      "13A-IV",
+      "18A-IV",
+      "27A-I"
+    ],
+    "movedActors": 4,
+    "poseCounts": {
+      "moving": 306,
+      "casting": 103,
+      "hit": 90,
+      "dead": 104,
+      "controlled": 0
+    },
+    "summonArtifacts": {
+      "player|summon|0": {
+        "spawnTime": 2.4125,
+        "rootId": "player|18A|1",
+        "ownerId": "player",
+        "effectId": "18A-IV",
+        "decodedFrames": 147,
+        "assetId": "fx-18-A-totem",
+        "firstRendered": 2.575,
+        "lastRendered": 7.0125,
+        "lastGroundPoint": {
+          "x": 0.29942184560683,
+          "y": 0.4822733836125197
+        },
+        "endTime": 6.4125
+      },
+      "player|summon|1": {
+        "spawnTime": 10.6125,
+        "rootId": "player|18A|2",
+        "ownerId": "player",
+        "effectId": "18A-IV",
+        "decodedFrames": 235,
+        "assetId": "fx-18-A-totem",
+        "firstRendered": 10.675,
+        "lastRendered": 14.65,
+        "lastGroundPoint": {
+          "x": 0.5,
+          "y": 0.752999999999997
+        },
+        "endTime": 14.6125
+      }
+    },
+    "frames": 391,
+    "peakSprites": 6,
+    "proofs": [],
+    "terminal": [
+      "win"
+    ],
+    "errors": [],
+    "authorityWallMs": 1745.800000003539,
+    "presentationWallMs": 651.199999997858,
+    "seenActors": 7,
+    "renderer": {
+      "playing": false,
+      "paused": false,
+      "completed": false,
+      "time": 14.65,
+      "duration": 0,
+      "quality": "standard",
+      "speed": 1,
+      "damageMode": "merged",
+      "activeEffects": 6,
+      "activeDecorations": 29,
+      "visibleNumbers": 1,
+      "eventsRendered": 345,
+      "peakEffects": 8,
+      "peakDecorations": 42,
+      "fps": 0,
+      "frameMs": 0,
+      "assetFailures": 0,
+      "cachedImages": 24,
+      "cacheLimit": 24,
+      "spriteMapped": 441,
+      "spriteRendered": 568,
+      "spritePending": 0,
+      "legacyRendered": 401,
+      "spriteBackend": {
+        "backend": "canvas2d",
+        "sprites": 2,
+        "drawCalls": 2,
+        "atlasPages": 0,
+        "textureBytes": 0,
+        "uploads": 0,
+        "fallbacks": 0,
+        "adaptiveCanvas": true,
+        "error": null
+      },
+      "spriteAssetIds": [
+        "fx-13-A-boat",
+        "fx-13-A-wake",
+        "fx-18-A-entry",
+        "fx-18-A-totem",
+        "fx-13-A-touch",
+        "fx-13-A-return",
+        "fx-18-A-pulse",
+        "fx-01-A-body",
+        "fx-18-A-exit",
+        "fx-13-A-blade"
+      ],
+      "spritePhases": [
+        "13A-IV|segment|0",
+        "18A-IV|segment|0",
+        "18A-IV|spawn|actor",
+        "13A-IV|hit|0",
+        "13A-IV|segment|1",
+        "18A-IV|segment|1",
+        "18A-IV|segment|3",
+        "01A-I|segment|0",
+        "18A-IV|segment|4",
+        "18A-IV|segment|5",
+        "13A-IV|cast|*",
+        "18A-IV|segment|2",
+        "13A-IV|hit|1",
+        "13A-IV|segment|2"
+      ],
+      "legacyPhases": [
+        "32B-I|cast|*",
+        "32B-I|segment|0",
+        "32B-I|hit|0",
+        "37A-I|cast|*",
+        "37A-I|segment|0",
+        "37A-I|hit|0",
+        "18A-IV|spawn|*",
+        "18A-IV|cast|*",
+        "18A-IV|hit|0",
+        "13A-IV|death|*",
+        "01A-I|cast|*",
+        "01A-I|hit|0",
+        "18A-IV|summonEnd|*",
+        "18A-IV|hit|1",
+        "18A-IV|hit|2",
+        "27A-I|cast|*",
+        "27A-I|segment|0",
+        "27A-I|hit|0",
+        "01A-I|death|*"
+      ],
+      "visualMode": "rebuild"
+    },
+    "bridge": {
+      "consumed": 346,
+      "visualEvents": 345,
+      "audioEvents": 345,
+      "ignored": 0,
+      "geometryUnavailable": 0,
+      "errors": 0,
+      "terminalCount": 1
+    },
+    "actualWall": 14.659,
+    "finalTime": 14.65,
+    "done": true,
+    "result": {
+      "authorityDigest": "94f8b9bf61af4ff2e7ba869aaf9540b179572fde21096ffdafd1531605db3429",
+      "time": 14.65,
+      "outcome": "win",
+      "counts": {
+        "planned": 4,
+        "spawned": 4,
+        "killed": 4,
+        "spawnedWaves": 2
+      },
+      "playerHp": 1080.5585827
+    },
+    "frameMs": {
+      "samples": 390,
+      "median": 16.69999999999891,
+      "p95": 33.29999999999927
+    },
+    "reference": {
+      "authorityDigest": "94f8b9bf61af4ff2e7ba869aaf9540b179572fde21096ffdafd1531605db3429",
+      "time": 14.65,
+      "outcome": "win",
+      "counts": {
+        "planned": 4,
+        "spawned": 4,
+        "killed": 4,
+        "spawnedWaves": 2
+      },
+      "playerHp": 1080.5585827
+    }
+  },
+  "details": {
+    "skillIds": [
+      "13A",
+      "18A"
+    ],
+    "historicalDenseFixture": false,
+    "seed": 42,
+    "stage": 5,
+    "manifest": 205,
+    "backend": "worker",
+    "warmMs": 1259.1999999999534
+  },
+  "frames": [
+    {
+      "time": 0.075,
+      "kind": "root",
+      "file": "scene-0-0.07.png"
+    },
+    {
+      "time": 0.075,
+      "kind": "hit",
+      "file": "scene-1-0.07.png"
+    },
+    {
+      "time": 0.875,
+      "kind": "death",
+      "file": "scene-2-0.88.png"
+    },
+    {
+      "time": 1.975,
+      "file": "scene-3-1.98.png"
+    },
+    {
+      "time": 1.975,
+      "kind": "sprite",
+      "file": "scene-4-1.98.png"
+    },
+    {
+      "time": 3.0125,
+      "file": "scene-5-3.01.png"
+    },
+    {
+      "time": 7,
+      "file": "scene-6-7.00.png"
+    },
+    {
+      "time": 14.65,
+      "file": "scene-7-14.65.png"
+    }
+  ],
+  "done": true,
+  "pageErrors": [],
+  "options": {
+    "stage": 5,
+    "clockMode": "real",
+    "wallLimit": 240,
+    "allowMissingManifest": false,
+    "skills": [
+      "13A",
+      "18A"
+    ],
+    "metricOnly": false,
+    "warm": true,
+    "allowIncomplete": false,
+    "detailProfile": false,
+    "fixture": null,
+    "fieldSize": 720
+  }
+}

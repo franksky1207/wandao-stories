@@ -1,0 +1,1530 @@
+{
+  "scope": "獨立複核；真Chrome headless SwiftShader軟GPU、開發隔離，非手機/Safari/真聽感；198底座版本晚於接線前且與其他線並行，後續定點用最終index，未宣稱完整驗收",
+  "protected": {
+    "base": "4dbc4b2908fb5b1291e74b36664884088cf5228b",
+    "battle_assets": 342,
+    "music_tracks": 10,
+    "music_files": 11,
+    "protected_diff": [],
+    "errors": []
+  },
+  "asset_checks": {
+    "assets": 37,
+    "frames": 141,
+    "complete": 10,
+    "partial": 65,
+    "mappings": 205,
+    "missing_errors": [],
+    "warnings": [],
+    "keys": [
+      "status",
+      "schemaVersion",
+      "sourceCatalog",
+      "assets",
+      "mappings",
+      "coverage",
+      "counts",
+      "review_status"
+    ]
+  },
+  "stage198": {
+    "seed": 1498946282,
+    "step": 0.0125,
+    "speed": 1,
+    "quality": "standard",
+    "damage": "merged",
+    "wallSeconds": 179.693173706,
+    "logicalSeconds": 18.22464136,
+    "targetSeconds": 177.1597220000001,
+    "backlogSeconds": 158.9350806400001,
+    "done": false,
+    "result": null,
+    "backend": "worker",
+    "uiFrame": {
+      "status": "running",
+      "fps": 0.563050360613111,
+      "meanMs": 1776.0400666666662,
+      "text": "0.6 FPS · 1776.0 ms"
+    },
+    "stats": {
+      "eventsRendered": 36066,
+      "peakEffects": 1408,
+      "activeEffects": 824,
+      "spriteMapped": 1021,
+      "spriteRendered": 1170,
+      "legacyRendered": 63803,
+      "spritePending": 8,
+      "assetFailures": 0,
+      "spriteBackend": {
+        "backend": "webgl2",
+        "sprites": 19,
+        "drawCalls": 9,
+        "atlasPages": 8,
+        "textureBytes": 33554432,
+        "uploads": 0,
+        "fallbacks": 0,
+        "error": null
+      }
+    },
+    "samples": 167,
+    "player_positions": [
+      [
+        0.5,
+        0.85
+      ]
+    ],
+    "tracked_enemies": 75,
+    "moving_tracked_enemies": 69,
+    "network_errors": [
+      {
+        "url": "http://127.0.0.1:18436/release-info.json",
+        "status": 404
+      }
+    ],
+    "timed_out": true,
+    "limit_wall_seconds": 180,
+    "status": "前次原型、並行負載與較慢路由證據；後續優化另見final_stage198"
+  },
+  "narrow": {
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "setup": {
+      "width": 390,
+      "docWidth": 390,
+      "advanced": false,
+      "setup": true,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "sessionKeys": [],
+      "localKeys": []
+    },
+    "layout": {
+      "width": 390,
+      "docWidth": 390,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        {
+          "x": 12,
+          "y": 110.609375,
+          "width": 366,
+          "height": 366,
+          "top": 110.609375,
+          "right": 378,
+          "bottom": 476.609375,
+          "left": 12
+        }
+      ],
+      "buttons": [
+        [
+          "battle-pause",
+          {
+            "x": 225.75,
+            "y": 516.21875,
+            "width": 67.125,
+            "height": 36.390625,
+            "top": 516.21875,
+            "right": 292.875,
+            "bottom": 552.609375,
+            "left": 225.75
+          }
+        ],
+        [
+          "battle-resume",
+          {
+            "x": 300.875,
+            "y": 516.21875,
+            "width": 67.125,
+            "height": 36.390625,
+            "top": 516.21875,
+            "right": 368,
+            "bottom": 552.609375,
+            "left": 300.875
+          }
+        ],
+        [
+          "battle-live-exit",
+          {
+            "x": 157,
+            "y": 560.609375,
+            "width": 76,
+            "height": 36.390625,
+            "top": 560.609375,
+            "right": 233,
+            "bottom": 597,
+            "left": 157
+          }
+        ]
+      ]
+    },
+    "beginEnabled": true,
+    "pauseStable": true,
+    "returnSetup": true,
+    "backend": "worker",
+    "screen_refs": [
+      {
+        "file": "narrow-setup.png",
+        "sha256": "e2d6668f61455d5991ca6cbc224bb626359d07dcbf27339822126ae4f4b7fe82"
+      },
+      {
+        "file": "narrow-battle.png",
+        "sha256": "e4bfecc39b89dcd96a9030a4962526f728f26b47dbd1bf5c8581a39c50e79bbe"
+      }
+    ]
+  },
+  "audio_terminal": {
+    "pair_count": 42,
+    "runs": [
+      {
+        "id": "G04",
+        "mode": "old",
+        "played": 1,
+        "peakVoices": 1,
+        "failed": 0,
+        "unlocked": true
+      },
+      {
+        "id": "G04",
+        "mode": "new",
+        "played": 2,
+        "peakVoices": 1,
+        "failed": 0,
+        "unlocked": true
+      },
+      {
+        "id": "G05",
+        "mode": "old",
+        "played": 3,
+        "peakVoices": 1,
+        "failed": 0,
+        "unlocked": true
+      },
+      {
+        "id": "G05",
+        "mode": "new",
+        "played": 4,
+        "peakVoices": 1,
+        "failed": 0,
+        "unlocked": true
+      }
+    ],
+    "scope": "只取勝敗定點；其他42組完整技術解碼由音效獨立線另有證據；沒有主觀聽感"
+  },
+  "fixed_time_new_old": [
+    {
+      "id": "13A-IV",
+      "variant": "default",
+      "t": 0.32,
+      "mode": "rebuild",
+      "events": 7,
+      "authorityHits": 3,
+      "previewOnly": 0,
+      "stats": {
+        "spriteMapped": 1,
+        "spriteRendered": 2,
+        "spriteAssetIds": [
+          "fx-13-A-boat",
+          "fx-13-A-wake"
+        ],
+        "spritePhases": [
+          "13A-IV|segment|0"
+        ],
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "13A-IV",
+      "variant": "default",
+      "t": 0.32,
+      "mode": "legacy",
+      "events": 7,
+      "authorityHits": 3,
+      "previewOnly": 0,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [],
+        "spritePhases": [],
+        "legacyRendered": 1,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "13A-IV",
+      "variant": "default",
+      "t": 1.55,
+      "mode": "rebuild",
+      "events": 7,
+      "authorityHits": 3,
+      "previewOnly": 0,
+      "stats": {
+        "spriteMapped": 1,
+        "spriteRendered": 2,
+        "spriteAssetIds": [
+          "fx-13-A-return",
+          "fx-13-A-wake"
+        ],
+        "spritePhases": [
+          "13A-IV|segment|1"
+        ],
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "13A-IV",
+      "variant": "default",
+      "t": 1.55,
+      "mode": "legacy",
+      "events": 7,
+      "authorityHits": 3,
+      "previewOnly": 0,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [],
+        "spritePhases": [],
+        "legacyRendered": 1,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "13A-IV",
+      "variant": "default",
+      "t": 2.45,
+      "mode": "rebuild",
+      "events": 7,
+      "authorityHits": 3,
+      "previewOnly": 0,
+      "stats": {
+        "spriteMapped": 3,
+        "spriteRendered": 4,
+        "spriteAssetIds": [
+          "fx-13-A-touch",
+          "fx-13-A-wake",
+          "fx-13-A-blade"
+        ],
+        "spritePhases": [
+          "13A-IV|hit|1",
+          "13A-IV|segment|2",
+          "13A-IV|hit|2"
+        ],
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "13A-IV",
+      "variant": "default",
+      "t": 2.45,
+      "mode": "legacy",
+      "events": 7,
+      "authorityHits": 3,
+      "previewOnly": 0,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [],
+        "spritePhases": [],
+        "legacyRendered": 3,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "13A-IV",
+      "variant": "miss",
+      "t": 0.32,
+      "mode": "rebuild",
+      "events": 3,
+      "authorityHits": 0,
+      "previewOnly": 0,
+      "stats": {
+        "spriteMapped": 1,
+        "spriteRendered": 2,
+        "spriteAssetIds": [
+          "fx-13-A-boat",
+          "fx-13-A-wake"
+        ],
+        "spritePhases": [
+          "13A-IV|segment|0"
+        ],
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "13A-IV",
+      "variant": "miss",
+      "t": 0.32,
+      "mode": "legacy",
+      "events": 3,
+      "authorityHits": 0,
+      "previewOnly": 0,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [],
+        "spritePhases": [],
+        "legacyRendered": 1,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "18A-IV",
+      "variant": "default",
+      "t": 0.58,
+      "mode": "rebuild",
+      "events": 9,
+      "authorityHits": 0,
+      "previewOnly": 8,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [
+          "fx-18-A-totem"
+        ],
+        "spritePhases": [
+          "undefined-undefined|spawn|actor"
+        ],
+        "legacyRendered": 2,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "18A-IV",
+      "variant": "default",
+      "t": 0.58,
+      "mode": "legacy",
+      "events": 9,
+      "authorityHits": 0,
+      "previewOnly": 8,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [],
+        "spritePhases": [],
+        "legacyRendered": 2,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "18A-IV",
+      "variant": "default",
+      "t": 3.65,
+      "mode": "rebuild",
+      "events": 9,
+      "authorityHits": 0,
+      "previewOnly": 8,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [
+          "fx-18-A-totem"
+        ],
+        "spritePhases": [
+          "undefined-undefined|spawn|actor"
+        ],
+        "legacyRendered": 2,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "18A-IV",
+      "variant": "default",
+      "t": 3.65,
+      "mode": "legacy",
+      "events": 9,
+      "authorityHits": 0,
+      "previewOnly": 8,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [],
+        "spritePhases": [],
+        "legacyRendered": 2,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "18A-IV",
+      "variant": "default",
+      "t": 4.15,
+      "mode": "rebuild",
+      "events": 9,
+      "authorityHits": 0,
+      "previewOnly": 8,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [
+          "fx-18-A-totem"
+        ],
+        "spritePhases": [
+          "undefined-undefined|spawn|actor"
+        ],
+        "legacyRendered": 2,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "18A-IV",
+      "variant": "default",
+      "t": 4.15,
+      "mode": "legacy",
+      "events": 9,
+      "authorityHits": 0,
+      "previewOnly": 8,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [],
+        "spritePhases": [],
+        "legacyRendered": 2,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "15D",
+      "variant": "default",
+      "t": 0.12,
+      "mode": "rebuild",
+      "events": 1,
+      "authorityHits": 0,
+      "previewOnly": 1,
+      "stats": {
+        "spriteMapped": 1,
+        "spriteRendered": 1,
+        "spriteAssetIds": [
+          "fx-15-D-box"
+        ],
+        "spritePhases": [
+          "15D|preview|*"
+        ],
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "15D",
+      "variant": "default",
+      "t": 0.12,
+      "mode": "legacy",
+      "events": 1,
+      "authorityHits": 0,
+      "previewOnly": 1,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [],
+        "spritePhases": [],
+        "legacyRendered": 1,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "16D",
+      "variant": "default",
+      "t": 0.48,
+      "mode": "rebuild",
+      "events": 2,
+      "authorityHits": 0,
+      "previewOnly": 2,
+      "stats": {
+        "spriteMapped": 1,
+        "spriteRendered": 1,
+        "spriteAssetIds": [
+          "fx-16-D-verdict"
+        ],
+        "spritePhases": [
+          "16D|segment|*"
+        ],
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "id": "16D",
+      "variant": "default",
+      "t": 0.48,
+      "mode": "legacy",
+      "events": 2,
+      "authorityHits": 0,
+      "previewOnly": 2,
+      "stats": {
+        "spriteMapped": 0,
+        "spriteRendered": 0,
+        "spriteAssetIds": [],
+        "spritePhases": [],
+        "legacyRendered": 1,
+        "assetFailures": 0
+      }
+    }
+  ],
+  "fixed_error": null,
+  "fixed_screen_refs": [
+    {
+      "file": "fixed-13A-IV-default-0.32-rebuild.png",
+      "time": 0.32,
+      "sha256": "81da856fd81354b73d5efefdac84894b75534095f25fc109aabf6a60e3508978"
+    },
+    {
+      "file": "fixed-13A-IV-default-0.32-legacy.png",
+      "time": 0.32,
+      "sha256": "5a891706de3ee6728d83067a7b702b8c0787f22d4530443ac6b2b27136652d44"
+    },
+    {
+      "file": "fixed-13A-IV-default-1.55-rebuild.png",
+      "time": 1.55,
+      "sha256": "5b0fd39e68b5a9f4fd71a7788531773e43b5fff458a875dc26c51e217ea0befd"
+    },
+    {
+      "file": "fixed-13A-IV-default-1.55-legacy.png",
+      "time": 1.55,
+      "sha256": "5b70f5cacd3220a598cfecd0186780f48c7014c8c927567e796de39dd1983432"
+    },
+    {
+      "file": "fixed-13A-IV-default-2.45-rebuild.png",
+      "time": 2.45,
+      "sha256": "7243d1e3bc379dc9b3cf0d20e63d3adbbb6613ff5e7b2fa5e842204846c05f57"
+    },
+    {
+      "file": "fixed-13A-IV-default-2.45-legacy.png",
+      "time": 2.45,
+      "sha256": "1a1401a662ac101b33abeb5189ab0a24a983b38bc69ecbd9e29b2513f0dc90cb"
+    },
+    {
+      "file": "fixed-13A-IV-miss-0.32-rebuild.png",
+      "time": 0.32,
+      "sha256": "7403912fe46e7a3f447fa9a10659abc26ce51fa283c298c4990b4d8ecda57514"
+    },
+    {
+      "file": "fixed-13A-IV-miss-0.32-legacy.png",
+      "time": 0.32,
+      "sha256": "aa8cbd98b003100a22b33f108dcf451aca0eeecf7498c61db7f6b58361cc2151"
+    },
+    {
+      "file": "fixed-18A-IV-default-0.58-rebuild.png",
+      "time": 0.58,
+      "sha256": "d19d070188d93396c54079d1ac4830471c89aef10180ecbe0efcf038615e72c3"
+    },
+    {
+      "file": "fixed-18A-IV-default-0.58-legacy.png",
+      "time": 0.58,
+      "sha256": "38f5998066080424f81c94da5bfa6afef67ae1b52704be657b08d4885c20ab42"
+    },
+    {
+      "file": "fixed-18A-IV-default-3.65-rebuild.png",
+      "time": 3.65,
+      "sha256": "8dba7402ff9a60e8360d1d1e411b16ca133d2dccfd16d7f0990112904b12e7bc"
+    },
+    {
+      "file": "fixed-18A-IV-default-3.65-legacy.png",
+      "time": 3.65,
+      "sha256": "a94643d4c50304248b30fce124c9327c2640a2f116b85eb957c8d61ba3406a2a"
+    },
+    {
+      "file": "fixed-18A-IV-default-4.15-rebuild.png",
+      "time": 4.15,
+      "sha256": "64aa3a079195b8ff1b0e9e316c97f113ac55a61bf975a1558b09bd6b3dac7c28"
+    },
+    {
+      "file": "fixed-18A-IV-default-4.15-legacy.png",
+      "time": 4.15,
+      "sha256": "ddbf0434359fe995f0aac9fe55f449cb29b46d447d7961b91b18969d8a8313f6"
+    },
+    {
+      "file": "fixed-15D-default-0.12-rebuild.png",
+      "time": 0.12,
+      "sha256": "550fbbc22e4ca375f656e070d40d1a11e4b58a647a2a2ea45db4f6736186f41e"
+    },
+    {
+      "file": "fixed-15D-default-0.12-legacy.png",
+      "time": 0.12,
+      "sha256": "aa515a9da3b978106fc1cc9a29d7cc3e0a8f4d1a6575256d12a51d6449f97117"
+    },
+    {
+      "file": "fixed-16D-default-0.48-rebuild.png",
+      "time": 0.48,
+      "sha256": "7fd83a1d29da0f7445fa8a950e89e67a7634ff188e3efbd1ce41e127135f5698"
+    },
+    {
+      "file": "fixed-16D-default-0.48-legacy.png",
+      "time": 0.48,
+      "sha256": "f21ec642e200864352ec8a0f7f6efd99c546f08a8b79397a859f840021facd90"
+    }
+  ],
+  "actual_stage25": {
+    "finalTime": 9,
+    "complete": false,
+    "events": {
+      "13A|root|": 3,
+      "13A|segment|0": 315,
+      "13A|segment|1": 185,
+      "18A|spawn|": 1,
+      "18A|root|": 1,
+      "18A|segment|0": 1,
+      "13A|hit|0": 2,
+      "13A|hit|1": 2,
+      "18A|segment|1": 1,
+      "18A|segment|2": 1,
+      "13A|segment|2": 2,
+      "18A|segment|3": 1,
+      "18A|segment|4": 1,
+      "18A|segment|5": 1,
+      "18A|summon-end|": 1,
+      "13A|hit|2": 1
+    },
+    "hitEvents": {
+      "13A": 5
+    },
+    "summonTimeline": [
+      {
+        "time": 2.85,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 3,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 3.15,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 3.3,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 3.45,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 3.6,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 3.75,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 3.9,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 4.05,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 4.2,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 4.35,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 4.5,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 4.65,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 4.8,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 4.95,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 5.1,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 5.25,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 5.4,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 5.55,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 5.7,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 5.85,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 6,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 6.15,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 6.3,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 6.45,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 6.6,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 6.75,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": null
+          }
+        ]
+      },
+      {
+        "time": 6.9,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": 6.775
+          }
+        ]
+      },
+      {
+        "time": 7.05,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": 6.775
+          }
+        ]
+      },
+      {
+        "time": 7.2,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": 6.775
+          }
+        ]
+      },
+      {
+        "time": 7.35,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": 6.775
+          }
+        ]
+      },
+      {
+        "time": 7.5,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": 6.775
+          }
+        ]
+      },
+      {
+        "time": 7.65,
+        "actors": [
+          {
+            "id": "player|summon|0",
+            "skillId": "18A",
+            "asset": "fx-18-A-totem",
+            "hasDecoded": true,
+            "x": 0.2994577595166307,
+            "y": 0.4823392257804939,
+            "deadAt": 6.775
+          }
+        ]
+      },
+      {
+        "time": 8.25,
+        "actors": []
+      }
+    ],
+    "spriteAssetIds": [
+      "fx-15-D-flash",
+      "fx-01-A-body",
+      "fx-13-A-boat",
+      "fx-13-A-wake",
+      "fx-16-A-arrow",
+      "fx-16-D-verdict",
+      "fx-16-A-fork",
+      "fx-13-A-return",
+      "fx-18-A-entry",
+      "fx-18-A-totem",
+      "fx-13-A-touch",
+      "fx-18-A-pulse",
+      "fx-13-A-blade",
+      "fx-17-B-impact",
+      "fx-18-A-exit",
+      "fx-15-A-impact",
+      "fx-16-D-cut"
+    ],
+    "spritePhases": [
+      "15D|hit|0",
+      "01A-I|segment|0",
+      "13A-IV|cast|*",
+      "13A-IV|segment|0",
+      "16A-IV|cast|*",
+      "16D|segment|0",
+      "16A-IV|segment|0",
+      "16A-IV|segment|1",
+      "13A-I|cast|*",
+      "13A-I|segment|0",
+      "13A-IV|segment|1",
+      "18A-IV|segment|0",
+      "18A-IV|spawn|actor",
+      "13A-I|hit|0",
+      "13A-I|segment|1",
+      "13A-I|hit|1",
+      "18A-IV|segment|1",
+      "18A-IV|segment|2",
+      "13A-IV|segment|2",
+      "17B-II|hit|1",
+      "18A-IV|segment|3",
+      "17B-II|hit|4",
+      "18A-IV|segment|4",
+      "13A-IV|hit|0",
+      "13A-IV|hit|1",
+      "18A-IV|segment|5",
+      "13A-IV|hit|2",
+      "15A-IV|hit|0",
+      "16D|hit|0"
+    ],
+    "assetFailures": 0,
+    "screen_refs": [
+      {
+        "file": "actual-0-0.30.png",
+        "time": 0.3,
+        "sha256": "0f94708a4aa3481f1923d78e662f277934630443b93bd8612e7fc31f0210124a"
+      },
+      {
+        "file": "actual-1-1.05.png",
+        "time": 1.05,
+        "sha256": "96aebd9943a40945c65f23e3b16d9eb92e2271d2773f346ccfde5306bbb2f216"
+      },
+      {
+        "file": "actual-2-1.50.png",
+        "time": 1.5,
+        "sha256": "6aa224283161217edd025e437d477df66005f7acd8925000f9ff644d8a218181"
+      },
+      {
+        "file": "actual-3-2.85.png",
+        "time": 2.85,
+        "sha256": "7ad4b95fd0a74a6def112e9303ae248e94d8df4e2eae390490ed3a27f4d22e50"
+      },
+      {
+        "file": "actual-4-3.30.png",
+        "time": 3.3,
+        "sha256": "cc5bfa964fffd646cdcf993593fc2d2f1e0dd018177229bfc94a6216b2e61b17"
+      },
+      {
+        "file": "actual-5-4.20.png",
+        "time": 4.2,
+        "sha256": "e19fb9d9f04644e2098c8710ca772668d0304d082d1f0ca009eea1cc8772bcb3"
+      },
+      {
+        "file": "actual-6-4.50.png",
+        "time": 4.5,
+        "sha256": "3e39000dfe1f3c07ad98a21438e4dd69ae16651f18e2976269c0a66a964c314b"
+      },
+      {
+        "file": "actual-7-6.30.png",
+        "time": 6.3,
+        "sha256": "3860cbba5d6d8dd2c2ca47643a5971498b1318d23f11384f2414528d83391353"
+      },
+      {
+        "file": "actual-8-6.90.png",
+        "time": 6.9,
+        "sha256": "3b8514c5ee326f877d89a5e8562c9629c8993e94383fadaae058387ee625f400"
+      },
+      {
+        "file": "actual-9-8.25.png",
+        "time": 8.25,
+        "sha256": "aadd571f6b57eca981af59834db4d3811c227442142661d71373fe162549816d"
+      },
+      {
+        "file": "actual-10-8.40.png",
+        "time": 8.4,
+        "sha256": "5f483e4dc44a3dd42b55e7f1da6b691e75ffda0f3f251c8cf1919823f4ccb2d9"
+      }
+    ],
+    "pageErrors": [],
+    "guard_tests": "node --test --test-name-pattern=15D|16D tools/battle-acceptance/item-runtime.test.mjs：5 pass / 0 fail"
+  },
+  "legacy_comparison_ui_samples": [
+    {
+      "id": "01A-IV",
+      "new": {
+        "status": "完成",
+        "time": "2.52 / 2.50 秒",
+        "effects": "0",
+        "events": "9",
+        "coverage": "新版｜部分原型素材（缺項沿用舊版）"
+      },
+      "old": {
+        "status": "完成",
+        "time": "2.52 / 2.50 秒",
+        "effects": "0",
+        "events": "9",
+        "coverage": "舊版特效比較｜場景、角色動態、合成事件保持相同。"
+      }
+    },
+    {
+      "id": "07A-IV",
+      "new": {
+        "status": "完成",
+        "time": "2.53 / 2.50 秒",
+        "effects": "0",
+        "events": "9",
+        "coverage": "新版｜部分原型素材（缺項沿用舊版）"
+      },
+      "old": {
+        "status": "完成",
+        "time": "2.53 / 2.50 秒",
+        "effects": "0",
+        "events": "9",
+        "coverage": "舊版特效比較｜場景、角色動態、合成事件保持相同。"
+      }
+    },
+    {
+      "id": "13A-IV",
+      "new": {
+        "status": "完成",
+        "time": "3.20 / 3.20 秒",
+        "effects": "0",
+        "events": "7",
+        "coverage": "新版｜部分原型素材（缺項沿用舊版）"
+      },
+      "old": {
+        "status": "完成",
+        "time": "3.20 / 3.20 秒",
+        "effects": "0",
+        "events": "7",
+        "coverage": "舊版特效比較｜場景、角色動態、合成事件保持相同。"
+      }
+    },
+    {
+      "id": "16D",
+      "new": {
+        "status": "完成",
+        "time": "1.52 / 1.50 秒",
+        "effects": "0",
+        "events": "2",
+        "coverage": "新版｜部分原型素材（缺項沿用舊版）；此樣本沒有對應合法觸發，可單獨檢視原型素材，不宣稱已發動。"
+      },
+      "old": {
+        "status": "完成",
+        "time": "1.53 / 1.50 秒",
+        "effects": "0",
+        "events": "2",
+        "coverage": "舊版特效比較｜場景、角色動態、合成事件保持相同。"
+      }
+    },
+    {
+      "id": "18A-IV",
+      "new": {
+        "status": "完成",
+        "time": "4.87 / 4.86 秒",
+        "effects": "0",
+        "events": "9",
+        "coverage": "新版｜部分原型素材（缺項沿用舊版）"
+      },
+      "old": {
+        "status": "完成",
+        "time": "4.88 / 4.86 秒",
+        "effects": "0",
+        "events": "9",
+        "coverage": "舊版特效比較｜場景、角色動態、合成事件保持相同。"
+      }
+    },
+    {
+      "id": "19A-IV",
+      "new": {
+        "status": "完成",
+        "time": "1.58 / 1.50 秒",
+        "effects": "0",
+        "events": "5",
+        "coverage": "新版｜部分原型素材（缺項沿用舊版）；此樣本沒有對應合法觸發，可單獨檢視原型素材，不宣稱已發動。"
+      },
+      "old": {
+        "status": "完成",
+        "time": "1.58 / 1.50 秒",
+        "effects": "0",
+        "events": "5",
+        "coverage": "舊版特效比較｜場景、角色動態、合成事件保持相同。"
+      }
+    },
+    {
+      "id": "21A-IV",
+      "new": {
+        "status": "完成",
+        "time": "1.52 / 1.50 秒",
+        "effects": "0",
+        "events": "8",
+        "coverage": "新版｜部分原型素材（缺項沿用舊版）；此樣本沒有對應合法觸發，可單獨檢視原型素材，不宣稱已發動。"
+      },
+      "old": {
+        "status": "完成",
+        "time": "1.53 / 1.50 秒",
+        "effects": "0",
+        "events": "8",
+        "coverage": "舊版特效比較｜場景、角色動態、合成事件保持相同。"
+      }
+    },
+    {
+      "id": "22B-IV",
+      "new": {
+        "status": "完成",
+        "time": "1.82 / 1.76 秒",
+        "effects": "0",
+        "events": "10",
+        "coverage": "新版｜部分原型素材（缺項沿用舊版）；此樣本沒有對應合法觸發，可單獨檢視原型素材，不宣稱已發動。"
+      },
+      "old": {
+        "status": "完成",
+        "time": "1.78 / 1.76 秒",
+        "effects": "0",
+        "events": "10",
+        "coverage": "舊版特效比較｜場景、角色動態、合成事件保持相同。"
+      }
+    }
+  ],
+  "issues": [
+    "P1: stage198前次1×未完成；最終低競爭真UI 85.397實秒完整33.3遊戲秒、權威digest同歷史；實時1×流暢仍未通過。不得以權威結果通過掩蓋體驗。",
+    "13A修補版已以具象靈舟/軟霧拖尾取代硬工程直線，但手機可讀尺寸仍須代表性原型擇優",
+    "18A真召物已修補；合成樣本cueOnly不假造傷害/脈衝，不能等同正式實戰命中",
+    "15D/16D合成條件示意無命中；真權威另確認合法來源及守門",
+    "原型未完整覆蓋296，尚有65部分/221未重建；舊版 fallback 必須清楚標示",
+    "沒有真機Safari或主觀音訊品質驗收"
+  ],
+  "final_stage198": {
+    "status": "權威完整終局通過；1×實時流暢度未通過",
+    "inputHashes": {
+      "src/battle/presentation/renderer.mjs": "c2876347302bc37a9410bb130a723e4d1aad5a3310310efd64bd8ed5faeac6c0",
+      "src/battle/runtime/presentation-bridge.mjs": "d42fd77dcf15fd9dde8d0c4898b24ce1e1626253142669d5e30e0667be1e76ec",
+      "src/battle/runtime/async-session.mjs": "3dd88e332945a5a837bfd3a72c4ce66035c392ff7cec535754677de35b165a62",
+      "src/battle/runtime/session-worker.mjs": "6c24bfe19cc0bf3070a6f0e9d1517c4590fc0d43430f49eb035e4c5de6dba1d6",
+      "assets/battle/effects/index.json": "c518177611caca96997dcaf0ed56902b6c8f529b42fc40aaac0bc4ffd2f3d35a",
+      "web/development-center/battle-workshop.mjs": "0c48cce125a63249e71265bc1889cb5410f3420a9b4a2a1ef09ac2f08ba3d5f1"
+    },
+    "seed": 1498946282,
+    "step": 0.0125,
+    "speed": 1,
+    "quality": "standard",
+    "damage": "merged",
+    "backend": "worker",
+    "softwareGPU": true,
+    "route": {
+      "backend": "canvas2d",
+      "sprites": 8,
+      "drawCalls": 8,
+      "atlasPages": 0,
+      "textureBytes": 0,
+      "uploads": 0,
+      "fallbacks": 0,
+      "adaptiveCanvas": true,
+      "error": null
+    },
+    "wallSeconds": 85.396852692,
+    "logicalSeconds": 33.3,
+    "wall_to_game_ratio": 2.5644700508108107,
+    "targetSeconds": 83.88005399999999,
+    "backlogSeconds": 50.58005399999999,
+    "done": true,
+    "result": {
+      "outcome": "win",
+      "time": 33.3,
+      "authorityDigest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+      "playerHp": 1992.7556981467446,
+      "counts": {
+        "planned": 149,
+        "spawned": 149,
+        "killed": 149,
+        "spawnedWaves": 11
+      }
+    },
+    "historical_digest_match": true,
+    "authorityEvents": 90657,
+    "assetFailures": 0,
+    "stats": {
+      "eventsRendered": 70335,
+      "peakEffects": 972,
+      "activeEffects": 215,
+      "spriteMapped": 2727,
+      "spriteRendered": 3352,
+      "legacyRendered": 65347,
+      "spritePending": 23,
+      "spriteBackend": {
+        "backend": "canvas2d",
+        "sprites": 8,
+        "drawCalls": 8,
+        "atlasPages": 0,
+        "textureBytes": 0,
+        "uploads": 0,
+        "fallbacks": 0,
+        "adaptiveCanvas": true,
+        "error": null
+      }
+    },
+    "samples": 43,
+    "sampledRunningUIFPS_range_median": [
+      0.9945149187182958,
+      2.078605084157177,
+      11.842569616545493
+    ],
+    "sampling_note": "每2秒低頻UI平均窗讀值，非真幀時間分布；不採戰中同步截圖；其它工作線暫停重負載",
+    "audioMetrics": {
+      "requested": 69945,
+      "played": 1383,
+      "merged": 63901,
+      "dropped": 4661,
+      "failed": 0,
+      "peakVoices": 24,
+      "ducks": 453,
+      "cacheBytes": 24783392,
+      "errors": 0,
+      "sfxCache": 38,
+      "musicCache": 1,
+      "ducking": true
+    },
+    "networkErrors": [
+      {
+        "url": "http://127.0.0.1:18436/release-info.json",
+        "status": 404
+      }
+    ],
+    "requestFailures": [],
+    "storageKeys": {
+      "sessionKeys": [
+        "wandao.development-center.battle-ui.v1"
+      ],
+      "localKeys": []
+    },
+    "fullPrivateEvidenceSHA256": "e6f3be1719732c1886e2690781cd7946bd353991d9d8f202f1d6394737ff85e3"
+  }
+}

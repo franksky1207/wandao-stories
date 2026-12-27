@@ -15,3 +15,11 @@
 `motifKind` 可使用45種可重用的程序造型（詳 `motifs.mjs`），新增 `hourglass/orbit/beast/arch/ink/coin/mask/book/circuit/loom/relic/vial/spark/scale/seed/eye`。明示 ID 優先於文字推測，同一幾何仍按權威事件原樣描繪；小型非命中裝飾不參與碰撞、覆蓋區、目標與數值。低密度時適度放大具象母題，過高密度仍使用保留機制線的簡化呈現。細線及不填色 path 增加固定畫面解析度下的暗色對比描邊，沒有改動權威 width、座標、面域或 13A／33A 正式機制。無新增圖像，無圖集或圖檔登記當作完成成果。
 
 4B 工作室合成預覽允許 `type:cast, cueOnly:true, previewOnly:true, decorative:true, point, sourcePoint, candidateSegmentIndex, geometryHint?`。`geometryHint` 可為 line/path/cone/area/square/orbit/summon 或物件 `{kind}`，只畫固定小尺寸虛線提示符號，不生成實際大小的命中範圍。只在指定 `point` 顯示較淡非判定母題，不啟動施法者動作／傷害／震動／額外粒子、沒有幾何與合法命中。這是尚未發生條件效果的設計預覽，不代表正式戰鬥實際施法；未來正式事件轉接禁止使用這類預覽代替權威命中。
+
+### 視聽重建第二階段：代表性素材與角色動態（非全296效果完工）
+
+- 可用同一 `BattlePresentation` 傳入 `setVisualManifest({assets,mappings})`；每個 asset 有唯一ID及已驗收的獨立WebP幀（`frames[].path,width,height,anchor,visibleBounds`），每條 mapping 由正式`effectId + phase + segmentIndex`查詢（segmentIndex為null才代表該phase共用）；`setVisualMode('rebuild'|'legacy')` 僅供隔離比較。資料來源與權威傷害、幾何及時序無反向關係。
+- `preloadVisualEffects(effectIds)` 只預讀選定正式ID。所有當前事件映射的實際當前幀均已解碼才採用原型；任何缺漏保留暫行舊呈現、標示未完成。條件預覽、拒控不得播放真正成立的原型；僅 `cueOnly && previewOnly` 且獨立 `phase:'preview'` 可顯示低亮素材檢視，有合法hit/heal才呈現相應實擊。只有明確 `geometryCovered:true` 且當前幀完整時，才省略對應工程幾何提示；未全面驗證素材不標此值。
+- 實際飛行權威 `sweep-projectile` 只呈現已提交步段的終點與方向；同來源、同根、同段、同copy/variant、同geometry part且端點連續、寬相等、時間差≤0.08秒、有唯一前段的飛行外殼，才合併仍在各自顯示生命週期內的實際路徑；分支不合併、不刪權威segment/hit或控制事件。13A舟wake按實際線段的長寬及轉向貼水材質（四階往返回程、IV渡刃的明示完整mapping）。不延伸未來軌跡或發明飛行時間。瞬時與範圍素材依權威幾何位置及尺度配置；部分原型仍留必要工程幾何提示，不作正式美術完工聲明。
+- `actorMotionPose` 依實際根事件、接觸、敵方已提交移動／位移、接受硬控狀態及死亡時間，做腳底錨定微變形、待機呼吸、施放時重心變化、受擊閃染、敵移動步態或浮空、死亡淡退。非事先猜測施法；不新增人物方向、武器或圖片。18A只有真的召物spawn actor ID才綁定圖騰WebP，直到同actor權威summonEnd/death才消散；條件預覽不生成召物。浮空依原battle-index既有floating_offset與地面錨點、微漂浮，不變碰撞。腳點、碰撞、陰影、權威位置及血條均不受影像變形影響。終局 `playTerminalAnimation()` 只播放不超過0.75秒的尾部呈現並維持原權威時間／結果；重新開始及銷毀會取消。
+- 新圖使用同一 renderer 裡的 SpriteBatch（SwiftShader真瀏覽器小批≤256使用等價Canvas2D，大批WebGL2候選，可明示強制診斷；GPU失敗Canvas2D回退，不減合法呈現），透明幀上限256個近期CPU引用，GPU圖集依後端上限回收；不將角色和工程提示錯插於圖集內造成順序不定。依素材類型、階級與權威幾何取規劃顯示範圍內適當長邊，非一律最大；例如01A-I在720px戰場約48px，玩家高度130px；具象英雄不限同一小彈尺寸。`getStats()` 將 spriteMapped/spriteRendered/spritePending/legacyRendered 統計為逐渲染累積，並另列 spriteAssetIds/spritePhases/legacyPhases 的唯一實際對映集合；它們不能替代完整技能覆蓋計數或權威事件統計。

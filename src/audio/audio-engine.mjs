@@ -54,8 +54,10 @@ export function mapBattleAudioEvent(e) {
  if((type==='cast'||type==='segment')&&['S17','S18'].includes(f))return null;
  return {family:f,priority};
 }
-export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,contextFactory=defaultContext,random=safeRandom,fetcher=globalThis.fetch?.bind(globalThis),now=wall,voiceLimit=typeof navigator!=='undefined'&&/mobile|iphone|ipad/i.test(navigator.userAgent)?16:24,cacheLimitBytes=64*1024*1024,mergeWindowMs=80,settings={}}={}) {
+export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,contextFactory=defaultContext,random=safeRandom,fetcher=globalThis.fetch?.bind(globalThis),now=wall,voiceLimit=typeof navigator!=='undefined'&&/mobile|iphone|ipad/i.test(navigator.userAgent)?16:24,cacheLimitBytes=64*1024*1024,mergeWindowMs=80,settings={},prototypeProfile=null}={}) {
  const tracks=new Map((musicIndex?.tracks??[]).map(t=>[t.id,t])),sounds=new Map((soundIndex?.sounds??[]).map(t=>[t.id,t]));
+ const resolvePrototype=t=>t&&prototypeProfile?(sounds.get(prototypeProfile[t.id])??sounds.get(prototypeProfile[t.family])??t):t;
+ const terminalKind=t=>t?.terminalKind??(['G04','G05'].includes(t?.id)?t.id:null);
  const families=new Map();for(const t of sounds.values()){if(!families.has(t.family))families.set(t.family,[]);families.get(t.family).push(t)}
  const metrics={requested:0,played:0,merged:0,dropped:0,failed:0,peakVoices:0,ducks:0,cacheBytes:0,errors:0};
  let cacheEpoch=0;
@@ -136,20 +138,20 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
  }
  async function playEffect(id,opts={}){
   metrics.requested++;if(disposed||muted||locked||!ctx||sfxVolume<=0){metrics.dropped++;return false}
-  const choices=families.get(id);const sound=sounds.get(id)??choices?.[Math.min(choices.length-1,Math.floor(clamp(random(),0,.999999)*choices.length))];if(!sound){metrics.failed++;return false}
-  const terminalCue=sound.id==='G04'||sound.id==='G05';const priority=terminalCue?0:clamp(opts.priority??sound.priority??2,0,3),tok=voiceEpoch,t0=now(),bucket=opts.mergeKey;
+  const choices=families.get(id);const baseSound=sounds.get(id)??choices?.[Math.min(choices.length-1,Math.floor(clamp(random(),0,.999999)*choices.length))];const sound=opts.audition?baseSound:resolvePrototype(baseSound);if(!sound){metrics.failed++;return false}
+  const terminalCue=!!terminalKind(sound);const priority=terminalCue?0:clamp(opts.priority??sound.priority??2,0,3),tok=voiceEpoch,t0=now(),bucket=opts.mergeKey;
   if(bucket){const prev=recent.get(bucket);if(prev!==undefined&&t0-prev<mergeWindowMs&&priority>0){metrics.merged++;return false}recent.set(bucket,t0);if(recent.size>1024)recent.delete(recent.keys().next().value)}
   try{const b=await decode(sound.path,sfxCache,sfxPending);if(tok!==voiceEpoch||disposed||muted||locked||(now()-t0>180&&priority>1)){metrics.dropped++;return false}
-   if(terminalCue){sweepVoices();for(const v of [...voices])if(v.family==='G04'||v.family==='G05')killVoice(v);if(voices.size>=voiceLimit){const victim=[...voices].sort((a,b)=>b.priority-a.priority||a.end-b.end)[0];if(victim)killVoice(victim)}}else if(!chooseVoice(sound.family,priority)){metrics.dropped++;return false}
-   const source=ctx.createBufferSource(),gain=ctx.createGain(),rate=terminalCue?1:2**((clamp(opts.tier??1,1,4)-1)*.39/12)*(opts.side==='enemy'?.97:1);source.buffer=b;source.playbackRate.value=rate;gain.gain.value=terminalCue?1:(priority===0?.85:priority===1?.69:priority===2?.43:.25)*(opts.side==='enemy'?.92:1);
-   source.connect(gain);gain.connect(terminalCue?settlementGain:sfxGain);const v={source,gain,family:sound.family,priority,end:ctx.currentTime+b.duration/rate};voices.add(v);source.onended=()=>{voices.delete(v);try{source.disconnect();gain.disconnect()}catch{};emit()};source.start();metrics.played++;metrics.peakVoices=Math.max(metrics.peakVoices,voices.size);if(priority<=1)duck(terminalCue?b.duration:0);emit();return true
+   if(terminalCue){sweepVoices();for(const v of [...voices])if(v.terminalCue||v.family==='G04'||v.family==='G05')killVoice(v);if(voices.size>=voiceLimit){const victim=[...voices].sort((a,b)=>b.priority-a.priority||a.end-b.end)[0];if(victim)killVoice(victim)}}else if(!chooseVoice(sound.family,priority)){metrics.dropped++;return false}
+   const source=ctx.createBufferSource(),gain=ctx.createGain(),rate=terminalCue||opts.audition?1:2**((clamp(opts.tier??1,1,4)-1)*.39/12)*(opts.side==='enemy'?.97:1);source.buffer=b;source.playbackRate.value=rate;gain.gain.value=opts.audition?clamp(opts.auditionGain??sound.auditionGain??1,0,2.5):terminalCue?1:(priority===0?.85:priority===1?.69:priority===2?.43:.25)*(opts.side==='enemy'?.92:1);
+   source.connect(gain);gain.connect(terminalCue?settlementGain:sfxGain);const v={source,gain,family:sound.family,priority,terminalCue,end:ctx.currentTime+b.duration/rate};voices.add(v);source.onended=()=>{voices.delete(v);try{source.disconnect();gain.disconnect()}catch{};emit()};source.start();metrics.played++;metrics.peakVoices=Math.max(metrics.peakVoices,voices.size);if(priority<=1)duck(terminalCue?b.duration:0);emit();return true
   }catch(e){metrics.failed++;err(e);return false}
  }
  async function beginBattle(category){
   const key=category==='boss'||category==='battle-boss'?'battle-boss':'battle-general',pool=musicIndex?.pools?.[key]??[];
   if(!pool.length)return false;seen.clear();
   // Warm just the two terminal UI cues at an unlocked battle entry; regular voice assets remain lazy.
-  if(ctx&&!locked&&!muted){for(const id of ['G04','G05']){const cue=sounds.get(id);if(cue)void decode(cue.path,sfxCache,sfxPending).catch(()=>{});}}
+  if(ctx&&!locked&&!muted){for(const id of ['G04','G05']){const cue=resolvePrototype(sounds.get(id));if(cue)void decode(cue.path,sfxCache,sfxPending).catch(()=>{});}}
   return playTrack(pool[Math.floor(clamp(random(),0,.999999)*pool.length)],{loop:true})
  }
  function handleEvent(e){

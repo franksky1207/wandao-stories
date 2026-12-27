@@ -1,0 +1,5665 @@
+{
+  "status": "prototype-candidates",
+  "generation_calls": 16,
+  "initial_generation_calls": 10,
+  "corrective_generation_calls": 6,
+  "failed_tool_calls": 0,
+  "final": {
+    "asset_kinds": 37,
+    "files": 141,
+    "bytes": 2889012,
+    "effects_with_assets": 75,
+    "complete_asset_coverage": 10,
+    "quality_counts": {
+      "B": 16,
+      "A": 21
+    },
+    "quality_file_counts": {
+      "A": 69,
+      "B": 72,
+      "C": 0,
+      "D": 0
+    }
+  },
+  "sources": [
+    {
+      "sheet": "M-0161-initial",
+      "sha256": "c26ad698ad84b08ab7d1eb9bbc580375ca6c9c044ef321af8665a72973fe0842",
+      "size": [
+        1254,
+        1254
+      ],
+      "layout": [
+        8,
+        8
+      ],
+      "transparent_fraction": 0.012595102370977466,
+      "cells": [],
+      "notes": "",
+      "rejected": "母圖雖格序正確但高透明白霧污染，非合格切割來源；實際修正以M-0161-edit為主。",
+      "finalFiles": [],
+      "finalUnitCount": 0
+    },
+    {
+      "sheet": "M-0161-edit",
+      "sha256": "1f39aebf123798e9da2298c37e2d49095362eb805c6e0266bc3cb2a9fb58e73e",
+      "size": [
+        1254,
+        1254
+      ],
+      "layout": [
+        8,
+        8
+      ],
+      "transparent_fraction": 0.7740328238313633,
+      "cells": [
+        {
+          "sheet": "M-0161-edit",
+          "cell": 1,
+          "asset_id": "fx-14-A-tick",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            157,
+            157
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            58,
+            58,
+            133,
+            130
+          ],
+          "core_bbox_gt_96": [
+            59,
+            61,
+            131,
+            128
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 2,
+          "asset_id": "fx-14-A-tick",
+          "frame": 2,
+          "rect": [
+            157,
+            0,
+            313,
+            157
+          ],
+          "raw_cell_px": [
+            156,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            41,
+            50,
+            146,
+            151
+          ],
+          "core_bbox_gt_96": [
+            42,
+            54,
+            137,
+            148
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 3,
+          "asset_id": "fx-14-A-tick",
+          "frame": 3,
+          "rect": [
+            313,
+            0,
+            470,
+            157
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0010615711252653928,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            21,
+            36,
+            149,
+            155
+          ],
+          "core_bbox_gt_96": [
+            24,
+            38,
+            145,
+            153
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 4,
+          "asset_id": "fx-14-A-tick",
+          "frame": 4,
+          "rect": [
+            470,
+            0,
+            627,
+            157
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.02388535031847134,
+          "edge_alpha_gt_128": 0.012208067940552018,
+          "content_bbox_alpha_gt_24": [
+            14,
+            30,
+            146,
+            157
+          ],
+          "core_bbox_gt_96": [
+            17,
+            32,
+            144,
+            157
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 5,
+          "asset_id": "fx-14-A-tick",
+          "frame": 5,
+          "rect": [
+            627,
+            0,
+            784,
+            157
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            21,
+            48,
+            135,
+            153
+          ],
+          "core_bbox_gt_96": [
+            25,
+            51,
+            130,
+            148
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 6,
+          "asset_id": "fx-15-A-impact",
+          "frame": 1,
+          "rect": [
+            784,
+            0,
+            939,
+            157
+          ],
+          "raw_cell_px": [
+            155,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            15,
+            72,
+            118,
+            149
+          ],
+          "core_bbox_gt_96": [
+            15,
+            73,
+            118,
+            148
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 7,
+          "asset_id": "fx-15-A-impact",
+          "frame": 2,
+          "rect": [
+            939,
+            0,
+            1091,
+            157
+          ],
+          "raw_cell_px": [
+            152,
+            157
+          ],
+          "edge_alpha_gt_32": 0.008629989212513484,
+          "edge_alpha_gt_128": 0.002696871628910464,
+          "content_bbox_alpha_gt_24": [
+            1,
+            42,
+            126,
+            154
+          ],
+          "core_bbox_gt_96": [
+            1,
+            43,
+            125,
+            154
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 8,
+          "asset_id": "fx-15-A-impact",
+          "frame": 3,
+          "rect": [
+            1091,
+            0,
+            1254,
+            157
+          ],
+          "raw_cell_px": [
+            163,
+            157
+          ],
+          "edge_alpha_gt_32": 0.023958333333333335,
+          "edge_alpha_gt_128": 0.0020833333333333333,
+          "content_bbox_alpha_gt_24": [
+            1,
+            38,
+            130,
+            157
+          ],
+          "core_bbox_gt_96": [
+            1,
+            39,
+            129,
+            157
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 9,
+          "asset_id": "fx-15-A-impact",
+          "frame": 4,
+          "rect": [
+            0,
+            157,
+            157,
+            313
+          ],
+          "raw_cell_px": [
+            157,
+            156
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            39,
+            33,
+            154,
+            146
+          ],
+          "core_bbox_gt_96": [
+            41,
+            34,
+            154,
+            145
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 10,
+          "asset_id": "fx-15-A-impact",
+          "frame": 5,
+          "rect": [
+            157,
+            157,
+            313,
+            313
+          ],
+          "raw_cell_px": [
+            156,
+            156
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            41,
+            49,
+            134,
+            142
+          ],
+          "core_bbox_gt_96": [
+            42,
+            50,
+            127,
+            141
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 11,
+          "asset_id": "fx-15-D-flash",
+          "frame": 1,
+          "rect": [
+            313,
+            157,
+            470,
+            313
+          ],
+          "raw_cell_px": [
+            157,
+            156
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            41,
+            58,
+            125,
+            138
+          ],
+          "core_bbox_gt_96": [
+            41,
+            59,
+            125,
+            137
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 12,
+          "asset_id": "fx-15-D-flash",
+          "frame": 2,
+          "rect": [
+            470,
+            157,
+            627,
+            313
+          ],
+          "raw_cell_px": [
+            157,
+            156
+          ],
+          "edge_alpha_gt_32": 0.011182108626198083,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            20,
+            0,
+            140,
+            150
+          ],
+          "core_bbox_gt_96": [
+            21,
+            0,
+            139,
+            149
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 13,
+          "asset_id": "fx-15-D-flash",
+          "frame": 3,
+          "rect": [
+            627,
+            157,
+            784,
+            313
+          ],
+          "raw_cell_px": [
+            157,
+            156
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            8,
+            32,
+            147,
+            147
+          ],
+          "core_bbox_gt_96": [
+            9,
+            33,
+            147,
+            146
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 14,
+          "asset_id": "fx-15-D-flash",
+          "frame": 4,
+          "rect": [
+            784,
+            157,
+            940,
+            313
+          ],
+          "raw_cell_px": [
+            156,
+            156
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            12,
+            42,
+            132,
+            140
+          ],
+          "core_bbox_gt_96": [
+            13,
+            43,
+            132,
+            140
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 15,
+          "asset_id": "fx-15-D-flash",
+          "frame": 5,
+          "rect": [
+            940,
+            157,
+            1097,
+            313
+          ],
+          "raw_cell_px": [
+            157,
+            156
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            10,
+            51,
+            114,
+            131
+          ],
+          "core_bbox_gt_96": [
+            10,
+            51,
+            113,
+            130
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 16,
+          "asset_id": "fx-16-A-fork",
+          "frame": 1,
+          "rect": [
+            1097,
+            157,
+            1254,
+            313
+          ],
+          "raw_cell_px": [
+            157,
+            156
+          ],
+          "edge_alpha_gt_32": 0.012247071352502662,
+          "edge_alpha_gt_128": 0.004259850905218318,
+          "content_bbox_alpha_gt_24": [
+            4,
+            0,
+            114,
+            147
+          ],
+          "core_bbox_gt_96": [
+            5,
+            0,
+            113,
+            147
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 17,
+          "asset_id": "fx-16-A-fork",
+          "frame": 2,
+          "rect": [
+            0,
+            313,
+            157,
+            470
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            38,
+            29,
+            153,
+            139
+          ],
+          "core_bbox_gt_96": [
+            39,
+            31,
+            152,
+            136
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 18,
+          "asset_id": "fx-16-A-fork",
+          "frame": 3,
+          "rect": [
+            157,
+            313,
+            313,
+            470
+          ],
+          "raw_cell_px": [
+            156,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            38,
+            25,
+            148,
+            140
+          ],
+          "core_bbox_gt_96": [
+            39,
+            26,
+            147,
+            137
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 19,
+          "asset_id": "fx-16-A-fork",
+          "frame": 4,
+          "rect": [
+            313,
+            313,
+            470,
+            470
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            23,
+            21,
+            147,
+            146
+          ],
+          "core_bbox_gt_96": [
+            24,
+            22,
+            146,
+            143
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 20,
+          "asset_id": "fx-16-A-fork",
+          "frame": 5,
+          "rect": [
+            470,
+            313,
+            627,
+            470
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            17,
+            27,
+            139,
+            141
+          ],
+          "core_bbox_gt_96": [
+            18,
+            28,
+            138,
+            138
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 21,
+          "asset_id": "fx-16-D-cut",
+          "frame": 1,
+          "rect": [
+            627,
+            313,
+            784,
+            470
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            15,
+            60,
+            133,
+            114
+          ],
+          "core_bbox_gt_96": [
+            16,
+            60,
+            132,
+            113
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 22,
+          "asset_id": "fx-16-D-cut",
+          "frame": 2,
+          "rect": [
+            784,
+            313,
+            938,
+            470
+          ],
+          "raw_cell_px": [
+            154,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            5,
+            42,
+            129,
+            122
+          ],
+          "core_bbox_gt_96": [
+            5,
+            43,
+            129,
+            121
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 23,
+          "asset_id": "fx-16-D-cut",
+          "frame": 3,
+          "rect": [
+            938,
+            313,
+            1097,
+            470
+          ],
+          "raw_cell_px": [
+            159,
+            157
+          ],
+          "edge_alpha_gt_32": 0.003691983122362869,
+          "edge_alpha_gt_128": 0.0015822784810126582,
+          "content_bbox_alpha_gt_24": [
+            1,
+            27,
+            129,
+            131
+          ],
+          "core_bbox_gt_96": [
+            2,
+            28,
+            129,
+            130
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 24,
+          "asset_id": "fx-16-D-cut",
+          "frame": 4,
+          "rect": [
+            1097,
+            313,
+            1254,
+            470
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            3,
+            28,
+            106,
+            121
+          ],
+          "core_bbox_gt_96": [
+            3,
+            30,
+            106,
+            119
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 25,
+          "asset_id": "fx-16-D-cut",
+          "frame": 5,
+          "rect": [
+            0,
+            470,
+            157,
+            627
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            37,
+            29,
+            143,
+            110
+          ],
+          "core_bbox_gt_96": [
+            37,
+            29,
+            143,
+            110
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 26,
+          "asset_id": "fx-17-A-echo",
+          "frame": 1,
+          "rect": [
+            157,
+            470,
+            313,
+            627
+          ],
+          "raw_cell_px": [
+            156,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            33,
+            25,
+            143,
+            123
+          ],
+          "core_bbox_gt_96": [
+            36,
+            26,
+            142,
+            119
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 27,
+          "asset_id": "fx-17-A-echo",
+          "frame": 2,
+          "rect": [
+            313,
+            470,
+            470,
+            627
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            13,
+            20,
+            144,
+            132
+          ],
+          "core_bbox_gt_96": [
+            15,
+            20,
+            142,
+            131
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 28,
+          "asset_id": "fx-17-A-echo",
+          "frame": 3,
+          "rect": [
+            470,
+            470,
+            627,
+            627
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            11,
+            17,
+            144,
+            130
+          ],
+          "core_bbox_gt_96": [
+            15,
+            18,
+            143,
+            128
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 29,
+          "asset_id": "fx-17-A-echo",
+          "frame": 4,
+          "rect": [
+            627,
+            470,
+            784,
+            627
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            19,
+            30,
+            130,
+            123
+          ],
+          "core_bbox_gt_96": [
+            20,
+            30,
+            129,
+            122
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 30,
+          "asset_id": "fx-17-A-echo",
+          "frame": 5,
+          "rect": [
+            784,
+            470,
+            940,
+            627
+          ],
+          "raw_cell_px": [
+            156,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            8,
+            28,
+            123,
+            120
+          ],
+          "core_bbox_gt_96": [
+            14,
+            29,
+            119,
+            118
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 31,
+          "asset_id": "fx-17-B-impact",
+          "frame": 1,
+          "rect": [
+            940,
+            470,
+            1092,
+            627
+          ],
+          "raw_cell_px": [
+            152,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            9,
+            30,
+            112,
+            125
+          ],
+          "core_bbox_gt_96": [
+            13,
+            32,
+            111,
+            124
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 32,
+          "asset_id": "fx-17-B-impact",
+          "frame": 2,
+          "rect": [
+            1092,
+            470,
+            1254,
+            627
+          ],
+          "raw_cell_px": [
+            162,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0041797283176593526,
+          "edge_alpha_gt_128": 0.0010449320794148381,
+          "content_bbox_alpha_gt_24": [
+            1,
+            16,
+            126,
+            130
+          ],
+          "core_bbox_gt_96": [
+            2,
+            18,
+            126,
+            127
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 33,
+          "asset_id": "fx-17-B-impact",
+          "frame": 3,
+          "rect": [
+            0,
+            627,
+            159,
+            784
+          ],
+          "raw_cell_px": [
+            159,
+            157
+          ],
+          "edge_alpha_gt_32": 0.013713080168776372,
+          "edge_alpha_gt_128": 0.006856540084388186,
+          "content_bbox_alpha_gt_24": [
+            27,
+            0,
+            159,
+            125
+          ],
+          "core_bbox_gt_96": [
+            28,
+            1,
+            158,
+            124
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 34,
+          "asset_id": "fx-17-B-impact",
+          "frame": 4,
+          "rect": [
+            159,
+            627,
+            313,
+            784
+          ],
+          "raw_cell_px": [
+            154,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            31,
+            15,
+            139,
+            117
+          ],
+          "core_bbox_gt_96": [
+            31,
+            16,
+            139,
+            116
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 35,
+          "asset_id": "fx-17-B-impact",
+          "frame": 5,
+          "rect": [
+            313,
+            627,
+            470,
+            784
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.02335456475583864,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            42,
+            22,
+            130,
+            157
+          ],
+          "core_bbox_gt_96": [
+            50,
+            23,
+            129,
+            108
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 36,
+          "asset_id": "fx-18-D-impact",
+          "frame": 1,
+          "rect": [
+            470,
+            627,
+            627,
+            784
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.07059447983014862,
+          "edge_alpha_gt_128": 0.009554140127388535,
+          "content_bbox_alpha_gt_24": [
+            42,
+            18,
+            129,
+            157
+          ],
+          "core_bbox_gt_96": [
+            50,
+            20,
+            120,
+            157
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 37,
+          "asset_id": "fx-18-D-impact",
+          "frame": 2,
+          "rect": [
+            627,
+            627,
+            784,
+            784
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.03237791932059448,
+          "edge_alpha_gt_128": 0.005307855626326964,
+          "content_bbox_alpha_gt_24": [
+            19,
+            22,
+            157,
+            157
+          ],
+          "core_bbox_gt_96": [
+            20,
+            24,
+            157,
+            157
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 38,
+          "asset_id": "fx-18-D-impact",
+          "frame": 3,
+          "rect": [
+            784,
+            627,
+            940,
+            784
+          ],
+          "raw_cell_px": [
+            156,
+            157
+          ],
+          "edge_alpha_gt_32": 0.004792332268370607,
+          "edge_alpha_gt_128": 0.0010649627263045794,
+          "content_bbox_alpha_gt_24": [
+            0,
+            12,
+            127,
+            155
+          ],
+          "core_bbox_gt_96": [
+            0,
+            15,
+            127,
+            118
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 39,
+          "asset_id": "fx-18-D-impact",
+          "frame": 4,
+          "rect": [
+            940,
+            627,
+            1097,
+            784
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            7,
+            25,
+            120,
+            112
+          ],
+          "core_bbox_gt_96": [
+            7,
+            26,
+            119,
+            111
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 40,
+          "asset_id": "fx-18-D-impact",
+          "frame": 5,
+          "rect": [
+            1097,
+            627,
+            1254,
+            784
+          ],
+          "raw_cell_px": [
+            157,
+            157
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            6,
+            21,
+            109,
+            110
+          ],
+          "core_bbox_gt_96": [
+            8,
+            22,
+            109,
+            108
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 41,
+          "asset_id": "fx-19-A-brand",
+          "frame": 1,
+          "rect": [
+            0,
+            784,
+            157,
+            930
+          ],
+          "raw_cell_px": [
+            157,
+            146
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            45,
+            26,
+            144,
+            107
+          ],
+          "core_bbox_gt_96": [
+            45,
+            34,
+            138,
+            103
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 42,
+          "asset_id": "fx-19-A-brand",
+          "frame": 2,
+          "rect": [
+            157,
+            784,
+            313,
+            930
+          ],
+          "raw_cell_px": [
+            156,
+            146
+          ],
+          "edge_alpha_gt_32": 0.00717439293598234,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            35,
+            0,
+            135,
+            107
+          ],
+          "core_bbox_gt_96": [
+            39,
+            4,
+            132,
+            102
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 43,
+          "asset_id": "fx-19-A-brand",
+          "frame": 3,
+          "rect": [
+            313,
+            784,
+            470,
+            930
+          ],
+          "raw_cell_px": [
+            157,
+            146
+          ],
+          "edge_alpha_gt_32": 0.0462046204620462,
+          "edge_alpha_gt_128": 0.0044004400440044,
+          "content_bbox_alpha_gt_24": [
+            19,
+            0,
+            136,
+            108
+          ],
+          "core_bbox_gt_96": [
+            20,
+            0,
+            130,
+            104
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 44,
+          "asset_id": "fx-19-A-brand",
+          "frame": 4,
+          "rect": [
+            470,
+            784,
+            627,
+            930
+          ],
+          "raw_cell_px": [
+            157,
+            146
+          ],
+          "edge_alpha_gt_32": 0.06490649064906491,
+          "edge_alpha_gt_128": 0.012651265126512651,
+          "content_bbox_alpha_gt_24": [
+            17,
+            0,
+            138,
+            112
+          ],
+          "core_bbox_gt_96": [
+            18,
+            0,
+            138,
+            111
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 45,
+          "asset_id": "fx-19-A-brand",
+          "frame": 5,
+          "rect": [
+            627,
+            784,
+            784,
+            930
+          ],
+          "raw_cell_px": [
+            157,
+            146
+          ],
+          "edge_alpha_gt_32": 0.0462046204620462,
+          "edge_alpha_gt_128": 0.0022002200220022,
+          "content_bbox_alpha_gt_24": [
+            9,
+            0,
+            138,
+            110
+          ],
+          "core_bbox_gt_96": [
+            10,
+            0,
+            137,
+            107
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 46,
+          "asset_id": "fx-19-A-brand",
+          "frame": 6,
+          "rect": [
+            784,
+            784,
+            940,
+            930
+          ],
+          "raw_cell_px": [
+            156,
+            146
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            11,
+            4,
+            122,
+            109
+          ],
+          "core_bbox_gt_96": [
+            12,
+            6,
+            121,
+            106
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 47,
+          "asset_id": "fx-20-A-flash",
+          "frame": 1,
+          "rect": [
+            940,
+            784,
+            1097,
+            930
+          ],
+          "raw_cell_px": [
+            157,
+            146
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            15,
+            27,
+            157,
+            78
+          ],
+          "core_bbox_gt_96": [
+            19,
+            31,
+            117,
+            70
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 48,
+          "asset_id": "fx-20-A-flash",
+          "frame": 2,
+          "rect": [
+            1097,
+            784,
+            1254,
+            930
+          ],
+          "raw_cell_px": [
+            157,
+            146
+          ],
+          "edge_alpha_gt_32": 0.0027502750275027505,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            0,
+            14,
+            132,
+            97
+          ],
+          "core_bbox_gt_96": [
+            2,
+            19,
+            127,
+            91
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 49,
+          "asset_id": "fx-20-A-flash",
+          "frame": 3,
+          "rect": [
+            0,
+            930,
+            161,
+            1080
+          ],
+          "raw_cell_px": [
+            161,
+            150
+          ],
+          "edge_alpha_gt_32": 0.027331189710610933,
+          "edge_alpha_gt_128": 0.001607717041800643,
+          "content_bbox_alpha_gt_24": [
+            27,
+            2,
+            161,
+            98
+          ],
+          "core_bbox_gt_96": [
+            28,
+            7,
+            160,
+            95
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 50,
+          "asset_id": "fx-20-A-flash",
+          "frame": 4,
+          "rect": [
+            161,
+            930,
+            313,
+            1080
+          ],
+          "raw_cell_px": [
+            152,
+            150
+          ],
+          "edge_alpha_gt_32": 0.019315673289183224,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            0,
+            9,
+            152,
+            93
+          ],
+          "core_bbox_gt_96": [
+            24,
+            24,
+            147,
+            89
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 51,
+          "asset_id": "fx-20-A-flash",
+          "frame": 5,
+          "rect": [
+            313,
+            930,
+            470,
+            1080
+          ],
+          "raw_cell_px": [
+            157,
+            150
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            0,
+            21,
+            147,
+            96
+          ],
+          "core_bbox_gt_96": [
+            31,
+            22,
+            125,
+            92
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 52,
+          "asset_id": "fx-21-A-hit",
+          "frame": 1,
+          "rect": [
+            470,
+            930,
+            627,
+            1080
+          ],
+          "raw_cell_px": [
+            157,
+            150
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            25,
+            12,
+            129,
+            103
+          ],
+          "core_bbox_gt_96": [
+            26,
+            13,
+            129,
+            102
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 53,
+          "asset_id": "fx-21-A-hit",
+          "frame": 2,
+          "rect": [
+            627,
+            930,
+            784,
+            1080
+          ],
+          "raw_cell_px": [
+            157,
+            150
+          ],
+          "edge_alpha_gt_32": 0.004885993485342019,
+          "edge_alpha_gt_128": 0.0016286644951140066,
+          "content_bbox_alpha_gt_24": [
+            14,
+            7,
+            131,
+            150
+          ],
+          "core_bbox_gt_96": [
+            15,
+            8,
+            130,
+            150
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 54,
+          "asset_id": "fx-21-A-hit",
+          "frame": 3,
+          "rect": [
+            784,
+            930,
+            931,
+            1080
+          ],
+          "raw_cell_px": [
+            147,
+            150
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            5,
+            4,
+            126,
+            105
+          ],
+          "core_bbox_gt_96": [
+            6,
+            5,
+            126,
+            105
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 55,
+          "asset_id": "fx-21-A-hit",
+          "frame": 4,
+          "rect": [
+            931,
+            930,
+            1097,
+            1080
+          ],
+          "raw_cell_px": [
+            166,
+            150
+          ],
+          "edge_alpha_gt_32": 0.021624472573839662,
+          "edge_alpha_gt_128": 0.010021097046413503,
+          "content_bbox_alpha_gt_24": [
+            1,
+            0,
+            139,
+            112
+          ],
+          "core_bbox_gt_96": [
+            2,
+            1,
+            138,
+            111
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 56,
+          "asset_id": "fx-21-A-hit",
+          "frame": 5,
+          "rect": [
+            1097,
+            930,
+            1254,
+            1080
+          ],
+          "raw_cell_px": [
+            157,
+            150
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            6,
+            15,
+            123,
+            101
+          ],
+          "core_bbox_gt_96": [
+            6,
+            16,
+            123,
+            100
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 57,
+          "asset_id": "fx-21-A-hit",
+          "frame": 6,
+          "rect": [
+            0,
+            1080,
+            157,
+            1254
+          ],
+          "raw_cell_px": [
+            157,
+            174
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            38,
+            31,
+            146,
+            108
+          ],
+          "core_bbox_gt_96": [
+            40,
+            32,
+            145,
+            107
+          ]
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 58,
+          "asset_id": "fx-22-A-hit",
+          "frame": 1,
+          "rect": [
+            157,
+            1080,
+            313,
+            1254
+          ],
+          "raw_cell_px": [
+            156,
+            174
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            41,
+            20,
+            140,
+            103
+          ],
+          "core_bbox_gt_96": [
+            41,
+            20,
+            139,
+            102
+          ],
+          "problem": "序列不全或其中一格未過，整組暫不匯入"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 59,
+          "asset_id": "fx-22-A-hit",
+          "frame": 2,
+          "rect": [
+            313,
+            1080,
+            470,
+            1254
+          ],
+          "raw_cell_px": [
+            157,
+            174
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            24,
+            13,
+            138,
+            108
+          ],
+          "core_bbox_gt_96": [
+            25,
+            13,
+            138,
+            107
+          ],
+          "problem": "序列不全或其中一格未過，整組暫不匯入"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 60,
+          "asset_id": "fx-22-A-hit",
+          "frame": 3,
+          "rect": [
+            470,
+            1080,
+            627,
+            1254
+          ],
+          "raw_cell_px": [
+            157,
+            174
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            10,
+            3,
+            137,
+            110
+          ],
+          "core_bbox_gt_96": [
+            11,
+            4,
+            137,
+            110
+          ],
+          "problem": "序列不全或其中一格未過，整組暫不匯入"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 61,
+          "asset_id": "fx-22-A-hit",
+          "frame": 4,
+          "rect": [
+            627,
+            1080,
+            784,
+            1254
+          ],
+          "raw_cell_px": [
+            157,
+            174
+          ],
+          "edge_alpha_gt_32": 0.027190332326283987,
+          "edge_alpha_gt_128": 0.020644511581067473,
+          "content_bbox_alpha_gt_24": [
+            2,
+            0,
+            135,
+            108
+          ],
+          "core_bbox_gt_96": [
+            2,
+            0,
+            134,
+            107
+          ],
+          "problem": "明顯跨格或截斷（不接受強 alpha 切割，需另裁框／重製）"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 62,
+          "asset_id": "fx-22-A-hit",
+          "frame": 5,
+          "rect": [
+            784,
+            1080,
+            936,
+            1254
+          ],
+          "raw_cell_px": [
+            152,
+            174
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            7,
+            16,
+            124,
+            108
+          ],
+          "core_bbox_gt_96": [
+            8,
+            17,
+            123,
+            107
+          ],
+          "problem": "序列不全或其中一格未過，整組暫不匯入"
+        },
+        {
+          "sheet": "M-0161-edit",
+          "cell": 63,
+          "asset_id": "fx-22-A-hit",
+          "frame": 6,
+          "rect": [
+            936,
+            1080,
+            1097,
+            1254
+          ],
+          "raw_cell_px": [
+            161,
+            174
+          ],
+          "edge_alpha_gt_32": 0.006467661691542288,
+          "edge_alpha_gt_128": 0.0024875621890547263,
+          "content_bbox_alpha_gt_24": [
+            1,
+            27,
+            114,
+            100
+          ],
+          "core_bbox_gt_96": [
+            1,
+            28,
+            113,
+            99
+          ],
+          "problem": "序列不全或其中一格未過，整組暫不匯入"
+        }
+      ],
+      "notes": "定點透明背景修正；完整格序13組不同材質與動畫序列。",
+      "finalFiles": [
+        "assets/battle/effects/fx-17-A-echo-f01.webp",
+        "assets/battle/effects/fx-19-A-brand-f06.webp",
+        "assets/battle/effects/fx-17-A-echo-f02.webp",
+        "assets/battle/effects/fx-15-D-flash-f04.webp",
+        "assets/battle/effects/fx-19-A-brand-f02.webp",
+        "assets/battle/effects/fx-16-D-cut-f03.webp",
+        "assets/battle/effects/fx-19-A-brand-f03.webp",
+        "assets/battle/effects/fx-17-A-echo-f03.webp",
+        "assets/battle/effects/fx-18-D-impact-f04.webp",
+        "assets/battle/effects/fx-15-D-flash-f05.webp",
+        "assets/battle/effects/fx-19-A-brand-f04.webp",
+        "assets/battle/effects/fx-21-A-hit-f05.webp",
+        "assets/battle/effects/fx-14-A-tick-f02.webp",
+        "assets/battle/effects/fx-18-D-impact-f05.webp",
+        "assets/battle/effects/fx-15-A-impact-f03.webp",
+        "assets/battle/effects/fx-17-B-impact-f02.webp",
+        "assets/battle/effects/fx-18-D-impact-f01.webp",
+        "assets/battle/effects/fx-21-A-hit-f04.webp",
+        "assets/battle/effects/fx-14-A-tick-f05.webp",
+        "assets/battle/effects/fx-21-A-hit-f06.webp",
+        "assets/battle/effects/fx-15-A-impact-f04.webp",
+        "assets/battle/effects/fx-20-A-flash-f03.webp",
+        "assets/battle/effects/fx-16-A-fork-f01.webp",
+        "assets/battle/effects/fx-19-A-brand-f05.webp",
+        "assets/battle/effects/fx-14-A-tick-f04.webp",
+        "assets/battle/effects/fx-15-A-impact-f01.webp",
+        "assets/battle/effects/fx-16-D-cut-f02.webp",
+        "assets/battle/effects/fx-16-A-fork-f02.webp",
+        "assets/battle/effects/fx-16-A-fork-f04.webp",
+        "assets/battle/effects/fx-16-D-cut-f04.webp",
+        "assets/battle/effects/fx-17-B-impact-f04.webp",
+        "assets/battle/effects/fx-16-D-cut-f01.webp",
+        "assets/battle/effects/fx-20-A-flash-f02.webp",
+        "assets/battle/effects/fx-15-A-impact-f05.webp",
+        "assets/battle/effects/fx-16-D-cut-f05.webp",
+        "assets/battle/effects/fx-15-A-impact-f02.webp",
+        "assets/battle/effects/fx-14-A-tick-f01.webp",
+        "assets/battle/effects/fx-17-A-echo-f04.webp",
+        "assets/battle/effects/fx-20-A-flash-f04.webp",
+        "assets/battle/effects/fx-17-B-impact-f01.webp",
+        "assets/battle/effects/fx-15-D-flash-f02.webp",
+        "assets/battle/effects/fx-14-A-tick-f03.webp",
+        "assets/battle/effects/fx-20-A-flash-f01.webp",
+        "assets/battle/effects/fx-21-A-hit-f02.webp",
+        "assets/battle/effects/fx-18-D-impact-f02.webp",
+        "assets/battle/effects/fx-18-D-impact-f03.webp",
+        "assets/battle/effects/fx-16-A-fork-f03.webp",
+        "assets/battle/effects/fx-16-A-fork-f05.webp",
+        "assets/battle/effects/fx-17-A-echo-f05.webp",
+        "assets/battle/effects/fx-21-A-hit-f03.webp",
+        "assets/battle/effects/fx-17-B-impact-f03.webp",
+        "assets/battle/effects/fx-15-D-flash-f03.webp",
+        "assets/battle/effects/fx-19-A-brand-f01.webp",
+        "assets/battle/effects/fx-20-A-flash-f05.webp",
+        "assets/battle/effects/fx-17-B-impact-f05.webp",
+        "assets/battle/effects/fx-15-D-flash-f01.webp",
+        "assets/battle/effects/fx-21-A-hit-f01.webp"
+      ],
+      "finalUnitCount": 57
+    },
+    {
+      "sheet": "M-0067",
+      "sha256": "0beb578a689974801efc39c2c6947b4aed8cff8efd6aefa355a69ec973419163",
+      "size": [
+        1536,
+        1024
+      ],
+      "layout": [
+        3,
+        2
+      ],
+      "transparent_fraction": 0.6136856079101562,
+      "cells": [
+        {
+          "sheet": "M-0067",
+          "cell": 1,
+          "asset_id": "fx-22-B-cross-seal",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "raw_cell_px": [
+            512,
+            512
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            39,
+            54,
+            482,
+            458
+          ],
+          "core_bbox_gt_96": [
+            39,
+            55,
+            482,
+            457
+          ]
+        },
+        {
+          "sheet": "M-0067",
+          "cell": 2,
+          "asset_id": "fx-22-B-cross-seal",
+          "frame": 2,
+          "rect": [
+            512,
+            0,
+            1024,
+            512
+          ],
+          "raw_cell_px": [
+            512,
+            512
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            54,
+            69,
+            470,
+            449
+          ],
+          "core_bbox_gt_96": [
+            54,
+            70,
+            470,
+            448
+          ]
+        },
+        {
+          "sheet": "M-0067",
+          "cell": 3,
+          "asset_id": "fx-22-B-cross-seal",
+          "frame": 3,
+          "rect": [
+            1024,
+            0,
+            1536,
+            512
+          ],
+          "raw_cell_px": [
+            512,
+            512
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            65,
+            84,
+            445,
+            439
+          ],
+          "core_bbox_gt_96": [
+            66,
+            85,
+            445,
+            439
+          ]
+        },
+        {
+          "sheet": "M-0067",
+          "cell": 4,
+          "asset_id": "fx-22-B-cross-seal",
+          "frame": 4,
+          "rect": [
+            0,
+            512,
+            512,
+            1024
+          ],
+          "raw_cell_px": [
+            512,
+            512
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            83,
+            71,
+            447,
+            418
+          ],
+          "core_bbox_gt_96": [
+            84,
+            83,
+            441,
+            418
+          ]
+        },
+        {
+          "sheet": "M-0067",
+          "cell": 5,
+          "asset_id": "fx-22-B-cross-seal",
+          "frame": 5,
+          "rect": [
+            512,
+            512,
+            1024,
+            1024
+          ],
+          "raw_cell_px": [
+            512,
+            512
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            61,
+            64,
+            447,
+            413
+          ],
+          "core_bbox_gt_96": [
+            68,
+            64,
+            441,
+            412
+          ]
+        },
+        {
+          "sheet": "M-0067",
+          "cell": 6,
+          "asset_id": "fx-22-B-cross-seal",
+          "frame": 6,
+          "rect": [
+            1024,
+            512,
+            1536,
+            1024
+          ],
+          "raw_cell_px": [
+            512,
+            512
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            45,
+            41,
+            480,
+            435
+          ],
+          "core_bbox_gt_96": [
+            46,
+            42,
+            476,
+            433
+          ]
+        }
+      ],
+      "notes": "跨母圖序列第1～6幀。",
+      "finalFiles": [
+        "assets/battle/effects/fx-22-B-cross-seal-f04.webp",
+        "assets/battle/effects/fx-22-B-cross-seal-f02.webp",
+        "assets/battle/effects/fx-22-B-cross-seal-f06.webp",
+        "assets/battle/effects/fx-22-B-cross-seal-f01.webp",
+        "assets/battle/effects/fx-22-B-cross-seal-f05.webp",
+        "assets/battle/effects/fx-22-B-cross-seal-f03.webp"
+      ],
+      "finalUnitCount": 6
+    },
+    {
+      "sheet": "M-0068",
+      "sha256": "24538b8681a0cafe63d93583a0f55bbe5e0146dfa5d8438e860c9547895fe132",
+      "size": [
+        1774,
+        887
+      ],
+      "layout": [
+        2,
+        1
+      ],
+      "transparent_fraction": 0.7428145999651741,
+      "cells": [
+        {
+          "sheet": "M-0068",
+          "cell": 1,
+          "asset_id": "fx-22-B-cross-seal",
+          "frame": 7,
+          "rect": [
+            0,
+            0,
+            887,
+            887
+          ],
+          "raw_cell_px": [
+            887,
+            887
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            150,
+            142,
+            752,
+            719
+          ],
+          "core_bbox_gt_96": [
+            155,
+            143,
+            751,
+            718
+          ]
+        },
+        {
+          "sheet": "M-0068",
+          "cell": 2,
+          "asset_id": "fx-22-B-cross-seal",
+          "frame": 8,
+          "rect": [
+            887,
+            0,
+            1774,
+            887
+          ],
+          "raw_cell_px": [
+            887,
+            887
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            137,
+            132,
+            751,
+            728
+          ],
+          "core_bbox_gt_96": [
+            147,
+            132,
+            749,
+            727
+          ]
+        }
+      ],
+      "notes": "以M-0067作參考；按原生封印石塊實際尺度約0.58縮小對齊，未放大。",
+      "finalFiles": [
+        "assets/battle/effects/fx-22-B-cross-seal-f08.webp",
+        "assets/battle/effects/fx-22-B-cross-seal-f07.webp"
+      ],
+      "finalUnitCount": 2
+    },
+    {
+      "sheet": "P-STATIC-9",
+      "sha256": "a4aa466420800269cabf86f104eae67a687f67d2c9711cf30afc7d21aead53a5",
+      "size": [
+        1261,
+        1247
+      ],
+      "layout": [
+        3,
+        3
+      ],
+      "transparent_fraction": 0.6896710709986282,
+      "cells": [
+        {
+          "sheet": "P-STATIC-9",
+          "cell": 1,
+          "asset_id": "fx-01-A-body",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            413,
+            390
+          ],
+          "raw_cell_px": [
+            413,
+            390
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            21,
+            84,
+            396,
+            308
+          ],
+          "core_bbox_gt_96": [
+            22,
+            86,
+            395,
+            307
+          ]
+        },
+        {
+          "sheet": "P-STATIC-9",
+          "cell": 2,
+          "asset_id": "fx-07-A-body",
+          "frame": 1,
+          "rect": [
+            413,
+            0,
+            836,
+            390
+          ],
+          "raw_cell_px": [
+            423,
+            390
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            21,
+            62,
+            414,
+            324
+          ],
+          "core_bbox_gt_96": [
+            30,
+            67,
+            412,
+            314
+          ]
+        },
+        {
+          "sheet": "P-STATIC-9",
+          "cell": 3,
+          "asset_id": "fx-07-A-return",
+          "frame": 1,
+          "rect": [
+            836,
+            0,
+            1261,
+            390
+          ],
+          "raw_cell_px": [
+            425,
+            390
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            14,
+            53,
+            409,
+            341
+          ],
+          "core_bbox_gt_96": [
+            22,
+            56,
+            406,
+            339
+          ]
+        },
+        {
+          "sheet": "P-STATIC-9",
+          "cell": 4,
+          "asset_id": "fx-11-A-pod",
+          "frame": 1,
+          "rect": [
+            0,
+            390,
+            410,
+            720
+          ],
+          "raw_cell_px": [
+            410,
+            330
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            18,
+            53,
+            400,
+            314
+          ],
+          "core_bbox_gt_96": [
+            19,
+            54,
+            399,
+            313
+          ]
+        },
+        {
+          "sheet": "P-STATIC-9",
+          "cell": 5,
+          "asset_id": "fx-13-A-boat",
+          "frame": 1,
+          "rect": [
+            410,
+            390,
+            834,
+            720
+          ],
+          "raw_cell_px": [
+            424,
+            330
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            20,
+            32,
+            414,
+            307
+          ],
+          "core_bbox_gt_96": [
+            23,
+            32,
+            407,
+            305
+          ]
+        },
+        {
+          "sheet": "P-STATIC-9",
+          "cell": 6,
+          "asset_id": "fx-13-A-wake",
+          "frame": 1,
+          "rect": [
+            834,
+            390,
+            1261,
+            720
+          ],
+          "raw_cell_px": [
+            427,
+            330
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            4,
+            97,
+            415,
+            245
+          ],
+          "core_bbox_gt_96": [
+            9,
+            100,
+            412,
+            241
+          ]
+        },
+        {
+          "sheet": "P-STATIC-9",
+          "cell": 7,
+          "asset_id": "fx-16-A-arrow",
+          "frame": 1,
+          "rect": [
+            0,
+            720,
+            450,
+            1247
+          ],
+          "raw_cell_px": [
+            450,
+            527
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            23,
+            153,
+            412,
+            319
+          ],
+          "core_bbox_gt_96": [
+            24,
+            156,
+            411,
+            302
+          ]
+        },
+        {
+          "sheet": "P-STATIC-9",
+          "cell": 8,
+          "asset_id": "fx-18-A-totem",
+          "frame": 1,
+          "rect": [
+            450,
+            720,
+            780,
+            1247
+          ],
+          "raw_cell_px": [
+            330,
+            527
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            46,
+            11,
+            286,
+            433
+          ],
+          "core_bbox_gt_96": [
+            46,
+            12,
+            286,
+            432
+          ]
+        },
+        {
+          "sheet": "P-STATIC-9",
+          "cell": 9,
+          "asset_id": "fx-18-B-hero",
+          "frame": 1,
+          "rect": [
+            780,
+            720,
+            1261,
+            1247
+          ],
+          "raw_cell_px": [
+            481,
+            527
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            14,
+            20,
+            465,
+            450
+          ],
+          "core_bbox_gt_96": [
+            15,
+            21,
+            461,
+            449
+          ]
+        }
+      ],
+      "notes": "實看非均勻格距，逐列裁框；底部圖騰腳底與頂部需整體保留。",
+      "finalFiles": [
+        "assets/battle/effects/fx-18-B-hero.webp",
+        "assets/battle/effects/fx-01-A-body.webp",
+        "assets/battle/effects/fx-16-A-arrow.webp",
+        "assets/battle/effects/fx-07-A-body.webp",
+        "assets/battle/effects/fx-13-A-wake.webp",
+        "assets/battle/effects/fx-07-A-return.webp",
+        "assets/battle/effects/fx-11-A-pod.webp"
+      ],
+      "finalUnitCount": 7
+    },
+    {
+      "sheet": "P-MIX-16",
+      "sha256": "dcd662256b5a281c8e3ce435e4f81c1af1e94205d0bbfcb12dde4891240f75a5",
+      "size": [
+        1269,
+        1240
+      ],
+      "layout": [
+        4,
+        4
+      ],
+      "transparent_fraction": 0.6892371438013167,
+      "cells": [
+        {
+          "sheet": "P-MIX-16",
+          "cell": 1,
+          "asset_id": "fx-03-A-body",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            317,
+            310
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            77,
+            96,
+            281,
+            279
+          ],
+          "core_bbox_gt_96": [
+            83,
+            104,
+            278,
+            277
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 2,
+          "asset_id": "fx-03-A-body",
+          "frame": 2,
+          "rect": [
+            317,
+            0,
+            634,
+            310
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            31,
+            63,
+            288,
+            283
+          ],
+          "core_bbox_gt_96": [
+            36,
+            75,
+            287,
+            281
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 3,
+          "asset_id": "fx-03-A-body",
+          "frame": 3,
+          "rect": [
+            634,
+            0,
+            952,
+            310
+          ],
+          "raw_cell_px": [
+            318,
+            310
+          ],
+          "edge_alpha_gt_32": 0.05015923566878981,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            3,
+            23,
+            316,
+            310
+          ],
+          "core_bbox_gt_96": [
+            8,
+            33,
+            313,
+            307
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 4,
+          "asset_id": "fx-03-A-body",
+          "frame": 4,
+          "rect": [
+            952,
+            0,
+            1269,
+            310
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            23,
+            33,
+            304,
+            300
+          ],
+          "core_bbox_gt_96": [
+            25,
+            48,
+            301,
+            299
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 5,
+          "asset_id": "fx-03-A-body",
+          "frame": 5,
+          "rect": [
+            0,
+            310,
+            317,
+            620
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            78,
+            35,
+            303,
+            299
+          ],
+          "core_bbox_gt_96": [
+            83,
+            49,
+            289,
+            298
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 6,
+          "asset_id": "fx-03-A-body",
+          "frame": 6,
+          "rect": [
+            317,
+            310,
+            634,
+            620
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            63,
+            45,
+            283,
+            253
+          ],
+          "core_bbox_gt_96": [
+            70,
+            121,
+            281,
+            246
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 7,
+          "asset_id": "fx-07-B-contact",
+          "frame": 1,
+          "rect": [
+            634,
+            310,
+            952,
+            620
+          ],
+          "raw_cell_px": [
+            318,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0021231422505307855,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            46,
+            0,
+            256,
+            268
+          ],
+          "core_bbox_gt_96": [
+            59,
+            93,
+            240,
+            257
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 8,
+          "asset_id": "fx-07-B-contact",
+          "frame": 2,
+          "rect": [
+            952,
+            310,
+            1269,
+            620
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            13,
+            43,
+            296,
+            268
+          ],
+          "core_bbox_gt_96": [
+            15,
+            44,
+            290,
+            262
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 9,
+          "asset_id": "fx-07-B-contact",
+          "frame": 3,
+          "rect": [
+            0,
+            620,
+            317,
+            930
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.000531632110579479,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            10,
+            15,
+            315,
+            284
+          ],
+          "core_bbox_gt_96": [
+            15,
+            18,
+            314,
+            282
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 10,
+          "asset_id": "fx-07-B-contact",
+          "frame": 4,
+          "rect": [
+            317,
+            620,
+            634,
+            930
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            20,
+            51,
+            298,
+            266
+          ],
+          "core_bbox_gt_96": [
+            29,
+            53,
+            287,
+            259
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 11,
+          "asset_id": "fx-07-B-contact",
+          "frame": 5,
+          "rect": [
+            634,
+            620,
+            952,
+            930
+          ],
+          "raw_cell_px": [
+            318,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            54,
+            105,
+            282,
+            245
+          ],
+          "core_bbox_gt_96": [
+            68,
+            116,
+            280,
+            241
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 12,
+          "asset_id": "fx-07-A-contact",
+          "frame": 1,
+          "rect": [
+            952,
+            620,
+            1269,
+            930
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            53,
+            89,
+            284,
+            241
+          ],
+          "core_bbox_gt_96": [
+            63,
+            97,
+            272,
+            225
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 13,
+          "asset_id": "fx-07-A-contact",
+          "frame": 2,
+          "rect": [
+            0,
+            930,
+            317,
+            1240
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            27,
+            37,
+            295,
+            254
+          ],
+          "core_bbox_gt_96": [
+            35,
+            42,
+            285,
+            239
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 14,
+          "asset_id": "fx-07-A-contact",
+          "frame": 3,
+          "rect": [
+            317,
+            930,
+            635,
+            1240
+          ],
+          "raw_cell_px": [
+            318,
+            310
+          ],
+          "edge_alpha_gt_32": 0.013004246284501062,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            5,
+            1,
+            318,
+            279
+          ],
+          "core_bbox_gt_96": [
+            15,
+            10,
+            318,
+            266
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 15,
+          "asset_id": "fx-07-A-contact",
+          "frame": 4,
+          "rect": [
+            635,
+            930,
+            952,
+            1240
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.007708665603402445,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            0,
+            44,
+            305,
+            249
+          ],
+          "core_bbox_gt_96": [
+            44,
+            51,
+            293,
+            234
+          ]
+        },
+        {
+          "sheet": "P-MIX-16",
+          "cell": 16,
+          "asset_id": "fx-07-A-contact",
+          "frame": 5,
+          "rect": [
+            952,
+            930,
+            1269,
+            1240
+          ],
+          "raw_cell_px": [
+            317,
+            310
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            63,
+            65,
+            262,
+            235
+          ],
+          "core_bbox_gt_96": [
+            85,
+            74,
+            240,
+            222
+          ]
+        }
+      ],
+      "notes": "同母圖中三套完整動畫；實際母圖非正等分。",
+      "finalFiles": [
+        "assets/battle/effects/fx-03-A-body-f05.webp",
+        "assets/battle/effects/fx-07-A-contact-f03.webp",
+        "assets/battle/effects/fx-03-A-body-f04.webp",
+        "assets/battle/effects/fx-07-B-contact-f01.webp",
+        "assets/battle/effects/fx-07-B-contact-f04.webp",
+        "assets/battle/effects/fx-07-A-contact-f02.webp",
+        "assets/battle/effects/fx-07-A-contact-f04.webp",
+        "assets/battle/effects/fx-03-A-body-f06.webp",
+        "assets/battle/effects/fx-07-B-contact-f05.webp",
+        "assets/battle/effects/fx-03-A-body-f02.webp",
+        "assets/battle/effects/fx-07-B-contact-f02.webp",
+        "assets/battle/effects/fx-07-A-contact-f05.webp",
+        "assets/battle/effects/fx-03-A-body-f03.webp",
+        "assets/battle/effects/fx-03-A-body-f01.webp",
+        "assets/battle/effects/fx-07-B-contact-f03.webp",
+        "assets/battle/effects/fx-07-A-contact-f01.webp"
+      ],
+      "finalUnitCount": 16
+    },
+    {
+      "sheet": "P-MIX-16B",
+      "sha256": "6a1d210cfa4d27c07858fd1e9d03ee36dfd7ba801cae6a9148d6a47571bc3a1a",
+      "size": [
+        1536,
+        1024
+      ],
+      "layout": [
+        4,
+        4
+      ],
+      "transparent_fraction": 0.19049898783365884,
+      "cells": [
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 1,
+          "asset_id": "fx-12-A-spike",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            384,
+            256
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.008072916666666667,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            45,
+            98,
+            362,
+            256
+          ],
+          "core_bbox_gt_96": [
+            55,
+            112,
+            341,
+            239
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 2,
+          "asset_id": "fx-12-A-spike",
+          "frame": 2,
+          "rect": [
+            384,
+            0,
+            768,
+            256
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.03229166666666667,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            28,
+            89,
+            358,
+            256
+          ],
+          "core_bbox_gt_96": [
+            43,
+            97,
+            337,
+            240
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 3,
+          "asset_id": "fx-12-A-spike",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            1152,
+            256
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.1421875,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            5,
+            51,
+            384,
+            256
+          ],
+          "core_bbox_gt_96": [
+            38,
+            57,
+            340,
+            243
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 4,
+          "asset_id": "fx-12-A-spike",
+          "frame": 4,
+          "rect": [
+            1152,
+            0,
+            1536,
+            256
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.16354166666666667,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            0,
+            0,
+            370,
+            256
+          ],
+          "core_bbox_gt_96": [
+            26,
+            10,
+            356,
+            250
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 5,
+          "asset_id": "fx-12-A-spike",
+          "frame": 5,
+          "rect": [
+            0,
+            256,
+            384,
+            512
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.15859375,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            42,
+            0,
+            372,
+            256
+          ],
+          "core_bbox_gt_96": [
+            58,
+            42,
+            350,
+            229
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 6,
+          "asset_id": "fx-12-A-spike",
+          "frame": 6,
+          "rect": [
+            384,
+            256,
+            768,
+            512
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0703125,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            17,
+            0,
+            384,
+            256
+          ],
+          "core_bbox_gt_96": [
+            37,
+            55,
+            338,
+            230
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 7,
+          "asset_id": "fx-09-A-body",
+          "frame": 1,
+          "rect": [
+            768,
+            256,
+            1152,
+            512
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.13697916666666668,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            0,
+            0,
+            370,
+            232
+          ],
+          "core_bbox_gt_96": [
+            48,
+            49,
+            341,
+            212
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 8,
+          "asset_id": "fx-09-A-body",
+          "frame": 2,
+          "rect": [
+            1152,
+            256,
+            1536,
+            512
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.13411458333333334,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            35,
+            0,
+            352,
+            246
+          ],
+          "core_bbox_gt_96": [
+            56,
+            44,
+            329,
+            214
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 9,
+          "asset_id": "fx-09-A-body",
+          "frame": 3,
+          "rect": [
+            0,
+            512,
+            384,
+            768
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.17265625,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            43,
+            0,
+            384,
+            256
+          ],
+          "core_bbox_gt_96": [
+            60,
+            22,
+            336,
+            225
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 10,
+          "asset_id": "fx-09-A-body",
+          "frame": 4,
+          "rect": [
+            384,
+            512,
+            768,
+            768
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.16067708333333333,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            0,
+            0,
+            384,
+            256
+          ],
+          "core_bbox_gt_96": [
+            61,
+            34,
+            336,
+            225
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 11,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 1,
+          "rect": [
+            768,
+            512,
+            1152,
+            768
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            0,
+            101,
+            349,
+            222
+          ],
+          "core_bbox_gt_96": [
+            53,
+            133,
+            320,
+            208
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 12,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 2,
+          "rect": [
+            1152,
+            512,
+            1536,
+            768
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            23,
+            49,
+            354,
+            226
+          ],
+          "core_bbox_gt_96": [
+            31,
+            71,
+            349,
+            210
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 13,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 3,
+          "rect": [
+            0,
+            768,
+            384,
+            1024
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.007552083333333333,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            23,
+            0,
+            374,
+            236
+          ],
+          "core_bbox_gt_96": [
+            30,
+            32,
+            357,
+            224
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 14,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 4,
+          "rect": [
+            384,
+            768,
+            768,
+            1024
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.09817708333333333,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            15,
+            0,
+            369,
+            238
+          ],
+          "core_bbox_gt_96": [
+            28,
+            14,
+            360,
+            227
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 15,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 5,
+          "rect": [
+            768,
+            768,
+            1152,
+            1024
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            17,
+            25,
+            368,
+            234
+          ],
+          "core_bbox_gt_96": [
+            29,
+            41,
+            353,
+            226
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B",
+          "cell": 16,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 6,
+          "rect": [
+            1152,
+            768,
+            1536,
+            1024
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            31,
+            31,
+            351,
+            234
+          ],
+          "core_bbox_gt_96": [
+            44,
+            57,
+            334,
+            223
+          ]
+        }
+      ],
+      "notes": "根、醫療膜、火焰三系列；需驗證薄霧及邊界，非採硬去底。",
+      "finalFiles": [],
+      "finalUnitCount": 0
+    },
+    {
+      "sheet": "P-BOAT-16",
+      "sha256": "72ff2e7bf8e0da3d41febaf728f020ddae315a729dafc05472c502de46678ff3",
+      "size": [
+        1269,
+        1240
+      ],
+      "layout": [
+        4,
+        4
+      ],
+      "transparent_fraction": 0.2761451740003559,
+      "cells": [],
+      "notes": "",
+      "rejected": "實看命中與渡刃格含完整靈舟，權威播放會重複畫舟；首列跨格白霧污染，未採入。",
+      "finalFiles": [],
+      "finalUnitCount": 0
+    },
+    {
+      "sheet": "P-BOAT-FX-initial",
+      "sha256": "5d4640ee93b3792be137d8660c63d1f940b8dc17e881c5262a076ba54a515467",
+      "size": [
+        1448,
+        1086
+      ],
+      "layout": [
+        4,
+        3
+      ],
+      "transparent_fraction": 0.24620165745856354,
+      "cells": [],
+      "notes": "",
+      "rejected": "命中與渡刃已拆離本體，但背景仍有跨格白霧污染，需定點透明修正。",
+      "finalFiles": [],
+      "finalUnitCount": 0
+    },
+    {
+      "sheet": "P-BOAT-2",
+      "sha256": "1073803e8cc18f7455ac6c231eeecb10c1a0764e387eb40d039cfdecc7ee34ec",
+      "size": [
+        1983,
+        793
+      ],
+      "layout": [
+        2,
+        1
+      ],
+      "transparent_fraction": 0.6702946037535954,
+      "cells": [
+        {
+          "sheet": "P-BOAT-2",
+          "cell": 1,
+          "asset_id": "fx-13-A-boat",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            991,
+            793
+          ],
+          "raw_cell_px": [
+            991,
+            793
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            57,
+            60,
+            907,
+            699
+          ],
+          "core_bbox_gt_96": [
+            58,
+            61,
+            907,
+            698
+          ],
+          "problem": "定位後有效內容抵邊，維持資料、不匯入"
+        },
+        {
+          "sheet": "P-BOAT-2",
+          "cell": 2,
+          "asset_id": "fx-13-A-return",
+          "frame": 1,
+          "rect": [
+            991,
+            0,
+            1983,
+            793
+          ],
+          "raw_cell_px": [
+            992,
+            793
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            58,
+            60,
+            911,
+            730
+          ],
+          "core_bbox_gt_96": [
+            59,
+            61,
+            909,
+            729
+          ],
+          "problem": "定位後有效內容抵邊，維持資料、不匯入"
+        }
+      ],
+      "notes": "同構型同向視角且動作回航差異；runtime按權威方向鏡像。",
+      "finalFiles": [
+        "assets/battle/effects/fx-13-A-boat.webp",
+        "assets/battle/effects/fx-13-A-return.webp"
+      ],
+      "finalUnitCount": 2
+    },
+    {
+      "sheet": "P-BOAT-FX-edit",
+      "sha256": "554872191bb1214ecd6c725039dea4b33340a2800e3c53197738dd04873c02d4",
+      "size": [
+        1448,
+        1086
+      ],
+      "layout": [
+        4,
+        3
+      ],
+      "transparent_fraction": 0.890828652971521,
+      "cells": [
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 1,
+          "asset_id": "fx-13-A-touch",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            362,
+            362
+          ],
+          "raw_cell_px": [
+            362,
+            362
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            155,
+            180,
+            217,
+            225
+          ],
+          "core_bbox_gt_96": [
+            156,
+            180,
+            216,
+            224
+          ]
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 2,
+          "asset_id": "fx-13-A-touch",
+          "frame": 2,
+          "rect": [
+            362,
+            0,
+            724,
+            362
+          ],
+          "raw_cell_px": [
+            362,
+            362
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            118,
+            142,
+            247,
+            252
+          ],
+          "core_bbox_gt_96": [
+            119,
+            143,
+            247,
+            251
+          ]
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 3,
+          "asset_id": "fx-13-A-touch",
+          "frame": 3,
+          "rect": [
+            724,
+            0,
+            1082,
+            362
+          ],
+          "raw_cell_px": [
+            358,
+            362
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            54,
+            108,
+            285,
+            290
+          ],
+          "core_bbox_gt_96": [
+            55,
+            108,
+            284,
+            289
+          ]
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 4,
+          "asset_id": "fx-13-A-touch",
+          "frame": 4,
+          "rect": [
+            1082,
+            0,
+            1448,
+            362
+          ],
+          "raw_cell_px": [
+            366,
+            362
+          ],
+          "edge_alpha_gt_32": 0.004120879120879121,
+          "edge_alpha_gt_128": 0.0020604395604395605,
+          "content_bbox_alpha_gt_24": [
+            1,
+            49,
+            349,
+            319
+          ],
+          "core_bbox_gt_96": [
+            2,
+            50,
+            348,
+            316
+          ]
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 5,
+          "asset_id": "fx-13-A-touch",
+          "frame": 5,
+          "rect": [
+            0,
+            362,
+            362,
+            724
+          ],
+          "raw_cell_px": [
+            362,
+            362
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            34,
+            67,
+            328,
+            271
+          ],
+          "core_bbox_gt_96": [
+            34,
+            68,
+            328,
+            270
+          ]
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 6,
+          "asset_id": "fx-13-A-blade",
+          "frame": 1,
+          "rect": [
+            362,
+            362,
+            724,
+            724
+          ],
+          "raw_cell_px": [
+            362,
+            362
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            140,
+            156,
+            212,
+            214
+          ],
+          "core_bbox_gt_96": [
+            145,
+            158,
+            211,
+            213
+          ]
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 7,
+          "asset_id": "fx-13-A-blade",
+          "frame": 2,
+          "rect": [
+            724,
+            362,
+            1086,
+            724
+          ],
+          "raw_cell_px": [
+            362,
+            362
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            71,
+            106,
+            280,
+            241
+          ],
+          "core_bbox_gt_96": [
+            73,
+            106,
+            279,
+            240
+          ]
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 8,
+          "asset_id": "fx-13-A-blade",
+          "frame": 3,
+          "rect": [
+            1086,
+            362,
+            1448,
+            724
+          ],
+          "raw_cell_px": [
+            362,
+            362
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            23,
+            67,
+            333,
+            277
+          ],
+          "core_bbox_gt_96": [
+            24,
+            68,
+            332,
+            275
+          ]
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 9,
+          "asset_id": "fx-13-A-blade",
+          "frame": 4,
+          "rect": [
+            0,
+            724,
+            368,
+            1086
+          ],
+          "raw_cell_px": [
+            368,
+            362
+          ],
+          "edge_alpha_gt_32": 0.028538812785388126,
+          "edge_alpha_gt_128": 0.0045662100456621,
+          "content_bbox_alpha_gt_24": [
+            17,
+            50,
+            368,
+            301
+          ],
+          "core_bbox_gt_96": [
+            18,
+            51,
+            367,
+            300
+          ],
+          "cleanup": "距邊緣約9.5%且alpha≤32的薄霧雜訊清理；保留主體與其他半透明像素"
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 10,
+          "asset_id": "fx-13-A-blade",
+          "frame": 5,
+          "rect": [
+            368,
+            724,
+            724,
+            1086
+          ],
+          "raw_cell_px": [
+            356,
+            362
+          ],
+          "edge_alpha_gt_32": 0.0006963788300835655,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            0,
+            60,
+            348,
+            294
+          ],
+          "core_bbox_gt_96": [
+            40,
+            61,
+            347,
+            293
+          ]
+        },
+        {
+          "sheet": "P-BOAT-FX-edit",
+          "cell": 11,
+          "asset_id": "fx-13-A-blade",
+          "frame": 6,
+          "rect": [
+            724,
+            724,
+            1086,
+            1086
+          ],
+          "raw_cell_px": [
+            362,
+            362
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            123,
+            68,
+            342,
+            267
+          ],
+          "core_bbox_gt_96": [
+            144,
+            69,
+            342,
+            263
+          ]
+        }
+      ],
+      "notes": "拆離舟本體，修正背景Alpha。",
+      "finalFiles": [
+        "assets/battle/effects/fx-13-A-touch-f04.webp",
+        "assets/battle/effects/fx-13-A-blade-f04.webp",
+        "assets/battle/effects/fx-13-A-blade-f02.webp",
+        "assets/battle/effects/fx-13-A-touch-f01.webp",
+        "assets/battle/effects/fx-13-A-touch-f05.webp",
+        "assets/battle/effects/fx-13-A-blade-f05.webp",
+        "assets/battle/effects/fx-13-A-touch-f02.webp",
+        "assets/battle/effects/fx-13-A-touch-f03.webp",
+        "assets/battle/effects/fx-13-A-blade-f03.webp",
+        "assets/battle/effects/fx-13-A-blade-f06.webp",
+        "assets/battle/effects/fx-13-A-blade-f01.webp"
+      ],
+      "finalUnitCount": 11
+    },
+    {
+      "sheet": "P-TOTEM-1-initial",
+      "sha256": "8459b3c888546b3a284931ecfe5c3342a03e405b52b29bf9af807337d0c1337d",
+      "size": [
+        1254,
+        1254
+      ],
+      "layout": [
+        1,
+        1
+      ],
+      "transparent_fraction": 0.596008562075044,
+      "cells": [],
+      "notes": "",
+      "rejected": "柱頂／腳底貼邊，缺安全留白，保留證據不採。",
+      "finalFiles": [],
+      "finalUnitCount": 0
+    },
+    {
+      "sheet": "P-TOTEM-1-edit",
+      "sha256": "4f19fc7152285133eaac71bdc56ba1f21d30b91709c368181215468db555cc36",
+      "size": [
+        1254,
+        1254
+      ],
+      "layout": [
+        1,
+        1
+      ],
+      "transparent_fraction": 0.7999257241261775,
+      "cells": [
+        {
+          "sheet": "P-TOTEM-1-edit",
+          "cell": 1,
+          "asset_id": "fx-18-A-totem",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "raw_cell_px": [
+            1254,
+            1254
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            384,
+            200,
+            870,
+            1066
+          ],
+          "core_bbox_gt_96": [
+            385,
+            201,
+            869,
+            1065
+          ]
+        }
+      ],
+      "notes": "同圖騰縮小並補回安全透明留白。",
+      "finalFiles": [
+        "assets/battle/effects/fx-18-A-totem.webp"
+      ],
+      "finalUnitCount": 1
+    },
+    {
+      "sheet": "P-ITEM-4",
+      "sha256": "f76083f4d9d6c75216ef39045501f2d903c97f259b3f66781e8c2b2217376d45",
+      "size": [
+        1261,
+        1247
+      ],
+      "layout": [
+        2,
+        2
+      ],
+      "transparent_fraction": 0.7622926268087025,
+      "cells": [
+        {
+          "sheet": "P-ITEM-4",
+          "cell": 1,
+          "asset_id": "fx-15-D-box",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            592,
+            604
+          ],
+          "raw_cell_px": [
+            592,
+            604
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            52,
+            23,
+            541,
+            561
+          ],
+          "core_bbox_gt_96": [
+            53,
+            24,
+            541,
+            561
+          ],
+          "problem": "定位後有效內容抵邊，維持資料、不匯入"
+        },
+        {
+          "sheet": "P-ITEM-4",
+          "cell": 2,
+          "asset_id": "fx-15-D-film",
+          "frame": 1,
+          "rect": [
+            592,
+            0,
+            1261,
+            604
+          ],
+          "raw_cell_px": [
+            669,
+            604
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            37,
+            210,
+            642,
+            452
+          ],
+          "core_bbox_gt_96": [
+            37,
+            211,
+            642,
+            452
+          ]
+        },
+        {
+          "sheet": "P-ITEM-4",
+          "cell": 3,
+          "asset_id": "fx-16-D-bookmark",
+          "frame": 1,
+          "rect": [
+            0,
+            604,
+            530,
+            1247
+          ],
+          "raw_cell_px": [
+            530,
+            643
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            72,
+            38,
+            525,
+            605
+          ],
+          "core_bbox_gt_96": [
+            72,
+            39,
+            524,
+            605
+          ],
+          "problem": "定位後有效內容抵邊，維持資料、不匯入"
+        },
+        {
+          "sheet": "P-ITEM-4",
+          "cell": 4,
+          "asset_id": "fx-16-D-verdict",
+          "frame": 1,
+          "rect": [
+            530,
+            604,
+            1261,
+            1247
+          ],
+          "raw_cell_px": [
+            731,
+            643
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            5,
+            225,
+            693,
+            414
+          ],
+          "core_bbox_gt_96": [
+            7,
+            225,
+            692,
+            414
+          ],
+          "problem": "定位後有效內容抵邊，維持資料、不匯入"
+        }
+      ],
+      "notes": "逐列依真透明分界裁框；補合法道具觸發與投射，不強行套命中。",
+      "finalFiles": [
+        "assets/battle/effects/fx-16-D-verdict.webp",
+        "assets/battle/effects/fx-15-D-box.webp",
+        "assets/battle/effects/fx-16-D-bookmark.webp",
+        "assets/battle/effects/fx-15-D-film.webp"
+      ],
+      "finalUnitCount": 4
+    },
+    {
+      "sheet": "P-TOTEM-ANIM-20",
+      "sha256": "192107677138de9f63df2192a9749a90a12b29347df57c39291e5b7e292c4fb7",
+      "size": [
+        1402,
+        1122
+      ],
+      "layout": [
+        5,
+        4
+      ],
+      "transparent_fraction": 0.6729277757011247,
+      "cells": [
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 1,
+          "asset_id": "fx-18-A-pulse",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            280,
+            280
+          ],
+          "raw_cell_px": [
+            280,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            82,
+            139,
+            205,
+            206
+          ],
+          "core_bbox_gt_96": [
+            84,
+            145,
+            201,
+            203
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 2,
+          "asset_id": "fx-18-A-pulse",
+          "frame": 2,
+          "rect": [
+            280,
+            0,
+            561,
+            280
+          ],
+          "raw_cell_px": [
+            281,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            62,
+            121,
+            218,
+            217
+          ],
+          "core_bbox_gt_96": [
+            69,
+            127,
+            211,
+            212
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 3,
+          "asset_id": "fx-18-A-pulse",
+          "frame": 3,
+          "rect": [
+            561,
+            0,
+            841,
+            280
+          ],
+          "raw_cell_px": [
+            280,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            15,
+            103,
+            260,
+            227
+          ],
+          "core_bbox_gt_96": [
+            20,
+            110,
+            257,
+            224
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 4,
+          "asset_id": "fx-18-A-pulse",
+          "frame": 4,
+          "rect": [
+            841,
+            0,
+            1122,
+            280
+          ],
+          "raw_cell_px": [
+            281,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            8,
+            71,
+            269,
+            245
+          ],
+          "core_bbox_gt_96": [
+            12,
+            72,
+            266,
+            243
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 5,
+          "asset_id": "fx-18-A-pulse",
+          "frame": 5,
+          "rect": [
+            1122,
+            0,
+            1402,
+            280
+          ],
+          "raw_cell_px": [
+            280,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            8,
+            75,
+            265,
+            253
+          ],
+          "core_bbox_gt_96": [
+            9,
+            76,
+            261,
+            243
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 6,
+          "asset_id": "fx-18-A-pulse",
+          "frame": 6,
+          "rect": [
+            0,
+            280,
+            280,
+            561
+          ],
+          "raw_cell_px": [
+            280,
+            281
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            13,
+            80,
+            268,
+            249
+          ],
+          "core_bbox_gt_96": [
+            14,
+            82,
+            264,
+            247
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 7,
+          "asset_id": "fx-18-A-entry",
+          "frame": 1,
+          "rect": [
+            280,
+            280,
+            561,
+            561
+          ],
+          "raw_cell_px": [
+            281,
+            281
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            81,
+            136,
+            216,
+            214
+          ],
+          "core_bbox_gt_96": [
+            89,
+            136,
+            211,
+            210
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 8,
+          "asset_id": "fx-18-A-entry",
+          "frame": 2,
+          "rect": [
+            561,
+            280,
+            841,
+            561
+          ],
+          "raw_cell_px": [
+            280,
+            281
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            68,
+            108,
+            225,
+            220
+          ],
+          "core_bbox_gt_96": [
+            72,
+            109,
+            214,
+            217
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 9,
+          "asset_id": "fx-18-A-entry",
+          "frame": 3,
+          "rect": [
+            841,
+            280,
+            1122,
+            561
+          ],
+          "raw_cell_px": [
+            281,
+            281
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            23,
+            60,
+            249,
+            236
+          ],
+          "core_bbox_gt_96": [
+            24,
+            65,
+            245,
+            232
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 10,
+          "asset_id": "fx-18-A-entry",
+          "frame": 4,
+          "rect": [
+            1122,
+            280,
+            1402,
+            561
+          ],
+          "raw_cell_px": [
+            280,
+            281
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            12,
+            23,
+            267,
+            253
+          ],
+          "core_bbox_gt_96": [
+            14,
+            28,
+            267,
+            250
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 11,
+          "asset_id": "fx-18-A-entry",
+          "frame": 5,
+          "rect": [
+            0,
+            561,
+            280,
+            841
+          ],
+          "raw_cell_px": [
+            280,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            7,
+            29,
+            262,
+            240
+          ],
+          "core_bbox_gt_96": [
+            11,
+            33,
+            261,
+            236
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 12,
+          "asset_id": "fx-18-A-entry",
+          "frame": 6,
+          "rect": [
+            280,
+            561,
+            561,
+            841
+          ],
+          "raw_cell_px": [
+            281,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            29,
+            65,
+            259,
+            228
+          ],
+          "core_bbox_gt_96": [
+            30,
+            76,
+            257,
+            224
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 13,
+          "asset_id": "fx-18-A-entry",
+          "frame": 7,
+          "rect": [
+            561,
+            561,
+            841,
+            841
+          ],
+          "raw_cell_px": [
+            280,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            24,
+            73,
+            251,
+            211
+          ],
+          "core_bbox_gt_96": [
+            25,
+            98,
+            248,
+            210
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 14,
+          "asset_id": "fx-18-A-exit",
+          "frame": 1,
+          "rect": [
+            841,
+            561,
+            1122,
+            841
+          ],
+          "raw_cell_px": [
+            281,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            33,
+            105,
+            235,
+            201
+          ],
+          "core_bbox_gt_96": [
+            38,
+            110,
+            223,
+            196
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 15,
+          "asset_id": "fx-18-A-exit",
+          "frame": 2,
+          "rect": [
+            1122,
+            561,
+            1402,
+            841
+          ],
+          "raw_cell_px": [
+            280,
+            280
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            16,
+            70,
+            256,
+            228
+          ],
+          "core_bbox_gt_96": [
+            18,
+            71,
+            254,
+            225
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 16,
+          "asset_id": "fx-18-A-exit",
+          "frame": 3,
+          "rect": [
+            0,
+            841,
+            280,
+            1122
+          ],
+          "raw_cell_px": [
+            280,
+            281
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            7,
+            43,
+            277,
+            244
+          ],
+          "core_bbox_gt_96": [
+            12,
+            45,
+            273,
+            238
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 17,
+          "asset_id": "fx-18-A-exit",
+          "frame": 4,
+          "rect": [
+            280,
+            841,
+            561,
+            1122
+          ],
+          "raw_cell_px": [
+            281,
+            281
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            15,
+            45,
+            273,
+            240
+          ],
+          "core_bbox_gt_96": [
+            25,
+            46,
+            269,
+            235
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 18,
+          "asset_id": "fx-18-A-exit",
+          "frame": 5,
+          "rect": [
+            561,
+            841,
+            841,
+            1122
+          ],
+          "raw_cell_px": [
+            280,
+            281
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            18,
+            55,
+            263,
+            236
+          ],
+          "core_bbox_gt_96": [
+            19,
+            56,
+            261,
+            236
+          ]
+        },
+        {
+          "sheet": "P-TOTEM-ANIM-20",
+          "cell": 19,
+          "asset_id": "fx-18-A-exit",
+          "frame": 6,
+          "rect": [
+            841,
+            841,
+            1122,
+            1122
+          ],
+          "raw_cell_px": [
+            281,
+            281
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            14,
+            64,
+            252,
+            229
+          ],
+          "core_bbox_gt_96": [
+            20,
+            69,
+            250,
+            227
+          ]
+        }
+      ],
+      "notes": "原型三種圖騰地表震動畫，無重複召物本體。",
+      "finalFiles": [
+        "assets/battle/effects/fx-18-A-entry-f03.webp",
+        "assets/battle/effects/fx-18-A-exit-f05.webp",
+        "assets/battle/effects/fx-18-A-pulse-f05.webp",
+        "assets/battle/effects/fx-18-A-entry-f05.webp",
+        "assets/battle/effects/fx-18-A-entry-f02.webp",
+        "assets/battle/effects/fx-18-A-pulse-f04.webp",
+        "assets/battle/effects/fx-18-A-pulse-f02.webp",
+        "assets/battle/effects/fx-18-A-exit-f06.webp",
+        "assets/battle/effects/fx-18-A-exit-f04.webp",
+        "assets/battle/effects/fx-18-A-exit-f03.webp",
+        "assets/battle/effects/fx-18-A-exit-f01.webp",
+        "assets/battle/effects/fx-18-A-entry-f07.webp",
+        "assets/battle/effects/fx-18-A-entry-f01.webp",
+        "assets/battle/effects/fx-18-A-pulse-f06.webp",
+        "assets/battle/effects/fx-18-A-pulse-f03.webp",
+        "assets/battle/effects/fx-18-A-entry-f06.webp",
+        "assets/battle/effects/fx-18-A-exit-f02.webp",
+        "assets/battle/effects/fx-18-A-entry-f04.webp",
+        "assets/battle/effects/fx-18-A-pulse-f01.webp"
+      ],
+      "finalUnitCount": 19
+    },
+    {
+      "sheet": "P-MIX-16B-edit",
+      "sha256": "46d9ad1b01f0a599f23e6c57e5c9677499cc008f06a6258c9a9dbd7e3b59dbb6",
+      "size": [
+        1536,
+        1024
+      ],
+      "layout": [
+        4,
+        4
+      ],
+      "transparent_fraction": 0.719635009765625,
+      "cells": [
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 1,
+          "asset_id": "fx-12-A-spike",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            384,
+            256
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            52,
+            108,
+            336,
+            240
+          ],
+          "core_bbox_gt_96": [
+            55,
+            114,
+            335,
+            239
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 2,
+          "asset_id": "fx-12-A-spike",
+          "frame": 2,
+          "rect": [
+            384,
+            0,
+            768,
+            256
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            43,
+            93,
+            336,
+            240
+          ],
+          "core_bbox_gt_96": [
+            44,
+            94,
+            336,
+            239
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 3,
+          "asset_id": "fx-12-A-spike",
+          "frame": 3,
+          "rect": [
+            768,
+            0,
+            1152,
+            256
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            35,
+            54,
+            344,
+            243
+          ],
+          "core_bbox_gt_96": [
+            36,
+            55,
+            340,
+            242
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 4,
+          "asset_id": "fx-12-A-spike",
+          "frame": 4,
+          "rect": [
+            1152,
+            0,
+            1536,
+            256
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            24,
+            9,
+            360,
+            248
+          ],
+          "core_bbox_gt_96": [
+            25,
+            10,
+            355,
+            248
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 5,
+          "asset_id": "fx-12-A-spike",
+          "frame": 5,
+          "rect": [
+            0,
+            256,
+            384,
+            512
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            51,
+            41,
+            346,
+            227
+          ],
+          "core_bbox_gt_96": [
+            52,
+            42,
+            345,
+            227
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 6,
+          "asset_id": "fx-12-A-spike",
+          "frame": 6,
+          "rect": [
+            384,
+            256,
+            768,
+            512
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            35,
+            52,
+            344,
+            230
+          ],
+          "core_bbox_gt_96": [
+            36,
+            53,
+            338,
+            230
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 7,
+          "asset_id": "fx-09-A-body",
+          "frame": 1,
+          "rect": [
+            768,
+            256,
+            1152,
+            512
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            47,
+            50,
+            339,
+            213
+          ],
+          "core_bbox_gt_96": [
+            48,
+            51,
+            339,
+            212
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 8,
+          "asset_id": "fx-09-A-body",
+          "frame": 2,
+          "rect": [
+            1152,
+            256,
+            1536,
+            512
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            55,
+            46,
+            330,
+            212
+          ],
+          "core_bbox_gt_96": [
+            56,
+            46,
+            329,
+            211
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 9,
+          "asset_id": "fx-09-A-body",
+          "frame": 3,
+          "rect": [
+            0,
+            512,
+            384,
+            768
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            58,
+            24,
+            336,
+            227
+          ],
+          "core_bbox_gt_96": [
+            59,
+            24,
+            336,
+            226
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 10,
+          "asset_id": "fx-09-A-body",
+          "frame": 4,
+          "rect": [
+            384,
+            512,
+            768,
+            768
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            58,
+            33,
+            334,
+            225
+          ],
+          "core_bbox_gt_96": [
+            58,
+            33,
+            334,
+            224
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 11,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 1,
+          "rect": [
+            768,
+            512,
+            1152,
+            768
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            43,
+            127,
+            331,
+            208
+          ],
+          "core_bbox_gt_96": [
+            45,
+            141,
+            321,
+            207
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 12,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 2,
+          "rect": [
+            1152,
+            512,
+            1536,
+            768
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            27,
+            67,
+            348,
+            210
+          ],
+          "core_bbox_gt_96": [
+            28,
+            68,
+            348,
+            210
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 13,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 3,
+          "rect": [
+            0,
+            768,
+            384,
+            1024
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            26,
+            25,
+            361,
+            225
+          ],
+          "core_bbox_gt_96": [
+            28,
+            26,
+            360,
+            224
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 14,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 4,
+          "rect": [
+            384,
+            768,
+            768,
+            1024
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            25,
+            15,
+            359,
+            230
+          ],
+          "core_bbox_gt_96": [
+            26,
+            17,
+            355,
+            227
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 15,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 5,
+          "rect": [
+            768,
+            768,
+            1152,
+            1024
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            23,
+            41,
+            351,
+            228
+          ],
+          "core_bbox_gt_96": [
+            28,
+            45,
+            346,
+            225
+          ]
+        },
+        {
+          "sheet": "P-MIX-16B-edit",
+          "cell": 16,
+          "asset_id": "fx-36-B-flameend",
+          "frame": 6,
+          "rect": [
+            1152,
+            768,
+            1536,
+            1024
+          ],
+          "raw_cell_px": [
+            384,
+            256
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            37,
+            61,
+            336,
+            224
+          ],
+          "core_bbox_gt_96": [
+            37,
+            67,
+            336,
+            224
+          ]
+        }
+      ],
+      "notes": "背景局部霧帶透明修正，保持原16格及材質。",
+      "finalFiles": [
+        "assets/battle/effects/fx-36-B-flameend-f01.webp",
+        "assets/battle/effects/fx-36-B-flameend-f05.webp",
+        "assets/battle/effects/fx-12-A-spike-f01.webp",
+        "assets/battle/effects/fx-09-A-body-f04.webp",
+        "assets/battle/effects/fx-36-B-flameend-f03.webp",
+        "assets/battle/effects/fx-12-A-spike-f05.webp",
+        "assets/battle/effects/fx-12-A-spike-f04.webp",
+        "assets/battle/effects/fx-12-A-spike-f03.webp",
+        "assets/battle/effects/fx-12-A-spike-f02.webp",
+        "assets/battle/effects/fx-09-A-body-f03.webp",
+        "assets/battle/effects/fx-36-B-flameend-f02.webp",
+        "assets/battle/effects/fx-09-A-body-f01.webp",
+        "assets/battle/effects/fx-09-A-body-f02.webp",
+        "assets/battle/effects/fx-36-B-flameend-f04.webp",
+        "assets/battle/effects/fx-36-B-flameend-f06.webp",
+        "assets/battle/effects/fx-12-A-spike-f06.webp"
+      ],
+      "finalUnitCount": 16
+    }
+  ],
+  "crop_protocol": "獨立拆圖，採實際透明帶，alpha≤8雜訊清除，局部邊緣低Alpha薄霧清理，WebP前後Alpha相同；壓測未做。",
+  "cross_master_preview": "cross-master-preview.gif（8格連續播放，100ms/幀，私人包）",
+  "static_output_revalidation": [
+    {
+      "sheet": "P-BOAT-2",
+      "sha256": "1073803e8cc18f7455ac6c231eeecb10c1a0764e387eb40d039cfdecc7ee34ec",
+      "size": [
+        1983,
+        793
+      ],
+      "layout": [
+        2,
+        1
+      ],
+      "transparent_fraction": 0.6702946037535954,
+      "cells": [
+        {
+          "sheet": "P-BOAT-2",
+          "cell": 1,
+          "asset_id": "fx-13-A-boat",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            991,
+            793
+          ],
+          "raw_cell_px": [
+            991,
+            793
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            57,
+            60,
+            907,
+            699
+          ],
+          "core_bbox_gt_96": [
+            58,
+            61,
+            907,
+            698
+          ]
+        },
+        {
+          "sheet": "P-BOAT-2",
+          "cell": 2,
+          "asset_id": "fx-13-A-return",
+          "frame": 1,
+          "rect": [
+            991,
+            0,
+            1983,
+            793
+          ],
+          "raw_cell_px": [
+            992,
+            793
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            58,
+            60,
+            911,
+            730
+          ],
+          "core_bbox_gt_96": [
+            59,
+            61,
+            909,
+            729
+          ]
+        }
+      ],
+      "notes": "同構型同向視角且動作回航差異；runtime按權威方向鏡像。"
+    },
+    {
+      "sheet": "P-ITEM-4",
+      "sha256": "f76083f4d9d6c75216ef39045501f2d903c97f259b3f66781e8c2b2217376d45",
+      "size": [
+        1261,
+        1247
+      ],
+      "layout": [
+        2,
+        2
+      ],
+      "transparent_fraction": 0.7622926268087025,
+      "cells": [
+        {
+          "sheet": "P-ITEM-4",
+          "cell": 1,
+          "asset_id": "fx-15-D-box",
+          "frame": 1,
+          "rect": [
+            0,
+            0,
+            592,
+            604
+          ],
+          "raw_cell_px": [
+            592,
+            604
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            52,
+            23,
+            541,
+            561
+          ],
+          "core_bbox_gt_96": [
+            53,
+            24,
+            541,
+            561
+          ]
+        },
+        {
+          "sheet": "P-ITEM-4",
+          "cell": 2,
+          "asset_id": "fx-15-D-film",
+          "frame": 1,
+          "rect": [
+            592,
+            0,
+            1261,
+            604
+          ],
+          "raw_cell_px": [
+            669,
+            604
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            37,
+            210,
+            642,
+            452
+          ],
+          "core_bbox_gt_96": [
+            37,
+            211,
+            642,
+            452
+          ]
+        },
+        {
+          "sheet": "P-ITEM-4",
+          "cell": 3,
+          "asset_id": "fx-16-D-bookmark",
+          "frame": 1,
+          "rect": [
+            0,
+            604,
+            530,
+            1247
+          ],
+          "raw_cell_px": [
+            530,
+            643
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            72,
+            38,
+            525,
+            605
+          ],
+          "core_bbox_gt_96": [
+            72,
+            39,
+            524,
+            605
+          ]
+        },
+        {
+          "sheet": "P-ITEM-4",
+          "cell": 4,
+          "asset_id": "fx-16-D-verdict",
+          "frame": 1,
+          "rect": [
+            530,
+            604,
+            1261,
+            1247
+          ],
+          "raw_cell_px": [
+            731,
+            643
+          ],
+          "edge_alpha_gt_32": 0.0,
+          "edge_alpha_gt_128": 0.0,
+          "content_bbox_alpha_gt_24": [
+            5,
+            225,
+            693,
+            414
+          ],
+          "core_bbox_gt_96": [
+            7,
+            225,
+            692,
+            414
+          ]
+        }
+      ],
+      "notes": "逐列依真透明分界裁框；補合法道具觸發與投射，不強行套命中。"
+    }
+  ]
+}
