@@ -23,14 +23,12 @@
   "sound_mode_kinds": {
     "edit_mix": 253,
     "make": 4,
-    "source": 110,
-    "reuse": 2
+    "source": 112
   },
   "sound_mode_files": {
     "edit_mix": 482,
     "make": 7,
-    "source": 228,
-    "reuse": 2
+    "source": 230
   },
   "visual_sharing": {
     "multiple_effect_rows": 256,
@@ -2769,20 +2767,20 @@
     }
   ],
   "audio_source_and_size": {
-    "source_candidates_mapped": 367,
+    "source_candidates_mapped": 369,
     "specific_source_pending": 0,
-    "reuse_candidate_kinds": 2,
-    "estimated_new_audio_files": 717,
     "estimated_audio_duration_seconds_range": [
-      116.3,
-      642.3
+      118.0,
+      650.2
     ],
-    "estimated_new_audio_bytes_range": [
-      10323702,
-      62492466
-    ],
-    "existing_reuse_reference_bytes": 257632,
-    "estimate_basis": "按用途名判斷研究時長與聲道/格式情境，短瞬態44.1k mono PCM、較大材質音可立體、持續以96–192kbps壓縮為候選；確切時長、格式與Safari需試作，均非已下載容量。"
+    "estimate_basis": "按用途名判斷研究時長與聲道/格式情境，短瞬態44.1k mono PCM、較大材質音可立體、持續以96–192kbps壓縮為候選；確切時長、格式與Safari需試作，均非已下載容量。 勝敗各1個最終提示的規劃容量0.8–4秒，既有檔若擇優不需新增；719是候選最終檔情境，非新增檔下限，亦不代表下載來源數。",
+    "existing_equal_evaluation_kinds": 42,
+    "mandatory_existing_retention_kinds": 0,
+    "estimated_candidate_audio_files": 719,
+    "estimated_candidate_audio_bytes_range": [
+      10465334,
+      63907762
+    ]
   },
   "cross_master_sequence_count": 13,
   "cross_master_sequence_ids": [
@@ -2826,13 +2824,29 @@
     17795220,
     59317402
   ],
-  "visual_source_estimate_plus_new_audio_bytes": [
-    23598290,
-    106741093
+  "capacity_basis": "純規劃：獨立檔按候選安全內容像素＋8px及16對齊，WebP壓縮0.18–0.60 bytes/pixel（現有364圖示中位0.1911、342戰鬥主圖中位0.3753；不同類型故條件式範圍非實際壓縮測量）；執行頁按最大2048變尺寸shelf pack，RGBA理論resident全量非實測；部署不重複下載獨立和執行頁。",
+  "visual_source_estimate_plus_candidate_audio_bytes": [
+    23739922,
+    108156389
   ],
-  "deploy_atlas_plus_new_audio_estimate_bytes": [
-    28118922,
-    121809868
+  "deploy_atlas_plus_candidate_audio_estimate_bytes": [
+    28260554,
+    123225164
   ],
-  "capacity_basis": "純規劃：獨立檔按候選安全內容像素＋8px及16對齊，WebP壓縮0.18–0.60 bytes/pixel（現有364圖示中位0.1911、342戰鬥主圖中位0.3753；不同類型故條件式範圍非實際壓縮測量）；執行頁按最大2048變尺寸shelf pack，RGBA理論resident全量非實測；部署不重複下載獨立和執行頁。"
+  "audio_sources": {
+    "total": 56,
+    "cc0_page_marked": 51,
+    "pending": 5
+  },
+  "closure": {
+    "external_review": "A",
+    "user_accepted": true,
+    "research_only": true,
+    "research_wall_clock_approx": "20分15秒",
+    "conditional_extra_character_images": 0,
+    "cutins_required": false,
+    "priority": "1倍速完整視聽及流暢優先；2/3/4倍待實測取捨，可完全取消",
+    "sharing": "跨技能自然共用適合材質及音效，不設比率或刻意避免，依品質擇優",
+    "enemy_motion_validation": "後續由Dot權威紀錄與實際瀏覽器驗收，不要求使用者實測，未預判有錯"
+  }
 }

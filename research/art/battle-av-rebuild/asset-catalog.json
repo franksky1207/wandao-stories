@@ -1,5 +1,5 @@
 {
-  "status": "研究規劃，沒有正式檔案",
+  "status": "第一階段研究正式結案；數量屬後續規劃，沒有新增正式檔案；不新增人物動作圖或必要特寫",
   "assets": [
     {
       "id": "fx-01-A-body",
@@ -19612,40 +19612,7 @@
       ]
     }
   ],
-  "conditional": [
-    {
-      "id": "fx-global-cutins-front-existing",
-      "name": "角色特寫舊圖裁切",
-      "count": 0,
-      "frames": 0,
-      "necessity": "conditional",
-      "description": "既有242張正面造型裁切＋動態景深與框飾，預設不加新圖；與目前穿戴一致，不遮必要戰場。"
-    },
-    {
-      "id": "fx-global-cutin-overlay",
-      "name": "高階特寫過場邊緣特效",
-      "count": 3,
-      "frames": 3,
-      "necessity": "conditional",
-      "description": "三種美術構圖：光幕／墨色／破片，每種1張獨立透明圖，先驗證不遮擋權威畫面。"
-    },
-    {
-      "id": "fx-global-pose-experimental",
-      "name": "局部動作實驗用第二姿勢",
-      "count": 8,
-      "frames": 8,
-      "necessity": "conditional",
-      "description": "先僅2玩家、2一般、2魔王共6種新增起手單張；另外2個玩家母體命中單張。忠實保持造型/足點/視角，僅在變形法不足時才試作；不得視為全校量產。"
-    },
-    {
-      "id": "fx-global-cutins-bespoke",
-      "name": "每技能IV階專屬藝術特寫替代案",
-      "count": 64,
-      "frames": 64,
-      "necessity": "not-recommended-default",
-      "description": "64種各1圖為獨立高成本替代，不等於每階，也不替代技能專屬美術。實驗後才考慮；角色身份及衣裝難一致。"
-    }
-  ],
+  "conditional": [],
   "atlas_plan": [
     {
       "id": "AT-001",

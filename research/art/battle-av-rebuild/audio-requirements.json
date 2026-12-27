@@ -1,5 +1,5 @@
 {
-  "status": "研究候選；未下載、未製作、未驗收聽感",
+  "status": "第一階段研究正式結案；全部聲音仍為候選，未下載、製作或試聽驗收",
   "sounds": [
     {
       "id": "au-01-A-body",
@@ -10615,54 +10615,80 @@
     {
       "id": "au-global-victory",
       "name": "勝利結果",
-      "description": "保留現有勝利候選，檢查明朗成就感與BGM掩蔽，不重選BGM",
-      "mode": "reuse",
+      "description": "勝利須清楚呈現成就感、與BGM淡出相容；原音、合法網路候選及剪輯／混音平等比較，不預設採用。",
+      "mode": "source",
       "variants": 1,
       "share": "全部結算",
-      "trigger": "end勝利：最高優先、隔離終止",
+      "trigger": "end勝利：最高優先、隔離終止；維持BGM淡出及既有音訊生命週期管理",
       "effect_ids": [],
       "existing_reference_id": "G04",
-      "source_candidate_ids": [],
-      "source_status": "原音候選待盲聽A/B，不視為正式採用",
-      "duration_estimate_s": [
-        1.6,
-        1.6
+      "source_candidate_ids": [
+        "FS44",
+        "FS45"
       ],
-      "estimated_file_format": "保留原WAV候選"
+      "source_status": "原始頁CC0候選及既有G04/G05均待實際同響度、BGM混音試聽；原音可保留、加工、替換或淘汰，無必留檔案。",
+      "duration_estimate_s": [
+        0.8,
+        4.0
+      ],
+      "estimated_file_format": "44.1kHz mono至stereo s16 PCM WAV情境；裁切或壓縮由實際品質決定",
+      "estimated_final_bytes_range": [
+        70816,
+        707648
+      ],
+      "selection_options": [
+        "保留既有音效",
+        "剪輯混音",
+        "替換為合法候選",
+        "淘汰未採用版本"
+      ]
     },
     {
       "id": "au-global-defeat",
       "name": "失敗結果",
-      "description": "保留現有失敗候選，檢查與勝利差異",
-      "mode": "reuse",
+      "description": "失敗須清楚辨識且與勝利不同；原音、合法網路候選及剪輯／混音平等比較，不預設採用。",
+      "mode": "source",
       "variants": 1,
       "share": "全部結算",
-      "trigger": "end失敗：最高優先、隔離終止",
+      "trigger": "end失敗：最高優先、隔離終止；維持BGM淡出及既有音訊生命週期管理",
       "effect_ids": [],
       "existing_reference_id": "G05",
-      "source_candidate_ids": [],
-      "source_status": "原音候選待盲聽A/B，不視為正式採用",
-      "duration_estimate_s": [
-        1.32,
-        1.32
+      "source_candidate_ids": [
+        "FS46",
+        "FS47"
       ],
-      "estimated_file_format": "保留原WAV候選"
+      "source_status": "原始頁CC0候選及既有G04/G05均待實際同響度、BGM混音試聽；原音可保留、加工、替換或淘汰，無必留檔案。",
+      "duration_estimate_s": [
+        0.8,
+        4.0
+      ],
+      "estimated_file_format": "44.1kHz mono至stereo s16 PCM WAV情境；裁切或壓縮由實際品質決定",
+      "estimated_final_bytes_range": [
+        70816,
+        707648
+      ],
+      "selection_options": [
+        "保留既有音效",
+        "剪輯混音",
+        "替換為合法候選",
+        "淘汰未採用版本"
+      ]
     }
   ],
   "source_mapping_summary": {
-    "source_candidates_mapped": 367,
+    "source_candidates_mapped": 369,
     "specific_source_pending": 0,
-    "reuse_candidate_kinds": 2,
-    "estimated_new_audio_files": 717,
     "estimated_audio_duration_seconds_range": [
-      116.3,
-      642.3
+      118.0,
+      650.2
     ],
-    "estimated_new_audio_bytes_range": [
-      10323702,
-      62492466
-    ],
-    "existing_reuse_reference_bytes": 257632,
-    "estimate_basis": "按用途名判斷研究時長與聲道/格式情境，短瞬態44.1k mono PCM、較大材質音可立體、持續以96–192kbps壓縮為候選；確切時長、格式與Safari需試作，均非已下載容量。"
+    "estimate_basis": "按用途名判斷研究時長與聲道/格式情境，短瞬態44.1k mono PCM、較大材質音可立體、持續以96–192kbps壓縮為候選；確切時長、格式與Safari需試作，均非已下載容量。 勝敗各1個最終提示的規劃容量0.8–4秒，既有檔若擇優不需新增；719是候選最終檔情境，非新增檔下限，亦不代表下載來源數。",
+    "existing_equal_evaluation_kinds": 42,
+    "mandatory_existing_retention_kinds": 0,
+    "estimated_candidate_audio_files": 719,
+    "estimated_candidate_audio_bytes_range": [
+      10465334,
+      63907762
+    ]
   }
 }
