@@ -1,0 +1,290 @@
+{
+  "counts": {
+    "executed": 202
+  },
+  "stepCounts": {
+    "0.025": 141,
+    "0.0125": 52,
+    "0.00625": 9
+  },
+  "purposes": {
+    "3B-first-risk": 20,
+    "3B-base": 24,
+    "3B-pressure-low": 12,
+    "3B-pressure-high": 12,
+    "3B-slow": 3,
+    "3B-fast": 3,
+    "3B-short": 3,
+    "3B-long": 3,
+    "3B-enemy-soft": 5,
+    "3B-enemy-hard": 5,
+    "3C-curve-pilot": 42,
+    "3C-refinement": 7,
+    "3C-gear-pressure": 8,
+    "3C-end-alternative": 12,
+    "3C-end-disputed-reference": 2,
+    "3C-final-representatives": 24,
+    "3C-final-significant-refine:hp": 2,
+    "3C-final-significant-refine:time,hp": 2,
+    "3C-final-significant-refine:outcome/count,time,hp": 1,
+    "3C-195-attack-intermediate": 4,
+    "3B-special-target-control": 6,
+    "3C-195-time-refine": 1,
+    "3B-special-HP-refine": 1
+  },
+  "runWallMsSum": 111583.532328,
+  "runSummaries": [
+    {
+      "id": "3b-pilot",
+      "configVersion": "pilot-config",
+      "jobs": "3b-pilot-jobs.json",
+      "results": "3b-pilot-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 20,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 350.165796
+      },
+      "outcomes": {
+        "win": 20
+      }
+    },
+    {
+      "id": "3b-main",
+      "configVersion": "pilot-config-v1",
+      "jobs": "3b-main-jobs.json",
+      "results": "3b-main-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 70,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 10841.119056
+      },
+      "outcomes": {
+        "win": 70
+      }
+    },
+    {
+      "id": "3c-v2",
+      "configVersion": "v2-base",
+      "jobs": "3c-curve-jobs.json",
+      "results": "3c-v2-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 21,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 7107.166822
+      },
+      "outcomes": {
+        "win": 21
+      }
+    },
+    {
+      "id": "3c-v3",
+      "configVersion": "v3-pressure",
+      "jobs": "3c-curve-jobs.json",
+      "results": "3c-v3-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 21,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 2,
+        "wallMs": 8146.233907000001
+      },
+      "outcomes": {
+        "win": 18,
+        "loss": 3
+      }
+    },
+    {
+      "id": "3c-v3a",
+      "configVersion": "v3a-local",
+      "jobs": "3c-refine-jobs.json",
+      "results": "3c-v3a-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 15,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 19858.308581
+      },
+      "outcomes": {
+        "loss": 2,
+        "win": 13
+      }
+    },
+    {
+      "id": "3c-v3b",
+      "configVersion": "v3b-end-pressure",
+      "jobs": "3c-end-alt-jobs.json",
+      "results": "3c-v3b-end-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 12,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 20100.870297999998
+      },
+      "outcomes": {
+        "win": 10,
+        "loss": 2
+      }
+    },
+    {
+      "id": "3c-v3b-fine",
+      "configVersion": "v3b-end-pressure",
+      "jobs": "3c-disputed-jobs.json",
+      "results": "3c-v3b-fine-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 2,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 6114.496489
+      },
+      "outcomes": {
+        "win": 1,
+        "loss": 1
+      }
+    },
+    {
+      "id": "3c-final",
+      "configVersion": "v3a-local",
+      "jobs": "3c-final-jobs.json",
+      "results": "3c-final-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 24,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 11205.497167
+      },
+      "outcomes": {
+        "win": 23,
+        "loss": 1
+      }
+    },
+    {
+      "id": "3c-final-fine",
+      "configVersion": "v3a-local",
+      "jobs": "3c-final-fine-jobs.json",
+      "results": "3c-final-fine-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 5,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 11681.195766
+      },
+      "outcomes": {
+        "win": 5
+      }
+    },
+    {
+      "id": "3c-195-alt",
+      "configVersion": "v3c-195-alternative",
+      "jobs": "3c-195-alt-jobs.json",
+      "results": "3c-195-alt-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 4,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 7109.458794
+      },
+      "outcomes": {
+        "win": 4
+      }
+    },
+    {
+      "id": "3b-special",
+      "configVersion": "v3a-local",
+      "jobs": "3b-special-jobs.json",
+      "results": "3b-special-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 6,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 3849.900716
+      },
+      "outcomes": {
+        "win": 6
+      }
+    },
+    {
+      "id": "3c-195-fine",
+      "configVersion": "v3c-195-alternative",
+      "jobs": "3c-195-fine-jobs.json",
+      "results": "3c-195-fine-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 1,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 4496.998715000001
+      },
+      "outcomes": {
+        "win": 1
+      }
+    },
+    {
+      "id": "3b-special-fine",
+      "configVersion": "v3a-local",
+      "jobs": "3b-special-fine-jobs.json",
+      "results": "3b-special-fine-results.jsonl",
+      "builds": "builds-v3.json",
+      "summary": {
+        "counts": {
+          "calls": 1,
+          "reused": 0,
+          "errors": 0
+        },
+        "workers": 1,
+        "wallMs": 722.120221
+      },
+      "outcomes": {
+        "win": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,556 @@
+{
+  "scope": "3B/3C B線公式初版；全部參數研究候選，不改正式A+M或模型、不執行戰鬥、不作正式關卡配置",
+  "source": {
+    "baseCommit": "6693ad8",
+    "model": "research/balance-model/off-campus-v2/{catalog,geometry,model,skills}.mjs",
+    "contract": "research/battle-mechanisms/model-input-contract.json",
+    "precision": "research/balance-model/off-campus-v2/precision-contract.json"
+  },
+  "status": "formula candidate; paired simulation by main coordinator only",
+  "profiles": [
+    {
+      "id": "B0-reference",
+      "use": "推薦中心，承接3A既有候選",
+      "params": {
+        "movementBase": 0.12,
+        "speedMultiplier": {
+          "small": 1.15,
+          "medium": 1.0,
+          "large": 0.8,
+          "boss": 0.7
+        },
+        "stopGap": 0.005,
+        "basicGap": 0.012,
+        "basicInterval": {
+          "small": 2.6,
+          "medium": 2.8,
+          "large": 3.2,
+          "boss": 2.8
+        },
+        "basicCoefficient": 1,
+        "scale": 0.07,
+        "repulsionSpeed": 0.06,
+        "repulsionPasses": 2,
+        "gridCell": 0.12,
+        "playerX": 0.5,
+        "playerY": 0.85
+      },
+      "analytic": {
+        "small": {
+          "velocity": 0.13799999999999998,
+          "basicCenterRange": 0.065,
+          "stopCenterDistance": 0.058,
+          "noControlNoOverlapContactSec": {
+            "front": 4.96376811594203,
+            "diagonal": 5.526429477263351,
+            "sidefront": 4.168930606835398
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3846153846153846
+        },
+        "medium": {
+          "velocity": 0.12,
+          "basicCenterRange": 0.074,
+          "stopCenterDistance": 0.067,
+          "noControlNoOverlapContactSec": {
+            "front": 5.633333333333334,
+            "diagonal": 6.2803938988528545,
+            "sidefront": 4.719270197860708
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        },
+        "large": {
+          "velocity": 0.096,
+          "basicCenterRange": 0.084,
+          "stopCenterDistance": 0.07700000000000001,
+          "noControlNoOverlapContactSec": {
+            "front": 6.9375,
+            "diagonal": 7.746325706899401,
+            "sidefront": 5.7949210806592175
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3125
+        },
+        "boss": {
+          "velocity": 0.08399999999999999,
+          "basicCenterRange": 0.104,
+          "stopCenterDistance": 0.097,
+          "noControlNoOverlapContactSec": {
+            "front": 7.690476190476192,
+            "diagonal": 8.61484842693265,
+            "sidefront": 6.384671711229583
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        }
+      }
+    },
+    {
+      "id": "B1-move-slow",
+      "use": "隔離接敵空窗及移動壓力下界",
+      "params": {
+        "movementBase": 0.09,
+        "speedMultiplier": {
+          "small": 1.15,
+          "medium": 1.0,
+          "large": 0.8,
+          "boss": 0.7
+        },
+        "stopGap": 0.005,
+        "basicGap": 0.012,
+        "basicInterval": {
+          "small": 2.6,
+          "medium": 2.8,
+          "large": 3.2,
+          "boss": 2.8
+        },
+        "basicCoefficient": 1,
+        "scale": 0.07,
+        "repulsionSpeed": 0.06,
+        "repulsionPasses": 2,
+        "gridCell": 0.12,
+        "playerX": 0.5,
+        "playerY": 0.85
+      },
+      "analytic": {
+        "small": {
+          "velocity": 0.1035,
+          "basicCenterRange": 0.065,
+          "stopCenterDistance": 0.058,
+          "noControlNoOverlapContactSec": {
+            "front": 6.618357487922706,
+            "diagonal": 7.368572636351135,
+            "sidefront": 5.558574142447198
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3846153846153846
+        },
+        "medium": {
+          "velocity": 0.09,
+          "basicCenterRange": 0.074,
+          "stopCenterDistance": 0.067,
+          "noControlNoOverlapContactSec": {
+            "front": 7.511111111111112,
+            "diagonal": 8.373858531803807,
+            "sidefront": 6.2923602638142775
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        },
+        "large": {
+          "velocity": 0.072,
+          "basicCenterRange": 0.084,
+          "stopCenterDistance": 0.07700000000000001,
+          "noControlNoOverlapContactSec": {
+            "front": 9.250000000000002,
+            "diagonal": 10.328434275865868,
+            "sidefront": 7.726561440878958
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3125
+        },
+        "boss": {
+          "velocity": 0.063,
+          "basicCenterRange": 0.104,
+          "stopCenterDistance": 0.097,
+          "noControlNoOverlapContactSec": {
+            "front": 10.253968253968255,
+            "diagonal": 11.48646456924353,
+            "sidefront": 8.512895614972777
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        }
+      }
+    },
+    {
+      "id": "B2-move-fast",
+      "use": "隔離接敵空窗及移動壓力上界",
+      "params": {
+        "movementBase": 0.15,
+        "speedMultiplier": {
+          "small": 1.15,
+          "medium": 1.0,
+          "large": 0.8,
+          "boss": 0.7
+        },
+        "stopGap": 0.005,
+        "basicGap": 0.012,
+        "basicInterval": {
+          "small": 2.6,
+          "medium": 2.8,
+          "large": 3.2,
+          "boss": 2.8
+        },
+        "basicCoefficient": 1,
+        "scale": 0.07,
+        "repulsionSpeed": 0.06,
+        "repulsionPasses": 2,
+        "gridCell": 0.12,
+        "playerX": 0.5,
+        "playerY": 0.85
+      },
+      "analytic": {
+        "small": {
+          "velocity": 0.1725,
+          "basicCenterRange": 0.065,
+          "stopCenterDistance": 0.058,
+          "noControlNoOverlapContactSec": {
+            "front": 3.971014492753624,
+            "diagonal": 4.421143581810681,
+            "sidefront": 3.335144485468319
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3846153846153846
+        },
+        "medium": {
+          "velocity": 0.15,
+          "basicCenterRange": 0.074,
+          "stopCenterDistance": 0.067,
+          "noControlNoOverlapContactSec": {
+            "front": 4.506666666666667,
+            "diagonal": 5.024315119082283,
+            "sidefront": 3.7754161582885666
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        },
+        "large": {
+          "velocity": 0.12,
+          "basicCenterRange": 0.084,
+          "stopCenterDistance": 0.07700000000000001,
+          "noControlNoOverlapContactSec": {
+            "front": 5.550000000000001,
+            "diagonal": 6.197060565519521,
+            "sidefront": 4.635936864527374
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3125
+        },
+        "boss": {
+          "velocity": 0.105,
+          "basicCenterRange": 0.104,
+          "stopCenterDistance": 0.097,
+          "noControlNoOverlapContactSec": {
+            "front": 6.152380952380953,
+            "diagonal": 6.891878741546119,
+            "sidefront": 5.107737368983666
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        }
+      }
+    },
+    {
+      "id": "B3-scale-short",
+      "use": "隔離所有明示研究距離單位，非縮半徑或普攻",
+      "params": {
+        "movementBase": 0.12,
+        "speedMultiplier": {
+          "small": 1.15,
+          "medium": 1.0,
+          "large": 0.8,
+          "boss": 0.7
+        },
+        "stopGap": 0.005,
+        "basicGap": 0.012,
+        "basicInterval": {
+          "small": 2.6,
+          "medium": 2.8,
+          "large": 3.2,
+          "boss": 2.8
+        },
+        "basicCoefficient": 1,
+        "scale": 0.06,
+        "repulsionSpeed": 0.06,
+        "repulsionPasses": 2,
+        "gridCell": 0.12,
+        "playerX": 0.5,
+        "playerY": 0.85
+      },
+      "analytic": {
+        "small": {
+          "velocity": 0.13799999999999998,
+          "basicCenterRange": 0.065,
+          "stopCenterDistance": 0.058,
+          "noControlNoOverlapContactSec": {
+            "front": 4.96376811594203,
+            "diagonal": 5.526429477263351,
+            "sidefront": 4.168930606835398
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3846153846153846
+        },
+        "medium": {
+          "velocity": 0.12,
+          "basicCenterRange": 0.074,
+          "stopCenterDistance": 0.067,
+          "noControlNoOverlapContactSec": {
+            "front": 5.633333333333334,
+            "diagonal": 6.2803938988528545,
+            "sidefront": 4.719270197860708
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        },
+        "large": {
+          "velocity": 0.096,
+          "basicCenterRange": 0.084,
+          "stopCenterDistance": 0.07700000000000001,
+          "noControlNoOverlapContactSec": {
+            "front": 6.9375,
+            "diagonal": 7.746325706899401,
+            "sidefront": 5.7949210806592175
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3125
+        },
+        "boss": {
+          "velocity": 0.08399999999999999,
+          "basicCenterRange": 0.104,
+          "stopCenterDistance": 0.097,
+          "noControlNoOverlapContactSec": {
+            "front": 7.690476190476192,
+            "diagonal": 8.61484842693265,
+            "sidefront": 6.384671711229583
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        }
+      }
+    },
+    {
+      "id": "B4-scale-long",
+      "use": "隔離所有明示研究距離單位，非擴半徑或普攻",
+      "params": {
+        "movementBase": 0.12,
+        "speedMultiplier": {
+          "small": 1.15,
+          "medium": 1.0,
+          "large": 0.8,
+          "boss": 0.7
+        },
+        "stopGap": 0.005,
+        "basicGap": 0.012,
+        "basicInterval": {
+          "small": 2.6,
+          "medium": 2.8,
+          "large": 3.2,
+          "boss": 2.8
+        },
+        "basicCoefficient": 1,
+        "scale": 0.08,
+        "repulsionSpeed": 0.06,
+        "repulsionPasses": 2,
+        "gridCell": 0.12,
+        "playerX": 0.5,
+        "playerY": 0.85
+      },
+      "analytic": {
+        "small": {
+          "velocity": 0.13799999999999998,
+          "basicCenterRange": 0.065,
+          "stopCenterDistance": 0.058,
+          "noControlNoOverlapContactSec": {
+            "front": 4.96376811594203,
+            "diagonal": 5.526429477263351,
+            "sidefront": 4.168930606835398
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3846153846153846
+        },
+        "medium": {
+          "velocity": 0.12,
+          "basicCenterRange": 0.074,
+          "stopCenterDistance": 0.067,
+          "noControlNoOverlapContactSec": {
+            "front": 5.633333333333334,
+            "diagonal": 6.2803938988528545,
+            "sidefront": 4.719270197860708
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        },
+        "large": {
+          "velocity": 0.096,
+          "basicCenterRange": 0.084,
+          "stopCenterDistance": 0.07700000000000001,
+          "noControlNoOverlapContactSec": {
+            "front": 6.9375,
+            "diagonal": 7.746325706899401,
+            "sidefront": 5.7949210806592175
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.3125
+        },
+        "boss": {
+          "velocity": 0.08399999999999999,
+          "basicCenterRange": 0.104,
+          "stopCenterDistance": 0.097,
+          "noControlNoOverlapContactSec": {
+            "front": 7.690476190476192,
+            "diagonal": 8.61484842693265,
+            "sidefront": 6.384671711229583
+          },
+          "maxBasicRatePerContinuousLegalAttacker": 0.35714285714285715
+        }
+      }
+    }
+  ],
+  "preferredBaseline": "B0-reference",
+  "conditionalOneAxisProbes": [
+    {
+      "id": "B-gap-tight",
+      "when": "中心接觸及普攻外停距可疑時，合法stop不得大於basicGap",
+      "override": {
+        "basicGap": 0,
+        "stopGap": 0
+      }
+    },
+    {
+      "id": "B-gap-wide",
+      "when": "已證明接敵延遲／接觸帶太薄而需比較；保留停距不變",
+      "override": {
+        "basicGap": 0.025
+      }
+    },
+    {
+      "id": "B-clock-fast",
+      "when": "有效接敵率已分離，且敵ATK固定的普攻強度靈敏度需要測",
+      "override": {
+        "basicInterval": {
+          "small": 2.21,
+          "medium": 2.38,
+          "large": 2.72,
+          "boss": 2.38
+        }
+      }
+    },
+    {
+      "id": "B-clock-slow",
+      "when": "同上，另一邊",
+      "override": {
+        "basicInterval": {
+          "small": 2.9899999999999998,
+          "medium": 3.2199999999999998,
+          "large": 3.6799999999999997,
+          "boss": 3.2199999999999998
+        }
+      }
+    },
+    {
+      "id": "B-basic-coef",
+      "when": "純普攻 vs 主動技能相對壓力無法由敵ATK敏感度解釋時；單獨改比例",
+      "overrides": [
+        {
+          "basicCoefficient": 0.8
+        },
+        {
+          "basicCoefficient": 1.2
+        }
+      ]
+    },
+    {
+      "id": "B-soft-repulsion",
+      "when": "密集樣本殘留重疊/接敵比例使選擇改變，且確認不是錯誤或步長造成；單獨比較而非刪除碰撞",
+      "overrides": [
+        {
+          "repulsionSpeed": 0.045
+        },
+        {
+          "repulsionSpeed": 0.075
+        }
+      ]
+    }
+  ],
+  "scaleEffects": [
+    {
+      "scale": 0.06,
+      "positiveReachCount": 61,
+      "reachMinMedianMax": [
+        0.24,
+        0.48,
+        0.6599999999999999
+      ],
+      "positiveAreaCount": 44,
+      "areaRadiusMinMedianMax": [
+        0.041999999999999996,
+        0.102,
+        0.288
+      ],
+      "frontAtSpawnWithinNumericReachCount": 0,
+      "areaRatioVsReference": 0.7346938775510201,
+      "distanceRatioVsReference": 0.857142857142857
+    },
+    {
+      "scale": 0.07,
+      "positiveReachCount": 61,
+      "reachMinMedianMax": [
+        0.28,
+        0.56,
+        0.77
+      ],
+      "positiveAreaCount": 44,
+      "areaRadiusMinMedianMax": [
+        0.049,
+        0.11900000000000001,
+        0.336
+      ],
+      "frontAtSpawnWithinNumericReachCount": 2,
+      "areaRatioVsReference": 1.0,
+      "distanceRatioVsReference": 1.0
+    },
+    {
+      "scale": 0.08,
+      "positiveReachCount": 61,
+      "reachMinMedianMax": [
+        0.32,
+        0.64,
+        0.88
+      ],
+      "positiveAreaCount": 44,
+      "areaRadiusMinMedianMax": [
+        0.055999999999999994,
+        0.136,
+        0.384
+      ],
+      "frontAtSpawnWithinNumericReachCount": 6,
+      "areaRatioVsReference": 1.3061224489795917,
+      "distanceRatioVsReference": 1.1428571428571428
+    }
+  ],
+  "densityReference": {
+    "equalDiskContactRingNoGameplayCap": {
+      "small": {
+        "centerRadius": 0.065,
+        "minimumAngleRadiansPureDisjointEqualDisks": 0.6579579421894455,
+        "fullCircleIdenticalDisjointDiskReference": 9,
+        "frontHalfCircleIdenticalDisjointDiskReference": 5
+      },
+      "medium": {
+        "centerRadius": 0.074,
+        "minimumAngleRadiansPureDisjointEqualDisks": 0.8348445426558371,
+        "fullCircleIdenticalDisjointDiskReference": 7,
+        "frontHalfCircleIdenticalDisjointDiskReference": 4
+      },
+      "large": {
+        "centerRadius": 0.084,
+        "minimumAngleRadiansPureDisjointEqualDisks": 0.9926347242509331,
+        "fullCircleIdenticalDisjointDiskReference": 6,
+        "frontHalfCircleIdenticalDisjointDiskReference": 4
+      },
+      "boss": {
+        "centerRadius": 0.104,
+        "minimumAngleRadiansPureDisjointEqualDisks": 1.2299132077096924,
+        "fullCircleIdenticalDisjointDiskReference": 5,
+        "frontHalfCircleIdenticalDisjointDiskReference": 3
+      }
+    },
+    "weightedRegularDiskArea": 0.0028535871470719487,
+    "frontAreaReference": 0.85,
+    "frontPopulationAreaFraction": {
+      "50": 0.16785806747482052,
+      "100": 0.33571613494964103,
+      "200": 0.6714322698992821,
+      "400": 1.3428645397985641
+    },
+    "localHalfCircleRadius": 0.2,
+    "localArea": 0.06283185307179587,
+    "localPopulationAreaFraction": {
+      "10": 0.45416249999999997,
+      "20": 0.9083249999999999,
+      "40": 1.8166499999999999
+    },
+    "limitations": "均為靜態幾何壓力指標，非合法敵數或攻擊數上限；有限軟排斥允許重疊，跨級混合不可由同類圓盤參考直接推攻擊人數。前方入口不代表所有敵人永遠位於前半場；實際空間占用、位移、35A合法改靶及敵技射程依權威模型。"
+  },
+  "analyticBasicPressure": {
+    "rate": "連續合法單敵 A_i*c_basic/I_i；所有敵上界 sum n_i A_i c/I_i（忽略接敵和死亡；不套技能係數）",
+    "firstContact": "t0=max(0,||spawn-player||-(r_i+r_p+basicGap))/(movementBase*sizeMultiplier*moveMultiplier*validMovementFactor) 無控制/碰撞/施法阻礙；未熱身合法首次普攻即ready後合法發動",
+    "attempts": "固定窗口 [0,T]、敵在場且可合法普攻且無失靶，N=max(0,1+floor((T−t0)/interval)) if T>=t0; 入場較晚須先減spawnTime；數學上界按固定接近假設，技能位移/35A/推拉等可能改變實際t0",
+    "identifiability": "ATK*c_basic/I_i 的乘除等價須避免同時自由調整；固定 c_basic=1,先測合法接敵/時鐘，再證據必要時單軸"
+  },
+  "precision": "0.05只優先排序、.025初比、.0125重要候選/可能淘汰、.00625疑義定點；同配置及種子、合法事件優先；不從公式宣稱勝率或正式平衡",
+  "noBattleRunsByLineB": true
+}

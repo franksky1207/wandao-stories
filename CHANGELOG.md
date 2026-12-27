@@ -1,5 +1,8 @@
 # 重要變更紀錄
 
+## 2026-12-27｜3B/C第一批候選研究完成
+- 3B～3F新版研究外部A級、使用者正式採納並連續授權。第一批200合法配置、共用公式及202場代表研究，[證據及初步候選](research/balance-model/off-campus-v2/study3-bf/README.md)，直接接續3D/E；未封版正式數值、不啟動其他工程。
+
 ## 2026-12-27｜3A正式結案及3B～3F新版研究方法
 - ChatGPT外部A級及使用者正式結案、[精度契約](research/balance-model/off-campus-v2/precision-contract.json)採納；原始實測保留、不重跑3A。[新版計畫](research/battle-balance-plan/README.md)公式優先、代表性模擬與依證據擴大；原21,309及追加預算退役、3B～3E新初始1,256～2,512場參考；3F純養成/真戰鬥/依賴同步/必要整合重新設計。僅規劃待外部複核與裁決，未授權或執行3B～3F。
 

@@ -1,0 +1,352 @@
+{
+  "status": "研究候選，未定案；純公式及公開算術，沒有戰鬥模擬",
+  "basis_requested": "6693ad8",
+  "local_catalog_source_fingerprint": "7b7f424dfb77c7f1f49cf9135ca30223b6ecde238a869f65706ba2f5e336fdf2",
+  "units": {
+    "hp": "absolute health, nearest positive integer (floor(x+.5))",
+    "attack": "absolute actor.attack, decimal, round 4 places only for manifest",
+    "stage": "integer 1–200, shared by every same-class enemy",
+    "time": "seconds",
+    "range": "normalized width, source research units times scale"
+  },
+  "formulas": {
+    "interpolation": "For adjacent anchors n_i<=stage<=n_(i+1), F=F_i*(F_(i+1)/F_i)^((stage-n_i)/(n_(i+1)-n_i)). Apply size and scenario multiplier after interpolation. HP=round(F*size.hp*scenario.hp), attack=F*size.attack*scenario.attack. Boss uses boss anchors, not ordinary multiplied by size. No per enemy stat override.",
+    "stageAnchors": [
+      1,
+      50,
+      100,
+      150,
+      200
+    ],
+    "anchorValues": {
+      "ordinaryMedium": {
+        "hp": [
+          100,
+          210,
+          410,
+          700,
+          1050
+        ],
+        "attack": [
+          3,
+          4.5,
+          6.5,
+          9,
+          12
+        ]
+      },
+      "boss": {
+        "hp": [
+          850,
+          6500,
+          17000,
+          38000,
+          90000
+        ],
+        "attack": [
+          8,
+          18,
+          30,
+          46,
+          66
+        ]
+      }
+    },
+    "classMultiplier": {
+      "small": {
+        "hp": 0.8,
+        "attack": 0.85
+      },
+      "medium": {
+        "hp": 1,
+        "attack": 1
+      },
+      "large": {
+        "hp": 1.45,
+        "attack": 1.2
+      },
+      "boss": {
+        "hp": 1,
+        "attack": 1
+      }
+    },
+    "scenarioMultiplier": {
+      "low": {
+        "hp": 0.8,
+        "attack": 0.8
+      },
+      "central": {
+        "hp": 1,
+        "attack": 1
+      },
+      "high": {
+        "hp": 1.25,
+        "attack": 1.2
+      }
+    },
+    "policy": "central first, low/high only paired pressure sensitivity; no full factorial. Shape selected as continuous piecewise growth with decelerating relative growth for ordinary and transparent boss leap. Alternative single-power shape may be analytic-only; actual simulation controlled by coordinator."
+  },
+  "sampleValues": {
+    "1": {
+      "small": {
+        "hp": 80,
+        "attack": 2.55
+      },
+      "medium": {
+        "hp": 100,
+        "attack": 3.0
+      },
+      "large": {
+        "hp": 145,
+        "attack": 3.6
+      },
+      "boss": {
+        "hp": 850,
+        "attack": 8.0
+      }
+    },
+    "5": {
+      "small": {
+        "hp": 85,
+        "attack": 2.6358
+      },
+      "medium": {
+        "hp": 106,
+        "attack": 3.101
+      },
+      "large": {
+        "hp": 154,
+        "attack": 3.7212
+      },
+      "boss": {
+        "hp": 1004,
+        "attack": 8.5475
+      }
+    },
+    "10": {
+      "small": {
+        "hp": 92,
+        "attack": 2.7472
+      },
+      "medium": {
+        "hp": 115,
+        "attack": 3.2319
+      },
+      "large": {
+        "hp": 166,
+        "attack": 3.8783
+      },
+      "boss": {
+        "hp": 1235,
+        "attack": 9.2849
+      }
+    },
+    "25": {
+      "small": {
+        "hp": 115,
+        "attack": 3.1102
+      },
+      "medium": {
+        "hp": 144,
+        "attack": 3.6591
+      },
+      "large": {
+        "hp": 209,
+        "attack": 4.3909
+      },
+      "boss": {
+        "hp": 2302,
+        "attack": 11.9011
+      }
+    },
+    "50": {
+      "small": {
+        "hp": 168,
+        "attack": 3.825
+      },
+      "medium": {
+        "hp": 210,
+        "attack": 4.5
+      },
+      "large": {
+        "hp": 305,
+        "attack": 5.4
+      },
+      "boss": {
+        "hp": 6500,
+        "attack": 18.0
+      }
+    },
+    "100": {
+      "small": {
+        "hp": 328,
+        "attack": 5.525
+      },
+      "medium": {
+        "hp": 410,
+        "attack": 6.5
+      },
+      "large": {
+        "hp": 595,
+        "attack": 7.8
+      },
+      "boss": {
+        "hp": 17000,
+        "attack": 30.0
+      }
+    },
+    "150": {
+      "small": {
+        "hp": 560,
+        "attack": 7.65
+      },
+      "medium": {
+        "hp": 700,
+        "attack": 9.0
+      },
+      "large": {
+        "hp": 1015,
+        "attack": 10.8
+      },
+      "boss": {
+        "hp": 38000,
+        "attack": 46.0
+      }
+    },
+    "190": {
+      "small": {
+        "hp": 775,
+        "attack": 9.6297
+      },
+      "medium": {
+        "hp": 968,
+        "attack": 11.3291
+      },
+      "large": {
+        "hp": 1404,
+        "attack": 13.5949
+      },
+      "boss": {
+        "hp": 75744,
+        "attack": 61.4026
+      }
+    },
+    "195": {
+      "small": {
+        "hp": 807,
+        "attack": 9.9107
+      },
+      "medium": {
+        "hp": 1008,
+        "attack": 11.6597
+      },
+      "large": {
+        "hp": 1462,
+        "attack": 13.9916
+      },
+      "boss": {
+        "hp": 82565,
+        "attack": 63.6598
+      }
+    },
+    "200": {
+      "small": {
+        "hp": 840,
+        "attack": 10.2
+      },
+      "medium": {
+        "hp": 1050,
+        "attack": 12.0
+      },
+      "large": {
+        "hp": 1523,
+        "attack": 14.4
+      },
+      "boss": {
+        "hp": 90000,
+        "attack": 66.0
+      }
+    }
+  },
+  "arithmetic": {
+    "player": {
+      "baseHp": 1150,
+      "baseAtk": 108,
+      "baseCritChance": 0.05,
+      "baseCritDamage": 1.5,
+      "baseExpectedUnitCoefficient": 110.7,
+      "maxLegalArmorHpIV": 2107.8125,
+      "maxLegalArmorDodgeFractionIV": 0.078125,
+      "maxLegalArmorRegenFractionIV": 0.005625,
+      "maxLegalArmorOnKillFractionIV": 0.0234375,
+      "maxLegalAccessoryCDIV": 0.515625,
+      "formalCDCap": 0.55,
+      "upperExpectedWeaponUnitCoefficient": {
+        "IVmob": 257.1775221347809,
+        "IVboss": 266.94375715255734
+      },
+      "maxHealPerSecondIVBoth": 205.49283154121864,
+      "maxRegenPerSecondIV": 11.8564453125,
+      "maxHealPerLegalKillIV": 49.40185546875,
+      "nominalTierProxy": [
+        {
+          "tier": 1,
+          "min": 10.818409090909089,
+          "p25": 20.214782608695653,
+          "p50": 22.14,
+          "p75": 24.694615384615382,
+          "max": 48.628928571428574,
+          "sum62": 1420.5726847605667
+        },
+        {
+          "tier": 2,
+          "min": 22.41675,
+          "p25": 32.23323529411765,
+          "p50": 38.053124999999994,
+          "p75": 49.866890624999996,
+          "max": 72.94339285714285,
+          "sum62": 2615.1544487399524
+        },
+        {
+          "tier": 3,
+          "min": 35.48076923076924,
+          "p25": 49.523684210526305,
+          "p50": 63.76319999999999,
+          "p75": 85.70122105263157,
+          "max": 114.54628235294119,
+          "sum62": 4199.119774128289
+        },
+        {
+          "tier": 4,
+          "min": 49.95692307692307,
+          "p25": 71.40149999999998,
+          "p50": 97.94471641791044,
+          "p75": 135.65939062499996,
+          "max": 188.49388235294114,
+          "sum62": 6493.132623921891
+        }
+      ]
+    },
+    "enemyNormalProxyPerATK": {
+      "min": 0.4601923076923077,
+      "median": 0.8374834533282809,
+      "max": 2.5775706794345643,
+      "maxId": "battle-enemy-31"
+    },
+    "enemyBossProxyPerATK": {
+      "min": 0.687142857142857,
+      "median": 2.1166143775916404,
+      "max": 5.33727297077922,
+      "maxId": "battle-boss-38",
+      "finalBossProxy": 4.397276828434722
+    },
+    "proxyDefinition": "Sum current-tier P/S/T coefficients once per segment divided by base cd. Player times 108*1.025; enemy adds 1/basicInterval. No hit, delayed, targetCaps, quantity, healing, conditional, immunity, item, actual HP or battle results implied. Not global guaranteed upper or lower bound."
+  },
+  "guardrails": {
+    "firstStage": "Candidate roster initially total HP 600–800, low/high check only if evidence warrants. Every legal damage I naked skill required in 3D; 01B-I one root may do 92.88 noncrit, medium 100 may require 2 hits. 01B has reach/contact and CD concerns; not sufficient just divide total HP by proxy.",
+    "growth": "Direct/DoT/summon/control/healing classified separately. Stage 50/100/150/200 representative actually owned builds to be supplied, no mandatory build or acquisition timeline. Max 64 active tiers and 40 items not stage guarantee.",
+    "dps": "H_total=sum(H_i)+H_boss; capacity integral of actual lawful useful damage; theoretical segment envelope requires independent bounds for each actual target count, qualifying quantity, native guards and damage multipliers; one-target proxy is not envelope.",
+    "survival": "For every t HP(t)=HP0 + actual legal healing(t) - actual damage(t)>0. Upper lifetime heal supply bounded by cast-cycle budget, regen, actual kill count and separately lawful applicable item healing; protect minHP and bursts, no revival. Bound enemy pressure by occupancy/time and measured hit realization of exact roster, not mere total spawn number.",
+    "decision": "Do not force historical C sample wins/counts or change official skill mechanics. Investigate boss 38 high proxy (195), boss40 terminal, normal31 high pressure (181+) and simultaneous range casts. Use precision contract."
+  }
+}
