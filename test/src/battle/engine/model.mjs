@@ -53,6 +53,8 @@ export function createContext(opts={}){
  function present(ev){if(!publish)return;const source=actors.get(ev.actorId??ev.sourceId??ev.ownerId),owner=actors.get(ev.ownerId??source?.ownerId??source?.id),target=actors.get(ev.targetId),root=roots.get(ev.rootId),skill=ev.tier===undefined?(owner??source)?.skills?.find(x=>x.id===ev.skillId):undefined;
   const r=states.get('skillRoot:'+ev.rootId);
   let out={t:sec(clock)};for(let k of fields)if(ev[k]!==undefined)out[k]=copy(ev[k]);
+  // Read-only audio provenance for equipment life recovery; not part of authority digest.
+  if(ev.type==='heal'&&['regen','onkill'].includes(ev.source))out.source=ev.source;
   out.team=ev.team??source?.team??owner?.team??target?.team??root?.team;
   if(out.tier===undefined)out.tier=skill?.tier??r?.tier??source?.tier;
   if(out.segment!==undefined&&out.segmentIndex===undefined)out.segmentIndex=Number.parseInt(String(out.segment),10);

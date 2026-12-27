@@ -47,7 +47,7 @@ export function mapFormalAudioEvent(e){
   else if(e.family==='B'||e.skillId==='B'||e.effectId==='SYS-BASIC')global('basic-windup',3);
  }
  else if(type==='heal'){
-  if(!(damage>0)||e.accepted===false)return [];
+  if(!(damage>0)||e.accepted===false||['regen','onkill'].includes(e.source))return [];
   if(item&&row)add(itemBindings(row,type),['itemTrigger'],1);
   else if(row)add(bs,['heal','hit','segment'],1);
   if(!out.length)out.push({id:'S17-a',priority:1,role:'heal'});
@@ -123,7 +123,7 @@ export function createFormalAudioResolver({limit=8192}={}){
   const segment=e.segmentIndex??e.segment,seg=typeof segment==='string'&&/^\d+(?:\.\d+)?$/.test(segment)?Number(segment.split('.')[0]):segment;
   const key=JSON.stringify([type,e.effectId,seg,e.kind,e.actor?.kind??e.actorKind??e.kind,e.accepted,e.previewOnly&&e.cueOnly?1:0,
    !!(amount>0),e.hit===false,targetPlayer,e.targetKind,e.targetTeam,isFloating(e.targetLocomotion),isFloating(e.targetLocomotion??e.locomotion),e.targetSizeClass,
-   !!(e.hpAfter!=null&&e.maxHp>0&&e.hpAfter/e.maxHp<=.25),e.reason??e.status,e.family,e.skillId,!!e.major,!!e.critical,e.normalEnd===false]);
+   !!(e.hpAfter!=null&&e.maxHp>0&&e.hpAfter/e.maxHp<=.25),e.reason??e.status,e.family,e.skillId,e.source,!!e.major,!!e.critical,e.normalEnd===false]);
   if(cache.has(key)){hits++;return cache.get(key);}
   misses++;const found=mapFormalAudioEvent(e);if(cache.size>=limit)cache.delete(cache.keys().next().value);cache.set(key,found);return found;
  }

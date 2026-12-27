@@ -1,5 +1,6 @@
 // 4C audio workbench: uses the single production audio engine, never a separate player.
 import {createAudioEngine} from '../../src/audio/audio-engine.mjs';
+import {presentationPreferences} from '../../src/audio/preferences.mjs';
 
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)node.textContent=String(txt);return node;};
 const addOption=(select,value,label)=>{const o=el('option','',label);o.value=value;select.append(o);return o;};
@@ -30,6 +31,7 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   if(!tracks.length||!sounds.length)throw new Error('正式音訊索引未提供可試聽曲目或音效');
   // assetBase points only to the formal source build; engine alone owns sound playback and caching.
   const engine=await createAudioEngine({musicIndex,soundIndex,assetBase:assetBase||repoBase.href});
+  const prefs=presentationPreferences();
   let disposed=false,selectedTrack=tracks[0].id,selectedSound=sounds[0].id,selectedPool='general',dragging=false,message='',stressTimer=[],unsubscribe=null;
   let stressRunning=false,previewSerial=0;
   container.replaceChildren();
@@ -45,14 +47,14 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   const loop=makeCheck('audio-loop','循環播放（下一次選曲）',true);
   transport.append(pause,resume,stop,loop.l);
   const mixer=el('div','audio-mixer');
-  const musicVol=el('input');musicVol.type='range';musicVol.id='audio-music-volume';musicVol.min='0';musicVol.max='100';musicVol.value='55';musicVol.step='1';
-  const sfxVol=el('input');sfxVol.type='range';sfxVol.id='audio-sfx-volume';sfxVol.min='0';sfxVol.max='100';sfxVol.value='55';sfxVol.step='1';
-  const musicPct=el('output','','55%'),sfxPct=el('output','','55%');musicPct.htmlFor=musicVol.id;sfxPct.htmlFor=sfxVol.id;
+  const musicVol=el('input');musicVol.type='range';musicVol.id='audio-music-volume';musicVol.min='0';musicVol.max='100';musicVol.value='70';musicVol.step='1';
+  const sfxVol=el('input');sfxVol.type='range';sfxVol.id='audio-sfx-volume';sfxVol.min='0';sfxVol.max='100';sfxVol.value='35';sfxVol.step='1';
+  const musicPct=el('output','','70%'),sfxPct=el('output','','35%');musicPct.htmlFor=musicVol.id;sfxPct.htmlFor=sfxVol.id;
   const musicLabel=labelControl('音樂音量',musicVol,musicVol.id);musicLabel.append(musicPct);
   const sfxLabel=labelControl('音效音量',sfxVol,sfxVol.id);sfxLabel.append(sfxPct);
   const mute=makeCheck('audio-global-mute','全域靜音',false);mute.l.classList.add('mute-control');
   const speed=makeSelect('audio-speed',[['1','1×'],['2','2×'],['3','3×'],['4','4×（試聽）']]);
-  mixer.append(musicLabel,sfxLabel,mute.l);
+  const restore=makeButton('audio-volume-defaults','恢復預設');restore.title='恢復音樂、音效、靜音與震動預設';mixer.append(musicLabel,sfxLabel,mute.l,restore);
   const poolBar=el('div','audio-pool-controls');const normal=makeButton('audio-random-general','一般曲池・隨機'), boss=makeButton('audio-random-boss','魔王曲池・隨機'),retry=makeButton('audio-retry','重新抽選（重試）'),finishWin=makeButton('audio-finish-win','結算勝利提示'),finishLoss=makeButton('audio-finish-loss','結算失敗提示');
   poolBar.append(normal,boss,retry,finishWin,finishLoss);
   const status=el('p','audio-status','選擇任一音樂或音效並按播放。');status.id='audio-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
@@ -90,7 +92,7 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   const sfxSettings=el('div','audio-sfx-settings');const pri=makeSelect('audio-priority',priorityNames.map((n,i)=>[String(i),n]));pri.value='2';
   const side=makeSelect('audio-side',[['player','玩家'],['enemy','敵方']]);const tier=makeSelect('audio-tier',[['1','I'],['2','II'],['3','III'],['4','IV']]);sfxSettings.append(labelControl('試聽優先權',pri,pri.id),labelControl('來源陣營',side,side.id),labelControl('階級',tier,tier.id),labelControl('戰鬥測試速度（BGM不變）',speed,speed.id));
   const sfxActions=el('div','audio-mix-actions');const one=makeButton('audio-sfx-selected','▶ 播放選中音效',true),mix=makeButton('audio-mix','音樂＋選中音效'),duck=makeButton('audio-duck-test','重要音效壓低BGM'),density=makeButton('audio-density-test','高密度混播'),densityStop=makeButton('audio-density-stop','停止排程');sfxActions.append(playSelected,one,mix,duck,density,densityStop);
-  const mixNote=el('p','field-note','混播與高密度為音訊隔離測試。重要音效優先級0–1由正式共用引擎短暫壓低音樂；沒有另一套音訊混音器。');
+  const mixNote=el('p','field-note','混播與高密度為音訊隔離測試。只有Boss、重要警示及結算等必要音效由正式共用引擎短暫壓低音樂；沒有另一套音訊混音器。');
   const sfxList=el('div','audio-sfx-list');sfxList.id='audio-sfx-list';sfxPanel.append(sfxList);
   twoCol.append(musicPanel,sfxPanel);
   const libraryDetails=el('details','audio-diagnostics audio-library-details');libraryDetails.id='audio-library-details';
@@ -215,9 +217,18 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   stop.onclick=()=>{previewSerial++;clearStress();engine.stop();setMessage('已停止音樂及音效。');update();};
   function scrub(){dragging=false;if(!seek.disabled){try{engine.seek(Number(seek.value));}catch(error){setMessage('跳轉失敗：'+error.message,true);}update();}}
   seek.oninput=()=>{dragging=true;current.textContent=time(seek.value);};seek.onchange=scrub;seek.onpointercancel=()=>{dragging=false;update();};
-  musicVol.oninput=()=>{musicPct.textContent=musicVol.value+'%';engine.setMusicVolume(Number(musicVol.value)/100);};
-  sfxVol.oninput=()=>{sfxPct.textContent=sfxVol.value+'%';engine.setSfxVolume(Number(sfxVol.value)/100);};
-  mute.i.onchange=()=>{engine.setMuted(mute.i.checked);setMessage(mute.i.checked?'全域靜音。':'已解除靜音。');};
+  let appliedPrefs=null;
+  function applyPresentationPrefs(p){
+    musicVol.value=String(p.music);sfxVol.value=String(p.sfx);musicPct.textContent=p.music+'%';sfxPct.textContent=p.sfx+'%';mute.i.checked=p.muted;
+    if(appliedPrefs?.music!==p.music)engine.setMusicVolume(p.music/100);
+    if(appliedPrefs?.sfx!==p.sfx)engine.setSfxVolume(p.sfx/100);
+    if(appliedPrefs?.muted!==p.muted)engine.setMuted(p.muted);
+    appliedPrefs=p;
+  }
+  musicVol.oninput=()=>applyPresentationPrefs(prefs.set({music:Number(musicVol.value)}));
+  sfxVol.oninput=()=>applyPresentationPrefs(prefs.set({sfx:Number(sfxVol.value)}));
+  mute.i.onchange=()=>{applyPresentationPrefs(prefs.set({muted:mute.i.checked}));setMessage(mute.i.checked?'全域靜音。':'已解除靜音。');};
+  restore.onclick=()=>{applyPresentationPrefs(prefs.reset());setMessage('已恢復音量與震動預設。');};
   speed.onchange=()=>{engine.setSpeed(Number(speed.value));setMessage('測試速度 '+speed.value+'×，音樂速度不受影響。');};
   loop.i.onchange=()=>setMessage(loop.i.checked?'下一次播放使用循環。':'下一次手動試聽僅播放一次（正式戰鬥永遠循環）。');
   async function begin(category){selectedPool=category;const ok=await engine.beginBattle(category);const nowId=activeStatus().trackId;if(nowId)chooseTrack(nowId);setMessage(ok===false?'曲池選曲未能播放。':categoryNames[category]+'曲池已重新抽選；可重複抽到同一首。');}
@@ -227,7 +238,7 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   one.onclick=onPress(()=>playEffect(selectedSound));
   async function ensureMusic(){const state=activeStatus();if(!state.trackId||!state.playing)await engine.playTrack(selectedTrack,{loop:true});}
   mix.onclick=onPress(async()=>{await ensureMusic();await playEffect(selectedSound);});
-  duck.onclick=onPress(async()=>{await ensureMusic();await playEffect(selectedSound,0);setMessage('已請求最高優先音效；請觀察壓低次數與共用音訊診斷。');});
+  duck.onclick=onPress(async()=>{await ensureMusic();await engine.playEffect('G03',{priority:0,side:'player',tier:1});setMessage('已請求Boss登場提示；請觀察壓低次數與共用音訊診斷。');});
   density.onclick=onPress(async()=>{
     clearStress();await ensureMusic();if(disposed)return;stressRunning=true;density.disabled=true;densityStop.disabled=false;
     const batch=sounds.slice(0,Math.min(12,sounds.length));const count=48,interval=32;
@@ -235,7 +246,7 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
     setMessage('高密度音訊測試：48筆音效請求，包含不同優先級及重複音效。');
   });
   densityStop.onclick=()=>{clearStress();setMessage('已停止尚未送出的混播請求。');};
-  engine.setMusicVolume(.55);engine.setSfxVolume(.55);engine.setMuted(false);simpleSound.value=selectedSound;renderTracks();renderSounds();
+  applyPresentationPrefs(prefs.get());simpleSound.value=selectedSound;renderTracks();renderSounds();
   try{unsubscribe=engine.subscribe?.(update);}catch(e){/* interval keeps status usable */}
   const interval=setInterval(()=>update(),150);update();
   const api={

@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "2e4147ea656158dfa3b545be0035f73e5db40ab1",
+  "sourceCommit": "a937af02b19fb369f00db082c4e82f1f249cd01b",
   "stage": "HORDE",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/2e4147ea656158dfa3b545be0035f73e5db40ab1/",
-  "generatedAt": "2026-12-27T17:08:39.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/a937af02b19fb369f00db082c4e82f1f249cd01b/",
+  "generatedAt": "2026-12-27T22:21:34.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -105,12 +105,12 @@
     {
       "path": "release-info.json",
       "bytes": 1793,
-      "sha256": "9c329cd48e2881ec95cec08f1b4625fcc9184b7f37bc06942f9ad68a56adac11"
+      "sha256": "4b08ab7927cf7bfbc4b77923cea66c350e5a6f63fe95d70cc4b725739afded37"
     },
     {
       "path": "src/audio/audio-engine.mjs",
-      "bytes": 16471,
-      "sha256": "80fabb01f6a4e7fba327afef7acbeac83d5c0548540d48e0041f689410c1414b"
+      "bytes": 19411,
+      "sha256": "500d070e30a90613077efc01544649e66b4063ccbac9713801cb607308c4d0db"
     },
     {
       "path": "src/audio/browser-audit.mjs",
@@ -124,8 +124,13 @@
     },
     {
       "path": "src/audio/formal-event-audio.mjs",
-      "bytes": 9279,
-      "sha256": "70ffb3de2312fdc2863f6b8007413068fcf2f497136623a43f7ca2da244e74c5"
+      "bytes": 9327,
+      "sha256": "0656dbc59df0de4cb50991c7c69facb817940d93fc7793ad64fd04fbc593cff3"
+    },
+    {
+      "path": "src/audio/preferences.mjs",
+      "bytes": 1925,
+      "sha256": "13b7cc7ce322d0d52c0325960c39d4c092c9ead6ffa105fd04f083cde2774b94"
     },
     {
       "path": "src/battle/engine/battle-gate.mjs",
@@ -170,12 +175,12 @@
     {
       "path": "src/battle/engine/model-id.generated.mjs",
       "bytes": 1344,
-      "sha256": "c45cd94305ec8b9bf3174f3e4c74d14cbfbbdcac596b76f3761d1701a2714405"
+      "sha256": "e39e82326e5df3c5402dfe73ffb9f066629ecc3d12fe3e751e9c12cdbfdb6fd2"
     },
     {
       "path": "src/battle/engine/model.mjs",
-      "bytes": 41311,
-      "sha256": "2f5f4e81d3a78f54b4a3cfc40ff1237284049fb87f1f2ea35c38dce623c57e45"
+      "bytes": 41486,
+      "sha256": "416967b26a4e1f72dd024cfe6b736dba3ade800054ad7572acd17afa2699e21b"
     },
     {
       "path": "src/battle/engine/roster-codec.mjs",
@@ -199,13 +204,13 @@
     },
     {
       "path": "src/battle/engine/visual-observation-model.generated.mjs",
-      "bytes": 42805,
-      "sha256": "fdd4c11ed181cdc0f6d693115e45796502ab5b293b63326cff3489ae236ed7b6"
+      "bytes": 42980,
+      "sha256": "18abd12b268be036099fc92ae553e227949bd7722f0056e29567276579de8ff0"
     },
     {
       "path": "src/battle/presentation/actor-motion.mjs",
-      "bytes": 2719,
-      "sha256": "0add7b9429bc65bfb8fe73940550965213b3dd30b9a6bdfd55be2669ad1621d1"
+      "bytes": 3223,
+      "sha256": "04ea4be784b0888a6662ee08f566c05d226544c7685cfed495d0b4f06d755d37"
     },
     {
       "path": "src/battle/presentation/all-profile-source.mjs",
@@ -248,6 +253,11 @@
       "sha256": "b25d5befd3424c4d782fd687e82b62502b053ec12648fa17683b39695183ee68"
     },
     {
+      "path": "src/battle/presentation/impact-feedback.mjs",
+      "bytes": 6447,
+      "sha256": "6cf0a13cde5d4c055c6dfe9fa655764117bfd22bbf51daaab2e10578518a4a31"
+    },
+    {
       "path": "src/battle/presentation/motifs.mjs",
       "bytes": 14238,
       "sha256": "dcfa5b4788632101fc919afb9961079202e60edaaaca3348a80362d597009158"
@@ -264,8 +274,8 @@
     },
     {
       "path": "src/battle/presentation/renderer.mjs",
-      "bytes": 63378,
-      "sha256": "8e9b24efbf4da8f41ca4c555bfe74d964479da9154d2f0a80ec02cc7f21eef24"
+      "bytes": 63928,
+      "sha256": "942abdba4df8594dfa0cfce8d3579910db05ba5d680ed9dc67240af81aa87b8a"
     },
     {
       "path": "src/battle/presentation/sprite-renderer.mjs",
@@ -299,23 +309,23 @@
     },
     {
       "path": "web/development-center/audio-workshop.css",
-      "bytes": 10534,
-      "sha256": "e0b27a5e60415739844faf52662d3a3167721e2dad5a54094c022240c69cef67"
+      "bytes": 10720,
+      "sha256": "7488489b57a228492403b39b225ffc4ba5dfc616708dce44b4b3792db31376e5"
     },
     {
       "path": "web/development-center/audio-workshop.mjs",
-      "bytes": 28008,
-      "sha256": "6f1fb9202647b7eb8eb7c3d2eac61310331acc247b52eca1dcca26f8e70560ea"
+      "bytes": 28794,
+      "sha256": "0f2eb52d0cae2b9621a24bc36f6488c8156450708f2b14e0be568e9bef385495"
     },
     {
       "path": "web/development-center/battle-workshop.css",
-      "bytes": 25413,
-      "sha256": "787f0d7072421f3e83ce4d12f036802b8ffdaf0dae34f17ae499b561952235c2"
+      "bytes": 26578,
+      "sha256": "31f73e5b6765304b9974a9a3c931f1916b8f3137300de1a34313f668c2dd4738"
     },
     {
       "path": "web/development-center/battle-workshop.mjs",
-      "bytes": 85599,
-      "sha256": "9411d31828a10418c64373c9aa72a01d943aeee748c19bd518a9e2cf5ff498b9"
+      "bytes": 87356,
+      "sha256": "db26c0d62b060a155f3dd5cd2960b71a04807151717074dfb17338d71e675087"
     },
     {
       "path": "web/development-center/horde-profiles.mjs",
@@ -335,7 +345,7 @@
     {
       "path": "web/development-center/release-info.json",
       "bytes": 1793,
-      "sha256": "9c329cd48e2881ec95cec08f1b4625fcc9184b7f37bc06942f9ad68a56adac11"
+      "sha256": "4b08ab7927cf7bfbc4b77923cea66c350e5a6f63fe95d70cc4b725739afded37"
     },
     {
       "path": "web/development-center/studio.css",
