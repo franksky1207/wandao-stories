@@ -1,0 +1,66 @@
+{
+  "modelHash": "05875f5bbbea86565b7c66a624785e4e22e9c0ce4109d321d1e9f7e5210b10d7",
+  "sourceHash": "9d83fb227ffbd39e6308ed9a72286c5c4fd6da8b8ed061d9c694297d03caefe9",
+  "configHash": "758204d68b6e25f13b3202522647395882a3b341eeb032a601dfd054e3ce7005",
+  "reason": "Targeted same-layout wash before/after contrasting win/loss; check potentially material timing difference, refine only if flagged; no new large matrix.",
+  "decision": {
+    "quality-0-high-before-wash": {
+      "coarse": "1f4338ebd7a287b5da252db44b93ebce553604e0b368c205f5ac2cae24dac780",
+      "main": "69a1e4f8a883554438a8b2efe6a79f45b8afb73dc8b9b6dcdfcb7ab1cef7f2c7",
+      "flags": [
+        "remainingHp"
+      ],
+      "coarseOutcome": "win",
+      "mainOutcome": "win",
+      "fine": "970c560c81547c88fd2d5f2d206f034a9d43e0085ee06e8261361080d8c49d10",
+      "fineOutcome": "loss",
+      "fineFlags": [
+        "outcome",
+        "reason",
+        "spawned",
+        "killed",
+        "elapsed",
+        "remainingHp",
+        "roots",
+        "skillRoots",
+        "appliedHits",
+        "playerdamage",
+        "playerhealed"
+      ]
+    },
+    "quality-0-high": {
+      "coarse": "98f0d1b14fa225db71427bf932e6338af837a23b0f49a91e69f07a7ec9b4d245",
+      "main": "085d620628e720dc008aa2fbd1429df5fedf58fbb1aecd8a1dfd6bbca2cf880e",
+      "flags": [
+        "outcome",
+        "reason",
+        "spawned",
+        "killed",
+        "elapsed",
+        "remainingHp",
+        "roots",
+        "skillRoots",
+        "appliedHits",
+        "playerdamage",
+        "playerhealed"
+      ],
+      "coarseOutcome": "win",
+      "mainOutcome": "loss",
+      "fine": "34d24e5fa3733b099c355a2ac7fbfdbfcd51dedf1346e7646954e1bdeb11dcb8",
+      "fineOutcome": "win",
+      "fineFlags": [
+        "outcome",
+        "reason",
+        "spawned",
+        "killed",
+        "elapsed",
+        "remainingHp",
+        "roots",
+        "skillRoots",
+        "appliedHits",
+        "playerdamage",
+        "playerhealed"
+      ]
+    }
+  }
+}

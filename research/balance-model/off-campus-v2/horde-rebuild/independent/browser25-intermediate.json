@@ -1,0 +1,535 @@
+{
+  "scope": "independent actual local/public browser, software GPU; no physical phone, no human listening or Safari; normal authority stage25 complete battle",
+  "browser": "151.0.7922.34",
+  "rawHarnessResult": "failure",
+  "rawHarnessFailure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n353 !== undefined\n\n    at /workspace/scratch/8b2e2125c72e/wandao-dev/horde/research/balance-model/off-campus-v2/horde-rebuild/independent/audit-browser.cjs:26:116",
+  "rawSHA256": "ae56aa4d48e036ed6fc6783e1eb573fc62aec968eb8f717941c7e37ea51b5d36",
+  "independentReevaluation": "actual terminal observations/pass; stage25 intermediate expected planned was absent in slim quick setting, independently validated from kills/counts and exact digest. Original raw harness result preserved.",
+  "finalResult": {
+    "outcome": "win",
+    "time": 67.55,
+    "counts": {
+      "planned": 353,
+      "spawned": 353,
+      "killed": 353,
+      "spawnedWaves": 48
+    },
+    "authorityDigest": "efd7631ae57bd3f5ce27994d409f9a865a32d979d55b1aa4b75ef9395c6b23b8"
+  },
+  "setup": {
+    "stageInfo": "魔王關 · 渦喙巨瞳 · 預定敵人 353 位 · 48 波 · 218 秒上限",
+    "profile": "第52週・均衡型合法養成快照｜技能 I階 40種、II階 2種｜道具 0件｜武器／防具／飾品 I階／I階／I階。",
+    "formalVersion": "off-campus-200-horde-20261228"
+  },
+  "terminalObservation": {
+    "frameCosts": {
+      "frames": 446,
+      "authorityMs": 11256.000000006054,
+      "ipcWaitMs": 4817.499999994878,
+      "rafIdleMs": 47688.49999999907,
+      "presentationMs": 10407.200000002049,
+      "domMs": 887.5999999982305,
+      "maxBacklog": 9.252417999999963,
+      "samples": 443,
+      "frameIntervalP50Ms": 33.39999999999418,
+      "frameIntervalP95Ms": 449.9820000000036,
+      "frameIntervalMaxMs": 8416.330000000002
+    },
+    "audio": {
+      "trackId": null,
+      "playing": false,
+      "paused": true,
+      "muted": false,
+      "musicVolume": 0.55,
+      "sfxVolume": 0.55,
+      "position": 0,
+      "duration": 0,
+      "unlocked": true,
+      "activeVoices": 1,
+      "speed": 1,
+      "loop": true,
+      "lastError": null,
+      "metrics": {
+        "requested": 21144,
+        "played": 1291,
+        "merged": 18849,
+        "dropped": 1004,
+        "failed": 0,
+        "peakVoices": 24,
+        "ducks": 206,
+        "cacheBytes": 44531192,
+        "errors": 0,
+        "routeCache": {
+          "hits": 26448,
+          "misses": 632,
+          "size": 632,
+          "limit": 8192
+        },
+        "sfxCache": 79,
+        "musicCache": 1,
+        "ducking": true
+      }
+    },
+    "visibleText": "✧\n挑戰成功\n\n所有預定敵人均已有效消滅\n\n遊戲時間\n67.55 秒\n實際遊玩時間\n75.48 秒\n已擊殺\n353 / 353\n已生成\n353\n未擊殺敵軍\n0\n剩餘生命\n1,446.83 / 1,472.32\n玩家有效總傷害\n39,687\n平均每秒擊殺\n5.23\n↻ 重試同關\n返回設定\n下一代表關卡 →\n戰後統計：有效傷害、治療、控場\n本次權威結果識別碼\n\n此測試從未寫入正式玩家存檔、通關狀態、排行榜或養成資料。不死觀察的清敵結果不能當作正式通關或平衡驗收。",
+    "backend": "worker"
+  },
+  "wallSecondsIncludingLoad": 101.538,
+  "maxTargetLagSample": 7.98037400000004,
+  "legacyRendered": 0,
+  "assetFailures": 0,
+  "spriteRendered": 55865,
+  "atlas": {
+    "requests": 5153,
+    "loads": 1347,
+    "pageLoads": 2,
+    "frameLoads": 1345,
+    "evictions": 1007,
+    "pageEvictions": 0,
+    "frameEvictions": 1007,
+    "failures": 0,
+    "pressure": 574,
+    "hits": 9083,
+    "misses": 1229,
+    "decodedSourceBytes": 21983930,
+    "pageSourceBytes": 548956,
+    "frameSourceBytes": 21434974,
+    "fetchCalls": 568,
+    "fetchedBlobBytes": 9575612,
+    "blobHits": 779,
+    "blobEvictions": 0,
+    "peakBlobBytes": 9575612,
+    "peakDecodedBytes": 67108828,
+    "peakPages": 2,
+    "peakFrames": 368,
+    "hybridTransitions": 1,
+    "bytesFetched": 21983930,
+    "residentPages": 2,
+    "residentFrames": 338,
+    "inflightPages": 0,
+    "inflightFrames": 0,
+    "queuedPages": 0,
+    "queuedFrames": 0,
+    "failedPages": 0,
+    "failedFrames": 0,
+    "decodedBytes": 67031348,
+    "reservedDecodedBytes": 67031348,
+    "maxDecodedBytes": 67108864,
+    "maxPages": 16,
+    "maxFrames": 384,
+    "compressedBlobBytes": 9575612,
+    "compressedBlobCount": 568,
+    "maxBlobBytes": 33554432,
+    "hybrid": true,
+    "hybridReason": "working-set-hint"
+  },
+  "spriteBackend": {
+    "backend": "webgl2",
+    "sprites": 0,
+    "drawCalls": 0,
+    "atlasPages": 15,
+    "textureBytes": 62898176,
+    "uploads": 0,
+    "fallbacks": 0,
+    "adaptiveCanvas": false,
+    "error": null
+  },
+  "peakEffects": 106,
+  "pageErrors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "screenshots": {
+    "result.png": {
+      "sha256": "10122dd720fc6bc46e0c7134ca56898be9a6a8ea9497deef283bcc7567fea922",
+      "bytes": 663743
+    },
+    "time-67.55.png": {
+      "sha256": "10122dd720fc6bc46e0c7134ca56898be9a6a8ea9497deef283bcc7567fea922",
+      "bytes": 663743
+    },
+    "time-55.38.png": {
+      "sha256": "08396bba8a1650a118a3cb69a034d008c0c0c9e288b21424a6c6354676c4b71c",
+      "bytes": 715970
+    },
+    "time-40.58.png": {
+      "sha256": "9c904a82be7bdb0b6c8e1e52591e3c20869c8ce079951cae4133d24806b2ca07",
+      "bytes": 754634
+    },
+    "time-24.15.png": {
+      "sha256": "7e05fa199ac01f4ebb4706f70927a091ec3f13ea315b28e6eed654a44c6db195",
+      "bytes": 706730
+    },
+    "time-8.18.png": {
+      "sha256": "8124c31dc05d248268b7ad58a9bde87fe5086236467d4e4861cb77aa89651610",
+      "bytes": 746530
+    },
+    "setup.png": {
+      "sha256": "cb400f0d457a40ce47e736ec37333b3c275f615d43025d497727b748005a04a7",
+      "bytes": 151269
+    }
+  },
+  "samples": [
+    {
+      "wallSeconds": 3.124,
+      "snapshot": {
+        "time": 0,
+        "counts": {
+          "planned": 353,
+          "spawned": 0,
+          "killed": 0,
+          "spawnedWaves": 0
+        },
+        "actors": 1,
+        "hp": 1472.31996745976
+      },
+      "frameCosts": {
+        "frames": 0,
+        "authorityMs": 0,
+        "ipcWaitMs": 0,
+        "rafIdleMs": 0,
+        "presentationMs": 0,
+        "domMs": 0,
+        "maxBacklog": 0,
+        "samples": 0,
+        "frameIntervalP50Ms": null,
+        "frameIntervalP95Ms": null,
+        "frameIntervalMaxMs": null
+      },
+      "effects": {
+        "peakEffects": 0,
+        "spriteRendered": 0,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 6.887,
+      "snapshot": {
+        "time": 4.2375,
+        "counts": {
+          "planned": 353,
+          "spawned": 26,
+          "killed": 15,
+          "spawnedWaves": 3
+        },
+        "actors": 13,
+        "hp": 1447.6513238997595
+      },
+      "frameCosts": {
+        "frames": 23,
+        "authorityMs": 1447.8000000002794,
+        "ipcWaitMs": 674.0999999996275,
+        "rafIdleMs": 776.1999999997206,
+        "presentationMs": 853.9000000003725,
+        "domMs": 58.200000000186265,
+        "maxBacklog": 0.6158759999999988,
+        "samples": 22,
+        "frameIntervalP50Ms": 66.66399999999703,
+        "frameIntervalP95Ms": 599.9759999999987,
+        "frameIntervalMaxMs": 1049.9999999999982
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 1026,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 17.108,
+      "snapshot": {
+        "time": 8.175,
+        "counts": {
+          "planned": 353,
+          "spawned": 46,
+          "killed": 43,
+          "spawnedWaves": 6
+        },
+        "actors": 6,
+        "hp": 1465.40816185976
+      },
+      "frameCosts": {
+        "frames": 67,
+        "authorityMs": 2185.300000002142,
+        "ipcWaitMs": 1143.5999999972992,
+        "rafIdleMs": 8641.899999999441,
+        "presentationMs": 1577.6000000005588,
+        "domMs": 135.1000000005588,
+        "maxBacklog": 5.891203999999995,
+        "samples": 66,
+        "frameIntervalP50Ms": 50,
+        "frameIntervalP95Ms": 599.9759999999987,
+        "frameIntervalMaxMs": 4333.199999999997
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 8955,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 23.176,
+      "snapshot": {
+        "time": 18.2125,
+        "counts": {
+          "planned": 353,
+          "spawned": 98,
+          "killed": 94,
+          "spawnedWaves": 13
+        },
+        "actors": 7,
+        "hp": 1449.22842239976
+      },
+      "frameCosts": {
+        "frames": 98,
+        "authorityMs": 3350.5,
+        "ipcWaitMs": 1370.7000000001863,
+        "rafIdleMs": 10480.000000000466,
+        "presentationMs": 2375.2999999998137,
+        "domMs": 183.99999999953434,
+        "maxBacklog": 6.392768913999996,
+        "samples": 97,
+        "frameIntervalP50Ms": 66.66400000000067,
+        "frameIntervalP95Ms": 599.9759999999987,
+        "frameIntervalMaxMs": 4333.199999999997
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 15786,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 23.703,
+      "snapshot": {
+        "time": 21.225,
+        "counts": {
+          "planned": 353,
+          "spawned": 117,
+          "killed": 113,
+          "spawnedWaves": 15
+        },
+        "actors": 6,
+        "hp": 1472.31996745976
+      },
+      "frameCosts": {
+        "frames": 114,
+        "authorityMs": 3504.8000000012107,
+        "ipcWaitMs": 1445.4999999981374,
+        "rafIdleMs": 13035.600000000559,
+        "presentationMs": 2481.900000000838,
+        "domMs": 193.19999999925494,
+        "maxBacklog": 6.392768913999996,
+        "samples": 113,
+        "frameIntervalP50Ms": 50.03600000000006,
+        "frameIntervalP95Ms": 599.9759999999987,
+        "frameIntervalMaxMs": 4333.199999999997
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 16462,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 26.813,
+      "snapshot": {
+        "time": 24.146130607,
+        "counts": {
+          "planned": 353,
+          "spawned": 130,
+          "killed": 127,
+          "spawnedWaves": 17
+        },
+        "actors": 7,
+        "hp": 1459.42242139976
+      },
+      "frameCosts": {
+        "frames": 152,
+        "authorityMs": 4904.000000002794,
+        "ipcWaitMs": 1790.399999995716,
+        "rafIdleMs": 13596.200000002049,
+        "presentationMs": 3242.900000001304,
+        "domMs": 211.5999999982305,
+        "maxBacklog": 6.392768913999996,
+        "samples": 151,
+        "frameIntervalP50Ms": 49.99799999999959,
+        "frameIntervalP95Ms": 599.9759999999987,
+        "frameIntervalMaxMs": 4333.199999999997
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 20042,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 38.767,
+      "snapshot": {
+        "time": 33.9815,
+        "counts": {
+          "planned": 353,
+          "spawned": 182,
+          "killed": 180,
+          "spawnedWaves": 24
+        },
+        "actors": 4,
+        "hp": 1434.4721857597594
+      },
+      "frameCosts": {
+        "frames": 228,
+        "authorityMs": 5633.400000005495,
+        "ipcWaitMs": 2480.4999999953434,
+        "rafIdleMs": 21902.399999999907,
+        "presentationMs": 4787.000000000931,
+        "domMs": 498.5999999982305,
+        "maxBacklog": 6.392768913999996,
+        "samples": 226,
+        "frameIntervalP50Ms": 49.90400000000227,
+        "frameIntervalP95Ms": 599.9759999999987,
+        "frameIntervalMaxMs": 4333.199999999997
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 29918,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 48.054,
+      "snapshot": {
+        "time": 37.6625,
+        "counts": {
+          "planned": 353,
+          "spawned": 203,
+          "killed": 194,
+          "spawnedWaves": 27
+        },
+        "actors": 11,
+        "hp": 1464.49199309976
+      },
+      "frameCosts": {
+        "frames": 232,
+        "authorityMs": 5785.300000005402,
+        "ipcWaitMs": 2518.8999999952503,
+        "rafIdleMs": 31199.900000000373,
+        "presentationMs": 4994.000000000931,
+        "domMs": 506.6999999983236,
+        "maxBacklog": 9.252417999999963,
+        "samples": 230,
+        "frameIntervalP50Ms": 49.99799999999959,
+        "frameIntervalP95Ms": 716.637999999999,
+        "frameIntervalMaxMs": 6499.770000000004
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 30118,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 49.112,
+      "snapshot": {
+        "time": 40.575,
+        "counts": {
+          "planned": 353,
+          "spawned": 222,
+          "killed": 214,
+          "spawnedWaves": 29
+        },
+        "actors": 10,
+        "hp": 1426.3031323672599
+      },
+      "frameCosts": {
+        "frames": 238,
+        "authorityMs": 6323.600000005681,
+        "ipcWaitMs": 2542.499999994412,
+        "rafIdleMs": 31283.400000000373,
+        "presentationMs": 5360.800000001676,
+        "domMs": 556.8999999980442,
+        "maxBacklog": 9.252417999999963,
+        "samples": 236,
+        "frameIntervalP50Ms": 49.99799999999959,
+        "frameIntervalP95Ms": 716.637999999999,
+        "frameIntervalMaxMs": 6499.770000000004
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 31584,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 58.38,
+      "snapshot": {
+        "time": 55.376721086,
+        "counts": {
+          "planned": 353,
+          "spawned": 294,
+          "killed": 289,
+          "spawnedWaves": 39
+        },
+        "actors": 7,
+        "hp": 1430.6961314797597
+      },
+      "frameCosts": {
+        "frames": 353,
+        "authorityMs": 9252.500000003725,
+        "ipcWaitMs": 3742.599999994971,
+        "rafIdleMs": 32676.39999999851,
+        "presentationMs": 8677.300000005402,
+        "domMs": 736.6999999973923,
+        "maxBacklog": 9.252417999999963,
+        "samples": 350,
+        "frameIntervalP50Ms": 33.33200000000943,
+        "frameIntervalP95Ms": 533.3120000000054,
+        "frameIntervalMaxMs": 6499.770000000004
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 44361,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    },
+    {
+      "wallSeconds": 79.91,
+      "snapshot": {
+        "time": 67.55,
+        "counts": {
+          "planned": 353,
+          "spawned": 353,
+          "killed": 353,
+          "spawnedWaves": 48
+        },
+        "actors": 1,
+        "hp": 1446.83290071976
+      },
+      "frameCosts": {
+        "frames": 446,
+        "authorityMs": 11256.000000006054,
+        "ipcWaitMs": 4817.499999994878,
+        "rafIdleMs": 47688.49999999907,
+        "presentationMs": 10407.200000002049,
+        "domMs": 887.5999999982305,
+        "maxBacklog": 9.252417999999963,
+        "samples": 443,
+        "frameIntervalP50Ms": 33.39999999999418,
+        "frameIntervalP95Ms": 449.9820000000036,
+        "frameIntervalMaxMs": 8416.330000000002
+      },
+      "effects": {
+        "peakEffects": 106,
+        "spriteRendered": 55865,
+        "legacyRendered": 0,
+        "assetFailures": 0
+      }
+    }
+  ]
+}

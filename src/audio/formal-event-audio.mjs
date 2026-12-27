@@ -109,3 +109,23 @@ export function movementCues(e){
  const float=isFloating(e.locomotion);
  return g(float?'hover-pass':e.sizeClass==='large'||e.kind==='boss'?'step-heavy':'step-light',3)
 }
+
+// Static route properties only, never event IDs, coordinates, authority damage
+// magnitude, or a random/voice selection. The mapper's event predicates are
+// retained exactly (including HP critical threshold, accepted/immune, and actor
+// lifecycle). Each cached value stays internal to the audio dispatcher.
+export function createFormalAudioResolver({limit=8192}={}){
+ const cache=new Map();let hits=0,misses=0;
+ function resolve(e){
+  if(!e||typeof e!=='object')return [];
+  const type=typeOf(e),amount=Number(e.amount??e.actual??e.effectiveDamage??e.damage??0);
+  const targetPlayer=e.targetTeam==='player'&&(e.targetKind==='player'||e.targetId==='player')||e.targetKind==='player'||e.targetId==='player';
+  const segment=e.segmentIndex??e.segment,seg=typeof segment==='string'&&/^\d+(?:\.\d+)?$/.test(segment)?Number(segment.split('.')[0]):segment;
+  const key=JSON.stringify([type,e.effectId,seg,e.kind,e.actor?.kind??e.actorKind??e.kind,e.accepted,e.previewOnly&&e.cueOnly?1:0,
+   !!(amount>0),e.hit===false,targetPlayer,e.targetKind,e.targetTeam,isFloating(e.targetLocomotion),isFloating(e.targetLocomotion??e.locomotion),e.targetSizeClass,
+   !!(e.hpAfter!=null&&e.maxHp>0&&e.hpAfter/e.maxHp<=.25),e.reason??e.status,e.family,e.skillId,!!e.major,!!e.critical,e.normalEnd===false]);
+  if(cache.has(key)){hits++;return cache.get(key);}
+  misses++;const found=mapFormalAudioEvent(e);if(cache.size>=limit)cache.delete(cache.keys().next().value);cache.set(key,found);return found;
+ }
+ return {resolve,clear(){cache.clear();},getStats(){return {hits,misses,size:cache.size,limit}}};
+}

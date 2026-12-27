@@ -1,0 +1,122 @@
+{
+  "configHash": "758204d68b6e25f13b3202522647395882a3b341eeb032a601dfd054e3ce7005",
+  "modelHash": "05875f5bbbea86565b7c66a624785e4e22e9c0ce4109d321d1e9f7e5210b10d7",
+  "sourceHash": "9d83fb227ffbd39e6308ed9a72286c5c4fd6da8b8ed061d9c694297d03caefe9",
+  "sourceArchiveSha": "6fe534047ca2f0c16f56d29b5a5ee8c80c2b9abccb81ca02a24730f4e347e386",
+  "sourceRow": 0,
+  "sourceSeed": 1754687552,
+  "recipe": "high 30 accepted craft transactions then 48 wash transactions; same best at final craft before the first wash, same layouts. actual source transaction ledger, not invented affixes.",
+  "sourceEquipment": [
+    {
+      "kind": "W",
+      "tier": 4,
+      "lines": [
+        {
+          "id": "dmg",
+          "main": true,
+          "baseline": 0.25,
+          "value": 0.2632065692490717
+        },
+        {
+          "id": "dmg",
+          "main": false,
+          "baseline": 0.125,
+          "value": 0.12404292319028096
+        },
+        {
+          "id": "crit",
+          "main": false,
+          "baseline": 0.0625,
+          "value": 0.072000229434708
+        },
+        {
+          "id": "mob",
+          "main": false,
+          "baseline": 0.1875,
+          "value": 0.18689902764746164
+        },
+        {
+          "id": "boss",
+          "main": false,
+          "baseline": 0.22499999999999998,
+          "value": 0.241038730027417
+        }
+      ]
+    },
+    {
+      "kind": "A",
+      "tier": 4,
+      "lines": [
+        {
+          "id": "hp",
+          "main": true,
+          "baseline": 500,
+          "value": 572.6850588946203
+        },
+        {
+          "id": "hpp",
+          "main": false,
+          "baseline": 0.15,
+          "value": 0.14302014835985272
+        },
+        {
+          "id": "onkill",
+          "main": false,
+          "baseline": 0.01875,
+          "value": 0.021757049428900655
+        },
+        {
+          "id": "regen",
+          "main": false,
+          "baseline": 0.0045,
+          "value": 0.0045871672563016904
+        },
+        {
+          "id": "dodge",
+          "main": false,
+          "baseline": 0.0625,
+          "value": 0.060976948485799785
+        }
+      ]
+    },
+    {
+      "kind": "X",
+      "tier": 4,
+      "lines": [
+        {
+          "id": "qty",
+          "main": true,
+          "baseline": 1.1500000000000001,
+          "value": 1.2796508566088058
+        },
+        {
+          "id": "cd",
+          "main": false,
+          "baseline": 0.1375,
+          "value": 0.14722517035793947
+        },
+        {
+          "id": "dur",
+          "main": false,
+          "baseline": 0.2,
+          "value": 0.19309636290747412
+        },
+        {
+          "id": "qty",
+          "main": false,
+          "baseline": 0.5750000000000001,
+          "value": 0.5821572165874834
+        },
+        {
+          "id": "summonrate",
+          "main": false,
+          "baseline": 0.21250000000000002,
+          "value": 0.26476115239624715
+        }
+      ]
+    }
+  ],
+  "expectedAfter": "quality-0-high in IV-quality-pair test; exact same all non-gear input and same affix IDs",
+  "beforeMaxHp": 1969.0637315950307,
+  "expectedInputHash": "69a1e4f8a883554438a8b2efe6a79f45b8afb73dc8b9b6dcdfcb7ab1cef7f2c7"
+}

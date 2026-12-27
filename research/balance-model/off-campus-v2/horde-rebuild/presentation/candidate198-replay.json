@@ -1,0 +1,153 @@
+{
+  "scope": "isolated fixed true authority event replay; no images/audio playback/rendering/GPU; new battle scale not claimed",
+  "traceSHA": "0dd0b91f4de0090572c5dbc6d65a8efc97889114c77fe8093056278135290566",
+  "authorityDigest": null,
+  "batches": 161,
+  "gameSeconds": 12,
+  "checks": [
+    {
+      "k": "visualHash",
+      "before": "bab12063ad06310b4c8ecb2805db3f98d027fed949061ef31d157572570d775b",
+      "after": "bab12063ad06310b4c8ecb2805db3f98d027fed949061ef31d157572570d775b",
+      "equal": true
+    },
+    {
+      "k": "audioHash",
+      "before": "50f8afc85b894698d97a8206c98af484d74343f6cd973d3bfcb41c9e34945652",
+      "after": "50f8afc85b894698d97a8206c98af484d74343f6cd973d3bfcb41c9e34945652",
+      "equal": true
+    },
+    {
+      "k": "consumed",
+      "before": 43238,
+      "after": 43238,
+      "equal": true
+    },
+    {
+      "k": "visualEvents",
+      "before": 43628,
+      "after": 43628,
+      "equal": true
+    },
+    {
+      "k": "audioEvents",
+      "before": 43238,
+      "after": 43238,
+      "equal": true
+    },
+    {
+      "k": "audioCount",
+      "before": 43238,
+      "after": 43238,
+      "equal": true
+    },
+    {
+      "k": "cueCount",
+      "before": 38673,
+      "after": 38673,
+      "equal": true
+    },
+    {
+      "k": "terminal",
+      "before": null,
+      "after": null,
+      "equal": true
+    },
+    {
+      "k": "errors",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "k": "peakEffects",
+      "before": 1372,
+      "after": 1372,
+      "equal": true
+    },
+    {
+      "k": "peakNumbers",
+      "before": 83,
+      "after": 83,
+      "equal": true
+    }
+  ],
+  "rows": [
+    {
+      "which": "before",
+      "wallMs": 9666.669902000001,
+      "cpuMs": 4930.214,
+      "verify": false,
+      "consumed": 43238,
+      "visualEvents": 43628,
+      "audioEvents": 43238,
+      "audioCount": 43238,
+      "cueCount": 38673,
+      "terminal": null,
+      "errors": 0,
+      "peakEffects": 1372,
+      "peakNumbers": 83,
+      "trial": 0
+    },
+    {
+      "which": "after",
+      "wallMs": 3738.4815729999973,
+      "cpuMs": 2509.322,
+      "verify": false,
+      "consumed": 43238,
+      "visualEvents": 43628,
+      "audioEvents": 43238,
+      "audioCount": 43238,
+      "cueCount": 38673,
+      "terminal": null,
+      "errors": 0,
+      "peakEffects": 1372,
+      "peakNumbers": 83,
+      "cache": {
+        "hits": 40569,
+        "misses": 2669,
+        "size": 2669,
+        "limit": 8192
+      },
+      "trial": 0
+    },
+    {
+      "which": "after",
+      "wallMs": 4916.076756999995,
+      "cpuMs": 3813.175,
+      "verify": false,
+      "consumed": 43238,
+      "visualEvents": 43628,
+      "audioEvents": 43238,
+      "audioCount": 43238,
+      "cueCount": 38673,
+      "terminal": null,
+      "errors": 0,
+      "peakEffects": 1372,
+      "peakNumbers": 83,
+      "cache": {
+        "hits": 40569,
+        "misses": 2669,
+        "size": 2669,
+        "limit": 8192
+      },
+      "trial": 1
+    },
+    {
+      "which": "before",
+      "wallMs": 11625.638947,
+      "cpuMs": 6574.65,
+      "verify": false,
+      "consumed": 43238,
+      "visualEvents": 43628,
+      "audioEvents": 43238,
+      "audioCount": 43238,
+      "cueCount": 38673,
+      "terminal": null,
+      "errors": 0,
+      "peakEffects": 1372,
+      "peakNumbers": 83,
+      "trial": 1
+    }
+  ]
+}

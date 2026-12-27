@@ -1,0 +1,192 @@
+{
+  "scope": "isolated fixed true authority event replay; no images/audio playback/rendering/GPU; new battle scale not claimed",
+  "traceSHA": "41e8f1499a42d67f3b68a2b4383ccc6a04439029ddd22e4c9ff7a7969c81e2cb",
+  "authorityDigest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+  "historyDigest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+  "batches": 445,
+  "gameSeconds": 33.3,
+  "checks": [
+    {
+      "k": "visualHash",
+      "before": "f0c1dbb216d086fea1d0377432424ed4a06792743884d2efc5495c6d33f5ab0f",
+      "after": "f0c1dbb216d086fea1d0377432424ed4a06792743884d2efc5495c6d33f5ab0f",
+      "equal": true
+    },
+    {
+      "k": "audioHash",
+      "before": "94428fe969e977090715521a73a184d270dfe173142e49a8c0298cc43ad121d7",
+      "after": "94428fe969e977090715521a73a184d270dfe173142e49a8c0298cc43ad121d7",
+      "equal": true
+    },
+    {
+      "k": "consumed",
+      "before": 70219,
+      "after": 70219,
+      "equal": true
+    },
+    {
+      "k": "visualEvents",
+      "before": 71213,
+      "after": 71213,
+      "equal": true
+    },
+    {
+      "k": "audioEvents",
+      "before": 70218,
+      "after": 70218,
+      "equal": true
+    },
+    {
+      "k": "audioCount",
+      "before": 70218,
+      "after": 70218,
+      "equal": true
+    },
+    {
+      "k": "cueCount",
+      "before": 64134,
+      "after": 64134,
+      "equal": true
+    },
+    {
+      "k": "terminal",
+      "before": "win",
+      "after": "win",
+      "equal": true
+    },
+    {
+      "k": "errors",
+      "before": 0,
+      "after": 0,
+      "equal": true
+    },
+    {
+      "k": "peakEffects",
+      "before": 929,
+      "after": 929,
+      "equal": true
+    },
+    {
+      "k": "peakNumbers",
+      "before": 40,
+      "after": 40,
+      "equal": true
+    }
+  ],
+  "rows": [
+    {
+      "which": "before",
+      "wallMs": 5302.441346000003,
+      "cpuMs": 5319.884,
+      "verify": false,
+      "consumed": 70219,
+      "visualEvents": 71213,
+      "audioEvents": 70218,
+      "audioCount": 70218,
+      "cueCount": 64134,
+      "terminal": "win",
+      "errors": 0,
+      "peakEffects": 929,
+      "peakNumbers": 40,
+      "trial": 0
+    },
+    {
+      "which": "after",
+      "wallMs": 5679.864395999997,
+      "cpuMs": 5798.348,
+      "verify": false,
+      "consumed": 70219,
+      "visualEvents": 71213,
+      "audioEvents": 70218,
+      "audioCount": 70218,
+      "cueCount": 64134,
+      "terminal": "win",
+      "errors": 0,
+      "peakEffects": 929,
+      "peakNumbers": 40,
+      "cache": {
+        "hits": 66394,
+        "misses": 3824,
+        "size": 3824,
+        "limit": 8192
+      },
+      "trial": 0
+    },
+    {
+      "which": "after",
+      "wallMs": 5871.023120000005,
+      "cpuMs": 5563.351,
+      "verify": false,
+      "consumed": 70219,
+      "visualEvents": 71213,
+      "audioEvents": 70218,
+      "audioCount": 70218,
+      "cueCount": 64134,
+      "terminal": "win",
+      "errors": 0,
+      "peakEffects": 929,
+      "peakNumbers": 40,
+      "cache": {
+        "hits": 66394,
+        "misses": 3824,
+        "size": 3824,
+        "limit": 8192
+      },
+      "trial": 1
+    },
+    {
+      "which": "before",
+      "wallMs": 6182.990741000001,
+      "cpuMs": 5936.137,
+      "verify": false,
+      "consumed": 70219,
+      "visualEvents": 71213,
+      "audioEvents": 70218,
+      "audioCount": 70218,
+      "cueCount": 64134,
+      "terminal": "win",
+      "errors": 0,
+      "peakEffects": 929,
+      "peakNumbers": 40,
+      "trial": 1
+    },
+    {
+      "which": "before",
+      "wallMs": 7847.310854000003,
+      "cpuMs": 7390.017,
+      "verify": false,
+      "consumed": 70219,
+      "visualEvents": 71213,
+      "audioEvents": 70218,
+      "audioCount": 70218,
+      "cueCount": 64134,
+      "terminal": "win",
+      "errors": 0,
+      "peakEffects": 929,
+      "peakNumbers": 40,
+      "trial": 2
+    },
+    {
+      "which": "after",
+      "wallMs": 10616.134693,
+      "cpuMs": 10503.843,
+      "verify": false,
+      "consumed": 70219,
+      "visualEvents": 71213,
+      "audioEvents": 70218,
+      "audioCount": 70218,
+      "cueCount": 64134,
+      "terminal": "win",
+      "errors": 0,
+      "peakEffects": 929,
+      "peakNumbers": 40,
+      "cache": {
+        "hits": 66394,
+        "misses": 3824,
+        "size": 3824,
+        "limit": 8192
+      },
+      "trial": 2
+    }
+  ]
+}

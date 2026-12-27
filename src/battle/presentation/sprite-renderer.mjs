@@ -30,7 +30,14 @@ function program(gl){const v=shader(gl,gl.VERTEX_SHADER,VS),f=shader(gl,gl.FRAGM
 function canvasFactory(){if(typeof document!=='undefined')return document.createElement('canvas');if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(1,1);return null;}
 function valid(c){return c&&c.image&&Number.isFinite(c.x)&&Number.isFinite(c.y)&&Number.isFinite(c.width)&&Number.isFinite(c.height)&&c.width!==0&&c.height!==0;}
 function normalize(image,o){const [w,h]=dim(image);return {image,x:f(o.x),y:f(o.y),width:f(o.width,w),height:f(o.height,h),rotation:f(o.rotation),originX:f(o.originX),originY:f(o.originY),alpha:Math.max(0,Math.min(1,f(o.alpha,1))),tint:o.tint??[1,1,1],sx:f(o.sx),sy:f(o.sy),sw:f(o.sw,w),sh:f(o.sh,h),blend:o.blend==='add'?'add':'normal',atlasPage:o.atlasPage===true};}
-function paint2d(ctx,c){ctx.save();ctx.translate(c.x,c.y);if(c.rotation)ctx.rotate(c.rotation);ctx.globalAlpha*=c.alpha;if(c.blend==='add')ctx.globalCompositeOperation='lighter';const dx=-c.originX*c.width,dy=-c.originY*c.height;if(c.width<0||c.height<0){ctx.scale(Math.sign(c.width),Math.sign(c.height));ctx.drawImage(c.image,c.sx,c.sy,c.sw,c.sh,-c.originX*Math.abs(c.width),-c.originY*Math.abs(c.height),Math.abs(c.width),Math.abs(c.height));}else ctx.drawImage(c.image,c.sx,c.sy,c.sw,c.sh,dx,dy,c.width,c.height);ctx.restore();}
+function paint2d(ctx,c){
+ // Axis-aligned source-over draws are the common impact/area/indicator case.
+ // Preserve the caller transform and alpha without a per-sprite state stack.
+ if(c.rotation===0&&c.width>0&&c.height>0&&c.blend==='normal'){
+  const alpha=ctx.globalAlpha;ctx.globalAlpha=alpha*c.alpha;
+  ctx.drawImage(c.image,c.sx,c.sy,c.sw,c.sh,c.x-c.originX*c.width,c.y-c.originY*c.height,c.width,c.height);ctx.globalAlpha=alpha;return;
+ }
+ ctx.save();ctx.translate(c.x,c.y);if(c.rotation)ctx.rotate(c.rotation);ctx.globalAlpha*=c.alpha;if(c.blend==='add')ctx.globalCompositeOperation='lighter';const dx=-c.originX*c.width,dy=-c.originY*c.height;if(c.width<0||c.height<0){ctx.scale(Math.sign(c.width),Math.sign(c.height));ctx.drawImage(c.image,c.sx,c.sy,c.sw,c.sh,-c.originX*Math.abs(c.width),-c.originY*Math.abs(c.height),Math.abs(c.width),Math.abs(c.height));}else ctx.drawImage(c.image,c.sx,c.sy,c.sw,c.sh,dx,dy,c.width,c.height);ctx.restore();}
 export class SpriteBatch{
  constructor({preferWebGL=true,pageSize=1024,maxPages=16,maxTextureBytes=64*1024*1024,adaptiveThreshold=0,canvas=canvasFactory()}={}){
   this.canvas=canvas;this.commands=[];this.pageSize=pageSize;this.maxPages=Math.max(1,maxPages);this.maxTextureBytes=Math.max(128*128*4,maxTextureBytes);this.adaptiveThreshold=Math.max(0,adaptiveThreshold);this.pages=[];this.entries=new WeakMap();this.pixels=0;this.frame=0;this.backend='canvas2d';this.stats={backend:this.backend,sprites:0,drawCalls:0,atlasPages:0,textureBytes:0,uploads:0,fallbacks:0,adaptiveCanvas:false};

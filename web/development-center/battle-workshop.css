@@ -207,3 +207,49 @@
 .battle-result-ribbon{grid-column:3;grid-row:1/3;width:clamp(100px,18vw,212px);height:auto;max-width:100%;pointer-events:none}
 .battle-result-title.defeat .battle-result-ribbon{filter:saturate(.35) brightness(.78);opacity:.85}
 @media(max-width:525px){.battle-result-ribbon{width:100px}}
+
+/* Large-army HUD: compact counters, separate game and wall clocks; the
+   additional remaining count includes every unspawned future enemy. */
+.battle-shortage{flex:0 1 auto;color:#f1c69e;border-color:#9d7658}
+.battle-quick-stages .battle-shortage{padding:6px 12px}
+.battle-wall-clock{font-size:11px;color:#c9cdbe;white-space:nowrap;font-variant-numeric:tabular-nums}
+.battle-build-summary{font-size:11px;line-height:1.55;margin:8px 0 0;overflow-wrap:anywhere}
+.battle-counter{min-width:0}
+.battle-counter strong{font-size:clamp(14px,2.2vw,19px)}
+.battle-live-counters .battle-counter:last-child:nth-child(odd){grid-column:1/-1}
+.battle-result-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.battle-result-grid>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:860px) and (orientation:portrait){.battle-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:525px){
+ .battle-quick-stages .battle-shortage{grid-column:span 4;padding:6px}
+ .battle-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .battle-live-header{gap:5px}
+ .battle-wall-clock{font-size:10px}
+}
+@media(orientation:landscape) and (max-width:1024px) and (max-height:550px){
+ .battle-build-summary{display:none}
+ .battle-live-header{gap:5px}
+ .battle-wall-clock{font-size:10px}
+}
+
+.battle-result{scroll-margin-top:82px}
+@media(max-width:860px){.battle-result{scroll-margin-top:72px}}
+/* Short landscape setup: preserve one-click start without requiring the
+   player to scroll past repeated headings. Existing control labels remain
+   accessible; advanced settings deliberately scroll. */
+@media(orientation:landscape) and (max-width:1024px) and (max-height:550px){
+ .battle-workshop-view>.eyebrow{display:none}
+ .battle-workshop-view h1{font-size:20px;line-height:1.15;margin:2px 0 6px}
+ .battle-setup{margin-bottom:5px}
+ .battle-setup>summary{padding:5px 0}
+ .battle-setup-body{padding:5px 0}
+ .battle-quick-banner{padding:5px 8px}
+ .battle-quick-banner .battle-field>span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ .battle-quick-banner .battle-field select{padding:7px 5px}
+ .battle-quick-stages{margin:3px 0 1px}
+ .battle-quick-stages button{min-height:33px}
+ .battle-setup-meta{margin-top:0;gap:1px 6px}
+ .battle-setup-meta .battle-note{margin:1px 0;font-size:10px}
+ .battle-eligibility{padding:5px 8px;min-height:26px;font-size:10px;margin-bottom:4px}
+ .battle-start-row{margin-bottom:5px}
+}

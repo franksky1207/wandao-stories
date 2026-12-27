@@ -1,0 +1,1523 @@
+{
+  "scope": "same-build progression and gear quality comparison, not career progression or population win rates",
+  "configHash": "758204d68b6e25f13b3202522647395882a3b341eeb032a601dfd054e3ce7005",
+  "configBytesSha": "3703231fe1c024b1719f5d6f74a5a2291503d6602646673d1b55ba7b9a95ed2b",
+  "modelHash": "05875f5bbbea86565b7c66a624785e4e22e9c0ce4109d321d1e9f7e5210b10d7",
+  "sourceHash": "9d83fb227ffbd39e6308ed9a72286c5c4fd6da8b8ed061d9c694297d03caefe9",
+  "gearArchiveSha": "6fe534047ca2f0c16f56d29b5a5ee8c80c2b9abccb81ca02a24730f4e347e386",
+  "gearHistoricalSourceHash": "7b7f424dfb77c7f1f49cf9135ca30223b6ecde238a869f65706ba2f5e336fdf2",
+  "gearMeta": {
+    "quality-0-ordinary": {
+      "quality": "ordinary",
+      "sourceRowIndex": 0,
+      "sourceRollSeed": 1754687552,
+      "supportSupremum": false,
+      "maxHp": 1933.9928547511865,
+      "qualityMean": 1.015089042717768,
+      "damageExpectFactor": 1.346962531467577,
+      "cdThroughputFactor": 1,
+      "dodge": 0.05632628026206695,
+      "ledger": {
+        "craftTransactions": 3,
+        "washTransactions": 0,
+        "grossPaid": {
+          "岩芯鋼": 120,
+          "韌藤絲": 120,
+          "隕晶砂": 120,
+          "耐蝕鹽": 120,
+          "護苔絮": 120,
+          "幻獸鱗": 120,
+          "偏光片": 120,
+          "承紋坯": 120,
+          "定彩粉": 120
+        },
+        "hoursAtIV": {
+          "岩芯鋼": 1.5,
+          "韌藤絲": 1.5,
+          "隕晶砂": 1.5,
+          "耐蝕鹽": 1.5,
+          "護苔絮": 1.5,
+          "幻獸鱗": 1.5,
+          "偏光片": 1.5,
+          "承紋坯": 1.5,
+          "定彩粉": 1.5
+        },
+        "parallelIdleHours": 1.5
+      },
+      "resourceProof": {
+        "parallelIdleHours": 1.5,
+        "assumptions": "All listed production skills IV, all relevant discounts and two-choice / three-choice artifacts already activated; enough independent incubation in repeated lawful <=12h sessions or online; zero disassembly refund claimed. This is existence proof, not observation of a historical owner."
+      },
+      "equipment": [
+        {
+          "kind": "W",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "dmg",
+              "main": true,
+              "baseline": 0.25,
+              "value": 0.245355845256778
+            },
+            {
+              "id": "critd",
+              "main": false,
+              "baseline": 0.17500000000000002,
+              "value": 0.1850937216002943
+            },
+            {
+              "id": "typ",
+              "main": false,
+              "baseline": 0.1875,
+              "value": 0.19007139906711343
+            },
+            {
+              "id": "boss",
+              "main": false,
+              "baseline": 0.22499999999999998,
+              "value": 0.2608012979319498
+            },
+            {
+              "id": "crit",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.0690909710666283
+            }
+          ]
+        },
+        {
+          "kind": "A",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "hp",
+              "main": true,
+              "baseline": 500,
+              "value": 509.4531356582407
+            },
+            {
+              "id": "hpp",
+              "main": false,
+              "baseline": 0.15,
+              "value": 0.1654398748561506
+            },
+            {
+              "id": "onkill",
+              "main": false,
+              "baseline": 0.01875,
+              "value": 0.01805299146731266
+            },
+            {
+              "id": "dodge",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.05632628026206695
+            },
+            {
+              "id": "regen",
+              "main": false,
+              "baseline": 0.0045,
+              "value": 0.0043001455421598075
+            }
+          ]
+        },
+        {
+          "kind": "X",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "qty",
+              "main": true,
+              "baseline": 1.1500000000000001,
+              "value": 1.2392551547015371
+            },
+            {
+              "id": "summonrate",
+              "main": false,
+              "baseline": 0.21250000000000002,
+              "value": 0.22468593173807486
+            },
+            {
+              "id": "dotrate",
+              "main": false,
+              "baseline": 0.21250000000000002,
+              "value": 0.2082191297445451
+            },
+            {
+              "id": "dur",
+              "main": false,
+              "baseline": 0.2,
+              "value": 0.17329782319027687
+            },
+            {
+              "id": "reach",
+              "main": false,
+              "baseline": 0.17500000000000002,
+              "value": 0.1725799876136568
+            }
+          ]
+        }
+      ]
+    },
+    "quality-0-reasonable": {
+      "quality": "reasonable",
+      "sourceRowIndex": 0,
+      "sourceRollSeed": 1754687552,
+      "supportSupremum": false,
+      "maxHp": 2006.0290352134696,
+      "qualityMean": 1.094940861672042,
+      "damageExpectFactor": 1.4718718706197442,
+      "cdThroughputFactor": 1.172642490421223,
+      "dodge": 0.06578730459749531,
+      "ledger": {
+        "craftTransactions": 12,
+        "washTransactions": 12,
+        "grossPaid": {
+          "岩芯鋼": 480,
+          "韌藤絲": 480,
+          "隕晶砂": 480,
+          "定相砂": 435,
+          "映靈露": 435,
+          "耐蝕鹽": 480,
+          "護苔絮": 480,
+          "幻獸鱗": 480,
+          "偏光片": 480,
+          "承紋坯": 480,
+          "定彩粉": 480
+        },
+        "hoursAtIV": {
+          "岩芯鋼": 6,
+          "韌藤絲": 6,
+          "隕晶砂": 6,
+          "定相砂": 5.4375,
+          "映靈露": 5.4375,
+          "耐蝕鹽": 6,
+          "護苔絮": 6,
+          "幻獸鱗": 6,
+          "偏光片": 6,
+          "承紋坯": 6,
+          "定彩粉": 6
+        },
+        "parallelIdleHours": 6
+      },
+      "resourceProof": {
+        "parallelIdleHours": 6,
+        "assumptions": "All listed production skills IV, all relevant discounts and two-choice / three-choice artifacts already activated; enough independent incubation in repeated lawful <=12h sessions or online; zero disassembly refund claimed. This is existence proof, not observation of a historical owner."
+      },
+      "equipment": [
+        {
+          "kind": "W",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "dmg",
+              "main": true,
+              "baseline": 0.25,
+              "value": 0.2632065692490717
+            },
+            {
+              "id": "dmg",
+              "main": false,
+              "baseline": 0.125,
+              "value": 0.12404292319028096
+            },
+            {
+              "id": "crit",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.072000229434708
+            },
+            {
+              "id": "mob",
+              "main": false,
+              "baseline": 0.1875,
+              "value": 0.18689902764746164
+            },
+            {
+              "id": "boss",
+              "main": false,
+              "baseline": 0.22499999999999998,
+              "value": 0.241038730027417
+            }
+          ]
+        },
+        {
+          "kind": "A",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "hp",
+              "main": true,
+              "baseline": 500,
+              "value": 568.0534247308066
+            },
+            {
+              "id": "onkill",
+              "main": false,
+              "baseline": 0.01875,
+              "value": 0.02084210523343403
+            },
+            {
+              "id": "regen",
+              "main": false,
+              "baseline": 0.0045,
+              "value": 0.0053539480391336484
+            },
+            {
+              "id": "dodge",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.06578730459749531
+            },
+            {
+              "id": "hpp",
+              "main": false,
+              "baseline": 0.15,
+              "value": 0.16761737809625138
+            }
+          ]
+        },
+        {
+          "kind": "X",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "qty",
+              "main": true,
+              "baseline": 1.1500000000000001,
+              "value": 1.2796508566088058
+            },
+            {
+              "id": "cd",
+              "main": false,
+              "baseline": 0.1375,
+              "value": 0.14722517035793947
+            },
+            {
+              "id": "dur",
+              "main": false,
+              "baseline": 0.2,
+              "value": 0.22748109353697843
+            },
+            {
+              "id": "qty",
+              "main": false,
+              "baseline": 0.5750000000000001,
+              "value": 0.6099901018631941
+            },
+            {
+              "id": "summonrate",
+              "main": false,
+              "baseline": 0.21250000000000002,
+              "value": 0.24854791352797073
+            }
+          ]
+        }
+      ]
+    },
+    "quality-0-high": {
+      "quality": "high",
+      "sourceRowIndex": 0,
+      "sourceRollSeed": 1754687552,
+      "supportSupremum": false,
+      "maxHp": 2033.499396551902,
+      "qualityMean": 1.15638338485353,
+      "damageExpectFactor": 1.5203157726013168,
+      "cdThroughputFactor": 1.1949004423719765,
+      "dodge": 0.06836430969718395,
+      "ledger": {
+        "craftTransactions": 30,
+        "washTransactions": 48,
+        "grossPaid": {
+          "岩芯鋼": 1200,
+          "韌藤絲": 1200,
+          "隕晶砂": 1200,
+          "定相砂": 3007.5,
+          "映靈露": 3007.5,
+          "耐蝕鹽": 1200,
+          "護苔絮": 1200,
+          "幻獸鱗": 1200,
+          "偏光片": 1200,
+          "承紋坯": 1200,
+          "定彩粉": 1200
+        },
+        "hoursAtIV": {
+          "岩芯鋼": 15,
+          "韌藤絲": 15,
+          "隕晶砂": 15,
+          "定相砂": 37.59375,
+          "映靈露": 37.59375,
+          "耐蝕鹽": 15,
+          "護苔絮": 15,
+          "幻獸鱗": 15,
+          "偏光片": 15,
+          "承紋坯": 15,
+          "定彩粉": 15
+        },
+        "parallelIdleHours": 37.59375
+      },
+      "resourceProof": {
+        "parallelIdleHours": 37.59375,
+        "assumptions": "All listed production skills IV, all relevant discounts and two-choice / three-choice artifacts already activated; enough independent incubation in repeated lawful <=12h sessions or online; zero disassembly refund claimed. This is existence proof, not observation of a historical owner."
+      },
+      "equipment": [
+        {
+          "kind": "W",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "dmg",
+              "main": true,
+              "baseline": 0.25,
+              "value": 0.2904138413306051
+            },
+            {
+              "id": "dmg",
+              "main": false,
+              "baseline": 0.125,
+              "value": 0.1424943662300722
+            },
+            {
+              "id": "crit",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.072000229434708
+            },
+            {
+              "id": "mob",
+              "main": false,
+              "baseline": 0.1875,
+              "value": 0.21601763316286782
+            },
+            {
+              "id": "boss",
+              "main": false,
+              "baseline": 0.22499999999999998,
+              "value": 0.2665741198241722
+            }
+          ]
+        },
+        {
+          "kind": "A",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "hp",
+              "main": true,
+              "baseline": 500,
+              "value": 572.6850588946203
+            },
+            {
+              "id": "hpp",
+              "main": false,
+              "baseline": 0.15,
+              "value": 0.1804243532806392
+            },
+            {
+              "id": "onkill",
+              "main": false,
+              "baseline": 0.01875,
+              "value": 0.021757049428900655
+            },
+            {
+              "id": "regen",
+              "main": false,
+              "baseline": 0.0045,
+              "value": 0.005028521342887541
+            },
+            {
+              "id": "dodge",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.06836430969718395
+            }
+          ]
+        },
+        {
+          "kind": "X",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "qty",
+              "main": true,
+              "baseline": 1.1500000000000001,
+              "value": 1.4330376767037198
+            },
+            {
+              "id": "cd",
+              "main": false,
+              "baseline": 0.1375,
+              "value": 0.16311019350288547
+            },
+            {
+              "id": "dur",
+              "main": false,
+              "baseline": 0.2,
+              "value": 0.2225229632110024
+            },
+            {
+              "id": "qty",
+              "main": false,
+              "baseline": 0.5750000000000001,
+              "value": 0.6950841716324416
+            },
+            {
+              "id": "summonrate",
+              "main": false,
+              "baseline": 0.21250000000000002,
+              "value": 0.22983641306408809
+            }
+          ]
+        }
+      ]
+    },
+    "quality-0-theory": {
+      "quality": "theory",
+      "sourceRowIndex": 0,
+      "sourceRollSeed": null,
+      "supportSupremum": true,
+      "maxHp": 2107.8125,
+      "qualityMean": 1.25,
+      "damageExpectFactor": 1.562841796875,
+      "cdThroughputFactor": 1.2075471698113207,
+      "dodge": 0.078125,
+      "ledger": null,
+      "resourceProof": null,
+      "equipment": [
+        {
+          "kind": "W",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "dmg",
+              "main": true,
+              "baseline": 0.25,
+              "value": 0.3125
+            },
+            {
+              "id": "dmg",
+              "main": false,
+              "baseline": 0.125,
+              "value": 0.15625
+            },
+            {
+              "id": "crit",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.078125
+            },
+            {
+              "id": "boss",
+              "main": false,
+              "baseline": 0.22499999999999998,
+              "value": 0.28125
+            },
+            {
+              "id": "mob",
+              "main": false,
+              "baseline": 0.1875,
+              "value": 0.234375
+            }
+          ]
+        },
+        {
+          "kind": "A",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "hp",
+              "main": true,
+              "baseline": 500,
+              "value": 625
+            },
+            {
+              "id": "hpp",
+              "main": false,
+              "baseline": 0.15,
+              "value": 0.1875
+            },
+            {
+              "id": "onkill",
+              "main": false,
+              "baseline": 0.01875,
+              "value": 0.0234375
+            },
+            {
+              "id": "regen",
+              "main": false,
+              "baseline": 0.0045,
+              "value": 0.005625
+            },
+            {
+              "id": "dodge",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.078125
+            }
+          ]
+        },
+        {
+          "kind": "X",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "qty",
+              "main": true,
+              "baseline": 1.1500000000000001,
+              "value": 1.4375000000000002
+            },
+            {
+              "id": "cd",
+              "main": false,
+              "baseline": 0.1375,
+              "value": 0.171875
+            },
+            {
+              "id": "qty",
+              "main": false,
+              "baseline": 0.5750000000000001,
+              "value": 0.7187500000000001
+            },
+            {
+              "id": "area",
+              "main": false,
+              "baseline": 0.1625,
+              "value": 0.203125
+            },
+            {
+              "id": "reach",
+              "main": false,
+              "baseline": 0.17500000000000002,
+              "value": 0.21875000000000003
+            }
+          ]
+        }
+      ]
+    },
+    "quality-1-ordinary": {
+      "quality": "ordinary",
+      "sourceRowIndex": 1,
+      "sourceRollSeed": 3647401344,
+      "supportSupremum": false,
+      "maxHp": 1938.022324829541,
+      "qualityMean": 1.00794874559264,
+      "damageExpectFactor": 1.4049721060854292,
+      "cdThroughputFactor": 1.1935097322428478,
+      "dodge": 0.05871812488969071,
+      "ledger": {
+        "craftTransactions": 3,
+        "washTransactions": 0,
+        "grossPaid": {
+          "岩芯鋼": 120,
+          "韌藤絲": 120,
+          "隕晶砂": 120,
+          "耐蝕鹽": 120,
+          "護苔絮": 120,
+          "幻獸鱗": 120,
+          "偏光片": 120,
+          "承紋坯": 120,
+          "定彩粉": 120
+        },
+        "hoursAtIV": {
+          "岩芯鋼": 1.5,
+          "韌藤絲": 1.5,
+          "隕晶砂": 1.5,
+          "耐蝕鹽": 1.5,
+          "護苔絮": 1.5,
+          "幻獸鱗": 1.5,
+          "偏光片": 1.5,
+          "承紋坯": 1.5,
+          "定彩粉": 1.5
+        },
+        "parallelIdleHours": 1.5
+      },
+      "resourceProof": {
+        "parallelIdleHours": 1.5,
+        "assumptions": "All listed production skills IV, all relevant discounts and two-choice / three-choice artifacts already activated; enough independent incubation in repeated lawful <=12h sessions or online; zero disassembly refund claimed. This is existence proof, not observation of a historical owner."
+      },
+      "equipment": [
+        {
+          "kind": "W",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "dmg",
+              "main": true,
+              "baseline": 0.25,
+              "value": 0.2579615531576095
+            },
+            {
+              "id": "dmg",
+              "main": false,
+              "baseline": 0.125,
+              "value": 0.11274294058427271
+            },
+            {
+              "id": "mob",
+              "main": false,
+              "baseline": 0.1875,
+              "value": 0.20561886766633358
+            },
+            {
+              "id": "boss",
+              "main": false,
+              "baseline": 0.22499999999999998,
+              "value": 0.17184725058212272
+            },
+            {
+              "id": "typ",
+              "main": false,
+              "baseline": 0.1875,
+              "value": 0.19294588736517582
+            }
+          ]
+        },
+        {
+          "kind": "A",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "hp",
+              "main": true,
+              "baseline": 500,
+              "value": 513.5255995500908
+            },
+            {
+              "id": "hpp",
+              "main": false,
+              "baseline": 0.15,
+              "value": 0.1650090178075344
+            },
+            {
+              "id": "regen",
+              "main": false,
+              "baseline": 0.0045,
+              "value": 0.004331603107321124
+            },
+            {
+              "id": "dodge",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.05871812488969071
+            },
+            {
+              "id": "onkill",
+              "main": false,
+              "baseline": 0.01875,
+              "value": 0.018568492363575433
+            }
+          ]
+        },
+        {
+          "kind": "X",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "qty",
+              "main": true,
+              "baseline": 1.1500000000000001,
+              "value": 1.0805478193597828
+            },
+            {
+              "id": "dur",
+              "main": false,
+              "baseline": 0.2,
+              "value": 0.19081609561522872
+            },
+            {
+              "id": "speed",
+              "main": false,
+              "baseline": 0.3,
+              "value": 0.3483241644094744
+            },
+            {
+              "id": "summonrate",
+              "main": false,
+              "baseline": 0.21250000000000002,
+              "value": 0.2215453094561677
+            },
+            {
+              "id": "cd",
+              "main": false,
+              "baseline": 0.1375,
+              "value": 0.16213502664884324
+            }
+          ]
+        }
+      ]
+    },
+    "quality-1-reasonable": {
+      "quality": "reasonable",
+      "sourceRowIndex": 1,
+      "sourceRollSeed": 3647401344,
+      "supportSupremum": false,
+      "maxHp": 2055.261395876896,
+      "qualityMean": 1.0928351547948527,
+      "damageExpectFactor": 1.517666385186666,
+      "cdThroughputFactor": 1.1643180159489523,
+      "dodge": 0.07496570730999548,
+      "ledger": {
+        "craftTransactions": 12,
+        "washTransactions": 12,
+        "grossPaid": {
+          "岩芯鋼": 480,
+          "韌藤絲": 480,
+          "隕晶砂": 480,
+          "定相砂": 405,
+          "映靈露": 405,
+          "耐蝕鹽": 480,
+          "護苔絮": 480,
+          "幻獸鱗": 480,
+          "偏光片": 480,
+          "承紋坯": 480,
+          "定彩粉": 480
+        },
+        "hoursAtIV": {
+          "岩芯鋼": 6,
+          "韌藤絲": 6,
+          "隕晶砂": 6,
+          "定相砂": 5.0625,
+          "映靈露": 5.0625,
+          "耐蝕鹽": 6,
+          "護苔絮": 6,
+          "幻獸鱗": 6,
+          "偏光片": 6,
+          "承紋坯": 6,
+          "定彩粉": 6
+        },
+        "parallelIdleHours": 6
+      },
+      "resourceProof": {
+        "parallelIdleHours": 6,
+        "assumptions": "All listed production skills IV, all relevant discounts and two-choice / three-choice artifacts already activated; enough independent incubation in repeated lawful <=12h sessions or online; zero disassembly refund claimed. This is existence proof, not observation of a historical owner."
+      },
+      "equipment": [
+        {
+          "kind": "W",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "dmg",
+              "main": true,
+              "baseline": 0.25,
+              "value": 0.29063517957939233
+            },
+            {
+              "id": "dmg",
+              "main": false,
+              "baseline": 0.125,
+              "value": 0.14046258690451216
+            },
+            {
+              "id": "boss",
+              "main": false,
+              "baseline": 0.22499999999999998,
+              "value": 0.2155457740272286
+            },
+            {
+              "id": "crit",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.07098211698765185
+            },
+            {
+              "id": "mob",
+              "main": false,
+              "baseline": 0.1875,
+              "value": 0.19733379126303405
+            }
+          ]
+        },
+        {
+          "kind": "A",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "hp",
+              "main": true,
+              "baseline": 500,
+              "value": 612.4095721103428
+            },
+            {
+              "id": "regen",
+              "main": false,
+              "baseline": 0.0045,
+              "value": 0.004394550050332163
+            },
+            {
+              "id": "onkill",
+              "main": false,
+              "baseline": 0.01875,
+              "value": 0.02146463672361942
+            },
+            {
+              "id": "hpp",
+              "main": false,
+              "baseline": 0.15,
+              "value": 0.16616558852201832
+            },
+            {
+              "id": "dodge",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.07496570730999548
+            }
+          ]
+        },
+        {
+          "kind": "X",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "qty",
+              "main": true,
+              "baseline": 1.1500000000000001,
+              "value": 1.2483205403269844
+            },
+            {
+              "id": "qty",
+              "main": false,
+              "baseline": 0.5750000000000001,
+              "value": 0.6212862908800216
+            },
+            {
+              "id": "speed",
+              "main": false,
+              "baseline": 0.3,
+              "value": 0.30977547915447884
+            },
+            {
+              "id": "cd",
+              "main": false,
+              "baseline": 0.1375,
+              "value": 0.14112812281361845
+            },
+            {
+              "id": "area",
+              "main": false,
+              "baseline": 0.1625,
+              "value": 0.1757909205059438
+            }
+          ]
+        }
+      ]
+    },
+    "quality-1-high": {
+      "quality": "high",
+      "sourceRowIndex": 1,
+      "sourceRollSeed": 3647401344,
+      "supportSupremum": false,
+      "maxHp": 2079.498244453923,
+      "qualityMean": 1.166836567457471,
+      "damageExpectFactor": 1.540557523678018,
+      "cdThroughputFactor": 1.192388316459425,
+      "dodge": 0.07230126486555111,
+      "ledger": {
+        "craftTransactions": 30,
+        "washTransactions": 48,
+        "grossPaid": {
+          "岩芯鋼": 1200,
+          "韌藤絲": 1200,
+          "隕晶砂": 1200,
+          "定相砂": 3285,
+          "映靈露": 3285,
+          "耐蝕鹽": 1200,
+          "護苔絮": 1200,
+          "幻獸鱗": 1200,
+          "偏光片": 1200,
+          "承紋坯": 1200,
+          "定彩粉": 1200
+        },
+        "hoursAtIV": {
+          "岩芯鋼": 15,
+          "韌藤絲": 15,
+          "隕晶砂": 15,
+          "定相砂": 41.0625,
+          "映靈露": 41.0625,
+          "耐蝕鹽": 15,
+          "護苔絮": 15,
+          "幻獸鱗": 15,
+          "偏光片": 15,
+          "承紋坯": 15,
+          "定彩粉": 15
+        },
+        "parallelIdleHours": 41.0625
+      },
+      "resourceProof": {
+        "parallelIdleHours": 41.0625,
+        "assumptions": "All listed production skills IV, all relevant discounts and two-choice / three-choice artifacts already activated; enough independent incubation in repeated lawful <=12h sessions or online; zero disassembly refund claimed. This is existence proof, not observation of a historical owner."
+      },
+      "equipment": [
+        {
+          "kind": "W",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "dmg",
+              "main": true,
+              "baseline": 0.25,
+              "value": 0.3110731261202785
+            },
+            {
+              "id": "crit",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.07265879489484808
+            },
+            {
+              "id": "dmg",
+              "main": false,
+              "baseline": 0.125,
+              "value": 0.14046258690451216
+            },
+            {
+              "id": "boss",
+              "main": false,
+              "baseline": 0.22499999999999998,
+              "value": 0.25947675650441193
+            },
+            {
+              "id": "mob",
+              "main": false,
+              "baseline": 0.1875,
+              "value": 0.22664921152748352
+            }
+          ]
+        },
+        {
+          "kind": "A",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "hp",
+              "main": true,
+              "baseline": 500,
+              "value": 612.4095721103428
+            },
+            {
+              "id": "regen",
+              "main": false,
+              "baseline": 0.0045,
+              "value": 0.0053316423531018274
+            },
+            {
+              "id": "onkill",
+              "main": false,
+              "baseline": 0.01875,
+              "value": 0.02146463672361942
+            },
+            {
+              "id": "hpp",
+              "main": false,
+              "baseline": 0.15,
+              "value": 0.17991769754398915
+            },
+            {
+              "id": "dodge",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.07230126486555111
+            }
+          ]
+        },
+        {
+          "kind": "X",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "qty",
+              "main": true,
+              "baseline": 1.1500000000000001,
+              "value": 1.3001992801988067
+            },
+            {
+              "id": "qty",
+              "main": false,
+              "baseline": 0.5750000000000001,
+              "value": 0.6768464676444372
+            },
+            {
+              "id": "cd",
+              "main": false,
+              "baseline": 0.1375,
+              "value": 0.1613470325092469
+            },
+            {
+              "id": "reach",
+              "main": false,
+              "baseline": 0.17500000000000002,
+              "value": 0.20495483734311756
+            },
+            {
+              "id": "speed",
+              "main": false,
+              "baseline": 0.3,
+              "value": 0.31409166297456764
+            }
+          ]
+        }
+      ]
+    },
+    "quality-1-theory": {
+      "quality": "theory",
+      "sourceRowIndex": 1,
+      "sourceRollSeed": null,
+      "supportSupremum": true,
+      "maxHp": 2107.8125,
+      "qualityMean": 1.25,
+      "damageExpectFactor": 1.562841796875,
+      "cdThroughputFactor": 1.2075471698113207,
+      "dodge": 0.078125,
+      "ledger": null,
+      "resourceProof": null,
+      "equipment": [
+        {
+          "kind": "W",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "dmg",
+              "main": true,
+              "baseline": 0.25,
+              "value": 0.3125
+            },
+            {
+              "id": "dmg",
+              "main": false,
+              "baseline": 0.125,
+              "value": 0.15625
+            },
+            {
+              "id": "crit",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.078125
+            },
+            {
+              "id": "boss",
+              "main": false,
+              "baseline": 0.22499999999999998,
+              "value": 0.28125
+            },
+            {
+              "id": "mob",
+              "main": false,
+              "baseline": 0.1875,
+              "value": 0.234375
+            }
+          ]
+        },
+        {
+          "kind": "A",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "hp",
+              "main": true,
+              "baseline": 500,
+              "value": 625
+            },
+            {
+              "id": "hpp",
+              "main": false,
+              "baseline": 0.15,
+              "value": 0.1875
+            },
+            {
+              "id": "onkill",
+              "main": false,
+              "baseline": 0.01875,
+              "value": 0.0234375
+            },
+            {
+              "id": "regen",
+              "main": false,
+              "baseline": 0.0045,
+              "value": 0.005625
+            },
+            {
+              "id": "dodge",
+              "main": false,
+              "baseline": 0.0625,
+              "value": 0.078125
+            }
+          ]
+        },
+        {
+          "kind": "X",
+          "tier": 4,
+          "lines": [
+            {
+              "id": "qty",
+              "main": true,
+              "baseline": 1.1500000000000001,
+              "value": 1.4375000000000002
+            },
+            {
+              "id": "cd",
+              "main": false,
+              "baseline": 0.1375,
+              "value": 0.171875
+            },
+            {
+              "id": "qty",
+              "main": false,
+              "baseline": 0.5750000000000001,
+              "value": 0.7187500000000001
+            },
+            {
+              "id": "area",
+              "main": false,
+              "baseline": 0.1625,
+              "value": 0.203125
+            },
+            {
+              "id": "reach",
+              "main": false,
+              "baseline": 0.17500000000000002,
+              "value": 0.21875000000000003
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "policyMeta": {
+    "balanced-2026122701-w26": {
+      "skills": 9,
+      "rankSum": 9,
+      "items": 0,
+      "equipment": [
+        1,
+        1,
+        1
+      ],
+      "maxHp": 1424.8652947243004,
+      "progressWitnessChecked": true
+    },
+    "casual-2026122701-w26": {
+      "skills": 14,
+      "rankSum": 14,
+      "items": 0,
+      "equipment": [],
+      "maxHp": 1150,
+      "progressWitnessChecked": true
+    },
+    "battle-2026122701-w26": {
+      "skills": 11,
+      "rankSum": 11,
+      "items": 0,
+      "equipment": [],
+      "maxHp": 1150,
+      "progressWitnessChecked": true
+    },
+    "gear-2026122701-w26": {
+      "skills": 4,
+      "rankSum": 4,
+      "items": 0,
+      "equipment": [
+        1,
+        1,
+        1
+      ],
+      "maxHp": 1460.992473523248,
+      "progressWitnessChecked": true
+    },
+    "optimize-2026122701-w26": {
+      "skills": 8,
+      "rankSum": 8,
+      "items": 0,
+      "equipment": [
+        1,
+        1,
+        1
+      ],
+      "maxHp": 1366.9864454165106,
+      "progressWitnessChecked": true
+    },
+    "balanced-2026122701-w104": {
+      "skills": 64,
+      "rankSum": 124,
+      "items": 0,
+      "equipment": [
+        2,
+        2,
+        2
+      ],
+      "maxHp": 1487.1588486865444,
+      "progressWitnessChecked": true
+    },
+    "casual-2026122701-w104": {
+      "skills": 64,
+      "rankSum": 128,
+      "items": 0,
+      "equipment": [
+        2,
+        2,
+        2
+      ],
+      "maxHp": 1422.9468632099756,
+      "progressWitnessChecked": true
+    },
+    "battle-2026122701-w104": {
+      "skills": 64,
+      "rankSum": 128,
+      "items": 0,
+      "equipment": [
+        2,
+        2,
+        2
+      ],
+      "maxHp": 1483.6347653152807,
+      "progressWitnessChecked": true
+    },
+    "gear-2026122701-w104": {
+      "skills": 64,
+      "rankSum": 95,
+      "items": 4,
+      "equipment": [
+        3,
+        3,
+        3
+      ],
+      "maxHp": 1814.1182586652023,
+      "progressWitnessChecked": true
+    },
+    "optimize-2026122701-w104": {
+      "skills": 64,
+      "rankSum": 82,
+      "items": 1,
+      "equipment": [
+        2,
+        2,
+        2
+      ],
+      "maxHp": 1621.506442315723,
+      "progressWitnessChecked": true
+    },
+    "balanced-2026122701-w390": {
+      "skills": 64,
+      "rankSum": 203,
+      "items": 40,
+      "equipment": [
+        3,
+        3,
+        3
+      ],
+      "maxHp": 1845.55868191074,
+      "progressWitnessChecked": true
+    },
+    "casual-2026122701-w390": {
+      "skills": 64,
+      "rankSum": 194,
+      "items": 40,
+      "equipment": [
+        3,
+        3,
+        3
+      ],
+      "maxHp": 1566.0926830009382,
+      "progressWitnessChecked": true
+    },
+    "battle-2026122701-w390": {
+      "skills": 64,
+      "rankSum": 203,
+      "items": 40,
+      "equipment": [
+        3,
+        3,
+        3
+      ],
+      "maxHp": 1838.0313887171028,
+      "progressWitnessChecked": true
+    },
+    "gear-2026122701-w390": {
+      "skills": 64,
+      "rankSum": 209,
+      "items": 40,
+      "equipment": [
+        4,
+        4,
+        4
+      ],
+      "maxHp": 2027.4932239392685,
+      "progressWitnessChecked": true
+    },
+    "optimize-2026122701-w390": {
+      "skills": 64,
+      "rankSum": 203,
+      "items": 40,
+      "equipment": [
+        3,
+        3,
+        3
+      ],
+      "maxHp": 1813.1849447322409,
+      "progressWitnessChecked": true
+    }
+  },
+  "expected": [
+    {
+      "stage": 1,
+      "build": "balanced-2026122701-w26",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "2da842050098d657f463fc47f4174eb588a281e26aa3c00c0af917acd8aeee61"
+    },
+    {
+      "stage": 1,
+      "build": "casual-2026122701-w26",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "89ee6f6a52d89c00bfa4237e6a148de65a3ccf76c984953a66561c342d4c10a4"
+    },
+    {
+      "stage": 1,
+      "build": "battle-2026122701-w26",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "779396386351097eb5c4ef5a805a96cb77e684a52a186458620549e2477874dc"
+    },
+    {
+      "stage": 1,
+      "build": "gear-2026122701-w26",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "a09693c77f69581cb93a45ac170aa577e05122a831df24c39720a8ece50562e9"
+    },
+    {
+      "stage": 1,
+      "build": "optimize-2026122701-w26",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "e9a3fc5a3d68f8fc9ad39e1e5a48e8b1919408c7d3056af8c0b25cf1c1de413f"
+    },
+    {
+      "stage": 100,
+      "build": "balanced-2026122701-w104",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "4d7db6e7a946ea7ea4d6d07ae3c59b60f64e41a453f531300599062428a3e06d"
+    },
+    {
+      "stage": 100,
+      "build": "casual-2026122701-w104",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "c96138434c0d23de3df3bf86d2b38ee254b73bc19dca6fbc7b736c25f07440d3"
+    },
+    {
+      "stage": 100,
+      "build": "battle-2026122701-w104",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "434ea55b77a3083603162a943ab0bed7b9a707ba8263dfa0eb2222d35b48d109"
+    },
+    {
+      "stage": 100,
+      "build": "gear-2026122701-w104",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "65e3f345e224039724d7aaa6e2ba7ecc8e5f733eb4c09a5d8897415f761f00bb"
+    },
+    {
+      "stage": 100,
+      "build": "optimize-2026122701-w104",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "ace2c7c90fe3ac57985f92159ba863e49d7963299dea2a3c4a6e3c40651c45e0"
+    },
+    {
+      "stage": 198,
+      "build": "balanced-2026122701-w390",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "37801fef8e3418734fee44f1fd60fe5985ca6aefe1d8a42393033c823117925e"
+    },
+    {
+      "stage": 198,
+      "build": "casual-2026122701-w390",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "bf3cc045368dd52e8f14da48ea27681b95b83194dd857745834710420044eb2b"
+    },
+    {
+      "stage": 198,
+      "build": "battle-2026122701-w390",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "36d1f4ac72830c5626ca89a71f758644be750322da4d42018eee33bb69af46b9"
+    },
+    {
+      "stage": 198,
+      "build": "gear-2026122701-w390",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "a8a9fe053c3042eea6a2b709b45daa869859be7f0ca95654cdc19a497e6a7f03"
+    },
+    {
+      "stage": 198,
+      "build": "optimize-2026122701-w390",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "9c8820114f7bff13410fe6c340ed7149bae0f3c08e80303c53d870d7d8f72fe5"
+    },
+    {
+      "stage": 200,
+      "build": "quality-0-ordinary",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "b1ff488012221853a9e5e7fd6bdbc7ba4294a3078c980590352cb07c9fbf4ce0"
+    },
+    {
+      "stage": 200,
+      "build": "quality-0-reasonable",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "5ab562b4172e75b455b1dcdb75bdb066820475c45fd8e515d67fa7616f2ae018"
+    },
+    {
+      "stage": 200,
+      "build": "quality-0-high",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "085d620628e720dc008aa2fbd1429df5fedf58fbb1aecd8a1dfd6bbca2cf880e"
+    },
+    {
+      "stage": 200,
+      "build": "quality-0-theory",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "4b791756a09dd19b70015db0d84149dcdcb90f97a610c3027b5d31f10f461a2c"
+    },
+    {
+      "stage": 198,
+      "build": "quality-1-ordinary",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "47505217a9b33b1105836de99c7ac6da4b81d2395b282261ed50a8258a9d3a1f"
+    },
+    {
+      "stage": 198,
+      "build": "quality-1-reasonable",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "f6bbe3c3275256b1dd6afb3325175f6618cb1dd7a0005a067c406cb61b0deb1e"
+    },
+    {
+      "stage": 198,
+      "build": "quality-1-high",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "c173da17216ff34710c6f7ebf6861b15e0bbeaa7eb4f6d62f5f115014d4ef57a"
+    },
+    {
+      "stage": 198,
+      "build": "quality-1-theory",
+      "seed": 2026122728,
+      "step": 0.0125,
+      "inputHash": "df82eec342b33a1e3bf4c68f9141adfbcd4bb5683aef8ce3f2dfe04b577bef30"
+    }
+  ],
+  "rules": "Same mature full-IV lawful skills, noncombat, 40 items; quality candidates sampled old sealed legal craft/wash rolls. Theoretical all-support upper bound is not sampled or observed ownership. Same battle seed within each gear group. Same week/policy comparison is lawful ownership not causal single-variable intervention; no historical win imported."
+}

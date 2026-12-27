@@ -1,0 +1,41 @@
+✔ all pinned formal stage data/80 enemy configurations and exact coverage (1.709176ms)
+✔ independent geometric interpolation for every actor across all 200 official stages (6739.243921ms)
+✔ reject corrupted roster, stage and authority params; independent debug precision only (16.516272ms)
+✔ all 248 damage tiers enter; pure heal, noncombat, fake stats and gear/items not eligible (12.341076ms)
+✔ official actual ranks witness/free activity/next-stage and no replay/seed override (21.917473ms)
+✔ loss, timeout, abandoned run and invalid terminal do not commit; debug has no storage path (48.916525ms)
+✔ win commits immediately once, concurrent duplicate victory is idempotent and first week immutable (25.548818ms)
+✔ transaction failure exposes no terminal result; retry commits exactly once and no partial progress (7.937273ms)
+✔ invalid sparse/rewound progress rejected; final stage unlocks line completion but no new mode or reward (57.549573ms)
+✔ debug enemy menu supports all 80 official identities, preserves formal stage wave structure and explicit isolation (1446.4598ms)
+✔ custom enemy IDs, legal slot/family/link restrictions, no raw attacks, no unlisted targets/hidden config (13.506952ms)
+real gate sample {"outcome":"win","time":51.3,"settlement":"committed","debug":"loss"}
+actual debug enemy samples {"enemy":"loss","boss":"win","skillRoots":152}
+✔ real core official bound entry, terminal authoritative result and atomic contract; debug remains isolated (6434.72433ms)
+✔ real same core receives explicit enemy customization; official and unmarked paths reject it (4114.742831ms)
+✔ render-frame budgets do not add authority events or alter state; 1/2/3 speed equivalent (483.980105ms)
+✔ same-timestamp drain completes mutual death before publication; terminal result loss (31.153497ms)
+✔ snapshot mutation cannot affect authority; pause means no advance; discard incomplete (13.57705ms)
+✔ event observers cannot mutate authority; explicit hpAfter, actual, exact actor source (124.682941ms)
+✔ 16D native reverse arrow: legacy forward-only geometry is a genuine miss, large silhouette contact is valid (9.451362ms)
+✔ terminal source contribution records only real roots/hits and is independent of observation (143.014054ms)
+✔ debug enemy substitution requires two explicit markers, canonical tier IDs, lawful slots, and immutable base catalog (135.105233ms)
+✔ single input and all block boundaries match native SHA-256 (187.281254ms)
+✔ view offset, strings, empty update, post-update mutation and finalized state (0.965921ms)
+✔ formal kernel/gate/catalog identity bytes unchanged; generated projection check passes (291.246167ms)
+✔ explicit matching visual markers only; formal gate and original engine unaffected (282.968111ms)
+✔ repeated lethal hits keep positive floor, normal raw/actual, legal hits and no death or fake healing (25.036404ms)
+✔ legal control and hit hooks still run; ordinary enemy death settles observation win and separate fingerprint (8.33492ms)
+✔ renderer gets calculated observation damage without changing formal actual amount (3.306718ms)
+✔ real Node worker RPC and direct observation agree; next formal session does not inherit immortality (516.55058ms)
+✔ eligible-budget pairs preserve exact geometric candidate order for arbitrary subsets (253.69173ms)
+✔ active index and historical target identity remain separate (8.442927ms)
+✔ 16D native 16A legitimate reverse path contact (additional fixture; original far-target test retained) (61.30518ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13560.006537

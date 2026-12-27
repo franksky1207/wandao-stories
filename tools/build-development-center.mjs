@@ -7,10 +7,10 @@ import { execFileSync } from 'node:child_process';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function arg(name) { const i=process.argv.indexOf('--'+name); return i<0?undefined:process.argv[i+1]; }
 const commit=arg('source-commit'),stage=arg('stage'),outArg=arg('out');
-if (!/^[a-f0-9]{40}$/.test(commit??'') || !['4A','4B','4C','7','8','AV2','AV4'].includes(stage) || !outArg) throw Error('Usage: node tools/build-development-center.mjs --source-commit <full sha> --stage 4A|4B|4C|7|8|AV2|AV4 --out <new empty dir>');
+if (!/^[a-f0-9]{40}$/.test(commit??'') || !['4A','4B','4C','7','8','AV2','AV4','HORDE'].includes(stage) || !outArg) throw Error('Usage: node tools/build-development-center.mjs --source-commit <full sha> --stage 4A|4B|4C|7|8|AV2|AV4|HORDE --out <new empty dir>');
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim();
 if(head!==commit)throw Error('Source checkout HEAD must match --source-commit');
-if(['AV2','AV4'].includes(stage))execFileSync(process.execPath,[path.join(ROOT,'tools/compile-visual-observation.mjs'),'--check'],{cwd:ROOT,stdio:'inherit'});
+if(['AV2','AV4','HORDE'].includes(stage))execFileSync(process.execPath,[path.join(ROOT,'tools/compile-visual-observation.mjs'),'--check'],{cwd:ROOT,stdio:'inherit'});
 if(execFileSync('git',['status','--porcelain','--untracked-files=all'],{cwd:ROOT,encoding:'utf8'}).trim())throw Error('Build from a clean, exact source checkout');
 const overlay=path.resolve(outArg),out=path.join(overlay,'test');
 if(overlay===ROOT || overlay.startsWith(ROOT+path.sep))throw Error('Output must be outside the source checkout');
@@ -54,7 +54,7 @@ async function copyRuntime(rel){
   await copyRuntime(dep);
  }
 }
-if(stage==='AV4')await copyRuntime('web/development-center/index.html');
+if(['AV4','HORDE'].includes(stage))await copyRuntime('web/development-center/index.html');
 else for(const rel of ['web/development-center','src/battle','src/audio','src/shared','src/game'])await copyTree(rel);
 await stat(path.join(out,'web/development-center/index.html'));
 const battleIndex=JSON.parse(await readFile(path.join(ROOT,'assets/battle/battle-index.json'),'utf8'));
@@ -62,14 +62,37 @@ const keys=['id','type','status','path','name','academy','style','gender','numbe
 const imageAssets=battleIndex.assets.map(a=>Object.fromEntries(keys.filter(k=>a[k]!==undefined).map(k=>[k,a[k]])));
 if(imageAssets.length!==342)throw Error('Formal battle asset count changed');
 await put('assets/battle/battle-index.json',{status:'發布用公開配置投影，原正式權威在 wandao-stories assets/battle/battle-index.json',assets:imageAssets});
+
+let formalReleaseSummary=null;
+if(stage==='AV4'&&codeFiles.has('web/development-center/horde-profiles.mjs'))throw Error('New horde workbench source requires --stage HORDE, not legacy AV4');
+if(stage==='HORDE'){
+ execFileSync(process.execPath,[path.join(ROOT,'web/development-center/tests/generate-horde-quick.mjs'),'--check'],{cwd:ROOT,stdio:'inherit'});
+ const [{formalStageConfig,listStages,buildFormalEncounter}, {HORDE_QUICK_PROFILES:quick}, {validateDebugBuild},{QUICK_OBSERVATION_PROFILES:historicalC}]=await Promise.all([
+  import(new URL('../src/battle/engine/formal-stages.mjs',import.meta.url).href),
+  import(new URL('../web/development-center/horde-profiles.mjs',import.meta.url).href),
+  import(new URL('../src/battle/engine/battle-gate.mjs',import.meta.url).href),
+  import(new URL('../web/development-center/quick-observation-profiles.mjs',import.meta.url).href)]);
+ const require=(ok,msg)=>{if(!ok)throw Error('HORDE publication rejected: '+msg);};
+ require(typeof formalStageConfig.version==='string'&&formalStageConfig.version.startsWith('off-campus-200-horde-')&&quick?.formalVersion===formalStageConfig.version,'formal authority / quick evidence version mismatch, no fallback to historical C');
+ // Reuse the live workbench validation too; missing provenance, invalid seed,
+ // illegal builds and absent losses are not deployable.
+ await import(new URL('../web/development-center/battle-workshop.mjs',import.meta.url).href);
+ const stageList=listStages(),required=[1,5,25,50,75,100,125,150,175,198,200];
+ const oldInputs=new Set(Object.values(historicalC).map(p=>p.inputHash)),oldDigests=new Set(Object.values(historicalC).map(p=>p.authorityDigest));
+ require(required.every(n=>!oldInputs.has(quick.profiles[n].inputHash)&&!oldDigests.has(quick.profiles[n].authorityDigest)),'historical C battle win proof cannot be carried into the new formal stage library');
+ require(stageList.length===200&&stageList[0].plannedEnemies>=100&&stageList.at(-1).plannedEnemies>=800&&stageList.every(x=>x.plannedEnemies===buildFormalEncounter(x.stage).waves.reduce((n,w)=>n+w.actors.length,0)),'new formal 200-stage planned enemy counts not present');
+ require(required.every(n=>{const row=quick.profiles[n];const valid=validateDebugBuild(row.player);return valid.ok&&valid.eligible&&row.stage===n&&row.outcome==='win';}),'11 same-version legal representative configurations required');
+ require(quick.insufficient.stage===1&&validateDebugBuild(quick.insufficient.player).eligible&&quick.insufficient.kills>0&&['loss','timeout'].includes(quick.insufficient.outcome),'legal insufficient-build clear-and-fail evidence required');
+ formalReleaseSummary={formalVersion:formalStageConfig.version,stages:stageList.length,plannedEnemies:stageList.reduce((n,x)=>n+x.plannedEnemies,0),quickStages:required.map(n=>({stage:n,plannedEnemies:stageList[n-1].plannedEnemies,sourceWeek:quick.profiles[n].sourceWeek})),initialInsufficient:{stage:1,seed:quick.insufficient.seed,sourceWeek:quick.insufficient.sourceWeek,outcome:quick.insufficient.outcome,kills:quick.insufficient.kills}};
+}
 const music=JSON.parse(await readFile(path.join(ROOT,'assets/music/music-index.json'),'utf8'));
 const effects=JSON.parse(await readFile(path.join(ROOT,'assets/battle/effects/index.json'),'utf8'));
 let deploymentAssetSummary=null;
-if(stage==='AV4'){
+if(['AV4','HORDE'].includes(stage)){
  const sfx=JSON.parse(await readFile(path.join(ROOT,'assets/sound-effects/sound-index.json'),'utf8'));
  const formalManifest=JSON.parse(await readFile(path.join(ROOT,'assets/manifest.json'),'utf8'));
  const atlas=effects.runtimeAtlas;
- const assert=(ok,detail)=>{if(!ok)throw Error('AV4 publication rejected: '+detail)};
+ const assert=(ok,detail)=>{if(!ok)throw Error('Formal AV publication rejected: '+detail)};
  const sha=b=>createHash('sha256').update(b).digest('hex');
  const safe=p=>typeof p==='string' && /^assets\/[A-Za-z0-9_./-]+$/.test(p) && !p.split('/').some(x=>!x||x==='.'||x==='..') && !/(?:^|\/)(?:raw|originals|research|evidence|private|candidates)(?:\/|$)/i.test(p);
  const sum=records=>records.reduce((n,r)=>n+r.bytes,0);
@@ -156,7 +179,7 @@ if(stage==='AV4'){
  }
  assert(segments===829&&audioSegments===829&&audioRequirements.size===369&&mappedSounds.size===123,'829 segments / 369 audio requirements / 123 sounds');
  const fields=(o,ks)=>Object.fromEntries(ks.filter(k=>o[k]!==undefined).map(k=>[k,o[k]]));
- const publicEffects={status:'AV4 formal runtime projection; original files remain at pinned main SHA',schemaVersion:effects.schemaVersion,
+ const publicEffects={status:'Formal runtime projection; original files remain at pinned main SHA',schemaVersion:effects.schemaVersion,
   assets:effects.assets.map(a=>({...fields(a,['id','name','mode','display_px','source_frames','anchor','quality','rotationMode','persistentActor','animationGroups']),
    frames:a.frames.map(f=>fields(f,['path','width','height','anchor','actualVisibleBounds','visibleBounds','sha256','bytes']))})),
   // Historical stage3 coverage metadata only as the currently required runtime interface:
@@ -180,7 +203,7 @@ if(stage==='AV4'){
  try {const proto=JSON.parse(await readFile(path.join(ROOT,'assets/sound-effects/prototype/prototype-index.json'),'utf8'));await put('assets/sound-effects/prototype/prototype-index.json',proto)}
  catch(e){if(e.code!=='ENOENT')throw e;if(stage==='AV2')throw Error('Missing required AV2 prototype index');}
 }
-const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版'};
+const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
 await put('index.html','<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=web/development-center/"><title>萬道學園｜開發測試中心</title><body style="background:#131820;color:#eae9dc;font-family:system-ui;padding:2rem"><h1>萬道學園｜開發測試中心</h1><p><a style="color:#88dce0" href="web/development-center/">進入開發測試中心</a></p></body></html>');
 const records=[];async function walk(rel=''){for(const e of await readdir(path.join(out,rel),{withFileTypes:true})){const r=path.posix.join(rel,e.name);if(e.isDirectory())await walk(r);else {const b=await readFile(path.join(out,r));records.push({path:r,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}}}

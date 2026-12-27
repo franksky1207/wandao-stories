@@ -21,7 +21,12 @@ function getReleaseInfo(){
     if(!window.WANDAO_ASSET_BASE&&releaseInfo.assetBase)assetBase=new URL(releaseInfo.assetBase,repoBase).href;
     let stamp=releaseInfo.commit || releaseInfo.sourceCommit || releaseInfo.sha || '';
     $('version-label').textContent=stamp?('版本 '+String(stamp).slice(0,7)):'開發測試版';
-    if(releaseInfo.stage){for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent='戰鬥演出重建・第四階段';}
+    if(releaseInfo.stage){
+      const horde=releaseInfo.stage==='HORDE',label=horde?'大規模校外對戰・新版200關':releaseInfo.stage==='AV4'?'戰鬥演出重建・第四階段':'校外對戰・開發測試';
+      for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent=label;
+      for(const x of document.querySelectorAll('[data-release-title]'))x.textContent='目前階段：'+label;
+      if(horde)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='新版正式200關、同版合法代表養成及第1關不足養成體驗均已接入。正式玩家存檔仍隔離，等待使用者遊玩驗收；手機真機及Safari相容性不冒稱已通過。';
+    }
     $('version-label').title=stamp?('來源提交 '+stamp+(releaseInfo.publishedAt?' · '+releaseInfo.publishedAt:'')):'本地開發環境';
     return releaseInfo;
   });

@@ -6,8 +6,8 @@ import {simulateBattle as official} from '../../../../../src/battle/engine/model
 import {formalParams,buildFormalEncounter,formalStageConfig} from '../../../../../src/battle/engine/formal-stages.mjs';
 const builds=JSON.parse(fs.readFileSync(new URL('../career/ownership-builds.json',import.meta.url))),c=candidate('BplusMicro');
 const output=new URL('./model-result.json',import.meta.url);
-const out={version:formalStageConfig.version,scope:'actual simulations independent of A/B candidate design: fixed formal .0125 with legal growth witness, paired .025 low/near decisions; exact research/formal outcomes and legacy-independent seed runs',rows:[]};
-const tests=[
+const out=process.argv.includes('--append-growth')?JSON.parse(fs.readFileSync(output)): {version:formalStageConfig.version,scope:'actual simulations independent of A/B candidate design: fixed formal .0125 with legal growth witness, paired .025 low/near decisions; exact research/formal outcomes and legacy-independent seed runs',rows:[]};
+const tests=process.argv.includes('--append-growth')?[{stage:1,build:'balanced-2026122702-w52',seed:2026122789,step:.0125}]:[
  {stage:1,build:'balanced-2026122702-first-eligible',seed:2026122789,step:.0125},
  {stage:1,build:'story-2026122702-first-eligible',seed:2026122789,step:.0125},
  {stage:1,build:'gear-2026122702-w13',seed:2026122789,step:.0125},

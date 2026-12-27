@@ -1,0 +1,816 @@
+{
+  "browser": "151.0.7922.34",
+  "scope": "Real Chromium; software GPU; desktop and synthetic portrait/landscape viewports; not physical phone, human listening or Safari.",
+  "entry": "http://127.0.0.1:35487/web/development-center/",
+  "historical": false,
+  "checks": [
+    {
+      "label": "desktop 初始正式來源與預設不死",
+      "ok": true,
+      "details": {
+        "running": false,
+        "done": false,
+        "paused": false,
+        "pausing": false,
+        "error": null,
+        "stage": 1,
+        "quickObservation": true,
+        "quickPreset": true,
+        "quickInsufficient": false,
+        "activeQuickMode": null,
+        "formalVersion": "off-campus-200-horde-20261228",
+        "audio": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.55,
+          "sfxVolume": 0.55,
+          "position": 0,
+          "duration": 0,
+          "unlocked": false,
+          "activeVoices": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "sfxCache": 0,
+            "musicCache": 0,
+            "ducking": false
+          }
+        },
+        "costs": null,
+        "counts": {
+          "planned": "—",
+          "spawned": "—",
+          "killed": "—",
+          "remaining": "—",
+          "alive": "—"
+        },
+        "snapshot": null,
+        "result": null
+      }
+    },
+    {
+      "label": "desktop 主操作區完整無橫向溢出",
+      "ok": true,
+      "details": {
+        "width": 1366,
+        "height": 900,
+        "scrollWidth": 1366,
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "start": {
+          "x": 285.515625,
+          "y": 598.46875,
+          "width": 119.125,
+          "height": 40.390625,
+          "top": 598.46875,
+          "right": 404.640625,
+          "bottom": 638.859375,
+          "left": 285.515625
+        },
+        "advanced": true
+      }
+    },
+    {
+      "label": "desktop 快速正常不含不死、不暴露進階",
+      "ok": true,
+      "details": {
+        "running": false,
+        "done": false,
+        "paused": false,
+        "pausing": false,
+        "error": null,
+        "stage": 198,
+        "quickObservation": false,
+        "quickPreset": true,
+        "quickInsufficient": false,
+        "activeQuickMode": null,
+        "formalVersion": "off-campus-200-horde-20261228",
+        "audio": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.55,
+          "sfxVolume": 0.55,
+          "position": 0,
+          "duration": 0,
+          "unlocked": false,
+          "activeVoices": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "sfxCache": 0,
+            "musicCache": 0,
+            "ducking": false
+          }
+        },
+        "costs": null,
+        "counts": {
+          "planned": "—",
+          "spawned": "—",
+          "killed": "—",
+          "remaining": "—",
+          "alive": "—"
+        },
+        "snapshot": null,
+        "result": null
+      }
+    },
+    {
+      "label": "desktop 同版配置摘要和預定規模",
+      "ok": true,
+      "details": {
+        "profileText": "第520週・均衡型合法養成快照｜技能 IV階 64種｜道具 40件｜武器／防具／飾品 IV階／IV階／IV階。",
+        "stageText": "一般關 · 預定敵人 1486 位 · 83 波 · 268 秒上限"
+      }
+    },
+    {
+      "label": "desktop 不足養成模式第1關正常死亡",
+      "ok": true,
+      "details": {
+        "running": false,
+        "done": false,
+        "paused": false,
+        "pausing": false,
+        "error": null,
+        "stage": 1,
+        "quickObservation": false,
+        "quickPreset": true,
+        "quickInsufficient": true,
+        "activeQuickMode": null,
+        "formalVersion": "off-campus-200-horde-20261228",
+        "audio": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.55,
+          "sfxVolume": 0.55,
+          "position": 0,
+          "duration": 0,
+          "unlocked": false,
+          "activeVoices": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "sfxCache": 0,
+            "musicCache": 0,
+            "ducking": false
+          }
+        },
+        "costs": null,
+        "counts": {
+          "planned": "—",
+          "spawned": "—",
+          "killed": "—",
+          "remaining": "—",
+          "alive": "—"
+        },
+        "snapshot": null,
+        "result": null
+      }
+    },
+    {
+      "label": "desktop 進階可測全部200關，不限代表關",
+      "ok": true,
+      "details": {
+        "running": false,
+        "done": false,
+        "paused": false,
+        "pausing": false,
+        "error": null,
+        "stage": 2,
+        "quickObservation": false,
+        "quickPreset": false,
+        "quickInsufficient": false,
+        "activeQuickMode": null,
+        "formalVersion": "off-campus-200-horde-20261228",
+        "audio": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.55,
+          "sfxVolume": 0.55,
+          "position": 0,
+          "duration": 0,
+          "unlocked": false,
+          "activeVoices": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "sfxCache": 0,
+            "musicCache": 0,
+            "ducking": false
+          }
+        },
+        "costs": null,
+        "counts": {
+          "planned": "—",
+          "spawned": "—",
+          "killed": "—",
+          "remaining": "—",
+          "alive": "—"
+        },
+        "snapshot": null,
+        "result": null
+      }
+    },
+    {
+      "label": "desktop 實戰正式素材正方形與無橫向溢出",
+      "ok": true,
+      "details": {
+        "width": 1366,
+        "height": 900,
+        "scrollWidth": 1366,
+        "canvas": {
+          "x": 341.5,
+          "y": 120.515625,
+          "width": 608,
+          "height": 608,
+          "top": 120.515625,
+          "right": 949.5,
+          "bottom": 728.515625,
+          "left": 341.5
+        },
+        "start": {
+          "x": 285.515625,
+          "y": 2.796875,
+          "width": 101.984375,
+          "height": 40.390625,
+          "top": 2.796875,
+          "right": 387.5,
+          "bottom": 43.1875,
+          "left": 285.515625
+        },
+        "advanced": true
+      }
+    },
+    {
+      "label": "desktop 實際計數 planned",
+      "ok": true,
+      "details": {
+        "planned": "220",
+        "spawned": "11",
+        "killed": "2",
+        "remaining": "218",
+        "alive": "9"
+      }
+    },
+    {
+      "label": "desktop 實際計數 spawned",
+      "ok": true,
+      "details": {
+        "planned": "220",
+        "spawned": "11",
+        "killed": "2",
+        "remaining": "218",
+        "alive": "9"
+      }
+    },
+    {
+      "label": "desktop 實際計數 killed",
+      "ok": true,
+      "details": {
+        "planned": "220",
+        "spawned": "11",
+        "killed": "2",
+        "remaining": "218",
+        "alive": "9"
+      }
+    },
+    {
+      "label": "desktop 實際計數 remaining",
+      "ok": true,
+      "details": {
+        "planned": "220",
+        "spawned": "11",
+        "killed": "2",
+        "remaining": "218",
+        "alive": "9"
+      }
+    },
+    {
+      "label": "desktop 實際計數 alive",
+      "ok": true,
+      "details": {
+        "planned": "220",
+        "spawned": "11",
+        "killed": "2",
+        "remaining": "218",
+        "alive": "9"
+      }
+    },
+    {
+      "label": "desktop 暫停權威時間凍結",
+      "ok": true,
+      "details": {
+        "time": 4.1625,
+        "counts": {
+          "planned": 220,
+          "spawned": 22,
+          "killed": 2,
+          "spawnedWaves": 3
+        }
+      }
+    },
+    {
+      "label": "desktop 真實正常權威終局",
+      "ok": true,
+      "details": {
+        "running": false,
+        "done": true,
+        "paused": false,
+        "pausing": false,
+        "error": null,
+        "stage": 1,
+        "quickObservation": false,
+        "quickPreset": true,
+        "quickInsufficient": true,
+        "activeQuickMode": "insufficient",
+        "formalVersion": "off-campus-200-horde-20261228",
+        "stats": {
+          "playing": false,
+          "paused": false,
+          "completed": false,
+          "time": 30.0375,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 80,
+          "activeDecorations": 0,
+          "visibleNumbers": 1,
+          "eventsRendered": 2004,
+          "peakEffects": 80,
+          "peakDecorations": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 4,
+          "cacheLimit": 24,
+          "spriteMapped": 12278,
+          "spriteRendered": 13206,
+          "spritePending": 0,
+          "legacyRendered": 0,
+          "denseVisualMerges": {
+            "hit": 0,
+            "heal": 0
+          },
+          "denseGroundLayerMerges": 0,
+          "spriteBackend": {
+            "backend": "canvas2d",
+            "sprites": 89,
+            "drawCalls": 89,
+            "atlasPages": 0,
+            "textureBytes": 0,
+            "uploads": 0,
+            "fallbacks": 0,
+            "adaptiveCanvas": true,
+            "error": null
+          },
+          "atlas": {
+            "requests": 12,
+            "loads": 7,
+            "pageLoads": 7,
+            "frameLoads": 0,
+            "evictions": 0,
+            "pageEvictions": 0,
+            "frameEvictions": 0,
+            "failures": 0,
+            "pressure": 0,
+            "hits": 5846,
+            "misses": 0,
+            "decodedSourceBytes": 2810186,
+            "pageSourceBytes": 2810186,
+            "frameSourceBytes": 0,
+            "fetchCalls": 7,
+            "fetchedBlobBytes": 2810186,
+            "blobHits": 0,
+            "blobEvictions": 0,
+            "peakBlobBytes": 2810186,
+            "peakDecodedBytes": 25116864,
+            "peakPages": 7,
+            "peakFrames": 0,
+            "hybridTransitions": 0,
+            "bytesFetched": 2810186,
+            "residentPages": 7,
+            "residentFrames": 0,
+            "inflightPages": 0,
+            "inflightFrames": 0,
+            "queuedPages": 0,
+            "queuedFrames": 0,
+            "failedPages": 0,
+            "failedFrames": 0,
+            "decodedBytes": 25116864,
+            "reservedDecodedBytes": 25116864,
+            "maxDecodedBytes": 67108864,
+            "maxPages": 16,
+            "maxFrames": 384,
+            "compressedBlobBytes": 2810186,
+            "compressedBlobCount": 7,
+            "maxBlobBytes": 33554432,
+            "hybrid": false,
+            "hybridReason": null
+          },
+          "formalVisual": true,
+          "spriteAssetIds": [
+            "fx-global-dust-puff",
+            "fx-global-cast-glint",
+            "fx-37-A-impact",
+            "fx-32-B-noteend",
+            "fx-global-impact-soft",
+            "fx-global-death-dust",
+            "fx-25-A-cast",
+            "fx-25-A-scan-arc",
+            "fx-25-A-hit"
+          ],
+          "spritePhases": [
+            "|spawn|*",
+            "37A-I|cast|*",
+            "32B-I|cast|*",
+            "37A-I|segment|0",
+            "37A-I|hit|0",
+            "32B-I|segment|0",
+            "32B-I|hit|0",
+            "25A-I|death|*",
+            "|cast|*",
+            "|hit|*",
+            "25A-I|cast|*",
+            "25A-I|segment|0",
+            "25A-I|hit|0",
+            "|death|*"
+          ],
+          "legacyPhases": [],
+          "visualMode": "rebuild"
+        },
+        "audio": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.55,
+          "sfxVolume": 0.55,
+          "position": 0,
+          "duration": 0,
+          "unlocked": true,
+          "activeVoices": 1,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "metrics": {
+            "requested": 3905,
+            "played": 354,
+            "merged": 3351,
+            "dropped": 200,
+            "failed": 0,
+            "peakVoices": 15,
+            "ducks": 127,
+            "cacheBytes": 33816528,
+            "errors": 0,
+            "routeCache": {
+              "hits": 1984,
+              "misses": 20,
+              "size": 20,
+              "limit": 8192
+            },
+            "sfxCache": 11,
+            "musicCache": 1,
+            "ducking": true
+          }
+        },
+        "costs": {
+          "frames": 672,
+          "authorityMs": 5619.800000000279,
+          "ipcWaitMs": 3953.499999999767,
+          "rafIdleMs": 17395.699999998556,
+          "presentationMs": 3467.5000000006985,
+          "domMs": 260.90000000060536,
+          "maxBacklog": 1.2447019999999682,
+          "samples": 670,
+          "frameIntervalP50Ms": 16.700000000000728,
+          "frameIntervalP95Ms": 100,
+          "frameIntervalMaxMs": 1950
+        },
+        "counts": {
+          "planned": "220",
+          "spawned": "143",
+          "killed": "32",
+          "remaining": "188",
+          "alive": "111"
+        },
+        "snapshot": {
+          "time": 30.0375,
+          "counts": {
+            "planned": 220,
+            "spawned": 143,
+            "killed": 32,
+            "spawnedWaves": 22
+          }
+        },
+        "result": {
+          "time": 30.0375,
+          "outcome": "loss",
+          "reason": "player-dead",
+          "counts": {
+            "planned": 220,
+            "spawned": 143,
+            "killed": 32,
+            "spawnedWaves": 22
+          },
+          "digest": "5dbe407c114eef904ca7bcc1549bc7850d2a9943522b9358f7a6fc5dc4dbd7f7"
+        }
+      }
+    },
+    {
+      "label": "不足養成真實敗且殺怪",
+      "ok": true,
+      "details": {
+        "running": false,
+        "done": true,
+        "paused": false,
+        "pausing": false,
+        "error": null,
+        "stage": 1,
+        "quickObservation": false,
+        "quickPreset": true,
+        "quickInsufficient": true,
+        "activeQuickMode": "insufficient",
+        "formalVersion": "off-campus-200-horde-20261228",
+        "stats": {
+          "playing": false,
+          "paused": false,
+          "completed": false,
+          "time": 30.0375,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 80,
+          "activeDecorations": 0,
+          "visibleNumbers": 1,
+          "eventsRendered": 2004,
+          "peakEffects": 80,
+          "peakDecorations": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 4,
+          "cacheLimit": 24,
+          "spriteMapped": 12278,
+          "spriteRendered": 13206,
+          "spritePending": 0,
+          "legacyRendered": 0,
+          "denseVisualMerges": {
+            "hit": 0,
+            "heal": 0
+          },
+          "denseGroundLayerMerges": 0,
+          "spriteBackend": {
+            "backend": "canvas2d",
+            "sprites": 89,
+            "drawCalls": 89,
+            "atlasPages": 0,
+            "textureBytes": 0,
+            "uploads": 0,
+            "fallbacks": 0,
+            "adaptiveCanvas": true,
+            "error": null
+          },
+          "atlas": {
+            "requests": 12,
+            "loads": 7,
+            "pageLoads": 7,
+            "frameLoads": 0,
+            "evictions": 0,
+            "pageEvictions": 0,
+            "frameEvictions": 0,
+            "failures": 0,
+            "pressure": 0,
+            "hits": 5846,
+            "misses": 0,
+            "decodedSourceBytes": 2810186,
+            "pageSourceBytes": 2810186,
+            "frameSourceBytes": 0,
+            "fetchCalls": 7,
+            "fetchedBlobBytes": 2810186,
+            "blobHits": 0,
+            "blobEvictions": 0,
+            "peakBlobBytes": 2810186,
+            "peakDecodedBytes": 25116864,
+            "peakPages": 7,
+            "peakFrames": 0,
+            "hybridTransitions": 0,
+            "bytesFetched": 2810186,
+            "residentPages": 7,
+            "residentFrames": 0,
+            "inflightPages": 0,
+            "inflightFrames": 0,
+            "queuedPages": 0,
+            "queuedFrames": 0,
+            "failedPages": 0,
+            "failedFrames": 0,
+            "decodedBytes": 25116864,
+            "reservedDecodedBytes": 25116864,
+            "maxDecodedBytes": 67108864,
+            "maxPages": 16,
+            "maxFrames": 384,
+            "compressedBlobBytes": 2810186,
+            "compressedBlobCount": 7,
+            "maxBlobBytes": 33554432,
+            "hybrid": false,
+            "hybridReason": null
+          },
+          "formalVisual": true,
+          "spriteAssetIds": [
+            "fx-global-dust-puff",
+            "fx-global-cast-glint",
+            "fx-37-A-impact",
+            "fx-32-B-noteend",
+            "fx-global-impact-soft",
+            "fx-global-death-dust",
+            "fx-25-A-cast",
+            "fx-25-A-scan-arc",
+            "fx-25-A-hit"
+          ],
+          "spritePhases": [
+            "|spawn|*",
+            "37A-I|cast|*",
+            "32B-I|cast|*",
+            "37A-I|segment|0",
+            "37A-I|hit|0",
+            "32B-I|segment|0",
+            "32B-I|hit|0",
+            "25A-I|death|*",
+            "|cast|*",
+            "|hit|*",
+            "25A-I|cast|*",
+            "25A-I|segment|0",
+            "25A-I|hit|0",
+            "|death|*"
+          ],
+          "legacyPhases": [],
+          "visualMode": "rebuild"
+        },
+        "audio": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.55,
+          "sfxVolume": 0.55,
+          "position": 0,
+          "duration": 0,
+          "unlocked": true,
+          "activeVoices": 1,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "metrics": {
+            "requested": 3905,
+            "played": 354,
+            "merged": 3351,
+            "dropped": 200,
+            "failed": 0,
+            "peakVoices": 15,
+            "ducks": 127,
+            "cacheBytes": 33816528,
+            "errors": 0,
+            "routeCache": {
+              "hits": 1984,
+              "misses": 20,
+              "size": 20,
+              "limit": 8192
+            },
+            "sfxCache": 11,
+            "musicCache": 1,
+            "ducking": true
+          }
+        },
+        "costs": {
+          "frames": 672,
+          "authorityMs": 5619.800000000279,
+          "ipcWaitMs": 3953.499999999767,
+          "rafIdleMs": 17395.699999998556,
+          "presentationMs": 3467.5000000006985,
+          "domMs": 260.90000000060536,
+          "maxBacklog": 1.2447019999999682,
+          "samples": 670,
+          "frameIntervalP50Ms": 16.700000000000728,
+          "frameIntervalP95Ms": 100,
+          "frameIntervalMaxMs": 1950
+        },
+        "counts": {
+          "planned": "220",
+          "spawned": "143",
+          "killed": "32",
+          "remaining": "188",
+          "alive": "111"
+        },
+        "snapshot": {
+          "time": 30.0375,
+          "counts": {
+            "planned": 220,
+            "spawned": 143,
+            "killed": 32,
+            "spawnedWaves": 22
+          }
+        },
+        "result": {
+          "time": 30.0375,
+          "outcome": "loss",
+          "reason": "player-dead",
+          "counts": {
+            "planned": 220,
+            "spawned": 143,
+            "killed": 32,
+            "spawnedWaves": 22
+          },
+          "digest": "5dbe407c114eef904ca7bcc1549bc7850d2a9943522b9358f7a6fc5dc4dbd7f7"
+        }
+      }
+    }
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "failed": [],
+  "shots": [
+    "desktop-setup",
+    "desktop-combat"
+  ],
+  "error": "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\n    at shot (/workspace/scratch/8b2e2125c72e/wandao-dev/horde/web/development-center/tests/horde-ui-browser.cjs:26:43)\n    at /workspace/scratch/8b2e2125c72e/wandao-dev/horde/web/development-center/tests/horde-ui-browser.cjs:65:12"
+}

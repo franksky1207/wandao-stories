@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {FORMAL_AUDIO_MAP,GLOBAL_AUDIO_MAP} from './formal-audio-map.generated.mjs';
-import {mapFormalAudioEvent,movementCues} from './formal-event-audio.mjs';
+import {mapFormalAudioEvent,movementCues,createFormalAudioResolver} from './formal-event-audio.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../../'+p,import.meta.url)));
 const index=read('assets/sound-effects/sound-index.json'),sounds=new Map(index.sounds.map(s=>[s.id,s]));
 assert.equal(sounds.size,123);assert.equal(Object.keys(FORMAL_AUDIO_MAP).length,296);
@@ -53,3 +53,11 @@ for(const [id,row] of Object.entries(FORMAL_AUDIO_MAP)){
  for(const e of representative){checked++;const a=mapFormalAudioEvent({...e,effectId:id});if(a.length)nonempty++;for(const s of a)assert.ok(sounds.has(s.id),id+' '+s.id)}
 }
 console.log(JSON.stringify({effects:296,sourceSegments:829,requirements:369,sounds:123,sourceRefs:mapIds.size,structuralEventCases:checked,nonempty}));
+
+const resolver=createFormalAudioResolver({limit:64});let checkedCache=0;
+for(const [effectId,row] of Object.entries(FORMAL_AUDIO_MAP)){
+ const es=[{type:'cast'},...row.segments.flatMap(([i,kind])=>[{type:'segment',kind,segmentIndex:i},{type:'hit',kind,segmentIndex:i,amount:3,targetKind:'enemy'},{type:'hit',kind,segmentIndex:i,amount:9,targetKind:'player',targetId:'player',hpAfter:10,maxHp:100,critical:true},{type:'heal',kind,segmentIndex:i,amount:2},{type:'control',kind,segmentIndex:i,accepted:true},{type:'control',kind,segmentIndex:i,accepted:false,reason:'immune'}])];
+ for(const e of es){const x={...e,effectId};for(let i=0;i<2;i++){assert.deepEqual(resolver.resolve(x),mapFormalAudioEvent(x));checkedCache++;}}
+}
+assert.ok(resolver.getStats().size<=64);assert.ok(resolver.getStats().hits>0);resolver.clear();assert.equal(resolver.getStats().size,0);
+console.log('PASS bounded memoized route vs direct mapper',checkedCache);

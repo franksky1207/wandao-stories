@@ -1,6 +1,6 @@
 # 正式規格與決策索引
 
-**現行施工｜校外對戰大規模200關重建：** [唯一進度](../research/balance-model/off-campus-v2/horde-rebuild/README.md)，23:42授權全量研究、正式接線、獨審、公開發布；現有C持續運作至新版驗證。
+**現行施工｜校外對戰大規模200關重建：** [唯一進度](../research/balance-model/off-campus-v2/horde-rebuild/README.md)，23:42授權全量研究、正式接線、獨審、公開發布；公開版仍為舊C直至新版驗收部署；main已選定新版正式接線。
 
 **戰鬥視聽重建第四階段正式結案（2026-12-27 23:42）**：[整合與驗收](../research/art/battle-av-rebuild/STAGE4.md)，外部複核及使用者裁決階段A。使用者桌機198關33秒、200關82秒，視聽可接受，高密效能改評B；原軟體GPU C證據保留。真機、Safari與新敵軍規模待驗。
 

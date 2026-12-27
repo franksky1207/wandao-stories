@@ -85,3 +85,40 @@ test('formal preloading signals total mapped page demand but requests only bound
  assert.deepEqual(hint,{pages:12,decodedBytes:12*1024*1024*4});
  assert.equal(requests.length,6);
 });
+
+test('density coalesces only near-identical decorative contacts; actual HP, summed numbers and all protected geometry/casts/deaths remain',async()=>{
+ const {r}=mk();await r.setScene({...scene,actors:[...scene.actors,{id:'king',kind:'boss',team:'enemy',x:.5,y:.4,hp:100,maxHp:100}]});
+ r.formalVisual=true;r._loadSprite=()=>{};
+ for(let i=0;i<100;i++)r.push({type:'segment',t:0,actorId:'p',rootId:'seg'+i,effectId:'01A-I',geometry:line});
+ assert.equal(r.effects.length,100);
+ const hit={type:'hit',effectId:'01A-I',actorId:'p',rootId:'r',segmentIndex:0,targetId:'e',point:{x:.4,y:.3},t:0,amount:2,hpAfter:98};
+ r.push(hit);r.time=.05;r.push({...hit,t:.05,hpAfter:96});
+ assert.equal(r.numbers[0].amount,4);assert.equal(r.actors.get('e').hp,96);assert.equal(r.effects.filter(x=>x.type==='hit').length,1);
+ const variants=[{critical:true},{major:true},{rootId:'other'},{targetId:'king'},{targetId:'p'},{point:{x:.405,y:.3}},{segmentIndex:1}];
+ for(const v of variants)r.push({...hit,t:.05,...v});
+ assert.equal(r.effects.filter(x=>x.type==='hit').length,8);
+ const heal={type:'heal',effectId:'09A-I',actorId:'p',targetId:'p',rootId:'heal1',point:{x:.5,y:.85},amount:1,hpAfter:91,t:.05};
+ r.push(heal);r.time=.08;r.push({...heal,t:.08,hpAfter:92});
+ assert.equal(r.actors.get('p').hp,92);assert.equal(r.numbers.find(x=>x.type==='heal').amount,2);
+ r.push({type:'cast',effectId:'01A-I',actorId:'p',rootId:'r',t:.08});r.push({type:'death',targetId:'king',t:.08});r.push({type:'control',actorId:'p',targetId:'e',accepted:true,kind:'freeze',t:.08,duration:.4});
+ assert.equal(r.effects.filter(x=>x.type==='segment').length,100);
+ assert.deepEqual(r.getStats().denseVisualMerges,{hit:1,heal:1});assert.equal(r.effects.filter(x=>x.type==='heal').length,1);
+ assert.equal(r.eventsRendered,100+2+variants.length+2+3);assert.ok(r.effects.some(x=>x.type==='death'));assert.ok(r.effects.some(x=>x.type==='cast'));assert.ok(r.effects.some(x=>x.type==='control'));assert.equal(hit.amount,2);
+});
+
+test('out-of-order standalone number event retains reverse-scan equivalence and clear resets index',async()=>{
+ const {r}=mk();await r.setScene(scene);r.time=1;
+ for(const [t,amount] of [[.5,3],[.2,2],[.6,5]])r.push({type:'hit',targetId:'e',amount,t,point:{x:.4,y:.3}});
+ assert.equal(r.numbers[0].amount,8);assert.equal(r.numbers[1].amount,2);
+ r.clear();r.push({type:'hit',amount:1,targetId:'e',t:0,point:{x:.4,y:.3}});assert.equal(r.numbers.length,1);assert.equal(r.numbers[0].amount,1);
+});
+
+test('03D stationary slow reapplication follows authored one small continuous mark per actual root/target without dropping any authority event',async()=>{
+ const {r}=mk();await r.setScene(scene);r.formalVisual=true;r._loadSprite=()=>{};
+ const raw={type:'control',kind:'slow',accepted:true,effectId:'03D',actorId:'p',targetId:'e',segmentIndex:0,rootId:'periodic:03D:p:2',duration:.5};
+ for(let i=0;i<41;i++){let t=i*.0125,point={x:.4+i*.0001,y:.3};r.time=t;r.update(0);r.push({...raw,t,point,from:point,to:point,moved:0});}
+ assert.equal(r.eventsRendered,41);assert.equal(r.statusVisualRefreshes,40);assert.equal(r.effects.length,1);assert.ok(r.effects[0].statusMarker);assert.equal(r.effects[0].until,1);assert.deepEqual(r.effects[0].point,{x:.404,y:.3});
+ let t=.5,point={x:.4,y:.3};r.push({...raw,t,point,from:point,to:point,rootId:'another'});r.push({...raw,t,point,from:point,to:{x:.5,y:.3},moved:.1});r.push({...raw,t,point,from:point,to:point,accepted:false,reason:'immune'});r.push({...raw,t,point,from:point,to:point,kind:'freeze'});
+ assert.equal(r.effects.length,5);assert.equal(r.eventsRendered,45);assert.equal(r.effects.filter(x=>x.statusMarker).length,2);
+ r.push({type:'death',targetId:'e',t:.5});r.update(0);assert.equal(r.effects.some(x=>x.statusMarker),false);
+});
