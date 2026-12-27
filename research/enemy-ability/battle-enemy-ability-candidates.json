@@ -213,7 +213,7 @@
           "name": "雙響飛片",
           "tier": "I",
           "source_researcher": "A",
-          "reason": "可見分拍擴散彈幕可呼應上述外觀／戰鬥特色；採I階的實際差異「單輪實體散片」，不為威脅排序擅增機制。",
+          "reason": "展翼對應單輪實體散片；I階只單輪，無第二節拍、副散片或無限散射。",
           "formal_effect": "單輪實體散片",
           "formal_source": "學院能力規模研究.md §4 L127（另§7、9）",
           "formal_target": "近靶方向開第一輪鐘響飛片，第二輪從固定副接力點交棒，兩輪彈幕直接打，不需前彈命中才發第二輪",
@@ -232,7 +232,7 @@
         }
       ],
       "items": [],
-      "identity": "四翼鈴蛾配兩個可見節拍的散片，沒有額外新彈數或無限散射。",
+      "identity": "四翼鈴蛾以單輪實體散片表現展翼；I階僅單輪，不提前採用II階副散片。",
       "links": "能力各自冷卻與施放，主動技能之間無額外因果或新連動。",
       "targets_triggers": "原基本攻擊保留；技能獨立於冷卻完成且符合條件時自動施放。以敵方自身屬性代入玩家公式基準，合法目標依施放者陣營。無旁靶自然終止或正式規定之原靶折衷，不虛構碰撞/觸發。逐能力正式條件及守門見技能與道具欄。",
       "adaptation": [
@@ -4062,7 +4062,7 @@
           "name": "終奏譜夾",
           "tier": null,
           "source_researcher": "A",
-          "reason": "搭配本配置的合法原技／來源，保留末拍／尾震的短斜音叉，撞到合法敵才開一次牆。兩技各自出音叉，沒有另一個學院狀態門檻。；不擴充關聯或新增觸發。",
+          "reason": "利用鐘殼與收音意象；只由合法末拍／尾震收音事件放音叉，實際接觸才開牆，與原生技能段獨立。",
           "formal_effect": "保留末拍／尾震的短斜音叉，撞到合法敵才開一次牆。兩技各自出音叉，沒有另一個學院狀態門檻。",
           "formal_source": "學院能力規模研究.md §6 L502（另§7、8、9）",
           "formal_target": "群追側翼、長線王可中；沒有接觸照樣落空，不以備援條硬補。",
@@ -4085,8 +4085,8 @@
           ]
         }
       ],
-      "identity": "弦月衣片兼具圓弧與鐘音，留影環掃、固定弦線、同心重拍構成圈／線兩個節奏；譜夾由32技能有效尾段後的音叉接觸決定，不重播原技。",
-      "links": "原技能／道具只有依正式原技、事件、合法目標的連動；其它技能保持獨立。",
+      "identity": "弦月鐘片搭配環掃、固定弦及同心重拍；32D讀合法收音事件產短斜音叉，音叉實際碰觸合法靶才開一次牆，不要求原技能先命中。",
+      "links": "32D只讀相關音技合法末拍／尾震收音事件；音叉實際接觸合法靶後開一次牆並終止，不重播、不新增先命中門檻。",
       "targets_triggers": "原基本攻擊保留；技能獨立於冷卻完成且符合條件時自動施放。以敵方自身屬性代入玩家公式基準，合法目標依施放者陣營。無旁靶自然終止或正式規定之原靶折衷，不虛構碰撞/觸發。逐能力正式條件及守門見技能與道具欄。",
       "adaptation": [
         "道具：只沿正式關聯或合法獨立事件，玩家原生來源條件是否可映射至敵方 actor-owner 留正式引擎補研；無合法來源就不觸發，終端傷不回生技能／道具。"
@@ -5358,9 +5358,9 @@
       ],
       "items": [],
       "identity": "後期深海棺影，折路與延爆",
-      "links": "技能各讀自身落點，不讓回刃重觸門；無死亡不傳鏈",
+      "links": "13A舟返與04A門擊各自合法結算；19A-II只烙印及按本階排定爆，不論是否擊倒均無III階傳爆。",
       "targets_triggers": "原基本攻擊保留；技能獨立於冷卻完成且符合條件時自動施放。以敵方自身屬性代入玩家公式基準，合法目標依施放者陣營。無旁靶自然終止或正式規定之原靶折衷，不虛構碰撞/觸發。逐能力正式條件及守門見技能與道具欄。",
-      "adaptation": "技能各讀自身落點，不讓回刃重觸門；無死亡不傳鏈；共用296資料的既有模組和音效，按實際施放者位置／陣營重新定向；不得添加敵方專屬效果。",
+      "adaptation": "技能各讀自身落點，不讓回刃重觸門；19A-II不具傳爆；共用296資料的既有模組和音效，按實際施放者位置／陣營重新定向；不得添加敵方專屬效果。",
       "risks": "實際出入口、返航與爆點在深色背景需要清楚；未封版敵傷與冷卻、基本攻擊與技能的時序，以及合法玩家受控範圍均須後續研究／引擎驗證。"
     },
     {
@@ -5670,7 +5670,7 @@
           "name": "四式重手",
           "tier": "III",
           "source_researcher": "B",
-          "reason": "直立厚甲四式拳法",
+          "reason": "正立鰭獸粗爪配拳、肘、轉腕切三段重手，III無IV尾掌。",
           "formal_effect": "追加轉腕切",
           "formal_source": "學院能力規模研究.md §4 L129（另§7、9）",
           "formal_target": "鎖最近威脅，按固定順序集中主靶",
@@ -7702,5 +7702,2473 @@
       "adaptation": "以實際施放者位置、陣營與合法目標重定向，禁止根／子段重入、無靶補必中、畫面判定及虛構位移。",
       "risks": "終盤多路徑、多落點及不同根同時施放，真實權威事件密度、碰撞、隊列、畫面音效、高倍速及存活條件待數值及引擎驗證。"
     }
-  ]
+  ],
+  "formal_field_note": "formal_target／formal_guard屬來源中的技能家族共用描述，不是本階解鎖清單；依formal_effect與前階合法繼承精確判定；若家族敘述含後階內容，不得提前執行。相對施放者的陣營適配待驗，原玩家專屬限制不得默認放寬。",
+  "distribution": {
+    "effect_usage": [
+      {
+        "id": "01A-I",
+        "name": "折線截擊",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-02"
+        ]
+      },
+      {
+        "id": "01A-II",
+        "name": "折線截擊",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "01A-III",
+        "name": "折線截擊",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "01A-IV",
+        "name": "折線截擊",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "01B-I",
+        "name": "遞推落印",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "01B-II",
+        "name": "遞推落印",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "01B-III",
+        "name": "遞推落印",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "01B-IV",
+        "name": "遞推落印",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-40"
+        ]
+      },
+      {
+        "id": "01D",
+        "name": "聚證圓規",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "02A-I",
+        "name": "近星巡軌",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-30",
+          "battle-enemy-03"
+        ]
+      },
+      {
+        "id": "02A-II",
+        "name": "近星巡軌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "02A-III",
+        "name": "近星巡軌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "02A-IV",
+        "name": "近星巡軌",
+        "category": "skill",
+        "count": 3,
+        "enemy_ids": [
+          "battle-boss-03",
+          "battle-boss-37",
+          "battle-boss-18"
+        ]
+      },
+      {
+        "id": "02D",
+        "name": "墜星盤",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-40"
+        ]
+      },
+      {
+        "id": "03A-I",
+        "name": "遲到之刃",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "03A-II",
+        "name": "遲到之刃",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-36"
+        ]
+      },
+      {
+        "id": "03A-III",
+        "name": "遲到之刃",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "03A-IV",
+        "name": "遲到之刃",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-09"
+        ]
+      },
+      {
+        "id": "03D",
+        "name": "緩刻懷錶",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "04A-I",
+        "name": "異口換軌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "04A-II",
+        "name": "異口換軌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-26"
+        ]
+      },
+      {
+        "id": "04A-III",
+        "name": "異口換軌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-22"
+        ]
+      },
+      {
+        "id": "04A-IV",
+        "name": "異口換軌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "04B-I",
+        "name": "對門重排",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "04B-II",
+        "name": "對門重排",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "04B-III",
+        "name": "對門重排",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "04B-IV",
+        "name": "對門重排",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "04D",
+        "name": "折路門楔",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-26"
+        ]
+      },
+      {
+        "id": "05A-I",
+        "name": "岩脈破土",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-01"
+        ]
+      },
+      {
+        "id": "05A-II",
+        "name": "岩脈破土",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-29",
+          "battle-boss-05"
+        ]
+      },
+      {
+        "id": "05A-III",
+        "name": "岩脈破土",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-09"
+        ]
+      },
+      {
+        "id": "05A-IV",
+        "name": "岩脈破土",
+        "category": "skill",
+        "count": 4,
+        "enemy_ids": [
+          "battle-boss-16",
+          "battle-boss-33",
+          "battle-boss-01",
+          "battle-boss-35"
+        ]
+      },
+      {
+        "id": "05D",
+        "name": "踏痕石",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "06A-I",
+        "name": "回潮牽引",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-08"
+        ]
+      },
+      {
+        "id": "06A-II",
+        "name": "回潮牽引",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-34"
+        ]
+      },
+      {
+        "id": "06A-III",
+        "name": "回潮牽引",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "06A-IV",
+        "name": "回潮牽引",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "06D",
+        "name": "撞潮浮標",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "07A-I",
+        "name": "風雷接枝",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "07A-II",
+        "name": "風雷接枝",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "07A-III",
+        "name": "風雷接枝",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-20"
+        ]
+      },
+      {
+        "id": "07A-IV",
+        "name": "風雷接枝",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-04"
+        ]
+      },
+      {
+        "id": "07B-I",
+        "name": "寒雲凝霜",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "07B-II",
+        "name": "寒雲凝霜",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "07B-III",
+        "name": "寒雲凝霜",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-16"
+        ]
+      },
+      {
+        "id": "07B-IV",
+        "name": "寒雲凝霜",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-37"
+        ]
+      },
+      {
+        "id": "07D",
+        "name": "電痕布袋",
+        "category": "item",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-16",
+          "battle-boss-37"
+        ]
+      },
+      {
+        "id": "08A-I",
+        "name": "折鏡流光",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "08A-II",
+        "name": "折鏡流光",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-03",
+          "battle-boss-11"
+        ]
+      },
+      {
+        "id": "08A-III",
+        "name": "折鏡流光",
+        "category": "skill",
+        "count": 3,
+        "enemy_ids": [
+          "battle-boss-30",
+          "battle-boss-26",
+          "battle-boss-13"
+        ]
+      },
+      {
+        "id": "08A-IV",
+        "name": "折鏡流光",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-07"
+        ]
+      },
+      {
+        "id": "08D",
+        "name": "照隙鏡",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "09A-I",
+        "name": "戰地急救",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-14"
+        ]
+      },
+      {
+        "id": "09A-II",
+        "name": "戰地急救",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "09A-III",
+        "name": "戰地急救",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "09A-IV",
+        "name": "戰地急救",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "09B-I",
+        "name": "外科光刀",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "09B-II",
+        "name": "外科光刀",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "09B-III",
+        "name": "外科光刀",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "09B-IV",
+        "name": "外科光刀",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "09D",
+        "name": "紅藍急救牌",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "10A-I",
+        "name": "巡獵伴獸",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-29"
+        ]
+      },
+      {
+        "id": "10A-II",
+        "name": "巡獵伴獸",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "10A-III",
+        "name": "巡獵伴獸",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "10A-IV",
+        "name": "巡獵伴獸",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "10D",
+        "name": "追獵哨",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "11A-I",
+        "name": "寄生孢潮",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-06"
+        ]
+      },
+      {
+        "id": "11A-II",
+        "name": "寄生孢潮",
+        "category": "skill",
+        "count": 3,
+        "enemy_ids": [
+          "battle-enemy-16",
+          "battle-boss-14",
+          "battle-boss-29"
+        ]
+      },
+      {
+        "id": "11A-III",
+        "name": "寄生孢潮",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-34",
+          "battle-boss-17"
+        ]
+      },
+      {
+        "id": "11A-IV",
+        "name": "寄生孢潮",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "11D",
+        "name": "護巢蜂牌",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "12A-I",
+        "name": "蔓根束地",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "12A-II",
+        "name": "蔓根束地",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "12A-III",
+        "name": "蔓根束地",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-17"
+        ]
+      },
+      {
+        "id": "12A-IV",
+        "name": "蔓根束地",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "12D",
+        "name": "蔓毒種莢",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-17"
+        ]
+      },
+      {
+        "id": "13A-I",
+        "name": "靈舟返航",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-11",
+          "battle-boss-08"
+        ]
+      },
+      {
+        "id": "13A-II",
+        "name": "靈舟返航",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-34"
+        ]
+      },
+      {
+        "id": "13A-III",
+        "name": "靈舟返航",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-22"
+        ]
+      },
+      {
+        "id": "13A-IV",
+        "name": "靈舟返航",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-37"
+        ]
+      },
+      {
+        "id": "13D",
+        "name": "養魂鈴",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "14A-I",
+        "name": "浮夢之床",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-17"
+        ]
+      },
+      {
+        "id": "14A-II",
+        "name": "浮夢之床",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-06"
+        ]
+      },
+      {
+        "id": "14A-III",
+        "name": "浮夢之床",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "14A-IV",
+        "name": "浮夢之床",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "14B-I",
+        "name": "夢醒巨偶",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "14B-II",
+        "name": "夢醒巨偶",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "14B-III",
+        "name": "夢醒巨偶",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "14B-IV",
+        "name": "夢醒巨偶",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "14D",
+        "name": "夢痕枕扣",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "15A-I",
+        "name": "留影環掃",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "15A-II",
+        "name": "留影環掃",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-02"
+        ]
+      },
+      {
+        "id": "15A-III",
+        "name": "留影環掃",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-20",
+          "battle-boss-10"
+        ]
+      },
+      {
+        "id": "15A-IV",
+        "name": "留影環掃",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "15B-I",
+        "name": "青掌穿列",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-25"
+        ]
+      },
+      {
+        "id": "15B-II",
+        "name": "青掌穿列",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "15B-III",
+        "name": "青掌穿列",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "15B-IV",
+        "name": "青掌穿列",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "15D",
+        "name": "追憶相匣",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "16A-I",
+        "name": "因果岔箭",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-13"
+        ]
+      },
+      {
+        "id": "16A-II",
+        "name": "因果岔箭",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-23",
+          "battle-boss-16"
+        ]
+      },
+      {
+        "id": "16A-III",
+        "name": "因果岔箭",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-07"
+        ]
+      },
+      {
+        "id": "16A-IV",
+        "name": "因果岔箭",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-34",
+          "battle-boss-40"
+        ]
+      },
+      {
+        "id": "16B-I",
+        "name": "錯身落槌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "16B-II",
+        "name": "錯身落槌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "16B-III",
+        "name": "錯身落槌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-26"
+        ]
+      },
+      {
+        "id": "16B-IV",
+        "name": "錯身落槌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-18"
+        ]
+      },
+      {
+        "id": "16D",
+        "name": "未選書籤",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "17A-I",
+        "name": "念壓",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "17A-II",
+        "name": "念壓",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "17A-III",
+        "name": "念壓",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "17A-IV",
+        "name": "念壓",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "17B-I",
+        "name": "逐拍念刺",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "17B-II",
+        "name": "逐拍念刺",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-11"
+        ]
+      },
+      {
+        "id": "17B-III",
+        "name": "逐拍念刺",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-30"
+        ]
+      },
+      {
+        "id": "17B-IV",
+        "name": "逐拍念刺",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-20",
+          "battle-boss-04"
+        ]
+      },
+      {
+        "id": "17D",
+        "name": "聚念浮鏡",
+        "category": "item",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-20",
+          "battle-boss-04"
+        ]
+      },
+      {
+        "id": "18A-I",
+        "name": "地鳴圖騰",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "18A-II",
+        "name": "地鳴圖騰",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "18A-III",
+        "name": "地鳴圖騰",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "18A-IV",
+        "name": "地鳴圖騰",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "18B-I",
+        "name": "英雄幻斬",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-23"
+        ]
+      },
+      {
+        "id": "18B-II",
+        "name": "英雄幻斬",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "18B-III",
+        "name": "英雄幻斬",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-40",
+          "battle-boss-15"
+        ]
+      },
+      {
+        "id": "18B-IV",
+        "name": "英雄幻斬",
+        "category": "skill",
+        "count": 3,
+        "enemy_ids": [
+          "battle-boss-36",
+          "battle-boss-24",
+          "battle-boss-09"
+        ]
+      },
+      {
+        "id": "18D",
+        "name": "兩面焰幣",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-36"
+        ]
+      },
+      {
+        "id": "19A-I",
+        "name": "黑印倒數",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-27"
+        ]
+      },
+      {
+        "id": "19A-II",
+        "name": "黑印倒數",
+        "category": "skill",
+        "count": 3,
+        "enemy_ids": [
+          "battle-boss-30",
+          "battle-boss-22",
+          "battle-boss-09"
+        ]
+      },
+      {
+        "id": "19A-III",
+        "name": "黑印倒數",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "19A-IV",
+        "name": "黑印倒數",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "19B-I",
+        "name": "空椅怪聲",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "19B-II",
+        "name": "空椅怪聲",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "19B-III",
+        "name": "空椅怪聲",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "19B-IV",
+        "name": "空椅怪聲",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "19D",
+        "name": "門籤餘霧",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "20A-I",
+        "name": "自動砲座",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "20A-II",
+        "name": "自動砲座",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-32"
+        ]
+      },
+      {
+        "id": "20A-III",
+        "name": "自動砲座",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "20A-IV",
+        "name": "自動砲座",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "20D",
+        "name": "校射扳輪",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-32"
+        ]
+      },
+      {
+        "id": "21A-I",
+        "name": "裂瓶飛滴",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-21",
+          "battle-enemy-16"
+        ]
+      },
+      {
+        "id": "21A-II",
+        "name": "裂瓶飛滴",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-24"
+        ]
+      },
+      {
+        "id": "21A-III",
+        "name": "裂瓶飛滴",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-34",
+          "battle-boss-17"
+        ]
+      },
+      {
+        "id": "21A-IV",
+        "name": "裂瓶飛滴",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-26"
+        ]
+      },
+      {
+        "id": "21D",
+        "name": "滯灼瓶蓋",
+        "category": "item",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-16",
+          "battle-enemy-24"
+        ]
+      },
+      {
+        "id": "22A-I",
+        "name": "刻石跳折",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "22A-II",
+        "name": "刻石跳折",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-22",
+          "battle-boss-12"
+        ]
+      },
+      {
+        "id": "22A-III",
+        "name": "刻石跳折",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-32",
+          "battle-boss-03"
+        ]
+      },
+      {
+        "id": "22A-IV",
+        "name": "刻石跳折",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "22B-I",
+        "name": "四面收符",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "22B-II",
+        "name": "四面收符",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-07"
+        ]
+      },
+      {
+        "id": "22B-III",
+        "name": "四面收符",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "22B-IV",
+        "name": "四面收符",
+        "category": "skill",
+        "count": 3,
+        "enemy_ids": [
+          "battle-boss-23",
+          "battle-boss-37",
+          "battle-boss-38"
+        ]
+      },
+      {
+        "id": "22D",
+        "name": "收勢光扣",
+        "category": "item",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-03",
+          "battle-boss-23"
+        ]
+      },
+      {
+        "id": "23A-I",
+        "name": "落拱崩擊",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "23A-II",
+        "name": "落拱崩擊",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-09",
+          "battle-enemy-28"
+        ]
+      },
+      {
+        "id": "23A-III",
+        "name": "落拱崩擊",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-35",
+          "battle-boss-13"
+        ]
+      },
+      {
+        "id": "23A-IV",
+        "name": "落拱崩擊",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-01"
+        ]
+      },
+      {
+        "id": "23D",
+        "name": "承重斜樑",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-01"
+        ]
+      },
+      {
+        "id": "24A-I",
+        "name": "界口交刃",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "24A-II",
+        "name": "界口交刃",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "24A-III",
+        "name": "界口交刃",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-39"
+        ]
+      },
+      {
+        "id": "24A-IV",
+        "name": "界口交刃",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-40"
+        ]
+      },
+      {
+        "id": "24B-I",
+        "name": "異質尋矢",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "24B-II",
+        "name": "異質尋矢",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "24B-III",
+        "name": "異質尋矢",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-24"
+        ]
+      },
+      {
+        "id": "24B-IV",
+        "name": "異質尋矢",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-04",
+          "battle-boss-18"
+        ]
+      },
+      {
+        "id": "24D",
+        "name": "反傷界石",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "25A-I",
+        "name": "掃描脈衝",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-02"
+        ]
+      },
+      {
+        "id": "25A-II",
+        "name": "掃描脈衝",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "25A-III",
+        "name": "掃描脈衝",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "25A-IV",
+        "name": "掃描脈衝",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "25B-I",
+        "name": "分段封包",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-38"
+        ]
+      },
+      {
+        "id": "25B-II",
+        "name": "分段封包",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "25B-III",
+        "name": "分段封包",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-33",
+          "battle-boss-03"
+        ]
+      },
+      {
+        "id": "25B-IV",
+        "name": "分段封包",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-38"
+        ]
+      },
+      {
+        "id": "25D",
+        "name": "封包轉送章",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "26A-I",
+        "name": "紙偶接棒",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-12"
+        ]
+      },
+      {
+        "id": "26A-II",
+        "name": "紙偶接棒",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "26A-III",
+        "name": "紙偶接棒",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-25"
+        ]
+      },
+      {
+        "id": "26A-IV",
+        "name": "紙偶接棒",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "26B-I",
+        "name": "重寫板書",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "26B-II",
+        "name": "重寫板書",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "26B-III",
+        "name": "重寫板書",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "26B-IV",
+        "name": "重寫板書",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "26D",
+        "name": "小老師的板擦扣",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "27A-I",
+        "name": "咬合卡榫",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-14"
+        ]
+      },
+      {
+        "id": "27A-II",
+        "name": "咬合卡榫",
+        "category": "skill",
+        "count": 3,
+        "enemy_ids": [
+          "battle-boss-05",
+          "battle-boss-31",
+          "battle-boss-23"
+        ]
+      },
+      {
+        "id": "27A-III",
+        "name": "咬合卡榫",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-37",
+          "battle-enemy-33"
+        ]
+      },
+      {
+        "id": "27A-IV",
+        "name": "咬合卡榫",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-32"
+        ]
+      },
+      {
+        "id": "27D",
+        "name": "飛屑榫墊",
+        "category": "item",
+        "count": 3,
+        "enemy_ids": [
+          "battle-enemy-37",
+          "battle-enemy-33",
+          "battle-boss-05"
+        ]
+      },
+      {
+        "id": "28A-I",
+        "name": "回鋒軍影",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "28A-II",
+        "name": "回鋒軍影",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-19"
+        ]
+      },
+      {
+        "id": "28A-III",
+        "name": "回鋒軍影",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "28A-IV",
+        "name": "回鋒軍影",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "28B-I",
+        "name": "斷代碑震",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "28B-II",
+        "name": "斷代碑震",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-21"
+        ]
+      },
+      {
+        "id": "28B-III",
+        "name": "斷代碑震",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-01",
+          "battle-boss-13"
+        ]
+      },
+      {
+        "id": "28B-IV",
+        "name": "斷代碑震",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "28D",
+        "name": "互證刻碑",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-13"
+        ]
+      },
+      {
+        "id": "29A-I",
+        "name": "重頓號",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "29A-II",
+        "name": "重頓號",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-22"
+        ]
+      },
+      {
+        "id": "29A-III",
+        "name": "重頓號",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-12",
+          "battle-boss-23"
+        ]
+      },
+      {
+        "id": "29A-IV",
+        "name": "重頓號",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-09"
+        ]
+      },
+      {
+        "id": "29B-I",
+        "name": "語彈三變",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-27"
+        ]
+      },
+      {
+        "id": "29B-II",
+        "name": "語彈三變",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "29B-III",
+        "name": "語彈三變",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "29B-IV",
+        "name": "語彈三變",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "29D",
+        "name": "爆字翻牌",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-09"
+        ]
+      },
+      {
+        "id": "30A-I",
+        "name": "界線判槌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-27"
+        ]
+      },
+      {
+        "id": "30A-II",
+        "name": "界線判槌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-28"
+        ]
+      },
+      {
+        "id": "30A-III",
+        "name": "界線判槌",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-36",
+          "battle-boss-15"
+        ]
+      },
+      {
+        "id": "30A-IV",
+        "name": "界線判槌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "30B-I",
+        "name": "封箱開庭",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-18"
+        ]
+      },
+      {
+        "id": "30B-II",
+        "name": "封箱開庭",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "30B-III",
+        "name": "封箱開庭",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "30B-IV",
+        "name": "封箱開庭",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-25"
+        ]
+      },
+      {
+        "id": "30D",
+        "name": "裁決沙漏",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "31A-I",
+        "name": "累息砝碼",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-38",
+          "battle-enemy-28"
+        ]
+      },
+      {
+        "id": "31A-II",
+        "name": "累息砝碼",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "31A-III",
+        "name": "累息砝碼",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "31A-IV",
+        "name": "累息砝碼",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "31D",
+        "name": "餘值秤砣",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "32A-I",
+        "name": "重拍共鳴",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "32A-II",
+        "name": "重拍共鳴",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-10"
+        ]
+      },
+      {
+        "id": "32A-III",
+        "name": "重拍共鳴",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-21"
+        ]
+      },
+      {
+        "id": "32A-IV",
+        "name": "重拍共鳴",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "32B-I",
+        "name": "長音震弦",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-10",
+          "battle-boss-39"
+        ]
+      },
+      {
+        "id": "32B-II",
+        "name": "長音震弦",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-10"
+        ]
+      },
+      {
+        "id": "32B-III",
+        "name": "長音震弦",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "32B-IV",
+        "name": "長音震弦",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-24"
+        ]
+      },
+      {
+        "id": "32D",
+        "name": "終奏譜夾",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-10"
+        ]
+      },
+      {
+        "id": "33A-I",
+        "name": "留白刮刀",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "33A-II",
+        "name": "留白刮刀",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-35",
+          "battle-boss-31"
+        ]
+      },
+      {
+        "id": "33A-III",
+        "name": "留白刮刀",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "33A-IV",
+        "name": "留白刮刀",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-23"
+        ]
+      },
+      {
+        "id": "33D",
+        "name": "溼墨刮片",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "34A-I",
+        "name": "伏筆應驗",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "34A-II",
+        "name": "伏筆應驗",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-35"
+        ]
+      },
+      {
+        "id": "34A-III",
+        "name": "伏筆應驗",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "34A-IV",
+        "name": "伏筆應驗",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "34B-I",
+        "name": "斷行之刃",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "34B-II",
+        "name": "斷行之刃",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-31"
+        ]
+      },
+      {
+        "id": "34B-III",
+        "name": "斷行之刃",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "34B-IV",
+        "name": "斷行之刃",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-40"
+        ]
+      },
+      {
+        "id": "34D",
+        "name": "句號環",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "35A-I",
+        "name": "替身調度",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-25"
+        ]
+      },
+      {
+        "id": "35A-II",
+        "name": "替身調度",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "35A-III",
+        "name": "替身調度",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "35A-IV",
+        "name": "替身調度",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "35B-I",
+        "name": "布景滑台",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "35B-II",
+        "name": "布景滑台",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-06"
+        ]
+      },
+      {
+        "id": "35B-III",
+        "name": "布景滑台",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "35B-IV",
+        "name": "布景滑台",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-24"
+        ]
+      },
+      {
+        "id": "35D",
+        "name": "落幕票根",
+        "category": "item",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-25",
+          "battle-boss-24"
+        ]
+      },
+      {
+        "id": "36A-I",
+        "name": "熱湯上桌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-28"
+        ]
+      },
+      {
+        "id": "36A-II",
+        "name": "熱湯上桌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "36A-III",
+        "name": "熱湯上桌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "36A-IV",
+        "name": "熱湯上桌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "36B-I",
+        "name": "滾鍋翻面",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "36B-II",
+        "name": "滾鍋翻面",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-02"
+        ]
+      },
+      {
+        "id": "36B-III",
+        "name": "滾鍋翻面",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "36B-IV",
+        "name": "滾鍋翻面",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "36D",
+        "name": "蒸浪熱巾",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "37A-I",
+        "name": "跑道撞線",
+        "category": "skill",
+        "count": 4,
+        "enemy_ids": [
+          "battle-enemy-05",
+          "battle-boss-39",
+          "battle-boss-27",
+          "battle-boss-12"
+        ]
+      },
+      {
+        "id": "37A-II",
+        "name": "跑道撞線",
+        "category": "skill",
+        "count": 3,
+        "enemy_ids": [
+          "battle-enemy-08",
+          "battle-enemy-01",
+          "battle-boss-19"
+        ]
+      },
+      {
+        "id": "37A-III",
+        "name": "跑道撞線",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-29",
+          "battle-boss-33"
+        ]
+      },
+      {
+        "id": "37A-IV",
+        "name": "跑道撞線",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-20"
+        ]
+      },
+      {
+        "id": "37B-I",
+        "name": "雙響飛片",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-32"
+        ]
+      },
+      {
+        "id": "37B-II",
+        "name": "雙響飛片",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "37B-III",
+        "name": "雙響飛片",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-02"
+        ]
+      },
+      {
+        "id": "37B-IV",
+        "name": "雙響飛片",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "37D",
+        "name": "交棒標旗",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "38A-I",
+        "name": "借身落掌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "38A-II",
+        "name": "借身落掌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "38A-III",
+        "name": "借身落掌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "38A-IV",
+        "name": "借身落掌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "38B-I",
+        "name": "四式重手",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "38B-II",
+        "name": "四式重手",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-15",
+          "battle-enemy-36"
+        ]
+      },
+      {
+        "id": "38B-III",
+        "name": "四式重手",
+        "category": "skill",
+        "count": 3,
+        "enemy_ids": [
+          "battle-boss-33",
+          "battle-boss-20",
+          "battle-boss-15"
+        ]
+      },
+      {
+        "id": "38B-IV",
+        "name": "四式重手",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-31"
+        ]
+      },
+      {
+        "id": "38D",
+        "name": "回勢結帶",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "39A-I",
+        "name": "承印重器",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-04"
+        ]
+      },
+      {
+        "id": "39A-II",
+        "name": "承印重器",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-37"
+        ]
+      },
+      {
+        "id": "39A-III",
+        "name": "承印重器",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-28",
+          "battle-boss-36"
+        ]
+      },
+      {
+        "id": "39A-IV",
+        "name": "承印重器",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-35",
+          "battle-boss-38"
+        ]
+      },
+      {
+        "id": "39D",
+        "name": "交接磨石",
+        "category": "item",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-08"
+        ]
+      },
+      {
+        "id": "40A-I",
+        "name": "合牆方域",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "40A-II",
+        "name": "合牆方域",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-enemy-39",
+          "battle-boss-13"
+        ]
+      },
+      {
+        "id": "40A-III",
+        "name": "合牆方域",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "40A-IV",
+        "name": "合牆方域",
+        "category": "skill",
+        "count": 2,
+        "enemy_ids": [
+          "battle-boss-38",
+          "battle-boss-40"
+        ]
+      },
+      {
+        "id": "40B-I",
+        "name": "造形巨掌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-19"
+        ]
+      },
+      {
+        "id": "40B-II",
+        "name": "造形巨掌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-enemy-31"
+        ]
+      },
+      {
+        "id": "40B-III",
+        "name": "造形巨掌",
+        "category": "skill",
+        "count": 1,
+        "enemy_ids": [
+          "battle-boss-07"
+        ]
+      },
+      {
+        "id": "40B-IV",
+        "name": "造形巨掌",
+        "category": "skill",
+        "count": 0,
+        "enemy_ids": []
+      },
+      {
+        "id": "40D",
+        "name": "塑界稜盒",
+        "category": "item",
+        "count": 0,
+        "enemy_ids": []
+      }
+    ],
+    "skill_slots": 177,
+    "item_slots": 23,
+    "unique_effects": 138,
+    "distinct_config_sets": 80,
+    "by_academy": {
+      "01": 2,
+      "02": 6,
+      "03": 2,
+      "04": 3,
+      "05": 8,
+      "06": 2,
+      "07": 6,
+      "08": 6,
+      "09": 1,
+      "10": 1,
+      "11": 6,
+      "12": 2,
+      "13": 5,
+      "14": 2,
+      "15": 4,
+      "16": 8,
+      "17": 6,
+      "18": 7,
+      "19": 4,
+      "20": 2,
+      "21": 8,
+      "22": 10,
+      "23": 6,
+      "24": 5,
+      "25": 5,
+      "26": 2,
+      "27": 10,
+      "28": 5,
+      "29": 6,
+      "30": 6,
+      "31": 2,
+      "32": 7,
+      "33": 3,
+      "34": 3,
+      "35": 5,
+      "36": 2,
+      "37": 12,
+      "38": 6,
+      "39": 7,
+      "40": 7
+    },
+    "tier_counts": {
+      "I": 37,
+      "II": 50,
+      "III": 47,
+      "IV": 43
+    },
+    "note": "0為未選用，非禁止或無法敵用；使用數不是敵方權重或傷害。"
+  }
 }
