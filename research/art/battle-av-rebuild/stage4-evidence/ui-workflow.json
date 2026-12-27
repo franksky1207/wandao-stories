@@ -1,0 +1,473 @@
+{
+  "browser": "151.0.7922.34",
+  "scope": "Chrome Headless Shell, SwiftShader software GPU, synthetic viewport, no physical iOS/Safari or human listening",
+  "checks": [
+    {
+      "label": "桌機快速頁11關無舊版選單",
+      "ok": true,
+      "details": {
+        "view": "battle-view",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 900,
+        "advanced": true
+      }
+    },
+    {
+      "label": "正常規則可獨立選取",
+      "ok": true,
+      "details": {
+        "view": "battle-view",
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 900,
+        "advanced": false
+      }
+    },
+    {
+      "label": "返回快速視聽且仍合法",
+      "ok": true,
+      "details": {
+        "running": false,
+        "done": false,
+        "error": null,
+        "paused": false,
+        "pausing": false,
+        "stage": 1,
+        "quick": true,
+        "visualMode": "rebuild",
+        "audio": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.55,
+          "sfxVolume": 0.55,
+          "position": 0,
+          "duration": 0,
+          "unlocked": false,
+          "activeVoices": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "sfxCache": 0,
+            "musicCache": 0,
+            "ducking": false
+          }
+        },
+        "snapshot": {},
+        "result": null
+      }
+    },
+    {
+      "label": "暫停保持權威時間、不死標記、非正式進度",
+      "ok": true,
+      "details": {
+        "time": 1.825,
+        "immortal": true,
+        "formal": false,
+        "hp": 1136.5156000000002
+      }
+    },
+    {
+      "label": "觀察終局與清敵隔離",
+      "ok": true,
+      "details": {
+        "time": 5.625,
+        "outcome": "win",
+        "counts": {
+          "planned": 4,
+          "spawned": 4,
+          "killed": 4,
+          "spawnedWaves": 2
+        },
+        "immortal": true,
+        "formal": false
+      }
+    },
+    {
+      "label": "重試與退出不寫玩家存檔",
+      "ok": true,
+      "details": {
+        "running": false,
+        "done": false,
+        "error": null,
+        "paused": false,
+        "pausing": false,
+        "stage": 1,
+        "quick": true,
+        "visualMode": "rebuild",
+        "stats": {
+          "playing": false,
+          "paused": true,
+          "completed": false,
+          "time": 0,
+          "duration": 0,
+          "quality": "standard",
+          "speed": 1,
+          "damageMode": "merged",
+          "activeEffects": 0,
+          "activeDecorations": 0,
+          "visibleNumbers": 0,
+          "eventsRendered": 0,
+          "peakEffects": 0,
+          "peakDecorations": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "assetFailures": 0,
+          "cachedImages": 5,
+          "cacheLimit": 24,
+          "spriteMapped": 0,
+          "spriteRendered": 0,
+          "spritePending": 0,
+          "legacyRendered": 0,
+          "spriteBackend": {
+            "backend": "webgl2",
+            "sprites": 0,
+            "drawCalls": 0,
+            "atlasPages": 0,
+            "textureBytes": 0,
+            "uploads": 0,
+            "fallbacks": 0,
+            "adaptiveCanvas": false,
+            "error": null
+          },
+          "atlas": {
+            "requests": 89,
+            "loads": 10,
+            "evictions": 0,
+            "failures": 0,
+            "pressure": 0,
+            "hits": 1131,
+            "misses": 162,
+            "bytesFetched": 5064068,
+            "peakDecodedBytes": 53384384,
+            "peakPages": 10,
+            "residentPages": 10,
+            "inflightPages": 0,
+            "queuedPages": 0,
+            "failedPages": 0,
+            "decodedBytes": 53384384,
+            "reservedDecodedBytes": 53384384,
+            "maxDecodedBytes": 67108864,
+            "maxPages": 16
+          },
+          "formalVisual": true,
+          "spriteAssetIds": [],
+          "spritePhases": [],
+          "legacyPhases": [],
+          "visualMode": "rebuild"
+        },
+        "audio": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.55,
+          "sfxVolume": 0.55,
+          "position": 0,
+          "duration": 0,
+          "unlocked": true,
+          "activeVoices": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "metrics": {
+            "requested": 26,
+            "played": 18,
+            "merged": 4,
+            "dropped": 4,
+            "failed": 0,
+            "peakVoices": 10,
+            "ducks": 10,
+            "cacheBytes": 58060800,
+            "errors": 0,
+            "sfxCache": 10,
+            "musicCache": 1,
+            "ducking": false
+          }
+        },
+        "snapshot": {},
+        "result": null
+      }
+    },
+    {
+      "label": "正式音訊覆蓋10BGM/123音效且無舊比較",
+      "ok": true
+    },
+    {
+      "label": "勝敗音效實際播放請求成功",
+      "ok": true,
+      "details": {
+        "win": {
+          "requested": 1,
+          "played": 1,
+          "merged": 0,
+          "dropped": 0,
+          "failed": 0,
+          "peakVoices": 1,
+          "ducks": 1,
+          "cacheBytes": 0,
+          "errors": 0,
+          "sfxCache": 1,
+          "musicCache": 0,
+          "ducking": true
+        },
+        "loss": {
+          "requested": 2,
+          "played": 2,
+          "merged": 0,
+          "dropped": 0,
+          "failed": 0,
+          "peakVoices": 1,
+          "ducks": 2,
+          "cacheBytes": 0,
+          "errors": 0,
+          "sfxCache": 2,
+          "musicCache": 0,
+          "ducking": true
+        }
+      }
+    },
+    {
+      "label": "BGM實際播出",
+      "ok": true,
+      "details": {
+        "trackId": "bgm-battle-general-01",
+        "playing": true,
+        "paused": false,
+        "muted": false,
+        "musicVolume": 0.55,
+        "sfxVolume": 0.55,
+        "position": 0.5282539682539684,
+        "duration": 81.23077097505669,
+        "unlocked": true,
+        "activeVoices": 0,
+        "speed": 1,
+        "loop": true,
+        "lastError": null,
+        "metrics": {
+          "requested": 2,
+          "played": 2,
+          "merged": 0,
+          "dropped": 0,
+          "failed": 0,
+          "peakVoices": 1,
+          "ducks": 2,
+          "cacheBytes": 28658216,
+          "errors": 0,
+          "sfxCache": 2,
+          "musicCache": 1,
+          "ducking": false
+        }
+      }
+    },
+    {
+      "label": "特效三選單無須展開、全量正式技能道具",
+      "ok": true
+    },
+    {
+      "label": "mobile-portrait 快速頁完整且無水平溢出",
+      "ok": true,
+      "details": {
+        "view": "battle-view",
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "advanced": true
+      }
+    },
+    {
+      "label": "mobile-portrait 正方形戰場與無水平溢出",
+      "ok": true,
+      "details": {
+        "view": "battle-view",
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844,
+        "canvas": {
+          "x": 12,
+          "y": 164.75,
+          "width": 366,
+          "height": 366,
+          "top": 164.75,
+          "right": 378,
+          "bottom": 530.75,
+          "left": 12
+        },
+        "advanced": true
+      }
+    },
+    {
+      "label": "mobile-portrait 音訊入口可用",
+      "ok": true
+    },
+    {
+      "label": "mobile-portrait 特效入口可用",
+      "ok": true
+    },
+    {
+      "label": "mobile-landscape 快速頁完整且無水平溢出",
+      "ok": true,
+      "details": {
+        "view": "battle-view",
+        "width": 844,
+        "scrollWidth": 844,
+        "height": 390,
+        "advanced": true
+      }
+    },
+    {
+      "label": "mobile-landscape 正方形戰場與無水平溢出",
+      "ok": true,
+      "details": {
+        "view": "battle-view",
+        "width": 844,
+        "scrollWidth": 844,
+        "height": 390,
+        "canvas": {
+          "x": 91.640625,
+          "y": 165.3125,
+          "width": 308,
+          "height": 308,
+          "top": 165.3125,
+          "right": 399.640625,
+          "bottom": 473.3125,
+          "left": 91.640625
+        },
+        "advanced": true
+      }
+    },
+    {
+      "label": "mobile-landscape 音訊入口可用",
+      "ok": true
+    },
+    {
+      "label": "mobile-landscape 特效入口可用",
+      "ok": true
+    },
+    {
+      "label": "頁面執行及必要資源無錯誤",
+      "ok": true,
+      "details": {
+        "pageErrors": [],
+        "httpErrors": [],
+        "failed": []
+      }
+    }
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "failed": [],
+  "shots": [
+    "desktop-setup",
+    "desktop-active-paused",
+    "desktop-result",
+    "desktop-audio",
+    "desktop-effect",
+    "mobile-portrait-setup",
+    "mobile-portrait-battle",
+    "mobile-portrait-audio",
+    "mobile-landscape-setup",
+    "mobile-landscape-battle",
+    "mobile-landscape-audio"
+  ],
+  "effectStats": {
+    "playing": true,
+    "paused": false,
+    "completed": false,
+    "time": 3.066600000000002,
+    "duration": 3.8,
+    "quality": "standard",
+    "speed": 1,
+    "damageMode": "merged",
+    "activeEffects": 0,
+    "activeDecorations": 0,
+    "visibleNumbers": 2,
+    "eventsRendered": 18,
+    "peakEffects": 5,
+    "peakDecorations": 0,
+    "fps": 36.45465716882329,
+    "frameMs": 33.29999999999927,
+    "assetFailures": 0,
+    "cachedImages": 3,
+    "cacheLimit": 24,
+    "spriteMapped": 354,
+    "spriteRendered": 384,
+    "spritePending": 0,
+    "legacyRendered": 0,
+    "spriteBackend": {
+      "backend": "webgl2",
+      "sprites": 0,
+      "drawCalls": 0,
+      "atlasPages": 0,
+      "textureBytes": 0,
+      "uploads": 0,
+      "fallbacks": 0,
+      "adaptiveCanvas": false,
+      "error": null
+    },
+    "atlas": {
+      "requests": 73,
+      "loads": 10,
+      "evictions": 0,
+      "failures": 0,
+      "pressure": 0,
+      "hits": 1157,
+      "misses": 138,
+      "bytesFetched": 5049508,
+      "peakDecodedBytes": 49739008,
+      "peakPages": 10,
+      "residentPages": 10,
+      "inflightPages": 0,
+      "queuedPages": 0,
+      "failedPages": 0,
+      "decodedBytes": 49739008,
+      "reservedDecodedBytes": 49739008,
+      "maxDecodedBytes": 67108864,
+      "maxPages": 16
+    },
+    "formalVisual": true,
+    "spriteAssetIds": [
+      "fx-global-cast-glint",
+      "fx-global-wind-stream",
+      "fx-40-A-dot",
+      "fx-global-impact-soft",
+      "fx-40-A-floortile",
+      "fx-40-A-wall",
+      "fx-40-A-wallmerge"
+    ],
+    "spritePhases": [
+      "40A-IV|cast|*",
+      "40A-IV|segment|*",
+      "40A-IV|segment|0",
+      "40A-IV|hit|0",
+      "40A-IV|segment|1",
+      "40A-IV|hit|1",
+      "40A-IV|segment|2",
+      "40A-IV|hit|2",
+      "40A-IV|segment|3",
+      "40A-IV|segment|4",
+      "40A-IV|segment|5",
+      "40A-IV|hit|5",
+      "40A-IV|segment|6",
+      "40A-IV|hit|6",
+      "40A-IV|segment|7",
+      "40A-IV|hit|7",
+      "40A-IV|segment|8",
+      "40A-IV|hit|8"
+    ],
+    "legacyPhases": [],
+    "visualMode": "rebuild"
+  }
+}

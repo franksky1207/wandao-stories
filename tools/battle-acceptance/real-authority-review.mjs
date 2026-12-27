@@ -10,13 +10,13 @@ import {createBattleSession} from '../../src/battle/engine/model.mjs';
 import {createPresentationBridge,authorityGeometry} from '../../src/battle/runtime/presentation-bridge.mjs';
 import {BattlePresentation} from '../../src/battle/presentation/renderer.mjs';
 import {profiles} from '../../src/battle/presentation/compiler.mjs';
-import {EFFECT_SOUND_MAP} from '../../src/audio/effect-sound-map.mjs';
+import {FORMAL_AUDIO_MAP} from '../../src/audio/formal-audio-map.generated.mjs';
 import {mapBattleAudioEvent} from '../../src/audio/audio-engine.mjs';
 const {createCanvas,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas');
 const repo=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../..'),output=path.resolve(process.argv[2]??path.join(repo,'research/art/battle-8-followup/render-temp'));fs.mkdirSync(output,{recursive:true});const assets=JSON.parse(fs.readFileSync(new URL('../../assets/battle/battle-index.json',import.meta.url))).assets,byId=new Map(assets.map(a=>[a.id,a])),sg=JSON.parse(fs.readFileSync(new URL('../../assets/sound-effects/sound-index.json',import.meta.url))).sounds;
 const expected=[...catalog.skills.map(s=>s.id+'-'+['I','II','III','IV'][s.tier-1]),...catalog.items.map(i=>i.id)];
-assert.equal(expected.length,296);assert.equal(new Set(expected).size,296);assert.equal(Object.keys(EFFECT_SOUND_MAP).length,296);
-for(const id of expected){assert.ok(profiles.find(p=>p.id===id),id);assert.ok(EFFECT_SOUND_MAP[id],id);for(const f of EFFECT_SOUND_MAP[id].families.filter(x=>/^S|^G/.test(x)))assert.ok(sg.find(s=>s.family===f),id+' '+f)}
+assert.equal(expected.length,296);assert.equal(new Set(expected).size,296);assert.equal(Object.keys(FORMAL_AUDIO_MAP).length,296);
+for(const id of expected){assert.ok(profiles.find(p=>p.id===id),id);assert.ok(FORMAL_AUDIO_MAP[id],id);for(const b of [...FORMAL_AUDIO_MAP[id].cast,...FORMAL_AUDIO_MAP[id].segments.flatMap(s=>s[3]),...FORMAL_AUDIO_MAP[id].sequence.flatMap(s=>s[1])])for(const f of b[2])assert.ok(sg.find(s=>s.id===f),id+' '+f)}
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),fileCheck=new Map();
 const assetResolver=async input=>{if(fileCheck.has(input))return fileCheck.get(input);const record=assets.find(a=>a.path===input);assert.ok(record,input);const b=fs.readFileSync(path.join(repo,input));assert.equal(sha(b),record.sha256);const image=await loadImage(b);fileCheck.set(input,image);return image;};
 const rows=[];

@@ -60,14 +60,18 @@ function relativePoint(a){return pt(a)}
 export function createPresentationBridge({renderer,audio,actorVisualResolver=()=>({}),onSnapshot,onEvent,onError=()=>{},onTerminal,now=()=>globalThis.performance?.now?.()??Date.now()}={}){
  if(!renderer)throw new Error('presentation renderer required');
  let active=false,paused=true,finished=false,visualObservation=false,category='general',logicalTime=0,speed=1,epoch=0,lastReal=0,terminalCount=0,idCounter=0;
- let roots=new Map(),actors=new Map(),seen=new Set(),visuals=new Map(),stats={consumed:0,visualEvents:0,audioEvents:0,ignored:0,geometryUnavailable:0,errors:0,terminalCount:0};
+ let roots=new Map(),actors=new Map(),seen=new Set(),visuals=new Map(),movementSnapshot=new Map(),displacedInBatch=new Set(),stats={consumed:0,visualEvents:0,audioEvents:0,audioMovementSamples:0,ignored:0,geometryUnavailable:0,errors:0,terminalCount:0};
  const err=e=>{stats.errors++;try{onError(e)}catch{}};
  const guard=(fn)=>{try{const r=fn();if(r?.then)r.catch(err);return r}catch(e){err(e);return undefined}};
- const reset=()=>{roots.clear();actors.clear();seen.clear();visuals.clear();logicalTime=0;idCounter=0;finished=false;terminalCount=0;stats={consumed:0,visualEvents:0,audioEvents:0,ignored:0,geometryUnavailable:0,errors:0,terminalCount:0}}
- function visual(a){
+ const reset=()=>{roots.clear();actors.clear();seen.clear();visuals.clear();movementSnapshot.clear();displacedInBatch.clear();logicalTime=0;idCounter=0;finished=false;terminalCount=0;stats={consumed:0,visualEvents:0,audioEvents:0,audioMovementSamples:0,ignored:0,geometryUnavailable:0,errors:0,terminalCount:0}}
+ function staticVisual(a){
   const id=actorId(a);if(!id)return null;
   if(!visuals.has(id)){let extra=guard(()=>actorVisualResolver(clone(a)))??{};if(extra?.then)extra={};visuals.set(id,clone(extra))}
-  const extra=visuals.get(id);
+  return visuals.get(id);
+ }
+ function visual(a){
+  const id=actorId(a);if(!id)return null;
+  const extra=staticVisual(a);
   // sprite/anchor from resolver, all gameplay and positional properties from authority.
   return {...extra,...a,id,x:a.x,y:a.y,hp:a.hp,maxHp:a.maxHp,team:a.team,kind:a.kind,sizeClass:a.sizeClass??extra.sizeClass, image:extra.image??extra.path??a.image}
  }
@@ -80,6 +84,23 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   renderer.actors.set(a.id,a);
   if(renderer._image&&a.image){const token=epoch;guard(()=>renderer._image(a.image).then(img=>{if(epoch===token&&renderer.actors.get(a.id)===a)a._image=img}))}
  }
+ // Compare successive committed position snapshots, never interpolated render coordinates.
+ // A batch containing an accepted displacement cannot support a separate ordinary footstep.
+ function sampleAudioMovement(snapshot,t){
+  const source=snapshot?.actors??snapshot?.state?.actors;if(!source)return;
+  const next=new Map();
+  for(const a of arr(source)){
+   const id=actorId(a),to=pt(a);if(!id||!to||!alive(a))continue;
+   next.set(id,{point:to,t});
+   const prev=movementSnapshot.get(id);
+   if(!prev||t<=prev.t||finished||displacedInBatch.has(id)||!['enemy','boss'].includes(a.kind))continue;
+   const distance=Math.hypot(to.x-prev.point.x,to.y-prev.point.y);if(!(distance>1e-6))continue;
+   const meta=staticVisual(a);const locomotion=a.locomotion??meta?.locomotion;
+   if(!['ground','float','floating','air'].includes(locomotion))continue; // no guessing unknown body types
+   if(audio?.handleMovement){stats.audioMovementSamples++;guard(()=>audio.handleMovement({actorId:id,kind:a.kind,team:a.team,sizeClass:a.sizeClass??meta?.sizeClass,locomotion,from:{...prev.point},to:{...to},t}))}
+  }
+  movementSnapshot=next;
+ }
  function synchronizeVisualActors(){
   if(!renderer.actors?.get)return;
   for(const [id,a] of actors){const v=renderer.actors.get(id);
@@ -90,7 +111,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
  }
  function beginBattle(kind,{background,snapshot,actors:initialActors}={}){
   stop();reset();active=true;paused=false;visualObservation=snapshot?.visualImmortalPlayer===true&&snapshot?.formalProgressEligible===false;category=categoryKey(kind);lastReal=now();renderer.stop?.();renderer.clear?.();renderer.setSpeed?.(1);renderer.paused=false;
-  updateActors(snapshot??{actors:initialActors??[]});const scene={background,actors:[...actors.values()].filter(alive).map(visual).filter(Boolean)};
+  updateActors(snapshot??{actors:initialActors??[]});sampleAudioMovement(snapshot??{actors:initialActors??[]},0);const scene={background,actors:[...actors.values()].filter(alive).map(visual).filter(Boolean)};
   // Loading pictures/audio never stalls authority stepping.
   guard(()=>renderer.setScene?.(scene));guard(()=>audio?.beginBattle?.(category));return getStatus()
  }
@@ -113,7 +134,8 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   const sourcePoint=pt(e.sourcePoint)??relativePoint(actor??owner),point=pt(e.point)??relativePoint(target??actor??owner);
   const effectId=effectOf(e,roots,actors);
   const eventId=e.eventId!==undefined?['runtime',epoch,e.eventId,type,e.targetId??''].join('|'):'runtime-'+epoch+'-'+(++idCounter);
-  const common={...clone(e),authorityEventId:e.eventId,eventId,t:tOf(e),actorId:e.actorId??e.sourceId??e.ownerId,targetId:e.targetId,team:sourceTeam,targetTeam:e.targetTeam??target?.team,targetKind:e.targetKind??target?.kind,sourcePoint,point,effectId,segmentIndex:segIndex(e),segment:e.segment,kind:e.kind,rootId:e.rootId};
+  const targetMeta=target?staticVisual(target):null;
+  const common={...clone(e),targetLocomotion:target?.locomotion??targetMeta?.locomotion??e.targetLocomotion,targetSizeClass:target?.sizeClass??targetMeta?.sizeClass??e.targetSizeClass,authorityEventId:e.eventId,eventId,t:tOf(e),actorId:e.actorId??e.sourceId??e.ownerId,targetId:e.targetId,team:sourceTeam,targetTeam:e.targetTeam??target?.team,targetKind:e.targetKind??target?.kind,sourcePoint,point,effectId,segmentIndex:segIndex(e),segment:e.segment,kind:e.kind,rootId:e.rootId};
   // Never reuse coefficientPct/raw as actual damage or infer it from a health delta.
   if(type==='hit'||type==='heal'){
    const amount=visualObservation&&type==='hit'&&e.visualImmortalPlayer===true&&target?.kind==='player'&&finite(e.observationDamage)?e.observationDamage:(e.actual??e.amount);if(!(finite(amount)&&amount>0)||e.accepted===false)return null;
@@ -155,19 +177,19 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   if(n.type==='segment'){
    // Split composite shapes for drawing only; never duplicate semantic audio or damage.
    const gs=n.geometryParts??[];for(let i=0;i<gs.length;i++){const g=gs[i];const copy={...n,geometry:g,visualPartIndex:i,visualPartCount:gs.length};delete copy.geometryParts;vPush(copy)}
-   if(gs.length)aPush(n);
+   aPush(n); // audio routes all actual source segments; geometry is not a prerequisite for a real sound.
   }else{
    const g=authorityGeometry(n.geometry);
    vPush({...n,geometry:g[0]??null});aPush(n);
    if(n.type==='control'&&n.accepted===true&&pt(n.to)&&pt(n.from)&&Math.hypot(n.to.x-n.from.x,n.to.y-n.from.y)>0){
-    vPush({...n,type:'move',point:n.to,geometry:null}); // accepted authority displacement only; audio is the control event.
+    displacedInBatch.add(n.targetId);vPush({...n,type:'move',point:n.to,geometry:null}); // accepted authority displacement only; audio is the control event.
    }
   }
   if(typeof onEvent==='function')guard(()=>onEvent(clone(n),clone(e)))
  }
  function consume(events=[],snapshot,options={}){
   if(!active||paused||finished)return getStatus();
-  const incoming=arr(events),start=logicalTime;
+  const incoming=arr(events),start=logicalTime;displacedInBatch.clear();
   // Actor state snapshot contains final committed values. Use it only for identifier/metadata;
   // event point/amount fields win, and final positions/HP apply once after all this batch's events.
   updateActors(snapshot);
@@ -189,12 +211,12 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
    if(firstTimestamp||t!==prev||rt>0){setClock(t,rt);firstTimestamp=false;}
    prev=t;logicalTime=t;stats.consumed++;route(e)
   }
-  logicalTime=end;setClock(end,Math.max(0,realDelta-spent));updateActors(snapshot);synchronizeVisualActors();guard(()=>renderer.render?.());if(typeof onSnapshot==='function')guard(()=>onSnapshot(clone(snapshot),getStatus()));return getStatus();
+  logicalTime=end;setClock(end,Math.max(0,realDelta-spent));updateActors(snapshot);sampleAudioMovement(snapshot,end);synchronizeVisualActors();guard(()=>renderer.render?.());if(typeof onSnapshot==='function')guard(()=>onSnapshot(clone(snapshot),getStatus()));return getStatus();
  }
  function pause(){if(!active||paused)return;paused=true;renderer.stop?.();guard(()=>audio?.pause?.());lastReal=now()}
  function resume(){if(!active||finished||!paused)return;paused=false;renderer.paused=false;guard(()=>audio?.resume?.());lastReal=now()}
  function setSpeed(v){if(!finite(v)||v<1||v>4)throw new RangeError('speed 1..4');speed=v;renderer.setSpeed?.(1);guard(()=>audio?.setSpeed?.(v))}
- function stop(){epoch++;active=false;paused=true;visualObservation=false;renderer.stop?.();renderer.clear?.();guard(()=>renderer.setScene?.({background:null,actors:[]}));roots.clear();actors.clear();seen.clear();visuals.clear();guard(()=>audio?.stop?.())}
+ function stop(){epoch++;active=false;paused=true;visualObservation=false;renderer.stop?.();renderer.clear?.();guard(()=>renderer.setScene?.({background:null,actors:[]}));roots.clear();actors.clear();seen.clear();visuals.clear();movementSnapshot.clear();displacedInBatch.clear();guard(()=>audio?.stop?.())}
  function dispose({destroyRenderer=true,destroyAudio=false}={}){stop();if(destroyRenderer)guard(()=>renderer.destroy?.());if(destroyAudio)guard(()=>audio?.dispose?.())}
  function getStatus(){return {active,paused,finished,category,time:logicalTime,speed,stats:{...stats},renderer:renderer.getStats?.(),audio:audio?.getStatus?.()}}
  return {beginBattle,consume,pause,resume,setSpeed,stop,dispose,getStatus,unlockAudio:()=>audio?.unlock?.()??Promise.resolve(false)}

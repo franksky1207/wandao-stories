@@ -26,8 +26,8 @@ for(let speed of [1,2,3,4]){
  e.stop();assert.equal(e.getStatus().activeVoices,0);
 }
 // In-flight low-priority events cannot start after terminal; a new round cancels prior cue.
-await e.beginBattle('general');let resolve;const path=index.sounds.find(s=>s.id==='S01-a').path;
-pending.set(path,new Promise(r=>resolve=r));const req=e.playEffect('S01-a',{priority:2});
+await e.beginBattle('general');let resolve;const path=index.sounds.find(s=>s.id==='P-S01-a').path;
+pending.set(path,new Promise(r=>resolve=r));const req=e.playEffect('P-S01-a',{priority:2});
 assert.equal(await e.finishBattle('win'),true);resolve({kind:'s01-a.wav',duration:.22});assert.equal(await req,false);
 e.stop();await e.beginBattle('general');e.setSfxVolume(0);assert.equal(await e.finishBattle('loss'),false);
 e.setSfxVolume(.55);e.setMuted(true);assert.equal(await e.finishBattle('win'),false);

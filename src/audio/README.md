@@ -1,9 +1,13 @@
-# 4C｜全遊戲共用音訊
+# 全遊戲共用音訊｜第四階段正式接入
 
-唯一通用 factory：`createAudioEngine({musicIndex,soundIndex,assetBase,assetURL,contextFactory,random})`。UI手勢直接呼叫 `unlock()`、選曲 `playTrack(id,{loop:true})`、戰鬥入場 `beginBattle('general'|'boss')`、重試同方法重新抽池；不以引擎亂數選曲。N03由同一AudioContext時鐘用音樂索引的有效秒數排程前奏與循環；暫停保存音訊位置後停止原SourceNode、恢復建立新節點，且播放率固定1。播放失敗只回 false，不阻斷流程。`pause/resume/seek/stop/finishBattle/dispose` 控制生命週期。
+唯一通用 factory：createAudioEngine({musicIndex,soundIndex,assetBase,assetURL,contextFactory,random})。正式123音效索引 assets/sound-effects/sound-index.json；無候選切換、無舊原型索引依賴。原10首BGM不改，手勢 unlock()，入場 beginBattle('general'|'boss') 隨機選合法分類，重試重新抽池；N03前奏及循環依原秒數，且播放率固定1。音訊錯誤只回false，不阻斷權威戰鬥。
 
-`playEffect(id,{priority,side,tier,mergeKey})` 供單音試聽；正式接入 `handleEvent(event)` 讀取4A權威事件結構，296研究對應不代替權威語義。命中須有效實傷、有效治療須>0、控制須accepted，拒控只有合法抗性聲，死亡/王登場/結算事件只讀、不生成下一個事件。非音樂音效42項按需解碼；短音源共用，來源可重建，不使用第三方母音源。
+正式聲音 formal-audio-map.generated.mjs 由 tools/build-formal-audio-map.py 投影已採用研究: 296效果、829來源段、369需求（包括13全域），聲音與資料可重現。formal-event-audio.mjs 依權威事件的來源ID/階級/段號和事件種類路由實際聲音：
 
-預設手機16／桌機24音效同播聲槽（4保留高優先）、同系3聲、80ms演出聚合、已過時次要事件丟棄，P0/P1優先。重複事件鍵有界去重，合併不改權威事件；重要音效壓音樂約-4.5dB／0.30實秒，自動恢復。主/音樂/音效/duck各獨立Gain，主輸出有動態壓峰器。音量及靜音只影響演出。BGM解碼LRU約64MiB，必要片段依照索引實際大小，未預載十首。全域靜音不發SFX，保留曲目位置，恢復後接續。時間/權威機制不得回讀音訊狀態。
+- 起手／飛行／施放事件與接觸音分開；飛行、區域、序列聲僅隨真正來源段，不從畫面每幀生成。接觸須有效傷害；療效>0才播放療效，拒控僅真實抗性／免疫提示。
+- 敵我共用同一套映射，來源側小幅聲量/音高差；低生命受傷、療效、接受控制、Boss、勝敗高優先。實際summon/decoy生命週期事件與一般敵人死亡區分。正式道具聲只讀實際帶itemId的派生事件，而非從原技能命中推測道具已觸發。未提供專屬獨立觸發/轉向事件者，僅在真正對應段、命中、控制、召喚或消散可觀察時播放，不為音效改權威；亦不假稱所有369需求事件在代表性實戰皆自然觸發。
+- 移動聲可由權威snapshot的真實微位移進行呈現節流，handleMovement(event)；不新增權威事件，不從畫面補出攻擊。技能衝擊已具材質則不疊一般受擊，重大低生命提示例外。
+- 預設手機16／桌機24總聲槽（保留4高優先），同聲類3、80ms同聲源/陣營合併、次要逾時丟棄；資料事件仍完整。音樂/一般SFX/結算/主Gain獨立；重要音效duck約-4.5dB，主動態限制器；結算G04/G05最高優先唯一聲槽、BGM約120ms淡出，禁止晚到戰鬥事件或重複結算聲；靜音、音量0、暫停、退出、重試、釋放依生命週期，BGM播放率始終1。
+- 音效按需解碼、終端提示入場暖機；BGM解碼LRU約64MiB，非一次性載入全部聲源。全域靜音及音量只影響呈現。任何呈現狀態不可回讀權威。
 
-測試：`node src/audio/audio-engine.test.mjs`，`python tools/audit-audio-pcm.py`；真Chrome測試由工作室音訊頁 `#audio-browser-audit` 觸發 `browser-audit.mjs`，主線桌面瀏覽器實證另記；實機/主觀聽感不得假稱。正式權威引擎接入與真機/PWA/Safari驗收仍於第7、8批。
+驗證：python tools/build-formal-audio-map.py --check；node src/audio/formal-event-audio.test.mjs（123檔SHA、369/296/829結構及3772個隔離事件輸入）；node src/audio/audio-engine.test.mjs；node src/audio/settlement.test.mjs。tools/battle-acceptance/audio-formal-browser.cjs 透過實際Chromium HTTP入口：123聲逐一解碼/播放啟動、8個本地正式BGM與密集音效離線PCM混音無削波，1～4倍速終端生命週期通過；詳見 research/art/battle-av-rebuild/stage4-audio/browser-audit.json。這些均非人耳聽感或實體Safari/iPhone驗收，不宣稱所有素材主觀品質完全證實。

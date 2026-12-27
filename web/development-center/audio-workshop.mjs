@@ -22,22 +22,19 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   const [mres,sres]=await Promise.all([fetch(sourceURL('assets/music/music-index.json')),fetch(sourceURL('assets/sound-effects/sound-index.json'))]);
   if(!mres.ok||!sres.ok)throw new Error('正式音訊索引載入失敗：'+mres.status+'/'+sres.status);
   const [musicIndex,soundIndex]=await Promise.all([mres.json(),sres.json()]);
-  const prototype=await fetch(sourceURL('assets/sound-effects/prototype/prototype-index.json')).then(r=>r.ok?r.json():Promise.reject(Error('HTTP '+r.status))).catch(e=>({pairs:[],sounds:[],error:e.message}));
-  const candidateSounds=getList(prototype,'sounds'),pairList=getList(prototype,'pairs');
-  const comparisonIndex={...soundIndex,sounds:[...getList(soundIndex,'sounds'),...candidateSounds]};
   const tracks=getList(musicIndex,'tracks'),sounds=getList(soundIndex,'sounds');
   const families=getList(soundIndex,'families');
   const familyMap=new Map(families.map(f=>[normalizeFamily(f),f]));
-  const familyLabel=id=>familyMap.get(id)?.name||familyMap.get(id)?.label||sounds.filter(s=>(s.family||s.id)===id).map(s=>s.name||s.id).join('／')||id;
-  const trackById=new Map(tracks.map(t=>[t.id,t])), soundById=new Map([...sounds,...candidateSounds].map(s=>[s.id,s]));
+  const familyLabel=id=>familyMap.get(id)?.name||familyMap.get(id)?.label||sounds.find(s=>(s.family||s.id)===id)?.name||id;
+  const trackById=new Map(tracks.map(t=>[t.id,t])), soundById=new Map(sounds.map(s=>[s.id,s]));
   if(!tracks.length||!sounds.length)throw new Error('正式音訊索引未提供可試聽曲目或音效');
   // assetBase points only to the formal source build; engine alone owns sound playback and caching.
-  const engine=await createAudioEngine({musicIndex,soundIndex:comparisonIndex,assetBase:assetBase||repoBase.href});
+  const engine=await createAudioEngine({musicIndex,soundIndex,assetBase:assetBase||repoBase.href});
   let disposed=false,selectedTrack=tracks[0].id,selectedSound=sounds[0].id,selectedPool='general',dragging=false,message='',stressTimer=[],unsubscribe=null;
   let stressRunning=false,previewSerial=0;
   container.replaceChildren();
   const summary=el('div','audio-summary');
-  summary.append(el('span','id-badge',tracks.length+' 首正式BGM'),el('span','id-badge',sounds.length+' 個正式音效'),el('span','id-badge',new Set(sounds.map(s=>s.family||s.id)).size+' 個音效類別'),el('span','audio-meta','共用引擎 · 音訊不影響權威結算'));
+  summary.append(el('span','id-badge',tracks.length+' 首正式BGM'),el('span','id-badge',sounds.length+' 個正式音效'),el('span','audio-meta','共用引擎 · 音訊不影響權威結算'));
   container.append(summary);
   const control=el('section','audio-control-panel');control.id='audio-controls';
   const controlHeading=sectionHeading('音訊試聽','選曲、播放、音量及停止');
@@ -69,34 +66,18 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   };
   const simpleGeneral=groupControls('general','一般戰鬥音樂');
   const simpleBoss=groupControls('boss','魔王戰鬥音樂');
-  const simpleSound=makeSelect('audio-sound-select',sounds.map(s=>[s.id,(s.name||s.id)+' · '+s.id]));
+  const simpleSound=makeSelect('audio-sound-select',[]);
+  const sortSounds=[...sounds].sort((a,b)=>String(a.name||a.id).localeCompare(String(b.name||b.id),'zh-Hant'));
+  for(const key of [...new Set(sortSounds.map(s=>s.family||'其他'))]){const group=el('optgroup');group.label=familyLabel(key);for(const snd of sortSounds.filter(s=>(s.family||'其他')===key))addOption(group,snd.id,snd.name||snd.id);simpleSound.append(group);}
   const simpleSoundPlay=makeButton('audio-sound-play','▶ 播放',true);
-  const simpleSfxBox=el('div','audio-simple-choice');simpleSfxBox.append(labelControl('共用音效',simpleSound,simpleSound.id),simpleSoundPlay);
+  const simpleSfxBox=el('div','audio-simple-choice');simpleSfxBox.append(labelControl('戰鬥音效',simpleSound,simpleSound.id),simpleSoundPlay);
   simpleChoices.append(simpleGeneral.box,simpleBoss.box,simpleSfxBox);
   const terminal=el('div','audio-terminal-preview');
-  const terminalLabel=el('div','audio-terminal-label');terminalLabel.append(el('strong','','既有勝敗結算音效'),el('span','','單獨試聽，不混入戰鬥音樂；原型候選見下方。'));
-  const previewWin=makeButton('audio-preview-win','▶ 勝利 G04');
-  const previewLoss=makeButton('audio-preview-loss','▶ 失敗 G05');
+  const terminalLabel=el('div','audio-terminal-label');terminalLabel.append(el('strong','','勝敗結算音效'),el('span','','單獨試聽，不混入戰鬥音樂。'));
+  const previewWin=makeButton('audio-preview-win','▶ 勝利');
+  const previewLoss=makeButton('audio-preview-loss','▶ 失敗');
   const terminalActions=el('div','audio-terminal-actions');terminalActions.append(previewWin,previewLoss);terminal.append(terminalLabel,terminalActions);
-  const comparison=el('section','prototype-audio-comparison');comparison.id='prototype-audio-comparison';
-  comparison.append(sectionHeading('新版與舊版音效比較',candidateSounds.length+' 個原型候選 · 未正式採用'));
-  const pairActions=[];const expandedPairs=el('details','prototype-audio-all');expandedPairs.append(el('summary','','其餘音效逐組比較（展開全部）'));
-  const sortedPairs=[...pairList].sort((a,b)=>Number(['G04','G05'].includes(b.old?.id))-Number(['G04','G05'].includes(a.old?.id)));
-  for(const pair of sortedPairs){
-    const name=pair.name||pair.candidate?.name||pair.old?.id||pair.id;
-    const group=el('div','prototype-audio-pair');const label=el('div','prototype-audio-pair-label');label.append(el('strong','',name),el('small','',pair.candidate?.license||pair.reason||'原型候選'));
-    const old=makeButton('compare-old-'+pair.id,'▶ 舊版'),next=makeButton('compare-new-'+pair.id,'▶ 新版候選',true);
-    old.disabled=!soundById.has(pair.old?.id);next.disabled=!soundById.has(pair.candidate?.id);
-    const choices=el('div','prototype-audio-actions');choices.append(old,next);group.append(label,choices);if(['G04','G05'].includes(pair.old?.id))comparison.append(group);else expandedPairs.append(group);
-    pairActions.push({pair,old,next});
-  }
-  const otherPairs=sortedPairs.filter(pair=>!['G04','G05'].includes(pair.old?.id)&&soundById.has(pair.old?.id)&&soundById.has(pair.candidate?.id));
-  const quickPair=makeSelect('prototype-audio-pair-select',otherPairs.map(p=>[p.id,p.name||p.candidate?.name||p.id]));
-  const quickOld=makeButton('prototype-audio-old','▶ 舊版'),quickNew=makeButton('prototype-audio-new','▶ 新版候選',true);
-  if(otherPairs.length){const a=el('div','prototype-audio-quick');a.append(labelControl('其他戰鬥音效',quickPair,quickPair.id),quickOld,quickNew);comparison.append(a,expandedPairs);}
-  if(!pairList.length)comparison.append(el('p','field-note',prototype.error?'原型音效索引未取得，仍可試聽正式既有音效。':'本次尚無可試聽候選。'));
-  comparison.append(el('p','field-note','同一音量設定，配對比較以索引所附等響度增益校正；每次只播放一個音效，原型試作未正式採用。'));
-  control.append(controlHeading,comparison,simpleChoices,titleGroup,timeline,transport,mixer,status,terminal);
+  control.append(controlHeading,simpleChoices,terminal,titleGroup,timeline,transport,mixer,status);
   const twoCol=el('div','audio-workshop-grid');
   const musicPanel=el('section','audio-list-panel');musicPanel.id='audio-music-panel';
   musicPanel.append(sectionHeading('正式戰鬥BGM','5首一般＋5首魔王'));
@@ -113,7 +94,7 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   const sfxList=el('div','audio-sfx-list');sfxList.id='audio-sfx-list';sfxPanel.append(sfxList);
   twoCol.append(musicPanel,sfxPanel);
   const libraryDetails=el('details','audio-diagnostics audio-library-details');libraryDetails.id='audio-library-details';
-  libraryDetails.append(el('summary','','完整曲目與音效列表（10首／42個，可搜尋）'),twoCol);
+  libraryDetails.append(el('summary','','完整曲目與音效列表（'+tracks.length+'首／'+sounds.length+'個，可搜尋）'),twoCol);
   const diagnostics=el('details','audio-diagnostics');diagnostics.id='audio-advanced-details';
   const sum=el('summary','','進階音訊測試與診斷');const diagGrid=el('div','audio-diag-grid');const diagKeys=[['requested','請求'],['played','實際播放'],['merged','重複合併'],['dropped','限流／丟棄'],['failed','失敗'],['activeVoices','作用音槽'],['peakVoices','音槽峰值'],['ducks','重要音效壓低次數'],['cacheBytes','解碼快取']];
   let diagNodes={};for(const [key,name] of diagKeys){const cell=el('div','audio-diag-cell');cell.append(el('span','',name));const val=el('strong','','—');val.id='audio-metric-'+key;diagNodes[key]=val;cell.append(val);diagGrid.append(cell);}
@@ -192,7 +173,7 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   }
   function renderSounds(){
     sfxList.replaceChildren();const q=sfxSearch.value.trim().toLowerCase(),f=groupSelect.value;
-    const displayed=sounds.filter(x=>(!f||x.family===f)&&[x.id,x.name,x.family,familyMap.get(x.family)?.name,familyMap.get(x.family)?.label,x.variant].join(' ').toLowerCase().includes(q));
+    const displayed=sounds.filter(x=>(!f||x.family===f)&&[x.id,x.name,x.family,familyMap.get(x.family)?.name,familyMap.get(x.family)?.label,x.variant,...(Array.isArray(x.requirementLabels)?x.requirementLabels:[])].join(' ').toLowerCase().includes(q));
     const grouped=new Map();for(const x of displayed){let k=x.family||x.id;if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(x);}
     for(const [fid,group] of grouped){
       const cat=familyLabel(fid);
@@ -228,10 +209,6 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
   simpleBoss.select.onchange=()=>chooseTrack(simpleBoss.select.value);
   simpleSound.onchange=()=>chooseSound(simpleSound.value);
   simpleSoundPlay.onclick=onPress(()=>previewCue(simpleSound.value));
-  for(const {pair,old,next} of pairActions){old.onclick=onPress(()=>previewCue(pair.old.id,pair.old.auditionGain));next.onclick=onPress(()=>previewCue(pair.candidate.id,pair.candidate.auditionGain));}
-  const selectedPair=()=>otherPairs.find(p=>p.id===quickPair.value);
-  quickOld.onclick=onPress(()=>{const p=selectedPair();return p&&previewCue(p.old.id,p.old.auditionGain)});
-  quickNew.onclick=onPress(()=>{const p=selectedPair();return p&&previewCue(p.candidate.id,p.candidate.auditionGain)});
   previewWin.onclick=onPress(()=>previewCue('G04'));previewLoss.onclick=onPress(()=>previewCue('G05'));
   playSelected.onclick=onPress(()=>playTrack(selectedTrack));pause.onclick=()=>{engine.pause();setMessage('音樂與音效已暫停。');update();};
   resume.onclick=onPress(async()=>{await engine.resume();setMessage('音訊繼續。');});
@@ -258,7 +235,7 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
     setMessage('高密度音訊測試：48筆音效請求，包含不同優先級及重複音效。');
   });
   densityStop.onclick=()=>{clearStress();setMessage('已停止尚未送出的混播請求。');};
-  engine.setMusicVolume(.55);engine.setSfxVolume(.55);engine.setMuted(false);renderTracks();renderSounds();
+  engine.setMusicVolume(.55);engine.setSfxVolume(.55);engine.setMuted(false);simpleSound.value=selectedSound;renderTracks();renderSounds();
   try{unsubscribe=engine.subscribe?.(update);}catch(e){/* interval keeps status usable */}
   const interval=setInterval(()=>update(),150);update();
   const api={

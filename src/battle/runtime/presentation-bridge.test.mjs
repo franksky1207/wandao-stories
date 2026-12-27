@@ -25,7 +25,7 @@ const events=[
 ];
 const s={time:1,actors:[{...player,hp:80},{...enemy,x:.4,y:.6,hp:0,alive:false},{...boss,hp:990},{id:'s1',kind:'decoy',team:'player',hp:0,alive:false,x:.5,y:.6}]};
 const before=JSON.stringify([events,s]);b.consume(events,s,{realDeltaSeconds:.5});assert.equal(JSON.stringify([events,s]),before);assert.equal(errors.length,0);
-assert.equal(pool.length,1);assert.equal(pool[0],'boss');assert.equal(audioEvents.filter(x=>x.type==='bossEnter').length,1);assert.equal(visual.filter(x=>x.type==='segment').length,3);assert.equal(audioEvents.filter(x=>x.type==='segment').length,1);
+assert.equal(pool.length,1);assert.equal(pool[0],'boss');assert.equal(audioEvents.filter(x=>x.type==='bossEnter').length,1);assert.equal(visual.filter(x=>x.type==='segment').length,3);assert.equal(audioEvents.filter(x=>x.type==='segment').length,2); // both true segments, including geometry-unavailable; composite audio remains once
 const hits=visual.filter(x=>x.type==='hit');assert.equal(hits.length,2);assert.equal(hits[0].amount,20);assert.equal(hits[0].effectId,'01A-IV');assert.equal(hits[0].segmentIndex,0);assert.equal(hits[1].targetId,'b1');assert.equal(visual.filter(x=>x.type==='move').length,1);
 assert.equal(visual.find(x=>x.type==='heal').amount,12);assert.equal(visual.find(x=>x.type==='heal').effectId,'09A-II');assert.equal(renderer.actors.get('e1').hp,0);assert.equal(renderer.actors.get('player').hp,80);assert.equal(renderer.actors.get('b1').hp,990);
 assert.equal(renderer.time,1);assert.equal(renderer.realTime,.5);
