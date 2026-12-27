@@ -59,7 +59,7 @@ const categoryKey=c=>c==='boss'||c==='battle-boss'?'boss':'general';
 function relativePoint(a){return pt(a)}
 export function createPresentationBridge({renderer,audio,actorVisualResolver=()=>({}),onSnapshot,onEvent,onError=()=>{},onTerminal,now=()=>globalThis.performance?.now?.()??Date.now()}={}){
  if(!renderer)throw new Error('presentation renderer required');
- let active=false,paused=true,finished=false,category='general',logicalTime=0,speed=1,epoch=0,lastReal=0,terminalCount=0,idCounter=0;
+ let active=false,paused=true,finished=false,visualObservation=false,category='general',logicalTime=0,speed=1,epoch=0,lastReal=0,terminalCount=0,idCounter=0;
  let roots=new Map(),actors=new Map(),seen=new Set(),visuals=new Map(),stats={consumed:0,visualEvents:0,audioEvents:0,ignored:0,geometryUnavailable:0,errors:0,terminalCount:0};
  const err=e=>{stats.errors++;try{onError(e)}catch{}};
  const guard=(fn)=>{try{const r=fn();if(r?.then)r.catch(err);return r}catch(e){err(e);return undefined}};
@@ -89,7 +89,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   }
  }
  function beginBattle(kind,{background,snapshot,actors:initialActors}={}){
-  stop();reset();active=true;paused=false;category=categoryKey(kind);lastReal=now();renderer.stop?.();renderer.clear?.();renderer.setSpeed?.(1);renderer.paused=false;
+  stop();reset();active=true;paused=false;visualObservation=snapshot?.visualImmortalPlayer===true&&snapshot?.formalProgressEligible===false;category=categoryKey(kind);lastReal=now();renderer.stop?.();renderer.clear?.();renderer.setSpeed?.(1);renderer.paused=false;
   updateActors(snapshot??{actors:initialActors??[]});const scene={background,actors:[...actors.values()].filter(alive).map(visual).filter(Boolean)};
   // Loading pictures/audio never stalls authority stepping.
   guard(()=>renderer.setScene?.(scene));guard(()=>audio?.beginBattle?.(category));return getStatus()
@@ -116,7 +116,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
   const common={...clone(e),authorityEventId:e.eventId,eventId,t:tOf(e),actorId:e.actorId??e.sourceId??e.ownerId,targetId:e.targetId,team:sourceTeam,targetTeam:e.targetTeam??target?.team,targetKind:e.targetKind??target?.kind,sourcePoint,point,effectId,segmentIndex:segIndex(e),segment:e.segment,kind:e.kind,rootId:e.rootId};
   // Never reuse coefficientPct/raw as actual damage or infer it from a health delta.
   if(type==='hit'||type==='heal'){
-   const amount=e.actual??e.amount;if(!(finite(amount)&&amount>0)||e.accepted===false)return null;
+   const amount=visualObservation&&type==='hit'&&e.visualImmortalPlayer===true&&target?.kind==='player'&&finite(e.observationDamage)?e.observationDamage:(e.actual??e.amount);if(!(finite(amount)&&amount>0)||e.accepted===false)return null;
    const hpAfter=finite(e.hpAfter)?e.hpAfter:undefined,maxHp=finite(e.maxHp)?e.maxHp:target?.maxHp;
    return {...common,type,module:'V12',amount,hpAfter,maxHp,critical:e.critical===true};
   }
@@ -194,7 +194,7 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
  function pause(){if(!active||paused)return;paused=true;renderer.stop?.();guard(()=>audio?.pause?.());lastReal=now()}
  function resume(){if(!active||finished||!paused)return;paused=false;renderer.paused=false;guard(()=>audio?.resume?.());lastReal=now()}
  function setSpeed(v){if(!finite(v)||v<1||v>4)throw new RangeError('speed 1..4');speed=v;renderer.setSpeed?.(1);guard(()=>audio?.setSpeed?.(v))}
- function stop(){epoch++;active=false;paused=true;renderer.stop?.();renderer.clear?.();guard(()=>renderer.setScene?.({background:null,actors:[]}));roots.clear();actors.clear();seen.clear();visuals.clear();guard(()=>audio?.stop?.())}
+ function stop(){epoch++;active=false;paused=true;visualObservation=false;renderer.stop?.();renderer.clear?.();guard(()=>renderer.setScene?.({background:null,actors:[]}));roots.clear();actors.clear();seen.clear();visuals.clear();guard(()=>audio?.stop?.())}
  function dispose({destroyRenderer=true,destroyAudio=false}={}){stop();if(destroyRenderer)guard(()=>renderer.destroy?.());if(destroyAudio)guard(()=>audio?.dispose?.())}
  function getStatus(){return {active,paused,finished,category,time:logicalTime,speed,stats:{...stats},renderer:renderer.getStats?.(),audio:audio?.getStatus?.()}}
  return {beginBattle,consume,pause,resume,setSpeed,stop,dispose,getStatus,unlockAudio:()=>audio?.unlock?.()??Promise.resolve(false)}

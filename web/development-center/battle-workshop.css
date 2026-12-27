@@ -131,3 +131,8 @@
 .battle-advanced-state{width:100%;color:#d7c79e;margin:0 0 5px}
 .battle-prototype-mode{padding:10px;border:1px solid #7d6b49;background:#272824;border-radius:9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:center}.battle-prototype-mode .battle-note{margin:0;color:#dacaab}.battle-prototype-mode .battle-field{min-width:0}
 @media(max-width:560px){.battle-prototype-mode{grid-template-columns:1fr;gap:6px}}
+
+/* Quick observation is intentionally separate from normal authoritative combat. */
+.battle-quick-banner{border:1px solid #7d6b49;background:linear-gradient(110deg,#292821,#17232a);border-radius:10px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;align-items:center}
+.battle-quick-banner strong{color:#eed5a0;font-size:14px}.battle-quick-banner .battle-note{grid-column:1/-1;margin:0;color:#e0d4bc}.battle-quick-banner label{min-width:0}.battle-quick-banner select{width:100%;max-width:100%}
+@media(max-width:560px){.battle-quick-banner{grid-template-columns:1fr}.battle-quick-banner .battle-note{grid-column:auto}}

@@ -1,14 +1,14 @@
 // One existing authoritative model instance per worker. RPC returns only drained
 // committed events, snapshots and result; never creates a second simulation.
-import {createBattleSession} from '../engine/model.mjs';
+import {createDevelopmentBattleSession} from './development-session.mjs';
 let session=null;
-self.onmessage=({data:m})=>{
+self.onmessage=async ({data:m})=>{
  const started=performance.now();
  try{
   let value;
   if(m.type==='init'){
    if(session)throw Error('worker already initialized');
-   session=createBattleSession(m.input);
+   session=await createDevelopmentBattleSession(m.input);
    value={snapshot:session.snapshot(),events:session.drainEvents()};
   }else if(m.type==='advance'){
    if(!session)throw Error('worker not initialized');
