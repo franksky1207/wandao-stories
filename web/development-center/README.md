@@ -1,0 +1,13 @@
+# 萬道學園｜開發測試中心
+本目錄為長期開發工具的唯一正式來源，隨 4A/4B/4C/7/8 分階段擴充。它不是正式玩家入口，也不讀寫正式玩家存檔。
+
+- 4A 戰鬥特效工作室：共用 `src/battle/presentation/` 的 Canvas2D renderer、代表合成權威事件及角色/背景正式配置。合成事件僅測呈現，不是另一套傷害、AI、生成或勝敗引擎。
+- 4B、4C、7、8 的開放狀態以[路線圖](../../docs/18-校外對戰後續開發路線圖.md)及每次發布內容為準。4倍只在隔離呈現測試可選，在正式遊戲需正式效能一致性與裁決。
+- 本地開發以專案根目錄為靜態伺服器root，開啟 `web/development-center/`；正式圖像依 `assets/battle/battle-index.json` 按需選取，音樂依正式 `assets/music/music-index.json`。正式素材不複製成獨立維護的工作室資產。
+- 發布端 **franksky1207/wandao-test** 僅為來源快照的衍生發布物。從已驗收、已讀回的 main commit 執行：
+  `node tools/build-development-center.mjs --source-commit <完整SHA> --stage 4A --out <全新空目錄>`。
+  白名單產生可公開的 UI／共用程式、公開配置投影、來源commit與hash清冊；圖片與BGM按需從該正式來源commit載入。沒有私人研究證據、原始音樂、秘密或憑證。輸出根 index 進入工作室。更新發布端只來自此建置物，不直接改發布端程式。
+- 發布 URL：[開發測試中心](https://franksky1207.github.io/wandao-test/)；需建立對應公開發布repo與Pages後，逐批提交可追溯發布物及遠端驗證。若遠端未成功，路線圖如實註明；不能以本地預覽冒稱已發布。
+
+## 4A內部驗收（2026-12-27）
+19正式代表＋2系統、16責任、29文化裝飾語彙；22/22作者程式測試，獨立正式WebP 360/720方場實渲染複驗通過，桌面Chrome同屏控制與真圖載入、方域與暫停實證。詳[驗收摘要](../../research/art/battle-4a-audit.json)。無新特效圖片/圖集，13A/33A淺底辨識改善交4B。指定GitHub發布端尚未建立（404），來源已可建立白名單發布物；不冒稱已上線。4B/4C可繼續，不提前7/8。
