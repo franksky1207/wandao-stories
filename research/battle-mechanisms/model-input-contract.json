@@ -1,0 +1,632 @@
+{
+  "status": "第2批研究候選；尚未取得外部複核及使用者裁決；不可作正式數值、配置、程式或第3批施工授權",
+  "fixed_rules": {
+    "source_commit": "30a899b09c13c9cd690142bb88a169ec73b720ae",
+    "battlefield": {
+      "extent": [
+        0,
+        1
+      ],
+      "space": "square continuous 2D ground",
+      "radius_width_fraction": {
+        "player": 0.032,
+        "small": 0.021,
+        "medium": 0.03,
+        "large": 0.04,
+        "boss": 0.06
+      },
+      "visible_height_fraction": {
+        "player": 0.18,
+        "small": 0.09,
+        "medium": 0.15,
+        "large": 0.24,
+        "boss": 0.36
+      },
+      "ground_anchor": true,
+      "display_independent": true,
+      "player_position_fixed": true,
+      "exact_player_position_not_sealed": true,
+      "front_and_diagonal_spawn": true,
+      "partial_sprite_clipping_allowed": true,
+      "no_sprite_safety_zone": true
+    },
+    "player_initial": {
+      "hp": 1150,
+      "attack": 108,
+      "crit_rate": 0.05,
+      "crit_multiplier": 1.5,
+      "evasion": 0,
+      "regen": 0,
+      "kill_recovery": 0,
+      "cooldown_reduction": 0,
+      "extra_attack_quantity": 0
+    },
+    "same_time_player_attacks_first": true,
+    "dead_no_new_attack": true,
+    "healing_no_revive_or_stored_overheal": true,
+    "no_player_basic_attack": true,
+    "no_player_movement_stat": true,
+    "no_enemy_count_cap": true,
+    "enemy_roster": {
+      "regular": 40,
+      "boss": 40,
+      "stage_types": {
+        "regular": 160,
+        "boss": 40
+      },
+      "boss_stage_rule": "5,10,...,200 each once",
+      "source": "../enemy-ability/battle-enemy-ability-candidates.json",
+      "order": "../enemy-ability/unified-visual-order.json",
+      "skill_slots": 177,
+      "item_slots": 23,
+      "eligibility": "62 damage active families / 248 tiers; actual learned tier; not entry power threshold"
+    },
+    "effect_source": "../art/battle-stage4-effects.json",
+    "numeric_comparison_source": "../balance-model/battle-integrated-candidates.json",
+    "effect_tier_gate": "家族共用適配說明並非本階新增事件；只依正式本階與前階合法累進效果及已解鎖實際段（不得靠家族文字或數值候選提前解鎖高階）。",
+    "event_sources": "學院能力規模研究.md §7 P/S/T/N/R/C/Q/K/I; preserve source-specific gates; I terminal, no P laundering; unique death, lawful true deduction; old C historical comparison only",
+    "speed": {
+      "story_first_clears": [
+        0,
+        40,
+        160,
+        400
+      ],
+      "multipliers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "four_conditional": true,
+      "music_rate": 1,
+      "logic_independent_of_render": true
+    }
+  },
+  "recommended_candidates_pending_decision": {
+    "A_movement_basic": {
+      "status": "第2批工作03–04研究候選；使用者裁決前皆非正式規格，數值第3批須校準",
+      "basis": "30a899b09c13c9cd690142bb88a169ec73b720ae",
+      "inherited": {
+        "battlefield": [
+          0,
+          1
+        ],
+        "radius": {
+          "player": 0.032,
+          "small": 0.021,
+          "medium": 0.03,
+          "large": 0.04,
+          "boss": 0.06
+        },
+        "fixed_player": true,
+        "front_and_diagonal_spawn_only": true,
+        "sprite_partial_clipping_allowed": true,
+        "no_sprite_safety_zone": true,
+        "no_player_basic_attack": true,
+        "all_80_enemy_basic_attack": true,
+        "no_enemy_count_cap": true,
+        "visual_projection_independent": true,
+        "boss_forced_move_immunity": true,
+        "player_attacks_first_same_game_time": true
+      },
+      "movement": {
+        "candidate_base_widths_per_game_second": 0.12,
+        "base_sensitivity": [
+          0.09,
+          0.12,
+          0.15
+        ],
+        "size_multipliers": {
+          "small": 1.15,
+          "medium": 1.0,
+          "large": 0.8,
+          "boss": 0.7
+        },
+        "per_size_initial_speed": {
+          "small": 0.138,
+          "medium": 0.12,
+          "large": 0.096,
+          "boss": 0.084
+        },
+        "enemy_type_or_stage_speed_multipliers": "default 1; sensitivity/individual exceptions only if batch3 evidence supports; no player-dependent scaling",
+        "target": "fixed player ground center; do not retarget to summon absent explicit authority; skills resolve own target separately",
+        "ordinary_position": "p += normalize(target-p)*min(v_eff*dt,max(0,d-stop_distance)); center bounds and protected player disk",
+        "stop_distance": "r_enemy+r_player+stop_gap",
+        "stop_gap": 0.005,
+        "resume": "if hold and d>attack_range, resume next lawful ordinary step; no backing away simply for being within attack range",
+        "status": "movement gated by authoritative canMove and strongest effective slow; don't infer attack disable from root; hard control details cross-line",
+        "forced": "legal forced displacement authority/limits and boss immunity first; normal chase and repulsion do not undo legal endpoint in same event; next step recalculates from current anchor; no visual clipping constraints",
+        "boundary": "logical square ground; ordinary center clamp per disk [r,1-r], spawn entrances top and side-front candidate using legal logical center; no sprite margins; future spawn timing and lanes separate",
+        "floating_or_special_silhouette": "same ground radius; no image contour or height based radius",
+        "repulsion": {
+          "cell_size": 0.12,
+          "query_same_8_neighbor_cells": true,
+          "candidate_passes": 2,
+          "candidate_budget_width_per_second": 0.06,
+          "player_inverse_weight": 0,
+          "enemy_inverse_weight": "1/r^2",
+          "flow": "stable unique pairs, refresh spatial index each pass, report residual overlap; never cap neighbors or collisions; protected player disk segment-clamp ordinary movement; legal forced endpoints are frozen during current authority event; no pathfinding or lateral avoidance by new AI"
+        }
+      },
+      "basic_attack": {
+        "target": "legal living hostile target; default fixed player; summons not new basic targets without explicit rules",
+        "reach_gap": 0.012,
+        "gap_alternatives": [
+          0,
+          0.025
+        ],
+        "range_formula": "d² <= (rA+rB+gap)^2, separate from body contact <= (rA+rB)^2",
+        "contact_center_distance": {
+          "small": 0.053,
+          "medium": 0.062,
+          "large": 0.072,
+          "boss": 0.092
+        },
+        "stop_center_distance": {
+          "small": 0.058,
+          "medium": 0.067,
+          "large": 0.077,
+          "boss": 0.097
+        },
+        "basic_range_center_distance": {
+          "small": 0.065,
+          "medium": 0.074,
+          "large": 0.084,
+          "boss": 0.104
+        },
+        "interval_game_seconds": {
+          "small": 2.6,
+          "medium": 2.8,
+          "large": 3.2,
+          "boss": 2.8
+        },
+        "interval_alternative_all_types": 2.8,
+        "interval_sensitivity_multipliers": [
+          0.85,
+          1,
+          1.15
+        ],
+        "damage_coefficient_initial": 1.0,
+        "damage_sensitivity": [
+          0.8,
+          1.0,
+          1.2
+        ],
+        "damage_formula": "raw = enemyAttack * basicCoefficient * only existing applicable damage multipliers, use authoritative legal immunity/evasion/crit only when applicable; no generic defense or attack-speed stat; actual deduction <= current HP; no duplicated skill multiplier",
+        "timer": "nextBasicReadyAt=spawn game time; if legal in range and alive/canBasic, emit once then next=now+interval; invalid target/out of range/control/dead consumes no attempt, no accumulated burst; legal dodge consumes attempt",
+        "motion": "attack is an instantaneous logical event; art gesture no movement change/lock; range check at event time; once in range regular pursuit stop per hysteresis; may still move if state changes",
+        "skill_independence": "each active skill separate own ready clock and legal range/conditions; can cast while moving, before basic contact, no basic lock; no shared GCD; skill's own explicit movement/control respected",
+        "same_time": "player authoritative damage first; legal living enemies stable ID ordering; proposed per-enemy active root(s) then basic, check conditions and death/terminal state again per event; resolve finite legal immediate reactions before next eligible root; no delayed animation affecting event time",
+        "event_source": "enemy basic unique explicit source for legal direct incoming R when actual loss qualifies; never label basic as P/S/T or original skill/skill-specific trigger; no fake recursively derived events, source/recipient rules align §7 & line B"
+      },
+      "legacy_distance_conversion": {
+        "candidate_world_width_per_research_unit": 0.07,
+        "sensitivity_range": [
+          0.06,
+          0.07,
+          0.08
+        ],
+        "formula": "v_world=v_research*S, d_world=d_research*S only if field explicitly research spatial unit or research-distance/time; actual seconds unchanged; source table preserved",
+        "historical": "all 64 numeric.range distanceUnit 研究空間單位; 61 positive root range 4–11 median 8; 44 positive area radius .7–4.8 median 1.7; old radial spawn d=10–11.6 and arenaEdge14 not geometric coordinates",
+        "examples": {
+          "old_range_9": 0.63,
+          "old_range_11": 0.77,
+          "old_area_radius_1_7": 0.119,
+          "old_area_radius_4_8": 0.336,
+          "old_edge_14": 0.98
+        },
+        "geometry": "center-target reach center-based in candidate model except specific official skill requirements; actual path/area collisions per explicit effect with correct circle/shape, avoid indiscriminate hitbox addition or double-count radius; keep basic attack gap separate",
+        "projectile": "old fixed .22sec launch time is not a velocity; explicit spatial velocity maps with scale; new projectile geometry/speed or width unresolved, not linked to enemy walking or basic interval"
+      },
+      "proof": {
+        "witness_count": 153,
+        "passed": 153,
+        "result_file": "tests/geometry-results.json",
+        "script": "tests/geometry_probe.py",
+        "not_engine": true,
+        "not_200_stage": true,
+        "limitations": "dense overlap remains, hash worst case quadratic; test timing not game performance; mock fixed anchor .5,.85 not new formal spawn or player screen coordinates; final tick and event time quantization pending"
+      },
+      "batch3_required_inputs": [
+        "enemy base HP/attack growth and per-stage enemy generation, weight",
+        "speed and basic interval sensitivity, optional legal fixed per-type multiplier",
+        "attack coefficient/curve calibration",
+        "legacy scale S calibration, actual geometry for each applicable skill, explicit path terminal and source rules",
+        "enemy skills own cooldowns/independent intervals and damage multipliers from line B and old candidate source",
+        "actual lawfully controlled statuses, contact opportunity and initial positioning seed",
+        "no reuse old C success as new pass evidence"
+      ]
+    },
+    "B_controls_enemy_adaptation": {
+      "adaptation_matrix": "effect-adaptation.json",
+      "coverage": {
+        "matrix_coverage": 296,
+        "skill_tiers": 256,
+        "items": 40,
+        "candidate_segments": 829,
+        "candidate_control_records": 41,
+        "config_coverage": 80,
+        "skill_slots": 177,
+        "item_slots": 23,
+        "configured_effect_ids": 138,
+        "configured_item_ids": 16,
+        "configured_control_actors": 12
+      },
+      "fixed_player_no_movement_substitution": [
+        "slow",
+        "root_movement_only",
+        "displacement",
+        "ordinary_enemy_taunt_no_player_retarget"
+      ],
+      "hard_control_options": {
+        "strict": "preserve ordinary-enemy applicability gates; no player stun/freeze unless legal under actual skill text",
+        "recommended": "explicit user-adopted player-target applicability exception for legal stun/freeze only; temporarily stops new active roots; cooldown continues, already lawful scheduled effects use own source lifecycle; not an ordinary enemy and still no execute or taunt"
+      },
+      "control_antiresistance": "existing hard diminishing strongest valid slow and longer nonadditive expiry, boss immunity fixed. Numerical player control resistance/recovery window and model parameters not fixed; do not manufacture Q for natural no-op, wall, illegal or miss.",
+      "clock": "ready held when no legal target / blocking control; no backlog, one legal root immediately when ready and allowed",
+      "source_identity": "owner/actor/team/root/segment/target/effect; normal basic source B potential direct incoming R, never P/S/T/K; I terminal; dead actor no new root; explicit lawful already committed effect lifecycle only",
+      "summons": "owner team; ordinary summons not default attackable roster; 35A puppet special legal targeting and HP requires explicit scope; no generic HP, targeting, taunt, roster or collision added.",
+      "healing": "self-heal 09A/36A lawful living missing HP, no hostile target required. All other target eligibility and item conditions per original.",
+      "per_owner_scope": "independent per-owner effects except formal shared same target strongest/unique slots; no duplicated global proc or infinite chaining",
+      "control_probe_count": 32,
+      "special_35A": {
+        "tier_gate": "I 出場/駐場傷，II+才有普通敵下一合法可改靶動作；不能以A直接追玩家默認覆蓋。B25敵方35A-I無誘導。",
+        "model_branch": "35A例外另需使用者裁決替身可被選靶/可承傷及HP與擊倒期限，保留正式誘導事件及退場；未裁決前不可聲稱該技能完整數值建模，採明示分支候選／敏感度，不增加一般召物HP、碰撞、護盾或必殺名單。"
+      },
+      "hard_control_numeric_start_candidate": {
+        "dr_factors": [
+          1,
+          0.5,
+          0.25,
+          0
+        ],
+        "recovery_seconds_sensitivity": [
+          3,
+          5,
+          8
+        ],
+        "rule": "候選；自上次有效硬控結束，無效/拒絕不延窗，不累加期限；0不延長。玩家B方案依使用者裁決才可使用。"
+      },
+      "role_specific_exceptions": [
+        "35A替身合法改靶／被擊倒",
+        "R之實際S攻擊來源是否仍合法可受傷；不自動轉owner",
+        "孤王角色守門及02A中心／13A回航錨實際幾何"
+      ]
+    },
+    "C_stage_time_settlement": {
+      "status": "研究候選，未裁決；非正式數值或引擎",
+      "task": "07; E40必要入口",
+      "stage_contract": {
+        "count": 200,
+        "regular": 160,
+        "boss": 40,
+        "boss_every": 5,
+        "boss_once": true,
+        "boss_order_source": "research/enemy-ability/battle-enemy-ability-candidates.json",
+        "ordinary_pool_and_first_stage": "正式40種及候選首次，依第3批平衡裁決",
+        "authority": "每場固定有限預定個體ID；無玩家戰力動態縮放，不從渲染配額漏敵"
+      },
+      "time_candidates": [
+        {
+          "id": "A",
+          "recommended": true,
+          "wave_policy": "planned_time_or_live_roster_empty_next_step",
+          "start_sec": 0,
+          "regular": {
+            "latest_planned_spawn_target_sec": 60,
+            "timeout_sec": 120
+          },
+          "boss": {
+            "spawn": "opening",
+            "latest_planned_spawn_target_sec": 90,
+            "timeout_sec": 180
+          }
+        },
+        {
+          "id": "B",
+          "recommended": false,
+          "wave_policy": "fixed_planned_time",
+          "start_sec": 0,
+          "regular": {
+            "latest_planned_spawn_target_sec": 45,
+            "timeout_sec": 120
+          },
+          "boss": {
+            "spawn": "opening",
+            "latest_planned_spawn_target_sec": 75,
+            "timeout_sec": 180
+          }
+        },
+        {
+          "id": "C",
+          "recommended": false,
+          "wave_policy": "planned_time_or_live_roster_empty_next_step",
+          "start_sec": 0,
+          "regular": {
+            "latest_planned_spawn_target_sec": 60,
+            "timeout_sec": 180
+          },
+          "boss": {
+            "spawn": "first_wave_clear_or_15_whichever_earlier_or_opening_if_no_wave",
+            "max_intro_sec": 15,
+            "latest_planned_spawn_target_sec": 90,
+            "timeout_sec": 180
+          }
+        }
+      ],
+      "time_sensitivity": {
+        "regular_timeout_sec": [
+          90,
+          120,
+          180
+        ],
+        "boss_timeout_sec": [
+          120,
+          180
+        ],
+        "note": "以上均是研究比較候選；正式配表由第3批驗證及裁決"
+      },
+      "min_clear_sec": null,
+      "ledger": {
+        "partition": [
+          "pending",
+          "alive",
+          "defeated"
+        ],
+        "conservation": "planned=pending disjoint_union alive disjoint_union defeated",
+        "one_instance_one_transition": [
+          "pending -> alive",
+          "alive -> defeated"
+        ],
+        "wave_schedule": {
+          "first_time": 0,
+          "all_planned_times": "0 <= planned_t < T",
+          "nonempty": true,
+          "same_tick_rule": "所有到期波照常，同刻不重複提早波；若無到期波且上一完成邏輯步本體為空，提早下一個完整未生成組",
+          "spawn_deadline": "預定時點不能晚於或等於T；終止不刪隊列"
+        },
+        "regular_boss_count": 0,
+        "boss_boss_count": 1,
+        "blocking_target": "僅預定一般與指定王本體；場駐召物及演出物不成必殺名單，35A可承傷資格依B線特例，不增加普通HP／主靶",
+        "summons_and_pending_tails": "未終局前，已合法承諾且來源與目標仍合法者按原生命週期；終局後回收未來段，不依動畫延遲勝負"
+      },
+      "settlement": {
+        "phase": "當刻所有依法尚合法權威事件完成。原玩家攻擊先於存活敵新攻擊，死亡不可復活或重開根；來源仍合法的已承諾敵尾段可同刻造成死亡，故不提早勝利。",
+        "priority": [
+          "if player_dead => fail_death",
+          "elif roster_clear AND player_alive => win",
+          "elif game_time == T => fail_timeout",
+          "else ongoing"
+        ],
+        "inclusive_deadline": true,
+        "future_event_effect_after_terminal": false
+      },
+      "pause_lifecycle_recommendation": {
+        "pause_and_background": "freeze_logic_at_safe_tick_no_catchup",
+        "foreground": "resume_existing_memory_attempt",
+        "abandon_reload_before_result": "discard_local_attempt_no_progress_no_penalty",
+        "first_win": "unique_atomic_commit_attempt_stage_expected_progress_first_clear_week",
+        "retry": "new_attempt_id_legal_seed_policy_pending",
+        "future_schema": "not_decided",
+        "note": "待正式裁決，並非既有存檔功能"
+      },
+      "speed": {
+        "unlock_story_first_clear": {
+          "1": 0,
+          "2": 40,
+          "3": 160,
+          "4": 400
+        },
+        "four_conditional": true,
+        "logical_time_deterministic": true,
+        "music_speed": 1
+      },
+      "candidate_inputs": [
+        "stage_id",
+        "kind",
+        "boss_kind_id",
+        "boss_instance_id",
+        "finite_roster_by_cohort",
+        "seed",
+        "time_option",
+        "planned_spawn_sec",
+        "T",
+        "spawn_zone",
+        "enemy_species_id",
+        "enemy_attributes_pending",
+        "move_and_attack_parameters_A",
+        "target_control_and_ability_contract_B",
+        "player_build",
+        "ability_and_item_ids"
+      ],
+      "observables": [
+        "actual_spawn_sec_by_id",
+        "spawn_reason",
+        "pending_alive_defeated_count",
+        "first_reachable_target_sec",
+        "empty_field_fraction",
+        "ready_no_legal_target_fraction",
+        "clear_sec_or_death_sec",
+        "max_mean_alive",
+        "late_clear_latency",
+        "result_reason",
+        "damage_actual",
+        "heal_actual",
+        "spawn_and_event_density"
+      ],
+      "formal_data_protection": [
+        "200關舊C不改不重跑",
+        "正式80組、296矩陣、1,188圖不改",
+        "不改技能道具效果",
+        "不建正式引擎及正式存檔"
+      ],
+      "logical_test": {
+        "test_count": 44,
+        "passed": 44,
+        "fixture": "tests/check_contract.py",
+        "results": "tests/results.json",
+        "scope": "synthetic snapshots, not200 stage simulation"
+      },
+      "recorded_test_interval": {
+        "start_taipei": "2026-12-27T10:29:01+08:00",
+        "end_taipei": "2026-12-27T10:30:24+08:00",
+        "seconds": 83,
+        "note": "前置文件讀取10:27開始、秒級未記；83秒僅為測例工作區間，整批由主協調計時"
+      },
+      "completed_at": "2026-12-27T02:32:42.442049+00:00"
+    },
+    "D_ui_projection": {
+      "status": "research_candidate_pending_external_and_user_decision",
+      "fixed": {
+        "numeric_modes": [
+          "full",
+          "merge",
+          "compact",
+          "off"
+        ],
+        "effect_modes": [
+          "full",
+          "standard",
+          "simple"
+        ],
+        "recent_skill_range": [
+          6,
+          8
+        ],
+        "boss_hp_fixed": true,
+        "normal_hp_only_when_damaged": true,
+        "contribution_only_after_battle": true,
+        "authority_unchanged_by_presentation": true,
+        "speed_unlock_story_first": [
+          0,
+          40,
+          160,
+          400
+        ],
+        "speed_4_conditional": true
+      },
+      "candidate": {
+        "merge_display_ms": 150,
+        "merge_sensitivity_ms": [
+          100,
+          200
+        ],
+        "ordinary_hud_hz": 10,
+        "recent_portrait": 6,
+        "recent_landscape": 8,
+        "low_hp_visual_threshold": 0.25,
+        "number_lifetime_ms": [
+          450,
+          700
+        ],
+        "critical_notice_ms": [
+          60,
+          100
+        ],
+        "merge_key": [
+          "battle_id",
+          "target_id",
+          "damage_heal",
+          "side",
+          "display_time_bin"
+        ],
+        "round_after_sum": true,
+        "immediate": [
+          "player_hp",
+          "boss_spawn",
+          "death",
+          "control_start_end",
+          "terminal_result"
+        ]
+      },
+      "authority_fields": [
+        "battle_id",
+        "event_id",
+        "logical_time",
+        "tick",
+        "order",
+        "actor_id",
+        "owner_id",
+        "team",
+        "target_id",
+        "root_id",
+        "subsegment_id",
+        "source_type",
+        "skill_id",
+        "tier",
+        "item_id",
+        "hp",
+        "max_hp",
+        "alive",
+        "ground_position",
+        "spawn_pending",
+        "spawn_stopped",
+        "phase",
+        "stage_result",
+        "control_result",
+        "reason",
+        "expiry",
+        "cooldown_ready_at",
+        "legal_cast",
+        "effective_damage",
+        "effective_heal",
+        "critical",
+        "unique_death",
+        "credit_source"
+      ],
+      "settled_stats": [
+        "cast_root",
+        "effective_hit",
+        "effective_damage",
+        "effective_heal",
+        "unique_death",
+        "accepted_control",
+        "rejected_control_separate"
+      ],
+      "model_inputs_only": [
+        "authority_fields",
+        "stage_lifecycle",
+        "source_attribution"
+      ],
+      "test_scope": "synthetic ledger projection only, no simulated gameplay, test 96 display combinations and 6 bar states"
+    }
+  },
+  "batch3_variables": {
+    "calibrate": [
+      "stage enemy HP/attack/number/mix/weights/timing",
+      "type speed factors and contact gap/interval/attack coefficient",
+      "skill range unit scale and real lawful geometry",
+      "enemy per-skill cooldown/damage candidate adjustments and own attribute formula",
+      "player hard-control candidate applicability, resistance/diminishing window sensitivity after ruling",
+      "summon duration and applicable special target/HP after ruling",
+      "stage timeline candidate and cap sensitivity",
+      "spawn seed policy and player real-build samples"
+    ],
+    "required_metrics": [
+      "62 first-tier damaging skills naked first stage",
+      "four legal gear sets and mixed legal growth builds",
+      "all 80 enemy config gates preserved",
+      "clear/death elapsed distribution and true depletion",
+      "pending/alive/defeated conservation",
+      "empty field / ready no legal target fraction; spawn timing; eligible attack attempts",
+      "effect source/unique dead/terminal I, health/control/summon event correctness"
+    ],
+    "must_resolve_before_model_use": [
+      "select movement & basic candidate rules",
+      "player hard-control applicability and Q gate, summon special case and lifecycle",
+      "stage wave/timeout and same-time/terminal event priority",
+      "range unit candidate conversion and control/skill numeric inputs as study parameters"
+    ],
+    "not_run": true
+  },
+  "engine_only_technical": [
+    "fixed tick precision after measured tolerance; event queue/order stability; numeric geometry ray/shape collisions; authoritative spatial hashing and density costs; persistent atomic save and replay keys; Canvas/WebGL rendering and mobile viewport, UI controls"
+  ],
+  "later_acceptance": [
+    "legal source event parity between 1/2/3 and conditional 4 speeds",
+    "real dense crowd/device/Safari efficiency and clipping legibility",
+    "4A required-effect readability on dark/light backgrounds; UI and sound never alter authoritative events",
+    "save/retry/foreground/background unique terminal transaction; no unauthorized rewards or resumed local run"
+  ]
+}

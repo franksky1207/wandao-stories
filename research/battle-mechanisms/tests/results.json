@@ -1,0 +1,649 @@
+{
+  "scope": "synthetic logical fixtures only, no real battle simulation",
+  "count": 44,
+  "passed": 44,
+  "tests": [
+    {
+      "id": "T01",
+      "actual": "ongoing",
+      "expected": "ongoing",
+      "pass": true,
+      "note": "開局敵已生成且未全滅"
+    },
+    {
+      "id": "T02",
+      "actual": "ongoing",
+      "expected": "ongoing",
+      "pass": true,
+      "note": "暫空場但未生成敵尚有1"
+    },
+    {
+      "id": "T03",
+      "actual": "win",
+      "expected": "win",
+      "pass": true,
+      "note": "清場完成後自然結束，無120秒最低等待"
+    },
+    {
+      "id": "T04",
+      "actual": "ongoing",
+      "expected": "ongoing",
+      "pass": true,
+      "note": "王先倒但尚有預定小怪"
+    },
+    {
+      "id": "T05",
+      "actual": "ongoing",
+      "expected": "ongoing",
+      "pass": true,
+      "note": "王先倒但已登場小怪仍活"
+    },
+    {
+      "id": "T06",
+      "actual": "ongoing",
+      "expected": "ongoing",
+      "pass": true,
+      "note": "小怪全死；王仍活"
+    },
+    {
+      "id": "T07",
+      "actual": "win",
+      "expected": "win",
+      "pass": true,
+      "note": "王與預定小怪皆死"
+    },
+    {
+      "id": "T08",
+      "actual": "fail_death",
+      "expected": "fail_death",
+      "pass": true,
+      "note": "同刻全滅與玩家死亡；權威結果未存活"
+    },
+    {
+      "id": "T09",
+      "actual": "win",
+      "expected": "win",
+      "pass": true,
+      "note": "上限瞬間全滅且活"
+    },
+    {
+      "id": "T10",
+      "actual": "fail_timeout",
+      "expected": "fail_timeout",
+      "pass": true,
+      "note": "逾時且有活體"
+    },
+    {
+      "id": "T11",
+      "actual": "fail_timeout",
+      "expected": "fail_timeout",
+      "pass": true,
+      "note": "逾時仍有未生成，無漏怪勝利"
+    },
+    {
+      "id": "T12",
+      "actual": "fail_death",
+      "expected": "fail_death",
+      "pass": true,
+      "note": "時限瞬間同死仍失敗"
+    },
+    {
+      "id": "T13",
+      "actual": "win",
+      "expected": "win",
+      "pass": true,
+      "note": "在途召物／尾段／純畫面不改計入名單，不等待未來"
+    },
+    {
+      "id": "T14",
+      "actual": "ongoing",
+      "expected": "ongoing",
+      "pass": true,
+      "note": "敵合法自療後仍活且不能復活死者；快照只看活體"
+    },
+    {
+      "id": "T15",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "上限以後事件無勝負翻案"
+    },
+    {
+      "id": "T16",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "漏ID不能當已清場"
+    },
+    {
+      "id": "T17",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "重複死亡/活體分帳拒絕"
+    },
+    {
+      "id": "T18",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "空正式敵名單不允許空勝"
+    },
+    {
+      "id": "T19",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "重複個體ID拒絕"
+    },
+    {
+      "id": "T20",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "合法關卡排程"
+    },
+    {
+      "id": "T21",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "note": "末秒未生成敵是排程配置錯誤，非免除末秒清場"
+    },
+    {
+      "id": "T22",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "note": "不能重複生成同ID"
+    },
+    {
+      "id": "T23",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "王於開局即有合法預定生成事件"
+    },
+    {
+      "id": "T24",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "note": "魔王關不得缺指定王"
+    },
+    {
+      "id": "T25",
+      "actual": [
+        "E1"
+      ],
+      "expected": [
+        "E1"
+      ],
+      "pass": true,
+      "note": "首波開局生成"
+    },
+    {
+      "id": "T26",
+      "actual": [
+        "E2"
+      ],
+      "expected": [
+        "E2"
+      ],
+      "pass": true,
+      "note": "空場提前放下一個有限波，不改成長或名單"
+    },
+    {
+      "id": "T27",
+      "actual": [],
+      "expected": [],
+      "pass": true,
+      "note": "不在同一拍空場發動無限波次"
+    },
+    {
+      "id": "T28",
+      "actual": [],
+      "expected": [],
+      "pass": true,
+      "note": "前波未全滅且未到預定時刻，不提前"
+    },
+    {
+      "id": "T29",
+      "actual": [
+        "E3"
+      ],
+      "expected": [
+        "E3"
+      ],
+      "pass": true,
+      "note": "到預定時刻即新生成，不需等待前波"
+    },
+    {
+      "id": "T30",
+      "actual": [],
+      "expected": [],
+      "pass": true,
+      "note": "固定節奏替代方案保留空場至預定到點"
+    },
+    {
+      "id": "T31",
+      "actual": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "expected": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "pass": true,
+      "note": "加速但不改一個預定敵ID；守恆"
+    },
+    {
+      "id": "T32x1",
+      "actual": [
+        [
+          0,
+          "spawn_E1"
+        ],
+        [
+          4,
+          "kill_E1"
+        ],
+        [
+          5,
+          "spawn_E2"
+        ],
+        [
+          7,
+          "kill_E2"
+        ],
+        [
+          7,
+          "settlement_win"
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          "spawn_E1"
+        ],
+        [
+          4,
+          "kill_E1"
+        ],
+        [
+          5,
+          "spawn_E2"
+        ],
+        [
+          7,
+          "kill_E2"
+        ],
+        [
+          7,
+          "settlement_win"
+        ]
+      ],
+      "pass": true,
+      "note": "外層時間除以倍率，不重排同刻或遺漏遊戲時間事件"
+    },
+    {
+      "id": "T32x2",
+      "actual": [
+        [
+          0,
+          "spawn_E1"
+        ],
+        [
+          4,
+          "kill_E1"
+        ],
+        [
+          5,
+          "spawn_E2"
+        ],
+        [
+          7,
+          "kill_E2"
+        ],
+        [
+          7,
+          "settlement_win"
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          "spawn_E1"
+        ],
+        [
+          4,
+          "kill_E1"
+        ],
+        [
+          5,
+          "spawn_E2"
+        ],
+        [
+          7,
+          "kill_E2"
+        ],
+        [
+          7,
+          "settlement_win"
+        ]
+      ],
+      "pass": true,
+      "note": "外層時間除以倍率，不重排同刻或遺漏遊戲時間事件"
+    },
+    {
+      "id": "T32x3",
+      "actual": [
+        [
+          0,
+          "spawn_E1"
+        ],
+        [
+          4,
+          "kill_E1"
+        ],
+        [
+          5,
+          "spawn_E2"
+        ],
+        [
+          7,
+          "kill_E2"
+        ],
+        [
+          7,
+          "settlement_win"
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          "spawn_E1"
+        ],
+        [
+          4,
+          "kill_E1"
+        ],
+        [
+          5,
+          "spawn_E2"
+        ],
+        [
+          7,
+          "kill_E2"
+        ],
+        [
+          7,
+          "settlement_win"
+        ]
+      ],
+      "pass": true,
+      "note": "外層時間除以倍率，不重排同刻或遺漏遊戲時間事件"
+    },
+    {
+      "id": "T32x4",
+      "actual": [
+        [
+          0,
+          "spawn_E1"
+        ],
+        [
+          4,
+          "kill_E1"
+        ],
+        [
+          5,
+          "spawn_E2"
+        ],
+        [
+          7,
+          "kill_E2"
+        ],
+        [
+          7,
+          "settlement_win"
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          "spawn_E1"
+        ],
+        [
+          4,
+          "kill_E1"
+        ],
+        [
+          5,
+          "spawn_E2"
+        ],
+        [
+          7,
+          "kill_E2"
+        ],
+        [
+          7,
+          "settlement_win"
+        ]
+      ],
+      "pass": true,
+      "note": "外層時間除以倍率，不重排同刻或遺漏遊戲時間事件"
+    },
+    {
+      "id": "T36",
+      "actual": "win",
+      "expected": "win",
+      "pass": true,
+      "note": "玩家當刻先攻消滅本欲發新根的最後敵，該根取消"
+    },
+    {
+      "id": "T37",
+      "actual": "fail_death",
+      "expected": "fail_death",
+      "pass": true,
+      "note": "若既已承諾且依來源仍合法的敵尾段在同刻殺玩家，終局失敗，非畫面決定"
+    },
+    {
+      "id": "T38",
+      "actual": 30,
+      "expected": 30,
+      "pass": true,
+      "note": "切背景/暫停，無離線快進"
+    },
+    {
+      "id": "T39",
+      "actual": 40,
+      "expected": 40,
+      "pass": true,
+      "note": "恢復後同一邏輯時間續進，不補逾時"
+    },
+    {
+      "id": "T40",
+      "actual": 1,
+      "expected": 1,
+      "pass": true,
+      "note": "第一次合法勝利只進度一次"
+    },
+    {
+      "id": "T41",
+      "actual": {
+        "highest_cleared": 1,
+        "first_clear_week": {
+          "1": 7
+        },
+        "last_committed_attempt": "A1"
+      },
+      "expected": {
+        "highest_cleared": 1,
+        "first_clear_week": {
+          "1": 7
+        },
+        "last_committed_attempt": "A1"
+      },
+      "pass": true,
+      "note": "重送通知不重算首次週次"
+    },
+    {
+      "id": "T42",
+      "actual": {
+        "highest_cleared": 0,
+        "first_clear_week": {},
+        "last_committed_attempt": null
+      },
+      "expected": {
+        "highest_cleared": 0,
+        "first_clear_week": {},
+        "last_committed_attempt": null
+      },
+      "pass": true,
+      "note": "失敗無養成/進度變動"
+    },
+    {
+      "id": "T43",
+      "actual": {
+        "highest_cleared": 0,
+        "first_clear_week": {},
+        "last_committed_attempt": null
+      },
+      "expected": {
+        "highest_cleared": 0,
+        "first_clear_week": {},
+        "last_committed_attempt": null
+      },
+      "pass": true,
+      "note": "離開未完結局，無持久局內進度"
+    },
+    {
+      "id": "T44",
+      "actual": {
+        "highest_cleared": 0,
+        "first_clear_week": {},
+        "last_committed_attempt": null
+      },
+      "expected": {
+        "highest_cleared": 0,
+        "first_clear_week": {},
+        "last_committed_attempt": null
+      },
+      "pass": true,
+      "note": "不可未解鎖跳關"
+    }
+  ],
+  "speed_trace": {
+    "1": [
+      [
+        "0",
+        0,
+        "spawn_E1"
+      ],
+      [
+        "4",
+        4,
+        "kill_E1"
+      ],
+      [
+        "5",
+        5,
+        "spawn_E2"
+      ],
+      [
+        "7",
+        7,
+        "kill_E2"
+      ],
+      [
+        "7",
+        7,
+        "settlement_win"
+      ]
+    ],
+    "2": [
+      [
+        "0",
+        0,
+        "spawn_E1"
+      ],
+      [
+        "2",
+        4,
+        "kill_E1"
+      ],
+      [
+        "5/2",
+        5,
+        "spawn_E2"
+      ],
+      [
+        "7/2",
+        7,
+        "kill_E2"
+      ],
+      [
+        "7/2",
+        7,
+        "settlement_win"
+      ]
+    ],
+    "3": [
+      [
+        "0",
+        0,
+        "spawn_E1"
+      ],
+      [
+        "4/3",
+        4,
+        "kill_E1"
+      ],
+      [
+        "5/3",
+        5,
+        "spawn_E2"
+      ],
+      [
+        "7/3",
+        7,
+        "kill_E2"
+      ],
+      [
+        "7/3",
+        7,
+        "settlement_win"
+      ]
+    ],
+    "4": [
+      [
+        "0",
+        0,
+        "spawn_E1"
+      ],
+      [
+        "1",
+        4,
+        "kill_E1"
+      ],
+      [
+        "5/4",
+        5,
+        "spawn_E2"
+      ],
+      [
+        "7/4",
+        7,
+        "kill_E2"
+      ],
+      [
+        "7/4",
+        7,
+        "settlement_win"
+      ]
+    ]
+  }
+}
