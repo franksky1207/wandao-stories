@@ -184,3 +184,5 @@ node precision-study.mjs --mode=verify --base=precision-base-results.json --risk
 # 若另行授權需要重現主樣本/風險/fine，可參見precision-study.mjs的mode參數；不要為驗證SHA重跑。
 python precision-cost.py
 ~~~
+
+**後續3D/E必要研究補正（非重啟3A）：** [局部幾何證據與實戰報告](study3-bf/README.md)。15A固定輪廓及16A近距岔點候選缺陷已修正；正式效果、候選段係數及守門不變；新模型指紋有效，舊指紋不可精確重用。受影響165關重新實證、35關靜態無依賴；未宣告全部數值收斂。

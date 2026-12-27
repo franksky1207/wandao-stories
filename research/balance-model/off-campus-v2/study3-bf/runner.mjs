@@ -67,7 +67,7 @@ export async function runJobs({config,jobs,builds,output,workers=1,cacheFiles=[]
  return {rows,counts,workers,wallMs:performance.now()-start};
 }
 if(isMainThread&&process.argv[1]?.endsWith('/runner.mjs')){
- const a=Object.fromEntries(process.argv.slice(2).map(x=>x.replace(/^--/,'').split('='))),config=loadConfig(a.config),builds=json(a.builds),jobs=json(a.jobs),output=a.out;
+ const a=Object.fromEntries(process.argv.slice(2).map(x=>x.replace(/^--/,'').split('='))),config=loadConfig(a.config),builds=Object.assign({},...a.builds.split(',').map(json)),jobs=json(a.jobs),output=a.out;
  const r=await runJobs({config,builds,jobs,output,workers:Number(a.workers??1),cacheFiles:a.cache?.split(',')??[],onRow:(x,reused)=>console.log(x.purpose,x.stage,x.build,x.step,x.outcome,x.time.toFixed(2),Math.round(x.hp),x.counts.killed+'/'+x.counts.planned,x.wallMs.toFixed(1),reused?'reuse':'')});
  fs.writeFileSync(output+'.summary.json',JSON.stringify({counts:r.counts,workers:r.workers,wallMs:r.wallMs},null,2));console.log('DONE',r.counts,r.wallMs)
 }

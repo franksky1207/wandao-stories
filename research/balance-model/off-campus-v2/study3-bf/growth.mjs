@@ -116,7 +116,7 @@ export function* createGrowthPath({policy,seed,weeksMax=780,habit='daily',integr
  const needsChoice=queue(p), life={first:Object.fromEntries(ACH.map(a=>[a,null])),snapshots:[],firstClears:[],lastFight:null,policy:p.id,habit:h.id,seed};
  const inv={cash:0,materials:{...MISSING},prod:{...MISSING},spent:{...MISSING},refund:{...MISSING},cashProduced:0,cashSpent:0};
  const gear=[null,null,null], equipLedger=[null,null,null];
- let attemptedRevision=-1,repeatFails=0,legalWeek=null;
+ let attemptedRevision=-1,repeatFails=0,legalWeek=null, lastDeferredStage=0,lastDeferredRevision=null;
  let phase=null, week=0,real=0,online=0,credited=0,offlineLost=0,sessions=0,story=0,study=0,cleared=0,attempt=0,fought=0,maxQuiet=0,quiet=0,stamp=0,rankPoints=0,
    chapter=0,lastFailWeek=-999,playedSeconds=0,lastFailedStage=0,drawn=0,crafted=0,washes=0,look=0,home=0,clock=0,
    milestoneIndex=0,seq='',prevProgress=0;
@@ -281,6 +281,8 @@ export function* createGrowthPath({policy,seed,weeksMax=780,habit='daily',integr
   // Voluntary policy may skip retries on an unchanged build; no published gameplay cap.
   const player=combatSnapshot(), rev=stableJSON({ranks:player.ranks,items:player.items,equipment:player.equipment,spec:player.spec});
   const unchanged=lastFailedStage===cleared+1&&attemptedRevision===rev;
+  // A research precision hold is not a lost battle. This voluntary policy waits for a combat-build change instead of recursively re-testing the same unresolved encounter.
+  if(retryPolicy==='changed-build'&&lastDeferredStage===cleared+1&&lastDeferredRevision===rev)return null;
   if(unchanged&&retryPolicy==='changed-build')return null;
   if(unchanged&&retryPolicy==='legacy-spaced'&&(repeatFails>=(p.id==='casual'?3:6)||week-lastFailWeek<(p.id==='casual'?13:4)))return null;
   if(!unchanged)repeatFails=0;
@@ -289,7 +291,7 @@ export function* createGrowthPath({policy,seed,weeksMax=780,habit='daily',integr
  }
  function outcome(slot,response){
   // Evidence must be authority result paired with original full input (not a boolean, proxy score, or historic C result).
-  if(response?.defer===true){actions.push({week,stage:slot.stage,reason:response.reason??'voluntary defer / unresolved',deferred:true});return 0;}
+  if(response?.defer===true){lastDeferredStage=slot.stage;lastDeferredRevision=slot.revision;actions.push({week,stage:slot.stage,reason:response.reason??'voluntary defer / unresolved',deferred:true});return 0;}
   assert.ok(response&&response.input&&response.result,'true authoritative battle result required');
   const {input,result}=response;
   assert.equal(stableJSON(input.player),stableJSON(slot.player),'battle input ownership changed');

@@ -124,6 +124,8 @@ export function castSkill(ctx,actor,skill,rootId){
  if(!target)return false;
  const origin=point(actor),aim=point(target),dir=unit(origin,aim),scale=ctx.params?.scale??.07;
  const r={id:rootId,actorId:actor.id,skill,tier,created:ctx.now,origin,aim,primaryId:target.id,dir,side:perp(dir),reach,area,scale,width:ctx.params?.skillLineHalfWidth??scale*.18,seen:new Map(),kindCount:new Map(),data:{},pending:0,summons:[]};
+ // 3D research geometry correction: fixed contour follows the cast-time target silhouette, not an empty outer ring.
+ if(skill.id==='15A')r.data.ringRadius=Math.min(area,(target.r??0)+area*.35*.5);
  if(skill.id==='31A'){
   const k='ledger:'+actor.id+':31A';
   const n=(ctx.state.get(k)??0)+1;ctx.state.set(k,n%3);
@@ -397,7 +399,7 @@ function route01to20(ctx,r,s,e,H){
   if(kind==='waveExit'){lineTo(b,pt(b,d,-A),A*.55);return true;}return false;
  }
  case '15A':
-  if(kind==='direct'){const pts=Array.from({length:7},(_,i)=>({x:b.x+A*Math.cos(i*pi/3),y:b.y+A*Math.sin(i*pi/3)}));H.hit(H.path(pts,A*.35),{geometry:{kind:'ring-path',points:pts}});return true;}
+  if(kind==='direct'){const radius=D.ringRadius??A;const pts=Array.from({length:7},(_,i)=>({x:b.x+radius*Math.cos(i*pi/3),y:b.y+radius*Math.sin(i*pi/3)}));H.hit(H.path(pts,A*.35),{geometry:{kind:'ring-path',points:pts}});return true;}
   if(kind==='inner'){area(H,b,A*(idx>1?.6:.75));return true;}
   if(kind==='heart'){lineTo(pt(b,side,-A),pt(b,side,A),A*.3);return true;}return false;
  case '15B':
@@ -405,10 +407,10 @@ function route01to20(ctx,r,s,e,H){
   if(kind==='finger'||kind==='penetration'){lineTo(a,pt(a,d,R),W);return true;}
   if(kind==='seal'){lineTo(pt(b,d,A*.5),pt(b,d,-A*.5),A*.4);return true;}return false;
  case '16A':
-  if(kind==='projectile'){const v=rotate(d,(idx%2?1:-1)*(ctx.params?.branchAngle??pi/12));const splitAt=pt(a,d,R*.34);const speed=(r.skill.numeric.projectileSpeed??ctx.params?.projectileSpeedFallback??4.5)*u*(1+value(H.castActor,r.skill,'speed','速'));const lead=distance(a,splitAt)/speed;if(idx===0&&!(e.copy??0))schedule(ctx,r,s,lead,0,{phase:'splitReady',point:splitAt});H.projectile(splitAt,clampPoint(pt(splitAt,v,R*.66)),{cap:s.targetCap,delay:lead});return true;}
+  if(kind==='projectile'){const v=rotate(d,(idx%2?1:-1)*(ctx.params?.branchAngle??pi/12));const splitLen=Math.min(R*.34,distance(a,b)*.5);const splitAt=pt(a,d,splitLen);const speed=(r.skill.numeric.projectileSpeed??ctx.params?.projectileSpeedFallback??4.5)*u*(1+value(H.castActor,r.skill,'speed','速'));const lead=distance(a,splitAt)/speed;if(idx===0&&!(e.copy??0))schedule(ctx,r,s,lead,0,{phase:'splitReady',point:splitAt});H.projectile(splitAt,clampPoint(pt(splitAt,v,R-splitLen)),{cap:s.targetCap,delay:lead});return true;}
   if(kind==='branch'){const parent=count('branch');if(!D.flightDone?.[parent]){H.defer();return true;}
     const hits=D.flightHits?.[parent]??[];if(!hits.length){H.guardReason='parent-first-contact-required';return true;}const p=hits[0].point;lineTo(p,pt(p,rotate(d,parent%2?pi/8:-pi/8),R*.4),W);return true;}
-  if(kind==='intersection'){const p=pt(a,d,R*.34);lineTo(p,pt(p,d,R*.66),W);return true;}return false;
+  if(kind==='intersection'){const splitLen=Math.min(R*.34,distance(a,b)*.5),p=pt(a,d,splitLen);lineTo(p,pt(p,d,R-splitLen),W);return true;}return false;
  case '16B':
   if(kind==='direct'){if(t){area(H,b,A||W);H.hook('mainHammer',{point:b});}return true;}
   if(kind==='flank'){lineTo(pt(b,side,-A),b,A*.2);return true;}
