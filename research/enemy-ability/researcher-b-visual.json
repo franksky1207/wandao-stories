@@ -1,0 +1,772 @@
+{
+  "researcher": "B",
+  "baseline": "1d8f2a99e8a2f8ae9856568e000fca7ca84ca4ef",
+  "view_evidence": "直接GitHub固定SHA讀取80個WebP base64，以工具實際原尺寸影像逐8張顯示；先觀看完80張，再依相對威脅、攻勢、階位、異常能量、終局感排序；非尺寸或美術評級。未閱讀A研究。",
+  "completed_at": "2026-12-27T01:32:58.491Z",
+  "method": "初期弱感並非弱美術，挑選容易理解但有特色的自然或低階器物；中期成熟掠食、人形與機械；後期高危物種/高階構裝；終盤挑戰兼收超自然、階位及攻勢。四期僅建議區間，非實際數值配置。",
+  "enemy": [
+    {
+      "id": "battle-enemy-05",
+      "name": "砂耳咕嚕",
+      "image": "assets/battle/enemies/05.webp",
+      "image_sha256": "1a36ae8118bfc2fd4050e1d3a6f59b1b09ad33c20d4cd744bcd85d65cbc49549",
+      "rank": 1,
+      "phase": "初期",
+      "reason": "金棕大耳與伏地姿態偏小動物，爪明顯但欠缺超常威壓。"
+    },
+    {
+      "id": "battle-enemy-32",
+      "name": "疊羽鈴蛾",
+      "image": "assets/battle/enemies/32.webp",
+      "image_sha256": "51d228bb8a92d3c0edffacdd6b7bc4a3487a779a16f1b6fcf9098d2ed46984ee",
+      "rank": 2,
+      "phase": "初期",
+      "reason": "黃白絨蛾大翅與弧角，輪廓柔和，適合初見異種。"
+    },
+    {
+      "id": "battle-enemy-10",
+      "name": "迦薩織鬃者",
+      "image": "assets/battle/enemies/10.webp",
+      "image_sha256": "45048c55d3b0d36f10ab74c9a9425fc95a5ad26b339a826bb684470529049956",
+      "rank": 3,
+      "phase": "初期",
+      "reason": "織物斗篷及繫帶、短角和細手，像有智慧的旅人而非強敵。"
+    },
+    {
+      "id": "battle-enemy-04",
+      "name": "莫琅沼客",
+      "image": "assets/battle/enemies/04.webp",
+      "image_sha256": "42e8c4048b570ef42980336aaa97191d505e16715c979b82a35d6c047ecf637f",
+      "rank": 4,
+      "phase": "初期",
+      "reason": "斗篷繩網、旅行背包及粗杖提供冒險者印象，尚無霸權。"
+    },
+    {
+      "id": "battle-enemy-12",
+      "name": "波爾縫羽",
+      "image": "assets/battle/enemies/12.webp",
+      "image_sha256": "5c66c6098f2b002928f62ca802c39e463713d4948345a4505f6d5ff2e0aa5832",
+      "rank": 5,
+      "phase": "初期",
+      "reason": "縫線布羽與貓頭鷹眼，俯衝姿態帶超常感但質地輕柔。"
+    },
+    {
+      "id": "battle-enemy-14",
+      "name": "鉚節狸",
+      "image": "assets/battle/enemies/14.webp",
+      "image_sha256": "239c2dc0658d4a4c5078c6fee3afc3a91cf2be0ea1a3380e9525ec50de82110c",
+      "rank": 6,
+      "phase": "初期",
+      "reason": "浣熊面與桶身履帶，機動裝置多於戰鬥威嚇。"
+    },
+    {
+      "id": "battle-enemy-11",
+      "name": "螺鰓泥舟",
+      "image": "assets/battle/enemies/11.webp",
+      "image_sha256": "d96346ec699a748fadb30be80d98d838791e663ff8ce4ffaf83320ebd376cb47",
+      "rank": 7,
+      "phase": "初期",
+      "reason": "三片貝殼背與短足、圓眼，防護厚但攻擊姿態溫和。"
+    },
+    {
+      "id": "battle-enemy-17",
+      "name": "霧檉折足鹿",
+      "image": "assets/battle/enemies/17.webp",
+      "image_sha256": "60559fb0f2257415ab538939262daf921e1f2e51b4bbb1fe644fac663bbec8a2",
+      "rank": 8,
+      "phase": "初期",
+      "reason": "白色鹿與珊瑚枝角、網狀肩披，神秘感多於攻勢。"
+    },
+    {
+      "id": "battle-enemy-30",
+      "name": "艾頓巡杯",
+      "image": "assets/battle/enemies/30.webp",
+      "image_sha256": "1770482cdd7f9540940ed9ba70ad712b70d22bc31acb345b367342da916f01dc",
+      "rank": 9,
+      "phase": "初期",
+      "reason": "茶杯形浮器及葉片翅，琥珀核心有能量，但家居器物意象輕。"
+    },
+    {
+      "id": "battle-enemy-21",
+      "name": "蘇塔花鯢",
+      "image": "assets/battle/enemies/21.webp",
+      "image_sha256": "f98881f91907cd2cbc7cc3afe073ecdfcc2773d00a615590ae8f1ddbea9cd98f",
+      "rank": 10,
+      "phase": "初期",
+      "reason": "紅色鰓枝、皮膚斑塊及長尾顯生物適應，爪短且表情不兇。"
+    },
+    {
+      "id": "battle-enemy-06",
+      "name": "阿芙洛蔓甲",
+      "image": "assets/battle/enemies/06.webp",
+      "image_sha256": "15e25974bb09d355b9c48cf500deff812c92388f5c5072bc65ee135b1c5a7bcf",
+      "rank": 11,
+      "phase": "中期",
+      "reason": "巨大花瓣盾及木節四足，有穩定防禦而不是掠食性。"
+    },
+    {
+      "id": "battle-enemy-13",
+      "name": "米亞虹嘴鶴",
+      "image": "assets/battle/enemies/13.webp",
+      "image_sha256": "2a184d8dfe70976c08c45e007f2d7549594b6a9dfc9489a1bcc4efb8b7360f0d",
+      "rank": 12,
+      "phase": "中期",
+      "reason": "銳爪與鉤喙、紫紅冠羽，開始呈現可預期攻擊性。"
+    },
+    {
+      "id": "battle-enemy-18",
+      "name": "希德洛抬匣",
+      "image": "assets/battle/enemies/18.webp",
+      "image_sha256": "75dfb55a8625b10acc823f8780633f50d94b87075ef343e13b7d854380f51e27",
+      "rank": 13,
+      "phase": "中期",
+      "reason": "木箱底機械多足、琥珀縫光，堅韌且具有未知危險。"
+    },
+    {
+      "id": "battle-enemy-25",
+      "name": "貝汐盾狐",
+      "image": "assets/battle/enemies/25.webp",
+      "image_sha256": "72c44dfe759d9c2e835e237c016094ee80bdf6f17c47e5058901f86117af1471",
+      "rank": 14,
+      "phase": "中期",
+      "reason": "狐型低姿與警覺眼、背覆兩瓣貝甲，敏捷與防禦並重。"
+    },
+    {
+      "id": "battle-enemy-27",
+      "name": "桑布夜行者",
+      "image": "assets/battle/enemies/27.webp",
+      "image_sha256": "7b64f51967b5589d00f1db26ab11a6dcf3b1b4e3c27c2a63771eded16277f43a",
+      "rank": 15,
+      "phase": "中期",
+      "reason": "多眼而非普通旅人，寬手和繩結布衣形成早中期異族感。"
+    },
+    {
+      "id": "battle-enemy-35",
+      "name": "空頁棲影",
+      "image": "assets/battle/enemies/35.webp",
+      "image_sha256": "1d80d81cf80d0de29eae6f9493ae27979d2138132cbc5dd83e3b706cc42eb0f4",
+      "rank": 16,
+      "phase": "中期",
+      "reason": "中央裂瞳及金屬支架葉片形體，神秘浮空預示特殊攻擊。"
+    },
+    {
+      "id": "battle-enemy-16",
+      "name": "露瓣旋葵",
+      "image": "assets/battle/enemies/16.webp",
+      "image_sha256": "cffe83094cf89e006a9a3a853fe536e2298d1f9529f99287568d17a0afb8b169",
+      "rank": 17,
+      "phase": "中期",
+      "reason": "紅瓣緊合包護種粒、根足，植物本體的封閉生命體較難讀。"
+    },
+    {
+      "id": "battle-enemy-08",
+      "name": "瑟倫銅輪",
+      "image": "assets/battle/enemies/08.webp",
+      "image_sha256": "2e12d066107d2fc69865923b74bb73c0ceb5b24fb6510456ee7d630b0127e2f0",
+      "rank": 18,
+      "phase": "中期",
+      "reason": "厚輪雙側夾住琥珀目，直線碾壓力量明確。"
+    },
+    {
+      "id": "battle-enemy-38",
+      "name": "琥珀顱紐",
+      "image": "assets/battle/enemies/38.webp",
+      "image_sha256": "4a0813aae4fd46b719f0f89ce398e1b388c3a6f07cbfae3dd807220b8ea7d5f4",
+      "rank": 19,
+      "phase": "中期",
+      "reason": "半透明巨大琥珀罩看見內部，厚靴陶甲而眼睛偏稚氣，兼具未知機械能量。"
+    },
+    {
+      "id": "battle-enemy-02",
+      "name": "銅巡甲蛛",
+      "image": "assets/battle/enemies/02.webp",
+      "image_sha256": "32d8a976dd065a3148f3d1ed615614066db22f39b4476d6e8d35382b4544a9e2",
+      "rank": 20,
+      "phase": "中期",
+      "reason": "金屬多節足與鏡頭核心，巡行構造比早期運輸機更具戰術性。"
+    },
+    {
+      "id": "battle-enemy-15",
+      "name": "席瓦幔行者",
+      "image": "assets/battle/enemies/15.webp",
+      "image_sha256": "6f8852fa349cedea7e2e0bd740f32a37df1bbb70a657c6482d167d4f4f225647",
+      "rank": 21,
+      "phase": "中期",
+      "reason": "頭巾岩獸、尖角、緊握拳頭及棱角肢體，帶人形格鬥威脅。"
+    },
+    {
+      "id": "battle-enemy-23",
+      "name": "璐卡羽領客",
+      "image": "assets/battle/enemies/23.webp",
+      "image_sha256": "6e8c1c37d3705d18d956ca3b4fd7b40db96fd7340cf9bbd79d177f986b06a917",
+      "rank": 22,
+      "phase": "中期",
+      "reason": "銳喙鳥人、利爪和俐落旅行裝，成熟獵手氣質強。"
+    },
+    {
+      "id": "battle-enemy-19",
+      "name": "哨石矮客",
+      "image": "assets/battle/enemies/19.webp",
+      "image_sha256": "bb9c8002e6e0023956c93830b79149ec19df71fdbad83b74c37982c013c4ce4d",
+      "rank": 23,
+      "phase": "後期",
+      "reason": "方岩拳、下沉姿勢、沉厚身軀，近身重擊印象強。"
+    },
+    {
+      "id": "battle-enemy-36",
+      "name": "杜蘭蹄客",
+      "image": "assets/battle/enemies/36.webp",
+      "image_sha256": "7a59a3e872f669858ee1084fbf48b288cade3f5e35c3425c05c9190af26c9113",
+      "rank": 24,
+      "phase": "後期",
+      "reason": "雙長尖角、精準站姿、雙臂伸展，成熟戰鬥者警覺目光。"
+    },
+    {
+      "id": "battle-enemy-26",
+      "name": "克羅纖環",
+      "image": "assets/battle/enemies/26.webp",
+      "image_sha256": "9652312d52a11f130b88726cf5d3b17c5c4f5ac939966c747841d457d1541ea6",
+      "rank": 25,
+      "phase": "後期",
+      "reason": "帶橙色懸空核心的石環與彈簧腿，呈現未知空間器具而不只物理強度。"
+    },
+    {
+      "id": "battle-enemy-03",
+      "name": "澄弦晶靈",
+      "image": "assets/battle/enemies/03.webp",
+      "image_sha256": "5b26cea1048d03f7599ff0f0d725b16b61ae9aa9aad82468b6170231e40f7196",
+      "rank": 26,
+      "phase": "後期",
+      "reason": "晶體曲翼切刃、紫色中央大瞳及透明能量脈，超自然攻擊預期提升。"
+    },
+    {
+      "id": "battle-enemy-22",
+      "name": "紐塔紅鉋",
+      "image": "assets/battle/enemies/22.webp",
+      "image_sha256": "cabbab5fea442397c9fc99f03915d4b7fb14a088fbbace2a7d2331a1e16777af",
+      "rank": 27,
+      "phase": "後期",
+      "reason": "紅甲重足與側方銀色厚切片，防護与衝擊威脅兼具。"
+    },
+    {
+      "id": "battle-enemy-09",
+      "name": "椰棘岩行獸",
+      "image": "assets/battle/enemies/09.webp",
+      "image_sha256": "56c5700197207af8b9e7927037e23a41fa7dfd9b58db427aa12ee0c327e7e431",
+      "rank": 28,
+      "phase": "後期",
+      "reason": "成塊岩甲與藤束巨殼、前伸粗角，衝撞有厚重壓力。"
+    },
+    {
+      "id": "battle-enemy-28",
+      "name": "玻沙梯晶",
+      "image": "assets/battle/enemies/28.webp",
+      "image_sha256": "2a2644ed2c378f70edcac90d3089f07147cdceb2cebc30b733694fb9a219399e",
+      "rank": 29,
+      "phase": "後期",
+      "reason": "三階晶體殼、狹窄橙瞳、沉重四足形成岩質構裝體威嚇。"
+    },
+    {
+      "id": "battle-enemy-34",
+      "name": "蘭舷雙鰭",
+      "image": "assets/battle/enemies/34.webp",
+      "image_sha256": "06f2a37d8b232b43c17d8f532f04c531893d401a33c5d1d1423502aee121614d",
+      "rank": 30,
+      "phase": "後期",
+      "reason": "紫鱗、金色背鰭及闊爪，成熟捕食者氣勢高於紅鰓小型者。"
+    },
+    {
+      "id": "battle-enemy-01",
+      "name": "赭背伏豚",
+      "image": "assets/battle/enemies/01.webp",
+      "image_sha256": "12db01ddd0c028dac1cdabbf7eef355b537dcf4dbd5d84c57f6de5362b36b8f8",
+      "rank": 31,
+      "phase": "後期",
+      "reason": "赤銅層疊尖鱗、獠牙、低重心，衝擊與防護同具。"
+    },
+    {
+      "id": "battle-enemy-37",
+      "name": "雷格貝囊",
+      "image": "assets/battle/enemies/37.webp",
+      "image_sha256": "d4d1cbb9ba9eb50fd56af23781d89c630dfb6eca15db5d0ff1dd017a7edf9540",
+      "rank": 32,
+      "phase": "後期",
+      "reason": "多足鉤爪、尖顎及甲冠，綠岩葉甲有軍團式突進感。"
+    },
+    {
+      "id": "battle-enemy-29",
+      "name": "布洛短鬚牛",
+      "image": "assets/battle/enemies/29.webp",
+      "image_sha256": "0e274c5dade034468703ac24a5620bf0b4fcf944ad6e2c1b9827846136e23e2b",
+      "rank": 33,
+      "phase": "後期",
+      "reason": "雙角、尖銳目光與巨鬃，牛形蓄勢有強攻壓迫。"
+    },
+    {
+      "id": "battle-enemy-24",
+      "name": "藏藍囊種",
+      "image": "assets/battle/enemies/24.webp",
+      "image_sha256": "04a8dc21eb84a6dd96c6dd81c1ce68019b2451b53a9ddded19686703042a235f",
+      "rank": 34,
+      "phase": "終盤",
+      "reason": "紫黑多囊晶核與包覆骨架，異世界能量囊可能爆發，非普通野獸。"
+    },
+    {
+      "id": "battle-enemy-39",
+      "name": "爍珊抱珠",
+      "image": "assets/battle/enemies/39.webp",
+      "image_sha256": "318db44798edd0b48248eb5a762d85b25adeaecfd2cd22cfb7e6b916a5cdd8c6",
+      "rank": 35,
+      "phase": "終盤",
+      "reason": "珊瑚爪架向內攏住大青珠，懸浮的無臉儀式物具不可測能量。"
+    },
+    {
+      "id": "battle-enemy-33",
+      "name": "銅麥六靈",
+      "image": "assets/battle/enemies/33.webp",
+      "image_sha256": "caa17767b709278bc682216b2ab28b75637cd58419981e0c7f02ecd86f8d713e",
+      "rank": 36,
+      "phase": "終盤",
+      "reason": "葉片金甲多節銅足、綠色窄眼，整體比巡蛛更像高階護衛。"
+    },
+    {
+      "id": "battle-enemy-07",
+      "name": "墨璃游核",
+      "image": "assets/battle/enemies/07.webp",
+      "image_sha256": "da73370c4a903a42ed01a89a60ab550c6859096d270deaf65b99f70a9c497335",
+      "rank": 37,
+      "phase": "終盤",
+      "reason": "暗色尖刃晶翼及紫瞳、能量裂紋，比澄弦同輪廓更有壓迫。"
+    },
+    {
+      "id": "battle-enemy-20",
+      "name": "月盞浮觴",
+      "image": "assets/battle/enemies/20.webp",
+      "image_sha256": "b6ae67fc9429abf1667db5e5c5aeb22df0fe50ed3f195e6d6be8adb7855d420f",
+      "rank": 38,
+      "phase": "終盤",
+      "reason": "俯視般的銳瞳位居紫色圓盤核心，下垂白骨形墜飾具監視與儀法氣質。"
+    },
+    {
+      "id": "battle-enemy-40",
+      "name": "諾瓦灰眸衛",
+      "image": "assets/battle/enemies/40.webp",
+      "image_sha256": "9cb47e637628f70973a1e05d31a3ad9e9972c99fcef0cb54477235646a81068b",
+      "rank": 39,
+      "phase": "終盤",
+      "reason": "無口骨面三眼、長手骨臂與織葉甲，沉默異族衛士使終盤更不可測。"
+    },
+    {
+      "id": "battle-enemy-31",
+      "name": "菱冠石覘",
+      "image": "assets/battle/enemies/31.webp",
+      "image_sha256": "ec6e2d572d1833c75850fa890f1ac6a75320523f1e65316b004635cd0f5c9167",
+      "rank": 40,
+      "phase": "終盤",
+      "reason": "岩峰冠、下壓肩與巨大拳頭一體化，成熟重甲人形高階守衛，能承接普通敵種最高威脅。"
+    }
+  ],
+  "boss": [
+    {
+      "id": "battle-boss-39",
+      "name": "千斑蜃羯",
+      "image": "assets/battle/bosses/39.webp",
+      "image_sha256": "f1a6ff69571949c2a465f2b87647221599a3c5ba21d5c0d017f4330d512ca3c7",
+      "rank": 1,
+      "stage_candidate": 5,
+      "phase": "初期",
+      "reason": "雙駝峰、長腿與柔毛、闊耳，像巨型異域獸，特殊但攻擊與超自然感較溫和。"
+    },
+    {
+      "id": "battle-boss-08",
+      "name": "鎏沙鬣海君",
+      "image": "assets/battle/bosses/08.webp",
+      "image_sha256": "183f35a83daebe8288cd1d748dc4aad132ddcedb241db286005543e615987d93",
+      "rank": 2,
+      "stage_candidate": 10,
+      "phase": "初期",
+      "reason": "圓魚體與雙鰭，鬍狀下顎，巨獸份量大但表情沉靜。"
+    },
+    {
+      "id": "battle-boss-27",
+      "name": "輪足隆巴",
+      "image": "assets/battle/bosses/27.webp",
+      "image_sha256": "f1e3339005e7543a2c8def3e9f70ca6f9fc2a433d735d9d2f11aee0260cf8e4c",
+      "rank": 3,
+      "stage_candidate": 15,
+      "phase": "初期",
+      "reason": "隆起駝背與赤鬃、巨圓蹄及覆鼻，力量厚實但形體最易理解。"
+    },
+    {
+      "id": "battle-boss-11",
+      "name": "渦喙巨瞳",
+      "image": "assets/battle/bosses/11.webp",
+      "image_sha256": "f222654154fe0bf1de67c44448c7907c9360c82df6db9b185f3a8efe4e16ed16",
+      "rank": 4,
+      "stage_candidate": 20,
+      "phase": "初期",
+      "reason": "大眼漩渦羽紋與利爪，掠食感強，仍屬清楚鳥類首領。"
+    },
+    {
+      "id": "battle-boss-05",
+      "name": "薩爾帕・鹽壁王",
+      "image": "assets/battle/bosses/05.webp",
+      "image_sha256": "a7bab474c2b8d2b255b583208c97f0aac6820e54e19b6e4ce73b0386e52b8a4c",
+      "rank": 5,
+      "stage_candidate": 25,
+      "phase": "初期",
+      "reason": "鹽晶像堆起巨壁、螯爪與多節足，物理壓迫高於鳥獸但未具終局能量。"
+    },
+    {
+      "id": "battle-boss-29",
+      "name": "灰穹蠶后",
+      "image": "assets/battle/bosses/29.webp",
+      "image_sha256": "39ff329ffb1341276f817d6d8db00fc2863a7523d5e1353b53e8a84fe7ae3798",
+      "rank": 6,
+      "stage_candidate": 30,
+      "phase": "初期",
+      "reason": "蠶體絲紋、層甲葉與頭冠，怪異的防護生命體，攻擊輪廓不如螯。"
+    },
+    {
+      "id": "battle-boss-19",
+      "name": "沉織肆輪",
+      "image": "assets/battle/bosses/19.webp",
+      "image_sha256": "281413430ad8b79fa0590ea528aac63bf3ae09e5970affd1e47f798ffc6d1bbc",
+      "rank": 7,
+      "stage_candidate": 35,
+      "phase": "初期",
+      "reason": "披布高塔頂與四個裝飾輪，機械攻勢清楚但缺少明顯神性。"
+    },
+    {
+      "id": "battle-boss-14",
+      "name": "霧珊・盤影",
+      "image": "assets/battle/bosses/14.webp",
+      "image_sha256": "3954faa49d6c3f4310b414639f1eebab0084634b3ca07b98dd4ee13ef36120f1",
+      "rank": 8,
+      "stage_candidate": 40,
+      "phase": "初期",
+      "reason": "粉珊瑚環和中央深藍核，浮空異貌但外輪廓像靜止海床。"
+    },
+    {
+      "id": "battle-boss-06",
+      "name": "烏貝拉・織風婆娑",
+      "image": "assets/battle/bosses/06.webp",
+      "image_sha256": "fa90dd66b4441c3b445c089027b0c9df84b338f5d972fbca1af5fb44f905b3de",
+      "rank": 9,
+      "stage_candidate": 45,
+      "phase": "初期",
+      "reason": "大織帛雙翼裹住球體及多條流蘇，飛舞未知力量多於直接暴力。"
+    },
+    {
+      "id": "battle-boss-28",
+      "name": "覆舟・玄納女王",
+      "image": "assets/battle/bosses/28.webp",
+      "image_sha256": "3d10f726db6fd71d6a7df6665af5c887db345eafc89e4e168f7ce5413e44a89d",
+      "rank": 10,
+      "stage_candidate": 50,
+      "phase": "初期",
+      "reason": "巨大上翹弧殼與低頭眼、短足，盔構特殊而守禦氣勢強。"
+    },
+    {
+      "id": "battle-boss-07",
+      "name": "七釉鎮岳尊",
+      "image": "assets/battle/bosses/07.webp",
+      "image_sha256": "5d1e2579a4079222b3c199aee23ed91f5bfbb1d36fc1934ac19adf3a79532e6b",
+      "rank": 11,
+      "stage_candidate": 55,
+      "phase": "中期",
+      "reason": "陶釉多層甕體與大拳頭、獸面胸雕，確立類神像首領的力量。"
+    },
+    {
+      "id": "battle-boss-17",
+      "name": "夜梨王・棗花冠",
+      "image": "assets/battle/bosses/17.webp",
+      "image_sha256": "08a3b330d9a3207bda417dd6e044c6fdf7dc6033f022c6b6e963a6516e84df2e",
+      "rank": 12,
+      "stage_candidate": 60,
+      "phase": "中期",
+      "reason": "暗紅葉與花苞、根網包裹球身及鉤足，生長方向極具威脅。"
+    },
+    {
+      "id": "battle-boss-31",
+      "name": "重繪・伊茲拉",
+      "image": "assets/battle/bosses/31.webp",
+      "image_sha256": "b9c7cb524a0d63205de74d9e3abb4ad68f7eda2c99c5602437a284d2e061895e",
+      "rank": 13,
+      "stage_candidate": 65,
+      "phase": "中期",
+      "reason": "異族爬行人戴角盔與方石肩、條層袍，武裝階位與智慧感勝多數初期獸。"
+    },
+    {
+      "id": "battle-boss-12",
+      "name": "裂帆・塔穆恩",
+      "image": "assets/battle/bosses/12.webp",
+      "image_sha256": "528bf3cb8f80930b8f6437d086b77f62e144feeaf1c27ab9d569cc3ef5d54644",
+      "rank": 14,
+      "stage_candidate": 70,
+      "phase": "中期",
+      "reason": "雙裂帆與甲節、長螯，多足輪廓提供明確擴張性威脅。"
+    },
+    {
+      "id": "battle-boss-02",
+      "name": "紅焰扇羽女王",
+      "image": "assets/battle/bosses/02.webp",
+      "image_sha256": "ebd284f1d0dfe60bd3c5fe0f11074d4b367430c077620c7b36ad99071846177d",
+      "rank": 15,
+      "stage_candidate": 75,
+      "phase": "中期",
+      "reason": "紅藍扇翼及金紋、猛禽冠具有王者身份與壓迫，但仍可理解為巨鳥。"
+    },
+    {
+      "id": "battle-boss-10",
+      "name": "弦月鈴城",
+      "image": "assets/battle/bosses/10.webp",
+      "image_sha256": "e2bd2d1cb0d822233dfa59cb2323c5911d24f7d67c251cb6c49f1ac03bf49ce7",
+      "rank": 16,
+      "stage_candidate": 80,
+      "phase": "中期",
+      "reason": "彎月鉤及倒垂多層鈴形體呈現不可能解剖結構，超自然機構更強。"
+    },
+    {
+      "id": "battle-boss-30",
+      "name": "摩納・棘冠燈影",
+      "image": "assets/battle/bosses/30.webp",
+      "image_sha256": "549e37488551bb7be2a4eedb66e527f51b31a83e990716a786c855de61be45da",
+      "rank": 17,
+      "stage_candidate": 85,
+      "phase": "中期",
+      "reason": "尖冠包覆藍綠透明身軀，內藏眼與觸鬚，強烈異常監視感。"
+    },
+    {
+      "id": "battle-boss-22",
+      "name": "旋礁棺・奈杜",
+      "image": "assets/battle/bosses/22.webp",
+      "image_sha256": "5c9952db65ad7a39e59f08ede40376d68a63d47f525c820f736ef58ec0a720ea",
+      "rank": 18,
+      "stage_candidate": 90,
+      "phase": "中期",
+      "reason": "暗青尖翼包覆深色核心、琥珀瞳，下垂兩條粉鬚，如海中棺材異界生命。"
+    },
+    {
+      "id": "battle-boss-25",
+      "name": "鳳隱・半面匣",
+      "image": "assets/battle/bosses/25.webp",
+      "image_sha256": "f5a0dad829ae37774350a98c98d5e74e56ad014df4e8f93cb35621403c5292ab",
+      "rank": 19,
+      "stage_candidate": 95,
+      "phase": "中期",
+      "reason": "木匣半白面與紅錦袍、雙木拳，壓抑劇場儀式與人形首領感。"
+    },
+    {
+      "id": "battle-boss-32",
+      "name": "弧梯・青銅蛛母",
+      "image": "assets/battle/bosses/32.webp",
+      "image_sha256": "fedea19dbcc732887ae96093ac63c108a6e3ca4fcd976118da464fbbdcdba759",
+      "rank": 20,
+      "stage_candidate": 100,
+      "phase": "中期",
+      "reason": "重甲分段多足與青銅半弧像活動橋墩，穩固步型有巨構裝壓迫。"
+    },
+    {
+      "id": "battle-boss-16",
+      "name": "月胼・冰箔巨獸",
+      "image": "assets/battle/bosses/16.webp",
+      "image_sha256": "f390b326f2ac383fd01044deaad8eaa65fbd3b3547cbbf1787fbe94903ca690f",
+      "rank": 21,
+      "stage_candidate": 105,
+      "phase": "後期",
+      "reason": "水藍透明冰箔像大瓣刃鋪滿脊背，低頭凝視兼有自然與異能威勢。"
+    },
+    {
+      "id": "battle-boss-33",
+      "name": "照夜・墨玉雙犄",
+      "image": "assets/battle/bosses/33.webp",
+      "image_sha256": "4056a9fcdc3fb4b13d926ccdb993a2ac82345022d58d8f57220391434fed0418",
+      "rank": 22,
+      "stage_candidate": 110,
+      "phase": "後期",
+      "reason": "巨大象牙環角及墨色鬃、低頭踏步，純物理力量高且像遠古神獸。"
+    },
+    {
+      "id": "battle-boss-34",
+      "name": "彌亞・七瓣浮鐘",
+      "image": "assets/battle/bosses/34.webp",
+      "image_sha256": "087fcce4dccac90f43f30823ce9af5308143cd8bd1309c4584571d88662206b5",
+      "rank": 23,
+      "stage_candidate": 115,
+      "phase": "後期",
+      "reason": "尖彎花瓣環包深紫中核且帶浮空扭根，超自然花形可成中後期轉折。"
+    },
+    {
+      "id": "battle-boss-21",
+      "name": "重心庭獸・阿勒瑪",
+      "image": "assets/battle/bosses/21.webp",
+      "image_sha256": "cdd0e9c1888caea87c8dec93fd15cc3d5154199e8fc8b084d607a33315d62ffd",
+      "rank": 24,
+      "stage_candidate": 120,
+      "phase": "後期",
+      "reason": "展張巨大如耳的粉色膜與神聖骨甲、四柱足，猛獸有祭儀型壓迫。"
+    },
+    {
+      "id": "battle-boss-01",
+      "name": "門背岩獸",
+      "image": "assets/battle/bosses/01.webp",
+      "image_sha256": "9c95164af67a32c422713bfab9e7b40b14217bd76ac35f4f51f027d22168d5eb",
+      "rank": 25,
+      "stage_candidate": 125,
+      "phase": "後期",
+      "reason": "門拱遺跡扛在背上、四肢如城墩，行走式古城具有世界級重量。"
+    },
+    {
+      "id": "battle-boss-20",
+      "name": "藍脊・布索巨蜥",
+      "image": "assets/battle/bosses/20.webp",
+      "image_sha256": "0b495bad34dc47edfe7ef1890f788fc2324973f6b38b89738ab3827bfa8f773d",
+      "rank": 26,
+      "stage_candidate": 130,
+      "phase": "後期",
+      "reason": "藍鰭從尾延伸至頸、直立重鱗巨蜥，攻擊性巨獸經典威懾。"
+    },
+    {
+      "id": "battle-boss-03",
+      "name": "銅綠天儀機構王",
+      "image": "assets/battle/bosses/03.webp",
+      "image_sha256": "a312e10790166a1c66c5858fc3bbdfe6575cfef1dcaafc4c1ccbd09ee6326ef1",
+      "rank": 27,
+      "stage_candidate": 135,
+      "phase": "後期",
+      "reason": "青銅骨架多足及剪爪、頭頂行星儀，不只是機獸而似操弄天體。"
+    },
+    {
+      "id": "battle-boss-23",
+      "name": "萬針輪繭",
+      "image": "assets/battle/bosses/23.webp",
+      "image_sha256": "b6e1e6c1da4ae517066ad6039fc95851ee5c847384e2f81b97bc65e6ff59434e",
+      "rank": 28,
+      "stage_candidate": 140,
+      "phase": "後期",
+      "reason": "層疊硬甲巨環與尖牙裂口、鉤足，生物壓迫與不可能環體同時出現。"
+    },
+    {
+      "id": "battle-boss-26",
+      "name": "藍燼・赫托隆",
+      "image": "assets/battle/bosses/26.webp",
+      "image_sha256": "661c4e90263efeb8ce7c2f557835f20931731f833a58db51f3269a60cab0a260",
+      "rank": 29,
+      "stage_candidate": 145,
+      "phase": "後期",
+      "reason": "黑石旋層包住深藍內甲，像礦體吞咬或旋轉，未知能量及無面壓迫。"
+    },
+    {
+      "id": "battle-boss-36",
+      "name": "映殼・棗紅行者",
+      "image": "assets/battle/bosses/36.webp",
+      "image_sha256": "b427534acb8f68addcdfe881bdfafc11a168dcdddc89496fd0c24fa13f69e329",
+      "rank": 30,
+      "stage_candidate": 150,
+      "phase": "後期",
+      "reason": "紅漆巨盾、甲片身軀和冷峻角盔、獎飾，像後期王衛將領。"
+    },
+    {
+      "id": "battle-boss-24",
+      "name": "翼帛・米拉薩",
+      "image": "assets/battle/bosses/24.webp",
+      "image_sha256": "6870518237d8f74a920d22911fcd4197195303d8401ec7ef612b8a96f2afad69",
+      "rank": 31,
+      "stage_candidate": 155,
+      "phase": "終盤",
+      "reason": "高階鳥骨面、巨大半輪傘幕及掛帛，多文明儀式首領而非單純人形。"
+    },
+    {
+      "id": "battle-boss-15",
+      "name": "瓦雷德・銅肋馭者",
+      "image": "assets/battle/bosses/15.webp",
+      "image_sha256": "37510dc29f6d9d8ab37a38ba7818e54dcd1a645b69024c020c39f615f23bed65",
+      "rank": 32,
+      "stage_candidate": 160,
+      "phase": "終盤",
+      "reason": "紅纖肉與金屬肋交織、巨大下伸手臂、鉤爪盔冠，成熟精英猛力。"
+    },
+    {
+      "id": "battle-boss-13",
+      "name": "鑲瓷・赫嵐",
+      "image": "assets/battle/bosses/13.webp",
+      "image_sha256": "ae9e2211dde287ccf57ce33dded0bc6cc13db68a81ceb60a70162a18ef6fd768",
+      "rank": 33,
+      "stage_candidate": 165,
+      "phase": "終盤",
+      "reason": "彩瓷雙塔高肩及大環臂，鳥形王面與花紋胸盾，具文明神殿武裝等級。"
+    },
+    {
+      "id": "battle-boss-35",
+      "name": "內城母龜・圖岱",
+      "image": "assets/battle/bosses/35.webp",
+      "image_sha256": "aa2c636f777b429f0443fbf506950e5f22c323f3ca8adb7f448cbf0edf78e38c",
+      "rank": 34,
+      "stage_candidate": 170,
+      "phase": "終盤",
+      "reason": "龜背凹陷層層如盆地與城域，不依光效就有承載地貌的終盤級巨物感。"
+    },
+    {
+      "id": "battle-boss-04",
+      "name": "白珠深淵冠冕",
+      "image": "assets/battle/bosses/04.webp",
+      "image_sha256": "f46f7ad62302142f07a9bfa76e29a8eb1f5f4d3c46d24b4c7a3d4ccbe5aa9039",
+      "rank": 35,
+      "stage_candidate": 175,
+      "phase": "終盤",
+      "reason": "珠母冠翼與深紫懸浮身、長觸手，近乎神祇降臨，終盤異界感足。"
+    },
+    {
+      "id": "battle-boss-37",
+      "name": "霜絲旋盤・阿傑拉",
+      "image": "assets/battle/bosses/37.webp",
+      "image_sha256": "10b8ae9a7c7863d2499c46c1b79aba859a6b55334cc15c2e61c77d9922b51ed9",
+      "rank": 36,
+      "stage_candidate": 180,
+      "phase": "終盤",
+      "reason": "多層懸浮冰盤圍抱兩顆藍核心，尖首向下，形似多維體交錯，能量感與難測威脅突出。"
+    },
+    {
+      "id": "battle-boss-09",
+      "name": "灰弦女侯",
+      "image": "assets/battle/bosses/09.webp",
+      "image_sha256": "732221eb16d7e971d5e6b6f6b45b21dbe35644617658aeca99703d6570c4bb05",
+      "rank": 37,
+      "stage_candidate": 185,
+      "phase": "終盤",
+      "reason": "銀灰獸骨角面、殘紅披風及多層貴族甲，凝定姿態呈現高度階級與終盤智慧威脅。"
+    },
+    {
+      "id": "battle-boss-18",
+      "name": "羅姆・琥珀眾面",
+      "image": "assets/battle/bosses/18.webp",
+      "image_sha256": "d2a4e7360ee1a633f5c719d7dad9de9230ff03b655af4e00702736b7203b904a",
+      "rank": 38,
+      "stage_candidate": 190,
+      "phase": "終盤",
+      "reason": "四個面具般骨片緊扣發光核心，藤骨網共生，異界多面首領的最後段壓迫。"
+    },
+    {
+      "id": "battle-boss-38",
+      "name": "黑曜・伊諾巨盔",
+      "image": "assets/battle/bosses/38.webp",
+      "image_sha256": "ca13d306a0127d18bbdcd3b898c30e87890d8f73023e77e0c831fa28a67abeaa",
+      "rank": 39,
+      "stage_candidate": 195,
+      "phase": "終盤",
+      "reason": "黑藍巨盔包覆無面核心、紫棱護片與三足對稱強勢，像鎮守終盤的大型精英。"
+    },
+    {
+      "id": "battle-boss-40",
+      "name": "宙核・無相花王",
+      "image": "assets/battle/bosses/40.webp",
+      "image_sha256": "049b4b2a358dfffafe4f135719e3fd173dc9ca60f7f704168712c8514ebcdf38",
+      "rank": 40,
+      "stage_candidate": 200,
+      "phase": "終盤",
+      "reason": "深紫多面無臉核心由銀金巨大扭曲薄刃架包覆，三垂尖座像宇宙裝置；較黑盔更脫離物種、較多面核更抽象而重整，終局感最強。"
+    }
+  ],
+  "final_boss": "battle-boss-40；將終局定為非生物的未知宙核；不因名字或ID，判斷依核心與多維金屬薄刃、非接地視覺、無臉而不可測的主體，以及與其他Boss相比的抽象神格優勢。"
+}
