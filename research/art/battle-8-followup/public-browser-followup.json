@@ -1,0 +1,147 @@
+{
+  "scope": "Actual public desktop Chrome and Chrome 390x844 iframe CSS viewport; not physical phone/Safari or human listening. Runtime bytes unchanged in documentation-only followup release",
+  "sourceCommit": "8d1b15fa3c2323dc3021c1362e7083667a1ae4d2",
+  "pagesCommit": "758b9412fe4c022054f77f639d70ef1c97be203b",
+  "pagesWorkflow": "https://github.com/franksky1207/wandao-stories/actions/runs/52103921095",
+  "publicURL": "https://franksky1207.github.io/wandao-stories/test/",
+  "remoteManifest": {
+    "gitFiles": 43,
+    "gitAllMatch": true,
+    "httpManifestFiles": 41,
+    "httpAllMatch": true
+  },
+  "audio": {
+    "decodeCount": 42,
+    "passes": [
+      "gesture unlock",
+      "N03 intro to loop, pause resume, 4x audio invariant",
+      "boss pool, no duplicate boss switch",
+      "42 AudioContext decodes",
+      "density merging/limit, duck, offline no clipping",
+      "3x/4x isolated terminal high priority, late events rejected, retry/exit cleanup"
+    ],
+    "stress": {
+      "requested": 182,
+      "played": 21,
+      "merged": 160,
+      "dropped": 1,
+      "failed": 0,
+      "peakVoices": 13
+    },
+    "offlineMixedPeak": 0.3184395134449005,
+    "terminalWinPlayed": 22,
+    "terminalLossPlayed": 23,
+    "contextClosed": true,
+    "ok": true,
+    "individualNewCues": true
+  },
+  "stage198": {
+    "player": "same historical-derived legal debug draft; no claim actual player ownership",
+    "seed": 1498946282,
+    "step": 0.0125,
+    "speed": 3,
+    "quality": "standard",
+    "damage": "merged",
+    "outfit": "battle-player-00-male",
+    "outcome": "win",
+    "logicalSeconds": 33.3,
+    "killed": 149,
+    "planned": 149,
+    "hp": 1992.76,
+    "digest": "79c1ec9c5698001c63f693fba34498f305267743bbe428b4767307d679a420ed",
+    "bridgeEvents": 70219,
+    "baseline": {
+      "wallSeconds": 36.91,
+      "endingBacklogSeconds": 76.626,
+      "mid": {
+        "authoritySeconds": 29.345,
+        "targetSeconds": 91.03,
+        "fps": 4.2,
+        "activeEffects": 1591
+      }
+    },
+    "after": {
+      "wallSeconds": 35.5,
+      "endingBacklogSeconds": 72.726,
+      "measuredFrames": 162,
+      "authoritySnapshotMs": 11795.8,
+      "bridgeCanvasAudioRouteMs": 10154.3,
+      "domUpdateMs": 316.4,
+      "mid": {
+        "authoritySeconds": 25.674,
+        "targetSeconds": 80.232,
+        "fps": 4.3,
+        "activeEffects": 754
+      }
+    },
+    "note": "Single actual samples; 3.82% lower wall time, mid-samples differ in logical time. Not reliable realtime 3x or physical device performance. Excludes asynchronous decoding/render scheduling and unmeasured gaps."
+  },
+  "stage1": {
+    "seed": 42,
+    "profile": "starter",
+    "logicalSeconds": 14.4,
+    "killed": 4,
+    "planned": 4,
+    "hp": 1120.6,
+    "digest": "2aeaca1b1f87d36918a25b7f093b90d1ed752870828efa61c6bed5cacb535e47",
+    "previewCss1xWall": 14.43,
+    "previewCss2xWall": 7.22,
+    "publicDesktop3xWall": 4.83,
+    "publicCss2xWall": 7.32
+  },
+  "loss": {
+    "stage": 198,
+    "profile": "starter",
+    "logicalSeconds": 0.54,
+    "wallSeconds": 0.2,
+    "killed": 0,
+    "planned": 149,
+    "hp": 0,
+    "outcome": "loss"
+  },
+  "simpleUI": {
+    "effects": {
+      "schoolAbilityTier": "40/40A/IV",
+      "effect": "40A-IV",
+      "advancedDefaultHidden": true
+    },
+    "audio": {
+      "general": 5,
+      "boss": 5,
+      "sound": 42,
+      "winLossVisible": true,
+      "advancedDefaultCollapsed": true
+    },
+    "battle": {
+      "stages": 200,
+      "powerProfiles": 4,
+      "defaultRandomOutfit": true,
+      "outfitVisible": true,
+      "advancedDefaultCollapsed": true,
+      "retryNextReturn": true,
+      "previewRouteAndReloadPreserved": true
+    }
+  },
+  "publicNarrow": {
+    "outerCss": [
+      390,
+      844
+    ],
+    "innerWidth": 375,
+    "scrollWidth": 375,
+    "effectCanvas": [
+      351,
+      351
+    ],
+    "audioWinPlayed": true,
+    "battleResultButtons": true,
+    "startWithoutAdvanced": true,
+    "trueDevice": false
+  },
+  "limitations": [
+    "Dense realtime 3x not achieved; 4x remains locked",
+    "Four precision flags and five winner inversions remain",
+    "True mobile/Safari and subjective listening pending",
+    "Whole-game save adapter not connected; preferences are test-only"
+  ]
+}
