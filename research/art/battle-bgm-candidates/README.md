@@ -1,59 +1,54 @@
-# 校外對戰BGM｜OpenGameArt素材候選研究（第二輪）
+# 校外對戰BGM｜正式選曲、加工與匯入結案
 
-**狀態：** 2026-12-27 14:20:51（臺灣）使用者裁決第一輪保留10首、獨立授權第二輪各補3首；現行16首候選，未正式採用。等待使用者每類選5首。非第4批或4A～4D正式施工，校外對戰維持3／8批正式結案。第一輪完整歷史清冊及證據：[6ab2e37](https://github.com/franksky1207/wandao-stories/commit/6ab2e37af4235c4df5db1c77a75d697c54bca50b)。
+**2026-12-27 14:39:30 臺灣：** 使用者已完成第二輪試聽並正式裁決10曲；兩輪搜尋及選曲研究正式結案。完成本次正式音檔技術加工及匯入；整體32項演出與全遊戲音訊統整待ChatGPT外部複核及使用者正式結案裁決。不是4A～4D開工，校外對戰仍3／8批正式結案。
 
-## 現行裁決及試聽
-- 正式方向仍為一般戰鬥5首、魔王5首、每場依類別隨機，多元曲風，不隨倍速；只採OpenGameArt現成合法音樂，不自創或AI生成。未研究音效、群魔亂舞專屬音樂，不接入遊戲。
-- 第一輪使用者保留 N01、N02、N03、N04、N07；B01、B02、B05、B06、B07。淘汰 N05、N06、N08、N09、N10；B03、B04、B08、B09、B10 及額外備援 Heavy battle music，均移出現行清冊及試聽入口，不再推薦。原完整清冊留Git。
-- 第二輪一般線核對12個原頁，魔王線17個原頁（共29個原頁核對，非宣稱完全不重疊），補充各3首優質候選，未重新搜尋或分析保留曲目。唯一現行 [候選清冊 candidates.json](candidates.json)。
-- 同一私人試聽室原址更新，不另開網頁。各類8曲、編號清楚標為第一輪保留或第二輪新增；每次一首、原檔按需載入、原頁連結、可暫停及調音量，仍可用原生進度條。桌面Chrome隔離預覽實測兩類各8筆，N12可啟播、B11切換後48秒WAV實際播放至2.88秒並成功暫停，只有一個HTMLAudioElement。非手機真機驗收；iOS可能需系統音量鍵。私人入口單獨交付使用者，公開Repo不刊。
-- 所有16首均為作者原頁標記的[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)作品，原作者與來源照錄。CC0涵蓋授權人自有權利原則上允許商用、修改、再散布且不強制署名，第三方權利不因CC0消失。未取得仍受保護的外部音樂、未重建曲目。
+## 一、正式裁決及歷史追溯
 
-## 現行完整候選（尚未正式採用）
+- 第一輪[6ab2e37](https://github.com/franksky1207/wandao-stories/commit/6ab2e37af4235c4df5db1c77a75d697c54bca50b)：55次原頁查閱、20首主候選及1備援；首輪保留10首。第二輪[664bcf2](https://github.com/franksky1207/wandao-stories/commit/664bcf2e2b9b17652cc555c9a31cf5c2bdee194e)：29次原頁核對，補6首CC0、75組新舊聲紋比對，16候選。上述均為歷史，現行不再有候選池。
+- 正式選定一般 N01/N02/N03/N07/N11；魔王 B01/B02/B05/B06/B13。第二輪其他6首（N04/N12/N13/B07/B11/B12）、首輪已淘汰10首及備援共17曲正式淘汰；原始歷史在Git，正式主表及試聽室均只含10曲。
+- [正式採用與研究驗收清冊](candidates.json)：採用對照、舊候選正式退役、聲音加工比較及來源證據。實體資訊以[素材主表](../../../assets/manifest.json)唯一為準；[音樂索引](../../../assets/music/music-index.json)只管曲目及播放池、前奏、有效循環範圍與使用情境。
+- [Q01～Q32正式權威](../戰鬥呈現與美術規劃.md#battle-presentation-audio-decisions)：一般、魔王各5首按關卡類別入場即隨機選曲；魔王登場或死亡不切換，一場同曲；重試重新抽、同曲循環、隨戰鬥暫停及原點續播、勝敗淡出並提示、重要音效短時降低背景音樂後恢復。不隨戰鬥倍速。不再研究或創作BGM，不處理群魔亂舞、校內音訊、正式特效及音效。
 
-|編號|狀態|曲名／作者及原頁|風格|秒|LUFS|dBTP|原始 bytes|
-|---|---|---|---|---:|---:|---:|---:|
-|N01|第一輪保留|[Jazzy Battle Theme](https://opengameart.org/content/jazzy-battle-theme)／MintoDog|爵士戰鬥|81.23|-10.03|-0.71|2,711,979|
-|N02|第一輪保留|[Battle Theme A](https://opengameart.org/content/battle-theme-a)／cynicmusic|史詩奇幻管弦（弦樂、號角）|95.85|-10.32|-0.64|3,289,143|
-|N03|第一輪保留|[JRPG Epic Rock Battle Theme #1](https://opengameart.org/content/jrpg-epic-rock-battle-theme-1)／HydroGene|JRPG史詩搖滾|115.29|-8.45|0.14|2,929,387|
-|N04|第一輪保留|[Medieval: Battle](https://opengameart.org/content/medieval-battle)／RandomMind|中古戰鬥／民俗奇幻|78.92|-13.50|-0.71|3,158,907|
-|N07|第一輪保留|[RPG Battle Theme II](https://opengameart.org/content/rpg-battle-theme-ii)／CleytonKauffman|JRPG／復古動作|70.25|-11.41|0.68|1,425,688|
-|N11|第二輪新增|[Trance Battle](https://opengameart.org/content/trance-battle)／MintoDog|Trance／電子合成器、140 BPM|164.57|-11.03|-0.82|5,713,398|
-|N12|第二輪新增|[Epic Combat](https://opengameart.org/content/epic-combat)／Chester01|8-bit／復古戰鬥、chiptune|93.19|-20.96|-3.01|2,268,031|
-|N13|第二輪新增|[Fight for Better Future [Rock/Metal]](https://opengameart.org/content/fight-for-better-future-rockmetal)／nene|Rock/Metal／電吉他、鼓、貝斯、合成器|68.13|-13.49|-2.31|12,018,106|
-|B01|第一輪保留|[Boss Battle Music](https://opengameart.org/content/boss-battle-music)／SubspaceAudio|史詩管弦|123.43|-6.80|0.30|21,773,152|
-|B02|第一輪保留|[Boss Battle Theme](https://opengameart.org/content/boss-battle-theme)／CleytonKauffman|JRPG／交響搖滾|114.34|-12.70|0.00|4,630,302|
-|B05|第一輪保留|[Urban Boss Battle](https://opengameart.org/content/urban-boss-battle)／MintoDog|爵士銅管／都市節奏|126.22|-11.80|-0.90|3,827,683|
-|B06|第一輪保留|[Heat Boss Battle](https://opengameart.org/content/heat-boss-battle)／MintoDog|電吉他搖滾|98.91|-11.60|-1.10|3,012,122|
-|B07|第一輪保留|[Egyptian Fortress Boss](https://opengameart.org/content/egyptian-fortress-boss)／Spring Spring|埃及色彩／晶片音樂|80.00|-6.00|1.70|1,946,303|
-|B11|第二輪新增|[Baby Steps: Final Steps](https://opengameart.org/content/baby-steps-final-steps)／iamoneabe|RPG終戰／勝利感|48.00|-12.70|-3.00|8,467,934|
-|B12|第二輪新增|[Dark Forces(Loop)](https://opengameart.org/content/dark-forcesloop)／Pro Sensory|黑暗電子／科幻|123.43|-11.10|0.50|2,964,098|
-|B13|第二輪新增|[The Final Battle](https://opengameart.org/content/the-final-battle)／skrjablin|史詩管弦／終王|145.82|-13.80|-0.10|2,822,466|
+## 二、正式10曲及11實體音檔
 
-## 新增6首擇優及注意事項
+全檔為M4A容器／AAC-LC、44.1 kHz立體聲，名目192 kbps、實際位元率因編碼變化。每段來源/原SHA-256/取得日期/授權、正式SHA與技術量測在主表。以下均為實測，不用預估值。
 
-- **N11｜Trance Battle**：作者明示為可循環電子戰鬥曲；相對已保留爵士及現代搖滾，提供持續節拍及電子曲風。MintoDog作者已在保留曲目出現，因風格差異不以作者配額排除。；注意：MintoDog已在保留作品出現，作者集中但風格差異明確 原始格式 vorbis，44100 Hz／2聲道，完整解碼成功。
-- **N12｜Epic Combat**：作者自述製作作為音樂研究，原頁標示8-bit、retro、loop、action及boss；在已保留曲目之外補上像素戰鬥語彙，亦適合與傳統配器比較。；注意：單聲道，−20.96 LUFS，LRA 10.1 LU，較安靜且動態大，試聽時可調整音量。 原始格式 vorbis，44100 Hz／1聲道，完整解碼成功。
-- **N13｜Fight for Better Future [Rock/Metal]**：作者原創新曲，明示搖滾／金屬樂與電吉他、鼓、貝斯；雖與保留的JRPG Epic Rock同屬搖滾相關方向，採更偏金屬的候選增加風格可選性。；注意：原作者未宣稱無縫循環；本次僅保留原WAV，容量及循環須正式裁決 原始格式 pcm_s16le，44100 Hz／2聲道，完整解碼成功。
-- **B11｜Baby Steps: Final Steps**：作者標示適合尾王戰，具勝利感且可循環。與原保留主曲相容又補入不同作曲家。；注意：作者標示可循環，首尾接合突跳比12.16，仍須試聽循環 原始格式 pcm_s16le，44100 Hz／2聲道，完整解碼成功。
-- **B12｜Dark Forces(Loop)**：作者明示其音樂為公有領域；獨立電子風格與黑暗Boss戰定位，原作者提供循環版。；注意：真峰值 +0.5 dBTP，11個解碼超幅樣點，正式混音須留裕量；開頭靜音約0.355秒 原始格式 mp3，44100 Hz／2聲道，完整解碼成功。
-- **B13｜The Final Battle**：作者明確釋出公有領域，提供OGG；管弦轉折與戲劇氣氛適合終局。作者提醒循環中有可聞停頓，未自行剪裁。；注意：作者明示循環有可聞停頓，保留原始音檔 原始格式 vorbis，44100 Hz／2聲道，完整解碼成功。
+|正式ID（原候選）|來源曲名／作者|正式檔（相對 assets/music/battle/）|有效秒數|整合LUFS（邏輯曲）|真峰dBTP（邏輯曲）|容量bytes|循環|
+|---|---|---|---:|---:|---:|---:|---|
+|bgm-battle-general-01（N01）|[Jazzy Battle Theme](https://opengameart.org/content/jazzy-battle-theme)／MintoDog|general/01.m4a|81.231|-16.05|-6.23|1,992,095|原曲循環|
+|bgm-battle-general-02（N02）|[Battle Theme A](https://opengameart.org/content/battle-theme-a)／cynicmusic|general/02.m4a|95.852|-16.08|-6.14|2,339,648|原曲循環|
+|bgm-battle-general-03（N03）|[JRPG Epic Rock Battle Theme #1](https://opengameart.org/content/jrpg-epic-rock-battle-theme-1)／HydroGene|general/03-intro.m4a、general/03-loop.m4a|1.624＋113.669|-16.08|-7.21|2,859,230|前奏一次、循環段重複|
+|bgm-battle-general-04（N07）|[RPG Battle Theme II](https://opengameart.org/content/rpg-battle-theme-ii)／CleytonKauffman|general/04.m4a|70.248|-16.07|-3.74|1,728,672|原曲循環|
+|bgm-battle-general-05（N11）|[Trance Battle](https://opengameart.org/content/trance-battle)／MintoDog|general/05.m4a|164.571|-16.12|-5.36|4,052,604|原曲循環|
+|bgm-battle-boss-01（B01）|[Boss Battle Music](https://opengameart.org/content/boss-battle-music)／SubspaceAudio|boss/01.m4a|123.428|-16.10|-5.90|3,059,136|原曲循環|
+|bgm-battle-boss-02（B02）|[Boss Battle Theme](https://opengameart.org/content/boss-battle-theme)／CleytonKauffman|boss/02.m4a|114.337|-16.00|-3.10|2,847,811|原曲循環|
+|bgm-battle-boss-03（B05）|[Urban Boss Battle](https://opengameart.org/content/urban-boss-battle)／MintoDog|boss/03.m4a|126.222|-16.00|-3.50|3,105,058|原曲循環|
+|bgm-battle-boss-04（B06）|[Heat Boss Battle](https://opengameart.org/content/heat-boss-battle)／MintoDog|boss/04.m4a|98.909|-16.10|-4.10|2,421,750|原曲循環|
+|bgm-battle-boss-05（B13）|[The Final Battle](https://opengameart.org/content/the-final-battle)／skrjablin|boss/05.m4a|145.821|-16.10|-2.30|3,661,155|原曲循環|
 
-選曲方向參考第一輪保留的奇幻、爵士、搖滾及復古偏好，新增 Trance、8-bit、金屬、RPG終戰、黑暗電子及交響風格；MintoDog現占4／16（一般N01、N11、魔王B05、B06），依不同風格保留比較，最終選曲時注意同作者色彩集中，不設配額。不同風格分類依原作者描述或標籤，非主觀聽覺結果。
+- 正式素材：一般5曲6檔 **12,972,249 bytes**，魔王5曲5檔 **15,094,910 bytes**；共10邏輯曲／11實體檔 **28,067,159 bytes**。使用者選中10原檔總52,135,320 bytes，N03另取得原作者分段2,933,630 bytes，原始證據音訊計55,068,950 bytes。正式相較原10首減少46.16%容量（相較含分段全部音訊證據減少49.03%）；無雙格式、無無用副本。
+- 所有1,188正式圖片原檔與JSON登記不變、232,483,830 bytes；主表現有1,199實體檔（1,188圖片＋11音樂）、260,550,989 bytes。音效0、其他素材0。13項校內競賽共用2首仍是後續規劃。
 
-## 來源、音訊及重複檢查
-- 保留10首原始 SHA-256 與第一輪一致，無重抓、轉檔或重新做原技術分析；新6首均原始來源完整下載並原樣保存，取樣率44100Hz（N12單聲道、其餘立體聲），全數完整解碼、SHA唯一；具體完整原始URL、作者頁SHA、檔案SHA、長度、格式、授權與署名、技術告警見唯一清冊。
-- 新6首原始檔合計 **34,254,033 bytes**（一般19,999,535／魔王14,254,498），保留10首48,704,666 bytes；現行16首總 **82,958,699 bytes**（一般33,514,639／魔王49,444,060）。未做裁切、壓縮、改音量等正式加工。
-- 沿用第一輪方法：一般−50dBFS 10ms RMS靜音估計、LUFS/LRA及真峰值；魔王EBU R128/−50dBFS至少50ms靜音及浮點PCM超幅、首尾接合量測。兩口徑並非逐毫秒嚴格可比。N12相對安靜；B12真峰+0.5dBTP及11超幅樣點；B11接縫警示；B13作者明示停頓；既有N03、N04、N07、B01、B02、B07告警原樣保留。超幅不等同已確認母帶削波。
-- 16首各SHA唯一，75組涉及新曲的Chromaprint比較（6×10＋15）：前120秒、±48指紋幀、至少100幀對齊；0完全相同、最高55.799%（B01/B12），未發現明顯近重複。只重算必要指紋，不重複分析45組保留曲互比。非完整旋律、主觀相似或版權檢測。
-- **不能可靠主觀試聽**，音樂品質、開場氣氛、耐聽度、循環與實際風格適配留使用者試聽，不以信號分析假冒聽感。原始音檔及證據現行包每類8首、CRC與逐首原SHA通過；不含淘汰音檔、原Git歷史可追溯。正式格式、音量、循環及手機實機在使用者裁決後另案，不進正式素材索引。
+## 三、加工、格式及驗收
 
-### 私人原檔包（現行內容）
-|檔名|容量 bytes|SHA-256|
-|---|---:|---|
-|WanDao-BGM-general-CC0-originals.zip|32,666,396|21d50a70cdf300eae7d2e37cff628e4ab59f01efe9ab1e9e4b8d499cc06c4541|
-|WanDao-BGM-boss-CC0-originals.zip|48,879,268|f5bc6782e0a44780f62d7413cc7e3a3b2a112cbcf22873386b9605fe062d4b3c|
+- 評估OGG：WebKit [Safari 18.4 release](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/)明確說明該版於相應新作業系統加入Ogg Vorbis和Opus容器支援；Apple[HTML Audio and Video Guide](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/Using_HTML5_Audio_Video/Device-SpecificConsiderations/Device-SpecificConsiderations.html)說明Safari/iOS支援AAC-LC。採單一AAC-LC M4A以提高較早Safari相容機會；不把文件或副檔名當成實機驗收，後續仍須查MIME、Range、手勢及裝置支援。
+- 10首原作已由使用者選定，沿用原檔核驗CC0 1.0原作者權源。N03原作者頁另明示提供前奏／loop，取得其CC0原作兩段：40,287與2,893,343 bytes，分段原始SHA-256登記於正式素材主表，原完整曲仍保留私有原始證據。其餘不重新下載。
+- 利用FFmpeg分析並以原始素材為來源施固定增益，以−16 LUFS為整體目標、−1 dBTP為峰值上限。無壓縮動態、無變速、無重編曲，不反覆對已編碼檔二次有損轉換；來源已是OGG或MP3時，一次轉碼為單一AAC主格式係為相容性和固定增益必要，不額外製成第二格式。N03兩段共用−7.55 dB增益。所有正式檔完整解碼無超幅、無滿刻度樣點，無非有限樣本，檔案SHA及原檔SHA均已核對。10曲整合響度−16.12～−16.0 LUFS；最接近0的真峰−2.3 dBTP，均低於−1。
+- **N03：** 1.623946 s／71,616有效samples原前奏一次，113.668934 s／5,012,800有效samples循環段。原前奏→loop首尾跳幅比0.48385，正式0.66109；loop本身比2.28828→1.54583。留有效樣本端點及補齊資訊，4C／4D正式播放須依實際解碼及容器時序避免AAC尾端填充或反覆前奏。普通瀏覽器無縫程度不能由樣本差值單獨定論。
+- **N02：** 作者未標示原作天然無縫，原頭／尾靜音保留，不擅自剪裁段落。**B01：** 正式邊界跳值比2.70（原0.84），循環實機待驗；本次調低整體響度與真峰，不把原始超幅當母帶削波。**B13：** 作者告知有可聞停頓，末段0.5s RMS由−13.5收束至約−49.82dBFS，無≥50ms低於−50dBFS的獨立可安全剪除靜音，原接縫比0.0589、正式0.0286；評估接合後沒有可證實無損音樂結構的裁切點，選擇保留原作者樂句收束，不強行淡接或截短。其餘各首原作循環，未擅自改結構。
+- 隔離桌機Chrome實證：一般／魔王各5卡且只有一個audio元素；原站來源僅為署名連結，播放取本地發布的正式檔；一般03前奏實測1.623991秒，開始時不loop，結束後自動切03-loop（113.669002秒、currentTime 3.171秒、loop=true）；切換魔王05本地M4A（145.820998秒），播放至4.355秒成功暫停並保留進度。此為試聽室，不是4C或正式戰鬥引擎；未驗證每一實機循環主觀聽感、手機Safari及正式混音。所有音檔完全解碼，未假裝人耳試聽。
 
-原始作者頁及權利資料保留於私人證據包，第一輪舊包及舊清冊為歷史，現行播放源碼 [audition.html](audition.html) 沿用按需原URL；原B03本地開場及循環檔已從現行Site移除。未將任何音源寫入公開Repo或正式資產索引。
-## 下一步
-小馮親自試聽現行兩類各8首，裁決一般5首及魔王5首。無任何預先正式採用；待另案正式授權才進正式素材管理及格式、混音、循環驗證。沒有啟動4A～4D、重新研究數值、音效或其他工程。
+## 四、授權、保管及清理
+
+- [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)涵蓋授權人持有權利；原始曲名、作者、原始來源、授權名稱/網址、取得日、原始及正式SHA完整，無強制署名仍保留歸功；不推論第三方權利已消失。沒有下載仍受保護音樂、重製或生成音樂。
+
+|私人Library原檔包（現行第2版）|內容|容量bytes|SHA-256|
+|---|---|---:|---|
+|WanDao-BGM-general-CC0-originals.zip|5個採用原曲與N03作者2原始分段；來源頁及驗收證據|18,886,494|45f595bc88c17b72c6abb7638d2f74b577d4464050149ed73629e699423726b1|
+|WanDao-BGM-boss-CC0-originals.zip|5個採用原曲、來源與驗收證據|35,882,535|210d195810b19ebdaf2ecbf23d0dc03270b0b62d2369ed794cdd540a35065553|
+
+兩包已更新原有Library條目（原資料有版本歷史，現行不含淘汰音檔），CRC及各音檔原SHA通過；正式Repo不保存原始WAV、候選備份或中間檔。私人試聽室只部署11個正式音檔、單一索引及試聽頁；原試聽站舊候選配置與入口已移除，沿用原址僅限所有者，公開Repo不刊私人URL。[隔離試聽頁原始碼](audition.html)可在專案根目錄以靜態伺服器開啟。
+
+## 五、4A～4D後續及驗收界線
+
+完整32項正式裁決已逐條核對Q01～Q32一致，聚合在[戰鬥呈現與美術規劃](../戰鬥呈現與美術規劃.md#battle-presentation-audio-decisions)；[路線圖](../../../docs/18-校外對戰後續開發路線圖.md)、[技術架構](../../../docs/12-技術架構規格.md)、[素材目錄](../../../assets/README.md)權責分離。4A長期工作室基底和代表高風險效果，正式通過後4B一次授權完整296效果無暫做；4C全遊戲共用音訊與戰鬥音效合成、既有試聽室整合、可和4B依相依平行；4D屬原7、8批引擎與真機擴充戰鬥測試中心，共用正式系統。既有296矩陣、80敵能力、200關C配置、1,188圖片既有登記無改。本次只完成規格及BGM匯入；未啟動4A～4D、音效或校內競賽，待另案授權。
