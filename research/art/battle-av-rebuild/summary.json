@@ -1,0 +1,2838 @@
+{
+  "effects": 296,
+  "skills": 64,
+  "skill_tiers": 256,
+  "items": 40,
+  "source_segments": 829,
+  "asset_kinds": 402,
+  "static_units": 73,
+  "sequence_asset_kinds": 329,
+  "animation_frames": 1773,
+  "formal_image_files": 1846,
+  "masters": 166,
+  "master_units": 1846,
+  "empty_cells": 69,
+  "atlases_estimate": 48,
+  "atlas_raw_rgba_bytes": 395449344,
+  "independent_image_webp_estimate_bytes": [
+    13274588,
+    44248627
+  ],
+  "sound_kinds": 369,
+  "sound_variants_files": 719,
+  "sound_mode_kinds": {
+    "edit_mix": 253,
+    "make": 4,
+    "source": 110,
+    "reuse": 2
+  },
+  "sound_mode_files": {
+    "edit_mix": 482,
+    "make": 7,
+    "source": 228,
+    "reuse": 2
+  },
+  "visual_sharing": {
+    "multiple_effect_rows": 256,
+    "cross_skill_family": 0,
+    "single_effect_row": 131,
+    "global_actor_or_system": 15
+  },
+  "sound_sharing": {
+    "multiple_effect_rows": 241,
+    "cross_skill_family": 0,
+    "single_effect_row": 115,
+    "global_actor_or_system": 13
+  },
+  "layout_distribution": {
+    "2×3": {
+      "masters": 50,
+      "units": 292,
+      "empty_cells": 8,
+      "native_sizes": {
+        "1254×1254": 50
+      },
+      "effective_px": [
+        342,
+        367
+      ]
+    },
+    "2×2": {
+      "masters": 10,
+      "units": 37,
+      "empty_cells": 3,
+      "native_sizes": {
+        "1254×1254": 10
+      },
+      "effective_px": [
+        514,
+        551
+      ]
+    },
+    "2×1": {
+      "masters": 15,
+      "units": 30,
+      "empty_cells": 0,
+      "native_sizes": {
+        "1536×1024": 15
+      },
+      "effective_px": [
+        629,
+        675
+      ]
+    },
+    "5×3": {
+      "masters": 8,
+      "units": 109,
+      "empty_cells": 11,
+      "native_sizes": {
+        "1536×1024": 8
+      },
+      "effective_px": [
+        251,
+        270
+      ]
+    },
+    "4×2": {
+      "masters": 12,
+      "units": 90,
+      "empty_cells": 6,
+      "native_sizes": {
+        "1536×1024": 12
+      },
+      "effective_px": [
+        314,
+        337
+      ]
+    },
+    "1×1": {
+      "masters": 3,
+      "units": 3,
+      "empty_cells": 0,
+      "native_sizes": {
+        "1254×1254": 3
+      },
+      "effective_px": [
+        1103
+      ]
+    },
+    "5×6": {
+      "masters": 1,
+      "units": 30,
+      "empty_cells": 0,
+      "native_sizes": {
+        "1254×1254": 1
+      },
+      "effective_px": [
+        183
+      ]
+    },
+    "3×4": {
+      "masters": 23,
+      "units": 267,
+      "empty_cells": 9,
+      "native_sizes": {
+        "1254×1254": 23
+      },
+      "effective_px": [
+        256
+      ]
+    },
+    "4×4": {
+      "masters": 1,
+      "units": 14,
+      "empty_cells": 2,
+      "native_sizes": {
+        "1254×1254": 1
+      },
+      "effective_px": [
+        256
+      ]
+    },
+    "6×4": {
+      "masters": 4,
+      "units": 89,
+      "empty_cells": 7,
+      "native_sizes": {
+        "1536×1024": 4
+      },
+      "effective_px": [
+        209
+      ]
+    },
+    "6×3": {
+      "masters": 6,
+      "units": 107,
+      "empty_cells": 1,
+      "native_sizes": {
+        "1536×1024": 6
+      },
+      "effective_px": [
+        209
+      ]
+    },
+    "4×5": {
+      "masters": 3,
+      "units": 59,
+      "empty_cells": 1,
+      "native_sizes": {
+        "1254×1254": 3
+      },
+      "effective_px": [
+        205
+      ]
+    },
+    "3×2": {
+      "masters": 13,
+      "units": 78,
+      "empty_cells": 0,
+      "native_sizes": {
+        "1536×1024": 13
+      },
+      "effective_px": [
+        419
+      ]
+    },
+    "4×6": {
+      "masters": 2,
+      "units": 47,
+      "empty_cells": 1,
+      "native_sizes": {
+        "1254×1254": 2
+      },
+      "effective_px": [
+        171
+      ]
+    },
+    "5×5": {
+      "masters": 1,
+      "units": 25,
+      "empty_cells": 0,
+      "native_sizes": {
+        "1254×1254": 1
+      },
+      "effective_px": [
+        205
+      ]
+    },
+    "3×3": {
+      "masters": 2,
+      "units": 17,
+      "empty_cells": 1,
+      "native_sizes": {
+        "1254×1254": 2
+      },
+      "effective_px": [
+        342
+      ]
+    },
+    "8×6": {
+      "masters": 4,
+      "units": 186,
+      "empty_cells": 6,
+      "native_sizes": {
+        "1536×1024": 4
+      },
+      "effective_px": [
+        139
+      ]
+    },
+    "8×8": {
+      "masters": 3,
+      "units": 184,
+      "empty_cells": 8,
+      "native_sizes": {
+        "1254×1254": 3
+      },
+      "effective_px": [
+        127
+      ]
+    },
+    "5×7": {
+      "masters": 2,
+      "units": 67,
+      "empty_cells": 3,
+      "native_sizes": {
+        "1254×1254": 2
+      },
+      "effective_px": [
+        146
+      ]
+    },
+    "7×4": {
+      "masters": 1,
+      "units": 26,
+      "empty_cells": 2,
+      "native_sizes": {
+        "1536×1024": 1
+      },
+      "effective_px": [
+        179
+      ]
+    },
+    "7×7": {
+      "masters": 1,
+      "units": 49,
+      "empty_cells": 0,
+      "native_sizes": {
+        "1254×1254": 1
+      },
+      "effective_px": [
+        146
+      ]
+    },
+    "5×8": {
+      "masters": 1,
+      "units": 40,
+      "empty_cells": 0,
+      "native_sizes": {
+        "1254×1254": 1
+      },
+      "effective_px": [
+        127
+      ]
+    }
+  },
+  "academies": [
+    {
+      "academy": "01",
+      "name": "數學",
+      "effects": 9,
+      "segments": 15,
+      "skills": 2,
+      "asset_kinds": 12,
+      "static_units": 4,
+      "animation_frames": 36,
+      "sound_kinds": 12,
+      "sound_files": 24
+    },
+    {
+      "academy": "02",
+      "name": "天文",
+      "effects": 5,
+      "segments": 23,
+      "skills": 1,
+      "asset_kinds": 6,
+      "static_units": 2,
+      "animation_frames": 21,
+      "sound_kinds": 6,
+      "sound_files": 12
+    },
+    {
+      "academy": "03",
+      "name": "時間",
+      "effects": 5,
+      "segments": 9,
+      "skills": 1,
+      "asset_kinds": 6,
+      "static_units": 0,
+      "animation_frames": 29,
+      "sound_kinds": 6,
+      "sound_files": 12
+    },
+    {
+      "academy": "04",
+      "name": "空間",
+      "effects": 9,
+      "segments": 14,
+      "skills": 2,
+      "asset_kinds": 11,
+      "static_units": 2,
+      "animation_frames": 40,
+      "sound_kinds": 11,
+      "sound_files": 22
+    },
+    {
+      "academy": "05",
+      "name": "大地",
+      "effects": 5,
+      "segments": 10,
+      "skills": 1,
+      "asset_kinds": 7,
+      "static_units": 0,
+      "animation_frames": 39,
+      "sound_kinds": 7,
+      "sound_files": 14
+    },
+    {
+      "academy": "06",
+      "name": "海洋",
+      "effects": 5,
+      "segments": 10,
+      "skills": 1,
+      "asset_kinds": 7,
+      "static_units": 0,
+      "animation_frames": 37,
+      "sound_kinds": 7,
+      "sound_files": 14
+    },
+    {
+      "academy": "07",
+      "name": "氣象",
+      "effects": 9,
+      "segments": 26,
+      "skills": 2,
+      "asset_kinds": 13,
+      "static_units": 2,
+      "animation_frames": 52,
+      "sound_kinds": 13,
+      "sound_files": 26
+    },
+    {
+      "academy": "08",
+      "name": "光影",
+      "effects": 5,
+      "segments": 10,
+      "skills": 1,
+      "asset_kinds": 7,
+      "static_units": 3,
+      "animation_frames": 19,
+      "sound_kinds": 7,
+      "sound_files": 14
+    },
+    {
+      "academy": "09",
+      "name": "醫學",
+      "effects": 9,
+      "segments": 13,
+      "skills": 2,
+      "asset_kinds": 10,
+      "static_units": 0,
+      "animation_frames": 46,
+      "sound_kinds": 10,
+      "sound_files": 20
+    },
+    {
+      "academy": "10",
+      "name": "幻獸",
+      "effects": 5,
+      "segments": 22,
+      "skills": 1,
+      "asset_kinds": 7,
+      "static_units": 1,
+      "animation_frames": 39,
+      "sound_kinds": 7,
+      "sound_files": 14
+    },
+    {
+      "academy": "11",
+      "name": "生態",
+      "effects": 5,
+      "segments": 23,
+      "skills": 1,
+      "asset_kinds": 9,
+      "static_units": 3,
+      "animation_frames": 28,
+      "sound_kinds": 7,
+      "sound_files": 13
+    },
+    {
+      "academy": "12",
+      "name": "植物",
+      "effects": 5,
+      "segments": 11,
+      "skills": 1,
+      "asset_kinds": 9,
+      "static_units": 2,
+      "animation_frames": 36,
+      "sound_kinds": 7,
+      "sound_files": 15
+    },
+    {
+      "academy": "13",
+      "name": "靈魂",
+      "effects": 5,
+      "segments": 9,
+      "skills": 1,
+      "asset_kinds": 7,
+      "static_units": 3,
+      "animation_frames": 21,
+      "sound_kinds": 6,
+      "sound_files": 11
+    },
+    {
+      "academy": "14",
+      "name": "夢境",
+      "effects": 9,
+      "segments": 41,
+      "skills": 2,
+      "asset_kinds": 13,
+      "static_units": 5,
+      "animation_frames": 44,
+      "sound_kinds": 8,
+      "sound_files": 17
+    },
+    {
+      "academy": "15",
+      "name": "記憶",
+      "effects": 9,
+      "segments": 19,
+      "skills": 2,
+      "asset_kinds": 12,
+      "static_units": 5,
+      "animation_frames": 39,
+      "sound_kinds": 10,
+      "sound_files": 20
+    },
+    {
+      "academy": "16",
+      "name": "命運",
+      "effects": 9,
+      "segments": 20,
+      "skills": 2,
+      "asset_kinds": 14,
+      "static_units": 8,
+      "animation_frames": 33,
+      "sound_kinds": 12,
+      "sound_files": 25
+    },
+    {
+      "academy": "17",
+      "name": "心靈",
+      "effects": 9,
+      "segments": 30,
+      "skills": 2,
+      "asset_kinds": 11,
+      "static_units": 3,
+      "animation_frames": 42,
+      "sound_kinds": 10,
+      "sound_files": 21
+    },
+    {
+      "academy": "18",
+      "name": "神話",
+      "effects": 9,
+      "segments": 30,
+      "skills": 2,
+      "asset_kinds": 12,
+      "static_units": 4,
+      "animation_frames": 49,
+      "sound_kinds": 11,
+      "sound_files": 23
+    },
+    {
+      "academy": "19",
+      "name": "怪談",
+      "effects": 9,
+      "segments": 18,
+      "skills": 2,
+      "asset_kinds": 11,
+      "static_units": 3,
+      "animation_frames": 47,
+      "sound_kinds": 9,
+      "sound_files": 18
+    },
+    {
+      "academy": "20",
+      "name": "機械",
+      "effects": 5,
+      "segments": 17,
+      "skills": 1,
+      "asset_kinds": 9,
+      "static_units": 5,
+      "animation_frames": 23,
+      "sound_kinds": 6,
+      "sound_files": 15
+    },
+    {
+      "academy": "21",
+      "name": "鍊金",
+      "effects": 5,
+      "segments": 16,
+      "skills": 1,
+      "asset_kinds": 7,
+      "static_units": 2,
+      "animation_frames": 28,
+      "sound_kinds": 6,
+      "sound_files": 10
+    },
+    {
+      "academy": "22",
+      "name": "魔法",
+      "effects": 9,
+      "segments": 34,
+      "skills": 2,
+      "asset_kinds": 12,
+      "static_units": 1,
+      "animation_frames": 64,
+      "sound_kinds": 11,
+      "sound_files": 19
+    },
+    {
+      "academy": "23",
+      "name": "建築",
+      "effects": 5,
+      "segments": 11,
+      "skills": 1,
+      "asset_kinds": 8,
+      "static_units": 0,
+      "animation_frames": 52,
+      "sound_kinds": 7,
+      "sound_files": 11
+    },
+    {
+      "academy": "24",
+      "name": "異界",
+      "effects": 9,
+      "segments": 36,
+      "skills": 2,
+      "asset_kinds": 11,
+      "static_units": 3,
+      "animation_frames": 44,
+      "sound_kinds": 10,
+      "sound_files": 17
+    },
+    {
+      "academy": "25",
+      "name": "資訊",
+      "effects": 9,
+      "segments": 18,
+      "skills": 2,
+      "asset_kinds": 14,
+      "static_units": 4,
+      "animation_frames": 56,
+      "sound_kinds": 13,
+      "sound_files": 23
+    },
+    {
+      "academy": "26",
+      "name": "教育",
+      "effects": 9,
+      "segments": 27,
+      "skills": 2,
+      "asset_kinds": 14,
+      "static_units": 0,
+      "animation_frames": 80,
+      "sound_kinds": 13,
+      "sound_files": 23
+    },
+    {
+      "academy": "27",
+      "name": "工藝",
+      "effects": 5,
+      "segments": 15,
+      "skills": 1,
+      "asset_kinds": 8,
+      "static_units": 1,
+      "animation_frames": 40,
+      "sound_kinds": 7,
+      "sound_files": 12
+    },
+    {
+      "academy": "28",
+      "name": "歷史",
+      "effects": 9,
+      "segments": 18,
+      "skills": 2,
+      "asset_kinds": 13,
+      "static_units": 1,
+      "animation_frames": 80,
+      "sound_kinds": 12,
+      "sound_files": 21
+    },
+    {
+      "academy": "29",
+      "name": "語言",
+      "effects": 9,
+      "segments": 19,
+      "skills": 2,
+      "asset_kinds": 14,
+      "static_units": 2,
+      "animation_frames": 68,
+      "sound_kinds": 13,
+      "sound_files": 23
+    },
+    {
+      "academy": "30",
+      "name": "法律",
+      "effects": 9,
+      "segments": 16,
+      "skills": 2,
+      "asset_kinds": 14,
+      "static_units": 0,
+      "animation_frames": 82,
+      "sound_kinds": 13,
+      "sound_files": 21
+    },
+    {
+      "academy": "31",
+      "name": "經濟",
+      "effects": 5,
+      "segments": 11,
+      "skills": 1,
+      "asset_kinds": 5,
+      "static_units": 0,
+      "animation_frames": 21,
+      "sound_kinds": 5,
+      "sound_files": 10
+    },
+    {
+      "academy": "32",
+      "name": "音樂",
+      "effects": 9,
+      "segments": 24,
+      "skills": 2,
+      "asset_kinds": 9,
+      "static_units": 0,
+      "animation_frames": 45,
+      "sound_kinds": 9,
+      "sound_files": 18
+    },
+    {
+      "academy": "33",
+      "name": "美術",
+      "effects": 5,
+      "segments": 21,
+      "skills": 1,
+      "asset_kinds": 5,
+      "static_units": 0,
+      "animation_frames": 24,
+      "sound_kinds": 5,
+      "sound_files": 10
+    },
+    {
+      "academy": "34",
+      "name": "文學",
+      "effects": 9,
+      "segments": 23,
+      "skills": 2,
+      "asset_kinds": 9,
+      "static_units": 0,
+      "animation_frames": 44,
+      "sound_kinds": 9,
+      "sound_files": 18
+    },
+    {
+      "academy": "35",
+      "name": "表演",
+      "effects": 9,
+      "segments": 34,
+      "skills": 2,
+      "asset_kinds": 10,
+      "static_units": 0,
+      "animation_frames": 46,
+      "sound_kinds": 10,
+      "sound_files": 20
+    },
+    {
+      "academy": "36",
+      "name": "美食",
+      "effects": 9,
+      "segments": 34,
+      "skills": 2,
+      "asset_kinds": 9,
+      "static_units": 0,
+      "animation_frames": 46,
+      "sound_kinds": 9,
+      "sound_files": 18
+    },
+    {
+      "academy": "37",
+      "name": "競技",
+      "effects": 9,
+      "segments": 29,
+      "skills": 2,
+      "asset_kinds": 9,
+      "static_units": 0,
+      "animation_frames": 41,
+      "sound_kinds": 9,
+      "sound_files": 18
+    },
+    {
+      "academy": "38",
+      "name": "武術",
+      "effects": 9,
+      "segments": 21,
+      "skills": 2,
+      "asset_kinds": 9,
+      "static_units": 0,
+      "animation_frames": 48,
+      "sound_kinds": 9,
+      "sound_files": 18
+    },
+    {
+      "academy": "39",
+      "name": "遺物",
+      "effects": 5,
+      "segments": 12,
+      "skills": 1,
+      "asset_kinds": 5,
+      "static_units": 0,
+      "animation_frames": 24,
+      "sound_kinds": 5,
+      "sound_files": 10
+    },
+    {
+      "academy": "40",
+      "name": "創世",
+      "effects": 9,
+      "segments": 40,
+      "skills": 2,
+      "asset_kinds": 9,
+      "static_units": 0,
+      "animation_frames": 50,
+      "sound_kinds": 9,
+      "sound_files": 18
+    }
+  ],
+  "families": [
+    {
+      "id": "01A",
+      "name": "折線截擊",
+      "effects": 4,
+      "segments": 5,
+      "asset_ids": [
+        "fx-01-A-body",
+        "fx-01-A-cast",
+        "fx-01-A-contact",
+        "fx-01-A-fold",
+        "fx-01-A-return"
+      ],
+      "units": 14,
+      "sound_ids": [
+        "au-01-A-body",
+        "au-01-A-cast",
+        "au-01-A-contact",
+        "au-01-A-fold",
+        "au-01-A-return"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "01B",
+      "name": "遞推落印",
+      "effects": 4,
+      "segments": 10,
+      "asset_ids": [
+        "fx-01-B-body",
+        "fx-01-B-cast",
+        "fx-01-B-contact",
+        "fx-01-B-final",
+        "fx-01-B-successor",
+        "fx-01-B-transfer"
+      ],
+      "units": 21,
+      "sound_ids": [
+        "au-01-B-body",
+        "au-01-B-cast",
+        "au-01-B-contact",
+        "au-01-B-final",
+        "au-01-B-successor",
+        "au-01-B-transfer"
+      ],
+      "sound_files": 12
+    },
+    {
+      "id": "01D",
+      "name": "聚證圓規",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-01-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-01-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "02A",
+      "name": "近星巡軌",
+      "effects": 4,
+      "segments": 23,
+      "asset_ids": [
+        "fx-02-A-body",
+        "fx-02-A-cast",
+        "fx-02-A-contact",
+        "fx-02-A-exit",
+        "fx-02-A-flare"
+      ],
+      "units": 15,
+      "sound_ids": [
+        "au-02-A-body",
+        "au-02-A-cast",
+        "au-02-A-contact",
+        "au-02-A-exit",
+        "au-02-A-flare"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "02D",
+      "name": "墜星盤",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-02-D-trigger"
+      ],
+      "units": 8,
+      "sound_ids": [
+        "au-02-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "03A",
+      "name": "遲到之刃",
+      "effects": 4,
+      "segments": 9,
+      "asset_ids": [
+        "fx-03-A-body",
+        "fx-03-A-cast",
+        "fx-03-A-contact",
+        "fx-03-A-cross",
+        "fx-03-A-echo"
+      ],
+      "units": 25,
+      "sound_ids": [
+        "au-03-A-body",
+        "au-03-A-cast",
+        "au-03-A-contact",
+        "au-03-A-cross",
+        "au-03-A-echo"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "03D",
+      "name": "緩刻懷錶",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-03-D-trigger"
+      ],
+      "units": 4,
+      "sound_ids": [
+        "au-03-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "04A",
+      "name": "異口換軌",
+      "effects": 4,
+      "segments": 7,
+      "asset_ids": [
+        "fx-04-A-body",
+        "fx-04-A-cast",
+        "fx-04-A-close",
+        "fx-04-A-contact",
+        "fx-04-A-extra"
+      ],
+      "units": 19,
+      "sound_ids": [
+        "au-04-A-body",
+        "au-04-A-cast",
+        "au-04-A-close",
+        "au-04-A-contact",
+        "au-04-A-extra"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "04B",
+      "name": "對門重排",
+      "effects": 4,
+      "segments": 7,
+      "asset_ids": [
+        "fx-04-B-body",
+        "fx-04-B-cast",
+        "fx-04-B-contact",
+        "fx-04-B-pressure",
+        "fx-04-B-push"
+      ],
+      "units": 22,
+      "sound_ids": [
+        "au-04-B-body",
+        "au-04-B-cast",
+        "au-04-B-contact",
+        "au-04-B-pressure",
+        "au-04-B-push"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "04D",
+      "name": "折路門楔",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-04-D-trigger"
+      ],
+      "units": 1,
+      "sound_ids": [
+        "au-04-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "05A",
+      "name": "岩脈破土",
+      "effects": 4,
+      "segments": 10,
+      "asset_ids": [
+        "fx-05-A-body",
+        "fx-05-A-cast",
+        "fx-05-A-collapse",
+        "fx-05-A-contact",
+        "fx-05-A-offset",
+        "fx-05-A-pillar"
+      ],
+      "units": 35,
+      "sound_ids": [
+        "au-05-A-body",
+        "au-05-A-cast",
+        "au-05-A-collapse",
+        "au-05-A-contact",
+        "au-05-A-offset",
+        "au-05-A-pillar"
+      ],
+      "sound_files": 12
+    },
+    {
+      "id": "05D",
+      "name": "踏痕石",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-05-D-trigger"
+      ],
+      "units": 4,
+      "sound_ids": [
+        "au-05-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "06A",
+      "name": "回潮牽引",
+      "effects": 4,
+      "segments": 10,
+      "asset_ids": [
+        "fx-06-A-back",
+        "fx-06-A-body",
+        "fx-06-A-cast",
+        "fx-06-A-center",
+        "fx-06-A-contact",
+        "fx-06-A-curl"
+      ],
+      "units": 31,
+      "sound_ids": [
+        "au-06-A-back",
+        "au-06-A-body",
+        "au-06-A-cast",
+        "au-06-A-center",
+        "au-06-A-contact",
+        "au-06-A-curl"
+      ],
+      "sound_files": 12
+    },
+    {
+      "id": "06D",
+      "name": "撞潮浮標",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-06-D-trigger"
+      ],
+      "units": 6,
+      "sound_ids": [
+        "au-06-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "07A",
+      "name": "風雷接枝",
+      "effects": 4,
+      "segments": 7,
+      "asset_ids": [
+        "fx-07-A-body",
+        "fx-07-A-cast",
+        "fx-07-A-contact",
+        "fx-07-A-mark",
+        "fx-07-A-return"
+      ],
+      "units": 15,
+      "sound_ids": [
+        "au-07-A-body",
+        "au-07-A-cast",
+        "au-07-A-contact",
+        "au-07-A-mark",
+        "au-07-A-return"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "07B",
+      "name": "寒雲凝霜",
+      "effects": 4,
+      "segments": 19,
+      "asset_ids": [
+        "fx-07-B-avalanche",
+        "fx-07-B-body",
+        "fx-07-B-cast",
+        "fx-07-B-contact",
+        "fx-07-B-ice",
+        "fx-07-B-shatter",
+        "fx-07-B-tick"
+      ],
+      "units": 35,
+      "sound_ids": [
+        "au-07-B-avalanche",
+        "au-07-B-body",
+        "au-07-B-cast",
+        "au-07-B-contact",
+        "au-07-B-ice",
+        "au-07-B-shatter",
+        "au-07-B-tick"
+      ],
+      "sound_files": 14
+    },
+    {
+      "id": "07D",
+      "name": "電痕布袋",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-07-D-trigger"
+      ],
+      "units": 4,
+      "sound_ids": [
+        "au-07-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "08A",
+      "name": "折鏡流光",
+      "effects": 4,
+      "segments": 10,
+      "asset_ids": [
+        "fx-08-A-body",
+        "fx-08-A-cast",
+        "fx-08-A-contact",
+        "fx-08-A-end",
+        "fx-08-A-reflect",
+        "fx-08-A-side"
+      ],
+      "units": 18,
+      "sound_ids": [
+        "au-08-A-body",
+        "au-08-A-cast",
+        "au-08-A-contact",
+        "au-08-A-end",
+        "au-08-A-reflect",
+        "au-08-A-side"
+      ],
+      "sound_files": 12
+    },
+    {
+      "id": "08D",
+      "name": "照隙鏡",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-08-D-trigger"
+      ],
+      "units": 4,
+      "sound_ids": [
+        "au-08-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "09A",
+      "name": "戰地急救",
+      "effects": 4,
+      "segments": 6,
+      "asset_ids": [
+        "fx-09-A-body",
+        "fx-09-A-cast",
+        "fx-09-A-contact",
+        "fx-09-A-second"
+      ],
+      "units": 17,
+      "sound_ids": [
+        "au-09-A-body",
+        "au-09-A-cast",
+        "au-09-A-contact",
+        "au-09-A-second"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "09B",
+      "name": "外科光刀",
+      "effects": 4,
+      "segments": 7,
+      "asset_ids": [
+        "fx-09-B-body",
+        "fx-09-B-cast",
+        "fx-09-B-center",
+        "fx-09-B-contact",
+        "fx-09-B-vertical"
+      ],
+      "units": 24,
+      "sound_ids": [
+        "au-09-B-body",
+        "au-09-B-cast",
+        "au-09-B-center",
+        "au-09-B-contact",
+        "au-09-B-vertical"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "09D",
+      "name": "紅藍急救牌",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-09-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-09-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "10A",
+      "name": "巡獵伴獸",
+      "effects": 4,
+      "segments": 22,
+      "asset_ids": [
+        "fx-10-A-body",
+        "fx-10-A-cast",
+        "fx-10-A-contact",
+        "fx-10-A-exit",
+        "fx-10-A-pounce",
+        "fx-10-A-sweep"
+      ],
+      "units": 39,
+      "sound_ids": [
+        "au-10-A-body",
+        "au-10-A-cast",
+        "au-10-A-contact",
+        "au-10-A-exit",
+        "au-10-A-pounce",
+        "au-10-A-sweep"
+      ],
+      "sound_files": 12
+    },
+    {
+      "id": "10D",
+      "name": "追獵哨",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-10-D-trigger"
+      ],
+      "units": 1,
+      "sound_ids": [
+        "au-10-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "11A",
+      "name": "寄生孢潮",
+      "effects": 4,
+      "segments": 23,
+      "asset_ids": [
+        "fx-11-A-pod",
+        "fx-11-A-impact",
+        "fx-11-A-host",
+        "fx-11-A-pulse",
+        "fx-11-A-transfer",
+        "fx-11-A-burst"
+      ],
+      "units": 22,
+      "sound_ids": [
+        "au-11-A-launch",
+        "au-11-A-hit",
+        "au-11-A-tick",
+        "au-11-A-transfer",
+        "au-11-A-burst"
+      ],
+      "sound_files": 9
+    },
+    {
+      "id": "11D",
+      "name": "護巢蜂牌",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-11-D-badge",
+        "fx-11-D-bee",
+        "fx-11-D-venom"
+      ],
+      "units": 9,
+      "sound_ids": [
+        "au-11-D-sting",
+        "au-11-D-venom"
+      ],
+      "sound_files": 4
+    },
+    {
+      "id": "12A",
+      "name": "蔓根束地",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-12-A-ground",
+        "fx-12-A-spike",
+        "fx-12-A-bind",
+        "fx-12-A-retract",
+        "fx-12-A-core",
+        "fx-12-A-shard"
+      ],
+      "units": 28,
+      "sound_ids": [
+        "au-12-A-rise",
+        "au-12-A-bind",
+        "au-12-A-retract",
+        "au-12-A-core",
+        "au-12-A-shard"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "12D",
+      "name": "蔓毒種莢",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-12-D-pod",
+        "fx-12-D-venom",
+        "fx-12-D-carry"
+      ],
+      "units": 10,
+      "sound_ids": [
+        "au-12-D-sap",
+        "au-12-D-carry"
+      ],
+      "sound_files": 4
+    },
+    {
+      "id": "13A",
+      "name": "靈舟返航",
+      "effects": 4,
+      "segments": 9,
+      "asset_ids": [
+        "fx-13-A-boat",
+        "fx-13-A-wake",
+        "fx-13-A-touch",
+        "fx-13-A-return",
+        "fx-13-A-blade"
+      ],
+      "units": 14,
+      "sound_ids": [
+        "au-13-A-launch",
+        "au-13-A-hit",
+        "au-13-A-turn",
+        "au-13-A-blade"
+      ],
+      "sound_files": 7
+    },
+    {
+      "id": "13D",
+      "name": "養魂鈴",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-13-D-bell",
+        "fx-13-D-soul"
+      ],
+      "units": 10,
+      "sound_ids": [
+        "au-13-D-bell",
+        "au-13-D-heal"
+      ],
+      "sound_files": 4
+    },
+    {
+      "id": "14A",
+      "name": "浮夢之床",
+      "effects": 4,
+      "segments": 20,
+      "asset_ids": [
+        "fx-14-A-bed",
+        "fx-14-A-dust",
+        "fx-14-A-tick",
+        "fx-14-A-stop",
+        "fx-14-A-reverse"
+      ],
+      "units": 23,
+      "sound_ids": [
+        "au-14-A-slide",
+        "au-14-A-dust",
+        "au-14-A-stop",
+        "au-14-A-reverse"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "14B",
+      "name": "夢醒巨偶",
+      "effects": 4,
+      "segments": 21,
+      "asset_ids": [
+        "fx-14-B-doll",
+        "fx-14-B-arm-l",
+        "fx-14-B-arm-r",
+        "fx-14-B-drop",
+        "fx-14-B-slap",
+        "fx-14-B-hammer"
+      ],
+      "units": 21,
+      "sound_ids": [
+        "au-14-B-drop",
+        "au-14-B-slap",
+        "au-14-B-hammer"
+      ],
+      "sound_files": 7
+    },
+    {
+      "id": "14D",
+      "name": "夢痕枕扣",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-14-D-buckle",
+        "fx-14-D-mark"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-14-D-mark"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "15A",
+      "name": "留影環掃",
+      "effects": 4,
+      "segments": 8,
+      "asset_ids": [
+        "fx-15-A-brush",
+        "fx-15-A-echo",
+        "fx-15-A-impact",
+        "fx-15-A-closure",
+        "fx-15-A-cut"
+      ],
+      "units": 19,
+      "sound_ids": [
+        "au-15-A-draw",
+        "au-15-A-hit",
+        "au-15-A-closure",
+        "au-15-A-cut"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "15B",
+      "name": "青掌穿列",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-15-B-palm",
+        "fx-15-B-finger",
+        "fx-15-B-seal",
+        "fx-15-B-reverse"
+      ],
+      "units": 18,
+      "sound_ids": [
+        "au-15-B-palm",
+        "au-15-B-finger",
+        "au-15-B-seal",
+        "au-15-B-reverse"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "15D",
+      "name": "追憶相匣",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-15-D-box",
+        "fx-15-D-film",
+        "fx-15-D-flash"
+      ],
+      "units": 7,
+      "sound_ids": [
+        "au-15-D-shutter",
+        "au-15-D-replay"
+      ],
+      "sound_files": 4
+    },
+    {
+      "id": "16A",
+      "name": "因果岔箭",
+      "effects": 4,
+      "segments": 13,
+      "asset_ids": [
+        "fx-16-A-arrow",
+        "fx-16-A-branch-tip",
+        "fx-16-A-fork",
+        "fx-16-A-child",
+        "fx-16-A-impact",
+        "fx-16-A-mid"
+      ],
+      "units": 14,
+      "sound_ids": [
+        "au-16-A-launch",
+        "au-16-A-fork",
+        "au-16-A-hit",
+        "au-16-A-branch",
+        "au-16-A-mid"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "16B",
+      "name": "錯身落槌",
+      "effects": 4,
+      "segments": 7,
+      "asset_ids": [
+        "fx-16-B-hammer",
+        "fx-16-B-shadow",
+        "fx-16-B-impact",
+        "fx-16-B-flank",
+        "fx-16-B-back"
+      ],
+      "units": 20,
+      "sound_ids": [
+        "au-16-B-drop",
+        "au-16-B-impact",
+        "au-16-B-flank",
+        "au-16-B-back"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "16D",
+      "name": "未選書籤",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-16-D-bookmark",
+        "fx-16-D-verdict",
+        "fx-16-D-cut"
+      ],
+      "units": 7,
+      "sound_ids": [
+        "au-16-D-mark",
+        "au-16-D-verdict",
+        "au-16-D-hit"
+      ],
+      "sound_files": 6
+    },
+    {
+      "id": "17A",
+      "name": "念壓",
+      "effects": 4,
+      "segments": 7,
+      "asset_ids": [
+        "fx-17-A-grip",
+        "fx-17-A-stun",
+        "fx-17-A-echo",
+        "fx-17-A-close"
+      ],
+      "units": 21,
+      "sound_ids": [
+        "au-17-A-press",
+        "au-17-A-stun",
+        "au-17-A-echo",
+        "au-17-A-close"
+      ],
+      "sound_files": 7
+    },
+    {
+      "id": "17B",
+      "name": "逐拍念刺",
+      "effects": 4,
+      "segments": 23,
+      "asset_ids": [
+        "fx-17-B-spike",
+        "fx-17-B-second",
+        "fx-17-B-impact",
+        "fx-17-B-core",
+        "fx-17-B-converge"
+      ],
+      "units": 14,
+      "sound_ids": [
+        "au-17-B-spike",
+        "au-17-B-second",
+        "au-17-B-hit",
+        "au-17-B-core"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "17D",
+      "name": "聚念浮鏡",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-17-D-mirror",
+        "fx-17-D-blade"
+      ],
+      "units": 10,
+      "sound_ids": [
+        "au-17-D-charge",
+        "au-17-D-sweep"
+      ],
+      "sound_files": 4
+    },
+    {
+      "id": "18A",
+      "name": "地鳴圖騰",
+      "effects": 4,
+      "segments": 19,
+      "asset_ids": [
+        "fx-18-A-totem",
+        "fx-18-A-pulse",
+        "fx-18-A-entry",
+        "fx-18-A-exit"
+      ],
+      "units": 20,
+      "sound_ids": [
+        "au-18-A-place",
+        "au-18-A-pulse",
+        "au-18-A-entry",
+        "au-18-A-exit"
+      ],
+      "sound_files": 9
+    },
+    {
+      "id": "18B",
+      "name": "英雄幻斬",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-18-B-hero",
+        "fx-18-B-dash",
+        "fx-18-B-fan",
+        "fx-18-B-vertical",
+        "fx-18-B-end"
+      ],
+      "units": 26,
+      "sound_ids": [
+        "au-18-B-dash",
+        "au-18-B-fan",
+        "au-18-B-vertical",
+        "au-18-B-end"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "18D",
+      "name": "兩面焰幣",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-18-D-coin",
+        "fx-18-D-spear",
+        "fx-18-D-impact"
+      ],
+      "units": 7,
+      "sound_ids": [
+        "au-18-D-coin",
+        "au-18-D-spear",
+        "au-18-D-hit"
+      ],
+      "sound_files": 6
+    },
+    {
+      "id": "19A",
+      "name": "黑印倒數",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-19-A-mark",
+        "fx-19-A-brand",
+        "fx-19-A-blast",
+        "fx-19-A-link"
+      ],
+      "units": 18,
+      "sound_ids": [
+        "au-19-A-brand",
+        "au-19-A-blast",
+        "au-19-A-link"
+      ],
+      "sound_files": 6
+    },
+    {
+      "id": "19B",
+      "name": "空椅怪聲",
+      "effects": 4,
+      "segments": 7,
+      "asset_ids": [
+        "fx-19-B-chair",
+        "fx-19-B-wave",
+        "fx-19-B-crack",
+        "fx-19-B-return"
+      ],
+      "units": 20,
+      "sound_ids": [
+        "au-19-B-wave",
+        "au-19-B-push",
+        "au-19-B-crack",
+        "au-19-B-return"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "19D",
+      "name": "門籤餘霧",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-19-D-talisman",
+        "fx-19-D-mark",
+        "fx-19-D-fog"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-19-D-mark",
+        "au-19-D-fog"
+      ],
+      "sound_files": 4
+    },
+    {
+      "id": "20A",
+      "name": "自動砲座",
+      "effects": 4,
+      "segments": 17,
+      "asset_ids": [
+        "fx-20-A-turret",
+        "fx-20-A-barrel",
+        "fx-20-A-shell",
+        "fx-20-A-flash",
+        "fx-20-A-impact",
+        "fx-20-A-exit"
+      ],
+      "units": 21,
+      "sound_ids": [
+        "au-20-A-place",
+        "au-20-A-fire",
+        "au-20-A-hit",
+        "au-20-A-exit"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "20D",
+      "name": "校射扳輪",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-20-D-wheel",
+        "fx-20-D-redirect",
+        "fx-20-D-shards"
+      ],
+      "units": 7,
+      "sound_ids": [
+        "au-20-D-redirect",
+        "au-20-D-shatter"
+      ],
+      "sound_files": 5
+    },
+    {
+      "id": "21A",
+      "name": "裂瓶飛滴",
+      "effects": 4,
+      "segments": 16,
+      "asset_ids": [
+        "fx-21-A-cast",
+        "fx-21-A-hit",
+        "fx-21-A-bottle",
+        "fx-21-A-droplet",
+        "fx-21-A-drop-burst"
+      ],
+      "units": 18,
+      "sound_ids": [
+        "au-21-A-cast",
+        "au-21-A-hit",
+        "au-21-A-bottle",
+        "au-21-A-droplet",
+        "au-21-A-drop-burst"
+      ],
+      "sound_files": 9
+    },
+    {
+      "id": "21D",
+      "name": "滯灼瓶蓋",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-21-D-artifact",
+        "fx-21-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-21-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "22A",
+      "name": "刻石跳折",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-22-A-cast",
+        "fx-22-A-hit",
+        "fx-22-A-stone",
+        "fx-22-A-cross-cut",
+        "fx-22-A-final-rune"
+      ],
+      "units": 23,
+      "sound_ids": [
+        "au-22-A-cast",
+        "au-22-A-hit",
+        "au-22-A-stone",
+        "au-22-A-cross-cut",
+        "au-22-A-final-rune"
+      ],
+      "sound_files": 9
+    },
+    {
+      "id": "22B",
+      "name": "四面收符",
+      "effects": 4,
+      "segments": 23,
+      "asset_ids": [
+        "fx-22-B-cast",
+        "fx-22-B-hit",
+        "fx-22-B-rune-ruler",
+        "fx-22-B-rune-edge",
+        "fx-22-B-cross-seal"
+      ],
+      "units": 30,
+      "sound_ids": [
+        "au-22-B-cast",
+        "au-22-B-hit",
+        "au-22-B-rune-ruler",
+        "au-22-B-rune-edge",
+        "au-22-B-cross-seal"
+      ],
+      "sound_files": 9
+    },
+    {
+      "id": "22D",
+      "name": "收勢光扣",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-22-D-artifact",
+        "fx-22-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-22-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "23A",
+      "name": "落拱崩擊",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-23-A-cast",
+        "fx-23-A-hit",
+        "fx-23-A-arch",
+        "fx-23-A-arch-leg",
+        "fx-23-A-collapse-crack",
+        "fx-23-A-arch-push"
+      ],
+      "units": 40,
+      "sound_ids": [
+        "au-23-A-cast",
+        "au-23-A-hit",
+        "au-23-A-arch",
+        "au-23-A-arch-leg",
+        "au-23-A-collapse-crack",
+        "au-23-A-arch-push"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "23D",
+      "name": "承重斜樑",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-23-D-artifact",
+        "fx-23-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-23-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "24A",
+      "name": "界口交刃",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-24-A-cast",
+        "fx-24-A-hit",
+        "fx-24-A-portal-blade",
+        "fx-24-A-intersection",
+        "fx-24-A-diagonal-blade"
+      ],
+      "units": 18,
+      "sound_ids": [
+        "au-24-A-cast",
+        "au-24-A-hit",
+        "au-24-A-portal-blade",
+        "au-24-A-intersection",
+        "au-24-A-diagonal-blade"
+      ],
+      "sound_files": 9
+    },
+    {
+      "id": "24B",
+      "name": "異質尋矢",
+      "effects": 4,
+      "segments": 25,
+      "asset_ids": [
+        "fx-24-B-cast",
+        "fx-24-B-hit",
+        "fx-24-B-seeker",
+        "fx-24-B-fall-gravel"
+      ],
+      "units": 17,
+      "sound_ids": [
+        "au-24-B-cast",
+        "au-24-B-hit",
+        "au-24-B-seeker",
+        "au-24-B-fall-gravel"
+      ],
+      "sound_files": 7
+    },
+    {
+      "id": "24D",
+      "name": "反傷界石",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-24-D-artifact",
+        "fx-24-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-24-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "25A",
+      "name": "掃描脈衝",
+      "effects": 4,
+      "segments": 10,
+      "asset_ids": [
+        "fx-25-A-cast",
+        "fx-25-A-hit",
+        "fx-25-A-scan-arc",
+        "fx-25-A-outer-arc",
+        "fx-25-A-white-cut",
+        "fx-25-A-checksum"
+      ],
+      "units": 34,
+      "sound_ids": [
+        "au-25-A-cast",
+        "au-25-A-hit",
+        "au-25-A-scan-arc",
+        "au-25-A-outer-arc",
+        "au-25-A-white-cut",
+        "au-25-A-checksum"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "25B",
+      "name": "分段封包",
+      "effects": 4,
+      "segments": 8,
+      "asset_ids": [
+        "fx-25-B-cast",
+        "fx-25-B-hit",
+        "fx-25-B-packet",
+        "fx-25-B-tail-packet",
+        "fx-25-B-pierce-packet",
+        "fx-25-B-last-packet"
+      ],
+      "units": 14,
+      "sound_ids": [
+        "au-25-B-cast",
+        "au-25-B-hit",
+        "au-25-B-packet",
+        "au-25-B-tail-packet",
+        "au-25-B-pierce-packet",
+        "au-25-B-last-packet"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "25D",
+      "name": "封包轉送章",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-25-D-artifact",
+        "fx-25-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-25-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "26A",
+      "name": "紙偶接棒",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-26-A-cast",
+        "fx-26-A-hit",
+        "fx-26-A-teacher-doll",
+        "fx-26-A-pupil-doll",
+        "fx-26-A-relay-doll",
+        "fx-26-A-teaching-prop"
+      ],
+      "units": 34,
+      "sound_ids": [
+        "au-26-A-cast",
+        "au-26-A-hit",
+        "au-26-A-teacher-doll",
+        "au-26-A-pupil-doll",
+        "au-26-A-relay-doll",
+        "au-26-A-teaching-prop"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "26B",
+      "name": "重寫板書",
+      "effects": 4,
+      "segments": 16,
+      "asset_ids": [
+        "fx-26-B-cast",
+        "fx-26-B-hit",
+        "fx-26-B-chalk-stroke",
+        "fx-26-B-rewrite",
+        "fx-26-B-chalk-dust",
+        "fx-26-B-summary-chalk"
+      ],
+      "units": 34,
+      "sound_ids": [
+        "au-26-B-cast",
+        "au-26-B-hit",
+        "au-26-B-chalk-stroke",
+        "au-26-B-rewrite",
+        "au-26-B-chalk-dust",
+        "au-26-B-summary-chalk"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "26D",
+      "name": "小老師的板擦扣",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-26-D-artifact",
+        "fx-26-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-26-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "27A",
+      "name": "咬合卡榫",
+      "effects": 4,
+      "segments": 15,
+      "asset_ids": [
+        "fx-27-A-cast",
+        "fx-27-A-hit",
+        "fx-27-A-mortise",
+        "fx-27-A-tooth",
+        "fx-27-A-wedge",
+        "fx-27-A-chisel"
+      ],
+      "units": 29,
+      "sound_ids": [
+        "au-27-A-cast",
+        "au-27-A-hit",
+        "au-27-A-mortise",
+        "au-27-A-tooth",
+        "au-27-A-wedge",
+        "au-27-A-chisel"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "27D",
+      "name": "飛屑榫墊",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-27-D-artifact",
+        "fx-27-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-27-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "28A",
+      "name": "回鋒軍影",
+      "effects": 4,
+      "segments": 8,
+      "asset_ids": [
+        "fx-28-A-cast",
+        "fx-28-A-hit",
+        "fx-28-A-army-charge",
+        "fx-28-A-army-return",
+        "fx-28-A-era-fault"
+      ],
+      "units": 27,
+      "sound_ids": [
+        "au-28-A-cast",
+        "au-28-A-hit",
+        "au-28-A-army-charge",
+        "au-28-A-army-return",
+        "au-28-A-era-fault"
+      ],
+      "sound_files": 9
+    },
+    {
+      "id": "28B",
+      "name": "斷代碑震",
+      "effects": 4,
+      "segments": 10,
+      "asset_ids": [
+        "fx-28-B-cast",
+        "fx-28-B-hit",
+        "fx-28-B-stele-wave",
+        "fx-28-B-diagonal-fault",
+        "fx-28-B-stele-splinter",
+        "fx-28-B-stele-collapse"
+      ],
+      "units": 42,
+      "sound_ids": [
+        "au-28-B-cast",
+        "au-28-B-hit",
+        "au-28-B-stele-wave",
+        "au-28-B-diagonal-fault",
+        "au-28-B-stele-splinter",
+        "au-28-B-stele-collapse"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "28D",
+      "name": "互證刻碑",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-28-D-artifact",
+        "fx-28-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-28-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "29A",
+      "name": "重頓號",
+      "effects": 4,
+      "segments": 9,
+      "asset_ids": [
+        "fx-29-A-cast",
+        "fx-29-A-hit",
+        "fx-29-A-comma-blade",
+        "fx-29-A-letter-end",
+        "fx-29-A-long-blade",
+        "fx-29-A-wing-glyph"
+      ],
+      "units": 24,
+      "sound_ids": [
+        "au-29-A-cast",
+        "au-29-A-hit",
+        "au-29-A-comma-blade",
+        "au-29-A-letter-end",
+        "au-29-A-long-blade",
+        "au-29-A-wing-glyph"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "29B",
+      "name": "語彈三變",
+      "effects": 4,
+      "segments": 10,
+      "asset_ids": [
+        "fx-29-B-cast",
+        "fx-29-B-hit",
+        "fx-29-B-sealed-word",
+        "fx-29-B-voice-sheet",
+        "fx-29-B-punctuation",
+        "fx-29-B-ink-end"
+      ],
+      "units": 34,
+      "sound_ids": [
+        "au-29-B-cast",
+        "au-29-B-hit",
+        "au-29-B-sealed-word",
+        "au-29-B-voice-sheet",
+        "au-29-B-punctuation",
+        "au-29-B-ink-end"
+      ],
+      "sound_files": 11
+    },
+    {
+      "id": "29D",
+      "name": "爆字翻牌",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-29-D-artifact",
+        "fx-29-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-29-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "30A",
+      "name": "界線判槌",
+      "effects": 4,
+      "segments": 7,
+      "asset_ids": [
+        "fx-30-A-cast",
+        "fx-30-A-hit",
+        "fx-30-A-gavel",
+        "fx-30-A-gavel-seal",
+        "fx-30-A-gavel-shock",
+        "fx-30-A-gavel-push"
+      ],
+      "units": 36,
+      "sound_ids": [
+        "au-30-A-cast",
+        "au-30-A-hit",
+        "au-30-A-gavel",
+        "au-30-A-gavel-seal",
+        "au-30-A-gavel-shock",
+        "au-30-A-gavel-push"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "30B",
+      "name": "封箱開庭",
+      "effects": 4,
+      "segments": 9,
+      "asset_ids": [
+        "fx-30-B-cast",
+        "fx-30-B-hit",
+        "fx-30-B-case-close",
+        "fx-30-B-case-lid",
+        "fx-30-B-seal-shot",
+        "fx-30-B-case-root"
+      ],
+      "units": 34,
+      "sound_ids": [
+        "au-30-B-cast",
+        "au-30-B-hit",
+        "au-30-B-case-close",
+        "au-30-B-case-lid",
+        "au-30-B-seal-shot",
+        "au-30-B-case-root"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "30D",
+      "name": "裁決沙漏",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-30-D-artifact",
+        "fx-30-D-terminal"
+      ],
+      "units": 12,
+      "sound_ids": [
+        "au-30-D-trigger"
+      ],
+      "sound_files": 1
+    },
+    {
+      "id": "31A",
+      "name": "累息砝碼",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-31-A-direct",
+        "fx-31-A-ledgerthreshold",
+        "fx-31-A-ledgerrebate",
+        "fx-31-A-ledgerexit"
+      ],
+      "units": 16,
+      "sound_ids": [
+        "au-31-A-direct",
+        "au-31-A-ledgerthreshold",
+        "au-31-A-ledgerrebate",
+        "au-31-A-ledgerexit"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "31D",
+      "name": "餘值秤砣",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-31-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-31-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "32A",
+      "name": "重拍共鳴",
+      "effects": 4,
+      "segments": 12,
+      "asset_ids": [
+        "fx-32-A-direct",
+        "fx-32-A-beatouter",
+        "fx-32-A-beatecho",
+        "fx-32-A-beatend"
+      ],
+      "units": 25,
+      "sound_ids": [
+        "au-32-A-direct",
+        "au-32-A-beatouter",
+        "au-32-A-beatecho",
+        "au-32-A-beatend"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "32B",
+      "name": "長音震弦",
+      "effects": 4,
+      "segments": 12,
+      "asset_ids": [
+        "fx-32-B-noteend",
+        "fx-32-B-soundline",
+        "fx-32-B-splitnote",
+        "fx-32-B-narrowreturn"
+      ],
+      "units": 15,
+      "sound_ids": [
+        "au-32-B-noteend",
+        "au-32-B-soundline",
+        "au-32-B-splitnote",
+        "au-32-B-narrowreturn"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "32D",
+      "name": "終奏譜夾",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-32-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-32-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "33A",
+      "name": "留白刮刀",
+      "effects": 4,
+      "segments": 21,
+      "asset_ids": [
+        "fx-33-A-frame",
+        "fx-33-A-corner",
+        "fx-33-A-edge",
+        "fx-33-A-diagonal"
+      ],
+      "units": 19,
+      "sound_ids": [
+        "au-33-A-frame",
+        "au-33-A-corner",
+        "au-33-A-edge",
+        "au-33-A-diagonal"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "33D",
+      "name": "溼墨刮片",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-33-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-33-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "34A",
+      "name": "伏筆應驗",
+      "effects": 4,
+      "segments": 13,
+      "asset_ids": [
+        "fx-34-A-wordpin",
+        "fx-34-A-wordbreak",
+        "fx-34-A-splitword",
+        "fx-34-A-closingword"
+      ],
+      "units": 22,
+      "sound_ids": [
+        "au-34-A-wordpin",
+        "au-34-A-wordbreak",
+        "au-34-A-splitword",
+        "au-34-A-closingword"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "34B",
+      "name": "斷行之刃",
+      "effects": 4,
+      "segments": 10,
+      "asset_ids": [
+        "fx-34-B-direct",
+        "fx-34-B-secondrow",
+        "fx-34-B-reverserow",
+        "fx-34-B-intersection"
+      ],
+      "units": 17,
+      "sound_ids": [
+        "au-34-B-direct",
+        "au-34-B-secondrow",
+        "au-34-B-reverserow",
+        "au-34-B-intersection"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "34D",
+      "name": "句號環",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-34-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-34-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "35A",
+      "name": "替身調度",
+      "effects": 4,
+      "segments": 23,
+      "asset_ids": [
+        "fx-35-A-summonentry",
+        "fx-35-A-summon",
+        "fx-35-A-retarget",
+        "fx-35-A-summonexit",
+        "fx-35-A-summonlash"
+      ],
+      "units": 23,
+      "sound_ids": [
+        "au-35-A-summonentry",
+        "au-35-A-summon",
+        "au-35-A-retarget",
+        "au-35-A-summonexit",
+        "au-35-A-summonlash"
+      ],
+      "sound_files": 10
+    },
+    {
+      "id": "35B",
+      "name": "布景滑台",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-35-B-direct",
+        "fx-35-B-edge",
+        "fx-35-B-center",
+        "fx-35-B-folded"
+      ],
+      "units": 18,
+      "sound_ids": [
+        "au-35-B-direct",
+        "au-35-B-edge",
+        "au-35-B-center",
+        "au-35-B-folded"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "35D",
+      "name": "落幕票根",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-35-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-35-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "36A",
+      "name": "熱湯上桌",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-36-A-heal0",
+        "fx-36-A-heal1",
+        "fx-36-A-heal2",
+        "fx-36-A-heal3"
+      ],
+      "units": 16,
+      "sound_ids": [
+        "au-36-A-heal0",
+        "au-36-A-heal1",
+        "au-36-A-heal2",
+        "au-36-A-heal3"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "36B",
+      "name": "滾鍋翻面",
+      "effects": 4,
+      "segments": 23,
+      "asset_ids": [
+        "fx-36-B-direct",
+        "fx-36-B-dot",
+        "fx-36-B-shortflame",
+        "fx-36-B-flameend"
+      ],
+      "units": 25,
+      "sound_ids": [
+        "au-36-B-direct",
+        "au-36-B-dot",
+        "au-36-B-shortflame",
+        "au-36-B-flameend"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "36D",
+      "name": "蒸浪熱巾",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-36-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-36-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "37A",
+      "name": "跑道撞線",
+      "effects": 4,
+      "segments": 7,
+      "asset_ids": [
+        "fx-37-A-impact",
+        "fx-37-A-penetration",
+        "fx-37-A-tail",
+        "fx-37-A-sweep"
+      ],
+      "units": 21,
+      "sound_ids": [
+        "au-37-A-impact",
+        "au-37-A-penetration",
+        "au-37-A-tail",
+        "au-37-A-sweep"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "37B",
+      "name": "雙響飛片",
+      "effects": 4,
+      "segments": 22,
+      "asset_ids": [
+        "fx-37-B-projectile",
+        "fx-37-B-relaypiece",
+        "fx-37-B-penetration",
+        "fx-37-B-mergeimpact"
+      ],
+      "units": 15,
+      "sound_ids": [
+        "au-37-B-projectile",
+        "au-37-B-relaypiece",
+        "au-37-B-penetration",
+        "au-37-B-mergeimpact"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "37D",
+      "name": "交棒標旗",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-37-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-37-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "38A",
+      "name": "借身落掌",
+      "effects": 4,
+      "segments": 11,
+      "asset_ids": [
+        "fx-38-A-grapple",
+        "fx-38-A-grappleimpact",
+        "fx-38-A-palmseal",
+        "fx-38-A-finisher"
+      ],
+      "units": 22,
+      "sound_ids": [
+        "au-38-A-grapple",
+        "au-38-A-grappleimpact",
+        "au-38-A-palmseal",
+        "au-38-A-finisher"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "38B",
+      "name": "四式重手",
+      "effects": 4,
+      "segments": 10,
+      "asset_ids": [
+        "fx-38-B-sametarget0",
+        "fx-38-B-sametarget1",
+        "fx-38-B-sametarget2",
+        "fx-38-B-sametarget3"
+      ],
+      "units": 21,
+      "sound_ids": [
+        "au-38-B-sametarget0",
+        "au-38-B-sametarget1",
+        "au-38-B-sametarget2",
+        "au-38-B-sametarget3"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "38D",
+      "name": "回勢結帶",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-38-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-38-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "39A",
+      "name": "承印重器",
+      "effects": 4,
+      "segments": 12,
+      "asset_ids": [
+        "fx-39-A-direct",
+        "fx-39-A-return",
+        "fx-39-A-expand",
+        "fx-39-A-merge"
+      ],
+      "units": 19,
+      "sound_ids": [
+        "au-39-A-direct",
+        "au-39-A-return",
+        "au-39-A-expand",
+        "au-39-A-merge"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "39D",
+      "name": "交接磨石",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-39-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-39-D-trigger"
+      ],
+      "sound_files": 2
+    },
+    {
+      "id": "40A",
+      "name": "合牆方域",
+      "effects": 4,
+      "segments": 28,
+      "asset_ids": [
+        "fx-40-A-dot",
+        "fx-40-A-floortile",
+        "fx-40-A-wall",
+        "fx-40-A-wallmerge"
+      ],
+      "units": 22,
+      "sound_ids": [
+        "au-40-A-dot",
+        "au-40-A-floortile",
+        "au-40-A-wall",
+        "au-40-A-wallmerge"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "40B",
+      "name": "造形巨掌",
+      "effects": 4,
+      "segments": 12,
+      "asset_ids": [
+        "fx-40-B-direct",
+        "fx-40-B-repeat",
+        "fx-40-B-sidepalm",
+        "fx-40-B-finishingpalm"
+      ],
+      "units": 23,
+      "sound_ids": [
+        "au-40-B-direct",
+        "au-40-B-repeat",
+        "au-40-B-sidepalm",
+        "au-40-B-finishingpalm"
+      ],
+      "sound_files": 8
+    },
+    {
+      "id": "40D",
+      "name": "塑界稜盒",
+      "effects": 1,
+      "segments": 0,
+      "asset_ids": [
+        "fx-40-D-trigger"
+      ],
+      "units": 5,
+      "sound_ids": [
+        "au-40-D-trigger"
+      ],
+      "sound_files": 2
+    }
+  ],
+  "audio_source_and_size": {
+    "source_candidates_mapped": 367,
+    "specific_source_pending": 0,
+    "reuse_candidate_kinds": 2,
+    "estimated_new_audio_files": 717,
+    "estimated_audio_duration_seconds_range": [
+      116.3,
+      642.3
+    ],
+    "estimated_new_audio_bytes_range": [
+      10323702,
+      62492466
+    ],
+    "existing_reuse_reference_bytes": 257632,
+    "estimate_basis": "按用途名判斷研究時長與聲道/格式情境，短瞬態44.1k mono PCM、較大材質音可立體、持續以96–192kbps壓縮為候選；確切時長、格式與Safari需試作，均非已下載容量。"
+  },
+  "cross_master_sequence_count": 13,
+  "cross_master_sequence_ids": [
+    "fx-22-B-cross-seal",
+    "fx-23-A-arch",
+    "fx-23-A-arch-leg",
+    "fx-23-A-collapse-crack",
+    "fx-28-A-era-fault",
+    "fx-28-B-diagonal-fault",
+    "fx-28-B-stele-collapse",
+    "fx-28-B-stele-splinter",
+    "fx-28-B-stele-wave",
+    "fx-28-A-army-charge",
+    "fx-30-A-gavel-shock",
+    "fx-global-boss-arrival-light",
+    "fx-global-boss-arrival-smoke"
+  ],
+  "high_density": {
+    "max_axis_over_4_masters": 37,
+    "units": 1018
+  },
+  "generation_calls_estimate": {
+    "initial": 166,
+    "illustrative_retry_ordinary": 0.1,
+    "illustrative_retry_high": [
+      0.2,
+      0.35
+    ],
+    "conditional_total": [
+      187,
+      192
+    ],
+    "note": "未進行實際生圖；僅以一張母圖一次成功生產、常規10%與高密20–35%各需一次額外產出的條件做規劃，非實測合格率或硬性生圖配額；跨張連續性亦可能需要重排。"
+  },
+  "full_iv_items_memory_lower_bound": {
+    "asset_kinds": 398,
+    "units": 1831,
+    "raw_rgba_bytes": 292773888
+  },
+  "atlas_webp_deploy_estimate_bytes": [
+    17795220,
+    59317402
+  ],
+  "visual_source_estimate_plus_new_audio_bytes": [
+    23598290,
+    106741093
+  ],
+  "deploy_atlas_plus_new_audio_estimate_bytes": [
+    28118922,
+    121809868
+  ],
+  "capacity_basis": "純規劃：獨立檔按候選安全內容像素＋8px及16對齊，WebP壓縮0.18–0.60 bytes/pixel（現有364圖示中位0.1911、342戰鬥主圖中位0.3753；不同類型故條件式範圍非實際壓縮測量）；執行頁按最大2048變尺寸shelf pack，RGBA理論resident全量非實測；部署不重複下載獨立和執行頁。"
+}
