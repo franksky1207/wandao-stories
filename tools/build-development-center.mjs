@@ -58,6 +58,12 @@ async function copyRuntime(rel){
 if(['AV4','HORDE','CONTEST'].includes(stage))await copyRuntime('web/development-center/index.html');
 else for(const rel of ['web/development-center','src/battle','src/audio','src/shared','src/game'])await copyTree(rel);
 await stat(path.join(out,'web/development-center/index.html'));
+// Effect catalogue reads public projections of the single formal academy/icon sources.
+const academySource=JSON.parse(await readFile(path.join(ROOT,'world/academies/academy-index.json'),'utf8'));
+const iconSource=JSON.parse(await readFile(path.join(ROOT,'assets/ui/icons/icon-index.json'),'utf8'));
+if(academySource.academies.length!==40||iconSource.items.length!==364)throw Error('Formal academy/icon source mismatch');
+await put('world/academies/academy-index.json',{academies:academySource.academies.map(({number,name})=>({number,name}))});
+await put('assets/ui/icons/icon-index.json',{items:iconSource.items.filter(x=>x.type==='item-icon'||x.type==='skill-icon'&&x.abilityCategory==='active').map(({id,type,academy,tier,abilityName,abilitySourceKey,path})=>({id,type,academy,tier,abilityName,abilitySourceKey,path}))});
 const battleIndex=JSON.parse(await readFile(path.join(ROOT,'assets/battle/battle-index.json'),'utf8'));
 const keys=['id','type','status','path','name','academy','style','gender','number','mirror_allowed','locomotion','size_class','width','height','visible_bbox','anchor','shadow','contact_points','estimated_contact_points','floating_offset','stage_from','stage_to','sha256','bytes'];
 const imageAssets=battleIndex.assets.map(a=>Object.fromEntries(keys.filter(k=>a[k]!==undefined).map(k=>[k,a[k]])));
@@ -226,7 +232,7 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
   const cids=contest.contests.map(c=>c.id);
   assert(new Set(cids).size===13&&Array.from({length:13},(_,i)=>String(i+1).padStart(2,'0')).every(id=>cids.includes(id)),'contest IDs mismatch');
   const publicContest={
-    version:contest.version,schemaVersion:contest.schemaVersion,status:'校內競賽開發測試；正式量產素材待外部複核及使用者裁決',
+    version:contest.version,schemaVersion:contest.schemaVersion,status:'校內競賽隔離演出已正式結案；全遊戲流程與存檔仍未接入',
     assets:contest.assets.map(a=>fields(a,['id','path','kind','contest','gender','pose','family','variant','anchor','anchors','maskPath','grade','width','height','sha256','bytes','name','label','frame','frames','headSocket','foot','hand','bodyType','skinTone','palette','colorRegions','tags','mirror','backHair','backHairId','z','requiredPose','sequence','role','species','group','outfit','headId','relativeHeight','scaleHeightToHead','heightScale','rideCompatible','approvedColors','headIds','target','colorAlgorithm','skinMaskPath','approvedSkinGains','skinCompatibleHeadIds','skinCompatibleBodyIds','skinAlgorithm','skinBaseRGB','skinToneTargets','skinCovered','colorBaseLuma','placements','scale','scaleBasis','headHeightBasis','earStyle','hairStyle','channel','palettes','targetId','compatibility','fit','grips'])),
     // Contest descriptors form the public runtime interface; retain explicit
     // names/positions/IDs but strip research or private provenance.
@@ -237,7 +243,7 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
   const gallery=await buildSchoolGallery({root:ROOT,manifest:formalManifest,trackedAssets,contest:publicContest});
   await put('assets/gallery-index.json',gallery);
   contestReleaseSummary={competitionCount:13,sourceArtFiles:contestBinary.length,sourceArtBytes:sum(contestBinary),
-    gallery:gallery.statistics,formalMusicTracks:6,policy:'六首競賽BGM已由使用者正式選定，集中正式音訊工作室；人物演出以本次實際使用者複驗為準。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。'};
+    gallery:gallery.statistics,formalMusicTracks:6,policy:'六首競賽BGM已由使用者正式選定，集中正式音訊工作室；人物演出及配色已獲使用者及外部審查接受。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。'};
   // No school art was decoded, copied, rejudged, or re-downloaded in order to
   // produce this public index. All old formal rows checked against exact Git tree.
   deploymentAssetSummary.schoolGallery={logical:gallery.statistics.logical,files:gallery.statistics.files,existingFiles:gallery.statistics.existingFiles,contestFiles:gallery.statistics.contestFiles};
