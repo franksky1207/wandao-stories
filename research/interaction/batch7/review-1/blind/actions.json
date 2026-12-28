@@ -1,0 +1,2449 @@
+[
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "04"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C30",
+   "version": "C30-1",
+   "ix": 0
+  },
+  "observed": {
+   "text": "空間學院｜摺面門廊・雙孔展架\n挑戰型\n測試關卡 1／1\n\n任務：調整左右孔共用的柔邊，讓左孔完整通過展件，同時保住右側保留孔。\n\n怎麼玩：上錨與下錨各有＋／−；每次移動0.5，左右孔會一起改變。看兩個樣件的邊框，再按試通過。\n\n過關條件：兩個樣件完整處在各自孔形內；四角都不得跨過共用柔邊。\n\n規則與重試說明\n卡關時，可以這樣想\n摺面門廊・雙孔展架\n真實幾何\n展件\n保留孔\n上錨 5\n下錨 5\n左孔完整容納展件右孔完整保留\n\n共同上錨 5｜下錨 5｜伸差 0/3\n\n看盤面及公開條件，調整機關後實際驗收。\n\n−\n上錨\n5\n＋\n−\n下錨\n5\n＋\n試通過\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    685,
+    735,
+    371
+   ],
+   "controlCount": 9,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "−",
+     "aria": "上錨減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋",
+     "aria": "上錨增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "−",
+     "aria": "下錨減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "＋",
+     "aria": "下錨增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "試通過",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "04",
+   "academies": [
+    {
+     "id": "04",
+     "text": "空間學院｜摺面門廊・雙孔展架"
+    },
+    {
+     "id": "27",
+     "text": "工藝學院｜石織海・雙袋織框"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "04"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C30-1-04-start"
+  },
+  "observed": {
+   "file": "C30-blind.webp",
+   "tile": "C30-1-04-start",
+   "row": 1,
+   "column": 1
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "04"
+  },
+  "action": {
+   "type": "click",
+   "i": 6
+  },
+  "observed": {
+   "text": "空間學院｜摺面門廊・雙孔展架\n挑戰型\n測試關卡 1／1\n\n任務：調整左右孔共用的柔邊，讓左孔完整通過展件，同時保住右側保留孔。\n\n怎麼玩：上錨與下錨各有＋／−；每次移動0.5，左右孔會一起改變。看兩個樣件的邊框，再按試通過。\n\n過關條件：兩個樣件完整處在各自孔形內；四角都不得跨過共用柔邊。\n\n規則與重試說明\n卡關時，可以這樣想\n摺面門廊・雙孔展架\n真實幾何\n展件\n保留孔\n上錨 5\n下錨 5\n左孔完整容納展件右孔完整保留\n\n共同上錨 5｜下錨 5｜伸差 0/3\n\n未通過。展件尚不能完全通過左孔；右側保留孔被擠壓。可免費重試。\n\n−\n上錨\n5\n＋\n−\n下錨\n5\n＋\n試通過\n免費重試",
+   "result": "failure",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    520,
+    735,
+    379
+   ],
+   "controlCount": 8
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "04"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 7
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 4
+    },
+    {
+     "i": 4
+    },
+    {
+     "i": 6
+    }
+   ]
+  },
+  "observed": {
+   "text": "空間學院｜摺面門廊・雙孔展架\n挑戰型\n測試關卡 1／1\n\n任務：調整左右孔共用的柔邊，讓左孔完整通過展件，同時保住右側保留孔。\n\n怎麼玩：上錨與下錨各有＋／−；每次移動0.5，左右孔會一起改變。看兩個樣件的邊框，再按試通過。\n\n過關條件：兩個樣件完整處在各自孔形內；四角都不得跨過共用柔邊。\n\n規則與重試說明\n卡關時，可以這樣想\n摺面門廊・雙孔展架\n真實幾何\n展件\n保留孔\n上錨 6\n下錨 4\n左孔完整容納展件右孔完整保留\n\n共同上錨 6｜下錨 4｜伸差 2/3\n\n未通過。展件尚不能完全通過左孔。可免費重試。\n\n−\n上錨\n6\n＋\n−\n下錨\n4\n＋\n試通過\n免費重試",
+   "result": "failure",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    520,
+    735,
+    379
+   ],
+   "controlCount": 8
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "04"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 7
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 4
+    },
+    {
+     "i": 4
+    },
+    {
+     "i": 4
+    },
+    {
+     "i": 6
+    }
+   ]
+  },
+  "observed": {
+   "text": "空間學院｜摺面門廊・雙孔展架\n挑戰型\n測試關卡 1／1\n\n任務：調整左右孔共用的柔邊，讓左孔完整通過展件，同時保住右側保留孔。\n\n怎麼玩：上錨與下錨各有＋／−；每次移動0.5，左右孔會一起改變。看兩個樣件的邊框，再按試通過。\n\n過關條件：兩個樣件完整處在各自孔形內；四角都不得跨過共用柔邊。\n\n規則與重試說明\n卡關時，可以這樣想\n摺面門廊・雙孔展架\n真實幾何\n展件\n保留孔\n上錨 6.5\n下錨 3.5\n左孔完整容納展件右孔完整保留\n\n共同上錨 6.5｜下錨 3.5｜伸差 3/3\n\n成功！完整展件四角皆在左孔，右側保留孔也完整無阻。\n\n−\n上錨\n6.5\n＋\n−\n下錨\n3.5\n＋\n試通過\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    520,
+    735,
+    379
+   ],
+   "controlCount": 8
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "04"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C30-1-04"
+  },
+  "observed": {
+   "file": "C30-blind.webp",
+   "tile": "C30-1-04",
+   "row": 1,
+   "column": 2
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "27"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C30",
+   "version": "C30-1",
+   "ix": 1
+  },
+  "observed": {
+   "text": "工藝學院｜石織海・雙袋織框\n挑戰型\n測試關卡 1／1\n\n任務：調整左右孔共用的柔邊，讓左孔完整通過展件，同時保住右側保留孔。\n\n怎麼玩：上錨與下錨各有＋／−；每次移動0.5，左右孔會一起改變。看兩個樣件的邊框，再按試通過。\n\n過關條件：兩個樣件完整處在各自孔形內；四角都不得跨過共用柔邊。\n\n規則與重試說明\n卡關時，可以這樣想\n石織海・雙袋織框\n真實幾何\n展件\n保留孔\n上錨 5\n下錨 5\n左孔完整容納展件右孔完整保留\n\n共同上錨 5｜下錨 5｜伸差 0/3\n\n看盤面及公開條件，調整機關後實際驗收。\n\n−\n上錨\n5\n＋\n−\n下錨\n5\n＋\n試通過\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    512,
+    735,
+    371
+   ],
+   "controlCount": 9,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "−",
+     "aria": "上錨減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋",
+     "aria": "上錨增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "−",
+     "aria": "下錨減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "＋",
+     "aria": "下錨增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "試通過",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "27",
+   "academies": [
+    {
+     "id": "04",
+     "text": "空間學院｜摺面門廊・雙孔展架"
+    },
+    {
+     "id": "27",
+     "text": "工藝學院｜石織海・雙袋織框"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "27"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C30-1-27-start"
+  },
+  "observed": {
+   "file": "C30-blind.webp",
+   "tile": "C30-1-27-start",
+   "row": 2,
+   "column": 1
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "27"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 5
+    },
+    {
+     "i": 5
+    },
+    {
+     "i": 5
+    },
+    {
+     "i": 6
+    }
+   ]
+  },
+  "observed": {
+   "text": "工藝學院｜石織海・雙袋織框\n挑戰型\n測試關卡 1／1\n\n任務：調整左右孔共用的柔邊，讓左孔完整通過展件，同時保住右側保留孔。\n\n怎麼玩：上錨與下錨各有＋／−；每次移動0.5，左右孔會一起改變。看兩個樣件的邊框，再按試通過。\n\n過關條件：兩個樣件完整處在各自孔形內；四角都不得跨過共用柔邊。\n\n規則與重試說明\n卡關時，可以這樣想\n石織海・雙袋織框\n真實幾何\n展件\n保留孔\n上錨 3.5\n下錨 6.5\n左孔完整容納展件右孔完整保留\n\n共同上錨 3.5｜下錨 6.5｜伸差 3/3\n\n成功！完整展件四角皆在左孔，右側保留孔也完整無阻。\n\n−\n上錨\n3.5\n＋\n−\n下錨\n6.5\n＋\n試通過\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    512,
+    735,
+    379
+   ],
+   "controlCount": 8
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-1",
+   "aid": "27"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C30-1-27"
+  },
+  "observed": {
+   "file": "C30-blind.webp",
+   "tile": "C30-1-27",
+   "row": 2,
+   "column": 2
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-2",
+   "aid": "23"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C30",
+   "version": "C30-2",
+   "ix": 0
+  },
+  "observed": {
+   "text": "建築學院｜曬房・承托柔棚\n挑戰型\n測試關卡 1／1\n\n任務：最多放兩個扶點，讓試件雙腳穩定接觸柔面並高於最低高度，同時保留入口。\n\n怎麼玩：點扶點數字放置或移除，再按放上試件；同一按鈕可取回試件。看負載後的雙腳接觸及入口，再送驗。\n\n過關條件：已放試件、雙腳接觸高さ差≤0.12且高度均達最低要求，入口柔面最高值不超限。\n\n規則與重試說明\n卡關時，可以這樣想\n曬房・承托柔棚\n真實幾何\n入口不可擋\n空載柔面\n2\n4\n6\n8\n\n扶點 0/2｜空載\n\n雙腳高度 1.73／1.73（最低 3、差 ≤0.12）入口柔面最高 1.86 ≤ 2.85已放試件\n\n看盤面及公開條件，調整機關後實際驗收。\n\n＋ 扶點 2\n＋ 扶點 4\n＋ 扶點 6\n＋ 扶點 8\n放上試件\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    512,
+    735,
+    401
+   ],
+   "controlCount": 10,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "＋ 扶點 2",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋ 扶點 4",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "＋ 扶點 6",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "＋ 扶點 8",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "放上試件",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "送驗",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 9,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "23",
+   "academies": [
+    {
+     "id": "23",
+     "text": "建築學院｜曬房・承托柔棚"
+    },
+    {
+     "id": "10",
+     "text": "幻獸學院｜百哨城・獸舍模型柔墊"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-2",
+   "aid": "23"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C30-2-start"
+  },
+  "observed": {
+   "file": "C30-blind.webp",
+   "tile": "C30-2-start",
+   "row": 4,
+   "column": 1
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-2",
+   "aid": "23"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 3
+    },
+    {
+     "i": 4
+    },
+    {
+     "i": 6
+    }
+   ]
+  },
+  "observed": {
+   "text": "建築學院｜曬房・承托柔棚\n挑戰型\n測試關卡 1／1\n\n任務：最多放兩個扶點，讓試件雙腳穩定接觸柔面並高於最低高度，同時保留入口。\n\n怎麼玩：點扶點數字放置或移除，再按放上試件；同一按鈕可取回試件。看負載後的雙腳接觸及入口，再送驗。\n\n過關條件：已放試件、雙腳接觸高さ差≤0.12且高度均達最低要求，入口柔面最高值不超限。\n\n規則與重試說明\n卡關時，可以這樣想\n曬房・承托柔棚\n真實幾何\n入口不可擋\n2\n4\n6\n8\n\n扶點 2/2｜已負載\n\n雙腳高度 3.50／3.50（最低 3、差 ≤0.12）入口柔面最高 2.49 ≤ 2.85已放試件\n\n已放上試件，負載使各跨度實際下垂。\n\n＋ 扶點 2\n✓ 扶點 4\n✓ 扶點 6\n＋ 扶點 8\n取回試件（卸載）\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    490,
+    735,
+    401
+   ],
+   "controlCount": 10
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-2",
+   "aid": "23"
+  },
+  "action": {
+   "type": "click",
+   "i": 7
+  },
+  "observed": {
+   "text": "建築學院｜曬房・承托柔棚\n挑戰型\n測試關卡 1／1\n\n任務：最多放兩個扶點，讓試件雙腳穩定接觸柔面並高於最低高度，同時保留入口。\n\n怎麼玩：點扶點數字放置或移除，再按放上試件；同一按鈕可取回試件。看負載後的雙腳接觸及入口，再送驗。\n\n過關條件：已放試件、雙腳接觸高さ差≤0.12且高度均達最低要求，入口柔面最高值不超限。\n\n規則與重試說明\n卡關時，可以這樣想\n曬房・承托柔棚\n真實幾何\n入口不可擋\n2\n4\n6\n8\n\n扶點 2/2｜已負載\n\n雙腳高度 3.50／3.50（最低 3、差 ≤0.12）入口柔面最高 2.49 ≤ 2.85已放試件\n\n成功！負載雙腳接觸穩定、最低高度與入口限位均符合。\n\n＋ 扶點 2\n✓ 扶點 4\n✓ 扶點 6\n＋ 扶點 8\n取回試件（卸載）\n送驗\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    490,
+    735,
+    409
+   ],
+   "controlCount": 9
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-2",
+   "aid": "23"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C30-2-23"
+  },
+  "observed": {
+   "file": "C30-blind.webp",
+   "tile": "C30-2-23",
+   "row": 3,
+   "column": 2
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-2",
+   "aid": "10"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C30",
+   "version": "C30-2",
+   "ix": 1
+  },
+  "observed": {
+   "text": "幻獸學院｜百哨城・獸舍模型柔墊\n挑戰型\n測試關卡 1／1\n\n任務：最多放兩個扶點，讓試件雙腳穩定接觸柔面並高於最低高度，同時保留入口。\n\n怎麼玩：點扶點數字放置或移除，再按放上試件；同一按鈕可取回試件。看負載後的雙腳接觸及入口，再送驗。\n\n過關條件：已放試件、雙腳接觸高さ差≤0.12且高度均達最低要求，入口柔面最高值不超限。\n\n規則與重試說明\n卡關時，可以這樣想\n百哨城・獸舍模型柔墊\n真實幾何\n入口不可擋\n空載柔面\n2\n4\n6\n8\n\n扶點 0/2｜空載\n\n雙腳高度 1.82／1.73（最低 3.1、差 ≤0.12）入口柔面最高 1.86 ≤ 2.7已放試件\n\n看盤面及公開條件，調整機關後實際驗收。\n\n＋ 扶點 2\n＋ 扶點 4\n＋ 扶點 6\n＋ 扶點 8\n放上試件\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    482,
+    735,
+    401
+   ],
+   "controlCount": 10,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "＋ 扶點 2",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋ 扶點 4",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "＋ 扶點 6",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "＋ 扶點 8",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "放上試件",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "送驗",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 9,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "10",
+   "academies": [
+    {
+     "id": "23",
+     "text": "建築學院｜曬房・承托柔棚"
+    },
+    {
+     "id": "10",
+     "text": "幻獸學院｜百哨城・獸舍模型柔墊"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-2",
+   "aid": "10"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 3
+    },
+    {
+     "i": 4
+    },
+    {
+     "i": 6
+    },
+    {
+     "i": 7
+    }
+   ]
+  },
+  "observed": {
+   "text": "幻獸學院｜百哨城・獸舍模型柔墊\n挑戰型\n測試關卡 1／1\n\n任務：最多放兩個扶點，讓試件雙腳穩定接觸柔面並高於最低高度，同時保留入口。\n\n怎麼玩：點扶點數字放置或移除，再按放上試件；同一按鈕可取回試件。看負載後的雙腳接觸及入口，再送驗。\n\n過關條件：已放試件、雙腳接觸高さ差≤0.12且高度均達最低要求，入口柔面最高值不超限。\n\n規則與重試說明\n卡關時，可以這樣想\n百哨城・獸舍模型柔墊\n真實幾何\n入口不可擋\n2\n4\n6\n8\n\n扶點 2/2｜已負載\n\n雙腳高度 1.75／3.50（最低 3.1、差 ≤0.12）入口柔面最高 2.88 ≤ 2.7已放試件\n\n未通過。雙腳接觸高度差或最低高度不符；柔面擋住必要入口。可免費重試。\n\n＋ 扶點 2\n✓ 扶點 4\n✓ 扶點 6\n＋ 扶點 8\n取回試件（卸載）\n送驗\n免費重試",
+   "result": "failure",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    482,
+    735,
+    409
+   ],
+   "controlCount": 9
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-2",
+   "aid": "10"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C30-2-10"
+  },
+  "observed": {
+   "file": "C30-blind.webp",
+   "tile": "C30-2-10",
+   "row": 3,
+   "column": 1
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-3",
+   "aid": "27"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C30",
+   "version": "C30-3",
+   "ix": 0
+  },
+  "observed": {
+   "text": "工藝學院｜石織海・壓槽送珠\n挑戰型\n測試關卡 1／1\n\n任務：用可回彈的軟槽讓珠子滑進 5 號凹袋；最後卸力仍留在凹袋內。\n\n怎麼玩：點「壓 N」改變一處凹槽；上一處同時卸力，珠子會依實際斜度自行滑行。按卸力回彈讓表面回復。\n\n過關條件：所有壓力已卸掉，珠子實際停在指定凹袋並受承托。\n\n規則與重試說明\n卡關時，可以這樣想\n石織海・壓槽送珠\n真實幾何\n0\n1\n2\n3\n4\n5\n凹袋\n6\n外端無承托\n外端無承托\n\n珠子在 1｜目標凹袋 5｜未施力\n\n卸力後目標承托\n\n目前各高度：0:2.0　1:2.0　2:2.0　3:2.0　4:2.0　5:1.6　6:2.0\n\n最近滑行：1\n\n看盤面及公開條件，調整機關後實際驗收。\n\n↓ 壓 0\n↓ 壓 1\n↓ 壓 2\n↓ 壓 3\n↓ 壓 4\n↓ 壓 5\n↓ 壓 6\n卸力回彈\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    482,
+    735,
+    441
+   ],
+   "controlCount": 12,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "↓ 壓 0",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "↓ 壓 1",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "↓ 壓 2",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "↓ 壓 3",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "↓ 壓 4",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "↓ 壓 5",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "↓ 壓 6",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 9,
+     "text": "卸力回彈",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 10,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 11,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "27",
+   "academies": [
+    {
+     "id": "27",
+     "text": "工藝學院｜石織海・壓槽送珠"
+    },
+    {
+     "id": "21",
+     "text": "鍊金學院｜破壺城・蛻質回彈槽"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-3",
+   "aid": "27"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 4
+    },
+    {
+     "i": 5
+    },
+    {
+     "i": 6
+    },
+    {
+     "i": 7
+    },
+    {
+     "i": 9
+    }
+   ]
+  },
+  "observed": {
+   "text": "工藝學院｜石織海・壓槽送珠\n挑戰型\n測試關卡 1／1\n\n任務：用可回彈的軟槽讓珠子滑進 5 號凹袋；最後卸力仍留在凹袋內。\n\n怎麼玩：點「壓 N」改變一處凹槽；上一處同時卸力，珠子會依實際斜度自行滑行。按卸力回彈讓表面回復。\n\n過關條件：所有壓力已卸掉，珠子實際停在指定凹袋並受承托。\n\n規則與重試說明\n卡關時，可以這樣想\n石織海・壓槽送珠\n真實幾何\n0\n1\n2\n3\n4\n5\n凹袋\n6\n外端無承托\n外端無承托\n\n珠子在 5｜目標凹袋 5｜未施力\n\n卸力後目標承托\n\n目前各高度：0:2.0　1:2.0　2:2.0　3:2.0　4:2.0　5:1.6　6:2.0\n\n最近滑行：5\n\n成功！卸力後物件仍由凹袋承托，位置達標。\n\n↓ 壓 0\n↓ 壓 1\n↓ 壓 2\n↓ 壓 3\n↓ 壓 4\n↓ 壓 5\n↓ 壓 6\n卸力回彈\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    482,
+    735,
+    441
+   ],
+   "controlCount": 11
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-3",
+   "aid": "27"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C30-3-27"
+  },
+  "observed": {
+   "file": "C30-blind.webp",
+   "tile": "C30-3-27",
+   "row": 5,
+   "column": 1
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-3",
+   "aid": "21"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C30",
+   "version": "C30-3",
+   "ix": 1
+  },
+  "observed": {
+   "text": "鍊金學院｜破壺城・蛻質回彈槽\n挑戰型\n測試關卡 1／1\n\n任務：用可回彈的軟槽讓珠子滑進 1 號凹袋；最後卸力仍留在凹袋內。\n\n怎麼玩：點「壓 N」改變一處凹槽；上一處同時卸力，珠子會依實際斜度自行滑行。按卸力回彈讓表面回復。\n\n過關條件：所有壓力已卸掉，珠子實際停在指定凹袋並受承托。\n\n規則與重試說明\n卡關時，可以這樣想\n破壺城・蛻質回彈槽\n真實幾何\n0\n1\n凹袋\n2\n3\n4\n5\n6\n外端無承托\n外端無承托\n\n珠子在 5｜目標凹袋 1｜未施力\n\n卸力後目標承托\n\n目前各高度：0:2.0　1:1.5　2:2.0　3:2.3　4:2.4　5:2.0　6:2.0\n\n最近滑行：5\n\n看盤面及公開條件，調整機關後實際驗收。\n\n↓ 壓 0\n↓ 壓 1\n↓ 壓 2\n↓ 壓 3\n↓ 壓 4\n↓ 壓 5\n↓ 壓 6\n卸力回彈\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    451,
+    735,
+    441
+   ],
+   "controlCount": 12,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "↓ 壓 0",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "↓ 壓 1",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "↓ 壓 2",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "↓ 壓 3",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "↓ 壓 4",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "↓ 壓 5",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "↓ 壓 6",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 9,
+     "text": "卸力回彈",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 10,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 11,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "21",
+   "academies": [
+    {
+     "id": "27",
+     "text": "工藝學院｜石織海・壓槽送珠"
+    },
+    {
+     "id": "21",
+     "text": "鍊金學院｜破壺城・蛻質回彈槽"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-3",
+   "aid": "21"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 6
+    },
+    {
+     "i": 5
+    },
+    {
+     "i": 4
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 9
+    }
+   ]
+  },
+  "observed": {
+   "text": "鍊金學院｜破壺城・蛻質回彈槽\n挑戰型\n測試關卡 1／1\n\n任務：用可回彈的軟槽讓珠子滑進 1 號凹袋；最後卸力仍留在凹袋內。\n\n怎麼玩：點「壓 N」改變一處凹槽；上一處同時卸力，珠子會依實際斜度自行滑行。按卸力回彈讓表面回復。\n\n過關條件：所有壓力已卸掉，珠子實際停在指定凹袋並受承托。\n\n規則與重試說明\n卡關時，可以這樣想\n破壺城・蛻質回彈槽\n真實幾何\n0\n1\n凹袋\n2\n3\n4\n5\n6\n外端無承托\n外端無承托\n\n珠子在 1｜目標凹袋 1｜未施力\n\n卸力後目標承托\n\n目前各高度：0:2.0　1:1.5　2:2.0　3:2.3　4:2.4　5:2.0　6:2.0\n\n最近滑行：1\n\n成功！卸力後物件仍由凹袋承托，位置達標。\n\n↓ 壓 0\n↓ 壓 1\n↓ 壓 2\n↓ 壓 3\n↓ 壓 4\n↓ 壓 5\n↓ 壓 6\n卸力回彈\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    451,
+    735,
+    441
+   ],
+   "controlCount": 11
+  }
+ },
+ {
+  "current": {
+   "game": "C30",
+   "version": "C30-3",
+   "aid": "21"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C30-3-21"
+  },
+  "observed": {
+   "file": "C30-blind.webp",
+   "tile": "C30-3-21",
+   "row": 4,
+   "column": 2
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-1",
+   "aid": "08"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C39",
+   "version": "C39-1",
+   "ix": 0
+  },
+  "observed": {
+   "text": "光影學院｜掛影工坊・光域分面\n挑戰型\n測試關卡 1／1\n\n任務：移動斜界讓每個固定樣片的實際作用比例符合公開範圍。\n\n怎麼玩：調整上下端＋／−（每次0.5），作用域在界線左側。看每片實際覆蓋百分比與功能，再送驗。\n\n過關條件：所有樣片的實際相交面積比例都在要求範圍，必要功能均成立。\n\n規則與重試說明\n卡關時，可以這樣想\n掛影工坊・光域分面\n真實幾何\n亮面樣板\n保護片\n過渡片\n上錨 4\n下錨 4\n亮面樣板 86%（要 90～100%）保護片 0%（要 0～10%）・維持暗面過渡片 0%（要 25～60%）\n\n作用域在界線左側；上錨 4、下錨 4\n\n看盤面及公開條件，調整機關後實際驗收。\n\n−\n上錨\n4\n＋\n−\n下錨\n4\n＋\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    451,
+    735,
+    431
+   ],
+   "controlCount": 9,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "−",
+     "aria": "上錨減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋",
+     "aria": "上錨增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "−",
+     "aria": "下錨減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "＋",
+     "aria": "下錨增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "送驗",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "08",
+   "academies": [
+    {
+     "id": "08",
+     "text": "光影學院｜掛影工坊・光域分面"
+    },
+    {
+     "id": "21",
+     "text": "鍊金學院｜破壺城・局部喚質"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-1",
+   "aid": "08"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-1-08-start"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-1-08-start",
+   "row": 1,
+   "column": 1
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-1",
+   "aid": "08"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 3
+    },
+    {
+     "i": 5
+    },
+    {
+     "i": 5
+    }
+   ]
+  },
+  "observed": {
+   "text": "光影學院｜掛影工坊・光域分面\n挑戰型\n測試關卡 1／1\n\n任務：移動斜界讓每個固定樣片的實際作用比例符合公開範圍。\n\n怎麼玩：調整上下端＋／−（每次0.5），作用域在界線左側。看每片實際覆蓋百分比與功能，再送驗。\n\n過關條件：所有樣片的實際相交面積比例都在要求範圍，必要功能均成立。\n\n規則與重試說明\n卡關時，可以這樣想\n掛影工坊・光域分面\n真實幾何\n亮面樣板\n保護片\n過渡片\n上錨 4.5\n下錨 5\n亮面樣板 100%（要 90～100%）・充分照亮保護片 0%（要 0～10%）・維持暗面過渡片 44%（要 25～60%）・局部受光\n\n作用域在界線左側；上錨 4.5、下錨 5\n\n已調整下端錨點，左右邊界一起變形。\n\n−\n上錨\n4.5\n＋\n−\n下錨\n5\n＋\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    451,
+    735,
+    431
+   ],
+   "controlCount": 9
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-1",
+   "aid": "08"
+  },
+  "action": {
+   "type": "click",
+   "i": 6
+  },
+  "observed": {
+   "text": "光影學院｜掛影工坊・光域分面\n挑戰型\n測試關卡 1／1\n\n任務：移動斜界讓每個固定樣片的實際作用比例符合公開範圍。\n\n怎麼玩：調整上下端＋／−（每次0.5），作用域在界線左側。看每片實際覆蓋百分比與功能，再送驗。\n\n過關條件：所有樣片的實際相交面積比例都在要求範圍，必要功能均成立。\n\n規則與重試說明\n卡關時，可以這樣想\n掛影工坊・光域分面\n真實幾何\n亮面樣板\n保護片\n過渡片\n上錨 4.5\n下錨 5\n亮面樣板 100%（要 90～100%）・充分照亮保護片 0%（要 0～10%）・維持暗面過渡片 44%（要 25～60%）・局部受光\n\n作用域在界線左側；上錨 4.5、下錨 5\n\n成功！所有部位的實際區域作用比例及功能都符合。\n\n−\n上錨\n4.5\n＋\n−\n下錨\n5\n＋\n送驗\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    451,
+    735,
+    439
+   ],
+   "controlCount": 8
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-1",
+   "aid": "08"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-1-08"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-1-08",
+   "row": 1,
+   "column": 2
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-1",
+   "aid": "21"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C39",
+   "version": "C39-1",
+   "ix": 1
+  },
+  "observed": {
+   "text": "鍊金學院｜破壺城・局部喚質\n挑戰型\n測試關卡 1／1\n\n任務：移動斜界讓每個固定樣片的實際作用比例符合公開範圍。\n\n怎麼玩：調整上下端＋／−（每次0.5），作用域在界線右側。看每片實際覆蓋百分比與功能，再送驗。\n\n過關條件：所有樣片的實際相交面積比例都在要求範圍，必要功能均成立。\n\n規則與重試說明\n卡關時，可以這樣想\n破壺城・局部喚質\n真實幾何\n轉質樣片\n保留胎片\n過渡樣片\n上錨 5\n下錨 5\n轉質樣片 100%（要 90～100%）・相容區充分反應保留胎片 0%（要 0～10%）・基材不變過渡樣片 90%（要 35～65%）\n\n作用域在界線右側；上錨 5、下錨 5\n\n看盤面及公開條件，調整機關後實際驗收。\n\n−\n上錨\n5\n＋\n−\n下錨\n5\n＋\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    451,
+    735,
+    449
+   ],
+   "controlCount": 9,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "−",
+     "aria": "上錨減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋",
+     "aria": "上錨增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "−",
+     "aria": "下錨減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "＋",
+     "aria": "下錨增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "送驗",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "21",
+   "academies": [
+    {
+     "id": "08",
+     "text": "光影學院｜掛影工坊・光域分面"
+    },
+    {
+     "id": "21",
+     "text": "鍊金學院｜破壺城・局部喚質"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-1",
+   "aid": "21"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 3
+    },
+    {
+     "i": 5
+    }
+   ]
+  },
+  "observed": {
+   "text": "鍊金學院｜破壺城・局部喚質\n挑戰型\n測試關卡 1／1\n\n任務：移動斜界讓每個固定樣片的實際作用比例符合公開範圍。\n\n怎麼玩：調整上下端＋／−（每次0.5），作用域在界線右側。看每片實際覆蓋百分比與功能，再送驗。\n\n過關條件：所有樣片的實際相交面積比例都在要求範圍，必要功能均成立。\n\n規則與重試說明\n卡關時，可以這樣想\n破壺城・局部喚質\n真實幾何\n轉質樣片\n保留胎片\n過渡樣片\n上錨 5.5\n下錨 5.5\n轉質樣片 100%（要 90～100%）・相容區充分反應保留胎片 0%（要 0～10%）・基材不變過渡樣片 65%（要 35～65%）・局部反應\n\n作用域在界線右側；上錨 5.5、下錨 5.5\n\n已調整下端錨點，左右邊界一起變形。\n\n−\n上錨\n5.5\n＋\n−\n下錨\n5.5\n＋\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    451,
+    735,
+    449
+   ],
+   "controlCount": 9
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-1",
+   "aid": "21"
+  },
+  "action": {
+   "type": "click",
+   "i": 6
+  },
+  "observed": {
+   "text": "鍊金學院｜破壺城・局部喚質\n挑戰型\n測試關卡 1／1\n\n任務：移動斜界讓每個固定樣片的實際作用比例符合公開範圍。\n\n怎麼玩：調整上下端＋／−（每次0.5），作用域在界線右側。看每片實際覆蓋百分比與功能，再送驗。\n\n過關條件：所有樣片的實際相交面積比例都在要求範圍，必要功能均成立。\n\n規則與重試說明\n卡關時，可以這樣想\n破壺城・局部喚質\n真實幾何\n轉質樣片\n保留胎片\n過渡樣片\n上錨 5.5\n下錨 5.5\n轉質樣片 100%（要 90～100%）・相容區充分反應保留胎片 0%（要 0～10%）・基材不變過渡樣片 65%（要 35～65%）・局部反應\n\n作用域在界線右側；上錨 5.5、下錨 5.5\n\n成功！所有部位的實際區域作用比例及功能都符合。\n\n−\n上錨\n5.5\n＋\n−\n下錨\n5.5\n＋\n送驗\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    451,
+    735,
+    458
+   ],
+   "controlCount": 8
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-1",
+   "aid": "21"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-1-21"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-1-21",
+   "row": 2,
+   "column": 1
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-2",
+   "aid": "06"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C39",
+   "version": "C39-2",
+   "ix": 0
+  },
+  "observed": {
+   "text": "海洋學院｜白砂港・浮標移圍\n挑戰型\n測試關卡 1／1\n\n任務：只移相容界線，使每個物件停在指定目標帶，最後界線回到4.5～5.5。\n\n怎麼玩：按界線−／＋每次移0.5。縮小一側時，碰界物件被實際推退；放寬時原物不動。看各物件中心及目標範圍後送驗。\n\n過關條件：所有物件在自己的相容域與目標帶內，不重疊，界線回到指定範圍。\n\n規則與重試說明\n卡關時，可以這樣想\n白砂港・浮標移圍\n真實幾何\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nA\nB\n左相容域\n右相容域\n界 5\n界線 5（最後回 4.5～5.5）A 青浮標：4.00（目標 0.5～2.5）B 黃浮標：6.00（目標 7.5～9.5）\n\n看盤面及公開條件，調整機關後實際驗收。\n\n−\n相容界線\n5\n＋\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    455,
+    735,
+    358
+   ],
+   "controlCount": 7,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "−",
+     "aria": "相容界線減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋",
+     "aria": "相容界線增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "送驗",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "06",
+   "academies": [
+    {
+     "id": "06",
+     "text": "海洋學院｜白砂港・浮標移圍"
+    },
+    {
+     "id": "12",
+     "text": "植物學院｜藤蔓懸圃・相容種籽模型"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-2",
+   "aid": "06"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 4
+    }
+   ]
+  },
+  "observed": {
+   "text": "海洋學院｜白砂港・浮標移圍\n挑戰型\n測試關卡 1／1\n\n任務：只移相容界線，使每個物件停在指定目標帶，最後界線回到4.5～5.5。\n\n怎麼玩：按界線−／＋每次移0.5。縮小一側時，碰界物件被實際推退；放寬時原物不動。看各物件中心及目標範圍後送驗。\n\n過關條件：所有物件在自己的相容域與目標帶內，不重疊，界線回到指定範圍。\n\n規則與重試說明\n卡關時，可以這樣想\n白砂港・浮標移圍\n真實幾何\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nA\nB\n左相容域\n右相容域\n界 5\n界線 5（最後回 4.5～5.5）A 青浮標：2.50（目標 0.5～2.5）B 黃浮標：7.50（目標 7.5～9.5）\n\n成功！所有物件均停在相容域及指定目標帶，界線位置符合。\n\n−\n相容界線\n5\n＋\n送驗\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    455,
+    735,
+    366
+   ],
+   "controlCount": 6
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-2",
+   "aid": "06"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-2-06"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-2-06",
+   "row": 2,
+   "column": 2
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-2",
+   "aid": "12"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C39",
+   "version": "C39-2",
+   "ix": 1
+  },
+  "observed": {
+   "text": "植物學院｜藤蔓懸圃・相容種籽模型\n挑戰型\n測試關卡 1／1\n\n任務：只移相容界線，使每個物件停在指定目標帶，最後界線回到4.5～5.5。\n\n怎麼玩：按界線−／＋每次移0.5。縮小一側時，碰界物件被實際推退；放寬時原物不動。看各物件中心及目標範圍後送驗。\n\n過關條件：所有物件在自己的相容域與目標帶內，不重疊，界線回到指定範圍。\n\n規則與重試說明\n卡關時，可以這樣想\n藤蔓懸圃・相容種籽模型\n真實幾何\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nA\nB\nC\n左相容域\n右相容域\n界 5\n界線 5（最後回 4.5～5.5）A 小種籽：2.00（目標 0.5～1）B 大種籽：4.00（目標 1.5～2）C 耐乾珠：6.50（目標 8～9.25）\n\n看盤面及公開條件，調整機關後實際驗收。\n\n−\n相容界線\n5\n＋\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    455,
+    735,
+    388
+   ],
+   "controlCount": 7,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "−",
+     "aria": "相容界線減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋",
+     "aria": "相容界線增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "送驗",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "12",
+   "academies": [
+    {
+     "id": "06",
+     "text": "海洋學院｜白砂港・浮標移圍"
+    },
+    {
+     "id": "12",
+     "text": "植物學院｜藤蔓懸圃・相容種籽模型"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-2",
+   "aid": "12"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 4
+    }
+   ]
+  },
+  "observed": {
+   "text": "植物學院｜藤蔓懸圃・相容種籽模型\n挑戰型\n測試關卡 1／1\n\n任務：只移相容界線，使每個物件停在指定目標帶，最後界線回到4.5～5.5。\n\n怎麼玩：按界線−／＋每次移0.5。縮小一側時，碰界物件被實際推退；放寬時原物不動。看各物件中心及目標範圍後送驗。\n\n過關條件：所有物件在自己的相容域與目標帶內，不重疊，界線回到指定範圍。\n\n規則與重試說明\n卡關時，可以這樣想\n藤蔓懸圃・相容種籽模型\n真實幾何\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nA\nB\nC\n左相容域\n右相容域\n界 5\n界線 5（最後回 4.5～5.5）A 小種籽：1.00（目標 0.5～1）B 大種籽：2.00（目標 1.5～2）C 耐乾珠：8.25（目標 8～9.25）\n\n成功！所有物件均停在相容域及指定目標帶，界線位置符合。\n\n−\n相容界線\n5\n＋\n送驗\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    455,
+    735,
+    396
+   ],
+   "controlCount": 6
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-2",
+   "aid": "12"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-2-12"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-2-12",
+   "row": 3,
+   "column": 1
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "33"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C39",
+   "version": "C39-3",
+   "ix": 0
+  },
+  "observed": {
+   "text": "美術學院｜留白丘・雙界空框\n挑戰型\n測試關卡 1／1\n\n任務：調整獨立直界、橫界與空框，讓交集中的框沿恰有 5 格作用；必須保護指定框沿與中央空孔。\n\n怎麼玩：用四組＋／−移動兩條線與空框左右上下；★作用、盾保護、孔安皆有明確格位，看狀態再送驗。\n\n過關條件：★在雙域交集的框沿且作用，盾仍在框沿但不作用，孔安在兩域交集的空心中央仍安全；作用總格一致。\n\n規則與重試說明\n卡關時，可以這樣想\n留白丘・雙界空框\n真實幾何\n★作用\n孔安\n盾保\n★作用\n盾保\n作用格 12/5★作用點達成盾保護點在未作用框沿孔中央位於交集仍安全\n\n看盤面及公開條件，調整機關後實際驗收。\n\n−\n直界\n6\n＋\n−\n橫界\n5\n＋\n−\n框左右\n0\n＋\n−\n框上下\n0\n＋\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    455,
+    735,
+    496
+   ],
+   "controlCount": 13,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "−",
+     "aria": "直界減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋",
+     "aria": "直界增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "−",
+     "aria": "橫界減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "＋",
+     "aria": "橫界增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "−",
+     "aria": "框左右減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "＋",
+     "aria": "框左右增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "−",
+     "aria": "框上下減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 9,
+     "text": "＋",
+     "aria": "框上下增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 10,
+     "text": "送驗",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 11,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 12,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "33",
+   "academies": [
+    {
+     "id": "33",
+     "text": "美術學院｜留白丘・雙界空框"
+    },
+    {
+     "id": "08",
+     "text": "光影學院｜掛影工坊・雙遮門空框"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "33"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-3-33-start"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-3-33-start",
+   "row": 5,
+   "column": 1
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "33"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 2
+    },
+    {
+     "i": 2
+    },
+    {
+     "i": 4
+    },
+    {
+     "i": 7
+    },
+    {
+     "i": 9
+    }
+   ]
+  },
+  "observed": {
+   "text": "美術學院｜留白丘・雙界空框\n挑戰型\n測試關卡 1／1\n\n任務：調整獨立直界、橫界與空框，讓交集中的框沿恰有 5 格作用；必須保護指定框沿與中央空孔。\n\n怎麼玩：用四組＋／−移動兩條線與空框左右上下；★作用、盾保護、孔安皆有明確格位，看狀態再送驗。\n\n過關條件：★在雙域交集的框沿且作用，盾仍在框沿但不作用，孔安在兩域交集的空心中央仍安全；作用總格一致。\n\n規則與重試說明\n卡關時，可以這樣想\n留白丘・雙界空框\n真實幾何\n★作用\n孔安\n盾保\n★作用\n盾保\n作用格 5/5★作用點達成盾保護點在未作用框沿孔中央位於交集仍安全\n\n已調整獨立界線或空框，實際交集及框沿重新計算。\n\n−\n直界\n4\n＋\n−\n橫界\n4\n＋\n−\n框左右\n1\n＋\n−\n框上下\n1\n＋\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    396,
+    735,
+    504
+   ],
+   "controlCount": 13
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "33"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-3-33-progress"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-3-33-progress",
+   "row": 4,
+   "column": 2
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "33"
+  },
+  "action": {
+   "type": "click",
+   "i": 10
+  },
+  "observed": {
+   "text": "美術學院｜留白丘・雙界空框\n挑戰型\n測試關卡 1／1\n\n任務：調整獨立直界、橫界與空框，讓交集中的框沿恰有 5 格作用；必須保護指定框沿與中央空孔。\n\n怎麼玩：用四組＋／−移動兩條線與空框左右上下；★作用、盾保護、孔安皆有明確格位，看狀態再送驗。\n\n過關條件：★在雙域交集的框沿且作用，盾仍在框沿但不作用，孔安在兩域交集的空心中央仍安全；作用總格一致。\n\n規則與重試說明\n卡關時，可以這樣想\n留白丘・雙界空框\n真實幾何\n★作用\n孔安\n盾保\n★作用\n盾保\n作用格 5/5★作用點達成盾保護點在未作用框沿孔中央位於交集仍安全\n\n成功！必要作用格、空孔安全、保護框沿及作用格數皆符合。\n\n−\n直界\n4\n＋\n−\n橫界\n4\n＋\n−\n框左右\n1\n＋\n−\n框上下\n1\n＋\n送驗\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    388,
+    735,
+    504
+   ],
+   "controlCount": 12
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "33"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-3-33"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-3-33",
+   "row": 5,
+   "column": 2
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "08"
+  },
+  "action": {
+   "type": "pair",
+   "game": "C39",
+   "version": "C39-3",
+   "ix": 1
+  },
+  "observed": {
+   "text": "光影學院｜掛影工坊・雙遮門空框\n挑戰型\n測試關卡 1／1\n\n任務：調整獨立直界、橫界與空框，讓交集中的框沿恰有 4 格作用；必須保護指定框沿與中央空孔。\n\n怎麼玩：用四組＋／−移動兩條線與空框左右上下；★作用、盾保護、孔安皆有明確格位，看狀態再送驗。\n\n過關條件：★在雙域交集的框沿且作用，盾仍在框沿但不作用，孔安在兩域交集的空心中央仍安全；作用總格一致。\n\n規則與重試說明\n卡關時，可以這樣想\n掛影工坊・雙遮門空框\n真實幾何\n盾保\n盾保\n孔安\n★作用\n★作用\n作用格 6/4★作用點達成盾保護點在未作用框沿孔中央位於交集仍安全\n\n看盤面及公開條件，調整機關後實際驗收。\n\n−\n直界\n1\n＋\n−\n橫界\n1\n＋\n−\n框左右\n1\n＋\n−\n框上下\n0\n＋\n送驗\n免費重試\n暫停",
+   "result": null,
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    401,
+    735,
+    496
+   ],
+   "controlCount": 13,
+   "controls": [
+    {
+     "i": 0,
+     "text": "規則與重試說明",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 1,
+     "text": "卡關時，可以這樣想",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 2,
+     "text": "−",
+     "aria": "直界減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 3,
+     "text": "＋",
+     "aria": "直界增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 4,
+     "text": "−",
+     "aria": "橫界減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 5,
+     "text": "＋",
+     "aria": "橫界增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 6,
+     "text": "−",
+     "aria": "框左右減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 7,
+     "text": "＋",
+     "aria": "框左右增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 8,
+     "text": "−",
+     "aria": "框上下減少",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 9,
+     "text": "＋",
+     "aria": "框上下增加",
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 10,
+     "text": "送驗",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 11,
+     "text": "免費重試",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    },
+    {
+     "i": 12,
+     "text": "暫停",
+     "aria": null,
+     "disabled": false,
+     "pressed": null
+    }
+   ],
+   "aid": "08",
+   "academies": [
+    {
+     "id": "33",
+     "text": "美術學院｜留白丘・雙界空框"
+    },
+    {
+     "id": "08",
+     "text": "光影學院｜掛影工坊・雙遮門空框"
+    }
+   ]
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "08"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-3-08-start"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-3-08-start",
+   "row": 3,
+   "column": 2
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "08"
+  },
+  "action": {
+   "type": "sequence",
+   "steps": [
+    {
+     "i": 3
+    },
+    {
+     "i": 3
+    },
+    {
+     "i": 5
+    },
+    {
+     "i": 7
+    },
+    {
+     "i": 9
+    },
+    {
+     "i": 10
+    }
+   ]
+  },
+  "observed": {
+   "text": "光影學院｜掛影工坊・雙遮門空框\n挑戰型\n測試關卡 1／1\n\n任務：調整獨立直界、橫界與空框，讓交集中的框沿恰有 4 格作用；必須保護指定框沿與中央空孔。\n\n怎麼玩：用四組＋／−移動兩條線與空框左右上下；★作用、盾保護、孔安皆有明確格位，看狀態再送驗。\n\n過關條件：★在雙域交集的框沿且作用，盾仍在框沿但不作用，孔安在兩域交集的空心中央仍安全；作用總格一致。\n\n規則與重試說明\n卡關時，可以這樣想\n掛影工坊・雙遮門空框\n真實幾何\n盾保\n盾保\n孔安\n★作用\n★作用\n作用格 4/4★作用點達成盾保護點在未作用框沿孔中央位於交集仍安全\n\n成功！必要作用格、空孔安全、保護框沿及作用格數皆符合。\n\n−\n直界\n3\n＋\n−\n橫界\n2\n＋\n−\n框左右\n2\n＋\n−\n框上下\n1\n＋\n送驗\n免費重試",
+   "result": "success",
+   "viewport": {
+    "w": 1366,
+    "h": 900,
+    "docW": 1366
+   },
+   "mountRect": [
+    295,
+    396,
+    735,
+    504
+   ],
+   "controlCount": 12
+  }
+ },
+ {
+  "current": {
+   "game": "C39",
+   "version": "C39-3",
+   "aid": "08"
+  },
+  "action": {
+   "type": "shot",
+   "name": "C39-3-08"
+  },
+  "observed": {
+   "file": "C39-blind.webp",
+   "tile": "C39-3-08",
+   "row": 4,
+   "column": 1
+  }
+ },
+ {
+  "type": "finish",
+  "errors": [],
+  "responses": []
+ }
+]

@@ -1,0 +1,24 @@
+✔ C64/C65 4 official versions 8 natural pairs H1–H5 (1.151635ms)
+✔ C64-1:12 legal win and actual failed submission (2.683864ms)
+✔ C64-1:27 legal win and actual failed submission (0.652195ms)
+✔ C64-2:27 legal win and actual failed submission (3.182551ms)
+✔ C64-2:32 legal win and actual failed submission (0.889737ms)
+✔ C65-1:36 legal win and actual failed submission (4.890551ms)
+✔ C65-1:33 legal win and actual failed submission (8.787911ms)
+✔ C65-2:36 legal win and actual failed submission (2.190352ms)
+✔ C65-2:27 legal win and actual failed submission (1.402766ms)
+✔ exact geometry catches crossing, collinear overlap, nonendpoint touch, and rejects disjoint (0.47335ms)
+✔ hang 12: occupancy, identity and zero-crossing but temp not sufficient, alternate solution (0.787536ms)
+✔ hang 27: actual pillar rejects one transfer, two other rearrangement orders solve (0.374645ms)
+✔ winding sign and non-enclosure, actual pillar rejection, undo restores route, closed reference not real length (1.651155ms)
+✔ winding 32: actual long detour rejected by finite length and opposite sign fails (1.498458ms)
+✔ free cutting: true connected components, weight/area/mark conservation, alternative L partition, protected edge rejection (1.097034ms)
+✔ tree: wrong first cut has unusable weight, illegal cut and undo, actual rectangular tree and conservation (1.247447ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.570991

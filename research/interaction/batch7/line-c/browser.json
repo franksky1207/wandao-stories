@@ -1,0 +1,404 @@
+{
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "view": "desktop",
+      "key": "C64-1:12",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "assign": {
+        "A": "H1",
+        "B": "H2"
+      },
+      "feedback": "成功！所有繩保持原身份，沒有交叉，且均掛在正式吊鉤。"
+    },
+    {
+      "view": "desktop",
+      "key": "C64-1:27",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "assign": {
+        "A": "H1",
+        "B": "H2",
+        "C": "H3"
+      },
+      "feedback": "成功！所有繩保持原身份，沒有交叉，且均掛在正式吊鉤。"
+    },
+    {
+      "view": "desktop",
+      "key": "C64-2:27",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "path": [
+        "S",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E1",
+        "F",
+        "E"
+      ],
+      "values": [
+        1
+      ],
+      "feedback": "成功！繩長 17，每根柱子的實際繞向都符合要求。"
+    },
+    {
+      "view": "desktop",
+      "key": "C64-2:32",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "path": [
+        "S",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E1",
+        "F",
+        "E"
+      ],
+      "values": [
+        -1,
+        0
+      ],
+      "feedback": "成功！繩長 17，每根柱子的實際繞向都符合要求。"
+    },
+    {
+      "view": "desktop",
+      "key": "C65-1:36",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "edges": [
+        "0,0|1,0",
+        "0,1|1,1",
+        "0,2|1,2"
+      ],
+      "tree": [],
+      "feedback": "成功！全部材料守恆，每份面積、重量及印記需求均符合。"
+    },
+    {
+      "view": "desktop",
+      "key": "C65-1:33",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "edges": [
+        "0,0|1,0",
+        "0,1|1,1",
+        "0,2|1,2",
+        "0,3|1,3",
+        "1,0|2,0",
+        "1,1|2,1",
+        "1,2|2,2",
+        "1,3|2,3"
+      ],
+      "tree": [],
+      "feedback": "成功！全部材料守恆，每份面積、重量及印記需求均符合。"
+    },
+    {
+      "view": "desktop",
+      "key": "C65-2:36",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "edges": [
+        "0,0|1,0",
+        "0,0|0,1",
+        "0,1|1,1",
+        "0,2|1,2"
+      ],
+      "tree": [
+        {
+          "parent": "R",
+          "axis": "h",
+          "at": 1,
+          "children": [
+            "Ra",
+            "Rb"
+          ]
+        },
+        {
+          "parent": "Ra",
+          "axis": "v",
+          "at": 1,
+          "children": [
+            "Raa",
+            "Rab"
+          ]
+        }
+      ],
+      "feedback": "成功！全部材料守恆，每份面積、重量及印記需求均符合。"
+    },
+    {
+      "view": "desktop",
+      "key": "C65-2:27",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "edges": [
+        "0,0|1,0",
+        "0,1|1,1",
+        "0,1|0,2",
+        "0,2|1,2",
+        "0,3|1,3",
+        "1,0|2,0",
+        "1,1|2,1",
+        "1,2|2,2",
+        "1,3|2,3"
+      ],
+      "tree": [
+        {
+          "parent": "R",
+          "axis": "h",
+          "at": 1,
+          "children": [
+            "Ra",
+            "Rb"
+          ]
+        },
+        {
+          "parent": "Ra",
+          "axis": "v",
+          "at": 2,
+          "children": [
+            "Raa",
+            "Rab"
+          ]
+        },
+        {
+          "parent": "Rb",
+          "axis": "h",
+          "at": 2,
+          "children": [
+            "Rba",
+            "Rbb"
+          ]
+        }
+      ],
+      "feedback": "成功！全部材料守恆，每份面積、重量及印記需求均符合。"
+    },
+    {
+      "view": "portrait",
+      "key": "C64-1:27",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "assign": {
+        "A": "H1",
+        "B": "H2",
+        "C": "H3"
+      },
+      "feedback": "成功！所有繩保持原身份，沒有交叉，且均掛在正式吊鉤。"
+    },
+    {
+      "view": "portrait",
+      "key": "C64-2:32",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "path": [
+        "S",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E1",
+        "F",
+        "E"
+      ],
+      "values": [
+        -1,
+        0
+      ],
+      "feedback": "成功！繩長 17，每根柱子的實際繞向都符合要求。"
+    },
+    {
+      "view": "portrait",
+      "key": "C65-1:33",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "edges": [
+        "0,0|1,0",
+        "0,1|1,1",
+        "0,2|1,2",
+        "0,3|1,3",
+        "1,0|2,0",
+        "1,1|2,1",
+        "1,2|2,2",
+        "1,3|2,3"
+      ],
+      "tree": [],
+      "feedback": "成功！全部材料守恆，每份面積、重量及印記需求均符合。"
+    },
+    {
+      "view": "portrait",
+      "key": "C65-2:36",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "edges": [
+        "0,0|1,0",
+        "0,0|0,1",
+        "0,1|1,1",
+        "0,2|1,2"
+      ],
+      "tree": [
+        {
+          "parent": "R",
+          "axis": "h",
+          "at": 1,
+          "children": [
+            "Ra",
+            "Rb"
+          ]
+        },
+        {
+          "parent": "Ra",
+          "axis": "v",
+          "at": 1,
+          "children": [
+            "Raa",
+            "Rab"
+          ]
+        }
+      ],
+      "feedback": "成功！全部材料守恆，每份面積、重量及印記需求均符合。"
+    },
+    {
+      "view": "landscape",
+      "key": "C64-1:12",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "assign": {
+        "A": "H1",
+        "B": "H2"
+      },
+      "feedback": "成功！所有繩保持原身份，沒有交叉，且均掛在正式吊鉤。"
+    },
+    {
+      "view": "landscape",
+      "key": "C64-2:27",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "path": [
+        "S",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E1",
+        "F",
+        "E"
+      ],
+      "values": [
+        1
+      ],
+      "feedback": "成功！繩長 17，每根柱子的實際繞向都符合要求。"
+    },
+    {
+      "view": "landscape",
+      "key": "C65-1:36",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "edges": [
+        "0,0|1,0",
+        "0,1|1,1",
+        "0,2|1,2"
+      ],
+      "tree": [],
+      "feedback": "成功！全部材料守恆，每份面積、重量及印記需求均符合。"
+    },
+    {
+      "view": "landscape",
+      "key": "C65-2:27",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "edges": [
+        "0,0|1,0",
+        "0,1|1,1",
+        "0,1|0,2",
+        "0,2|1,2",
+        "0,3|1,3",
+        "1,0|2,0",
+        "1,1|2,1",
+        "1,2|2,2",
+        "1,3|2,3"
+      ],
+      "tree": [
+        {
+          "parent": "R",
+          "axis": "h",
+          "at": 1,
+          "children": [
+            "Ra",
+            "Rb"
+          ]
+        },
+        {
+          "parent": "Ra",
+          "axis": "v",
+          "at": 2,
+          "children": [
+            "Raa",
+            "Rab"
+          ]
+        },
+        {
+          "parent": "Rb",
+          "axis": "h",
+          "at": 2,
+          "children": [
+            "Rba",
+            "Rbb"
+          ]
+        }
+      ],
+      "feedback": "成功！全部材料守恆，每份面積、重量及印記需求均符合。"
+    }
+  ],
+  "errors": []
+}

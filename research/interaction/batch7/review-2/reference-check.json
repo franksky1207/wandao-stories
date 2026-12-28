@@ -1,0 +1,190 @@
+[
+  {
+    "key": "C67-1:01",
+    "checked": 256,
+    "wins": 2,
+    "projectionMismatch": 68,
+    "anchorMismatch": 0,
+    "unsupported": 0,
+    "examples": {
+      "wrongProjection": [
+        "0,0,0",
+        "1,0,0",
+        "0,1,0",
+        "1,1,0"
+      ],
+      "win": [
+        "0,0,0",
+        "1,1,0",
+        "1,0,1",
+        "0,1,1"
+      ],
+      "alternate": [
+        "1,0,0",
+        "0,1,0",
+        "0,0,1",
+        "1,1,1"
+      ]
+    }
+  },
+  {
+    "key": "C67-1:04",
+    "checked": 4096,
+    "wins": 2,
+    "projectionMismatch": 922,
+    "anchorMismatch": 0,
+    "unsupported": 0,
+    "examples": {
+      "wrongProjection": [
+        "0,0,0",
+        "1,0,0",
+        "2,0,0",
+        "0,1,0",
+        "1,1,0",
+        "2,1,0"
+      ],
+      "win": [
+        "0,0,0",
+        "2,0,0",
+        "1,1,0",
+        "1,0,1",
+        "2,0,1",
+        "0,1,1"
+      ],
+      "alternate": [
+        "1,0,0",
+        "2,0,0",
+        "0,1,0",
+        "0,0,1",
+        "2,0,1",
+        "1,1,1"
+      ]
+    }
+  },
+  {
+    "key": "C67-2:23",
+    "checked": 256,
+    "wins": 1,
+    "projectionMismatch": 69,
+    "anchorMismatch": 0,
+    "unsupported": 0,
+    "examples": {
+      "wrongProjection": [
+        "0,0,0",
+        "1,0,0",
+        "0,1,0",
+        "1,1,0"
+      ],
+      "win": [
+        "0,0,0",
+        "1,0,0",
+        "1,1,0",
+        "0,0,1"
+      ]
+    }
+  },
+  {
+    "key": "C67-2:27",
+    "checked": 4096,
+    "wins": 1,
+    "projectionMismatch": 921,
+    "anchorMismatch": 2,
+    "unsupported": 2,
+    "examples": {
+      "wrongProjection": [
+        "0,0,0",
+        "1,0,0",
+        "2,0,0",
+        "0,1,0",
+        "1,1,0",
+        "2,1,0"
+      ],
+      "win": [
+        "0,0,0",
+        "1,0,0",
+        "1,1,0",
+        "2,1,0",
+        "1,0,1",
+        "2,1,1"
+      ],
+      "wrongSupport": [
+        "0,0,0",
+        "1,0,0",
+        "2,1,0",
+        "1,0,1",
+        "1,1,1",
+        "2,1,1"
+      ]
+    }
+  },
+  {
+    "key": "C41-1:02",
+    "checked": 249,
+    "kind": "light"
+  },
+  {
+    "key": "C41-1:40",
+    "checked": 249,
+    "kind": "light"
+  },
+  {
+    "key": "C41-2:21",
+    "checked": 41,
+    "kind": "laminate"
+  },
+  {
+    "key": "C41-2:27",
+    "checked": 86,
+    "kind": "laminate"
+  },
+  {
+    "key": "C41-3:05",
+    "checked": 16,
+    "kind": "stamp"
+  },
+  {
+    "key": "C41-3:39",
+    "checked": 48,
+    "kind": "stamp"
+  },
+  {
+    "key": "C64-1:12",
+    "checked": 6,
+    "kind": "hang"
+  },
+  {
+    "key": "C64-1:27",
+    "checked": 24,
+    "kind": "hang"
+  },
+  {
+    "key": "C64-2:27",
+    "checked": 1,
+    "kind": "winding"
+  },
+  {
+    "key": "C64-2:32",
+    "checked": 2,
+    "kind": "winding"
+  },
+  {
+    "key": "C65-1:36",
+    "checked": 64,
+    "kind": "free"
+  },
+  {
+    "key": "C65-1:33",
+    "checked": 270,
+    "kind": "free"
+  },
+  {
+    "key": "C65-2:36",
+    "checked": 2,
+    "kind": "tree"
+  },
+  {
+    "key": "C65-2:27",
+    "checked": 3,
+    "kind": "tree"
+  }
+]

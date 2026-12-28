@@ -1,0 +1,1594 @@
+[
+  {
+    "key": "C30-1:04",
+    "visited": 75,
+    "winStates": 1,
+    "lossStates": 74,
+    "witness": {
+      "path": [
+        {
+          "type": "adjust",
+          "id": "top",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "top",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "top",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bottom",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bottom",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bottom",
+          "delta": -0.5
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "top": 6.5,
+        "bottom": 3.5,
+        "last": {
+          "accepted": true,
+          "text": "已調整下端錨點，左右邊界一起變形。"
+        },
+        "result": {
+          "success": true,
+          "reason": "完整展件四角皆在左孔，右側保留孔也完整無阻。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "top": 5,
+        "bottom": 5,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "展件尚不能完全通過左孔；右側保留孔被擠壓。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C30-1:27",
+    "visited": 75,
+    "winStates": 2,
+    "lossStates": 73,
+    "witness": {
+      "path": [
+        {
+          "type": "adjust",
+          "id": "top",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "top",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bottom",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bottom",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bottom",
+          "delta": 0.5
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "top": 4,
+        "bottom": 6.5,
+        "last": {
+          "accepted": true,
+          "text": "已調整下端錨點，左右邊界一起變形。"
+        },
+        "result": {
+          "success": true,
+          "reason": "完整展件四角皆在左孔，右側保留孔也完整無阻。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "top": 5,
+        "bottom": 5,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "展件尚不能完全通過左孔；右側保留孔被擠壓。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C30-2:23",
+    "visited": 22,
+    "winStates": 1,
+    "lossStates": 21,
+    "witness": {
+      "path": [
+        {
+          "type": "pin",
+          "id": "4"
+        },
+        {
+          "type": "pin",
+          "id": "6"
+        },
+        {
+          "type": "load"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "pins": [
+          4,
+          6
+        ],
+        "loaded": true,
+        "last": {
+          "accepted": true,
+          "text": "已放上試件，負載使各跨度實際下垂。"
+        },
+        "result": {
+          "success": true,
+          "reason": "負載雙腳接觸穩定、最低高度與入口限位均符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "pins": [],
+        "loaded": false,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "尚未放上試件；雙腳接觸高度差或最低高度不符。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C30-2:10",
+    "visited": 22,
+    "winStates": 1,
+    "lossStates": 21,
+    "witness": {
+      "path": [
+        {
+          "type": "pin",
+          "id": "2"
+        },
+        {
+          "type": "pin",
+          "id": "4"
+        },
+        {
+          "type": "load"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "pins": [
+          2,
+          4
+        ],
+        "loaded": true,
+        "last": {
+          "accepted": true,
+          "text": "已放上試件，負載使各跨度實際下垂。"
+        },
+        "result": {
+          "success": true,
+          "reason": "負載雙腳接觸穩定、最低高度與入口限位均符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "pins": [],
+        "loaded": false,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "尚未放上試件；雙腳接觸高度差或最低高度不符。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C30-3:27",
+    "visited": 19,
+    "winStates": 6,
+    "lossStates": 15,
+    "witness": {
+      "path": [
+        {
+          "type": "press",
+          "id": "2"
+        },
+        {
+          "type": "press",
+          "id": "4"
+        },
+        {
+          "type": "release"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "pressed": null,
+        "at": 5,
+        "path": [
+          4,
+          5
+        ],
+        "history": [
+          {
+            "pressed": 2,
+            "path": [
+              1,
+              2
+            ]
+          },
+          {
+            "pressed": 4,
+            "path": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "pressed": null,
+            "path": [
+              4,
+              5
+            ]
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "已卸力回彈，物件停在保留凹袋。"
+        },
+        "result": {
+          "success": true,
+          "reason": "卸力後物件仍由凹袋承托，位置達標。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "press",
+          "id": "0"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "pressed": 0,
+        "at": 0,
+        "path": [
+          1,
+          0
+        ],
+        "history": [
+          {
+            "pressed": 0,
+            "path": [
+              1,
+              0
+            ]
+          }
+        ],
+        "last": {
+          "accepted": false,
+          "text": "珠子滑到無承托的外端。"
+        },
+        "result": {
+          "success": false,
+          "reason": "物件滑落外端，失去承托。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C30-3:21",
+    "visited": 15,
+    "winStates": 7,
+    "lossStates": 15,
+    "witness": {
+      "path": [
+        {
+          "type": "press",
+          "id": "4"
+        },
+        {
+          "type": "press",
+          "id": "3"
+        },
+        {
+          "type": "release"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "pressed": null,
+        "at": 1,
+        "path": [
+          3,
+          2,
+          1
+        ],
+        "history": [
+          {
+            "pressed": 4,
+            "path": [
+              5,
+              4
+            ]
+          },
+          {
+            "pressed": 3,
+            "path": [
+              4,
+              3
+            ]
+          },
+          {
+            "pressed": null,
+            "path": [
+              3,
+              2,
+              1
+            ]
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "已卸力回彈，物件停在保留凹袋。"
+        },
+        "result": {
+          "success": true,
+          "reason": "卸力後物件仍由凹袋承托，位置達標。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "press",
+          "id": "6"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "pressed": 6,
+        "at": 6,
+        "path": [
+          5,
+          6
+        ],
+        "history": [
+          {
+            "pressed": 6,
+            "path": [
+              5,
+              6
+            ]
+          }
+        ],
+        "last": {
+          "accepted": false,
+          "text": "珠子滑到無承托的外端。"
+        },
+        "result": {
+          "success": false,
+          "reason": "物件滑落外端，失去承托。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C39-1:08",
+    "visited": 75,
+    "winStates": 14,
+    "lossStates": 61,
+    "witness": {
+      "path": [
+        {
+          "type": "adjust",
+          "id": "top",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bottom",
+          "delta": 0.5
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "top": 4.5,
+        "bottom": 4.5,
+        "last": {
+          "accepted": true,
+          "text": "已調整下端錨點，左右邊界一起變形。"
+        },
+        "result": {
+          "success": true,
+          "reason": "所有部位的實際區域作用比例及功能都符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "top": 4,
+        "bottom": 4,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "亮面樣板作用比例 86% 不在要求範圍；過渡片作用比例 0% 不在要求範圍。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C39-1:21",
+    "visited": 75,
+    "winStates": 8,
+    "lossStates": 67,
+    "witness": {
+      "path": [
+        {
+          "type": "adjust",
+          "id": "top",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bottom",
+          "delta": 0.5
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "top": 5.5,
+        "bottom": 5.5,
+        "last": {
+          "accepted": true,
+          "text": "已調整下端錨點，左右邊界一起變形。"
+        },
+        "result": {
+          "success": true,
+          "reason": "所有部位的實際區域作用比例及功能都符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "top": 5,
+        "bottom": 5,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "過渡樣片作用比例 90% 不在要求範圍。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C39-2:06",
+    "visited": 441,
+    "winStates": 48,
+    "lossStates": 393,
+    "witness": {
+      "path": [
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bound": 5.5,
+        "objects": [
+          {
+            "id": "A",
+            "name": "青浮標",
+            "x": 2.5,
+            "r": 0.5,
+            "side": "left",
+            "range": [
+              0.5,
+              2.5
+            ]
+          },
+          {
+            "id": "B",
+            "name": "黃浮標",
+            "x": 7.5,
+            "r": 0.5,
+            "side": "right",
+            "range": [
+              7.5,
+              9.5
+            ]
+          }
+        ],
+        "shifts": [
+          {
+            "bound": 4.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 4
+              },
+              {
+                "id": "B",
+                "x": 6
+              }
+            ]
+          },
+          {
+            "bound": 4,
+            "objects": [
+              {
+                "id": "A",
+                "x": 3.5
+              },
+              {
+                "id": "B",
+                "x": 6
+              }
+            ]
+          },
+          {
+            "bound": 3.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 3
+              },
+              {
+                "id": "B",
+                "x": 6
+              }
+            ]
+          },
+          {
+            "bound": 3,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 6
+              }
+            ]
+          },
+          {
+            "bound": 3.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 6
+              }
+            ]
+          },
+          {
+            "bound": 4,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 6
+              }
+            ]
+          },
+          {
+            "bound": 4.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 6
+              }
+            ]
+          },
+          {
+            "bound": 5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 6
+              }
+            ]
+          },
+          {
+            "bound": 5.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 6
+              }
+            ]
+          },
+          {
+            "bound": 6,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 6.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 7
+              }
+            ]
+          },
+          {
+            "bound": 7,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 7.5
+              }
+            ]
+          },
+          {
+            "bound": 6.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 7.5
+              }
+            ]
+          },
+          {
+            "bound": 6,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 7.5
+              }
+            ]
+          },
+          {
+            "bound": 5.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2.5
+              },
+              {
+                "id": "B",
+                "x": 7.5
+              }
+            ]
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "界線已移動；縮小的相容域推退物件，擴大原物不移動。"
+        },
+        "result": {
+          "success": true,
+          "reason": "所有物件均停在相容域及指定目標帶，界線位置符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bound": 5,
+        "objects": [
+          {
+            "id": "A",
+            "name": "青浮標",
+            "x": 4,
+            "r": 0.5,
+            "side": "left",
+            "range": [
+              0.5,
+              2.5
+            ]
+          },
+          {
+            "id": "B",
+            "name": "黃浮標",
+            "x": 6,
+            "r": 0.5,
+            "side": "right",
+            "range": [
+              7.5,
+              9.5
+            ]
+          }
+        ],
+        "shifts": [],
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "青浮標尚未停在目標帶；黃浮標尚未停在目標帶。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C39-2:12",
+    "visited": 357,
+    "winStates": 18,
+    "lossStates": 339,
+    "witness": {
+      "path": [
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": 0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "adjust",
+          "id": "bound",
+          "delta": -0.5
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bound": 5.5,
+        "objects": [
+          {
+            "id": "A",
+            "name": "小種籽",
+            "x": 1,
+            "r": 0.5,
+            "side": "left",
+            "range": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "name": "大種籽",
+            "x": 2,
+            "r": 0.5,
+            "side": "left",
+            "range": [
+              1.5,
+              2
+            ]
+          },
+          {
+            "id": "C",
+            "name": "耐乾珠",
+            "x": 8.25,
+            "r": 0.75,
+            "side": "right",
+            "range": [
+              8,
+              9.25
+            ]
+          }
+        ],
+        "shifts": [
+          {
+            "bound": 4.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2
+              },
+              {
+                "id": "B",
+                "x": 4
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 4,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2
+              },
+              {
+                "id": "B",
+                "x": 3.5
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 3.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 2
+              },
+              {
+                "id": "B",
+                "x": 3
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 3,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1.5
+              },
+              {
+                "id": "B",
+                "x": 2.5
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 2.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 3,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 3.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 4,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 4.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 5.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 6.5
+              }
+            ]
+          },
+          {
+            "bound": 6,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 6.75
+              }
+            ]
+          },
+          {
+            "bound": 6.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 7.25
+              }
+            ]
+          },
+          {
+            "bound": 7,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 7.75
+              }
+            ]
+          },
+          {
+            "bound": 7.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 8.25
+              }
+            ]
+          },
+          {
+            "bound": 7,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 8.25
+              }
+            ]
+          },
+          {
+            "bound": 6.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 8.25
+              }
+            ]
+          },
+          {
+            "bound": 6,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 8.25
+              }
+            ]
+          },
+          {
+            "bound": 5.5,
+            "objects": [
+              {
+                "id": "A",
+                "x": 1
+              },
+              {
+                "id": "B",
+                "x": 2
+              },
+              {
+                "id": "C",
+                "x": 8.25
+              }
+            ]
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "界線已移動；縮小的相容域推退物件，擴大原物不移動。"
+        },
+        "result": {
+          "success": true,
+          "reason": "所有物件均停在相容域及指定目標帶，界線位置符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bound": 5,
+        "objects": [
+          {
+            "id": "A",
+            "name": "小種籽",
+            "x": 2,
+            "r": 0.5,
+            "side": "left",
+            "range": [
+              0.5,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "name": "大種籽",
+            "x": 4,
+            "r": 0.5,
+            "side": "left",
+            "range": [
+              1.5,
+              2
+            ]
+          },
+          {
+            "id": "C",
+            "name": "耐乾珠",
+            "x": 6.5,
+            "r": 0.75,
+            "side": "right",
+            "range": [
+              8,
+              9.25
+            ]
+          }
+        ],
+        "shifts": [],
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "小種籽尚未停在目標帶；大種籽尚未停在目標帶；耐乾珠尚未停在目標帶。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C39-3:33",
+    "visited": 360,
+    "winStates": 1,
+    "lossStates": 359,
+    "witness": {
+      "path": [
+        {
+          "type": "adjust",
+          "id": "a",
+          "delta": -1
+        },
+        {
+          "type": "adjust",
+          "id": "a",
+          "delta": -1
+        },
+        {
+          "type": "adjust",
+          "id": "b",
+          "delta": -1
+        },
+        {
+          "type": "adjust",
+          "id": "fx",
+          "delta": 1
+        },
+        {
+          "type": "adjust",
+          "id": "fy",
+          "delta": 1
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "a": 4,
+        "b": 4,
+        "fx": 1,
+        "fy": 1,
+        "last": {
+          "accepted": true,
+          "text": "已調整獨立界線或空框，實際交集及框沿重新計算。"
+        },
+        "result": {
+          "success": true,
+          "reason": "必要作用格、空孔安全、保護框沿及作用格數皆符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "a": 6,
+        "b": 5,
+        "fx": 0,
+        "fy": 0,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "作用格數不符；必要作用點未生效；保護點不在未作用框沿。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C39-3:08",
+    "visited": 480,
+    "winStates": 1,
+    "lossStates": 479,
+    "witness": {
+      "path": [
+        {
+          "type": "adjust",
+          "id": "a",
+          "delta": 1
+        },
+        {
+          "type": "adjust",
+          "id": "a",
+          "delta": 1
+        },
+        {
+          "type": "adjust",
+          "id": "b",
+          "delta": 1
+        },
+        {
+          "type": "adjust",
+          "id": "fx",
+          "delta": 1
+        },
+        {
+          "type": "adjust",
+          "id": "fy",
+          "delta": 1
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "a": 3,
+        "b": 2,
+        "fx": 2,
+        "fy": 1,
+        "last": {
+          "accepted": true,
+          "text": "已調整獨立界線或空框，實際交集及框沿重新計算。"
+        },
+        "result": {
+          "success": true,
+          "reason": "必要作用格、空孔安全、保護框沿及作用格數皆符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "a": 1,
+        "b": 1,
+        "fx": 1,
+        "fy": 0,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "作用格數不符；必要作用點未生效；保護點不在未作用框沿；中央安全格未在雙域交集的空孔內。可免費重試。"
+        }
+      }
+    }
+  }
+]
