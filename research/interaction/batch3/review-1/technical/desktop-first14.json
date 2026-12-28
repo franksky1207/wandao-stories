@@ -1,0 +1,164 @@
+{
+ "browser": "131.0.6778.33",
+ "cases": [
+  {
+   "key": "C06-1:34",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 414,
+   "legalWin": true,
+   "steps": 13,
+   "refusal": true,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C06-1:18",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 457,
+   "legalWin": true,
+   "steps": 13,
+   "refusal": true,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C06-2:18",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 457,
+   "legalWin": true,
+   "steps": 13,
+   "refusal": true,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C06-2:38",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 266,
+   "legalWin": true,
+   "steps": 13,
+   "refusal": true,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C10-1:34",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 12,
+   "refusal": true,
+   "actualFailure": true,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C10-1:30",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 15,
+   "refusal": true,
+   "actualFailure": true,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C10-2:03",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 15,
+   "refusal": true,
+   "actualFailure": true,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C10-2:30",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 12,
+   "refusal": true,
+   "actualFailure": true,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C13-1:07",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 13,
+   "refusal": false,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C13-1:35",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 20,
+   "refusal": false,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C13-2:10",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 15,
+   "refusal": false,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C13-2:33",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 18,
+   "refusal": false,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C13-3:30",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 16,
+   "refusal": true,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  },
+  {
+   "key": "C13-3:33",
+   "viewport": "desktop",
+   "touch": false,
+   "board": 458,
+   "legalWin": true,
+   "steps": 16,
+   "refusal": true,
+   "actualFailure": false,
+   "sameDifficultyRetry": true
+  }
+ ],
+ "targeted": [],
+ "errors": [],
+ "http": [],
+ "leaks": [],
+ "note": "前14組持續通過；接續C01時測試器對-0/0表示做嚴格deepEqual造成中止，幾何相同。修正測試器而非權威後只從C01及剩餘案例接續。"
+}

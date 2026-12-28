@@ -1,0 +1,575 @@
+{
+  "checks": [
+    {
+      "name": "desktop C01-1:04 exact descriptor",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C01-1:04 real usable board",
+      "ok": true,
+      "detail": {
+        "viewport": [
+          1366,
+          900
+        ],
+        "w": 712.53125,
+        "h": 360,
+        "docW": 1366
+      }
+    },
+    {
+      "name": "desktop C01-1:04 outside real reject",
+      "ok": true,
+      "detail": "大三角甲有一部分超出金框或落在空缺，請改位置或方向。"
+    },
+    {
+      "name": "desktop C01-1:04 actual place L1",
+      "ok": true,
+      "detail": {
+        "status": "active",
+        "placed": {
+          "L1": {
+            "id": "L1",
+            "x": 1,
+            "y": 1,
+            "rot": 4,
+            "flip": true
+          }
+        },
+        "draft": {
+          "L1": {
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "rot": 0,
+            "flip": false
+          },
+          "M": {
+            "rot": 0,
+            "flip": false
+          },
+          "S1": {
+            "rot": 0,
+            "flip": false
+          },
+          "S2": {
+            "rot": 0,
+            "flip": false
+          },
+          "Q": {
+            "rot": 0,
+            "flip": false
+          },
+          "P": {
+            "rot": 0,
+            "flip": false
+          }
+        },
+        "selected": "L1",
+        "last": "大三角甲放好了。還有未覆蓋的剪影就繼續拼。",
+        "error": false,
+        "result": null,
+        "finished": false,
+        "dragging": false,
+        "disposed": false
+      }
+    },
+    {
+      "name": "desktop C01-1:04 actual place L2",
+      "ok": true,
+      "detail": {
+        "status": "active",
+        "placed": {
+          "L1": {
+            "id": "L1",
+            "x": 1,
+            "y": 1,
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "id": "L2",
+            "x": 1,
+            "y": 1,
+            "rot": 0,
+            "flip": true
+          }
+        },
+        "draft": {
+          "L1": {
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "rot": 0,
+            "flip": false
+          },
+          "S1": {
+            "rot": 0,
+            "flip": false
+          },
+          "S2": {
+            "rot": 0,
+            "flip": false
+          },
+          "Q": {
+            "rot": 0,
+            "flip": false
+          },
+          "P": {
+            "rot": 0,
+            "flip": false
+          }
+        },
+        "selected": "L2",
+        "last": "大三角乙放好了。還有未覆蓋的剪影就繼續拼。",
+        "error": false,
+        "result": null,
+        "finished": false,
+        "dragging": false,
+        "disposed": false
+      }
+    },
+    {
+      "name": "desktop C01-1:04 actual place M",
+      "ok": true,
+      "detail": {
+        "status": "active",
+        "placed": {
+          "L1": {
+            "id": "L1",
+            "x": 1,
+            "y": 1,
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "id": "L2",
+            "x": 1,
+            "y": 1,
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "id": "M",
+            "x": 1,
+            "y": 0,
+            "rot": 4,
+            "flip": false
+          }
+        },
+        "draft": {
+          "L1": {
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "rot": 4,
+            "flip": false
+          },
+          "S1": {
+            "rot": 0,
+            "flip": false
+          },
+          "S2": {
+            "rot": 0,
+            "flip": false
+          },
+          "Q": {
+            "rot": 0,
+            "flip": false
+          },
+          "P": {
+            "rot": 0,
+            "flip": false
+          }
+        },
+        "selected": "M",
+        "last": "中三角放好了。還有未覆蓋的剪影就繼續拼。",
+        "error": false,
+        "result": null,
+        "finished": false,
+        "dragging": false,
+        "disposed": false
+      }
+    },
+    {
+      "name": "desktop C01-1:04 actual place S1",
+      "ok": true,
+      "detail": {
+        "status": "active",
+        "placed": {
+          "L1": {
+            "id": "L1",
+            "x": 1,
+            "y": 1,
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "id": "L2",
+            "x": 1,
+            "y": 1,
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "id": "M",
+            "x": 1,
+            "y": 0,
+            "rot": 4,
+            "flip": false
+          },
+          "S1": {
+            "id": "S1",
+            "x": 0,
+            "y": 2,
+            "rot": 2,
+            "flip": true
+          }
+        },
+        "draft": {
+          "L1": {
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "rot": 4,
+            "flip": false
+          },
+          "S1": {
+            "rot": 2,
+            "flip": true
+          },
+          "S2": {
+            "rot": 0,
+            "flip": false
+          },
+          "Q": {
+            "rot": 0,
+            "flip": false
+          },
+          "P": {
+            "rot": 0,
+            "flip": false
+          }
+        },
+        "selected": "S1",
+        "last": "小三角甲放好了。還有未覆蓋的剪影就繼續拼。",
+        "error": false,
+        "result": null,
+        "finished": false,
+        "dragging": false,
+        "disposed": false
+      }
+    },
+    {
+      "name": "desktop C01-1:04 actual place S2",
+      "ok": true,
+      "detail": {
+        "status": "active",
+        "placed": {
+          "L1": {
+            "id": "L1",
+            "x": 1,
+            "y": 1,
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "id": "L2",
+            "x": 1,
+            "y": 1,
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "id": "M",
+            "x": 1,
+            "y": 0,
+            "rot": 4,
+            "flip": false
+          },
+          "S1": {
+            "id": "S1",
+            "x": 0,
+            "y": 2,
+            "rot": 2,
+            "flip": true
+          },
+          "S2": {
+            "id": "S2",
+            "x": 3,
+            "y": 2,
+            "rot": 4,
+            "flip": true
+          }
+        },
+        "draft": {
+          "L1": {
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "rot": 4,
+            "flip": false
+          },
+          "S1": {
+            "rot": 2,
+            "flip": true
+          },
+          "S2": {
+            "rot": 4,
+            "flip": true
+          },
+          "Q": {
+            "rot": 0,
+            "flip": false
+          },
+          "P": {
+            "rot": 0,
+            "flip": false
+          }
+        },
+        "selected": "S2",
+        "last": "小三角乙放好了。還有未覆蓋的剪影就繼續拼。",
+        "error": false,
+        "result": null,
+        "finished": false,
+        "dragging": false,
+        "disposed": false
+      }
+    },
+    {
+      "name": "desktop C01-1:04 actual place Q",
+      "ok": true,
+      "detail": {
+        "status": "active",
+        "placed": {
+          "L1": {
+            "id": "L1",
+            "x": 1,
+            "y": 1,
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "id": "L2",
+            "x": 1,
+            "y": 1,
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "id": "M",
+            "x": 1,
+            "y": 0,
+            "rot": 4,
+            "flip": false
+          },
+          "S1": {
+            "id": "S1",
+            "x": 0,
+            "y": 2,
+            "rot": 2,
+            "flip": true
+          },
+          "S2": {
+            "id": "S2",
+            "x": 3,
+            "y": 2,
+            "rot": 4,
+            "flip": true
+          },
+          "Q": {
+            "id": "Q",
+            "x": 1,
+            "y": 3,
+            "rot": 0,
+            "flip": false
+          }
+        },
+        "draft": {
+          "L1": {
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "rot": 4,
+            "flip": false
+          },
+          "S1": {
+            "rot": 2,
+            "flip": true
+          },
+          "S2": {
+            "rot": 4,
+            "flip": true
+          },
+          "Q": {
+            "rot": 0,
+            "flip": false
+          },
+          "P": {
+            "rot": 0,
+            "flip": false
+          }
+        },
+        "selected": "Q",
+        "last": "正方片放好了。還有未覆蓋的剪影就繼續拼。",
+        "error": false,
+        "result": null,
+        "finished": false,
+        "dragging": false,
+        "disposed": false
+      }
+    },
+    {
+      "name": "desktop C01-1:04 actual place P",
+      "ok": true,
+      "detail": {
+        "status": "success",
+        "placed": {
+          "L1": {
+            "id": "L1",
+            "x": 1,
+            "y": 1,
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "id": "L2",
+            "x": 1,
+            "y": 1,
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "id": "M",
+            "x": 1,
+            "y": 0,
+            "rot": 4,
+            "flip": false
+          },
+          "S1": {
+            "id": "S1",
+            "x": 0,
+            "y": 2,
+            "rot": 2,
+            "flip": true
+          },
+          "S2": {
+            "id": "S2",
+            "x": 3,
+            "y": 2,
+            "rot": 4,
+            "flip": true
+          },
+          "Q": {
+            "id": "Q",
+            "x": 1,
+            "y": 3,
+            "rot": 0,
+            "flip": false
+          },
+          "P": {
+            "id": "P",
+            "x": 2,
+            "y": 3,
+            "rot": 0,
+            "flip": true
+          }
+        },
+        "draft": {
+          "L1": {
+            "rot": 4,
+            "flip": true
+          },
+          "L2": {
+            "rot": 0,
+            "flip": true
+          },
+          "M": {
+            "rot": 4,
+            "flip": false
+          },
+          "S1": {
+            "rot": 2,
+            "flip": true
+          },
+          "S2": {
+            "rot": 4,
+            "flip": true
+          },
+          "Q": {
+            "rot": 0,
+            "flip": false
+          },
+          "P": {
+            "rot": 0,
+            "flip": true
+          }
+        },
+        "selected": "P",
+        "last": "斜四邊片放好了。還有未覆蓋的剪影就繼續拼。",
+        "error": false,
+        "result": {
+          "success": true,
+          "reason": "七片已完整填滿，沒有重疊或露出金框。"
+        },
+        "finished": true,
+        "dragging": false,
+        "disposed": false
+      }
+    },
+    {
+      "name": "desktop C01-1:04 true terminal success",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C01-1:04 retry exact initial anchors",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop exit clears old game",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "all JS/HTTP/leak checks clear",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "bad": [],
+        "leaks": []
+      }
+    }
+  ],
+  "errors": [],
+  "bad": [],
+  "leaks": []
+}

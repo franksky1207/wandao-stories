@@ -110,7 +110,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E02",
       "runtime": "R02",
       "modules": [
@@ -139,7 +139,7 @@
         {
           "id": "C01-1",
           "name": "完整凹凸剪影",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 9,
           "pendingEvidence": 2,
@@ -165,12 +165,15 @@
           "legacyIds": [
             "C01-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "04",
+            "36"
+          ]
         },
         {
           "id": "C01-2",
           "name": "錨片與鏡向剩塊",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -196,7 +199,10 @@
           "legacyIds": [
             "C01-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "01",
+            "36"
+          ]
         }
       ],
       "independentRule": "多邊形幾何與手性覆蓋",
@@ -271,7 +277,11 @@
       "legacyIds": [
         "C01"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "01",
+        "04",
+        "36"
+      ]
     },
     {
       "id": "C02",
@@ -557,7 +567,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E04",
       "runtime": "R07",
       "modules": [
@@ -586,7 +596,7 @@
         {
           "id": "C03-1",
           "name": "交叉消除",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 5,
           "pendingEvidence": 1,
@@ -612,12 +622,15 @@
           "legacyIds": [
             "C03-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "07",
+            "21"
+          ]
         },
         {
           "id": "C03-2",
           "name": "有限連鎖",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 9,
           "pendingEvidence": 10,
@@ -643,7 +656,10 @@
           "legacyIds": [
             "C03-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "07",
+            "21"
+          ]
         }
       ],
       "independentRule": "相鄰交換、連鎖及有限重力補件",
@@ -718,7 +734,10 @@
       "legacyIds": [
         "C03"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "07",
+        "21"
+      ]
     },
     {
       "id": "C04",
@@ -1477,7 +1496,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E07",
       "runtime": "R06",
       "modules": [
@@ -1521,7 +1540,7 @@
         {
           "id": "C06-1",
           "name": "同符/互補",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 23,
           "pendingEvidence": 20,
@@ -1562,12 +1581,15 @@
           "legacyIds": [
             "C06-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "18",
+            "34"
+          ]
         },
         {
           "id": "C06-2",
           "name": "分區與相鄰首牌",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 16,
           "pendingEvidence": 10,
@@ -1608,7 +1630,10 @@
           "legacyIds": [
             "C06-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "18",
+            "38"
+          ]
         }
       ],
       "independentRule": "翻牌配對、預覽與嘗試計數",
@@ -1773,7 +1798,11 @@
       "legacyIds": [
         "C06"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "18",
+        "34",
+        "38"
+      ]
     },
     {
       "id": "C07",
@@ -2519,7 +2548,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E11",
       "runtime": "R05",
       "modules": [
@@ -2549,7 +2578,7 @@
         {
           "id": "C10-1",
           "name": "經典八鄰",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 7,
           "pendingEvidence": 9,
@@ -2575,12 +2604,15 @@
           "legacyIds": [
             "C10-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "30",
+            "34"
+          ]
         },
         {
           "id": "C10-2",
           "name": "明示四鄰/權重",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 4,
           "pendingEvidence": 2,
@@ -2606,7 +2638,10 @@
           "legacyIds": [
             "C10-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "03",
+            "30"
+          ]
         }
       ],
       "independentRule": "公開鄰域線索及安全推理",
@@ -2681,7 +2716,11 @@
       "legacyIds": [
         "C10"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "03",
+        "30",
+        "34"
+      ]
     },
     {
       "id": "C11",
@@ -3180,7 +3219,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E14",
       "runtime": "R05",
       "modules": [
@@ -3208,7 +3247,7 @@
         {
           "id": "C13-1",
           "name": "單色連續段",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 9,
           "pendingEvidence": 15,
@@ -3234,12 +3273,15 @@
           "legacyIds": [
             "C13-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "07",
+            "35"
+          ]
         },
         {
           "id": "C13-2",
           "name": "雙色間隔",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 3,
           "pendingEvidence": 0,
@@ -3265,12 +3307,15 @@
           "legacyIds": [
             "C13-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "10",
+            "33"
+          ]
         },
         {
           "id": "C13-3",
           "name": "部分線索與固定錨點",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 1,
           "pendingEvidence": 1,
@@ -3296,7 +3341,10 @@
           "legacyIds": [
             "C13-3"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "30",
+            "33"
+          ]
         }
       ],
       "independentRule": "行列連續段與公開線索",
@@ -3371,7 +3419,13 @@
       "legacyIds": [
         "C13"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "07",
+        "10",
+        "30",
+        "33",
+        "35"
+      ]
     },
     {
       "id": "C14",
@@ -6179,7 +6233,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E25",
       "runtime": "R07",
       "modules": [
@@ -6213,7 +6267,7 @@
         {
           "id": "C24-1",
           "name": "達線即可收",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 14,
           "pendingEvidence": 18,
@@ -6244,12 +6298,15 @@
           "legacyIds": [
             "C24-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "04",
+            "05"
+          ]
         },
         {
           "id": "C24-2",
           "name": "跨輪指定方向",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 1,
           "pendingEvidence": 7,
@@ -6280,7 +6337,10 @@
           "legacyIds": [
             "C24-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "04",
+            "39"
+          ]
         }
       ],
       "independentRule": "任序三片合法落格、同拍滿行列",
@@ -6385,7 +6445,11 @@
       "legacyIds": [
         "C24"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "04",
+        "05",
+        "39"
+      ]
     },
     {
       "id": "C25",
@@ -6609,7 +6673,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E27",
       "runtime": "R02",
       "modules": [
@@ -6661,7 +6725,7 @@
         {
           "id": "C26-1",
           "name": "缺口/禁區",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 32,
           "pendingEvidence": 16,
@@ -6710,12 +6774,15 @@
           "legacyIds": [
             "C26-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "05",
+            "33"
+          ]
         },
         {
           "id": "C26-2",
           "name": "多區面積",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 15,
           "pendingEvidence": 25,
@@ -6764,7 +6831,10 @@
           "legacyIds": [
             "C26-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "05",
+            "28"
+          ]
         }
       ],
       "independentRule": "方格exact cover及有效域",
@@ -6977,7 +7047,11 @@
       "legacyIds": [
         "C26"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "05",
+        "28",
+        "33"
+      ]
     },
     {
       "id": "C27",
@@ -13969,7 +14043,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E53",
       "runtime": "R08",
       "modules": [
@@ -14003,7 +14077,7 @@
         {
           "id": "C52-1",
           "name": "可自定步調的有限切規",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -14029,12 +14103,15 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "25",
+            "27"
+          ]
         },
         {
           "id": "C52-2",
           "name": "逐件情境雙隊列",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -14060,7 +14137,10 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "06",
+            "21"
+          ]
         }
       ],
       "independentRule": "公開切換分類規則使相同物件動作反轉，不只是按節拍或配對；低壓無硬時鐘版與移動件版。",
@@ -14145,7 +14225,12 @@
       "exceptionReason": null,
       "source": "正式採納拓展研究",
       "legacyIds": [],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "06",
+        "21",
+        "25",
+        "27"
+      ]
     },
     {
       "id": "C53",
@@ -14764,7 +14849,7 @@
         {
           "id": "C57-1",
           "name": "位置與符號探碼",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -14790,12 +14875,15 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "20",
+            "25"
+          ]
         },
         {
           "id": "C57-2",
           "name": "天秤辨異",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -14821,7 +14909,10 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "21",
+            "39"
+          ]
         },
         {
           "id": "C57-3",
@@ -14941,8 +15032,11 @@
       "source": "正式採納拓展研究",
       "legacyIds": [],
       "implementedAcademies": [
+        "20",
+        "21",
         "25",
-        "29"
+        "29",
+        "39"
       ]
     },
     {
@@ -14951,7 +15045,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E59",
       "runtime": "R05",
       "modules": [
@@ -14986,7 +15080,7 @@
         {
           "id": "C58-1",
           "name": "前後狀態差異",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -15013,12 +15107,15 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "08",
+            "20"
+          ]
         },
         {
           "id": "C58-2",
           "name": "交會身份追蹤",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -15045,7 +15142,10 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "02",
+            "19"
+          ]
         }
       ],
       "independentRule": "推知前後狀態差異與變動位置，非翻牌對配；吸收C16連續追蹤版。",
@@ -15136,7 +15236,12 @@
       "exceptionReason": null,
       "source": "正式採納拓展研究",
       "legacyIds": [],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "02",
+        "08",
+        "19",
+        "20"
+      ]
     },
     {
       "id": "C59",
@@ -17126,7 +17231,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E71",
       "runtime": "R05",
       "modules": [
@@ -17161,7 +17266,7 @@
         {
           "id": "C70-1",
           "name": "圖證對照",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -17188,12 +17293,15 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "28",
+            "30"
+          ]
         },
         {
           "id": "C70-2",
           "name": "有限真假證詞",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -17220,7 +17328,10 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "15",
+            "19"
+          ]
         }
       ],
       "independentRule": "多種事件證據全局配對不同固定鄰格/行列線索；吸收B07真偽證詞版，以圖形和具體案件取代教材閱讀。",
@@ -17311,7 +17422,12 @@
       "exceptionReason": null,
       "source": "正式採納拓展研究",
       "legacyIds": [],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "15",
+        "19",
+        "28",
+        "30"
+      ]
     }
   ]
 }

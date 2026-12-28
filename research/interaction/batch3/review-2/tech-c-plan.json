@@ -1,0 +1,319 @@
+[
+  {
+    "key": "C52-1:27",
+    "viewport": "portrait",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"switch\"]",
+      "[data-b3c=\"sort\"][data-side=\"0\"]",
+      "[data-b3c=\"switch\"]",
+      "[data-b3c=\"sort\"][data-side=\"0\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"sort\"][data-side=\"0\"]",
+      "[data-b3c=\"sort\"][data-side=\"1\"]",
+      "[data-b3c=\"switch\"]",
+      "[data-b3c=\"sort\"][data-side=\"1\"]",
+      "[data-b3c=\"sort\"][data-side=\"0\"]"
+    ]
+  },
+  {
+    "key": "C52-1:25",
+    "viewport": "landscape",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"switch\"]",
+      "[data-b3c=\"sort\"][data-side=\"0\"]",
+      "[data-b3c=\"switch\"]",
+      "[data-b3c=\"sort\"][data-side=\"0\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"sort\"][data-side=\"0\"]",
+      "[data-b3c=\"sort\"][data-side=\"1\"]",
+      "[data-b3c=\"switch\"]",
+      "[data-b3c=\"sort\"][data-side=\"1\"]",
+      "[data-b3c=\"sort\"][data-side=\"1\"]",
+      "[data-b3c=\"sort\"][data-side=\"0\"]",
+      "[data-b3c=\"sort\"][data-side=\"0\"]"
+    ]
+  },
+  {
+    "key": "C52-2:06",
+    "viewport": "desktop",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"start\"]",
+      "[data-b3c=\"dispatch\"][data-side=\"1\"][data-queue=\"1\"]",
+      "[data-b3c=\"dispatch\"][data-side=\"0\"][data-queue=\"0\"]",
+      "[data-action=pause]",
+      {
+        "waitMs": 600
+      },
+      "[data-action=pause]",
+      "[data-action=reset]",
+      "[data-b3c=\"start\"]",
+      "[data-b3c=\"dispatch\"][data-side=\"1\"][data-queue=\"1\"]",
+      {
+        "waitFor": {
+          "selector": "[data-b3c-slot]",
+          "text": "空閒"
+        }
+      },
+      "[data-b3c=\"dispatch\"][data-side=\"0\"][data-queue=\"0\"]",
+      {
+        "waitFor": {
+          "selector": "[data-b3c-slot]",
+          "text": "空閒"
+        }
+      },
+      "[data-b3c=\"dispatch\"][data-side=\"1\"][data-queue=\"0\"]",
+      {
+        "waitMs": 5200
+      }
+    ]
+  },
+  {
+    "key": "C52-2:21",
+    "viewport": "portrait",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"start\"]",
+      "[data-b3c=\"dispatch\"][data-side=\"0\"][data-queue=\"1\"]",
+      "[data-b3c=\"dispatch\"][data-side=\"1\"][data-queue=\"0\"]",
+      "[data-action=pause]",
+      {
+        "waitMs": 600
+      },
+      "[data-action=pause]",
+      "[data-action=reset]",
+      "[data-b3c=\"start\"]",
+      "[data-b3c=\"dispatch\"][data-side=\"0\"][data-queue=\"1\"]",
+      {
+        "waitFor": {
+          "selector": "[data-b3c-slot]",
+          "text": "空閒"
+        }
+      },
+      "[data-b3c=\"dispatch\"][data-side=\"1\"][data-queue=\"0\"]",
+      {
+        "waitFor": {
+          "selector": "[data-b3c-slot]",
+          "text": "空閒"
+        }
+      },
+      "[data-b3c=\"dispatch\"][data-side=\"0\"][data-queue=\"0\"]",
+      {
+        "waitFor": {
+          "selector": "[data-b3c-slot]",
+          "text": "空閒"
+        }
+      },
+      "[data-b3c=\"dispatch\"][data-side=\"1\"][data-queue=\"1\"]",
+      {
+        "waitMs": 5200
+      }
+    ]
+  },
+  {
+    "key": "C58-1:08",
+    "viewport": "landscape",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"mark\"][data-id=\"A\"][data-attr=\"pos\"]",
+      "[data-b3c=\"mark\"][data-id=\"A\"][data-attr=\"material\"]",
+      "[data-b3c=\"submit\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"side\"]",
+      "[data-b3c=\"mark\"][data-id=\"A\"][data-attr=\"facing\"]",
+      "[data-b3c=\"mark\"][data-id=\"C\"][data-attr=\"pos\"]",
+      "[data-b3c=\"submit\"]"
+    ]
+  },
+  {
+    "key": "C58-1:20",
+    "viewport": "desktop",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"mark\"][data-id=\"A\"][data-attr=\"pos\"]",
+      "[data-b3c=\"mark\"][data-id=\"A\"][data-attr=\"facing\"]",
+      "[data-b3c=\"mark\"][data-id=\"B\"][data-attr=\"pos\"]",
+      "[data-b3c=\"submit\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"side\"]",
+      "[data-b3c=\"mark\"][data-id=\"A\"][data-attr=\"material\"]",
+      "[data-b3c=\"mark\"][data-id=\"B\"][data-attr=\"facing\"]",
+      "[data-b3c=\"mark\"][data-id=\"C\"][data-attr=\"pos\"]",
+      "[data-b3c=\"submit\"]"
+    ]
+  },
+  {
+    "key": "C58-2:19",
+    "viewport": "portrait",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"play\"]",
+      {
+        "waitMs": 800
+      },
+      {
+        "trackPrivacy": true
+      },
+      "[data-b3c=\"stop\"]",
+      "[data-b3c=\"seek\"][data-head=\"0\"]",
+      {
+        "fill": {
+          "selector": "[data-b3c-range]",
+          "value": 100
+        }
+      },
+      {
+        "trackPrivacy": true
+      },
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"1\"]",
+      "[data-b3c=\"submit\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"play\"]",
+      {
+        "waitMs": 5200
+      },
+      {
+        "trackPrivacy": true
+      },
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"1\"]",
+      "[data-b3c=\"submit\"]"
+    ]
+  },
+  {
+    "key": "C58-2:02",
+    "viewport": "landscape",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"play\"]",
+      {
+        "waitMs": 800
+      },
+      {
+        "trackPrivacy": true
+      },
+      "[data-b3c=\"stop\"]",
+      "[data-b3c=\"seek\"][data-head=\"0\"]",
+      {
+        "fill": {
+          "selector": "[data-b3c-range]",
+          "value": 100
+        }
+      },
+      {
+        "trackPrivacy": true
+      },
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"2\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"1\"]",
+      "[data-b3c=\"submit\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"play\"]",
+      {
+        "waitMs": 6800
+      },
+      {
+        "trackPrivacy": true
+      },
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"1\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"2\"]",
+      "[data-b3c=\"submit\"]"
+    ]
+  },
+  {
+    "key": "C70-1:28",
+    "viewport": "desktop",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"1\"]",
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"2\"]",
+      "[data-b3c=\"submit\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"2\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"1\"]",
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"0\"]",
+      "[data-b3c=\"submit\"]"
+    ]
+  },
+  {
+    "key": "C70-1:30",
+    "viewport": "portrait",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"1\"]",
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"2\"]",
+      "[data-b3c=\"assign\"][data-role=\"3\"][data-object=\"3\"]",
+      "[data-b3c=\"submit\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"2\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"1\"]",
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"3\"][data-object=\"3\"]",
+      "[data-b3c=\"submit\"]"
+    ]
+  },
+  {
+    "key": "C70-2:15",
+    "viewport": "landscape",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"1\"]",
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"2\"]",
+      "[data-b3c=\"submit\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"2\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"1\"]",
+      "[data-b3c=\"submit\"]"
+    ]
+  },
+  {
+    "key": "C70-2:19",
+    "viewport": "desktop",
+    "actions": [
+      "help",
+      "[data-action=pause]",
+      "[data-action=pause]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"1\"]",
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"2\"]",
+      "[data-b3c=\"assign\"][data-role=\"3\"][data-object=\"3\"]",
+      "[data-b3c=\"submit\"]",
+      "[data-action=reset]",
+      "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"2\"]",
+      "[data-b3c=\"assign\"][data-role=\"1\"][data-object=\"0\"]",
+      "[data-b3c=\"assign\"][data-role=\"2\"][data-object=\"3\"]",
+      "[data-b3c=\"assign\"][data-role=\"3\"][data-object=\"1\"]",
+      "[data-b3c=\"submit\"]"
+    ]
+  }
+]

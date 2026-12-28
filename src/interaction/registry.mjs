@@ -13,7 +13,25 @@ import {legacyPlayerGuides,quizPlayerGuides} from './shared/player-guides.mjs';
 import {games as batch2bGames} from './challenge/batch2-b.mjs';
 import {games as batch2cGames} from './challenge/batch2-c.mjs';
 import {games as batch2aGames} from './challenge/batch2-a.mjs';
-export const games=Object.freeze([...gridGames,...realtimeGames,...flowGames,...assemblyGames,...spatialGames,...stealthGames,...stackGames,...probeGames,...batch2bGames,...batch2cGames,...batch2aGames]);
+import {games as batch3aGames} from './challenge/batch3-a.mjs';
+// A named core may acquire additional independently implemented variants in a later batch.
+function mergeDescriptors(descriptors){
+ const byId=new Map();
+ for(const g of descriptors){
+  const prior=byId.get(g.id);
+  if(!prior){byId.set(g.id,g);continue;}
+  if(prior.name!==g.name||g.versions.some(v=>prior.versions.some(p=>p.id===v.id)))throw Error('重複核心或版本 '+g.id);
+  const owners=new Map([...prior.versions.map(v=>[v.id,prior]),...g.versions.map(v=>[v.id,g])]);
+  byId.set(g.id,{...prior,versions:[...prior.versions,...g.versions].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})),mount:options=>{
+   const owner=owners.get(options.versionId);if(!owner)throw Error('未實作具名版本 '+options.versionId);return owner.mount(options);
+  }});
+ }
+ return [...byId.values()];
+}
+import {games as batch3dGames} from './challenge/batch3-d.mjs';
+import {games as batch3cGames} from './challenge/batch3-c.mjs';
+import {games as batch3bGames} from './challenge/batch3-b.mjs';
+export const games=Object.freeze(mergeDescriptors([...gridGames,...realtimeGames,...flowGames,...assemblyGames,...spatialGames,...stealthGames,...stackGames,...probeGames,...batch2bGames,...batch2cGames,...batch2aGames,...batch3aGames,...batch3dGames,...batch3cGames,...batch3bGames]));
 export const gameById=new Map(games.map(g=>[g.id,g]));
 export const guideFor=(game,version,theme)=>theme?.playerGuide??version?.playerGuide??legacyPlayerGuides[version?.id+':'+theme?.academyId];
 export const quizGuideFor=academyId=>quizPlayerGuides[academyId];

@@ -1,0 +1,2326 @@
+[
+  {
+    "key": "C03-1:07",
+    "actions": [
+      {
+        "type": "cell",
+        "i": 7
+      },
+      {
+        "type": "cell",
+        "i": 12
+      }
+    ],
+    "moves": 1,
+    "final": {
+      "board": [
+        null,
+        null,
+        null,
+        null,
+        "E",
+        "D",
+        "B",
+        null,
+        "C",
+        "A",
+        "E",
+        "C",
+        null,
+        "D",
+        "B",
+        "D",
+        "E",
+        "A",
+        "C",
+        "B",
+        "B",
+        "C",
+        "B",
+        "D",
+        "E"
+      ],
+      "queues": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "selected": null,
+      "moves": 1,
+      "lastRounds": [
+        {
+          "lines": [
+            {
+              "axis": "h",
+              "line": 2,
+              "symbol": "A",
+              "cells": [
+                10,
+                11,
+                12,
+                13
+              ]
+            },
+            {
+              "axis": "v",
+              "line": 2,
+              "symbol": "A",
+              "cells": [
+                12,
+                17,
+                22
+              ]
+            }
+          ],
+          "indices": [
+            10,
+            11,
+            12,
+            13,
+            17,
+            22
+          ],
+          "by": {
+            "A": 6
+          },
+          "before": [
+            "D",
+            "B",
+            "A",
+            "C",
+            "E",
+            "E",
+            "C",
+            "B",
+            "D",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "B",
+            "D",
+            "E",
+            "A",
+            "C",
+            "B",
+            "B",
+            "C",
+            "A",
+            "D",
+            "E"
+          ],
+          "after": [
+            null,
+            null,
+            null,
+            null,
+            "E",
+            "D",
+            "B",
+            null,
+            "C",
+            "A",
+            "E",
+            "C",
+            null,
+            "D",
+            "B",
+            "D",
+            "E",
+            "A",
+            "C",
+            "B",
+            "B",
+            "C",
+            "B",
+            "D",
+            "E"
+          ],
+          "inserted": []
+        }
+      ],
+      "lastSwap": [
+        7,
+        12
+      ],
+      "best": 6,
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！同一拍橫直相交，目標物件消除數已達標。",
+      "rounds": [
+        {
+          "lines": [
+            {
+              "axis": "h",
+              "line": 2,
+              "symbol": "A",
+              "cells": [
+                10,
+                11,
+                12,
+                13
+              ]
+            },
+            {
+              "axis": "v",
+              "line": 2,
+              "symbol": "A",
+              "cells": [
+                12,
+                17,
+                22
+              ]
+            }
+          ],
+          "indices": [
+            10,
+            11,
+            12,
+            13,
+            17,
+            22
+          ],
+          "by": {
+            "A": 6
+          },
+          "before": [
+            "D",
+            "B",
+            "A",
+            "C",
+            "E",
+            "E",
+            "C",
+            "B",
+            "D",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "B",
+            "D",
+            "E",
+            "A",
+            "C",
+            "B",
+            "B",
+            "C",
+            "A",
+            "D",
+            "E"
+          ],
+          "after": [
+            null,
+            null,
+            null,
+            null,
+            "E",
+            "D",
+            "B",
+            null,
+            "C",
+            "A",
+            "E",
+            "C",
+            null,
+            "D",
+            "B",
+            "D",
+            "E",
+            "A",
+            "C",
+            "B",
+            "B",
+            "C",
+            "B",
+            "D",
+            "E"
+          ],
+          "inserted": []
+        }
+      ],
+      "achieved": true,
+      "result": {
+        "success": true
+      }
+    }
+  },
+  {
+    "key": "C03-1:21",
+    "actions": [
+      {
+        "type": "cell",
+        "i": 7
+      },
+      {
+        "type": "cell",
+        "i": 12
+      }
+    ],
+    "moves": 1,
+    "final": {
+      "board": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "B",
+        "C",
+        null,
+        "B",
+        "C",
+        "C",
+        "B",
+        null,
+        "C",
+        "B",
+        "B",
+        "C",
+        "A",
+        "B",
+        "C",
+        "C",
+        "B",
+        "B",
+        "C",
+        "B"
+      ],
+      "queues": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "selected": null,
+      "moves": 1,
+      "lastRounds": [
+        {
+          "lines": [
+            {
+              "axis": "h",
+              "line": 2,
+              "symbol": "A",
+              "cells": [
+                10,
+                11,
+                12,
+                13,
+                14
+              ]
+            },
+            {
+              "axis": "v",
+              "line": 2,
+              "symbol": "A",
+              "cells": [
+                12,
+                17,
+                22
+              ]
+            }
+          ],
+          "indices": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            17,
+            22
+          ],
+          "by": {
+            "A": 7
+          },
+          "before": [
+            "B",
+            "C",
+            "A",
+            "B",
+            "C",
+            "C",
+            "B",
+            "B",
+            "C",
+            "B",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "B",
+            "C",
+            "A",
+            "B",
+            "C",
+            "C",
+            "B",
+            "A",
+            "C",
+            "B"
+          ],
+          "after": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "B",
+            "C",
+            null,
+            "B",
+            "C",
+            "C",
+            "B",
+            null,
+            "C",
+            "B",
+            "B",
+            "C",
+            "A",
+            "B",
+            "C",
+            "C",
+            "B",
+            "B",
+            "C",
+            "B"
+          ],
+          "inserted": []
+        }
+      ],
+      "lastSwap": [
+        7,
+        12
+      ],
+      "best": 7,
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！同一拍橫直相交，目標物件消除數已達標。",
+      "rounds": [
+        {
+          "lines": [
+            {
+              "axis": "h",
+              "line": 2,
+              "symbol": "A",
+              "cells": [
+                10,
+                11,
+                12,
+                13,
+                14
+              ]
+            },
+            {
+              "axis": "v",
+              "line": 2,
+              "symbol": "A",
+              "cells": [
+                12,
+                17,
+                22
+              ]
+            }
+          ],
+          "indices": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            17,
+            22
+          ],
+          "by": {
+            "A": 7
+          },
+          "before": [
+            "B",
+            "C",
+            "A",
+            "B",
+            "C",
+            "C",
+            "B",
+            "B",
+            "C",
+            "B",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "B",
+            "C",
+            "A",
+            "B",
+            "C",
+            "C",
+            "B",
+            "A",
+            "C",
+            "B"
+          ],
+          "after": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            "B",
+            "C",
+            null,
+            "B",
+            "C",
+            "C",
+            "B",
+            null,
+            "C",
+            "B",
+            "B",
+            "C",
+            "A",
+            "B",
+            "C",
+            "C",
+            "B",
+            "B",
+            "C",
+            "B"
+          ],
+          "inserted": []
+        }
+      ],
+      "achieved": true,
+      "result": {
+        "success": true
+      }
+    }
+  },
+  {
+    "key": "C03-2:07",
+    "actions": [
+      {
+        "type": "cell",
+        "i": 9
+      },
+      {
+        "type": "cell",
+        "i": 8
+      }
+    ],
+    "moves": 1,
+    "final": {
+      "board": [
+        "D",
+        null,
+        "A",
+        "C",
+        "A",
+        null,
+        "B",
+        "D",
+        "A",
+        null,
+        "C",
+        "A",
+        "C",
+        "D",
+        "A",
+        "C"
+      ],
+      "queues": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "selected": null,
+      "moves": 1,
+      "lastRounds": [
+        {
+          "lines": [
+            {
+              "axis": "v",
+              "line": 1,
+              "symbol": "B",
+              "cells": [
+                1,
+                5,
+                9
+              ]
+            }
+          ],
+          "indices": [
+            1,
+            5,
+            9
+          ],
+          "by": {
+            "B": 3
+          },
+          "before": [
+            "D",
+            "B",
+            "A",
+            "C",
+            "A",
+            "B",
+            "B",
+            "D",
+            "A",
+            "B",
+            "C",
+            "A",
+            "C",
+            "D",
+            "A",
+            "C"
+          ],
+          "after": [
+            "D",
+            "A",
+            "A",
+            "C",
+            "A",
+            "A",
+            "B",
+            "D",
+            "A",
+            "A",
+            "C",
+            "A",
+            "C",
+            "D",
+            "A",
+            "C"
+          ],
+          "inserted": [
+            9,
+            5,
+            1
+          ]
+        },
+        {
+          "lines": [
+            {
+              "axis": "v",
+              "line": 1,
+              "symbol": "A",
+              "cells": [
+                1,
+                5,
+                9
+              ]
+            }
+          ],
+          "indices": [
+            1,
+            5,
+            9
+          ],
+          "by": {
+            "A": 3
+          },
+          "before": [
+            "D",
+            "A",
+            "A",
+            "C",
+            "A",
+            "A",
+            "B",
+            "D",
+            "A",
+            "A",
+            "C",
+            "A",
+            "C",
+            "D",
+            "A",
+            "C"
+          ],
+          "after": [
+            "D",
+            null,
+            "A",
+            "C",
+            "A",
+            null,
+            "B",
+            "D",
+            "A",
+            null,
+            "C",
+            "A",
+            "C",
+            "D",
+            "A",
+            "C"
+          ],
+          "inserted": []
+        }
+      ],
+      "lastSwap": [
+        9,
+        8
+      ],
+      "best": 2,
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！同一手接續出現指定的消除拍。",
+      "rounds": [
+        {
+          "lines": [
+            {
+              "axis": "v",
+              "line": 1,
+              "symbol": "B",
+              "cells": [
+                1,
+                5,
+                9
+              ]
+            }
+          ],
+          "indices": [
+            1,
+            5,
+            9
+          ],
+          "by": {
+            "B": 3
+          },
+          "before": [
+            "D",
+            "B",
+            "A",
+            "C",
+            "A",
+            "B",
+            "B",
+            "D",
+            "A",
+            "B",
+            "C",
+            "A",
+            "C",
+            "D",
+            "A",
+            "C"
+          ],
+          "after": [
+            "D",
+            "A",
+            "A",
+            "C",
+            "A",
+            "A",
+            "B",
+            "D",
+            "A",
+            "A",
+            "C",
+            "A",
+            "C",
+            "D",
+            "A",
+            "C"
+          ],
+          "inserted": [
+            9,
+            5,
+            1
+          ]
+        },
+        {
+          "lines": [
+            {
+              "axis": "v",
+              "line": 1,
+              "symbol": "A",
+              "cells": [
+                1,
+                5,
+                9
+              ]
+            }
+          ],
+          "indices": [
+            1,
+            5,
+            9
+          ],
+          "by": {
+            "A": 3
+          },
+          "before": [
+            "D",
+            "A",
+            "A",
+            "C",
+            "A",
+            "A",
+            "B",
+            "D",
+            "A",
+            "A",
+            "C",
+            "A",
+            "C",
+            "D",
+            "A",
+            "C"
+          ],
+          "after": [
+            "D",
+            null,
+            "A",
+            "C",
+            "A",
+            null,
+            "B",
+            "D",
+            "A",
+            null,
+            "C",
+            "A",
+            "C",
+            "D",
+            "A",
+            "C"
+          ],
+          "inserted": []
+        }
+      ],
+      "achieved": true,
+      "result": {
+        "success": true
+      }
+    }
+  },
+  {
+    "key": "C03-2:21",
+    "actions": [
+      {
+        "type": "cell",
+        "i": 1
+      },
+      {
+        "type": "cell",
+        "i": 4
+      }
+    ],
+    "moves": 1,
+    "final": {
+      "board": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "C",
+        "B",
+        "C"
+      ],
+      "queues": [
+        [],
+        [],
+        []
+      ],
+      "selected": null,
+      "moves": 1,
+      "lastRounds": [
+        {
+          "lines": [
+            {
+              "axis": "h",
+              "line": 0,
+              "symbol": "A",
+              "cells": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "axis": "h",
+              "line": 1,
+              "symbol": "B",
+              "cells": [
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "by": {
+            "A": 3,
+            "B": 3
+          },
+          "before": [
+            "A",
+            "A",
+            "A",
+            "B",
+            "B",
+            "B",
+            "C",
+            "B",
+            "C"
+          ],
+          "after": [
+            null,
+            null,
+            null,
+            "C",
+            "C",
+            "C",
+            "C",
+            "B",
+            "C"
+          ],
+          "inserted": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "lines": [
+            {
+              "axis": "h",
+              "line": 1,
+              "symbol": "C",
+              "cells": [
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "indices": [
+            3,
+            4,
+            5
+          ],
+          "by": {
+            "C": 3
+          },
+          "before": [
+            null,
+            null,
+            null,
+            "C",
+            "C",
+            "C",
+            "C",
+            "B",
+            "C"
+          ],
+          "after": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "C",
+            "B",
+            "C"
+          ],
+          "inserted": []
+        }
+      ],
+      "lastSwap": [
+        1,
+        4
+      ],
+      "best": 2,
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！同一手接續出現指定的消除拍。",
+      "rounds": [
+        {
+          "lines": [
+            {
+              "axis": "h",
+              "line": 0,
+              "symbol": "A",
+              "cells": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "axis": "h",
+              "line": 1,
+              "symbol": "B",
+              "cells": [
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "by": {
+            "A": 3,
+            "B": 3
+          },
+          "before": [
+            "A",
+            "A",
+            "A",
+            "B",
+            "B",
+            "B",
+            "C",
+            "B",
+            "C"
+          ],
+          "after": [
+            null,
+            null,
+            null,
+            "C",
+            "C",
+            "C",
+            "C",
+            "B",
+            "C"
+          ],
+          "inserted": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "lines": [
+            {
+              "axis": "h",
+              "line": 1,
+              "symbol": "C",
+              "cells": [
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "indices": [
+            3,
+            4,
+            5
+          ],
+          "by": {
+            "C": 3
+          },
+          "before": [
+            null,
+            null,
+            null,
+            "C",
+            "C",
+            "C",
+            "C",
+            "B",
+            "C"
+          ],
+          "after": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "C",
+            "B",
+            "C"
+          ],
+          "inserted": []
+        }
+      ],
+      "achieved": true,
+      "result": {
+        "success": true
+      }
+    }
+  },
+  {
+    "key": "C24-1:04",
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 3
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 8
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 15
+      },
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 16
+      }
+    ],
+    "moves": 4,
+    "final": {
+      "board": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "p0-2",
+        null,
+        null,
+        null,
+        null
+      ],
+      "group": 1,
+      "used": [
+        0
+      ],
+      "selected": 0,
+      "moves": 4,
+      "totalRows": 3,
+      "totalCols": 0,
+      "roundRows": 1,
+      "roundCols": 0,
+      "roundPair": false,
+      "roundHistory": [
+        {
+          "rows": 2,
+          "cols": 0,
+          "pair": false
+        }
+      ],
+      "lastClear": {
+        "horizontal": [
+          3
+        ],
+        "vertical": [],
+        "cells": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！累計 3 條線，達到目標即可收。",
+      "lastPlaced": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "result": {
+        "success": true
+      }
+    }
+  },
+  {
+    "key": "C24-1:05",
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 2
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 4
+      },
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 30
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 1
+      },
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 24
+      }
+    ],
+    "moves": 7,
+    "final": {
+      "board": [
+        null,
+        "p1-2",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "p1-2",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "p1-2",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "p1-2",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "group": 2,
+      "used": [
+        0
+      ],
+      "selected": 0,
+      "moves": 7,
+      "totalRows": 3,
+      "totalCols": 1,
+      "roundRows": 0,
+      "roundCols": 1,
+      "roundPair": false,
+      "roundHistory": [
+        {
+          "rows": 2,
+          "cols": 0,
+          "pair": false
+        },
+        {
+          "rows": 1,
+          "cols": 0,
+          "pair": false
+        }
+      ],
+      "lastClear": {
+        "horizontal": [],
+        "vertical": [
+          0
+        ],
+        "cells": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30
+        ]
+      },
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！累計 4 條線，達到目標即可收。",
+      "lastPlaced": [
+        24,
+        30
+      ],
+      "result": {
+        "success": true
+      }
+    }
+  },
+  {
+    "key": "C24-2:39",
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 3
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 2
+      },
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 6
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 8
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 12
+      }
+    ],
+    "moves": 6,
+    "final": {
+      "board": [
+        null,
+        "p0-1",
+        "p0-2",
+        null,
+        null,
+        "p0-1",
+        "p1-0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "group": 1,
+      "used": [
+        0,
+        1,
+        2
+      ],
+      "selected": 2,
+      "moves": 6,
+      "totalRows": 2,
+      "totalCols": 2,
+      "roundRows": 0,
+      "roundCols": 1,
+      "roundPair": false,
+      "roundHistory": [
+        {
+          "rows": 2,
+          "cols": 1,
+          "pair": false
+        },
+        {
+          "rows": 0,
+          "cols": 1,
+          "pair": false
+        }
+      ],
+      "lastClear": {
+        "horizontal": [],
+        "vertical": [
+          0
+        ],
+        "cells": [
+          0,
+          4,
+          8,
+          12
+        ]
+      },
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！每輪指定清線達成，所有拼片都已用完。",
+      "lastPlaced": [
+        12
+      ],
+      "result": {
+        "success": true
+      }
+    }
+  },
+  {
+    "key": "C24-2:04",
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 12
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 2
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 14
+      },
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 26
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 16
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 28
+      }
+    ],
+    "moves": 6,
+    "final": {
+      "board": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "group": 1,
+      "used": [
+        0,
+        1,
+        2
+      ],
+      "selected": 2,
+      "moves": 6,
+      "totalRows": 2,
+      "totalCols": 2,
+      "roundRows": 1,
+      "roundCols": 1,
+      "roundPair": true,
+      "roundHistory": [
+        {
+          "rows": 1,
+          "cols": 1,
+          "pair": true
+        },
+        {
+          "rows": 1,
+          "cols": 1,
+          "pair": true
+        }
+      ],
+      "lastClear": {
+        "horizontal": [
+          4
+        ],
+        "vertical": [
+          4
+        ],
+        "cells": [
+          4,
+          10,
+          16,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          34
+        ]
+      },
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！每輪指定清線達成，所有拼片都已用完。",
+      "lastPlaced": [
+        28
+      ],
+      "result": {
+        "success": true
+      }
+    }
+  },
+  {
+    "key": "C26-1:05",
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 8
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 2
+      },
+      {
+        "type": "select",
+        "p": 3
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 10
+      }
+    ],
+    "moves": 4,
+    "final": {
+      "placements": [
+        {
+          "zone": 0,
+          "anchor": 0,
+          "turn": 0,
+          "cells": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "air": []
+        },
+        {
+          "zone": 0,
+          "anchor": 8,
+          "turn": 0,
+          "cells": [
+            8,
+            12,
+            13,
+            14
+          ],
+          "air": []
+        },
+        {
+          "zone": 0,
+          "anchor": 2,
+          "turn": 0,
+          "cells": [
+            3,
+            6,
+            7
+          ],
+          "air": []
+        },
+        {
+          "zone": 0,
+          "anchor": 10,
+          "turn": 0,
+          "cells": [
+            10,
+            11,
+            15
+          ],
+          "air": []
+        }
+      ],
+      "turns": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "selected": 3,
+      "moves": 4,
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！每個有效格恰好填滿、洞及禁區保留，所有拼片都已使用。",
+      "lastPiece": 3,
+      "result": {
+        "success": true
+      }
+    },
+    "exactCover": {
+      "key": "C26-1:05",
+      "nodes": 5,
+      "placements": [
+        {
+          "ok": true,
+          "cells": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 0,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            8,
+            12,
+            13,
+            14
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 8,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            3,
+            6,
+            7
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 2,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            10,
+            11,
+            15
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 10,
+          "turn": 0
+        }
+      ]
+    }
+  },
+  {
+    "key": "C26-1:33",
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 4
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 7
+      },
+      {
+        "type": "select",
+        "p": 3
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 8
+      },
+      {
+        "type": "select",
+        "p": 4
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 10
+      }
+    ],
+    "moves": 5,
+    "final": {
+      "placements": [
+        {
+          "zone": 0,
+          "anchor": 4,
+          "turn": 0,
+          "cells": [
+            4,
+            6
+          ],
+          "air": [
+            5
+          ]
+        },
+        {
+          "zone": 0,
+          "anchor": 0,
+          "turn": 0,
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "air": []
+        },
+        {
+          "zone": 0,
+          "anchor": 7,
+          "turn": 0,
+          "cells": [
+            7,
+            11,
+            15
+          ],
+          "air": []
+        },
+        {
+          "zone": 0,
+          "anchor": 8,
+          "turn": 0,
+          "cells": [
+            8,
+            9,
+            12,
+            13
+          ],
+          "air": []
+        },
+        {
+          "zone": 0,
+          "anchor": 10,
+          "turn": 0,
+          "cells": [
+            10,
+            14
+          ],
+          "air": []
+        }
+      ],
+      "turns": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selected": 4,
+      "moves": 5,
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！每個有效格恰好填滿、洞及禁區保留，所有拼片都已使用。",
+      "lastPiece": 4,
+      "result": {
+        "success": true
+      }
+    },
+    "exactCover": {
+      "key": "C26-1:33",
+      "nodes": 6,
+      "placements": [
+        {
+          "ok": true,
+          "cells": [
+            4,
+            6
+          ],
+          "air": [
+            5
+          ],
+          "zone": 0,
+          "anchor": 4,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 0,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            7,
+            11,
+            15
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 7,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            8,
+            9,
+            12,
+            13
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 8,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            10,
+            14
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 10,
+          "turn": 0
+        }
+      ]
+    }
+  },
+  {
+    "key": "C26-2:05",
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 1
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "zone": 1,
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 3
+      },
+      {
+        "type": "place",
+        "zone": 1,
+        "i": 2
+      }
+    ],
+    "moves": 4,
+    "final": {
+      "placements": [
+        {
+          "zone": 0,
+          "anchor": 0,
+          "turn": 0,
+          "cells": [
+            0,
+            1,
+            3
+          ],
+          "air": []
+        },
+        {
+          "zone": 0,
+          "anchor": 1,
+          "turn": 2,
+          "cells": [
+            2,
+            4,
+            5
+          ],
+          "air": []
+        },
+        {
+          "zone": 1,
+          "anchor": 0,
+          "turn": 0,
+          "cells": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "air": []
+        },
+        {
+          "zone": 1,
+          "anchor": 2,
+          "turn": 0,
+          "cells": [
+            2,
+            3,
+            6,
+            7
+          ],
+          "air": []
+        }
+      ],
+      "turns": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "selected": 3,
+      "moves": 4,
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！每個有效格恰好填滿、洞及禁區保留，所有拼片都已使用。",
+      "lastPiece": 3,
+      "result": {
+        "success": true
+      }
+    },
+    "exactCover": {
+      "key": "C26-2:05",
+      "nodes": 15,
+      "placements": [
+        {
+          "ok": true,
+          "cells": [
+            0,
+            1,
+            3
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 0,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            2,
+            4,
+            5
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 1,
+          "turn": 2
+        },
+        {
+          "ok": true,
+          "cells": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "air": [],
+          "zone": 1,
+          "anchor": 0,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            2,
+            3,
+            6,
+            7
+          ],
+          "air": [],
+          "zone": 1,
+          "anchor": 2,
+          "turn": 0
+        }
+      ]
+    }
+  },
+  {
+    "key": "C26-2:28",
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 3
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "zone": 1,
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 3
+      },
+      {
+        "type": "place",
+        "zone": 1,
+        "i": 1
+      },
+      {
+        "type": "select",
+        "p": 4
+      },
+      {
+        "type": "place",
+        "zone": 1,
+        "i": 6
+      }
+    ],
+    "moves": 5,
+    "final": {
+      "placements": [
+        {
+          "zone": 0,
+          "anchor": 0,
+          "turn": 0,
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "air": []
+        },
+        {
+          "zone": 0,
+          "anchor": 3,
+          "turn": 0,
+          "cells": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "air": []
+        },
+        {
+          "zone": 1,
+          "anchor": 0,
+          "turn": 0,
+          "cells": [
+            0,
+            1,
+            3
+          ],
+          "air": []
+        },
+        {
+          "zone": 1,
+          "anchor": 1,
+          "turn": 0,
+          "cells": [
+            2,
+            4,
+            5
+          ],
+          "air": []
+        },
+        {
+          "zone": 1,
+          "anchor": 6,
+          "turn": 0,
+          "cells": [
+            6,
+            7,
+            8
+          ],
+          "air": []
+        }
+      ],
+      "turns": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selected": 4,
+      "moves": 5,
+      "status": "complete",
+      "type": "ok",
+      "feedback": "成功！每個有效格恰好填滿、洞及禁區保留，所有拼片都已使用。",
+      "lastPiece": 4,
+      "result": {
+        "success": true
+      }
+    },
+    "exactCover": {
+      "key": "C26-2:28",
+      "nodes": 6,
+      "placements": [
+        {
+          "ok": true,
+          "cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 0,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "air": [],
+          "zone": 0,
+          "anchor": 3,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            0,
+            1,
+            3
+          ],
+          "air": [],
+          "zone": 1,
+          "anchor": 0,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            2,
+            4,
+            5
+          ],
+          "air": [],
+          "zone": 1,
+          "anchor": 1,
+          "turn": 0
+        },
+        {
+          "ok": true,
+          "cells": [
+            6,
+            7,
+            8
+          ],
+          "air": [],
+          "zone": 1,
+          "anchor": 6,
+          "turn": 0
+        }
+      ]
+    }
+  }
+]
