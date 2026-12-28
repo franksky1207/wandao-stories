@@ -1,0 +1,630 @@
+{
+  "scope": "8 themes; 14 valid paths; 0.05° independent finite sweep on accepted folding transitions (not universal continuous-collision certification)",
+  "fineSamples": 39618,
+  "views": [
+    {
+      "v": "C40-1",
+      "a": "02",
+      "steps": [
+        [
+          "snapshot",
+          0
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "frame",
+          "wide"
+        ],
+        [
+          "snapshot",
+          1
+        ]
+      ],
+      "shots": [
+        {
+          "a": true,
+          "b": false,
+          "detail": [
+            "月完整入孔 ✓",
+            "亮標出框 ✓",
+            "月與魚分離 —",
+            "月、標完整 —"
+          ]
+        },
+        {
+          "a": false,
+          "b": true,
+          "detail": [
+            "月完整入孔 —",
+            "亮標出框 —",
+            "月與魚分離 ✓",
+            "月、標完整 ✓"
+          ]
+        }
+      ],
+      "spent": 2
+    },
+    {
+      "v": "C40-1",
+      "a": "02",
+      "steps": [
+        [
+          "move",
+          1
+        ],
+        [
+          "snapshot",
+          0
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "frame",
+          "wide"
+        ],
+        [
+          "snapshot",
+          1
+        ]
+      ],
+      "shots": [
+        {
+          "a": true,
+          "b": false,
+          "detail": [
+            "月完整入孔 ✓",
+            "亮標出框 ✓",
+            "月與魚分離 —",
+            "月、標完整 —"
+          ]
+        },
+        {
+          "a": false,
+          "b": true,
+          "detail": [
+            "月完整入孔 —",
+            "亮標出框 —",
+            "月與魚分離 ✓",
+            "月、標完整 ✓"
+          ]
+        }
+      ],
+      "spent": 2
+    },
+    {
+      "v": "C40-1",
+      "a": "20",
+      "steps": [
+        [
+          "snapshot",
+          0
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "frame",
+          "wide"
+        ],
+        [
+          "snapshot",
+          1
+        ]
+      ],
+      "shots": [
+        {
+          "a": true,
+          "b": false,
+          "detail": [
+            "城底入杯口 ✓",
+            "完整城尖 ✓",
+            "城杯分離 —",
+            "小印章 不入框"
+          ]
+        },
+        {
+          "a": false,
+          "b": true,
+          "detail": [
+            "城底入杯口 —",
+            "完整城尖 ✓",
+            "城杯分離 ✓",
+            "小印章 入框"
+          ]
+        }
+      ],
+      "spent": 2
+    },
+    {
+      "v": "C40-1",
+      "a": "20",
+      "steps": [
+        [
+          "move",
+          -1
+        ],
+        [
+          "snapshot",
+          0
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "frame",
+          "wide"
+        ],
+        [
+          "snapshot",
+          1
+        ]
+      ],
+      "shots": [
+        {
+          "a": true,
+          "b": false,
+          "detail": [
+            "城底入杯口 ✓",
+            "完整城尖 ✓",
+            "城杯分離 —",
+            "小印章 不入框"
+          ]
+        },
+        {
+          "a": false,
+          "b": true,
+          "detail": [
+            "城底入杯口 —",
+            "完整城尖 ✓",
+            "城杯分離 ✓",
+            "小印章 入框"
+          ]
+        }
+      ],
+      "spent": 2
+    },
+    {
+      "v": "C40-2",
+      "a": "11",
+      "steps": [
+        [
+          "move",
+          -1
+        ],
+        [
+          "snapshot",
+          0
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "maskStation",
+          1
+        ],
+        [
+          "mask"
+        ],
+        [
+          "snapshot",
+          1
+        ]
+      ],
+      "shots": [
+        {
+          "a": true,
+          "b": false,
+          "overlap": 0,
+          "detail": [
+            "鞋靠哪條魚 左魚",
+            "兩魚完整 ✓",
+            "倒影 完整"
+          ]
+        },
+        {
+          "a": false,
+          "b": true,
+          "overlap": 1,
+          "detail": [
+            "鞋靠哪條魚 右魚",
+            "兩魚完整 ✓",
+            "倒影 全遮"
+          ]
+        }
+      ],
+      "spent": 1
+    },
+    {
+      "v": "C40-2",
+      "a": "11",
+      "steps": [
+        [
+          "move",
+          1
+        ],
+        [
+          "snapshot",
+          0
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "maskStation",
+          -1
+        ],
+        [
+          "mask"
+        ],
+        [
+          "snapshot",
+          1
+        ]
+      ],
+      "shots": [
+        {
+          "a": true,
+          "b": false,
+          "overlap": 1,
+          "detail": [
+            "鞋靠哪條魚 右魚",
+            "兩魚完整 ✓",
+            "倒影 完整"
+          ]
+        },
+        {
+          "a": false,
+          "b": true,
+          "overlap": 0,
+          "detail": [
+            "鞋靠哪條魚 左魚",
+            "兩魚完整 ✓",
+            "倒影 全遮"
+          ]
+        }
+      ],
+      "spent": 1
+    },
+    {
+      "v": "C40-2",
+      "a": "40",
+      "steps": [
+        [
+          "snapshot",
+          0
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "move",
+          -1
+        ],
+        [
+          "snapshot",
+          1
+        ]
+      ],
+      "shots": [
+        {
+          "a": true,
+          "b": false,
+          "detail": [
+            "左燈 真透孔 ✓",
+            "中央燈 真透孔 —",
+            "右燈 真透孔 ✓"
+          ]
+        },
+        {
+          "a": false,
+          "b": true,
+          "detail": [
+            "左燈 真透孔 —",
+            "中央燈 真透孔 ✓",
+            "右燈 真透孔 —"
+          ]
+        }
+      ],
+      "spent": 2
+    },
+    {
+      "v": "C40-2",
+      "a": "40",
+      "steps": [
+        [
+          "snapshot",
+          0
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "move",
+          1
+        ],
+        [
+          "snapshot",
+          1
+        ]
+      ],
+      "shots": [
+        {
+          "a": true,
+          "b": false,
+          "detail": [
+            "左燈 真透孔 ✓",
+            "中央燈 真透孔 —",
+            "右燈 真透孔 ✓"
+          ]
+        },
+        {
+          "a": false,
+          "b": true,
+          "detail": [
+            "左燈 真透孔 —",
+            "中央燈 真透孔 ✓",
+            "右燈 真透孔 —"
+          ]
+        }
+      ],
+      "spent": 2
+    }
+  ],
+  "folds": [
+    {
+      "v": "C42-1",
+      "a": "02",
+      "path": [
+        {
+          "panel": 1,
+          "target": 90
+        },
+        {
+          "panel": 2,
+          "target": 90
+        }
+      ],
+      "side": "right",
+      "proof": {
+        "width": 104,
+        "depth": 118,
+        "fit": true,
+        "empty": true,
+        "access": true,
+        "walls": true,
+        "valid": true,
+        "detail": [
+          "外框 ✓",
+          "盒內空間 空著",
+          "入口 暢通",
+          "圍面 完整"
+        ]
+      }
+    },
+    {
+      "v": "C42-1",
+      "a": "02",
+      "path": [
+        {
+          "panel": 1,
+          "target": -90
+        },
+        {
+          "panel": 2,
+          "target": -90
+        }
+      ],
+      "side": "left",
+      "proof": {
+        "width": 104,
+        "depth": 118,
+        "fit": true,
+        "empty": true,
+        "access": true,
+        "walls": true,
+        "valid": true,
+        "detail": [
+          "外框 ✓",
+          "盒內空間 空著",
+          "入口 暢通",
+          "圍面 完整"
+        ]
+      }
+    },
+    {
+      "v": "C42-1",
+      "a": "25",
+      "path": [
+        {
+          "panel": 1,
+          "target": 90
+        },
+        {
+          "panel": 2,
+          "target": 90
+        },
+        {
+          "panel": 3,
+          "target": 90
+        }
+      ],
+      "side": "right",
+      "proof": {
+        "width": 91,
+        "depth": 100,
+        "fit": true,
+        "empty": true,
+        "access": true,
+        "walls": true,
+        "valid": true,
+        "detail": [
+          "外框 ✓",
+          "盒內空間 空著",
+          "入口 暢通",
+          "圍面 完整"
+        ]
+      }
+    },
+    {
+      "v": "C42-1",
+      "a": "25",
+      "path": [
+        {
+          "panel": 1,
+          "target": -90
+        },
+        {
+          "panel": 2,
+          "target": -90
+        },
+        {
+          "panel": 3,
+          "target": -90
+        }
+      ],
+      "side": "left",
+      "proof": {
+        "width": 91,
+        "depth": 100,
+        "fit": true,
+        "empty": true,
+        "access": true,
+        "walls": true,
+        "valid": true,
+        "detail": [
+          "外框 ✓",
+          "盒內空間 空著",
+          "入口 暢通",
+          "圍面 完整"
+        ]
+      }
+    },
+    {
+      "v": "C42-2",
+      "a": "33",
+      "deep": {
+        "width": 109,
+        "depth": 120,
+        "deep": true,
+        "thin": false,
+        "detail": [
+          "寬 109／深 120",
+          "深櫃 115×125",
+          "薄箱 128×14",
+          "保護格 空"
+        ]
+      },
+      "thin": {
+        "width": 117,
+        "depth": 12,
+        "deep": false,
+        "thin": true,
+        "detail": [
+          "寬 117／深 12",
+          "深櫃 115×125",
+          "薄箱 128×14",
+          "保護格 乙掛件"
+        ]
+      },
+      "blockedAttached": 151,
+      "stored": [
+        "deep",
+        "thin"
+      ],
+      "tray": 1
+    },
+    {
+      "v": "C42-2",
+      "a": "40",
+      "deep": {
+        "width": 112,
+        "depth": 111,
+        "deep": true,
+        "thin": false,
+        "detail": [
+          "寬 112／深 111",
+          "深櫃 115×115",
+          "薄箱 136×14",
+          "保護格 空"
+        ]
+      },
+      "thin": {
+        "width": 124,
+        "depth": 12,
+        "deep": false,
+        "thin": true,
+        "detail": [
+          "寬 124／深 12",
+          "深櫃 115×115",
+          "薄箱 136×14",
+          "保護格 乙掛件"
+        ]
+      },
+      "blockedAttached": 143.25,
+      "stored": [
+        "deep",
+        "thin"
+      ],
+      "tray": 1
+    }
+  ]
+}

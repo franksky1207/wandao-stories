@@ -1,26 +1,30 @@
-// M11: deterministic isolated evidence; never imported by browser runtime.
-import {newFlow,flowReduce,forces,newLink,linkReduce,linkPose} from '../../src/interaction/participation/batch1-flow.mjs';
+// M11 only, not imported by the public player bundle.
 import assert from 'node:assert/strict';
-const apply=(s,actions,reducer)=>actions.reduce(reducer,s);
-const turn=(source,dir)=>({type:'turn',source,dir}),anchor=(source,x,y)=>({type:'anchor',source,x,y});
-const step={type:'step'},finish={type:'finish'},pull=(side,value)=>({type:'pull',side,value});
+import {newFlow,flowReduce,newLink,linkReduce} from '../../src/interaction/challenge/batch1-flow.mjs';
+const step={type:'step'},c=(source,x,y,dir)=>({type:'configure',source,config:{x,y,dir}}), lock={type:'lock'}, p=(side,delta)=>({type:'pull',side,delta}), e=(index,delta)=>({type:'edge',index,delta});
 const cases=[];
-function verify(name,initial,actions,reduce,verify){
- const final=apply(initial,actions,reduce);verify(final);cases.push({name,initial,actions,final});return final;
+function run(academy,name,actions,expected,check=()=>{}){
+ const f=['07','21','22'].includes(academy),reduce=f?flowReduce:linkReduce,initial=f?newFlow(academy):newLink(academy),final=actions.reduce(reduce,initial);
+ assert.equal(final.result?.success,expected,name);check(final);
+ cases.push({academy,name,expected,actions,final});
 }
-verify('P10-2 07：相反兩區確實分列＋中線相消',newFlow('07'),[turn(0,2),turn(1,0)],flowReduce,s=>{
- assert.deepEqual(forces(s,{x:2,y:2}),{active:[0,1],x:-1,y:0,split:true});
- assert.deepEqual(forces(s,{x:3,y:2}),{active:[0,1],x:0,y:0,split:false});
-});
-verify('P10-2 22：兩股水同抵漂木前進',newFlow('22'),[step],flowReduce,s=>assert.deepEqual([s.particles[0].x,s.particles[0].y],[3,3]));
-verify('P10-2 22：單股未達兩份門檻',newFlow('22'),[turn(1,2),step],flowReduce,s=>assert.deepEqual([s.particles[0].x,s.particles[0].y],[2,2]));
-verify('P10-2 22：兩份相反合力為零',newFlow('22'),[anchor(0,0,2),anchor(1,6,2),turn(0,0),turn(1,2),step],flowReduce,s=>assert.equal(s.junction.cancel,1));
-verify('P10-1 21：同拍成殼；錯拍維持舊殼',newFlow('21'),[step,anchor(0,1,2),step],flowReduce,s=>assert.deepEqual(s.deposits,{'2,2':1}));
-verify('P10-1 21：同錨同向重合射線只能首交位沉積（材料反證）',newFlow('21'),[anchor(0,0,0),anchor(1,0,0),turn(0,0),turn(1,0),...Array(6).fill(step)],flowReduce,s=>{assert.deepEqual(s.deposits,{'0,0':6});assert.deepEqual(s.remaining,[0,0]);});
-verify('P12-1 35：共享三格競用與固定支點',newLink('35'),[pull('left',3),pull('right',2),{type:'lock',value:true}],linkReduce,s=>{assert.equal(s.left,1);assert.equal(s.right,2);assert.equal(linkPose(s).pivot,0);});
-verify('P12-2 23：反向兩端同行與限位',newLink('23'),[pull('left',2),pull('left',0)],linkReduce,s=>assert.deepEqual([s.left,s.right],[0,2]));
-verify('P12-2 23：同向導槽遇一端限位同步截止',newLink('23'),[{type:'guide',value:'same'},pull('left',2),pull('left',0),pull('right',1)],linkReduce,s=>assert.deepEqual([s.left,s.right],[1,1]));
-verify('P12-2 09：改扣不瞬移；下一次共索推動',newLink('09'),[pull('center',1),{type:'stop',index:0,value:3},pull('center',2)],linkReduce,s=>assert.deepEqual([s.left,s.right],[2,2]));
-for(const academy of ['07','21','22'])verify('P10-'+academy+'零操作合法完成',newFlow(academy),[finish],flowReduce,s=>assert.equal(s.status,'complete'));
-for(const academy of ['35','23','09'])verify('P12-'+academy+'零操作合法完成',newLink(academy),[finish],linkReduce,s=>assert.equal(s.status,'complete'));
-if(process.argv.includes('--json'))console.log(JSON.stringify({scope:'M11離線見證；非正式故事配置',cases},null,2));else console.log('flow witness ok',cases.length);
+run('21','向右橋', [step,step,c(0,1,2,0),c(1,3,0,1),step,c(0,1,3,0),c(1,3,1,1),step,step],true,s=>assert.deepEqual(s.deposits,{'2,2':2,'3,2':1,'3,3':2}));
+run('21','向下橋', [step,step,c(0,0,3,0),c(1,2,1,1),step,c(0,1,3,0),c(1,3,1,1),step,step],true,s=>assert.deepEqual(s.deposits,{'2,2':2,'2,3':1,'3,3':2}));
+run('21','超厚反例', [step,step,step],false);
+run('22','下灣回港',[step,c(0,3,0,1),c(1,0,3,0),step,c(0,3,4,0),c(1,0,4,0),step],true,s=>assert.ok(s.visitedGate));
+run('22','橫灣回港',[step,c(0,2,3,0),c(1,0,3,0),step,c(0,4,0,1),step],true,s=>assert.ok(s.visitedGate));
+run('22','單股與盲目重播耗盡',[...Array(6).fill(step)],false);
+run('07','下風位合推',[step,step,c(0,2,2,3),c(1,4,2,3),step,step],true,s=>assert.ok(s.particles[4].combined));
+run('07','上風位合推',[step,step,c(0,2,1,3),c(1,4,1,3),step,step],true);
+run('07','反向先錯盤',[c(0,1,2,0),c(1,5,2,2),...Array(4).fill(step)],false);
+run('35','左先掛',[p('left',1),p('right',1),p('left',1),p('right',1),p('right',-1),lock],true);
+run('35','右先掛',[p('right',1),p('left',1),p('right',1),p('left',1),p('left',-1),lock],true);
+run('35','空鎖無法完成',[lock],undefined);
+run('35','過拉掉扣',[p('left',1),p('right',1),p('left',1),p('right',1),p('right',1),lock],undefined,s=>assert.equal(s.hooks[0],false));
+run('23','先開左棚',[e(0,1),e(1,-1),e(2,-1),e(1,-1)],true);
+run('23','先讓路',[e(1,-1),e(0,1),e(2,-1),e(1,-1)],true);
+run('23','限位阻擋',[e(0,1),e(0,1)],undefined,s=>assert.deepEqual(s.values,[2,2,1,1]));
+run('09','先捲回',[e(1,1),e(0,-1),e(2,1),e(1,1)],true);
+run('09','先推右索',[e(1,1),e(2,1),e(0,-1),e(1,1)],true);
+run('09','短扣阻擋',[e(2,1)],undefined,s=>assert.deepEqual(s.values,[1,1,1,1]));
+if(process.argv.includes('--json'))console.log(JSON.stringify({scope:'1R-A M11 evidence; not official story content',cases},null,2));else console.log('flow/link witness',cases.length);

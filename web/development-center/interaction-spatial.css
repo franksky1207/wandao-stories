@@ -49,3 +49,17 @@
 .ig-spatial button{touch-action:manipulation}
 /* Background crop matches the 672px image on the 640×340 snapshot canvas. */
 .ig-spatial .igs-stage{background-size:105% auto;background-position:50% 47.59036%}
+/* 1R objective challenges: live evidence checks, travel and real slot previews. */
+.ig-spatial .igs-guide{display:grid;gap:4px}
+.ig-spatial .igs-goal{color:#ffdc9e}
+.ig-spatial .igs-track{flex:1;min-width:130px;text-align:center;font-variant-numeric:tabular-nums;color:#f1ddac;font-size:13px}
+.ig-spatial .igs-proofset{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.ig-spatial .igs-proof{display:inline-block;padding:3px 6px;border:1px solid #756c56;border-radius:5px;font-size:11px;color:#e5d6b3;background:#233b40}
+.ig-spatial .igs-proof-yes{border-color:#9ab695;color:#e1f0cd;background:#2e574b}
+.ig-spatial .igs-resetNote{flex:1;font-size:12px;color:#b4c8bb;align-self:center}
+.ig-spatial .igs-foot{justify-content:flex-start}
+.ig-spatial .igs-primary{min-width:108px}
+.ig-spatial .igs-stage{touch-action:auto;background-position:center;background-size:cover}
+.ig-spatial .igs-fold-control{grid-template-columns:1fr}
+@media(orientation:landscape) and (max-height:550px){.ig-spatial .igs-guide{grid-column:1/-1}.ig-spatial .igs-stage{grid-row:3/6}.ig-spatial .igs-guide p{font-size:11px}.ig-spatial .igs-resetNote{font-size:10px}}
+@media(max-width:560px){.ig-spatial .igs-track{min-width:90px;font-size:12px}.ig-spatial .igs-primary{min-width:100px}.ig-spatial .igs-fold-row button{font-size:12px;padding-inline:4px;min-width:42px}.ig-spatial .igs-proof{font-size:10px}}

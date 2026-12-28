@@ -1,0 +1,1714 @@
+{
+  "scope": "1R-A M11 evidence; not official story content",
+  "cases": [
+    {
+      "academy": "21",
+      "name": "向右橋",
+      "expected": true,
+      "actions": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 1,
+            "y": 2,
+            "dir": 0
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 3,
+            "y": 0,
+            "dir": 1
+          }
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 1,
+            "y": 3,
+            "dir": 0
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 3,
+            "y": 1,
+            "dir": 1
+          }
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "C37",
+        "versionId": "C37-1",
+        "academyId": "21",
+        "mode": "deposit",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "tick": 5,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          1
+        ],
+        "anchors": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "previous": [
+          {
+            "x": 1,
+            "y": 3,
+            "dir": 0
+          },
+          {
+            "x": 3,
+            "y": 1,
+            "dir": 1
+          }
+        ],
+        "remaining": [
+          1,
+          1
+        ],
+        "budget": null,
+        "particles": [],
+        "deposits": {
+          "2,2": 2,
+          "3,2": 1,
+          "3,3": 2
+        },
+        "heldCount": 0,
+        "visitedGate": false,
+        "feedback": "兩座厚殼與一段連橋已成形！",
+        "junction": [
+          {
+            "x": 3,
+            "y": 3,
+            "arrival": 2
+          }
+        ]
+      }
+    },
+    {
+      "academy": "21",
+      "name": "向下橋",
+      "expected": true,
+      "actions": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 0,
+            "y": 3,
+            "dir": 0
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 2,
+            "y": 1,
+            "dir": 1
+          }
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 1,
+            "y": 3,
+            "dir": 0
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 3,
+            "y": 1,
+            "dir": 1
+          }
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "C37",
+        "versionId": "C37-1",
+        "academyId": "21",
+        "mode": "deposit",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "tick": 5,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          1
+        ],
+        "anchors": [
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "previous": [
+          {
+            "x": 1,
+            "y": 3,
+            "dir": 0
+          },
+          {
+            "x": 3,
+            "y": 1,
+            "dir": 1
+          }
+        ],
+        "remaining": [
+          1,
+          1
+        ],
+        "budget": null,
+        "particles": [],
+        "deposits": {
+          "2,2": 2,
+          "2,3": 1,
+          "3,3": 2
+        },
+        "heldCount": 0,
+        "visitedGate": false,
+        "feedback": "兩座厚殼與一段連橋已成形！",
+        "junction": [
+          {
+            "x": 3,
+            "y": 3,
+            "arrival": 2
+          }
+        ]
+      }
+    },
+    {
+      "academy": "21",
+      "name": "超厚反例",
+      "expected": false,
+      "actions": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "C37",
+        "versionId": "C37-1",
+        "academyId": "21",
+        "mode": "deposit",
+        "status": "complete",
+        "result": {
+          "success": false
+        },
+        "tick": 3,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          1
+        ],
+        "anchors": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "previous": [
+          {
+            "x": 0,
+            "y": 2,
+            "dir": 0
+          },
+          {
+            "x": 2,
+            "y": 0,
+            "dir": 1
+          }
+        ],
+        "remaining": [
+          3,
+          3
+        ],
+        "budget": null,
+        "particles": [],
+        "deposits": {
+          "2,2": 3
+        },
+        "heldCount": 0,
+        "visitedGate": false,
+        "feedback": "殼長錯地方或超厚，不能拆回試液。請免費重試。",
+        "junction": [
+          {
+            "x": 2,
+            "y": 2,
+            "arrival": 2
+          }
+        ]
+      }
+    },
+    {
+      "academy": "22",
+      "name": "下灣回港",
+      "expected": true,
+      "actions": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 3,
+            "y": 0,
+            "dir": 1
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 0,
+            "y": 3,
+            "dir": 0
+          }
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 3,
+            "y": 4,
+            "dir": 0
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 0,
+            "y": 4,
+            "dir": 0
+          }
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "C37",
+        "versionId": "C37-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "tick": 3,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": 4
+          }
+        ],
+        "previous": [
+          {
+            "x": 3,
+            "y": 4,
+            "dir": 0
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "dir": 0
+          }
+        ],
+        "remaining": [
+          3,
+          3
+        ],
+        "budget": 1,
+        "particles": [
+          {
+            "id": 0,
+            "x": 5,
+            "y": 4,
+            "held": false,
+            "trace": [
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 3
+              },
+              {
+                "x": 4,
+                "y": 4
+              }
+            ],
+            "combined": true
+          }
+        ],
+        "deposits": {},
+        "heldCount": 0,
+        "visitedGate": true,
+        "feedback": "小舟經過水門，安全返港！",
+        "junction": {
+          "both": 1,
+          "cancel": 0,
+          "split": 0,
+          "moved": 1,
+          "singles": 0
+        }
+      }
+    },
+    {
+      "academy": "22",
+      "name": "橫灣回港",
+      "expected": true,
+      "actions": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 2,
+            "y": 3,
+            "dir": 0
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 0,
+            "y": 3,
+            "dir": 0
+          }
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 4,
+            "y": 0,
+            "dir": 1
+          }
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "C37",
+        "versionId": "C37-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "tick": 3,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          1,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 3
+          }
+        ],
+        "previous": [
+          {
+            "x": 4,
+            "y": 0,
+            "dir": 1
+          },
+          {
+            "x": 0,
+            "y": 3,
+            "dir": 0
+          }
+        ],
+        "remaining": [
+          3,
+          3
+        ],
+        "budget": 2,
+        "particles": [
+          {
+            "id": 0,
+            "x": 5,
+            "y": 4,
+            "held": false,
+            "trace": [
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 3
+              },
+              {
+                "x": 4,
+                "y": 3
+              }
+            ],
+            "combined": true
+          }
+        ],
+        "deposits": {},
+        "heldCount": 0,
+        "visitedGate": true,
+        "feedback": "小舟經過水門，安全返港！",
+        "junction": {
+          "both": 1,
+          "cancel": 0,
+          "split": 0,
+          "moved": 1,
+          "singles": 0
+        }
+      }
+    },
+    {
+      "academy": "22",
+      "name": "單股與盲目重播耗盡",
+      "expected": false,
+      "actions": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "C37",
+        "versionId": "C37-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "complete",
+        "result": {
+          "success": false
+        },
+        "tick": 6,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          1,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "previous": [
+          {
+            "x": 2,
+            "y": 0,
+            "dir": 1
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "dir": 0
+          }
+        ],
+        "remaining": [
+          0,
+          0
+        ],
+        "budget": 5,
+        "particles": [
+          {
+            "id": 0,
+            "x": 3,
+            "y": 3,
+            "held": false,
+            "trace": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "deposits": {},
+        "heldCount": 0,
+        "visitedGate": true,
+        "feedback": "已用完本局的料量，仍未達成目的，請免費重試。",
+        "junction": {
+          "both": 0,
+          "cancel": 0,
+          "split": 0,
+          "moved": 0,
+          "singles": 0
+        }
+      }
+    },
+    {
+      "academy": "07",
+      "name": "下風位合推",
+      "expected": true,
+      "actions": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 2,
+            "y": 2,
+            "dir": 3
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 4,
+            "y": 2,
+            "dir": 3
+          }
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "C37",
+        "versionId": "C37-2",
+        "academyId": "07",
+        "mode": "wind",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "tick": 4,
+        "maxTicks": 4,
+        "selected": 0,
+        "dirs": [
+          3,
+          3
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "previous": [
+          {
+            "x": 2,
+            "y": 2,
+            "dir": 3
+          },
+          {
+            "x": 4,
+            "y": 2,
+            "dir": 3
+          }
+        ],
+        "remaining": [
+          0,
+          0
+        ],
+        "budget": 2,
+        "particles": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 1,
+            "held": true,
+            "combined": false,
+            "trace": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "x": 0,
+            "y": 2,
+            "held": true,
+            "combined": false,
+            "trace": [
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 2,
+            "held": true,
+            "combined": false,
+            "trace": [
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 1,
+            "held": true,
+            "combined": false,
+            "trace": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 0,
+            "held": true,
+            "combined": true,
+            "trace": [
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "deposits": {},
+        "heldCount": 5,
+        "visitedGate": false,
+        "feedback": "五枚糕屑都分送正確，脆片完整！",
+        "junction": {
+          "both": 1,
+          "cancel": 0,
+          "split": 0,
+          "moved": 1,
+          "singles": 0
+        }
+      }
+    },
+    {
+      "academy": "07",
+      "name": "上風位合推",
+      "expected": true,
+      "actions": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 2,
+            "y": 1,
+            "dir": 3
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 4,
+            "y": 1,
+            "dir": 3
+          }
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "C37",
+        "versionId": "C37-2",
+        "academyId": "07",
+        "mode": "wind",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "tick": 4,
+        "maxTicks": 4,
+        "selected": 0,
+        "dirs": [
+          3,
+          3
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "previous": [
+          {
+            "x": 2,
+            "y": 1,
+            "dir": 3
+          },
+          {
+            "x": 4,
+            "y": 1,
+            "dir": 3
+          }
+        ],
+        "remaining": [
+          0,
+          0
+        ],
+        "budget": 2,
+        "particles": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 1,
+            "held": true,
+            "combined": false,
+            "trace": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "x": 0,
+            "y": 2,
+            "held": true,
+            "combined": false,
+            "trace": [
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 2,
+            "held": true,
+            "combined": false,
+            "trace": [
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 1,
+            "held": true,
+            "combined": false,
+            "trace": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 0,
+            "held": true,
+            "combined": true,
+            "trace": [
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          }
+        ],
+        "deposits": {},
+        "heldCount": 5,
+        "visitedGate": false,
+        "feedback": "五枚糕屑都分送正確，脆片完整！",
+        "junction": {
+          "both": 1,
+          "cancel": 0,
+          "split": 0,
+          "moved": 1,
+          "singles": 0
+        }
+      }
+    },
+    {
+      "academy": "07",
+      "name": "反向先錯盤",
+      "expected": false,
+      "actions": [
+        {
+          "type": "configure",
+          "source": 0,
+          "config": {
+            "x": 1,
+            "y": 2,
+            "dir": 0
+          }
+        },
+        {
+          "type": "configure",
+          "source": 1,
+          "config": {
+            "x": 5,
+            "y": 2,
+            "dir": 2
+          }
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "C37",
+        "versionId": "C37-2",
+        "academyId": "07",
+        "mode": "wind",
+        "status": "complete",
+        "result": {
+          "success": false
+        },
+        "tick": 4,
+        "maxTicks": 4,
+        "selected": 0,
+        "dirs": [
+          0,
+          2
+        ],
+        "anchors": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 5,
+            "y": 2
+          }
+        ],
+        "previous": [
+          {
+            "x": 1,
+            "y": 2,
+            "dir": 0
+          },
+          {
+            "x": 5,
+            "y": 2,
+            "dir": 2
+          }
+        ],
+        "remaining": [
+          0,
+          0
+        ],
+        "budget": 2,
+        "particles": [
+          {
+            "id": 0,
+            "x": 3,
+            "y": 1,
+            "held": false,
+            "combined": false,
+            "trace": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "x": 3,
+            "y": 2,
+            "held": false,
+            "combined": false,
+            "trace": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 2,
+            "held": false,
+            "combined": false,
+            "trace": [
+              {
+                "x": 4,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "y": 1,
+            "held": false,
+            "combined": false,
+            "trace": [
+              {
+                "x": 5,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 2,
+            "held": false,
+            "combined": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "heldCount": 0,
+        "visitedGate": false,
+        "feedback": "已用完本局的料量，仍未達成目的，請免費重試。",
+        "junction": {
+          "both": 3,
+          "cancel": 3,
+          "split": 0,
+          "moved": 0,
+          "singles": 0
+        }
+      }
+    },
+    {
+      "academy": "35",
+      "name": "左先掛",
+      "expected": true,
+      "actions": [
+        {
+          "type": "pull",
+          "side": "left",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "right",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "left",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "right",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "right",
+          "delta": -1
+        },
+        {
+          "type": "lock"
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-1",
+        "academyId": "35",
+        "mode": "ears",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "left": 1,
+        "right": 1,
+        "lock": true,
+        "hooks": [
+          true,
+          true
+        ],
+        "values": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "limits": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "moves": 5,
+        "feedback": "兩環都掛上，中央橫桿已安全固定！"
+      }
+    },
+    {
+      "academy": "35",
+      "name": "右先掛",
+      "expected": true,
+      "actions": [
+        {
+          "type": "pull",
+          "side": "right",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "left",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "right",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "left",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "left",
+          "delta": -1
+        },
+        {
+          "type": "lock"
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-1",
+        "academyId": "35",
+        "mode": "ears",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "left": 1,
+        "right": 1,
+        "lock": true,
+        "hooks": [
+          true,
+          true
+        ],
+        "values": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "limits": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "moves": 5,
+        "feedback": "兩環都掛上，中央橫桿已安全固定！"
+      }
+    },
+    {
+      "academy": "35",
+      "name": "空鎖無法完成",
+      "actions": [
+        {
+          "type": "lock"
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-1",
+        "academyId": "35",
+        "mode": "ears",
+        "status": "active",
+        "result": null,
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "hooks": [
+          false,
+          false
+        ],
+        "values": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "limits": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "moves": 0,
+        "feedback": "支點尚未穩住：需要兩環都掛好、左右平衡，且留有安全餘繩。"
+      }
+    },
+    {
+      "academy": "35",
+      "name": "過拉掉扣",
+      "actions": [
+        {
+          "type": "pull",
+          "side": "left",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "right",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "left",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "right",
+          "delta": 1
+        },
+        {
+          "type": "pull",
+          "side": "right",
+          "delta": 1
+        },
+        {
+          "type": "lock"
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-1",
+        "academyId": "35",
+        "mode": "ears",
+        "status": "active",
+        "result": null,
+        "left": 0,
+        "right": 3,
+        "lock": false,
+        "hooks": [
+          false,
+          true
+        ],
+        "values": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "limits": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "moves": 5,
+        "feedback": "支點尚未穩住：需要兩環都掛好、左右平衡，且留有安全餘繩。"
+      }
+    },
+    {
+      "academy": "23",
+      "name": "先開左棚",
+      "expected": true,
+      "actions": [
+        {
+          "type": "edge",
+          "index": 0,
+          "delta": 1
+        },
+        {
+          "type": "edge",
+          "index": 1,
+          "delta": -1
+        },
+        {
+          "type": "edge",
+          "index": 2,
+          "delta": -1
+        },
+        {
+          "type": "edge",
+          "index": 1,
+          "delta": -1
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-2",
+        "academyId": "23",
+        "mode": "awning",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "hooks": [
+          false,
+          false
+        ],
+        "values": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "limits": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "moves": 4,
+        "feedback": "兩杯有棚遮雨，兩條走道都保持暢通！"
+      }
+    },
+    {
+      "academy": "23",
+      "name": "先讓路",
+      "expected": true,
+      "actions": [
+        {
+          "type": "edge",
+          "index": 1,
+          "delta": -1
+        },
+        {
+          "type": "edge",
+          "index": 0,
+          "delta": 1
+        },
+        {
+          "type": "edge",
+          "index": 2,
+          "delta": -1
+        },
+        {
+          "type": "edge",
+          "index": 1,
+          "delta": -1
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-2",
+        "academyId": "23",
+        "mode": "awning",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "hooks": [
+          false,
+          false
+        ],
+        "values": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "limits": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "moves": 4,
+        "feedback": "兩杯有棚遮雨，兩條走道都保持暢通！"
+      }
+    },
+    {
+      "academy": "23",
+      "name": "限位阻擋",
+      "actions": [
+        {
+          "type": "edge",
+          "index": 0,
+          "delta": 1
+        },
+        {
+          "type": "edge",
+          "index": 0,
+          "delta": 1
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-2",
+        "academyId": "23",
+        "mode": "awning",
+        "status": "active",
+        "result": null,
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "hooks": [
+          false,
+          false
+        ],
+        "values": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "limits": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "moves": 1,
+        "feedback": "有一端已碰到限位，連桿兩端都沒有動。"
+      }
+    },
+    {
+      "academy": "09",
+      "name": "先捲回",
+      "expected": true,
+      "actions": [
+        {
+          "type": "edge",
+          "index": 1,
+          "delta": 1
+        },
+        {
+          "type": "edge",
+          "index": 0,
+          "delta": -1
+        },
+        {
+          "type": "edge",
+          "index": 2,
+          "delta": 1
+        },
+        {
+          "type": "edge",
+          "index": 1,
+          "delta": 1
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-2",
+        "academyId": "09",
+        "mode": "finger",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "hooks": [
+          false,
+          false
+        ],
+        "values": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "limits": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "moves": 4,
+        "feedback": "兩枚印模壓好，兩條留白都保持露出！"
+      }
+    },
+    {
+      "academy": "09",
+      "name": "先推右索",
+      "expected": true,
+      "actions": [
+        {
+          "type": "edge",
+          "index": 1,
+          "delta": 1
+        },
+        {
+          "type": "edge",
+          "index": 2,
+          "delta": 1
+        },
+        {
+          "type": "edge",
+          "index": 0,
+          "delta": -1
+        },
+        {
+          "type": "edge",
+          "index": 1,
+          "delta": 1
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-2",
+        "academyId": "09",
+        "mode": "finger",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "hooks": [
+          false,
+          false
+        ],
+        "values": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "limits": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "moves": 4,
+        "feedback": "兩枚印模壓好，兩條留白都保持露出！"
+      }
+    },
+    {
+      "academy": "09",
+      "name": "短扣阻擋",
+      "actions": [
+        {
+          "type": "edge",
+          "index": 2,
+          "delta": 1
+        }
+      ],
+      "final": {
+        "id": "C38",
+        "versionId": "C38-2",
+        "academyId": "09",
+        "mode": "finger",
+        "status": "active",
+        "result": null,
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "hooks": [
+          false,
+          false
+        ],
+        "values": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "limits": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "moves": 0,
+        "feedback": "有一端已碰到限位，連桿兩端都沒有動。"
+      }
+    }
+  ]
+}

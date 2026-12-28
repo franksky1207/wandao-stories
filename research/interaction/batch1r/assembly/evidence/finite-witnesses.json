@@ -1,0 +1,673 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "key": "C32-1:01",
+      "success": [
+        {
+          "status": "success",
+          "energy": 3,
+          "swaps": 0,
+          "cargo": [
+            "A",
+            "B"
+          ],
+          "history": [
+            {
+              "edge": "S-A",
+              "parts": {
+                "drive": "skid"
+              },
+              "cost": 2
+            },
+            {
+              "edge": "A-B",
+              "parts": {
+                "drive": "tail"
+              },
+              "cost": 1
+            },
+            {
+              "edge": "B-G",
+              "parts": {
+                "drive": "skid"
+              },
+              "cost": 2
+            }
+          ]
+        },
+        {
+          "status": "success",
+          "energy": 0,
+          "swaps": 0,
+          "cargo": [
+            "B",
+            "A"
+          ],
+          "history": [
+            {
+              "edge": "S-B",
+              "parts": {
+                "drive": "wing"
+              },
+              "cost": 3
+            },
+            {
+              "edge": "B-A",
+              "parts": {
+                "drive": "skid"
+              },
+              "cost": 2
+            },
+            {
+              "edge": "A-G",
+              "parts": {
+                "drive": "wing"
+              },
+              "cost": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "C32-1:20",
+      "success": [
+        {
+          "status": "success",
+          "energy": 0,
+          "swaps": 0,
+          "cargo": [
+            "A",
+            "B"
+          ],
+          "history": [
+            {
+              "edge": "S-A",
+              "parts": {
+                "drive": "wheel",
+                "stem": "low"
+              },
+              "cost": 3
+            },
+            {
+              "edge": "A-B",
+              "parts": {
+                "drive": "feet",
+                "stem": "low"
+              },
+              "cost": 2
+            },
+            {
+              "edge": "B-G",
+              "parts": {
+                "drive": "wheel",
+                "stem": "high"
+              },
+              "cost": 3
+            }
+          ]
+        },
+        {
+          "status": "success",
+          "energy": 1,
+          "swaps": 0,
+          "cargo": [
+            "B",
+            "A"
+          ],
+          "history": [
+            {
+              "edge": "S-B-short",
+              "parts": {
+                "drive": "rock",
+                "stem": "low"
+              },
+              "cost": 1
+            },
+            {
+              "edge": "B-A",
+              "parts": {
+                "drive": "wheel",
+                "stem": "low"
+              },
+              "cost": 3
+            },
+            {
+              "edge": "A-G",
+              "parts": {
+                "drive": "wheel",
+                "stem": "high"
+              },
+              "cost": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "C32-2:40",
+      "success": [
+        {
+          "machines": [
+            {
+              "parts": {
+                "hood": "circle"
+              },
+              "control": 0
+            },
+            {
+              "parts": {
+                "adapter": "ring",
+                "hood": "square"
+              },
+              "control": 50
+            },
+            {
+              "parts": {
+                "adapter": "ring",
+                "hood": "tilt"
+              },
+              "control": 25
+            }
+          ]
+        },
+        {
+          "machines": [
+            {
+              "parts": {
+                "hood": "circle"
+              },
+              "control": 0
+            },
+            {
+              "parts": {
+                "adapter": "ring",
+                "hood": "tilt"
+              },
+              "control": 75
+            },
+            {
+              "parts": {
+                "adapter": "ring",
+                "hood": "square"
+              },
+              "control": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "C32-2:32",
+      "success": [
+        {
+          "machines": [
+            {
+              "parts": {
+                "hinge": "flat",
+                "strike": "wood",
+                "pad": "thin"
+              },
+              "control": 100
+            },
+            {
+              "parts": {
+                "hinge": "deep",
+                "strike": "brass"
+              },
+              "control": 100
+            },
+            {
+              "parts": {
+                "hinge": "deep",
+                "strike": "brass"
+              },
+              "control": 50
+            }
+          ]
+        },
+        {
+          "machines": [
+            {
+              "parts": {
+                "hinge": "deep",
+                "strike": "wood",
+                "pad": "thick"
+              },
+              "control": 100
+            },
+            {
+              "parts": {
+                "hinge": "deep",
+                "strike": "brass"
+              },
+              "control": 100
+            },
+            {
+              "parts": {
+                "hinge": "flat",
+                "strike": "brass"
+              },
+              "control": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "C31-1:01",
+      "success": [
+        {
+          "events": [
+            {
+              "beat": 1,
+              "type": "take",
+              "actor": 0
+            },
+            {
+              "beat": 2,
+              "type": "bow",
+              "actor": 0
+            },
+            {
+              "beat": 3,
+              "type": "take",
+              "actor": 1
+            },
+            {
+              "beat": 4,
+              "type": "confetti",
+              "actor": 1
+            },
+            {
+              "beat": 5,
+              "type": "take",
+              "actor": 2
+            },
+            {
+              "beat": 6,
+              "type": "bow",
+              "actor": 2
+            }
+          ],
+          "coverage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "drinks": [],
+          "turns": 0,
+          "performers": [
+            0,
+            1,
+            2
+          ],
+          "errors": []
+        },
+        {
+          "events": [
+            {
+              "beat": 1,
+              "type": "take",
+              "actor": 1
+            },
+            {
+              "beat": 2,
+              "type": "bow",
+              "actor": 1
+            },
+            {
+              "beat": 3,
+              "type": "take",
+              "actor": 2
+            },
+            {
+              "beat": 4,
+              "type": "bow",
+              "actor": 2
+            },
+            {
+              "beat": 5,
+              "type": "take",
+              "actor": 0
+            },
+            {
+              "beat": 6,
+              "type": "confetti",
+              "actor": 0
+            }
+          ],
+          "coverage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "drinks": [],
+          "turns": 0,
+          "performers": [
+            1,
+            2,
+            0
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "C31-1:20",
+      "success": [
+        {
+          "events": [
+            {
+              "beat": 1,
+              "type": "take",
+              "actor": 1
+            },
+            {
+              "beat": 2,
+              "type": "hide",
+              "actor": 1,
+              "side": "center"
+            },
+            {
+              "beat": 3,
+              "type": "open",
+              "actor": 0
+            },
+            {
+              "beat": 4,
+              "type": "take",
+              "actor": 2
+            },
+            {
+              "beat": 5,
+              "type": "hide",
+              "actor": 2,
+              "side": "side"
+            },
+            {
+              "beat": 6,
+              "type": "close",
+              "actor": 0
+            }
+          ],
+          "coverage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "drinks": [],
+          "turns": 0,
+          "performers": [],
+          "errors": []
+        },
+        {
+          "events": [
+            {
+              "beat": 1,
+              "type": "open",
+              "actor": 0
+            },
+            {
+              "beat": 2,
+              "type": "take",
+              "actor": 1
+            },
+            {
+              "beat": 3,
+              "type": "hide",
+              "actor": 1,
+              "side": "side"
+            },
+            {
+              "beat": 4,
+              "type": "close",
+              "actor": 0
+            },
+            {
+              "beat": 5,
+              "type": "take",
+              "actor": 2
+            },
+            {
+              "beat": 6,
+              "type": "hide",
+              "actor": 2,
+              "side": "center"
+            }
+          ],
+          "coverage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "drinks": [],
+          "turns": 0,
+          "performers": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "C31-2:03",
+      "success": [
+        {
+          "events": [
+            {
+              "beat": 1,
+              "type": "sit",
+              "actor": 0
+            },
+            {
+              "beat": 1,
+              "type": "tea",
+              "actor": 1
+            },
+            {
+              "beat": 2,
+              "type": "offer",
+              "actor": 1
+            },
+            {
+              "beat": 3,
+              "type": "drink",
+              "actor": 0
+            },
+            {
+              "beat": 4,
+              "type": "leave",
+              "actor": 0
+            },
+            {
+              "beat": 4,
+              "type": "sit",
+              "actor": 1
+            },
+            {
+              "beat": 5,
+              "type": "offer",
+              "actor": 0
+            },
+            {
+              "beat": 5,
+              "type": "drink",
+              "actor": 1
+            },
+            {
+              "beat": 6,
+              "type": "leave",
+              "actor": 1
+            }
+          ],
+          "coverage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "drinks": [
+            0,
+            1
+          ],
+          "turns": 0,
+          "performers": [],
+          "errors": []
+        },
+        {
+          "events": [
+            {
+              "beat": 1,
+              "type": "tea",
+              "actor": 0
+            },
+            {
+              "beat": 1,
+              "type": "sit",
+              "actor": 1
+            },
+            {
+              "beat": 2,
+              "type": "offer",
+              "actor": 0
+            },
+            {
+              "beat": 2,
+              "type": "drink",
+              "actor": 1
+            },
+            {
+              "beat": 3,
+              "type": "leave",
+              "actor": 1
+            },
+            {
+              "beat": 4,
+              "type": "sit",
+              "actor": 0
+            },
+            {
+              "beat": 4,
+              "type": "offer",
+              "actor": 1
+            },
+            {
+              "beat": 5,
+              "type": "drink",
+              "actor": 0
+            },
+            {
+              "beat": 6,
+              "type": "leave",
+              "actor": 0
+            }
+          ],
+          "coverage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "drinks": [
+            1,
+            0
+          ],
+          "turns": 0,
+          "performers": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "C31-2:40",
+      "success": [
+        {
+          "events": [
+            {
+              "beat": 1,
+              "type": "turn",
+              "actor": 0,
+              "dir": -1
+            },
+            {
+              "beat": 1,
+              "type": "turn",
+              "actor": 1,
+              "dir": -1
+            },
+            {
+              "beat": 3,
+              "type": "turn",
+              "actor": 2,
+              "dir": 1
+            },
+            {
+              "beat": 4,
+              "type": "turn",
+              "actor": 1,
+              "dir": 1
+            }
+          ],
+          "coverage": [
+            6,
+            3,
+            3,
+            6
+          ],
+          "drinks": [],
+          "turns": 4,
+          "performers": [],
+          "errors": []
+        },
+        {
+          "events": [
+            {
+              "beat": 1,
+              "type": "turn",
+              "actor": 0,
+              "dir": -1
+            },
+            {
+              "beat": 1,
+              "type": "turn",
+              "actor": 1,
+              "dir": -1
+            },
+            {
+              "beat": 3,
+              "type": "turn",
+              "actor": 2,
+              "dir": 1
+            },
+            {
+              "beat": 4,
+              "type": "turn",
+              "actor": 1,
+              "dir": 1
+            },
+            {
+              "beat": 6,
+              "type": "turn",
+              "actor": 0,
+              "dir": 0
+            }
+          ],
+          "coverage": [
+            6,
+            4,
+            3,
+            6
+          ],
+          "drinks": [],
+          "turns": 5,
+          "performers": [],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

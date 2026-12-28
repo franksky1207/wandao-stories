@@ -817,7 +817,7 @@ export function evaluatePipe(f,tiles){
 export function createGridPrototype(key){
   const f=getFixture(key),lamp=key.startsWith('C14');
   return {
-    kind:lamp?'lamp':'pipe',canPause:true,
+    kind:'challenge',canPause:true,
     initial:()=>({key,fixture:f,cells:lamp?clone(f.initial):null,tiles:lamp?null:clone(f.tiles),moves:0,result:null}),
     reduce(s,a){
       if(a.type!=='tile')return s;

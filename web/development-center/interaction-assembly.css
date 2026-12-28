@@ -39,3 +39,55 @@
 .ig-assembly .ia-action{padding:6px 8px;flex:1 1 80px;font-size:.75rem;min-height:33px}
 @media(max-width:640px){.ig-assembly{gap:6px}.ig-assembly .ia-header{padding:7px 9px}.ig-assembly .ia-description{font-size:.77rem;padding:6px 8px}.ig-assembly .ia-controls{padding:6px;gap:7px}.ig-assembly .ia-slots{gap:5px;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.ig-assembly .ia-slot{padding:6px}.ig-assembly .ia-cells{grid-template-columns:repeat(3,minmax(0,1fr))}.ig-assembly .ia-cell{min-height:34px}.ig-assembly .ia-action{flex-basis:70px;font-size:.71rem}.ig-assembly .ia-part{min-height:39px;flex-basis:52px;font-size:.71rem}.ig-assembly .ia-sigil{width:21px;height:21px;font-size:.85rem}.ig-assembly .ia-feedback{font-size:.76rem;padding:5px 7px}.ig-assembly .ia-toolbar button,.ig-assembly .ia-foot button{min-height:35px}}
 @media(prefers-reduced-motion:reduce){.ig-assembly button{transition:none}}
+/* 1R-A: real device and stage challenges. Keep objectives and controls readable without technical menus. */
+.ig-assembly .ia-rules{padding:7px 10px;background:#2e374c;border-left:3px solid #c99b64;border-radius:6px;font-size:.82rem;line-height:1.5;color:#f6e6c5}
+.ig-assembly .ia-rules summary{cursor:pointer;font-weight:800;color:#f2d39a}
+.ig-assembly .ia-rule-text{margin-top:6px;display:block}
+.ig-assembly .ia-rule-text b{color:#ffdf95}
+.ig-assembly .ia-status{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.ig-assembly .ia-status span{background:linear-gradient(125deg,#324b50,#28354a);border:1px solid #7eac9e;border-radius:9px;padding:6px 8px;color:#e0f9e1;font-size:.82rem;font-weight:750}
+.ig-assembly .ia-feedback[data-type="failure"]{border-color:#eb9c92;background:#4d3040;color:#fff0df}
+.ig-assembly .ia-feedback[data-type="success"]{border-color:#b4e0ae;background:#274f45;color:#ebffe0}
+.ig-assembly .ia-route-tray{display:grid;gap:6px}
+.ig-assembly .ia-route-tray strong,.ig-assembly .ia-stock strong{font-size:.85rem;color:#ffe4af}
+.ig-assembly .ia-route-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:6px}
+.ig-assembly .ia-route-button{display:flex;flex-direction:column;gap:5px;justify-content:center;text-align:left;min-height:55px;padding:9px 10px;border-color:#ba996c;background:linear-gradient(135deg,#4f6165,#354154)}
+.ig-assembly .ia-route-button small,.ig-assembly .ia-machine small{font-weight:500;color:#f1dbb0;font-size:.72rem;line-height:1.35}
+.ig-assembly .ia-board-note{font-size:.82rem;color:#d7e6d6;line-height:1.45;background:#172d3c;padding:7px 9px;border-radius:6px;border:1px solid #647f84}
+.ig-assembly .ia-machine-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ig-assembly .ia-machine{min-height:90px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px;min-width:0;background:linear-gradient(140deg,#455971,#333f50)}
+.ig-assembly .ia-machine span{font-size:.72rem;overflow-wrap:anywhere;line-height:1.35}
+.ig-assembly .ia-rays{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.ig-assembly .ia-rays i{font:600 .58rem/1.5 inherit;font-style:normal;text-align:center;background:#d7b56c;color:#22242f;border-radius:3px;overflow:hidden}
+.ig-assembly .ia-rays i.dark{background:#24334d;color:#cfd8e7;border:1px solid #78869b}
+.ig-assembly .ia-stock{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:.75rem}
+.ig-assembly .ia-stock span{padding:4px 6px;border:1px solid #8f998c;border-radius:5px;background:#314746}
+.ig-assembly .ia-stock b{color:#d9f3c8}
+.ig-assembly .ia-windows span{display:flex;flex-direction:column;align-items:center;gap:2px;background:#35495b;border:1px solid #617789;border-radius:5px;padding:4px 2px;font-size:.69rem;min-width:0;overflow-wrap:anywhere;text-align:center}
+.ig-assembly .ia-windows b{color:#e7cd94}
+.ig-assembly .ia-cell[data-current="1"]{outline:3px solid #80c8b0;outline-offset:-1px}
+.ig-assembly .ia-action,.ig-assembly .ia-cell,.ig-assembly .ia-remove{min-height:44px}
+@media(max-width:640px){
+ .ig-assembly .ia-machine-list{grid-template-columns:1fr}
+ .ig-assembly .ia-machine{min-height:58px;display:grid;grid-template-columns:minmax(72px,1fr) minmax(100px,1.2fr);align-items:center;gap:4px;padding:6px}
+ .ig-assembly .ia-machine small{grid-column:1/-1}
+ .ig-assembly .ia-rules{font-size:.77rem}
+ .ig-assembly .ia-route-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ig-assembly .ia-route-button{padding:7px;min-height:58px;font-size:.75rem}
+ .ig-assembly .ia-status span{font-size:.72rem;padding:5px}
+}
+.ig-assembly .ia-rain-cell svg{display:block;width:100%;height:auto;min-height:19px;background:#202e43;border-radius:4px}
+@media(max-height:500px) and (min-width:700px) and (max-width:950px){
+ .ig-assembly{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start;gap:7px}
+ .ig-assembly .ia-header,.ig-assembly .ia-rules{grid-column:1/-1}
+ .ig-assembly .ia-stage{grid-column:1;grid-row:3}
+ .ig-assembly .ia-status{grid-column:1;grid-row:4}
+ .ig-assembly .ia-feedback{grid-column:1;grid-row:5}
+ .ig-assembly .ia-controls{grid-column:2;grid-row:3/6;min-width:0}
+ .ig-assembly .ia-foot{grid-column:1/-1}
+ .ig-assembly .ia-cells{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ig-assembly .ia-machine-list{grid-template-columns:1fr}
+ .ig-assembly .ia-machine{min-height:58px;display:grid;grid-template-columns:minmax(70px,1fr) minmax(100px,1.2fr);gap:5px}
+ .ig-assembly .ia-machine small{grid-column:1/-1}
+ .ig-assembly .ia-route-options{grid-template-columns:1fr}
+}

@@ -1,5 +1,5 @@
 /**
- * Four isolated batch-0 interface exemplars. None is a formal story, question-bank,
+ * Three isolated interface exemplars for the current stage categories. None is a formal story, question-bank,
  * production version implementation or claim of a finished core gameplay.
  */
 export const quizFixture = Object.freeze([
@@ -68,18 +68,6 @@ export function createQuizPrototype(bank, random=Math.random) {
   });
 }
 export const quizPrototype = createQuizPrototype(quizFixture);
-
-export const participationPrototype = Object.freeze({
-  kind: 'participation',
-  initial: () => ({ actions: 0, intensity: 0, result: null }),
-  reduce(state, action) {
-    // The fixture's interactive intensity is feedback ONLY, never a qualification.
-    if (action.type === 'interact') return { ...state,
-      actions: state.actions + 1, intensity: (state.intensity + 1) % 4 };
-    if (action.type === 'finish') return { ...state, status: 'complete', result: { success: true } };
-    return state;
-  },
-});
 
 const target = Object.freeze([true,false,true,false,true,false,true,false,true]);
 export const challengePrototype = Object.freeze({

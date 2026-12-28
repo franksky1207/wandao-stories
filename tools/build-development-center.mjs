@@ -59,32 +59,18 @@ async function copyRuntime(rel){
 if(['AV4','HORDE','CONTEST'].includes(stage))await copyRuntime('web/development-center/index.html');
 else for(const rel of ['web/development-center','src/battle','src/audio','src/shared','src/game'])await copyTree(rel);
 await stat(path.join(out,'web/development-center/index.html'));
-// Batch 0 interaction prototype is additive to the existing CONTEST release.
+// Single formal interaction authority + executable descriptor registry.
+// Publish a minimal projection; M11, witness paths, research and fixtures with solutions stay out.
 if(codeFiles.has('web/development-center/interaction-workshop.mjs')){
  const catalogue=JSON.parse(await readFile(path.join(ROOT,'src/interaction/catalogue.json'),'utf8'));
- const rows=catalogue.playgrounds,ids=new Set(rows.map(r=>r.id)),versions=rows.flatMap(r=>r.versions);
- if(rows.length!==49||ids.size!==49||versions.length!==110||new Set(versions.map(v=>v.id)).size!==110||rows.filter(r=>r.category==='challenge').length!==27||rows.filter(r=>r.category==='participation').length!==21||rows.filter(r=>r.category==='quiz').length!==1)throw Error('Interaction catalogue source mismatch');
- await put('src/interaction/catalogue.json',{schemaVersion:catalogue.schemaVersion,playgrounds:rows.map(r=>({id:r.id,name:r.name,batch:r.batch,category:r.category,status:r.status,applicableAcademies:r.applicableAcademies,versions:r.versions.map(v=>({id:v.id,name:v.name}))}))});
- if(codeFiles.has('src/interaction/quiz/batch1-quiz.mjs')){
-   const modules=['challenge/batch1-grid','challenge/batch1-realtime','participation/batch1-assembly','participation/batch1-spatial','participation/batch1-flow'];
-   const descriptors=(await Promise.all(modules.map(p=>import(new URL('../src/interaction/'+p+'.mjs',import.meta.url).href)))).flatMap(m=>m.games);
-   const required=new Set(['C14','C05','C08','C17','P05','P04','P18','P10','P12','P20']);
-   const seen=new Set();let versionCount=0,pairs=0;
-   for(const g of descriptors){
-     const row=rows.find(r=>r.id===g.id);
-     if(!required.has(g.id)||seen.has(g.id)||!row||row.name!==g.name||row.status!=='batch1-representative-prototype'||typeof g.mount!=='function'||!g.versions?.length)throw Error('Batch1 prototype mismatch '+g.id);
-     seen.add(g.id);const vv=new Set(),aa=new Set();
-     for(const v of g.versions){
-       if(vv.has(v.id)||!row.versions.some(r=>r.id===v.id&&r.name===v.name)||!v.themes?.length)throw Error('Batch1 formal version mismatch '+v.id);vv.add(v.id);versionCount++;
-       for(const a of v.themes){if(!row.applicableAcademies.includes(a.academyId)||typeof a.label!=='string')throw Error('Batch1 natural academy mismatch '+g.id+':'+a.academyId);aa.add(a.academyId);pairs++;}
-     }
-     if(aa.size<2)throw Error('Batch1 requires two natural academy examples '+g.id);
-   }
-   const {quizThemes}=await import(new URL('../src/interaction/quiz/batch1-quiz.mjs',import.meta.url).href);
-   if(seen.size!==10||quizThemes.length!==2)throw Error('Batch1 exact coverage expected');
-   interactionReleaseSummary={prototypeCount:11,interactiveVersions:versionCount,versionAcademyPairs:pairs,quizTestAcademies:quizThemes.map(t=>t.academyId),formalRoster:49,formalInteractiveVersions:110,status:'第1批代表原型；非正式關卡題庫或全部適用院驗收' };
- }
-
+ const {verifySourceStatus,publicCatalogue}=await import(new URL('../src/interaction/registry.mjs',import.meta.url).href);
+ const verified=verifySourceStatus(catalogue);
+ const required=new Set(['C05','C08','C14','C17','C31','C32','C37','C38','C40','C42','C44','C57','C66']);
+ const actual=new Set(verified.versionPairs.map(key=>key.split('-')[0]));
+ if(required.size!==actual.size||[...required].some(id=>!actual.has(id))||verified.quizAcademies.length!==2)throw Error('第1R批公開可玩名冊未完整接線');
+ if([...codeFiles].some(p=>p.startsWith('src/interaction/participation/')))throw Error('已退役參與型模組不可發布');
+ await put('src/interaction/catalogue.json',publicCatalogue(catalogue));
+ interactionReleaseSummary={prototypeCount:verified.coreCount+1,interactiveVersions:verified.implementedVersions,versionAcademyPairs:verified.versionAcademyPairs,quizTestAcademies:verified.quizAcademies,formalRoster:71,formalInteractiveVersions:158,formalChallengeCores:70,status:'第1R批重構及代表原型；非正式關卡、題庫、全部自然適用院驗收'};
 }
 
 // Effect catalogue reads public projections of the single formal academy/icon sources.

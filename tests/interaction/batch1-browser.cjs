@@ -14,7 +14,7 @@ const out=arg('out')||'/tmp/batch1-browser'; const publicMode=arg('public')==='t
  try{
   for(const [label,width,height] of (publicMode||quick?[['portrait',390,844]]:[['desktop',1366,900],['portrait',390,844],['landscape',844,390]])){
    await p.setViewportSize({width,height});await p.goto(base+'#interaction');await p.reload();
-   await p.locator('[data-action=start]').waitFor({timeout:45000});ck(label+' roster 49',(await st()).rosterCount===49);
+   await p.locator('[data-action=start]').waitFor({timeout:45000});ck(label+' roster 71/158',(await st()).rosterCount===71&&(await st()).versionCount===158);
    if(expected)ck(label+' source SHA',(await p.evaluate(()=>window.WandaoDevelopmentCenter.getRelease())).sourceCommit===expected);
    // Operate both legal academies and ensure four options at actual layout.
    for(const aid of ['01','02']){
@@ -30,7 +30,10 @@ const out=arg('out')||'/tmp/batch1-browser'; const publicMode=arg('public')==='t
    }
    // Every registered method mounted using its official selections. Core witness
    // replay tests and specialist browser checks validate complete game-specific paths.
-   for(const [kind,ids] of [['challenge',['C14','C05','C08','C17']],['participation',['P05','P04','P18','P10','P12','P20']]]){
+   ck(label+' three types',await p.locator('.iw-tab').count()===3&&await p.locator('[data-kind=participation]').count()===0);
+   const kind='challenge';await click('[data-kind='+kind+']');
+   const ids=await p.locator('.iw-picker [data-game]').evaluateAll(es=>es.map(e=>e.dataset.game));
+   for(const unused of [0]){
     await click('[data-kind='+kind+']');
     for(const id of ids){
      await click('.iw-picker [data-game='+id+']');let s=await st();ck(label+' '+id+' mounted',s.gameId===id&&s.game!==null&&!!s.versionId&&!!s.academyId);
@@ -38,8 +41,9 @@ const out=arg('out')||'/tmp/batch1-browser'; const publicMode=arg('public')==='t
      for(const v of variants){
        await click('.iw-picker [data-version='+v+']');const academies=await p.locator('.iw-picker [data-academy]').evaluateAll(es=>es.map(e=>e.dataset.academy));
        // Every descriptor version, at least one theme; desktop all themes.
-       for(const aid of (label==='desktop'?academies:academies.slice(0,1))){
+       for(const aid of ((publicMode||label==='desktop')?academies:academies.slice(0,1))){
         await click('.iw-picker [data-academy="'+aid+'"]');s=await st();ck(label+' '+id+' '+v+' '+aid+' live selection',s.gameId===id&&s.versionId===v&&s.academyId===aid&&s.game!==null);
+        ck(label+' '+id+' each theme guide present',await p.locator('.iw-player-guide summary').count()===1);
         const dim=await p.evaluate(()=>({view:innerWidth,scroll:document.documentElement.scrollWidth,board:document.querySelector('.iw-game-mount').getBoundingClientRect().width}));ck(label+' '+id+' layout',dim.scroll<=width&&dim.board>100,dim);
         if(aid===academies[0]&&v===variants[0]){
           await snap(label+'-'+id+'-'+v);
@@ -54,11 +58,10 @@ const out=arg('out')||'/tmp/batch1-browser'; const publicMode=arg('public')==='t
            ck(label+' '+id+' running real board',(await st()).game!==null);
            await scope.locator('[data-control=pause]').click();await scope.locator('[data-control=reset]').click();
           }else {
-           const selector={P05:'[data-part]',P04:'[data-action]',P18:'[data-action=yaw], [data-action=frame], input[data-key]',P20:'button[data-action=fold]',P10:'[data-act=step]',P12:'input[data-range]'}[id];
-           if(selector){const control=scope.locator(selector).first();if(await control.count()){const tag=await control.evaluate(x=>x.tagName);if(tag==='INPUT'){await control.evaluate(x=>{x.value=x.max;x.dispatchEvent(new Event('input',{bubbles:true}));});}else if(await control.isEnabled())await control.click();}}
-           const finish=scope.locator('[data-complete],button[data-action=finish],button[data-act=finish]').first();
-           ck(label+' '+id+' can finish',await finish.isEnabled());await finish.click();
-           ck(label+' '+id+' actual completion',await p.locator('.iw-frame').getAttribute('data-result')==='success');
+           ck(label+' '+id+' initially not completed',await p.locator('.iw-frame').getAttribute('data-result')===null);
+           // Playthroughs specific to this core are covered by its specialist witness tests;
+           // no use of a synthetic completion result here.
+
           }
          }
        }

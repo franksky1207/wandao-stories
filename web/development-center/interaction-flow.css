@@ -41,3 +41,22 @@
 @media(prefers-reduced-motion:reduce){.ig-flow *{transition:none!important;animation:none!important}}
 .ig-flow-board .ig-link-drag{cursor:ns-resize;touch-action:none}
 .ig-flow-link .ig-flow-controls .ig-flow-drag-note{font-size:.7rem;color:#bfcbaa;letter-spacing:.02em}
+/* 1R-A objective-driven model: large direct inputs, no hidden free-completion. */
+.ig-flow-board{touch-action:pan-y}.ig-flow-board .ig-source{cursor:pointer;touch-action:manipulation}
+.ig-flow-controls label{color:#dfd3af;font-size:.78rem;line-height:1.4}
+.ig-flow-sockets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.ig-flow-controls button.ig-flow-finish{width:100%;white-space:normal}
+.ig-flow-controls button{min-height:42px}.ig-flow-rules{color:#d7cba9;font-size:.79rem}
+.ig-flow-rules p{margin:6px 0;color:#aec1bb}
+.ig-flow[data-result=success] .ig-flow-feedback{border-color:#aaddad;color:#daf9ca;background:#235341}
+.ig-flow[data-result=failure] .ig-flow-feedback{border-color:#de8880;background:#562d31;color:#ffe3d7}
+@media(max-width:800px){.ig-flow-layout{grid-template-columns:minmax(0,1fr)}.ig-flow-controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.ig-flow-controls h4,.ig-flow-controls p,.ig-flow-controls .ig-flow-finish{grid-column:1/-1}.ig-flow-controls .ig-flow-quad{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:450px){.ig-flow{padding:7px;gap:7px}.ig-flow-head{gap:6px}.ig-flow-board{width:100%}.ig-flow-controls button{min-height:44px;padding:5px 3px;font-size:.82rem}.ig-flow-head .ig-flow-secondary{min-width:78px}.ig-flow-sockets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ig-flow-socket{cursor:pointer;touch-action:manipulation}
+.ig-flow[data-result=success] .ig-flow-board{animation:ig-flow-reward .42s ease-out}
+.ig-flow[data-result=failure] .ig-flow-board{animation:ig-flow-warning .25s ease-out}
+@keyframes ig-flow-reward{0%{box-shadow:0 0 0 #d4e8a000}50%{box-shadow:0 0 18px #d4e8a0aa}100%{box-shadow:0 0 0 #d4e8a033}}
+@keyframes ig-flow-warning{0%{box-shadow:0 0 0 #f3918a00}40%{box-shadow:0 0 12px #f3918a99}100%{box-shadow:0 0 0 #f3918a22}}
+@media(prefers-reduced-motion:reduce){.ig-flow .ig-flow-board{animation:none!important}}
+/* Preserve contrast against common workbench button styles. */
+.ig-flow .ig-flow-controls button[aria-pressed=true]{background:linear-gradient(#f3dfae,#cda76f);color:#192421;border-color:#f7e3b0}

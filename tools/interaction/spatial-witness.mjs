@@ -1,38 +1,15 @@
-// M11 offline only. No browser import or player hint/answer path.
-import {initialView,updateView,viewProjection,projectPlane,fixedWorld,initialFold,updateFold,foldGeometry,sweptFold,foldBlocked,spatialThemes} from '../../src/interaction/participation/batch1-spatial.mjs';
+// M11 offline; never imported by runtime and no answer path in published assets.
 import assert from 'node:assert/strict';
-const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
-const output={view:[],fold:[]};
-for(const version of ['P18-1','P18-2'])for(const academy of Object.keys(spatialThemes[version])){
- const start=initialView(version,academy),p0=viewProjection(start);
- let s=updateView(start,'cameraX',-90);
- assert.equal(p0.worldFingerprint,viewProjection(s).worldFingerprint);
- assert.notDeepEqual(p0.objects,viewProjection(s).objects);
- if(version==='P18-2'){
-  const a=projectPlane(fixedWorld(s).at(-1),s);
-  s=updateView(s,'yaw',15);s=updateView(s,'pitch',12);
-  assert.notDeepEqual(projectPlane(fixedWorld(s).at(-1),s),a);
- }
- s=updateView(s,'frame','left');s=updateView(s,'snapshot',0);const snap=structuredClone(s.snapshots[0]);
- s=updateView(s,'zoom',1.25);s=updateView(s,'snapshot',1);assert.deepEqual(s.snapshots[0],snap);
- assert.equal(updateView(s,'finish').completed,true);assert.equal(updateView(start,'finish').completed,true);
- output.view.push({version,academy,worldUnchanged:true,projectionChanged:true,frame:viewProjection(s).frame,snapshotParameters:s.snapshots});
-}
-for(const version of ['P20-1','P20-2'])for(const academy of Object.keys(spatialThemes[version])){
- const start=initialFold(version,academy);let s=updateFold(start,'fold',{panel:1,target:90});
- assert.equal(s.angles[1],90);
- const a=foldGeometry(start),b=foldGeometry(s);
- assert.ok(dist(a[2].origin,b[2].origin)>50);
- for(let i=1;i<b.length;i++)assert.ok(dist(b[i].origin,b[i-1].hinge)<1e-8);
- let witness={version,academy,parentChildAttached:true,continuity:true};
- if(version==='P20-2'){
-  const blocked=sweptFold(s,1,180);assert.equal(blocked.legal,false);assert.ok(blocked.firstContact>90&&blocked.firstContact<180);assert.deepEqual(updateFold(s,'fold',{panel:1,target:180}).angles,s.angles);
-  s=updateFold(s,'attachment');assert.equal(s.attached,false);assert.equal(foldBlocked(s,[0,180,0]),false);
-  assert.equal(sweptFold(s,1,180).legal,true);s=updateFold(s,'fold',{panel:1,target:180});assert.equal(s.angles[1],180);
-  assert.equal(updateFold(s,'attachment').attached,false);
-  witness={...witness,blockedAt:blocked.firstContact,attachmentRemovalAllowsFold:true,invalidRefitRejected:true};
- }
- assert.equal(updateFold(start,'finish').completed,true);assert.equal(updateFold(s,'finish').completed,true);
- output.fold.push(witness);
-}
-console.log(JSON.stringify(output,null,2));
+import {initialView,updateView,viewProof,viewProjection,viewResult,initialFold,updateFold,foldGeometry,foldProof,foldBlocked,sweptFold} from '../../src/interaction/challenge/batch1-spatial.mjs';
+const move=n=>Array.from({length:Math.abs(n)},()=>['move',Math.sign(n)]);
+const views=[],folds=[];
+const view=(v,a,steps)=>{let s=initialView(v,a),start=viewProjection(s).worldFingerprint;for(const [act,val] of steps)s=updateView(s,act,val);assert.ok(s.completed&&viewResult(s));assert.equal(viewProjection(s).worldFingerprint,start);views.push({v,a,steps,shots:s.snapshots.map(x=>viewProof({...s,...x})),spent:s.spent});};
+for(const [a,dir] of [['02',1],['20',-1]])for(const first of [0,dir])view('C40-1',a,[...move(first),['snapshot',0],...move(4*dir-first),['frame','wide'],['snapshot',1]]);
+for(const dir of [-1,1])view('C40-2','11',[...move(dir),['snapshot',0],...move(-2*dir),['maskStation',-dir],['mask'],['snapshot',1]]);
+for(const dir of [-2,2])view('C40-2','40',[['snapshot',0],...move(dir),['snapshot',1]]);
+// Finer independent scan over each successful transition to verify the authored positive clearance/stack geometry.
+let fineSamples=0;
+function step(s,panel,target){const a=s.racks[s.selected].angles[panel],delta=target-a,steps=Math.max(1,Math.ceil(Math.abs(delta)/.05));assert.ok(sweptFold(s,panel,target).legal);for(let j=0;j<=steps;j++){const q=s.racks[s.selected].angles.slice();q[panel]=a+delta*j/steps;fineSamples++;assert.ok(!foldBlocked(s,s.selected,q),'fine scan collision at '+q);}return updateFold(s,'fold',{panel,target});}
+for(const a of ['02','25'])for(const angle of [90,-90]){let s=initialFold('C42-1',a),path=[];for(let j=1;j<s.racks[0].angles.length;j++){s=step(s,j,angle);path.push({panel:j,target:angle});}const side=angle>0?'right':'left',proof=foldProof(s,side);assert.ok(proof.valid);assert.ok(updateFold(s,'pack',side).completed);folds.push({v:s.versionId,a,path,side,proof});}
+for(const a of ['33','40']){let s=initialFold('C42-2',a);const reject=sweptFold(s,1,180);assert.ok(!reject.legal);s=step(s,1,90);s=step(s,2,90);const deep=foldProof(s);s=updateFold(s,'pack','deep');s=updateFold(s,'select',1);s=updateFold(s,'attachment');s=step(s,2,-180);s=step(s,1,180);const thin=foldProof(s);s=updateFold(s,'pack','thin');assert.ok(s.completed);folds.push({v:s.versionId,a,deep,thin,blockedAttached:reject.firstContact,stored:s.racks.map(x=>x.stored),tray:s.tray});}
+console.log(JSON.stringify({scope:'8 themes; 14 valid paths; 0.05° independent finite sweep on accepted folding transitions (not universal continuous-collision certification)',fineSamples,views,folds},null,2));

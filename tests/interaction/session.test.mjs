@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createClock, createSession } from '../../src/interaction/shared/session.mjs';
-import { quizPrototype, participationPrototype, challengePrototype, narrativePrototype } from '../../src/interaction/shared/prototypes.mjs';
+import { quizPrototype, challengePrototype, narrativePrototype } from '../../src/interaction/shared/prototypes.mjs';
 
 function harness(prototype) {
   let time = 0;
@@ -102,19 +102,12 @@ test('Q cannot use challenge pause or external timeout shortcut', () => {
   session.leave();
 });
 
-test('P can finish from entry, at any time, or after feedback actions', () => {
-  const {session,advance}=harness(participationPrototype);
-  for(const count of [0,1,5]) {
-    session.start();
-    for(let i=0;i<count;i++) session.dispatch({type:'interact'});
-    assert.equal(session.getState().actions,count);
-    assert.equal(session.getState().intensity,count%4);
-    advance(count*1111);
-    assert.equal(session.dispatch({type:'finish'}),true);
-    assert.deepEqual(session.getState().result,{success:true});
-    assert.equal(session.dispatch({type:'finish'}),false);
-  }
-  session.leave();
+test('retired type cannot create a formal session; incomplete challenge result fails closed',()=>{
+  assert.throws(()=>createSession({prototype:{kind:'participation',initial:()=>({}),reduce:s=>s}}),/三類契約/);
+  const invalid={kind:'challenge',initial:()=>({result:null}),reduce:s=>({...s,status:'complete'})};
+  const {session}=harness(invalid);
+  session.start();assert.throws(()=>session.dispatch({type:'finish'}),/明確成功/);
+  assert.equal(session.getState().status,'active');session.leave();
 });
 
 test('C independent state predicate, equal difficulty free retry; manual and background pause reasons', () => {

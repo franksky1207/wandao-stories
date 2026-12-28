@@ -1,4 +1,4 @@
-// Reusable DOM primitives for the four story-stage layouts. No gameplay rules.
+// Reusable DOM primitives for the three story-stage layouts. No gameplay rules.
 export function element(tag,cls='',content){
  const node=document.createElement(tag);if(cls)node.className=cls;
  if(content!==undefined)node.textContent=String(content);return node;
