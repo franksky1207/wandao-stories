@@ -17,7 +17,13 @@ export function changePart(theme,parts,slotId,id){
   if(id===null)delete next[slotId];
   else {
     const p=findPart(theme,slotId,id);
-    if(!p||!requirements(p,next))return {parts:{...parts},ok:false,removed:[],reason:"這個部件需要相容接口／插槽；先調整其他部件。"};
+    if(!p)return {parts:{...parts},ok:false,removed:[],reason:"這個零件不適用於這個位置。"};
+    if(!requirements(p,next)){
+     const labels=(k,ids)=>ids.map(id=>findPart(theme,k,id)?.label??id).join("或");
+     const need=Object.entries(p.requires).filter(([k,ids])=>!ids.includes(next[k])).map(([k,ids])=>"需要先裝 "+labels(k,ids));
+     const avoid=Object.entries(p.excludes).filter(([k,ids])=>ids.includes(next[k])).map(([k,ids])=>"不能和 "+labels(k,ids)+" 同時安裝");
+     return {parts:{...parts},ok:false,removed:[],reason:p.label+"目前不能裝："+[...need,...avoid].join("；")+"。可先調整有關零件。"};
+    }
     next[slotId]=id;
   }
   // Remove only genuinely invalid dependents; a replacement may invalidate a downstream slot.
@@ -29,7 +35,7 @@ export function changePart(theme,parts,slotId,id){
       if(!p||!requirements(p,next)){delete next[s];removed.push(s);changed=true;}
     }
   }
-  return {parts:next,ok:true,removed,reason:removed.length?"依賴部件已同步卸下。":id===null?"部件已卸下。":"接合完成，可試動。"};
+  return {parts:next,ok:true,removed,reason:removed.length?"已卸下不再相容的零件："+removed.map(s=>findPart(theme,s,parts[s])?.label??s).join("、")+"。":id===null?"已卸下零件，可重新分配。":findPart(theme,slotId,id).label+"已裝好，現在可檢查效果。"};
 }
 export function probeAssembly(theme,parts,control=50){
   const value=Math.max(0,Math.min(100,Number(control)||0));
@@ -118,13 +124,13 @@ function assemblySvg(theme,parts,probe,uid,active){
   }else if(theme.kind==="camera"){
     const blocked=probe.blocked,offset=probe.offset;
     content+=`<g transform="translate(152 141)" stroke="#50434e" stroke-width="3"><ellipse cy="52" rx="88" ry="12" fill="#1c2635" opacity=".4" stroke="none"/><path d="M-62-37h104l23 18v58H-62z" fill="#b2a294"/><rect x="-66" y="-28" width="123" height="58" rx="8" fill="url(#${uid}-wood)"/><path d="M-57-29h37v18h-37z" fill="#d1b78a"/><path d="M-50 36l-25 24m103-24 27 24" stroke="#d3bc92" stroke-width="8" stroke-linecap="round"/><circle cx="35" cy="0" r="31" fill="#716a77"/><circle cx="35" cy="0" r="23" fill="#343e55" stroke="#e5c58a"/><circle cx="35" cy="0" r="13" fill="#72b6b6"/><ellipse cx="30" cy="-6" rx="7" ry="4" fill="#dff2d4" stroke="none"/><path d="M66-24l14 5v38l-14 5z" fill="#b7b3a5"/>${parts.adapter?`<rect x="78" y="-24" width="16" height="48" rx="3" fill="#d9b875"/>`:""}${parts.hood?`<path d="M96-22L${119+offset*2} ${-30+offset*6}V${30+offset*6}L96 22Z" fill="#8794a4" stroke="#e9c58a"/>`:""}</g>`;
-    content+=`<g>${blocked.map((b,i)=>`<path d="M${240+(parts.hood?26:0)} ${141+offset*3} L546 ${55+i*29}" stroke="${b?"#6e8295":"#f9d589"}" stroke-width="${b?1.5:3}" opacity="${b?.38:.85}" stroke-dasharray="${b?"5 6":"none"}"/><circle cx="547" cy="${55+i*29}" r="9" fill="${b?"#52627b":"#ffe3a1"}" stroke="#b79e7a"/>`).join("")}</g>`;
+    content+=`<g>${blocked.map((b,i)=>`<path d="M${240+(parts.hood?26:0)} ${141+offset*3} L546 ${55+i*29}" stroke="${b?"#6e8295":"#f9d589"}" stroke-width="${b?1.5:3}" opacity="${b?.38:.85}" stroke-dasharray="${b?"5 6":"none"}"/><circle cx="547" cy="${55+i*29}" r="9" fill="${b?"#52627b":"#ffe3a1"}" stroke="#b79e7a"/><text x="568" y="${59+i*29}" font-size="14" fill="#fff0c8" font-weight="bold">${i+1} ${b?"暗":"亮"}</text>`).join("")}</g>`;
     // Model counts exactly the six visible targets drawn above.
     content+=tag(441,249,"遮住 "+blocked.filter(Boolean).length+"／6 條亮線");
   }else{
     const a=probe.angle,amp=probe.amplitude;
     content+=`<g transform="translate(130 57)"><path d="M0 192V25q0-24 26-24h150q26 0 26 24v167" fill="none" stroke="#d4af77" stroke-width="12"/><path d="M24 188V31Q24 15 42 15h128v173z" fill="#3c4156" stroke="#b39776" stroke-width="3"/><path d="M26 30L${26+144*Math.cos(a*Math.PI/200)} ${30+45*Math.sin(a*Math.PI/100)}V${188-22*Math.sin(a*Math.PI/100)}L26 188Z" fill="url(#${uid}-wood)" stroke="#efc896" stroke-width="3"/><path d="M34 42l${122*Math.cos(a*Math.PI/200)} 20m-5 84l-${108*Math.cos(a*Math.PI/200)} 15" fill="none" stroke="#c79b7b" stroke-width="4"/><circle cx="${26+124*Math.cos(a*Math.PI/200)}" cy="112" r="7" fill="#e9bb73"/>${parts.pad?`<rect x="168" y="81" width="19" height="43" rx="5" fill="#a2c0b9"/>`:""}</g><g fill="none" stroke="#eac47c" stroke-width="2">${Array.from({length:amp},(_,i)=>`<ellipse cx="415" cy="142" rx="${15+i*9}" ry="${12+i*7}" opacity="${1-i/Math.max(1,amp)}">${active?`<animate attributeName="opacity" values="0;${1-i/Math.max(1,amp)};0" dur="${Math.max(.35,probe.decay*.12)}s"/>`:""}</ellipse>`).join("")}</g>`;
-    content+=tag(437,231,"開度 "+a+"° ・震紋 "+amp+"級")+tag(437,257,"回響 "+probe.decay+"級");
+    content+=tag(437,231,"開幅 "+a+"° ・聲音 "+amp+"級")+tag(437,257,"回響 "+probe.decay+"級");
   }
   return `<svg viewBox="0 0 640 280" role="img" aria-label="${esc(theme.label)}的實際試作結果">${content}</svg>`;
 }
@@ -166,15 +172,26 @@ function btn(label,onClick,attrs={}){const b=mk("button",{type:"button",...attrs
 const sceneBySource={"01:RP5-1":"01-01","20:MP01":"20-03","40:40P06":"40-02","32:32P07":"32-03","01:RP4-1":"01-01","20:MP06":"20-02","03:P05":"03-02","40:40P27":"40-03"};
 // --- Named objective contracts (1R-A). No solution paths in this module. ---
 const guides={
- "C32-1:01":{goal:"讓小龍從兩座展臺各帶回一件展品，最後抵達出口。",controls:"在每站可調整零件；點相鄰路段出發。零件有不同速度、爬升及轉彎能力。",success:"同時拿到兩件展品並抵達出口，途中電量和改裝額度不得超出。",failure:"提前抵達出口但缺展品，或已無足夠電力，便未完成；可重新挑戰。"},
- "C32-1:20":{goal:"讓花瓶取回兩座花臺的花材，送到高架展臺。",controls:"裝底座和高低花梗，依路段長度、階差、擺幅與通行高度選路；點路段移動。",success:"兩份花材都送到出口，電力與改裝額度合法。",failure:"花材不足就進入出口或電力耗盡未抵達，均未完成；可免費重試。"},
- "C32-2:40":{goal:"讓三部相機同時得到三種要求不同的明暗照片。",controls:"選相機，裝罩和轉接環，再轉方向。三部共享配件，卸下才能給別部用。",success:"甲左二暗右二亮；乙中四暗兩端亮；丙恰好三道連續暗在同一側。三部同時符合。",failure:"缺配件或任一張照片不符合要求，尚未完成，可繼續調整。"},
- "C32-2:32":{goal:"替三間房配出安靜、易通行、響亮提醒三種門。",controls:"選門，裝鉸鏈、碰片及墊，再調開度。所有門共用有限庫存。",success:"靜室開度至少60、震紋至多2；入場門開度至少80、震紋至少5；門鈴開度至少45、震紋至少5、回響至少6。",failure:"三門未同時符合仍未完成；可調整或重試。"},
- "C31-1:01":{goal:"用一枚冠章讓三位演員各演一次；六拍內只有一包紙花。",controls:"選拍槽再選動作。接冠後才能演，冠章會真正轉移；第2、4、6拍演出。",success:"第二拍兔/鵲鞠躬，第四拍鵲/熊、第六拍兔/熊演出；三位不同演員，各演一次，後兩場恰一包紙花。",failure:"演員重複、時間錯、空手、紙花用完或少場均未完成，可重排。"},
- "C31-1:20":{goal:"安排紙鶴與燈偶各穿一次幕，一次走中央、一次走側路，末了收框。",controls:"先接棒才能穿；框展開時改走側路。中央只在第2或6拍開放，側路只在第3～5拍。",success:"兩個不同道具各合法通過、中央與側路各一次、最後框關。",failure:"未接棒、超過入口時段、少一位或框未收便未完成；可重排。"},
- "C31-2:03":{goal:"影子和本尊共用一張椅和一杯茶，排出讓兩人都喝到的六拍。",controls:"先選軌與拍；拿杯、遞杯、入座、飲茶和離座。左軌先執行，同拍右軌可以接續左軌。",success:"第一位在第2或3拍坐著喝茶；另一位在第5拍喝茶，末了椅子空著。",failure:"搶占椅或杯、空手或站著喝茶、錯過時段、重複喝同一位均未完成。"},
- "C31-2:40":{goal:"兩位傘手六拍內要讓邊緣兩客全程乾爽，中間兩客各至少三拍。",controls:"每拍左、右各可轉一把傘；方向保持到下拍。共最多五次真正改向，兩人不可同拍轉同一把。",success:"兩側客人各6拍受保護；中間各至少3拍，總轉向不超過5次。",failure:"保護不足、同拍搶傘或超過改向額度均未完成，可重新排演。"}
+ "C32-1:01":{goal:"讓小龍從角門、浮橋兩座展臺各帶回一件展品，再到出口。",controls:"先點一個背部零件裝上，查看小龍的能力。再點目前站點可走的路段；每段路需要不同能力。",success:"兩座展臺都收集過、小龍抵達出口；電量最多8、改裝最多2次。第一次選配不算改裝。",failure:"零件不適合的路段走不了，不扣電；少拿展品便到出口，或在出口前用光電量才算失敗。",hint:"比較每段路需要的行走距離、爬升、擺動和急轉能力，再規劃帶回兩件展品的順序；也記得預留電量和改裝次數。"},
+ "C32-1:20":{goal:"讓花瓶帶回窄門、階橋兩座花臺的花材，再送到高架花臺。",controls:"先各選一個底座和瓶梗，查看花瓶現在能走多遠、跨多高和晃動多少，再點目前能出發的路段。",success:"兩座花臺都收集過、花瓶抵達高架花臺；電量最多8、改裝最多2次。第一次選配不算改裝。",failure:"零件不合適的路段不能走，不扣電。少拿花材便到出口，或在中途用光電量即失敗。",hint:"過窄門時注意瓶梗高度與晃動，跨階時注意抬升能力；同一組零件在不同路段未必都能用。"},
+ "C32-2:40":{goal:"替三部相機分配遮光罩，讓三張照片同時符合各自的亮暗要求。",controls:"先選一部相機，再裝遮光罩和必要的轉接環；滑動相機方向可看到六道光線的明暗變化。相機圖右側由上到下編號1～6；照片縮圖從左到右同樣是1～6。",success:"甲第1、2暗，第5、6亮，中間不限；乙第2～5暗、兩端亮；丙只有第1～3暗或第4～6暗。三部須同時達標。",failure:"任何一部缺罩或明暗不符都還未完成，可繼續調整。三部共用有限配件；不能把同一個配件裝在兩部。",hint:"先分辨三部相機各自缺哪一種明暗效果。試轉方向觀察光線，並留意配件數量與是否需要轉接環。"},
+ "C32-2:32":{goal:"替三扇門分配零件，分別做成安靜門、容易進場的門及響亮的門鈴。",controls:"點選房門，裝鉸鏈與碰片，必要時加吸音墊；拉動開門程度，試開就能看見開幅、聲音強度與回響時間的級數。",success:"靜室開幅至少60、聲音強度最多2級；入場門開幅至少80、聲音至少5級；門鈴開幅至少45、聲音至少5級、回響至少6級。每門都得裝鉸鏈和碰片。",failure:"有門缺零件或未達要求，就不能通關，但可以不限次調整再檢查。三扇門共用有限配件。",hint:"先看問題是門開得不夠大、聲音太大或太小，還是回響太短；再比較各零件會改變哪些性質。"},
+ "C31-1:01":{goal:"讓兔子、鵲鳥、小熊在6拍演出中各表演一次，而且只用掉唯一一包紙花。",controls:"點下方的拍槽，再點要放入的角色動作。預演可一步步檢查；接冠後才能演，冠章會轉交給接冠者。",success:"第2拍兔子或鵲鳥鞠躬；第4拍鵲鳥或小熊、第6拍兔子或小熊演出。三位各一次，後兩場其中一場拋掉唯一紙花。",failure:"安排錯角色、時間不對、未持冠、重複演出或紙花不符都不能通關；可重排。",hint:"先確認第2、4、6拍各自允許哪些演員，再想每場之前如何把冠章交給將要上臺的人。"},
+ "C31-1:20":{goal:"讓紙鶴和燈偶各穿過一次幕，一位走中央、一位走側邊，最後收起方框。",controls:"先點拍槽，安排接棒、穿幕或方框展收。只有拿到接力棒才能穿幕；方框打開時擋住中央，改走側邊。",success:"中央只在第2或6拍可穿，側路只在第3～5拍。紙鶴、燈偶各一次、兩路各一次，最後方框收起。",failure:"穿幕時沒棒、入口或時間不符、同一位走兩次，或最後沒收框都未完成。",hint:"先看兩條通道各在哪幾拍開放，再安排方框和接力棒；不用每拍都排動作。"},
+ "C31-2:03":{goal:"影子和本尊共用一張椅子、一個茶杯，安排6拍讓兩人各坐著喝到一次茶。",controls:"先點角色所在列的拍槽，再安排拿杯、遞杯、入座、喝茶或離座。同一拍影子先執行，本尊接著做。",success:"第一位在第2或3拍坐著、持杯喝茶；另一位在第5拍坐著、持杯喝茶，最後椅子要空著。",failure:"若椅或杯已給別人、沒坐好或沒拿杯、喝茶時間不對、同一人喝兩次，都不能通關。",hint:"用預演查看每拍杯子在誰手上、誰坐著；兩人同一拍可以交接，但影子的動作一定先發生。"},
+ "C31-2:40":{goal:"排出兩位傘手的6拍動作，讓最左、最右客人每拍不淋雨，中間兩位各至少3拍不淋雨。",controls:"點一個傘手的拍槽，再選哪把傘朝左、中或右。每把傘會保留上拍方向；下方有每拍雨落預報。",success:"兩側各6拍，中間各至少3拍不淋雨；兩人共最多改變傘方向5次，同一拍不可轉同一把傘。",failure:"遮雨時間不足、同拍搶同一把傘或超過5次改向，均未完成；可以重新編排。",hint:"不必每拍都動傘。先找哪些客人還缺遮雨時間，再比較傘的朝向及雨點位置；同一朝向保持到下一拍不扣改向次數。"}
 };
+const interactionDemos={
+ "C32-1:01":"例如按一個背部零件後，小龍的距離／爬升數字就會更新；再對照任一可走路段所需能力。看數值，不必猜零件外觀。",
+ "C32-1:20":"例如先換一個瓶梗，查看「目前零件能力」有沒有更新。未出發前反覆更換不扣改裝；出發才計算。",
+ "C32-2:40":"點相機後，調方向一格，看照片中哪幾道從亮變暗。圖右側1至6與縮圖左至右1至6相對應。",
+ "C32-2:32":"例如裝上一個碰片後，再調開門幅度，觀察同一門的聲音級數與回響（未裝必要零件時不能算達標）。",
+ "C31-1:01":"例如點任意拍槽再選接冠，該動作會寫入排表；按「下一拍」可以看冠章移到誰手上。按拍槽就能改掉原動作。",
+ "C31-1:20":"例如在任意拍安排方框展開，預演時能看到側路開、中央被擋；安排收起後則相反。時段是否允許穿幕仍需另外判斷。",
+ "C31-2:03":"例如同一拍影子先取杯、本尊後取杯，後者會因只有唯一茶杯而失敗。排表會標記問題所在拍，這是衝突示例而非解法。",
+ "C31-2:40":"例如某一拍將一把傘朝左，下一拍留空，傘仍朝左；保留方向不算另一次改向。"
+};
+for(const [id,demo] of Object.entries(interactionDemos))guides[id].demo=demo;
 for(const [id,t] of Object.entries({...assemblyThemes,...stageThemes})){t.playerGuide=guides[id];t.description=guides[id].goal+" "+guides[id].controls;}
 const routeBoards={
  dragon:{energy:8,swaps:2,positions:{S:[72,144],A:[260,70],B:[260,210],G:[544,144]},labels:{S:"工坊",A:"角門展臺",B:"浮橋展臺",G:"出口"},edges:[
@@ -203,23 +220,42 @@ export function routePart(theme,state,slot,id){
  const r=changePart(theme,state.parts,slot,id);
  return {...r,state:r.ok?{...state,parts:r.parts}:state};
 }
+// Public checks of the currently installed parts only; this is the same predicate used to move.
+export function routeChecks(theme,state,edge){
+ const p=probeAssembly(theme,state.parts),out=[],drive=!!state.parts.drive,stem=theme.kind!=="vase"||!!state.parts.stem;
+ const ready=drive&&stem;
+ const add=(ok,text)=>out.push({ok,text});
+ const capability=(ok,text,actual)=>add(ready&&ok,text+"（"+(ready?"目前 "+actual:"零件尚未裝齊")+"）");
+ add(drive,"裝上移動零件");
+ if(theme.kind==="vase")add(stem,"裝上瓶梗");
+ if(edge.minDx!==undefined)capability(p.dx>=edge.minDx,"行走至少 "+edge.minDx,p.dx);
+ if(edge.maxDx!==undefined)capability(p.dx<=edge.maxDx,"行走最多 "+edge.maxDx,p.dx);
+ if(edge.dy!==undefined)capability(p.dy===edge.dy,"保持不上下起伏",Math.abs(p.dy));
+ if(edge.maxDy!==undefined)capability(p.dy<=edge.maxDy,"抬升至少 "+Math.abs(edge.maxDy),Math.max(0,-p.dy));
+ if(edge.maxSwing!==undefined)capability(p.swing<=edge.maxSwing,"晃動最多 "+edge.maxSwing+"°",p.swing+"°");
+ if(edge.minHeight!==undefined)add(stem&&p.height>=edge.minHeight,"需要高瓶梗（"+(stem?"目前"+(p.height>1?"高":"低")+"瓶梗":"尚未裝瓶梗")+"）");
+ if(edge.maxHeight!==undefined)add(stem&&p.height<=edge.maxHeight,"需要低瓶梗（"+(stem?"目前"+(p.height>1?"高":"低")+"瓶梗":"尚未裝瓶梗")+"）");
+ if(edge.turn)capability(p.mode==="tail","需要能急轉彎",p.mode==="tail"?"可以":"不行");
+ const change=state.lastParts!==null&&partSig(state.parts)!==state.lastParts?1:0,cost=routeBoard(theme).cost[p.mode];
+ add(change<=state.swaps,"本段改裝需 "+change+" 次（剩 "+state.swaps+"）");
+ if(cost!==undefined)add(cost<=state.energy,"本段耗電 "+cost+"（剩 "+state.energy+"）");
+ return out;
+}
 export function routeMove(theme,state,edgeId){
  const board=routeBoard(theme),edge=board.edges.find(e=>e.id===edgeId&&e.from===state.location);
  const fail=reason=>({ok:false,state,reason});
  if(state.status!=="active")return fail("本局已結束。");
- if(!edge)return fail("只能走目前站點相連的路段。");
- if(!state.parts.drive||(theme.kind==="vase"&&!state.parts.stem))return fail("先裝好所有必需零件，再出發。");
+ if(!edge)return fail("目前位於"+board.labels[state.location]+"；只能選由此出發的路段。");
+ if(!state.parts.drive||(theme.kind==="vase"&&!state.parts.stem))return fail("還缺"+[!state.parts.drive?"移動零件":"",theme.kind==="vase"&&!state.parts.stem?"瓶梗":""].filter(Boolean).join("與")+"，先裝好才能出發。未扣電。");
  const p=probeAssembly(theme,state.parts),cost=board.cost[p.mode];
  const change=state.lastParts!==null&&partSig(state.parts)!==state.lastParts?1:0;
- const anyFail=(edge.minDx!==undefined&&p.dx<edge.minDx)||(edge.maxDx!==undefined&&p.dx>edge.maxDx)||(edge.dy!==undefined&&p.dy!==edge.dy)||(edge.maxDy!==undefined&&p.dy>edge.maxDy)||(edge.maxSwing!==undefined&&p.swing>edge.maxSwing)||(edge.minHeight!==undefined&&p.height<edge.minHeight)||(edge.maxHeight!==undefined&&p.height>edge.maxHeight)||(edge.turn&&p.mode!=="tail");
- if(anyFail)return fail("這組零件無法通過此路段："+edge.rule+"。留在原站，未耗電。");
- if(change>state.swaps)return fail("改裝額度不足；可恢復上次使用的配裝。");
- if(cost>state.energy)return fail("電量不夠走完此路段。");
+ const issues=routeChecks(theme,state,edge).filter(x=>!x.ok).map(x=>x.text);
+ if(issues.length)return fail(edge.label+"不能通過："+issues.join("；")+"。留在原站，未耗電。");
  const cargo=[...state.cargo];if(["A","B"].includes(edge.to)&&!cargo.includes(edge.to))cargo.push(edge.to);
  const next={...state,location:edge.to,cargo,energy:state.energy-cost,swaps:state.swaps-change,lastParts:partSig(state.parts),history:[...state.history,{edge:edge.id,parts:{...state.parts},cost}]};
  if(edge.to==="G")next.status=cargo.length===2?"success":"failure";
  else if(next.energy===0)next.status="failure";
- return {ok:true,state:next,reason:next.status==="success"?"兩件展品已安全送達！":next.status==="failure"?"尚未完成：展品不足或電量耗盡。":routeBoard(theme).labels[edge.to]+"已抵達。"};
+ return {ok:true,state:next,reason:next.status==="success"?"兩件展品已安全送達！":next.status==="failure"?(edge.to==="G"?"提前抵達出口，還缺 "+["A","B"].filter(k=>!cargo.includes(k)).map(k=>board.labels[k]).join("、")+" 的"+(theme.kind==="vase"?"花材":"展品")+"。下次先確認兩件都帶上。":"電量用完，停在 "+board.labels[edge.to]+"，還沒抵達出口。下次可比較路段與零件的耗電量。"):routeBoard(theme).labels[edge.to]+"已抵達。"+(cargo.length>state.cargo.length?"已取得"+(theme.kind==="vase"?"花材":"展品")+"！":"")};
 }
 export const machineStock=theme=>theme.kind==="camera"?{ring:2,circle:1,square:1,tilt:1}:{flat:1,deep:2,wood:1,brass:2,thin:1,thick:1};
 export const initialMachines=theme=>({machines:Array.from({length:3},()=>({parts:{},control:50}))});
@@ -230,7 +266,10 @@ export function machinePart(theme,state,machine,slot,id){
  if(!changed.ok)return {...changed,state};
  const machines=state.machines.map((m,i)=>i===machine?{...m,parts:changed.parts}:m),next={machines};
  const stock=machineStock(theme),used=usedParts(next);
- if(Object.keys(used).some(k=>used[k]>stock[k]))return {ok:false,state,reason:"庫存不足；可從其他機台卸下再裝。"};
+ const unavailable=Object.keys(used).find(k=>used[k]>stock[k]);
+ if(unavailable){const label=theme.slots.flatMap(x=>x.parts).find(p=>p.id===unavailable)?.label??unavailable;
+ const places=state.machines.map((m,i)=>i!==machine&&Object.values(m.parts).includes(unavailable)?machineLabels(theme)[i]:null).filter(Boolean);
+ return {ok:false,state,reason:label+"庫存不足"+(places.length?"，已裝在 "+places.join("、"):"")+"。可以先卸下再分配。"};}
  return {...changed,state:next};
 }
 export function machineControl(theme,state,machine,value){
@@ -238,63 +277,89 @@ export function machineControl(theme,state,machine,value){
  return {machines:state.machines.map((m,i)=>i===machine?{...m,control:value}:m)};
 }
 export const machineLabels=theme=>theme.kind==="camera"?["甲・左影","乙・中央影","丙・單側影"]:["靜室","入場","門鈴"];
-export const machineRequirements=theme=>theme.kind==="camera"?["左二暗、右二亮","中四暗、兩端亮","單側連續三暗，其餘亮"]:["開度≥60、震紋≤2","開度≥80、震紋≥5","開度≥45、震紋≥5、回響≥6"];
+export const machineRequirements=theme=>theme.kind==="camera"?["1、2暗；5、6亮；中間不限","2～5暗；1、6亮","1～3全暗或4～6全暗；其餘亮"]:["開幅至少60、聲音強度最多2","開幅至少80、聲音強度至少5","開幅至少45、聲音強度至少5、回響至少6"];
+export function machineChecks(theme,state,i){
+ const m=state.machines[i],p=probeAssembly(theme,m.parts,m.control),checks=[];
+ const add=(ok,text)=>checks.push({ok:!!ok,text});
+ if(theme.kind==="camera"){
+   add(m.parts.hood,"安裝遮光罩");
+   const b=p.blocked,light=(indices,dark,label)=>add(indices.every(k=>b[k]===dark),label+"（目前 "+indices.map(j=>b[j]?"暗":"亮").join("・")+"）");
+   if(i===0){light([0,1],true,"第1、2道暗");light([4,5],false,"第5、6道亮");}
+   else if(i===1){light([1,2,3,4],true,"第2～5道暗");light([0,5],false,"第1、6道亮");}
+   else {add(b.filter(Boolean).length===3,"恰好三道暗（目前 "+b.filter(Boolean).length+"）");add((b[0]&&b[1]&&b[2])||(b[3]&&b[4]&&b[5]),"三道暗連在左側或右側（目前 "+b.map(x=>x?"暗":"亮").join("・")+"）");}
+ }else{
+   add(m.parts.hinge,"已裝鉸鏈");add(m.parts.strike,"已裝碰片");
+   const angle=i===0?60:i===1?80:45;
+   add(p.angle>=angle,"開幅至少 "+angle+"（目前 "+p.angle+"）");
+   add(i===0?p.amplitude<=2:p.amplitude>=5,"聲音強度"+(i===0?"最多 2":"至少 5")+"（目前 "+p.amplitude+"）");
+   if(i===2)add(p.decay>=6,"回響至少 6（目前 "+p.decay+"）");
+ }
+ return checks;
+}
 export function machineResult(theme,state){
- const goals=state.machines.map((m,i)=>{
-   const p=probeAssembly(theme,m.parts,m.control);
-   if(theme.kind==="camera"){
-     const b=p.blocked;if(!m.parts.hood)return false;
-     return i===0?b[0]&&b[1]&&!b[4]&&!b[5]:i===1?!b[0]&&b[1]&&b[2]&&b[3]&&b[4]&&!b[5]:b.filter(Boolean).length===3&&((b[0]&&b[1]&&b[2])||(b[3]&&b[4]&&b[5]));
-   }
-   if(!m.parts.hinge||!m.parts.strike)return false;
-   return i===0?p.angle>=60&&p.amplitude<=2:i===1?p.angle>=80&&p.amplitude>=5:p.angle>=45&&p.amplitude>=5&&p.decay>=6;
- });
+ const checks=state.machines.map((m,i)=>machineChecks(theme,state,i)),goals=checks.map(c=>c.every(x=>x.ok));
  const stock=machineStock(theme),used=usedParts(state);
- return {goals,success:goals.every(Boolean)&&Object.keys(used).every(id=>used[id]<=stock[id])};
+ return {goals,checks,success:goals.every(Boolean)&&Object.keys(used).every(id=>used[id]<=stock[id])};
 }
 export function challengeStageInitial(theme){return {...initialStage(theme),events:[],errors:[],turns:0,coverage:[0,0,0,0],drinks:[],performers:[],paper:1};}
 export function challengeStageStep(theme,previous,commands){
  if(previous.beat>=theme.beats)return previous;
  const s=clone(previous),beat=s.beat+1,notes=[],claimed=new Set();
  const record=(type,actor,detail={})=>{s.events.push({beat,type,actor,...detail});};
- const reject=msg=>{s.errors.push({beat,msg});notes.push(msg);};
+ let activeTrack=0;const reject=msg=>{s.errors.push({beat,track:activeTrack,msg});notes.push("第"+beat+"拍："+msg);};
  for(let track=0;track<theme.tracks.length;track++){
-   const id=commands?.[track];if(!id)continue;
+   activeTrack=track;const id=commands?.[track];if(!id)continue;
    if(!theme.actions.some(a=>a.id===id)){reject("不合法的動作。");continue;}
    const [type,a,b]=id.split(":"),actor=Number(a),other=1-track;
    if(theme.kind==="parade"){
      if(type==="take"){s.holder=actor;record(type,actor);notes.push(paradeActors[actor]+"接冠。");continue;}
      const windows={2:[0,1],4:[1,2],6:[0,2]};
-     if(s.holder!==actor||!windows[beat]?.includes(actor)||s.performers.includes(actor)||(type==="confetti"&&(beat===2||s.paper===0))){reject(paradeActors[actor]+"這拍不能完成演出：檢查冠章、時段或紙花。");continue;}
+     const problems=[];
+     if(s.holder!==actor)problems.push("還沒拿到冠章（目前"+(s.holder===null?"沒有人持有":paradeActors[s.holder]+"持有")+"）");
+     if(!windows[beat]?.includes(actor))problems.push("這一拍不是牠的表演時間");
+     if(s.performers.includes(actor))problems.push("已表演過一次");
+     if(type==="confetti"&&beat===2)problems.push("第一場只可以鞠躬");
+     if(type==="confetti"&&s.paper===0)problems.push("唯一一包紙花已用完");
+     if(problems.length){reject(paradeActors[actor]+"不能演出："+problems.join("；")+"。");continue;}
      if(type==="confetti"){s.paper--;s.confetti++;}
      s.performers.push(actor);s.pose[actor]++;record(type,actor);notes.push(paradeActors[actor]+(type==="confetti"?"拋出唯一一包紙花！":"向觀眾鞠躬。"));
    }else if(theme.kind==="puppet"){
      if(type==="open"||type==="close"){
-       if(actor!==0||s.cover===(type==="open")){reject("只有方框可展收；不能重複展收。");continue;}
+       if(actor!==0||s.cover===(type==="open")){reject(actor!==0?"只有方框可以展開或收起。":type==="open"?"方框已經展開，中央被擋住。":"方框已經收起，不需要再收。");continue;}
        s.cover=type==="open";s.pose[0]=s.cover?1:0;record(type,actor);notes.push(s.cover?"框遮住中央，側路開放。":"框已收起，中央開放。");
      }else if(type==="take"){
        if(actor===0){reject("接力棒只交給紙鶴或燈偶。");continue;}s.holder=actor;record(type,actor);notes.push(puppets[actor]+"接棒。");
      }else{
        const side=s.cover?"side":"center",window=side==="side"?beat>=3&&beat<=5:beat===2||beat===6;
-       if(actor===0||s.holder!==actor||!window||s.events.some(e=>e.type==="hide"&&e.actor===actor)){reject("穿幕未成立：檢查接棒、入口時段與道具是否已通過。");continue;}
+       const problems=[];
+       if(actor===0)problems.push("方框不參加穿幕");
+       if(s.holder!==actor)problems.push("還沒拿到接力棒（目前"+(s.holder===null?"無人持棒":puppets[s.holder]+"持棒")+"）");
+       if(!window)problems.push((side==="side"?"側路本拍尚未開放（第3～5拍才開）":"中央本拍尚未開放（第2、6拍才開）"));
+       if(s.events.some(e=>e.type==="hide"&&e.actor===actor))problems.push("已穿過一次幕");
+       if(problems.length){reject(puppets[actor]+"不能穿幕："+problems.join("；")+"。");continue;}
        s.pose[actor]=side==="side"?-1:2;record(type,actor,{side});notes.push(puppets[actor]+(side==="side"?"由側邊穿幕。":"穿過中央幕。"));
      }
    }else if(theme.kind==="tea"){
      const role=theme.tracks[track];
-     if(type==="sit"){if(s.seat!==null){reject("椅子已有使用者。");continue;}s.seat=track;}
-     else if(type==="tea"){if(s.cup!==null){reject("茶杯已被取走，須由持杯者遞出。");continue;}s.cup=track;}
-     else if(type==="offer"){if(s.cup!==track){reject("空手不能遞杯。");continue;}s.cup=other;}
+     if(type==="sit"){if(s.seat!==null){reject(role+"無法坐下："+theme.tracks[s.seat]+"正坐在唯一的椅子上。");continue;}s.seat=track;}
+     else if(type==="tea"){if(s.cup!==null){reject(role+"拿不到杯："+theme.tracks[s.cup]+"已有唯一的茶杯，須由持杯者遞出。");continue;}s.cup=track;}
+     else if(type==="offer"){if(s.cup!==track){reject(role+"手上沒有茶杯，無法遞出。");continue;}s.cup=other;}
      else if(type==="drink"){
        const win=s.drinks.length===0?[2,3].includes(beat):s.drinks.length===1&&beat===5;
-       if(s.cup!==track||s.seat!==track||!win||s.drinks.includes(track)){reject("喝茶未成立：須坐著持杯、在約定拍，且未曾喝過。");continue;}
+       const problems=[];
+       if(s.cup!==track)problems.push("手上沒有茶杯");
+       if(s.seat!==track)problems.push("還沒坐在椅子上");
+       if(!win)problems.push(s.drinks.length===0?"第一杯須在第2或3拍喝":"第二杯須在第5拍喝");
+       if(s.drinks.includes(track))problems.push("已喝過一次");
+       if(problems.length){reject(role+"喝茶失敗："+problems.join("；")+"。");continue;}
        s.sips++;s.drinks.push(track);
-     }else if(type==="leave"){if(s.seat!==track){reject("未入座，無椅可讓。");continue;}s.seat=null;}
+     }else if(type==="leave"){if(s.seat!==track){reject(role+"沒有坐在椅子上，無法離座。");continue;}s.seat=null;}
      record(type,track);notes.push(role+(type==="sit"?"入座。":type==="tea"?"取杯。":type==="offer"?"遞出茶杯。":type==="drink"?"坐著喝茶。":type==="leave"?"讓出椅子。":"揮手。"));
    }else{
-     if(claimed.has(actor)){reject("同一拍不能由兩人同轉一把傘。");continue;}
+     if(claimed.has(actor)){reject(theme.tracks[track]+"和另一位同時操作"+["紅傘","藍傘","金傘"][actor]+"；同一拍只能由一人轉動這把傘。");continue;}
      claimed.add(actor);const dir=Number(b);
      if(dir!==s.umbrella[actor]){
-       if(s.turns>=5){reject("五次改向額度已用完。");continue;}
+       if(s.turns>=5){reject(theme.tracks[track]+"無法再轉"+["紅傘","藍傘","金傘"][actor]+"：五次改向額度已用完，這把傘保留原方向。");continue;}
        s.turns++;s.umbrella[actor]=dir;record(type,actor,{dir});
      }
      notes.push(theme.tracks[track]+"調整"+["紅傘","藍傘","金傘"][actor]+"。");
@@ -305,15 +370,35 @@ export function challengeStageStep(theme,previous,commands){
  s.notes=notes.length?notes:["這一拍保留原狀。"];
  return s;
 }
+export function stageChecks(theme,state){
+ const s=state,checks=[],add=(ok,text)=>checks.push({ok,text});
+ if(theme.kind==="parade"){
+  for(let i=0;i<3;i++)add(s.performers.includes(i),paradeActors[i]+"合法演出一次");
+  add(s.paper===0,"拋出唯一一包紙花（剩 "+s.paper+" 包）");
+ }else if(theme.kind==="puppet"){
+  const e=s.events.filter(x=>x.type==="hide");
+  add(e.some(x=>x.actor===1),"紙鶴穿幕");
+  add(e.some(x=>x.actor===2),"燈偶穿幕");
+  add(e.some(x=>x.side==="center"),"走過中央入口");
+  add(e.some(x=>x.side==="side"),"走過側邊入口");
+  add(!s.cover,"結束時方框已收起");
+ }else if(theme.kind==="tea"){
+  add(s.drinks.includes(0),"影子坐著喝到茶");
+  add(s.drinks.includes(1),"本尊坐著喝到茶");
+  add(s.seat===null,"結束時椅子空著");
+ }else{
+  ["最左","中左","中右","最右"].forEach((label,i)=>{const need=i===0||i===3?6:3;add(s.coverage[i]>=need,label+"客人遮雨 "+s.coverage[i]+"／"+need+" 拍");});
+  add(s.turns<=5,"改向 "+s.turns+"／5 次");
+ }
+ add(s.errors.length===0,"沒有互相衝突或無法執行的動作");
+ return checks;
+}
 export function stageResult(theme,state){
- const s=state;
- if(s.beat!==theme.beats||s.errors.length)return {success:false,reason:s.errors.length?s.errors[0].msg:"須完成六拍的排程。"};
- let ok=false;
- if(theme.kind==="parade")ok=s.performers.length===3&&s.paper===0;
- else if(theme.kind==="puppet"){const e=s.events.filter(x=>x.type==="hide");ok=e.length===2&&new Set(e.map(x=>x.actor)).size===2&&new Set(e.map(x=>x.side)).size===2&&!s.cover;}
- else if(theme.kind==="tea")ok=s.drinks.length===2&&s.seat===null;
- else ok=s.coverage[0]===6&&s.coverage[3]===6&&s.coverage[1]>=3&&s.coverage[2]>=3&&s.turns<=5;
- return {success:ok,reason:ok?"排演達成全部目標！":"尚未達成必要的演出成果，可重排後再試。"};
+ const s=state,checks=stageChecks(theme,s),issues=checks.filter(x=>!x.ok).map(x=>x.text);
+ if(s.beat!==theme.beats)return {success:false,reason:"尚未演到第6拍。",checks};
+ const ok=checks.every(x=>x.ok);
+ const first=s.errors[0];
+ return {success:ok,checks,reason:ok?"排演達成全部目標！":(first?"第"+first.beat+"拍／"+theme.tracks[first.track??0]+"："+first.msg+" ":"")+"還沒達成："+issues.join("；")+"。可編輯原排表再試。"};
 }
 export function evaluateStage(theme,plan){let s=challengeStageInitial(theme);for(let b=0;b<theme.beats;b++)s=challengeStageStep(theme,s,plan[b]);return {state:s,...stageResult(theme,s)};}
 
@@ -336,15 +421,19 @@ function routeSvg(theme,state,uid,animation){
 }
 const add=(parent,tag,attrs={},html="")=>{const e=mk(tag,attrs,html);parent.append(e);return e;};
 const clearText=(e,s)=>{e.textContent=s;};
+function goalList(host,checks,title="目前目標"){
+ host.innerHTML="<strong>"+esc(title)+"</strong><ul>"+checks.map(x=>'<li data-met="'+x.ok+'"><b aria-hidden="true">'+(x.ok?"✓":"○")+'</b> '+esc(x.text)+'</li>').join("")+"</ul>";
+}
 function challengeSetup({container,theme,playSound,assetURL,onResult,onReset}){
  const root=mk("section",{class:"ig-assembly","data-assembly-theme":theme.kind});
  const head=add(root,"header",{class:"ia-header"});add(head,"div",{},`<p class="ia-kicker">${esc(theme.academy)}・挑戰型</p><h3>${esc(theme.label)}</h3>`);
+ add(root,"p",{class:"ia-goal"},esc(theme.playerGuide.goal));
  const rules=add(root,"details",{class:"ia-rules"});rules.open=false;add(rules,"summary",{},"玩法、成功條件和重試");
- add(rules,"div",{class:"ia-rule-text"},`<b>目標：</b>${esc(theme.playerGuide.goal)}<br><b>玩法：</b>${esc(theme.playerGuide.controls)}<br><b>成功：</b>${esc(theme.playerGuide.success)}<br><b>未完成：</b>${esc(theme.playerGuide.failure)}`);
+ add(rules,"div",{class:"ia-rule-text"},`<b>目標：</b>${esc(theme.playerGuide.goal)}<br><b>玩法：</b>${esc(theme.playerGuide.controls)}<br><b>成功：</b>${esc(theme.playerGuide.success)}<br><b>未完成：</b>${esc(theme.playerGuide.failure)}<br><b>卡住時可想想：</b>${esc(theme.playerGuide.hint)}`);
  const stage=add(root,"div",{class:"ia-stage"}),scene=sceneBySource[theme.source];
  const path="assets/backgrounds/"+scene.slice(0,2)+"/"+scene+".webp";
  stage.style.backgroundImage="linear-gradient(90deg,#1a294d70,#24365338,#1a294d70),url("+JSON.stringify(assetURL?assetURL(path):new URL("../../../"+path,import.meta.url).href)+")";
- const status=add(root,"div",{class:"ia-status"}),live=add(root,"p",{class:"ia-feedback","role":"status","aria-live":"polite"}),board=add(root,"div",{class:"ia-controls"}),foot=add(root,"div",{class:"ia-foot"});
+ const status=add(root,"div",{class:"ia-status"}),goals=add(root,"div",{class:"irc-goals","aria-label":"目前目標"}),live=add(root,"p",{class:"ia-feedback","role":"status","aria-live":"polite"}),board=add(root,"div",{class:"ia-controls"}),foot=add(root,"div",{class:"ia-foot"});
  let disposed=false,result=null;const uid="igass"+(++seq);
  const snd=cue=>{if(!disposed)try{playSound?.(cue);}catch{}};
  const notify=(text,type="")=>{live.textContent=text;live.dataset.type=type;};
@@ -352,7 +441,7 @@ function challengeSetup({container,theme,playSound,assetURL,onResult,onReset}){
  const clearReport=()=>{if(result){result=null;delete root.dataset.result;onReset?.();}};
  const reset=()=>{result=null;onReset?.();};
  container.append(root);
- return {root,stage,status,live,board,foot,uid,snd,notify,report,clearReport,reset,get result(){return result},get disposed(){return disposed},dispose(){disposed=true;root.remove();}};
+ return {root,stage,status,goals,live,board,foot,uid,snd,notify,report,clearReport,reset,get result(){return result},get disposed(){return disposed},dispose(){disposed=true;root.remove();}};
 }
 function slotControls(host,theme,parts,changed,disabled){
  host.replaceChildren();
@@ -360,7 +449,7 @@ function slotControls(host,theme,parts,changed,disabled){
    const box=add(host,"section",{class:"ia-slot"});add(box,"div",{class:"ia-slot-heading"},`<strong>${esc(slot.label)}</strong><span>${esc(findPart(theme,slot.id,parts[slot.id])?.label??"空槽")}</span>`);
    const row=add(box,"div",{class:"ia-parts"});
    for(const p of slot.parts){
-     const b=btn(p.label,()=>changed(slot.id,p.id),{class:"ia-part","data-part":p.id,"data-slot":slot.id,"aria-pressed":String(parts[slot.id]===p.id),title:p.description});b.innerHTML=`<span class="ia-sigil" aria-hidden="true">${esc(p.symbol)}</span>${esc(p.label)}`;b.disabled=disabled;if(!requirements(p,parts))b.dataset.incompatible="true";row.append(b);
+     const b=btn(p.label,()=>changed(slot.id,p.id),{class:"ia-part","data-part":p.id,"data-slot":slot.id,"aria-pressed":String(parts[slot.id]===p.id),title:p.description});b.innerHTML=`<span class="ia-sigil" aria-hidden="true">${esc(p.symbol)}</span><span><strong>${esc(p.label)}</strong><small class="irc-part-read">${esc(p.description)}</small></span>`;b.disabled=disabled;if(!requirements(p,parts))b.dataset.incompatible="true";row.append(b);
    }
    if(parts[slot.id]){const b=btn("卸下",()=>changed(slot.id,null),{class:"ia-remove","data-remove":slot.id});b.disabled=disabled;row.append(b);}
  }
@@ -370,9 +459,10 @@ function mountRoute(params,theme){
  const routeTray=add(ui.board,"div",{class:"ia-route-tray"}),slots=add(ui.board,"div",{class:"ia-slots"}),stats=add(ui.board,"div",{class:"ia-board-note"});
  const render=(animation=null)=>{
   ui.stage.innerHTML=routeSvg(theme,state,ui.uid,animation);
-  ui.status.innerHTML=`<span>📍 ${esc(b.labels[state.location])}</span><span>展品 ${state.cargo.length} / 2</span><span>電量 ${state.energy} / ${b.energy}</span><span>改裝剩 ${state.swaps}</span>`;
+  ui.status.innerHTML=`<span>📍 ${esc(b.labels[state.location])}</span><span>${theme.kind==="vase"?"花材":"展品"} ${state.cargo.length} / 2</span><span>電量 ${state.energy} / ${b.energy}</span><span>改裝剩 ${state.swaps}</span>`;
+  goalList(ui.goals,[...["A","B"].map(k=>({ok:state.cargo.includes(k),text:"已收集 "+b.labels[k]})),{ok:state.location==="G",text:"抵達 "+b.labels.G}]);
   const p=probeAssembly(theme,state.parts),cost=b.cost[p.mode]??0,changing=state.lastParts!==null&&partSig(state.parts)!==state.lastParts;
-  stats.textContent="目前配裝："+(p.mode==="none"?"尚未裝驅動件":`行程 ${p.dx}・爬升 ${Math.abs(Math.min(0,p.dy))}・擺幅 ${p.swing}°${theme.kind==="vase"?"・花梗 "+(p.height>1?"高":"低"):(p.mode==="tail"?"・可急轉":"") }・每段耗電 ${cost}${changing?"・出發會用一次改裝":""}`);
+  stats.textContent="目前零件能力："+(p.mode==="none"?"尚未裝移動零件":theme.kind==="vase"&&!state.parts.stem?"尚未裝瓶梗；裝齊零件才顯示實際能力":`行走距離 ${p.dx}・抬升 ${Math.abs(Math.min(0,p.dy))}・晃動 ${p.swing}°${theme.kind==="vase"?"・花梗 "+(p.height>1?"高":"低"):(p.mode==="tail"?"・可急轉":"") }・每段耗電 ${cost}${changing?"・出發會用一次改裝":""}`);
   slotControls(slots,theme,state.parts,(slot,id)=>{
     if(ui.disposed||state.status!=="active")return;const out=routePart(theme,state,slot,id);if(out.ok){state=out.state;ui.snd("interaction");}else ui.snd("error");ui.notify(out.reason,out.ok?"":"failure");render();
   },state.status!=="active");
@@ -382,27 +472,30 @@ function mountRoute(params,theme){
     const bt=btn(e.label,()=>{
       if(ui.disposed||state.status!=="active")return;const prev=state.location,r=routeMove(theme,state,e.id);if(!r.ok){ui.snd("error");ui.notify(r.reason,"failure");return;}state=r.state;render(prev);if(state.status==="active"){ui.snd("interaction");ui.notify(r.reason);}else ui.report(state.status==="success",r.reason,{cargo:state.cargo.length,energy:state.energy});
     },{class:"ia-route-button","data-route":e.id});
-    bt.innerHTML=`<b>${esc(e.label)} → ${esc(b.labels[e.to])}</b><small>${esc(e.rule)}</small>`;bt.disabled=state.status!=="active";list.append(bt);
+    const checks=routeChecks(theme,state,e);
+    bt.innerHTML=`<b>${esc(e.label)} → ${esc(b.labels[e.to])}</b><small>${checks.map(x=>'<span data-met="'+x.ok+'">'+(x.ok?"✓":"○")+" "+esc(x.text)+"</span>").join(" ｜ ")}</small>`;bt.disabled=state.status!=="active";list.append(bt);
   }
  };
  const reset=()=>{if(ui.disposed)return;ui.reset();state=initialRoute(theme);render();ui.notify("選擇零件，再規劃要走哪一段。");};ui.foot.append(btn("重新開始",reset,{"data-reset":"1",class:"ia-reset"}));
- render();ui.notify("先看每段路的條件，規劃帶回兩份展品的路線。");
+ render();ui.notify("先點一個零件裝上，比較每段路和目前能力；收集兩處物品後才到出口。");
  return {getState:()=>({...clone(state),finished:state.status!=="active",disposed:ui.disposed,result:ui.result}),reset,dispose:ui.dispose};
 }
 function mountMachines(params,theme){
  const ui=challengeSetup({...params,theme});let state=initialMachines(theme),selected=0,preview=false;
  const machineList=add(ui.board,"div",{class:"ia-machine-list"}),stockEl=add(ui.board,"div",{class:"ia-stock"}),slots=add(ui.board,"div",{class:"ia-slots"}),tool=add(ui.board,"div",{class:"ia-toolbar"});
- const trial=btn(theme.kind==="camera"?"投光試作":"試開門",()=>{if(ui.disposed||ui.result?.success)return;preview=true;render();ui.snd(theme.kind==="camera"?"interaction":"hit");ui.notify("目前機台功能已試作，三台要一起達標。");},{class:"ia-secondary","data-trial":"1"});
- const input=mk("input",{type:"range",min:"0",max:"100",step:"25","aria-label":theme.kind==="camera"?"相機方向":"開門幅度","data-control":"1"});
- const lab=mk("label",{class:"ia-range"},theme.kind==="camera"?"相機方向":"開門幅度");lab.append(input);tool.append(lab,trial);
+ const machinesTitle=theme.kind==="camera"?"三部相機":"三扇門";
+ const trial=btn(theme.kind==="camera"?"投光試作":"試開門",()=>{if(ui.disposed||ui.result?.success)return;preview=true;render();ui.snd(theme.kind==="camera"?"interaction":"hit");ui.notify("已試作 "+machineLabels(theme)[selected]+"，可看下方目前效果與要求。"+machinesTitle+"都達標才通關。");},{class:"ia-secondary","data-trial":"1"});
+ const input=mk("input",{type:"range",min:"0",max:"100",step:"25","aria-label":theme.kind==="camera"?"相機方向（左至右）":"開門幅度","data-control":"1"});
+ const lab=mk("label",{class:"ia-range"},theme.kind==="camera"?"相機方向（左至右）":"開門幅度");lab.append(input);tool.append(lab,trial);
  input.addEventListener("input",()=>{if(ui.disposed||ui.result?.success)return;ui.clearReport();state=machineControl(theme,state,selected,Number(input.value));preview=false;render();});
  const render=()=>{
   const results=machineResult(theme,state),m=state.machines[selected];ui.stage.innerHTML=assemblySvg(theme,m.parts,probeAssembly(theme,m.parts,m.control),ui.uid,preview);input.value=String(m.control);input.disabled=trial.disabled=!!ui.result?.success;
-  ui.status.innerHTML=`<span>三台同步目標 ${results.goals.filter(Boolean).length} / 3</span><span>目前：${esc(machineLabels(theme)[selected])}</span>`;
+  ui.status.innerHTML=`<span>已達標 ${results.goals.filter(Boolean).length} / 3</span><span>目前：${esc(machineLabels(theme)[selected])}</span>`;
+  goalList(ui.goals,results.checks[selected],machineLabels(theme)[selected]+"的條件");
   machineList.replaceChildren();for(let i=0;i<3;i++){
     const q=probeAssembly(theme,state.machines[i].parts,state.machines[i].control);
     const bt=btn(machineLabels(theme)[i],()=>{if(ui.disposed)return;selected=i;preview=false;render();},{class:"ia-machine","data-machine":String(i),"aria-pressed":String(i===selected)});
-    bt.innerHTML=`<b>${esc(machineLabels(theme)[i])} ${results.goals[i]?"✓":""}</b><small>${esc(machineRequirements(theme)[i])}</small>${theme.kind==="camera"?`<span class="ia-rays" aria-label="${q.blocked.map(x=>x?"暗":"亮").join("、")}">${q.blocked.map(x=>`<i class="${x?"dark":"light"}">${x?"暗":"亮"}</i>`).join("")}</span>`:`<span>開 ${q.angle}・震 ${q.amplitude}・響 ${q.decay}</span>`}`;
+    bt.innerHTML=`<b>${esc(machineLabels(theme)[i])} ${results.goals[i]?"✓":""}</b><small>${esc(machineRequirements(theme)[i])}</small>${theme.kind==="camera"?`<span class="ia-rays" aria-label="${q.blocked.map(x=>x?"暗":"亮").join("、")}">${q.blocked.map((x,j)=>`<i class="${x?"dark":"light"}">${j+1}<br>${x?"暗":"亮"}</i>`).join("")}</span>`:`<span>開幅 ${q.angle}・聲音 ${q.amplitude}・回響 ${q.decay}</span>`}`;
     machineList.append(bt);
   }
   const used=usedParts(state),stock=machineStock(theme),names=Object.fromEntries(theme.slots.flatMap(x=>x.parts.map(p=>[p.id,p.label])));
@@ -411,9 +504,10 @@ function mountMachines(params,theme){
     if(ui.disposed||ui.result?.success)return;ui.clearReport();const r=machinePart(theme,state,selected,slot,id);if(r.ok){state=r.state;preview=false;ui.snd("interaction");}else ui.snd("error");ui.notify(r.reason,r.ok?"":"failure");render();
   },!!ui.result?.success);
  };
- const submit=btn("驗收三台",()=>{if(ui.disposed||ui.result?.success)return;const r=machineResult(theme,state);ui.report(r.success,r.success?"三台機具同時符合所有要求！":"還有機台未達要求。可繼續調整，再驗收。",{goals:r.goals});render();submit.disabled=r.success;},{class:"ia-primary","data-complete":"1"});
- const reset=()=>{if(ui.disposed)return;ui.reset();state=initialMachines(theme);selected=0;preview=false;submit.disabled=false;render();ui.notify("三台機具已清空。配件可分配給不同機台。");};
- ui.foot.append(submit,btn("重新開始",reset,{"data-reset":"1",class:"ia-reset"}));render();ui.notify("選機台後配裝。每台驗收條件不同，注意共享庫存。");
+ const resultsText=(checks,i)=>{const miss=checks.filter(c=>!c.ok).map(c=>c.text);return miss.length?machineLabels(theme)[i]+"："+miss.join("、"):"";};
+ const submit=btn(theme.kind==="camera"?"檢查三部相機":"檢查三扇門",()=>{if(ui.disposed||ui.result?.success)return;const r=machineResult(theme,state);ui.report(r.success,r.success?machinesTitle+"都符合所有要求！":"還沒達標："+r.checks.map((checks,i)=>resultsText(checks,i)).filter(Boolean).join("；")+"。可逐一調整，再檢查。",{goals:r.goals});render();submit.disabled=r.success;},{class:"ia-primary","data-complete":"1"});
+ const reset=()=>{if(ui.disposed)return;ui.reset();state=initialMachines(theme);selected=0;preview=false;submit.disabled=false;render();ui.notify(machinesTitle+"已清空。配件可以重新分配。");};
+ ui.foot.append(submit,btn("重新開始",reset,{"data-reset":"1",class:"ia-reset"}));render();ui.notify("先點要調整的"+(theme.kind==="camera"?"相機":"房門")+"，裝零件並觀察效果。"+machinesTitle+"共用零件數量。");
  return {getState:()=>({...clone(state),selected,finished:!!ui.result?.success,result:ui.result,disposed:ui.disposed}),reset,dispose:ui.dispose};
 }
 // Only expose actions actually valid for each performance's actors in the editor.
@@ -433,9 +527,11 @@ function mountPerformance(params,theme){
  };
  const hints=theme.kind==="parade"?["","兔／鵲鞠躬","","鵲／熊","","兔／熊"]:theme.kind==="puppet"?["","中央","側","側","側","中央"]:theme.kind==="tea"?["","首位","首位","","第二位",""]:Array.from({length:6},(_,i)=>rainAt(i+1));
  const render=()=>{
+   const planned=evaluateStage(theme,plan);
+   goalList(ui.goals,stageChecks(theme,planned.state),"按目前排法試演完的目標");
    ui.stage.innerHTML=stageSvg(theme,state,ui.uid);ui.status.innerHTML=`<span>第 ${state.beat} / ${theme.beats} 拍</span><span>${esc(summary())}</span><span>衝突 ${state.errors.length}</span>`;
    timeline.replaceChildren();
-   const caption=theme.kind==="umbrella"?"雨勢預報：每拍水滴落點由左至右，短線是三把傘的中間位置；可先預演。": "時段標示是可用窗口，不指定動作。";
+   const caption=theme.kind==="umbrella"?"每拍四位客人落雨的位置由左到右；三條短線是傘的中央位置。": "上排顯示哪個時間可表演或通過；先點拍槽，再選動作。";
    add(timeline,"p",{class:"ia-beat"},esc(caption));
    const header=add(timeline,"div",{class:"ia-cells ia-windows"});
    hints.forEach((h,i)=>{if(theme.kind!=="umbrella"){add(header,"span",{},`<b>${i+1}</b>${esc(h||"—")}`);return;}const cell=add(header,"span",{class:"ia-rain-cell"},`<b>第${i+1}拍</b><svg viewBox="0 0 128 22" role="img" aria-label="第${i+1}拍四客雨落位置"><path d="M0 17H128" stroke="#94adc1" stroke-width="1.5"/>${[145,320,495].map((v,j)=>`<path d="M${v/5} 1V15" stroke="${["#e8a1a1","#99c7e9","#edd187"][j]}" stroke-width="2"/>`).join("")}${h.map((v,j)=>`<g><circle cx="${v/5}" cy="17" r="3.5" fill="#a5e8ff" stroke="#142333"/><text x="${v/5}" y="10" font-size="8" text-anchor="middle" fill="#eff7fb">${j+1}</text></g>`).join("")}</svg>`);cell.title="第"+(i+1)+"拍，四位賓客落雨位置由左至右。";});
@@ -443,10 +539,16 @@ function mountPerformance(params,theme){
      const row=add(timeline,"div",{class:"ia-track"});add(row,"strong",{},esc(theme.tracks[t]));const cells=add(row,"div",{class:"ia-cells"});
      for(let b=0;b<theme.beats;b++){
        const id=plan[b][t],a=theme.actions.find(x=>x.id===id),bt=btn((b+1)+"・"+(a?.label??"留空"),()=>{if(ui.disposed||ui.result?.success)return;stop();selection={beat:b,track:t};render();},{class:"ia-cell","data-beat":String(b),"data-track":String(t),"aria-pressed":String(selection.beat===b&&selection.track===t),"aria-label":theme.tracks[t]+"第"+(b+1)+"拍 "+(a?.label??"留空")});
-       bt.disabled=!!ui.result?.success;if(state.beat===b+1)bt.dataset.current="1";cells.append(bt);
+       bt.disabled=!!ui.result?.success;if(state.beat===b+1)bt.dataset.current="1";
+       const error=planned.state.errors.find(e=>e.beat===b+1&&e.track===t);
+       if(error){bt.dataset.issue="true";bt.append(mk("span",{class:"irc-conflict"}," ×"));bt.setAttribute("aria-label",theme.tracks[t]+"第"+(b+1)+"拍 "+(a?.label??"留空")+"，"+error.msg);}
+       cells.append(bt);
      }
    }
-   actions.replaceChildren();add(actions,"p",{class:"ia-beat"},esc(theme.tracks[selection.track]+"・第"+(selection.beat+1)+"拍"));const row=add(actions,"div",{class:"ia-action-buttons"});
+   actions.replaceChildren();add(actions,"p",{class:"ia-beat"},esc("正在編輯："+theme.tracks[selection.track]+"・第"+(selection.beat+1)+"拍"));
+   const problem=planned.state.errors.find(e=>e.beat===selection.beat+1&&e.track===selection.track);
+   if(problem)add(actions,"p",{class:"irc-local-issue",role:"status"},esc("這一拍的問題："+problem.msg));
+   if(planned.state.errors.length){const list=add(actions,"details",{class:"irc-conflict-list"});add(list,"summary",{},esc("查看排表中的問題（"+planned.state.errors.length+"個）"));for(const e of planned.state.errors)add(list,"p",{},esc("第"+e.beat+"拍／"+theme.tracks[e.track]+ "："+e.msg));}const row=add(actions,"div",{class:"ia-action-buttons"});
    const choose=id=>{
      if(ui.disposed||ui.result?.success)return;ui.clearReport();resetPreview();plan[selection.beat][selection.track]=id;
      const label=theme.actions.find(x=>x.id===id)?.label??"保留原狀";
@@ -462,18 +564,18 @@ function mountPerformance(params,theme){
  const step=()=>{
    if(ui.disposed||ui.result?.success||state.beat>=theme.beats){stop();render();return;}
    const prior=state.errors.length;state=challengeStageStep(theme,state,plan[state.beat]);ui.notify(state.notes.join(" "),state.errors.length>prior?"failure":"");ui.snd(state.errors.length>prior?"error":"interaction");
-   if(state.beat>=theme.beats){stop();const r=stageResult(theme,state);ui.notify(r.reason+"（預演；按驗收正式判定）",r.success?"success":"failure");}
+   if(state.beat>=theme.beats){stop();const r=stageResult(theme,state);ui.notify(r.reason+"（預演；按「檢查演出」確認）",r.success?"success":"failure");}
    render();
  };
  const stepBtn=btn("下一拍",step,{class:"ia-secondary","data-step":"1"});
  const playBtn=btn("連續預演",()=>{if(ui.disposed||ui.result?.success)return;if(timer!==null){stop();render();}else{if(state.beat>=theme.beats)state=challengeStageInitial(theme);timer=setInterval(step,650);step();}},{class:"ia-secondary","data-play":"1"});
  const rewindBtn=btn("回第一拍",()=>{resetPreview();render();ui.notify("保留拍表，已回到第一拍前。");},{"data-rewind":"1"});
  toolbar.append(stepBtn,playBtn,rewindBtn);
- const submit=btn("驗收演出",()=>{if(ui.disposed||ui.result?.success)return;stop();const r=evaluateStage(theme,plan);state=r.state;ui.report(r.success,r.reason,{errors:state.errors.length});render();submit.disabled=r.success;},{class:"ia-primary","data-complete":"1"});
+ const submit=btn("檢查演出",()=>{if(ui.disposed||ui.result?.success)return;stop();const r=evaluateStage(theme,plan);state=r.state;ui.report(r.success,r.reason,{errors:state.errors.length});render();submit.disabled=r.success;},{class:"ia-primary","data-complete":"1"});
  const reset=()=>{if(ui.disposed)return;ui.reset();resetPreview();plan=Array.from({length:theme.beats},()=>Array(theme.tracks.length).fill(null));selection={beat:0,track:0};submit.disabled=false;render();ui.notify("拍表清空。先安排各拍，再預演或驗收。");};
  const vis=()=>{if(document.hidden){stop();render();}};
  document.addEventListener("visibilitychange",vis);ui.foot.append(submit,btn("重新開始",reset,{"data-reset":"1",class:"ia-reset"}));
- render();ui.notify("拍槽可任意編輯。預演不用等待即可驗收。");
+ render();ui.notify("先點下方一個拍槽，再選角色動作。排好後按「下一拍」觀看，或「檢查演出」一次檢查。");
  return {getState:()=>({state:clone(state),plan:clone(plan),selection:{...selection},playing:timer!==null,finished:!!ui.result?.success,result:ui.result,disposed:ui.disposed}),reset,dispose:()=>{stop();document.removeEventListener("visibilitychange",vis);ui.dispose();}};
 }
 function known(params,group){const t=group[params.versionId+":"+params.academyId];if(!t)throw Error("未登記的挑戰題材");return t;}

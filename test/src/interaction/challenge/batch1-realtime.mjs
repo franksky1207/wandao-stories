@@ -7,14 +7,14 @@ export const LANE_FIXTURES=Object.freeze({
  'C08-1':{
   id:'15:15C28',academyId:'15',name:'塔腳冰車・凳腳試道',adjacent:true,period:240,
   obstacles:[[2],[1,2],[0],[0,1],[1],[0]],tokens:[],quota:null,
-  goal:'6拍存活・只能移往相鄰線。第2、4拍封兩線，須預留過渡拍。',
+  goal:'冰車通過6輪路障、完全沒撞到就贏。每次只能選自己或旁邊一條路。',
   object:'凳腳',theme:'ice',
  },
  'C08-2':{
   id:'05:05C11',academyId:'05',name:'石幕缺口・岩片試道',adjacent:false,period:240,
   obstacles:[[2],[0],[0,1],[1],[0,2],[2],[0,1]],
   tokens:[{0:'△',1:'◇'},{1:'◇',2:'△'},{2:'◇'},{0:'△',2:'◇'},{1:'△'},{0:'◇'},{2:'◇'}],
-  quota:{'◇':3,'△':3},goal:'7拍存活且◇與△各至少3枚。每拍只取一枚，可直選任一線。',
+  quota:{'◇':3,'△':3},goal:'通過7輪路障，並收集至少3枚菱形岩片、3枚三角岩片。可直接選左、中、右任一條路。',
   object:'試岩石塊',theme:'rock'
  }
 });
@@ -23,11 +23,34 @@ export function createLaneState(config){
   collected:{'◇':0,'△':0},resolved:[],outcome:null,collision:null,lastEvent:null,config};
 }
 export function laneChoose(s,target){
- if(s.outcome||s.accepted||!Number.isInteger(target)||target<0||target>2)return false;
- if(s.config.adjacent&&Math.abs(target-s.to)>1)return false;
+ if(laneInputReason(s,target))return false;
  s.accepted=true;s.from=s.x;s.to=target;s.moveStart=s.tick;
  s.moveEnd=s.tick+Math.ceil(0.18*Math.max(1,Math.abs(target-s.x))/STEP);
  return true;
+}
+
+const laneName=i=>['左線','中線','右線'][i]??'路線間';
+export function laneInputReason(s,target){
+ if(s.outcome)return '這次挑戰已結束，可以免費重試。';
+ if(s.accepted)return '這一輪已經選定路線，要等障礙通過才能再選。';
+ if(!Number.isInteger(target)||target<0||target>2)return '請選左、中、右其中一條路。';
+ if(s.config.adjacent&&Math.abs(target-s.to)>1)return '這版冰車每一輪只能轉到旁邊一條路，不能直接跨過中線。';
+ return '';
+}
+export function laneFeedback(s){
+ const e=s.lastEvent;
+ if(!e)return '';
+ if(e.collision!==null){
+  const moving=Math.abs(e.x-e.chosen)>0.001;
+  const why=!e.input?'這輪沒有選新路，仍停在原路。':moving?'到達障礙時車還在轉線，沒有完全離開被封住的路。':'車選到被封住的路。';
+  return `第 ${e.beat} 輪撞到${laneName(e.collision)}的障礙！${why} 下次先看這輪和下一輪的路障、提早選線。`;
+ }
+ if(s.outcome==='failure'&&s.config.quota){
+  const short=Object.entries(s.config.quota).filter(([k,n])=>s.collected[k]<n).map(([k,n])=>`${k} 少 ${n-s.collected[k]} 枚`);
+  return `已安全抵達終點，但岩片不足：${short.join('、')}。下次選線時兼顧兩種岩片的數量。`;
+ }
+ if(s.outcome==='success')return s.config.quota?'成功！安全抵達終點，兩種岩片都足夠。':'成功！六輪路障都安全通過。';
+ return `第 ${e.beat} 輪安全通過${e.token?'，收集 '+e.token+' 1 枚':''}。`;
 }
 export function laneStep(s){
  if(s.outcome)return;
@@ -51,10 +74,10 @@ export function laneStep(s){
 
 export const BRICK_FIXTURES=Object.freeze({
  'C17-1':{id:'17:HC19',academyId:'17',name:'浪珠拆掉假碼頭',theme:'harbor',balls:4,
-  goal:'4球內清除8塊假碼頭木磚。側縫可讓球穿入背面連撞；擊板位置改出射角。',
+  goal:'用4球的機會清掉8塊假碼頭木磚；接住球，別讓球掉出底線。',
   bricks:Array.from({length:8},(_,i)=>({id:i,x:66+(i%4)*88,y:77+Math.floor(i/4)*41,w:84,h:35,zone:'dock'}))},
  'C17-2':{id:'12:蝴蝶結市場水平球桌',academyId:'12',name:'蝴蝶結市場・雙島彈板桌',theme:'market',balls:4,
-  goal:'4球內清除兩座紙磚島。中央留寬回球區，靠底板接球擊點讓球轉區。',
+  goal:'用4球的機會清掉左、右兩座紙磚島，一共6塊。',
   bricks:[
     {id:0,x:21,y:68,w:94,h:36,zone:'left'},{id:1,x:117,y:68,w:94,h:36,zone:'left'},
     {id:2,x:21,y:108,w:94,h:36,zone:'left'},
@@ -100,6 +123,20 @@ export function circleRectTOI(x,y,vx,vy,r,b,maxT){
 }
 function logBrick(s,e){
  const event={...e,tick:s.tick};s.events.push(event);if(s.events.length>128)s.events.shift();s.lastEvent=event;s.contactCount++;
+}
+export function brickFeedback(s){
+ const remaining=s.bricks.filter(b=>b.alive);
+ if(s.outcome==='success')return '成功！所有磚塊都打掉了。';
+ const e=s.lastEvent;if(!e)return '點球桌或拖曳底板，按發球開始。球碰到底線就會用掉一球。';
+ if(e.type==='miss'){
+  const side=e.x<W/3?'左側':e.x>2*W/3?'右側':'中央附近';
+  const message=`底板沒有接到球，球掉在畫面${side}的底線。`;
+  const hint='下一次看球往哪裡落，提前將底板移到附近接住它。';
+  return s.outcome==='failure'?`${message} 四球已用完，還有 ${remaining.length} 塊磚。頁面保留落球點。 ${hint}`:`${message} 還剩 ${s.ballsLeft} 球，可移板再發球。 ${hint}`;
+ }
+ if(e.type==='brick')return `打破一塊${e.zone==='left'?'左島':e.zone==='right'?'右島':'碼頭'}磚，剩 ${remaining.length} 塊。`;
+ if(e.type==='paddle')return `接到球！這球從底板${e.offset < -.15?'偏左':e.offset>.15?'偏右':'中間附近'}彈向${e.vx<0?'左上方':'右上方'}。`;
+ return '';
 }
 function reflectMany(ball,hits){
  // At a true simultaneous contact, perpendicular constraints reflect both components.
@@ -249,8 +286,13 @@ function drawLane(ctx,s,started){
  }
  const cx=105+135*s.x;fillR(ctx,cx-47,307,94,54,9,'#e7c68a16','#e7c68a82');
  cart(ctx,cx,334,ice);
- if(!started)label(ctx,'按開始，觀察前方預告',W/2,380,'#f5dfab',13);
- else label(ctx,s.outcome?(s.outcome==='success'?'成功通過':'這次未達標'):(s.tick<s.moveEnd?'切線中・金框為占位帶':s.accepted?'本拍輸入已鎖定':'可選擇本拍通道'),W/2,380,'#f5dfab',13);
+ if(s.outcome==='failure'&&s.lastEvent?.collision!==null){
+  const x=105+135*s.lastEvent.collision;
+  ctx.save();ctx.setLineDash([7,4]);ctx.strokeStyle='#ffb1a0';ctx.lineWidth=4;ctx.strokeRect(x-58,300,116,60);ctx.restore();
+  label(ctx,'撞到這裡',x,292,'#ffd1bc',14);
+ }
+ if(!started)label(ctx,'按開始，留意前方哪條路封住',W/2,380,'#f5dfab',13);
+ else label(ctx,s.outcome?(s.outcome==='success'?'成功通過':'這次未達標'):(s.tick<s.moveEnd?'車正在轉線（金框是目前位置）':s.accepted?'已選路，等這輪路障通過':'請選這輪要走的路'),W/2,380,'#f5dfab',13);
 }
 function brickBackdrop(ctx,market){
  shade(ctx,0,0,W,H,market?'#15352f':'#143642',market?'#183329':'#15313a');
@@ -273,7 +315,7 @@ function brickArt(ctx,b,market){
  if(!market){for(let i=1;i<4;i++)line(ctx,b.x+5,b.y+i*b.h/4,b.x+b.w-5,b.y+i*b.h/4,'#573c2a80',1.5);for(let x of [b.x+8,b.x+b.w-8])for(let y of [b.y+6,b.y+b.h-6])circle(ctx,x,y,2.5,'#423b2d','#dfba7b');}
  else{const x=b.x+b.w/2,y=b.y+b.h/2;for(let j of [-1,1]){ctx.beginPath();ctx.ellipse(x+j*9,y,13,5,j*.6,0,TAU);ctx.fillStyle='#d9deac';ctx.fill();ctx.strokeStyle='#5d684e';ctx.stroke();}line(ctx,x-18,y+8,x+18,y-8,'#d2e0a5',1.4);label(ctx,b.zone==='left'?'Ⅰ':'Ⅱ',b.x+11,y,'#fcf0c5',11);}
 }
-function drawBrick(ctx,s,fx,nowTick){
+function drawBrick(ctx,s,fx,nowTick,lastMiss){
  const market=s.config.theme==='market';brickBackdrop(ctx,market);
  for(const b of s.bricks)if(b.alive)brickArt(ctx,b,market);
  for(const f of fx){const a=Math.max(0,1-(nowTick-f.tick)/30);ctx.save();ctx.globalAlpha=a;for(let i=0;i<8;i++){
@@ -287,6 +329,11 @@ function drawBrick(ctx,s,fx,nowTick){
  for(let k=-2;k<=2;k++)line(ctx,x+k*22,paddleY+6,x+k*22,paddleY+13,'#fff0c26b');
  label(ctx,'←',x-38,paddleY+25,'#dcc797',13);label(ctx,'•',x,paddleY+25,'#dcc797',13);label(ctx,'→',x+38,paddleY+25,'#dcc797',13);
  const b=s.ball;const l=ctx.createRadialGradient(b.x-2,b.y-3,1,b.x,b.y,r+5);l.addColorStop(0,'#ffffff');l.addColorStop(.55,'#c3e2f0');l.addColorStop(1,'#a2e9ed00');circle(ctx,b.x,b.y,r+5,l);circle(ctx,b.x,b.y,r,'#c1e8e8','#fff3d5');circle(ctx,b.x-2,b.y-2,2,'#fff');
+ if(lastMiss&&(s.waiting||s.outcome==='failure')){
+  const x=clamp(lastMiss.x,13,W-13);
+  ctx.save();ctx.setLineDash([6,4]);line(ctx,x,346,x,H-6,'#ffc1ad',3);ctx.restore();
+  label(ctx,'上次落球點',clamp(x,60,W-60),332,'#ffd2bb',13);
+ }
  if(s.waiting&&!s.outcome)label(ctx,'移板後按「發球」',W/2,244,'#f8deac',18);
  if(s.outcome)label(ctx,s.outcome==='success'?'全部清除！':'球數用完',W/2,243,'#f8deac',20);
 }
@@ -295,9 +342,9 @@ function createMount(type,options){
  const config=(type==='lane'?LANE_FIXTURES:BRICK_FIXTURES)[versionId];
  if(!config||academyId&&String(academyId)!==config.academyId)throw Error('尚未實證此版本／學院組合');
  const root=el('section','ig-realtime igr-'+type);root.dataset.version=versionId;root.dataset.academy=config.academyId;
- const banner=el('div','igr-banner');banner.append(el('span','igr-badge',type==='lane'?'R08 · 路線試道':'R08 · 回球桌'),el('h3','igr-title',config.name));
+ const banner=el('div','igr-banner');banner.append(el('span','igr-badge',type==='lane'?'閃避挑戰':'打磚挑戰'),el('h3','igr-title',config.name));
  const goal=el('p','igr-rule',config.goal),hud=el('div','igr-hud'),canvas=el('canvas','igr-board');
- canvas.tabIndex=0;canvas.setAttribute('aria-label',type==='lane'?'三線預告、冰車或試岩標記跑道':'彈板球桌，可滑動或點擊底板控制位置');
+ canvas.tabIndex=0;canvas.setAttribute('aria-label',type==='lane'?'左、中、右三條路，點一條路就能選擇路線':'點或拖曳球桌，移動底板接住球');
  const field=el('div','igr-field');field.append(canvas);
  const veil=el('div','igr-veil');veil.hidden=true;veil.append(el('strong','', '已暫停'),el('span','','時間與盤面凍結，按繼續恢復。'));field.append(veil);
  const live=el('p','igr-live');live.setAttribute('aria-live','polite');
@@ -311,10 +358,10 @@ function createMount(type,options){
   for(let i=0;i<3;i++){const b=btn(['← 左線','◆ 中線','右線 →'][i],'lane'+i);lanes.push(b);controls.append(b);}ops.append(controls);
  }
  const nav=el('div','igr-nav');nav.append(start,pause,resetButton);ops.append(nav);
- const note=el('p','igr-hint',type==='lane'?'每拍首個合法選擇有效；漏按停留原線。標記與封道在碰線時判定，並非依圖形顏色計分。':'單指點按或拖曳球桌指定水平位置，滑鼠與觸控使用同一座標及限速。靜音可完整遊玩。');
- root.append(banner,goal,hud,next,field,ops,live,note);container.append(root);
+ const note=el('p','igr-hint',type==='lane'?'開始後點路線或按左／中／右按鈕。每輪只有第一次合法選線有效，不選就保持原路。看下一輪預告，盡早選線。':'點球桌或用手指拖曳移動底板，再發球；球碰左端偏左、碰右端偏右，中央附近往上。');
+ root.append(banner,goal,note,hud,next,field,ops,live);container.append(root);
  const ctx=canvas.getContext('2d'),ac=new AbortController(),signal=ac.signal;
- let state,started=false,paused=false,disposed=false,retired=false,raf=0,scale=1,fx=[],lastCount=0,activePointer=null;
+ let state,started=false,paused=false,disposed=false,retired=false,raf=0,scale=1,fx=[],lastCount=0,activePointer=null,lastMiss=null;
  function makeState(){return type==='lane'?createLaneState(config):createBrickState(config);}
  function resize(){const width=canvas.clientWidth||W;scale=width/W*Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);render();}
  const clock=createFixedClock(()=>{
@@ -322,17 +369,18 @@ function createMount(type,options){
   if(type==='lane')laneStep(state);else brickStep(state);
   if(type==='lane'){
    if(state.resolved.length!==lastCount){lastCount=state.resolved.length;const e=state.lastEvent;
-    live.textContent=e.collision!==null?'第'+e.beat+'拍撞擊封道':e.token?'取得 '+e.token:'第'+e.beat+'拍安全通過';
+    live.textContent=laneFeedback(state);
     if(!state.outcome)playSound(e.collision!==null?'error':'interaction');}
   }else if(state.contactCount!==lastCount){const e=state.lastEvent;lastCount=state.contactCount;
    if(e?.type==='brick'||e?.type==='paddle')fx.push(e);
    if(!state.outcome&&e?.type!=='wall')playSound(e?.type==='miss'?'error':'interaction');
-   if(e?.type==='miss')live.textContent='失球，剩 '+state.ballsLeft+' 球。可移動後發球。';
-   else if(e?.type==='brick')live.textContent='磚塊破碎，剩 '+state.bricks.filter(b=>b.alive).length+' 塊。';
+   if(e?.type==='miss')lastMiss=e;
+   if(e?.type!=='wall')live.textContent=brickFeedback(state);
   }
   if(state.outcome&&!retired){retired=true;clock.pause();playSound(state.outcome==='success'?'success':'failure');
    const result={success:state.outcome==='success',outcome:state.outcome,tick:state.tick};
-   live.textContent=result.success?'通過！':'未達公開條件，可免費重試。';onResult(result);
+   live.textContent=type==='lane'?laneFeedback(state):brickFeedback(state);
+   live.classList.toggle('igr-failed',!result.success);result.reason=live.textContent;onResult(result);
   }
  },()=>render());
  function render(){
@@ -341,15 +389,20 @@ function createMount(type,options){
   if(type==='lane'){
    drawLane(ctx,state,started);
    const p=state.config.period,t=Math.max(0,(p-state.tick%p)*STEP);
-   hud.textContent='第 '+Math.min(state.beat+1,config.obstacles.length)+'／'+config.obstacles.length+' 拍　剩 '+(state.outcome?'0.0':t.toFixed(1))+' 秒　'+(config.quota?'◇ '+state.collected['◇']+'／3　△ '+state.collected['△']+'／3':'零碰撞目標');
-   const i=state.beat+1;next.textContent=i<config.obstacles.length?'下一拍封道：'+config.obstacles[i].map(j=>['左','中','右'][j]).join('、')+(config.tokens[i]?'　岩片：'+Object.entries(config.tokens[i]).map(([j,k])=>['左','中','右'][j]+k).join(' '):''):'下一拍：終點';
+   hud.textContent='已通過 '+state.beat+'／'+config.obstacles.length+' 輪｜'+(state.outcome?'結束':'本輪剩 '+t.toFixed(1)+' 秒')+'｜'+(config.quota?'◇ '+state.collected['◇']+'／3　△ '+state.collected['△']+'／3':'不能撞到任何障礙');
+   const i=state.beat+1;next.textContent=i<config.obstacles.length?'下一輪封路：'+config.obstacles[i].map(j=>['左','中','右'][j]).join('、')+(config.tokens[i]?'　岩片：'+Object.entries(config.tokens[i]).map(([j,k])=>['左','中','右'][j]+k).join(' '):''):'下一輪：終點';
    lanes.forEach((b,i)=>{const legal=!config.adjacent||Math.abs(i-state.to)<=1;
-    b.disabled=!started||paused||!!state.outcome||state.accepted||!legal;b.setAttribute('aria-pressed',String(!paused&&i===state.to));b.title=legal?'':'只能移往相鄰線';});
+    b.disabled=!started||paused||!!state.outcome;
+    b.classList.toggle('igr-unavailable',started&&(!legal||state.accepted));b.setAttribute('aria-pressed',String(!paused&&i===state.to));
+    b.textContent=['← 左線','◆ 中線','右線 →'][i]+(!legal?'（太遠）':state.accepted&&i===state.to?'（已選）':'');
+    b.title=!legal?'只能移到旁邊一條線':state.accepted?'這輪已選好':'選這條路';});
+   if(state.outcome)next.textContent=state.outcome==='failure'?'本次未通過，可查看下方原因。':'已達所有目標。';
    start.disabled=started||paused||!!state.outcome;
   }else{
-   fx=fx.filter(e=>state.tick-e.tick<30);drawBrick(ctx,state,fx,state.tick);
-   hud.textContent='剩餘磚塊 '+state.bricks.filter(b=>b.alive).length+'／'+config.bricks.length+'　剩餘球數 '+state.ballsLeft+'／'+config.balls;
-   next.textContent='實際運行 '+(state.tick*STEP).toFixed(1)+' 秒　·　'+(state.waiting?'待發球':'回球中');
+   fx=fx.filter(e=>state.tick-e.tick<30);drawBrick(ctx,state,fx,state.tick,lastMiss);
+   const left=state.bricks.filter(b=>b.alive&&b.zone==='left').length,right=state.bricks.filter(b=>b.alive&&b.zone==='right').length;
+   hud.textContent='已打掉 '+(config.bricks.length-state.bricks.filter(b=>b.alive).length)+'／'+config.bricks.length+' 塊｜剩 '+state.ballsLeft+'／'+config.balls+' 球'+(config.theme==='market'?'｜左島剩 '+left+'、右島剩 '+right:'');
+   next.textContent=state.outcome?'挑戰結束':state.waiting?'先移到底板想發球的位置，再按發球。':'正在回球，移動底板接球。';
    start.disabled=!state.waiting||paused||!!state.outcome;
   }
   if(paused){hud.textContent='已暫停・有效時間不變';next.textContent='繼續後顯示預告與目前進度';}
@@ -365,15 +418,15 @@ function createMount(type,options){
   render();
  }
  function reset(){
-  if(disposed)return;onReset();clock.reset();if(raf)cancelAnimationFrame(raf);raf=0;state=makeState();started=false;paused=false;retired=false;lastCount=0;fx=[];activePointer=null;live.textContent='固定測試配置・免費原局重試';render();
+  if(disposed)return;onReset();clock.reset();if(raf)cancelAnimationFrame(raf);raf=0;state=makeState();started=false;paused=false;retired=false;lastCount=0;fx=[];activePointer=null;lastMiss=null;live.classList.remove('igr-failed');live.textContent=type==='lane'?'按「開始試道」，選擇不會撞到障礙的路。':'先移動底板，再按「發球」。';render();
  }
  function launch(){
   if(disposed||paused||state.outcome)return;
-  if(type==='brick'){if(!state.waiting)return;brickServe(state);}
+  if(type==='brick'){if(!state.waiting)return;brickServe(state);lastMiss=null;live.textContent='已發球，請移動底板接球。';}
   if(!started){started=true;clock.start(performance.now());run();}
   render();
  }
- function choose(i){if(!started||paused||state.outcome)return;sync();if(laneChoose(state,i)){playSound('interaction');render();}}
+ function choose(i){if(!started||paused||state.outcome)return;sync();if(state.outcome)return;if(laneChoose(state,i)){live.textContent=`已選${laneName(i)}，這輪只能選一次。`;playSound('interaction');render();}else{live.textContent=laneInputReason(state,i);render();}}
  function aim(e){
   if(paused||state.outcome)return;
   const r=canvas.getBoundingClientRect();if(r.width<=0)return;

@@ -80,3 +80,9 @@
 @media(max-width:640px) and (orientation:portrait){.ig-grid .ig-play.ig-lamp-play{grid-template-columns:minmax(0,1fr) minmax(89px,.4fr);align-items:start}.ig-grid .ig-lamp-play .ig-target{display:block;padding:5px}.ig-grid .ig-lamp-play .ig-target p{margin-top:5px;font-size:.69rem}.ig-grid .ig-lamp-play .ig-goal{padding:2px;gap:1px}.ig-grid .ig-lamp-play .ig-mini{border-radius:3px}}
 /* Preserve the solved board for inspection; completion locks input, not the view. */
 .ig-grid .ig-cell:disabled:not(.void){opacity:1;cursor:default}
+.ig-grid .ig-mark{position:absolute;top:2px;left:2px;width:clamp(15px,4vw,22px);height:clamp(15px,4vw,22px);display:grid;place-items:center;line-height:1;font-size:clamp(11px,2.7vw,15px);font-weight:800;border:1px solid currentColor;border-radius:4px;background:#162427e8;color:#ddd3ab;pointer-events:none}
+.ig-grid .ig-mark.ok{color:#c6f7d7}.ig-grid .ig-mark.warn{color:#ffe1ae;background:#4a2822ef}.ig-grid .ig-mark.open{color:#f2e4ba}
+.ig-grid .ig-cell.ig-affected:not(.void){box-shadow:inset 0 0 0 2px #e5bc73aa}
+.ig-grid .ig-cell.ig-selected:not(.void){outline:2px solid #ffe5af;outline-offset:0;z-index:1}
+.ig-grid .ig-feedback{font-size:.8rem;line-height:1.45;color:#f4dfb2;margin:.45rem 0;overflow-wrap:anywhere}
+.ig-grid .ig-terminal.unconnected{stroke:#ffb199;stroke-dasharray:4 2}.ig-grid .ig-terminal.unconnected text{fill:#ffcfb7}

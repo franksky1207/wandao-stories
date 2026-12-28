@@ -47,3 +47,9 @@
 .ig-stealth .st-buttons button:nth-child(3){grid-row:2;grid-column:2}
 .ig-stealth .st-buttons button:nth-child(4){grid-row:2;grid-column:3}
 .ig-stealth .st-buttons button:nth-child(5){grid-row:3;grid-column:2}
+/* 1R-C: next guard location is public route information, not a route suggestion. */
+.ig-stealth .st-tile.movable{outline:2px solid #d6cca5;outline-offset:-4px}
+.ig-stealth .st-tile.next-eye{border-style:dashed;border-color:#ffce87}
+.ig-stealth .st-next-eye{position:absolute;right:4px;top:3px;font-size:1.35rem;color:#ffe09b;text-shadow:0 0 4px #111b26;pointer-events:none;z-index:4}
+.ig-stealth .st-tile.caught{outline:3px solid #ff9c89;outline-offset:-4px}
+.ig-stealth .st-tile .st-next-eye{width:auto;height:auto;line-height:1}

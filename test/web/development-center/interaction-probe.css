@@ -79,3 +79,5 @@
 .ig-probe .pr-slot:disabled .pr-flip-note{opacity:.65}
 .ig-probe .pr-rule:disabled{opacity:.82}
 .ig-probe .pr-rule[aria-pressed="true"]:disabled{opacity:1;border-color:#f8dda2}
+/* 1R-C: only an actual contradiction of the submitted rule is highlighted. */
+.ig-probe .pr-record.pr-record-conflict{outline:2px solid #f9a799;outline-offset:-2px;background:#59353b;color:#ffe0d0}
