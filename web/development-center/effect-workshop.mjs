@@ -20,6 +20,14 @@ const scopeNames={single:'單一效果',tiers:'四階連播',school:'全院連�
 function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node;}
 function btn(text,action,cls='fx-btn',name){const b=el('button',cls,text);b.type='button';if(name)b.setAttribute('aria-label',name);b.onclick=action;return b;}
 function pressed(node,on){node.setAttribute('aria-pressed',String(on));}
+// A presentation-workshop preference only, separate from player saves and audio.
+const randomCountKey='wandao.development-center.effects.random-count.v1';
+function rememberedRandomCount(){
+  try{const n=Number(globalThis.localStorage?.getItem(randomCountKey));if(Number.isInteger(n)&&n>=2&&n<=combinationLimit)return n;}catch{}
+  return combinationLimit;
+}
+function rememberRandomCount(n){try{globalThis.localStorage?.setItem(randomCountKey,String(n));}catch{}}
+
 export async function createEffectWorkshop({container,repoBase,assetBase=repoBase.href}={}){
   const getJson=async p=>{const r=await fetch(new URL(p,repoBase));if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json();};
   const assetURL=p=>typeof p==='string'&&!/^(https?:|blob:|data:)/i.test(p)?new URL(p.replace(/^\/+/,''),assetBase.endsWith('/')?assetBase:assetBase+'/').href:p;
@@ -38,7 +46,7 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
   const defaultPlayer=assetGroups.player.find(a=>a.id==='battle-player-00-male')||assetGroups.player[0];
   const enemies=assetGroups.enemy;
   const background=assetGroups.background[0];
-  const state={mode:'single',active:formal[0].id,school:academies[0].number,variant:'default',combo:[],style:'simultaneous',scope:'single',loop:false,fixture:null,disposed:false,ready:false,audioCursor:0,audioEvents:[],clipToken:null,seed:314159,played:[],raf:null};
+  const state={mode:'single',active:formal[0].id,school:academies[0].number,variant:'default',combo:[],randomCount:rememberedRandomCount(),style:'simultaneous',scope:'single',loop:false,fixture:null,disposed:false,ready:false,audioCursor:0,audioEvents:[],clipToken:null,seed:314159,played:[],raf:null};
 
   container.replaceChildren();
   const root=el('section','fx-workshop');root.setAttribute('aria-label','動態技能圖鑑');
@@ -118,6 +126,16 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
     };
     return n;
   }
+  function renderHeading(){
+    if(state.mode==='combo'){
+      $('fx-current-title').textContent='組合特效・'+state.combo.length+'項';
+      $('fx-current-school').textContent=state.combo.length?modeNames[state.style]:'尚未選取效果';
+    }else{
+      const p=current(),academy=academies.find(a=>a.number===school(p));
+      $('fx-current-title').textContent=p?.name+(p?.tier?'・'+cnTier(p.tier):'');
+      $('fx-current-school').textContent=isSystem(p)?'系統演出':academy?.name||'';
+    }
+  }
   function renderSelection(){
     const p=current(),academy=academies.find(a=>a.number===state.school);
     const schoolName=academy?.name||'';
@@ -140,8 +158,6 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
       const b=btn(variantLabels[v]||v,()=>{state.variant=v;start('single');},'fx-btn fx-branch');b.dataset.variant=v;pressed(b,v===state.variant);return b;
     })));
     $('fx-description').textContent=p?.description||p?.motif||'';
-    $('fx-current-title').textContent=p?.name+(p?.tier?' · '+cnTier(p.tier):'');
-    $('fx-current-school').textContent=isSystem(p)?'系統演出':schoolName;
     $('fx-sequences').hidden=state.mode!=='single';
     $('fx-combo').hidden=state.mode!=='combo';
     $('fx-systems').hidden=state.mode!=='single';
@@ -184,18 +200,27 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
   $('fx-systems').append(el('span','fx-label','系統演出'));
   for(const p of systems){const b=btn(p.name,()=>selectEffect(p.id),'fx-btn');b.dataset.system=p.id;$('fx-systems').append(b);}
   const combo=$('fx-combo');
-  combo.innerHTML='<div class="fx-combo-heading"><strong id="fx-combo-count">已選 0 / 8</strong><div id="fx-combo-actions"></div></div><div id="fx-combo-list" class="fx-combo-list"></div><div id="fx-combo-styles" class="fx-combo-styles"></div>';
+  combo.innerHTML='<div class="fx-combo-heading"><strong id="fx-combo-count">已選 0 / 8</strong><div id="fx-combo-actions"></div></div><div class="fx-random-row" aria-label="隨機組合數量"><div id="fx-random-count" class="fx-random-count" role="group" aria-label="選擇隨機組合項數"></div></div><div id="fx-combo-list" class="fx-combo-list"></div><div id="fx-combo-styles" class="fx-combo-styles"></div>';
   const add=btn('＋ 加入選取效果',()=>{
     if(state.combo.includes(state.active)||state.combo.length>=combinationLimit||isSystem(current()))return;
     transport.stop();state.combo.push(state.active);renderCombo();
   },'fx-btn fx-add');add.id='fx-add';
-  const random=btn('隨機組合',()=>{transport.stop();state.combo=randomEffects(profiles,Math.min(4,combinationLimit));renderCombo();msg('已建立隨機組合，按播放即可檢閱。');},'fx-btn');random.id='fx-random';
+  const random=btn('隨機組合',()=>{transport.stop();state.combo=randomEffects(profiles,state.randomCount);renderCombo();msg('已建立隨機組合，按播放即可檢閱。');},'fx-btn');random.id='fx-random';
   const clear=btn('全部清除',()=>{transport.stop();state.combo=[];renderCombo();},'fx-btn');clear.id='fx-clear';
-  $('fx-combo-actions').append(add,random,clear);
+  $('fx-combo-actions').append(add,clear);
+  for(let n=2;n<=combinationLimit;n++){
+    const button=btn(String(n),()=>{
+      state.randomCount=n;rememberRandomCount(n);
+      for(const b of $('fx-random-count').children)pressed(b,Number(b.dataset.randomCount)===n);
+    },'fx-btn fx-count-button','隨機組合 '+n+' 項');
+    button.dataset.randomCount=String(n);pressed(button,n===state.randomCount);$('fx-random-count').append(button);
+  }
+  q('.fx-random-row').append(random);
   for(const [style,name] of Object.entries(modeNames)){
     const b=btn(name,()=>{if(style!==state.style){transport.stop();state.style=style;renderCombo();}},'fx-btn');b.dataset.style=style;pressed(b,style===state.style);$('fx-combo-styles').append(b);
   }
   function renderCombo(){
+    renderHeading();
     $('fx-combo-count').textContent='已選 '+state.combo.length+' / '+combinationLimit;
     const box=$('fx-combo-list');box.replaceChildren();
     if(!state.combo.length)box.append(el('span','fx-empty','尚未加入效果'));
@@ -206,6 +231,7 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
     add.disabled=state.combo.length>=combinationLimit||state.combo.includes(state.active)||isSystem(current());
     clear.disabled=!state.combo.length;
     replay.disabled=state.mode==='combo'&&!state.combo.length;
+    loop.disabled=state.mode==='combo'&&!state.combo.length;
     for(const b of $('fx-combo-styles').children)pressed(b,b.dataset.style===state.style);
     $('fx-play').disabled=state.mode==='combo'&&!state.combo.length;
   }
@@ -234,11 +260,11 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
       pause.disabled=!busy;pause.textContent=s.status==='paused'?'▶ 繼續':'Ⅱ 暫停';stop.disabled=!busy;
       replay.disabled=state.mode==='combo'&&!state.combo.length;
       prev.hidden=next.hidden=state.mode!=='single';
-      $('fx-sequence').textContent=s.queue.length>1?scopeNames[state.scope]+' '+Math.max(1,s.index+1)+' / '+s.queue.length:'';
+      $('fx-sequence').textContent=state.mode==='single'&&s.step&&s.queue.length>1?scopeNames[state.scope]+' '+Math.max(1,s.index+1)+' / '+s.queue.length:'';
       if(s.step&&state.mode==='single'){
         syncActive(s.step.ids[0]);renderSelection();
       }
-      if(state.mode==='combo'&&s.step&&busy){$('fx-current-title').textContent='組合特效 · '+modeNames[s.step.mode];$('fx-current-school').textContent=s.step.ids.length+' 項效果';}
+      renderHeading();
     },
     onStop({reason}){
       renderer.stop();audio.stop();state.clipToken=null;state.ready=false;state.audioEvents=[];state.audioCursor=0;
@@ -286,6 +312,6 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
   return {
     dispose(){if(state.disposed)return;state.disposed=true;cancelAnimationFrame(state.raf);document.removeEventListener('visibilitychange',onVisibility);transport.stop();renderer.destroy();void audio.dispose();},
     getStats:()=>renderer.getStats(),getFixture:()=>state.fixture,getCoverage:()=>[...coverage.values()],
-    getState:()=>({mode:state.mode,active:state.active,school:state.school,variant:state.variant,combo:[...state.combo],style:state.style,scope:state.scope,transport:transport.getState(),played:[...state.played],audio:audio.getStatus(),clipReady:state.ready})
+    getState:()=>({mode:state.mode,active:state.active,school:state.school,variant:state.variant,combo:[...state.combo],randomCount:state.randomCount,style:state.style,scope:state.scope,transport:transport.getState(),played:[...state.played],audio:audio.getStatus(),clipReady:state.ready})
   };
 }

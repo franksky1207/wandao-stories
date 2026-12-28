@@ -1,22 +1,22 @@
 /* A catalogue, not a parameter console. Scoped so the other studios keep their layout. */
 .effects-view{padding-top:15px}
-.fx-workshop{max-width:1220px;margin-inline:auto;min-width:0}
+.fx-workshop{max-width:none;margin-inline:auto;min-width:0}
 .fx-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 11px}
 .fx-header h1{margin:2px 0 0;font-size:clamp(18px,2.2vw,26px)}
 .fx-sealed{color:var(--gold);font-size:12px;white-space:nowrap}
-.fx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,380px);gap:16px;align-items:start}
+.fx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,380px);gap:14px;align-items:start;max-width:calc(100dvh + 300px);margin-inline:auto}
 .fx-stage,.fx-control{min-width:0;background:#151e26;border:1px solid #314046;border-radius:13px;padding:12px}
-.fx-stage{display:grid;gap:8px;position:sticky;top:78px}
+.fx-stage{display:grid;gap:5px;position:static;padding:9px}
 .fx-now{display:flex;align-items:center;justify-content:space-between;min-height:35px;gap:8px}
 .fx-now strong{font-size:clamp(15px,2vw,19px);display:block;color:#f0d9ad}
 .fx-now small{color:var(--muted);font-size:11px;display:block}
 #fx-play-status{font-size:11px;color:var(--teal);white-space:nowrap}
-.fx-field{position:relative;aspect-ratio:1;width:min(100%,max(230px,calc(100dvh - 390px)));margin-inline:auto;border-radius:9px;overflow:hidden;border:1px solid #586655;background:#0e151b}
+.fx-field{position:relative;aspect-ratio:1;width:100%;margin-inline:auto;border-radius:9px;overflow:hidden;border:1px solid #586655;background:#0e151b}
 .fx-field canvas{display:block;width:100%;height:100%}
 .fx-loading{position:absolute;inset:0;display:grid;place-items:center;background:#101820b5;z-index:1;color:#ebd7ac;font-weight:600}
-.fx-timeline{display:grid;grid-template-columns:auto minmax(28px,1fr) auto;gap:8px;align-items:center;color:var(--muted);font-size:11px;min-height:18px;font-variant-numeric:tabular-nums}
+.fx-timeline{display:grid;grid-template-columns:auto minmax(28px,1fr) auto;gap:8px;align-items:center;color:var(--muted);font-size:11px;min-height:15px;font-variant-numeric:tabular-nums}
 .fx-timeline progress{width:100%;height:7px;accent-color:var(--gold)}
-.fx-transport{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.fx-transport{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
 .fx-btn{background:#1d2a32;border:1px solid #465961;border-radius:8px;color:#dbe5e2;padding:8px 10px;min-height:38px;font-size:12px;line-height:1.2;cursor:pointer;white-space:nowrap}
 .fx-btn:hover{background:#2c3e45}
 .fx-btn[aria-pressed=true]{color:#19241e;background:var(--gold);border-color:var(--gold);font-weight:700}
@@ -26,7 +26,7 @@
 .fx-volume label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;min-width:0}
 .fx-volume input{width:min(150px,35vw);accent-color:var(--teal)}
 .fx-volume output{width:36px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.fx-volume .fx-btn{min-height:32px;padding:5px 9px}
+.fx-volume .fx-btn{min-height:30px;padding:4px 9px}
 .fx-message{font-size:11px;min-height:16px;margin:0;text-align:center;color:var(--muted);overflow-wrap:anywhere;line-height:1.4}
 .fx-control{display:grid;gap:10px}
 .fx-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -55,7 +55,11 @@
 .fx-combo-heading{display:grid;gap:6px}
 #fx-combo-count{font-size:12px;color:var(--gold)}
 #fx-combo-actions{display:flex;gap:5px;flex-wrap:wrap}
-#fx-combo-actions button{flex:1;min-height:36px;padding:6px}
+#fx-combo-actions button{flex:1;min-height:35px;padding:6px}
+.fx-random-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;min-width:0}
+.fx-random-count{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;min-width:0}
+.fx-count-button{min-width:0;min-height:35px;padding:4px 0;font-variant-numeric:tabular-nums}
+.fx-random-row #fx-random{min-height:35px;padding:6px 7px;white-space:nowrap}
 .fx-combo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-height:48px}
 .fx-combo-item{display:flex;align-items:center;background:#111a21;border:1px solid #34454a;border-radius:7px;padding:4px;gap:5px;min-width:0;font-size:10px}
 .fx-combo-item .fx-icon{width:30px;height:30px;border-radius:4px}
@@ -76,13 +80,13 @@
  .effects-view{padding:9px 10px 20px}
  .fx-header{margin-bottom:6px}
  .fx-header .eyebrow{display:none}
- .fx-grid{grid-template-columns:minmax(0,1fr);gap:7px;max-width:630px;margin-inline:auto}
- .fx-stage{position:static;padding:7px;gap:5px}
+ .fx-grid{grid-template-columns:minmax(0,1fr);gap:7px;max-width:none;margin-inline:auto}
+ .fx-stage{position:static;padding:5px;gap:4px}
  .fx-now{min-height:29px}
- .fx-field{width:min(100%,max(170px,calc(38dvh - 18px)))}
+ .fx-field{width:100%}
  .fx-control{padding:9px;gap:7px}
  .fx-transport{gap:4px}
- .fx-transport .fx-btn{flex:1;min-width:42px;min-height:36px;padding:6px 4px;font-size:11px}
+ .fx-transport .fx-btn{flex:1;min-width:42px;min-height:34px;padding:5px 4px;font-size:11px}
  .fx-transport .fx-primary{flex:1.2}
  .fx-volume .fx-btn{min-height:30px}
  .fx-description{font-size:11px;min-height:26px}
@@ -95,34 +99,59 @@
  .fx-sequences .fx-btn{min-height:34px}
  .fx-message{font-size:10px}
 }
-@media(orientation:landscape) and (max-width:860px) and (max-height:520px){
- .fx-field{width:min(100%,max(160px,48dvh))}
- .fx-grid{max-width:660px}
- .fx-header .fx-sealed{display:none}
-}
 @media(max-width:525px){
  .fx-transport{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
  .fx-transport .fx-btn{width:100%;white-space:normal;min-width:0;min-height:34px;line-height:1.15}
  #fx-play{order:0}#fx-pause{order:1}#fx-replay{order:2}#fx-loop{order:3}
  #fx-prev-effect{order:4;grid-column:1}#fx-stop{order:5;grid-column:2/4}#fx-next-effect{order:6;grid-column:4}
- .fx-transport:has(#fx-prev-effect[hidden]) #fx-stop{grid-column:1/-1;min-height:30px}
+ .fx-transport:has(#fx-prev-effect[hidden]){grid-template-columns:repeat(5,minmax(0,1fr))}
+ .fx-transport:has(#fx-prev-effect[hidden]) #fx-stop{grid-column:auto;min-height:34px}
 }
 @media(max-width:525px){
  body[data-view="effects"] .sidebar{padding:5px 8px}
  body[data-view="effects"] .module-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px}
  body[data-view="effects"] .module-nav a{flex-direction:row;min-height:29px;padding:4px 2px;font-size:10px}
  body[data-view="effects"] .module-nav .nav-icon{font-size:13px;flex-basis:14px;width:14px;height:14px}
- .fx-field{width:min(100%,max(205px,calc(34dvh - 6px)))}
  .fx-message{min-height:14px}
- .fx-stage{position:sticky;top:60px;z-index:2;box-shadow:0 5px 12px #0d12186b}
+ /* A full-width square is taller than the old height-capped panel. Keep it
+    in normal flow so school, tier and combination controls cannot disappear
+    under a sticky stage when the user scrolls. */
+ .fx-stage{position:static}
  .fx-control{gap:6px}
 }
-@media(orientation:landscape) and (max-width:860px) and (max-height:520px){
- body[data-view="effects"] .sidebar{padding:4px 8px}
+@media(orientation:landscape) and (max-width:1000px) and (max-height:520px){
+ body[data-view="effects"] .appbar{height:56px}
+ body[data-view="effects"] .app-layout{display:block;min-height:calc(100vh - 56px)}
+ body[data-view="effects"] .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:4px 8px;overflow:visible}
+ body[data-view="effects"] .nav-header, body[data-view="effects"] .sidebar-foot, body[data-view="effects"] .nav-tag{display:none}
+ body[data-view="effects"] .module-nav{display:grid}
+ body[data-view="effects"] .module-nav a{justify-content:center;text-align:center;white-space:normal;gap:4px}
  body[data-view="effects"] .module-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:3px}
  body[data-view="effects"] .module-nav a{padding:4px 3px;min-height:30px;font-size:11px;flex-direction:row}
  body[data-view="effects"] .module-nav .nav-icon{font-size:14px;width:15px;height:15px;flex-basis:15px}
- .fx-field{width:min(100%,max(150px,45dvh))}
+ /* In landscape use one column per task, not the former tiny square
+    inside a 660px-wide stage. The left column follows the screen height
+    and the right column is available for selecting effects. */
+ .effects-view{padding:8px 10px 20px}
+ .fx-grid{grid-template-columns:minmax(0,min(48%,max(245px,calc(100dvh - 95px)))) minmax(0,1fr);gap:7px;max-width:none}
+ .fx-header .eyebrow{display:none}
+ .fx-stage{padding:5px;gap:4px}
+ .fx-now{min-height:29px}
+ .fx-control{padding:9px;gap:7px}
+ .fx-ability{min-height:79px;padding:5px;gap:3px}
+ .fx-icon{width:44px;height:44px}
+ .fx-ability-kind{display:none}
  .fx-header{margin-bottom:4px}
+ .fx-header .fx-sealed{display:none}
  .fx-stage{position:static}
+ .fx-field{width:100%}
+ .fx-transport{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .fx-transport .fx-btn{width:100%;min-width:0;white-space:normal;min-height:32px;padding:4px 2px}
+ #fx-play{order:0}#fx-pause{order:1}#fx-replay{order:2}#fx-loop{order:3}
+ #fx-prev-effect{order:4;grid-column:1}#fx-stop{order:5;grid-column:2/4}#fx-next-effect{order:6;grid-column:4}
+ .fx-transport:has(#fx-prev-effect[hidden]){grid-template-columns:repeat(5,minmax(0,1fr))}
+ .fx-transport:has(#fx-prev-effect[hidden]) #fx-stop{grid-column:auto}
+ .fx-volume{gap:4px}
+ .fx-volume input{width:min(110px,16vw)}
+ .fx-volume output{width:30px}
 }

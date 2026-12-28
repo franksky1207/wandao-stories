@@ -1,0 +1,315 @@
+{
+  "scope": "Targeted P1-P3 and required continuation, no full prior audit",
+  "browser": "143.0.7499.0",
+  "remote": false,
+  "checks": [
+    {
+      "name": "單一模式標題與學院正確",
+      "details": "折線截擊・一階"
+    },
+    {
+      "name": "空組合不保留舊技能標題；預設隨機8項",
+      "details": true
+    },
+    {
+      "name": "首次及重抽維持8項，無第九項",
+      "details": true
+    },
+    {
+      "name": "2～8數量均可重抽；每次合法、不重複",
+      "details": true
+    },
+    {
+      "name": "手動加入、移除、清空同步標題",
+      "details": true
+    },
+    {
+      "name": "組合simultaneous暫停、繼續、重播、循環、停止同步",
+      "details": "組合特效・2項"
+    },
+    {
+      "name": "組合sequential暫停、繼續、重播、循環、停止同步",
+      "details": "組合特效・2項"
+    },
+    {
+      "name": "組合random暫停、繼續、重播、循環、停止同步",
+      "details": "組合特效・2項"
+    },
+    {
+      "name": "播放途中切換模式取消舊排程並更新標題狀態",
+      "details": true
+    },
+    {
+      "name": "切回單一恢復正式名稱",
+      "details": "折線截擊・一階"
+    },
+    {
+      "name": "跨模式、離開重入、重新整理保持上次5項",
+      "details": true
+    },
+    {
+      "name": "四階連播佇列正確",
+      "details": true
+    },
+    {
+      "name": "全院連播01院9項正確",
+      "details": true
+    },
+    {
+      "name": "全校296正式佇列完整且順序一致",
+      "details": true
+    },
+    {
+      "name": "desktop single方場與無橫溢",
+      "details": {
+        "stage": 650.96875,
+        "canvas": 628.96875,
+        "ratio": 0.9662042148720656
+      }
+    },
+    {
+      "name": "desktop combo方場與無橫溢",
+      "details": {
+        "stage": 650.96875,
+        "canvas": 628.96875,
+        "ratio": 0.9662042148720656
+      }
+    },
+    {
+      "name": "portrait single方場與無橫溢",
+      "details": {
+        "stage": 370,
+        "canvas": 356,
+        "ratio": 0.9621621621621622
+      }
+    },
+    {
+      "name": "portrait combo方場與無橫溢",
+      "details": {
+        "stage": 370,
+        "canvas": 356,
+        "ratio": 0.9621621621621622
+      }
+    },
+    {
+      "name": "landscape single方場與無橫溢",
+      "details": {
+        "stage": 295,
+        "canvas": 281,
+        "ratio": 0.9525423728813559
+      }
+    },
+    {
+      "name": "landscape combo方場與無橫溢",
+      "details": {
+        "stage": 295,
+        "canvas": 281,
+        "ratio": 0.9525423728813559
+      }
+    },
+    {
+      "name": "共用音效音量與靜音操作",
+      "details": true
+    },
+    {
+      "name": "無JavaScript／資產請求失敗",
+      "details": true
+    }
+  ],
+  "errors": [],
+  "visuals": [
+    {
+      "label": "desktop",
+      "mode": "single",
+      "canvas": {
+        "w": 628.96875,
+        "h": 628.96875,
+        "x": 296.515625,
+        "y": 213,
+        "bottom": 841.96875
+      },
+      "stage": {
+        "w": 650.96875,
+        "h": 819.96875,
+        "x": 285.515625,
+        "y": 153
+      },
+      "field": {
+        "w": 630.96875,
+        "h": 630.96875
+      },
+      "control": {
+        "x": 950.484375,
+        "y": 153,
+        "w": 380
+      },
+      "scroll": 1366,
+      "viewport": [
+        1366,
+        900
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "desktop",
+      "mode": "combo",
+      "canvas": {
+        "w": 628.96875,
+        "h": 628.96875,
+        "x": 296.515625,
+        "y": 213,
+        "bottom": 841.96875
+      },
+      "stage": {
+        "w": 650.96875,
+        "h": 819.96875,
+        "x": 285.515625,
+        "y": 153
+      },
+      "field": {
+        "w": 630.96875,
+        "h": 630.96875
+      },
+      "control": {
+        "x": 950.484375,
+        "y": 153,
+        "w": 380
+      },
+      "scroll": 1366,
+      "viewport": [
+        1366,
+        900
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "portrait",
+      "mode": "single",
+      "canvas": {
+        "w": 356,
+        "h": 356,
+        "x": 17,
+        "y": 223,
+        "bottom": 579
+      },
+      "stage": {
+        "w": 370,
+        "h": 559,
+        "x": 10,
+        "y": 175
+      },
+      "field": {
+        "w": 358,
+        "h": 358
+      },
+      "control": {
+        "x": 10,
+        "y": 741,
+        "w": 370
+      },
+      "scroll": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "portrait",
+      "mode": "combo",
+      "canvas": {
+        "w": 356,
+        "h": 356,
+        "x": 17,
+        "y": 223,
+        "bottom": 579
+      },
+      "stage": {
+        "w": 370,
+        "h": 555,
+        "x": 10,
+        "y": 175
+      },
+      "field": {
+        "w": 358,
+        "h": 358
+      },
+      "control": {
+        "x": 10,
+        "y": 737,
+        "w": 370
+      },
+      "scroll": 390,
+      "viewport": [
+        390,
+        844
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "landscape",
+      "mode": "single",
+      "canvas": {
+        "w": 281,
+        "h": 281,
+        "x": 17,
+        "y": 193,
+        "bottom": 474
+      },
+      "stage": {
+        "w": 295,
+        "h": 485,
+        "x": 10,
+        "y": 141
+      },
+      "field": {
+        "w": 283,
+        "h": 283
+      },
+      "control": {
+        "x": 312,
+        "y": 141,
+        "w": 522
+      },
+      "scroll": 844,
+      "viewport": [
+        844,
+        390
+      ],
+      "horizontalOverflow": false
+    },
+    {
+      "label": "landscape",
+      "mode": "combo",
+      "canvas": {
+        "w": 281,
+        "h": 281,
+        "x": 17,
+        "y": 193,
+        "bottom": 474
+      },
+      "stage": {
+        "w": 295,
+        "h": 485,
+        "x": 10,
+        "y": 141
+      },
+      "field": {
+        "w": 283,
+        "h": 283
+      },
+      "control": {
+        "x": 312,
+        "y": 141,
+        "w": 522
+      },
+      "scroll": 844,
+      "viewport": [
+        844,
+        390
+      ],
+      "horizontalOverflow": false
+    }
+  ],
+  "ok": true
+}
