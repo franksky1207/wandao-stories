@@ -31,7 +31,11 @@ function mergeDescriptors(descriptors){
 import {games as batch3dGames} from './challenge/batch3-d.mjs';
 import {games as batch3cGames} from './challenge/batch3-c.mjs';
 import {games as batch3bGames} from './challenge/batch3-b.mjs';
-export const games=Object.freeze(mergeDescriptors([...gridGames,...realtimeGames,...flowGames,...assemblyGames,...spatialGames,...stealthGames,...stackGames,...probeGames,...batch2bGames,...batch2cGames,...batch2aGames,...batch3aGames,...batch3dGames,...batch3cGames,...batch3bGames]));
+import {games as batch4abGames} from './challenge/batch4a-b.mjs';
+import {games as batch4aaGames} from './challenge/batch4a-a.mjs';
+import {games as batch4acGames} from './challenge/batch4a-c.mjs';
+import {games as batch4adGames} from './challenge/batch4a-d.mjs';
+export const games=Object.freeze(mergeDescriptors([...gridGames,...realtimeGames,...flowGames,...assemblyGames,...spatialGames,...stealthGames,...stackGames,...probeGames,...batch2bGames,...batch2cGames,...batch2aGames,...batch3aGames,...batch3dGames,...batch3cGames,...batch3bGames,...batch4abGames,...batch4aaGames,...batch4acGames,...batch4adGames]));
 export const gameById=new Map(games.map(g=>[g.id,g]));
 export const guideFor=(game,version,theme)=>theme?.playerGuide??version?.playerGuide??legacyPlayerGuides[version?.id+':'+theme?.academyId];
 export const quizGuideFor=academyId=>quizPlayerGuides[academyId];

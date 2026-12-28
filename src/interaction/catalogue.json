@@ -745,7 +745,7 @@
       "batch": 4,
       "stage": "4A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E05",
       "runtime": "R04",
       "modules": [
@@ -796,7 +796,7 @@
         {
           "id": "C04-1",
           "name": "環與橋",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 10,
           "pendingEvidence": 21,
@@ -846,12 +846,15 @@
           "legacyIds": [
             "C04-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "02",
+            "37"
+          ]
         },
         {
           "id": "C04-2",
           "name": "重邊與指定端",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 27,
           "pendingEvidence": 39,
@@ -901,7 +904,10 @@
           "legacyIds": [
             "C04-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "15",
+            "37"
+          ]
         }
       ],
       "independentRule": "Euler走邊與邊身份",
@@ -1120,7 +1126,11 @@
       "legacyIds": [
         "C04"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "02",
+        "15",
+        "37"
+      ]
     },
     {
       "id": "C05",
@@ -2379,7 +2389,7 @@
       "batch": 4,
       "stage": "4A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E10",
       "runtime": "R06",
       "modules": [
@@ -2408,7 +2418,7 @@
         {
           "id": "C09-1",
           "name": "角邊爭奪",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 1,
@@ -2434,12 +2444,15 @@
           "legacyIds": [
             "C09-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "01",
+            "20"
+          ]
         },
         {
           "id": "C09-2",
           "name": "少翻與行動控制",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 1,
@@ -2465,7 +2478,10 @@
           "legacyIds": [
             "C09-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "01",
+            "25"
+          ]
         }
       ],
       "independentRule": "八向夾翻、pass及最優短局策略",
@@ -2540,7 +2556,11 @@
       "legacyIds": [
         "C09"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "01",
+        "20",
+        "25"
+      ]
     },
     {
       "id": "C10",
@@ -2728,7 +2748,7 @@
       "batch": 4,
       "stage": "4A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E12",
       "runtime": "R04",
       "modules": [
@@ -2765,7 +2785,7 @@
         {
           "id": "C11-1",
           "name": "普通覆格",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 23,
           "pendingEvidence": 20,
@@ -2800,12 +2820,15 @@
           "legacyIds": [
             "C11-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "14",
+            "34"
+          ]
         },
         {
           "id": "C11-2",
           "name": "雙層橋",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 8,
           "pendingEvidence": 4,
@@ -2840,7 +2863,10 @@
           "legacyIds": [
             "C11-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "03",
+            "31"
+          ]
         }
       ],
       "independentRule": "對連線、滿格及橋通道",
@@ -2969,7 +2995,12 @@
       "legacyIds": [
         "C11"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "03",
+        "14",
+        "31",
+        "34"
+      ]
     },
     {
       "id": "C12",
@@ -3855,7 +3886,7 @@
       "batch": 4,
       "stage": "4A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E16",
       "runtime": "R06",
       "modules": [
@@ -3885,7 +3916,7 @@
         {
           "id": "C15-1",
           "name": "必要封堵",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 1,
@@ -3911,12 +3942,15 @@
           "legacyIds": [
             "C15-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "17",
+            "20"
+          ]
         },
         {
           "id": "C15-2",
           "name": "雙威脅與欄序",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 1,
@@ -3942,12 +3976,15 @@
           "legacyIds": [
             "C15-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "17",
+            "26"
+          ]
         },
         {
           "id": "C15-3",
           "name": "斜線支撐",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 1,
@@ -3973,7 +4010,10 @@
           "legacyIds": [
             "C15-3"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "17",
+            "22"
+          ]
         }
       ],
       "independentRule": "重力落子即終四連及最優回應",
@@ -4048,7 +4088,12 @@
       "legacyIds": [
         "C15"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "17",
+        "20",
+        "22",
+        "26"
+      ]
     },
     {
       "id": "C16",
@@ -5611,7 +5656,7 @@
       "batch": 4,
       "stage": "4A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E23",
       "runtime": "R06",
       "modules": [
@@ -5663,7 +5708,7 @@
         {
           "id": "C22-1",
           "name": "容量與不可拆件",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 18,
           "pendingEvidence": 18,
@@ -5697,12 +5742,15 @@
           "legacyIds": [
             "C22-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "06",
+            "37"
+          ]
         },
         {
           "id": "C22-2",
           "name": "累積與前綴",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 11,
           "pendingEvidence": 2,
@@ -5736,12 +5784,15 @@
           "legacyIds": [
             "C22-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "07",
+            "09"
+          ]
         },
         {
           "id": "C22-3",
           "name": "閘網配流",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -5776,12 +5827,15 @@
             "P17-1",
             "P17-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "05",
+            "40"
+          ]
         },
         {
           "id": "C22-4",
           "name": "公開需求",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -5822,7 +5876,10 @@
             "P11-1",
             "P11-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "16",
+            "40"
+          ]
         }
       ],
       "independentRule": "有限分配、跨輪前綴",
@@ -6037,7 +6094,15 @@
         "P17",
         "P11"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "05",
+        "06",
+        "07",
+        "09",
+        "16",
+        "37",
+        "40"
+      ]
     },
     {
       "id": "C23",
@@ -7059,7 +7124,7 @@
       "batch": 4,
       "stage": "4A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E28",
       "runtime": "R13",
       "modules": [
@@ -7089,7 +7154,7 @@
         {
           "id": "C27-1",
           "name": "單束定向路",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 1,
           "pendingEvidence": 0,
@@ -7115,12 +7180,15 @@
           "legacyIds": [
             "C27-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "08",
+            "35"
+          ]
         },
         {
           "id": "C27-2",
           "name": "雙束分流指定屏",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 2,
           "pendingEvidence": 0,
@@ -7146,12 +7214,15 @@
           "legacyIds": [
             "C27-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "08",
+            "23"
+          ]
         },
         {
           "id": "C27-3",
           "name": "必照與禁照",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 3,
           "pendingEvidence": 0,
@@ -7177,7 +7248,10 @@
           "legacyIds": [
             "C27-3"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "08",
+            "23"
+          ]
         }
       ],
       "independentRule": "定向追光、屏吸收及鏡反射",
@@ -7252,7 +7326,11 @@
       "legacyIds": [
         "C27"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "08",
+        "23",
+        "35"
+      ]
     },
     {
       "id": "C28",
