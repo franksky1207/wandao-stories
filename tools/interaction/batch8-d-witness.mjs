@@ -1,0 +1,4 @@
+import {getRelayFixture,createRelay,relayConfigure,startRelay,relayStep} from '../../src/interaction/challenge/batch8-d.mjs';
+export function replay(id,pPhase,rPhase,reverse=false){const f=getRelayFixture(id),s=createRelay(f),order=f.items.map(i=>i.id);if(reverse)order.reverse();if(!relayConfigure(f,s,{pPhase,rPhase,order}))throw Error('bad scenario');startRelay(f,s);while(!s.result)relayStep(f,s);return s;}
+export function enumerate(id){const f=getRelayFixture(id),rows=[];for(const p of f.pPhases)for(const r of f.rPhases)for(const reverse of [false,true]){const s=replay(id,p,r,reverse);rows.push({p,r,reverse,success:s.result.success,reason:s.result.reason,boundary:s.boundary,deliveries:s.deliveries,items:s.items});}return {id,checked:rows.length,wins:rows.filter(x=>x.success),failures:rows.filter(x=>!x.success)};}
+if(process.argv[1]?.endsWith('batch8-d-witness.mjs'))console.log(JSON.stringify(['02','10'].map(enumerate),null,2));

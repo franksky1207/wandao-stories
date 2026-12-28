@@ -7815,7 +7815,7 @@
       "batch": 8,
       "stage": "8",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E30",
       "runtime": "R12",
       "modules": [
@@ -7846,7 +7846,7 @@
         {
           "id": "C29-1",
           "name": "分枝生長",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -7872,12 +7872,15 @@
           "legacyIds": [
             "P02-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "12",
+            "21"
+          ]
         },
         {
           "id": "C29-2",
           "name": "相鄰接力",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -7903,12 +7906,15 @@
           "legacyIds": [
             "P02-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "11",
+            "12"
+          ]
         },
         {
           "id": "C29-3",
           "name": "週期回退",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -7934,7 +7940,10 @@
           "legacyIds": [
             "P02-3"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "12",
+            "21"
+          ]
         }
       ],
       "independentRule": "有限生長及鄰接接力",
@@ -8009,7 +8018,11 @@
       "legacyIds": [
         "P02"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "11",
+        "12",
+        "21"
+      ]
     },
     {
       "id": "C30",
@@ -8544,7 +8557,7 @@
         {
           "id": "C31-3",
           "name": "循環相位",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -8574,12 +8587,15 @@
           "legacyIds": [
             "P14-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "02",
+            "34"
+          ]
         },
         {
           "id": "C31-4",
           "name": "跨輪交件",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -8609,7 +8625,10 @@
           "legacyIds": [
             "P14-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "02",
+            "10"
+          ]
         }
       ],
       "independentRule": "多軌資源與持物時序",
@@ -8850,8 +8869,11 @@
       ],
       "implementedAcademies": [
         "01",
+        "02",
         "03",
+        "10",
         "20",
+        "34",
         "40"
       ]
     },
@@ -15761,7 +15783,7 @@
       "batch": 8,
       "stage": "8",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E61",
       "runtime": "R12",
       "modules": [
@@ -15794,7 +15816,7 @@
         {
           "id": "C60-1",
           "name": "迴圈節約",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -15820,12 +15842,15 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "20",
+            "25"
+          ]
         },
         {
           "id": "C60-2",
           "name": "條件控制",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -15851,7 +15876,10 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "20",
+            "22"
+          ]
         }
       ],
       "independentRule": "同一指令策略要跨多公開初態，以迴圈或條件而非固定拍槽通關；限界需證。",
@@ -15936,7 +15964,11 @@
       "exceptionReason": null,
       "source": "正式採納拓展研究",
       "legacyIds": [],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "20",
+        "22",
+        "25"
+      ]
     },
     {
       "id": "C61",

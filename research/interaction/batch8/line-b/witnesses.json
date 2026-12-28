@@ -1,0 +1,3778 @@
+{
+  "search": [
+    {
+      "key": "C31-3:02",
+      "tested": 72,
+      "match": true,
+      "wins": [
+        {
+          "phases": {
+            "A": 1,
+            "B": 2,
+            "C": 1
+          },
+          "matches": [
+            [
+              10
+            ],
+            [
+              22
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              19
+            ]
+          ],
+          "conflicts": []
+        },
+        {
+          "phases": {
+            "A": 2,
+            "B": 4,
+            "C": 1
+          },
+          "matches": [
+            [
+              8
+            ],
+            [
+              20
+            ],
+            [
+              4
+            ],
+            [
+              7
+            ],
+            [
+              19
+            ]
+          ],
+          "conflicts": []
+        },
+        {
+          "phases": {
+            "A": 3,
+            "B": 1,
+            "C": 2
+          },
+          "matches": [
+            [
+              9
+            ],
+            [
+              21
+            ],
+            [
+              5
+            ],
+            [
+              8
+            ],
+            [
+              20
+            ]
+          ],
+          "conflicts": []
+        },
+        {
+          "phases": {
+            "A": 3,
+            "B": 1,
+            "C": 6
+          },
+          "matches": [
+            [
+              9
+            ],
+            [
+              21
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              18
+            ]
+          ],
+          "conflicts": []
+        }
+      ],
+      "conflictConfigurations": 36,
+      "allWindowsButConflict": 5,
+      "conflictFreeMissing": 32
+    },
+    {
+      "key": "C31-3:34",
+      "tested": 96,
+      "match": true,
+      "wins": [
+        {
+          "phases": {
+            "A": 2,
+            "B": 4,
+            "C": 2
+          },
+          "matches": [
+            [
+              8
+            ],
+            [
+              20
+            ],
+            [
+              2
+            ],
+            [
+              10
+            ],
+            [
+              18
+            ]
+          ],
+          "conflicts": []
+        },
+        {
+          "phases": {
+            "A": 3,
+            "B": 2,
+            "C": 4
+          },
+          "matches": [
+            [
+              6
+            ],
+            [
+              18
+            ],
+            [
+              4
+            ],
+            [
+              12
+            ],
+            [
+              20
+            ]
+          ],
+          "conflicts": []
+        }
+      ],
+      "conflictConfigurations": 72,
+      "allWindowsButConflict": 7,
+      "conflictFreeMissing": 22
+    }
+  ],
+  "witnesses": [
+    {
+      "key": "C31-3:02",
+      "win": {
+        "phases": {
+          "A": 3,
+          "B": 1,
+          "C": 2
+        },
+        "timeline": [
+          {
+            "beat": 1,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 2,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 3,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 4,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 5,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 6,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 7,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 8,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 9,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 10,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 11,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 12,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 13,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 14,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 15,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 16,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 17,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 18,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 19,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 20,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 21,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 22,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 23,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 24,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          }
+        ],
+        "windows": [
+          {
+            "id": "joint1",
+            "label": "銀環與彩輪合亮①",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              8,
+              10
+            ],
+            "matches": [
+              9
+            ],
+            "success": true
+          },
+          {
+            "id": "joint2",
+            "label": "銀環與彩輪合亮②",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              20,
+              22
+            ],
+            "matches": [
+              21
+            ],
+            "success": true
+          },
+          {
+            "id": "solo",
+            "label": "彩輪單獨服務",
+            "kind": "solo",
+            "ids": [
+              "B",
+              "A"
+            ],
+            "range": [
+              4,
+              6
+            ],
+            "matches": [
+              5
+            ],
+            "success": true
+          },
+          {
+            "id": "flag1",
+            "label": "旗燈服務①",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              6,
+              8
+            ],
+            "matches": [
+              8
+            ],
+            "success": true
+          },
+          {
+            "id": "flag2",
+            "label": "旗燈服務②",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              18,
+              20
+            ],
+            "matches": [
+              20
+            ],
+            "success": true
+          }
+        ],
+        "conflicts": [],
+        "success": true
+      },
+      "conflict": {
+        "phases": {
+          "A": 1,
+          "B": 2,
+          "C": 2
+        },
+        "timeline": [
+          {
+            "beat": 1,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 2,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": true
+          },
+          {
+            "beat": 3,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 4,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 5,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 6,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 7,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 8,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 9,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 10,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 11,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 12,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 13,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 14,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": true
+          },
+          {
+            "beat": 15,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 16,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 17,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 18,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 19,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 20,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 21,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 22,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 23,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 24,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          }
+        ],
+        "windows": [
+          {
+            "id": "joint1",
+            "label": "銀環與彩輪合亮①",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              8,
+              10
+            ],
+            "matches": [
+              10
+            ],
+            "success": true
+          },
+          {
+            "id": "joint2",
+            "label": "銀環與彩輪合亮②",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              20,
+              22
+            ],
+            "matches": [
+              22
+            ],
+            "success": true
+          },
+          {
+            "id": "solo",
+            "label": "彩輪單獨服務",
+            "kind": "solo",
+            "ids": [
+              "B",
+              "A"
+            ],
+            "range": [
+              4,
+              6
+            ],
+            "matches": [
+              6
+            ],
+            "success": true
+          },
+          {
+            "id": "flag1",
+            "label": "旗燈服務①",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              6,
+              8
+            ],
+            "matches": [
+              8
+            ],
+            "success": true
+          },
+          {
+            "id": "flag2",
+            "label": "旗燈服務②",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              18,
+              20
+            ],
+            "matches": [
+              20
+            ],
+            "success": true
+          }
+        ],
+        "conflicts": [
+          2,
+          14
+        ],
+        "success": false
+      },
+      "miss": {
+        "phases": {
+          "A": 1,
+          "B": 1,
+          "C": 2
+        },
+        "timeline": [
+          {
+            "beat": 1,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 2,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 3,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 4,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 5,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 6,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 7,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 8,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 9,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 10,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 11,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 12,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 13,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 14,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 15,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 16,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 17,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 18,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 19,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 20,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 21,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 22,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 23,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 24,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          }
+        ],
+        "windows": [
+          {
+            "id": "joint1",
+            "label": "銀環與彩輪合亮①",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              8,
+              10
+            ],
+            "matches": [],
+            "success": false
+          },
+          {
+            "id": "joint2",
+            "label": "銀環與彩輪合亮②",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              20,
+              22
+            ],
+            "matches": [],
+            "success": false
+          },
+          {
+            "id": "solo",
+            "label": "彩輪單獨服務",
+            "kind": "solo",
+            "ids": [
+              "B",
+              "A"
+            ],
+            "range": [
+              4,
+              6
+            ],
+            "matches": [
+              5
+            ],
+            "success": true
+          },
+          {
+            "id": "flag1",
+            "label": "旗燈服務①",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              6,
+              8
+            ],
+            "matches": [
+              8
+            ],
+            "success": true
+          },
+          {
+            "id": "flag2",
+            "label": "旗燈服務②",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              18,
+              20
+            ],
+            "matches": [
+              20
+            ],
+            "success": true
+          }
+        ],
+        "conflicts": [],
+        "success": false
+      }
+    },
+    {
+      "key": "C31-3:34",
+      "win": {
+        "phases": {
+          "A": 3,
+          "B": 2,
+          "C": 4
+        },
+        "timeline": [
+          {
+            "beat": 1,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 2,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 6
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 3,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 7
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 4,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 5,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 6,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 7,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 8,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 9,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 10,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 6
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 11,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 7
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 12,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 13,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 14,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 15,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 16,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 17,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 18,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 6
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 19,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 7
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 20,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 21,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 22,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 23,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 24,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          }
+        ],
+        "windows": [
+          {
+            "id": "joint1",
+            "label": "窗與嘴同時起動①",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              6,
+              8
+            ],
+            "matches": [
+              6
+            ],
+            "success": true
+          },
+          {
+            "id": "joint2",
+            "label": "窗與嘴同時起動②",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              18,
+              20
+            ],
+            "matches": [
+              18
+            ],
+            "success": true
+          },
+          {
+            "id": "flag1",
+            "label": "屋簷展旗①",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              2,
+              4
+            ],
+            "matches": [
+              4
+            ],
+            "success": true
+          },
+          {
+            "id": "flag2",
+            "label": "屋簷展旗②",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              10,
+              12
+            ],
+            "matches": [
+              12
+            ],
+            "success": true
+          },
+          {
+            "id": "flag3",
+            "label": "屋簷展旗③",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              18,
+              20
+            ],
+            "matches": [
+              20
+            ],
+            "success": true
+          }
+        ],
+        "conflicts": [],
+        "success": true
+      },
+      "conflict": {
+        "phases": {
+          "A": 1,
+          "B": 3,
+          "C": 2
+        },
+        "timeline": [
+          {
+            "beat": 1,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 7
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 2,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 3,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              }
+            },
+            "conflict": true
+          },
+          {
+            "beat": 4,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 5,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 6,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 7,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 8,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 6
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 9,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 7
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 10,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 11,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              }
+            },
+            "conflict": true
+          },
+          {
+            "beat": 12,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 13,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 14,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 15,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 16,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 6
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 17,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 7
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 18,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 19,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              }
+            },
+            "conflict": true
+          },
+          {
+            "beat": 20,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 21,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 22,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 23,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 24,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 6
+              }
+            },
+            "conflict": false
+          }
+        ],
+        "windows": [
+          {
+            "id": "joint1",
+            "label": "窗與嘴同時起動①",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              6,
+              8
+            ],
+            "matches": [
+              7
+            ],
+            "success": true
+          },
+          {
+            "id": "joint2",
+            "label": "窗與嘴同時起動②",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              18,
+              20
+            ],
+            "matches": [
+              19
+            ],
+            "success": true
+          },
+          {
+            "id": "flag1",
+            "label": "屋簷展旗①",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              2,
+              4
+            ],
+            "matches": [
+              2
+            ],
+            "success": true
+          },
+          {
+            "id": "flag2",
+            "label": "屋簷展旗②",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              10,
+              12
+            ],
+            "matches": [
+              10
+            ],
+            "success": true
+          },
+          {
+            "id": "flag3",
+            "label": "屋簷展旗③",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              18,
+              20
+            ],
+            "matches": [
+              18
+            ],
+            "success": true
+          }
+        ],
+        "conflicts": [
+          3,
+          11,
+          19
+        ],
+        "success": false
+      },
+      "miss": {
+        "phases": {
+          "A": 1,
+          "B": 1,
+          "C": 3
+        },
+        "timeline": [
+          {
+            "beat": 1,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 6
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 2,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 7
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 3,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 4,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 5,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 6,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 7,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 8,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 9,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 6
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 10,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 7
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 11,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 12,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 13,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 14,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 15,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 16,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 17,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 6
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 18,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 7
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 19,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 20,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 21,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 22,
+            "tracks": {
+              "A": {
+                "start": true,
+                "active": true,
+                "offset": 0
+              },
+              "B": {
+                "start": false,
+                "active": true,
+                "offset": 1
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 23,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 1
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 4
+              }
+            },
+            "conflict": false
+          },
+          {
+            "beat": 24,
+            "tracks": {
+              "A": {
+                "start": false,
+                "active": false,
+                "offset": 2
+              },
+              "B": {
+                "start": false,
+                "active": false,
+                "offset": 3
+              },
+              "C": {
+                "start": false,
+                "active": false,
+                "offset": 5
+              }
+            },
+            "conflict": false
+          }
+        ],
+        "windows": [
+          {
+            "id": "joint1",
+            "label": "窗與嘴同時起動①",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              6,
+              8
+            ],
+            "matches": [],
+            "success": false
+          },
+          {
+            "id": "joint2",
+            "label": "窗與嘴同時起動②",
+            "kind": "joint",
+            "ids": [
+              "A",
+              "B"
+            ],
+            "range": [
+              18,
+              20
+            ],
+            "matches": [],
+            "success": false
+          },
+          {
+            "id": "flag1",
+            "label": "屋簷展旗①",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              2,
+              4
+            ],
+            "matches": [
+              3
+            ],
+            "success": true
+          },
+          {
+            "id": "flag2",
+            "label": "屋簷展旗②",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              10,
+              12
+            ],
+            "matches": [
+              11
+            ],
+            "success": true
+          },
+          {
+            "id": "flag3",
+            "label": "屋簷展旗③",
+            "kind": "start",
+            "ids": [
+              "C"
+            ],
+            "range": [
+              18,
+              20
+            ],
+            "matches": [
+              19
+            ],
+            "success": true
+          }
+        ],
+        "conflicts": [],
+        "success": false
+      }
+    }
+  ]
+}

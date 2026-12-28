@@ -1,0 +1,542 @@
+[
+  {
+    "key": "C29-1:12",
+    "trace": [
+      {
+        "type": "cell",
+        "id": "0,2"
+      },
+      {
+        "type": "cell",
+        "id": "1,2"
+      },
+      {
+        "type": "cell",
+        "id": "2,2"
+      },
+      {
+        "type": "cell",
+        "id": "2,1"
+      },
+      {
+        "type": "cell",
+        "id": "2,0"
+      },
+      {
+        "type": "cell",
+        "id": "3,0"
+      },
+      {
+        "type": "cell",
+        "id": "4,0"
+      },
+      {
+        "type": "cell",
+        "id": "2,2"
+      },
+      {
+        "type": "cell",
+        "id": "2,3"
+      },
+      {
+        "type": "cell",
+        "id": "2,4"
+      },
+      {
+        "type": "cell",
+        "id": "3,4"
+      },
+      {
+        "type": "cell",
+        "id": "4,4"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "parents": {
+        "0,2": null,
+        "1,2": "0,2",
+        "2,2": "1,2",
+        "2,1": "2,2",
+        "2,0": "2,1",
+        "3,0": "2,0",
+        "4,0": "3,0",
+        "2,3": "2,2",
+        "2,4": "2,3",
+        "3,4": "2,4",
+        "4,4": "3,4"
+      },
+      "selected": "4,4",
+      "supply": 3,
+      "last": {
+        "accepted": true,
+        "text": "新枝由 第5列第4格 長到 第5列第5格，使用一份枝料。"
+      },
+      "result": {
+        "success": true,
+        "reason": "枝幹連通兩指定接點，根口、保留枝料與保護格皆符合。"
+      }
+    }
+  },
+  {
+    "key": "C29-1:21",
+    "trace": [
+      {
+        "type": "cell",
+        "id": "2,4"
+      },
+      {
+        "type": "cell",
+        "id": "2,3"
+      },
+      {
+        "type": "cell",
+        "id": "2,2"
+      },
+      {
+        "type": "cell",
+        "id": "1,2"
+      },
+      {
+        "type": "cell",
+        "id": "1,1"
+      },
+      {
+        "type": "cell",
+        "id": "1,0"
+      },
+      {
+        "type": "cell",
+        "id": "0,0"
+      },
+      {
+        "type": "cell",
+        "id": "2,2"
+      },
+      {
+        "type": "cell",
+        "id": "3,2"
+      },
+      {
+        "type": "cell",
+        "id": "3,1"
+      },
+      {
+        "type": "cell",
+        "id": "3,0"
+      },
+      {
+        "type": "cell",
+        "id": "4,0"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "parents": {
+        "2,4": null,
+        "2,3": "2,4",
+        "2,2": "2,3",
+        "1,2": "2,2",
+        "1,1": "1,2",
+        "1,0": "1,1",
+        "0,0": "1,0",
+        "3,2": "2,2",
+        "3,1": "3,2",
+        "3,0": "3,1",
+        "4,0": "3,0"
+      },
+      "selected": "4,0",
+      "supply": 2,
+      "last": {
+        "accepted": true,
+        "text": "新枝由 第1列第4格 長到 第1列第5格，使用一份枝料。"
+      },
+      "result": {
+        "success": true,
+        "reason": "枝幹連通兩指定接點，根口、保留枝料與保護格皆符合。"
+      }
+    }
+  },
+  {
+    "key": "C29-2:12",
+    "trace": [
+      {
+        "type": "cell",
+        "id": "1,1"
+      },
+      {
+        "type": "cell",
+        "id": "1,0"
+      },
+      {
+        "type": "cell",
+        "id": "0,1"
+      },
+      {
+        "type": "wave"
+      },
+      {
+        "type": "cell",
+        "id": "2,1"
+      },
+      {
+        "type": "cell",
+        "id": "1,2"
+      },
+      {
+        "type": "cell",
+        "id": "2,0"
+      },
+      {
+        "type": "cell",
+        "id": "0,2"
+      },
+      {
+        "type": "wave"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "grown": [
+        "1,1",
+        "1,2",
+        "2,1",
+        "1,3",
+        "2,2",
+        "3,1"
+      ],
+      "feed": [],
+      "isolate": [],
+      "supply": 1,
+      "steps": 2,
+      "last": {
+        "accepted": true,
+        "text": "第 2 波同步新生 3 格（重複接力格只算一次）。"
+      },
+      "result": {
+        "success": true,
+        "reason": "指定接點全部接力生長，保護格與供料餘量均符合。"
+      },
+      "history": [
+        {
+          "feed": [
+            "1,1"
+          ],
+          "isolate": [
+            "1,0",
+            "0,1"
+          ],
+          "new": [
+            "1,2",
+            "2,1"
+          ]
+        },
+        {
+          "feed": [
+            "2,1",
+            "1,2"
+          ],
+          "isolate": [
+            "2,0",
+            "0,2"
+          ],
+          "new": [
+            "1,3",
+            "2,2",
+            "3,1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "C29-2:11",
+    "trace": [
+      {
+        "type": "cell",
+        "id": "1,1"
+      },
+      {
+        "type": "cell",
+        "id": "3,1"
+      },
+      {
+        "type": "cell",
+        "id": "1,0"
+      },
+      {
+        "type": "cell",
+        "id": "3,0"
+      },
+      {
+        "type": "wave"
+      },
+      {
+        "type": "cell",
+        "id": "2,1"
+      },
+      {
+        "type": "wave"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "grown": [
+        "1,1",
+        "3,1",
+        "0,1",
+        "2,1",
+        "4,1",
+        "2,0",
+        "2,2"
+      ],
+      "feed": [],
+      "isolate": [],
+      "supply": 2,
+      "steps": 2,
+      "last": {
+        "accepted": true,
+        "text": "第 2 波同步新生 2 格（重複接力格只算一次）。"
+      },
+      "result": {
+        "success": true,
+        "reason": "指定接點全部接力生長，保護格與供料餘量均符合。"
+      },
+      "history": [
+        {
+          "feed": [
+            "1,1",
+            "3,1"
+          ],
+          "isolate": [
+            "1,0",
+            "3,0"
+          ],
+          "new": [
+            "0,1",
+            "2,1",
+            "4,1"
+          ]
+        },
+        {
+          "feed": [
+            "2,1"
+          ],
+          "isolate": [],
+          "new": [
+            "2,0",
+            "2,2"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "C29-3:12",
+    "trace": [
+      {
+        "type": "advance",
+        "id": "A"
+      },
+      {
+        "type": "advance",
+        "id": "A"
+      },
+      {
+        "type": "advance",
+        "id": "B"
+      },
+      {
+        "type": "rollback",
+        "id": "A"
+      },
+      {
+        "type": "advance",
+        "id": "B"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "stages": {
+        "A": 2,
+        "B": 3
+      },
+      "supply": 1,
+      "rolls": 0,
+      "history": [
+        {
+          "type": "advance",
+          "id": "A",
+          "stages": {
+            "A": 2,
+            "B": 1
+          }
+        },
+        {
+          "type": "advance",
+          "id": "A",
+          "stages": {
+            "A": 3,
+            "B": 1
+          }
+        },
+        {
+          "type": "advance",
+          "id": "B",
+          "stages": {
+            "A": 3,
+            "B": 2
+          }
+        },
+        {
+          "type": "rollback",
+          "id": "A",
+          "stages": {
+            "A": 2,
+            "B": 2
+          }
+        },
+        {
+          "type": "advance",
+          "id": "B",
+          "stages": {
+            "A": 2,
+            "B": 3
+          }
+        }
+      ],
+      "last": {
+        "accepted": true,
+        "text": "B 從 開花 進到 成熟，消耗一份養料。"
+      },
+      "result": {
+        "success": true,
+        "reason": "兩樣品均達指定用途，且剩餘養料符合。"
+      }
+    },
+    "cycleEnumeration": {
+      "visited": 16,
+      "winStates": 1,
+      "lossStates": 15
+    }
+  },
+  {
+    "key": "C29-3:21",
+    "trace": [
+      {
+        "type": "advance",
+        "id": "A"
+      },
+      {
+        "type": "advance",
+        "id": "B"
+      },
+      {
+        "type": "advance",
+        "id": "A"
+      },
+      {
+        "type": "rollback",
+        "id": "B"
+      },
+      {
+        "type": "rollback",
+        "id": "B"
+      },
+      {
+        "type": "advance",
+        "id": "A"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "stages": {
+        "A": 3,
+        "B": 1
+      },
+      "supply": 1,
+      "rolls": 0,
+      "history": [
+        {
+          "type": "advance",
+          "id": "A",
+          "stages": {
+            "A": 1,
+            "B": 2
+          }
+        },
+        {
+          "type": "advance",
+          "id": "B",
+          "stages": {
+            "A": 1,
+            "B": 3
+          }
+        },
+        {
+          "type": "advance",
+          "id": "A",
+          "stages": {
+            "A": 2,
+            "B": 3
+          }
+        },
+        {
+          "type": "rollback",
+          "id": "B",
+          "stages": {
+            "A": 2,
+            "B": 2
+          }
+        },
+        {
+          "type": "rollback",
+          "id": "B",
+          "stages": {
+            "A": 2,
+            "B": 1
+          }
+        },
+        {
+          "type": "advance",
+          "id": "A",
+          "stages": {
+            "A": 3,
+            "B": 1
+          }
+        }
+      ],
+      "last": {
+        "accepted": true,
+        "text": "A 從 成膜 進到 定質，消耗一份養料。"
+      },
+      "result": {
+        "success": true,
+        "reason": "兩樣品均達指定用途，且剩餘養料符合。"
+      }
+    },
+    "cycleEnumeration": {
+      "visited": 28,
+      "winStates": 1,
+      "lossStates": 27
+    }
+  }
+]

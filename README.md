@@ -1,6 +1,6 @@
 # 萬道學園
 
-**第2～7批工程驗收通過（2026-12-29）：** 累計63／70核心、139／158版、272代表題材，Q另2院。第7批新增30題材且正常UI合法勝，獨立體驗A20/B10、無C/D，技術A。詳[連續施工清冊](research/interaction/continuous/README.md)、[第7批](research/interaction/batch7/README.md)。最後統一部署、接續第8批。
+**第2～7批工程驗收通過（2026-12-29）：** 累計65／70核心、146／158版、286代表題材，Q另2院。第7批新增30題材且正常UI合法勝，獨立體驗A20/B10、無C/D，技術A。詳[連續施工清冊](research/interaction/continuous/README.md)、[第7批](research/interaction/batch7/README.md)。最後統一部署、接續第9批。
 
 
 **關卡玩法連續施工（2026-12-28 23:55:46，臺灣）：** 第1R-C已正式結案：使用者實玩新版後接受目前體驗，特別說明其益智遊戲經驗不能代表一般玩家。外部技術／工程及引導A、白話與體驗B、AI獨立初玩A26/B14/C0/D0；保留多條件閱讀負擔、手機捲動、真人及實體手機/Safari/主觀視聽限制。既有13核心23版40題材、Q兩院與劇情原型直接承接，不重新全修。 使用者已授權第2～9批依序連續施工（批內平行、品質門檻及穩定提交），第10、11批、正式2,400挑戰位置、故事題庫、存檔及收藏解鎖未授權。見[核心施工及驗收規範](research/interaction/關卡玩法開發規劃.md)、[連續施工清冊](research/interaction/continuous/README.md)、[1R-C證據](research/interaction/batch1rc/README.md)。純文件不重新發布。
