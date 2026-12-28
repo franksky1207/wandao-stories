@@ -1,5 +1,5 @@
 import {OFFICIAL_CONTESTS,PLACE_LABELS,ROUND_LABELS,createContestState,createContestEdition,modelBands} from '../../src/contest/authority.mjs';
-import {normalizeContestIndex,makeAppearance,makeTimeline,DURATION,CUES,commonApprovedColors,commonApprovedSkinGains} from '../../src/contest/presentation.mjs';
+import {normalizeContestIndex,makeAppearance,makeTimeline,DURATION,CUES,commonApprovedColors,commonApprovedSkinGains,isAccessoryCompatible} from '../../src/contest/presentation.mjs';
 import {ContestScene} from '../../src/contest/scene.mjs';
 import {createAudioEngine} from '../../src/audio/audio-engine.mjs';
 import {presentationPreferences} from '../../src/audio/preferences.mjs';
@@ -93,8 +93,8 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  const labLayout=mk('div','contest-layout contest-module-layout'),labFrame=mk('div','contest-stage'),labCanvas=mk('canvas','');labCanvas.setAttribute('aria-label','獨立Q版人物模組合成預覽');labFrame.append(labCanvas);
  const labPanel=mk('div','contest-panel');const labGender=mk('select',''),labHead=mk('select',''),labBody=mk('select',''),labAccessory=mk('select',''),labColor=mk('select',''),labHairColor=mk('select',''),labSkin=mk('select','');
  labGender.append(option('M','男'),option('F','女'));labGender.setAttribute('aria-label','合成試看性別');labHead.setAttribute('aria-label','合成試看頭部');labBody.setAttribute('aria-label','合成試看衣體姿勢');labAccessory.setAttribute('aria-label','合成試看配件');labColor.setAttribute('aria-label','合成試看衣料配色');labHairColor.setAttribute('aria-label','合成試看髮色');labSkin.setAttribute('aria-label','合成試看膚色');
- const labNote=mk('p','contest-note','原始核可色可直接使用；只有通過相容性審查並帶正式遮罩色票的衣體才可改色，手動配件試看不視為正式隨機適用白名單。');
- labPanel.append(label('性別',labGender),label('完整頭部',labHead),label('衣體姿勢',labBody),label('配件（個別試看）',labAccessory),label('衣料配色',labColor),label('髮色（核可頭部）',labHairColor),label('膚色（核可配對）',labSkin),labNote);
+ const labNote=mk('p','contest-note','配色只顯示核可遮罩色票；配件須通過本競賽及頭身合成檢查，佩戴時使用原本衣色、髮色及膚色。不相容配件可至美術資料館檢閱原圖。');
+ labPanel.append(label('性別',labGender),label('完整頭部',labHead),label('衣體姿勢',labBody),label('配件（相容組合）',labAccessory),label('衣料配色',labColor),label('髮色（核可頭部）',labHairColor),label('膚色（核可配對）',labSkin),labNote);
  labLayout.append(labFrame,labPanel);moduleLab.append(labLayout);root.append(title,setup,note,advanced,grid,aud,moduleLab);container.replaceChildren(root);
  let labScene=null,labSeq=0;
  function refill(select,rows,empty=null){
@@ -104,20 +104,27 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
   const g=labGender.value;
   refill(labHead,index.assets.filter(a=>a.kind==='head'&&a.gender===g).map(a=>[a.id,(a.variant==='player'?'玩家 ': '對手 ')+a.id]));
   refill(labBody,index.assets.filter(a=>a.kind==='body'&&a.gender===g).map(a=>[a.id,(a.contest?'競賽 '+a.contest:'共用 '+a.family)+' · '+a.pose+' · '+a.id]));
-  refill(labAccessory,index.assets.filter(a=>a.kind==='accessory').map(a=>[a.id,a.id]),'無配件');
+  labRefreshAccessories();
+ }
+ function labRefreshAccessories(){
+  const head=index.byId.get(labHead.value),body=index.byId.get(labBody.value);
+  refill(labAccessory,index.assets.filter(a=>a.kind==='accessory'&&isAccessoryCompatible(a,head,[body],body?.contest??currentEvent().artId)).map(a=>[a.id,a.id]),'無配件');
  }
  function labRefreshColors(){
   const body=index.byId.get(labBody.value);const colors=body?.maskPath?(body.approvedColors??body.palette??[]):[];
   refill(labColor,Array.isArray(colors)?colors.map(c=>typeof c==='string'?[c,c]:[c.color,c.name??c.color]).filter(c=>/^#[0-9a-f]{6}$/i.test(c[0]??'')):[],'原色');
   const head=index.byId.get(labHead.value),back=index.byId.get(head?.backHairId??head?.backHair);refill(labHairColor,commonApprovedColors([head,back].filter(Boolean)).map(c=>[c,c]),'原髮色');refill(labSkin,commonApprovedSkinGains(head,[body]).map(g=>[String(g),'核可膚色 '+Math.round(g*100)+'%']),'原膚色');
+  const wearing=isAccessoryCompatible(index.byId.get(labAccessory.value),head,[body],body?.contest??currentEvent().artId);
+  for(const input of [labColor,labHairColor,labSkin]){input.disabled=wearing;if(wearing)input.value='';}
  }
  async function labRender(){
   if(disposed||!moduleLab.open||!labScene)return;
   const seq=++labSeq,head=index.byId.get(labHead.value),body=index.byId.get(labBody.value),accessory=index.byId.get(labAccessory.value)??null;
   if(!head||!body){labNote.textContent='目前缺少此性別的完整頭及衣體素材，等待正式清冊。';return}
   const back=index.byId.get(head.backHairId??head.backHair)??index.assets.find(x=>x.kind==='back-hair'&&(x.headId===head.id||x.parent===head.id||x.forHead===head.id))??null;
-  const actor={head,back,poses:{neutral:body,action:body,finish:body},accessory,color:labColor.value||null,headColor:labHairColor.value||null,skinGain:Number(labSkin.value)||1};
-  labNote.textContent='合成試看：'+head.id+' × '+body.id+(accessory?' × '+accessory.id:'')+'。未核可相容配件僅在本試看使用。';
+  const approved=isAccessoryCompatible(accessory,head,[body],body.contest??currentEvent().artId);
+  const actor={head,back,contestId:body.contest??currentEvent().artId,poses:{neutral:body,action:body,finish:body},accessory:approved?accessory:null,color:approved?null:labColor.value||null,headColor:approved?null:labHairColor.value||null,skinGain:approved?1:Number(labSkin.value)||1};
+  labNote.textContent='合成試看：'+head.id+' × '+body.id+(actor.accessory?' × '+actor.accessory.id:'')+'（競賽 '+actor.contestId+'）。未核可組合不接入正式演出與合成試看。';
   await labScene.prepareActorPreview(actor,body.pose);
   if(seq!==labSeq||disposed)return;
  }
@@ -125,7 +132,7 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
   if(moduleLab.open&&!labScene){labScene=new ContestScene({canvas:labCanvas,index,assetURL,reducedMotion});labRefreshOptions();labRefreshColors();void labRender()}
   else if(!moduleLab.open&&labScene){labSeq++;labScene.dispose();labScene=null;}
  };
- labGender.onchange=()=>{labRefreshOptions();labRefreshColors();void labRender()};labBody.onchange=()=>{labRefreshColors();void labRender()};labHead.onchange=()=>{labRefreshColors();void labRender()};for(const x of [labAccessory,labColor,labHairColor,labSkin])x.onchange=()=>void labRender();
+ labGender.onchange=()=>{labRefreshOptions();labRefreshColors();void labRender()};labBody.onchange=()=>{labRefreshAccessories();labRefreshColors();void labRender()};labHead.onchange=()=>{labRefreshAccessories();labRefreshColors();void labRender()};labAccessory.onchange=()=>{labRefreshColors();void labRender()};for(const x of [labColor,labHairColor,labSkin])x.onchange=()=>void labRender();
 
  const scene=new ContestScene({canvas,index,assetURL,effectIndex:effects??{},reducedMotion,onStatus:s=>{
   const fail=s.failures.length+s.missing.length;
@@ -194,7 +201,7 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
   loading=false;visualReady=ok;update();badge.textContent=v.roundName;
  }
  function updateInput(){syncInput(false);resetTest({preserveInputs:true})}
- selector.onchange=()=>resetTest();sex.onchange=()=>resetTest({preserveInputs:true});fixture.onchange=updateInput;for(const x of [threshold,seed])x.onchange=updateInput;for(const x of [week,cosmetic,...stats])x.onchange=()=>{if(x!==week&&x!==cosmetic)fixture.value='custom';resetTest({preserveInputs:true})};
+ selector.onchange=()=>{resetTest();if(moduleLab.open){labRefreshAccessories();labRefreshColors();void labRender()}};sex.onchange=()=>resetTest({preserveInputs:true});fixture.onchange=updateInput;for(const x of [threshold,seed])x.onchange=updateInput;for(const x of [week,cosmetic,...stats])x.onchange=()=>{if(x!==week&&x!==cosmetic)fixture.value='custom';resetTest({preserveInputs:true})};
  async function unlocked(){try{return await audio.unlock()}catch{return false}}
  function candidateTrack(e){
   const type=highStress.has(e.artId)?'heat':'light',pool=musicIndex?.pools?.['contest-'+type]??[];
@@ -247,5 +254,5 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  document.addEventListener('visibilitychange',onVisibility);syncAudio();resetTest();
  return {dispose(){
   if(disposed)return;disposed=true;activeSequence++;timeline?.cancel();active?.abort();scene.dispose();labSeq++;labScene?.dispose();labScene=null;audio.dispose();document.removeEventListener('visibilitychange',onVisibility);container.replaceChildren();
- },getState:()=>{const visual=a=>a?{sex:a.sex,head:a.head?.id??null,back:a.back?.id??null,poses:Object.fromEntries(Object.entries(a.poses).map(([k,x])=>[k,x?.id??null])),accessory:a.accessory?.id??null,color:a.color??null,headColor:a.headColor??null,skinGain:a.skinGain??1}:null;return {view:viewState,appearance:{player:visual(actorPlayer),opponent:visual(actorOpponent)},scene:scene.status,preferences:pref.get(),audio:audio.getStatus(),release:releaseInfo.sourceCommit??releaseInfo.commit??null}},};
+ },getState:()=>{const visual=a=>a?{sex:a.sex,head:a.head?.id??null,back:a.back?.id??null,poses:Object.fromEntries(Object.entries(a.poses).map(([k,x])=>[k,x?.id??null])),accessory:a.accessory?.id??null,color:a.color??null,headColor:a.headColor??null,skinGain:a.skinGain??1}:null;return {view:viewState,appearance:{player:visual(actorPlayer),opponent:visual(actorOpponent)},scene:{...scene.status,headDisplayScale:scene.headDisplayScale},preferences:pref.get(),audio:audio.getStatus(),release:releaseInfo.sourceCommit??releaseInfo.commit??null}},};
 }
