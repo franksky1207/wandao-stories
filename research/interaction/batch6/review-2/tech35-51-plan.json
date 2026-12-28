@@ -1,0 +1,75 @@
+[
+  {
+    "key": "C35-1:25",
+    "viewport": "desktop",
+    "actions": [
+      "[data-c=\"route\"][data-from=\"C\"][data-to=\"X\"]",
+      "[data-c=\"send\"]",
+      "[data-c=\"resolve\"]",
+      "[data-c=\"route\"][data-from=\"S\"][data-to=\"B\"]",
+      "[data-c=\"route\"][data-from=\"D\"][data-to=\"Y\"]",
+      "[data-c=\"send\"]",
+      "[data-c=\"resolve\"]"
+    ]
+  },
+  {
+    "key": "C35-1:32",
+    "viewport": "portrait",
+    "actions": [
+      "[data-c=\"route\"][data-from=\"S\"][data-to=\"A\"]",
+      "[data-c=\"route\"][data-from=\"A\"][data-to=\"X\"]",
+      "[data-c=\"send\"]",
+      "[data-c=\"resolve\"]",
+      "[data-c=\"route\"][data-from=\"A\"][data-to=\"H\"]",
+      "[data-c=\"route\"][data-from=\"H\"][data-to=\"Y\"]",
+      "[data-c=\"send\"]",
+      "[data-c=\"resolve\"]"
+    ]
+  },
+  {
+    "key": "C51-1:01",
+    "viewport": "landscape",
+    "actions": [
+      "[data-c=\"slot\"][data-slot=\"A\"]",
+      "[data-c=\"slot\"][data-slot=\"B\"]",
+      "[data-c=\"launch\"]",
+      "[data-c=\"resolve\"]"
+    ]
+  },
+  {
+    "key": "C51-1:05",
+    "viewport": "desktop",
+    "actions": [
+      "[data-c=\"slot\"][data-slot=\"A\"]",
+      "[data-c=\"rotate\"][data-delta=\"45\"]",
+      "[data-c=\"slot\"][data-slot=\"B\"]",
+      "[data-c=\"rotate\"][data-delta=\"45\"]",
+      "[data-c=\"launch\"]",
+      "[data-c=\"resolve\"]"
+    ]
+  },
+  {
+    "key": "C51-2:20",
+    "viewport": "portrait",
+    "actions": [
+      "[data-c=\"slot\"][data-slot=\"J\"]",
+      "[data-c=\"launch\"]",
+      "[data-c=\"resolve\"]"
+    ]
+  },
+  {
+    "key": "C51-2:27",
+    "viewport": "landscape",
+    "actions": [
+      "[data-c=\"tool\"][data-part=\"fork\"]",
+      "[data-c=\"slot\"][data-slot=\"J\"]",
+      "[data-c=\"tool\"][data-part=\"plain\"]",
+      "[data-c=\"slot\"][data-slot=\"A\"]",
+      "[data-c=\"rotate\"][data-delta=\"45\"]",
+      "[data-c=\"slot\"][data-slot=\"B\"]",
+      "[data-c=\"rotate\"][data-delta=\"-45\"]",
+      "[data-c=\"launch\"]",
+      "[data-c=\"resolve\"]"
+    ]
+  }
+]

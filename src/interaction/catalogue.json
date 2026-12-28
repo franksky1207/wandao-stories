@@ -7386,7 +7386,7 @@
       "batch": 6,
       "stage": "6",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E29",
       "runtime": "R09",
       "modules": [
@@ -7445,7 +7445,7 @@
         {
           "id": "C28-1",
           "name": "借相調度",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -7472,12 +7472,15 @@
           "legacyIds": [
             "P01-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "21",
+            "33"
+          ]
         },
         {
           "id": "C28-2",
           "name": "有限配方",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -7504,12 +7507,15 @@
           "legacyIds": [
             "P01-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "21",
+            "36"
+          ]
         },
         {
           "id": "C28-3",
           "name": "順序製程",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -7560,7 +7566,10 @@
             "P07-3",
             "P15-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "20",
+            "36"
+          ]
         }
       ],
       "independentRule": "共享性質與有限製程",
@@ -7793,7 +7802,12 @@
         "P07",
         "P15"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "20",
+        "21",
+        "33",
+        "36"
+      ]
     },
     {
       "id": "C29",
@@ -9022,7 +9036,7 @@
         {
           "id": "C32-3",
           "name": "負載支承",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -9068,7 +9082,10 @@
           "legacyIds": [
             "P08-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "05",
+            "39"
+          ]
         }
       ],
       "independentRule": "相容、機能及負載",
@@ -9327,8 +9344,10 @@
       ],
       "implementedAcademies": [
         "01",
+        "05",
         "20",
         "32",
+        "39",
         "40"
       ]
     },
@@ -9544,7 +9563,7 @@
       "batch": 6,
       "stage": "6",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E35",
       "runtime": "R09",
       "modules": [
@@ -9602,7 +9621,7 @@
         {
           "id": "C34-1",
           "name": "局部機能",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -9657,12 +9676,15 @@
             "P07-1",
             "P09B-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "01",
+            "32"
+          ]
         },
         {
           "id": "C34-2",
           "name": "遮護接觸",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -9705,7 +9727,10 @@
           "legacyIds": [
             "P07-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "21",
+            "40"
+          ]
         }
       ],
       "independentRule": "局部介入與保護區",
@@ -9949,7 +9974,12 @@
         "P07",
         "P09B"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "01",
+        "21",
+        "32",
+        "40"
+      ]
     },
     {
       "id": "C35",
@@ -9957,7 +9987,7 @@
       "batch": 6,
       "stage": "6",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E36",
       "runtime": "R04",
       "modules": [
@@ -10007,7 +10037,7 @@
         {
           "id": "C35-1",
           "name": "有限傳訊",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -10053,7 +10083,10 @@
           "legacyIds": [
             "P08-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "25",
+            "32"
+          ]
         }
       ],
       "independentRule": "有限有向傳訊",
@@ -10248,7 +10281,10 @@
       "legacyIds": [
         "P08"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "25",
+        "32"
+      ]
     },
     {
       "id": "C36",
@@ -12770,7 +12806,7 @@
         {
           "id": "C44-2",
           "name": "移動載荷試驗",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -12796,7 +12832,10 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "05",
+            "20"
+          ]
         }
       ],
       "independentRule": "同支撐拓撲不同重心可翻倒，多層反配重不是圖容量；以準靜態避免假3D。",
@@ -12882,6 +12921,8 @@
       "source": "正式採納拓展研究",
       "legacyIds": [],
       "implementedAcademies": [
+        "05",
+        "20",
         "23",
         "27"
       ]
@@ -14038,7 +14079,7 @@
       "batch": 6,
       "stage": "6",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E52",
       "runtime": "R08",
       "modules": [
@@ -14072,7 +14113,7 @@
         {
           "id": "C51-1",
           "name": "定向連倒",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -14098,12 +14139,15 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "01",
+            "05"
+          ]
         },
         {
           "id": "C51-2",
           "name": "分支雙終端",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -14129,7 +14173,10 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "20",
+            "27"
+          ]
         }
       ],
       "independentRule": "真傾倒接觸連鎖與掃掠、有限片及禁碰，使設計分支具有後果；若只抽象連圖則合併C32。",
@@ -14214,7 +14261,12 @@
       "exceptionReason": null,
       "source": "正式採納拓展研究",
       "legacyIds": [],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "01",
+        "05",
+        "20",
+        "27"
+      ]
     },
     {
       "id": "C52",

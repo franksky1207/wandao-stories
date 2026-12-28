@@ -1,0 +1,636 @@
+[
+  {
+    "key": "C28-1:21",
+    "visited": 20,
+    "winStates": 1,
+    "lossStates": 0,
+    "witness": {
+      "path": [
+        {
+          "type": "slot",
+          "id": "A"
+        },
+        {
+          "type": "slot",
+          "id": "T"
+        },
+        {
+          "type": "slot",
+          "id": "B"
+        },
+        {
+          "type": "slot",
+          "id": "A"
+        },
+        {
+          "type": "slot",
+          "id": "C"
+        },
+        {
+          "type": "slot",
+          "id": "B"
+        },
+        {
+          "type": "slot",
+          "id": "T"
+        },
+        {
+          "type": "slot",
+          "id": "C"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "held": {
+          "A": "t",
+          "B": "s",
+          "C": "h",
+          "T": null
+        },
+        "selected": null,
+        "moves": 4,
+        "last": {
+          "accepted": true,
+          "text": "將 硬相 從 暫存環 移到 承托臺；原位置立即失去該性質。"
+        },
+        "result": {
+          "success": true,
+          "reason": "全部必要功能成立，暫存位置已空，性質總數守恆。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C28-1:33",
+    "visited": 95,
+    "winStates": 4,
+    "lossStates": 0,
+    "witness": {
+      "path": [
+        {
+          "type": "slot",
+          "id": "A"
+        },
+        {
+          "type": "slot",
+          "id": "T"
+        },
+        {
+          "type": "slot",
+          "id": "B"
+        },
+        {
+          "type": "slot",
+          "id": "A"
+        },
+        {
+          "type": "slot",
+          "id": "T"
+        },
+        {
+          "type": "slot",
+          "id": "B"
+        },
+        {
+          "type": "slot",
+          "id": "C"
+        },
+        {
+          "type": "slot",
+          "id": "T"
+        },
+        {
+          "type": "slot",
+          "id": "D"
+        },
+        {
+          "type": "slot",
+          "id": "C"
+        },
+        {
+          "type": "slot",
+          "id": "T"
+        },
+        {
+          "type": "slot",
+          "id": "D"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "held": {
+          "A": "d",
+          "B": "l",
+          "C": "g",
+          "D": "m",
+          "T": null
+        },
+        "selected": null,
+        "moves": 6,
+        "last": {
+          "accepted": true,
+          "text": "將 粗霧面 從 暫存框 移到 霧面樣板；原位置立即失去該性質。"
+        },
+        "result": {
+          "success": true,
+          "reason": "全部必要功能成立，暫存位置已空，性質總數守恆。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C28-2:21",
+    "visited": 47,
+    "winStates": 5,
+    "lossStates": 98,
+    "witness": {
+      "path": [
+        {
+          "type": "add",
+          "id": "h"
+        },
+        {
+          "type": "add",
+          "id": "s"
+        },
+        {
+          "type": "add",
+          "id": "s"
+        },
+        {
+          "type": "add",
+          "id": "a"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "stock": {
+          "h": 2,
+          "t": 3,
+          "s": 0,
+          "a": 1,
+          "p": 2
+        },
+        "added": {
+          "h": 1,
+          "t": 0,
+          "s": 2,
+          "a": 1,
+          "p": 0
+        },
+        "values": [
+          3,
+          3,
+          5
+        ],
+        "count": 4,
+        "history": [
+          "h",
+          "s",
+          "s",
+          "a"
+        ],
+        "last": {
+          "accepted": true,
+          "text": "投入 琥珀胎 一份，性質與餘量已更新，不能取回。"
+        },
+        "result": {
+          "success": true,
+          "reason": "配方份數、比例、第三性質與必要餘料皆符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "add",
+          "id": "h"
+        },
+        {
+          "type": "add",
+          "id": "h"
+        },
+        {
+          "type": "add",
+          "id": "h"
+        },
+        {
+          "type": "add",
+          "id": "t"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "stock": {
+          "h": 0,
+          "t": 2,
+          "s": 2,
+          "a": 2,
+          "p": 2
+        },
+        "added": {
+          "h": 3,
+          "t": 1,
+          "s": 0,
+          "a": 0,
+          "p": 0
+        },
+        "values": [
+          6,
+          2,
+          0
+        ],
+        "count": 4,
+        "history": [
+          "h",
+          "h",
+          "h",
+          "t"
+        ],
+        "last": {
+          "accepted": true,
+          "text": "投入 透明膜 一份，性質與餘量已更新，不能取回。"
+        },
+        "result": {
+          "success": false,
+          "reason": "四份已混合完成，但兩種性質比例不符、韌不足、必要原料餘量不足。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C28-2:36",
+    "visited": 47,
+    "winStates": 12,
+    "lossStates": 93,
+    "witness": {
+      "path": [
+        {
+          "type": "add",
+          "id": "c"
+        },
+        {
+          "type": "add",
+          "id": "c"
+        },
+        {
+          "type": "add",
+          "id": "a"
+        },
+        {
+          "type": "add",
+          "id": "a"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "stock": {
+          "c": 1,
+          "m": 2,
+          "h": 3,
+          "a": 0,
+          "s": 2
+        },
+        "added": {
+          "c": 2,
+          "m": 0,
+          "h": 0,
+          "a": 2,
+          "s": 0
+        },
+        "values": [
+          2,
+          2,
+          4
+        ],
+        "count": 4,
+        "history": [
+          "c",
+          "c",
+          "a",
+          "a"
+        ],
+        "last": {
+          "accepted": true,
+          "text": "投入 蜜汁 一份，性質與餘量已更新，不能取回。"
+        },
+        "result": {
+          "success": true,
+          "reason": "配方份數、比例、第三性質與必要餘料皆符合。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "add",
+          "id": "c"
+        },
+        {
+          "type": "add",
+          "id": "c"
+        },
+        {
+          "type": "add",
+          "id": "c"
+        },
+        {
+          "type": "add",
+          "id": "m"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "stock": {
+          "c": 0,
+          "m": 1,
+          "h": 3,
+          "a": 2,
+          "s": 2
+        },
+        "added": {
+          "c": 3,
+          "m": 1,
+          "h": 0,
+          "a": 0,
+          "s": 0
+        },
+        "values": [
+          5,
+          1,
+          1
+        ],
+        "count": 4,
+        "history": [
+          "c",
+          "c",
+          "c",
+          "m"
+        ],
+        "last": {
+          "accepted": true,
+          "text": "投入 菌露 一份，性質與餘量已更新，不能取回。"
+        },
+        "result": {
+          "success": false,
+          "reason": "四份已混合完成，但兩種性質比例不符、濃不足、必要原料餘量不足。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C28-3:20",
+    "visited": 9,
+    "winStates": 1,
+    "lossStates": 8,
+    "witness": {
+      "path": [
+        {
+          "type": "process",
+          "id": "heat"
+        },
+        {
+          "type": "process",
+          "id": "punch"
+        },
+        {
+          "type": "process",
+          "id": "cool"
+        },
+        {
+          "type": "process",
+          "id": "polish"
+        },
+        {
+          "type": "process",
+          "id": "seal"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "state": {
+          "hot": false,
+          "hole": true,
+          "smooth": true,
+          "sealed": true
+        },
+        "resources": {
+          "heat": 0,
+          "punch": 0,
+          "cool": 0,
+          "polish": 0,
+          "seal": 0
+        },
+        "history": [
+          {
+            "id": "heat",
+            "state": {
+              "hot": true,
+              "hole": false,
+              "smooth": false,
+              "sealed": false
+            }
+          },
+          {
+            "id": "punch",
+            "state": {
+              "hot": true,
+              "hole": true,
+              "smooth": false,
+              "sealed": false
+            }
+          },
+          {
+            "id": "cool",
+            "state": {
+              "hot": false,
+              "hole": true,
+              "smooth": false,
+              "sealed": false
+            }
+          },
+          {
+            "id": "polish",
+            "state": {
+              "hot": false,
+              "hole": true,
+              "smooth": true,
+              "sealed": false
+            }
+          },
+          {
+            "id": "seal",
+            "state": {
+              "hot": false,
+              "hole": true,
+              "smooth": true,
+              "sealed": true
+            }
+          }
+        ],
+        "midSeen": true,
+        "last": {
+          "accepted": true,
+          "text": "塗封膜：無封膜 → 已封膜。已使用 封膜料 一份。"
+        },
+        "result": {
+          "success": true,
+          "reason": "符合指定最終功能與必要中介狀態，送驗通過。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "state": {
+          "hot": false,
+          "hole": false,
+          "smooth": false,
+          "sealed": false
+        },
+        "resources": {
+          "heat": 1,
+          "punch": 1,
+          "cool": 1,
+          "polish": 1,
+          "seal": 1
+        },
+        "history": [],
+        "midSeen": false,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "送驗未通過，還缺 已有孔、已磨平、已封膜、必要中介狀態：熱軟、已有孔。保留加工狀態，可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C28-3:36",
+    "visited": 13,
+    "winStates": 2,
+    "lossStates": 11,
+    "witness": {
+      "path": [
+        {
+          "type": "process",
+          "id": "slice"
+        },
+        {
+          "type": "process",
+          "id": "boil"
+        },
+        {
+          "type": "process",
+          "id": "drain"
+        },
+        {
+          "type": "process",
+          "id": "sauce"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "state": {
+          "prep": "薄片",
+          "cooked": true,
+          "wet": false,
+          "flavor": true
+        },
+        "resources": {
+          "prep": 0,
+          "heat": 0,
+          "drain": 0,
+          "sauce": 0
+        },
+        "history": [
+          {
+            "id": "slice",
+            "state": {
+              "prep": "薄片",
+              "cooked": false,
+              "wet": false,
+              "flavor": false
+            }
+          },
+          {
+            "id": "boil",
+            "state": {
+              "prep": "薄片",
+              "cooked": true,
+              "wet": true,
+              "flavor": false
+            }
+          },
+          {
+            "id": "drain",
+            "state": {
+              "prep": "薄片",
+              "cooked": true,
+              "wet": false,
+              "flavor": false
+            }
+          },
+          {
+            "id": "sauce",
+            "state": {
+              "prep": "薄片",
+              "cooked": true,
+              "wet": false,
+              "flavor": true
+            }
+          }
+        ],
+        "midSeen": true,
+        "last": {
+          "accepted": true,
+          "text": "拌入醬料：無醬味 → 有醬味。已使用 醬料 一份。"
+        },
+        "result": {
+          "success": true,
+          "reason": "符合指定最終功能與必要中介狀態，送驗通過。"
+        }
+      }
+    },
+    "sampleFailure": {
+      "path": [
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "state": {
+          "prep": null,
+          "cooked": false,
+          "wet": false,
+          "flavor": false
+        },
+        "resources": {
+          "prep": 1,
+          "heat": 1,
+          "drain": 1,
+          "sauce": 1
+        },
+        "history": [],
+        "midSeen": false,
+        "last": null,
+        "result": {
+          "success": false,
+          "reason": "送驗未通過，還缺 薄片或鬆塊、已熟、有醬味、必要中介狀態：已熟、濕潤。保留加工狀態，可免費重試。"
+        }
+      }
+    }
+  }
+]

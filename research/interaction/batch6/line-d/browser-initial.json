@@ -1,0 +1,416 @@
+{
+  "checks": [
+    {
+      "name": "desktop 05 correct fixture",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 05 responsive",
+      "ok": true,
+      "detail": {
+        "doc": 1366,
+        "controls": [
+          [
+            64,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            98,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            70,
+            44
+          ]
+        ],
+        "board": 666
+      }
+    },
+    {
+      "name": "desktop 05 refuse no counter",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 05 initially stable wrong counter",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 05 locked while running",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 05 real mid-path failure",
+      "ok": true,
+      "detail": {
+        "status": "failure",
+        "counter": 1,
+        "x": 1.4416666666666667,
+        "tick": 173,
+        "seg": 0,
+        "segTick": 173,
+        "checked": 174,
+        "pose": {
+          "mass": 7,
+          "moment": 6.325,
+          "com": 0.9035714285714286,
+          "x": 1.4416666666666667,
+          "c": 1,
+          "lo": -0.9,
+          "hi": 0.9,
+          "cargoSupported": true,
+          "stable": false
+        },
+        "min": 0.2857142857142857,
+        "max": 0.9035714285714286,
+        "result": {
+          "success": false,
+          "reason": "第 1 段移動尚未結束：總重心 0.904 偏出右側安全線（0.9），臺板失衡。請重新調整配重。"
+        },
+        "last": "第 1 段移動尚未結束：總重心 0.904 偏出右側安全線（0.9），臺板失衡。請重新調整配重。",
+        "failure": {
+          "mass": 7,
+          "moment": 6.325,
+          "com": 0.9035714285714286,
+          "x": 1.4416666666666667,
+          "c": 1,
+          "lo": -0.9,
+          "hi": 0.9,
+          "cargoSupported": true,
+          "stable": false,
+          "crossingX": 1.4333333333333333,
+          "crossingTick": 172
+        },
+        "records": [
+          {
+            "segment": 1,
+            "tick": 173,
+            "x": 1.4416666666666667,
+            "com": 0.9035714285714286,
+            "stable": false
+          }
+        ],
+        "paused": false,
+        "disposed": false,
+        "versionId": "C44-2",
+        "academyId": "05"
+      }
+    },
+    {
+      "name": "desktop 05 same setup",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 05 true full path win",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 05 reset clears terminal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 correct fixture",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 responsive",
+      "ok": true,
+      "detail": {
+        "doc": 1366,
+        "controls": [
+          [
+            64,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            98,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            70,
+            44
+          ]
+        ],
+        "board": 666
+      }
+    },
+    {
+      "name": "desktop 20 refuse no counter",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 initially stable wrong counter",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 locked while running",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 real mid-path failure",
+      "ok": true,
+      "detail": {
+        "status": "failure",
+        "counter": 0,
+        "x": 1.8083333333333333,
+        "tick": 217,
+        "seg": 0,
+        "segTick": 217,
+        "checked": 218,
+        "pose": {
+          "mass": 8,
+          "moment": 7.233333333333333,
+          "com": 0.9041666666666667,
+          "x": 1.8083333333333333,
+          "c": 0,
+          "lo": -0.9,
+          "hi": 0.9,
+          "cargoSupported": true,
+          "stable": false
+        },
+        "min": 0,
+        "max": 0.9041666666666667,
+        "result": {
+          "success": false,
+          "reason": "第 1 段移動尚未結束：總重心 0.904 偏出右側安全線（0.9），臺板失衡。請重新調整配重。"
+        },
+        "last": "第 1 段移動尚未結束：總重心 0.904 偏出右側安全線（0.9），臺板失衡。請重新調整配重。",
+        "failure": {
+          "mass": 8,
+          "moment": 7.233333333333333,
+          "com": 0.9041666666666667,
+          "x": 1.8083333333333333,
+          "c": 0,
+          "lo": -0.9,
+          "hi": 0.9,
+          "cargoSupported": true,
+          "stable": false,
+          "crossingX": 1.8,
+          "crossingTick": 216
+        },
+        "records": [
+          {
+            "segment": 1,
+            "tick": 217,
+            "x": 1.8083333333333333,
+            "com": 0.9041666666666667,
+            "stable": false
+          }
+        ],
+        "paused": false,
+        "disposed": false,
+        "versionId": "C44-2",
+        "academyId": "20"
+      }
+    },
+    {
+      "name": "desktop 20 same setup",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 pause freeze",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 simulated hidden freeze",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 first endpoint not enough",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 true full path win",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 20 reset clears terminal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop dispose",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "portrait 20 correct fixture",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "portrait 20 responsive",
+      "ok": true,
+      "detail": {
+        "doc": 390,
+        "controls": [
+          [
+            64,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            98,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            70,
+            44
+          ]
+        ],
+        "board": 356
+      }
+    },
+    {
+      "name": "portrait 20 refuse no counter",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "portrait 20 actual board touch selects counter",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "portrait 20 first endpoint not enough",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "portrait 20 true full path win",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "portrait 20 reset clears terminal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "portrait dispose",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "landscape 05 correct fixture",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "landscape 05 responsive",
+      "ok": true,
+      "detail": {
+        "doc": 844,
+        "controls": [
+          [
+            64,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            98,
+            44
+          ],
+          [
+            64,
+            44
+          ],
+          [
+            70,
+            44
+          ]
+        ],
+        "board": 294.828125
+      }
+    },
+    {
+      "name": "landscape 05 refuse no counter",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "landscape 05 true full path win",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "landscape 05 reset clears terminal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "landscape dispose",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "clean JS HTTP M11",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "bad": [],
+        "leaks": []
+      }
+    }
+  ],
+  "errors": [],
+  "bad": [],
+  "leaks": []
+}

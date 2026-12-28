@@ -1,0 +1,1056 @@
+{
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "key": "C32-3:39",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        242
+      ],
+      "reject": "X 與該接面高度／用途不相容。",
+      "feedback": "成功！每件載品都掛在合法接面，各支柱與共用梁容量未超限，通道保持無阻。",
+      "assign": {
+        "X": "A1",
+        "Y": "B1",
+        "Z": "A2"
+      },
+      "beamRoot": null,
+      "sameRetry": true
+    },
+    {
+      "key": "C32-3:05",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        415
+      ],
+      "reject": "中央通道必須保持無阻，不能放載品。",
+      "feedback": "成功！每件載品都掛在合法接面，各支柱與共用梁容量未超限，通道保持無阻。",
+      "assign": {
+        "X": "Q1",
+        "Y": "Q2",
+        "Z": "B2"
+      },
+      "beamRoot": "A",
+      "sameRetry": true
+    },
+    {
+      "key": "C34-1:01",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        170
+      ],
+      "reject": "B 需要 暖域與 Y 暖紋片，目前不相容，不消耗工具。",
+      "feedback": "成功！兩座機能同時成立。",
+      "active": {
+        "A": true,
+        "B": true
+      },
+      "tools": {
+        "X": 0,
+        "Y": 0
+      },
+      "history": [
+        {
+          "action": {
+            "type": "touch",
+            "id": "A",
+            "i": null
+          },
+          "mode": "冷",
+          "shield": null,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 0,
+            "Y": 1
+          }
+        },
+        {
+          "action": {
+            "type": "shield",
+            "id": "A",
+            "i": null
+          },
+          "mode": "冷",
+          "shield": "A",
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 0,
+            "Y": 1
+          }
+        },
+        {
+          "action": {
+            "type": "mode",
+            "id": "暖",
+            "i": null
+          },
+          "mode": "暖",
+          "shield": "A",
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 0,
+            "Y": 1
+          }
+        },
+        {
+          "action": {
+            "type": "touch",
+            "id": "B",
+            "i": null
+          },
+          "mode": "暖",
+          "shield": "A",
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C34-1:32",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        173
+      ],
+      "reject": "回響槽還沒有露出：須打開前面的卡榫，再轉後面。",
+      "feedback": "成功！音紋及回響兩機能正常、卡榫閉合、護面完好。",
+      "active": {
+        "A": true,
+        "B": true
+      },
+      "tools": {
+        "X": 0,
+        "Y": 0
+      },
+      "history": [
+        {
+          "action": {
+            "type": "touch",
+            "id": "A",
+            "i": null
+          },
+          "face": "前",
+          "latch": false,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 1,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "latch",
+            "i": null
+          },
+          "face": "前",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 1,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "face",
+            "id": "後",
+            "i": null
+          },
+          "face": "後",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 1,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "touch",
+            "id": "B",
+            "i": null
+          },
+          "face": "後",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "face",
+            "id": "前",
+            "i": null
+          },
+          "face": "前",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "latch",
+            "i": null
+          },
+          "face": "前",
+          "latch": false,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C34-2:21",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        135
+      ],
+      "reject": null,
+      "feedback": "Y 表面印記 接觸 B、C；隔片遮住 C，真正改變 B。 成功！每格目標材質一致，禁區保持原狀。",
+      "tools": {
+        "X": 0,
+        "Y": 0
+      },
+      "marks": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "history": [
+        {
+          "tool": "X",
+          "protected": [
+            1
+          ],
+          "contact": [
+            0,
+            1
+          ],
+          "affected": [
+            0
+          ],
+          "marks": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tool": "Y",
+          "protected": [
+            2
+          ],
+          "contact": [
+            1,
+            2
+          ],
+          "affected": [
+            1
+          ],
+          "marks": [
+            1,
+            2,
+            0,
+            0
+          ]
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C34-2:40",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        224
+      ],
+      "reject": "隔片超出樣板邊界，不能放在這裡。",
+      "feedback": "Y 表面印記 接觸 B、C、E、F；隔片遮住 C、F，真正改變 B、E。 成功！每格目標材質一致，禁區保持原狀。",
+      "tools": {
+        "X": 0,
+        "Y": 0
+      },
+      "marks": [
+        1,
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      "history": [
+        {
+          "tool": "X",
+          "protected": [
+            1,
+            2
+          ],
+          "contact": [
+            0,
+            1,
+            2
+          ],
+          "affected": [
+            0
+          ],
+          "marks": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tool": "Y",
+          "protected": [
+            2,
+            5
+          ],
+          "contact": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "affected": [
+            1,
+            4
+          ],
+          "marks": [
+            1,
+            2,
+            0,
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C32-3:39",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        242
+      ],
+      "reject": null,
+      "feedback": "失敗：B 承重 3 超過容量 2。載品落回試桌，免費重試。",
+      "assign": {
+        "X": "A1",
+        "Y": "B1",
+        "Z": "B2"
+      },
+      "beamRoot": null,
+      "sameRetry": true
+    },
+    {
+      "key": "C32-3:05",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        415
+      ],
+      "reject": null,
+      "feedback": "失敗：B 承重 5 超過容量 3。載品落回試桌，免費重試。",
+      "assign": {
+        "X": "Q1",
+        "Y": "Q2",
+        "Z": "B2"
+      },
+      "beamRoot": "B",
+      "sameRetry": true
+    },
+    {
+      "key": "C34-1:01",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        170
+      ],
+      "reject": null,
+      "feedback": "失敗：工具都已用完，但 A 尚未成立；免費重試。",
+      "active": {
+        "A": false,
+        "B": true
+      },
+      "tools": {
+        "X": 0,
+        "Y": 0
+      },
+      "history": [
+        {
+          "action": {
+            "type": "touch",
+            "id": "A",
+            "i": null
+          },
+          "mode": "冷",
+          "shield": null,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 0,
+            "Y": 1
+          }
+        },
+        {
+          "action": {
+            "type": "mode",
+            "id": "暖",
+            "i": null
+          },
+          "mode": "暖",
+          "shield": null,
+          "active": {
+            "A": false,
+            "B": false
+          },
+          "tools": {
+            "X": 0,
+            "Y": 1
+          }
+        },
+        {
+          "action": {
+            "type": "touch",
+            "id": "B",
+            "i": null
+          },
+          "mode": "暖",
+          "shield": null,
+          "active": {
+            "A": false,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C34-1:32",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        173
+      ],
+      "reject": null,
+      "feedback": "失敗：回響槽只相容細刷，但細刷已用完。免費重試。",
+      "active": {
+        "A": true,
+        "B": false
+      },
+      "tools": {
+        "X": 0,
+        "Y": 1
+      },
+      "history": [
+        {
+          "action": {
+            "type": "touch",
+            "id": "A",
+            "i": null
+          },
+          "face": "前",
+          "latch": false,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 0,
+            "Y": 1
+          }
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C34-2:21",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        135
+      ],
+      "reject": null,
+      "feedback": "X 粗化接觸 接觸 A、B；隔片遮住 無，真正改變 A、B。 失敗：B 留下目標不允許的不可逆痕跡，免費重試。",
+      "tools": {
+        "X": 0,
+        "Y": 1
+      },
+      "marks": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "history": [
+        {
+          "tool": "X",
+          "protected": [],
+          "contact": [
+            0,
+            1
+          ],
+          "affected": [
+            0,
+            1
+          ],
+          "marks": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C34-2:40",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        224
+      ],
+      "reject": null,
+      "feedback": "X 養護膜 接觸 A、B、C；隔片遮住 無，真正改變 A、B、C。 失敗：B、C 留下目標不允許的不可逆痕跡，免費重試。",
+      "tools": {
+        "X": 0,
+        "Y": 1
+      },
+      "marks": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "history": [
+        {
+          "tool": "X",
+          "protected": [],
+          "contact": [
+            0,
+            1,
+            2
+          ],
+          "affected": [
+            0,
+            1,
+            2
+          ],
+          "marks": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C32-3:05",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "boardPixels": [
+        352,
+        415
+      ],
+      "reject": "中央通道必須保持無阻，不能放載品。",
+      "feedback": "成功！每件載品都掛在合法接面，各支柱與共用梁容量未超限，通道保持無阻。",
+      "assign": {
+        "X": "Q1",
+        "Y": "Q2",
+        "Z": "B2"
+      },
+      "beamRoot": "A",
+      "sameRetry": true
+    },
+    {
+      "key": "C34-1:32",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "boardPixels": [
+        352,
+        188
+      ],
+      "reject": "回響槽還沒有露出：須打開前面的卡榫，再轉後面。",
+      "feedback": "成功！音紋及回響兩機能正常、卡榫閉合、護面完好。",
+      "active": {
+        "A": true,
+        "B": true
+      },
+      "tools": {
+        "X": 0,
+        "Y": 0
+      },
+      "history": [
+        {
+          "action": {
+            "type": "touch",
+            "id": "A",
+            "i": null
+          },
+          "face": "前",
+          "latch": false,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 1,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "latch",
+            "i": null
+          },
+          "face": "前",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 1,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "face",
+            "id": "後",
+            "i": null
+          },
+          "face": "後",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 1,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "touch",
+            "id": "B",
+            "i": null
+          },
+          "face": "後",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "face",
+            "id": "前",
+            "i": null
+          },
+          "face": "前",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "latch",
+            "i": null
+          },
+          "face": "前",
+          "latch": false,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C34-2:40",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "boardPixels": [
+        352,
+        224
+      ],
+      "reject": "隔片超出樣板邊界，不能放在這裡。",
+      "feedback": "Y 表面印記 接觸 B、C、E、F；隔片遮住 C、F，真正改變 B、E。 成功！每格目標材質一致，禁區保持原狀。",
+      "tools": {
+        "X": 0,
+        "Y": 0
+      },
+      "marks": [
+        1,
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      "history": [
+        {
+          "tool": "X",
+          "protected": [
+            1,
+            2
+          ],
+          "contact": [
+            0,
+            1,
+            2
+          ],
+          "affected": [
+            0
+          ],
+          "marks": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tool": "Y",
+          "protected": [
+            2,
+            5
+          ],
+          "contact": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "affected": [
+            1,
+            4
+          ],
+          "marks": [
+            1,
+            2,
+            0,
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C32-3:05",
+      "viewport": "landscape",
+      "actualSuccess": true,
+      "boardPixels": [
+        383.671875,
+        407
+      ],
+      "reject": "中央通道必須保持無阻，不能放載品。",
+      "feedback": "成功！每件載品都掛在合法接面，各支柱與共用梁容量未超限，通道保持無阻。",
+      "assign": {
+        "X": "Q1",
+        "Y": "Q2",
+        "Z": "B2"
+      },
+      "beamRoot": "A",
+      "sameRetry": true
+    },
+    {
+      "key": "C34-1:32",
+      "viewport": "landscape",
+      "actualSuccess": true,
+      "boardPixels": [
+        383.671875,
+        165
+      ],
+      "reject": "回響槽還沒有露出：須打開前面的卡榫，再轉後面。",
+      "feedback": "成功！音紋及回響兩機能正常、卡榫閉合、護面完好。",
+      "active": {
+        "A": true,
+        "B": true
+      },
+      "tools": {
+        "X": 0,
+        "Y": 0
+      },
+      "history": [
+        {
+          "action": {
+            "type": "touch",
+            "id": "A",
+            "i": null
+          },
+          "face": "前",
+          "latch": false,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 1,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "latch",
+            "i": null
+          },
+          "face": "前",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 1,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "face",
+            "id": "後",
+            "i": null
+          },
+          "face": "後",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": false
+          },
+          "tools": {
+            "X": 1,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "touch",
+            "id": "B",
+            "i": null
+          },
+          "face": "後",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "face",
+            "id": "前",
+            "i": null
+          },
+          "face": "前",
+          "latch": true,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        },
+        {
+          "action": {
+            "type": "latch",
+            "i": null
+          },
+          "face": "前",
+          "latch": false,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          }
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C34-2:40",
+      "viewport": "landscape",
+      "actualSuccess": true,
+      "boardPixels": [
+        383.671875,
+        169.21875
+      ],
+      "reject": "隔片超出樣板邊界，不能放在這裡。",
+      "feedback": "Y 表面印記 接觸 B、C、E、F；隔片遮住 C、F，真正改變 B、E。 成功！每格目標材質一致，禁區保持原狀。",
+      "tools": {
+        "X": 0,
+        "Y": 0
+      },
+      "marks": [
+        1,
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      "history": [
+        {
+          "tool": "X",
+          "protected": [
+            1,
+            2
+          ],
+          "contact": [
+            0,
+            1,
+            2
+          ],
+          "affected": [
+            0
+          ],
+          "marks": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "tool": "Y",
+          "protected": [
+            2,
+            5
+          ],
+          "contact": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "affected": [
+            1,
+            4
+          ],
+          "marks": [
+            1,
+            2,
+            0,
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "sameRetry": true
+    }
+  ],
+  "errors": []
+}

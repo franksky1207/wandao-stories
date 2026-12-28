@@ -1,0 +1,2006 @@
+{
+  "search": [
+    {
+      "key": "C32-3:39",
+      "states": 75,
+      "edges": 567,
+      "wins": 6,
+      "losses": 6,
+      "win": {
+        "state": {
+          "assign": {
+            "X": "A1",
+            "Y": "B1",
+            "Z": "A2"
+          },
+          "beamRoot": null,
+          "selected": "Z",
+          "status": "complete",
+          "moves": 3,
+          "feedback": "成功！每件載品都掛在合法接面，各支柱與共用梁容量未超限，通道保持無阻。",
+          "type": "ok",
+          "result": {
+            "success": true
+          }
+        },
+        "path": [
+          {
+            "type": "port",
+            "id": "A1",
+            "i": null
+          },
+          {
+            "type": "select",
+            "id": "Y",
+            "i": null
+          },
+          {
+            "type": "port",
+            "id": "B1",
+            "i": null
+          },
+          {
+            "type": "select",
+            "id": "Z",
+            "i": null
+          },
+          {
+            "type": "port",
+            "id": "A2",
+            "i": null
+          },
+          {
+            "type": "check",
+            "i": null
+          }
+        ]
+      },
+      "loss": {
+        "state": {
+          "assign": {
+            "X": "A1",
+            "Y": "B1",
+            "Z": "B2"
+          },
+          "beamRoot": null,
+          "selected": "Z",
+          "status": "complete",
+          "moves": 3,
+          "feedback": "失敗：B 承重 3 超過容量 2。保留這次未通過的支承配置供查看，免費重試。",
+          "type": "error",
+          "result": {
+            "success": false
+          }
+        },
+        "path": [
+          {
+            "type": "port",
+            "id": "A1",
+            "i": null
+          },
+          {
+            "type": "select",
+            "id": "Y",
+            "i": null
+          },
+          {
+            "type": "port",
+            "id": "B1",
+            "i": null
+          },
+          {
+            "type": "select",
+            "id": "Z",
+            "i": null
+          },
+          {
+            "type": "port",
+            "id": "B2",
+            "i": null
+          },
+          {
+            "type": "check",
+            "i": null
+          }
+        ]
+      },
+      "winningEndStates": [
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"B1\",\"Z\":\"A2\"},\"beamRoot\":null,\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"B1\",\"Z\":\"A2\"},\"beamRoot\":null,\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"A1\",\"Z\":\"A2\"},\"beamRoot\":null,\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"A1\",\"Z\":\"A2\"},\"beamRoot\":null,\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"A1\",\"Z\":\"A2\"},\"beamRoot\":null,\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"B1\",\"Z\":\"A2\"},\"beamRoot\":null,\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}"
+      ]
+    },
+    {
+      "key": "C32-3:05",
+      "states": 459,
+      "edges": 4914,
+      "wins": 42,
+      "losses": 66,
+      "win": {
+        "state": {
+          "assign": {
+            "X": "Q1",
+            "Y": "Q2",
+            "Z": "A2"
+          },
+          "beamRoot": "B",
+          "selected": "Z",
+          "status": "complete",
+          "moves": 4,
+          "feedback": "成功！每件載品都掛在合法接面，各支柱與共用梁容量未超限，通道保持無阻。",
+          "type": "ok",
+          "result": {
+            "success": true
+          }
+        },
+        "path": [
+          {
+            "type": "port",
+            "id": "Q1",
+            "i": null
+          },
+          {
+            "type": "select",
+            "id": "Y",
+            "i": null
+          },
+          {
+            "type": "port",
+            "id": "Q2",
+            "i": null
+          },
+          {
+            "type": "select",
+            "id": "Z",
+            "i": null
+          },
+          {
+            "type": "port",
+            "id": "A2",
+            "i": null
+          },
+          {
+            "type": "root",
+            "id": "B",
+            "i": null
+          },
+          {
+            "type": "check",
+            "i": null
+          }
+        ]
+      },
+      "loss": {
+        "state": {
+          "assign": {
+            "X": "Q1",
+            "Y": "Q2",
+            "Z": "A2"
+          },
+          "beamRoot": null,
+          "selected": "Z",
+          "status": "complete",
+          "moves": 3,
+          "feedback": "失敗：共用支梁未接到固定柱，梁上載品沒有合法承托。免費重試。",
+          "type": "error",
+          "result": {
+            "success": false
+          }
+        },
+        "path": [
+          {
+            "type": "port",
+            "id": "Q1",
+            "i": null
+          },
+          {
+            "type": "select",
+            "id": "Y",
+            "i": null
+          },
+          {
+            "type": "port",
+            "id": "Q2",
+            "i": null
+          },
+          {
+            "type": "select",
+            "id": "Z",
+            "i": null
+          },
+          {
+            "type": "port",
+            "id": "A2",
+            "i": null
+          },
+          {
+            "type": "check",
+            "i": null
+          }
+        ]
+      },
+      "winningEndStates": [
+        "{\"assign\":{\"X\":\"Q1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q1\",\"Y\":\"Q2\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q1\",\"Y\":\"Q2\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q2\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q2\",\"Y\":\"Q1\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q2\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q2\",\"Y\":\"Q1\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q1\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q1\",\"Z\":\"B2\"},\"beamRoot\":\"B\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q2\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q2\",\"Z\":\"B2\"},\"beamRoot\":\"B\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q1\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q1\",\"Z\":\"B2\"},\"beamRoot\":\"B\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q2\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q2\",\"Z\":\"B2\"},\"beamRoot\":\"B\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"A\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"A\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Z\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"A\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"A\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q2\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"A\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q1\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q2\",\"Y\":\"Q1\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q1\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q1\",\"Z\":\"B2\"},\"beamRoot\":\"B\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"A\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"B1\",\"Y\":\"Q2\",\"Z\":\"A2\"},\"beamRoot\":\"B\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"Q1\",\"Y\":\"Q2\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q2\",\"Z\":\"B2\"},\"beamRoot\":\"A\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"assign\":{\"X\":\"A1\",\"Y\":\"Q2\",\"Z\":\"B2\"},\"beamRoot\":\"B\",\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}"
+      ]
+    },
+    {
+      "key": "C34-1:01",
+      "states": 116,
+      "edges": 840,
+      "wins": 4,
+      "losses": 28,
+      "win": {
+        "state": {
+          "mode": "暖",
+          "shield": "A",
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          },
+          "selected": "Y",
+          "status": "complete",
+          "moves": 4,
+          "history": [
+            {
+              "action": {
+                "type": "touch",
+                "id": "A",
+                "i": null
+              },
+              "mode": "冷",
+              "shield": null,
+              "active": {
+                "A": true,
+                "B": false
+              },
+              "tools": {
+                "X": 0,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "shield",
+                "id": "A",
+                "i": null
+              },
+              "mode": "冷",
+              "shield": "A",
+              "active": {
+                "A": true,
+                "B": false
+              },
+              "tools": {
+                "X": 0,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "mode",
+                "id": "暖",
+                "i": null
+              },
+              "mode": "暖",
+              "shield": "A",
+              "active": {
+                "A": true,
+                "B": false
+              },
+              "tools": {
+                "X": 0,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "touch",
+                "id": "B",
+                "i": null
+              },
+              "mode": "暖",
+              "shield": "A",
+              "active": {
+                "A": true,
+                "B": true
+              },
+              "tools": {
+                "X": 0,
+                "Y": 0
+              }
+            }
+          ],
+          "feedback": "成功！兩座機能同時成立。",
+          "type": "ok",
+          "result": {
+            "success": true
+          }
+        },
+        "path": [
+          {
+            "type": "touch",
+            "id": "A",
+            "i": null
+          },
+          {
+            "type": "tool",
+            "id": "Y",
+            "i": null
+          },
+          {
+            "type": "shield",
+            "id": "A",
+            "i": null
+          },
+          {
+            "type": "mode",
+            "id": "暖",
+            "i": null
+          },
+          {
+            "type": "touch",
+            "id": "B",
+            "i": null
+          },
+          {
+            "type": "check",
+            "i": null
+          }
+        ]
+      },
+      "loss": {
+        "state": {
+          "mode": "暖",
+          "shield": null,
+          "active": {
+            "A": false,
+            "B": true
+          },
+          "tools": {
+            "X": 0,
+            "Y": 0
+          },
+          "selected": "Y",
+          "status": "complete",
+          "moves": 3,
+          "history": [
+            {
+              "action": {
+                "type": "touch",
+                "id": "A",
+                "i": null
+              },
+              "mode": "冷",
+              "shield": null,
+              "active": {
+                "A": true,
+                "B": false
+              },
+              "tools": {
+                "X": 0,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "mode",
+                "id": "暖",
+                "i": null
+              },
+              "mode": "暖",
+              "shield": null,
+              "active": {
+                "A": false,
+                "B": false
+              },
+              "tools": {
+                "X": 0,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "touch",
+                "id": "B",
+                "i": null
+              },
+              "mode": "暖",
+              "shield": null,
+              "active": {
+                "A": false,
+                "B": true
+              },
+              "tools": {
+                "X": 0,
+                "Y": 0
+              }
+            }
+          ],
+          "feedback": "失敗：工具都已用完，但 A 尚未成立；免費重試。",
+          "type": "error",
+          "result": {
+            "success": false
+          }
+        },
+        "path": [
+          {
+            "type": "touch",
+            "id": "A",
+            "i": null
+          },
+          {
+            "type": "tool",
+            "id": "Y",
+            "i": null
+          },
+          {
+            "type": "mode",
+            "id": "暖",
+            "i": null
+          },
+          {
+            "type": "touch",
+            "id": "B",
+            "i": null
+          },
+          {
+            "type": "check",
+            "i": null
+          }
+        ]
+      },
+      "winningEndStates": [
+        "{\"mode\":\"暖\",\"shield\":\"A\",\"active\":{\"A\":true,\"B\":true},\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"mode\":\"暖\",\"shield\":\"A\",\"active\":{\"A\":true,\"B\":true},\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"mode\":\"冷\",\"shield\":\"B\",\"active\":{\"A\":true,\"B\":true},\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"mode\":\"冷\",\"shield\":\"B\",\"active\":{\"A\":true,\"B\":true},\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}"
+      ]
+    },
+    {
+      "key": "C34-1:32",
+      "states": 72,
+      "edges": 360,
+      "wins": 4,
+      "losses": 28,
+      "win": {
+        "state": {
+          "face": "前",
+          "latch": false,
+          "active": {
+            "A": true,
+            "B": true
+          },
+          "damaged": false,
+          "tools": {
+            "X": 0,
+            "Y": 0
+          },
+          "selected": "Y",
+          "status": "complete",
+          "moves": 6,
+          "history": [
+            {
+              "action": {
+                "type": "latch",
+                "i": null
+              },
+              "face": "前",
+              "latch": true,
+              "active": {
+                "A": false,
+                "B": false
+              },
+              "tools": {
+                "X": 1,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "face",
+                "id": "後",
+                "i": null
+              },
+              "face": "後",
+              "latch": true,
+              "active": {
+                "A": false,
+                "B": false
+              },
+              "tools": {
+                "X": 1,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "touch",
+                "id": "B",
+                "i": null
+              },
+              "face": "後",
+              "latch": true,
+              "active": {
+                "A": false,
+                "B": true
+              },
+              "tools": {
+                "X": 0,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "face",
+                "id": "前",
+                "i": null
+              },
+              "face": "前",
+              "latch": true,
+              "active": {
+                "A": false,
+                "B": true
+              },
+              "tools": {
+                "X": 0,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "latch",
+                "i": null
+              },
+              "face": "前",
+              "latch": false,
+              "active": {
+                "A": false,
+                "B": true
+              },
+              "tools": {
+                "X": 0,
+                "Y": 1
+              }
+            },
+            {
+              "action": {
+                "type": "touch",
+                "id": "A",
+                "i": null
+              },
+              "face": "前",
+              "latch": false,
+              "active": {
+                "A": true,
+                "B": true
+              },
+              "tools": {
+                "X": 0,
+                "Y": 0
+              }
+            }
+          ],
+          "feedback": "成功！音紋及回響兩機能正常、卡榫閉合、護面完好。",
+          "type": "ok",
+          "result": {
+            "success": true
+          }
+        },
+        "path": [
+          {
+            "type": "latch",
+            "i": null
+          },
+          {
+            "type": "face",
+            "id": "後",
+            "i": null
+          },
+          {
+            "type": "touch",
+            "id": "B",
+            "i": null
+          },
+          {
+            "type": "tool",
+            "id": "Y",
+            "i": null
+          },
+          {
+            "type": "face",
+            "id": "前",
+            "i": null
+          },
+          {
+            "type": "latch",
+            "i": null
+          },
+          {
+            "type": "touch",
+            "id": "A",
+            "i": null
+          },
+          {
+            "type": "check",
+            "i": null
+          }
+        ]
+      },
+      "loss": {
+        "state": {
+          "face": "前",
+          "latch": false,
+          "active": {
+            "A": false,
+            "B": false
+          },
+          "damaged": true,
+          "tools": {
+            "X": 0,
+            "Y": 1
+          },
+          "selected": "X",
+          "status": "complete",
+          "moves": 1,
+          "history": [],
+          "feedback": "失敗：工具接觸彩釉護面，留下不可逆刮痕。免費重試。",
+          "result": {
+            "success": false
+          },
+          "type": "error"
+        },
+        "path": [
+          {
+            "type": "touch",
+            "id": "C",
+            "i": null
+          }
+        ]
+      },
+      "winningEndStates": [
+        "{\"face\":\"前\",\"latch\":false,\"active\":{\"A\":true,\"B\":true},\"damaged\":false,\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"face\":\"前\",\"latch\":false,\"active\":{\"A\":true,\"B\":true},\"damaged\":false,\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"face\":\"後\",\"latch\":false,\"active\":{\"A\":true,\"B\":true},\"damaged\":false,\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"Y\",\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"face\":\"後\",\"latch\":false,\"active\":{\"A\":true,\"B\":true},\"damaged\":false,\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"X\",\"status\":\"complete\",\"result\":{\"success\":true}}"
+      ]
+    },
+    {
+      "key": "C34-2:21",
+      "states": 48,
+      "edges": 240,
+      "wins": 2,
+      "losses": 16,
+      "win": {
+        "state": {
+          "marks": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "tools": {
+            "X": 0,
+            "Y": 0
+          },
+          "selected": "Y",
+          "orientation": "H",
+          "anchor": 2,
+          "status": "complete",
+          "moves": 2,
+          "history": [
+            {
+              "tool": "X",
+              "protected": [
+                1
+              ],
+              "contact": [
+                0,
+                1
+              ],
+              "affected": [
+                0
+              ],
+              "marks": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "tool": "Y",
+              "protected": [
+                2
+              ],
+              "contact": [
+                1,
+                2
+              ],
+              "affected": [
+                1
+              ],
+              "marks": [
+                1,
+                2,
+                0,
+                0
+              ]
+            }
+          ],
+          "feedback": "Y 表面印記 接觸 B、C；隔片遮住 C，真正改變 B。 成功！每格目標材質一致，禁區保持原狀。",
+          "type": "ok",
+          "result": {
+            "success": true
+          }
+        },
+        "path": [
+          {
+            "type": "place",
+            "id": 1,
+            "i": 1
+          },
+          {
+            "type": "apply",
+            "i": null
+          },
+          {
+            "type": "tool",
+            "id": "Y",
+            "i": null
+          },
+          {
+            "type": "place",
+            "id": 2,
+            "i": 2
+          },
+          {
+            "type": "apply",
+            "i": null
+          }
+        ]
+      },
+      "loss": {
+        "state": {
+          "marks": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "tools": {
+            "X": 0,
+            "Y": 1
+          },
+          "selected": "X",
+          "orientation": "H",
+          "anchor": null,
+          "status": "complete",
+          "moves": 1,
+          "history": [
+            {
+              "tool": "X",
+              "protected": [],
+              "contact": [
+                0,
+                1
+              ],
+              "affected": [
+                0,
+                1
+              ],
+              "marks": [
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "feedback": "X 粗化接觸 接觸 A、B；隔片遮住 無，真正改變 A、B。 失敗：B 留下目標不允許的不可逆痕跡，免費重試。",
+          "result": {
+            "success": false
+          },
+          "type": "error"
+        },
+        "path": [
+          {
+            "type": "apply",
+            "i": null
+          }
+        ]
+      },
+      "winningEndStates": [
+        "{\"marks\":[1,2,0,0],\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"Y\",\"orientation\":\"H\",\"anchor\":2,\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"marks\":[1,2,0,0],\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"X\",\"orientation\":\"H\",\"anchor\":1,\"status\":\"complete\",\"result\":{\"success\":true}}"
+      ]
+    },
+    {
+      "key": "C34-2:40",
+      "states": 88,
+      "edges": 648,
+      "wins": 2,
+      "losses": 32,
+      "win": {
+        "state": {
+          "marks": [
+            1,
+            2,
+            0,
+            0,
+            2,
+            0
+          ],
+          "tools": {
+            "X": 0,
+            "Y": 0
+          },
+          "selected": "Y",
+          "orientation": "V",
+          "anchor": 2,
+          "status": "complete",
+          "moves": 2,
+          "history": [
+            {
+              "tool": "X",
+              "protected": [
+                1,
+                2
+              ],
+              "contact": [
+                0,
+                1,
+                2
+              ],
+              "affected": [
+                0
+              ],
+              "marks": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "tool": "Y",
+              "protected": [
+                2,
+                5
+              ],
+              "contact": [
+                1,
+                2,
+                4,
+                5
+              ],
+              "affected": [
+                1,
+                4
+              ],
+              "marks": [
+                1,
+                2,
+                0,
+                0,
+                2,
+                0
+              ]
+            }
+          ],
+          "feedback": "Y 表面印記 接觸 B、C、E、F；隔片遮住 C、F，真正改變 B、E。 成功！每格目標材質一致，禁區保持原狀。",
+          "type": "ok",
+          "result": {
+            "success": true
+          }
+        },
+        "path": [
+          {
+            "type": "place",
+            "id": 1,
+            "i": 1
+          },
+          {
+            "type": "apply",
+            "i": null
+          },
+          {
+            "type": "tool",
+            "id": "Y",
+            "i": null
+          },
+          {
+            "type": "orientation",
+            "id": "V",
+            "i": null
+          },
+          {
+            "type": "place",
+            "id": 2,
+            "i": 2
+          },
+          {
+            "type": "apply",
+            "i": null
+          }
+        ]
+      },
+      "loss": {
+        "state": {
+          "marks": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "tools": {
+            "X": 0,
+            "Y": 1
+          },
+          "selected": "X",
+          "orientation": "H",
+          "anchor": null,
+          "status": "complete",
+          "moves": 1,
+          "history": [
+            {
+              "tool": "X",
+              "protected": [],
+              "contact": [
+                0,
+                1,
+                2
+              ],
+              "affected": [
+                0,
+                1,
+                2
+              ],
+              "marks": [
+                1,
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "feedback": "X 養護膜 接觸 A、B、C；隔片遮住 無，真正改變 A、B、C。 失敗：B、C 留下目標不允許的不可逆痕跡，免費重試。",
+          "result": {
+            "success": false
+          },
+          "type": "error"
+        },
+        "path": [
+          {
+            "type": "apply",
+            "i": null
+          }
+        ]
+      },
+      "winningEndStates": [
+        "{\"marks\":[1,2,0,0,2,0],\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"Y\",\"orientation\":\"V\",\"anchor\":2,\"status\":\"complete\",\"result\":{\"success\":true}}",
+        "{\"marks\":[1,2,0,0,2,0],\"tools\":{\"X\":0,\"Y\":0},\"selected\":\"X\",\"orientation\":\"H\",\"anchor\":1,\"status\":\"complete\",\"result\":{\"success\":true}}"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "key": "C32-3:39",
+      "actions": [
+        {
+          "type": "port",
+          "id": "A1",
+          "i": null
+        },
+        {
+          "type": "select",
+          "id": "Y",
+          "i": null
+        },
+        {
+          "type": "port",
+          "id": "B1",
+          "i": null
+        },
+        {
+          "type": "select",
+          "id": "Z",
+          "i": null
+        },
+        {
+          "type": "port",
+          "id": "A2",
+          "i": null
+        },
+        {
+          "type": "check",
+          "i": null
+        }
+      ],
+      "state": {
+        "assign": {
+          "X": "A1",
+          "Y": "B1",
+          "Z": "A2"
+        },
+        "beamRoot": null,
+        "selected": "Z",
+        "status": "complete",
+        "moves": 3,
+        "feedback": "成功！每件載品都掛在合法接面，各支柱與共用梁容量未超限，通道保持無阻。",
+        "type": "ok",
+        "result": {
+          "success": true
+        }
+      }
+    },
+    {
+      "key": "C32-3:39",
+      "actions": [
+        {
+          "type": "port",
+          "id": "A1",
+          "i": null
+        },
+        {
+          "type": "select",
+          "id": "Y",
+          "i": null
+        },
+        {
+          "type": "port",
+          "id": "B1",
+          "i": null
+        },
+        {
+          "type": "select",
+          "id": "Z",
+          "i": null
+        },
+        {
+          "type": "port",
+          "id": "B2",
+          "i": null
+        },
+        {
+          "type": "check",
+          "i": null
+        }
+      ],
+      "state": {
+        "assign": {
+          "X": "A1",
+          "Y": "B1",
+          "Z": "B2"
+        },
+        "beamRoot": null,
+        "selected": "Z",
+        "status": "complete",
+        "moves": 3,
+        "feedback": "失敗：B 承重 3 超過容量 2。保留這次未通過的支承配置供查看，免費重試。",
+        "type": "error",
+        "result": {
+          "success": false
+        }
+      }
+    },
+    {
+      "key": "C32-3:05",
+      "actions": [
+        {
+          "type": "port",
+          "id": "Q1",
+          "i": null
+        },
+        {
+          "type": "select",
+          "id": "Y",
+          "i": null
+        },
+        {
+          "type": "port",
+          "id": "Q2",
+          "i": null
+        },
+        {
+          "type": "root",
+          "id": "A",
+          "i": null
+        },
+        {
+          "type": "select",
+          "id": "Z",
+          "i": null
+        },
+        {
+          "type": "port",
+          "id": "B2",
+          "i": null
+        },
+        {
+          "type": "check",
+          "i": null
+        }
+      ],
+      "state": {
+        "assign": {
+          "X": "Q1",
+          "Y": "Q2",
+          "Z": "B2"
+        },
+        "beamRoot": "A",
+        "selected": "Z",
+        "status": "complete",
+        "moves": 4,
+        "feedback": "成功！每件載品都掛在合法接面，各支柱與共用梁容量未超限，通道保持無阻。",
+        "type": "ok",
+        "result": {
+          "success": true
+        }
+      }
+    },
+    {
+      "key": "C32-3:05",
+      "actions": [
+        {
+          "type": "port",
+          "id": "Q1",
+          "i": null
+        },
+        {
+          "type": "select",
+          "id": "Y",
+          "i": null
+        },
+        {
+          "type": "port",
+          "id": "Q2",
+          "i": null
+        },
+        {
+          "type": "root",
+          "id": "B",
+          "i": null
+        },
+        {
+          "type": "select",
+          "id": "Z",
+          "i": null
+        },
+        {
+          "type": "port",
+          "id": "B2",
+          "i": null
+        },
+        {
+          "type": "check",
+          "i": null
+        }
+      ],
+      "state": {
+        "assign": {
+          "X": "Q1",
+          "Y": "Q2",
+          "Z": "B2"
+        },
+        "beamRoot": "B",
+        "selected": "Z",
+        "status": "complete",
+        "moves": 4,
+        "feedback": "失敗：B 承重 5 超過容量 3。保留這次未通過的支承配置供查看，免費重試。",
+        "type": "error",
+        "result": {
+          "success": false
+        }
+      }
+    },
+    {
+      "key": "C34-1:01",
+      "actions": [
+        {
+          "type": "touch",
+          "id": "A",
+          "i": null
+        },
+        {
+          "type": "shield",
+          "id": "A",
+          "i": null
+        },
+        {
+          "type": "mode",
+          "id": "暖",
+          "i": null
+        },
+        {
+          "type": "tool",
+          "id": "Y",
+          "i": null
+        },
+        {
+          "type": "touch",
+          "id": "B",
+          "i": null
+        },
+        {
+          "type": "check",
+          "i": null
+        }
+      ],
+      "state": {
+        "mode": "暖",
+        "shield": "A",
+        "active": {
+          "A": true,
+          "B": true
+        },
+        "tools": {
+          "X": 0,
+          "Y": 0
+        },
+        "selected": "Y",
+        "status": "complete",
+        "moves": 4,
+        "history": [
+          {
+            "action": {
+              "type": "touch",
+              "id": "A",
+              "i": null
+            },
+            "mode": "冷",
+            "shield": null,
+            "active": {
+              "A": true,
+              "B": false
+            },
+            "tools": {
+              "X": 0,
+              "Y": 1
+            }
+          },
+          {
+            "action": {
+              "type": "shield",
+              "id": "A",
+              "i": null
+            },
+            "mode": "冷",
+            "shield": "A",
+            "active": {
+              "A": true,
+              "B": false
+            },
+            "tools": {
+              "X": 0,
+              "Y": 1
+            }
+          },
+          {
+            "action": {
+              "type": "mode",
+              "id": "暖",
+              "i": null
+            },
+            "mode": "暖",
+            "shield": "A",
+            "active": {
+              "A": true,
+              "B": false
+            },
+            "tools": {
+              "X": 0,
+              "Y": 1
+            }
+          },
+          {
+            "action": {
+              "type": "touch",
+              "id": "B",
+              "i": null
+            },
+            "mode": "暖",
+            "shield": "A",
+            "active": {
+              "A": true,
+              "B": true
+            },
+            "tools": {
+              "X": 0,
+              "Y": 0
+            }
+          }
+        ],
+        "feedback": "成功！兩座機能同時成立。",
+        "type": "ok",
+        "result": {
+          "success": true
+        }
+      }
+    },
+    {
+      "key": "C34-1:01",
+      "actions": [
+        {
+          "type": "touch",
+          "id": "A",
+          "i": null
+        },
+        {
+          "type": "mode",
+          "id": "暖",
+          "i": null
+        },
+        {
+          "type": "tool",
+          "id": "Y",
+          "i": null
+        },
+        {
+          "type": "touch",
+          "id": "B",
+          "i": null
+        },
+        {
+          "type": "check",
+          "i": null
+        }
+      ],
+      "state": {
+        "mode": "暖",
+        "shield": null,
+        "active": {
+          "A": false,
+          "B": true
+        },
+        "tools": {
+          "X": 0,
+          "Y": 0
+        },
+        "selected": "Y",
+        "status": "complete",
+        "moves": 3,
+        "history": [
+          {
+            "action": {
+              "type": "touch",
+              "id": "A",
+              "i": null
+            },
+            "mode": "冷",
+            "shield": null,
+            "active": {
+              "A": true,
+              "B": false
+            },
+            "tools": {
+              "X": 0,
+              "Y": 1
+            }
+          },
+          {
+            "action": {
+              "type": "mode",
+              "id": "暖",
+              "i": null
+            },
+            "mode": "暖",
+            "shield": null,
+            "active": {
+              "A": false,
+              "B": false
+            },
+            "tools": {
+              "X": 0,
+              "Y": 1
+            }
+          },
+          {
+            "action": {
+              "type": "touch",
+              "id": "B",
+              "i": null
+            },
+            "mode": "暖",
+            "shield": null,
+            "active": {
+              "A": false,
+              "B": true
+            },
+            "tools": {
+              "X": 0,
+              "Y": 0
+            }
+          }
+        ],
+        "feedback": "失敗：工具都已用完，但 A 尚未成立；免費重試。",
+        "type": "error",
+        "result": {
+          "success": false
+        }
+      }
+    },
+    {
+      "key": "C34-1:32",
+      "actions": [
+        {
+          "type": "tool",
+          "id": "Y",
+          "i": null
+        },
+        {
+          "type": "touch",
+          "id": "A",
+          "i": null
+        },
+        {
+          "type": "latch",
+          "i": null
+        },
+        {
+          "type": "face",
+          "id": "後",
+          "i": null
+        },
+        {
+          "type": "tool",
+          "id": "X",
+          "i": null
+        },
+        {
+          "type": "touch",
+          "id": "B",
+          "i": null
+        },
+        {
+          "type": "face",
+          "id": "前",
+          "i": null
+        },
+        {
+          "type": "latch",
+          "i": null
+        },
+        {
+          "type": "check",
+          "i": null
+        }
+      ],
+      "state": {
+        "face": "前",
+        "latch": false,
+        "active": {
+          "A": true,
+          "B": true
+        },
+        "damaged": false,
+        "tools": {
+          "X": 0,
+          "Y": 0
+        },
+        "selected": "X",
+        "status": "complete",
+        "moves": 6,
+        "history": [
+          {
+            "action": {
+              "type": "touch",
+              "id": "A",
+              "i": null
+            },
+            "face": "前",
+            "latch": false,
+            "active": {
+              "A": true,
+              "B": false
+            },
+            "tools": {
+              "X": 1,
+              "Y": 0
+            }
+          },
+          {
+            "action": {
+              "type": "latch",
+              "i": null
+            },
+            "face": "前",
+            "latch": true,
+            "active": {
+              "A": true,
+              "B": false
+            },
+            "tools": {
+              "X": 1,
+              "Y": 0
+            }
+          },
+          {
+            "action": {
+              "type": "face",
+              "id": "後",
+              "i": null
+            },
+            "face": "後",
+            "latch": true,
+            "active": {
+              "A": true,
+              "B": false
+            },
+            "tools": {
+              "X": 1,
+              "Y": 0
+            }
+          },
+          {
+            "action": {
+              "type": "touch",
+              "id": "B",
+              "i": null
+            },
+            "face": "後",
+            "latch": true,
+            "active": {
+              "A": true,
+              "B": true
+            },
+            "tools": {
+              "X": 0,
+              "Y": 0
+            }
+          },
+          {
+            "action": {
+              "type": "face",
+              "id": "前",
+              "i": null
+            },
+            "face": "前",
+            "latch": true,
+            "active": {
+              "A": true,
+              "B": true
+            },
+            "tools": {
+              "X": 0,
+              "Y": 0
+            }
+          },
+          {
+            "action": {
+              "type": "latch",
+              "i": null
+            },
+            "face": "前",
+            "latch": false,
+            "active": {
+              "A": true,
+              "B": true
+            },
+            "tools": {
+              "X": 0,
+              "Y": 0
+            }
+          }
+        ],
+        "feedback": "成功！音紋及回響兩機能正常、卡榫閉合、護面完好。",
+        "type": "ok",
+        "result": {
+          "success": true
+        }
+      }
+    },
+    {
+      "key": "C34-1:32",
+      "actions": [
+        {
+          "type": "touch",
+          "id": "A",
+          "i": null
+        },
+        {
+          "type": "check",
+          "i": null
+        }
+      ],
+      "state": {
+        "face": "前",
+        "latch": false,
+        "active": {
+          "A": true,
+          "B": false
+        },
+        "damaged": false,
+        "tools": {
+          "X": 0,
+          "Y": 1
+        },
+        "selected": "X",
+        "status": "complete",
+        "moves": 1,
+        "history": [
+          {
+            "action": {
+              "type": "touch",
+              "id": "A",
+              "i": null
+            },
+            "face": "前",
+            "latch": false,
+            "active": {
+              "A": true,
+              "B": false
+            },
+            "tools": {
+              "X": 0,
+              "Y": 1
+            }
+          }
+        ],
+        "feedback": "失敗：回響槽只相容細刷，但細刷已用完。免費重試。",
+        "type": "error",
+        "result": {
+          "success": false
+        }
+      }
+    },
+    {
+      "key": "C34-2:21",
+      "actions": [
+        {
+          "type": "place",
+          "id": 1,
+          "i": 1
+        },
+        {
+          "type": "apply",
+          "i": null
+        },
+        {
+          "type": "tool",
+          "id": "Y",
+          "i": null
+        },
+        {
+          "type": "place",
+          "id": 2,
+          "i": 2
+        },
+        {
+          "type": "apply",
+          "i": null
+        }
+      ],
+      "state": {
+        "marks": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "tools": {
+          "X": 0,
+          "Y": 0
+        },
+        "selected": "Y",
+        "orientation": "H",
+        "anchor": 2,
+        "status": "complete",
+        "moves": 2,
+        "history": [
+          {
+            "tool": "X",
+            "protected": [
+              1
+            ],
+            "contact": [
+              0,
+              1
+            ],
+            "affected": [
+              0
+            ],
+            "marks": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tool": "Y",
+            "protected": [
+              2
+            ],
+            "contact": [
+              1,
+              2
+            ],
+            "affected": [
+              1
+            ],
+            "marks": [
+              1,
+              2,
+              0,
+              0
+            ]
+          }
+        ],
+        "feedback": "Y 表面印記 接觸 B、C；隔片遮住 C，真正改變 B。 成功！每格目標材質一致，禁區保持原狀。",
+        "type": "ok",
+        "result": {
+          "success": true
+        }
+      }
+    },
+    {
+      "key": "C34-2:21",
+      "actions": [
+        {
+          "type": "apply",
+          "i": null
+        }
+      ],
+      "state": {
+        "marks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "tools": {
+          "X": 0,
+          "Y": 1
+        },
+        "selected": "X",
+        "orientation": "H",
+        "anchor": null,
+        "status": "complete",
+        "moves": 1,
+        "history": [
+          {
+            "tool": "X",
+            "protected": [],
+            "contact": [
+              0,
+              1
+            ],
+            "affected": [
+              0,
+              1
+            ],
+            "marks": [
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "feedback": "X 粗化接觸 接觸 A、B；隔片遮住 無，真正改變 A、B。 失敗：B 留下目標不允許的不可逆痕跡，免費重試。",
+        "result": {
+          "success": false
+        },
+        "type": "error"
+      }
+    },
+    {
+      "key": "C34-2:40",
+      "actions": [
+        {
+          "type": "place",
+          "id": 1,
+          "i": 1
+        },
+        {
+          "type": "apply",
+          "i": null
+        },
+        {
+          "type": "tool",
+          "id": "Y",
+          "i": null
+        },
+        {
+          "type": "orientation",
+          "id": "V",
+          "i": null
+        },
+        {
+          "type": "place",
+          "id": 2,
+          "i": 2
+        },
+        {
+          "type": "apply",
+          "i": null
+        }
+      ],
+      "state": {
+        "marks": [
+          1,
+          2,
+          0,
+          0,
+          2,
+          0
+        ],
+        "tools": {
+          "X": 0,
+          "Y": 0
+        },
+        "selected": "Y",
+        "orientation": "V",
+        "anchor": 2,
+        "status": "complete",
+        "moves": 2,
+        "history": [
+          {
+            "tool": "X",
+            "protected": [
+              1,
+              2
+            ],
+            "contact": [
+              0,
+              1,
+              2
+            ],
+            "affected": [
+              0
+            ],
+            "marks": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "tool": "Y",
+            "protected": [
+              2,
+              5
+            ],
+            "contact": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "affected": [
+              1,
+              4
+            ],
+            "marks": [
+              1,
+              2,
+              0,
+              0,
+              2,
+              0
+            ]
+          }
+        ],
+        "feedback": "Y 表面印記 接觸 B、C、E、F；隔片遮住 C、F，真正改變 B、E。 成功！每格目標材質一致，禁區保持原狀。",
+        "type": "ok",
+        "result": {
+          "success": true
+        }
+      }
+    },
+    {
+      "key": "C34-2:40",
+      "actions": [
+        {
+          "type": "apply",
+          "i": null
+        }
+      ],
+      "state": {
+        "marks": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "tools": {
+          "X": 0,
+          "Y": 1
+        },
+        "selected": "X",
+        "orientation": "H",
+        "anchor": null,
+        "status": "complete",
+        "moves": 1,
+        "history": [
+          {
+            "tool": "X",
+            "protected": [],
+            "contact": [
+              0,
+              1,
+              2
+            ],
+            "affected": [
+              0,
+              1,
+              2
+            ],
+            "marks": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "feedback": "X 養護膜 接觸 A、B、C；隔片遮住 無，真正改變 A、B、C。 失敗：B、C 留下目標不允許的不可逆痕跡，免費重試。",
+        "result": {
+          "success": false
+        },
+        "type": "error"
+      }
+    }
+  ]
+}

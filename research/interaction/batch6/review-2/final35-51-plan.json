@@ -1,0 +1,93 @@
+[
+  {
+    "key": "C35-1:25",
+    "viewport": "portrait",
+    "actions": [
+      "help",
+      "[data-c=\"route\"][data-from=\"C\"][data-to=\"X\"]",
+      "[data-c=\"send\"]",
+      "[data-c=\"resolve\"]",
+      {
+        "selector": "[data-c=route][data-from=\"A\"][data-to=\"C\"]",
+        "physical": true
+      },
+      "[data-c=\"route\"][data-from=\"S\"][data-to=\"B\"]",
+      "[data-c=\"route\"][data-from=\"D\"][data-to=\"Y\"]",
+      "[data-c=\"send\"]",
+      "[data-c=\"resolve\"]",
+      "[data-action=reset]"
+    ]
+  },
+  {
+    "key": "C35-1:32",
+    "viewport": "landscape",
+    "actions": [
+      "help",
+      "[data-c=\"route\"][data-from=\"S\"][data-to=\"A\"]",
+      "[data-c=\"route\"][data-from=\"A\"][data-to=\"X\"]",
+      "[data-c=\"send\"]",
+      "[data-c=\"resolve\"]",
+      {
+        "selector": "[data-c=route][data-from=\"A\"][data-to=\"X\"]",
+        "physical": true
+      },
+      "[data-c=\"route\"][data-from=\"A\"][data-to=\"H\"]",
+      "[data-c=\"route\"][data-from=\"H\"][data-to=\"Y\"]",
+      "[data-c=\"send\"]",
+      "[data-c=\"resolve\"]",
+      "[data-action=reset]"
+    ]
+  },
+  {
+    "key": "C51-1:01",
+    "viewport": "desktop",
+    "actions": [
+      "[data-c=\"slot\"][data-slot=\"A\"]",
+      "[data-c=\"slot\"][data-slot=\"D\"]",
+      "[data-c=\"launch\"]",
+      "[data-c=\"resolve\"]",
+      "[data-action=reset]"
+    ]
+  },
+  {
+    "key": "C51-1:05",
+    "viewport": "portrait",
+    "actions": [
+      "[data-c=slot][data-slot=C]",
+      "[data-c=\"slot\"][data-slot=\"A\"]",
+      "[data-c=\"slot\"][data-slot=\"B\"]",
+      "[data-c=\"launch\"]",
+      "[data-c=\"resolve\"]",
+      "[data-action=reset]"
+    ]
+  },
+  {
+    "key": "C51-2:20",
+    "viewport": "desktop",
+    "actions": [
+      "[data-c=\"slot\"][data-slot=\"J\"]",
+      "[data-c=\"rotate\"][data-delta=\"45\"]",
+      "[data-c=\"launch\"]",
+      "[data-c=\"resolve\"]",
+      "[data-action=reset]"
+    ]
+  },
+  {
+    "key": "C51-2:27",
+    "viewport": "portrait",
+    "actions": [
+      "[data-c=slot][data-slot=M]",
+      "[data-c=\"tool\"][data-part=\"fork\"]",
+      "[data-c=\"slot\"][data-slot=\"J\"]",
+      "[data-c=\"rotate\"][data-delta=\"45\"]",
+      "[data-c=\"tool\"][data-part=\"plain\"]",
+      "[data-c=\"slot\"][data-slot=\"A\"]",
+      "[data-c=\"rotate\"][data-delta=\"45\"]",
+      "[data-c=\"slot\"][data-slot=\"B\"]",
+      "[data-c=\"rotate\"][data-delta=\"-45\"]",
+      "[data-c=\"launch\"]",
+      "[data-c=\"resolve\"]",
+      "[data-action=reset]"
+    ]
+  }
+]

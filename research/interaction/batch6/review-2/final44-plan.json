@@ -1,0 +1,4 @@
+[
+{"key":"C44-2:05","viewport":"portrait","actions":["help","[data-d44m-counter=\"1\"]","[data-d44m-start]",{"waitFor":{"selector":".d44m-status","text":"臺板失衡"}},"[data-d44m-reset]"]},
+{"key":"C44-2:20","viewport":"landscape","actions":["[data-d44m-counter=\"-1\"]","[data-d44m-start]",{"selector":"[data-d44m-counter=\"1\"]","physical":true},"[data-d44m-pause]",{"svgState":".d44m-board"},{"meter":true},{"waitMs":850},{"svgState":".d44m-board"},{"meter":true},"[data-d44m-pause]",{"waitFor":{"selector":".d44m-status","text":"第 1 段通過"}},"[data-d44m-reset]"]}
+]
