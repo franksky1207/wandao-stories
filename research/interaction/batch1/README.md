@@ -32,3 +32,6 @@ Q為獨立問答，未計110互動版。10互動核心具20版、34版×院隔�
 - [獨立複核](evidence/independent-review.md)：37項真Chromium客觀檢查通過，逐玩法技術規則A、代表視覺／手感準備度B，C/D剩餘0。Q等差數列唯一解、P10同錨首交點有限材料守恆、重置音訊生命週期等缺陷已修復；同mount重試上一局result清除、實際聲道歸0並保持不遲發。C08/C17四版實際通關；grid 12/12、assembly 24局（局部複驗另列）、spatial 24/24、flow 18/18。
 - 正式學院全量適配、未施工C08-3/P10-3/P10-4、問答背景政策、各正式版本大規模關卡驗收與正式玩家接線仍待後續批次。真手機／Safari、玩家趣味與主觀音訊品質尚未由使用者驗收，不宣稱已正式結案。
 
+
+## 公開發布及讀回
+實際建置來源 `1f7fdc17162912c07b07b8b8608b591063c1af1d`、gh-pages `cd5b73829c9bff59213fc32e5e6259e1707f0d43`；同庫白名單正式一次發布，92個衍生檔案逐檔Git SHA遠端讀回一致，無M11、測試、研究或證據公開，release-info線上來源確認一致。[公開工作室](https://franksky1207.github.io/wandao-stories/test/web/development-center/?v=1f7fdc1#interaction)｜[公開真Chromium操作證據](evidence/public-browser.json)：86/86項全部通過，實際手機視口依次操作全部11核心、已實證版本切換、既有五入口可達，0 JS／HTTP錯誤。公開瀏覽器圖示保留兩例，非真機。依17:31新發布裁決，本段為純驗收文件提交main，**不再次建置或發布**；main進度SHA不同於實際公開建置來源正常。完成後停止，等待ChatGPT外部複核與使用者實際遊玩裁決。
