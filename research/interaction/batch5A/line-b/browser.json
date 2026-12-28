@@ -1,0 +1,475 @@
+{
+  "firstAttempt": {
+    "passedActualLogOnly": [
+      "desktop C08-3:05 success",
+      "desktop C08-3:28 success",
+      "desktop C18-1:37 success"
+    ],
+    "log": "OK desktop C08-3:05 success\nOK desktop C08-3:28 success\nOK desktop C18-1:37 success\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'failure'\n- 'success'\n\n    at rhythm (/tmp/wandao/tests/interaction/batch5a-b.browser.cjs:19:100)\n    at async /tmp/wandao/tests/interaction/batch5a-b.browser.cjs:21:752 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 'failure',\n  expected: 'success',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n",
+    "limitation": "First test process stopped before JSON emission; screenshot + log retained. 28C16 timing test first failure not diagnosed, direct pointer retry passed."
+  },
+  "precisionRetry": {
+    "cases": [
+      {
+        "key": "C18-1:28",
+        "viewport": "desktop",
+        "outcome": "success",
+        "tick": 2238,
+        "hits": 6,
+        "errors": 0,
+        "events": [
+          {
+            "type": "hit",
+            "beat": 1,
+            "key": "M",
+            "tick": 234
+          },
+          {
+            "type": "hit",
+            "beat": 2,
+            "key": "L",
+            "tick": 474
+          },
+          {
+            "type": "hit",
+            "beat": 4,
+            "key": "M",
+            "tick": 976
+          },
+          {
+            "type": "hit",
+            "beat": 5,
+            "key": "R",
+            "tick": 1193
+          },
+          {
+            "type": "hit",
+            "beat": 8,
+            "key": "L",
+            "tick": 1917
+          },
+          {
+            "type": "hit",
+            "beat": 9,
+            "key": "R",
+            "tick": 2159
+          }
+        ],
+        "elapsed": 18720,
+        "width": 738,
+        "height": 222,
+        "pausedChecked": false
+      },
+      {
+        "key": "C18-2:28",
+        "viewport": "desktop",
+        "outcome": "success",
+        "tick": 1878,
+        "hits": 8,
+        "errors": 0,
+        "events": [
+          {
+            "type": "hit",
+            "beat": 1,
+            "key": "L",
+            "tick": 237
+          },
+          {
+            "type": "hit",
+            "beat": 2,
+            "key": "R",
+            "tick": 429
+          },
+          {
+            "type": "hit",
+            "beat": 3,
+            "key": "L",
+            "tick": 621
+          },
+          {
+            "type": "hit",
+            "beat": 4,
+            "key": "M",
+            "tick": 837
+          },
+          {
+            "type": "hit",
+            "beat": 5,
+            "key": "M",
+            "tick": 1124
+          },
+          {
+            "type": "hit",
+            "beat": 6,
+            "key": "R",
+            "tick": 1318
+          },
+          {
+            "type": "hit",
+            "beat": 7,
+            "key": "L",
+            "tick": 1607
+          },
+          {
+            "type": "hit",
+            "beat": 8,
+            "key": "M",
+            "tick": 1794
+          }
+        ],
+        "elapsed": 15698,
+        "width": 738,
+        "height": 222,
+        "pausedChecked": false
+      }
+    ],
+    "errors": []
+  },
+  "finalDesktop": {
+    "browser": "131.0.6778.33",
+    "cases": [
+      {
+        "key": "C18-2:05",
+        "viewport": "desktop",
+        "outcome": "success",
+        "tick": 1272,
+        "hits": 8,
+        "errors": 0,
+        "events": [
+          {
+            "type": "hit",
+            "beat": 1,
+            "key": "L",
+            "tick": 237
+          },
+          {
+            "type": "hit",
+            "beat": 2,
+            "key": "R",
+            "tick": 394
+          },
+          {
+            "type": "hit",
+            "beat": 3,
+            "key": "R",
+            "tick": 504
+          },
+          {
+            "type": "hit",
+            "beat": 4,
+            "key": "L",
+            "tick": 632
+          },
+          {
+            "type": "hit",
+            "beat": 5,
+            "key": "L",
+            "tick": 835
+          },
+          {
+            "type": "hit",
+            "beat": 6,
+            "key": "R",
+            "tick": 969
+          },
+          {
+            "type": "hit",
+            "beat": 7,
+            "key": "L",
+            "tick": 1098
+          },
+          {
+            "type": "hit",
+            "beat": 8,
+            "key": "R",
+            "tick": 1231
+          }
+        ],
+        "elapsed": 13610,
+        "width": 738,
+        "height": 222,
+        "pausedChecked": false
+      },
+      {
+        "key": "C08-3:05",
+        "viewport": "desktop",
+        "actualFailure": true,
+        "outcome": "failure",
+        "tick": 216,
+        "waves": 0,
+        "width": 555,
+        "pausedChecked": false
+      },
+      {
+        "key": "C18-1:37",
+        "viewport": "desktop",
+        "actualFailure": true,
+        "outcome": "failure",
+        "tick": 1686,
+        "hits": 0,
+        "errors": 0,
+        "events": [
+          {
+            "type": "miss",
+            "beat": 1,
+            "key": "A",
+            "tick": 247
+          },
+          {
+            "type": "miss",
+            "beat": 2,
+            "key": "B",
+            "tick": 427
+          },
+          {
+            "type": "miss",
+            "beat": 4,
+            "key": "C",
+            "tick": 787
+          },
+          {
+            "type": "miss",
+            "beat": 5,
+            "key": "A",
+            "tick": 967
+          },
+          {
+            "type": "miss",
+            "beat": 7,
+            "key": "B",
+            "tick": 1327
+          },
+          {
+            "type": "miss",
+            "beat": 8,
+            "key": "C",
+            "tick": 1507
+          },
+          {
+            "type": "miss",
+            "beat": 9,
+            "key": "A",
+            "tick": 1687
+          }
+        ],
+        "elapsed": 14065,
+        "width": 738,
+        "height": 222,
+        "pausedChecked": false
+      },
+      {
+        "key": "C18-2:05",
+        "viewport": "desktop",
+        "actualFailure": true,
+        "outcome": "failure",
+        "tick": 1272,
+        "hits": 0,
+        "errors": 0,
+        "events": [
+          {
+            "type": "miss",
+            "beat": 1,
+            "key": "L",
+            "tick": 277
+          },
+          {
+            "type": "miss",
+            "beat": 2,
+            "key": "R",
+            "tick": 409
+          },
+          {
+            "type": "miss",
+            "beat": 3,
+            "key": "R",
+            "tick": 541
+          },
+          {
+            "type": "miss",
+            "beat": 4,
+            "key": "L",
+            "tick": 673
+          },
+          {
+            "type": "miss",
+            "beat": 5,
+            "key": "L",
+            "tick": 877
+          },
+          {
+            "type": "miss",
+            "beat": 6,
+            "key": "R",
+            "tick": 1009
+          },
+          {
+            "type": "miss",
+            "beat": 7,
+            "key": "L",
+            "tick": 1141
+          },
+          {
+            "type": "miss",
+            "beat": 8,
+            "key": "R",
+            "tick": 1273
+          }
+        ],
+        "elapsed": 13605,
+        "width": 738,
+        "height": 222,
+        "pausedChecked": false
+      }
+    ],
+    "errors": []
+  },
+  "mobile": {
+    "browser": "131.0.6778.33",
+    "cases": [
+      {
+        "key": "C08-3:28",
+        "viewport": "portrait",
+        "outcome": "success",
+        "tick": 1728,
+        "waves": 8,
+        "width": 360,
+        "pausedChecked": true
+      },
+      {
+        "key": "C18-2:05",
+        "viewport": "portrait",
+        "outcome": "success",
+        "tick": 1272,
+        "hits": 8,
+        "errors": 0,
+        "events": [
+          {
+            "type": "hit",
+            "beat": 1,
+            "key": "L",
+            "tick": 251
+          },
+          {
+            "type": "hit",
+            "beat": 2,
+            "key": "R",
+            "tick": 378
+          },
+          {
+            "type": "hit",
+            "beat": 3,
+            "key": "R",
+            "tick": 514
+          },
+          {
+            "type": "hit",
+            "beat": 4,
+            "key": "L",
+            "tick": 644
+          },
+          {
+            "type": "hit",
+            "beat": 5,
+            "key": "L",
+            "tick": 842
+          },
+          {
+            "type": "hit",
+            "beat": 6,
+            "key": "R",
+            "tick": 971
+          },
+          {
+            "type": "hit",
+            "beat": 7,
+            "key": "L",
+            "tick": 1107
+          },
+          {
+            "type": "hit",
+            "beat": 8,
+            "key": "R",
+            "tick": 1235
+          }
+        ],
+        "elapsed": 10212,
+        "width": 352,
+        "height": 222,
+        "pausedChecked": true
+      },
+      {
+        "key": "C08-3:28",
+        "viewport": "landscape",
+        "outcome": "success",
+        "tick": 1728,
+        "waves": 8,
+        "width": 366.53125,
+        "pausedChecked": false
+      },
+      {
+        "key": "C18-2:05",
+        "viewport": "landscape",
+        "outcome": "success",
+        "tick": 1272,
+        "hits": 8,
+        "errors": 0,
+        "events": [
+          {
+            "tick": 237,
+            "type": "hit",
+            "beat": 1,
+            "key": "L"
+          },
+          {
+            "tick": 372,
+            "type": "hit",
+            "beat": 2,
+            "key": "R"
+          },
+          {
+            "tick": 500,
+            "type": "hit",
+            "beat": 3,
+            "key": "R"
+          },
+          {
+            "tick": 635,
+            "type": "hit",
+            "beat": 4,
+            "key": "L"
+          },
+          {
+            "tick": 838,
+            "type": "hit",
+            "beat": 5,
+            "key": "L"
+          },
+          {
+            "tick": 968,
+            "type": "hit",
+            "beat": 6,
+            "key": "R"
+          },
+          {
+            "tick": 1100,
+            "type": "hit",
+            "beat": 7,
+            "key": "L"
+          },
+          {
+            "tick": 1232,
+            "type": "hit",
+            "beat": 8,
+            "key": "R"
+          }
+        ],
+        "elapsed": 13622,
+        "width": 410.671875,
+        "height": 187,
+        "pausedChecked": false
+      }
+    ],
+    "errors": []
+  },
+  "presentationRevision": "Screenshots show prior compact HUD; final text clarifies actual total and minimum. Final miss log uses inclusive closed-window tick rather than following processing tick; no change to thresholds/results. Unit tests re-run 32/32."
+}

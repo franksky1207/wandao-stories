@@ -1820,7 +1820,7 @@
       "batch": 5,
       "stage": "5A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E08",
       "runtime": "R08",
       "modules": [
@@ -1852,7 +1852,7 @@
         {
           "id": "C07-1",
           "name": "預填缺口旋落",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 4,
           "pendingEvidence": 0,
@@ -1878,12 +1878,15 @@
           "legacyIds": [
             "C07-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "01",
+            "20"
+          ]
         },
         {
           "id": "C07-2",
           "name": "空盤連續造勢",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 2,
           "pendingEvidence": 0,
@@ -1909,7 +1912,10 @@
           "legacyIds": [
             "C07-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "27",
+            "31"
+          ]
         }
       ],
       "independentRule": "重力下落及碰撞實時控制",
@@ -1984,7 +1990,12 @@
       "legacyIds": [
         "C07"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "01",
+        "20",
+        "27",
+        "31"
+      ]
     },
     {
       "id": "C08",
@@ -2144,7 +2155,7 @@
         {
           "id": "C08-3",
           "name": "任線純存活",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 5,
           "pendingEvidence": 19,
@@ -2189,7 +2200,10 @@
           "legacyIds": [
             "C08-3"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "05",
+            "28"
+          ]
         }
       ],
       "independentRule": "有限事件及占位連續切線",
@@ -2380,7 +2394,8 @@
       ],
       "implementedAcademies": [
         "05",
-        "15"
+        "15",
+        "28"
       ]
     },
     {
@@ -4703,7 +4718,7 @@
       "batch": 5,
       "stage": "5A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E19",
       "runtime": "R08",
       "modules": [
@@ -4744,7 +4759,7 @@
         {
           "id": "C18-1",
           "name": "休止與連拍",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 20,
           "pendingEvidence": 21,
@@ -4784,12 +4799,15 @@
           "legacyIds": [
             "C18-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "28",
+            "37"
+          ]
         },
         {
           "id": "C18-2",
           "name": "多鍵分區",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 7,
           "pendingEvidence": 23,
@@ -4829,7 +4847,10 @@
           "legacyIds": [
             "C18-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "05",
+            "28"
+          ]
         }
       ],
       "independentRule": "節拍與首有效輸入、休止",
@@ -4988,7 +5009,11 @@
       "legacyIds": [
         "C18"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "05",
+        "28",
+        "37"
+      ]
     },
     {
       "id": "C19",
@@ -4996,7 +5021,7 @@
       "batch": 5,
       "stage": "5A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E20",
       "runtime": "R13",
       "modules": [
@@ -5028,7 +5053,7 @@
         {
           "id": "C19-1",
           "name": "切斷支撐",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 2,
           "pendingEvidence": 0,
@@ -5054,12 +5079,15 @@
           "legacyIds": [
             "C19-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "06",
+            "36"
+          ]
         },
         {
           "id": "C19-2",
           "name": "反彈切入口",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 2,
           "pendingEvidence": 0,
@@ -5085,12 +5113,15 @@
           "legacyIds": [
             "C19-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "06",
+            "36"
+          ]
         },
         {
           "id": "C19-3",
           "name": "共同供球雙目標",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 2,
           "pendingEvidence": 0,
@@ -5116,7 +5147,10 @@
           "legacyIds": [
             "C19-3"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "06",
+            "36"
+          ]
         }
       ],
       "independentRule": "單發射線反彈、六角接觸與失支掉落",
@@ -5191,7 +5225,10 @@
       "legacyIds": [
         "C19"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "06",
+        "36"
+      ]
     },
     {
       "id": "C20",
@@ -5199,7 +5236,7 @@
       "batch": 5,
       "stage": "5A",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E21",
       "runtime": "R08",
       "modules": [
@@ -5232,7 +5269,7 @@
         {
           "id": "C20-1",
           "name": "有限食序",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 20,
           "pendingEvidence": 6,
@@ -5262,12 +5299,15 @@
           "legacyIds": [
             "C20-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "11",
+            "22"
+          ]
         },
         {
           "id": "C20-2",
           "name": "狹道與等待",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 9,
           "pendingEvidence": 5,
@@ -5297,7 +5337,10 @@
           "legacyIds": [
             "C20-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "06",
+            "25"
+          ]
         }
       ],
       "independentRule": "逐拍蛇身、吃長及尾格",
@@ -5396,7 +5439,12 @@
       "legacyIds": [
         "C20"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "06",
+        "11",
+        "22",
+        "25"
+      ]
     },
     {
       "id": "C21",

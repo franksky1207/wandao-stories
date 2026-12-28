@@ -18,6 +18,10 @@ export const LANE_FIXTURES=Object.freeze({
   object:'試岩石塊',theme:'rock'
  }
 });
+export const SURVIVAL_FIXTURES=Object.freeze({
+ 'C08-3:05':{id:'05:05C10',academyId:'05',name:'老闆的爛球又來了',adjacent:false,period:216,obstacles:[[0],[1],[2],[0,1],[1,2],[0,2],[0],[2]],tokens:[],quota:null,goal:'滾球安全通過8輪岩片障礙即可過關。可直接選任一線，不必收集物件。',object:'岩片',theme:'rock'},
+ 'C08-3:28':{id:'28:28C09',academyId:'28',name:'屋頂曬衣不要撞到',adjacent:false,period:216,obstacles:[[0],[1],[2],[0,2],[1],[0],[1,2],[2]],tokens:[],quota:null,goal:'穿過8輪曬衣架，完全沒撞到就贏。可直接選任一線，不必收集物件。',object:'曬衣架',theme:'roof'}
+});
 export function createLaneState(config){
  return {tick:0,beat:0,x:1,from:1,to:1,moveStart:0,moveEnd:0,accepted:false,
   collected:{'◇':0,'△':0},resolved:[],outcome:null,collision:null,lastEvent:null,config};
@@ -49,7 +53,7 @@ export function laneFeedback(s){
   const short=Object.entries(s.config.quota).filter(([k,n])=>s.collected[k]<n).map(([k,n])=>`${k} 少 ${n-s.collected[k]} 枚`);
   return `已安全抵達終點，但岩片不足：${short.join('、')}。下次選線時兼顧兩種岩片的數量。`;
  }
- if(s.outcome==='success')return s.config.quota?'成功！安全抵達終點，兩種岩片都足夠。':'成功！六輪路障都安全通過。';
+ if(s.outcome==='success')return s.config.quota?'成功！安全抵達終點，兩種岩片都足夠。':(s.config.obstacles.length===8?'成功！八輪路障都安全通過。':'成功！六輪路障都安全通過。');
  return `第 ${e.beat} 輪安全通過${e.token?'，收集 '+e.token+' 1 枚':''}。`;
 }
 export function laneStep(s){
@@ -276,16 +280,16 @@ function tokenArt(ctx,x,y,t){
 }
 function drawLane(ctx,s,started){
  const ice=s.config.theme==='ice';laneBackdrop(ctx,ice);
- const p=s.config.period, phase=s.tick-s.beat*p, y=53+(clamp(phase/p,0,1))*281;
+ const p=s.config.period, phase=s.tick-s.beat*p, y=(s.config.obstacles.length===8?84:53)+(clamp(phase/p,0,1))*(s.config.obstacles.length===8?250:281);
  const slots=s.config.obstacles[s.beat]||[], tokens=s.config.tokens[s.beat]||{};
  for(let i=0;i<3;i++){
   const x=105+135*i;
-  if(slots.includes(i)){fillR(ctx,x-54,32,108,25,5,'#692c2fac','#ecb27c');label(ctx,'封道 ×',x,45,'#ffe5c2',12);benchLeg(ctx,x,y,ice);}
+  if(slots.includes(i)){fillR(ctx,x-54,32,108,25,5,'#692c2fac','#ecb27c');label(ctx,'封道 ×',x,45,'#ffe5c2',12);if(s.config.theme==='roof'){fillR(ctx,x-27,y-18,54,33,3,'#8e5961','#f5ceab');line(ctx,x-31,y-20,x+31,y-20,'#e6c59d',4);line(ctx,x-25,y-18,x-25,y+20,'#cbb39a',3);line(ctx,x+25,y-18,x+25,y+20,'#cbb39a',3);label(ctx,'×',x,y-26,'#ffc5a4',17);}else benchLeg(ctx,x,y,ice);}
   else if(tokens[i]){fillR(ctx,x-54,32,108,25,5,'#275850af','#d8cf9b');label(ctx,'岩片 '+tokens[i],x,45,'#e4f6e1',12);tokenArt(ctx,x,y,tokens[i]);}
   else{fillR(ctx,x-54,32,108,25,5,'#2a554f77','#708c70');label(ctx,'通路',x,45,'#c8e9d4',12);}
  }
  const cx=105+135*s.x;fillR(ctx,cx-47,307,94,54,9,'#e7c68a16','#e7c68a82');
- cart(ctx,cx,334,ice);
+ if(s.config.id==='05:05C10'){const g=ctx.createRadialGradient(cx-8,324,3,cx,334,26);g.addColorStop(0,'#f8db9e');g.addColorStop(1,'#85704e');circle(ctx,cx,334,24,g,'#f1ce8f');line(ctx,cx-14,323,cx+10,345,'#bc945b',2);}else cart(ctx,cx,334,ice);
  if(s.outcome==='failure'&&s.lastEvent?.collision!==null){
   const x=105+135*s.lastEvent.collision;
   ctx.save();ctx.setLineDash([7,4]);ctx.strokeStyle='#ffb1a0';ctx.lineWidth=4;ctx.strokeRect(x-58,300,116,60);ctx.restore();
@@ -339,7 +343,8 @@ function drawBrick(ctx,s,fx,nowTick,lastMiss){
 }
 function createMount(type,options){
  const {container,versionId,academyId,onResult=()=>{},onReset=()=>{},playSound=()=>{}}=options;
- const config=(type==='lane'?LANE_FIXTURES:BRICK_FIXTURES)[versionId];
+ const fixtures=type==='lane'?{...LANE_FIXTURES,...SURVIVAL_FIXTURES}:BRICK_FIXTURES;
+ const config=fixtures[versionId+':'+academyId]??fixtures[versionId];
  if(!config||academyId&&String(academyId)!==config.academyId)throw Error('尚未實證此版本／學院組合');
  const root=el('section','ig-realtime igr-'+type);root.dataset.version=versionId;root.dataset.academy=config.academyId;
  const banner=el('div','igr-banner');banner.append(el('span','igr-badge',type==='lane'?'閃避挑戰':'打磚挑戰'),el('h3','igr-title',config.name));
@@ -358,7 +363,7 @@ function createMount(type,options){
   for(let i=0;i<3;i++){const b=btn(['← 左線','◆ 中線','右線 →'][i],'lane'+i);lanes.push(b);controls.append(b);}ops.append(controls);
  }
  const nav=el('div','igr-nav');nav.append(start,pause,resetButton);ops.append(nav);
- const note=el('p','igr-hint',type==='lane'?'開始後點路線或按左／中／右按鈕。每輪只有第一次合法選線有效，不選就保持原路。看下一輪預告，盡早選線。':'點球桌或用手指拖曳移動底板，再發球；球碰左端偏左、碰右端偏右，中央附近往上。');
+ const note=el('p','igr-hint',type==='lane'?(versionId==='C08-3'?'先看本輪封道路線與盤面紅色 ×，避開這些路再選線；下一輪預告只是提前準備。左／中／右任一線可選，每輪只接受第一次合法選線。':'開始後點路線或按左／中／右按鈕。每輪只有第一次合法選線有效，不選就保持原路。看下一輪預告，盡早選線。'):'點球桌或用手指拖曳移動底板，再發球；球碰左端偏左、碰右端偏右，中央附近往上。');
  root.append(banner,goal,note,hud,next,field,ops,live);container.append(root);
  const ctx=canvas.getContext('2d'),ac=new AbortController(),signal=ac.signal;
  let state,started=false,paused=false,disposed=false,retired=false,raf=0,scale=1,fx=[],lastCount=0,activePointer=null,lastMiss=null;
@@ -390,7 +395,7 @@ function createMount(type,options){
    drawLane(ctx,state,started);
    const p=state.config.period,t=Math.max(0,(p-state.tick%p)*STEP);
    hud.textContent='已通過 '+state.beat+'／'+config.obstacles.length+' 輪｜'+(state.outcome?'結束':'本輪剩 '+t.toFixed(1)+' 秒')+'｜'+(config.quota?'◇ '+state.collected['◇']+'／3　△ '+state.collected['△']+'／3':'不能撞到任何障礙');
-   const i=state.beat+1;next.textContent=i<config.obstacles.length?'下一輪封路：'+config.obstacles[i].map(j=>['左','中','右'][j]).join('、')+(config.tokens[i]?'　岩片：'+Object.entries(config.tokens[i]).map(([j,k])=>['左','中','右'][j]+k).join(' '):''):'下一輪：終點';
+   const i=state.beat+1;next.textContent=versionId==='C08-3'&&!state.outcome?'本輪封道 ×：'+config.obstacles[state.beat].map(j=>['左','中','右'][j]).join('、')+'　｜　下一輪預告（尚未到）：'+(i<config.obstacles.length?config.obstacles[i].map(j=>['左','中','右'][j]).join('、'):'終點'):i<config.obstacles.length?'下一輪封路：'+config.obstacles[i].map(j=>['左','中','右'][j]).join('、')+(config.tokens[i]?'　岩片：'+Object.entries(config.tokens[i]).map(([j,k])=>['左','中','右'][j]+k).join(' '):''):'下一輪：終點';
    lanes.forEach((b,i)=>{const legal=!config.adjacent||Math.abs(i-state.to)<=1;
     b.disabled=!started||paused||!!state.outcome;
     b.classList.toggle('igr-unavailable',started&&(!legal||state.accepted));b.setAttribute('aria-pressed',String(!paused&&i===state.to));
@@ -473,10 +478,12 @@ function createMount(type,options){
  const observer=new ResizeObserver(resize);observer.observe(canvas);reset();resize();
  return {dispose(){if(disposed)return;disposed=true;clock.reset();if(raf)cancelAnimationFrame(raf);observer.disconnect();ac.abort();root.remove();},reset,getState(){return deep({...state,paused,started,versionId,academyId:config.academyId});}};
 }
+const survivalGuide=(actor,obstacle)=>({goal:'操控'+actor+'，安全穿過八輪'+obstacle+'。',controls:'先看「本輪封道 ×」與盤面紅色標記，避開當輪障礙再選路；「下一輪預告」只供提前準備。按開始後點左／中／右任一線，每輪首次合法選線有效，不選就留原線。',success:'八輪全部安全通過、不碰障礙，不必收集物件。',failure:'碰到封道障礙就失敗；太晚選線、未移出危險路線也可能相撞。免費重試同一試道。',hint:'看本輪封道標誌決定這一輪的路；下一輪預告只用來準備之後的移動，不是本輪障礙。跨兩線需要更多移動時間。',demo:['若前方封住左、中，右線才是安全路；按下後小車會移動，並不會瞬移。']});
 export const games=[
  {id:'C08',name:'三線閃避',versions:[
   {id:'C08-1',name:'鄰線過渡',themes:[{academyId:'15',label:'記憶學院｜塔腳冰車・凳腳試道'}]},
-  {id:'C08-2',name:'自由切線與收集',themes:[{academyId:'05',label:'大地學院｜石幕缺口・岩片試道'}]}
+  {id:'C08-2',name:'自由切線與收集',themes:[{academyId:'05',label:'大地學院｜石幕缺口・岩片試道'}]},
+  {id:'C08-3',name:'任線純存活',themes:[{academyId:'05',label:'大地學院｜老闆的爛球又來了',playerGuide:survivalGuide('滾球','岩片')},{academyId:'28',label:'歷史學院｜屋頂曬衣不要撞到',playerGuide:survivalGuide('小車','曬衣架')}]}
  ],mount(options){return createMount('lane',options);}},
  {id:'C17',name:'彈牆打磚',versions:[
   {id:'C17-1',name:'側縫背面連撞',themes:[{academyId:'17',label:'心靈學院｜浪珠拆掉假碼頭'}]},

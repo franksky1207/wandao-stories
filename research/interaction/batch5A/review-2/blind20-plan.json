@@ -1,0 +1,6 @@
+[
+{"key":"C20-1:11","actions":["help","button:has-text(\"開始\")",{"key":"ArrowLeft"},{"waitFor":{"selector":".iw-game-mount","text":"食物 1／4"}},{"key":"ArrowUp"},{"waitFor":{"selector":".iw-game-mount","text":"食物 2／4"}},{"key":"ArrowLeft"},{"waitFor":{"selector":".iw-game-mount","text":"食物 3／4"}},{"key":"ArrowUp"},{"waitFor":{"selector":".iw-game-mount","text":"食物 4／4"}}]},
+{"key":"C20-1:22","viewport":"portrait","actions":["button:has-text(\"開始\")",{"waitFor":{"selector":".iw-game-mount","text":"食物 1／3"}},"button:has-text(\"↓ 下\")",{"waitFor":{"selector":".iw-game-mount","text":"食物 2／3"}},"button:has-text(\"← 左\")",{"waitMs":1300},"button:has-text(\"↑ 上\")",{"waitMs":1300}]},
+{"key":"C20-2:25","viewport":"landscape","actions":["button:has-text(\"開始\")","button:has-text(\"↑ 上\")",{"waitFor":{"selector":".iw-game-mount","text":"食物 1／4"}},"button:has-text(\"→ 右\")",{"waitFor":{"selector":".iw-game-mount","text":"食物 2／4"}},"button:has-text(\"↓ 下\")",{"waitFor":{"selector":".iw-game-mount","text":"食物 3／4"}},{"waitMs":1450}]},
+{"key":"C20-2:06","actions":["button:has-text(\"開始\")",{"waitFor":{"selector":".iw-game-mount","text":"食物 1／4"}},{"key":"ArrowDown"},{"waitMs":1300},{"key":"ArrowDown"},{"waitMs":1300},{"key":"ArrowRight"},{"waitMs":1300}]}
+]

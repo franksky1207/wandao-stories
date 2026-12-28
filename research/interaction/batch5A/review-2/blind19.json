@@ -1,0 +1,918 @@
+{
+ "browser": "131.0.6778.33",
+ "results": [
+  {
+   "key": "C19-1:06",
+   "viewport": "desktop",
+   "before": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "✦\n★\n✦\n★\n●\n★\n◆\n★\n●\n★\n◆\n★\n✦\n釣泡泡不如打泡泡\n金框目標 6/6 ・ 供球 1/1\n✦\n角度：0°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試",
+    "result": null,
+    "scrollWidth": 1366,
+    "viewportWidth": 1366,
+    "boardWidth": 734.53125
+   },
+   "history": [
+    {
+     "act": "help",
+     "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n\n規則：供球用完仍有金框，或第一個接觸處無合法空位，即未通過；免費重試原盤。\n\n補充：泡泡碰側牆依入射方向反彈，碰第一個泡泡或頂部便停止，黏到最近合法相鄰空位。\n\n補充：相連至少3個同色且同符號泡泡會一起消除；不再連到頂排的任何泡泡也會掉落。\n\n補充：可利用頂部的相連泡泡斷開下層支撐，不必逐顆消除。\n\n操作示例：選角度不消耗泡泡；白線只預覽當前選角。送出後觀察真正碰撞、黏住、消除與掉落。\n\n卡關時，可以這樣想\n\n先找目標怎樣連著頂排，想想哪一組同色泡泡消除後可帶走更多目標；如果直線被擋，可轉向側牆觀察反彈。"
+    },
+    {
+     "act": {
+      "fill": {
+       "selector": "input[type=range]",
+       "value": 20
+      }
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 1366,
+      "viewportWidth": 1366,
+      "boardWidth": 734.53125,
+      "feedback": [
+       "✦\n★\n✦\n★\n●\n★\n◆\n★\n●\n★\n◆\n★\n✦\n釣泡泡不如打泡泡\n金框目標 6/6 ・ 供球 1/1\n✦\n角度：20°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": "button:has-text(\"送出泡泡\")",
+     "label": {
+      "text": "送出泡泡",
+      "aria": null,
+      "disabled": false
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 1366,
+      "viewportWidth": 1366,
+      "boardWidth": 734.53125,
+      "feedback": [
+       "✦\n★\n✦\n★\n●\n★\n◆\n★\n●\n★\n◆\n★\n✦\n釣泡泡不如打泡泡\n金框目標 6/6 ・ 供球 1/1\n✦\n角度：20°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "泡泡移動中，碰到第一個泡泡或頂邊才會黏住。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": {
+      "waitMs": 1800
+     },
+     "snapshot": {
+      "result": "success",
+      "scrollWidth": 1366,
+      "viewportWidth": 1366,
+      "boardWidth": 734.53125,
+      "feedback": [
+       "●\n◆\n●\n◆\n釣泡泡不如打泡泡\n金框目標 0/6 ・ 供球 0/1\n✦\n角度：20°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "0 次反彈；相連同色消除 3 個；失去頂部支撐掉落 4 個。 尚有 0 個金框目標；供球剩 0 個。 成功！所有金框目標已清除。\n暫停\n免費重試",
+       "第 1 球：20°／反彈 0／消除 3／掉落 4"
+      ]
+     }
+    }
+   ],
+   "after": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n\n規則：供球用完仍有金框，或第一個接觸處無合法空位，即未通過；免費重試原盤。\n\n補充：泡泡碰側牆依入射方向反彈，碰第一個泡泡或頂部便停止，黏到最近合法相鄰空位。\n\n補充：相連至少3個同色且同符號泡泡會一起消除；不再連到頂排的任何泡泡也會掉落。\n\n補充：可利用頂部的相連泡泡斷開下層支撐，不必逐顆消除。\n\n操作示例：選角度不消耗泡泡；白線只預覽當前選角。送出後觀察真正碰撞、黏住、消除與掉落。\n\n卡關時，可以這樣想\n\n先找目標怎樣連著頂排，想想哪一組同色泡泡消除後可帶走更多目標；如果直線被擋，可轉向側牆觀察反彈。",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "●\n◆\n●\n◆\n釣泡泡不如打泡泡\n金框目標 0/6 ・ 供球 0/1\n✦\n角度：20°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n0 次反彈；相連同色消除 3 個；失去頂部支撐掉落 4 個。 尚有 0 個金框目標；供球剩 0 個。 成功！所有金框目標已清除。\n暫停\n免費重試\n\n第 1 球：20°／反彈 0／消除 3／掉落 4",
+    "result": "success",
+    "scrollWidth": 1366,
+    "viewportWidth": 1366,
+    "boardWidth": 734.53125
+   }
+  },
+  {
+   "key": "C19-1:36",
+   "viewport": "portrait",
+   "before": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "●\n●\n✦\n✦\n◆\n★\n◆\n★\n●\n★\n◆\n★\n●\n★\n●\n★\n✦\n一烤就出現整串果膜\n金框目標 6/6 ・ 供球 1/1\n✦\n角度：0°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試",
+    "result": null,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "boardWidth": 356
+   },
+   "history": [
+    {
+     "act": {
+      "fill": {
+       "selector": "input[type=range]",
+       "value": 15
+      }
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 390,
+      "viewportWidth": 390,
+      "boardWidth": 356,
+      "feedback": [
+       "●\n●\n✦\n✦\n◆\n★\n◆\n★\n●\n★\n◆\n★\n●\n★\n●\n★\n✦\n一烤就出現整串果膜\n金框目標 6/6 ・ 供球 1/1\n✦\n角度：15°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": "button:has-text(\"送出泡泡\")",
+     "label": {
+      "text": "送出泡泡",
+      "aria": null,
+      "disabled": false
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 390,
+      "viewportWidth": 390,
+      "boardWidth": 356,
+      "feedback": [
+       "●\n●\n✦\n✦\n◆\n★\n◆\n★\n●\n★\n◆\n★\n●\n★\n●\n★\n✦\n一烤就出現整串果膜\n金框目標 6/6 ・ 供球 1/1\n✦\n角度：15°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "泡泡移動中，碰到第一個泡泡或頂邊才會黏住。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": {
+      "waitMs": 1800
+     },
+     "snapshot": {
+      "result": "failure",
+      "scrollWidth": 390,
+      "viewportWidth": 390,
+      "boardWidth": 356,
+      "feedback": [
+       "●\n●\n✦\n✦\n◆\n★\n◆\n★\n●\n★\n◆\n★\n●\n★\n●\n★\n✦\n一烤就出現整串果膜\n金框目標 6/6 ・ 供球 0/1\n✦\n角度：15°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 6 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。\n暫停\n免費重試",
+       "第 1 球：15°／反彈 0／消除 0／掉落 0"
+      ]
+     }
+    }
+   ],
+   "after": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "●\n●\n✦\n✦\n◆\n★\n◆\n★\n●\n★\n◆\n★\n●\n★\n●\n★\n✦\n一烤就出現整串果膜\n金框目標 6/6 ・ 供球 0/1\n✦\n角度：15°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 6 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。\n暫停\n免費重試\n\n第 1 球：15°／反彈 0／消除 0／掉落 0",
+    "result": "failure",
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "boardWidth": 356
+   }
+  },
+  {
+   "key": "C19-2:06",
+   "viewport": "landscape",
+   "before": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "●\n●\n●\n✦\n★\n✦\n★\n●\n◆\n◆\n●\n◆\n◆\n●\n◆\n✦\n船帆兩側卡滿泡沫\n金框目標 2/2 ・ 供球 1/1\n✦\n角度：0°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試",
+    "result": null,
+    "scrollWidth": 844,
+    "viewportWidth": 844,
+    "boardWidth": 812
+   },
+   "history": [
+    {
+     "act": {
+      "fill": {
+       "selector": "input[type=range]",
+       "value": 45
+      }
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 844,
+      "viewportWidth": 844,
+      "boardWidth": 812,
+      "feedback": [
+       "●\n●\n●\n✦\n★\n✦\n★\n●\n◆\n◆\n●\n◆\n◆\n●\n◆\n✦\n船帆兩側卡滿泡沫\n金框目標 2/2 ・ 供球 1/1\n✦\n角度：45°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": "button:has-text(\"送出泡泡\")",
+     "label": {
+      "text": "送出泡泡",
+      "aria": null,
+      "disabled": false
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 844,
+      "viewportWidth": 844,
+      "boardWidth": 812,
+      "feedback": [
+       "●\n●\n●\n✦\n★\n✦\n★\n●\n◆\n◆\n●\n◆\n◆\n●\n◆\n✦\n船帆兩側卡滿泡沫\n金框目標 2/2 ・ 供球 1/1\n✦\n角度：45°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "泡泡移動中，碰到第一個泡泡或頂邊才會黏住。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": {
+      "waitMs": 2100
+     },
+     "snapshot": {
+      "result": "failure",
+      "scrollWidth": 844,
+      "viewportWidth": 844,
+      "boardWidth": 812,
+      "feedback": [
+       "●\n●\n●\n✦\n★\n✦\n★\n●\n◆\n◆\n●\n◆\n◆\n●\n◆\n✦\n船帆兩側卡滿泡沫\n金框目標 2/2 ・ 供球 0/1\n✦\n角度：45°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "1 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 2 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。\n暫停\n免費重試",
+       "第 1 球：45°／反彈 1／消除 0／掉落 0"
+      ]
+     }
+    }
+   ],
+   "after": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "●\n●\n●\n✦\n★\n✦\n★\n●\n◆\n◆\n●\n◆\n◆\n●\n◆\n✦\n船帆兩側卡滿泡沫\n金框目標 2/2 ・ 供球 0/1\n✦\n角度：45°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n1 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 2 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。\n暫停\n免費重試\n\n第 1 球：45°／反彈 1／消除 0／掉落 0",
+    "result": "failure",
+    "scrollWidth": 844,
+    "viewportWidth": 844,
+    "boardWidth": 812
+   }
+  },
+  {
+   "key": "C19-2:36",
+   "viewport": "desktop",
+   "before": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "✦\n★\n✦\n★\n●\n●\n●\n●\n◆\n◆\n◆\n◆\n◆\n◆\n✦\n糖珠雨卡住了\n金框目標 2/2 ・ 供球 1/1\n✦\n角度：0°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試",
+    "result": null,
+    "scrollWidth": 1366,
+    "viewportWidth": 1366,
+    "boardWidth": 734.53125
+   },
+   "history": [
+    {
+     "act": {
+      "fill": {
+       "selector": "input[type=range]",
+       "value": -50
+      }
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 1366,
+      "viewportWidth": 1366,
+      "boardWidth": 734.53125,
+      "feedback": [
+       "✦\n★\n✦\n★\n●\n●\n●\n●\n◆\n◆\n◆\n◆\n◆\n◆\n✦\n糖珠雨卡住了\n金框目標 2/2 ・ 供球 1/1\n✦\n角度：-50°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": "button:has-text(\"送出泡泡\")",
+     "label": {
+      "text": "送出泡泡",
+      "aria": null,
+      "disabled": false
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 1366,
+      "viewportWidth": 1366,
+      "boardWidth": 734.53125,
+      "feedback": [
+       "✦\n★\n✦\n★\n●\n●\n●\n●\n◆\n◆\n◆\n◆\n◆\n◆\n✦\n糖珠雨卡住了\n金框目標 2/2 ・ 供球 1/1\n✦\n角度：-50°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "泡泡移動中，碰到第一個泡泡或頂邊才會黏住。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": {
+      "waitMs": 2100
+     },
+     "snapshot": {
+      "result": "failure",
+      "scrollWidth": 1366,
+      "viewportWidth": 1366,
+      "boardWidth": 734.53125,
+      "feedback": [
+       "✦\n★\n✦\n★\n●\n●\n●\n●\n◆\n◆\n◆\n◆\n◆\n◆\n✦\n糖珠雨卡住了\n金框目標 2/2 ・ 供球 0/1\n✦\n角度：-50°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 2 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。\n暫停\n免費重試",
+       "第 1 球：-50°／反彈 0／消除 0／掉落 0"
+      ]
+     }
+    }
+   ],
+   "after": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": true,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "✦\n★\n✦\n★\n●\n●\n●\n●\n◆\n◆\n◆\n◆\n◆\n◆\n✦\n糖珠雨卡住了\n金框目標 2/2 ・ 供球 0/1\n✦\n角度：-50°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 2 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。\n暫停\n免費重試\n\n第 1 球：-50°／反彈 0／消除 0／掉落 0",
+    "result": "failure",
+    "scrollWidth": 1366,
+    "viewportWidth": 1366,
+    "boardWidth": 734.53125
+   }
+  },
+  {
+   "key": "C19-3:06",
+   "viewport": "portrait",
+   "before": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "✦\n✦\n◆\n★\n◆\n★\n◆\n★\n✦\n●\n★\n●\n★\n✦\n黑燈海漂來兩色光\n金框目標 5/5 ・ 供球 2/2\n✦\n●\n角度：0°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試",
+    "result": null,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "boardWidth": 356
+   },
+   "history": [
+    {
+     "act": {
+      "fill": {
+       "selector": "input[type=range]",
+       "value": 20
+      }
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 390,
+      "viewportWidth": 390,
+      "boardWidth": 356,
+      "feedback": [
+       "✦\n✦\n◆\n★\n◆\n★\n◆\n★\n✦\n●\n★\n●\n★\n✦\n黑燈海漂來兩色光\n金框目標 5/5 ・ 供球 2/2\n✦\n●\n角度：20°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": "button:has-text(\"送出泡泡\")",
+     "label": {
+      "text": "送出泡泡",
+      "aria": null,
+      "disabled": false
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 390,
+      "viewportWidth": 390,
+      "boardWidth": 356,
+      "feedback": [
+       "✦\n✦\n◆\n★\n◆\n★\n◆\n★\n✦\n●\n★\n●\n★\n✦\n黑燈海漂來兩色光\n金框目標 5/5 ・ 供球 2/2\n✦\n●\n角度：20°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "泡泡移動中，碰到第一個泡泡或頂邊才會黏住。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": {
+      "waitMs": 1800
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 390,
+      "viewportWidth": 390,
+      "boardWidth": 356,
+      "feedback": [
+       "✦\n✦\n◆\n★\n◆\n★\n◆\n★\n✦\n●\n★\n●\n★\n✦\n●\n黑燈海漂來兩色光\n金框目標 5/5 ・ 供球 1/2\n✦\n●\n角度：20°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 5 個金框目標；供球剩 1 個。 再選下一球的角度。\n暫停\n免費重試",
+       "第 1 球：20°／反彈 0／消除 0／掉落 0"
+      ]
+     }
+    }
+   ],
+   "after": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "✦\n✦\n◆\n★\n◆\n★\n◆\n★\n✦\n●\n★\n●\n★\n✦\n●\n黑燈海漂來兩色光\n金框目標 5/5 ・ 供球 1/2\n✦\n●\n角度：20°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 5 個金框目標；供球剩 1 個。 再選下一球的角度。\n暫停\n免費重試\n\n第 1 球：20°／反彈 0／消除 0／掉落 0",
+    "result": null,
+    "scrollWidth": 390,
+    "viewportWidth": 390,
+    "boardWidth": 356
+   }
+  },
+  {
+   "key": "C19-3:36",
+   "viewport": "desktop",
+   "before": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "●\n★\n●\n★\n✦\n✦\n◆\n★\n◆\n★\n◆\n★\n◆\n●\n白崖擱著兩堆泡餅\n金框目標 5/5 ・ 供球 2/2\n●\n✦\n角度：0°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試",
+    "result": null,
+    "scrollWidth": 1366,
+    "viewportWidth": 1366,
+    "boardWidth": 734.53125
+   },
+   "history": [
+    {
+     "act": {
+      "fill": {
+       "selector": "input[type=range]",
+       "value": -20
+      }
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 1366,
+      "viewportWidth": 1366,
+      "boardWidth": 734.53125,
+      "feedback": [
+       "●\n★\n●\n★\n✦\n✦\n◆\n★\n◆\n★\n◆\n★\n◆\n●\n白崖擱著兩堆泡餅\n金框目標 5/5 ・ 供球 2/2\n●\n✦\n角度：-20°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": "button:has-text(\"送出泡泡\")",
+     "label": {
+      "text": "送出泡泡",
+      "aria": null,
+      "disabled": false
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 1366,
+      "viewportWidth": 1366,
+      "boardWidth": 734.53125,
+      "feedback": [
+       "●\n★\n●\n★\n✦\n✦\n◆\n★\n◆\n★\n◆\n★\n◆\n●\n白崖擱著兩堆泡餅\n金框目標 5/5 ・ 供球 2/2\n●\n✦\n角度：-20°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "泡泡移動中，碰到第一個泡泡或頂邊才會黏住。\n暫停\n免費重試"
+      ]
+     }
+    },
+    {
+     "act": {
+      "waitMs": 1800
+     },
+     "snapshot": {
+      "result": null,
+      "scrollWidth": 1366,
+      "viewportWidth": 1366,
+      "boardWidth": 734.53125,
+      "feedback": [
+       "✦\n✦\n◆\n★\n◆\n★\n◆\n★\n◆\n✦\n白崖擱著兩堆泡餅\n金框目標 3/5 ・ 供球 1/2\n●\n✦\n角度：-20°\n−1°\n＋1°\n送出泡泡",
+       "先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。",
+       "0 次反彈；相連同色消除 3 個；失去頂部支撐掉落 0 個。 尚有 3 個金框目標；供球剩 1 個。 再選下一球的角度。\n暫停\n免費重試",
+       "第 1 球：-20°／反彈 0／消除 3／掉落 0"
+      ]
+     }
+    }
+   ],
+   "after": {
+    "guide": "任務：清除全部金框泡泡；其他泡泡可以保留。供球順序和數量固定。\n\n怎麼玩：先點或拖泡泡盤選角度（或用角度滑桿、±1°按鈕）；白線顯示目前角度真實行徑，空心圓是預計黏住處。再按「送出泡泡」，一球結束才能送下一球。\n\n過關條件：全部金框泡泡消除或失去頂部支撐掉落，即成功。\n\n規則與重試說明\n卡關時，可以這樣想",
+    "buttons": [
+     {
+      "i": 0,
+      "t": "−1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 1,
+      "t": "＋1°",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 2,
+      "t": "送出泡泡",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 3,
+      "t": "暫停",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     },
+     {
+      "i": 4,
+      "t": "免費重試",
+      "aria": null,
+      "disabled": false,
+      "visible": true
+     }
+    ],
+    "text": "✦\n✦\n◆\n★\n◆\n★\n◆\n★\n◆\n✦\n白崖擱著兩堆泡餅\n金框目標 3/5 ・ 供球 1/2\n●\n✦\n角度：-20°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。\n\n0 次反彈；相連同色消除 3 個；失去頂部支撐掉落 0 個。 尚有 3 個金框目標；供球剩 1 個。 再選下一球的角度。\n暫停\n免費重試\n\n第 1 球：-20°／反彈 0／消除 3／掉落 0",
+    "result": null,
+    "scrollWidth": 1366,
+    "viewportWidth": 1366,
+    "boardWidth": 734.53125
+   }
+  }
+ ],
+ "errors": [],
+ "httpErrors": [],
+ "network": []
+}

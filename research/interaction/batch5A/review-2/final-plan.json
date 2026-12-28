@@ -1,0 +1,5 @@
+[
+{"key":"C19-2:06","viewport":"portrait","actions":["help",{"boardTap":{"selector":".b19-board","x":0.7,"y":0.25}},"[data-b19=plus]",{"fill":{"selector":"input[type=range]","value":40}},"[data-b19=shoot]","[data-action=pause]",{"visibleSvg":".b19-board"},{"waitMs":850},{"visibleSvg":".b19-board"},"[data-action=pause]",{"waitFor":{"selector":".b19-history","text":"第 1 球"}},"[data-action=reset]"]},
+{"key":"C20-1:11","actions":["[data-d20-start]",{"key":"ArrowLeft"},{"key":"ArrowRight"},{"key":"ArrowUp"},"[data-d20-pause]",{"meter":true},{"waitMs":1000},{"meter":true},"[data-d20-pause]",{"waitFor":{"selector":".iw-game-mount","text":"食物 1／4"}},"[data-d20-reset]"]},
+{"key":"C20-2:06","viewport":"portrait","actions":["help","[data-d20-start]",{"snakeDirection":"R"},{"snakeDirection":"D"},{"snakeDirection":"L"},{"snakeDirection":"L"},"[data-d20-reset]"]}
+]

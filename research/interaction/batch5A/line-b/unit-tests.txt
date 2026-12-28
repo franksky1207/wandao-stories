@@ -1,0 +1,40 @@
+✔ every legacy challenge theme has objective, rules, failure and non-answer help; quiz lacks hints (25.189678ms)
+✔ every pipe sink diagnostic follows live graph, and terminal type and coordinates are preserved (45.129142ms)
+✔ lane feedback distinguishes no input, late move and duplicate or too-distant input (1.421195ms)
+✔ safe terminal with insufficient quota explains only actual deficits, not path (8.84041ms)
+✔ real miss feedback uses actual fall point and remaining ball and brick counts (9.957926ms)
+✔ C08-3:05 8輪合法真成功／失敗／首次選線 (9.673883ms)
+✔ C08-3:28 8輪合法真成功／失敗／首次選線 (4.475026ms)
+✔ 自由切兩線須實際經過中線，不可瞬移 (0.362567ms)
+✔ C18-1:37 真成功及原始門檻固定 (26.031956ms)
+✔ C18-1:28 真成功及原始門檻固定 (11.935032ms)
+✔ C18-2:28 真成功及原始門檻固定 (10.387551ms)
+✔ C18-2:05 真成功及原始門檻固定 (6.952084ms)
+✔ 37休拍後必須4和7，6/7仍失敗；漏其他可通過 (9.880401ms)
+✔ 28三鍵至少2且7中，漏右鍵仍7中但失敗 (18.517048ms)
+✔ 05無額外各鍵門檻、6中可通過、5中不可 (3.408147ms)
+✔ 錯鍵鎖拍、真第二次按誤按、不另算漏拍 (0.409376ms)
+✔ 明確休拍／窗外按誤按，不鎖下拍；漏拍不誤按 (4.705087ms)
+✔ 含首末邊界；末閉窗先收有效輸入再結算 (25.603361ms)
+✔ 05預覽倒數三秒輸入無計；正式首拍窗另計 (0.554441ms)
+✔ 固定時計30/60/120Hz同有效步數，暫停不進位 (7.061906ms)
+✔ C08-1 六拍鄰線：離線正式來源見證，碰撞與拍序去重 (7.917874ms)
+✔ C08-1 invalid jump does not consume first legal input; duplicates rejected (3.672097ms)
+✔ C08-1 late transition crosses occupied corridor, cannot teleport through danger (0.848817ms)
+✔ C08 miss/no input stays in place and cannot escape blocked beat (0.346383ms)
+✔ C08-2 original seven beats with true two-token quotas and direct jumping (0.894775ms)
+✔ C17 geometry: exact face, circular corner, no expanded-square false hit (0.313213ms)
+✔ C17 paddle center and edges produce different real velocity, bounded movement (10.159012ms)
+✔ C17 two simultaneous brick contacts both remove exactly once; order independent (1.043745ms)
+✔ C17 finite balls: real miss and no fictitious clear (0.427253ms)
+✔ C17 both legal witnesses clear all under real physics and replay exactly (50.683527ms)
+✔ 120Hz fixed time yields identical states at 30, 60 and 144fps; pause freezes time (17.233017ms)
+✔ C17 replay at multiple display refresh rates is identical to source witness (45.311112ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1286.533468

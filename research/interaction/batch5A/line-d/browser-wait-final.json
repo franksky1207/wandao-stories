@@ -1,0 +1,374 @@
+{
+  "checks": [
+    {
+      "name": "desktop C20-2:06 correct fixture",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 responsive controls",
+      "ok": true,
+      "detail": {
+        "width": 735,
+        "docW": 1366,
+        "buttons": [
+          [
+            48,
+            44
+          ],
+          [
+            48,
+            44
+          ],
+          [
+            48,
+            44
+          ],
+          [
+            48,
+            44
+          ],
+          [
+            48,
+            44
+          ],
+          [
+            48,
+            44
+          ],
+          [
+            70,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "name": "desktop C20-2:06 visible blocked-food instruction",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 reversal refused",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 freeze tick",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 fixed barrier collision actual failure",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 identical reset",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 pending rendered state",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 simulated visibility freezes real clock",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 released next food but not yet eaten",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 real clock legal win",
+      "ok": true,
+      "detail": {
+        "body": [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "dir": "U",
+        "pending": null,
+        "tick": 2448,
+        "beat": 17,
+        "eaten": 4,
+        "waiting": false,
+        "status": "success",
+        "result": {
+          "success": true,
+          "reason": "成功！依序吃完全部 4 件食物，蛇身沒有碰撞。"
+        },
+        "last": "成功！依序吃完全部 4 件食物，蛇身沒有碰撞。",
+        "events": [
+          {
+            "beat": 1,
+            "dir": "R",
+            "head": [
+              1,
+              3
+            ],
+            "eating": true,
+            "eaten": 1,
+            "waiting": true,
+            "status": "active"
+          },
+          {
+            "beat": 2,
+            "dir": "D",
+            "head": [
+              2,
+              3
+            ],
+            "eating": false,
+            "eaten": 1,
+            "waiting": true,
+            "status": "active"
+          },
+          {
+            "beat": 3,
+            "dir": "L",
+            "head": [
+              2,
+              2
+            ],
+            "eating": false,
+            "eaten": 1,
+            "waiting": true,
+            "status": "active"
+          },
+          {
+            "beat": 4,
+            "dir": "L",
+            "head": [
+              2,
+              1
+            ],
+            "eating": false,
+            "eaten": 1,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 5,
+            "dir": "U",
+            "head": [
+              1,
+              1
+            ],
+            "eating": false,
+            "eaten": 1,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 6,
+            "dir": "R",
+            "head": [
+              1,
+              2
+            ],
+            "eating": true,
+            "eaten": 2,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 7,
+            "dir": "U",
+            "head": [
+              0,
+              2
+            ],
+            "eating": false,
+            "eaten": 2,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 8,
+            "dir": "R",
+            "head": [
+              0,
+              3
+            ],
+            "eating": false,
+            "eaten": 2,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 9,
+            "dir": "R",
+            "head": [
+              0,
+              4
+            ],
+            "eating": false,
+            "eaten": 2,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 10,
+            "dir": "R",
+            "head": [
+              0,
+              5
+            ],
+            "eating": false,
+            "eaten": 2,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 11,
+            "dir": "D",
+            "head": [
+              1,
+              5
+            ],
+            "eating": false,
+            "eaten": 2,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 12,
+            "dir": "D",
+            "head": [
+              2,
+              5
+            ],
+            "eating": false,
+            "eaten": 2,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 13,
+            "dir": "D",
+            "head": [
+              3,
+              5
+            ],
+            "eating": true,
+            "eaten": 3,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 14,
+            "dir": "R",
+            "head": [
+              3,
+              6
+            ],
+            "eating": false,
+            "eaten": 3,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 15,
+            "dir": "U",
+            "head": [
+              2,
+              6
+            ],
+            "eating": false,
+            "eaten": 3,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 16,
+            "dir": "U",
+            "head": [
+              1,
+              6
+            ],
+            "eating": false,
+            "eaten": 3,
+            "waiting": false,
+            "status": "active"
+          },
+          {
+            "beat": 17,
+            "dir": "U",
+            "head": [
+              0,
+              6
+            ],
+            "eating": true,
+            "eaten": 4,
+            "waiting": false,
+            "status": "success"
+          }
+        ],
+        "rejected": 0,
+        "collision": null,
+        "paused": false,
+        "disposed": false,
+        "versionId": "C20-2",
+        "academyId": "06"
+      }
+    },
+    {
+      "name": "desktop C20-2:06 genuine pending releases",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop C20-2:06 clean restart",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop dispose",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no JS HTTP M11 leak",
+      "ok": true,
+      "detail": {
+        "errors": [],
+        "bad": [],
+        "leaks": []
+      }
+    }
+  ],
+  "errors": [],
+  "bad": [],
+  "leaks": []
+}

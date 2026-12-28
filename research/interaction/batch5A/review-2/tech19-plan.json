@@ -1,0 +1,142 @@
+[
+  {
+    "key": "C19-1:06",
+    "viewport": "desktop",
+    "actions": [
+      {
+        "fill": {
+          "selector": "input[type=range]",
+          "value": 17
+        }
+      },
+      "[data-b19=shoot]",
+      {
+        "waitFor": {
+          "selector": ".b19-history",
+          "text": "第 1 球"
+        }
+      }
+    ]
+  },
+  {
+    "key": "C19-1:36",
+    "viewport": "portrait",
+    "actions": [
+      {
+        "fill": {
+          "selector": "input[type=range]",
+          "value": 36
+        }
+      },
+      "[data-b19=shoot]",
+      {
+        "waitFor": {
+          "selector": ".b19-history",
+          "text": "第 1 球"
+        }
+      }
+    ]
+  },
+  {
+    "key": "C19-2:06",
+    "viewport": "landscape",
+    "actions": [
+      {
+        "fill": {
+          "selector": "input[type=range]",
+          "value": 40
+        }
+      },
+      "[data-b19=shoot]",
+      {
+        "waitFor": {
+          "selector": ".b19-history",
+          "text": "第 1 球"
+        }
+      }
+    ]
+  },
+  {
+    "key": "C19-2:36",
+    "viewport": "desktop",
+    "actions": [
+      {
+        "fill": {
+          "selector": "input[type=range]",
+          "value": 52
+        }
+      },
+      "[data-b19=shoot]",
+      {
+        "waitFor": {
+          "selector": ".b19-history",
+          "text": "第 1 球"
+        }
+      }
+    ]
+  },
+  {
+    "key": "C19-3:06",
+    "viewport": "portrait",
+    "actions": [
+      {
+        "fill": {
+          "selector": "input[type=range]",
+          "value": -5
+        }
+      },
+      "[data-b19=shoot]",
+      {
+        "waitFor": {
+          "selector": ".b19-history",
+          "text": "第 1 球"
+        }
+      },
+      {
+        "fill": {
+          "selector": "input[type=range]",
+          "value": 25
+        }
+      },
+      "[data-b19=shoot]",
+      {
+        "waitFor": {
+          "selector": ".b19-history",
+          "text": "第 2 球"
+        }
+      }
+    ]
+  },
+  {
+    "key": "C19-3:36",
+    "viewport": "landscape",
+    "actions": [
+      {
+        "fill": {
+          "selector": "input[type=range]",
+          "value": -27
+        }
+      },
+      "[data-b19=shoot]",
+      {
+        "waitFor": {
+          "selector": ".b19-history",
+          "text": "第 1 球"
+        }
+      },
+      {
+        "fill": {
+          "selector": "input[type=range]",
+          "value": -40
+        }
+      },
+      "[data-b19=shoot]",
+      {
+        "waitFor": {
+          "selector": ".b19-history",
+          "text": "第 2 球"
+        }
+      }
+    ]
+  }
+]
