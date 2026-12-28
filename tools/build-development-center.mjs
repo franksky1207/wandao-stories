@@ -65,12 +65,19 @@ if(codeFiles.has('web/development-center/interaction-workshop.mjs')){
  const catalogue=JSON.parse(await readFile(path.join(ROOT,'src/interaction/catalogue.json'),'utf8'));
  const {verifySourceStatus,publicCatalogue}=await import(new URL('../src/interaction/registry.mjs',import.meta.url).href);
  const verified=verifySourceStatus(catalogue);
- const required=new Set(['C05','C08','C14','C17','C31','C32','C37','C38','C40','C42','C44','C57','C66']);
- const actual=new Set(verified.versionPairs.map(key=>key.split('-')[0]));
- if(required.size!==actual.size||[...required].some(id=>!actual.has(id))||verified.quizAcademies.length!==2)throw Error('第1R批公開可玩名冊未完整接線');
+ // Stable release can contain only the already accepted 1R-C version set plus complete accepted batches.
+ // The private engineering ledger is read at build time; it is never published.
+ const carried=new Set(["C05-1","C05-2","C08-1","C08-2","C14-1","C14-2","C17-1","C17-2","C31-1","C31-2","C32-1","C32-2","C37-1","C37-2","C38-1","C38-2","C40-1","C40-2","C42-1","C42-2","C44-1","C57-3","C66-1"]);
+ const accepted=JSON.parse(await readFile(path.join(ROOT,'research/interaction/continuous/accepted.json'),'utf8'));
+ const stages=Object.keys(accepted);
+ const allowedStages=['2','3','4A','4B','5A','5B','6','7','8','9'];
+ if(stages.some(k=>!allowedStages.includes(k)))throw Error('連續施工驗收批次不合法');
+ const expected=new Set(catalogue.playgrounds.flatMap(r=>r.versions.filter(v=>carried.has(v.id)||stages.includes(String(r.stage))).map(v=>v.id)));
+ const actual=new Set(verified.versionPairs.map(key=>key.split(':')[0]));
+ if(expected.size!==actual.size||[...expected].some(id=>!actual.has(id))||verified.quizAcademies.length!==2)throw Error('穩定批次公開名冊未完整接線或含未驗收版本');
  if([...codeFiles].some(p=>p.startsWith('src/interaction/participation/')))throw Error('已退役參與型模組不可發布');
  await put('src/interaction/catalogue.json',publicCatalogue(catalogue));
- interactionReleaseSummary={prototypeCount:verified.coreCount+1,interactiveVersions:verified.implementedVersions,versionAcademyPairs:verified.versionAcademyPairs,quizTestAcademies:verified.quizAcademies,formalRoster:71,formalInteractiveVersions:158,formalChallengeCores:70,status:'第1R批重構及代表原型；非正式關卡、題庫、全部自然適用院驗收'};
+ interactionReleaseSummary={prototypeCount:verified.coreCount+1,interactiveVersions:verified.implementedVersions,versionAcademyPairs:verified.versionAcademyPairs,quizTestAcademies:verified.quizAcademies,formalRoster:71,formalInteractiveVersions:158,formalChallengeCores:70,acceptedBatches:stages,status:'正式代表版本；非正式關卡、題庫或全部自然適用院驗收'};
 }
 
 // Effect catalogue reads public projections of the single formal academy/icon sources.
