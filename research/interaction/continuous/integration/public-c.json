@@ -1,0 +1,599 @@
+{
+  "sourceCommit": "7442b2b2276d3a85eb7bef66bd0ce98c1b148c44",
+  "url": "https://franksky1207.github.io/wandao-stories/test/",
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "coreId": "C23",
+      "versionId": "C23-1",
+      "academyId": "27",
+      "actions": [
+        {
+          "selector": "[data-b2c-axis=\"c\"][data-index=\"2\"][data-dir=\"-1\"]",
+          "label": "↑"
+        }
+      ],
+      "before": {
+        "surface": "工藝學院的扇片樣板亂了順序：把編號扇片循環轉回正確紋樣。\n\n先按你想捲動的橫列或直欄旁的箭頭。\n\n對準 1／9 格（✓），尚差 8 格。\n\n目標樣板\n✿\n1\n◈\n2\n❖\n3\n✦\n4\n☽\n5\n❋\n6\n✚\n7\n⌘\n8\n❈\n9\n\n箭頭捲整條；✓ 表示該格與樣板一致。\n\n操作盤\n↑\n↑\n↑\n←\n☽\n5\n◈\n2\n✓\n⌘\n8\n→\n←\n✚\n7\n❋\n6\n❖\n3\n→\n←\n❈\n9\n✿\n1\n✦\n4\n→\n↓\n↓\n↓\n暫停\n免費重試\n已操作 0 次",
+        "result": null,
+        "authoritySurfaceSHA256": "011356448d26b2e68b4a3509430d1bfa012dee5d0a9aeda6eb09f6cfd6865691",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "工藝學院的扇片樣板亂了順序：把編號扇片循環轉回正確紋樣。\n\n第3直欄整條向上移一格，最末的牌從另一端回來。\n\n對準 2／9 格（✓），尚差 7 格。\n\n目標樣板\n✿\n1\n◈\n2\n❖\n3\n✦\n4\n☽\n5\n❋\n6\n✚\n7\n⌘\n8\n❈\n9\n\n箭頭捲整條；✓ 表示該格與樣板一致。\n\n操作盤\n↑\n↑\n↑\n←\n☽\n5\n◈\n2\n✓\n❖\n3\n✓\n→\n←\n✚\n7\n❋\n6\n✦\n4\n→\n←\n❈\n9\n✿\n1\n⌘\n8\n→\n↓\n↓\n↓\n暫停\n免費重試\n已操作 1 次",
+        "result": null,
+        "authoritySurfaceSHA256": "635197764e79372b834976f610fdac9d090206af25b6f2e048bfa4d8feeb946f",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "cc0580f3e610380b50c046b8cb60e839494d13818f497d2882fae703458c8cfd"
+    },
+    {
+      "coreId": "C25",
+      "versionId": "C25-1",
+      "academyId": "04",
+      "actions": [
+        {
+          "selector": "[data-b2c-tile=\"6\"]",
+          "label": "◈\n2"
+        }
+      ],
+      "before": {
+        "surface": "空間學院的借景窗樣板由八片葉刻拼成，中央保留空窗作為景物通孔；空窗不是普通片。\n\n先點一塊貼著空位、亮邊的牌片。\n\n對準 1／9 格（✓），尚差 8 格。\n\n目標樣板\n✿\n1\n◈\n2\n❖\n3\n✦\n4\n□\n空位\n☽\n5\n❋\n6\n✚\n7\n⌘\n8\n\n對準的牌有 ✓；亮邊相鄰牌可滑，空位用虛框標示。\n\n操作盤\n✿\n1\n✓\n❖\n3\n☽\n5\n❋\n6\n✦\n4\n⌘\n8\n◈\n2\n□\n空位\n✚\n7\n暫停\n免費重試\n已操作 0 次",
+        "result": null,
+        "authoritySurfaceSHA256": "3aa6aee03e79571badcf2ea4c187721bb1ad526c252bc42e7caec5673e991950",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "空間學院的借景窗樣板由八片葉刻拼成，中央保留空窗作為景物通孔；空窗不是普通片。\n\n將 2 牌從第3列第1格滑到第3列第2格；空位隨之換到原處。\n\n對準 1／9 格（✓），尚差 8 格。\n\n目標樣板\n✿\n1\n◈\n2\n❖\n3\n✦\n4\n□\n空位\n☽\n5\n❋\n6\n✚\n7\n⌘\n8\n\n對準的牌有 ✓；亮邊相鄰牌可滑，空位用虛框標示。\n\n操作盤\n✿\n1\n✓\n❖\n3\n☽\n5\n❋\n6\n✦\n4\n⌘\n8\n□\n空位\n◈\n2\n✚\n7\n暫停\n免費重試\n已操作 1 次",
+        "result": null,
+        "authoritySurfaceSHA256": "6ff2198f6cc89ee4b900b11667ab5059f32e3824d6a1d377684571c1b7fd041b",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "8bdddad2255611498bb38ec843ee672c41800999e435d0cf6fb622d22402379e"
+    },
+    {
+      "coreId": "C59",
+      "versionId": "C59-1",
+      "academyId": "20",
+      "actions": [
+        {
+          "selector": "[data-b2c-roll=\"U\"]",
+          "label": "↑ 上"
+        }
+      ],
+      "before": {
+        "surface": "六面機件必須以指定面向放進展示料位。只是縮尺剛體試件，不操作天幕巨掌。\n\n從方塊相鄰的格子開始翻滾。\n\n○ 到終點 ・ ○ 頂面 3 ・ ○ 上緣 6\n\n目前六面\n2\n上緣\n4\n左側\n1\n頂面\n3\n右側\n6\n底面\n5\n下緣\n\n終點要頂面 3、上緣 6，目前在第4列第1格。朝向不對可翻出去重新對準。\n\n操作盤\n·\n·\n·\n✦\n終點\n·\n▩\n石屏\n·\n·\n↑\n翻至此格\n·\n▩\n石屏\n·\n1\n5\n3\n→\n翻至此格\n·\n·\n↑ 上\n← 左\n↓ 下\n右 →\n暫停\n免費重試\n已操作 0 次",
+        "result": null,
+        "authoritySurfaceSHA256": "22516de54df399512e220b0314b5c6944b74b42be1b724caa366e5534e0630bc",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "六面機件必須以指定面向放進展示料位。只是縮尺剛體試件，不操作天幕巨掌。\n\n向上翻到第3列第1格；頂面 5、底面 2。\n\n○ 到終點 ・ ○ 頂面 3 ・ ○ 上緣 6\n\n目前六面\n1\n上緣\n4\n左側\n5\n頂面\n3\n右側\n2\n底面\n6\n下緣\n\n終點要頂面 3、上緣 6，目前在第3列第1格。朝向不對可翻出去重新對準。\n\n操作盤\n·\n·\n·\n✦\n終點\n↑\n翻至此格\n▩\n石屏\n·\n·\n5\n6\n3\n→\n翻至此格\n▩\n石屏\n·\n↓\n翻至此格\n·\n·\n·\n↑ 上\n← 左\n↓ 下\n右 →\n暫停\n免費重試\n已操作 1 次",
+        "result": null,
+        "authoritySurfaceSHA256": "1cc31344129ff5bdf662b4673500b6e724c33bc423989d9e1fc07388430f0247",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "9d71c8d0d5e4c5df0da4a2c41914d31908a149fcbdaf92894abecf722b17c8db"
+    },
+    {
+      "coreId": "C52",
+      "versionId": "C52-1",
+      "academyId": "27",
+      "actions": [
+        {
+          "selector": "[data-b3c=\"sort\"][data-side=\"0\"]",
+          "label": "送← 左"
+        }
+      ],
+      "before": {
+        "surface": "扣件只按試具上目前公開的孔形／紋理規則入匣，不會改變實材接性。\n\n先看目前規則、隊列、通道容量與★件。\n規則 1（目前）\n尖孔 → 左；圓孔 → 右\n規則 2\n條紋 → 左；點紋 → 右\n\n改判卡 1／1 ・ 已投 0／4 件\n\nA\n◆\n尖孔\n···\n點紋\n目前\nB\n●\n圓孔\n≋\n條紋\n★\nC\n◆\n尖孔\n···\n點紋\nD\n◆\n尖孔\n≋\n條紋\n使用改判卡（永久切規）\n左右通道\n左通道\n空\n空\n0／2 件\n送← 左\n右通道\n空\n空\n0／2 件・必收★\n送右 →\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "405533e90dc32dd0bd5e74e2ef273dc9058e0aba45d1f3ca5e4a0324223d87fb",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "扣件只按試具上目前公開的孔形／紋理規則入匣，不會改變實材接性。\n\n已送 A 到左通道。\n規則 1（目前）\n尖孔 → 左；圓孔 → 右\n規則 2\n條紋 → 左；點紋 → 右\n\n改判卡 1／1 ・ 已投 1／4 件\n\nA\n◆\n尖孔\n···\n點紋\n已送\nB\n●\n圓孔\n≋\n條紋\n目前\n★\nC\n◆\n尖孔\n···\n點紋\nD\n◆\n尖孔\n≋\n條紋\n使用改判卡（永久切規）\n左右通道\n左通道\nA\n空\n1／2 件\n送← 左\n右通道\n空\n空\n0／2 件・必收★\n送右 →\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "cf48d4f7ed73c4a9e83e02387390784f83aeafc30d5252fea3061d23959e3afd",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "9d772650c3abff30046af2edc06e9bbb0c91d08fd4b8e5626cace637d844c962"
+    },
+    {
+      "coreId": "C58",
+      "versionId": "C58-1",
+      "academyId": "08",
+      "actions": [
+        {
+          "selector": "[data-b3c=\"mark\"][data-id=\"A\"][data-attr=\"facing\"]",
+          "label": "朝向"
+        }
+      ],
+      "before": {
+        "surface": "只比對已可見的光影試架前後記錄；移開記錄視角的遮板即可看到實物，不把短時留紋當永久真相。\n\n對照同一字母物件，選擇真正變更的屬性。\n並排比較\n只看先前\n只看後來\n查看側記錄\n先前記錄\n1-1\nA 晶柱\n↑\n朝上／◇ 晶\n1-2\nB 光窗\n→\n朝右／◎ 銅\n1-3\nC 反照石\n↓\n朝下／◇ 晶\n2-1\nD 留紋板\n←\n朝左／▤ 木\n2-2\n空\n2-3\nE 試片\n↑\n朝上／◎ 銅\n後記錄\n1-1\nA 晶柱\n→\n朝右／◇ 晶\n1-2\n遮板\n可看側記錄\n1-3\n空\n2-1\nD 留紋板\n←\n朝左／▤ 木\n2-2\nC 反照石\n↓\n朝下／◇ 晶\n2-3\nE 試片\n↑\n朝上／◎ 銅\n\n標記 0／2 項；相同物件用字母辨識。點選後可取消。\n\nA 晶柱\n位置\n朝向\n材質\nB 光窗\n位置\n朝向\n材質\nC 反照石\n位置\n朝向\n材質\nD 留紋板\n位置\n朝向\n材質\nE 試片\n位置\n朝向\n材質\n確認變動\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "5a9cc5e23bedb43862879468dc355fea220c65db6f04ece016f5d84ca07ecaee",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "只比對已可見的光影試架前後記錄；移開記錄視角的遮板即可看到實物，不把短時留紋當永久真相。\n\n標記 A 的朝向。\n並排比較\n只看先前\n只看後來\n查看側記錄\n先前記錄\n1-1\nA 晶柱\n↑\n朝上／◇ 晶\n1-2\nB 光窗\n→\n朝右／◎ 銅\n1-3\nC 反照石\n↓\n朝下／◇ 晶\n2-1\nD 留紋板\n←\n朝左／▤ 木\n2-2\n空\n2-3\nE 試片\n↑\n朝上／◎ 銅\n後記錄\n1-1\nA 晶柱\n→\n朝右／◇ 晶\n1-2\n遮板\n可看側記錄\n1-3\n空\n2-1\nD 留紋板\n←\n朝左／▤ 木\n2-2\nC 反照石\n↓\n朝下／◇ 晶\n2-3\nE 試片\n↑\n朝上／◎ 銅\n\n標記 1／2 項；相同物件用字母辨識。點選後可取消。\n\nA 晶柱\n位置\n朝向\n材質\nB 光窗\n位置\n朝向\n材質\nC 反照石\n位置\n朝向\n材質\nD 留紋板\n位置\n朝向\n材質\nE 試片\n位置\n朝向\n材質\n確認變動\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "f7befeb62aaff7692826e09ce5e60f339c24afe2104f3a190d5c0cdbfb886a3c",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "363669013c82353c039bee70b1ae471ee1248096acb88ea1421f5d5bbea43cdb"
+    },
+    {
+      "coreId": "C70",
+      "versionId": "C70-1",
+      "academyId": "28",
+      "actions": [
+        {
+          "selector": "[data-b3c=\"assign\"][data-role=\"0\"][data-object=\"2\"]",
+          "label": "✤ 帆印"
+        }
+      ],
+      "before": {
+        "surface": "只比對已曝光的足樣與案上印牌，不宣稱還原完整過往史實。\n\n依公開圖證選擇圖牌；每個人須配不同一張。\n公開實物證據・全部必真\n甲 ≠ ≋ 浪印\n第 1 條 （尚未配對）\n乙 ＝ ◈ 土印\n第 2 條 （尚未配對）\n丙 ≠ ✤ 帆印\n第 3 條 （尚未配對）\n人物與圖牌的一對一配對\n甲（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n乙（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n丙（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n確認所有圖牌\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "af5ad98ec92fe535092607dbf55605d21616521097a479f7e15abd77445ec9ad",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "只比對已曝光的足樣與案上印牌，不宣稱還原完整過往史實。\n\n已更新第 1 個位置的標籤。\n公開實物證據・全部必真\n甲 ≠ ≋ 浪印\n第 1 條 ✓ 目前符合\n乙 ＝ ◈ 土印\n第 2 條 （尚未配對）\n丙 ≠ ✤ 帆印\n第 3 條 （尚未配對）\n人物與圖牌的一對一配對\n甲\n≋ 浪印\n◈ 土印\n✤ 帆印\n乙（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n丙（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n確認所有圖牌\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "5e7a7aff9ffc3024c623206a6ae7c57dd1dbd583c9a09e1b233457f042dab81a",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "efbfbb88e41d716ea859434431a8076090a35816f2887467b4cabe09171b7b29"
+    },
+    {
+      "coreId": "C22",
+      "versionId": "C22-1",
+      "academyId": "37",
+      "actions": [
+        {
+          "selector": "[data-b4c=\"select\"][data-id=\"梁\"]",
+          "label": "梁\n◆◆\n2份（不可拆）\n乾入口／濕入口"
+        },
+        {
+          "selector": "[data-b4c=\"allocate\"][data-side=\"0\"]",
+          "label": "送入乾入口"
+        }
+      ],
+      "before": {
+        "surface": "競技茶杯運送：雙托盤梁兩杯必須整組送，單托盤一次一杯。每輪依公開需求分配，不改正式競賽。\n\n選一件待送物，看份量與相容條件。\n\n第 1／3 輪 ・ 需求 3／1 份\n\n待送托盤\n梁\n◆◆\n2份（不可拆）\n乾入口／濕入口\n乾小\n◆\n1份（不可拆）\n乾入口\n濕小\n◆\n1份（不可拆）\n濕入口\n乾入口\n○\n○\n○\n\n0／3 份・剩 3 份\n\n送入乾入口\n濕入口\n○\n\n0／1 份・剩 1 份\n\n送入濕入口\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "dc934dfacb7926847c316b843b3da2b5785d018c77744f93438de1fc383aff40",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "競技茶杯運送：雙托盤梁兩杯必須整組送，單托盤一次一杯。每輪依公開需求分配，不改正式競賽。\n\n已將 梁 的 2 份送到乾入口。\n\n第 1／3 輪 ・ 需求 3／1 份\n\n待送托盤\n梁\n◆◆\n2份（不可拆）\n已投入\n乾小\n◆\n1份（不可拆）\n乾入口\n濕小\n◆\n1份（不可拆）\n濕入口\n乾入口\n梁 · 2\n●\n●\n○\n\n2／3 份・剩 1 份\n\n送入乾入口\n濕入口\n○\n\n0／1 份・剩 1 份\n\n送入濕入口\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "378b8f9e8342d61837d03784167f49b5b627bba27bedca3ddb320bc156479a72",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "e91bc44d551b61593ce9105068c1943bbd86f84268b80d9dd43d29f88979c6b9"
+    },
+    {
+      "coreId": "C61",
+      "versionId": "C61-1",
+      "academyId": "23",
+      "actions": [
+        {
+          "selector": "[data-b61=\"place\"][data-node=\"X\"]",
+          "label": "交會槽\n＋\n未建護障\n可建該護障"
+        },
+        {
+          "selector": "[data-b61=\"launch\"]",
+          "label": "開始本輪"
+        },
+        {
+          "selector": "[data-b61=\"step\"]",
+          "label": "下一拍・每球一格"
+        },
+        {
+          "selector": "[data-b61=\"step\"]",
+          "label": "下一拍・每球一格"
+        }
+      ],
+      "before": {
+        "surface": "小型城牆模型用測試球檢查護欄；薄屋白不是承撞材料，這裡只有普通實體護欄與展品靶。\n\n先選護障，再點下方護位卡（上圖顯示位置）；設完才開始。\n\n第 1/1 輪 ・ 建置資源 2/2 ・ 攔下 0/2 ・ 靶板 完整\n\n＋\n甲入口\n＋\n乙入口\n＋\n交會槽\n＋\n共用護位\n展品靶 ✓\n本輪固定路線・依甲乙丙…順序\n甲 測試球\n甲入口 → 交會槽 → 共用護位 → 展品靶\n等待出發\n乙 測試球\n乙入口 → 交會槽 → 共用護位 → 展品靶\n等待出發\n\n出發前可調整、收回。\n\n普通護欄\n1枚・耐久1\n收回護障\n退回資源\n下方護位卡・上圖標示位置\n甲入口\n＋\n未建護障\n可建該護障\n乙入口\n＋\n未建護障\n可建該護障\n交會槽\n＋\n未建護障\n可建該護障\n共用護位\n＋\n未建護障\n可建該護障\n開始本輪\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "36920848093a2de504e06fd6f9c3f0a826183bac67bf1128d8a87bfee62ce9e4",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "小型城牆模型用測試球檢查護欄；薄屋白不是承撞材料，這裡只有普通實體護欄與展品靶。\n\n第 2 拍：甲 在交會槽被攔下，護障耐久 1→0；乙 到交會槽（護障耐久0、不能再攔）。\n\n第 1/1 輪 ・ 建置資源 1/2 ・ 攔下 1/2 ・ 靶板 完整\n\n＋\n甲入口\n＋\n乙入口\n0\n交會槽\n＋\n共用護位\n展品靶 ✓\n乙\n本輪固定路線・依甲乙丙…順序\n甲 測試球\n甲入口 → 交會槽 → 共用護位 → 展品靶\n已於 交會槽 攔下\n乙 測試球\n乙入口 → 交會槽 → 共用護位 → 展品靶\n目前：交會槽\n甲入口\n＋\n未建護障\n乙入口\n＋\n未建護障\n交會槽\n⬟\n普通護欄 0/1\n共用護位\n＋\n未建護障\n下一拍・每球一格\n快速跑完本輪\n實際來球紀錄（4筆）\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "1dc526964b8effacc59bc2c869fc4ad78192a0a7d8092d752bb8bc770508f370",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "5863eb9f8e75d87600da09d6401771c06e2a835f54150621e5665ed6001d56f5"
+    },
+    {
+      "coreId": "C19",
+      "versionId": "C19-1",
+      "academyId": "06",
+      "actions": [
+        {
+          "selector": "[data-b19=\"shoot\"]",
+          "label": "送出泡泡"
+        },
+        {
+          "wait": ".b19-status",
+          "match": "未通過"
+        }
+      ],
+      "before": {
+        "surface": "✦\n★\n✦\n★\n●\n★\n◆\n★\n●\n★\n◆\n★\n✦\n釣泡泡不如打泡泡\n金框目標 6/6 ・ 供球 1/1\n✦\n角度：0°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。連在一起的同色同符號達3顆才消除；與頂排斷開的泡泡會掉落。\n\n先選角度，看白色預覽線，再按送出泡泡。\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "a0199993077f95909feabdd1a39e7a55bec543abe66b415db21c4dcf5c24cb54",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "✦\n★\n✦\n★\n●\n★\n◆\n★\n●\n★\n◆\n★\n✦\n釣泡泡不如打泡泡\n金框目標 6/6 ・ 供球 0/1\n✦\n角度：0°\n−1°\n＋1°\n送出泡泡\n\n先點／拖泡泡盤或滑桿選角，再按送出。金框 ★ 是目標；白虛線顯示目前角度，空心圓是黏住處。連在一起的同色同符號達3顆才消除；與頂排斷開的泡泡會掉落。\n\n0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 6 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。\n暫停\n免費重試\n\n第 1 球：0°／反彈 0／消除 0／掉落 0",
+        "result": "failure",
+        "authoritySurfaceSHA256": "4215263c99fd3b1c8deec7eff5897e9558cb4aa0cf62853b3005f0dcf23a0aab",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "24064dda643792c78a57d730aeea7a34eaa045620d62615df093c0ddcf469c98"
+    },
+    {
+      "coreId": "C46",
+      "versionId": "C46-1",
+      "academyId": "01",
+      "actions": [
+        {
+          "selector": "[data-b46=\"launch\"]",
+          "label": "送出玻璃珠"
+        },
+        {
+          "wait": ".b46-status",
+          "match": "未通過"
+        }
+      ],
+      "before": {
+        "surface": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n接珠盤・3.6～4.4\n障礙1 高1.4\n怪運動會・玻璃珠接帽\n\n普通遊戲玻璃珠，越過彩色紙牆，從上方落進接珠帽。\n\n重力 2 ・ 盤口 3.6～4.4\n向下速度上限 4.5 ・ 剩餘玻璃珠 1/1\n水平速度（向右）\n0.75\n1\n1.25\n1.5\n1.75\n2\n2.25\n向上速度\n2\n2.5\n3\n3.5\n4\n4.5\n5\n送出玻璃珠\n水平 向右 2 ・ 垂直 向上 2\n\n金線是盤口；珠子由上往下穿過才算，且落下速度不能太快。先看障礙與箭頭，離手後不能改方向。\n\n先選水平速度（往右）及向上速度，再送出玻璃珠。\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "6100f88ff56cd713b5eccde04a8c747430277932fc75a34d2fb55ffc76c00b0b",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n接珠盤・3.6～4.4\n障礙1 高1.4\n怪運動會・玻璃珠接帽\n\n普通遊戲玻璃珠，越過彩色紙牆，從上方落進接珠帽。\n\n重力 2 ・ 盤口 3.6～4.4\n向下速度上限 4.5 ・ 剩餘玻璃珠 0/1\n水平速度（向右）\n0.75\n1\n1.25\n1.5\n1.75\n2\n2.25\n向上速度\n2\n2.5\n3\n3.5\n4\n4.5\n5\n送出玻璃珠\n水平 向右 2 ・ 垂直 向上 0.06\n\n金線是盤口；珠子由上往下穿過才算，且落下速度不能太快。先看障礙與箭頭，離手後不能改方向。\n\n未通過：碰到第 1 道障礙，珠子未能越過。 可免費重試相同模型。\n暫停\n免費重試",
+        "result": "failure",
+        "authoritySurfaceSHA256": "b5255d8c250bee89b6759e01f1fa72fb13ba3d6fab2a0d2a71e6eded579dec0c",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "6994cdbe05989ac85bf6f833f891b4ff36c206094788174dfa7cf29048b6cd4e"
+    },
+    {
+      "coreId": "C35",
+      "versionId": "C35-1",
+      "academyId": "25",
+      "actions": [
+        {
+          "selector": "[data-c=\"route\"][data-from=\"C\"][data-to=\"X\"]",
+          "label": "收件甲"
+        },
+        {
+          "selector": "[data-c=\"send\"]",
+          "label": "送出甲訊"
+        },
+        {
+          "selector": "[data-c=\"step\"]",
+          "label": "下一跳"
+        }
+      ],
+      "before": {
+        "surface": "資料郵站・雙件傳訊\n\n資訊學院的普通桌面訊路傳送兩份既有訊件，不增生訊件。\n\n先設定每個轉接站的送出方向，再按送出甲訊；訊件自己沿箭頭前進。\n\n第 1/2 件 ・ 跳數 0/3 ・ 目標 收件甲 ・ 已抵 0/2\n\n來源\n甲轉接\n乙轉接\n中繼\n分件\n收件甲\n收件乙\n禁站\n\n金色實箭頭為目前設定；虛線為其他可選方向，紅線已關閉。紅站不可到達；甲訊抵站後關閉 甲轉接→中繼。\n\n來源 →\n目前：甲轉接\n甲轉接乙轉接\n甲轉接 →\n目前：中繼\n中繼來源\n乙轉接 →\n目前：分件\n分件甲轉接\n中繼 →\n目前：甲轉接\n甲轉接收件甲\n分件 →\n目前：禁站\n禁站收件乙\n送出甲訊\n\n本件尚未送出。\n\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "e703ca4cef552547486524b53e1b1d32ac54d02bf02f9d78cc6045e2e76d44d9",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "資料郵站・雙件傳訊\n\n資訊學院的普通桌面訊路傳送兩份既有訊件，不增生訊件。\n\n第1跳：來源 → 甲轉接。\n\n第 1/2 件 ・ 跳數 1/3 ・ 目標 收件甲 ・ 已抵 0/2\n\n來源\n甲轉接\n乙轉接\n中繼\n分件\n收件甲\n收件乙\n禁站\n\n金色實箭頭為目前設定；虛線為其他可選方向，紅線已關閉。紅站不可到達；甲訊抵站後關閉 甲轉接→中繼。\n\n來源 →\n目前：甲轉接\n甲轉接乙轉接\n甲轉接 →\n目前：中繼\n中繼來源\n乙轉接 →\n目前：分件\n分件甲轉接\n中繼 →\n目前：收件甲\n甲轉接收件甲\n分件 →\n目前：禁站\n禁站收件乙\n下一跳\n快速送完\n\n本件實際：來源 → 甲轉接\n\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "faf6f2db67d89c88bb9bee0295d615ebc50c85068f7803af78bf9e6f0ea0db15",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "d4eb615f353a1413763799755819b262a02ed249e554d5c4cd5b686d25a551c3"
+    },
+    {
+      "coreId": "C51",
+      "versionId": "C51-1",
+      "academyId": "01",
+      "actions": [
+        {
+          "selector": "[data-c=\"slot\"][data-slot=\"A\"]",
+          "label": "甲\n空插位"
+        },
+        {
+          "selector": "[data-c=\"launch\"]",
+          "label": "推第一片"
+        },
+        {
+          "selector": "[data-c=\"step\"]",
+          "label": "下一拍"
+        },
+        {
+          "selector": "[data-c=\"step\"]",
+          "label": "下一拍"
+        },
+        {
+          "selector": "[data-c=\"step\"]",
+          "label": "下一拍"
+        }
+      ],
+      "before": {
+        "surface": "怪運動會・骨牌遠足\n\n彩色小木片的模型骨牌，沿第一片實際接觸傳力，不倒任何真花車。\n\n先選片種，再點下方插位卡放置；點已放片可旋轉或收回。設好後推第一片。\n\n第 0 拍 ・ 金鈴 0/1 ・ 紅禁物 完整 ・ 普通片 2片\n\n起片\n✦\n終點鈴\n!\n紅花車\n甲\n乙\n丙\n丁\n戊\n\n每拍倒15°；金箭頭為倒向，選中片的藍影是最大掃過範圍。必須碰得到下一片且鉸鏈朝向可接力。\n\n普通片（剩2）\n下方插位卡（上圖顯示位置）\n甲\n空插位\n乙\n空插位\n丙\n空插位\n丁\n空插位\n戊\n空插位\n向左轉45°\n向右轉45°\n收回選中片\n推第一片\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "7cb868aaa2123d7e821ecf0d441602e5fcd16e88abd5552e3df4634c8589193e",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "怪運動會・骨牌遠足\n\n彩色小木片的模型骨牌，沿第一片實際接觸傳力，不倒任何真花車。\n\n起片真碰 甲，下一拍開始倒\n\n第 3 拍 ・ 金鈴 0/1 ・ 紅禁物 完整 ・ 普通片 1片\n\n起片 45°\n甲 0°\n✦\n終點鈴\n!\n紅花車\n乙\n丙\n丁\n戊\n\n每拍倒15°；金箭頭為倒向，選中片的藍影是最大掃過範圍。必須碰得到下一片且鉸鏈朝向可接力。\n\n下一拍\n快速倒完\n\n第3拍 ・ 起片 → 甲 真接觸、啟動下一片 ・ 45°\n\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "a1f9914804685d1ff7706c59b17757f4545a49c3a19020764d72a4709bf249ba",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "6a7628c730ea2e87e8945fca4ca573847318da47b02442beaeddad2614873370"
+    },
+    {
+      "coreId": "C64",
+      "versionId": "C64-1",
+      "academyId": "12",
+      "actions": [
+        {
+          "selector": "[data-c=\"select\"][data-rope=\"A\"]",
+          "label": "● A 繩尾"
+        },
+        {
+          "selector": "[data-c=\"hook\"][data-hook=\"TMP\"]",
+          "label": "暫存鉤・空"
+        }
+      ],
+      "before": {
+        "surface": "懸圃・理順花盆繩\n\n使用普通懸掛盆繩，不操控活藤或植物。\n\n先點要移動的繩尾，再點空吊鉤；同條繩的固定端不會變。\n\n真交點 1 ・ 暫存繩 0\n\n下鉤\n上鉤\n暫存鉤\nA\nA\nB\nB\n×\n\n每條繩兩端同字母。紅 × 是真交點；虛框為暫存鉤。\n\n● A 繩尾\n● B 繩尾\n下鉤・B\n上鉤・A\n暫存鉤・空\n交件\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "c89809c1dd59736dc46c236ec122068138a8cf0676a31cccf04739d5c84babc3",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "懸圃・理順花盆繩\n\n使用普通懸掛盆繩，不操控活藤或植物。\n\n已移掛 A 繩。剩 1 個交點、1 條暫存。\n\n真交點 1 ・ 暫存繩 1\n\n下鉤\n上鉤\n暫存鉤\nA\nA\nB\nB\n×\n\n每條繩兩端同字母。紅 × 是真交點；虛框為暫存鉤。\n\n● A 繩尾\n● B 繩尾\n下鉤・B\n上鉤・空\n暫存鉤・A\n交件\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "51b82c40b7cdc648b2e7b5fc8b02f879a66bed0e7bbe435b26d73edbc16fa194",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "626ace4450bdcd587d59d493624921cf54c23cc90e1f8be334482ebed1c88349"
+    },
+    {
+      "coreId": "C65",
+      "versionId": "C65-1",
+      "academyId": "36",
+      "actions": [
+        {
+          "selector": "[data-c=\"edge\"][data-edge=\"0,0|1,0\"]",
+          "label": "━"
+        },
+        {
+          "selector": "[data-c=\"edge\"][data-edge=\"0,1|1,1\"]",
+          "label": "━"
+        },
+        {
+          "selector": "[data-c=\"edge\"][data-edge=\"0,2|1,2\"]",
+          "label": "━"
+        }
+      ],
+      "before": {
+        "surface": "開席谷・分糕給兩位客人\n\n一張普通糕餅，按各客人公開份量與餡料要求切成完整相連兩份；不浪費材料。\n\n點材料格之間的切線按鈕，可切開也可復接；請查看每份實際份量。\n\n需求：3格／重4／✦1 ・ 3格／重4／✦1\n\n2\n第1份\n✦ 印記\n🔒\n1\n第1份\n┃\n1\n第1份\n━\n━\n━\n1\n第1份\n┃\n1\n第1份\n┃\n2\n第1份\n✦ 印記\n\n格內數字是重量，✦為一枚印記；金鎖不能切。點格間按鈕切開或復接，上下左右相連才是同一份，斜角不算；顏色表示目前同一份。\n\n第1份：6格／重8／✦2 ・未配對\n交件\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "4bb857f69bbf20f9171f5db5fe207d0418923e4396f9fdf718f1f51af6f6c1e6",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "開席谷・分糕給兩位客人\n\n一張普通糕餅，按各客人公開份量與餡料要求切成完整相連兩份；不浪費材料。\n\n已切開該邊。現在有 2 份實際相連材料。\n\n需求：3格／重4／✦1 ・ 3格／重4／✦1\n\n2\n第1份\n✦ 印記\n🔒\n1\n第1份\n┃\n1\n第1份\n╳\n╳\n╳\n1\n第2份\n┃\n1\n第2份\n┃\n2\n第2份\n✦ 印記\n\n格內數字是重量，✦為一枚印記；金鎖不能切。點格間按鈕切開或復接，上下左右相連才是同一份，斜角不算；顏色表示目前同一份。\n\n第1份：3格／重4／✦1 ✓\n第2份：3格／重4／✦1 ✓\n交件\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "5c814095a8306791f84c6d547d9b9e38a178234ec9fde7d370d5a62949f250d0",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "3e106bb9dbe23556b4492339bf3752c7367c114675ae94cb7f36134320dec285"
+    },
+    {
+      "coreId": "C60",
+      "versionId": "C60-1",
+      "academyId": "20",
+      "actions": [
+        {
+          "selector": "[data-b60=\"loop\"]",
+          "label": "↻ 使用重複框（1槽）"
+        },
+        {
+          "selector": "[data-b60=\"add\"][data-command=\"move\"]",
+          "label": "➜ 前進一格"
+        },
+        {
+          "selector": "[data-b60=\"start\"]",
+          "label": "開始測試"
+        },
+        {
+          "selector": "[data-b60=\"step\"]",
+          "label": "下一張"
+        }
+      ],
+      "before": {
+        "surface": "那台機器叫爸・雙房間清掃器\n\n百幕機城小型普通清掃器在兩個房間試走，不能操控真巨械，也不新增正式資源。\n\n先放指令卡；每個公開測試都會使用同一組程序。\n初態：短房間 ・ 尚未執行\n起點\n1格\n星點\n★\n第 0/2 格 ・ 動作 0/4\n初態：長房間 ・ 尚未執行\n起點\n1格\n2格\n星點\n★\n第 0/3 格 ・ 動作 0/4\n同一套指令 ・ 0/2 槽\n\n尚未放任何指令卡。\n\n↻ 使用重複框（1槽）\n➜ 前進一格\n清空指令\n\n每張卡占1槽。重複框另占1槽，內部所有小卡會反覆執行至達標；不是無限重複。\n\n開始測試\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "7ecd13362105b21ad1e4a4132943656f2b5ce0c0e74ffd6c52987b6e2df3c178",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "那台機器叫爸・雙房間清掃器\n\n百幕機城小型普通清掃器在兩個房間試走，不能操控真巨械，也不新增正式資源。\n\n短房間 第1輪・第1張：實際前進到第 1 格。\n初態：短房間 ・ 執行中\n起點\n1格\n星點\n★\n第 1/2 格 ・ 動作 1/4\n初態：長房間 ・ 尚未執行\n起點\n1格\n2格\n星點\n★\n第 0/3 格 ・ 動作 0/4\n同一套指令 ・ 2/2 槽\n↻ 重複框（1槽）・到星才停止，若動作用完仍未達標則失敗\n第 1 張\n➜ 前進一格\n\n目前第 2 輪 ・ 第 1 張指令\n\n下一張\n完成本組\n快速測全部\n實際指令紀錄（1筆）\n\n短房間 ・ 第1輪第1張：實際前進到第 1 格\n\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "518db07ce8023bb180cb9c44b21934ee56196f81d2dd0461aefb8f82dc2b48e5",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "5682b5d92a2bcac79b45634951897918309a36d2d75b958a5e98c1e3ded17075"
+    },
+    {
+      "coreId": "C37",
+      "versionId": "C37-3",
+      "academyId": "06",
+      "actions": [
+        {
+          "selector": "[data-b9=\"configure\"][data-source=\"A\"][data-dir=\"right\"]",
+          "label": "右"
+        },
+        {
+          "selector": "[data-b9=\"configure\"][data-source=\"B\"][data-dir=\"down\"]",
+          "label": "下"
+        },
+        {
+          "selector": "[data-b9=\"release\"]",
+          "label": "放出一拍・實際搬運"
+        }
+      ],
+      "before": {
+        "surface": "白砂港・亮物流橋\n\n普通潮流模型中的三枚既有漂流片，只有水路接合後才可跨流；不控制真海、鉑色蝦或生命。\n\n先選各流口方向；預覽顯示真水路交會。按放出一拍才消耗每股供量與搬運載片。\n第 1/2 拍：合流接橋\n需要相連群：A＋B（＋表示相連，／表示兩組須分開）\n甲片：第3列1欄 → 第5列3欄\n1\n2\n3\n4\n5\n6\n1\n2\n3\n4\n5\nA流\nB流\n甲片出口\n\n目前預覽相連群：A／B ・ 真交接點 0\n\n欄由左往右、列由上往下；若顯示白色虛線，是上一拍已實際送達的路線，不代表本拍答案。\n\nA 流・剩 2/2\n目前方向：上\n右上停\nB 流・剩 2/2\n目前方向：右\n下右停\n放出一拍・實際搬運\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "c3128b35f45ffae8e2848344927e4171f14dbfb2c3f1b30cd3c8a857254fea7f",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "白砂港・亮物流橋\n\n普通潮流模型中的三枚既有漂流片，只有水路接合後才可跨流；不控制真海、鉑色蝦或生命。\n\n第一拍已沿真正連接水路送達，紀錄保留。下一拍要改變連接群，再送其餘載片。\n第 2/2 拍：分開兩出口\n需要相連群：A／B（＋表示相連，／表示兩組須分開）\n乙片：第3列1欄 → 第3列6欄 ・ 丙片：第1列3欄 → 第1列6欄\n1\n2\n3\n4\n5\n6\n1\n2\n3\n4\n5\nA流\nB流\n接\n乙片出口\n丙片出口\n\n目前預覽相連群：A＋B ・ 真交接點 1\n\n欄由左往右、列由上往下；若顯示白色虛線，是上一拍已實際送達的路線，不代表本拍答案。\n\nA 流・剩 1/2\n目前方向：右\n右上停\nB 流・剩 1/2\n目前方向：下\n下右停\n放出一拍・實際搬運\n\n第1拍 A＋B：甲片 走了4格：第3列1欄→第3列2欄→第3列3欄→第4列3欄→第5列3欄\n\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "05bf45add9ae94eba9a30e958c4dc85f4f18f54861addc2200025c227faa6545",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "26731600be33ba4a32727260a8a0a9433ce2bfafbd2b43e2fafe6ba0cf353882"
+    },
+    {
+      "coreId": "C50",
+      "versionId": "C50-1",
+      "academyId": "05",
+      "actions": [
+        {
+          "selector": "[data-b9=\"direction\"][data-direction=\"1\"]",
+          "label": "右傾 →"
+        },
+        {
+          "selector": "[data-b9=\"run\"][data-ticks=\"120\"]",
+          "label": "運行1秒"
+        },
+        {
+          "wait": ".b9c-meta",
+          "match": "真運行 1秒"
+        }
+      ],
+      "before": {
+        "surface": "滾石棚・雙槽岩珠\n\n兩條隔離小木槽的普通岩珠模型，共同傾斜盤面，不借地脈移動小珠。\n\n先選整盤往左／右傾或水平，再按運行0.25秒或1秒。所有尚未入洞的珠一起受同一方向作用。\n\n整盤 水平 ・ 真運行 0秒 ・ 等待下一段\n\n甲槽\n紅正洞\n孔半徑≤0.4\n紅禁洞\n孔半徑≤0.4\n乙槽\n藍正洞\n孔半徑≤0.4\n剛牆\n紅\n藍\n紅珠（半徑 0.18）→ 紅正洞：位置 0.5、速度 0\n藍珠（半徑 0.18）→ 藍正洞：位置 3、速度 0\n← 左傾\n水平\n右傾 →\n運行0.25秒\n運行1秒\n\n整盤左右共同加速1；水平減速2。已入正洞的珠會固定。深色圓是洞，最大半徑標於下方。\n\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "2ba52cf8a0675abed5b2f1b4d20770ce623788b1d915ae108cfe2d7241f8c92e",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "after": {
+        "surface": "滾石棚・雙槽岩珠\n\n兩條隔離小木槽的普通岩珠模型，共同傾斜盤面，不借地脈移動小珠。\n\n整塊盤向右傾斜；所有尚未入洞的珠一起受力。\n\n整盤 右傾 ・ 真運行 1秒 ・ 等待下一段\n\n甲槽\n紅正洞\n孔半徑≤0.4\n紅禁洞\n孔半徑≤0.4\n乙槽\n藍正洞\n孔半徑≤0.4\n剛牆\n紅\n藍\n紅珠（半徑 0.18）→ 紅正洞：位置 1、速度 1\n藍珠（半徑 0.18）→ 藍正洞：位置 3.5、速度 1\n← 左傾\n水平\n右傾 →\n運行0.25秒\n運行1秒\n\n整盤左右共同加速1；水平減速2。已入正洞的珠會固定。深色圓是洞，最大半徑標於下方。\n\n暫停\n免費重試",
+        "result": null,
+        "authoritySurfaceSHA256": "4d35e5892319a6ff107d0721ea7daf4577e4202f9dbcdcfe2f41689ce8d21540",
+        "scrollWidth": 1366,
+        "viewportWidth": 1366
+      },
+      "pass": true,
+      "screenshotSHA256": "3cdf38d63df1289ddbc934529334a3fd1808b8aa4ee8193671fc9dcaa76c9e20"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "requestFailures": [],
+  "witnessFetch": [],
+  "recheck": {
+    "reason": "原測試雜湊漏選舊 .b3c-game/.b4c-game 容器；原4題已見真 state feedback 改變。更新測試選取範圍後只定點重驗這4題。不是產品缺陷，未改發布程式。",
+    "cores": [
+      "C52",
+      "C58",
+      "C70",
+      "C22"
+    ],
+    "originalVisibleChanges": [
+      {
+        "coreId": "C52",
+        "before": "扣件只按試具上目前公開的孔形／紋理規則入匣，不會改變實材接性。\n\n先看目前規則、隊列、通道容量與★件。\n規則 1（目前）\n尖孔 → 左；圓孔 → 右\n規則 2\n條紋 → 左；點紋 → 右\n\n改判卡 1／1 ・ 已投 0／4 件\n\nA\n◆\n尖孔\n···\n點紋\n目前\nB\n●\n圓孔\n≋\n條紋\n★\nC\n◆\n尖孔\n···\n點紋\nD\n◆\n尖孔\n≋\n條紋\n使用改判卡（永久切規）\n左右通道\n左通道\n空\n空\n0／2 件\n送← 左\n右通道\n空\n空\n0／2 件・必收★\n送右 →\n暫停\n免費重試",
+        "after": "扣件只按試具上目前公開的孔形／紋理規則入匣，不會改變實材接性。\n\n已送 A 到左通道。\n規則 1（目前）\n尖孔 → 左；圓孔 → 右\n規則 2\n條紋 → 左；點紋 → 右\n\n改判卡 1／1 ・ 已投 1／4 件\n\nA\n◆\n尖孔\n···\n點紋\n已送\nB\n●\n圓孔\n≋\n條紋\n目前\n★\nC\n◆\n尖孔\n···\n點紋\nD\n◆\n尖孔\n≋\n條紋\n使用改判卡（永久切規）\n左右通道\n左通道\nA\n空\n1／2 件\n送← 左\n右通道\n空\n空\n0／2 件・必收★\n送右 →\n暫停\n免費重試",
+        "originalAssertion": "AssertionError [ERR_ASSERTION]: rendered authority surface unchanged"
+      },
+      {
+        "coreId": "C58",
+        "before": "只比對已可見的光影試架前後記錄；移開記錄視角的遮板即可看到實物，不把短時留紋當永久真相。\n\n對照同一字母物件，選擇真正變更的屬性。\n並排比較\n只看先前\n只看後來\n查看側記錄\n先前記錄\n1-1\nA 晶柱\n↑\n朝上／◇ 晶\n1-2\nB 光窗\n→\n朝右／◎ 銅\n1-3\nC 反照石\n↓\n朝下／◇ 晶\n2-1\nD 留紋板\n←\n朝左／▤ 木\n2-2\n空\n2-3\nE 試片\n↑\n朝上／◎ 銅\n後記錄\n1-1\nA 晶柱\n→\n朝右／◇ 晶\n1-2\n遮板\n可看側記錄\n1-3\n空\n2-1\nD 留紋板\n←\n朝左／▤ 木\n2-2\nC 反照石\n↓\n朝下／◇ 晶\n2-3\nE 試片\n↑\n朝上／◎ 銅\n\n標記 0／2 項；相同物件用字母辨識。點選後可取消。\n\nA 晶柱\n位置\n朝向\n材質\nB 光窗\n位置\n朝向\n材質\nC 反照石\n位置\n朝向\n材質\nD 留紋板\n位置\n朝向\n材質\nE 試片\n位置\n朝向\n材質\n確認變動\n暫停\n免費重試",
+        "after": "只比對已可見的光影試架前後記錄；移開記錄視角的遮板即可看到實物，不把短時留紋當永久真相。\n\n標記 A 的朝向。\n並排比較\n只看先前\n只看後來\n查看側記錄\n先前記錄\n1-1\nA 晶柱\n↑\n朝上／◇ 晶\n1-2\nB 光窗\n→\n朝右／◎ 銅\n1-3\nC 反照石\n↓\n朝下／◇ 晶\n2-1\nD 留紋板\n←\n朝左／▤ 木\n2-2\n空\n2-3\nE 試片\n↑\n朝上／◎ 銅\n後記錄\n1-1\nA 晶柱\n→\n朝右／◇ 晶\n1-2\n遮板\n可看側記錄\n1-3\n空\n2-1\nD 留紋板\n←\n朝左／▤ 木\n2-2\nC 反照石\n↓\n朝下／◇ 晶\n2-3\nE 試片\n↑\n朝上／◎ 銅\n\n標記 1／2 項；相同物件用字母辨識。點選後可取消。\n\nA 晶柱\n位置\n朝向\n材質\nB 光窗\n位置\n朝向\n材質\nC 反照石\n位置\n朝向\n材質\nD 留紋板\n位置\n朝向\n材質\nE 試片\n位置\n朝向\n材質\n確認變動\n暫停\n免費重試",
+        "originalAssertion": "AssertionError [ERR_ASSERTION]: rendered authority surface unchanged"
+      },
+      {
+        "coreId": "C70",
+        "before": "只比對已曝光的足樣與案上印牌，不宣稱還原完整過往史實。\n\n依公開圖證選擇圖牌；每個人須配不同一張。\n公開實物證據・全部必真\n甲 ≠ ≋ 浪印\n第 1 條 （尚未配對）\n乙 ＝ ◈ 土印\n第 2 條 （尚未配對）\n丙 ≠ ✤ 帆印\n第 3 條 （尚未配對）\n人物與圖牌的一對一配對\n甲（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n乙（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n丙（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n確認所有圖牌\n暫停\n免費重試",
+        "after": "只比對已曝光的足樣與案上印牌，不宣稱還原完整過往史實。\n\n已更新第 1 個位置的標籤。\n公開實物證據・全部必真\n甲 ≠ ≋ 浪印\n第 1 條 ✓ 目前符合\n乙 ＝ ◈ 土印\n第 2 條 （尚未配對）\n丙 ≠ ✤ 帆印\n第 3 條 （尚未配對）\n人物與圖牌的一對一配對\n甲\n≋ 浪印\n◈ 土印\n✤ 帆印\n乙（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n丙（待配）\n≋ 浪印\n◈ 土印\n✤ 帆印\n確認所有圖牌\n暫停\n免費重試",
+        "originalAssertion": "AssertionError [ERR_ASSERTION]: rendered authority surface unchanged"
+      },
+      {
+        "coreId": "C22",
+        "before": "競技茶杯運送：雙托盤梁兩杯必須整組送，單托盤一次一杯。每輪依公開需求分配，不改正式競賽。\n\n選一件待送物，看份量與相容條件。\n\n第 1／3 輪 ・ 需求 3／1 份\n\n待送托盤\n梁\n◆◆\n2份（不可拆）\n乾入口／濕入口\n乾小\n◆\n1份（不可拆）\n乾入口\n濕小\n◆\n1份（不可拆）\n濕入口\n乾入口\n○\n○\n○\n\n0／3 份・剩 3 份\n\n送入乾入口\n濕入口\n○\n\n0／1 份・剩 1 份\n\n送入濕入口\n暫停\n免費重試",
+        "after": "競技茶杯運送：雙托盤梁兩杯必須整組送，單托盤一次一杯。每輪依公開需求分配，不改正式競賽。\n\n已將 梁 的 2 份送到乾入口。\n\n第 1／3 輪 ・ 需求 3／1 份\n\n待送托盤\n梁\n◆◆\n2份（不可拆）\n已投入\n乾小\n◆\n1份（不可拆）\n乾入口\n濕小\n◆\n1份（不可拆）\n濕入口\n乾入口\n梁 · 2\n●\n●\n○\n\n2／3 份・剩 1 份\n\n送入乾入口\n濕入口\n○\n\n0／1 份・剩 1 份\n\n送入濕入口\n暫停\n免費重試",
+        "originalAssertion": "AssertionError [ERR_ASSERTION]: rendered authority surface unchanged"
+      }
+    ]
+  },
+  "releaseBranchCommit": "d094f037bc107eacd4d066ff0ea8b768868715cd",
+  "scope": "公開正式來源一次每核心具意義的正常UI操作，非重跑全部勝證；16個新核心及C37既有核心新版本C37-3。",
+  "evidenceSheets": [
+    "public-c-1.webp",
+    "public-c-2.webp"
+  ]
+}

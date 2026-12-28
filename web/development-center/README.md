@@ -1,6 +1,6 @@
 # 萬道學園｜開發測試中心
 
-**第1R-C已正式結案；第2～9批全數工程驗收通過。** 70挑戰核心158版、310代表題材、Q兩院與隔離劇情；[連續施工總清冊](../../research/interaction/continuous/README.md)與[最終報告](../../research/interaction/continuous/final-report.md)。正式玩家內容仍未量產；待外部複核和使用者實玩，公開來源以 release-info.json 為準。
+**第1R-C已正式結案；第2～9批全數工程及公開定點驗收通過。** 70挑戰核心158版、310代表題材、Q兩院與隔離劇情；[連續施工總清冊](../../research/interaction/continuous/README.md)與[最終報告](../../research/interaction/continuous/final-report.md)。正式玩家內容仍未量產；已統一發布（來源7442b2b），310題材公開可達、57新核心皆具公開操作證據。待外部複核和使用者實玩，公開來源以 release-info.json 為準。
 
 **2026-12-28 17:31正式發布裁決（全專案）：** 純文件不影響公開成果則僅提交main，不重發gh-pages；實際影響公開程式、美術、音訊、資料才依需發布。來源SHA是實際建置提交，與較新的純文件main不同屬正常；不為SHA、發布時間或清冊雜湊單獨發布。真正發布時保留完整來源與遠端逐檔驗收。[統一契約](../../research/interaction/關卡玩法開發規劃.md)。
 

@@ -1,7 +1,7 @@
 // Final deployment smoke: one meaningful normal user action sequence per A-line new core.
 // Run only after Pages release source is known: SOURCE_SHA=<sha> PUBLIC_BASE=https://.../test/ node ...
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const base=process.env.PUBLIC_BASE,expected=process.env.SOURCE_SHA,out=process.env.OUT_DIR||'/tmp/wandao-public-line-a';
 if(!base||!expected||!/^https?:/.test(base))throw Error('Specify PUBLIC_BASE and SOURCE_SHA');
 const btn=(type,id,delta)=>'[data-action="'+type+'"]'+(id!==undefined?'[data-id="'+id+'"]':'')+(delta!==undefined?'[data-delta="'+delta+'"]':'');
@@ -28,15 +28,15 @@ async function snap(page){
 }
 (async()=>{
  fs.mkdirSync(out,{recursive:true});
- const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/tmp/chrome-for-testing/chrome-headless-shell-linux64/chrome-headless-shell',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process']});
+ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/tmp/chrome-for-testing/chrome-headless-shell-linux64/chrome-headless-shell',headless:true,...(process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'127.0.0.1,localhost'}}:{}),args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process','--ignore-certificate-errors']});
  const errors=[],httpErrors=[],failed=[],unexpected=[],cases=[];let active='startup';
  try{
-  const context=await browser.newContext({viewport:{width:1366,height:900}}),page=await context.newPage();
+  const context=await browser.newContext({viewport:{width:1366,height:900},ignoreHTTPSErrors:true}),page=await context.newPage();
   page.on('pageerror',e=>errors.push({key:active,error:String(e)}));
   page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))httpErrors.push({key:active,status:r.status(),url:r.url()});if(/\/tools\/interaction|witness\.mjs/i.test(r.url()))unexpected.push(r.url());});
   page.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')failed.push({key:active,url:r.url(),error:r.failure()?.errorText});});
-  const response=await page.request.get(new URL('release-info.json?check='+Date.now(),base).href);assert.equal(response.status(),200);const release=await response.json();assert.equal(release.sourceCommit,expected,'Pages release not expected SHA');
-  await page.goto(new URL('#interaction',base).href,{waitUntil:'domcontentloaded',timeout:30000});await page.locator('[data-kind=challenge]').click({timeout:30000});
+  const release=JSON.parse(execFileSync('curl',['-fsSL',new URL('release-info.json?check='+Date.now(),base).href],{encoding:'utf8'}));assert.equal(release.sourceCommit,expected,'Pages release not expected SHA');
+  await page.goto(new URL('web/development-center/#interaction',base).href,{waitUntil:'domcontentloaded',timeout:30000});await page.locator('[data-kind=challenge]').click({timeout:30000});const liveRelease=await page.evaluate(async()=>{const r=await fetch('release-info.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('release-info '+r.status);return r.json();});assert.equal(liveRelease.sourceCommit,expected);
   for(const [key,actions]of plans){
    active=key;const [version,academy]=key.split(':'),id=version.split('-')[0],history=[];let before=null;
    try{
@@ -56,7 +56,7 @@ async function snap(page){
    }catch(e){cases.push({key,error:String(e),before,history,after:await snap(page).catch(()=>null)});}
   }
   await page.locator('[data-nav=home]').click();await page.waitForFunction(()=>window.WandaoDevelopmentCenter.getInteraction()===null);
-  const finalRelease=await (await page.request.get(new URL('release-info.json?check='+Date.now(),base).href)).json();
+  const finalRelease=await page.evaluate(async()=>{const r=await fetch('release-info.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('release-info '+r.status);return r.json();});
   assert.equal(finalRelease.sourceCommit,expected);
   const result={base,sourceCommit:release.sourceCommit,finalSource:finalRelease.sourceCommit,browser:browser.version(),viewport:[1366,900],cases,errors,httpErrors,failed,unexpected,disposed:true};
   fs.writeFileSync(path.join(out,'public-browser.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({sourceCommit:expected,pass:cases.filter(x=>!x.error).length,total:cases.length,errors,httpErrors,failed,unexpected,failures:cases.filter(x=>x.error).map(x=>({key:x.key,error:x.error}))}));
