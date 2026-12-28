@@ -1,0 +1,1069 @@
+{
+  "scope": "C44-1 finite placement tree; only legal prefixes explored; not official story configuration",
+  "cases": [
+    {
+      "academy": "27",
+      "name": "橫匾先放、偏右頂冠",
+      "plan": [
+        [
+          "beam",
+          0.25
+        ],
+        [
+          "collar",
+          1
+        ],
+        [
+          "gem",
+          1.5
+        ]
+      ],
+      "expected": true,
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "27",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "stack": [
+          {
+            "id": "beam",
+            "x": 0.25
+          },
+          {
+            "id": "collar",
+            "x": 1
+          },
+          {
+            "id": "gem",
+            "x": 1.5
+          }
+        ],
+        "selected": "gem",
+        "previewX": 1.5,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 7,
+            "com": 0.4428571428571429,
+            "contact": [
+              -1,
+              1
+            ],
+            "valid": [
+              -0.9,
+              0.9
+            ],
+            "overlap": 2,
+            "stable": true,
+            "side": 1
+          },
+          {
+            "layer": 2,
+            "mass": 3,
+            "com": 1.3666666666666665,
+            "contact": [
+              0.25,
+              1.5
+            ],
+            "valid": [
+              0.35,
+              1.4
+            ],
+            "overlap": 1.25,
+            "stable": true,
+            "side": 1
+          },
+          {
+            "layer": 3,
+            "mass": 1,
+            "com": 1.6,
+            "contact": [
+              1.15,
+              1.75
+            ],
+            "valid": [
+              1.25,
+              1.65
+            ],
+            "overlap": 0.6000000000000001,
+            "stable": true,
+            "side": 1
+          }
+        ],
+        "moves": 3,
+        "feedback": "所有材料都已穩定支承，目標完成！"
+      }
+    },
+    {
+      "academy": "27",
+      "name": "榫臺先放、偏右第二展點",
+      "plan": [
+        [
+          "collar",
+          0.5
+        ],
+        [
+          "beam",
+          1
+        ],
+        [
+          "gem",
+          1.75
+        ]
+      ],
+      "expected": true,
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "27",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "stack": [
+          {
+            "id": "collar",
+            "x": 0.5
+          },
+          {
+            "id": "beam",
+            "x": 1
+          },
+          {
+            "id": "gem",
+            "x": 1.75
+          }
+        ],
+        "selected": "gem",
+        "previewX": 1.75,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 7,
+            "com": 0.7642857142857142,
+            "contact": [
+              -0.25,
+              1
+            ],
+            "valid": [
+              -0.15,
+              0.9
+            ],
+            "overlap": 1.25,
+            "stable": true,
+            "side": 1
+          },
+          {
+            "layer": 2,
+            "mass": 5,
+            "com": 0.77,
+            "contact": [
+              -0.25,
+              1.25
+            ],
+            "valid": [
+              -0.15,
+              1.15
+            ],
+            "overlap": 1.5,
+            "stable": true,
+            "side": 1
+          },
+          {
+            "layer": 3,
+            "mass": 1,
+            "com": 1.85,
+            "contact": [
+              1.4,
+              2.1
+            ],
+            "valid": [
+              1.5,
+              2
+            ],
+            "overlap": 0.7000000000000002,
+            "stable": true,
+            "side": 1
+          }
+        ],
+        "moves": 3,
+        "feedback": "所有材料都已穩定支承，目標完成！"
+      }
+    },
+    {
+      "academy": "27",
+      "name": "實接未必站穩",
+      "plan": [
+        [
+          "beam",
+          0
+        ],
+        [
+          "collar",
+          1.5
+        ]
+      ],
+      "expected": false,
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "27",
+        "status": "complete",
+        "result": {
+          "success": false
+        },
+        "stack": [
+          {
+            "id": "beam",
+            "x": 0
+          },
+          {
+            "id": "collar",
+            "x": 1.5
+          }
+        ],
+        "selected": "collar",
+        "previewX": 1.5,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 6,
+            "com": 0.25,
+            "contact": [
+              -1,
+              1
+            ],
+            "valid": [
+              -0.9,
+              0.9
+            ],
+            "overlap": 2,
+            "stable": true,
+            "side": 1
+          },
+          {
+            "layer": 2,
+            "mass": 2,
+            "com": 1.75,
+            "contact": [
+              0.75,
+              1.25
+            ],
+            "valid": [
+              0.85,
+              1.15
+            ],
+            "overlap": 0.5,
+            "stable": false,
+            "side": 1
+          }
+        ],
+        "moves": 2,
+        "feedback": "第2層負擔上方總重量 2，重心超出安全支承，塔翻倒了！"
+      }
+    },
+    {
+      "academy": "27",
+      "name": "上層接面站穩但全塔重心翻倒",
+      "plan": [
+        [
+          "beam",
+          -0.25
+        ],
+        [
+          "collar",
+          -1.25
+        ],
+        [
+          "gem",
+          -2
+        ]
+      ],
+      "expected": false,
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "27",
+        "status": "complete",
+        "result": {
+          "success": false
+        },
+        "stack": [
+          {
+            "id": "beam",
+            "x": -0.25
+          },
+          {
+            "id": "collar",
+            "x": -1.25
+          },
+          {
+            "id": "gem",
+            "x": -2
+          }
+        ],
+        "selected": "gem",
+        "previewX": -2,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 7,
+            "com": -0.9857142857142858,
+            "contact": [
+              -1,
+              1
+            ],
+            "valid": [
+              -0.9,
+              0.9
+            ],
+            "overlap": 2,
+            "stable": false,
+            "side": -1
+          },
+          {
+            "layer": 2,
+            "mass": 3,
+            "com": -1.3,
+            "contact": [
+              -1.5,
+              -0.5
+            ],
+            "valid": [
+              -1.4,
+              -0.6
+            ],
+            "overlap": 1,
+            "stable": true,
+            "side": -1
+          },
+          {
+            "layer": 3,
+            "mass": 1,
+            "com": -1.9,
+            "contact": [
+              -2,
+              -1.65
+            ],
+            "valid": [
+              -1.9,
+              -1.75
+            ],
+            "overlap": 0.3500000000000001,
+            "stable": true,
+            "side": -1
+          }
+        ],
+        "moves": 3,
+        "feedback": "第1層負擔上方總重量 7，重心超出安全支承，塔翻倒了！"
+      }
+    },
+    {
+      "academy": "27",
+      "name": "穩定卻未進展框",
+      "plan": [
+        [
+          "beam",
+          0
+        ],
+        [
+          "collar",
+          0
+        ],
+        [
+          "gem",
+          0
+        ]
+      ],
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "27",
+        "status": "active",
+        "result": null,
+        "stack": [
+          {
+            "id": "beam",
+            "x": 0
+          },
+          {
+            "id": "collar",
+            "x": 0
+          },
+          {
+            "id": "gem",
+            "x": 0
+          }
+        ],
+        "selected": null,
+        "previewX": 0,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 7,
+            "com": -0.19999999999999998,
+            "contact": [
+              -1,
+              1
+            ],
+            "valid": [
+              -0.9,
+              0.9
+            ],
+            "overlap": 2,
+            "stable": true,
+            "side": -1
+          },
+          {
+            "layer": 2,
+            "mass": 3,
+            "com": 0.19999999999999998,
+            "contact": [
+              -0.75,
+              0.75
+            ],
+            "valid": [
+              -0.65,
+              0.65
+            ],
+            "overlap": 1.5,
+            "stable": true,
+            "side": 1
+          },
+          {
+            "layer": 3,
+            "mass": 1,
+            "com": 0.1,
+            "contact": [
+              -0.35,
+              0.35
+            ],
+            "valid": [
+              -0.24999999999999997,
+              0.24999999999999997
+            ],
+            "overlap": 0.7,
+            "stable": true,
+            "side": 1
+          }
+        ],
+        "moves": 3,
+        "feedback": "寶石冠沒有落進右側展框；收回材料調整偏心塔。"
+      }
+    },
+    {
+      "academy": "23",
+      "name": "柱先放、覆窗留廊",
+      "plan": [
+        [
+          "pier",
+          0
+        ],
+        [
+          "lintel",
+          -0.25
+        ],
+        [
+          "roof",
+          -0.25
+        ]
+      ],
+      "expected": true,
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "23",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "stack": [
+          {
+            "id": "pier",
+            "x": 0
+          },
+          {
+            "id": "lintel",
+            "x": -0.25
+          },
+          {
+            "id": "roof",
+            "x": -0.25
+          }
+        ],
+        "selected": "roof",
+        "previewX": -0.25,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 9,
+            "com": -0.2222222222222222,
+            "contact": [
+              -0.5,
+              0.5
+            ],
+            "valid": [
+              -0.4,
+              0.4
+            ],
+            "overlap": 1,
+            "stable": true,
+            "side": -1
+          },
+          {
+            "layer": 2,
+            "mass": 6,
+            "com": -0.3333333333333333,
+            "contact": [
+              -0.5,
+              0.5
+            ],
+            "valid": [
+              -0.4,
+              0.4
+            ],
+            "overlap": 1,
+            "stable": true,
+            "side": -1
+          },
+          {
+            "layer": 3,
+            "mass": 2,
+            "com": -1,
+            "contact": [
+              -1.15,
+              0.65
+            ],
+            "valid": [
+              -1.0499999999999998,
+              0.55
+            ],
+            "overlap": 1.7999999999999998,
+            "stable": true,
+            "side": -1
+          }
+        ],
+        "moves": 3,
+        "feedback": "所有材料都已穩定支承，目標完成！"
+      }
+    },
+    {
+      "academy": "23",
+      "name": "梁先放、覆窗留廊",
+      "plan": [
+        [
+          "lintel",
+          -0.25
+        ],
+        [
+          "pier",
+          -0.75
+        ],
+        [
+          "roof",
+          -0.25
+        ]
+      ],
+      "expected": true,
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "23",
+        "status": "complete",
+        "result": {
+          "success": true
+        },
+        "stack": [
+          {
+            "id": "lintel",
+            "x": -0.25
+          },
+          {
+            "id": "pier",
+            "x": -0.75
+          },
+          {
+            "id": "roof",
+            "x": -0.25
+          }
+        ],
+        "selected": "roof",
+        "previewX": -0.25,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 9,
+            "com": -0.4722222222222222,
+            "contact": [
+              -0.9,
+              0.65
+            ],
+            "valid": [
+              -0.8,
+              0.55
+            ],
+            "overlap": 1.55,
+            "stable": true,
+            "side": -1
+          },
+          {
+            "layer": 2,
+            "mass": 5,
+            "com": -0.85,
+            "contact": [
+              -1.15,
+              -0.25
+            ],
+            "valid": [
+              -1.0499999999999998,
+              -0.35
+            ],
+            "overlap": 0.8999999999999999,
+            "stable": true,
+            "side": -1
+          },
+          {
+            "layer": 3,
+            "mass": 2,
+            "com": -1,
+            "contact": [
+              -1.25,
+              -0.25
+            ],
+            "valid": [
+              -1.15,
+              -0.35
+            ],
+            "overlap": 1,
+            "stable": true,
+            "side": -1
+          }
+        ],
+        "moves": 3,
+        "feedback": "所有材料都已穩定支承，目標完成！"
+      }
+    },
+    {
+      "academy": "23",
+      "name": "未接觸模型",
+      "plan": [
+        [
+          "pier",
+          2
+        ]
+      ],
+      "expected": false,
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "23",
+        "status": "complete",
+        "result": {
+          "success": false
+        },
+        "stack": [
+          {
+            "id": "pier",
+            "x": 2
+          }
+        ],
+        "selected": "pier",
+        "previewX": 2,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 3,
+            "com": 2,
+            "contact": [
+              1.5,
+              0.9
+            ],
+            "valid": [
+              1.6,
+              0.8
+            ],
+            "overlap": -0.6,
+            "stable": false,
+            "side": 1
+          }
+        ],
+        "moves": 1,
+        "feedback": "第1層沒碰到支承，塔不能立住！"
+      }
+    },
+    {
+      "academy": "23",
+      "name": "頂層真承重卻壓翻底座",
+      "plan": [
+        [
+          "pier",
+          -0.75
+        ],
+        [
+          "lintel",
+          -1
+        ],
+        [
+          "roof",
+          -1
+        ]
+      ],
+      "expected": false,
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "23",
+        "status": "complete",
+        "result": {
+          "success": false
+        },
+        "stack": [
+          {
+            "id": "pier",
+            "x": -0.75
+          },
+          {
+            "id": "lintel",
+            "x": -1
+          },
+          {
+            "id": "roof",
+            "x": -1
+          }
+        ],
+        "selected": "roof",
+        "previewX": -1,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 9,
+            "com": -0.9722222222222222,
+            "contact": [
+              -0.9,
+              -0.25
+            ],
+            "valid": [
+              -0.8,
+              -0.35
+            ],
+            "overlap": 0.65,
+            "stable": false,
+            "side": -1
+          },
+          {
+            "layer": 2,
+            "mass": 6,
+            "com": -1.0833333333333333,
+            "contact": [
+              -1.25,
+              -0.25
+            ],
+            "valid": [
+              -1.15,
+              -0.35
+            ],
+            "overlap": 1,
+            "stable": true,
+            "side": -1
+          },
+          {
+            "layer": 3,
+            "mass": 2,
+            "com": -1.75,
+            "contact": [
+              -1.9,
+              -0.09999999999999998
+            ],
+            "valid": [
+              -1.7999999999999998,
+              -0.19999999999999998
+            ],
+            "overlap": 1.7999999999999998,
+            "stable": true,
+            "side": -1
+          }
+        ],
+        "moves": 3,
+        "feedback": "第1層負擔上方總重量 9，重心超出安全支承，塔翻倒了！"
+      }
+    },
+    {
+      "academy": "23",
+      "name": "穩定卻堵廊／少窗",
+      "plan": [
+        [
+          "pier",
+          -0.75
+        ],
+        [
+          "lintel",
+          -1
+        ],
+        [
+          "roof",
+          0
+        ]
+      ],
+      "final": {
+        "id": "C44",
+        "versionId": "C44-1",
+        "academyId": "23",
+        "status": "active",
+        "result": null,
+        "stack": [
+          {
+            "id": "pier",
+            "x": -0.75
+          },
+          {
+            "id": "lintel",
+            "x": -1
+          },
+          {
+            "id": "roof",
+            "x": 0
+          }
+        ],
+        "selected": null,
+        "previewX": 0,
+        "checks": [
+          {
+            "layer": 1,
+            "mass": 9,
+            "com": -0.75,
+            "contact": [
+              -0.9,
+              -0.25
+            ],
+            "valid": [
+              -0.8,
+              -0.35
+            ],
+            "overlap": 0.65,
+            "stable": true,
+            "side": -1
+          },
+          {
+            "layer": 2,
+            "mass": 6,
+            "com": -0.75,
+            "contact": [
+              -1.25,
+              -0.25
+            ],
+            "valid": [
+              -1.15,
+              -0.35
+            ],
+            "overlap": 1,
+            "stable": true,
+            "side": 1
+          },
+          {
+            "layer": 3,
+            "mass": 2,
+            "com": -0.75,
+            "contact": [
+              -1.5,
+              -0.09999999999999998
+            ],
+            "valid": [
+              -1.4,
+              -0.19999999999999998
+            ],
+            "overlap": 1.4,
+            "stable": true,
+            "side": 1
+          }
+        ],
+        "moves": 3,
+        "feedback": "廊頂還沒同時遮住兩道金窗位置，調整上層與支承。"
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "academy": "27",
+      "candidates": 5859,
+      "invalid": 4622,
+      "stableComplete": 983,
+      "success": 24,
+      "orders": [
+        "beam,collar,gem",
+        "collar,beam,gem"
+      ],
+      "examples": [
+        [
+          {
+            "id": "beam",
+            "x": 0.25
+          },
+          {
+            "id": "collar",
+            "x": 1
+          },
+          {
+            "id": "gem",
+            "x": 1.5
+          }
+        ],
+        [
+          {
+            "id": "beam",
+            "x": 0.5
+          },
+          {
+            "id": "collar",
+            "x": 1
+          },
+          {
+            "id": "gem",
+            "x": 1.5
+          }
+        ],
+        [
+          {
+            "id": "beam",
+            "x": 0.5
+          },
+          {
+            "id": "collar",
+            "x": 1.25
+          },
+          {
+            "id": "gem",
+            "x": 1.5
+          }
+        ],
+        [
+          {
+            "id": "beam",
+            "x": 0.5
+          },
+          {
+            "id": "collar",
+            "x": 1.25
+          },
+          {
+            "id": "gem",
+            "x": 1.75
+          }
+        ],
+        [
+          {
+            "id": "beam",
+            "x": 0.75
+          },
+          {
+            "id": "collar",
+            "x": 1
+          },
+          {
+            "id": "gem",
+            "x": 1.5
+          }
+        ],
+        [
+          {
+            "id": "beam",
+            "x": 0.75
+          },
+          {
+            "id": "collar",
+            "x": 1.25
+          },
+          {
+            "id": "gem",
+            "x": 1.5
+          }
+        ],
+        [
+          {
+            "id": "beam",
+            "x": 0.75
+          },
+          {
+            "id": "collar",
+            "x": 1.25
+          },
+          {
+            "id": "gem",
+            "x": 1.75
+          }
+        ],
+        [
+          {
+            "id": "beam",
+            "x": 0.75
+          },
+          {
+            "id": "collar",
+            "x": 1.5
+          },
+          {
+            "id": "gem",
+            "x": 1.5
+          }
+        ]
+      ]
+    },
+    {
+      "academy": "23",
+      "candidates": 5565,
+      "invalid": 4357,
+      "stableComplete": 967,
+      "success": 3,
+      "orders": [
+        "pier,lintel,roof",
+        "lintel,pier,roof"
+      ],
+      "examples": [
+        [
+          {
+            "id": "pier",
+            "x": -0.25
+          },
+          {
+            "id": "lintel",
+            "x": -0.25
+          },
+          {
+            "id": "roof",
+            "x": -0.25
+          }
+        ],
+        [
+          {
+            "id": "pier",
+            "x": 0
+          },
+          {
+            "id": "lintel",
+            "x": -0.25
+          },
+          {
+            "id": "roof",
+            "x": -0.25
+          }
+        ],
+        [
+          {
+            "id": "lintel",
+            "x": -0.25
+          },
+          {
+            "id": "pier",
+            "x": -0.75
+          },
+          {
+            "id": "roof",
+            "x": -0.25
+          }
+        ]
+      ]
+    }
+  ]
+}

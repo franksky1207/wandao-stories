@@ -1,0 +1,692 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "academyId": "25",
+      "sample": [
+        0,
+        0,
+        0
+      ],
+      "hiddenValues": 6,
+      "legalQueries": 8,
+      "oneQueryMax": 3,
+      "twoQueryTree": {
+        "query": [
+          1,
+          0,
+          0
+        ],
+        "branches": {
+          "100": {
+            "query": [
+              0,
+              1,
+              0
+            ],
+            "branches": {
+              "010": {
+                "identified": "order-123"
+              },
+              "001": {
+                "identified": "order-132"
+              }
+            }
+          },
+          "010": {
+            "query": [
+              0,
+              1,
+              0
+            ],
+            "branches": {
+              "100": {
+                "identified": "order-213"
+              },
+              "001": {
+                "identified": "order-312"
+              }
+            }
+          },
+          "001": {
+            "query": [
+              0,
+              1,
+              0
+            ],
+            "branches": {
+              "100": {
+                "identified": "order-231"
+              },
+              "010": {
+                "identified": "order-321"
+              }
+            }
+          }
+        }
+      },
+      "branches": [
+        {
+          "hiddenId": "order-123",
+          "queries": [
+            {
+              "input": [
+                1,
+                0,
+                0
+              ],
+              "output": [
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "input": [
+                0,
+                1,
+                0
+              ],
+              "output": [
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "identified": "order-123",
+          "success": true
+        },
+        {
+          "hiddenId": "order-132",
+          "queries": [
+            {
+              "input": [
+                1,
+                0,
+                0
+              ],
+              "output": [
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "input": [
+                0,
+                1,
+                0
+              ],
+              "output": [
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "identified": "order-132",
+          "success": true
+        },
+        {
+          "hiddenId": "order-213",
+          "queries": [
+            {
+              "input": [
+                1,
+                0,
+                0
+              ],
+              "output": [
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "input": [
+                0,
+                1,
+                0
+              ],
+              "output": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "identified": "order-213",
+          "success": true
+        },
+        {
+          "hiddenId": "order-231",
+          "queries": [
+            {
+              "input": [
+                1,
+                0,
+                0
+              ],
+              "output": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "input": [
+                0,
+                1,
+                0
+              ],
+              "output": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "identified": "order-231",
+          "success": true
+        },
+        {
+          "hiddenId": "order-312",
+          "queries": [
+            {
+              "input": [
+                1,
+                0,
+                0
+              ],
+              "output": [
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "input": [
+                0,
+                1,
+                0
+              ],
+              "output": [
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "identified": "order-312",
+          "success": true
+        },
+        {
+          "hiddenId": "order-321",
+          "queries": [
+            {
+              "input": [
+                1,
+                0,
+                0
+              ],
+              "output": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "input": [
+                0,
+                1,
+                0
+              ],
+              "output": [
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "identified": "order-321",
+          "success": true
+        }
+      ],
+      "fixtureSuccess": [
+        [
+          {
+            "kind": "probe",
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "output": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "kind": "probe",
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "output": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "probe",
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "output": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "probe",
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "output": [
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      ],
+      "repeatedQueryFailure": {
+        "records": [
+          {
+            "kind": "sample",
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "output": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "probe",
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "output": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "kind": "probe",
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "output": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "result": {
+          "success": false,
+          "reason": "試送已用完，但回件仍不能唯一確定規則。可重新挑戰同一組試件。",
+          "status": "failure",
+          "outcome": "failure"
+        }
+      }
+    },
+    {
+      "academyId": "29",
+      "sample": [
+        0,
+        0,
+        0
+      ],
+      "hiddenValues": 6,
+      "legalQueries": 8,
+      "oneQueryMax": 4,
+      "twoQueryTree": {
+        "query": [
+          1,
+          1,
+          0
+        ],
+        "branches": {
+          "100": {
+            "identified": "fold-12"
+          },
+          "110": {
+            "query": [
+              0,
+              0,
+              1
+            ],
+            "branches": {
+              "101": {
+                "identified": "fold-31"
+              },
+              "011": {
+                "identified": "fold-32"
+              }
+            }
+          },
+          "111": {
+            "query": [
+              1,
+              0,
+              0
+            ],
+            "branches": {
+              "100": {
+                "identified": "fold-23"
+              },
+              "101": {
+                "identified": "fold-13"
+              }
+            }
+          },
+          "010": {
+            "identified": "fold-21"
+          }
+        }
+      },
+      "branches": [
+        {
+          "hiddenId": "fold-12",
+          "queries": [
+            {
+              "input": [
+                1,
+                1,
+                0
+              ],
+              "output": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "identified": "fold-12",
+          "success": true
+        },
+        {
+          "hiddenId": "fold-13",
+          "queries": [
+            {
+              "input": [
+                1,
+                1,
+                0
+              ],
+              "output": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "input": [
+                1,
+                0,
+                0
+              ],
+              "output": [
+                1,
+                0,
+                1
+              ]
+            }
+          ],
+          "identified": "fold-13",
+          "success": true
+        },
+        {
+          "hiddenId": "fold-21",
+          "queries": [
+            {
+              "input": [
+                1,
+                1,
+                0
+              ],
+              "output": [
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "identified": "fold-21",
+          "success": true
+        },
+        {
+          "hiddenId": "fold-23",
+          "queries": [
+            {
+              "input": [
+                1,
+                1,
+                0
+              ],
+              "output": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "input": [
+                1,
+                0,
+                0
+              ],
+              "output": [
+                1,
+                0,
+                0
+              ]
+            }
+          ],
+          "identified": "fold-23",
+          "success": true
+        },
+        {
+          "hiddenId": "fold-31",
+          "queries": [
+            {
+              "input": [
+                1,
+                1,
+                0
+              ],
+              "output": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "input": [
+                0,
+                0,
+                1
+              ],
+              "output": [
+                1,
+                0,
+                1
+              ]
+            }
+          ],
+          "identified": "fold-31",
+          "success": true
+        },
+        {
+          "hiddenId": "fold-32",
+          "queries": [
+            {
+              "input": [
+                1,
+                1,
+                0
+              ],
+              "output": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "input": [
+                0,
+                0,
+                1
+              ],
+              "output": [
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "identified": "fold-32",
+          "success": true
+        }
+      ],
+      "fixtureSuccess": [
+        [
+          {
+            "kind": "probe",
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "output": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "probe",
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "output": [
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "probe",
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "output": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "probe",
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "output": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      "repeatedQueryFailure": {
+        "records": [
+          {
+            "kind": "sample",
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "output": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "probe",
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "output": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "probe",
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "output": [
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "result": {
+          "success": false,
+          "reason": "試送已用完，但回件仍不能唯一確定規則。可重新挑戰同一組試件。",
+          "status": "failure",
+          "outcome": "failure"
+        }
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const arg=k=>process.argv.find(x=>x.startsWith('--'+k+'='))?.slice(k.length+3);
 const base=arg('base')||'http://127.0.0.1:8765/web/development-center/';
 const out=arg('out')||'/tmp/batch1-browser'; const publicMode=arg('public')==='true',quick=arg('quick')==='true';const expected=arg('sha');
+const selectedIds=arg('ids')?.split(',').filter(Boolean),allThemes=arg('all-themes')==='true',skipQuiz=arg('skip-quiz')==='true';
 (async()=>{
  fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage',...(process.env.CHROME_SINGLE==='1'?['--no-zygote','--single-process']:[]),...(publicMode?['--ignore-certificate-errors']:[])],...(process.env.CHROME_PROXY?{proxy:{server:process.env.CHROME_PROXY,bypass:'127.0.0.1,localhost'}}:{})});
  const p=await browser.newPage(),checks=[],errors=[],bad=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico')&&!r.url().endsWith('release-info.json'))bad.push([r.status(),r.url()])});
@@ -11,13 +12,47 @@ const out=arg('out')||'/tmp/batch1-browser'; const publicMode=arg('public')==='t
  const st=()=>p.evaluate(()=>window.WandaoDevelopmentCenter.getInteraction());
  const click=sel=>p.locator(sel).click();
  const snap=async n=>{await p.locator('#interaction-workshop img').evaluateAll(es=>Promise.allSettled(es.map(e=>e.decode())));await p.waitForTimeout(100);await p.screenshot({path:path.join(out,n+'.png'),animations:'disabled'});};
+ // One genuine player action for every published 1R-A/B theme; no solver, no state mutation.
+ const newSelectors={
+  C31:'.ia-action:not([aria-pressed=true]):enabled',
+  C32:'[data-part]:not([aria-pressed=true]):not([data-incompatible=true]):enabled',
+  C37:'[data-act=move]:enabled,[data-act=turn]:enabled,[data-act=config]:not([aria-pressed=true]):enabled,[data-act=step]:enabled',
+  C38:'[data-act=pull]:enabled,[data-act=edge]:enabled',
+  C40:'[data-action=move]:enabled',
+  C42:'[data-action=fold]:not([data-value="0"]):enabled',
+  C44:'[data-stack-act=move]:enabled,[data-stack-act=select]:not([aria-pressed=true]):enabled',
+  C57:'[data-probe-slot]:enabled',
+  C66:'[data-act=wait]:enabled'
+ };
+ const actualState=(id,g)=>{
+  if(id==='C31')return g.plan;
+  if(id==='C32')return g.parts??g.machines;
+  if(id==='C40')return [g.station,g.spent];
+  if(id==='C42')return g.racks?.map(r=>r.angles);
+  if(id==='C44')return [g.previewX,g.selected,g.stack];
+  // Keep complete rule state; omit text-only and display/terminal metadata.
+  return JSON.parse(JSON.stringify(g,(k,v)=>/^(feedback|notes|message|last|status|result|kind|disposed|finished)$/i.test(k)?undefined:v));
+ };
+ async function realOperation(id,label,v,aid){
+  const sel=newSelectors[id];if(!sel)return;
+  let changed=false,attempted=0;
+  for(let i=0;i<Math.min(15,await p.locator('.iw-game-mount').locator(sel).count());i++){
+   const control=p.locator('.iw-game-mount').locator(sel).nth(i);
+   if(!await control.isVisible()||!await control.isEnabled())continue;
+   const before=JSON.stringify(actualState(id,(await st()).game));await control.click();attempted++;
+   await p.waitForTimeout(id==='C42'?150:40);
+   const after=JSON.stringify(actualState(id,(await st()).game));
+   if(before!==after&&after!==undefined){changed=true;break;}
+  }
+  ck(label+' '+id+' '+v+' '+aid+' actual UI state transition',changed,{attempted});
+ }
  try{
   for(const [label,width,height] of (publicMode||quick?[['portrait',390,844]]:[['desktop',1366,900],['portrait',390,844],['landscape',844,390]])){
    await p.setViewportSize({width,height});await p.goto(base+'#interaction');await p.reload();
    await p.locator('[data-action=start]').waitFor({timeout:45000});ck(label+' roster 71/158',(await st()).rosterCount===71&&(await st()).versionCount===158);
    if(expected)ck(label+' source SHA',(await p.evaluate(()=>window.WandaoDevelopmentCenter.getRelease())).sourceCommit===expected);
    // Operate both legal academies and ensure four options at actual layout.
-   for(const aid of ['01','02']){
+   for(const aid of (skipQuiz?[]:['01','02'])){
     await click('.iw-picker [data-academy="'+aid+'"]');await click('[data-action=start]');
     let q=(await st()).session;ck(label+' Q '+aid+' ten unique',q.questions.length===10&&new Set(q.questions.map(x=>x.id)).size===10&&q.context.academyId===aid);
     // Advance to a diagram when it exists; answer real questions.
@@ -32,7 +67,9 @@ const out=arg('out')||'/tmp/batch1-browser'; const publicMode=arg('public')==='t
    // replay tests and specialist browser checks validate complete game-specific paths.
    ck(label+' three types',await p.locator('.iw-tab').count()===3&&await p.locator('[data-kind=participation]').count()===0);
    const kind='challenge';await click('[data-kind='+kind+']');
-   const ids=await p.locator('.iw-picker [data-game]').evaluateAll(es=>es.map(e=>e.dataset.game));
+   const available=await p.locator('.iw-picker [data-game]').evaluateAll(es=>es.map(e=>e.dataset.game));
+   const ids=selectedIds??available;
+   ck(label+' requested cores registered',ids.every(id=>available.includes(id)),{ids,available});
    for(const unused of [0]){
     await click('[data-kind='+kind+']');
     for(const id of ids){
@@ -41,10 +78,11 @@ const out=arg('out')||'/tmp/batch1-browser'; const publicMode=arg('public')==='t
      for(const v of variants){
        await click('.iw-picker [data-version='+v+']');const academies=await p.locator('.iw-picker [data-academy]').evaluateAll(es=>es.map(e=>e.dataset.academy));
        // Every descriptor version, at least one theme; desktop all themes.
-       for(const aid of ((publicMode||label==='desktop')?academies:academies.slice(0,1))){
+       for(const aid of ((publicMode||allThemes||label==='desktop')?academies:academies.slice(0,1))){
         await click('.iw-picker [data-academy="'+aid+'"]');s=await st();ck(label+' '+id+' '+v+' '+aid+' live selection',s.gameId===id&&s.versionId===v&&s.academyId===aid&&s.game!==null);
         ck(label+' '+id+' each theme guide present',await p.locator('.iw-player-guide summary').count()===1);
         const dim=await p.evaluate(()=>({view:innerWidth,scroll:document.documentElement.scrollWidth,board:document.querySelector('.iw-game-mount').getBoundingClientRect().width}));ck(label+' '+id+' layout',dim.scroll<=width&&dim.board>100,dim);
+        if((publicMode||selectedIds)&&newSelectors[id])await realOperation(id,label,v,aid);
         if(aid===academies[0]&&v===variants[0]){
           await snap(label+'-'+id+'-'+v);
           const scope=p.locator('.iw-game-mount');
