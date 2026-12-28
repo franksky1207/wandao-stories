@@ -1,0 +1,2558 @@
+[
+  {
+    "key": "C55-1:01",
+    "win": {
+      "key": "C55-1:01",
+      "actions": [
+        {
+          "type": "card",
+          "card": "R3"
+        },
+        {
+          "type": "card",
+          "card": "B2"
+        },
+        {
+          "type": "card",
+          "card": "R1"
+        }
+      ],
+      "final": {
+        "own": [],
+        "enemy": [],
+        "leader": "you",
+        "lead": null,
+        "tricks": [
+          {
+            "leader": "you",
+            "you": "R3",
+            "enemy": "R2",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "B2",
+            "enemy": "B1",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "R1",
+            "enemy": "B3",
+            "winner": "you",
+            "reason": "沒有跟同色，也沒有以王牌壓過先手，先出牌的人贏。"
+          }
+        ],
+        "youWins": 3,
+        "enemyWins": 0,
+        "moves": 3,
+        "status": "complete",
+        "type": "ok",
+        "feedback": "成功！全 3 墩結束，你贏 3 墩，達到至少 3 墩目標。",
+        "result": {
+          "success": true,
+          "own": 3,
+          "enemy": 0
+        }
+      },
+      "allPathSuccess": 2,
+      "allPathFailure": 3
+    },
+    "loss": {
+      "key": "C55-1:01",
+      "actions": [
+        {
+          "type": "card",
+          "card": "R3"
+        },
+        {
+          "type": "card",
+          "card": "R1"
+        },
+        {
+          "type": "card",
+          "card": "B2"
+        }
+      ],
+      "final": {
+        "own": [],
+        "enemy": [],
+        "leader": "enemy",
+        "lead": null,
+        "tricks": [
+          {
+            "leader": "you",
+            "you": "R3",
+            "enemy": "R2",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "R1",
+            "enemy": "B1",
+            "winner": "you",
+            "reason": "沒有跟同色，也沒有以王牌壓過先手，先出牌的人贏。"
+          },
+          {
+            "leader": "you",
+            "you": "B2",
+            "enemy": "B3",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          }
+        ],
+        "youWins": 2,
+        "enemyWins": 1,
+        "moves": 3,
+        "status": "complete",
+        "type": "error",
+        "feedback": "失敗：全 3 墩結束，你只贏 2 墩，還差 1 墩。可免費重試。",
+        "result": {
+          "success": false,
+          "own": 2,
+          "enemy": 1
+        }
+      },
+      "allPathSuccess": 2,
+      "allPathFailure": 3
+    }
+  },
+  {
+    "key": "C55-1:37",
+    "win": {
+      "key": "C55-1:37",
+      "actions": [
+        {
+          "type": "card",
+          "card": "B3"
+        },
+        {
+          "type": "card",
+          "card": "B5"
+        },
+        {
+          "type": "card",
+          "card": "R4"
+        },
+        {
+          "type": "card",
+          "card": "R1"
+        }
+      ],
+      "final": {
+        "own": [],
+        "enemy": [],
+        "leader": "enemy",
+        "lead": null,
+        "tricks": [
+          {
+            "leader": "you",
+            "you": "B3",
+            "enemy": "B2",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "B5",
+            "enemy": "B4",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "R4",
+            "enemy": "R2",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "R1",
+            "enemy": "R5",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          }
+        ],
+        "youWins": 3,
+        "enemyWins": 1,
+        "moves": 4,
+        "status": "complete",
+        "type": "ok",
+        "feedback": "成功！全 4 墩結束，你贏 3 墩，達到至少 3 墩目標。",
+        "result": {
+          "success": true,
+          "own": 3,
+          "enemy": 1
+        }
+      },
+      "allPathSuccess": 6,
+      "allPathFailure": 14
+    },
+    "loss": {
+      "key": "C55-1:37",
+      "actions": [
+        {
+          "type": "card",
+          "card": "R1"
+        },
+        {
+          "type": "card",
+          "card": "B5"
+        },
+        {
+          "type": "card",
+          "card": "B3"
+        },
+        {
+          "type": "card",
+          "card": "R4"
+        }
+      ],
+      "final": {
+        "own": [],
+        "enemy": [],
+        "leader": "enemy",
+        "lead": null,
+        "tricks": [
+          {
+            "leader": "you",
+            "you": "R1",
+            "enemy": "R2",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "enemy",
+            "you": "B5",
+            "enemy": "B2",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "B3",
+            "enemy": "B4",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "enemy",
+            "you": "R4",
+            "enemy": "R5",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          }
+        ],
+        "youWins": 1,
+        "enemyWins": 3,
+        "moves": 4,
+        "status": "complete",
+        "type": "error",
+        "feedback": "失敗：全 4 墩結束，你只贏 1 墩，還差 2 墩。可免費重試。",
+        "result": {
+          "success": false,
+          "own": 1,
+          "enemy": 3
+        }
+      },
+      "allPathSuccess": 6,
+      "allPathFailure": 14
+    }
+  },
+  {
+    "key": "C55-2:01",
+    "win": {
+      "key": "C55-2:01",
+      "actions": [
+        {
+          "type": "card",
+          "card": "R1"
+        },
+        {
+          "type": "card",
+          "card": "G1"
+        },
+        {
+          "type": "card",
+          "card": "R2"
+        }
+      ],
+      "final": {
+        "own": [],
+        "enemy": [],
+        "leader": "you",
+        "lead": null,
+        "tricks": [
+          {
+            "leader": "you",
+            "you": "R1",
+            "enemy": "R3",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "enemy",
+            "you": "G1",
+            "enemy": "B1",
+            "winner": "you",
+            "reason": "不同花色時，金王牌贏非金牌。"
+          },
+          {
+            "leader": "you",
+            "you": "R2",
+            "enemy": "B3",
+            "winner": "you",
+            "reason": "沒有跟同色，也沒有以王牌壓過先手，先出牌的人贏。"
+          }
+        ],
+        "youWins": 2,
+        "enemyWins": 1,
+        "moves": 3,
+        "status": "complete",
+        "type": "ok",
+        "feedback": "成功！全 3 墩結束，你贏 2 墩，達到至少 2 墩目標。",
+        "result": {
+          "success": true,
+          "own": 2,
+          "enemy": 1
+        }
+      },
+      "allPathSuccess": 2,
+      "allPathFailure": 4
+    },
+    "loss": {
+      "key": "C55-2:01",
+      "actions": [
+        {
+          "type": "card",
+          "card": "R1"
+        },
+        {
+          "type": "card",
+          "card": "R2"
+        },
+        {
+          "type": "card",
+          "card": "G1"
+        }
+      ],
+      "final": {
+        "own": [],
+        "enemy": [],
+        "leader": "you",
+        "lead": null,
+        "tricks": [
+          {
+            "leader": "you",
+            "you": "R1",
+            "enemy": "R3",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "enemy",
+            "you": "R2",
+            "enemy": "B1",
+            "winner": "enemy",
+            "reason": "沒有跟同色，也沒有以王牌壓過先手，先出牌的人贏。"
+          },
+          {
+            "leader": "enemy",
+            "you": "G1",
+            "enemy": "B3",
+            "winner": "you",
+            "reason": "不同花色時，金王牌贏非金牌。"
+          }
+        ],
+        "youWins": 1,
+        "enemyWins": 2,
+        "moves": 3,
+        "status": "complete",
+        "type": "error",
+        "feedback": "失敗：全 3 墩結束，你只贏 1 墩，還差 1 墩。可免費重試。",
+        "result": {
+          "success": false,
+          "own": 1,
+          "enemy": 2
+        }
+      },
+      "allPathSuccess": 2,
+      "allPathFailure": 4
+    }
+  },
+  {
+    "key": "C55-2:37",
+    "win": {
+      "key": "C55-2:37",
+      "actions": [
+        {
+          "type": "card",
+          "card": "R5"
+        },
+        {
+          "type": "card",
+          "card": "G5"
+        },
+        {
+          "type": "card",
+          "card": "B4"
+        },
+        {
+          "type": "card",
+          "card": "G2"
+        }
+      ],
+      "final": {
+        "own": [],
+        "enemy": [],
+        "leader": "you",
+        "lead": null,
+        "tricks": [
+          {
+            "leader": "you",
+            "you": "R5",
+            "enemy": "R2",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "G5",
+            "enemy": "G4",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "B4",
+            "enemy": "B5",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "enemy",
+            "you": "G2",
+            "enemy": "R3",
+            "winner": "you",
+            "reason": "不同花色時，金王牌贏非金牌。"
+          }
+        ],
+        "youWins": 3,
+        "enemyWins": 1,
+        "moves": 4,
+        "status": "complete",
+        "type": "ok",
+        "feedback": "成功！全 4 墩結束，你贏 3 墩，達到至少 3 墩目標。",
+        "result": {
+          "success": true,
+          "own": 3,
+          "enemy": 1
+        }
+      },
+      "allPathSuccess": 9,
+      "allPathFailure": 6
+    },
+    "loss": {
+      "key": "C55-2:37",
+      "actions": [
+        {
+          "type": "card",
+          "card": "R5"
+        },
+        {
+          "type": "card",
+          "card": "G2"
+        },
+        {
+          "type": "card",
+          "card": "G5"
+        },
+        {
+          "type": "card",
+          "card": "B4"
+        }
+      ],
+      "final": {
+        "own": [],
+        "enemy": [],
+        "leader": "enemy",
+        "lead": null,
+        "tricks": [
+          {
+            "leader": "you",
+            "you": "R5",
+            "enemy": "R2",
+            "winner": "you",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "you",
+            "you": "G2",
+            "enemy": "G4",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          },
+          {
+            "leader": "enemy",
+            "you": "G5",
+            "enemy": "R3",
+            "winner": "you",
+            "reason": "不同花色時，金王牌贏非金牌。"
+          },
+          {
+            "leader": "you",
+            "you": "B4",
+            "enemy": "B5",
+            "winner": "enemy",
+            "reason": "同花色比點數，較大者贏。"
+          }
+        ],
+        "youWins": 2,
+        "enemyWins": 2,
+        "moves": 4,
+        "status": "complete",
+        "type": "error",
+        "feedback": "失敗：全 4 墩結束，你只贏 2 墩，還差 1 墩。可免費重試。",
+        "result": {
+          "success": false,
+          "own": 2,
+          "enemy": 2
+        }
+      },
+      "allPathSuccess": 9,
+      "allPathFailure": 6
+    }
+  },
+  {
+    "key": "C56-1:01",
+    "win": {
+      "key": "C56-1:01",
+      "actions": [
+        {
+          "type": "pit",
+          "i": 1
+        },
+        {
+          "type": "pit",
+          "i": 2
+        }
+      ],
+      "final": {
+        "counts": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "total": 3,
+        "moves": 2,
+        "history": [
+          {
+            "from": 1,
+            "counts": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "path": [
+              2,
+              3
+            ],
+            "last": 3,
+            "prior": 0,
+            "taken": 2,
+            "capture": null
+          },
+          {
+            "from": 2,
+            "counts": [
+              1,
+              0,
+              0,
+              2
+            ],
+            "path": [
+              3
+            ],
+            "last": 3,
+            "prior": 1,
+            "taken": 1,
+            "capture": null
+          }
+        ],
+        "path": [
+          3
+        ],
+        "last": 3,
+        "capture": null,
+        "capturedTotal": 0,
+        "status": "complete",
+        "type": "ok",
+        "feedback": "從 C 坑拿起 1 珠，逐坑撒完。末珠落在 收集槽。 成功！槽內 2 珠，達 2 珠。",
+        "prior": 1,
+        "taken": 1,
+        "result": {
+          "success": true
+        }
+      },
+      "allPathSuccess": 1,
+      "allPathFailure": 2
+    },
+    "loss": {
+      "key": "C56-1:01",
+      "actions": [
+        {
+          "type": "pit",
+          "i": 0
+        },
+        {
+          "type": "pit",
+          "i": 1
+        }
+      ],
+      "final": {
+        "counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "total": 3,
+        "moves": 2,
+        "history": [
+          {
+            "from": 0,
+            "counts": [
+              0,
+              3,
+              0,
+              0
+            ],
+            "path": [
+              1
+            ],
+            "last": 1,
+            "prior": 2,
+            "taken": 1,
+            "capture": null
+          },
+          {
+            "from": 1,
+            "counts": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "path": [
+              2,
+              3,
+              0
+            ],
+            "last": 0,
+            "prior": 0,
+            "taken": 3,
+            "capture": null
+          }
+        ],
+        "path": [
+          2,
+          3,
+          0
+        ],
+        "last": 0,
+        "capture": null,
+        "capturedTotal": 0,
+        "status": "complete",
+        "type": "error",
+        "feedback": "從 B 坑拿起 3 珠，逐坑撒完。末珠落在 A。 失敗：手數已用完，槽內 1／2 珠。可免費重試。",
+        "prior": 0,
+        "taken": 3,
+        "result": {
+          "success": false
+        }
+      },
+      "allPathSuccess": 1,
+      "allPathFailure": 2
+    }
+  },
+  {
+    "key": "C56-1:12",
+    "win": {
+      "key": "C56-1:12",
+      "actions": [
+        {
+          "type": "pit",
+          "i": 2
+        },
+        {
+          "type": "pit",
+          "i": 3
+        },
+        {
+          "type": "pit",
+          "i": 1
+        }
+      ],
+      "final": {
+        "counts": [
+          1,
+          0,
+          1,
+          1,
+          3
+        ],
+        "total": 6,
+        "moves": 3,
+        "history": [
+          {
+            "from": 2,
+            "counts": [
+              0,
+              2,
+              0,
+              3,
+              1
+            ],
+            "path": [
+              3,
+              4
+            ],
+            "last": 4,
+            "prior": 0,
+            "taken": 2,
+            "capture": null
+          },
+          {
+            "from": 3,
+            "counts": [
+              1,
+              3,
+              0,
+              0,
+              2
+            ],
+            "path": [
+              4,
+              0,
+              1
+            ],
+            "last": 1,
+            "prior": 2,
+            "taken": 3,
+            "capture": null
+          },
+          {
+            "from": 1,
+            "counts": [
+              1,
+              0,
+              1,
+              1,
+              3
+            ],
+            "path": [
+              2,
+              3,
+              4
+            ],
+            "last": 4,
+            "prior": 2,
+            "taken": 3,
+            "capture": null
+          }
+        ],
+        "path": [
+          2,
+          3,
+          4
+        ],
+        "last": 4,
+        "capture": null,
+        "capturedTotal": 0,
+        "status": "complete",
+        "type": "ok",
+        "feedback": "從 B 坑拿起 3 珠，逐坑撒完。末珠落在 收集槽。 成功！槽內 3 珠，達 3 珠。",
+        "prior": 2,
+        "taken": 3,
+        "result": {
+          "success": true
+        }
+      },
+      "allPathSuccess": 2,
+      "allPathFailure": 15
+    },
+    "loss": {
+      "key": "C56-1:12",
+      "actions": [
+        {
+          "type": "pit",
+          "i": 1
+        },
+        {
+          "type": "pit",
+          "i": 2
+        },
+        {
+          "type": "pit",
+          "i": 0
+        }
+      ],
+      "final": {
+        "counts": [
+          0,
+          1,
+          0,
+          4,
+          1
+        ],
+        "total": 6,
+        "moves": 3,
+        "history": [
+          {
+            "from": 1,
+            "counts": [
+              0,
+              0,
+              3,
+              3,
+              0
+            ],
+            "path": [
+              2,
+              3
+            ],
+            "last": 3,
+            "prior": 2,
+            "taken": 2,
+            "capture": null
+          },
+          {
+            "from": 2,
+            "counts": [
+              1,
+              0,
+              0,
+              4,
+              1
+            ],
+            "path": [
+              3,
+              4,
+              0
+            ],
+            "last": 0,
+            "prior": 0,
+            "taken": 3,
+            "capture": null
+          },
+          {
+            "from": 0,
+            "counts": [
+              0,
+              1,
+              0,
+              4,
+              1
+            ],
+            "path": [
+              1
+            ],
+            "last": 1,
+            "prior": 0,
+            "taken": 1,
+            "capture": null
+          }
+        ],
+        "path": [
+          1
+        ],
+        "last": 1,
+        "capture": null,
+        "capturedTotal": 0,
+        "status": "complete",
+        "type": "error",
+        "feedback": "從 A 坑拿起 1 珠，逐坑撒完。末珠落在 B。 失敗：手數已用完，槽內 1／3 珠。可免費重試。",
+        "prior": 0,
+        "taken": 1,
+        "result": {
+          "success": false
+        }
+      },
+      "allPathSuccess": 2,
+      "allPathFailure": 15
+    }
+  },
+  {
+    "key": "C56-2:01",
+    "win": {
+      "key": "C56-2:01",
+      "actions": [
+        {
+          "type": "pit",
+          "i": 0
+        }
+      ],
+      "final": {
+        "counts": [
+          0,
+          0,
+          2,
+          3,
+          1,
+          0,
+          1
+        ],
+        "total": 7,
+        "moves": 1,
+        "history": [
+          {
+            "from": 0,
+            "counts": [
+              0,
+              0,
+              2,
+              3,
+              1,
+              0,
+              1
+            ],
+            "path": [
+              1
+            ],
+            "last": 1,
+            "prior": 0,
+            "taken": 1,
+            "capture": {
+              "last": 1,
+              "opposite": 5,
+              "amount": 3,
+              "oppositeBefore": 2
+            }
+          }
+        ],
+        "path": [
+          1
+        ],
+        "last": 1,
+        "capture": {
+          "last": 1,
+          "opposite": 5,
+          "amount": 3,
+          "oppositeBefore": 2
+        },
+        "capturedTotal": 3,
+        "status": "complete",
+        "type": "ok",
+        "feedback": "從 A 坑拿起 1 珠，逐坑撒完。末珠落在 B。 末珠落入原本空的己坑且對面有 2 珠，連同末珠收進槽 3 珠。 成功！槽內 3 珠，達 3 珠且已實際捕籌。",
+        "prior": 0,
+        "taken": 1,
+        "result": {
+          "success": true
+        }
+      },
+      "allPathSuccess": 1,
+      "allPathFailure": 1
+    },
+    "loss": {
+      "key": "C56-2:01",
+      "actions": [
+        {
+          "type": "pit",
+          "i": 2
+        }
+      ],
+      "final": {
+        "counts": [
+          1,
+          0,
+          0,
+          1,
+          2,
+          2,
+          1
+        ],
+        "total": 7,
+        "moves": 1,
+        "history": [
+          {
+            "from": 2,
+            "counts": [
+              1,
+              0,
+              0,
+              1,
+              2,
+              2,
+              1
+            ],
+            "path": [
+              3,
+              4
+            ],
+            "last": 4,
+            "prior": 1,
+            "taken": 2,
+            "capture": null
+          }
+        ],
+        "path": [
+          3,
+          4
+        ],
+        "last": 4,
+        "capture": null,
+        "capturedTotal": 0,
+        "status": "complete",
+        "type": "error",
+        "feedback": "從 C 坑拿起 2 珠，逐坑撒完。末珠落在 D。末珠沒有落入空己坑，這手不捕籌。 失敗：手數已用完，槽內 1／3 珠，尚未觸發捕籌。可免費重試。",
+        "prior": 1,
+        "taken": 2,
+        "result": {
+          "success": false
+        }
+      },
+      "allPathSuccess": 1,
+      "allPathFailure": 1
+    }
+  },
+  {
+    "key": "C56-2:12",
+    "win": {
+      "key": "C56-2:12",
+      "actions": [
+        {
+          "type": "pit",
+          "i": 1
+        },
+        {
+          "type": "pit",
+          "i": 0
+        }
+      ],
+      "final": {
+        "counts": [
+          0,
+          0,
+          2,
+          4,
+          2,
+          0,
+          1
+        ],
+        "total": 9,
+        "moves": 2,
+        "history": [
+          {
+            "from": 1,
+            "counts": [
+              1,
+              0,
+              2,
+              0,
+              2,
+              3,
+              1
+            ],
+            "path": [
+              2
+            ],
+            "last": 2,
+            "prior": 1,
+            "taken": 1,
+            "capture": null
+          },
+          {
+            "from": 0,
+            "counts": [
+              0,
+              0,
+              2,
+              4,
+              2,
+              0,
+              1
+            ],
+            "path": [
+              1
+            ],
+            "last": 1,
+            "prior": 0,
+            "taken": 1,
+            "capture": {
+              "last": 1,
+              "opposite": 5,
+              "amount": 4,
+              "oppositeBefore": 3
+            }
+          }
+        ],
+        "path": [
+          1
+        ],
+        "last": 1,
+        "capture": {
+          "last": 1,
+          "opposite": 5,
+          "amount": 4,
+          "oppositeBefore": 3
+        },
+        "capturedTotal": 4,
+        "status": "complete",
+        "type": "ok",
+        "feedback": "從 A 坑拿起 1 珠，逐坑撒完。末珠落在 B。 末珠落入原本空的己坑且對面有 3 珠，連同末珠收進槽 4 珠。 成功！槽內 4 珠，達 4 珠且已實際捕籌。",
+        "prior": 0,
+        "taken": 1,
+        "result": {
+          "success": true
+        }
+      },
+      "allPathSuccess": 2,
+      "allPathFailure": 4
+    },
+    "loss": {
+      "key": "C56-2:12",
+      "actions": [
+        {
+          "type": "pit",
+          "i": 0
+        },
+        {
+          "type": "pit",
+          "i": 1
+        }
+      ],
+      "final": {
+        "counts": [
+          0,
+          0,
+          2,
+          1,
+          2,
+          3,
+          1
+        ],
+        "total": 9,
+        "moves": 2,
+        "history": [
+          {
+            "from": 0,
+            "counts": [
+              0,
+              2,
+              1,
+              0,
+              2,
+              3,
+              1
+            ],
+            "path": [
+              1
+            ],
+            "last": 1,
+            "prior": 1,
+            "taken": 1,
+            "capture": null
+          },
+          {
+            "from": 1,
+            "counts": [
+              0,
+              0,
+              2,
+              1,
+              2,
+              3,
+              1
+            ],
+            "path": [
+              2,
+              3
+            ],
+            "last": 3,
+            "prior": 0,
+            "taken": 2,
+            "capture": null
+          }
+        ],
+        "path": [
+          2,
+          3
+        ],
+        "last": 3,
+        "capture": null,
+        "capturedTotal": 0,
+        "status": "complete",
+        "type": "error",
+        "feedback": "從 B 坑拿起 2 珠，逐坑撒完。末珠落在 收集槽。末珠沒有落入空己坑，這手不捕籌。 失敗：手數已用完，槽內 1／4 珠，尚未觸發捕籌。可免費重試。",
+        "prior": 0,
+        "taken": 2,
+        "result": {
+          "success": false
+        }
+      },
+      "allPathSuccess": 2,
+      "allPathFailure": 4
+    }
+  },
+  {
+    "key": "C63-1:01",
+    "win": {
+      "key": "C63-1:01",
+      "actions": [
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 2
+        },
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 2
+        }
+      ],
+      "final": {
+        "piles": [
+          0
+        ],
+        "selected": 0,
+        "moves": 3,
+        "history": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              6
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              5
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              3
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              2
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "ok",
+        "feedback": "成功！你取走最後 2 珠，所有堆都空了。",
+        "result": {
+          "success": true
+        }
+      },
+      "opponentChecks": [
+        {
+          "pile": 0,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 0,
+          "amount": 1,
+          "winning": false
+        }
+      ]
+    },
+    "loss": {
+      "key": "C63-1:01",
+      "actions": [
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 2
+        },
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 1
+        }
+      ],
+      "final": {
+        "piles": [
+          0
+        ],
+        "selected": 0,
+        "moves": 2,
+        "history": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              5
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              3
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              2
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              2
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "error",
+        "feedback": "你從第 1 堆取 1 珠。 對手從第 1 堆取 2 珠。 失敗：對手拿走了最後的珠子。可以免費重試同一盤。",
+        "result": {
+          "success": false
+        }
+      },
+      "opponentChecks": [
+        {
+          "pile": 0,
+          "amount": 2,
+          "winning": true
+        },
+        {
+          "pile": 0,
+          "amount": 2,
+          "winning": true
+        }
+      ]
+    }
+  },
+  {
+    "key": "C63-1:37",
+    "win": {
+      "key": "C63-1:37",
+      "actions": [
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 2
+        },
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 2
+        },
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 2
+        }
+      ],
+      "final": {
+        "piles": [
+          0
+        ],
+        "selected": 0,
+        "moves": 4,
+        "history": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              9
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              8
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              6
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              5
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              3
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              2
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "ok",
+        "feedback": "成功！你取走最後 2 珠，所有堆都空了。",
+        "result": {
+          "success": true
+        }
+      },
+      "opponentChecks": [
+        {
+          "pile": 0,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 0,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 0,
+          "amount": 1,
+          "winning": false
+        }
+      ]
+    },
+    "loss": {
+      "key": "C63-1:37",
+      "actions": [
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 2
+        },
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 1
+        }
+      ],
+      "final": {
+        "piles": [
+          0
+        ],
+        "selected": 0,
+        "moves": 3,
+        "history": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              8
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              6
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              5
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              3
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              2
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              2
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "error",
+        "feedback": "你從第 1 堆取 1 珠。 對手從第 1 堆取 2 珠。 失敗：對手拿走了最後的珠子。可以免費重試同一盤。",
+        "result": {
+          "success": false
+        }
+      },
+      "opponentChecks": [
+        {
+          "pile": 0,
+          "amount": 2,
+          "winning": true
+        },
+        {
+          "pile": 0,
+          "amount": 2,
+          "winning": true
+        },
+        {
+          "pile": 0,
+          "amount": 2,
+          "winning": true
+        }
+      ]
+    }
+  },
+  {
+    "key": "C63-2:01",
+    "win": {
+      "key": "C63-2:01",
+      "actions": [
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 2
+        },
+        {
+          "type": "take",
+          "amount": 3
+        },
+        {
+          "type": "select",
+          "pile": 3
+        },
+        {
+          "type": "take",
+          "amount": 1
+        }
+      ],
+      "final": {
+        "piles": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "selected": 3,
+        "moves": 3,
+        "history": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              0,
+              2,
+              3,
+              1
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              0,
+              1,
+              3,
+              1
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 2,
+            "amount": 3,
+            "after": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "ok",
+        "feedback": "成功！你取走最後 1 珠，所有堆都空了。",
+        "result": {
+          "success": true
+        }
+      },
+      "opponentChecks": [
+        {
+          "pile": 1,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 1,
+          "amount": 1,
+          "winning": false
+        }
+      ]
+    },
+    "loss": {
+      "key": "C63-2:01",
+      "actions": [
+        {
+          "type": "select",
+          "pile": 1
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 2
+        },
+        {
+          "type": "take",
+          "amount": 1
+        }
+      ],
+      "final": {
+        "piles": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "selected": 2,
+        "moves": 3,
+        "history": [
+          {
+            "side": "you",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              1,
+              1,
+              3,
+              1
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 2,
+            "amount": 2,
+            "after": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "error",
+        "feedback": "你從第 3 堆取 1 珠。 對手從第 4 堆取 1 珠。 失敗：對手拿走了最後的珠子。可以免費重試同一盤。",
+        "result": {
+          "success": false
+        }
+      },
+      "opponentChecks": [
+        {
+          "pile": 2,
+          "amount": 2,
+          "winning": true
+        },
+        {
+          "pile": 1,
+          "amount": 1,
+          "winning": true
+        },
+        {
+          "pile": 3,
+          "amount": 1,
+          "winning": true
+        }
+      ]
+    }
+  },
+  {
+    "key": "C63-2:37",
+    "win": {
+      "key": "C63-2:37",
+      "actions": [
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 1
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 3
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 3
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 3
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 3
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 3
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 3
+        },
+        {
+          "type": "take",
+          "amount": 1
+        }
+      ],
+      "final": {
+        "piles": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "selected": 3,
+        "moves": 8,
+        "history": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              1,
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              0,
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              0,
+              2,
+              4,
+              6
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              0,
+              1,
+              4,
+              6
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              1,
+              4,
+              5
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              4,
+              5
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              4,
+              4
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              3,
+              4
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              3,
+              3
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              2,
+              3
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              2,
+              2
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "ok",
+        "feedback": "成功！你取走最後 1 珠，所有堆都空了。",
+        "result": {
+          "success": true
+        }
+      },
+      "opponentChecks": [
+        {
+          "pile": 0,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 1,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 1,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 2,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 2,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 2,
+          "amount": 1,
+          "winning": false
+        },
+        {
+          "pile": 2,
+          "amount": 1,
+          "winning": false
+        }
+      ]
+    },
+    "loss": {
+      "key": "C63-2:37",
+      "actions": [
+        {
+          "type": "select",
+          "pile": 0
+        },
+        {
+          "type": "take",
+          "amount": 2
+        },
+        {
+          "type": "select",
+          "pile": 1
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 1
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 2
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 2
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 2
+        },
+        {
+          "type": "take",
+          "amount": 1
+        },
+        {
+          "type": "select",
+          "pile": 2
+        },
+        {
+          "type": "take",
+          "amount": 1
+        }
+      ],
+      "final": {
+        "piles": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "selected": 2,
+        "moves": 7,
+        "history": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0,
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              0,
+              2,
+              4,
+              6
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              0,
+              1,
+              4,
+              6
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              1,
+              4,
+              5
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 1,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              4,
+              5
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              4,
+              4
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              3,
+              4
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              3,
+              3
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              2,
+              3
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              2,
+              2
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 2,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 3,
+            "amount": 1,
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "error",
+        "feedback": "你從第 3 堆取 1 珠。 對手從第 4 堆取 1 珠。 失敗：對手拿走了最後的珠子。可以免費重試同一盤。",
+        "result": {
+          "success": false
+        }
+      },
+      "opponentChecks": [
+        {
+          "pile": 1,
+          "amount": 1,
+          "winning": true
+        },
+        {
+          "pile": 3,
+          "amount": 1,
+          "winning": true
+        },
+        {
+          "pile": 3,
+          "amount": 1,
+          "winning": true
+        },
+        {
+          "pile": 3,
+          "amount": 1,
+          "winning": true
+        },
+        {
+          "pile": 3,
+          "amount": 1,
+          "winning": true
+        },
+        {
+          "pile": 3,
+          "amount": 1,
+          "winning": true
+        },
+        {
+          "pile": 3,
+          "amount": 1,
+          "winning": true
+        }
+      ]
+    }
+  }
+]

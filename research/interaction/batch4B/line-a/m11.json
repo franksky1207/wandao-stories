@@ -1,0 +1,1188 @@
+[
+  {
+    "key": "C53-1:31",
+    "visited": 21,
+    "winStates": 9,
+    "lossStates": 2,
+    "witness": {
+      "path": [
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "B"
+        },
+        {
+          "type": "trade",
+          "id": "C"
+        },
+        {
+          "type": "trade",
+          "id": "D"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bag": {
+          "w": 1,
+          "c": 1,
+          "t": 1
+        },
+        "cash": 1,
+        "traders": {
+          "A": {
+            "stock": {
+              "w": 1
+            },
+            "cash": 2,
+            "used": 1
+          },
+          "B": {
+            "stock": {
+              "w": 0
+            },
+            "cash": 3,
+            "used": 1
+          },
+          "C": {
+            "stock": {
+              "c": 0,
+              "w": 1
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "D": {
+            "stock": {
+              "t": 0
+            },
+            "cash": 2,
+            "used": 1
+          }
+        },
+        "last": {
+          "accepted": true,
+          "text": "布商：取得 布卷×1，付 2 籌碼"
+        },
+        "log": [
+          "河岸木攤：取得 木材×1，付 2 籌碼",
+          "西街木攤：取得 木材×1，付 3 籌碼",
+          "銅匠：取得 銅件×1，交出 木材×1",
+          "布商：取得 布卷×1，付 2 籌碼"
+        ],
+        "result": {
+          "success": true,
+          "reason": "所有指定物件與保留籌碼都已達成。"
+        }
+      }
+    },
+    "representativeLoss": {
+      "path": [
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "C"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bag": {
+          "w": 1,
+          "c": 1
+        },
+        "cash": 1,
+        "traders": {
+          "A": {
+            "stock": {
+              "w": 0
+            },
+            "cash": 7,
+            "used": 2
+          },
+          "B": {
+            "stock": {
+              "w": 1
+            },
+            "cash": 0,
+            "used": 0
+          },
+          "C": {
+            "stock": {
+              "c": 0,
+              "w": 1
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "D": {
+            "stock": {
+              "t": 1
+            },
+            "cash": 0,
+            "used": 0
+          }
+        },
+        "last": {
+          "accepted": true,
+          "text": "銅匠：取得 銅件×1，交出 木材×1"
+        },
+        "log": [
+          "河岸木攤：取得 木材×1，付 2 籌碼",
+          "河岸木攤：取得 木材×1，付 5 籌碼",
+          "銅匠：取得 銅件×1，交出 木材×1"
+        ],
+        "result": {
+          "success": false,
+          "reason": "已無任何可成交的交易，目標未達：布卷 還缺 1 件。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C53-1:36",
+    "visited": 32,
+    "winStates": 9,
+    "lossStates": 8,
+    "witness": {
+      "path": [
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "B"
+        },
+        {
+          "type": "trade",
+          "id": "C"
+        },
+        {
+          "type": "trade",
+          "id": "D"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bag": {
+          "s": 1,
+          "b": 1,
+          "v": 1
+        },
+        "cash": 1,
+        "traders": {
+          "A": {
+            "stock": {
+              "s": 1
+            },
+            "cash": 5,
+            "used": 2
+          },
+          "B": {
+            "stock": {
+              "s": 1
+            },
+            "cash": 3,
+            "used": 1
+          },
+          "C": {
+            "stock": {
+              "b": 0,
+              "s": 2
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "D": {
+            "stock": {
+              "v": 0
+            },
+            "cash": 4,
+            "used": 1
+          }
+        },
+        "last": {
+          "accepted": true,
+          "text": "菜攤：取得 蔬菜×1，付 4 籌碼"
+        },
+        "log": [
+          "晨市香料：取得 香辛料×1，付 1 籌碼",
+          "晨市香料：取得 香辛料×1，付 4 籌碼",
+          "廊下香料：取得 香辛料×1，付 3 籌碼",
+          "湯鍋師傅：取得 湯底×1，交出 香辛料×2",
+          "菜攤：取得 蔬菜×1，付 4 籌碼"
+        ],
+        "result": {
+          "success": true,
+          "reason": "所有指定物件與保留籌碼都已達成。"
+        }
+      }
+    },
+    "representativeLoss": {
+      "path": [
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "C"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bag": {
+          "s": 1,
+          "b": 1
+        },
+        "cash": 2,
+        "traders": {
+          "A": {
+            "stock": {
+              "s": 0
+            },
+            "cash": 11,
+            "used": 3
+          },
+          "B": {
+            "stock": {
+              "s": 2
+            },
+            "cash": 0,
+            "used": 0
+          },
+          "C": {
+            "stock": {
+              "b": 0,
+              "s": 2
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "D": {
+            "stock": {
+              "v": 1
+            },
+            "cash": 0,
+            "used": 0
+          }
+        },
+        "last": {
+          "accepted": true,
+          "text": "湯鍋師傅：取得 湯底×1，交出 香辛料×2"
+        },
+        "log": [
+          "晨市香料：取得 香辛料×1，付 1 籌碼",
+          "晨市香料：取得 香辛料×1，付 4 籌碼",
+          "晨市香料：取得 香辛料×1，付 6 籌碼",
+          "湯鍋師傅：取得 湯底×1，交出 香辛料×2"
+        ],
+        "result": {
+          "success": false,
+          "reason": "已無任何可成交的交易，目標未達：蔬菜 還缺 1 件。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C53-2:27",
+    "visited": 2,
+    "winStates": 1,
+    "lossStates": 1,
+    "witness": {
+      "path": [
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "B"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bag": {
+          "r": 1,
+          "b": 0,
+          "g": 1,
+          "s": 1
+        },
+        "cash": 0,
+        "traders": {
+          "A": {
+            "stock": {
+              "g": 0,
+              "r": 1
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "B": {
+            "stock": {
+              "s": 0,
+              "g": 1,
+              "b": 1
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "C": {
+            "stock": {
+              "s": 1
+            },
+            "cash": 0,
+            "used": 0
+          }
+        },
+        "last": {
+          "accepted": true,
+          "text": "星飾工坊：取得 星飾×1，交出 金扣×1、藍線×1"
+        },
+        "log": [
+          "金工桌：取得 金扣×2，交出 紅榫×1",
+          "星飾工坊：取得 星飾×1，交出 金扣×1、藍線×1"
+        ],
+        "result": {
+          "success": true,
+          "reason": "所有指定物件與保留籌碼都已達成。"
+        }
+      }
+    },
+    "representativeLoss": {
+      "path": [
+        {
+          "type": "trade",
+          "id": "C"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bag": {
+          "r": 0,
+          "b": 1,
+          "s": 1
+        },
+        "cash": 0,
+        "traders": {
+          "A": {
+            "stock": {
+              "g": 2
+            },
+            "cash": 0,
+            "used": 0
+          },
+          "B": {
+            "stock": {
+              "s": 1
+            },
+            "cash": 0,
+            "used": 0
+          },
+          "C": {
+            "stock": {
+              "s": 0,
+              "r": 2
+            },
+            "cash": 0,
+            "used": 1
+          }
+        },
+        "last": {
+          "accepted": true,
+          "text": "舊物匠：取得 星飾×1，交出 紅榫×2"
+        },
+        "log": [
+          "舊物匠：取得 星飾×1，交出 紅榫×2"
+        ],
+        "result": {
+          "success": false,
+          "reason": "已無任何可成交的交易，目標未達：紅榫 還缺 1 件、金扣 還缺 1 件。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C53-2:06",
+    "visited": 14,
+    "winStates": 3,
+    "lossStates": 6,
+    "witness": {
+      "path": [
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "B"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bag": {
+          "p": 1,
+          "r": 2,
+          "s": 1,
+          "a": 1
+        },
+        "cash": 0,
+        "traders": {
+          "A": {
+            "stock": {
+              "s": 0,
+              "r": 1
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "B": {
+            "stock": {
+              "a": 0,
+              "s": 1,
+              "p": 1
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "C": {
+            "stock": {
+              "a": 1
+            },
+            "cash": 0,
+            "used": 0
+          },
+          "D": {
+            "stock": {
+              "s": 1
+            },
+            "cash": 0,
+            "used": 0
+          }
+        },
+        "last": {
+          "accepted": true,
+          "text": "船錨工坊：取得 船錨×1，交出 帆布×1、木板×1"
+        },
+        "log": [
+          "織帆匠：取得 帆布×2，交出 麻繩×1",
+          "船錨工坊：取得 船錨×1，交出 帆布×1、木板×1"
+        ],
+        "result": {
+          "success": true,
+          "reason": "所有指定物件與保留籌碼都已達成。"
+        }
+      }
+    },
+    "representativeLoss": {
+      "path": [
+        {
+          "type": "trade",
+          "id": "A"
+        },
+        {
+          "type": "trade",
+          "id": "C"
+        },
+        {
+          "type": "trade",
+          "id": "B"
+        },
+        {
+          "type": "trade",
+          "id": "D"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "bag": {
+          "p": 0,
+          "r": 0,
+          "s": 2,
+          "a": 2
+        },
+        "cash": 0,
+        "traders": {
+          "A": {
+            "stock": {
+              "s": 0,
+              "r": 1
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "B": {
+            "stock": {
+              "a": 0,
+              "s": 1,
+              "p": 1
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "C": {
+            "stock": {
+              "a": 0,
+              "r": 2
+            },
+            "cash": 0,
+            "used": 1
+          },
+          "D": {
+            "stock": {
+              "s": 0,
+              "p": 1
+            },
+            "cash": 0,
+            "used": 1
+          }
+        },
+        "last": {
+          "accepted": true,
+          "text": "修帆店：取得 帆布×1，交出 木板×1"
+        },
+        "log": [
+          "織帆匠：取得 帆布×2，交出 麻繩×1",
+          "繩具店：取得 船錨×1，交出 麻繩×2",
+          "船錨工坊：取得 船錨×1，交出 帆布×1、木板×1",
+          "修帆店：取得 帆布×1，交出 木板×1"
+        ],
+        "result": {
+          "success": false,
+          "reason": "已無任何可成交的交易，目標未達：木板 還缺 1 件、麻繩 還缺 1 件。可免費重試。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C62-1:30",
+    "visited": 6,
+    "winStates": 1,
+    "lossStates": 2,
+    "witness": {
+      "path": [
+        {
+          "type": "toggle",
+          "id": "L"
+        },
+        {
+          "type": "toggle",
+          "id": "B"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "round": 0,
+        "selected": [
+          "L",
+          "B"
+        ],
+        "committed": [],
+        "history": [
+          {
+            "round": 0,
+            "ids": [
+              "L",
+              "B"
+            ],
+            "votes": [
+              {
+                "name": "通行代表",
+                "weight": 2,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "市集代表",
+                "weight": 2,
+                "support": false,
+                "veto": false
+              },
+              {
+                "name": "安寧代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              }
+            ],
+            "score": 3,
+            "veto": [],
+            "threshold": 3
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "表決通過。"
+        },
+        "result": {
+          "success": true,
+          "reason": "所有輪次均通過，條款及額度合法。"
+        }
+      }
+    },
+    "representativeLoss": {
+      "path": [
+        {
+          "type": "toggle",
+          "id": "L"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "round": 0,
+        "selected": [
+          "L"
+        ],
+        "committed": [],
+        "history": [
+          {
+            "round": 0,
+            "ids": [
+              "L"
+            ],
+            "votes": [
+              {
+                "name": "通行代表",
+                "weight": 2,
+                "support": false,
+                "veto": false
+              },
+              {
+                "name": "市集代表",
+                "weight": 2,
+                "support": false,
+                "veto": false
+              },
+              {
+                "name": "安寧代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              }
+            ],
+            "score": 1,
+            "veto": [],
+            "threshold": 3
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "表決未通過。"
+        },
+        "result": {
+          "success": false,
+          "reason": "支持 1 票，低於 3 票門檻。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C62-1:11",
+    "visited": 14,
+    "winStates": 2,
+    "lossStates": 5,
+    "witness": {
+      "path": [
+        {
+          "type": "toggle",
+          "id": "H"
+        },
+        {
+          "type": "toggle",
+          "id": "W"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "round": 0,
+        "selected": [
+          "H",
+          "W"
+        ],
+        "committed": [],
+        "history": [
+          {
+            "round": 0,
+            "ids": [
+              "H",
+              "W"
+            ],
+            "votes": [
+              {
+                "name": "休憩代表",
+                "weight": 2,
+                "support": false,
+                "veto": false
+              },
+              {
+                "name": "通行代表",
+                "weight": 2,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "觀察代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "守護員",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              }
+            ],
+            "score": 4,
+            "veto": [],
+            "threshold": 4
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "表決通過。"
+        },
+        "result": {
+          "success": true,
+          "reason": "所有輪次均通過，條款及額度合法。"
+        }
+      }
+    },
+    "representativeLoss": {
+      "path": [
+        {
+          "type": "toggle",
+          "id": "H"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "round": 0,
+        "selected": [
+          "H"
+        ],
+        "committed": [],
+        "history": [
+          {
+            "round": 0,
+            "ids": [
+              "H"
+            ],
+            "votes": [
+              {
+                "name": "休憩代表",
+                "weight": 2,
+                "support": false,
+                "veto": false
+              },
+              {
+                "name": "通行代表",
+                "weight": 2,
+                "support": false,
+                "veto": false
+              },
+              {
+                "name": "觀察代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "守護員",
+                "weight": 1,
+                "support": false,
+                "veto": false
+              }
+            ],
+            "score": 1,
+            "veto": [],
+            "threshold": 4
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "表決未通過。"
+        },
+        "result": {
+          "success": false,
+          "reason": "支持 1 票，低於 4 票門檻。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C62-2:35",
+    "visited": 10,
+    "winStates": 1,
+    "lossStates": 2,
+    "witness": {
+      "path": [
+        {
+          "type": "toggle",
+          "id": "L"
+        },
+        {
+          "type": "toggle",
+          "id": "B"
+        },
+        {
+          "type": "submit"
+        },
+        {
+          "type": "toggle",
+          "id": "P"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "round": 1,
+        "selected": [
+          "P"
+        ],
+        "committed": [
+          "L",
+          "B"
+        ],
+        "history": [
+          {
+            "round": 0,
+            "ids": [
+              "L",
+              "B"
+            ],
+            "votes": [
+              {
+                "name": "舞台代表",
+                "weight": 2,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "場務代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "排演代表",
+                "weight": 1,
+                "support": false,
+                "veto": false
+              }
+            ],
+            "score": 3,
+            "veto": [],
+            "threshold": 3
+          },
+          {
+            "round": 1,
+            "ids": [
+              "L",
+              "B",
+              "P"
+            ],
+            "votes": [
+              {
+                "name": "舞台代表",
+                "weight": 2,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "場務代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "排演代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              }
+            ],
+            "score": 4,
+            "veto": [],
+            "threshold": 3
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "表決通過。"
+        },
+        "result": {
+          "success": true,
+          "reason": "所有輪次均通過，條款及額度合法。"
+        }
+      }
+    },
+    "representativeLoss": {
+      "path": [
+        {
+          "type": "toggle",
+          "id": "L"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "round": 0,
+        "selected": [
+          "L"
+        ],
+        "committed": [],
+        "history": [
+          {
+            "round": 0,
+            "ids": [
+              "L"
+            ],
+            "votes": [
+              {
+                "name": "舞台代表",
+                "weight": 2,
+                "support": false,
+                "veto": false
+              },
+              {
+                "name": "場務代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "排演代表",
+                "weight": 1,
+                "support": false,
+                "veto": false
+              }
+            ],
+            "score": 1,
+            "veto": [],
+            "threshold": 3
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "表決未通過。"
+        },
+        "result": {
+          "success": false,
+          "reason": "支持 1 票，低於 3 票門檻。"
+        }
+      }
+    }
+  },
+  {
+    "key": "C62-2:36",
+    "visited": 16,
+    "winStates": 1,
+    "lossStates": 5,
+    "witness": {
+      "path": [
+        {
+          "type": "toggle",
+          "id": "L"
+        },
+        {
+          "type": "toggle",
+          "id": "T"
+        },
+        {
+          "type": "submit"
+        },
+        {
+          "type": "toggle",
+          "id": "P"
+        },
+        {
+          "type": "toggle",
+          "id": "V"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "round": 1,
+        "selected": [
+          "P",
+          "V"
+        ],
+        "committed": [
+          "L",
+          "T"
+        ],
+        "history": [
+          {
+            "round": 0,
+            "ids": [
+              "L",
+              "T"
+            ],
+            "votes": [
+              {
+                "name": "器具代表",
+                "weight": 2,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "席位代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "素食代表",
+                "weight": 1,
+                "support": false,
+                "veto": false
+              }
+            ],
+            "score": 3,
+            "veto": [],
+            "threshold": 3
+          },
+          {
+            "round": 1,
+            "ids": [
+              "L",
+              "T",
+              "P",
+              "V"
+            ],
+            "votes": [
+              {
+                "name": "器具代表",
+                "weight": 2,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "席位代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "素食代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              }
+            ],
+            "score": 4,
+            "veto": [],
+            "threshold": 4
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "表決通過。"
+        },
+        "result": {
+          "success": true,
+          "reason": "所有輪次均通過，條款及額度合法。"
+        }
+      }
+    },
+    "representativeLoss": {
+      "path": [
+        {
+          "type": "toggle",
+          "id": "L"
+        },
+        {
+          "type": "submit"
+        }
+      ],
+      "state": {
+        "status": "complete",
+        "round": 0,
+        "selected": [
+          "L"
+        ],
+        "committed": [],
+        "history": [
+          {
+            "round": 0,
+            "ids": [
+              "L"
+            ],
+            "votes": [
+              {
+                "name": "器具代表",
+                "weight": 2,
+                "support": false,
+                "veto": false
+              },
+              {
+                "name": "席位代表",
+                "weight": 1,
+                "support": true,
+                "veto": false
+              },
+              {
+                "name": "素食代表",
+                "weight": 1,
+                "support": false,
+                "veto": false
+              }
+            ],
+            "score": 1,
+            "veto": [],
+            "threshold": 3
+          }
+        ],
+        "last": {
+          "accepted": true,
+          "text": "表決未通過。"
+        },
+        "result": {
+          "success": false,
+          "reason": "支持 1 票，低於 3 票門檻。"
+        }
+      }
+    }
+  }
+]
