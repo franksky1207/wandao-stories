@@ -1,0 +1,2632 @@
+{
+  "scope": "獨立AI首次遊玩；不得稱真人；先操作、後查程式及合法見證。此份保留第一輪、含已定位後續修正前 C40-11 反饋。",
+  "initial": [
+    {
+      "g": "C40",
+      "v": "C40-1",
+      "a": "20",
+      "name": "機械學院｜倒城入杯",
+      "version": "視差構圖",
+      "initial": {
+        "text": "機械學院｜倒城入杯\n挑戰型\n測試關卡 1／1\n\n任務：拍一張城堡看起來坐在杯口上的照片，再拍一張城堡與杯子完全分離的照片。\n\n怎麼玩：左右換位置、切換鏡頭。看照片甲乙的條件，合適時再拍。兩張共用移動次數。\n\n過關條件：甲：城堡底部整條線都在杯口裡，整座城入鏡，小印章在照片外。乙：城堡與杯子左右完全分開，城堡和小印章完整入鏡。兩張在不同位置拍。\n\n規則與重試說明\n卡關時，可以這樣想\n倒城的杯中密技\n視差構圖 ・ 挑戰型\n\n拍一張城堡看起來坐在杯口上的照片，再拍一張城堡與杯子完全分離的照片。\n\n操作規則與小提醒\n取景預覽\n金框內才會入鏡\n向左一站\n拍攝位置 中央　剩 4 次移動\n向右一站\n窄鏡頭\n寬鏡頭\n目前可拍照片甲：條件全符合\n✓ 整座城堡入鏡\n✓ 城堡底線全在杯口內\n✓ 印章完全出鏡\n目前可拍照片乙：條件未齊\n✓ 整座城堡入鏡\n○ 城堡與杯子完全分開\n○ 印章完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n先看取景，再決定要拍哪張。\n免費重試\n拍照後不能抽換；拍錯可免費重拍整組。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "向左一站",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "move",
+              "value": "-1"
+            }
+          },
+          {
+            "i": 1,
+            "text": "向右一站",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "move",
+              "value": "1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "窄鏡頭",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "frame",
+              "value": "narrow"
+            }
+          },
+          {
+            "i": 3,
+            "text": "寬鏡頭",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "frame",
+              "value": "wide"
+            }
+          },
+          {
+            "i": 4,
+            "text": "拍下照片甲",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "snapshot",
+              "value": "0"
+            }
+          },
+          {
+            "i": 5,
+            "text": "拍下照片乙",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "snapshot",
+              "value": "1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "免費重試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "reset"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n先觀察城堡底邊和杯口的重疊，再看相框有沒有裁掉塔尖或小印章。"
+    },
+    {
+      "g": "C40",
+      "v": "C40-1",
+      "a": "02",
+      "name": "天文學院｜魚月入嘴",
+      "version": "視差構圖",
+      "initial": {
+        "text": "天文學院｜魚月入嘴\n挑戰型\n測試關卡 1／1\n\n任務：拍兩張月亮的照片：先讓月亮看起來在魚嘴裡，另一張則讓月亮與魚完全分開。\n\n怎麼玩：用左右按鈕換拍照位置，窄鏡頭和寬鏡頭會改變照片範圍。看下方兩張照片的檢查結果，再按拍照。兩張共用移動次數。\n\n過關條件：照片甲：整顆月亮在魚嘴空洞裡，小亮標完全在照片外。照片乙：月亮與魚完全分離，月亮和亮標都完整入鏡。兩張在不同位置拍。\n\n規則與重試說明\n卡關時，可以這樣想\n月亮逃出魚嘴\n視差構圖 ・ 挑戰型\n\n拍兩張月亮的照片：先讓月亮看起來在魚嘴裡，另一張則讓月亮與魚完全分開。\n\n操作規則與小提醒\n取景預覽\n金框內才會入鏡\n向左一站\n拍攝位置 中央　剩 4 次移動\n向右一站\n窄鏡頭\n寬鏡頭\n目前可拍照片甲：條件全符合\n✓ 月亮完整入鏡\n✓ 整顆月亮落入魚嘴\n✓ 亮標完全出鏡\n目前可拍照片乙：條件未齊\n✓ 月亮完整入鏡\n○ 月亮與魚完全分開\n○ 亮標完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n先看取景，再決定要拍哪張。\n免費重試\n拍照後不能抽換。若照片不合格，可看是哪個條件沒達成，再免費重拍整組。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "向左一站",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "move",
+              "value": "-1"
+            }
+          },
+          {
+            "i": 1,
+            "text": "向右一站",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "move",
+              "value": "1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "窄鏡頭",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "frame",
+              "value": "narrow"
+            }
+          },
+          {
+            "i": 3,
+            "text": "寬鏡頭",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "frame",
+              "value": "wide"
+            }
+          },
+          {
+            "i": 4,
+            "text": "拍下照片甲",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "snapshot",
+              "value": "0"
+            }
+          },
+          {
+            "i": 5,
+            "text": "拍下照片乙",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "snapshot",
+              "value": "1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "免費重試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "reset"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n注意近處和遠處的物件會以不同速度移動；寬窄鏡頭只改變照片範圍。"
+    },
+    {
+      "g": "C40",
+      "v": "C40-2",
+      "a": "11",
+      "name": "生態學院｜玻璃反像",
+      "version": "遮露取證",
+      "initial": {
+        "text": "生態學院｜玻璃反像\n挑戰型\n測試關卡 1／1\n\n任務：拍兩張照片，證明玻璃裡的鞋只是倒影，不是真魚。\n\n怎麼玩：左右換位置時，鞋影和魚會相對移動。按「放下遮片」並選遮片左右位置，只會擋住鞋影，不會擋住魚。\n\n過關條件：甲：鞋影與一條魚重疊，兩魚與鞋影都完整看得見。乙：先讓鞋影重疊另一條魚，再用遮片把整個鞋影遮住；兩條魚仍完整。兩張要在不同位置。\n\n規則與重試說明\n卡關時，可以這樣想\n兩條魚與拖鞋倒影\n遮露取證 ・ 挑戰型\n\n拍兩張照片，證明玻璃裡的鞋只是倒影，不是真魚。\n\n操作規則與小提醒\n取景預覽\n金框內才會入鏡\n向左一站\n拍攝位置 中央　剩 3 次移動\n向右一站\n放下遮片\n遮片位置（只擋鞋影）\n最左\n偏左\n中央\n偏右\n最右\n目前可拍照片甲：條件未齊\n○ 鞋影只重疊一條魚\n✓ 兩條魚都完整入鏡\n✓ 鞋影完整入鏡\n✓ 鞋影沒有被遮片擋住\n目前可拍照片乙：條件未齊\n○ 鞋影只重疊一條魚\n✓ 兩條魚都完整入鏡\n○ 鞋影被遮片完全蓋住\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n先看取景，再決定要拍哪張。\n免費重試\n若重疊同一條魚、站在同一個位置或遮片不完全，照片組不合格；免費重拍。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "向左一站",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "move",
+              "value": "-1"
+            }
+          },
+          {
+            "i": 1,
+            "text": "向右一站",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "move",
+              "value": "1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "放下遮片",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "mask"
+            }
+          },
+          {
+            "i": 3,
+            "text": "最左",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "maskStation",
+              "value": "-2"
+            }
+          },
+          {
+            "i": 4,
+            "text": "偏左",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "maskStation",
+              "value": "-1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "中央",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "maskStation",
+              "value": "0"
+            }
+          },
+          {
+            "i": 6,
+            "text": "偏右",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "maskStation",
+              "value": "1"
+            }
+          },
+          {
+            "i": 7,
+            "text": "最右",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "maskStation",
+              "value": "2"
+            }
+          },
+          {
+            "i": 8,
+            "text": "拍下照片甲",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "snapshot",
+              "value": "0"
+            }
+          },
+          {
+            "i": 9,
+            "text": "拍下照片乙",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "snapshot",
+              "value": "1"
+            }
+          },
+          {
+            "i": 10,
+            "text": "免費重試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "reset"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n不要只看遮片有沒有放下；注意鞋影是否真的被完整蓋住，並記得兩張要重疊不同的魚。"
+    },
+    {
+      "g": "C40",
+      "v": "C40-2",
+      "a": "40",
+      "name": "創世學院｜真洞與暗帶",
+      "version": "遮露取證",
+      "initial": {
+        "text": "創世學院｜真洞與暗帶\n挑戰型\n測試關卡 1／1\n\n任務：用兩張照片證明燈光能從山洞透出，但不能穿過黑色礦帶。\n\n怎麼玩：左右換拍照位置，選寬或窄鏡頭。山上圓洞是穿透的，黑色礦帶仍是石頭。\n\n過關條件：甲：左右兩盞燈都完整從洞口露出。乙：中間那盞燈完整從任一個洞口露出。兩張在不同位置拍。\n\n規則與重試說明\n卡關時，可以這樣想\n三口山的藏燈證據\n遮露取證 ・ 挑戰型\n\n用兩張照片證明燈光能從山洞透出，但不能穿過黑色礦帶。\n\n操作規則與小提醒\n取景預覽\n金框內才會入鏡\n向左一站\n拍攝位置 中央　剩 2 次移動\n向右一站\n窄鏡頭\n寬鏡頭\n目前可拍照片甲：條件全符合\n✓ 左燈完整從洞口透出\n✓ 右燈完整從洞口透出\n目前可拍照片乙：條件未齊\n○ 中央燈完整從洞口透出\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n先看取景，再決定要拍哪張。\n免費重試\n拍到山外的燈、被黑石遮住的燈或只露出一部分，都不算；可免費重拍。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "向左一站",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "move",
+              "value": "-1"
+            }
+          },
+          {
+            "i": 1,
+            "text": "向右一站",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "move",
+              "value": "1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "窄鏡頭",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "frame",
+              "value": "narrow"
+            }
+          },
+          {
+            "i": 3,
+            "text": "寬鏡頭",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "frame",
+              "value": "wide"
+            }
+          },
+          {
+            "i": 4,
+            "text": "拍下照片甲",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "snapshot",
+              "value": "0"
+            }
+          },
+          {
+            "i": 5,
+            "text": "拍下照片乙",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "snapshot",
+              "value": "1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "免費重試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "reset"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n留意哪些燈完整落在洞口內；換位置可改變近處山洞與遠處燈的相對位置。"
+    },
+    {
+      "g": "C42",
+      "v": "C42-1",
+      "a": "25",
+      "name": "資訊學院｜展頁信封",
+      "version": "親子折面",
+      "initial": {
+        "text": "資訊學院｜展頁信封\n挑戰型\n測試關卡 1／1\n\n任務：把四張展頁摺成留有取信入口的小盒，讓金色信箋放得進去、也拿得出來。\n\n怎麼玩：每條折線連接兩塊板；轉前面的折線，後面的板會一起移動。切換左右展架，查看俯視圖及綠色取信路徑。\n\n過關條件：板片全在展架內，信箋處不碰板，四面均有板片而綠色取信路徑不被堵住。\n\n規則與重試說明\n卡關時，可以這樣想\n狗狗展頁住進信封架\n連接板片 ・ 挑戰型\n\n把四張展頁摺成留有取信入口的小盒，讓金色信箋放得進去、也拿得出來。\n\n操作規則與小提醒\n立體折面\n1\n2\n3\n4\n從上往下看・厚度 4 ・右展架預覽\n板1\n板2\n板3\n板4\n寬 311 × 深 4\n左展架預覽\n右展架預覽\n放大俯視\n折線 1（板 1／2 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n折線 2（板 2／3 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n折線 3（板 3／4 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n目前寬 311 × 深 4\n○ 板片全在展示框內\n✓ 金色物件的位置沒有被板片占住\n✓ 綠色取物通道暢通\n○ 四面均有板片\n試放此展架\n先看展架與要保留的空間，再開始折。\n免費重試\n太寬、沒有空腔或堵入口均不能交件；可調角度或免費重試。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "左展架預覽",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "preview",
+              "value": "left"
+            }
+          },
+          {
+            "i": 1,
+            "text": "右展架預覽",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "preview",
+              "value": "right"
+            }
+          },
+          {
+            "i": 2,
+            "text": "放大俯視",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "zoomPlan"
+            }
+          },
+          {
+            "i": 3,
+            "text": "左180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-180",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 4,
+            "text": "左90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-90",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "攤開",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "fold",
+              "value": "0",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "右90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "90",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 7,
+            "text": "右180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "180",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 8,
+            "text": "左180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-180",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 9,
+            "text": "左90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-90",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 10,
+            "text": "攤開",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "fold",
+              "value": "0",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 11,
+            "text": "右90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "90",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 12,
+            "text": "右180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "180",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 13,
+            "text": "左180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-180",
+              "panel": "3"
+            }
+          },
+          {
+            "i": 14,
+            "text": "左90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-90",
+              "panel": "3"
+            }
+          },
+          {
+            "i": 15,
+            "text": "攤開",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "fold",
+              "value": "0",
+              "panel": "3"
+            }
+          },
+          {
+            "i": 16,
+            "text": "右90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "90",
+              "panel": "3"
+            }
+          },
+          {
+            "i": 17,
+            "text": "右180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "180",
+              "panel": "3"
+            }
+          },
+          {
+            "i": 18,
+            "text": "試放此展架",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "pack",
+              "value": "right"
+            }
+          },
+          {
+            "i": 19,
+            "text": "免費重試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "reset"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n折起板片之後，再看綠色通道是否被堵、信箋四周是否有板，而不只看整體縮小了多少。"
+    },
+    {
+      "g": "C42",
+      "v": "C42-1",
+      "a": "02",
+      "name": "天文學院｜燕尾月紙藝",
+      "version": "親子折面",
+      "initial": {
+        "text": "天文學院｜燕尾月紙藝\n挑戰型\n測試關卡 1／1\n\n任務：把相連月紋板摺成小屏風，罩住金色盒子，同時留一條拿盒子的路。\n\n怎麼玩：每條折線連接兩塊板。改前面的折線會連帶後面的板一起轉；用左右展架按鈕看不同擺法，用放大俯視圖看碰撞和空間。\n\n過關條件：板片全放進展架虛線框，盒子處保持空白；上、下、右三面有板，左方入口保持暢通。\n\n規則與重試說明\n卡關時，可以這樣想\n燕尾月的藏盒小屏風\n連接板片 ・ 挑戰型\n\n把相連月紋板摺成小屏風，罩住金色盒子，同時留一條拿盒子的路。\n\n操作規則與小提醒\n立體折面\n1\n2\n3\n從上往下看・厚度 4 ・右展架預覽\n板1\n板2\n板3\n寬 277 × 深 4\n左展架預覽\n右展架預覽\n放大俯視\n折線 1（板 1／2 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n折線 2（板 2／3 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n目前寬 277 × 深 4\n○ 板片全在展示框內\n✓ 金色物件的位置沒有被板片占住\n✓ 綠色取物通道暢通\n○ 上、下、右三面有板，左側開放\n試放此展架\n先看展架與要保留的空間，再開始折。\n免費重試\n摺太平會沒有容盒空間，碰撞時板片留在原位；可調角度再試放。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "左展架預覽",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "preview",
+              "value": "left"
+            }
+          },
+          {
+            "i": 1,
+            "text": "右展架預覽",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "preview",
+              "value": "right"
+            }
+          },
+          {
+            "i": 2,
+            "text": "放大俯視",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "zoomPlan"
+            }
+          },
+          {
+            "i": 3,
+            "text": "左180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-180",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 4,
+            "text": "左90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-90",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "攤開",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "fold",
+              "value": "0",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "右90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "90",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 7,
+            "text": "右180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "180",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 8,
+            "text": "左180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-180",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 9,
+            "text": "左90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-90",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 10,
+            "text": "攤開",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "fold",
+              "value": "0",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 11,
+            "text": "右90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "90",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 12,
+            "text": "右180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "180",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 13,
+            "text": "試放此展架",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "pack",
+              "value": "right"
+            }
+          },
+          {
+            "i": 14,
+            "text": "免費重試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "reset"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n從俯視圖看金色盒子及綠色入口。先留出盒子和入口的空間，再看外框有沒有超出。"
+    },
+    {
+      "g": "C42",
+      "v": "C42-2",
+      "a": "33",
+      "name": "美術學院｜華麗門面",
+      "version": "限位收納",
+      "initial": {
+        "text": "美術學院｜華麗門面\n挑戰型\n測試關卡 1／1\n\n任務：把兩座門面分別搬進深櫃與薄箱，且兩個掛件都要妥善保管。\n\n怎麼玩：選甲架或乙架，調每條折線；可拆下一個掛件放進唯一的保護格。用俯視圖看綠色深櫃及金色薄箱框。\n\n過關條件：深櫃要收一座仍裝著掛件的門面；薄箱要收另一座，拆下來的掛件留在保護格。\n\n規則與重試說明\n卡關時，可以這樣想\n兩座雕花門面搬家\n雙架收納 ・ 挑戰型\n\n把兩座門面分別搬進深櫃與薄箱，且兩個掛件都要妥善保管。\n\n操作規則與小提醒\n立體折面\n1\n2\n3\n從上往下看・厚度 4 ・綠虛框深櫃・金虛框薄箱\n板1\n板2\n板3\n寬 283 × 深 33\n甲架\n乙架\n放大俯視\n折線 1（板 1／2 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n折線 2（板 2／3 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n目前寬 283 × 深 33\n深櫃條件\n○ 寬度與深度都放得進深櫃\n✓ 掛件仍裝在架上\n✓ 深櫃尚未被占用\n薄箱條件\n○ 寬度與深度都放得進薄箱\n○ 掛件已拆下且放在保護格\n✓ 薄箱尚未被占用\n甲架：工作臺 / 帶件\n乙架：工作臺 / 帶件\n卸件進保護格\n放入深櫃\n放入薄箱\n先看展架與要保留的空間，再開始折。\n免費重試\n尺寸超出、板片相撞或容器已占用便不能收納；可取出門面重新安排。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "甲架",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "select",
+              "value": "0"
+            }
+          },
+          {
+            "i": 1,
+            "text": "乙架",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "select",
+              "value": "1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "放大俯視",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "zoomPlan"
+            }
+          },
+          {
+            "i": 3,
+            "text": "左180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-180",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 4,
+            "text": "左90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-90",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "攤開",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "fold",
+              "value": "0",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "右90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "90",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 7,
+            "text": "右180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "180",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 8,
+            "text": "左180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-180",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 9,
+            "text": "左90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-90",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 10,
+            "text": "攤開",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "fold",
+              "value": "0",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 11,
+            "text": "右90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "90",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 12,
+            "text": "右180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "180",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 13,
+            "text": "卸件進保護格",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "attachment"
+            }
+          },
+          {
+            "i": 14,
+            "text": "放入深櫃",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "pack",
+              "value": "deep"
+            }
+          },
+          {
+            "i": 15,
+            "text": "放入薄箱",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "pack",
+              "value": "thin"
+            }
+          },
+          {
+            "i": 16,
+            "text": "免費重試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "reset"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n兩座尺寸不同，先比較哪座較適合留掛件。保護格只能裝一件，若兩座都想拆就沒有地方放。"
+    },
+    {
+      "g": "C42",
+      "v": "C42-2",
+      "a": "40",
+      "name": "創世學院｜三折木架",
+      "version": "限位收納",
+      "initial": {
+        "text": "創世學院｜三折木架\n挑戰型\n測試關卡 1／1\n\n任務：把兩座不同長度的木架送進深櫃和薄箱，保護兩塊硬化試件。\n\n怎麼玩：選甲架或乙架調折線。轉前方折線會帶動後面的木板；試件不能摺，也不能穿過木板；可把一塊試件拆到托座。\n\n過關條件：一架帶著試件放進深櫃，另一架折薄放進薄箱，拆下來的試件留在唯一托座。\n\n規則與重試說明\n卡關時，可以這樣想\n硬化試件的雙櫃收納\n雙架收納 ・ 挑戰型\n\n把兩座不同長度的木架送進深櫃和薄箱，保護兩塊硬化試件。\n\n操作規則與小提醒\n立體折面\n1\n2\n3\n從上往下看・厚度 4 ・綠虛框深櫃・金虛框薄箱\n板1\n板2\n板3\n寬 287 × 深 39\n甲架\n乙架\n放大俯視\n折線 1（板 1／2 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n折線 2（板 2／3 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n目前寬 287 × 深 39\n深櫃條件\n○ 寬度與深度都放得進深櫃\n✓ 掛件仍裝在架上\n✓ 深櫃尚未被占用\n薄箱條件\n○ 寬度與深度都放得進薄箱\n○ 掛件已拆下且放在保護格\n✓ 薄箱尚未被占用\n甲架：工作臺 / 帶件\n乙架：工作臺 / 帶件\n卸件進保護格\n放入深櫃\n放入薄箱\n先看展架與要保留的空間，再開始折。\n免費重試\n超出容器、板片相碰、容器或托座占用均不能交件；可調整或取出再摺。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "甲架",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "select",
+              "value": "0"
+            }
+          },
+          {
+            "i": 1,
+            "text": "乙架",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "select",
+              "value": "1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "放大俯視",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "zoomPlan"
+            }
+          },
+          {
+            "i": 3,
+            "text": "左180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-180",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 4,
+            "text": "左90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-90",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "攤開",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "fold",
+              "value": "0",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "右90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "90",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 7,
+            "text": "右180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "180",
+              "panel": "1"
+            }
+          },
+          {
+            "i": 8,
+            "text": "左180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-180",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 9,
+            "text": "左90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "-90",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 10,
+            "text": "攤開",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "action": "fold",
+              "value": "0",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 11,
+            "text": "右90°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "90",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 12,
+            "text": "右180°",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "action": "fold",
+              "value": "180",
+              "panel": "2"
+            }
+          },
+          {
+            "i": 13,
+            "text": "卸件進保護格",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "attachment"
+            }
+          },
+          {
+            "i": 14,
+            "text": "放入深櫃",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "pack",
+              "value": "deep"
+            }
+          },
+          {
+            "i": 15,
+            "text": "放入薄箱",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "pack",
+              "value": "thin"
+            }
+          },
+          {
+            "i": 16,
+            "text": "免費重試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "action": "reset"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n俯視圖可看折後的真實寬度與深度，也能看出凸起試件有沒有碰到其他板片。"
+    },
+    {
+      "g": "C44",
+      "v": "C44-1",
+      "a": "23",
+      "name": "建築學院｜雙窗瞭臺",
+      "version": "固定載重堆塔",
+      "initial": {
+        "text": "建築學院｜雙窗瞭臺\n挑戰型\n測試關卡 1／1\n\n任務：用三件材料搭出廊頂：屋頂要遮住兩個高窗，下面的綠色通道也要保持暢通。\n\n怎麼玩：先選材料，拖曳虛線預覽或按左右移動，再按「放上去」。紅點是單件材料的重量中心；落下箭頭是這一層以上的總重量中心。\n\n過關條件：三件都要放上去，廊頂在最上面且遮住兩個金色窗位，下方兩層不能伸進綠色通道，整塔每一層都要站穩。\n\n規則與重試說明\n卡關時，可以這樣想\n無牆城・真梁縮尺模型\n搭一座能遮兩窗、不堵街的廊頂\n\n用三件材料搭出廊頂：屋頂要遮住兩個高窗，下面的綠色通道也要保持暢通。\n\n重新挑戰\n底座・可接觸範圍\n留通道\n窗\n窗\n石柱 · 3\n虛線預覽 · 尚未安放\n橫線＝接觸範圍；向下箭頭＝這層以上所有材料的重量中心。\n箭頭落在安全橫線內才能站穩（✓ 站穩、! 失衡）。\n尚未安放材料\n○ 材料全部放好（0／3）\n○ 目前各層站穩\n○ 最後一件是廊頂\n○ 屋頂遮住兩扇窗\n○ 下方材料沒有堵住綠色通道\n挑選材料\n石柱\n重量 3 ・ 居中\n偏重實梁\n重量 4 ・ 偏右\n雙窗廊頂\n重量 2 ・ 偏左\n位置：0\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n先觀察材料上的重量中心與底座的寬度，再選第一件放上去。\n玩法說明",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "重新挑戰",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "stackAct": "reset"
+            }
+          },
+          {
+            "i": 1,
+            "text": "石柱\n重量 3 ・ 居中",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "stackAct": "select",
+              "id": "pier"
+            }
+          },
+          {
+            "i": 2,
+            "text": "偏重實梁\n重量 4 ・ 偏右",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "stackAct": "select",
+              "id": "lintel"
+            }
+          },
+          {
+            "i": 3,
+            "text": "雙窗廊頂\n重量 2 ・ 偏左",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "stackAct": "select",
+              "id": "roof"
+            }
+          },
+          {
+            "i": 4,
+            "text": "← 左移一格",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "stackAct": "move",
+              "dir": "-1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "右移一格 →",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "stackAct": "move",
+              "dir": "1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "放上去 ↓",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "stackAct": "place"
+            }
+          },
+          {
+            "i": 7,
+            "text": "收回最上面一件",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "stackAct": "retrieve"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n觀察底下接觸面是否能承受上方所有材料；窗戶和通道是兩個不同的目標，都需要保留。"
+    },
+    {
+      "g": "C44",
+      "v": "C44-1",
+      "a": "27",
+      "name": "工藝學院｜偏心珍珠塔",
+      "version": "固定載重堆塔",
+      "initial": {
+        "text": "工藝學院｜偏心珍珠塔\n挑戰型\n測試關卡 1／1\n\n任務：把三件材料疊成不倒的高塔，讓最上面的寶石冠中心落在右側金框。\n\n怎麼玩：先選材料，再按左右移動或直接拖曳虛線預覽，按「放上去」才算正式放置。材料的紅點代表它的重量偏在哪裡。\n\n過關條件：三件都要放上去；寶石冠在最高處，中心落入右框；每一層都要撐得住上方所有材料。\n\n規則與重試說明\n卡關時，可以這樣想\n石織海工坊・固定載重\n做一座向右伸的寶石塔\n\n把三件材料疊成不倒的高塔，讓最上面的寶石冠中心落在右側金框。\n\n重新挑戰\n底座・可接觸範圍\n寶石冠中心\n銅木橫匾 · 4\n虛線預覽 · 尚未安放\n橫線＝接觸範圍；向下箭頭＝這層以上所有材料的重量中心。\n箭頭落在安全橫線內才能站穩（✓ 站穩、! 失衡）。\n尚未安放材料\n○ 材料全部放好（0／3）\n○ 目前各層站穩\n○ 最後一件是寶石冠\n○ 寶石冠中心在右側金框\n挑選材料\n銅木橫匾\n重量 4 ・ 偏左\n榫飾臺\n重量 2 ・ 偏右\n寶石冠\n重量 1 ・ 偏右\n位置：0\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n先觀察材料上的重量中心與底座的寬度，再選第一件放上去。\n玩法說明",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "重新挑戰",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "stackAct": "reset"
+            }
+          },
+          {
+            "i": 1,
+            "text": "銅木橫匾\n重量 4 ・ 偏左",
+            "title": "",
+            "disabled": false,
+            "pressed": "true",
+            "data": {
+              "stackAct": "select",
+              "id": "beam"
+            }
+          },
+          {
+            "i": 2,
+            "text": "榫飾臺\n重量 2 ・ 偏右",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "stackAct": "select",
+              "id": "collar"
+            }
+          },
+          {
+            "i": 3,
+            "text": "寶石冠\n重量 1 ・ 偏右",
+            "title": "",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "stackAct": "select",
+              "id": "gem"
+            }
+          },
+          {
+            "i": 4,
+            "text": "← 左移一格",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "stackAct": "move",
+              "dir": "-1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "右移一格 →",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "stackAct": "move",
+              "dir": "1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "放上去 ↓",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "stackAct": "place"
+            }
+          },
+          {
+            "i": 7,
+            "text": "收回最上面一件",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "stackAct": "retrieve"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n每次新增材料，下方各層承受的重量也會改變。觀察向下箭頭是否仍在底下的接觸線範圍內。"
+    },
+    {
+      "g": "C57",
+      "v": "C57-3",
+      "a": "25",
+      "name": "資訊學院｜百萬屜・回件錯序",
+      "version": "規則實驗",
+      "initial": {
+        "text": "資訊學院｜百萬屜・回件錯序\n挑戰型\n測試關卡 1／1\n\n任務：找出機器把三個圖案換到什麼位置，再選出正確的重排規則。\n\n怎麼玩：點三格換圓形或菱形，再按「送出測試」，觀察右側收到的圖案。最多測試兩次。用收到的結果自己比對六種可能的排列。\n\n過關條件：所有測試結果必須只能用其中一種規則解釋，而且你選中它，才可成功。\n\n規則與重試說明\n卡關時，可以這樣想\n\n相容接面試件・挑戰型\n\n百萬屜・回件錯序\n測試 0／2（剩 2 次）\n◆　匣岩接面測試臺　◆\n\n要送出的三格圖案・點一下換形狀\n\n第 1 格\n圓紋\n點此換紋\n第 2 格\n圓紋\n點此換紋\n第 3 格\n圓紋\n點此換紋\n恢復起始面\n送出測試\n\n起始試樣回件\n\n圓紋\n圓紋\n圓紋\n\n先點三格改變圖案，再送出測試。每次收到的結果都來自同一部機器。\n\n測試紀錄\n\n每列左邊是送入、右邊是機器實際給的結果；起始試樣免費，可隨時回看。\n\n試樣\n→\n\n○ 目前還無法唯一分辨規則 ・尚未選規則。目前準備送出的圖案與舊紀錄相同，重送不會增加新資訊。\n\n可能的六種規則\n\n上排 1、2、3 是送入時的位置，下排數字表示機器從哪一格拿圖案。例如 1、3、2 代表第一格不變，後兩格對調。\n\n原序承接\n送\n1\n2\n3\n回\n1\n2\n3\n後兩件換位\n送\n1\n2\n3\n回\n1\n3\n2\n前兩件換位\n送\n1\n2\n3\n回\n2\n1\n3\n首件排到末端\n送\n1\n2\n3\n回\n2\n3\n1\n末件排到前端\n送\n1\n2\n3\n回\n3\n1\n2\n倒序承接\n送\n1\n2\n3\n回\n3\n2\n1\n確認所選規則\n重新挑戰",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "第 1 格\n圓紋\n點此換紋",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeSlot": "0"
+            }
+          },
+          {
+            "i": 1,
+            "text": "第 2 格\n圓紋\n點此換紋",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeSlot": "1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "第 3 格\n圓紋\n點此換紋",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeSlot": "2"
+            }
+          },
+          {
+            "i": 3,
+            "text": "恢復起始面",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeResetDraft": "1"
+            }
+          },
+          {
+            "i": 4,
+            "text": "送出測試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeSend": "1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "原序承接\n送\n1\n2\n3\n回\n1\n2\n3",
+            "title": "原序承接",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "order-123"
+            }
+          },
+          {
+            "i": 6,
+            "text": "後兩件換位\n送\n1\n2\n3\n回\n1\n3\n2",
+            "title": "後兩件換位",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "order-132"
+            }
+          },
+          {
+            "i": 7,
+            "text": "前兩件換位\n送\n1\n2\n3\n回\n2\n1\n3",
+            "title": "前兩件換位",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "order-213"
+            }
+          },
+          {
+            "i": 8,
+            "text": "首件排到末端\n送\n1\n2\n3\n回\n2\n3\n1",
+            "title": "首件排到末端",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "order-231"
+            }
+          },
+          {
+            "i": 9,
+            "text": "末件排到前端\n送\n1\n2\n3\n回\n3\n1\n2",
+            "title": "末件排到前端",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "order-312"
+            }
+          },
+          {
+            "i": 10,
+            "text": "倒序承接\n送\n1\n2\n3\n回\n3\n2\n1",
+            "title": "倒序承接",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "order-321"
+            }
+          },
+          {
+            "i": 11,
+            "text": "確認所選規則",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "probeSubmit": "1"
+            }
+          },
+          {
+            "i": 12,
+            "text": "重新挑戰",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeReset": "1"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n全部送相同圖案時，即使機器換位置，結果也可能看起來完全一樣。試想怎樣的輸入最能區分不同的排列。"
+    },
+    {
+      "g": "C57",
+      "v": "C57-3",
+      "a": "29",
+      "name": "語言學院｜百舌曬場・翻牌模具",
+      "version": "規則實驗",
+      "initial": {
+        "text": "語言學院｜百舌曬場・翻牌模具\n挑戰型\n測試關卡 1／1\n\n任務：找出翻牌機的秘密：哪一張牌朝背面時，會讓哪一張別的牌翻面。\n\n怎麼玩：點三張牌改變正面或背面，再按「送出測試」看機器翻了哪張。牌的位置不會變。最多兩次測試。\n\n過關條件：測試結果必須只能用其中一種翻牌規則解釋，而且你要選對它。\n\n規則與重試說明\n卡關時，可以這樣想\n\n實體雙面話膜・挑戰型\n\n百舌曬場・翻牌模具\n測試 0／2（剩 2 次）\n✦　話膜翻板工坊　✦\n\n要送出的三張牌・點一下翻正背面\n\n第 1 格\n日・正\n點此翻面\n第 2 格\n花・正\n點此翻面\n第 3 格\n魚・正\n點此翻面\n恢復起始面\n送出測試\n\n起始試樣回件\n\n日・正\n花・正\n魚・正\n\n先點三格改變圖案，再送出測試。每次收到的結果都來自同一部機器。\n\n測試紀錄\n\n每列左邊是送入、右邊是機器實際給的結果；起始試樣免費，可隨時回看。\n\n試樣\n→\n\n○ 目前還無法唯一分辨規則 ・尚未選規則。目前準備送出的圖案與舊紀錄相同，重送不會增加新資訊。\n\n可能的六種規則\n\n第一個數字是要朝背面的牌，箭頭指向被機器翻面的另一張牌。觸發牌本身不會被翻。\n\n1牌\n背面\n➜\n2牌\n翻面\n第1牌背面 → 翻第2牌\n1牌\n背面\n➜\n3牌\n翻面\n第1牌背面 → 翻第3牌\n2牌\n背面\n➜\n1牌\n翻面\n第2牌背面 → 翻第1牌\n2牌\n背面\n➜\n3牌\n翻面\n第2牌背面 → 翻第3牌\n3牌\n背面\n➜\n1牌\n翻面\n第3牌背面 → 翻第1牌\n3牌\n背面\n➜\n2牌\n翻面\n第3牌背面 → 翻第2牌\n確認所選規則\n重新挑戰",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "第 1 格\n日・正\n點此翻面",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeSlot": "0"
+            }
+          },
+          {
+            "i": 1,
+            "text": "第 2 格\n花・正\n點此翻面",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeSlot": "1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "第 3 格\n魚・正\n點此翻面",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeSlot": "2"
+            }
+          },
+          {
+            "i": 3,
+            "text": "恢復起始面",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeResetDraft": "1"
+            }
+          },
+          {
+            "i": 4,
+            "text": "送出測試",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeSend": "1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "1牌\n背面\n➜\n2牌\n翻面\n第1牌背面 → 翻第2牌",
+            "title": "第1牌背面 → 翻第2牌",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "fold-12"
+            }
+          },
+          {
+            "i": 6,
+            "text": "1牌\n背面\n➜\n3牌\n翻面\n第1牌背面 → 翻第3牌",
+            "title": "第1牌背面 → 翻第3牌",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "fold-13"
+            }
+          },
+          {
+            "i": 7,
+            "text": "2牌\n背面\n➜\n1牌\n翻面\n第2牌背面 → 翻第1牌",
+            "title": "第2牌背面 → 翻第1牌",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "fold-21"
+            }
+          },
+          {
+            "i": 8,
+            "text": "2牌\n背面\n➜\n3牌\n翻面\n第2牌背面 → 翻第3牌",
+            "title": "第2牌背面 → 翻第3牌",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "fold-23"
+            }
+          },
+          {
+            "i": 9,
+            "text": "3牌\n背面\n➜\n1牌\n翻面\n第3牌背面 → 翻第1牌",
+            "title": "第3牌背面 → 翻第1牌",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "fold-31"
+            }
+          },
+          {
+            "i": 10,
+            "text": "3牌\n背面\n➜\n2牌\n翻面\n第3牌背面 → 翻第2牌",
+            "title": "第3牌背面 → 翻第2牌",
+            "disabled": false,
+            "pressed": "false",
+            "data": {
+              "probeRule": "fold-32"
+            }
+          },
+          {
+            "i": 11,
+            "text": "確認所選規則",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "probeSubmit": "1"
+            }
+          },
+          {
+            "i": 12,
+            "text": "重新挑戰",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "probeReset": "1"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n注意哪些牌是你自己翻過的，哪些牌是機器另外翻的；觸發機器的牌和被翻的牌不是同一張。"
+    },
+    {
+      "g": "C66",
+      "v": "C66-1",
+      "a": "23",
+      "name": "建築學院｜遮棚試光",
+      "version": "同步巡影",
+      "initial": {
+        "text": "建築學院｜遮棚試光\n挑戰型\n測試關卡 1／1\n\n任務：拿到一枚棚布印記，再走到出口，全程不要被巡光照到或撞到。\n\n怎麼玩：點旁邊有框的格子就走一步，也可用方向鍵或「等一拍」。你一動，巡光模型就向下一格移動並轉向。虛線光區和虛線眼睛框表示它下一拍的位置。棚壁能擋光也擋路。\n\n過關條件：收齊印記、沒有被照到或撞到巡光模型，最後走到出口。\n\n規則與重試說明\n卡關時，可以這樣想\n共享屋面示教\n無牆城・遮棚試光\n\n收集印記、躲開燈光、抵達出口\n\n重新排練 ↻\n1,1\n2,1\n3,1\n↓\n4,1\n◎\n5,1\n1,2\n2,2\n3,2\n4,2\n5,2\n1,3\n2,3\n3,3\n4,3\n5,3\n1,4\n2,4\n3,4\n4,4\n5,4\n◆ 實紋：現在的燈光\n▧ 虛紋：下一拍的燈光\n◉ 眼睛：現在的燈眼\n◎ 虛線眼睛：下一拍燈眼\n◈ 印記\n第 0 拍\n印記 0 / 1 ○\n○ 尚未到出口\n✓ 目前安全\n1\n3,1 ↓\n視距 2\n2\n4,1 ↓\n視距 2\n3\n4,2 ←\n視距 2\n4\n3,2 ↑\n視距 2\n↑\n←\n等一拍\n→\n↓\n\n先看虛線標出的下一拍燈光和燈眼位置。點旁邊的格子走一步，或原地等一拍。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "重新排練 ↻",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "reset"
+            }
+          },
+          {
+            "i": 1,
+            "text": "1,1",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "1,1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "2,1",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "2,1"
+            }
+          },
+          {
+            "i": 3,
+            "text": "3,1\n↓",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "3,1"
+            }
+          },
+          {
+            "i": 4,
+            "text": "4,1\n◎",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "4,1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "5,1",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "5,1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "1,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "1,2"
+            }
+          },
+          {
+            "i": 7,
+            "text": "2,2",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "2,2"
+            }
+          },
+          {
+            "i": 8,
+            "text": "3,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "3,2"
+            }
+          },
+          {
+            "i": 9,
+            "text": "4,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "4,2"
+            }
+          },
+          {
+            "i": 10,
+            "text": "5,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "5,2"
+            }
+          },
+          {
+            "i": 11,
+            "text": "1,3",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "1,3"
+            }
+          },
+          {
+            "i": 12,
+            "text": "2,3",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "2,3"
+            }
+          },
+          {
+            "i": 13,
+            "text": "3,3",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "3,3"
+            }
+          },
+          {
+            "i": 14,
+            "text": "4,3",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "4,3"
+            }
+          },
+          {
+            "i": 15,
+            "text": "5,3",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "5,3"
+            }
+          },
+          {
+            "i": 16,
+            "text": "1,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "1,4"
+            }
+          },
+          {
+            "i": 17,
+            "text": "2,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "2,4"
+            }
+          },
+          {
+            "i": 18,
+            "text": "3,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "3,4"
+            }
+          },
+          {
+            "i": 19,
+            "text": "4,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "4,4"
+            }
+          },
+          {
+            "i": 20,
+            "text": "5,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "5,4"
+            }
+          },
+          {
+            "i": 21,
+            "text": "↑",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "dir",
+              "d": "0,-1"
+            }
+          },
+          {
+            "i": 22,
+            "text": "←",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "dir",
+              "d": "-1,0"
+            }
+          },
+          {
+            "i": 23,
+            "text": "等一拍",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "wait"
+            }
+          },
+          {
+            "i": 24,
+            "text": "→",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "dir",
+              "d": "1,0"
+            }
+          },
+          {
+            "i": 25,
+            "text": "↓",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "dir",
+              "d": "0,1"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n走之前先看下一拍的燈眼位置與照光範圍；有時原地等一拍比急著前進更適合。"
+    },
+    {
+      "g": "C66",
+      "v": "C66-1",
+      "a": "35",
+      "name": "表演學院｜暗幕換景",
+      "version": "同步巡影",
+      "initial": {
+        "text": "表演學院｜暗幕換景\n挑戰型\n測試關卡 1／1\n\n任務：替舞臺道具收齊兩枚換景印記，再從場邊安全走到出口。\n\n怎麼玩：點旁邊有框的格子走一步，或等一拍。每走一步或等一次，燈眼都換位置和方向；虛線光區和虛線眼睛框顯示下一拍。布幕能擋光也擋路。\n\n過關條件：拿到兩枚印記，而且全程沒被燈光照到、沒有撞上燈眼，最後走到出口。\n\n規則與重試說明\n卡關時，可以這樣想\n舞臺燈眼排練\n下場城・暗幕換景\n\n收集印記、躲開燈光、抵達出口\n\n重新排練 ↻\n1,1\n2,1\n3,1\n→\n4,1\n◎\n5,1\n6,1\n1,2\n2,2\n3,2\n4,2\n5,2\n6,2\n1,3\n2,3\n3,3\n4,3\n5,3\n6,3\n1,4\n2,4\n3,4\n4,4\n5,4\n6,4\n◆ 實紋：現在的燈光\n▧ 虛紋：下一拍的燈光\n◉ 眼睛：現在的燈眼\n◎ 虛線眼睛：下一拍燈眼\n◈ 印記\n第 0 拍\n印記 0 / 2 ○\n○ 尚未到出口\n✓ 目前安全\n1\n3,1 →\n視距 2\n2\n4,1 ↓\n視距 2\n3\n4,2 ←\n視距 3\n4\n3,2 ↓\n視距 2\n↑\n←\n等一拍\n→\n↓\n\n先看虛線標出的下一拍燈光和燈眼位置。點旁邊的格子走一步，或原地等一拍。",
+        "buttons": [
+          {
+            "i": 0,
+            "text": "重新排練 ↻",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "reset"
+            }
+          },
+          {
+            "i": 1,
+            "text": "1,1",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "1,1"
+            }
+          },
+          {
+            "i": 2,
+            "text": "2,1",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "2,1"
+            }
+          },
+          {
+            "i": 3,
+            "text": "3,1\n→",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "3,1"
+            }
+          },
+          {
+            "i": 4,
+            "text": "4,1\n◎",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "4,1"
+            }
+          },
+          {
+            "i": 5,
+            "text": "5,1",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "5,1"
+            }
+          },
+          {
+            "i": 6,
+            "text": "6,1",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "6,1"
+            }
+          },
+          {
+            "i": 7,
+            "text": "1,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "1,2"
+            }
+          },
+          {
+            "i": 8,
+            "text": "2,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "2,2"
+            }
+          },
+          {
+            "i": 9,
+            "text": "3,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "3,2"
+            }
+          },
+          {
+            "i": 10,
+            "text": "4,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "4,2"
+            }
+          },
+          {
+            "i": 11,
+            "text": "5,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "5,2"
+            }
+          },
+          {
+            "i": 12,
+            "text": "6,2",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "6,2"
+            }
+          },
+          {
+            "i": 13,
+            "text": "1,3",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "1,3"
+            }
+          },
+          {
+            "i": 14,
+            "text": "2,3",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "2,3"
+            }
+          },
+          {
+            "i": 15,
+            "text": "3,3",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "3,3"
+            }
+          },
+          {
+            "i": 16,
+            "text": "4,3",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "4,3"
+            }
+          },
+          {
+            "i": 17,
+            "text": "5,3",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "5,3"
+            }
+          },
+          {
+            "i": 18,
+            "text": "6,3",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "6,3"
+            }
+          },
+          {
+            "i": 19,
+            "text": "1,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "1,4"
+            }
+          },
+          {
+            "i": 20,
+            "text": "2,4",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "2,4"
+            }
+          },
+          {
+            "i": 21,
+            "text": "3,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "3,4"
+            }
+          },
+          {
+            "i": 22,
+            "text": "4,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "4,4"
+            }
+          },
+          {
+            "i": 23,
+            "text": "5,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "5,4"
+            }
+          },
+          {
+            "i": 24,
+            "text": "6,4",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "tile",
+              "pos": "6,4"
+            }
+          },
+          {
+            "i": 25,
+            "text": "↑",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "dir",
+              "d": "0,-1"
+            }
+          },
+          {
+            "i": 26,
+            "text": "←",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "dir",
+              "d": "-1,0"
+            }
+          },
+          {
+            "i": 27,
+            "text": "等一拍",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "wait"
+            }
+          },
+          {
+            "i": 28,
+            "text": "→",
+            "title": "",
+            "disabled": false,
+            "pressed": null,
+            "data": {
+              "act": "dir",
+              "d": "1,0"
+            }
+          },
+          {
+            "i": 29,
+            "text": "↓",
+            "title": "",
+            "disabled": true,
+            "pressed": null,
+            "data": {
+              "act": "dir",
+              "d": "0,1"
+            }
+          }
+        ],
+        "selects": [],
+        "size": {
+          "w": 1366,
+          "h": 900,
+          "scroll": 1366
+        }
+      },
+      "hint": "卡關時，可以這樣想\n\n注意燈眼下一拍的位置和照到哪些格子，也可以原地等它轉向。印記沒收齊就到出口，還不能成功。"
+    }
+  ],
+  "operations": [
+    {
+      "g": "C40",
+      "v": "C40-1",
+      "a": "20",
+      "name": "機械學院｜倒城入杯",
+      "version": "視差構圖",
+      "steps": [
+        "✓ 整座城堡入鏡\n✓ 城堡底線全在杯口內\n✓ 印章完全出鏡\n目前可拍照片乙：條件未齊\n✓ 整座城堡入鏡\n○ 城堡與杯子完全分開\n○ 印章完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n未達成：城堡與杯子完全分開、印章完整入鏡\n已保存照片乙。照片乙未達成：城堡與杯子完全分開、印章完整入鏡。\n免費重試\n拍照後不能抽換；拍錯可免費重拍整組。",
+        "✓ 整座城堡入鏡\n✓ 城堡底線全在杯口內\n✓ 印章完全出鏡\n目前可拍照片乙：條件未齊\n✓ 整座城堡入鏡\n○ 城堡與杯子完全分開\n○ 印章完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n✓ 這張條件全符合\n照片乙\n未達成：城堡與杯子完全分開、印章完整入鏡\n照片組未通過：照片乙未達成：城堡與杯子完全分開、印章完整入鏡；兩張照片是在同一位置拍的，要換位置拍。可重新挑戰，先查看每張照片目前缺少的條件。\n免費重試\n拍照後不能抽換；拍錯可免費重拍整組。",
+        "✓ 整座城堡入鏡\n✓ 城堡底線全在杯口內\n✓ 印章完全出鏡\n目前可拍照片乙：條件未齊\n✓ 整座城堡入鏡\n○ 城堡與杯子完全分開\n○ 印章完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n先看取景，再決定要拍哪張。\n免費重試\n拍照後不能抽換；拍錯可免費重拍整組。",
+        "目前可拍照片甲：條件全符合\n✓ 整座城堡入鏡\n✓ 城堡底線全在杯口內\n✓ 印章完全出鏡\n目前可拍照片乙：條件未齊\n✓ 整座城堡入鏡\n○ 城堡與杯子完全分開\n○ 印章完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n免費重試\n拍照後不能抽換；拍錯可免費重拍整組。"
+      ]
+    },
+    {
+      "g": "C40",
+      "v": "C40-1",
+      "a": "02",
+      "name": "天文學院｜魚月入嘴",
+      "version": "視差構圖",
+      "steps": [
+        "✓ 月亮完整入鏡\n✓ 整顆月亮落入魚嘴\n✓ 亮標完全出鏡\n目前可拍照片乙：條件未齊\n✓ 月亮完整入鏡\n○ 月亮與魚完全分開\n○ 亮標完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n未達成：月亮與魚完全分開、亮標完整入鏡\n已保存照片乙。照片乙未達成：月亮與魚完全分開、亮標完整入鏡。\n免費重試\n拍照後不能抽換。若照片不合格，可看是哪個條件沒達成，再免費重拍整組。",
+        "✓ 月亮完整入鏡\n✓ 整顆月亮落入魚嘴\n✓ 亮標完全出鏡\n目前可拍照片乙：條件未齊\n✓ 月亮完整入鏡\n○ 月亮與魚完全分開\n○ 亮標完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n✓ 這張條件全符合\n照片乙\n未達成：月亮與魚完全分開、亮標完整入鏡\n照片組未通過：照片乙未達成：月亮與魚完全分開、亮標完整入鏡；兩張照片是在同一位置拍的，要換位置拍。可重新挑戰，先查看每張照片目前缺少的條件。\n免費重試\n拍照後不能抽換。若照片不合格，可看是哪個條件沒達成，再免費重拍整組。",
+        "✓ 月亮完整入鏡\n✓ 整顆月亮落入魚嘴\n✓ 亮標完全出鏡\n目前可拍照片乙：條件未齊\n✓ 月亮完整入鏡\n○ 月亮與魚完全分開\n○ 亮標完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n先看取景，再決定要拍哪張。\n免費重試\n拍照後不能抽換。若照片不合格，可看是哪個條件沒達成，再免費重拍整組。",
+        "目前可拍照片甲：條件全符合\n✓ 月亮完整入鏡\n✓ 整顆月亮落入魚嘴\n✓ 亮標完全出鏡\n目前可拍照片乙：條件未齊\n✓ 月亮完整入鏡\n○ 月亮與魚完全分開\n○ 亮標完整入鏡\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n免費重試\n拍照後不能抽換。若照片不合格，可看是哪個條件沒達成，再免費重拍整組。"
+      ]
+    },
+    {
+      "g": "C40",
+      "v": "C40-2",
+      "a": "11",
+      "name": "生態學院｜玻璃反像",
+      "version": "遮露取證",
+      "steps": [
+        "✓ 兩條魚都完整入鏡\n✓ 鞋影完整入鏡\n✓ 鞋影沒有被遮片擋住\n目前可拍照片乙：條件未齊\n○ 鞋影只重疊一條魚\n✓ 兩條魚都完整入鏡\n○ 鞋影被遮片完全蓋住\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n未達成：鞋影只重疊一條魚、鞋影被遮片完全蓋住\n已保存照片乙。照片乙未達成：鞋影只重疊一條魚、鞋影被遮片完全蓋住。\n免費重試\n若重疊同一條魚、站在同一個位置或遮片不完全，照片組不合格；免費重拍。",
+        "✓ 兩條魚都完整入鏡\n✓ 鞋影完整入鏡\n✓ 鞋影沒有被遮片擋住\n目前可拍照片乙：條件未齊\n○ 鞋影只重疊一條魚\n✓ 兩條魚都完整入鏡\n○ 鞋影被遮片完全蓋住\n拍下照片甲\n拍下照片乙\n照片甲\n未達成：鞋影只重疊一條魚\n照片乙\n未達成：鞋影只重疊一條魚、鞋影被遮片完全蓋住\n照片組未通過：照片甲未達成：鞋影只重疊一條魚；照片乙未達成：鞋影只重疊一條魚、鞋影被遮片完全蓋住；兩張照片是在同一位置拍的，要換位置拍；兩張的鞋影重疊同一條魚，需比較不同的魚。可重新挑戰，先查看每張照片目前缺少的條件。\n免費重試\n若重疊同一條魚、站在同一個位置或遮片不完全，照片組不合格；免費重拍。",
+        "✓ 兩條魚都完整入鏡\n✓ 鞋影完整入鏡\n✓ 鞋影沒有被遮片擋住\n目前可拍照片乙：條件未齊\n○ 鞋影只重疊一條魚\n✓ 兩條魚都完整入鏡\n○ 鞋影被遮片完全蓋住\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n先看取景，再決定要拍哪張。\n免費重試\n若重疊同一條魚、站在同一個位置或遮片不完全，照片組不合格；免費重拍。",
+        "✓ 鞋影只重疊一條魚\n✓ 兩條魚都完整入鏡\n✓ 鞋影完整入鏡\n✓ 鞋影沒有被遮片擋住\n目前可拍照片乙：條件未齊\n✓ 鞋影只重疊一條魚\n✓ 兩條魚都完整入鏡\n○ 鞋影被遮片完全蓋住\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n免費重試\n若重疊同一條魚、站在同一個位置或遮片不完全，照片組不合格；免費重拍。"
+      ]
+    },
+    {
+      "g": "C40",
+      "v": "C40-2",
+      "a": "40",
+      "name": "創世學院｜真洞與暗帶",
+      "version": "遮露取證",
+      "steps": [
+        "窄鏡頭\n寬鏡頭\n目前可拍照片甲：條件全符合\n✓ 左燈完整從洞口透出\n✓ 右燈完整從洞口透出\n目前可拍照片乙：條件未齊\n○ 中央燈完整從洞口透出\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n未達成：中央燈完整從洞口透出\n已保存照片乙。照片乙未達成：中央燈完整從洞口透出。\n免費重試\n拍到山外的燈、被黑石遮住的燈或只露出一部分，都不算；可免費重拍。",
+        "窄鏡頭\n寬鏡頭\n目前可拍照片甲：條件全符合\n✓ 左燈完整從洞口透出\n✓ 右燈完整從洞口透出\n目前可拍照片乙：條件未齊\n○ 中央燈完整從洞口透出\n拍下照片甲\n拍下照片乙\n照片甲\n✓ 這張條件全符合\n照片乙\n未達成：中央燈完整從洞口透出\n照片組未通過：照片乙未達成：中央燈完整從洞口透出；兩張照片是在同一位置拍的，要換位置拍。可重新挑戰，先查看每張照片目前缺少的條件。\n免費重試\n拍到山外的燈、被黑石遮住的燈或只露出一部分，都不算；可免費重拍。",
+        "窄鏡頭\n寬鏡頭\n目前可拍照片甲：條件全符合\n✓ 左燈完整從洞口透出\n✓ 右燈完整從洞口透出\n目前可拍照片乙：條件未齊\n○ 中央燈完整從洞口透出\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n先看取景，再決定要拍哪張。\n免費重試\n拍到山外的燈、被黑石遮住的燈或只露出一部分，都不算；可免費重拍。",
+        "向右一站\n窄鏡頭\n寬鏡頭\n目前可拍照片甲：條件未齊\n○ 左燈完整從洞口透出\n○ 右燈完整從洞口透出\n目前可拍照片乙：條件未齊\n○ 中央燈完整從洞口透出\n拍下照片甲\n拍下照片乙\n照片甲\n尚未拍攝\n照片乙\n尚未拍攝\n免費重試\n拍到山外的燈、被黑石遮住的燈或只露出一部分，都不算；可免費重拍。"
+      ]
+    },
+    {
+      "g": "C42",
+      "v": "C42-1",
+      "a": "25",
+      "name": "資訊學院｜展頁信封",
+      "version": "親子折面",
+      "steps": [
+        "右180°\n折線 3（板 3／4 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n目前寬 311 × 深 4\n○ 板片全在展示框內\n✓ 金色物件的位置沒有被板片占住\n✓ 綠色取物通道暢通\n○ 四面均有板片\n試放此展架\n還不能放進展架：板片全在展示框內、四面均有板片尚未達成。請看放大俯視圖，調整板片與盒子／入口的關係。\n免費重試\n太寬、沒有空腔或堵入口均不能交件；可調角度或免費重試。",
+        "右180°\n折線 3（板 3／4 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n目前寬 91 × 深 228\n○ 板片全在展示框內\n✓ 金色物件的位置沒有被板片占住\n✓ 綠色取物通道暢通\n○ 四面均有板片\n試放此展架\n折線 1 → -90°\n免費重試\n太寬、沒有空腔或堵入口均不能交件；可調角度或免費重試。"
+      ]
+    },
+    {
+      "g": "C42",
+      "v": "C42-1",
+      "a": "02",
+      "name": "天文學院｜燕尾月紙藝",
+      "version": "親子折面",
+      "steps": [
+        "右180°\n折線 2（板 2／3 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n目前寬 277 × 深 4\n○ 板片全在展示框內\n✓ 金色物件的位置沒有被板片占住\n✓ 綠色取物通道暢通\n○ 上、下、右三面有板，左側開放\n試放此展架\n還不能放進展架：板片全在展示框內、上、下、右三面有板，左側開放尚未達成。請看放大俯視圖，調整板片與盒子／入口的關係。\n免費重試\n摺太平會沒有容盒空間，碰撞時板片留在原位；可調角度再試放。",
+        "右180°\n折線 2（板 2／3 間）\n左180°\n左90°\n攤開\n右90°\n右180°\n目前寬 104 × 深 181\n○ 板片全在展示框內\n✓ 金色物件的位置沒有被板片占住\n✓ 綠色取物通道暢通\n○ 上、下、右三面有板，左側開放\n試放此展架\n折線 1 → -90°\n免費重試\n摺太平會沒有容盒空間，碰撞時板片留在原位；可調角度再試放。"
+      ]
+    },
+    {
+      "g": "C42",
+      "v": "C42-2",
+      "a": "33",
+      "name": "美術學院｜華麗門面",
+      "version": "限位收納",
+      "steps": [
+        "深櫃條件\n○ 寬度與深度都放得進深櫃\n✓ 掛件仍裝在架上\n✓ 深櫃尚未被占用\n薄箱條件\n○ 寬度與深度都放得進薄箱\n○ 掛件已拆下且放在保護格\n✓ 薄箱尚未被占用\n甲架：工作臺 / 帶件\n乙架：工作臺 / 帶件\n卸件進保護格\n放入深櫃\n放入薄箱\n薄箱尚不能收納：寬度與深度都放得進薄箱、掛件已拆下且放在保護格尚未達成。可更改折角、選另一座或取出已收納的架子。\n免費重試\n尺寸超出、板片相撞或容器已占用便不能收納；可取出門面重新安排。",
+        "深櫃條件\n○ 寬度與深度都放得進深櫃\n✓ 掛件仍裝在架上\n✓ 深櫃尚未被占用\n薄箱條件\n○ 寬度與深度都放得進薄箱\n○ 掛件已拆下且放在保護格\n✓ 薄箱尚未被占用\n甲架：工作臺 / 帶件\n乙架：工作臺 / 帶件\n卸件進保護格\n放入深櫃\n放入薄箱\n折線 1 → -90°\n免費重試\n尺寸超出、板片相撞或容器已占用便不能收納；可取出門面重新安排。"
+      ]
+    },
+    {
+      "g": "C42",
+      "v": "C42-2",
+      "a": "40",
+      "name": "創世學院｜三折木架",
+      "version": "限位收納",
+      "steps": [
+        "深櫃條件\n○ 寬度與深度都放得進深櫃\n✓ 掛件仍裝在架上\n✓ 深櫃尚未被占用\n薄箱條件\n○ 寬度與深度都放得進薄箱\n○ 掛件已拆下且放在保護格\n✓ 薄箱尚未被占用\n甲架：工作臺 / 帶件\n乙架：工作臺 / 帶件\n卸件進保護格\n放入深櫃\n放入薄箱\n薄箱尚不能收納：寬度與深度都放得進薄箱、掛件已拆下且放在保護格尚未達成。可更改折角、選另一座或取出已收納的架子。\n免費重試\n超出容器、板片相碰、容器或托座占用均不能交件；可調整或取出再摺。",
+        "深櫃條件\n○ 寬度與深度都放得進深櫃\n✓ 掛件仍裝在架上\n✓ 深櫃尚未被占用\n薄箱條件\n○ 寬度與深度都放得進薄箱\n○ 掛件已拆下且放在保護格\n✓ 薄箱尚未被占用\n甲架：工作臺 / 帶件\n乙架：工作臺 / 帶件\n卸件進保護格\n放入深櫃\n放入薄箱\n折線 1 → -90°\n免費重試\n超出容器、板片相碰、容器或托座占用均不能交件；可調整或取出再摺。"
+      ]
+    },
+    {
+      "g": "C44",
+      "v": "C44-1",
+      "a": "23",
+      "name": "建築學院｜雙窗瞭臺",
+      "version": "固定載重堆塔",
+      "steps": [
+        "重量 3 ・ 居中\n偏重實梁\n重量 4 ・ 偏右\n雙窗廊頂\n重量 2 ・ 偏左\n位置：-0.25\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n已移動預覽件，尚未正式放上。\n玩法說明",
+        "重量 3 ・ 居中 ・ 已放\n偏重實梁\n重量 4 ・ 偏右\n雙窗廊頂\n重量 2 ・ 偏左\n位置：-0.25\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n已放好 1／3 件。各層支承目前穩定。\n玩法說明",
+        "重量 3 ・ 居中 ・ 已放\n偏重實梁\n重量 4 ・ 偏右\n雙窗廊頂\n重量 2 ・ 偏左\n位置：-0.5\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n已移動預覽件，尚未正式放上。\n玩法說明",
+        "重量 3 ・ 居中 ・ 已放\n偏重實梁\n重量 4 ・ 偏右 ・ 已放\n雙窗廊頂\n重量 2 ・ 偏左\n位置：-0.5\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n已放好 2／3 件。各層支承目前穩定。\n玩法說明",
+        "重量 3 ・ 居中\n偏重實梁\n重量 4 ・ 偏右\n雙窗廊頂\n重量 2 ・ 偏左\n位置：0\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n先觀察材料上的重量中心與底座的寬度，再選第一件放上去。\n玩法說明"
+      ]
+    },
+    {
+      "g": "C44",
+      "v": "C44-1",
+      "a": "27",
+      "name": "工藝學院｜偏心珍珠塔",
+      "version": "固定載重堆塔",
+      "steps": [
+        "重量 4 ・ 偏左\n榫飾臺\n重量 2 ・ 偏右\n寶石冠\n重量 1 ・ 偏右\n位置：-0.25\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n已移動預覽件，尚未正式放上。\n玩法說明",
+        "重量 4 ・ 偏左 ・ 已放\n榫飾臺\n重量 2 ・ 偏右\n寶石冠\n重量 1 ・ 偏右\n位置：-0.25\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n已放好 1／3 件。各層支承目前穩定。\n玩法說明",
+        "重量 4 ・ 偏左 ・ 已放\n榫飾臺\n重量 2 ・ 偏右\n寶石冠\n重量 1 ・ 偏右\n位置：-0.5\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n已移動預覽件，尚未正式放上。\n玩法說明",
+        "重量 4 ・ 偏左 ・ 已放\n榫飾臺\n重量 2 ・ 偏右 ・ 已放\n寶石冠\n重量 1 ・ 偏右\n位置：-0.5\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n已放好 2／3 件。各層支承目前穩定。\n玩法說明",
+        "重量 4 ・ 偏左\n榫飾臺\n重量 2 ・ 偏右\n寶石冠\n重量 1 ・ 偏右\n位置：0\n← 左移一格\n右移一格 →\n放上去 ↓\n收回最上面一件\n\n拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。\n\n局內狀態\n先觀察材料上的重量中心與底座的寬度，再選第一件放上去。\n玩法說明"
+      ]
+    },
+    {
+      "g": "C57",
+      "v": "C57-3",
+      "a": "25",
+      "name": "資訊學院｜百萬屜・回件錯序",
+      "version": "規則實驗",
+      "steps": [
+        "3\n回\n3\n1\n2\n倒序承接\n送\n1\n2\n3\n回\n3\n2\n1\n確認所選規則\n重新挑戰",
+        "3\n回\n3\n1\n2\n倒序承接\n送\n1\n2\n3\n回\n3\n2\n1\n確認所選規則\n重新挑戰",
+        "3\n回\n3\n1\n2\n倒序承接\n送\n1\n2\n3\n回\n3\n2\n1\n確認所選規則\n重新挑戰",
+        "3\n回\n3\n1\n2\n倒序承接\n送\n1\n2\n3\n回\n3\n2\n1\n確認所選規則\n重新挑戰",
+        "3\n回\n3\n1\n2\n倒序承接\n送\n1\n2\n3\n回\n3\n2\n1\n確認所選規則\n重新挑戰"
+      ]
+    },
+    {
+      "g": "C57",
+      "v": "C57-3",
+      "a": "29",
+      "name": "語言學院｜百舌曬場・翻牌模具",
+      "version": "規則實驗",
+      "steps": [
+        "翻面\n第2牌背面 → 翻第3牌\n3牌\n背面\n➜\n1牌\n翻面\n第3牌背面 → 翻第1牌\n3牌\n背面\n➜\n2牌\n翻面\n第3牌背面 → 翻第2牌\n確認所選規則\n重新挑戰",
+        "翻面\n第2牌背面 → 翻第3牌\n3牌\n背面\n➜\n1牌\n翻面\n第3牌背面 → 翻第1牌\n3牌\n背面\n➜\n2牌\n翻面\n第3牌背面 → 翻第2牌\n確認所選規則\n重新挑戰",
+        "翻面\n第2牌背面 → 翻第3牌\n3牌\n背面\n➜\n1牌\n翻面\n第3牌背面 → 翻第1牌\n3牌\n背面\n➜\n2牌\n翻面\n第3牌背面 → 翻第2牌\n確認所選規則\n重新挑戰",
+        "翻面\n第2牌背面 → 翻第3牌\n3牌\n背面\n➜\n1牌\n翻面\n第3牌背面 → 翻第1牌\n3牌\n背面\n➜\n2牌\n翻面\n第3牌背面 → 翻第2牌\n確認所選規則\n重新挑戰",
+        "翻面\n第2牌背面 → 翻第3牌\n3牌\n背面\n➜\n1牌\n翻面\n第3牌背面 → 翻第1牌\n3牌\n背面\n➜\n2牌\n翻面\n第3牌背面 → 翻第2牌\n確認所選規則\n重新挑戰"
+      ]
+    },
+    {
+      "g": "C66",
+      "v": "C66-1",
+      "a": "23",
+      "name": "建築學院｜遮棚試光",
+      "version": "同步巡影",
+      "steps": [
+        "2\n4,1 ↓\n視距 2\n3\n4,2 ←\n視距 2\n4\n3,2 ↑\n視距 2\n↑\n←\n等一拍\n→\n↓\n\n原地等了一拍：燈眼已換位。",
+        "2\n4,1 ↓\n視距 2\n3\n4,2 ←\n視距 2\n4\n3,2 ↑\n視距 2\n↑\n←\n等一拍\n→\n↓\n\n第 2 拍（第 2 列、第 2 欄）：下一拍的燈光照到你了。下次先看虛線光區，試著改方向或等待。",
+        "2\n4,1 ↓\n視距 2\n3\n4,2 ←\n視距 2\n4\n3,2 ↑\n視距 2\n↑\n←\n等一拍\n→\n↓\n\n先看虛線標出的下一拍燈光和燈眼位置。點旁邊的格子走一步，或原地等一拍。"
+      ]
+    },
+    {
+      "g": "C66",
+      "v": "C66-1",
+      "a": "35",
+      "name": "表演學院｜暗幕換景",
+      "version": "同步巡影",
+      "steps": [
+        "2\n4,1 ↓\n視距 2\n3\n4,2 ←\n視距 3\n4\n3,2 ↓\n視距 2\n↑\n←\n等一拍\n→\n↓\n\n原地等了一拍：燈眼已換位。",
+        "2\n4,1 ↓\n視距 2\n3\n4,2 ←\n視距 3\n4\n3,2 ↓\n視距 2\n↑\n←\n等一拍\n→\n↓\n\n安全前進：燈眼也移動一格。",
+        "2\n4,1 ↓\n視距 2\n3\n4,2 ←\n視距 3\n4\n3,2 ↓\n視距 2\n↑\n←\n等一拍\n→\n↓\n\n先看虛線標出的下一拍燈光和燈眼位置。點旁邊的格子走一步，或原地等一拍。"
+      ]
+    }
+  ]
+}

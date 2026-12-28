@@ -3,7 +3,7 @@
 const EPSILON=.1,MIN_X=-2.5,MAX_X=2.5,DX=.25,TOL=1e-9;
 const clone=x=>JSON.parse(JSON.stringify(x));
 const item=(id,label,half,mass,offset,skin)=>({id,label,half,mass,offset,skin});
-const GUIDE=(goal,controls,success,failure)=>({goal,controls,success,failure});
+const GUIDE=(goal,controls,success,failure,hint)=>({goal,controls,success,failure,hint});
 const themes={
  '27':{
   label:'工藝學院｜偏心珍珠塔',badge:'石織海工坊・固定載重',
@@ -13,7 +13,7 @@ const themes={
    item('collar','榫飾臺',.75,2,.25,'collar'),
    item('gem','寶石冠',.35,1,.1,'gem')
   ],
-  playerGuide:GUIDE('把三件實材疊成高塔，讓頂端的寶石冠穩穩落在右側金框。','選一件材料、左右移動，或拖曳盤面上的預覽件，再按「放上去」。每件紅銅小點是它的實際重量中心，不一定在正中央。','所有3件都在塔上，寶石冠必須在最高處、中心位於右側展框；每一層承載上方全部重量仍穩定。','重心太偏或接觸太窄會翻倒。擺得太中央或冠放錯層，可收回最後一件重新安排；免費重試，沒有時間限制。')
+  playerGuide:GUIDE('把三件材料疊成不倒的高塔，讓最上面的寶石冠中心落在右側金框。','先選材料，再按左右移動或直接拖曳虛線預覽，按「放上去」才算正式放置。材料的紅點代表它的重量偏在哪裡。','三件都要放上去；寶石冠在最高處，中心落入右框；每一層都要撐得住上方所有材料。','碰不到下方材料、接觸太窄或上方重量太偏都會倒。塔穩但目標未滿足時，可收回最上面一件調整。免費重試，沒有時間限制。','每次新增材料，下方各層承受的重量也會改變。觀察向下箭頭是否仍在底下的接觸線範圍內。')
  },
  '23':{
   label:'建築學院｜雙窗瞭臺',badge:'無牆城・真梁縮尺模型',
@@ -23,7 +23,7 @@ const themes={
    item('lintel','偏重實梁',.9,4,.25,'lintel'),
    item('roof','雙窗廊頂',1.5,2,-.75,'roof')
   ],
-  playerGuide:GUIDE('用三件承重實材搭出廊頂，同時遮住兩個高窗位置，低處通道不要被堵住。','選料後水平移動，放在目前最高的接觸面上。畫面標出真支撐及重量中心，不能把薄屋白當承重物。','廊頂在最高處並覆蓋兩道金窗標記；低兩層左緣不得伸入綠色通道，每個接面承受上方所有重量仍能站穩。','重心不在有效支撐區會翻倒；穩定卻堵通道或沒遮兩窗可以重放。免費同盤重試，沒有倒數。')
+  playerGuide:GUIDE('用三件材料搭出廊頂：屋頂要遮住兩個高窗，下面的綠色通道也要保持暢通。','先選材料，拖曳虛線預覽或按左右移動，再按「放上去」。紅點是單件材料的重量中心；落下箭頭是這一層以上的總重量中心。','三件都要放上去，廊頂在最上面且遮住兩個金色窗位，下方兩層不能伸進綠色通道，整塔每一層都要站穩。','接觸太窄或重量偏到支撐外會翻倒；塔穩但堵通道或少遮窗，可以收回最上面材料調整。免費重試，沒有倒數。','觀察底下接觸面是否能承受上方所有材料；窗戶和通道是兩個不同的目標，都需要保留。')
  }
 };
 export const stackThemes=Object.freeze(themes);
@@ -61,15 +61,21 @@ export function goal(s,stack=s.stack){
  const top=z.id==='roof',window=meets(-1.75,upper[0],upper[1])&&meets(.75,upper[0],upper[1]),clear=stack.slice(0,2).every(q=>q.x-spec(s,q.id).half>=-1.25-TOL);
  return {all:true,placed:stack.length,top,window,clear,success:top&&window&&clear};
 }
+export function stackProgress(s){
+ const g=goal(s),checks=[['材料全部放好（'+s.stack.length+'／3）',g.all],['目前各層站穩',s.stack.length>0&&s.checks.every(q=>q.stable)]];
+ if(s.academyId==='27')checks.push(['最後一件是寶石冠',g.all&&g.top],['寶石冠中心在右側金框',g.all&&g.top&&g.frame]);
+ else checks.push(['最後一件是廊頂',g.all&&g.top],['屋頂遮住兩扇窗',g.all&&g.top&&g.window],['下方材料沒有堵住綠色通道',s.stack.length>0&&s.stack.slice(0,2).every(q=>q.x-spec(s,q.id).half>=-1.25-TOL)]);
+ return checks;
+}
 function finish(s,success,message){return {...s,status:'complete',result:{success},feedback:message};}
 function explain(s){
  const g=goal(s),checks=s.checks;
- if(checks.some(x=>!x.stable)){let fail=checks.find(x=>!x.stable);return fail.overlap<=0?`第${fail.layer}層沒碰到支承，塔不能立住！`:`第${fail.layer}層負擔上方總重量 ${fail.mass}，重心超出安全支承，塔翻倒了！`;}
- if(!g.all)return `已放好 ${s.stack.length}／3 件。各層支承目前穩定。`;
+ if(checks.some(x=>!x.stable)){let fail=checks.find(x=>!x.stable),p=spec(s,s.stack[fail.layer-1].id),name=`從下往上第${fail.layer}層（${p.label}）`;return fail.overlap<=0?`${name}沒有碰到下方支撐，塔倒了！下次先確保材料真的接觸到下面。`:fail.overlap<2*EPSILON-TOL?`${name}與下方的接觸面太窄，塔倒了！可調整位置或材料次序，讓接觸面更寬。`:`${name}承受上方全部重量，向${fail.com<fail.valid[0]?'左':'右'}偏出安全支撐，塔倒了！下次可用材料的重量差及擺放位置調整平衡。`;}
+ if(!g.all)return `已放好 ${s.stack.length}／3 件。各層目前都站穩。`;
  if(!g.top)return s.academyId==='27'?'寶石冠必須在最高處，可以收回最後一件調整。':'廊頂必須在最高處，可以拆回上一層。';
- if(s.academyId==='27'&&!g.frame)return '寶石冠沒有落進右側展框；收回材料調整偏心塔。';
- if(s.academyId==='23'&&!g.window)return '廊頂還沒同時遮住兩道金窗位置，調整上層與支承。';
- if(s.academyId==='23'&&!g.clear)return '低處的材料侵入了綠色通道；收回低層調整。';
+ if(s.academyId==='27'&&!g.frame)return '寶石冠沒有落進右側展框；可收回最上面材料，再調整位置。';
+ if(s.academyId==='23'&&!g.window)return '廊頂還沒同時遮住兩道金窗位置，可收回上面的材料，重新調整屋頂位置。';
+ if(s.academyId==='23'&&!g.clear)return '下方材料伸進了綠色通道；請收回上面的材料，再調整下層位置。';
  return '各層支承穩定，作品完成！';
 }
 function snap(x){return Math.max(MIN_X,Math.min(MAX_X,Math.round(x/DX)*DX))}
@@ -78,15 +84,15 @@ export function reduceStack(state,action){
  if(!action||typeof action!=='object')return state;
  const s=clone(state),t=getTheme(s.academyId),unplaced=t.items.filter(p=>!s.stack.some(q=>q.id===p.id));
  if(action.type==='select'){
-  if(unplaced.some(p=>p.id===action.id))s.selected=action.id;
+  if(unplaced.some(p=>p.id===action.id)){s.selected=action.id;s.feedback='已選'+spec(s,action.id).label+'；調整虛線預覽的位置，再按「放上去」。';}
   return s;
  }
  if(action.type==='position'){
-  if(Number.isFinite(action.x)&&s.selected)s.previewX=snap(action.x);
+  if(Number.isFinite(action.x)&&s.selected){s.previewX=snap(action.x);s.feedback='已移動預覽件，尚未正式放上。';}
   return s;
  }
  if(action.type==='retrieve'){
-  if(s.stack.length){const q=s.stack.pop();s.selected=q.id;s.previewX=q.x;s.checks=stability(s);s.feedback='收回頂層材料；其下方仍須保持穩定。';s.moves++;}
+  if(s.stack.length){const q=s.stack.pop();s.selected=q.id;s.previewX=q.x;s.checks=stability(s);s.feedback='已收回最上面一件。下方材料承受的重量也重新計算了。';s.moves++;}
   // Removing an upper counterweight can also unbalance the lower stack, so validate.
   if(s.checks.some(q=>!q.stable))return finish(s,false,explain(s));
   return s;
@@ -156,12 +162,12 @@ function stage(s,n){
  <path d="M32 90V32H98M602 32H668V90M32 330V388H98M602 388H668V330" fill="none" stroke="url(#sg-${n})" stroke-width="3"/>
  <path d="M56 344H644V360L624 376H76L56 360Z" fill="#665047" stroke="#cca97d" stroke-width="1.5"/><path d="M76 376H624" stroke="#e2ca91"/>
  <rect x="${X(t.base[0])}" y="344" width="${(t.base[1]-t.base[0])*99}" height="17" rx="2" fill="url(#ss-${n})" stroke="#d8bc86" stroke-width="2"/>
- <text x="350" y="393" text-anchor="middle" fill="#f5deb2" font-size="17">基座實際支承面</text>`;
+ <text x="350" y="393" text-anchor="middle" fill="#f5deb2" font-size="17">底座・可接觸範圍</text>`;
  for(let i=0;i<3;i++)h+=`<path d="M55 ${Y(i+1)}H645" stroke="#d1c9a1" stroke-opacity=".17" stroke-dasharray="4 8"/>`;
  h+=`<path d="M${X(-2.5)} 365H${X(2.5)}" stroke="#ceb58c" stroke-width="1.5"/> ${Array.from({length:21},(_,k)=>{let x=-2.5+k/4;return `<path d="M${X(x)} 365v${k%4===2?8:4}" stroke="#ceb58c" opacity=".8"/>`;}).join('')}`;
  if(s.academyId==='27'){
   h+=`<rect x="${X(1.5)-22}" y="${Y(3)+3}" width="${X(1.75)-X(1.5)+44}" height="66" rx="9" fill="#218076" fill-opacity=".18" stroke="#f2d18a" stroke-width="2.2" stroke-dasharray="5 4"/><path d="M${X(1.5)} ${Y(3)-4}V${Y(2)+2}M${X(1.75)} ${Y(3)-4}V${Y(2)+2}" stroke="#d7e5a7" stroke-width="1.7"/>
- <text x="${X(1.625)}" y="94" text-anchor="middle" font-size="17" fill="#f7db9b">頂冠中心</text>`;
+ <text x="${X(1.625)}" y="94" text-anchor="middle" font-size="17" fill="#f7db9b">寶石冠中心</text>`;
  }else{
   h+=`<rect x="55" y="${Y(2)+6}" width="${X(-1.25)-55}" height="${Y(0)-Y(2)-7}" rx="8" fill="#27816e" opacity=".30" stroke="#a8e1b3" stroke-dasharray="6 4"/>
  <text x="108" y="280" text-anchor="middle" font-size="16" fill="#e0f7c9">留通道</text>`+
@@ -184,10 +190,10 @@ function mount({container,versionId,academyId,onResult,onReset=()=>{},playSound}
  let s=createStack(academyId),disposed=false,reported=false,drag=null;
  const root=document.createElement('section');root.className='ig-stack';
  root.innerHTML=`<header class="stack-head"><div><small>${t.badge}</small><h3>${t.headline}</h3><p>${g.goal}</p></div>${button('reset','重新挑戰')}</header>
- <div class="stack-layout"><figure><svg viewBox="0 0 700 420" class="stack-board" aria-label="重心與接面模型"></svg><figcaption>銅色橫線＝接觸面 ・ 向下垂線＝該層以上整體重心<br>綠色＝站穩，紅色＝失衡</figcaption><div class="stack-contacts" data-contacts></div></figure>
+ <div class="stack-layout"><figure><svg viewBox="0 0 700 420" class="stack-board" aria-label="重心與接面模型"></svg><figcaption>橫線＝接觸範圍；向下箭頭＝這層以上所有材料的重量中心。<br>箭頭落在安全橫線內才能站穩（✓ 站穩、! 失衡）。</figcaption><div class="stack-contacts" data-contacts></div><div class="stack-contacts" data-stack-goals aria-label="通關條件"></div></figure>
  <aside class="stack-controls" aria-label="材料與位置"></aside></div>
  <div class="stack-feedback" role="status" aria-live="polite"><strong data-status>局內狀態</strong><span data-feedback></span></div>
- <details class="stack-guide"><summary>玩法說明</summary><p>${g.controls}</p><p>成功：${g.success}</p><p>未完成：${g.failure}</p></details>`;
+ <details class="stack-guide"><summary>玩法說明</summary><p>${g.controls}</p><p>成功：${g.success}</p><p>未完成：${g.failure}</p><p>小提醒：${g.hint}</p></details>`;
  container.replaceChildren(root);const board=root.querySelector('.stack-board'),controls=root.querySelector('.stack-controls'),contacts=root.querySelector('[data-contacts]');
  const sound=x=>{if(!disposed)try{playSound?.(x)}catch{}};
  function redraw(){
@@ -196,11 +202,11 @@ function mount({container,versionId,academyId,onResult,onReset=()=>{},playSound}
   controls.innerHTML=`<h4>挑選材料</h4><div class="stack-parts">${t.items.map(q=>{const used=s.stack.some(x=>x.id===q.id);return button('select',`<b>${q.label}</b><span>重量 ${q.mass} ・ ${q.offset<0?'偏左':q.offset>0?'偏右':'居中'}${used?' ・ 已放':''}</span>`,`data-id="${q.id}" aria-pressed="${s.selected===q.id}"`,!active||used)}).join('')}</div>
   <div class="stack-position"><span>${p?'位置：'+fmt(s.previewX):'全部材料已放上'}</span><div class="stack-two">${button('move','← 左移一格','data-dir="-1"',!active||!p||s.previewX<=MIN_X)}${button('move','右移一格 →','data-dir="1"',!active||!p||s.previewX>=MAX_X)}</div></div>
   ${button('place','放上去 ↓','class="stack-primary"',!active||!p)}${button('retrieve','收回最上面一件','',!active||!s.stack.length)}
-  <p>拖曳舞臺預覽件、點盤面，或用左右鈕。每格¼單位，沒有時間或步數限制。</p>`;
+  <p>拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。</p>`;
   contacts.innerHTML=s.checks.length?s.checks.map(q=>`<span class="${q.stable?'is-stable':'is-unstable'}">第${q.layer}層 ${q.stable?'穩 ✓':'失衡 !'} ・承重 ${q.mass}</span>`).join(''):'<span>尚未安放材料</span>';
-  root.querySelector('[data-feedback]').textContent=s.feedback;root.querySelector('[data-status]').textContent=active?'局內狀態':s.result.success?'挑戰成功':'未成功';root.dataset.result=active?'active':s.result.success?'success':'failure';
+  root.querySelector('[data-stack-goals]').replaceChildren(...stackProgress(s).map(([label,ok])=>{const el=document.createElement('span');el.className=ok?'is-stable':'goal-pending';el.textContent=(ok?'✓ ':'○ ')+label;return el;}));root.querySelector('[data-feedback]').textContent=s.feedback;root.querySelector('[data-status]').textContent=active?'局內狀態':s.result.success?'挑戰成功':'未成功';root.dataset.result=active?'active':s.result.success?'success':'failure';
  }
- function dispatch(a,quiet=false){if(disposed||s.status!=='active')return;s=reduceStack(s,a);redraw();if(s.status==='complete'&&!reported){reported=true;release();sound(s.result.success?'success':'failure');onResult?.({success:s.result.success,status:'complete',kind:'challenge',id:'C44',versionId,academyId});}else if(!quiet)sound('interaction');}
+ function dispatch(a,quiet=false){if(disposed||s.status!=='active')return;s=reduceStack(s,a);redraw();if(s.status==='complete'&&!reported){reported=true;release();sound(s.result.success?'success':'failure');onResult?.({success:s.result.success,status:'complete',kind:'challenge',id:'C44',versionId,academyId,reason:s.feedback,feedback:s.feedback});}else if(!quiet)sound('interaction');}
  function release(){if(drag!==null){const id=drag;drag=null;try{if(board.hasPointerCapture(id))board.releasePointerCapture(id);}catch{}}}
  function reset(){if(disposed)return;release();onReset();reported=false;s=createStack(academyId);redraw();}
  const click=e=>{const b=e.target.closest('button[data-stack-act]');if(!b)return;const a=b.dataset;if(a.stackAct==='reset'){reset();return;}if(a.stackAct==='select')dispatch({type:'select',id:a.id});if(a.stackAct==='move')dispatch({type:'position',x:s.previewX+Number(a.dir)*DX});if(a.stackAct==='place')dispatch({type:'place'});if(a.stackAct==='retrieve')dispatch({type:'retrieve'});};

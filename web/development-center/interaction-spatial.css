@@ -63,3 +63,12 @@
 .ig-spatial .igs-fold-control{grid-template-columns:1fr}
 @media(orientation:landscape) and (max-height:550px){.ig-spatial .igs-guide{grid-column:1/-1}.ig-spatial .igs-stage{grid-row:3/6}.ig-spatial .igs-guide p{font-size:11px}.ig-spatial .igs-resetNote{font-size:10px}}
 @media(max-width:560px){.ig-spatial .igs-track{min-width:90px;font-size:12px}.ig-spatial .igs-primary{min-width:100px}.ig-spatial .igs-fold-row button{font-size:12px;padding-inline:4px;min-width:42px}.ig-spatial .igs-proof{font-size:10px}}
+/* 1R-C: optional full rules, exact per-photo/proof statuses. */
+.ig-spatial .igs-rules summary{cursor:pointer;color:#ffdc9e;font-size:12px}
+.ig-spatial .igs-rules[open]{display:grid;gap:4px}
+.ig-spatial .igs-shot-status{color:#e7e5c6;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.ig-spatial .igs-fold-row .igs-hinge{flex:0 0 100%;font-size:12px}
+.ig-spatial .igs-proofset .igs-proof{font-size:12px;line-height:1.4;max-width:100%}
+@media(max-width:560px){.ig-spatial .igs-proofset .igs-proof,.ig-spatial .igs-shot-status{font-size:11px}.ig-spatial .igs-fold-row .igs-button{min-width:42px}}
+.ig-spatial .igs-proofgroup{flex:1 1 180px;display:flex;gap:4px;flex-wrap:wrap;align-content:start;border-bottom:1px solid #647d68;padding-bottom:4px}
+.ig-spatial .igs-proofheading{flex:0 0 100%;font-size:12px;color:#ffe2aa}

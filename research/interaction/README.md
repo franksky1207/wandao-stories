@@ -1,6 +1,6 @@
 # 關卡玩法開發研究與驗收
 
-**2026-12-28 新版正式封版：** 70挑戰核心／158具名版，Q另計，共71核心；C55/C56/C63為正式自然院數特例。唯一名冊[catalogue.json](../../src/interaction/catalogue.json)、[完整承接與分工](official-library/README.md)。本次1R四階段連續施工與統一發布，外部複核及使用者實玩裁決結案後方可另授權第2批。
+**2026-12-28 新版正式封版：** 70挑戰核心／158具名版，Q另計，共71核心；C55/C56/C63為正式自然院數特例。唯一名冊[catalogue.json](../../src/interaction/catalogue.json)、[完整承接與分工](official-library/README.md)。第1R四階段完成並有公開證據；使用者實玩後另授權[第1R-C玩家理解及遊戲體驗](batch1rc/README.md)，全部已實作題材改善及H1～H5正式契約。待外審與使用者正式裁決，不開第2批。
 
 **三次歷史專項研究：** [參與目的性（比例及雙政策被否決）](participation-redesign/README.md)、[挑戰重構（42／101）](challenge-redesign/README.md)、[拓展（新增28／57含三特例）](challenge-expansion/README.md)全部原稿、逐版本見證、2,400候選、121問題／476分流保留。正式三類1,200／2,400／1,200；每故事10／20／10、每院30／60／30；P0%，故事挑戰必要成功、館自由進出不等通關。
 

@@ -16,10 +16,11 @@ export const guideFor=(game,version,theme)=>theme?.playerGuide??version?.playerG
 export const quizGuideFor=academyId=>quizPlayerGuides[academyId];
 const fields=['goal','controls','success','failure'];
 const validGuide=g=>g&&fields.every(k=>typeof g[k]==='string'&&!!g[k].trim());
+const validHint=g=>typeof g?.hint==='string'&&!!g.hint.trim()||Array.isArray(g?.hint)&&g.hint.length>0&&g.hint.every(h=>typeof h==='string'&&!!h.trim());
 const duplicate=list=>new Set(list).size!==list.length;
 export function verifyRegistry(roster){
  const rows=roster?.playgrounds??[],versions=rows.flatMap(r=>r.versions??[]),rowMap=new Map(rows.map(r=>[r.id,r]));
- if(roster.schemaVersion!==2||rows.length!==71||versions.length!==158||
+ if(roster.schemaVersion!==2||Object.keys(roster.challengeGuidance?.layers??{}).join(",")!=="H1,H2,H3,H4,H5"||rows.length!==71||versions.length!==158||
    duplicate(rows.map(r=>r.id))||duplicate(versions.map(v=>v.id))||
    rows.filter(r=>r.category==='challenge').length!==70||
    rows.filter(r=>r.category==='quiz').length!==1||rowMap.get('Q')?.category!=='quiz'||
@@ -40,12 +41,12 @@ export function verifyRegistry(roster){
      implementedVersions++;
      for(const t of v.themes){
        const key=v.id+':'+t.academyId;
-       if(!(rv.applicableAcademies??row.applicableAcademies).includes(t.academyId)||typeof t.label!=='string'||!validGuide(guideFor(g,v,t))||versionPairs.has(key))throw Error('學院／白話規則接線不符 '+key);
+       if(!(rv.applicableAcademies??row.applicableAcademies).includes(t.academyId)||typeof t.label!=='string'||!validGuide(guideFor(g,v,t))||!validHint(guideFor(g,v,t))||versionPairs.has(key))throw Error('學院／白話規則接線不符 '+key);
        versionPairs.add(key);
      }
    }
  }
- if(duplicate(quizThemes.map(t=>t.academyId))||quizThemes.some(t=>!rowMap.get('Q').applicableAcademies.includes(t.academyId)||!validGuide(quizGuideFor(t.academyId))))throw Error('問答代表題材接線不符');
+ if(duplicate(quizThemes.map(t=>t.academyId))||quizThemes.some(t=>!rowMap.get('Q').applicableAcademies.includes(t.academyId)||!validGuide(quizGuideFor(t.academyId))||quizGuideFor(t.academyId)?.hint))throw Error('問答代表題材接線不符');
  return {coreCount:games.length,implementedVersions,versionAcademyPairs:versionPairs.size,quizAcademies:quizThemes.map(t=>t.academyId),versionPairs:[...versionPairs].sort()};
 }
 export function verifySourceStatus(roster){
@@ -63,7 +64,7 @@ export function verifySourceStatus(roster){
 export function publicCatalogue(roster){
  const verified=verifyRegistry(roster);
  return {
-  schemaVersion:roster.schemaVersion,playgrounds:roster.playgrounds.map(r=>{
+  schemaVersion:roster.schemaVersion,challengeGuidance:roster.challengeGuidance,playgrounds:roster.playgrounds.map(r=>{
    const g=gameById.get(r.id);
    return {id:r.id,name:r.name,batch:r.batch,stage:r.stage,category:r.category,exception:!!r.exception,
     status:r.id==='Q'||g?'implemented-representative':'not-started',applicableAcademies:r.applicableAcademies,

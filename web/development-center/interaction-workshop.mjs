@@ -33,7 +33,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
    const p=pref.get();audio=createAudioEngine({musicIndex:{tracks:[]},soundIndex,assetURL,
     settings:{musicVolume:p.music/100,sfxVolume:p.sfx/100,muted:p.muted}});
  }).catch(e=>{if(!disposed)audioStatus.textContent='音訊索引未載入；操作判定不受影響。'});
- const title=element('div','iw-title');title.append(element('h1','','關卡玩法工作室'),element('p','iw-sub','第1R批・代表原型與重構｜70種挑戰＋問答，共71種玩法'));
+ const title=element('div','iw-title');title.append(element('h1','','關卡玩法工作室'),element('p','iw-sub','第1R-C批・用遊戲解題，不用猜規則｜13款挑戰代表原型'));
  const tabs=element('div','iw-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','關卡類型');
  const tabButtons={};
  for(const [key,value] of Object.entries(kinds)){const b=element('button','iw-tab',value.mark+' '+value.label);b.type='button';b.setAttribute('role','tab');b.dataset.kind=key;b.onclick=()=>{if(key!==kind){select(key);if(innerWidth<860&&(key==='challenge'))picker.scrollIntoView({block:'start',behavior:'instant'});}};tabs.append(b);tabButtons[key]=b;}
@@ -85,13 +85,23 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
    }
    if(!rows.length)rosterPane.append(element('p','iw-sub','沒有符合的玩法。'));
  }
- function guidePanel(guide){
-  const details=element('details','iw-player-guide');
-  details.append(element('summary','','目的：'+guide.goal));
-  for(const [label,k] of [['操作','controls'],['成功','success'],['未成功／重試','failure']]){
-   const row=element('p');row.append(element('strong','',label+'：'),document.createTextNode(guide[k]));details.append(row);
+ // The goal and first action are visible on entry; help is not a gate or solution.
+ function guidePanel(guide,{quiz=false}={}){
+  const panel=element('section','iw-player-guide');
+  panel.setAttribute('aria-label','這關怎麼玩');
+  const row=(label,value,cls='')=>{const e=element('p',cls);e.append(element('strong','',label),document.createTextNode(value));return e;};
+  panel.append(row('任務','：'+guide.goal,'iw-guide-goal'),row('怎麼玩','：'+guide.controls,'iw-guide-controls'),row('過關條件','：'+guide.success,'iw-guide-success'));
+  const details=element('details','iw-guide-more');
+  details.append(element('summary','','規則與重試說明'),row('規則','：'+guide.failure));
+  if(guide.rules)for(const v of (Array.isArray(guide.rules)?guide.rules:[guide.rules]))details.append(row('補充','：'+v));
+  if(guide.demo)for(const v of (Array.isArray(guide.demo)?guide.demo:[guide.demo]))details.append(row('操作示例','：'+v));
+  panel.append(details);
+  if(!quiz&&guide.hint){
+    const hint=element('details','iw-guide-hint');hint.append(element('summary','','卡關時，可以這樣想'));
+    for(const v of (Array.isArray(guide.hint)?guide.hint:[guide.hint]))hint.append(element('p','',v));
+    panel.append(hint);
   }
-  return details;
+  return panel;
  }
  layout.append(stage,side);container.replaceChildren(title,tabs,picker,layout,catalogue);
  function clearSession(){activeToken++;audioEpoch++;audio?.stop();session?.leave();gameSession?.dispose();gameSession=null;session=null;previous=null;clock=null;}
@@ -138,7 +148,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
   stage.replaceChildren(ui.frame);
   const browse=action('回類型選擇',()=>tabs.scrollIntoView({block:'center',behavior:'instant'}),{id:'types'});browse.classList.add('iw-back-types');ui.tags.append(browse);
   if(key==='quiz'){
-    ui.area.append(guidePanel(quizGuideFor(quizAcademy)),element('h3','iw-question','準備好再開始十題問答'),element('p','iw-sub','正式題庫未接入；以各院12個合法測試題抽10題，包含圖形與長題幹。'));
+    ui.area.append(guidePanel(quizGuideFor(quizAcademy),{quiz:true}),element('h3','iw-question','準備好再開始十題問答'),element('p','iw-sub','正式題庫未接入；以各院12個合法測試題抽10題，包含圖形與長題幹。'));
     ui.footer.append(action('開始問答',()=>{start(key);ui.details.open=false;ui.frame.scrollIntoView({block:'start',behavior:'instant'});},{primary:true,id:'start'}));
   }else start(key);
  }
@@ -170,7 +180,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
    }
    previous=s;ui.area.replaceChildren();ui.footer.replaceChildren();clock=null;
    if(s.status==='complete'){
-     const text=s.kind==='quiz'?('答對 '+s.result.correct+'／10 題'):'測試段落已結束。';
+     const text=s.kind==='quiz'?('答對 '+s.result.correct+'／10 題。'+(s.result.success?'已達至少6題的通關條件。':'還差 '+(6-s.result.correct)+' 題才通過。可以免費重新抽題再試，不會降低難度。')):'測試段落已結束。';
      const panel=resultPanel(s.kind==='quiz'?(s.result.success?'通過':'未通過'):'完成',text,{success:s.result.success});
      if(s.kind==='quiz'){const d=element('div','iw-distribution');for(const [i,a] of s.answers.entries()){const c=element('span',a.correct?'':'wrong',(i+1)+(a.correct?'✓':'×'));c.setAttribute('aria-label','第'+(i+1)+'題'+(a.correct?'正確':'錯誤'));d.append(c);}panel.append(d);}
      ui.area.append(panel);ui.footer.append(action(s.kind==='quiz'?'免費重抽重試':'重新體驗',replay,{primary:true,id:'retry'}));return;
@@ -179,7 +189,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
      const top=element('div','iw-quiz-top');top.append(image(getQuizTheme(quizAcademy).scene,getQuizTheme(quizAcademy).label,'iw-quiz-thumb',assetURL));
      if(!s.review){clock=progressBar();clock.update(s.remainingMs);top.append(clock.outer);}
      else top.append(element('span','iw-chip','解析不計時'));
-     ui.area.append(top,element('div','iw-chip','第 '+(s.index+1)+'／10 題'),element('h3','iw-question',s.question.prompt));
+     const info=element('div','iw-quiz-progress');info.append(element('span','iw-chip','第 '+(s.index+1)+'／10 題'),element('span','iw-chip','已答對 '+(s.answers??[]).filter(a=>a.correct).length+' 題｜目標至少6題'));ui.area.append(top,info,element('h3','iw-question',s.question.prompt));
      const diagram=quizDiagram(s.question.diagram);if(diagram)ui.area.append(diagram);
      const opts=element('div','iw-options');
      for(const [i,answer] of s.question.options.entries()){
@@ -188,7 +198,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
        if(s.review&&i===s.review.correctIndex)b.classList.add('iw-correct');
        if(s.review&&!s.review.correct&&i===s.review.selectedIndex)b.classList.add('iw-wrong');opts.append(b);
      }ui.area.append(opts);
-     if(s.review){const review=element('div','iw-review');review.setAttribute('role','status');review.append(element('strong','',s.review.timeout?'時間到・答錯':s.review.correct?'答對了':'答錯了'),element('div','','正確答案：'+s.question.options[s.review.correctIndex]),element('div','',s.review.explanation));ui.area.append(review);
+     if(s.review){const review=element('div','iw-review');review.setAttribute('role','status');review.append(element('strong','',s.review.timeout?'時間到，這題未答對':s.review.correct?'答對了':'這題未答對'),element('div','',s.review.timeout?'你沒有在10秒內選答案。':'你的答案：'+s.question.options[s.review.selectedIndex]),element('div','','正確答案：'+s.question.options[s.review.correctIndex]),element('div','','為什麼：'+s.review.explanation),element('small','','看完解析再繼續，不計時。'));ui.area.append(review);
        ui.footer.append(action(s.index===9?'查看結算':'下一題',()=>dispatch('next',{expectedIndex:s.index}),{primary:true,id:'next'}));
      }
      return;
@@ -197,8 +207,8 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
    scene.append(image(scenePath,'空王廣場','iw-scene-bg',assetURL));
    p.visibleNpcIndices.forEach((idx,j)=>{const npc=image(npcPaths[idx],s.npcNames[idx],'iw-npc'+(idx===p.speakerIndex?' speaking':''),assetURL);
      npc.style.left=p.visibleNpcIndices.length===1?'50%':(j===0?'29%':'73%');scene.append(npc);});
-   const dialogue=element('div','iw-dialogue');dialogue.append(element('strong','',p.speaker),element('p','',p.text));
-   const next=action('繼續',()=>dispatch('next',{expectedIndex:s.index}),{primary:true,id:'next'});dialogue.append(next);grid.append(scene,dialogue);ui.area.append(grid);
+   const dialogue=element('div','iw-dialogue');dialogue.append(element('span','iw-chip','第 '+(s.index+1)+'／'+s.paragraphs.length+' 段'),element('strong','',p.speaker),element('p','',p.text));
+   const next=action(s.index===s.paragraphs.length-1?'結束這段劇情':'下一段',()=>dispatch('next',{expectedIndex:s.index}),{primary:true,id:'next'});dialogue.append(next);grid.append(scene,dialogue);ui.area.append(grid);
  }
  select('quiz');
  return {dispose(){disposed=true;signal.abort();clearSession();void audio?.dispose();audio=null;container.replaceChildren();},

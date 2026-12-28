@@ -29,3 +29,8 @@
  .ig-realtime .igr-button{min-height:36px;font-size:12px}
  .ig-realtime .igr-rule,.ig-realtime .igr-live{font-size:12px}
 }
+.ig-realtime .igr-button.igr-unavailable{background:#24352f;color:#dfd2ad;border-style:dashed;opacity:.78}
+.ig-realtime .igr-button[aria-pressed=true]{opacity:1}
+.ig-realtime .igr-hint{font-size:12px;color:#f0e4c5}
+.ig-realtime .igr-live.igr-failed{color:#ffd2bc;background:#462b2b99;border-left:3px solid #f7a785;padding:6px 8px;border-radius:5px}
+@media(orientation:landscape) and (max-height:550px){.ig-realtime .igr-hint{grid-column:1/-1}.ig-realtime .igr-field{grid-row:4/9}}

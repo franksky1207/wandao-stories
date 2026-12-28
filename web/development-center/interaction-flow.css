@@ -60,3 +60,15 @@
 @media(prefers-reduced-motion:reduce){.ig-flow .ig-flow-board{animation:none!important}}
 /* Preserve contrast against common workbench button styles. */
 .ig-flow .ig-flow-controls button[aria-pressed=true]{background:linear-gradient(#f3dfae,#cda76f);color:#192421;border-color:#f7e3b0}
+
+/* 1R-C: compact state checklist and public current-turn consequences. */
+.ig-flow .irc-flow-goals,.ig-flow .irc-flow-forecast{min-width:0;border:1px solid #82968a;background:#203735;border-radius:8px;padding:6px 8px;font-size:.78rem;line-height:1.4;color:#f8e8c6}
+.ig-flow .irc-flow-goals{margin-top:6px}
+.ig-flow .irc-flow-goals strong,.ig-flow .irc-flow-forecast strong{color:#f7dfaa}
+.ig-flow .irc-flow-goals ul,.ig-flow .irc-flow-forecast ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:3px}
+.ig-flow .irc-flow-goals ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.ig-flow .irc-flow-goals [data-met=true]{color:#c5e8bf}
+.ig-flow .irc-flow-goals [data-met=false]{color:#ffe2a9}
+.ig-flow .irc-flow-goals li,.ig-flow .irc-flow-forecast li{overflow-wrap:anywhere}
+.ig-flow .ig-flow-legend{line-height:1.35}
+@media(max-width:800px){.ig-flow .irc-flow-forecast{grid-column:1/-1}.ig-flow .irc-flow-forecast ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}}

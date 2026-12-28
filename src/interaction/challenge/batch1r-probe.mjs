@@ -18,16 +18,16 @@ const foldRules=[];
 for(let sensor=0;sensor<3;sensor++)for(let target=0;target<3;target++)if(sensor!==target)foldRules.push({id:"fold-"+(sensor+1)+(target+1),name:"第"+(sensor+1)+"牌背面 → 翻第"+(target+1)+"牌",sensor,target});
 export const probeThemes={
  "25":{academyId:"25",label:"百萬屜・回件錯序",kind:"order",background:"assets/backgrounds/25/25-02.webp",site:"相容接面試件",rules:orderRules,limit:2,playerGuide:{
-   goal:"找出這副試件架重排三片落件的方式。回件只代表已送出的圖樣，不會搬來原物。",
-   controls:"點三格可換圓紋或菱紋，按試送看實際回件。最多兩次試送；用不同圖樣試出規則，自己比對下方六種承接順序。",
-   success:"根據已收到的回件，只剩唯一相符的承接規則，並選對它驗收。",
-   failure:"若兩次都用完仍有多個規則可能，或已有唯一證據但選錯，便未完成；可免費重試同一架。"
+   goal:"找出機器把三個圖案換到什麼位置，再選出正確的重排規則。",
+   controls:"點三格換圓形或菱形，再按「送出測試」，觀察右側收到的圖案。最多測試兩次。用收到的結果自己比對六種可能的排列。",
+   success:"所有測試結果必須只能用其中一種規則解釋，而且你選中它，才可成功。",
+   failure:"兩次測試都用完仍無法分辨規則，或已有足夠證據但選錯，便失敗；可免費重試同一部機器。",hint:"全部送相同圖案時，即使機器換位置，結果也可能看起來完全一樣。試想怎樣的輸入最能區分不同的排列。"
  }},
  "29":{academyId:"29",label:"百舌曬場・翻牌模具",kind:"fold",background:"assets/backgrounds/29/29-01.webp",site:"實體雙面話膜",rules:foldRules,limit:2,playerGuide:{
-   goal:"找出工匠這副翻牌模具的連動方式：哪張牌朝背面時，會帶動哪一張別的牌翻面。",
-   controls:"點日月、花葉、魚鳥三張雙面話膜，決定送入時朝哪一面。每次試送由相連的局部機具翻牌，位置不變；最多兩次。",
-   success:"所有試送結果只能由一個候選連動規則解釋，而且選中它驗收。無須理解話的意思，不使用自動通譯。",
-   failure:"試送用完仍不能唯一判斷，或已有唯一證據但選錯，便未完成；可免費重試同一組膜牌。"
+   goal:"找出翻牌機的秘密：哪一張牌朝背面時，會讓哪一張別的牌翻面。",
+   controls:"點三張牌改變正面或背面，再按「送出測試」看機器翻了哪張。牌的位置不會變。最多兩次測試。",
+   success:"測試結果必須只能用其中一種翻牌規則解釋，而且你要選對它。",
+   failure:"兩次測試用完仍分不清是哪種規則，或已有足夠證據卻選錯，便失敗；可免費重試同一台翻牌機。",hint:"注意哪些牌是你自己翻過的，哪些牌是機器另外翻的；觸發機器的牌和被翻的牌不是同一張。"
  }}
 };
 // Actual fixture configurations are apparatus state, not a solution id or strategy.
@@ -62,27 +62,28 @@ export function selectProbeRule(theme,state,ruleId){
 export function sendProbe(theme,state,hiddenId=null){
  if(state.status!=="active"||state.probes>=theme.limit||!validInput(state.input))return {state,accepted:false,reason:"沒有可用的試送次數。"};
  const out=observed(theme,hiddenId,state.input);if(!out)return {state,accepted:false,reason:"試件規則未載入。"};
- return {state:{...state,probes:state.probes+1,records:[...state.records,{kind:"probe",input:[...state.input],output:out}]},accepted:true,reason:"回件已收到，請自己對照送出、收到與候選規則。"};
+ return {state:{...state,probes:state.probes+1,records:[...state.records,{kind:"probe",input:[...state.input],output:out}]},accepted:true,reason:"已收到測試結果；請自己對照送入圖案、收到圖案及可能的規則。"};
 }
-// Runtime does check *uniqueness* as part of the objective; the surviving candidates,
-// count and recommended query are deliberately not exposed to UI nor returned.
+// Only public evidence sufficiency is exposed. Never reveal the matching rule, remaining
+// identities/count, or suggest a specific experiment/answer. Same predicate decides success.
+const evidenceMatches=(theme,records)=>theme.rules.filter(r=>records.every(row=>same(applyProbeRule(theme,r.id,row.input),row.output)));
+export function probeProgress(theme,state){return {tested:state.probes,limit:theme.limit,enough:evidenceMatches(theme,state.records).length===1,repeated:state.records.some(r=>same(r.input,state.input)),chosen:!!state.selected};}
 export function submitProbe(theme,state,hiddenId=null){
  if(state.status!=="active")return {state,accepted:false,reason:"本局已結束。"};
  if(!theme.rules.some(r=>r.id===state.selected))return {state,accepted:false,reason:"先選一種你認為正確的規則，再驗收。"};
  // Validate all evidence shapes and active state's budget, reject inconsistent records.
  if(!Number.isInteger(state.probes)||state.probes<0||state.probes>theme.limit||state.records.length!==state.probes+1||state.records.some((r,i)=>r.kind!==(i===0?"sample":"probe")||!validInput(r.input)||!validInput(r.output)))return {state,accepted:false,reason:"這份試送紀錄不完整，請重試。"};
  if(!state.records.every(row=>same(observed(theme,hiddenId,row.input),row.output)))return {state,accepted:false,reason:"試送回件與實際接面紀錄不符，請重試。"};
- let uniqueId=null,matches=0;
- for(const r of theme.rules){
-   if(state.records.every(row=>same(applyProbeRule(theme,r.id,row.input),row.output))){matches++;uniqueId=r.id;}
- }
+ const existing=evidenceMatches(theme,state.records),matches=existing.length,uniqueId=existing[0]?.id;
  if(matches!==1){
-   if(state.probes<theme.limit)return {state,accepted:false,reason:"目前的回件還無法唯一確定規則。可以再試送，不因猜中而通關。"};
-   const result=resultFor(false,"試送已用完，但回件仍不能唯一確定規則。可重新挑戰同一組試件。");
+   if(state.probes<theme.limit)return {state,accepted:false,reason:"目前的測試結果還有不只一種解釋，不能只靠猜。可使用剩下的測試次數，試想什麼不同的送入圖案能區分它們。"};
+   const result=resultFor(false,"兩次測試用完，但紀錄仍能由不同規則解釋。下次試著用不同的送入圖案區分規則；可免費重試同一部機器。");
    return {state:{...state,status:"failure",result},accepted:true,reason:result.reason};
  }
  const success=state.selected===uniqueId;
- const result=resultFor(success,success?"規則已由回件唯一證實，你也選對了！":"已收集足夠證據，但你選的規則與回件不符。可重新挑戰。");
+ const conflicting=state.records.findIndex(row=>!same(applyProbeRule(theme,state.selected,row.input),row.output));
+ const result=resultFor(success,success?"測試結果只有一種解釋，你也選對了！":("你選的規則與"+(conflicting===0?"起始試樣":"第 "+conflicting+" 次測試")+"收到的圖案不符。看左邊送入、右邊收到的圖案，想想這個規則是否真的會產生右邊的結果。可免費重試。"));
+ if(!success&&conflicting>=0)result.recordIndex=conflicting;
  return {state:{...state,status:success?"success":"failure",result},accepted:true,reason:result.reason};
 }
 
@@ -125,7 +126,7 @@ function mountProbe({container,versionId,academyId,assetURL,playSound,onReset=()
  const machine=add(lab,"div",{class:"pr-machine"});
  machine.style.backgroundImage="linear-gradient(120deg,#162f3a99,#102836aa),url("+JSON.stringify(assetURL?assetURL(theme.background):new URL("../../../"+theme.background,import.meta.url).href)+")";
  add(machine,"div",{class:"pr-machine-title"},theme.kind==="order"?"◆　匣岩接面測試臺　◆":"✦　話膜翻板工坊　✦");
- const tray=add(machine,"div",{class:"pr-tray"});add(tray,"p",{class:"pr-tray-caption"},theme.kind==="order"?"送出三片落件・點選圖紋":"送入三片膜牌・點選正背面");
+ const tray=add(machine,"div",{class:"pr-tray"});add(tray,"p",{class:"pr-tray-caption"},theme.kind==="order"?"要送出的三格圖案・點一下換形狀":"要送出的三張牌・點一下翻正背面");
  const tiles=add(tray,"div",{class:"pr-input-rack"});
  const slotButtons=[];
  const tell=(message,error=false)=>{status.textContent=message;status.dataset.kind=error?"error":"info";};
@@ -136,37 +137,39 @@ function mountProbe({container,versionId,academyId,assetURL,playSound,onReset=()
  }
  const controls=add(tray,"div",{class:"pr-send-controls"});
  const clear=button(controls,"恢復起始面",()=>{if(disposed)return;state=resetProbeDraft(theme,state);snd("interaction");render();},{class:"pr-clear","data-probe-reset-draft":"1"});
- const send=button(controls,"試送回件",()=>{
+ const send=button(controls,"送出測試",()=>{
    if(disposed)return;const r=sendProbe(theme,state);state=r.state;if(r.accepted){tell(r.reason);snd("interaction");render(true);}else tell(r.reason,true);
  },{class:"pr-primary","data-probe-send":"1"});
  const received=add(machine,"div",{class:"pr-received"});
  const receivedLabel=add(received,"p",{class:"pr-tray-caption"});const receivedRack=add(received,"div",{class:"pr-output-rack","aria-live":"polite"});
  const status=add(lab,"p",{class:"pr-status",role:"status","aria-live":"polite"});
- const history=add(lab,"section",{class:"pr-history"});add(history,"h4",{},"回件紀錄");add(history,"p",{class:"pr-note"},"左側是送出，右側實際收到。第一筆是起始試樣，可隨時回看。");
+ const history=add(lab,"section",{class:"pr-history"});add(history,"h4",{},"測試紀錄");add(history,"p",{class:"pr-note"},"每列左邊是送入、右邊是機器實際給的結果；起始試樣免費，可隨時回看。");
  const recordList=add(history,"div",{class:"pr-records"});
+ const publicProgress=add(history,"p",{class:"pr-note",role:"status","aria-live":"polite","data-probe-progress":"1"});
  const rules=add(layout,"section",{class:"pr-rulebook"});
  add(rules,"h4",{},"可能的六種規則");
- add(rules,"p",{class:"pr-note"},theme.kind==="order"?"數字是送出時的位置；回件下方數字表示各片接自哪一格。請自己比較，這裡不會自動淘汰候選。":"模具按送入時的正背面運作。觸發牌本身不動，另一張實體牌才翻面。請自己比較回件。");
+ add(rules,"p",{class:"pr-note"},theme.kind==="order"?"上排 1、2、3 是送入時的位置，下排數字表示機器從哪一格拿圖案。例如 1、3、2 代表第一格不變，後兩格對調。":"第一個數字是要朝背面的牌，箭頭指向被機器翻面的另一張牌。觸發牌本身不會被翻。");
  const ruleList=add(rules,"div",{class:"pr-rules"});
  const ruleButtons=new Map();
  for(const r of theme.rules){
    const b=button(ruleList,r.name,()=>{
-     if(disposed)return;const next=selectProbeRule(theme,state,r.id);if(next===state)return;state=next;snd("interaction");tell("已選「"+r.name+"」。可先試送，再驗收。");render();
+     if(disposed)return;const next=selectProbeRule(theme,state,r.id);if(next===state)return;state=next;snd("interaction");tell("已選「"+r.name+"」。你也可以先送出測試取得更多證據，再確認規則。");render();
    },{class:"pr-rule","data-probe-rule":r.id,"aria-pressed":"false",title:r.name});
    b.innerHTML=ruleHTML(theme,r);ruleButtons.set(r.id,b);
  }
  const foot=add(root,"div",{class:"pr-foot"});
- const submit=button(foot,"驗收所選規則",()=>{
+ const submit=button(foot,"確認所選規則",()=>{
    if(disposed)return;const r=submitProbe(theme,state);const prev=state.status;state=r.state;
    tell(r.reason,state.status==="failure"||!r.accepted);
    if(prev==="active"&&state.status!=="active"){snd(state.result.success?"success":"failure");onResult({...state.result});}
    else if(!r.accepted)snd("error");render();
  },{class:"pr-primary","data-probe-submit":"1"});
  const reset=button(foot,"重新挑戰",()=>resetRound(),{class:"pr-clear","data-probe-reset":"1"});
- function resetRound(){if(disposed)return;onReset();state=createProbeState(theme);tell("先安排試件。每次回件都可用來判斷同一個規則。");render();}
+ function resetRound(){if(disposed)return;onReset();state=createProbeState(theme);tell("先點三格改變圖案，再送出測試。每次收到的結果都來自同一部機器。");render();}
  function render(flash=false){
    const terminal=state.status!=="active",exhausted=state.probes>=theme.limit;
-   budget.textContent="試送 "+state.probes+"／"+theme.limit+"（剩 "+(theme.limit-state.probes)+" 次）";
+   const progress=probeProgress(theme,state);budget.textContent="測試 "+state.probes+"／"+theme.limit+"（剩 "+(theme.limit-state.probes)+" 次）";
+   publicProgress.textContent=(progress.enough?"✓ 已有足夠證據區分規則":"○ 目前還無法唯一分辨規則")+(progress.chosen?" ・已選規則":" ・尚未選規則")+(!terminal&&!exhausted&&progress.repeated?"。目前準備送出的圖案與舊紀錄相同，重送不會增加新資訊。":"");
    root.dataset.probeStatus=state.status;
    for(let i=0;i<3;i++){
       const v=state.input[i],b=slotButtons[i];b.innerHTML=`<span class="pr-slot-index">第 ${i+1} 格</span>${tileHTML(theme,i,v)}<span class="pr-flip-note">${theme.kind==="order"?"點此換紋":"點此翻面"}</span>`;
@@ -179,8 +182,9 @@ function mountProbe({container,versionId,academyId,assetURL,playSound,onReset=()
    if(flash){receivedRack.classList.remove("pr-flash");void receivedRack.offsetWidth;receivedRack.classList.add("pr-flash");}else receivedRack.classList.remove("pr-flash");
    recordList.replaceChildren();
    state.records.forEach((record,i)=>{
-     const row=add(recordList,"div",{class:"pr-record","data-probe-record":i});
-     add(row,"strong",{},record.kind==="sample"?"試樣":"第"+i+"次");
+     const wrong=state.status==="failure"&&state.result?.recordIndex===i,duplicate=i>0&&state.records.slice(0,i).some(prev=>same(prev.input,record.input));
+     const row=add(recordList,"div",{class:"pr-record"+(wrong?" pr-record-conflict":""),"data-probe-record":i});
+     add(row,"strong",{},(record.kind==="sample"?"試樣":"第"+i+"次")+(wrong?" ・不符":duplicate?" ・重複":""));
      add(row,"span",{class:"pr-record-rack","aria-label":"送出 "+record.input.map((x,j)=>tileName(theme,j,x)).join("、")},rowHTML(theme,record.input));
      add(row,"span",{class:"pr-arrow","aria-hidden":"true"},"→");
      add(row,"span",{class:"pr-record-rack","aria-label":"回件 "+record.output.map((x,j)=>tileName(theme,j,x)).join("、")},rowHTML(theme,record.output));
@@ -189,7 +193,7 @@ function mountProbe({container,versionId,academyId,assetURL,playSound,onReset=()
    submit.disabled=terminal||!state.selected;
    status.dataset.result=state.status;if(state.result?.success)status.dataset.kind="success";
  }
- container.append(root);tell("先安排試件。每次回件都可用來判斷同一個規則。");render();
+ container.append(root);tell("先點三格改變圖案，再送出測試。每次收到的結果都來自同一部機器。");render();
  return {getState:()=>({...clone(state),disposed,finished:state.status!=="active"}),reset:resetRound,dispose:()=>{if(disposed)return;disposed=true;root.remove();}};
 }
 export const games=[{id:"C57",name:"主動探碼",versions:[{id:"C57-3",name:"規則實驗",themes:Object.values(probeThemes).map(t=>({academyId:t.academyId,label:t.label,playerGuide:t.playerGuide}))}],mount:mountProbe}];

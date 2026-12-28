@@ -3,17 +3,23 @@ const W=7,H=5,DIRS=Object.freeze([{x:1,y:0,name:'右',arrow:'→'},{x:0,y:1,name
 const point=(x,y)=>({x,y}), key=p=>p.x+','+p.y, copy=x=>JSON.parse(JSON.stringify(x)), same=(a,b)=>a.x===b.x&&a.y===b.y, inside=p=>p.x>=0&&p.x<W&&p.y>=0&&p.y<H;
 const distance=(p,a)=>Math.hypot(p.x-a.x,p.y-a.y);
 const cfg=(x,y,dir)=>({x,y,dir}), equalCfg=(a,b)=>same(a,b)&&a.dir===b.dir;
-const guide=(goal,controls,success,failure)=>({goal,controls,success,failure});
+const guide=(goal,controls,success,failure,hint)=>({goal,controls,success,failure,hint});
 const flowThemes={
- '21':{version:'C37-1',label:'鍊金學院｜雙滴結殼',mode:'deposit',headline:'鑄出不漏的雙珠殼',colors:['#ffce9a','#9be1be'],badge:'鍊金・有界試液',playerGuide:guide('讓兩股試液同時在一格相遇，鑄出兩座厚殼與一段橋。','選甲或乙；每拍每個滴管沿導槽移一格或轉90°，再按「放出一拍」。同一拍同距離相撞才結殼。','兩個金框各2層，任選一個小框1層；其餘格不可成殼。','錯格成殼或超厚時須重試；每邊僅6滴，用完還沒成形也未成功。')},
- '22':{version:'C37-2',label:'魔法學院｜淺盤帶航',mode:'water',headline:'雙水口引小舟返港',colors:['#7be2fd','#f7d398'],badge:'魔法・限量淺盤',playerGuide:guide('讓兩股水一起推動小舟，經過金色轉角水門後回港。','選水口甲或乙，改插座與方向；按「放出一拍」流出水。只有兩股同時碰到舟才會移動，合力方向由箭頭可見。','先經轉角門，再回到港灣；不碰紅色淺石。','每邊6份水，共5次換水口機會，擱淺或耗盡仍未到港即失敗。')},
- '07':{version:'C37-2',label:'氣象學院｜空心糕碎屑',mode:'wind',headline:'分送糕屑，保住脆片',colors:['#9ae9d9','#f1d397'],badge:'氣象・局部風圈',playerGuide:guide('把一、二號糕屑送左盤，三、四號送右盤；五號脆片送上方盒。','調整兩風圈的插座和箭向後放出一拍；反向風在中間抵消、偏近的一側分開，同向合力可推脆片。','四枚糕屑入正確盤，五號脆片至少一次被雙風合推且進上盒。','每邊只4拍風，最多換圈4次；進錯盤或耗盡未達目標就重試。')}
+ '21':{version:'C37-1',label:'鍊金學院｜雙滴結殼',mode:'deposit',headline:'鑄出不漏的雙珠殼',colors:['#ffce9a','#9be1be'],badge:'鍊金・雙滴結殼',playerGuide:guide('把兩股液滴引到金框裡，做出兩個各2層的厚殼和一小段橋。','點甲或乙滴管，再用箭頭將它移一格，或轉向90°。兩支都調好後，按「放出一拍」各滴一次；兩滴同時到達同一格才會增加一層。','兩個厚殼框各2層；兩個小框任選一個只築1層。只有這三格可成殼，不可兩個小框都做。','每支只有6滴。殼若長錯格、超過所需層數、或兩個小框都築起，就失敗；用完仍未完成也失敗。','每滴走一格的速度相同。查看本拍預覽：會不會同時到交點？交點有需要增加一層嗎？尚未放出前可自由改回。')},
+ '22':{version:'C37-2',label:'魔法學院｜淺盤帶航',mode:'water',headline:'雙水口引小舟返港',colors:['#7be2fd','#f7d398'],badge:'魔法・淺盤帶航',playerGuide:guide('用兩股水把小舟推過金色水門，再送到港灣；不要撞紅色淺石。','選甲或乙水口，在提供的位置和流向中點選，或直接點盤上標有箭頭的插口。按「放出一拍」才會用水；只有兩股水都碰到舟，舟才會移動。','小舟先到水門，再到港灣；不可撞到紅色淺石。','每邊只有6份水；兩水口合計可更換位置或方向5次。撞淺石、或耗盡水還沒返港就失敗。','看本拍箭頭與小舟所在格：如果只有一股水碰到舟，或推力互相抵銷，小舟就不會動。尚未放水可改回，不扣水或更換次數。')},
+ '07':{version:'C37-2',label:'氣象學院｜空心糕碎屑',mode:'wind',headline:'分送糕屑，保住脆片',colors:['#9ae9d9','#f1d397'],badge:'氣象・風圈分送',playerGuide:guide('把1、2號糕屑吹進左盤，3、4號吹進右盤，5號脆片吹進上方盒子，且至少有一次由兩股同方向的風一起推。','選甲或乙風圈、插口和箭頭方向。放出一拍會消耗一份風；在圈內的糕屑會被風吹動。兩股相反的風相遇時，中間互相抵銷，靠哪邊較近就往那股風的方向走。','五枚糕屑到各自的盒中；5號脆片曾受兩股同方向的風一起推，才可安全入上盒。','每圈只有4拍風、合計4次換位或改向。送進錯盤、脆片未受雙風合推就入盒、或耗盡還沒送完，都要重試。','先查看五枚糕屑的位置和各自的目的地，再比較每拍會被推往哪裡；要保住脆片，需要讓它至少一次位於兩圈的共同風向。')}
 };
 const linkThemes={
- '35':{version:'C38-1',label:'表演學院｜長耳怪偶',mode:'ears',headline:'幫長耳怪掛好兩個吊環',badge:'表演・有限共繩',playerGuide:guide('讓長耳布偶掛上兩個舞臺吊環，並把橫桿固定在安全中央。','按左、右索的收放鈕，每次一格；兩耳共用三格繩，拉長一端會迫另一端縮短。耳尖碰到環就扣住，縮到零會脫扣。','保持兩個吊環都已掛住，中央支點回正而且至少留一格餘繩，再固定橫桿。','扣環掉了可重新勾住，錯姿態不能固定；無倒數，可免費重置。')},
- '23':{version:'C38-2',label:'建築學院｜桌棚連桿',mode:'awning',headline:'替兩杯茶遮雨、讓出走道',badge:'建築・四翼連桿',playerGuide:guide('讓第1、3片棚翼蓋住杯子，讓第2、4條走道完全露出。','三條連桿各牽引相鄰兩翼；同向一起收放、反向一收一放。每次拉一檔，任一端碰到限位，兩端都不動。','兩杯在完整棚面下，兩道走道都沒被遮住；不能直接改各翼的位置。','限位打不開就先調別條連桿；無時間或步數限制，免費重試。')},
- '09':{version:'C38-2',label:'醫學學院｜紙手指',mode:'finger',headline:'紙手壓印，空出兩條縫',badge:'醫學・非生命紙偶',playerGuide:guide('讓第2、4節紙手碰到印模，並讓第1、3節收回露出紙頁。','按三條相鄰連索收放，每次一檔；中間連索兩端方向相反。較短扣孔有限位，任一端碰扣，兩端一起停。','兩枚印模同時壓住，兩處留白完整露出；四節都需在自己的扣孔範圍。','拉錯可調回，不必等動畫或受任意限時；免費重置。')}
+ '35':{version:'C38-1',label:'表演學院｜長耳怪偶',mode:'ears',headline:'幫長耳怪掛好兩個吊環',badge:'表演・長耳布偶',playerGuide:guide('讓布偶的左右耳尖各掛住吊環，最後把布偶中央的橫桿固定。','點左、右耳繩的「拉長」或「收回」，一次一格。兩耳共用3格繩；一邊拉得太長，另一邊會被迫縮短。耳尖碰到吊環會掛上，縮到0格就會掉下。','左右兩環同時掛好；左右繩長相等、各至少1格，還要剩至少1格未用，才能固定橫桿。','拉錯可以再調。沒掛好、沒平衡或沒留繩時，固定鍵不會成功；不扣次數、不限時間。','查看左右耳尖、吊環與剩餘繩量。調整一邊時記得另一邊可能跟著縮；掛好以後仍可調整，但別讓已掛的耳繩縮成零。')},
+ '23':{version:'C38-2',label:'建築學院｜桌棚連桿',mode:'awning',headline:'替兩杯茶遮雨、讓出走道',badge:'建築・桌棚機關',playerGuide:guide('讓第1、3片棚翼完全蓋住茶杯，第2、4片棚翼完全縮回，露出走道。','三條連桿分別連著相鄰的兩片棚翼。按「左端收回」或「左端伸出」每次移一格：第1、3桿兩端同向；第2桿一伸一收。任一端碰到極限，兩端都不動。','第1、3翼伸到2格，第2、4翼收至0格，四個條件同時達成。','若連桿碰到上下限，不會移動或失敗；可以調另一條連桿，不限時間與步數。','比較每翼現在的位置和目標，看看哪條連桿會同時牽動哪兩翼。兩端其中一翼卡住時，先思考能否用其他桿挪出空間。')},
+ '09':{version:'C38-2',label:'醫學學院｜紙手指',mode:'finger',headline:'紙手壓印，空出兩條縫',badge:'醫學・紙手工位',playerGuide:guide('讓第2、4節紙手同時壓住兩個印模，第1、3節收回，露出兩道紙頁。','點三條相鄰拉索的「左端收回」或「左端伸出」，每次移一格。中間那條會令兩端反向；兩側拉索令兩端同向。第1、3節最多伸1格，第2、4節最多2格。','第2、4節各伸到2格，第1、3節收至0格，四個目標同時達成。','任一節碰到極限，整對都不移動；可反覆調整，不扣分、不限步數。','看每節目前距離印模或留白有多遠。拉索是成對移動，不是直接控制單節；一端卡住時，考慮其他拉索能不能先挪開。')}
 };
+flowThemes['21'].playerGuide.demo='例如先點乙，再點旋轉鈕。圖上箭頭立即改向；只要未按放出，還能改回原位，不會扣一滴。';
+flowThemes['22'].playerGuide.demo='例如選一個新插口，盤面會立即顯示該股水所經的格子；此時小舟不會自行移動，只有按放出才實際消耗材料。';
+flowThemes['07'].playerGuide.demo='例如先轉動一圈，圈內小箭頭會一起改向。沒有覆蓋到的糕屑不會被那圈風吹動；可查看本拍預覽再決定。';
+linkThemes['35'].playerGuide.demo='例如拉長左耳繩一格，立即看到左側長度、耳尖位置與剩餘繩量的變化；仍可收回，不會扣操作次數。';
+linkThemes['23'].playerGuide.demo='例如點任一桿的左端伸出，旁邊的棚翼也可能跟著伸或縮；箭頭方向和文字指出兩片棚翼的實際連動。';
+linkThemes['09'].playerGuide.demo='例如任一端已伸到自己的上限，再要求它伸出就會被擋住；同一條拉索的另一端也完全不動。';
 export const themeCatalog=Object.freeze({flow:flowThemes,link:linkThemes});
 const start={
  '21':[cfg(0,2,0),cfg(2,0,1)],
@@ -28,7 +34,7 @@ export function newFlow(academyId){
  const t=flowThemes[academyId];if(!t)throw Error('未實作流場題材');
  const particles=t.mode==='wind'?[[1,1],[2,2],[4,2],[5,1],[3,2]].map(([x,y],id)=>({id,x,y,held:false,combined:false,trace:[]})):t.mode==='water'?[{id:0,x:2,y:2,held:false,trace:[]}]:[];
  const c=start[academyId];
- return {id:'C37',versionId:t.version,academyId,mode:t.mode,status:'active',result:null,tick:0,maxTicks:t.mode==='wind'?4:6,selected:0,dirs:c.map(x=>x.dir),anchors:c.map(x=>point(x.x,x.y)),previous:copy(c),remaining:Array(2).fill(t.mode==='wind'?4:6),budget:t.mode==='wind'?4:t.mode==='water'?5:null,particles,deposits:{},heldCount:0,visitedGate:false,feedback:'先看場上的目的地及箭頭，再放出一拍。',junction:null};
+ return {id:'C37',versionId:t.version,academyId,mode:t.mode,status:'active',result:null,tick:0,maxTicks:t.mode==='wind'?4:6,selected:0,dirs:c.map(x=>x.dir),anchors:c.map(x=>point(x.x,x.y)),previous:copy(c),remaining:Array(2).fill(t.mode==='wind'?4:6),budget:t.mode==='wind'?4:t.mode==='water'?5:null,particles,deposits:{},heldCount:0,visitedGate:false,feedback:'先選甲或乙，就能調整位置與方向。看目前目標和本拍預覽，再按放出一拍。',junction:null};
 }
 function current(s,i){return cfg(s.anchors[i].x,s.anchors[i].y,s.dirs[i])}
 export function ray(anchor,dir,range=6){
@@ -55,11 +61,34 @@ function allowed(s,i,c){
  }
  return sockets[s.academyId][i].some(q=>equalCfg(q,c));
 }
-const outcome=(s,success,message)=>({...s,status:'complete',result:{success},feedback:message});
+const outcome=(s,success,message)=>({...s,status:'complete',result:{success,reason:message},feedback:message});
 const targetThickness={'2,2':2,'3,3':2,'3,2':1,'2,3':1};
 function finishedDeposit(s){return s.deposits['2,2']===2&&s.deposits['3,3']===2&&((s.deposits['3,2']===1)!==(s.deposits['2,3']===1));}
 function tray(p){return p.x===0?'left':p.x===6?'right':p.x===3&&p.y===0?'top':null}
 function wanted(p){return p.id<=1?'left':p.id<=3?'right':'top'}
+const where=p=>"第"+(p.y+1)+"列、第"+(p.x+1)+"欄";
+const trayName=k=>({left:"左盤",right:"右盤",top:"上方盒"})[k]??"尚未入盤";
+function activeMotion(s,p){
+ const f=forces(s,p),next=point(p.x+Math.sign(f.x),p.y+Math.sign(f.y));
+ return {f,next,moves:inside(next)&&!same(p,next)&&(s.mode==='wind'?f.active.length>0:f.active.length===2)};
+}
+export function flowChecks(s){
+ if(s.mode==='deposit'){
+   const thick=['2,2','3,3'].map((k,i)=>({ok:s.deposits[k]===2,text:(i===0?"左上":"右下")+"厚殼 "+(s.deposits[k]??0)+"／2層"}));
+   const bridge=(s.deposits['3,2']===1)!==(s.deposits['2,3']===1);
+   return [...thick,{ok:bridge,text:"小橋僅一格一層（右上 "+(s.deposits['3,2']??0)+"、左下 "+(s.deposits['2,3']??0)+"）"},{ok:Object.entries(s.deposits).every(([k,v])=>targetThickness[k]&&v<=targetThickness[k]),text:"沒有在錯格結殼或超厚"}];
+ }
+ if(s.mode==='water')return [{ok:s.visitedGate,text:"已經過金色水門"},{ok:key(s.particles[0])==='5,4',text:"已抵達港灣"},{ok:key(s.particles[0])!=='4,2',text:"沒有碰撞紅色淺石"}];
+ return s.particles.map(p=>({ok:p.held&&tray(p)===wanted(p)&&(p.id!==4||p.combined),text:(p.id===4?"5號脆片":(p.id+1)+"號糕屑")+" → "+trayName(wanted(p))+"："+(p.held?trayName(tray(p)):where(p))+(p.id===4?"（"+(p.combined?"曾受雙風合推":"尚缺雙風合推")+"）":"")}));
+}
+function forecast(s){
+ if(s.status!=='active')return [];
+ if(s.mode==='deposit'){const hit=simultaneousJunction(s)[0];return [hit?"兩滴會同時到達 "+where(hit)+"，若放出會在那格加一層。":"兩滴到達交點時間不同或沒有交點；這拍不會結殼。"];}
+ return s.particles.filter(p=>!p.held).map(p=>{
+ const {f,next,moves}=activeMotion(s,p),name=s.mode==='water'?"小舟":(p.id+1)+"號";
+ return name+"："+f.active.length+" 股"+(s.mode==='water'?"水":"風")+"碰到，"+(moves?"若放出會往"+where(next):(f.active.length===2&&!f.x&&!f.y?"兩股方向相反、停在原處":"留在原處"))+"。";
+ });
+}
 export function flowReduce(state,action){
  if(state.status!=='active')return state;
  const s=copy(state);
@@ -67,10 +96,10 @@ export function flowReduce(state,action){
  if(action.type==='configure'||action.type==='turn'||action.type==='anchor'){
   const i=action.source??s.selected;if(![0,1].includes(i))return state;
   const old=current(s,i),c=action.type==='configure'?action.config:action.type==='turn'?cfg(old.x,old.y,action.dir):cfg(action.x,action.y,old.dir);
-  if(!c||!allowed(s,i,c)){s.feedback='這個位置或轉向不在本拍允許的插座／導槽。請重新選擇。';return s;}
+  if(!c||!allowed(s,i,c)){s.feedback=(i?'乙':'甲')+(s.mode==='deposit'?"滴管本拍只可原地、移一格或轉90度；不能同時移動和轉向。":"目前選的位置或方向不是可用插口；請點舞臺上有箭頭的插口或右側按鈕。")+" 尚未消耗任何材料。";return s;}
   const pending=[0,1].filter(j=>!equalCfg(j===i?c:current(s,j),s.previous[j])).length;
-  if(s.budget!==null&&pending>s.budget){s.feedback='剩餘換位次數不夠，可先把尚未放水的插座還原。';return s;}
-  s.anchors[i]=point(c.x,c.y);s.dirs[i]=c.dir;s.feedback='待放出一拍；選錯仍可改回，不會提前消耗料量。';return s;
+  if(s.budget!==null&&pending>s.budget){s.feedback='本拍需要換位或改向 '+pending+' 次，但只剩 '+s.budget+' 次。可先把尚未放出的設定還原，不會耗料。';return s;}
+  s.anchors[i]=point(c.x,c.y);s.dirs[i]=c.dir;s.feedback=(i?'乙':'甲')+'已調到 '+where(c)+'，方向'+DIRS[c.dir].name+'。尚未放出，可以改回，不會先耗材料。';return s;
  }
  if(action.type!=='step')return state;
  const cost=[0,1].filter(i=>!equalCfg(current(s,i),s.previous[i])).length;
@@ -79,14 +108,14 @@ export function flowReduce(state,action){
  if(s.mode==='deposit'){
   const js=simultaneousJunction(s);s.junction=js;
   for(const p of js){const k=key(p);s.deposits[k]=(s.deposits[k]??0)+1;}
-  s.feedback=js.length?'兩滴同時交會，殼厚增加一層。':'這一拍沒有同距交會，兩滴已消耗。';
+  s.feedback=js.length?'兩滴同時到達 '+where(js[0])+'，殼厚增加到 '+s.deposits[key(js[0])]+' 層。':'這一拍兩滴沒有同時到達同一格，材料已各消耗一滴。';
  }else{
   let both=0,cancel=0,split=0,moved=0,singles=0;
   for(const p of s.particles){
    if(p.held)continue;
-   const f=forces(s,p),prev=point(p.x,p.y),next=point(p.x+Math.sign(f.x),p.y+Math.sign(f.y));
+   const {f,next,moves}=activeMotion(s,p),prev=point(p.x,p.y);
    if(f.active.length===2)both++;if(f.active.length===1)singles++;if(f.active.length===2&&!f.x&&!f.y)cancel++;if(f.split)split++;
-   if(inside(next)&&!same(prev,next)&&(s.mode==='wind'?f.active.length>0:f.active.length===2)){
+   if(moves){
     p.trace=[...p.trace.slice(-5),prev];p.x=next.x;p.y=next.y;moved++;
     if(f.active.length===2&&f.x===DIRS[s.dirs[0]].x*2&&f.y===DIRS[s.dirs[0]].y*2)p.combined=true;
    }
@@ -98,22 +127,24 @@ export function flowReduce(state,action){
  }
  s.remaining=s.remaining.map(x=>x-1);
  if(s.mode==='deposit'){
-  if(Object.entries(s.deposits).some(([k,v])=>!targetThickness[k]||v>targetThickness[k])||(s.deposits['3,2']&&s.deposits['2,3']))return outcome(s,false,'殼長錯地方或超厚，不能拆回試液。請免費重試。');
+  const wrong=Object.entries(s.deposits).find(([k,v])=>!targetThickness[k]||v>targetThickness[k]);
+  if(wrong){const [x,y]=wrong[0].split(',').map(Number);return outcome(s,false,'第 '+s.tick+' 拍：'+where({x,y})+(!targetThickness[wrong[0]]?'不是任何目的地，卻結出殼。':'已有 '+wrong[1]+' 層，超過所需 '+targetThickness[wrong[0]]+' 層。')+' 殼不能拆回液滴；下次先看本拍交點。免費重試。');}
+  if(s.deposits['3,2']&&s.deposits['2,3'])return outcome(s,false,'第 '+s.tick+' 拍：兩個小橋都結殼了，但只能選其中一個。下次注意已築起的橋，免費重試。');
   if(finishedDeposit(s))return outcome(s,true,'兩座厚殼與一段連橋已成形！');
  }else if(s.mode==='water'){
-  const p=s.particles[0];if(key(p)==='4,2')return outcome(s,false,'小舟擱在紅色淺石。請免費重試。');
+  const p=s.particles[0];if(key(p)==='4,2')return outcome(s,false,'第 '+s.tick+' 拍：小舟撞上 '+where(p)+' 的紅色淺石，擱淺了。下次可先看兩股水的共同方向，再放出。免費重試。');
   if(key(p)==='5,4'&&s.visitedGate)return outcome(s,true,'小舟經過水門，安全返港！');
  }else{
-  if(s.particles.some(p=>p.held&&tray(p)!==wanted(p)))return outcome(s,false,'有糕屑進錯盤，請免費重試。');
-  if(s.particles[4].held&&!s.particles[4].combined)return outcome(s,false,'脆片需要兩股風一同推動才安全，請重試。');
+  const wrong=s.particles.find(p=>p.held&&tray(p)!==wanted(p));if(wrong)return outcome(s,false,'第 '+s.tick+' 拍：'+(wrong.id+1)+'號糕屑進了'+trayName(tray(wrong))+'，應該到'+trayName(wanted(wrong))+'。入盤後無法拿回；下次先看它這拍會往哪裡移動。免費重試。');
+  if(s.particles[4].held&&!s.particles[4].combined)return outcome(s,false,'第 '+s.tick+' 拍：5號脆片已進上方盒，但未曾被兩股同方向的風合推，所以不算安全。下次先讓它真正受到雙風合推。免費重試。');
   if(s.particles.every(p=>p.held)&&s.particles[4].combined)return outcome(s,true,'五枚糕屑都分送正確，脆片完整！');
  }
- if(s.tick>=s.maxTicks)return outcome(s,false,'已用完本局的料量，仍未達成目的，請免費重試。');
+ if(s.tick>=s.maxTicks)return outcome(s,false,'第 '+s.tick+' 拍後材料已用完。還缺：'+flowChecks(s).filter(c=>!c.ok).map(c=>c.text).join('；')+'。下次先觀察每拍作用，再消耗材料。免費重試。');
  return s;
 }
 export function newLink(academyId){
  const t=linkThemes[academyId];if(!t)throw Error('未實作牽引題材');
- return {id:'C38',versionId:t.version,academyId,mode:t.mode,status:'active',result:null,left:0,right:0,lock:false,hooks:[false,false],values:[1,1,1,1],limits:t.mode==='finger'?[1,2,1,2]:[2,2,2,2],moves:0,feedback:'先觀察舞臺吊環或連桿與目標，再操作。'};
+ return {id:'C38',versionId:t.version,academyId,mode:t.mode,status:'active',result:null,left:0,right:0,lock:false,hooks:[false,false],values:[1,1,1,1],limits:t.mode==='finger'?[1,2,1,2]:[2,2,2,2],moves:0,feedback:'看目前目標，再按下方的收回或伸出按鈕，觀察哪兩處會一起移動。'};
 }
 export function linkPose(s){return {pivot:s.lock?0:(s.right-s.left)*9,leftAngle:-46+s.left*22,rightAngle:46-s.right*22,remaining:3-s.left-s.right};}
 function earTip(s,i){const p=linkPose(s),side=i?1:-1,a=(i?p.rightAngle:p.leftAngle)*Math.PI/180;return point(350+p.pivot+side*41+Math.sin(a)*94,164-Math.cos(a)*94);}
@@ -122,28 +153,35 @@ const edges=[[0,1,1],[1,2,-1],[2,3,1]];
 export function mechanismGeometry(s){
  return s.values.map((v,i)=>({extent:v*38,contact:v===2,clear:v===0,limit:s.limits[i]}));
 }
+export function linkChecks(s){
+ if(s.mode==='ears'){
+  return [{ok:s.hooks[0],text:"左耳掛好吊環（目前 "+(s.hooks[0]?"已掛":"未掛")+"）"},{ok:s.hooks[1],text:"右耳掛好吊環（目前 "+(s.hooks[1]?"已掛":"未掛")+"）"},{ok:s.left===s.right&&s.left>=1,text:"左右繩長相同且至少一格（目前 "+s.left+"、"+s.right+"）"},{ok:linkPose(s).remaining>=1,text:"至少剩一格繩（目前 "+linkPose(s).remaining+"）"}];
+ }
+ const g=mechanismGeometry(s),finger=s.mode==='finger';
+ return g.map((v,i)=>{const need=finger?i%2===1:i%2===0;return {ok:need?v.contact:v.clear,text:"第"+(i+1)+(finger?"節紙手":"片棚翼")+"："+(need?(finger?"壓住印模":"遮好茶杯"):(finger?"收回露紙頁":"收回露走道"))+"（目前 "+s.values[i]+"／目標 "+(need?2:0)+"）"};});
+}
 export function linkReduce(state,action){
  if(state.status!=='active')return state;
  const s=copy(state);
  if(s.mode==='ears'){
   if(action.type==='lock'){
-   if(s.left===s.right&&s.left>=1&&s.hooks.every(Boolean)&&linkPose(s).remaining>=1){s.lock=true;return outcome(s,true,'兩環都掛上，中央橫桿已安全固定！');}
-   s.feedback='支點尚未穩住：需要兩環都掛好、左右平衡，且留有安全餘繩。';return s;
+   const unmet=linkChecks(s).filter(c=>!c.ok);if(!unmet.length){s.lock=true;return outcome(s,true,'兩環都掛上，中央橫桿已安全固定！');}
+   s.feedback='還不能固定：'+unmet.map(c=>c.text).join('；')+'。可繼續調整左右繩長。';return s;
   }
   if(action.type!=='pull'||!['left','right'].includes(action.side)||![-1,1].includes(action.delta))return state;
   const a=action.side,b=a==='left'?'right':'left',q=s[a]+action.delta;
-  if(q<0||q>3){s.feedback='這一端已到限位。';return s;}
+  if(q<0||q>3){s.feedback=(a==='left'?'左':'右')+'耳繩已'+(q<0?'全部收回':'用到3格上限')+'，無法再往這個方向移動。';return s;}
   s[a]=q;s[b]=Math.min(s[b],3-q);s.moves++;
   for(let i=0;i<2;i++){if(s[i?'right':'left']===0)s.hooks[i]=false;else if(distance(earTip(s,i),ring[i])<.001)s.hooks[i]=true;}
-  s.feedback='兩耳共用三格繩。已扣 '+s.hooks.filter(Boolean).length+'／2，剩餘 '+linkPose(s).remaining+' 格。';return s;
+  const dropped=state.hooks.map((h,i)=>h&&!s.hooks[i]?(i?'右':'左')+'耳吊環掉下':null).filter(Boolean),newly=s.hooks.map((h,i)=>h&&!state.hooks[i]?(i?'右':'左')+'耳剛掛上吊環':null).filter(Boolean);const changes=[...dropped,...newly,...(s[b]!==state[b]?[(b==='left'?'左':'右')+'耳繩因總長度限制跟著縮短']:[])];s.feedback='左耳繩 '+s.left+'、右耳繩 '+s.right+'；剩下 '+linkPose(s).remaining+' 格。'+(changes.length?changes.join('；')+'。':'');return s;
  }
  if(action.type!=='edge'||!Number.isInteger(action.index)||!edges[action.index]||![-1,1].includes(action.delta))return state;
  const [a,b,m]=edges[action.index],next=[s.values[a]+action.delta,s.values[b]+m*action.delta];
- if(next.some((v,i)=>v<0||v>s.limits[i?b:a])){s.feedback='有一端已碰到限位，連桿兩端都沒有動。';return s;}
+ if(next.some((v,i)=>v<0||v>s.limits[i?b:a])){const blocked=next.map((v,i)=>{const j=i?b:a;return v<0||v>s.limits[j]?'第'+(j+1)+'端已到'+(v<0?'收回的下限0':'伸出的上限'+s.limits[j]):null;}).filter(Boolean);s.feedback='連桿 '+(action.index+1)+'：'+blocked.join('；')+'，所以第'+(a+1)+'與第'+(b+1)+'端都沒有動。可試著調整其他連桿。';return s;}
  s.values[a]=next[0];s.values[b]=next[1];s.moves++;
- const g=mechanismGeometry(s),goal=s.mode==='awning'?[g[0].contact,g[1].clear,g[2].contact,g[3].clear]:[g[0].clear,g[1].contact,g[2].clear,g[3].contact];
- s.feedback='目前符合 '+goal.filter(Boolean).length+'／4 個接觸／露出條件。';
- return goal.every(Boolean)?outcome(s,true,s.mode==='awning'?'兩杯有棚遮雨，兩條走道都保持暢通！':'兩枚印模壓好，兩條留白都保持露出！'):s;
+ const goals=linkChecks(s);
+ s.feedback='第'+(a+1)+'端移至 '+s.values[a]+'，第'+(b+1)+'端移至 '+s.values[b]+'。目前完成 '+goals.filter(x=>x.ok).length+'／4 個目標。';
+ return goals.every(x=>x.ok)?outcome(s,true,s.mode==='awning'?'兩杯有棚遮雨，兩條走道都保持暢通！':'兩枚印模壓好，兩條留白都保持露出！'):s;
 }
 const X=x=>94+x*84,Y=y=>64+y*69;
 let sceneSequence=0;
@@ -187,7 +225,7 @@ function flowSvg(s,n){
  const targets=[];
  const box=(x,y,label,kind='good')=>{if(label)targets.push({x,y,label,kind});return `<g transform="translate(${X(x)} ${Y(y)})"><rect x="-34" y="-27" width="68" height="54" rx="11" fill="${kind==='danger'?'#6b242c':'#1b514b'}" fill-opacity=".46" stroke="${kind==='danger'?'#ff958d':'#ecd293'}" stroke-width="2.8" stroke-dasharray="${kind==='danger'?'5 3':'0'}"/></g>`;};
  if(s.mode==='deposit'){
- for(const [k,v] of Object.entries(targetThickness)){const [x,y]=k.split(',').map(Number);h+=box(x,y,v===2?'厚殼×2':'橋×1');}
+ for(const [k,v] of Object.entries(targetThickness)){const [x,y]=k.split(',').map(Number);h+=box(x,y,v===2?'厚殼 ×2':'橋 ×1');}
  }else if(s.mode==='water'){h+=box(3,3,s.visitedGate?'水門✓':'先經水門')+box(5,4,'港灣')+box(4,2,'淺石','danger');}
  else{for(let y=0;y<H;y++){h+=box(0,y,y===2?'左1・2':'');h+=box(6,y,y===2?'右3・4':'');}h+=box(3,0,'脆片5');}
  // Independent source ray/circle and actual field cells. Dash and double rings
@@ -271,7 +309,7 @@ function earModel(s,n){
  <path d="M-18 53l18 12 18-12-4 17-14-5-14 5Z" fill="#7f6a95" stroke="#cfbb9c"/><circle cy="66" r="4" fill="url(#fbrass-${n})"/></g>
  ${joint(headX,189,n,'',s.lock)}
  ${handle(188,55,n,'左索','left')}${handle(512,55,n,'右索','right')}
- <g transform="translate(350 357)"><rect x="-83" y="-12" width="166" height="24" rx="12" fill="#182b34" stroke="#ae9664"/><text fill="#fff1c1" text-anchor="middle" y="4" font-size="14">牽量 ${s.left}＋${s.right}／3・餘 ${p.remaining}</text></g></g>`;
+ <g transform="translate(350 357)"><rect x="-83" y="-12" width="166" height="24" rx="12" fill="#182b34" stroke="#ae9664"/><text fill="#fff1c1" text-anchor="middle" y="4" font-size="14">繩長 ${s.left}＋${s.right}／3・剩 ${p.remaining}</text></g></g>`;
 }
 // Four-wing/hand stage. Same mechanical pose used for the objective and indicator.
 function linkedModel(s,n){
@@ -305,37 +343,38 @@ function mountGame({container,versionId,academyId,onResult,playSound,onReset=()=
  const n='flow'+(++sceneSequence),root=document.createElement('section'),g=t.playerGuide;
  root.className='ig-flow '+(links?'ig-flow-link':'ig-flow-field');
  root.innerHTML=`<header class="ig-flow-head"><div><span class="ig-flow-kicker">${t.badge}</span><h3>${t.headline}</h3><p>${g.goal}</p></div><button type="button" class="ig-flow-secondary" data-act="reset">重新挑戰</button></header>
- <div class="ig-flow-layout"><figure class="ig-flow-stage"><svg viewBox="0 0 700 398" aria-label="${links?'可動牽引模型':'獨立流源與有限載體'}" class="ig-flow-board" role="img"></svg><figcaption><span class="ig-flow-legend">${links?'連桿與支點｜金框是目標':'金框是目的地｜點線格受兩股流共同作用'}</span><span data-summary></span></figcaption></figure><aside class="ig-flow-controls" aria-label="玩法操作"></aside></div>
+ <div class="ig-flow-layout"><figure class="ig-flow-stage"><svg viewBox="0 0 700 398" aria-label="${links?'可動牽引模型':'獨立流源與有限載體'}" class="ig-flow-board" role="img"></svg><figcaption><span class="ig-flow-legend">${links?'連桿與支點｜金框是目標':'金框是目的地｜點線格受兩股流共同作用'}</span><span data-summary></span></figcaption><div class="irc-flow-goals" aria-label="目前目標" data-goals></div></figure><aside class="ig-flow-controls" aria-label="玩法操作"></aside></div>
  <div class="ig-flow-feedback" role="status" aria-live="polite"><strong data-status>局內狀態</strong><span data-feedback></span></div>
- <details class="ig-flow-rules"><summary>玩法說明</summary><p>${g.controls}</p><p>成功：${g.success}</p><p>未完成：${g.failure}</p></details>`;
+ <details class="ig-flow-rules"><summary>玩法說明</summary><p>${g.controls}</p><p>成功：${g.success}</p><p>未完成：${g.failure}</p><p><b>卡住時想想：</b>${g.hint}</p></details>`;
  container.replaceChildren(root);
  const controls=root.querySelector('.ig-flow-controls'),svg=root.querySelector('svg'),feedback=root.querySelector('[data-feedback]'),summary=root.querySelector('[data-summary]'),status=root.querySelector('[data-status]');
  const sound=type=>{if(disposed)return;try{playSound?.(type);}catch{}};
  const btn=(act,label,extras='',disabled=false)=>`<button type="button" data-act="${act}" ${extras} ${disabled?'disabled':''}>${label}</button>`;
- const cfgName=c=>`(${c.x+1},${c.y+1}) ${DIRS[c.dir].arrow}`;
+ const cfgName=c=>`${c.y+1}列 ${c.x+1}欄 ${DIRS[c.dir].arrow}`;
  function redraw(){
   if(disposed)return;
   const active=state.status==='active';
   svg.innerHTML=links?linkSvg(state,n):flowSvg(state,n);
-  feedback.textContent=state.feedback;status.textContent=active?'局內狀態':state.result.success?'成功！':'未成功';
+  feedback.textContent=state.feedback;status.textContent=active?'操作回饋':state.result.success?'成功！':'未成功';
+  root.querySelector('[data-goals]').innerHTML='<strong>目前目標</strong><ul>'+ (links?linkChecks(state):flowChecks(state)).map(c=>'<li data-met="'+c.ok+'"><b aria-hidden="true">'+(c.ok?'✓':'○')+'</b> '+c.text+'</li>').join('')+'</ul>';
   root.dataset.result=active?'active':state.result.success?'success':'failure';
   if(links){
-   if(state.mode==='ears')controls.innerHTML=`<h4>牽帶臺</h4>${['left','right'].map((side,i)=>`<label>${i?'右':'左'}索 ${state[side]}／3（${state.hooks[i]?'已掛✓':'未掛'}）</label><div class="ig-flow-dual">${btn('pull','收回 −',`data-side="${side}" data-delta="-1"`,!active||state[side]<=0)}${btn('pull','拉長 ＋',`data-side="${side}" data-delta="1"`,!active||state[side]>=3)}</div>`).join('')}${btn('lock','固定中央橫桿', '',!active)}<p>兩邊共用三格，別讓掛好的環失去牽引。</p>`;
-   else controls.innerHTML=`<h4>三條共用牽索</h4>${edges.map(([a,b,m],i)=>`<label>連桿 ${i+1}（${a+1}、${b+1}節｜${m===1?'同向':'反向'}）</label><div class="ig-flow-dual">${btn('edge','收左 −',`data-edge="${i}" data-delta="-1"`,!active)}${btn('edge','放左 ＋',`data-edge="${i}" data-delta="1"`,!active)}</div>`).join('')}<p>任一端碰限位，整對停止。操作別條連桿可以騰位。</p>`;
+   if(state.mode==='ears')controls.innerHTML=`<h4>調整耳繩</h4>${['left','right'].map((side,i)=>`<label>${i?'右':'左'}耳繩 ${state[side]}／3（${state.hooks[i]?'已掛✓':'未掛'}）</label><div class="ig-flow-dual">${btn('pull','收回 −',`data-side="${side}" data-delta="-1"`,!active||state[side]<=0)}${btn('pull','拉長 ＋',`data-side="${side}" data-delta="1"`,!active||state[side]>=3)}</div>`).join('')}${btn('lock','固定中央橫桿', '',!active)}<p>兩邊共用三格；已掛耳繩縮到0格時會掉下吊環。</p>`;
+   else controls.innerHTML=`<h4>操作三條連桿</h4>${edges.map(([a,b,m],i)=>`<label>連桿 ${i+1}（${a+1}、${b+1}節｜${m===1?'兩端同進同退':'一伸一收'}）</label><div class="ig-flow-dual">${btn('edge','左端收回 −',`data-edge="${i}" data-delta="-1"`,!active)}${btn('edge','左端伸出 ＋',`data-edge="${i}" data-delta="1"`,!active)}</div>`).join('')}<p>任一端碰限位，整對停止。操作別條連桿可以騰位。</p>`;
    summary.textContent=state.mode==='ears'?`剩餘牽繩 ${linkPose(state).remaining}／3 · 吊環 ${state.hooks.filter(Boolean).length}／2`:`目前檔位 ${state.values.join('・')}`;
   }else{
    const i=state.selected,c=current(state,i),pending=[0,1].filter(j=>!equalCfg(current(state,j),state.previous[j])).length;
    let choices='';
    if(state.mode==='deposit'){
-    choices=`<label>導槽移位</label><div class="ig-flow-quad">${DIRS.map((d,j)=>btn('move',d.arrow,`data-dir="${j}" aria-label="移槽向${d.name}"`,!active||!allowed(state,i,cfg(c.x+d.x,c.y+d.y,c.dir)))).join('')}</div><div class="ig-flow-dual">${btn('turn','逆時針 ↺','data-delta="-1"',!active)}${btn('turn','順時針 ↻','data-delta="1"',!active)}</div>`;
+    choices=`<label>移動已選滴管</label><div class="ig-flow-quad">${DIRS.map((d,j)=>btn('move',d.arrow,`data-dir="${j}" aria-label="移槽向${d.name}"`,!active||!allowed(state,i,cfg(c.x+d.x,c.y+d.y,c.dir)))).join('')}</div><div class="ig-flow-dual">${btn('turn','逆時針 ↺','data-delta="-1"',!active)}${btn('turn','順時針 ↻','data-delta="1"',!active)}</div>`;
    }else if(state.mode==='water'){
-    choices=`<label>固定水口插座、方向</label><div class="ig-flow-sockets">${sockets[academyId][i].map((q,j)=>btn('config',cfgName(q),`data-index="${j}" aria-pressed="${equalCfg(c,q)}"`,!active)).join('')}</div>`;
+    choices=`<label>選位置和水流方向</label><div class="ig-flow-sockets">${sockets[academyId][i].map((q,j)=>btn('config',cfgName(q),`data-index="${j}" aria-pressed="${equalCfg(c,q)}"`,!active)).join('')}</div>`;
    }else{
     const places=sockets[academyId][i].filter(q=>q.dir===c.dir);
-    choices=`<label>固定風圈插座</label><div class="ig-flow-sockets">${places.map(q=>btn('config',`(${q.x+1},${q.y+1})`,`data-index="${sockets[academyId][i].indexOf(q)}" aria-pressed="${same(q,c)}"`,!active)).join('')}</div><label>風的方向</label><div class="ig-flow-quad">${DIRS.map((d,j)=>btn('turn',d.arrow,`data-dir="${j}" aria-label="改風向${d.name}" aria-pressed="${c.dir===j}"`,!active)).join('')}</div>`;
+    choices=`<label>選風圈位置</label><div class="ig-flow-sockets">${places.map(q=>btn('config',`${q.y+1}列 ${q.x+1}欄`,`data-index="${sockets[academyId][i].indexOf(q)}" aria-pressed="${same(q,c)}"`,!active)).join('')}</div><label>風的方向</label><div class="ig-flow-quad">${DIRS.map((d,j)=>btn('turn',d.arrow,`data-dir="${j}" aria-label="改風向${d.name}" aria-pressed="${c.dir===j}"`,!active)).join('')}</div>`;
    }
-   controls.innerHTML=`<h4>兩股流源</h4><div class="ig-flow-dual">${[0,1].map(j=>btn('select',j?'乙源 ◇':'甲源 ◈',`data-source="${j}" aria-pressed="${i===j}"`,!active)).join('')}</div><label>目前 ${cfgName(c)}（欄、列）</label>${choices}${btn('undo','還原本拍選取源', '',!active||equalCfg(c,state.previous[i]))}${btn('step','放出一拍 ▶','class="ig-flow-finish"',!active)}<p>${state.mode==='deposit'?'每拍每源原地、移一格或轉90°，三選一。':`剩餘換位 ${state.budget} 次，本拍計畫使用 ${pending} 次。`}</p>`;
-   if(active&&state.mode==='deposit'){const hit=simultaneousJunction(state)[0];controls.querySelector('p').insertAdjacentHTML('afterend',`<p class="ig-flow-immediate">本拍預覽：${hit?'雙滴在欄 '+(hit.x+1)+'、列 '+(hit.y+1)+' 同距交會':'未形成同距交會'}</p>`);}
+   controls.innerHTML=`<h4>先選要調整哪一個</h4><div class="ig-flow-dual">${[0,1].map(j=>btn('select',j?'乙 ◇':'甲 ◈',`data-source="${j}" aria-pressed="${i===j}"`,!active)).join('')}</div><label>已選${i?'乙':'甲'}：${cfgName(c)}</label>${choices}${btn('undo','還原這個設定', '',!active||equalCfg(c,state.previous[i]))}${btn('step','放出一拍 ▶','class="ig-flow-finish"',!active)}<p>${state.mode==='deposit'?'每拍每支只能不動、移一格或轉90°，三選一。':`剩餘換位 ${state.budget} 次，本拍計畫使用 ${pending} 次。`}</p>`;
+   if(active){const items=forecast(state);controls.insertAdjacentHTML('beforeend',`<div class="irc-flow-forecast"><strong>本拍預覽（還沒耗料）</strong><ul>${items.map(t=>'<li>'+t+'</li>').join('')}</ul></div>`);}
    summary.textContent=`第 ${state.tick}／${state.maxTicks} 拍 · 剩餘甲 ${state.remaining[0]}／乙 ${state.remaining[1]}`;
   }
  }
@@ -343,7 +382,7 @@ function mountGame({container,versionId,academyId,onResult,playSound,onReset=()=
   if(disposed||state.status!=='active')return;
   state=reduce(state,action);
   redraw();
-  if(state.status==='complete'&&!resultSent){resultSent=true;sound(state.result.success?'success':'failure');onResult?.({success:state.result.success,status:'complete',kind:'challenge',id,versionId,academyId});}
+  if(state.status==='complete'&&!resultSent){resultSent=true;sound(state.result.success?'success':'failure');onResult?.({success:state.result.success,status:'complete',kind:'challenge',id,versionId,academyId,reason:state.result.reason});}
   else sound('interaction');
  }
  function reset(){if(disposed)return;onReset();state=create();resultSent=false;redraw();}

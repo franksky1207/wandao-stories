@@ -2,6 +2,7 @@
  * Pure authority accepts board state and player actions. M11 is offline only.
  */
 import { createSession } from '../shared/session.mjs';
+import {legacyPlayerGuides} from '../shared/player-guides.mjs';
 const clone = x => structuredClone(x);
 const parseBits = rows => rows.join('').split('').map(c => c === '#' ? null : c === '1');
 const LAMP = {
@@ -742,7 +743,7 @@ const PIPES =
   }
 };
 const PIPE_THEMES = {
-  'C05-1:04': {label:'木球繞回老板面前',academy:'空間學院',style:'space',description:'銅管主線與封裝方環共用一個起點；環不可孤立，即使自身沒有漏口也不算完成。兩枚固定銅件不得旋轉。',a:'木球導管'},
+  'C05-1:04': {label:'木球繞回老闆面前',academy:'空間學院',style:'space',description:'銅管主線與封裝方環共用一個起點；環不可孤立，即使自身沒有漏口也不算完成。兩枚固定銅件不得旋轉。',a:'木球導管'},
   'C05-1:35': {label:'招牌和門接在一起',academy:'表演學院',style:'stage',description:'舞台的九件接管須成連續蛇路，讓招牌端接通入口；沒有固定件，仍須所有管件接入且零漏。',a:'舞台傳動'},
   'C05-2:05': {label:'兩組不同的托石接點',academy:'大地學院',style:'earth',description:'兩組獨立石肋管路近鄰相貼，不能誤接；各源接自己的受端，盤面缺口不屬於管網。',a:'圓印石肋',b:'菱印石肋'},
   'C05-2:31': {label:'餘值微光與通匯流雙線不混',academy:'經濟學院',style:'market',description:'兩個雙層立交管件的上下通路獨立。雙線只能在各自層級直行通過，不允許混流；旋轉會切換通路朝向。',a:'餘值微光',b:'通匯流'},
@@ -803,16 +804,19 @@ export function evaluatePipe(f,tiles){
     }
   }
   let reached=0, mixed=0, disconnected=0;
+  const sinks=[];
   const owners={}; for(const [node,labels] of connected){
     owners[node]=[...labels]; if(labels.size===0)disconnected++; if(labels.size>1)mixed++;
   }
   for(const terminal of f.terminals.filter(t=>t.kind==='sink')){
     const links=connected.get(terminalLinks.get(terminal));
-    if(links?.size===1&&links.has(terminal.owner))reached++;
+    const correct=links?.size===1&&links.has(terminal.owner);
+    if(correct)reached++;
+    sinks.push({...terminal,correct:!!correct,owners:links?[...links]:[]});
   }
   const required=f.terminals.filter(t=>t.kind==='sink').length;
   return {success:leaks.length===0&&missing.length===0&&mixed===0&&disconnected===0&&reached===required&&graph.size>0,
-    leaks,missing,owners,mixed,disconnected,reached,required,nodeCount:graph.size,connectedCount:graph.size-disconnected};
+    leaks,missing,owners,sinks,mixed,disconnected,reached,required,nodeCount:graph.size,connectedCount:graph.size-disconnected};
 }
 export function createGridPrototype(key){
   const f=getFixture(key),lamp=key.startsWith('C14');
@@ -861,7 +865,7 @@ function pipeSvg(f,tile,i,ev){
   }
   for(const term of f.terminals.filter(t=>t.index===i)){
     const [px,py]=XY[term.dir],x=50+(px-50)*.72,y=50+(py-50)*.72;
-    markup+=`<g class="ig-terminal ${term.owner}">${term.owner==='A'?`<circle cx="${x}" cy="${y}" r="13"/>`:`<path d="M${x} ${y-14}l14 14-14 14-14-14Z"/>`}<text x="${x}" y="${y+4}">${term.kind==='source'?'源':'端'}</text></g>`;
+    markup+=`<g class="ig-terminal ${term.owner} ${ev.missing.some(t=>t.index===term.index&&t.dir===term.dir&&t.layer===term.layer)?'unconnected':''}">${term.owner==='A'?`<circle cx="${x}" cy="${y}" r="13"/>`:`<path d="M${x} ${y-14}l14 14-14 14-14-14Z"/>`}<text x="${x}" y="${y+4}">${term.kind==='source'?'入':'出'}</text></g>`;
   }
   if(tile.fixed)markup+='<g class="ig-lock"><rect x="73" y="73" width="23" height="19" rx="3"/><path d="M78 73v-5a6 6 0 0 1 12 0v5"/></g>';
   return markup+'</svg>';
@@ -869,33 +873,36 @@ function pipeSvg(f,tile,i,ev){
 function mountGrid(gameId,{container,versionId,academyId,onResult=()=>{},playSound=()=>{},onReset=()=>{}}){
   const key=`${versionId}:${academyId}`,f=getFixture(key),lamp=gameId==='C14';
   if(!versionId.startsWith(gameId+'-'))throw new RangeError('玩法與具名版本不符');
-  let announced=false;
+  let announced=false,lastMove=null;
+  const guide=legacyPlayerGuides[key];
   const el=document.createElement('section');
   el.className=`ig-grid ig-${f.style}`;
   el.innerHTML=`<header class="ig-head"><div class="ig-caption"><span>${h(f.academy)}｜挑戰型</span><h3>${h(f.label)}</h3></div><span class="ig-version">${h(versionId)}</span></header>
-    <p class="ig-description">${h(f.description)}</p>
-    <div class="ig-rules"><strong>成功條件</strong>　${lamp?'將所有存在的格子調成右側／下方公開目標；按一格翻轉自身及上下左右存在的格子。鎖格不能按、仍受鄰格翻轉；真缺格不算也不傳翻。':'點擊管件順時針旋轉 90°；所有有效通路須連到對應源端、零漏口、零混流。固定件不可轉，格內雙層通路互相獨立。'}</div>
+    <p class="ig-description">${h(guide.goal)}</p>
+    <div class="ig-rules"><strong>怎麼玩</strong>　${lamp?'點燈片，自己和上、下、左、右一起切換；比對目標圖。':'點管子向右轉四分之一圈，讓每根管子的開口接在一起。'}<br><strong>通關</strong>　${lamp?'所有燈片和目標圖相同。':'所有入口、出口都接對，沒有斷口，沒有暗線、混線。'}</div>
     <div class="ig-stats" aria-live="polite"><span data-stat="moves"></span><span data-stat="progress"></span></div>
     <div class="ig-play ${lamp?'ig-lamp-play':'ig-pipe-play'}">
-      <div class="ig-current"><h4>${lamp?'操作燈陣':'旋轉管件'}</h4><div class="ig-board" style="--cols:${f.cols};--rows:${f.rows}"></div></div>
-      ${lamp?`<aside class="ig-target"><h4>公開目標</h4><div class="ig-goal" style="--cols:${f.cols}">${f.target.map((v,i)=>`<div class="ig-mini ${v===null?'void':v?'lit':'dark'}" title="${v===null?'缺格':v?'亮':'暗'}">${lampSvg(f,v,f.locked.includes(i),true)}</div>`).join('')}</div><p>同時比對形狀、明暗與鎖符。此圖只是公開目標，不提供解法。</p></aside>`:`<aside class="ig-legend"><h4>源端及通流</h4><span class="ig-tag"><b>●</b> ${h(f.a)}（A 圓印）</span>${f.b?`<span class="ig-tag"><b>◆</b> ${h(f.b)}（B 菱印）</span>`:''}<span class="ig-tag">⊗ 漏口　🔒 固定件</span><span class="ig-tag">暗線＝未連源　紅線＝混流</span>${f.style==='market'?'<span class="ig-tag">雙護欄跨橋＝獨立立交，勿當四通交點</span>':''}</aside>`}
-      <div class="ig-overlay" hidden><strong>已暫停</strong><p>切背景及失焦時隱藏盤面。</p><button type="button" data-action="resume">繼續</button></div>
+      <div class="ig-current"><h4>${lamp?'現在的燈陣':'旋轉管件'}</h4><div class="ig-board" style="--cols:${f.cols};--rows:${f.rows}"></div></div>
+      ${lamp?`<aside class="ig-target"><h4>目標圖</h4><div class="ig-goal" style="--cols:${f.cols}">${f.target.map((v,i)=>`<div class="ig-mini ${v===null?'void':v?'lit':'dark'}" title="${v===null?'缺格':v?'亮':'暗'}">${lampSvg(f,v,f.locked.includes(i),true)}</div>`).join('')}</div><p>亮、暗必須逐格一致。✓ 表示目前相同；！表示還不同。</p></aside>`:`<aside class="ig-legend"><h4>管路標記</h4><span class="ig-tag"><b>●</b> ${h(f.a)}（圓形）</span>${f.b?`<span class="ig-tag"><b>◆</b> ${h(f.b)}（菱形）</span>`:''}<span class="ig-tag">⊗ 斷口　🔒 不能轉</span><span class="ig-tag">暗線／○：尚未接到入口。紅線／！：兩入口接在一起。</span>${f.style==='market'?'<span class="ig-tag">雙護欄是跨橋，上層和下層不相通。</span>':''}</aside>`}
+      <div class="ig-overlay" hidden><strong>已暫停</strong><p>暫停後盤面不會改變。</p><button type="button" data-action="resume">繼續</button></div>
     </div>
-    <div class="ig-controls"><button type="button" data-action="pause">暫停</button><button type="button" data-action="reset">免費重置</button></div>
-    <p class="ig-status" role="status">按任一可操作格開始；不限時間、不限操作次數。</p>`;
+    <div class="ig-controls"><button type="button" data-action="pause">暫停</button><button type="button" data-action="reset">免費重試</button></div>
+    <p class="ig-feedback" aria-live="polite"></p><p class="ig-status" role="status">點任一可操作格開始；不限時間、不限步數。</p>`;
   container.replaceChildren(el);
   const board=el.querySelector('.ig-board'),status=el.querySelector('.ig-status');
+  const feedback=el.querySelector('.ig-feedback');
+  const pos=i=>`第${Math.floor(i/f.cols)+1}列第${i%f.cols+1}格`;
   const initial=lamp?f.initial:f.tiles;
   const buttons=initial.map((v,i)=>{
     const b=document.createElement('button');b.type='button';b.className='ig-cell';b.dataset.index=i;
-    if(v===null){b.classList.add('void');b.disabled=true;}
+    if(v===null){b.classList.add('void');}
     board.append(b);return b;
   });
   function render(s){
     if(s.status==='idle')return;
     const ev=lamp?null:evaluatePipe(f,s.tiles);
     el.querySelector('[data-stat="moves"]').textContent=`操作 ${s.moves} 次`;
-    el.querySelector('[data-stat="progress"]').textContent=lamp?`吻合 ${s.cells.filter((x,i)=>x!==null&&x===f.target[i]).length} / ${f.target.filter(x=>x!==null).length}`:`接源 ${ev.connectedCount}/${ev.nodeCount} • 漏口 ${ev.leaks.length+ev.missing.length} • 混流 ${ev.mixed} • 受端 ${ev.reached}/${ev.required}`;
+    el.querySelector('[data-stat="progress"]').textContent=lamp?`符合目標 ${s.cells.filter((x,i)=>x!==null&&x===f.target[i]).length} / ${f.target.filter(x=>x!==null).length}`:`已接入口 ${ev.connectedCount}/${ev.nodeCount} ・斷口 ${ev.leaks.length+ev.missing.length} ・混線 ${ev.mixed} ・出口 ${ev.reached}/${ev.required}`;
     el.querySelector('.ig-overlay').hidden=!s.paused;
     el.querySelector('.ig-play').classList.toggle('paused',s.paused);
     for(let i=0;i<buttons.length;i++){
@@ -903,25 +910,50 @@ function mountGrid(gameId,{container,versionId,academyId,onResult=()=>{},playSou
       const fixed=lamp?f.locked.includes(i):!!v?.fixed;
       b.className=`ig-cell ${v===null?'void':lamp?(v?'lit':'dark'):'pipe'}${fixed?' fixed':''}`;
       b.setAttribute('aria-disabled',String(fixed||v===null||s.status==='complete'||s.paused));
-      b.disabled=v===null||s.status==='complete'||s.paused;
-      b.setAttribute('aria-label',`第${r}列第${c}格 ${v===null?'缺格':lamp?(v?f.light:f.dark):v.channels.map(ch=>`${ch.layer?'上層':'下層'} ${ch.ports.map(d=>DIR[d]).join('、')}`).join('；')}${fixed?' 固定不可操作':''}`);
-      b.innerHTML=lamp?lampSvg(f,v,fixed):pipeSvg(f,v,i,ev);
+      b.disabled=s.status==='complete'||s.paused;
+      b.setAttribute('aria-label',`第${r}列第${c}格 ${v===null?'空洞，不須對照':lamp?(v?f.light:f.dark):v.channels.map(ch=>`${ch.layer?'上層':'下層'} ${ch.ports.map(d=>DIR[d]).join('、')}`).join('；')}${fixed?' 固定不可操作':''}`);
+      const matches=lamp&&v!==null&&v===f.target[i];
+      const flags=!lamp&&v?Array.from(new Set(v.channels.flatMap((ch,k)=>{const o=ev.owners[`${i}:${k}`]||[];return o.length>1?['mixed']:o.length===0?['dead']:[];}))):[];
+      const badge=lamp&&v!==null?(matches?'✓':'！'):flags.includes('mixed')?'！':flags.includes('dead')?'○':'';
+      const badgeLabel=lamp?(v===null?'':matches?'與目標相同':'與目標不同'):flags.includes('mixed')?'兩入口相通':flags.includes('dead')?'尚未接上入口':'';
+      b.innerHTML=(lamp?lampSvg(f,v,fixed):pipeSvg(f,v,i,ev))+(badge?`<span class="ig-mark ${lamp?(matches?'ok':'warn'):flags.includes('mixed')?'warn':'open'}" aria-hidden="true">${badge}</span>`:'');
+      if(badgeLabel)b.setAttribute('aria-label',b.getAttribute('aria-label')+'，'+badgeLabel);
+      if(lastMove?.affected?.includes(i))b.classList.add('ig-affected');
+      if(lastMove?.index===i)b.classList.add('ig-selected');
     }
     el.querySelector('[data-action="pause"]').disabled=s.paused||s.status==='complete';
+    if(lamp){
+      const remaining=s.cells.flatMap((v,i)=>v!==null&&v!==f.target[i]?[i]:[]);
+      feedback.textContent=remaining.length?`還有 ${remaining.length} 塊和目標不同（！）；可繼續調整。`:'所有燈片都符合目標了！';
+    }else{
+      const problems=[];
+      if(ev.leaks.length)problems.push(`斷口：${ev.leaks.slice(0,3).map(l=>pos(l.index)+'向'+DIR[l.dir]).join('、')}${ev.leaks.length>3?'等 '+ev.leaks.length+' 處':''}（板上⊗）`);
+      if(ev.missing.length)problems.push(`沒對準：${ev.missing.map(t=>(t.owner==='A'?'圓形':'菱形')+(t.kind==='source'?'入口':'出口')+' '+pos(t.index)).join('、')}`);
+      if(ev.disconnected)problems.push(`還有 ${ev.disconnected} 段未從入口接到流體（○）`);
+      if(ev.mixed)problems.push(`有 ${ev.mixed} 段把兩個入口接在一起（！）`);
+      const bad=ev.sinks.filter(t=>!t.correct);
+      if(bad.length)problems.push(`${bad.map(t=>(t.owner==='A'?'圓形':'菱形')+'出口 '+pos(t.index)).join('、')} 尚未接通正確入口`);
+      feedback.textContent=problems.join('；')||'所有管路都接通了！';
+    }
     if(s.status==='complete'){
-      status.textContent='成功！客觀盤面條件已全部達成。';
+      status.textContent=lamp?'成功！每塊燈片都和目標一樣。':'成功！所有管子都接通，沒有斷口或混線。';
       el.classList.add('success');
       if(!announced){announced=true;onResult({success:true,gameId,versionId,academyId,moves:s.moves});playSound('success');}
     }else if(s.paused)status.textContent='已暫停，恢復後可直接繼續原盤。';
-    else if(!lamp&&ev.mixed)status.textContent='混流警報：兩個源端不能接在同一通路。';
-    else status.textContent='不限時間、不限操作次數；可免費重置回相同盤面。';
+    else if(lastMove&&lamp)status.textContent=`已切換 ${pos(lastMove.index)} 附近的 ${lastMove.affected.length} 塊燈片（外框標記）。`;
+    else if(lastMove)status.textContent=`已將 ${pos(lastMove.index)} 的管子向右轉四分之一圈。看叉號檢查相鄰開口。`;
+    else status.textContent='不限時間、不限步數；可以免費重試同一盤面。';
   }
   const session=createSession({prototype:createGridPrototype(key),context:{gameplayId:gameId,versionId,academyId,fixtureId:key},onChange:render});
   session.listen(el,'click',event=>{
     const b=event.target.closest('button');if(!b||!el.contains(b))return;
     if(b.dataset.index!==undefined){
-      if(b.getAttribute('aria-disabled')==='true'){if(!session.getState().paused)status.textContent='此格不存在或已鎖定，不能直接操作。';return;}
-      if(session.dispatch({type:'tile',index:Number(b.dataset.index)}))playSound('interaction');
+      const i=Number(b.dataset.index),state=session.getState(),value=lamp?state.cells[i]:state.tiles[i];
+      if(state.paused||state.status==='complete')return;
+      if(value===null){status.textContent=`${pos(i)} 是空格，沒有物件可以操作。`;return;}
+      if(lamp?f.locked.includes(i):value.fixed){status.textContent=lamp?`${pos(i)} 被鎖住，不能直接按。相鄰的燈片仍能影響它。`:`${pos(i)} 是固定管子，不能轉；可調整旁邊的管子來接上它。`;return;}
+      lastMove={index:i,affected:lamp?neighbours(f,i).filter(j=>state.cells[j]!==null):[i]};
+      if(session.dispatch({type:'tile',index:i}))playSound('interaction');
       return;
     }
     if(b.dataset.action==='pause')session.pause();
@@ -929,7 +961,7 @@ function mountGrid(gameId,{container,versionId,academyId,onResult=()=>{},playSou
     if(b.dataset.action==='reset')reset();
   });
   session.start();session.bindFocus(document,window);
-  function reset(){onReset();announced=false;el.classList.remove('success');session.reset();}
+  function reset(){onReset();announced=false;lastMove=null;el.classList.remove('success');session.reset();}
   return {dispose(){session.leave();el.remove();},reset,getState:session.getState};
 }
 const entries=(gameId,name,versions)=>({id:gameId,name,versions:versions.map(([id,name,academies])=>({id,name,themes:academies.map(academyId=>({academyId,label:fixtureMap[`${id}:${academyId}`].label}))})),mount:options=>mountGrid(gameId,options)});

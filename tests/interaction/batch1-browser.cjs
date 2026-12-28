@@ -80,11 +80,12 @@ const selectedIds=arg('ids')?.split(',').filter(Boolean),allThemes=arg('all-them
        // Every descriptor version, at least one theme; desktop all themes.
        for(const aid of ((publicMode||allThemes||label==='desktop')?academies:academies.slice(0,1))){
         await click('.iw-picker [data-academy="'+aid+'"]');s=await st();ck(label+' '+id+' '+v+' '+aid+' live selection',s.gameId===id&&s.versionId===v&&s.academyId===aid&&s.game!==null);
-        ck(label+' '+id+' each theme guide present',await p.locator('.iw-player-guide summary').count()===1);
+        ck(label+' '+id+' each theme guide present',await p.locator('.iw-guide-goal').isVisible()&&await p.locator('.iw-guide-controls').isVisible()&&await p.locator('.iw-guide-success').isVisible()&&await p.locator('.iw-guide-more summary').count()===1);
+        const hint=p.locator('.iw-guide-hint summary');if(await hint.count()){await hint.click();ck(label+' '+id+' '+v+' '+aid+' non-answer help visible',await p.locator('.iw-guide-hint p').first().isVisible());await hint.click();}
         const dim=await p.evaluate(()=>({view:innerWidth,scroll:document.documentElement.scrollWidth,board:document.querySelector('.iw-game-mount').getBoundingClientRect().width}));ck(label+' '+id+' layout',dim.scroll<=width&&dim.board>100,dim);
         if((publicMode||selectedIds)&&newSelectors[id])await realOperation(id,label,v,aid);
-        if(aid===academies[0]&&v===variants[0]){
-          await snap(label+'-'+id+'-'+v);
+        if((aid===academies[0]&&v===variants[0])||(publicMode&&['C14','C05','C08','C17'].includes(id))){
+          if(aid===academies[0]&&v===variants[0])await snap(label+'-'+id+'-'+v);
           const scope=p.locator('.iw-game-mount');
           if(id==='C14'||id==='C05'){
            const before=s.game.moves;await scope.locator('.ig-cell[aria-disabled=false]').first().click();

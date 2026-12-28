@@ -2,23 +2,23 @@
 // Runtime contains rules and public criteria only; M11 successful paths are in tools/interaction.
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const f=x=>Number(x.toFixed(3)),EPS=1e-7, rad=d=>d*Math.PI/180, clone=structuredClone;
-const guide=(goal,controls,success,failure)=>({goal,controls,success,failure});
+const guide=(goal,controls,success,failure,hint)=>({goal,controls,success,failure,hint});
 const THEMES={
  'C40-1':{
-  '02':{label:'天文學院｜魚月入嘴',kind:'moon',title:'月亮逃出魚嘴',playerGuide:guide('替同一輪月拍出兩張相反的錯視照。','換觀測站、切換寬窄鏡頭，再選要裝入的照片框；兩張共用腳程。','甲：月完整落入魚嘴真孔，小亮標出框；乙：月完全離開紙魚且月和亮標完整入框。','拍錯或腳程不足，可免費重拍整組；不要移動真月或紙魚。')},
-  '20':{label:'機械學院｜倒城入杯',kind:'cup',title:'倒城的杯中密技',playerGuide:guide('拍出城堡像在杯中航行，和城堡離杯的兩張照片。','左右換站、選鏡頭，塔尖及杯口都是真輪廓；兩張共用腳程。','甲：城的整條底線在杯口、城全入框且小印章出框；乙：城與杯分離、城及印章完整入框。','任何照片不符合仍不能交件；免費重拍。')}
+  '02':{label:'天文學院｜魚月入嘴',kind:'moon',title:'月亮逃出魚嘴',playerGuide:guide('拍兩張月亮的照片：一張讓月亮看起來在魚嘴裡，另一張則讓月亮與魚完全分開。','用左右按鈕換拍照位置，窄鏡頭和寬鏡頭會改變照片範圍。看下方兩張照片的檢查結果，再按拍照。兩張共用移動次數。','照片甲：整顆月亮在魚嘴空洞裡，小亮標完全在照片外。照片乙：月亮與魚完全分離，月亮和亮標都完整入鏡。兩張在不同位置拍。','拍照後不能抽換。若照片不合格，可看是哪個條件沒達成，再免費重拍整組。','注意近處和遠處的物件會以不同速度移動；寬窄鏡頭只改變照片範圍。')},
+  '20':{label:'機械學院｜倒城入杯',kind:'cup',title:'倒城的杯中密技',playerGuide:guide('拍一張城堡看起來坐在杯口上的照片，再拍一張城堡與杯子完全分離的照片。','左右換位置、切換鏡頭。看照片甲乙的條件，合適時再拍。兩張共用移動次數。','甲：城堡底部整條線都在杯口裡，整座城入鏡，小印章在照片外。乙：城堡與杯子左右完全分開，城堡和小印章完整入鏡。兩張在不同位置拍。','拍照後不能抽換；拍錯可免費重拍整組。','先觀察城堡底邊和杯口的重疊，再看相框有沒有裁掉塔尖或小印章。')}
  },
  'C40-2':{
-  '11':{label:'生態學院｜玻璃反像',kind:'glass',title:'兩條魚與拖鞋倒影',playerGuide:guide('用兩張證據照證明玻璃裡的鞋是倒影，不是真魚。','左右換站，移動／翻開只遮倒影的偏遮片。','甲：鞋倒影與其中一魚確實重疊，另一魚清楚；乙：鞋與另一魚重疊但整個倒影被遮，兩條真魚仍完整。','同一魚或同站的兩張照片不能交件；腳程不足可免費重拍。')},
-  '40':{label:'創世學院｜真洞與暗帶',kind:'mountain',title:'三口山的藏燈證據',playerGuide:guide('拍出兩張光能透過真洞、不能透過暗礦帶的證據照。','移到不同觀測站、換寬窄鏡頭；真洞是鏤空，深色礦帶仍是實面。','甲：左右兩燈從真洞完整透出；乙：中央燈從任一真洞完整透出。','中央燈在山外或深色暗帶並不算透洞，拍錯可免費重拍。')}
+  '11':{label:'生態學院｜玻璃反像',kind:'glass',title:'兩條魚與拖鞋倒影',playerGuide:guide('拍兩張照片，證明玻璃裡的鞋只是倒影，不是真魚。','左右換位置時，鞋影和魚會相對移動。按「放下遮片」並選遮片左右位置，只會擋住鞋影，不會擋住魚。','甲：鞋影與一條魚重疊，兩魚與鞋影都完整看得見。乙：先讓鞋影重疊另一條魚，再用遮片把整個鞋影遮住；兩條魚仍完整。兩張要在不同位置。','若重疊同一條魚、站在同一個位置或遮片不完全，照片組不合格；免費重拍。','不要只看遮片有沒有放下；注意鞋影是否真的被完整蓋住，並記得兩張要重疊不同的魚。')},
+  '40':{label:'創世學院｜真洞與暗帶',kind:'mountain',title:'三口山的藏燈證據',playerGuide:guide('用兩張照片證明燈光能從山洞透出，但不能穿過黑色礦帶。','左右換拍照位置，選寬或窄鏡頭。山上圓洞是穿透的，黑色礦帶仍是石頭。','甲：左右兩盞燈都完整從洞口露出。乙：中間那盞燈完整從任一個洞口露出。兩張在不同位置拍。','拍到山外的燈、被黑石遮住的燈或只露出一部分，都不算；可免費重拍。','留意哪些燈完整落在洞口內；換位置可改變近處山洞與遠處燈的相對位置。')}
  },
  'C42-1':{
-  '02':{label:'天文學院｜燕尾月紙藝',kind:'paper',title:'燕尾月的藏盒小屏風',playerGuide:guide('把相連的月紋片摺成能罩住小盒、又可伸手取出的屏風。','選折線與角度，前片轉向會帶著後片；可選左右兩個展架交件。','所有片真正放進展架並從上、下、右三面圍住小盒，入口保持暢通。','平摺雖窄卻沒有空間，不能交件；碰片不會硬穿，可重試。')},
-  '25':{label:'資訊學院｜展頁信封',kind:'dog',title:'狗狗展頁住進信封架',playerGuide:guide('把四張展頁摺成留有取信入口的小盒。','折線相連，轉動前片會帶尾片；檢查下方俯視圖與取信口。','成品進左或右展架、內可容納信箋且入口仍能連到它；四面均有板片。','攤平超寬、折實無空腔或堵入口皆未成，可撤回角度或重試。')}
+  '02':{label:'天文學院｜燕尾月紙藝',kind:'paper',title:'燕尾月的藏盒小屏風',playerGuide:guide('把相連月紋板摺成小屏風，罩住金色盒子，同時留一條拿盒子的路。','每條折線連接兩塊板。改前面的折線會連帶後面的板一起轉；用左右展架按鈕看不同擺法，用放大俯視圖看碰撞和空間。','板片全放進展架虛線框，盒子處保持空白；上、下、右三面有板，左方入口保持暢通。','摺太平會沒有容盒空間，碰撞時板片留在原位；可調角度再試放。','從俯視圖看金色盒子及綠色入口。先留出盒子和入口的空間，再看外框有沒有超出。')},
+  '25':{label:'資訊學院｜展頁信封',kind:'dog',title:'狗狗展頁住進信封架',playerGuide:guide('把四張展頁摺成留有取信入口的小盒，讓金色信箋放得進去、也拿得出來。','每條折線連接兩塊板；轉前面的折線，後面的板會一起移動。切換左右展架，查看俯視圖及綠色取信路徑。','板片全在展架內，信箋處不碰板，四面均有板片而綠色取信路徑不被堵住。','太寬、沒有空腔或堵入口均不能交件；可調角度或免費重試。','折起板片之後，再看綠色通道是否被堵、信箋四周是否有板，而不只看整體縮小了多少。')}
  },
  'C42-2':{
-  '33':{label:'美術學院｜華麗門面',kind:'facade',title:'兩座雕花門面搬家',playerGuide:guide('兩座不同尺寸的展架都要搬走：一架保留掛件進深櫃，一架進薄箱。','切換展架、折線選角，掛件只可放在唯一保護格；按深櫃或薄箱試放。','兩座均真正容納，深櫃的掛件仍裝好，薄箱的掛件妥善收在保護格。','兩座都拆、尺寸超出、碰限或丟件都不通關；可取出重新安排。')},
-  '40':{label:'創世學院｜三折木架',kind:'brace',title:'硬化試件的雙櫃收納',playerGuide:guide('把兩座普通木架送進櫃中，保留一件硬化試件在架上，另一件存卸件保護座。','切換木架、轉動親子鉸鏈；試件凸角不能穿過木臂。','一架帶件入深櫃，另一架折薄入淺箱、試件存於唯一托座。','試件不可摺或丟掉，超容積及碰撞均不得交件，可重新折。')}
+  '33':{label:'美術學院｜華麗門面',kind:'facade',title:'兩座雕花門面搬家',playerGuide:guide('把兩座門面分別搬進深櫃與薄箱，且兩個掛件都要妥善保管。','選甲架或乙架，調每條折線；可拆下一個掛件放進唯一的保護格。用俯視圖看綠色深櫃及金色薄箱框。','深櫃要收一座仍裝著掛件的門面；薄箱要收另一座，拆下來的掛件留在保護格。','尺寸超出、板片相撞或容器已占用便不能收納；可取出門面重新安排。','兩座尺寸不同，先比較哪座較適合留掛件。保護格只能裝一件，若兩座都想拆就沒有地方放。')},
+  '40':{label:'創世學院｜三折木架',kind:'brace',title:'硬化試件的雙櫃收納',playerGuide:guide('把兩座不同長度的木架送進深櫃和薄箱，保護兩塊硬化試件。','選甲架或乙架調折線。轉前方折線會帶動後面的木板；試件不能摺，也不能穿過木板；可把一塊試件拆到托座。','一架帶著試件放進深櫃，另一架折薄放進薄箱，拆下來的試件留在唯一托座。','超出容器、板片相碰、容器或托座占用均不能交件；可調整或取出再摺。','俯視圖可看折後的真實寬度與深度，也能看出凸起試件有沒有碰到其他板片。')}
  }
 };
 const scene={'moon':'02/02-02','cup':'20/20-02','glass':'11/11-03','mountain':'40/40-03','paper':'02/02-02','dog':'25/25-02','facade':'33/33-02','brace':'40/40-02'};
@@ -60,32 +60,45 @@ export function viewProof(s){
  if(s.kind==='moon'){
   const moon=circ(o.moon),hole=ellipse(o.fish.x,0,.6,.6),body=ellipse(o.fish.x,0,.78,.78),tail=shift([[-.75,0],[-1.05,-.33],[-1.05,.33]],o.fish.x,0);
   const moonIn=inFrameEllipse(moon,frame),inHole=insideCircle(moon,hole),away=disjointCircle(moon,body)&&!circleIntersectsPoly(moon,tail),outside=markOutside(o.mark,frame),markIn=inFrameEllipse(circ(o.mark),frame);
-  return{a:moonIn&&inHole&&outside,b:moonIn&&away&&markIn,detail:['月完整入孔 '+(moonIn&&inHole?'✓':'—'),'亮標出框 '+(outside?'✓':'—'),'月與魚分離 '+(away?'✓':'—'),'月、標完整 '+(moonIn&&markIn?'✓':'—')]};
+  return{a:moonIn&&inHole&&outside,b:moonIn&&away&&markIn,criteria:[[['月亮完整入鏡',moonIn],['整顆月亮落入魚嘴',inHole],['亮標完全出鏡',outside]],[['月亮完整入鏡',moonIn],['月亮與魚完全分開',away],['亮標完整入鏡',markIn]]],detail:['月完整入孔 '+(moonIn&&inHole?'✓':'—'),'亮標出框 '+(outside?'✓':'—'),'月與魚分離 '+(away?'✓':'—'),'月、標完整 '+(moonIn&&markIn?'✓':'—')]};
  }
  if(s.kind==='cup'){
   const cp=shift(cityPoly,o.city.x,o.city.y),rim=ellipse(o.cup.x,o.cup.y,.60,.18),base=[[-.18+o.city.x,o.city.y],[.18+o.city.x,o.city.y]],whole=inFramePoly(cp,frame),rimIn=base.every(p=>inEllipse(p,rim)),away=hSeparated(cp,cupOutline(o.cup.x,o.cup.y)),outside=markOutside(o.mark,frame),markIn=inFrameEllipse(circ(o.mark),frame);
-  return{a:whole&&rimIn&&outside,b:whole&&away&&markIn,detail:['城底入杯口 '+(rimIn?'✓':'—'),'完整城尖 '+(whole?'✓':'—'),'城杯分離 '+(away?'✓':'—'),'小印章 '+(outside?'不入框':markIn?'入框':'裁到')]};
+  return{a:whole&&rimIn&&outside,b:whole&&away&&markIn,criteria:[[['整座城堡入鏡',whole],['城堡底線全在杯口內',rimIn],['印章完全出鏡',outside]],[['整座城堡入鏡',whole],['城堡與杯子完全分開',away],['印章完整入鏡',markIn]]],detail:['城底入杯口 '+(rimIn?'✓':'—'),'完整城尖 '+(whole?'✓':'—'),'城杯分離 '+(away?'✓':'—'),'小印章 '+(outside?'不入框':markIn?'入框':'裁到')]};
  }
  if(s.kind==='glass'){
   const shoe=shift(shoePoly,o.shoe.x,o.shoe.y),fish=[circ(o.fish1),circ(o.fish2)],over=fish.map(e=>circleIntersectsPoly(e,shoe)),inF=fish.every(e=>inFrameEllipse(e,frame)),mx=s.maskStation*cfg(s).step,
   covered=s.mask&&shoe.every(([x,y])=>Math.abs(x-mx)<=.35+EPS&&Math.abs(y)<=.32+EPS),uncovered=!s.mask||shoe.every(([x])=>x<mx-.35)||shoe.every(([x])=>x>mx+.35);
   const overlap=over[0]!==over[1]?(over[0]?0:1):-1;
-  return{a:overlap>=0&&inF&&inFramePoly(shoe,frame)&&uncovered,b:overlap>=0&&inF&&covered,overlap,detail:['鞋靠哪條魚 '+(overlap<0?'尚未定':overlap===0?'左魚':'右魚'),'兩魚完整 '+(inF?'✓':'—'),'倒影 '+(covered?'全遮':uncovered?'完整':'遮住一部分')]};
+  return{a:overlap>=0&&inF&&inFramePoly(shoe,frame)&&uncovered,b:overlap>=0&&inF&&covered,overlap,criteria:[[['鞋影只重疊一條魚',overlap>=0],['兩條魚都完整入鏡',inF],['鞋影完整入鏡',inFramePoly(shoe,frame)],['鞋影沒有被遮片擋住',uncovered]],[['鞋影只重疊一條魚',overlap>=0],['兩條魚都完整入鏡',inF],['鞋影被遮片完全蓋住',covered]]],detail:['鞋靠哪條魚 '+(overlap<0?'尚未定':overlap===0?'左魚':'右魚'),'兩魚完整 '+(inF?'✓':'—'),'倒影 '+(covered?'全遮':uncovered?'完整':'遮住一部分')]};
  }
  const holes=mountainHoles.map(([x,y,r])=>ellipse(x+o.mountain.x,y,r,r)), lamps=[o.beacon1,o.beacon2,o.beacon3].map(x=>circ(x));
  const visible=lamps.map(e=>inFrameEllipse(e,frame)&&holes.some(h=>insideCircle(e,h)));
- return{a:visible[0]&&visible[2],b:visible[1],detail:visible.map((x,i)=>['左燈','中央燈','右燈'][i]+' 真透孔 '+(x?'✓':'—'))};
+ return{a:visible[0]&&visible[2],b:visible[1],criteria:[[['左燈完整從洞口透出',visible[0]],['右燈完整從洞口透出',visible[2]]],[['中央燈完整從洞口透出',visible[1]]]],detail:visible.map((x,i)=>['左燈','中央燈','右燈'][i]+' 真透孔 '+(x?'✓':'—'))};
 }
 export function viewResult(s){
  const [a,b]=s.snapshots;if(!a||!b)return false;
  const p=viewProof({...s,...a}),q=viewProof({...s,...b});
  return p.a&&q.b&&a.station!==b.station&&(s.kind!=='glass'||p.overlap!==q.overlap);
 }
+// All diagnostics use the same predicates as the photos' authoritative evaluation.
+export function photoFeedback(s){
+ const [a,b]=s.snapshots,issues=[];
+ for(let i=0;i<2;i++)if(s.snapshots[i]){
+  const q=viewProof({...s,...s.snapshots[i]}); const missing=q.criteria[i].filter(([,ok])=>!ok).map(([label])=>label);
+  if(missing.length)issues.push('照片'+(i===0?'甲':'乙')+'未達成：'+missing.join('、'));
+ }
+ if(a&&b){
+  if(a.station===b.station)issues.push('兩張照片是在同一位置拍的，要換位置拍');
+  if(s.kind==='glass'){const overlapA=viewProof({...s,...a}).overlap,overlapB=viewProof({...s,...b}).overlap;if(overlapA>=0&&overlapA===overlapB)issues.push('兩張的鞋影重疊同一條魚，需比較不同的魚');}
+ }
+ return issues;
+}
 export function updateView(s,action,value){
  if(s.completed)return s;
  const conf=cfg(s),n={...s,last:''};
  if(action==='move'){
-  const next=s.station+Number(value);if(![-1,1].includes(Number(value))||Math.abs(next*conf.step)>conf.max+EPS||s.spent+conf.step>conf.travel+EPS)return{...s,last:'腳程不足或已到站線盡頭。'};
+  const next=s.station+Number(value);if(![-1,1].includes(Number(value)))return s;if(Math.abs(next*conf.step)>conf.max+EPS)return{...s,last:'已到拍攝位置的最邊緣，不能再往這邊走。'};if(s.spent+conf.step>conf.travel+EPS)return{...s,last:'移動次數已用完，請利用目前位置及鏡頭拍攝，或重新挑戰。'};
   n.station=next;n.spent=s.spent+conf.step;
  }else if(action==='frame'){if(!conf.frames[value])return s;n.frame=value;}
  else if(action==='mask'){if(s.kind!=='glass')return s;n.mask=!s.mask;}
@@ -93,8 +106,8 @@ export function updateView(s,action,value){
  else if(action==='snapshot'){
   const i=Number(value);if(![0,1].includes(i)||s.snapshots[i])return s;
   n.snapshots=s.snapshots.map((v,j)=>i===j?{station:s.station,frame:s.frame,mask:s.mask,maskStation:s.maskStation}:v);
-  n.last='已保存'+(i===0?'甲':'乙')+'照片。';
-  if(n.snapshots.every(Boolean)){n.completed=viewResult(n);n.last=n.completed?'兩張真取景證據皆成立！':'照片組尚不符合任務，請重拍整組。';}
+  n.last='已保存照片'+(i===0?'甲':'乙')+'。'+(viewProof(s).criteria[i].every(([,ok])=>ok)?'這張照片的條件都達成。':photoFeedback(n).join('；')+'。');
+  if(n.snapshots.every(Boolean)){n.completed=viewResult(n);n.last=n.completed?'兩張照片和共同條件都達成！':'照片組未通過：'+photoFeedback(n).join('；')+'。可重新挑戰，先查看每張照片目前缺少的條件。';}
  }else return s;
  return n;
 }
@@ -133,13 +146,14 @@ function satOverlap(a,b){
  }
  return true;
 }
-function geometryCollision(g){
+function geometryContact(g){
  for(let i=0;i<g.parts.length;i++)for(let j=i+1;j<g.parts.length;j++){
   if(g.attachment&&j===g.parts.length-1&&i===1)continue;
-  if(satOverlap(g.parts[i],g.parts[j]))return true;
+  if(satOverlap(g.parts[i],g.parts[j]))return [i,j].map(k=>g.attachment&&k===g.parts.length-1?'掛件':'板 '+(k+1));
  }
- return false;
+ return null;
 }
+function geometryCollision(g){return geometryContact(g)!==null;}
 export function foldBlocked(s,index=s.selected,angles=s.racks[index].angles){return geometryCollision(foldGeometry(s,index,angles));}
 export function sweptFold(s,panel,target,index=s.selected){
  const rack=s.racks[index];if(s.completed||rack.stored||!Number.isInteger(panel)||panel<=0||panel>=rack.angles.length||!A.includes(target))return{legal:false,reason:'這條折線不能這樣轉。'};
@@ -148,7 +162,7 @@ export function sweptFold(s,panel,target,index=s.selected){
  // No universal 3D collision-engine claim; M11 probes all authored discrete transitions.
  for(let i=0;i<=steps;i++){
   const q=rack.angles.slice();q[panel]=a+delta*i/steps;
-  if(foldBlocked(s,index,q))return{legal:false,reason:'板片或凸出掛件相碰，保留原折角。',firstContact:f(q[panel])};
+  const contact=geometryContact(foldGeometry(s,index,q));if(contact)return{legal:false,reason:'折線 '+panel+' 轉到 '+f(q[panel])+'° 時'+contact.join('與')+'相碰，留在原角度。試著先調其他折線，留出轉動空間。',firstContact:f(q[panel]),contact};
  }
  const angles=rack.angles.slice();angles[panel]=target;return{legal:true,angles};
 }
@@ -172,34 +186,52 @@ function cavitySpec(kind,side){
 export function foldProof(s,side='right'){
  const d=foldDefinition(s.versionId,s.academyId),g=foldGeometry(s),b=bbox(g.parts),w=b.right-b.left,dep=b.bottom-b.top;
  if(d.attachment){const r=s.racks[s.selected],deep=boundsFit(g,...d.deep)&&r.attached,thin=boundsFit(g,...d.thin)&&!r.attached&&s.tray===s.selected;
-  return{width:f(w),depth:f(dep),deep,thin,detail:['寬 '+f(w)+'／深 '+f(dep),'深櫃 '+d.deep.join('×'),'薄箱 '+d.thin.join('×'),'保護格 '+(s.tray===null?'空':(s.tray===0?'甲':'乙')+'掛件')]};}
+  return{width:f(w),depth:f(dep),deep,thin,criteria:{deep:[['深櫃尺寸：寬 '+f(w)+'／'+d.deep[0]+'、深 '+f(dep)+'／'+d.deep[1],boundsFit(g,...d.deep)],['掛件仍裝在架上',r.attached],['深櫃尚未被占用',!s.racks.some(x=>x.stored==='deep')]],thin:[['薄箱尺寸：寬 '+f(w)+'／'+d.thin[0]+'、深 '+f(dep)+'／'+d.thin[1],boundsFit(g,...d.thin)],['掛件已拆下且放在保護格',!r.attached&&s.tray===s.selected],['薄箱尚未被占用',!s.racks.some(x=>x.stored==='thin')]]},detail:['寬 '+f(w)+'／深 '+f(dep),'深櫃 '+d.deep.join('×'),'薄箱 '+d.thin.join('×'),'保護格 '+(s.tray===null?'空':(s.tray===0?'甲':'乙')+'掛件')]};}
  const cs=cavitySpec(d.kind,side),parts=g.parts;
  const fit=b.left>=-7-EPS&&b.right<=cs.w+EPS&&(cs.mirror>0?b.top>=-4-EPS&&b.bottom<=cs.d+EPS:b.top>=-cs.d-EPS&&b.bottom<=4+EPS);
  const empty=!parts.some(p=>satOverlap(p,cs.box)),access=cs.corridor.every(r=>!parts.some(p=>satOverlap(p,r)));
- const walls=[[0,-1],[0,1],[1,0]].every(dir=>rayHits(cs.center,dir,parts))&&(d.kind==='paper'?!rayHits(cs.center,[-1,0],parts):rayHits(cs.center,[-1,0],parts));
- return{width:f(w),depth:f(dep),fit,empty,access,walls,valid:fit&&empty&&access&&walls&&!geometryCollision(g),detail:['外框 '+(fit?'✓':'尚超界'),'盒內空間 '+(empty?'空著':'碰到板片'),'入口 '+(access?'暢通':'堵住'),'圍面 '+(walls?'完整':'不完整')]};
+ const wallChecks=[['上方有板',[0,-1]],['下方有板',[0,1]],['右側有板',[1,0]]].map(([label,dir])=>[label,rayHits(cs.center,dir,parts)]);
+ wallChecks.push([d.kind==='paper'?'左側保持開放':'左側有板',d.kind==='paper'?!rayHits(cs.center,[-1,0],parts):rayHits(cs.center,[-1,0],parts)]);
+ const walls=wallChecks.every(([,ok])=>ok);
+ const exceeded=[['左',b.left<-7-EPS],['右',b.right>cs.w+EPS],['上',b.top<(cs.mirror>0?-4:-cs.d)-EPS],['下',b.bottom>(cs.mirror>0?cs.d:4)+EPS]].filter(([,bad])=>bad).map(([label])=>label).join('、');
+ return{width:f(w),depth:f(dep),fit,empty,access,walls,criteria:[['板片全在展示框內'+(exceeded?'（超出'+exceeded+'邊）':''),fit],['金色物件的位置沒有被板片占住',empty],['綠色取物通道暢通',access],...wallChecks],valid:fit&&empty&&access&&walls&&!geometryCollision(g),detail:['外框 '+(fit?'✓':'尚超界'),'盒內空間 '+(empty?'空著':'碰到板片'),'入口 '+(access?'暢通':'堵住'),'圍面 '+(walls?'完整':'不完整')]};
+}
+// Distinguish a fulfilled task from eligibility to pack the currently selected rack.
+// Being occupied is an error only when attempting to put another rack into that slot.
+export function foldDisplayCriteria(s,q=foldProof(s)){
+ const d=foldDefinition(s.versionId,s.academyId);
+ if(!d.attachment)return {display:q.criteria};
+ return Object.fromEntries(['deep','thin'].map(slot=>{
+  const label=slot==='deep'?'深櫃':'薄箱',occupant=s.racks.findIndex(r=>r.stored===slot);
+  if(occupant>=0){
+   const rack=s.racks[occupant],name=occupant===0?'甲架':'乙架';
+   return [slot,[[name+'已妥善收納於'+label,true],[slot==='deep'?'深櫃掛件仍裝在架上':'薄箱掛件已在保護格',slot==='deep'?rack.attached:!rack.attached&&s.tray===occupant]]];
+  }
+  if(s.racks[s.selected].stored)return [slot,[[label+'尚未收納，請切換未收納的架子',false]]];
+  return[slot,q.criteria[slot]];
+ }));
 }
 function markComplete(s){const slots=s.racks.map(r=>r.stored);return slots.includes('deep')&&slots.includes('thin')&&s.tray!==null&&s.racks[s.tray].stored==='thin'&&s.racks.find(r=>r.stored==='deep')?.attached;}
 export function updateFold(s,action,value){
  if(s.completed)return s;
- const d=foldDefinition(s.versionId,s.academyId),i=s.selected,r=s.racks[i],set=(rack,extra={})=>({...s,racks:s.racks.map((v,j)=>i===j?{...v,...rack}:v),blocked:false,...extra});
- if(action==='select'){if(!s.racks[+value])return s;return{...s,selected:+value,message:'已切換展架。',blocked:false};}
+ const d=foldDefinition(s.versionId,s.academyId),i=s.selected,r=s.racks[i],set=(rack,extra={})=>({...s,racks:s.racks.map((v,j)=>i===j?{...v,...rack}:v),blocked:false,blockedParts:[],...extra});
+ if(action==='select'){if(!s.racks[+value])return s;return{...s,selected:+value,message:'已切換展架。',blocked:false,blockedParts:[]};}
  if(action==='unpack'){if(!r.stored)return s;return set({stored:null},{message:'已從容器取出。'});}
  if(r.stored)return{...s,message:'先把架子取出再調整。',blocked:true};
  if(action==='fold'){
   const {panel,target}=value||{},res=sweptFold(s,+panel,+target);
-  return res.legal?set({angles:res.angles},{message:'折線 '+panel+' → '+target+'°'}):{...s,blocked:true,message:res.reason,contactAngle:res.firstContact};
+  return res.legal?set({angles:res.angles},{message:'折線 '+panel+' → '+target+'°'}):{...s,blocked:true,message:res.reason,contactAngle:res.firstContact,blockedParts:res.contact||[]};
  }
  if(action==='pack'){
   if(!d.attachment){if(!['left','right'].includes(value))return s;const p=foldProof(s,value);
-   return p.valid?set({stored:value},{slot:value,completed:true,message:'展架、容納空間與入口都合格！'}):{...s,blocked:true,message:'尚不能放進展架；檢查俯視圖及空間條件。'};}
-  if(!['deep','thin'].includes(value)||s.racks.some(r=>r.stored===value)||!foldProof(s)[value])return{...s,blocked:true,message:'容器、尺寸、掛件或保護格條件不符。'};
+   return p.valid?set({stored:value},{slot:value,completed:true,message:'展架、容納空間與入口都合格！'}) :{...s,blocked:true,blockedParts:[],message:'還不能放進展架，尚未達成：'+p.criteria.filter(([,ok])=>!ok).map(([label])=>label).join('、')+'。請看放大俯視圖，調整板片與盒子／入口的關係。'};}
+  if(!['deep','thin'].includes(value))return s;const p=foldProof(s);if(s.racks.some(r=>r.stored===value)||!p[value])return{...s,blocked:true,blockedParts:[],message:(value==='deep'?'深櫃':'薄箱')+'尚不能收納，未達成：'+p.criteria[value].filter(([,ok])=>!ok).map(([label])=>label).join('、')+'。可更改折角、選另一座或取出已收納的架子。'};
   let n=set({stored:value},{message:'已妥善收納這座。'});n.completed=!!markComplete(n);if(n.completed)n.message='兩座及掛件都妥善收納！';return n;
  }
  if(action==='attachment'&&d.attachment){
-  if(r.attached){if(s.tray!==null)return{...s,blocked:true,message:'保護格已被另一件占用。'};return set({attached:false},{tray:i,message:'已取下掛件放進唯一保護格。'});}
+  if(r.attached){if(s.tray!==null)return{...s,blocked:true,blockedParts:[],message:'保護格已被另一件占用。'};return set({attached:false},{tray:i,message:'已取下掛件放進唯一保護格。'});}
   if(s.tray!==i)return s;
-  const n=set({attached:true},{tray:null,message:'裝回原座。'});if(foldBlocked(n))return{...s,blocked:true,message:'這個姿勢無空間裝回掛件。'};return n;
+  const n=set({attached:true},{tray:null,message:'裝回原座。'});if(foldBlocked(n))return{...s,blocked:true,blockedParts:[],message:'這個姿勢無空間裝回掛件。請先調整折線，空出掛件的位置。'};return n;
  }
  return s;
 }
@@ -230,8 +262,9 @@ function renderViewSVG(s,t,assetURL,id='camera',photo=false){
   art=['beacon1','beacon2','beacon3'].map((k,i)=>`<g transform="translate(${f(o[k].x)} 0)"><circle r=".15" fill="#f3c977" stroke="#fff3c5" stroke-width=".018"/><path d="M-.1 0H.1M0 -.1V.1" stroke="#fffae5" stroke-width=".023"/><circle r=".042" fill="#965b46"/></g>`).join('')+
   `<path d="${d}" fill-rule="evenodd" fill="url(#${id}-rock)" stroke="#e8c594" stroke-width=".025"/><g transform="translate(${f(mx)} 0)"><path d="M-.33 -.36L-.18 .1 -.3 .63 .25 .67 .31 .09 .14 -.35Z" fill="#263f48" fill-opacity=".9" stroke="#9b9290" stroke-width=".016"/><path d="M-1.5 -.10L-1.28 -.49 -1.1 -.8 - .72 -.48M.54 -.32L1.13 -.73 1.45 -.26" stroke="#f0c18b" stroke-opacity=".52" stroke-width=".022" fill="none"/></g>`.replace('- .72','-.72');
  }
+ const labels=photo?'':(s.kind==='moon'?[['月亮',o.moon.x,0],['魚嘴空洞',o.fish.x,-.69],['亮標',o.mark.x,-.2]]:s.kind==='cup'?[['城堡',o.city.x,-.46],['杯口',o.cup.x,.11],['印章',o.mark.x,-.18]]:s.kind==='glass'?[['左魚',o.fish1.x,.34],['右魚',o.fish2.x,.34],['鞋影',o.shoe.x,-.4]]:[['山洞',o.mountain.x,-.96],['黑色礦帶',o.mountain.x,.69]]).filter(([,a,b])=>x+a*scale>=24&&x+a*scale<=616&&y+b*scale>=22&&y+b*scale<=318).map(([name,a,b])=>`<text x="${f(x+a*scale)}" y="${f(y+b*scale)}" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff2cb" paint-order="stroke" stroke="#20313b" stroke-width="3">${name}</text>`).join('');
  return svgOpen+defs+`<image href="${asset(t,assetURL)}" x="-15" y="-170" width="670" height="670" preserveAspectRatio="xMidYMid slice"/><rect width="640" height="340" fill="#10262d" opacity=".57"/><g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`+
- (photo?'':`<path d="M0 0H640V340H0Z M${f(x-fw)} ${f(y-fh)}h${f(2*fw)}v${f(2*fh)}h${f(-2*fw)}Z" fill="#0a1721" opacity=".47" fill-rule="evenodd"/><rect x="${f(x-fw)}" y="${f(y-fh)}" width="${f(2*fw)}" height="${f(2*fh)}" rx="4" fill="none" stroke="#ffdca0" stroke-width="2.4"/><text x="22" y="25" font-size="15" fill="#ffedbb">取景預覽</text><text x="618" y="320" text-anchor="end" font-size="13" fill="#ffe4ac">金框內才會入鏡</text>`)+'</svg>';
+ (photo?'':`<path d="M0 0H640V340H0Z M${f(x-fw)} ${f(y-fh)}h${f(2*fw)}v${f(2*fh)}h${f(-2*fw)}Z" fill="#0a1721" opacity=".47" fill-rule="evenodd"/><rect x="${f(x-fw)}" y="${f(y-fh)}" width="${f(2*fw)}" height="${f(2*fh)}" rx="4" fill="none" stroke="#ffdca0" stroke-width="2.4"/><text x="22" y="25" font-size="15" fill="#ffedbb">取景預覽</text><text x="618" y="320" text-anchor="end" font-size="13" fill="#ffe4ac">金框內才會入鏡</text>`)+labels+'</svg>';
 }
 
 function texturedFace(kind,i,front,w,h){
@@ -280,11 +313,11 @@ function renderFoldSVG(s,t,assetURL,id='fold',preview='right',displayAngles=null
    if(!slot||slot==='deep')plan+=planPoly(extras[0],'#67bca21b','#93c5b4','stroke-dasharray="5 4"');
    if(!slot||slot==='thin')plan+=planPoly(extras[1],'#dbac661b','#f4c27a','stroke-dasharray="2 3"');
  }
- plan+=g.panels.map((p,i)=>planPoly(p.poly,['#cb8c63','#7bb1a0','#b29dc9','#6da4ba'][i%4])).join('');
- if(g.attachment)plan+=planPoly(g.attachment,'#e2b46d','#fff0c2');
+ plan+=g.panels.map((p,i)=>{const mid=pp([(p.origin[0]+p.end[0])/2,(p.origin[1]+p.end[1])/2]);return planPoly(p.poly,['#cb8c63','#7bb1a0','#b29dc9','#6da4ba'][i%4],s.blockedParts?.includes('板 '+(i+1))?'#ff9a89':'#f0d5a4',s.blockedParts?.includes('板 '+(i+1))?'stroke-dasharray="4 2"':'')+`<text x="${mid[0]}" y="${mid[1]-5}" fill="#fff0c6" font-weight="bold" font-size="11" text-anchor="middle" paint-order="stroke" stroke="#20353e" stroke-width="2">板${i+1}</text>`;}).join('');
+ if(g.attachment)plan+=planPoly(g.attachment,'#e2b46d',s.blockedParts?.includes('掛件')?'#ff9a89':'#fff0c2',s.blockedParts?.includes('掛件')?'stroke-dasharray="4 2"':'');
  const w=f(b.right-b.left),dep=f(b.bottom-b.top);
- if(largePlan)return `<svg viewBox="0 0 640 340" role="img" aria-label="放大俯視幾何" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="340" fill="#193038"/><text x="20" y="24" font-size="16" fill="#f4d9a4">放大真俯視・厚度 ${T}</text>${plan}<text x="620" y="325" text-anchor="end" font-size="15" fill="#f1dbb0">寬 ${w} × 深 ${dep}</text>${d.attachment?'<text x="20" y="322" font-size="13" fill="#b8e3ca">綠虛框：深櫃・金虛框：薄箱</text>':''}</svg>`;
- return `<svg viewBox="0 0 640 340" role="img" aria-label="${esc(t.title)}剛性折面與俯視" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}-desk" x2="1" y2="1"><stop stop-color="#4f645c"/><stop offset="1" stop-color="#1e363d"/></linearGradient></defs><image href="${asset(t,assetURL)}" x="-16" y="-180" width="672" height="672"/><rect width="640" height="340" fill="#142f39" opacity=".48"/><path d="M15 62H625L639 179H1Z" fill="url(#${id}-desk)" opacity=".84" stroke="#b09b73" stroke-width="2"/><text x="20" y="22" fill="#fff0b9" font-size="15">立體折面</text>${faces.sort((a,b)=>a.z-b.z).map(x=>x.svg).join('')}<rect x="10" y="184" width="620" height="151" rx="8" fill="#193038" stroke="#a99a73"/><text x="22" y="201" fill="#f5d5a1" font-size="12">真俯視・厚度 ${T} ・${d.attachment?'綠虛框深櫃・金虛框薄箱':preview==='left'?'左展架預覽':'右展架預覽'}</text>${plan}<text x="620" y="328" text-anchor="end" fill="#e4deb9" font-size="13">寬 ${w} × 深 ${dep}</text></svg>`;
+ if(largePlan)return `<svg viewBox="0 0 640 340" role="img" aria-label="放大俯視幾何" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="340" fill="#193038"/><text x="20" y="24" font-size="16" fill="#f4d9a4">放大從上往下看・厚度 ${T}</text>${plan}<text x="620" y="325" text-anchor="end" font-size="15" fill="#f1dbb0">寬 ${w} × 深 ${dep}</text>${d.attachment?'<text x="20" y="322" font-size="13" fill="#b8e3ca">綠虛框：深櫃・金虛框：薄箱</text>':''}</svg>`;
+ return `<svg viewBox="0 0 640 340" role="img" aria-label="${esc(t.title)}剛性折面與俯視" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}-desk" x2="1" y2="1"><stop stop-color="#4f645c"/><stop offset="1" stop-color="#1e363d"/></linearGradient></defs><image href="${asset(t,assetURL)}" x="-16" y="-180" width="672" height="672"/><rect width="640" height="340" fill="#142f39" opacity=".48"/><path d="M15 62H625L639 179H1Z" fill="url(#${id}-desk)" opacity=".84" stroke="#b09b73" stroke-width="2"/><text x="20" y="22" fill="#fff0b9" font-size="15">立體折面</text>${faces.sort((a,b)=>a.z-b.z).map(x=>x.svg).join('')}<rect x="10" y="184" width="620" height="151" rx="8" fill="#193038" stroke="#a99a73"/><text x="22" y="201" fill="#f5d5a1" font-size="12">從上往下看・厚度 ${T} ・${d.attachment?'綠虛框深櫃・金虛框薄箱':preview==='left'?'左展架預覽':'右展架預覽'}</text>${plan}<text x="620" y="328" text-anchor="end" fill="#e4deb9" font-size="13">寬 ${w} × 深 ${dep}</text></svg>`;
 }
 
 let sequence=0;
@@ -293,7 +326,7 @@ function btn(text,act,val){const b=el('button','igs-button',text);b.type='button
 function shell(container,t,vName){
  const root=el('section','ig-spatial'),heading=el('div','igs-title'),h=el('h3','',t.title);
  const chip=el('span','igs-chip',vName+' ・ 挑戰型');heading.append(h,chip);
- const guide=el('div','igs-guide');guide.append(el('p','igs-text',t.playerGuide.goal),el('p','igs-text',t.playerGuide.controls),el('p','igs-text igs-goal',t.playerGuide.success));
+ const guide=el('div','igs-guide');guide.append(el('p','igs-text',t.playerGuide.goal));const rules=el('details','igs-rules'),summary=el('summary','','操作規則與小提醒');rules.append(summary,el('p','igs-text',t.playerGuide.controls),el('p','igs-text igs-goal',t.playerGuide.success),el('p','igs-text',t.playerGuide.hint));guide.append(rules);
  const stage=el('div','igs-stage'),controls=el('div','igs-controls'),status=el('div','igs-status');status.setAttribute('role','status');
  const foot=el('div','igs-foot');foot.append(btn('免費重試','reset'),el('span','igs-resetNote',t.playerGuide.failure));
  root.append(heading,guide,stage,controls,status,foot);container.replaceChildren(root);return{root,stage,controls,status,foot};
@@ -306,7 +339,7 @@ function mountView({container,versionId,academyId,onResult,onReset=()=>{},playSo
  steps.append(prev,track,next);u.controls.append(steps);
  const frames=el('div','igs-row');for(const key of Object.keys(cfg(s).frames)){frames.append(btn(key==='wide'?'寬鏡頭':'窄鏡頭','frame',key));}if(frames.children.length>1)u.controls.append(frames);
  let mask;if(t.kind==='glass'){
-  mask=el('div','igs-row');mask.append(btn('放下／翻起偏遮片','mask'),el('span','igs-angle-label','遮片橫位'));
+  mask=el('div','igs-row');mask.append(btn('放下／翻起遮片','mask'),el('span','igs-angle-label','遮片位置（只擋鞋影）'));
   for(let i=-2;i<=2;i++)mask.append(btn(['最左','偏左','中央','偏右','最右'][i+2],'maskStation',i));u.controls.append(mask);
  }
  const proof=el('div','igs-proofset'),shots=el('div','igs-compare'),actions=el('div','igs-row');
@@ -314,29 +347,36 @@ function mountView({container,versionId,academyId,onResult,onReset=()=>{},playSo
  function draw(){
   if(disposed)return;u.stage.innerHTML=renderViewSVG(s,t,assetURL,id);
   const q=viewProof(s),conf=cfg(s),left=conf.travel-s.spent;
-  track.textContent='站位 '+(s.station===0?'中央':(s.station<0?'左':'右')+Math.abs(s.station))+'　剩餘 '+f(left)+' 格';
+  track.textContent='拍攝位置 '+(s.station===0?'中央':(s.station<0?'左':'右')+Math.abs(s.station))+'　剩 '+Math.max(0,Math.floor((left+EPS)/conf.step))+' 次移動';
   prev.disabled=s.completed||reported||Math.abs((s.station-1)*conf.step)>conf.max+EPS||left+EPS<conf.step;
   next.disabled=s.completed||reported||Math.abs((s.station+1)*conf.step)>conf.max+EPS||left+EPS<conf.step;
-  proof.replaceChildren(makeBadge('預覽甲 '+(q.a?'符合':'尚未符合'),q.a),makeBadge('預覽乙 '+(q.b?'符合':'尚未符合'),q.b),...q.detail.map(x=>makeBadge(x,x.endsWith('✓'))));
-  shots.replaceChildren(...s.snapshots.map((snap,i)=>{const tile=el('div','igs-shot'),name=el('b','',i===0?'照片甲':'照片乙'),pic=el('div',snap?'igs-shot-body':'igs-shot-empty',snap?'':'尚未拍攝');if(snap)pic.innerHTML=renderViewSVG({...s,...snap},t,assetURL,id+'-s'+i,true);tile.append(name,pic);return tile;}));
+  proof.replaceChildren(...q.criteria.map((items,i)=>{
+   const group=el('div','igs-proofgroup'),other=s.snapshots[1-i],done=s.snapshots[i],actual=done?viewProof({...s,...done}):q;
+   const pair=other&&!done?[['與另一張的拍攝位置不同',other.station!==s.station],...(s.kind==='glass'?[['與另一張重疊不同的魚',q.overlap>=0&&viewProof({...s,...other}).overlap>=0&&viewProof({...s,...other}).overlap!==q.overlap]]:[])]:[];
+   const checks=[...actual.criteria[i],...pair],yes=checks.every(([,ok])=>ok);
+   group.append(el('strong','igs-proofheading','照片'+(i===0?'甲':'乙')+(done?'（已保存）':'（目前預覽）')+' · '+(yes?'條件符合':'仍有缺項')),...checks.map(([label,ok])=>makeBadge((ok?'✓ ':'○ ')+label,ok)));
+   return group;
+  }));
+  if(s.kind==='glass')proof.append(makeBadge('目前鞋影重疊：'+(q.overlap<0?'未只重疊一條魚':q.overlap===0?'左魚':'右魚'),q.overlap>=0));
+  shots.replaceChildren(...s.snapshots.map((snap,i)=>{const tile=el('div','igs-shot'),name=el('b','',i===0?'照片甲':'照片乙'),pic=el('div',snap?'igs-shot-body':'igs-shot-empty',snap?'':'尚未拍攝');if(snap)pic.innerHTML=renderViewSVG({...s,...snap},t,assetURL,id+'-s'+i,true);tile.append(name,pic);if(snap){const missing=viewProof({...s,...snap}).criteria[i].filter(([,ok])=>!ok).map(([label])=>label);tile.append(el('small','igs-shot-status',missing.length?'未達成：'+missing.join('、'):'✓ 這張條件全符合'));}return tile;}));
   for(const b of u.controls.querySelectorAll('[data-action=frame],[data-action=maskStation]')){
    const active=b.dataset.action==='frame'?b.dataset.value===s.frame:+b.dataset.value===s.maskStation;
    b.classList.toggle('igs-active',active);b.setAttribute('aria-pressed',String(active));b.disabled=reported;
   }
-  if(mask)mask.querySelector('[data-action=mask]').textContent=s.mask?'翻起偏遮片':'放下偏遮片';
+  if(mask)mask.querySelector('[data-action=mask]').textContent=s.mask?'翻起遮片':'放下遮片';
   if(mask)mask.querySelector('[data-action=mask]').disabled=reported;
   for(const b of actions.children){b.disabled=!!s.snapshots[+b.dataset.value]||reported;b.classList.toggle('igs-primary',!b.disabled);}
   u.status.textContent=s.last;u.status.classList.toggle('igs-blocked',reported&&!s.completed);
  }
  const reset=()=>{if(disposed)return;onReset();reported=false;s=initialView(versionId,academyId);draw();};
  function click(e){const b=e.target.closest('button[data-action]');if(!b||disposed||b.disabled)return;const act=b.dataset.action;if(act==='reset')return reset();if(reported||s.completed)return;
-  s=updateView(s,act,b.dataset.value);if(s.snapshots.every(Boolean)){reported=true;playSound?.(s.completed?'success':'interaction');onResult?.({success:s.completed,gameplayId:'C40',versionId,academyId});}else playSound?.('interaction');draw();
+  s=updateView(s,act,b.dataset.value);if(s.snapshots.every(Boolean)){reported=true;playSound?.(s.completed?'success':'interaction');onResult?.({success:s.completed,gameplayId:'C40',versionId,academyId,feedback:s.last,reason:s.last});}else playSound?.('interaction');draw();
  }
  u.root.addEventListener('click',click);draw();
  return{reset,dispose(){disposed=true;u.root.removeEventListener('click',click);u.root.remove();},getState:()=>({kind:'challenge',status:s.completed?'success':reported?'failure':'active',...clone(s),projection:viewProjection(s),proof:viewProof(s),result:reported?{success:s.completed}:null})};
 }
 function mountFold({container,versionId,academyId,onResult,onReset=()=>{},playSound,assetURL}){
- const t=theme(versionId,academyId),id='igs-'+(++sequence),u=shell(container,t,versionId==='C42-1'?'親子折面':'限位收納');
+ const t=theme(versionId,academyId),id='igs-'+(++sequence),u=shell(container,t,versionId==='C42-1'?'連接板片':'雙架收納');
  let s=initialFold(versionId,academyId),preview='right',largePlan=false,display=s.racks[0].angles.slice(),raf=0,token=0,disposed=false,animating=false,reported=false;
  const d=foldDefinition(versionId,academyId);
  const selection=el('div','igs-row'),rows=el('div','igs-fold-control'),proof=el('div','igs-proofset'),actions=el('div','igs-row');
@@ -349,12 +389,12 @@ function mountFold({container,versionId,academyId,onResult,onReset=()=>{},playSo
   const r=s.racks[s.selected];
   zoom.textContent=largePlan?'返回立體圖':'放大俯視';selection.querySelectorAll('button').forEach(b=>{let chosen=b.dataset.action==='select'?+b.dataset.value===s.selected:b.dataset.action==='zoomPlan'?largePlan:b.dataset.value===preview;b.disabled=animating||(reported&&b.dataset.action!=='zoomPlan');b.classList.toggle('igs-active',chosen);b.setAttribute('aria-pressed',String(chosen));});
   rows.replaceChildren();for(let i=1;i<r.angles.length;i++){
-   const row=el('div','igs-fold-row');row.append(el('span','igs-hinge','折線 '+i));
-   for(const a of A){const b=btn(a===0?'攤開':a+'°','fold',a);b.dataset.panel=i;b.disabled=animating||reported||!!r.stored;
+   const row=el('div','igs-fold-row');row.append(el('span','igs-hinge','折線 '+i+'（板 '+i+'／'+(i+1)+' 間）'));
+   for(const a of A){const b=btn(a===0?'攤開':(a<0?'↺ ':'↻ ')+Math.abs(a)+'°','fold',a);b.dataset.panel=i;b.disabled=animating||reported||!!r.stored;
     b.classList.toggle('igs-active',r.angles[i]===a);b.setAttribute('aria-pressed',String(r.angles[i]===a));row.append(b);
    }rows.append(row);
   }
-  const q=foldProof(s,preview);proof.replaceChildren(...q.detail.map(x=>makeBadge(x,x.endsWith('✓')||x.endsWith('暢通')||x.endsWith('完整'))));
+  const q=foldProof(s,preview);let items=d.attachment?Object.entries(foldDisplayCriteria(s,q)).flatMap(([slot,v])=>[makeBadge(slot==='deep'?'深櫃收納':'薄箱收納',v.every(([,ok])=>ok)),...v.map(([label,ok])=>makeBadge((ok?'✓ ':'○ ')+label,ok))]):q.criteria.map(([label,ok])=>makeBadge((ok?'✓ ':'○ ')+label,ok));proof.replaceChildren(...(!s.completed?[makeBadge('目前寬 '+q.width+' × 深 '+q.depth,false)]:[]),...items);
   actions.replaceChildren();
   if(d.attachment){
    const states=s.racks.map((r,i)=>(i===0?'甲':'乙')+'架：'+(r.stored==='deep'?'深櫃':r.stored==='thin'?'薄箱':'工作臺')+(r.attached?' / 帶件':' / 離件'));
@@ -364,7 +404,7 @@ function mountFold({container,versionId,academyId,onResult,onReset=()=>{},playSo
   }else actions.append(btn('試放此展架','pack',preview));
   for(const b of actions.children)b.disabled=animating||reported;
   actions.querySelectorAll('[data-action=pack]').forEach(b=>b.classList.add('igs-primary'));
-  u.status.textContent=s.message;u.status.classList.toggle('igs-blocked',!!s.blocked);
+  u.status.textContent=s.message+(s.blockedParts?.length?' 俯視圖用紅色虛線標出相關板片或掛件。':'');u.status.classList.toggle('igs-blocked',!!s.blocked);
  }
  function stop(){token++;if(raf)cancelAnimationFrame(raf);raf=0;animating=false;}
  function animate(to){
