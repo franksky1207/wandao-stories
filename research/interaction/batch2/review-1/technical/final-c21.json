@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "key": "C21-1:21",
+      "viewport": "desktop",
+      "touch": false,
+      "boardWidth": 420,
+      "minControls": 44,
+      "successfulMoves": 5,
+      "legalWin": true,
+      "refusalChecked": true,
+      "partialExit": null,
+      "sameDifficultyRetry": true
+    },
+    {
+      "key": "C21-1:36",
+      "viewport": "desktop",
+      "touch": false,
+      "boardWidth": 420,
+      "minControls": 44,
+      "successfulMoves": 6,
+      "legalWin": true,
+      "refusalChecked": false,
+      "partialExit": null,
+      "sameDifficultyRetry": true
+    },
+    {
+      "key": "C21-2:25",
+      "viewport": "desktop",
+      "touch": false,
+      "boardWidth": 420,
+      "minControls": 44,
+      "successfulMoves": 5,
+      "legalWin": true,
+      "refusalChecked": false,
+      "partialExit": null,
+      "sameDifficultyRetry": true
+    },
+    {
+      "key": "C21-2:40",
+      "viewport": "desktop",
+      "touch": false,
+      "boardWidth": 420,
+      "minControls": 44,
+      "successfulMoves": 8,
+      "legalWin": true,
+      "refusalChecked": false,
+      "partialExit": null,
+      "sameDifficultyRetry": true
+    }
+  ],
+  "targeted": [
+    {
+      "key": "C21-1:36",
+      "actualFailure": true,
+      "preservedFinalBoard": true,
+      "retry": true
+    },
+    {
+      "key": "C21-2:25",
+      "supplyExhausted": true,
+      "validMovesAfterExhaustion": 2,
+      "massConserved": true
+    },
+    {
+      "viewport": "desktop",
+      "dispose": true
+    }
+  ],
+  "errors": [],
+  "http": []
+}

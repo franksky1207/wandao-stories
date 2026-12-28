@@ -22,3 +22,17 @@ for(const theme of quizThemes) {
  });
 }
 test('duplicate IDs and invalid options rejected',()=>{assert.throws(()=>createQuizPrototype(Array(10).fill(quizThemes[0].bank[0])));assert.throws(()=>createQuizPrototype(quizThemes[0].bank.map((q,i)=>i? q:{...q,correctIndex:9})));});
+
+test('正式共用問答拒絕空白、外觀重複選項及無效資料；題庫不由局內改寫',()=>{
+ const bank=structuredClone(quizThemes[0].bank);
+ for(const patch of [{id:'   '},{prompt:' '},{options:['甲',' 甲 ','乙','丙']},{options:['甲','乙','丙','  ']},{explanation:' '}])
+  assert.throws(()=>createQuizPrototype(bank.map((q,i)=>i?q:{...q,...patch})));
+ assert.throws(()=>createQuizPrototype([null,...bank.slice(1)]));
+ const sparse=structuredClone(bank);delete sparse[0];assert.throws(()=>createQuizPrototype(sparse));
+ const sparseOption=structuredClone(bank);delete sparseOption[0].options[2];assert.throws(()=>createQuizPrototype(sparseOption));
+ const proto=createQuizPrototype(bank,()=>.51);
+ bank[0].prompt='外部不當更改';bank[0].options[0]='外部改寫';
+ const first=proto.initial();first.questions[0].prompt='局內改寫';
+ assert.notEqual(proto.initial().questions[0].prompt,'局內改寫');
+ assert.notEqual(proto.initial().questions.find(q=>q.id===bank[0].id)?.prompt,'外部不當更改');
+});

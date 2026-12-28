@@ -36,7 +36,7 @@
       "name": "問答",
       "batch": 2,
       "category": "quiz",
-      "status": "batch1-representative-prototype",
+      "status": "implemented-representative",
       "contract": "E01",
       "runtime": "R01",
       "modules": [
@@ -279,7 +279,7 @@
       "batch": 2,
       "stage": "2",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E03",
       "runtime": "R03",
       "modules": [
@@ -318,7 +318,7 @@
         {
           "id": "C02-1",
           "name": "基本推箱",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 22,
           "pendingEvidence": 24,
@@ -355,12 +355,15 @@
           "legacyIds": [
             "C02-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "06",
+            "36"
+          ]
         },
         {
           "id": "C02-2",
           "name": "材質通行",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 7,
           "pendingEvidence": 7,
@@ -397,7 +400,10 @@
           "legacyIds": [
             "C02-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "27",
+            "30"
+          ]
         }
       ],
       "independentRule": "單步推箱、相容與死角",
@@ -538,7 +544,12 @@
       "legacyIds": [
         "C02"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "06",
+        "27",
+        "30",
+        "36"
+      ]
     },
     {
       "id": "C03",
@@ -1098,7 +1109,7 @@
       "batch": 4,
       "stage": "4A",
       "category": "challenge",
-      "status": "batch1-representative-prototype",
+      "status": "implemented-representative",
       "contract": "E06",
       "runtime": "R04",
       "modules": [
@@ -1147,7 +1158,7 @@
         {
           "id": "C05-1",
           "name": "一網含支路",
-          "status": "batch1-representative-prototype",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 31,
           "pendingEvidence": 30,
@@ -1202,7 +1213,7 @@
         {
           "id": "C05-2",
           "name": "獨立雙網/立交",
-          "status": "batch1-representative-prototype",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 22,
           "pendingEvidence": 5,
@@ -1942,7 +1953,7 @@
       "batch": 5,
       "stage": "5A",
       "category": "challenge",
-      "status": "batch1-representative-prototype",
+      "status": "implemented-representative",
       "contract": "E09",
       "runtime": "R08",
       "modules": [
@@ -1990,7 +2001,7 @@
         {
           "id": "C08-1",
           "name": "鄰線過渡",
-          "status": "batch1-representative-prototype",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 9,
           "pendingEvidence": 15,
@@ -2042,7 +2053,7 @@
         {
           "id": "C08-2",
           "name": "自由切線與收集",
-          "status": "batch1-representative-prototype",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 4,
           "pendingEvidence": 33,
@@ -2927,7 +2938,7 @@
       "batch": 2,
       "stage": "2",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E13",
       "runtime": "R03",
       "modules": [
@@ -2962,7 +2973,7 @@
         {
           "id": "C12-1",
           "name": "依序讓位",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 19,
           "pendingEvidence": 22,
@@ -2995,12 +3006,15 @@
           "legacyIds": [
             "C12-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "20",
+            "32"
+          ]
         },
         {
           "id": "C12-2",
           "name": "多出口有限行程",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 6,
           "pendingEvidence": 3,
@@ -3033,7 +3047,10 @@
           "legacyIds": [
             "C12-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "33",
+            "35"
+          ]
         }
       ],
       "independentRule": "長軸任意合法距離停",
@@ -3150,7 +3167,12 @@
       "legacyIds": [
         "C12"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "20",
+        "32",
+        "33",
+        "35"
+      ]
     },
     {
       "id": "C13",
@@ -3357,7 +3379,7 @@
       "batch": 2,
       "stage": "2",
       "category": "challenge",
-      "status": "batch1-representative-prototype",
+      "status": "implemented-representative",
       "contract": "E15",
       "runtime": "R05",
       "modules": [
@@ -3412,7 +3434,7 @@
         {
           "id": "C14-1",
           "name": "基礎異目標",
-          "status": "batch1-representative-prototype",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 31,
           "pendingEvidence": 36,
@@ -3473,7 +3495,7 @@
         {
           "id": "C14-2",
           "name": "鎖與洞拓撲",
-          "status": "batch1-representative-prototype",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 32,
           "pendingEvidence": 10,
@@ -3980,7 +4002,7 @@
       "batch": 2,
       "stage": "2",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E17",
       "runtime": "R03",
       "modules": [
@@ -4029,7 +4051,7 @@
         {
           "id": "C16-1",
           "name": "固定阻擋",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 30,
           "pendingEvidence": 30,
@@ -4076,12 +4098,15 @@
           "legacyIds": [
             "C16-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "05",
+            "20"
+          ]
         },
         {
           "id": "C16-2",
           "name": "可動借位",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 23,
           "pendingEvidence": 3,
@@ -4128,12 +4153,15 @@
           "legacyIds": [
             "C16-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "08",
+            "27"
+          ]
         },
         {
           "id": "C16-3",
           "name": "沿途穿印及終點",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 2,
           "pendingEvidence": 0,
@@ -4180,7 +4208,10 @@
           "legacyIds": [
             "C16-3"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "02",
+            "39"
+          ]
         }
       ],
       "independentRule": "滑至阻擋止點及軌跡印記",
@@ -4381,7 +4412,14 @@
       "legacyIds": [
         "C16"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "02",
+        "05",
+        "08",
+        "20",
+        "27",
+        "39"
+      ]
     },
     {
       "id": "C17",
@@ -4389,7 +4427,7 @@
       "batch": 5,
       "stage": "5A",
       "category": "challenge",
-      "status": "batch1-representative-prototype",
+      "status": "implemented-representative",
       "contract": "E18",
       "runtime": "R08",
       "modules": [
@@ -4419,7 +4457,7 @@
         {
           "id": "C17-1",
           "name": "側縫背面連撞",
-          "status": "batch1-representative-prototype",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 1,
           "pendingEvidence": 0,
@@ -4452,7 +4490,7 @@
         {
           "id": "C17-2",
           "name": "分區轉場回球",
-          "status": "batch1-representative-prototype",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 2,
           "pendingEvidence": 0,
@@ -5267,7 +5305,7 @@
       "batch": 2,
       "stage": "2",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E22",
       "runtime": "R07",
       "modules": [
@@ -5304,7 +5342,7 @@
         {
           "id": "C21-1",
           "name": "單值目標",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 10,
           "pendingEvidence": 8,
@@ -5338,12 +5376,15 @@
           "legacyIds": [
             "C21-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "21",
+            "36"
+          ]
         },
         {
           "id": "C21-2",
           "name": "位置/雙目標",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 19,
           "pendingEvidence": 13,
@@ -5377,7 +5418,10 @@
           "legacyIds": [
             "C21-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "25",
+            "40"
+          ]
         }
       ],
       "independentRule": "方向壓縮、一次合併及有效手補",
@@ -5500,7 +5544,12 @@
       "legacyIds": [
         "C21"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "21",
+        "25",
+        "36",
+        "40"
+      ]
     },
     {
       "id": "C22",
@@ -5942,7 +5991,7 @@
       "batch": 2,
       "stage": "2",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E24",
       "runtime": "R03",
       "modules": [
@@ -5971,7 +6020,7 @@
         {
           "id": "C23-1",
           "name": "列欄交錯",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 10,
           "pendingEvidence": 10,
@@ -5998,12 +6047,15 @@
           "legacyIds": [
             "C23-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "09",
+            "27"
+          ]
         },
         {
           "id": "C23-2",
           "name": "部分鎖定/同符",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 8,
           "pendingEvidence": 0,
@@ -6030,7 +6082,10 @@
           "legacyIds": [
             "C23-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "07",
+            "15"
+          ]
         }
       ],
       "independentRule": "整軸循環置換",
@@ -6111,7 +6166,12 @@
       "legacyIds": [
         "C23"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "07",
+        "09",
+        "15",
+        "27"
+      ]
     },
     {
       "id": "C24",
@@ -6333,7 +6393,7 @@
       "batch": 2,
       "stage": "2",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E26",
       "runtime": "R03",
       "modules": [
@@ -6363,7 +6423,7 @@
         {
           "id": "C25-1",
           "name": "精確位置",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 10,
           "pendingEvidence": 4,
@@ -6389,12 +6449,15 @@
           "legacyIds": [
             "C25-1"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "04",
+            "09"
+          ]
         },
         {
           "id": "C25-2",
           "name": "固定障礙",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 2,
           "pendingEvidence": 0,
@@ -6420,12 +6483,15 @@
           "legacyIds": [
             "C25-2"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "14",
+            "27"
+          ]
         },
         {
           "id": "C25-3",
           "name": "等價符號",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 3,
           "pendingEvidence": 1,
@@ -6451,7 +6517,10 @@
           "legacyIds": [
             "C25-3"
           ],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "09",
+            "28"
+          ]
         }
       ],
       "independentRule": "唯一空格及拓撲鄰交換",
@@ -6526,7 +6595,13 @@
       "legacyIds": [
         "C25"
       ],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "04",
+        "09",
+        "14",
+        "27",
+        "28"
+      ]
     },
     {
       "id": "C26",
@@ -8059,7 +8134,7 @@
       "batch": 8,
       "stage": "8",
       "category": "challenge",
-      "status": "batch1r-implemented-representative",
+      "status": "implemented-representative",
       "contract": "E32",
       "runtime": "R12",
       "modules": [
@@ -8117,7 +8192,7 @@
         {
           "id": "C31-1",
           "name": "單軌因果",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -8178,7 +8253,7 @@
         {
           "id": "C31-2",
           "name": "多軌競用",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -8557,7 +8632,7 @@
       "batch": 6,
       "stage": "6",
       "category": "challenge",
-      "status": "batch1r-implemented-representative",
+      "status": "implemented-representative",
       "contract": "E33",
       "runtime": "R09",
       "modules": [
@@ -8619,7 +8694,7 @@
         {
           "id": "C32-1",
           "name": "多段機能",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -8682,7 +8757,7 @@
         {
           "id": "C32-2",
           "name": "相容轉接",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -10316,7 +10391,7 @@
       "batch": 9,
       "stage": "9",
       "category": "challenge",
-      "status": "batch1r-implemented-representative",
+      "status": "implemented-representative",
       "contract": "E38",
       "runtime": "R11",
       "modules": [
@@ -10349,7 +10424,7 @@
         {
           "id": "C37-1",
           "name": "交界成形",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -10383,7 +10458,7 @@
         {
           "id": "C37-2",
           "name": "合流帶航",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -10539,7 +10614,7 @@
       "batch": 7,
       "stage": "7",
       "category": "challenge",
-      "status": "batch1r-implemented-representative",
+      "status": "implemented-representative",
       "contract": "E39",
       "runtime": "R10",
       "modules": [
@@ -10595,7 +10670,7 @@
         {
           "id": "C38-1",
           "name": "繩量競用",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -10628,7 +10703,7 @@
         {
           "id": "C38-2",
           "name": "連桿耦合",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -11135,7 +11210,7 @@
       "batch": 7,
       "stage": "7",
       "category": "challenge",
-      "status": "batch1r-implemented-representative",
+      "status": "implemented-representative",
       "contract": "E41",
       "runtime": "R10",
       "modules": [
@@ -11185,7 +11260,7 @@
         {
           "id": "C40-1",
           "name": "視差構圖",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -11240,7 +11315,7 @@
         {
           "id": "C40-2",
           "name": "遮露取證",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -11925,7 +12000,7 @@
       "batch": 7,
       "stage": "7",
       "category": "challenge",
-      "status": "batch1r-implemented-representative",
+      "status": "implemented-representative",
       "contract": "E43",
       "runtime": "R10",
       "modules": [
@@ -11969,7 +12044,7 @@
         {
           "id": "C42-1",
           "name": "親子折面",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -12017,7 +12092,7 @@
         {
           "id": "C42-2",
           "name": "限位收納",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -12416,7 +12491,7 @@
       "batch": 6,
       "stage": "6",
       "category": "challenge",
-      "status": "batch1r-implemented-representative",
+      "status": "implemented-representative",
       "contract": "E45",
       "runtime": "R08",
       "modules": [
@@ -12450,7 +12525,7 @@
         {
           "id": "C44-1",
           "name": "固定載重堆塔",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -14655,7 +14730,7 @@
       "batch": 3,
       "stage": "3",
       "category": "challenge",
-      "status": "batch1r-implemented-representative",
+      "status": "implemented-representative",
       "contract": "E58",
       "runtime": "R05",
       "modules": [
@@ -14751,7 +14826,7 @@
         {
           "id": "C57-3",
           "name": "規則實驗",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -15069,7 +15144,7 @@
       "batch": 2,
       "stage": "2",
       "category": "challenge",
-      "status": "not-started",
+      "status": "implemented-representative",
       "contract": "E60",
       "runtime": "R03",
       "modules": [
@@ -15103,7 +15178,7 @@
         {
           "id": "C59-1",
           "name": "終點朝向",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -15129,12 +15204,15 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "20",
+            "27"
+          ]
         },
         {
           "id": "C59-2",
           "name": "底印門檻",
-          "status": "not-started",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
@@ -15160,7 +15238,10 @@
           "evidence": "拓展研究小型離線代表性見證；未實玩。",
           "source": "拓展研究具名版契約",
           "legacyIds": [],
-          "implementedAcademies": []
+          "implementedAcademies": [
+            "04",
+            "39"
+          ]
         }
       ],
       "independentRule": "剛體24態每步翻滾，朝向和位置互制，不等滑停或親子折線；低壓可思考。",
@@ -15245,7 +15326,12 @@
       "exceptionReason": null,
       "source": "正式採納拓展研究",
       "legacyIds": [],
-      "implementedAcademies": []
+      "implementedAcademies": [
+        "04",
+        "20",
+        "27",
+        "39"
+      ]
     },
     {
       "id": "C60",
@@ -16271,7 +16357,7 @@
       "batch": 9,
       "stage": "9",
       "category": "challenge",
-      "status": "batch1r-implemented-representative",
+      "status": "implemented-representative",
       "contract": "E67",
       "runtime": "R11",
       "modules": [
@@ -16306,7 +16392,7 @@
         {
           "id": "C66-1",
           "name": "同步巡影",
-          "status": "batch1r-implemented-representative",
+          "status": "implemented-representative",
           "exception": false,
           "directEvidence": 0,
           "pendingEvidence": 0,
