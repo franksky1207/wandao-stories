@@ -13,7 +13,7 @@
 - 本地 Chromium 實際操作定點資料：[browser-self.json](evidence/browser-self.json)，桌機1366×900、手機直式390×844、橫式844×390。四類實際流程、原圖解碼、雙NPC、三視口無水平溢出、Q所有選項可見、音量持久及離開清理；截圖保留在 evidence。測試可重現：靜態伺服器專案根目錄，`node tests/interaction/browser.cjs --base=http://127.0.0.1:8765/web/development-center/ --out=/tmp/interaction-browser`（Playwright及Chromium，CHROME_BIN依環境）。
 - 獨立複核見[evidence/independent-review.md](evidence/independent-review.md)。功能A、介面與原型視覺B，僅四類介面品質，不代表正式49玩法或全部110版可玩。
 - 不重跑大型戰鬥、競賽、特效或數值研究。新增生圖0，正式素材、已結案戰鬥、音訊、數值及競賽引擎不改。真手機／Safari、長題幹、特殊NPC體型、完整劇情、正式玩法適用院、正式題庫背景政策及全量資源壓測仍須適當階段驗證。
-- 本地實證與發布後公開操作分開；最終公開版本以正式 /test/release-info.json 完整SHA及實際操作回報為準。
+- 本地實證77/77，發布後公開實際Chromium定點18/18通過：[公開驗收JSON](evidence/public-browser.json)，來源262cbe07f3e63c5b2d864701d968cc23927f3b43、發布166baa0b536343c3aba0b7cbda2b21fe84538180。四類操作、公開名冊49/110、實際場景及兩NPC解碼、既有五入口可達、重入無舊會話、零JS／HTTP錯誤；未重跑既有工程。17:19使用者追加美術裁決只修訂文件，程式與投影不變，後續公開來源SHA於發布資訊讀回。
 
 ## 第1批承接
 待授權後依總規劃優先原型Q、C14、C05、C08、C17、P05、P04、P18、P10、P12、P20，依正式資料及風險逐版驗證；原型通過可直接承接後續批次，不重做；第0批測資不得直接進正式題庫、故事、收藏或關卡。
