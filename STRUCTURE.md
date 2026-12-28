@@ -1,6 +1,6 @@
 # 現行目錄架構及權責
 
-**關卡玩法新目錄（第0批）：** [開發規劃](research/interaction/關卡玩法開發規劃.md)；`src/interaction/catalogue.json`為正式研究名冊投影來源，`src/interaction/shared/`為可重用生命周期、計時、隔離原型與共用介面；`tests/interaction/`定點驗證；`web/development-center/`實際工作室。後續依實際授權建立quiz、participation、challenge、narrative及tools，不預建空殼。
+**關卡玩法既有工程目錄（第0／1批原型）：** [原開發規劃](research/interaction/關卡玩法開發規劃.md)；實際名冊投影及資料位於 `src/interaction/catalogue.json`，`shared/`、`quiz/`、`challenge/`、`participation/`、`narrative/`、`tests/interaction/`、`web/development-center/` 依實際既有程式責任使用。2026-12-28參與型取消，現有舊P目錄與接線僅當前原型歷史，命名、資料與目錄整併候選在[新版挑戰專項](research/interaction/challenge-redesign/README.md)，不預設永久相容、未擅改任何實體路徑。
 
 **現行｜校外對戰前200關及打擊音訊正式結案：** [新版完整研究](research/balance-model/off-campus-v2/horde-rebuild/README.md)與[打擊感及音訊結案](research/balance-model/off-campus-v2/horde-rebuild/hit-feedback/README.md)。220→1,500敵、共167,691敵、13,323波；隨興484週零洗煉合法200/200真首通、11快配置及不足敗證。新版前200關（BplusMicro）敵軍規模、數值、戰鬥節奏及打擊感／音訊補強經ChatGPT外部A級、使用者實際遊玩確認無問題，正式結案（2026-12-28 06:37:23（臺灣時間））。現有校外對戰隔離系統八批工作全部結案；非全遊戲正式存檔或真機驗收。使用者桌機198／200關實玩與權威時間僅差0.0幾秒（同步A）、流暢可接受；保留歷史軟體GPU C/P1、實體手機／Safari未驗、既有精度敏感、4倍鎖定及全遊戲存檔接線限制，不據此重啟工程。 已發布測試版來源 `a937af0`，結案為文件更新，不重新發布；公開來源以 release-info.json 為準。
 
