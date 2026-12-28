@@ -31,6 +31,7 @@ async function put(rel,value){const p=path.join(out,rel);await mkdir(path.dirnam
 // not every file that happens to have a browser-compatible extension.
 const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
 const codeFiles=new Set();
+let interactionReleaseSummary=null;
 function dependencySpecifiers(source,ext){
  const found=new Set();
  const collect=re=>{for(const match of source.matchAll(re))found.add(match[1])};
@@ -64,6 +65,26 @@ if(codeFiles.has('web/development-center/interaction-workshop.mjs')){
  const rows=catalogue.playgrounds,ids=new Set(rows.map(r=>r.id)),versions=rows.flatMap(r=>r.versions);
  if(rows.length!==49||ids.size!==49||versions.length!==110||new Set(versions.map(v=>v.id)).size!==110||rows.filter(r=>r.category==='challenge').length!==27||rows.filter(r=>r.category==='participation').length!==21||rows.filter(r=>r.category==='quiz').length!==1)throw Error('Interaction catalogue source mismatch');
  await put('src/interaction/catalogue.json',{schemaVersion:catalogue.schemaVersion,playgrounds:rows.map(r=>({id:r.id,name:r.name,batch:r.batch,category:r.category,status:r.status,applicableAcademies:r.applicableAcademies,versions:r.versions.map(v=>({id:v.id,name:v.name}))}))});
+ if(codeFiles.has('src/interaction/quiz/batch1-quiz.mjs')){
+   const modules=['challenge/batch1-grid','challenge/batch1-realtime','participation/batch1-assembly','participation/batch1-spatial','participation/batch1-flow'];
+   const descriptors=(await Promise.all(modules.map(p=>import(new URL('../src/interaction/'+p+'.mjs',import.meta.url).href)))).flatMap(m=>m.games);
+   const required=new Set(['C14','C05','C08','C17','P05','P04','P18','P10','P12','P20']);
+   const seen=new Set();let versionCount=0,pairs=0;
+   for(const g of descriptors){
+     const row=rows.find(r=>r.id===g.id);
+     if(!required.has(g.id)||seen.has(g.id)||!row||row.name!==g.name||row.status!=='batch1-representative-prototype'||typeof g.mount!=='function'||!g.versions?.length)throw Error('Batch1 prototype mismatch '+g.id);
+     seen.add(g.id);const vv=new Set(),aa=new Set();
+     for(const v of g.versions){
+       if(vv.has(v.id)||!row.versions.some(r=>r.id===v.id&&r.name===v.name)||!v.themes?.length)throw Error('Batch1 formal version mismatch '+v.id);vv.add(v.id);versionCount++;
+       for(const a of v.themes){if(!row.applicableAcademies.includes(a.academyId)||typeof a.label!=='string')throw Error('Batch1 natural academy mismatch '+g.id+':'+a.academyId);aa.add(a.academyId);pairs++;}
+     }
+     if(aa.size<2)throw Error('Batch1 requires two natural academy examples '+g.id);
+   }
+   const {quizThemes}=await import(new URL('../src/interaction/quiz/batch1-quiz.mjs',import.meta.url).href);
+   if(seen.size!==10||quizThemes.length!==2)throw Error('Batch1 exact coverage expected');
+   interactionReleaseSummary={prototypeCount:11,interactiveVersions:versionCount,versionAcademyPairs:pairs,quizTestAcademies:quizThemes.map(t=>t.academyId),formalRoster:49,formalInteractiveVersions:110,status:'第1批代表原型；非正式關卡題庫或全部適用院驗收' };
+ }
+
 }
 
 // Effect catalogue reads public projections of the single formal academy/icon sources.
@@ -264,7 +285,7 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
  try {const proto=JSON.parse(await readFile(path.join(ROOT,'assets/sound-effects/prototype/prototype-index.json'),'utf8'));await put('assets/sound-effects/prototype/prototype-index.json',proto)}
  catch(e){if(e.code!=='ENOENT')throw e;if(stage==='AV2')throw Error('Missing required AV2 prototype index');}
 }
-const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{})};
+const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
 await put('index.html','<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=web/development-center/"><title>萬道學園｜開發測試中心</title><body style="background:#131820;color:#eae9dc;font-family:system-ui;padding:2rem"><h1>萬道學園｜開發測試中心</h1><p><a style="color:#88dce0" href="web/development-center/">進入開發測試中心</a></p></body></html>');
 const records=[];async function walk(rel=''){for(const e of await readdir(path.join(out,rel),{withFileTypes:true})){const r=path.posix.join(rel,e.name);if(e.isDirectory())await walk(r);else {const b=await readFile(path.join(out,r));records.push({path:r,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}}}

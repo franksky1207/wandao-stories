@@ -1,0 +1,1561 @@
+{
+  "scope": "M11離線見證；非正式故事配置",
+  "cases": [
+    {
+      "name": "P10-2 07：相反兩區確實分列＋中線相消",
+      "initial": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "07",
+        "mode": "wind",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 12,
+        "selected": 0,
+        "dirs": [
+          0,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          12,
+          12
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 1,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 1,
+            "x": 2,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 4,
+            "x": 5,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 5,
+            "x": 1,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 6,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 7,
+            "x": 3,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 8,
+            "x": 4,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 9,
+            "x": 5,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 10,
+            "x": 2,
+            "y": 3,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 11,
+            "x": 4,
+            "y": 3,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      },
+      "actions": [
+        {
+          "type": "turn",
+          "source": 0,
+          "dir": 2
+        },
+        {
+          "type": "turn",
+          "source": 1,
+          "dir": 0
+        }
+      ],
+      "final": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "07",
+        "mode": "wind",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 12,
+        "selected": 0,
+        "dirs": [
+          2,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          12,
+          12
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 1,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 1,
+            "x": 2,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 4,
+            "x": 5,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 5,
+            "x": 1,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 6,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 7,
+            "x": 3,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 8,
+            "x": 4,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 9,
+            "x": 5,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 10,
+            "x": 2,
+            "y": 3,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 11,
+            "x": 4,
+            "y": 3,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "已調整 乙 源方向；另一股保持原樣。",
+        "junction": null
+      }
+    },
+    {
+      "name": "P10-2 22：兩股水同抵漂木前進",
+      "initial": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          1,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          6,
+          6
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      },
+      "actions": [
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "active",
+        "tick": 1,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          1,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          5,
+          5
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 3,
+            "y": 3,
+            "held": false,
+            "trace": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ]
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩份同抵：依合成箭向移動 1 格（盤緣限位）。",
+        "junction": {
+          "both": 1,
+          "cancel": 0,
+          "split": 0,
+          "moved": 1,
+          "singles": 0
+        }
+      }
+    },
+    {
+      "name": "P10-2 22：單股未達兩份門檻",
+      "initial": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          1,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          6,
+          6
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      },
+      "actions": [
+        {
+          "type": "turn",
+          "source": 1,
+          "dir": 2
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "active",
+        "tick": 1,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          1,
+          2
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          5,
+          5
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "只有一份抵達：不足兩份，漂木留在原位。",
+        "junction": {
+          "both": 0,
+          "cancel": 0,
+          "split": 0,
+          "moved": 0,
+          "singles": 1
+        }
+      }
+    },
+    {
+      "name": "P10-2 22：兩份相反合力為零",
+      "initial": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          1,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          6,
+          6
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      },
+      "actions": [
+        {
+          "type": "anchor",
+          "source": 0,
+          "x": 0,
+          "y": 2
+        },
+        {
+          "type": "anchor",
+          "source": 1,
+          "x": 6,
+          "y": 2
+        },
+        {
+          "type": "turn",
+          "source": 0,
+          "dir": 0
+        },
+        {
+          "type": "turn",
+          "source": 1,
+          "dir": 2
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "active",
+        "tick": 1,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          2
+        ],
+        "anchors": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 6,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          5,
+          5
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩份對向合力為零：漂木停留。",
+        "junction": {
+          "both": 1,
+          "cancel": 1,
+          "split": 0,
+          "moved": 0,
+          "singles": 0
+        }
+      }
+    },
+    {
+      "name": "P10-1 21：同拍成殼；錯拍維持舊殼",
+      "initial": {
+        "id": "P10",
+        "versionId": "P10-1",
+        "academyId": "21",
+        "mode": "deposit",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          1
+        ],
+        "anchors": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "remaining": [
+          6,
+          6
+        ],
+        "particles": [],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      },
+      "actions": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "anchor",
+          "source": 0,
+          "x": 1,
+          "y": 2
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "P10",
+        "versionId": "P10-1",
+        "academyId": "21",
+        "mode": "deposit",
+        "status": "active",
+        "tick": 2,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          1
+        ],
+        "anchors": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "remaining": [
+          4,
+          4
+        ],
+        "particles": [],
+        "deposits": {
+          "2,2": 1
+        },
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩滴錯位或錯拍：無新增薄殼；既有殼不消失。",
+        "junction": []
+      }
+    },
+    {
+      "name": "P10-1 21：同錨同向重合射線只能首交位沉積（材料反證）",
+      "initial": {
+        "id": "P10",
+        "versionId": "P10-1",
+        "academyId": "21",
+        "mode": "deposit",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          1
+        ],
+        "anchors": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "remaining": [
+          6,
+          6
+        ],
+        "particles": [],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      },
+      "actions": [
+        {
+          "type": "anchor",
+          "source": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "type": "anchor",
+          "source": 1,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "type": "turn",
+          "source": 0,
+          "dir": 0
+        },
+        {
+          "type": "turn",
+          "source": 1,
+          "dir": 0
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ],
+      "final": {
+        "id": "P10",
+        "versionId": "P10-1",
+        "academyId": "21",
+        "mode": "deposit",
+        "status": "active",
+        "tick": 6,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "remaining": [
+          0,
+          0
+        ],
+        "particles": [],
+        "deposits": {
+          "0,0": 6
+        },
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "同拍交會：局內殼厚 +1（位置×到達時間均相同）。",
+        "junction": [
+          {
+            "x": 0,
+            "y": 0,
+            "arrival": 0,
+            "type": "parallel"
+          }
+        ]
+      }
+    },
+    {
+      "name": "P12-1 35：共享三格競用與固定支點",
+      "initial": {
+        "id": "P12",
+        "versionId": "P12-1",
+        "academyId": "35",
+        "mode": "ears",
+        "status": "active",
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      },
+      "actions": [
+        {
+          "type": "pull",
+          "side": "left",
+          "value": 3
+        },
+        {
+          "type": "pull",
+          "side": "right",
+          "value": 2
+        },
+        {
+          "type": "lock",
+          "value": true
+        }
+      ],
+      "final": {
+        "id": "P12",
+        "versionId": "P12-1",
+        "academyId": "35",
+        "mode": "ears",
+        "status": "active",
+        "left": 1,
+        "right": 2,
+        "lock": true,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": 2,
+        "feedback": "共用支點扣住橫桿；三格總量保持。"
+      }
+    },
+    {
+      "name": "P12-2 23：反向兩端同行與限位",
+      "initial": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "23",
+        "mode": "awning",
+        "status": "active",
+        "left": 1,
+        "right": 1,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      },
+      "actions": [
+        {
+          "type": "pull",
+          "side": "left",
+          "value": 2
+        },
+        {
+          "type": "pull",
+          "side": "left",
+          "value": 0
+        }
+      ],
+      "final": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "23",
+        "mode": "awning",
+        "status": "active",
+        "left": 0,
+        "right": 2,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": 0,
+        "feedback": "實材連桿一伸一縮 2 檔。"
+      }
+    },
+    {
+      "name": "P12-2 23：同向導槽遇一端限位同步截止",
+      "initial": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "23",
+        "mode": "awning",
+        "status": "active",
+        "left": 1,
+        "right": 1,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      },
+      "actions": [
+        {
+          "type": "guide",
+          "value": "same"
+        },
+        {
+          "type": "pull",
+          "side": "left",
+          "value": 2
+        },
+        {
+          "type": "pull",
+          "side": "left",
+          "value": 0
+        },
+        {
+          "type": "pull",
+          "side": "right",
+          "value": 1
+        }
+      ],
+      "final": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "23",
+        "mode": "awning",
+        "status": "active",
+        "left": 1,
+        "right": 1,
+        "lock": false,
+        "guide": "same",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": 1,
+        "feedback": "實材連桿同向展開 1 檔。"
+      }
+    },
+    {
+      "name": "P12-2 09：改扣不瞬移；下一次共索推動",
+      "initial": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "09",
+        "mode": "finger",
+        "status": "active",
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      },
+      "actions": [
+        {
+          "type": "pull",
+          "side": "center",
+          "value": 1
+        },
+        {
+          "type": "stop",
+          "index": 0,
+          "value": 3
+        },
+        {
+          "type": "pull",
+          "side": "center",
+          "value": 2
+        }
+      ],
+      "final": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "09",
+        "mode": "finger",
+        "status": "active",
+        "left": 2,
+        "right": 2,
+        "lock": false,
+        "guide": "opposite",
+        "center": 2,
+        "stops": [
+          3,
+          2
+        ],
+        "requested": 2,
+        "feedback": "共中索 2 格；兩節依固定扣停在 2／2，不穿限位。"
+      }
+    },
+    {
+      "name": "P10-07零操作合法完成",
+      "initial": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "07",
+        "mode": "wind",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 12,
+        "selected": 0,
+        "dirs": [
+          0,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          12,
+          12
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 1,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 1,
+            "x": 2,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 4,
+            "x": 5,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 5,
+            "x": 1,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 6,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 7,
+            "x": 3,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 8,
+            "x": 4,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 9,
+            "x": 5,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 10,
+            "x": 2,
+            "y": 3,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 11,
+            "x": 4,
+            "y": 3,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      },
+      "actions": [
+        {
+          "type": "finish"
+        }
+      ],
+      "final": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "07",
+        "mode": "wind",
+        "status": "complete",
+        "tick": 0,
+        "maxTicks": 12,
+        "selected": 0,
+        "dirs": [
+          0,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          12,
+          12
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 1,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 1,
+            "x": 2,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 4,
+            "x": 5,
+            "y": 1,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 5,
+            "x": 1,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 6,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 7,
+            "x": 3,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 8,
+            "x": 4,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 9,
+            "x": 5,
+            "y": 2,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 10,
+            "x": 2,
+            "y": 3,
+            "held": false,
+            "trace": []
+          },
+          {
+            "id": 11,
+            "x": 4,
+            "y": 3,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      }
+    },
+    {
+      "name": "P10-21零操作合法完成",
+      "initial": {
+        "id": "P10",
+        "versionId": "P10-1",
+        "academyId": "21",
+        "mode": "deposit",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          1
+        ],
+        "anchors": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "remaining": [
+          6,
+          6
+        ],
+        "particles": [],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      },
+      "actions": [
+        {
+          "type": "finish"
+        }
+      ],
+      "final": {
+        "id": "P10",
+        "versionId": "P10-1",
+        "academyId": "21",
+        "mode": "deposit",
+        "status": "complete",
+        "tick": 0,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          0,
+          1
+        ],
+        "anchors": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "remaining": [
+          6,
+          6
+        ],
+        "particles": [],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      }
+    },
+    {
+      "name": "P10-22零操作合法完成",
+      "initial": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "active",
+        "tick": 0,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          1,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          6,
+          6
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      },
+      "actions": [
+        {
+          "type": "finish"
+        }
+      ],
+      "final": {
+        "id": "P10",
+        "versionId": "P10-2",
+        "academyId": "22",
+        "mode": "water",
+        "status": "complete",
+        "tick": 0,
+        "maxTicks": 6,
+        "selected": 0,
+        "dirs": [
+          1,
+          0
+        ],
+        "anchors": [
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 2
+          }
+        ],
+        "remaining": [
+          6,
+          6
+        ],
+        "particles": [
+          {
+            "id": 0,
+            "x": 2,
+            "y": 2,
+            "held": false,
+            "trace": []
+          }
+        ],
+        "deposits": {},
+        "collect": false,
+        "heldCount": 0,
+        "feedback": "兩股流各有獨立箭向。試著調整後前進一拍。",
+        "junction": null
+      }
+    },
+    {
+      "name": "P12-35零操作合法完成",
+      "initial": {
+        "id": "P12",
+        "versionId": "P12-1",
+        "academyId": "35",
+        "mode": "ears",
+        "status": "active",
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      },
+      "actions": [
+        {
+          "type": "finish"
+        }
+      ],
+      "final": {
+        "id": "P12",
+        "versionId": "P12-1",
+        "academyId": "35",
+        "mode": "ears",
+        "status": "complete",
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      }
+    },
+    {
+      "name": "P12-23零操作合法完成",
+      "initial": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "23",
+        "mode": "awning",
+        "status": "active",
+        "left": 1,
+        "right": 1,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      },
+      "actions": [
+        {
+          "type": "finish"
+        }
+      ],
+      "final": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "23",
+        "mode": "awning",
+        "status": "complete",
+        "left": 1,
+        "right": 1,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      }
+    },
+    {
+      "name": "P12-09零操作合法完成",
+      "initial": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "09",
+        "mode": "finger",
+        "status": "active",
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      },
+      "actions": [
+        {
+          "type": "finish"
+        }
+      ],
+      "final": {
+        "id": "P12",
+        "versionId": "P12-2",
+        "academyId": "09",
+        "mode": "finger",
+        "status": "complete",
+        "left": 0,
+        "right": 0,
+        "lock": false,
+        "guide": "opposite",
+        "center": 0,
+        "stops": [
+          1,
+          2
+        ],
+        "requested": null,
+        "feedback": "選一端牽引，觀察另一端的真實連動。"
+      }
+    }
+  ]
+}

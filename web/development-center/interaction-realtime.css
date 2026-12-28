@@ -1,0 +1,31 @@
+/* scoped fantasy tabletop & route station; no impact on other studios */
+.ig-realtime{--edge:#b99661;--ink:#fff0cc;--glass:#172a2a;max-width:100%;min-width:0;color:var(--ink);display:grid;gap:8px;padding:clamp(6px,1.3vw,15px);border:1px solid #96805a;border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#56604455,transparent 65%),linear-gradient(140deg,#243d39,#15282b);box-shadow:inset 0 0 0 3px #302f26,0 7px 24px #0003;}
+.ig-realtime *{box-sizing:border-box}
+.ig-realtime .igr-banner{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ig-realtime .igr-badge{font-size:11px;letter-spacing:.08em;padding:4px 7px;border:1px solid #b69764;border-radius:5px;color:#f1d9a9;background:#293830;white-space:nowrap}
+.ig-realtime .igr-title{font-family:"Noto Serif TC","PMingLiU",serif!important;font-size:clamp(17px,2vw,23px);margin:0;color:#f6e0aa;line-height:1.35;text-shadow:0 2px 3px #0005}
+.ig-realtime .igr-rule,.ig-realtime .igr-hint,.ig-realtime .igr-live{margin:0;font-size:13px;line-height:1.45;color:#e3d5b4;overflow-wrap:anywhere}
+.ig-realtime .igr-hud,.ig-realtime .igr-preview{padding:5px 8px;border:1px solid #8f8a6a66;border-radius:7px;text-align:center;font-variant-numeric:tabular-nums;background:#152726;font-size:clamp(12px,2.8vw,15px);line-height:1.45}
+.ig-realtime .igr-preview{color:#badfd1;border-style:dashed;font-size:12px}
+.ig-realtime .igr-field{position:relative;width:min(100%,555px);margin:auto;line-height:0}
+.ig-realtime .igr-board{display:block;width:100%;aspect-ratio:480/390;border:1px solid #d2aa6b;border-radius:11px;touch-action:none;cursor:crosshair;box-shadow:0 7px 20px #0005;outline-offset:2px}
+.ig-realtime .igr-veil{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;line-height:1.4;background:#132526;opacity:1;border:1px solid #b29766;border-radius:11px;color:#f5e2b4;z-index:2}
+.ig-realtime .igr-veil[hidden]{display:none}
+.ig-realtime .igr-veil strong{font-size:24px}.ig-realtime .igr-veil span{font-size:14px}
+.ig-realtime .igr-ops{display:grid;gap:6px}
+.ig-realtime .igr-lanes,.ig-realtime .igr-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ig-realtime .igr-button{font:inherit;font-size:14px;font-weight:700;line-height:1.2;min-height:42px;max-width:100%;padding:8px 4px;background:linear-gradient(#3c6257,#254239);border:1px solid #ac9868;border-radius:8px;color:#fff0cf;touch-action:manipulation;cursor:pointer}
+.ig-realtime .igr-button[aria-pressed=true]{border:2px solid #eddeac;background:linear-gradient(#786942,#55452d);box-shadow:inset 0 0 0 1px #cfb77e}
+.ig-realtime .igr-button:disabled{opacity:.47;cursor:default;color:#ddd3b5}
+.ig-realtime .igr-button:focus-visible,.ig-realtime .igr-board:focus-visible{outline:3px solid #fff3c1}
+.ig-realtime .igr-gold{color:#302c1b;background:linear-gradient(#f7dfad,#c0a066)}
+.ig-realtime .igr-live{min-height:1.35em;color:#f6d98d;font-weight:600}
+.ig-realtime .igr-hint{font-size:11px;color:#c1c6b1}
+@media(orientation:landscape) and (max-height:550px){
+ .ig-realtime{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:5px;padding:6px;align-items:start}
+ .ig-realtime .igr-banner,.ig-realtime .igr-rule{grid-column:1/-1}
+ .ig-realtime .igr-field{grid-column:1;grid-row:3/8;width:min(100%,calc((100dvh - 92px)*1.23));justify-self:center}
+ .ig-realtime .igr-hud,.ig-realtime .igr-preview,.ig-realtime .igr-ops,.ig-realtime .igr-live,.ig-realtime .igr-hint{grid-column:2}
+ .ig-realtime .igr-button{min-height:36px;font-size:12px}
+ .ig-realtime .igr-rule,.ig-realtime .igr-live{font-size:12px}
+}

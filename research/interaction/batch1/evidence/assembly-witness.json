@@ -1,0 +1,237 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "id": "01:RP5-1",
+      "detail": {
+        "tail": {
+          "mode": "tail",
+          "dx": 72,
+          "dy": 0,
+          "swing": 20
+        },
+        "wing": {
+          "mode": "wing",
+          "dx": 100,
+          "dy": -45,
+          "swing": 5
+        }
+      }
+    },
+    {
+      "id": "20:MP01",
+      "detail": {
+        "feet": {
+          "mode": "feet",
+          "dx": 86,
+          "dy": -12,
+          "swing": 9,
+          "height": 1
+        },
+        "high": {
+          "mode": "feet",
+          "dx": 86,
+          "dy": -12,
+          "swing": 18,
+          "height": 1.22
+        },
+        "wheel": {
+          "mode": "wheel",
+          "dx": 170,
+          "dy": 0,
+          "swing": 6,
+          "height": 1.22
+        }
+      }
+    },
+    {
+      "id": "40:40P06",
+      "detail": {
+        "square": {
+          "mode": "light",
+          "offset": 0,
+          "blocked": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "visible": 2
+        },
+        "tilt": {
+          "mode": "light",
+          "offset": 0,
+          "blocked": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "visible": 2
+        },
+        "detach": {
+          "parts": {},
+          "ok": true,
+          "removed": [
+            "hood"
+          ],
+          "reason": "依賴部件已同步卸下。"
+        }
+      }
+    },
+    {
+      "id": "32:32P07",
+      "detail": {
+        "brass": {
+          "mode": "door",
+          "angle": 50,
+          "amplitude": 10,
+          "decay": 15,
+          "limit": 100
+        },
+        "muted": {
+          "mode": "door",
+          "angle": 50,
+          "amplitude": 2,
+          "decay": 3,
+          "limit": 100
+        },
+        "noHinge": {
+          "parts": {},
+          "ok": true,
+          "removed": [
+            "strike",
+            "pad"
+          ],
+          "reason": "依賴部件已同步卸下。"
+        }
+      }
+    },
+    {
+      "id": "01:RP4-1",
+      "detail": {
+        "beat": 4,
+        "holder": 1,
+        "pose": [
+          0,
+          1,
+          0
+        ],
+        "cover": false,
+        "seat": null,
+        "cup": null,
+        "sips": 0,
+        "confetti": 1,
+        "umbrella": [
+          0,
+          0,
+          0
+        ],
+        "notes": [
+          "鵲鳥拋紙花，儀隊跟隨！"
+        ]
+      }
+    },
+    {
+      "id": "20:MP06",
+      "detail": {
+        "beat": 5,
+        "holder": 2,
+        "pose": [
+          0,
+          0,
+          2
+        ],
+        "cover": false,
+        "seat": null,
+        "cup": null,
+        "sips": 0,
+        "confetti": 0,
+        "umbrella": [
+          0,
+          0,
+          0
+        ],
+        "notes": [
+          "中央無遮擋，穿幕成功。"
+        ]
+      }
+    },
+    {
+      "id": "03:P05",
+      "detail": {
+        "beat": 3,
+        "holder": null,
+        "pose": [
+          0,
+          0,
+          0
+        ],
+        "cover": false,
+        "seat": 0,
+        "cup": 1,
+        "sips": 1,
+        "confetti": 0,
+        "umbrella": [
+          0,
+          0,
+          0
+        ],
+        "notes": [
+          "先行影子把杯交給另一軌。",
+          "遲到本尊喝了一口。"
+        ]
+      }
+    },
+    {
+      "id": "40:40P27",
+      "detail": {
+        "before": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "first": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "after": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "state": {
+          "beat": 2,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            1,
+            -1,
+            1
+          ],
+          "notes": [
+            "左側傘手調整藍傘。",
+            "右側傘手調整金傘。"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -20,10 +20,10 @@ export const quizFixture = Object.freeze([
   options: Object.freeze(options), correctIndex, explanation,
 })));
 
-function shuffledQuestions() {
-  const candidates = [...quizFixture];
+function shuffledQuestions(bank, random) {
+  const candidates = [...bank];
   for (let i = candidates.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random() * (i + 1));
     [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
   }
   return candidates.slice(0, 10);
@@ -39,10 +39,16 @@ function recordAnswer(state, selectedIndex, timeout) {
   return { ...state, review,
     answers: [...state.answers, { questionId: q.id, correct, selectedIndex, timeout }] };
 }
-export const quizPrototype = Object.freeze({
+export function createQuizPrototype(bank, random=Math.random) {
+  if (!Array.isArray(bank) || bank.length<10 || new Set(bank.map(q=>q.id)).size!==bank.length ||
+      bank.some(q=>!q.id||!q.prompt||!Array.isArray(q.options)||q.options.length!==4||new Set(q.options).size!==4||
+        !Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||!q.explanation))
+    throw new Error('問答測資至少10個唯一題目、四個不同選項及唯一正解');
+  const validatedBank=structuredClone(bank);
+  return Object.freeze({
   kind: 'quiz', timed: true, canPause: false,
   initial() {
-    const questions = shuffledQuestions();
+    const questions = shuffledQuestions(validatedBank,random);
     return { index: 0, total: 10, questions, question: questions[0],
       remainingMs: quizQuestionMs, review: null, answers: [], result: null };
   },
@@ -59,7 +65,9 @@ export const quizPrototype = Object.freeze({
     return { ...state, index, question: state.questions[index],
       remainingMs: quizQuestionMs, review: null };
   },
-});
+  });
+}
+export const quizPrototype = createQuizPrototype(quizFixture);
 
 export const participationPrototype = Object.freeze({
   kind: 'participation',

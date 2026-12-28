@@ -1,0 +1,263 @@
+{
+  "scope": "representative prototypes, not all formal academy configurations",
+  "quiz": {
+    "id": "Q",
+    "batch": 2,
+    "academies": [
+      "01",
+      "02"
+    ],
+    "testQuestions": 24
+  },
+  "interactive": [
+    {
+      "id": "C14",
+      "name": "燈陣翻轉",
+      "batch": 2,
+      "implemented": [
+        {
+          "id": "C14-1",
+          "name": "基礎異目標",
+          "academies": [
+            "22",
+            "39"
+          ]
+        },
+        {
+          "id": "C14-2",
+          "name": "鎖與洞拓撲",
+          "academies": [
+            "24",
+            "11"
+          ]
+        }
+      ],
+      "pending": [],
+      "source": "grid"
+    },
+    {
+      "id": "C05",
+      "name": "旋轉管路",
+      "batch": 4,
+      "implemented": [
+        {
+          "id": "C05-1",
+          "name": "一網含支路",
+          "academies": [
+            "04",
+            "35"
+          ]
+        },
+        {
+          "id": "C05-2",
+          "name": "獨立雙網/立交",
+          "academies": [
+            "05",
+            "31"
+          ]
+        }
+      ],
+      "pending": [],
+      "source": "grid"
+    },
+    {
+      "id": "C08",
+      "name": "三線閃避",
+      "batch": 5,
+      "implemented": [
+        {
+          "id": "C08-1",
+          "name": "鄰線過渡",
+          "academies": [
+            "15"
+          ]
+        },
+        {
+          "id": "C08-2",
+          "name": "自由切線與收集",
+          "academies": [
+            "05"
+          ]
+        }
+      ],
+      "pending": [
+        "C08-3"
+      ],
+      "source": "realtime"
+    },
+    {
+      "id": "C17",
+      "name": "彈牆打磚",
+      "batch": 5,
+      "implemented": [
+        {
+          "id": "C17-1",
+          "name": "側縫背面連撞",
+          "academies": [
+            "17"
+          ]
+        },
+        {
+          "id": "C17-2",
+          "name": "分區轉場回球",
+          "academies": [
+            "12"
+          ]
+        }
+      ],
+      "pending": [],
+      "source": "realtime"
+    },
+    {
+      "id": "P05",
+      "name": "模組拼裝",
+      "batch": 6,
+      "implemented": [
+        {
+          "id": "P05-1",
+          "name": "單槽功能替換",
+          "academies": [
+            "01",
+            "20"
+          ]
+        },
+        {
+          "id": "P05-2",
+          "name": "多槽轉接",
+          "academies": [
+            "40",
+            "32"
+          ]
+        }
+      ],
+      "pending": [],
+      "source": "assembly"
+    },
+    {
+      "id": "P04",
+      "name": "排演操偶",
+      "batch": 8,
+      "implemented": [
+        {
+          "id": "P04-1",
+          "name": "單序接續",
+          "academies": [
+            "01",
+            "20"
+          ]
+        },
+        {
+          "id": "P04-2",
+          "name": "多軌／多角色相依",
+          "academies": [
+            "03",
+            "40"
+          ]
+        }
+      ],
+      "pending": [],
+      "source": "assembly"
+    },
+    {
+      "id": "P18",
+      "name": "取景構圖",
+      "batch": 7,
+      "implemented": [
+        {
+          "id": "P18-1",
+          "name": "視差框景",
+          "academies": [
+            "20",
+            "02"
+          ]
+        },
+        {
+          "id": "P18-2",
+          "name": "觀測角與孔",
+          "academies": [
+            "11",
+            "40"
+          ]
+        }
+      ],
+      "pending": [],
+      "source": "spatial"
+    },
+    {
+      "id": "P20",
+      "name": "翻折工藝",
+      "batch": 7,
+      "implemented": [
+        {
+          "id": "P20-1",
+          "name": "親子折線",
+          "academies": [
+            "25",
+            "02"
+          ]
+        },
+        {
+          "id": "P20-2",
+          "name": "限位貼合",
+          "academies": [
+            "33",
+            "40"
+          ]
+        }
+      ],
+      "pending": [],
+      "source": "spatial"
+    },
+    {
+      "id": "P10",
+      "name": "流場交會",
+      "batch": 9,
+      "implemented": [
+        {
+          "id": "P10-1",
+          "name": "交界成形",
+          "academies": [
+            "21"
+          ]
+        },
+        {
+          "id": "P10-2",
+          "name": "合流帶航",
+          "academies": [
+            "22",
+            "07"
+          ]
+        }
+      ],
+      "pending": [
+        "P10-3",
+        "P10-4"
+      ],
+      "source": "flow"
+    },
+    {
+      "id": "P12",
+      "name": "牽線連動",
+      "batch": 7,
+      "implemented": [
+        {
+          "id": "P12-1",
+          "name": "有限牽引量競用",
+          "academies": [
+            "35"
+          ]
+        },
+        {
+          "id": "P12-2",
+          "name": "連桿與支點耦合",
+          "academies": [
+            "23",
+            "09"
+          ]
+        }
+      ],
+      "pending": [],
+      "source": "flow"
+    }
+  ]
+}

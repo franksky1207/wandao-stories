@@ -1,0 +1,750 @@
+{
+  "lanes": [
+    {
+      "version": "C08-1",
+      "commands": [
+        {
+          "tick": 60,
+          "target": 1
+        },
+        {
+          "tick": 300,
+          "target": 0
+        },
+        {
+          "tick": 540,
+          "target": 1
+        },
+        {
+          "tick": 780,
+          "target": 2
+        },
+        {
+          "tick": 1020,
+          "target": 2
+        },
+        {
+          "tick": 1260,
+          "target": 2
+        }
+      ],
+      "outcome": "success",
+      "tick": 1440,
+      "counts": {
+        "◇": 0,
+        "△": 0
+      },
+      "resolved": [
+        {
+          "beat": 1,
+          "tick": 240,
+          "x": 1,
+          "chosen": 1,
+          "input": true,
+          "collision": null,
+          "token": null
+        },
+        {
+          "beat": 2,
+          "tick": 480,
+          "x": 0,
+          "chosen": 0,
+          "input": true,
+          "collision": null,
+          "token": null
+        },
+        {
+          "beat": 3,
+          "tick": 720,
+          "x": 1,
+          "chosen": 1,
+          "input": true,
+          "collision": null,
+          "token": null
+        },
+        {
+          "beat": 4,
+          "tick": 960,
+          "x": 2,
+          "chosen": 2,
+          "input": true,
+          "collision": null,
+          "token": null
+        },
+        {
+          "beat": 5,
+          "tick": 1200,
+          "x": 2,
+          "chosen": 2,
+          "input": true,
+          "collision": null,
+          "token": null
+        },
+        {
+          "beat": 6,
+          "tick": 1440,
+          "x": 2,
+          "chosen": 2,
+          "input": true,
+          "collision": null,
+          "token": null
+        }
+      ]
+    },
+    {
+      "version": "C08-2",
+      "commands": [
+        {
+          "tick": 60,
+          "target": 1
+        },
+        {
+          "tick": 300,
+          "target": 2
+        },
+        {
+          "tick": 540,
+          "target": 2
+        },
+        {
+          "tick": 780,
+          "target": 0
+        },
+        {
+          "tick": 1020,
+          "target": 1
+        },
+        {
+          "tick": 1260,
+          "target": 0
+        },
+        {
+          "tick": 1500,
+          "target": 2
+        }
+      ],
+      "outcome": "success",
+      "tick": 1680,
+      "counts": {
+        "◇": 4,
+        "△": 3
+      },
+      "resolved": [
+        {
+          "beat": 1,
+          "tick": 240,
+          "x": 1,
+          "chosen": 1,
+          "input": true,
+          "collision": null,
+          "token": "◇"
+        },
+        {
+          "beat": 2,
+          "tick": 480,
+          "x": 2,
+          "chosen": 2,
+          "input": true,
+          "collision": null,
+          "token": "△"
+        },
+        {
+          "beat": 3,
+          "tick": 720,
+          "x": 2,
+          "chosen": 2,
+          "input": true,
+          "collision": null,
+          "token": "◇"
+        },
+        {
+          "beat": 4,
+          "tick": 960,
+          "x": 0,
+          "chosen": 0,
+          "input": true,
+          "collision": null,
+          "token": "△"
+        },
+        {
+          "beat": 5,
+          "tick": 1200,
+          "x": 1,
+          "chosen": 1,
+          "input": true,
+          "collision": null,
+          "token": "△"
+        },
+        {
+          "beat": 6,
+          "tick": 1440,
+          "x": 0,
+          "chosen": 0,
+          "input": true,
+          "collision": null,
+          "token": "◇"
+        },
+        {
+          "beat": 7,
+          "tick": 1680,
+          "x": 2,
+          "chosen": 2,
+          "input": true,
+          "collision": null,
+          "token": "◇"
+        }
+      ]
+    }
+  ],
+  "bricks": [
+    {
+      "version": "C17-1",
+      "outcome": "success",
+      "ticks": 1283,
+      "ballsLeft": 4,
+      "remaining": 0,
+      "commands": [
+        {
+          "tick": 0,
+          "type": "target",
+          "x": 123
+        },
+        {
+          "tick": 60,
+          "type": "serve"
+        },
+        {
+          "tick": 60,
+          "type": "target",
+          "x": 366.6636197553779
+        },
+        {
+          "tick": 1004,
+          "type": "target",
+          "x": 366.6636197553779
+        }
+      ],
+      "choices": [
+        {
+          "tick": 60,
+          "contactTick": 1004,
+          "target": 366.6636197553779,
+          "projectedX": 320.26361975537793,
+          "hittableCenters": 8,
+          "expectedHit": 1
+        },
+        {
+          "tick": 1004,
+          "contactTick": 1283,
+          "target": 366.6636197553779,
+          "projectedX": null,
+          "hittableCenters": 0,
+          "expectedHit": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "wall",
+          "x": 7,
+          "y": 103.84882997783963,
+          "walls": [
+            "left"
+          ],
+          "tick": 172
+        },
+        {
+          "type": "wall",
+          "x": 54.983633603189105,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 219
+        },
+        {
+          "type": "brick",
+          "id": 0,
+          "zone": "dock",
+          "x": 86.1969060577208,
+          "y": 70,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 249
+        },
+        {
+          "type": "wall",
+          "x": 117.41017851225256,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 279
+        },
+        {
+          "type": "brick",
+          "id": 1,
+          "zone": "dock",
+          "x": 149.45423839464866,
+          "y": 71.67683821142796,
+          "normal": [
+            -0.6493945150501921,
+            -0.7604516840817196
+          ],
+          "tick": 310
+        },
+        {
+          "type": "wall",
+          "x": 58.324300652791344,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 358
+        },
+        {
+          "type": "wall",
+          "x": 7,
+          "y": 43.425938301838414,
+          "walls": [
+            "left"
+          ],
+          "tick": 385
+        },
+        {
+          "type": "brick",
+          "id": 4,
+          "zone": "dock",
+          "x": 102.21213785045245,
+          "y": 111,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 435
+        },
+        {
+          "type": "wall",
+          "x": 248.7485763536968,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 512
+        },
+        {
+          "type": "brick",
+          "id": 3,
+          "zone": "dock",
+          "x": 337.51584198546874,
+          "y": 70,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 559
+        },
+        {
+          "type": "wall",
+          "x": 426.28310761724055,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 605
+        },
+        {
+          "type": "wall",
+          "x": 473,
+          "y": 40.155963509372995,
+          "walls": [
+            "right"
+          ],
+          "tick": 630
+        },
+        {
+          "type": "brick",
+          "id": 7,
+          "zone": "dock",
+          "x": 373.180453879517,
+          "y": 111,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 682
+        },
+        {
+          "type": "brick",
+          "id": 2,
+          "zone": "dock",
+          "x": 333,
+          "y": 82.48308471153878,
+          "normal": [
+            1,
+            0
+          ],
+          "tick": 703
+        },
+        {
+          "type": "wall",
+          "x": 439.3559846237254,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 759
+        },
+        {
+          "type": "wall",
+          "x": 473,
+          "y": 30.877867067549438,
+          "walls": [
+            "right"
+          ],
+          "tick": 777
+        },
+        {
+          "type": "brick",
+          "id": 6,
+          "zone": "dock",
+          "x": 333,
+          "y": 130.23881884663766,
+          "normal": [
+            1,
+            0
+          ],
+          "tick": 850
+        },
+        {
+          "type": "wall",
+          "x": 473,
+          "y": 229.59977062572588,
+          "walls": [
+            "right"
+          ],
+          "tick": 924
+        },
+        {
+          "type": "paddle",
+          "x": 320.26361975537793,
+          "y": 337.999,
+          "offset": -0.7999999999999996,
+          "vx": -208.0805511336703,
+          "vy": -187.3565697804804,
+          "tick": 1004
+        },
+        {
+          "type": "wall",
+          "x": 7,
+          "y": 55.93516984087877,
+          "walls": [
+            "left"
+          ],
+          "tick": 1185
+        },
+        {
+          "type": "wall",
+          "x": 61.348012040571994,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 1216
+        },
+        {
+          "type": "brick",
+          "id": 5,
+          "zone": "dock",
+          "x": 176.85171358280786,
+          "y": 111,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 1283
+        }
+      ],
+      "backfaceHits": 6
+    },
+    {
+      "version": "C17-2",
+      "outcome": "success",
+      "ticks": 1520,
+      "ballsLeft": 4,
+      "remaining": 0,
+      "commands": [
+        {
+          "tick": 0,
+          "type": "target",
+          "x": 357
+        },
+        {
+          "tick": 60,
+          "type": "serve"
+        },
+        {
+          "tick": 60,
+          "type": "target",
+          "x": 237.3384789060588
+        },
+        {
+          "tick": 570,
+          "type": "target",
+          "x": 157.52347088571898
+        },
+        {
+          "tick": 1211,
+          "type": "target",
+          "x": 157.52347088571898
+        }
+      ],
+      "choices": [
+        {
+          "tick": 60,
+          "contactTick": 570,
+          "target": 237.3384789060588,
+          "projectedX": 185.13847890605882,
+          "hittableCenters": 10,
+          "expectedHit": 2
+        },
+        {
+          "tick": 570,
+          "contactTick": 1211,
+          "target": 157.52347088571898,
+          "projectedX": 105.32347088571898,
+          "hittableCenters": 7,
+          "expectedHit": 1
+        },
+        {
+          "tick": 1211,
+          "contactTick": 1520,
+          "target": 157.52347088571898,
+          "projectedX": null,
+          "hittableCenters": 0,
+          "expectedHit": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "wall",
+          "x": 193.01636639680981,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 219
+        },
+        {
+          "type": "brick",
+          "id": 1,
+          "zone": "left",
+          "x": 166.26213286435436,
+          "y": 61,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 245
+        },
+        {
+          "type": "wall",
+          "x": 139.50789933189893,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 270
+        },
+        {
+          "type": "brick",
+          "id": 0,
+          "zone": "left",
+          "x": 112.75366579944328,
+          "y": 61,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 296
+        },
+        {
+          "type": "wall",
+          "x": 85.9994322669875,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 322
+        },
+        {
+          "type": "brick",
+          "id": 2,
+          "zone": "left",
+          "x": 39.42724796974984,
+          "y": 101,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 367
+        },
+        {
+          "type": "wall",
+          "x": 7,
+          "y": 35.54974562279049,
+          "walls": [
+            "left"
+          ],
+          "tick": 398
+        },
+        {
+          "type": "wall",
+          "x": 21.144936327487798,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 412
+        },
+        {
+          "type": "paddle",
+          "x": 185.13847890605882,
+          "y": 337.999,
+          "offset": -0.8999999999999998,
+          "vx": -226.52475842498527,
+          "vy": -164.5798706418925,
+          "tick": 570
+        },
+        {
+          "type": "wall",
+          "x": 7,
+          "y": 208.57381920056397,
+          "walls": [
+            "left"
+          ],
+          "tick": 665
+        },
+        {
+          "type": "wall",
+          "x": 284.4425603879819,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 812
+        },
+        {
+          "type": "brick",
+          "id": 3,
+          "zone": "right",
+          "x": 358.76718409342584,
+          "y": 61,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 851
+        },
+        {
+          "type": "wall",
+          "x": 433.0918077988698,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 890
+        },
+        {
+          "type": "wall",
+          "x": 473,
+          "y": 35.994998849932735,
+          "walls": [
+            "right"
+          ],
+          "tick": 912
+        },
+        {
+          "type": "brick",
+          "id": 4,
+          "zone": "right",
+          "x": 438.5835684956862,
+          "y": 61,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 930
+        },
+        {
+          "type": "wall",
+          "x": 364.25894479024225,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 969
+        },
+        {
+          "type": "wall",
+          "x": 7,
+          "y": 266.56381690042946,
+          "walls": [
+            "left"
+          ],
+          "tick": 1158
+        },
+        {
+          "type": "paddle",
+          "x": 105.32347088571898,
+          "y": 337.999,
+          "offset": -0.9,
+          "vx": -226.5247584249853,
+          "vy": -164.57987064189248,
+          "tick": 1211
+        },
+        {
+          "type": "wall",
+          "x": 7,
+          "y": 266.5628169004295,
+          "walls": [
+            "left"
+          ],
+          "tick": 1263
+        },
+        {
+          "type": "wall",
+          "x": 364.2575684083218,
+          "y": 7,
+          "walls": [
+            "top"
+          ],
+          "tick": 1452
+        },
+        {
+          "type": "wall",
+          "x": 473,
+          "y": 86.00600115006735,
+          "walls": [
+            "right"
+          ],
+          "tick": 1509
+        },
+        {
+          "type": "brick",
+          "id": 5,
+          "zone": "right",
+          "x": 452.362531067387,
+          "y": 101,
+          "normal": [
+            0,
+            -1
+          ],
+          "tick": 1520
+        }
+      ],
+      "backfaceHits": 6
+    }
+  ]
+}

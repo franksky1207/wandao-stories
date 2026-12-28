@@ -1,0 +1,51 @@
+/* R10 local skin. No selectors outside .ig-spatial. */
+.ig-spatial { --sp-gold:#e6cc97;--sp-edge:#8a9c83;--sp-ink:#ecedda; color:var(--sp-ink);min-width:0; display:grid;gap:10px; }
+.ig-spatial .igs-title { display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; }
+.ig-spatial .igs-title h3 { font-weight:700;font-size:clamp(17px,2.15vw,23px);line-height:1.3;color:#ffe3ad;margin:0; }
+.ig-spatial .igs-chip { border:1px solid #8f9f7e;border-radius:999px;padding:5px 9px;font-size:11px;color:#d5e8cf;background:#19382f;white-space:nowrap; }
+.ig-spatial .igs-text { color:#c4d4c5;font-size:13px;line-height:1.45;margin:0; }
+.ig-spatial .igs-stage { aspect-ratio:640/340;width:100%;min-width:0;overflow:hidden;border-radius:12px;border:1px solid #9eaa85;background:#1c3136;box-shadow:0 1px 0 #e6cc9743 inset,0 10px 20px #10222a9c;touch-action:none;user-select:none; }
+.ig-spatial .igs-stage svg { display:block;width:100%;height:100%; }
+.ig-spatial:has(input[data-key="cameraX"]) .igs-stage { cursor:grab; }
+.ig-spatial:has(input[data-key="cameraX"]) .igs-stage:active { cursor:grabbing; }
+.ig-spatial .igs-controls { border:1px solid #536d65;background:linear-gradient(160deg,#213e3d,#172f35);border-radius:10px;padding:9px;display:grid;gap:8px;min-width:0; }
+.ig-spatial .igs-sliders { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+.ig-spatial .igs-slider { display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;font-size:12px;color:#f1d8ad; flex:1; }
+.ig-spatial .igs-slider span { white-space:nowrap; }
+.ig-spatial .igs-slider input { width:100%; flex:1; min-width:70px; accent-color:#e5ba77; height:26px; }
+.ig-spatial .igs-row,.ig-spatial .igs-fold-row { display:flex;flex-wrap:wrap;gap:6px;align-items:center; }
+.ig-spatial .igs-button { appearance:none;border:1px solid #80977e;background:linear-gradient(#29494a,#213a41);color:#eef3d8;border-radius:7px;padding:8px 10px;min-height:38px;font-family:inherit;font-weight:600;font-size:13px;line-height:1.16;cursor:pointer;transition:background .14s,border-color .14s; }
+.ig-spatial .igs-button:hover { border-color:#f5d7a4;background:#3c625a; }
+.ig-spatial .igs-button:active,.ig-spatial .igs-button.igs-active { background:linear-gradient(#f2d69f,#d8b678);border-color:#fff0cb;color:#273b38;box-shadow:0 1px 3px #0a191c; }
+.ig-spatial .igs-button:disabled,.ig-spatial .igs-slider input:disabled { opacity:.6;cursor:default; }
+.ig-spatial .igs-button:focus-visible,.ig-spatial .igs-slider input:focus-visible { outline:2px solid #fff2c3;outline-offset:2px; }
+.ig-spatial .igs-compare { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.ig-spatial .igs-shot { min-width:0;display:grid;gap:3px;font-size:11px;color:#e8d9b0; }
+.ig-spatial .igs-shot-body,.ig-spatial .igs-shot-empty { width:100%; overflow:hidden;border:1px solid #6a806e;border-radius:6px; background:#182e31; }
+.ig-spatial .igs-shot-body svg { display:block;width:100%;height:auto; }
+.ig-spatial .igs-shot-empty { padding:8px;text-align:center;color:#aebbb0; }
+.ig-spatial .igs-fold-control { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px; }
+.ig-spatial .igs-hinge { color:#eaddb8;font-size:12px;font-weight:600;min-width:46px; }
+.ig-spatial .igs-fold-row { border:1px solid #658375;border-radius:8px;padding:6px; }
+.ig-spatial .igs-fold-row button { flex:1;padding-inline:6px; }
+.ig-spatial .igs-status { border-left:3px solid #a1c0a1; color:#cce4c4; padding:5px 9px;min-height:27px;font-size:12px;background:#18373b;line-height:1.45; }
+.ig-spatial .igs-status.igs-blocked { border-color:#f1c07e;color:#ffdf9f;background:#484233; }
+.ig-spatial .igs-foot { display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap; }
+.ig-spatial .igs-primary { background:linear-gradient(#f7e1b6,#e4c48d);color:#223331;border-color:#f8deb1;font-weight:750;min-width:154px; }
+.ig-spatial .igs-primary:hover { background:#ffebb9;color:#243b36; }
+@media(max-width:560px){.ig-spatial{gap:7px}.ig-spatial .igs-sliders{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}.ig-spatial .igs-slider input{height:26px;min-width:0}.ig-spatial .igs-button{min-height:40px;padding:6px 8px}.ig-spatial .igs-title h3{font-size:17px}.ig-spatial .igs-text{font-size:12px}.ig-spatial .igs-controls{padding:7px}.ig-spatial .igs-foot{position:sticky;bottom:0;padding:6px 0;background:#20393deb;z-index:1}.ig-spatial .igs-primary{flex:1}}
+@media(orientation:landscape) and (max-height:550px){.ig-spatial {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:6px 12px}.ig-spatial .igs-title,.ig-spatial .igs-text {grid-column:1/-1}.ig-spatial .igs-stage {grid-column:1;grid-row:3/6}.ig-spatial .igs-controls{grid-column:2;grid-row:3;gap:4px;padding:5px}.ig-spatial .igs-sliders {grid-template-columns:1fr;gap:2px}.ig-spatial .igs-slider {flex-wrap:nowrap}.ig-spatial .igs-row{gap:3px}.ig-spatial .igs-button {padding:5px 7px;min-height:34px;font-size:12px}.ig-spatial .igs-status,.ig-spatial .igs-foot {grid-column:2}.ig-spatial .igs-shot-body{max-height:90px;overflow:hidden}.ig-spatial .igs-fold-control {grid-template-columns:1fr;gap:3px}.ig-spatial .igs-fold-row{padding:3px}.ig-spatial .igs-text{font-size:11px}.ig-spatial .igs-stage{aspect-ratio:640/340}}
+
+.ig-spatial .igs-angle-label{font-size:12px;color:#d5c8a7}.ig-spatial .igs-row button[data-action=yaw],.ig-spatial .igs-row button[data-action=pitch]{min-width:37px}
+.ig-spatial .igs-stage {background-size:100% auto;background-position:50% 50%;background-repeat:no-repeat;}
+.ig-spatial .igs-quick {min-width:72px;padding:5px 8px;min-height:33px;}
+.ig-spatial .igs-title h3 {flex:1;min-width:140px;}
+.ig-spatial .igs-shot-body {height:clamp(70px,13vw,135px);display:flex;justify-content:center;align-items:center;}
+.ig-spatial .igs-shot-body svg {height:100%;width:auto;max-width:100%;}
+@media(max-width:560px){.ig-spatial .igs-title h3{flex:0 1 auto;min-width:0}.ig-spatial .igs-quick{margin-left:auto}.ig-spatial .igs-chip{font-size:10px;padding:4px 6px}.ig-spatial .igs-shot-body{height:82px}}
+@media(orientation:landscape) and (max-height:550px){.ig-spatial .igs-shot-body{height:66px}}
+/* Completion is available in the title and unobstructed footer; no sticky cover over controls. */
+@media(max-width:560px){.ig-spatial .igs-foot{position:static;background:transparent;padding:0;}}
+.ig-spatial button{touch-action:manipulation}
+/* Background crop matches the 672px image on the 640×340 snapshot canvas. */
+.ig-spatial .igs-stage{background-size:105% auto;background-position:50% 47.59036%}

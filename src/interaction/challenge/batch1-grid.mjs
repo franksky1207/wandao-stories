@@ -1,0 +1,939 @@
+/** C14/E15 and C05/E06. Named contracts, representative isolated prototypes.
+ * Pure authority accepts board state and player actions. M11 is offline only.
+ */
+import { createSession } from '../shared/session.mjs';
+const clone = x => structuredClone(x);
+const parseBits = rows => rows.join('').split('').map(c => c === '#' ? null : c === '1');
+const LAMP = {
+  'C14-1:22': {rows:3,cols:3,initial:parseBits(['111','000','111']),target:parseBits(['000','000','000']),locked:[],label:'銅棚苞石的暗陣',academy:'魔法學院',style:'arcane',light:'苞石亮',dark:'苞石暗',description:'老銅棚的紙圖試盤。相鄰兩次翻轉會互相抵銷，無須任何真實法術或材料。'},
+  'C14-1:39': {rows:3,cols:3,initial:parseBits(['000','101','000']),target:parseBits(['111','101','111']),locked:[],label:'空碟坪展扣',academy:'遺物學院',style:'relic',light:'展扣開',dark:'展扣閉',description:'讓留座展扣符合公開圖，中央座須維持原態；不是把所有展扣壓暗。'},
+  'C14-2:24': {rows:3,cols:3,initial:parseBits(['#10','010','000']),target:parseBits(['#00','011','001']),locked:[4],label:'真沒有的那一格',academy:'異界學院',style:'rift',light:'亮片顯現',dark:'亮片消隱',description:'左上格缺失，中央鎖片不能碰卻會受鄰格傳翻；比對公開的不規則亮片圖。'},
+  'C14-2:11': {rows:3,cols:3,initial:parseBits(['110','011','001']),target:parseBits(['000','010','000']),locked:[4],label:'留一盞燈給滷味店',academy:'生態學院',style:'grove',light:'生態燈亮',dark:'生態燈暗',description:'盤面完整，中央鎖住的棲地燈不能按，但仍需透過鄰燈調節成公開的唯一亮點。'},
+};
+const PIPES =
+{
+  "C05-1:04": {
+    "rows": 4,
+    "cols": 5,
+    "tiles": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "fixed": true,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      null,
+      null,
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": true,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      null,
+      null
+    ],
+    "terminals": [
+      {
+        "index": 5,
+        "dir": 3,
+        "layer": 0,
+        "kind": "source",
+        "owner": "A"
+      },
+      {
+        "index": 9,
+        "dir": 1,
+        "layer": 0,
+        "kind": "sink",
+        "owner": "A"
+      }
+    ]
+  },
+  "C05-1:35": {
+    "rows": 3,
+    "cols": 3,
+    "tiles": [
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "terminals": [
+      {
+        "index": 0,
+        "dir": 3,
+        "layer": 0,
+        "kind": "source",
+        "owner": "A"
+      },
+      {
+        "index": 8,
+        "dir": 1,
+        "layer": 0,
+        "kind": "sink",
+        "owner": "A"
+      }
+    ]
+  },
+  "C05-2:05": {
+    "rows": 5,
+    "cols": 5,
+    "tiles": [
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      null,
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      null,
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      null,
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      null,
+      null,
+      null
+    ],
+    "terminals": [
+      {
+        "index": 0,
+        "dir": 3,
+        "layer": 0,
+        "kind": "source",
+        "owner": "A"
+      },
+      {
+        "index": 10,
+        "dir": 3,
+        "layer": 0,
+        "kind": "sink",
+        "owner": "A"
+      },
+      {
+        "index": 4,
+        "dir": 1,
+        "layer": 0,
+        "kind": "source",
+        "owner": "B"
+      },
+      {
+        "index": 21,
+        "dir": 2,
+        "layer": 0,
+        "kind": "sink",
+        "owner": "B"
+      }
+    ]
+  },
+  "C05-2:31": {
+    "rows": 5,
+    "cols": 5,
+    "tiles": [
+      null,
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 1,
+            "ports": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      null,
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              2
+            ]
+          },
+          {
+            "layer": 1,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      null,
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 1,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              0,
+              2
+            ]
+          },
+          {
+            "layer": 1,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 0,
+            "ports": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      null,
+      null,
+      {
+        "fixed": false,
+        "channels": [
+          {
+            "layer": 1,
+            "ports": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      null,
+      null
+    ],
+    "terminals": [
+      {
+        "index": 5,
+        "dir": 3,
+        "layer": 0,
+        "kind": "source",
+        "owner": "A"
+      },
+      {
+        "index": 15,
+        "dir": 3,
+        "layer": 0,
+        "kind": "sink",
+        "owner": "A"
+      },
+      {
+        "index": 2,
+        "dir": 0,
+        "layer": 1,
+        "kind": "source",
+        "owner": "B"
+      },
+      {
+        "index": 22,
+        "dir": 2,
+        "layer": 1,
+        "kind": "sink",
+        "owner": "B"
+      }
+    ]
+  }
+};
+const PIPE_THEMES = {
+  'C05-1:04': {label:'木球繞回老板面前',academy:'空間學院',style:'space',description:'銅管主線與封裝方環共用一個起點；環不可孤立，即使自身沒有漏口也不算完成。兩枚固定銅件不得旋轉。',a:'木球導管'},
+  'C05-1:35': {label:'招牌和門接在一起',academy:'表演學院',style:'stage',description:'舞台的九件接管須成連續蛇路，讓招牌端接通入口；沒有固定件，仍須所有管件接入且零漏。',a:'舞台傳動'},
+  'C05-2:05': {label:'兩組不同的托石接點',academy:'大地學院',style:'earth',description:'兩組獨立石肋管路近鄰相貼，不能誤接；各源接自己的受端，盤面缺口不屬於管網。',a:'圓印石肋',b:'菱印石肋'},
+  'C05-2:31': {label:'餘值微光與通匯流雙線不混',academy:'經濟學院',style:'market',description:'兩個雙層立交管件的上下通路獨立。雙線只能在各自層級直行通過，不允許混流；旋轉會切換通路朝向。',a:'餘值微光',b:'通匯流'},
+};
+const fixtureMap = {...LAMP,...Object.fromEntries(Object.entries(PIPES).map(([key,value])=>[key,{...value,...PIPE_THEMES[key]}]))};
+export const listFixtures = () => Object.keys(fixtureMap);
+export const getFixture = key => {if(!fixtureMap[key])throw new RangeError('未實作此版本／學院原型');return clone(fixtureMap[key]);};
+export function neighbours(f,index){
+  const row=Math.floor(index/f.cols), col=index%f.cols;
+  return [index,row>0?index-f.cols:-1,col+1<f.cols?index+1:-1,row+1<f.rows?index+f.cols:-1,col>0?index-1:-1].filter(i=>i>=0);
+}
+export function flipLamp(f,cells,index){
+  if(!Number.isInteger(index)||index<0||index>=cells.length||cells[index]===null||f.locked.includes(index))return cells;
+  const result=[...cells];
+  for(const i of neighbours(f,index)){if(result[i]!==null)result[i]=!result[i];}
+  return result;
+}
+export const lampSuccess=(f,cells)=>cells.length===f.target.length&&cells.every((x,i)=>x===f.target[i]);
+export function rotatePipe(tiles,index){
+  if(!Number.isInteger(index)||index<0||index>=tiles.length||!tiles[index]||tiles[index].fixed)return tiles;
+  const result=[...tiles];
+  result[index]={...tiles[index],channels:tiles[index].channels.map(ch=>({...ch,ports:ch.ports.map(d=>(d+1)%4).sort()}))};
+  return result;
+}
+const D=[[-1,0],[0,1],[1,0],[0,-1]];
+export function evaluatePipe(f,tiles){
+  const graph=new Map(), ports=new Map(), leaks=[], terminalLinks=new Map(), connected=new Map();
+  const terminalByPort=new Map(f.terminals.map(t=>[`${t.index}:${t.dir}:${t.layer}`,t]));
+  for (let i=0;i<tiles.length;i++) {
+    const tile=tiles[i]; if(!tile)continue;
+    tile.channels.forEach((ch,k)=>{
+      let node=`${i}:${k}`; graph.set(node,new Set()); connected.set(node,new Set());
+      for(const dir of ch.ports){ports.set(`${i}:${dir}:${ch.layer}`,node);}
+    });
+  }
+  for (let i=0;i<tiles.length;i++){
+    const tile=tiles[i]; if(!tile)continue;
+    tile.channels.forEach((ch,k)=>{
+      const node=`${i}:${k}`,r=Math.floor(i/f.cols),c=i%f.cols;
+      for(const dir of ch.ports){
+        const key=`${i}:${dir}:${ch.layer}`;
+        const term=terminalByPort.get(key);
+        if(term){terminalLinks.set(term,node);continue;}
+        const [dr,dc]=D[dir],nr=r+dr,nc=c+dc;
+        const next=nr>=0&&nr<f.rows&&nc>=0&&nc<f.cols?ports.get(`${nr*f.cols+nc}:${(dir+2)%4}:${ch.layer}`):null;
+        if(next){graph.get(node).add(next);graph.get(next).add(node);}
+        else leaks.push({index:i,channel:k,dir,layer:ch.layer});
+      }
+    });
+  }
+  const missing=f.terminals.filter(t=>!terminalLinks.has(t));
+  for(const source of f.terminals.filter(t=>t.kind==='source')){
+    const start=terminalLinks.get(source); if(!start)continue;
+    const queue=[start], visited=new Set([start]);
+    while(queue.length){
+      const n=queue.pop();connected.get(n).add(source.owner);
+      for(const x of graph.get(n)){if(!visited.has(x)){visited.add(x);queue.push(x);}}
+    }
+  }
+  let reached=0, mixed=0, disconnected=0;
+  const owners={}; for(const [node,labels] of connected){
+    owners[node]=[...labels]; if(labels.size===0)disconnected++; if(labels.size>1)mixed++;
+  }
+  for(const terminal of f.terminals.filter(t=>t.kind==='sink')){
+    const links=connected.get(terminalLinks.get(terminal));
+    if(links?.size===1&&links.has(terminal.owner))reached++;
+  }
+  const required=f.terminals.filter(t=>t.kind==='sink').length;
+  return {success:leaks.length===0&&missing.length===0&&mixed===0&&disconnected===0&&reached===required&&graph.size>0,
+    leaks,missing,owners,mixed,disconnected,reached,required,nodeCount:graph.size,connectedCount:graph.size-disconnected};
+}
+export function createGridPrototype(key){
+  const f=getFixture(key),lamp=key.startsWith('C14');
+  return {
+    kind:lamp?'lamp':'pipe',canPause:true,
+    initial:()=>({key,fixture:f,cells:lamp?clone(f.initial):null,tiles:lamp?null:clone(f.tiles),moves:0,result:null}),
+    reduce(s,a){
+      if(a.type!=='tile')return s;
+      const next=lamp?flipLamp(f,s.cells,a.index):rotatePipe(s.tiles,a.index);
+      if(next===(lamp?s.cells:s.tiles))return s;
+      const success=lamp?lampSuccess(f,next):evaluatePipe(f,next).success;
+      return {...s,[lamp?'cells':'tiles']:next,moves:s.moves+1,...(success?{status:'complete',result:{success:true}}:{})};
+    },
+  };
+}
+const h = s => String(s).replace(/[&<>"']/g, x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const lampShapes={
+  arcane:'<path d="M50 10 75 50 50 90 25 50Z" class="ig-gem"/><path d="M50 10v80M25 50h50" class="ig-detail"/><circle cx="50" cy="50" r="11" class="ig-flame"/>',
+  relic:'<path d="M22 28h56l10 22-10 22H22L12 50Z" class="ig-gem"/><path d="M25 42h50M25 58h50M38 28v44M62 28v44" class="ig-detail"/><path d="M48 31 64 50 48 69 35 50Z" class="ig-flame"/>',
+  rift:'<path d="M17 42 42 12 82 26 85 72 40 88Z" class="ig-gem"/><path d="M42 12 51 44 85 72M17 42l34 2 31-18M40 88l11-44" class="ig-detail"/><path d="M51 31v26M39 44h24" class="ig-flame"/>',
+  grove:'<path d="M50 85C18 69 24 18 75 20 87 65 67 85 50 85Z" class="ig-gem"/><path d="M50 85 75 20M37 48l19 9 20-13M44 67l12-2" class="ig-detail"/><path d="M53 44c-12 10-5 26 3 24 8-4 8-17-3-24Z" class="ig-flame"/>',
+};
+function lampSvg(f,value,locked,small=false){
+  if(value===null)return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 80 80M80 20 20 80" class="ig-void"/></svg>';
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 93 50 50 97 7 50Z" class="ig-rune-ring"/>${lampShapes[f.style]}<path d="M18 80h64M30 85h40" class="ig-base"/>${locked?'<g class="ig-lock"><rect x="73" y="73" width="23" height="19" rx="3"/><path d="M78 73v-5a6 6 0 0 1 12 0v5"/></g>':''}${small?'':`<text x="50" y="96" class="ig-state-label">${h(value?'亮':'暗')}</text>`}</svg>`;
+}
+const XY=[[50,0],[100,50],[50,100],[0,50]],DIR=['上','右','下','左'];
+function pipeSvg(f,tile,i,ev){
+  if(!tile)return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 80 80 20" class="ig-void"/></svg>';
+  let markup='<svg viewBox="0 0 100 100" aria-hidden="true">';
+  // Higher layer overpass gets rim shadow and overlays the lower channel at center.
+  const sorted=tile.channels.map((ch,k)=>({ch,k})).sort((a,b)=>a.ch.layer-b.ch.layer);
+  for(const {ch,k} of sorted){
+    const owners=ev.owners[`${i}:${k}`]??[];
+    const owner=owners.length>1?'mixed':owners[0]??'dead';
+    const d=ch.ports.map(p=>`M50 50L${XY[p][0]} ${XY[p][1]}`).join(' ');
+    const bridge=tile.channels.length>1;
+    const angle=ch.ports.includes(0)?90:0;
+    if(bridge&&ch.layer)markup+=`<rect x="21" y="33" width="58" height="34" rx="7" class="ig-bridge-shadow" transform="rotate(${angle} 50 50)"/>`;
+    markup+=`<g class="ig-channel ${owner} ${ch.layer?'upper':'lower'}"><path d="${d}" class="ig-pipe-rim"/><path d="${d}" class="ig-pipe-metal"/><path d="${d}" class="ig-pipe-flow"/>${bridge?'':'<circle cx="50" cy="50" r="11" class="ig-pipe-joint"/>'}${ch.ports.map(p=>{const [x,y]=XY[p];return `<circle cx="${x}" cy="${y}" r="6" class="ig-port"/>`;}).join('')}</g>`;
+    if(bridge&&ch.layer)markup+=`<g transform="rotate(${angle} 50 50)" class="ig-bridge-rails"><path d="M24 36H76M24 64H76M30 35V65M70 35V65"/><path d="M35 31L30 36 35 41M65 59l5 5-5 5"/></g>`;
+  }
+  for(const leak of ev.leaks.filter(l=>l.index===i)){
+    let [x,y]=XY[leak.dir];x=Math.min(90,Math.max(10,x));y=Math.min(90,Math.max(10,y));
+    markup+=`<g class="ig-leak"><circle cx="${x}" cy="${y}" r="10"/><path d="M${x-4} ${y-4}l8 8M${x+4} ${y-4}l-8 8"/></g>`;
+  }
+  for(const term of f.terminals.filter(t=>t.index===i)){
+    const [px,py]=XY[term.dir],x=50+(px-50)*.72,y=50+(py-50)*.72;
+    markup+=`<g class="ig-terminal ${term.owner}">${term.owner==='A'?`<circle cx="${x}" cy="${y}" r="13"/>`:`<path d="M${x} ${y-14}l14 14-14 14-14-14Z"/>`}<text x="${x}" y="${y+4}">${term.kind==='source'?'源':'端'}</text></g>`;
+  }
+  if(tile.fixed)markup+='<g class="ig-lock"><rect x="73" y="73" width="23" height="19" rx="3"/><path d="M78 73v-5a6 6 0 0 1 12 0v5"/></g>';
+  return markup+'</svg>';
+}
+function mountGrid(gameId,{container,versionId,academyId,onResult=()=>{},playSound=()=>{},onReset=()=>{}}){
+  const key=`${versionId}:${academyId}`,f=getFixture(key),lamp=gameId==='C14';
+  if(!versionId.startsWith(gameId+'-'))throw new RangeError('玩法與具名版本不符');
+  let announced=false;
+  const el=document.createElement('section');
+  el.className=`ig-grid ig-${f.style}`;
+  el.innerHTML=`<header class="ig-head"><div class="ig-caption"><span>${h(f.academy)}｜挑戰型</span><h3>${h(f.label)}</h3></div><span class="ig-version">${h(versionId)}</span></header>
+    <p class="ig-description">${h(f.description)}</p>
+    <div class="ig-rules"><strong>成功條件</strong>　${lamp?'將所有存在的格子調成右側／下方公開目標；按一格翻轉自身及上下左右存在的格子。鎖格不能按、仍受鄰格翻轉；真缺格不算也不傳翻。':'點擊管件順時針旋轉 90°；所有有效通路須連到對應源端、零漏口、零混流。固定件不可轉，格內雙層通路互相獨立。'}</div>
+    <div class="ig-stats" aria-live="polite"><span data-stat="moves"></span><span data-stat="progress"></span></div>
+    <div class="ig-play ${lamp?'ig-lamp-play':'ig-pipe-play'}">
+      <div class="ig-current"><h4>${lamp?'操作燈陣':'旋轉管件'}</h4><div class="ig-board" style="--cols:${f.cols};--rows:${f.rows}"></div></div>
+      ${lamp?`<aside class="ig-target"><h4>公開目標</h4><div class="ig-goal" style="--cols:${f.cols}">${f.target.map((v,i)=>`<div class="ig-mini ${v===null?'void':v?'lit':'dark'}" title="${v===null?'缺格':v?'亮':'暗'}">${lampSvg(f,v,f.locked.includes(i),true)}</div>`).join('')}</div><p>同時比對形狀、明暗與鎖符。此圖只是公開目標，不提供解法。</p></aside>`:`<aside class="ig-legend"><h4>源端及通流</h4><span class="ig-tag"><b>●</b> ${h(f.a)}（A 圓印）</span>${f.b?`<span class="ig-tag"><b>◆</b> ${h(f.b)}（B 菱印）</span>`:''}<span class="ig-tag">⊗ 漏口　🔒 固定件</span><span class="ig-tag">暗線＝未連源　紅線＝混流</span>${f.style==='market'?'<span class="ig-tag">雙護欄跨橋＝獨立立交，勿當四通交點</span>':''}</aside>`}
+      <div class="ig-overlay" hidden><strong>已暫停</strong><p>切背景及失焦時隱藏盤面。</p><button type="button" data-action="resume">繼續</button></div>
+    </div>
+    <div class="ig-controls"><button type="button" data-action="pause">暫停</button><button type="button" data-action="reset">免費重置</button></div>
+    <p class="ig-status" role="status">按任一可操作格開始；不限時間、不限操作次數。</p>`;
+  container.replaceChildren(el);
+  const board=el.querySelector('.ig-board'),status=el.querySelector('.ig-status');
+  const initial=lamp?f.initial:f.tiles;
+  const buttons=initial.map((v,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='ig-cell';b.dataset.index=i;
+    if(v===null){b.classList.add('void');b.disabled=true;}
+    board.append(b);return b;
+  });
+  function render(s){
+    if(s.status==='idle')return;
+    const ev=lamp?null:evaluatePipe(f,s.tiles);
+    el.querySelector('[data-stat="moves"]').textContent=`操作 ${s.moves} 次`;
+    el.querySelector('[data-stat="progress"]').textContent=lamp?`吻合 ${s.cells.filter((x,i)=>x!==null&&x===f.target[i]).length} / ${f.target.filter(x=>x!==null).length}`:`接源 ${ev.connectedCount}/${ev.nodeCount} • 漏口 ${ev.leaks.length+ev.missing.length} • 混流 ${ev.mixed} • 受端 ${ev.reached}/${ev.required}`;
+    el.querySelector('.ig-overlay').hidden=!s.paused;
+    el.querySelector('.ig-play').classList.toggle('paused',s.paused);
+    for(let i=0;i<buttons.length;i++){
+      const b=buttons[i],r=Math.floor(i/f.cols)+1,c=i%f.cols+1,v=lamp?s.cells[i]:s.tiles[i];
+      const fixed=lamp?f.locked.includes(i):!!v?.fixed;
+      b.className=`ig-cell ${v===null?'void':lamp?(v?'lit':'dark'):'pipe'}${fixed?' fixed':''}`;
+      b.setAttribute('aria-disabled',String(fixed||v===null||s.status==='complete'||s.paused));
+      b.disabled=v===null||s.status==='complete'||s.paused;
+      b.setAttribute('aria-label',`第${r}列第${c}格 ${v===null?'缺格':lamp?(v?f.light:f.dark):v.channels.map(ch=>`${ch.layer?'上層':'下層'} ${ch.ports.map(d=>DIR[d]).join('、')}`).join('；')}${fixed?' 固定不可操作':''}`);
+      b.innerHTML=lamp?lampSvg(f,v,fixed):pipeSvg(f,v,i,ev);
+    }
+    el.querySelector('[data-action="pause"]').disabled=s.paused||s.status==='complete';
+    if(s.status==='complete'){
+      status.textContent='成功！客觀盤面條件已全部達成。';
+      el.classList.add('success');
+      if(!announced){announced=true;onResult({success:true,gameId,versionId,academyId,moves:s.moves});playSound('success');}
+    }else if(s.paused)status.textContent='已暫停，恢復後可直接繼續原盤。';
+    else if(!lamp&&ev.mixed)status.textContent='混流警報：兩個源端不能接在同一通路。';
+    else status.textContent='不限時間、不限操作次數；可免費重置回相同盤面。';
+  }
+  const session=createSession({prototype:createGridPrototype(key),context:{gameplayId:gameId,versionId,academyId,fixtureId:key},onChange:render});
+  session.listen(el,'click',event=>{
+    const b=event.target.closest('button');if(!b||!el.contains(b))return;
+    if(b.dataset.index!==undefined){
+      if(b.getAttribute('aria-disabled')==='true'){if(!session.getState().paused)status.textContent='此格不存在或已鎖定，不能直接操作。';return;}
+      if(session.dispatch({type:'tile',index:Number(b.dataset.index)}))playSound('interaction');
+      return;
+    }
+    if(b.dataset.action==='pause')session.pause();
+    if(b.dataset.action==='resume')session.resume();
+    if(b.dataset.action==='reset')reset();
+  });
+  session.start();session.bindFocus(document,window);
+  function reset(){onReset();announced=false;el.classList.remove('success');session.reset();}
+  return {dispose(){session.leave();el.remove();},reset,getState:session.getState};
+}
+const entries=(gameId,name,versions)=>({id:gameId,name,versions:versions.map(([id,name,academies])=>({id,name,themes:academies.map(academyId=>({academyId,label:fixtureMap[`${id}:${academyId}`].label}))})),mount:options=>mountGrid(gameId,options)});
+export const games=[
+  entries('C14','燈陣翻轉',[['C14-1','基礎異目標',['22','39']],['C14-2','鎖與洞拓撲',['24','11']]]),
+  entries('C05','旋轉管路',[['C05-1','一網含支路',['04','35']],['C05-2','獨立雙網/立交',['05','31']]]),
+];

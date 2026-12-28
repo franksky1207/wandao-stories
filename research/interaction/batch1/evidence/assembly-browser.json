@@ -1,0 +1,2024 @@
+{
+  "browser": "143.0.7499.0",
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "name": "portrait",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "landscape",
+      "width": 844,
+      "height": 390
+    }
+  ],
+  "observations": [
+    {
+      "view": "portrait",
+      "kind": "dragon",
+      "stage": {
+        "width": 374,
+        "height": 164.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "drive": "wing"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wing",
+          "dx": 100,
+          "dy": -45,
+          "swing": 5
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "drive": "wing"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wing",
+          "dx": 100,
+          "dy": -45,
+          "swing": 5
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "portrait",
+      "kind": "vase",
+      "stage": {
+        "width": 374,
+        "height": 164.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "drive": "wheel",
+          "stem": "high"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wheel",
+          "dx": 170,
+          "dy": 0,
+          "swing": 6,
+          "height": 1.22
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "drive": "wheel",
+          "stem": "high"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wheel",
+          "dx": 170,
+          "dy": 0,
+          "swing": 6,
+          "height": 1.22
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "portrait",
+      "kind": "door",
+      "stage": {
+        "width": 374,
+        "height": 164.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "hinge": "deep",
+          "strike": "brass",
+          "pad": "thick"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "door",
+          "angle": 50,
+          "amplitude": 2,
+          "decay": 3,
+          "limit": 100
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "hinge": "deep",
+          "strike": "brass",
+          "pad": "thick"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "door",
+          "angle": 50,
+          "amplitude": 2,
+          "decay": 3,
+          "limit": 100
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "portrait",
+      "kind": "parade",
+      "stage": {
+        "width": 374,
+        "height": 164.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 2,
+          "holder": 0,
+          "pose": [
+            1,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 1,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "兔子拋紙花，儀隊跟隨！"
+          ]
+        },
+        "plan": [
+          [
+            "take:0"
+          ],
+          [
+            "confetti:0"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 2,
+          "track": 0
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 3,
+          "holder": 0,
+          "pose": [
+            1,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 1,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "take:0"
+          ],
+          [
+            "confetti:0"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 3,
+          "track": 0
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "portrait",
+      "kind": "puppet",
+      "stage": {
+        "width": 374,
+        "height": 164.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 3,
+          "holder": 2,
+          "pose": [
+            1,
+            0,
+            -1
+          ],
+          "cover": true,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "中央有框，改由側邊穿幕。"
+          ]
+        },
+        "plan": [
+          [
+            "take:2"
+          ],
+          [
+            "open:0"
+          ],
+          [
+            "hide:2"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 3,
+          "track": 0
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 4,
+          "holder": 2,
+          "pose": [
+            1,
+            0,
+            -1
+          ],
+          "cover": true,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "take:2"
+          ],
+          [
+            "open:0"
+          ],
+          [
+            "hide:2"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 4,
+          "track": 0
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "landscape",
+      "kind": "dragon",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "drive": "wing"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wing",
+          "dx": 100,
+          "dy": -45,
+          "swing": 5
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "drive": "wing"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wing",
+          "dx": 100,
+          "dy": -45,
+          "swing": 5
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "landscape",
+      "kind": "vase",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "drive": "wheel",
+          "stem": "high"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wheel",
+          "dx": 170,
+          "dy": 0,
+          "swing": 6,
+          "height": 1.22
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "drive": "wheel",
+          "stem": "high"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wheel",
+          "dx": 170,
+          "dy": 0,
+          "swing": 6,
+          "height": 1.22
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "landscape",
+      "kind": "door",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "hinge": "deep",
+          "strike": "brass",
+          "pad": "thick"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "door",
+          "angle": 50,
+          "amplitude": 2,
+          "decay": 3,
+          "limit": 100
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "hinge": "deep",
+          "strike": "brass",
+          "pad": "thick"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "door",
+          "angle": 50,
+          "amplitude": 2,
+          "decay": 3,
+          "limit": 100
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "landscape",
+      "kind": "parade",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 2,
+          "holder": 0,
+          "pose": [
+            1,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 1,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "兔子拋紙花，儀隊跟隨！"
+          ]
+        },
+        "plan": [
+          [
+            "take:0"
+          ],
+          [
+            "confetti:0"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 2,
+          "track": 0
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 3,
+          "holder": 0,
+          "pose": [
+            1,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 1,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "take:0"
+          ],
+          [
+            "confetti:0"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 3,
+          "track": 0
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "landscape",
+      "kind": "puppet",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 3,
+          "holder": 2,
+          "pose": [
+            1,
+            0,
+            -1
+          ],
+          "cover": true,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "中央有框，改由側邊穿幕。"
+          ]
+        },
+        "plan": [
+          [
+            "take:2"
+          ],
+          [
+            "open:0"
+          ],
+          [
+            "hide:2"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 3,
+          "track": 0
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 4,
+          "holder": 2,
+          "pose": [
+            1,
+            0,
+            -1
+          ],
+          "cover": true,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "take:2"
+          ],
+          [
+            "open:0"
+          ],
+          [
+            "hide:2"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 4,
+          "track": 0
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "portrait",
+      "kind": "umbrella",
+      "stage": {
+        "width": 374,
+        "height": 164.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 1,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            1,
+            0,
+            0
+          ],
+          "notes": [
+            "左側傘手調整紅傘。",
+            "右側傘手這拍未轉傘（左軌已動同一把）。"
+          ]
+        },
+        "plan": [
+          [
+            "turn:0:1",
+            "turn:0:-1"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 1,
+          "track": 1
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 2,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            1,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "turn:0:1",
+            "turn:0:-1"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 2,
+          "track": 1
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "landscape",
+      "kind": "umbrella",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 1,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            1,
+            0,
+            0
+          ],
+          "notes": [
+            "左側傘手調整紅傘。",
+            "右側傘手這拍未轉傘（左軌已動同一把）。"
+          ]
+        },
+        "plan": [
+          [
+            "turn:0:1",
+            "turn:0:-1"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 1,
+          "track": 1
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 2,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            1,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "turn:0:1",
+            "turn:0:-1"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 2,
+          "track": 1
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "desktop",
+      "kind": "dragon",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "drive": "wing"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wing",
+          "dx": 100,
+          "dy": -45,
+          "swing": 5
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "drive": "wing"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wing",
+          "dx": 100,
+          "dy": -45,
+          "swing": 5
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "desktop",
+      "kind": "vase",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "drive": "wheel",
+          "stem": "high"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wheel",
+          "dx": 170,
+          "dy": 0,
+          "swing": 6,
+          "height": 1.22
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "drive": "wheel",
+          "stem": "high"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "wheel",
+          "dx": 170,
+          "dy": 0,
+          "swing": 6,
+          "height": 1.22
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "desktop",
+      "kind": "camera",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "adapter": "ring",
+          "hood": "tilt"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "light",
+          "offset": 0,
+          "blocked": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "visible": 2
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "adapter": "ring",
+          "hood": "tilt"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "light",
+          "offset": 0,
+          "blocked": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "visible": 2
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "desktop",
+      "kind": "door",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "hinge": "deep",
+          "strike": "brass",
+          "pad": "thick"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "door",
+          "angle": 50,
+          "amplitude": 2,
+          "decay": 3,
+          "limit": 100
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "hinge": "deep",
+          "strike": "brass",
+          "pad": "thick"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "door",
+          "angle": 50,
+          "amplitude": 2,
+          "decay": 3,
+          "limit": 100
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "desktop",
+      "kind": "parade",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 2,
+          "holder": 0,
+          "pose": [
+            1,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 1,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "兔子拋紙花，儀隊跟隨！"
+          ]
+        },
+        "plan": [
+          [
+            "take:0"
+          ],
+          [
+            "confetti:0"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 2,
+          "track": 0
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 3,
+          "holder": 0,
+          "pose": [
+            1,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 1,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "take:0"
+          ],
+          [
+            "confetti:0"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 3,
+          "track": 0
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "desktop",
+      "kind": "puppet",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 3,
+          "holder": 2,
+          "pose": [
+            1,
+            0,
+            -1
+          ],
+          "cover": true,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "中央有框，改由側邊穿幕。"
+          ]
+        },
+        "plan": [
+          [
+            "take:2"
+          ],
+          [
+            "open:0"
+          ],
+          [
+            "hide:2"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 3,
+          "track": 0
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 4,
+          "holder": 2,
+          "pose": [
+            1,
+            0,
+            -1
+          ],
+          "cover": true,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "take:2"
+          ],
+          [
+            "open:0"
+          ],
+          [
+            "hide:2"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 4,
+          "track": 0
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "desktop",
+      "kind": "tea",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 3,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": 0,
+          "cup": 1,
+          "sips": 1,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "先行影子把杯交給另一軌。",
+            "遲到本尊喝了一口。"
+          ]
+        },
+        "plan": [
+          [
+            "sit",
+            "sit"
+          ],
+          [
+            "tea",
+            "tea"
+          ],
+          [
+            "offer",
+            "drink"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 3,
+          "track": 1
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 4,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": 0,
+          "cup": 1,
+          "sips": 1,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "sit",
+            "sit"
+          ],
+          [
+            "tea",
+            "tea"
+          ],
+          [
+            "offer",
+            "drink"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 4,
+          "track": 1
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "desktop",
+      "kind": "umbrella",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 1,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            1,
+            0,
+            0
+          ],
+          "notes": [
+            "左側傘手調整紅傘。",
+            "右側傘手這拍未轉傘（左軌已動同一把）。"
+          ]
+        },
+        "plan": [
+          [
+            "turn:0:1",
+            "turn:0:-1"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 1,
+          "track": 1
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 2,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": null,
+          "cup": null,
+          "sips": 0,
+          "confetti": 0,
+          "umbrella": [
+            1,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "turn:0:1",
+            "turn:0:-1"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 2,
+          "track": 1
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "portrait",
+      "kind": "camera",
+      "stage": {
+        "width": 374,
+        "height": 164.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "adapter": "ring",
+          "hood": "tilt"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "light",
+          "offset": 0,
+          "blocked": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "visible": 2
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "adapter": "ring",
+          "hood": "tilt"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "light",
+          "offset": 0,
+          "blocked": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "visible": 2
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "portrait",
+      "kind": "tea",
+      "stage": {
+        "width": 374,
+        "height": 164.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 3,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": 0,
+          "cup": 1,
+          "sips": 1,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "先行影子把杯交給另一軌。",
+            "遲到本尊喝了一口。"
+          ]
+        },
+        "plan": [
+          [
+            "sit",
+            "sit"
+          ],
+          [
+            "tea",
+            "tea"
+          ],
+          [
+            "offer",
+            "drink"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 3,
+          "track": 1
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 4,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": 0,
+          "cup": 1,
+          "sips": 1,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "sit",
+            "sit"
+          ],
+          [
+            "tea",
+            "tea"
+          ],
+          [
+            "offer",
+            "drink"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 4,
+          "track": 1
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "landscape",
+      "kind": "camera",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "parts": {
+          "adapter": "ring",
+          "hood": "tilt"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "light",
+          "offset": 0,
+          "blocked": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "visible": 2
+        },
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "parts": {
+          "adapter": "ring",
+          "hood": "tilt"
+        },
+        "control": 50,
+        "probe": {
+          "mode": "light",
+          "offset": 0,
+          "blocked": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "visible": 2
+        },
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    },
+    {
+      "view": "landscape",
+      "kind": "tea",
+      "stage": {
+        "width": 790,
+        "height": 346.75
+      },
+      "zeroAndMidCompletion": true,
+      "mid": {
+        "state": {
+          "beat": 3,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": 0,
+          "cup": 1,
+          "sips": 1,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "先行影子把杯交給另一軌。",
+            "遲到本尊喝了一口。"
+          ]
+        },
+        "plan": [
+          [
+            "sit",
+            "sit"
+          ],
+          [
+            "tea",
+            "tea"
+          ],
+          [
+            "offer",
+            "drink"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 3,
+          "track": 1
+        },
+        "playing": false,
+        "finished": false,
+        "disposed": false
+      },
+      "after": {
+        "state": {
+          "beat": 4,
+          "holder": null,
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "cover": false,
+          "seat": 0,
+          "cup": 1,
+          "sips": 1,
+          "confetti": 0,
+          "umbrella": [
+            0,
+            0,
+            0
+          ],
+          "notes": [
+            "這一拍保留既有狀態。"
+          ]
+        },
+        "plan": [
+          [
+            "sit",
+            "sit"
+          ],
+          [
+            "tea",
+            "tea"
+          ],
+          [
+            "offer",
+            "drink"
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "selection": {
+          "beat": 4,
+          "track": 1
+        },
+        "playing": false,
+        "finished": true,
+        "disposed": false
+      },
+      "overflow": false,
+      "disposal": true
+    }
+  ],
+  "errors": [],
+  "localizedVisualFixRechecks": 6,
+  "academySceneRechecks": 12,
+  "footerRechecks": 12,
+  "resetCallbackRechecks": [
+    {
+      "id": "P04",
+      "initialResetCalls": 0,
+      "resetCalls": 1,
+      "finishedAfterReset": false,
+      "completeBeforeDetailedControls": true,
+      "disposeDidNotReset": true
+    },
+    {
+      "id": "P05",
+      "initialResetCalls": 0,
+      "resetCalls": 1,
+      "finishedAfterReset": false,
+      "completeBeforeDetailedControls": true,
+      "disposeDidNotReset": true
+    }
+  ]
+}
