@@ -1,0 +1,191 @@
+{
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "viewport": "desktop",
+      "key": "C68-1:04",
+      "touch": false,
+      "actions": 7,
+      "success": true,
+      "pauseResume": true,
+      "failure": true,
+      "refusal": true,
+      "retry": true,
+      "dispose": true,
+      "boardWidth": 360,
+      "boardHeight": 360,
+      "final": {
+        "status": "complete",
+        "p": [
+          2,
+          0
+        ],
+        "steps": 0,
+        "probes": 0,
+        "logs": [
+          {
+            "kind": "distance",
+            "p": [
+              0,
+              0
+            ],
+            "value": 2
+          },
+          {
+            "kind": "distance",
+            "p": [
+              0,
+              1
+            ],
+            "value": 3
+          }
+        ],
+        "collected": [
+          "B"
+        ],
+        "unique": true,
+        "last": {
+          "accepted": true,
+          "text": "已在當地取回 B 印記。"
+        },
+        "result": {
+          "success": true,
+          "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+        },
+        "moves": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C68",
+          "versionId": "C68-1",
+          "academyId": "04",
+          "fixtureId": "test-only"
+        },
+        "sessionId": 2,
+        "elapsedMs": 1119.199999999255
+      }
+    },
+    {
+      "viewport": "desktop",
+      "key": "C68-2:20",
+      "touch": false,
+      "actions": 11,
+      "success": true,
+      "pauseResume": true,
+      "failure": true,
+      "refusal": true,
+      "retry": true,
+      "dispose": true,
+      "boardWidth": 360,
+      "boardHeight": 273,
+      "final": {
+        "status": "complete",
+        "p": [
+          3,
+          0
+        ],
+        "steps": 0,
+        "probes": 0,
+        "logs": [
+          {
+            "kind": "scan",
+            "p": [
+              1,
+              1
+            ],
+            "station": "W",
+            "value": 1
+          },
+          {
+            "kind": "scan",
+            "p": [
+              1,
+              2
+            ],
+            "station": "S",
+            "value": 0
+          }
+        ],
+        "collected": [
+          "A",
+          "B"
+        ],
+        "unique": true,
+        "last": {
+          "accepted": true,
+          "text": "已在當地取回 B 印記。"
+        },
+        "result": {
+          "success": true,
+          "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+        },
+        "moves": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C68",
+          "versionId": "C68-2",
+          "academyId": "20",
+          "fixtureId": "test-only"
+        },
+        "sessionId": 5,
+        "elapsedMs": 1377.9000000003725
+      }
+    }
+  ],
+  "errors": []
+}

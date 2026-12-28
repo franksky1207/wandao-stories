@@ -1,0 +1,2916 @@
+[
+  {
+    "key": "C33-1:06",
+    "path": [
+      {
+        "type": "shape",
+        "id": "file"
+      },
+      {
+        "type": "move",
+        "id": "right"
+      },
+      {
+        "type": "move",
+        "id": "right"
+      },
+      {
+        "type": "move",
+        "id": "right"
+      },
+      {
+        "type": "move",
+        "id": "right"
+      },
+      {
+        "type": "move",
+        "id": "right"
+      },
+      {
+        "type": "shape",
+        "id": "wide"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "leader": [
+        7,
+        2
+      ],
+      "members": [
+        [
+          7,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "shape": "wide",
+      "moves": 5,
+      "last": {
+        "accepted": true,
+        "text": "兩後方成員依序走到兩側，展開扇形。"
+      },
+      "result": {
+        "success": true,
+        "reason": "三位成員皆通過窄道，並在接收區展回扇形。"
+      },
+      "trace": [
+        {
+          "type": "shape",
+          "steps": [
+            {
+              "member": 1,
+              "from": [
+                1,
+                1
+              ],
+              "to": [
+                1,
+                2
+              ]
+            },
+            {
+              "member": 2,
+              "from": [
+                1,
+                3
+              ],
+              "to": [
+                0,
+                3
+              ]
+            },
+            {
+              "member": 2,
+              "from": [
+                0,
+                3
+              ],
+              "to": [
+                0,
+                2
+              ]
+            }
+          ],
+          "members": [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              5,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              6,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              7,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "shape",
+          "steps": [
+            {
+              "member": 2,
+              "from": [
+                5,
+                2
+              ],
+              "to": [
+                5,
+                3
+              ]
+            },
+            {
+              "member": 2,
+              "from": [
+                5,
+                3
+              ],
+              "to": [
+                6,
+                3
+              ]
+            },
+            {
+              "member": 1,
+              "from": [
+                6,
+                2
+              ],
+              "to": [
+                6,
+                1
+              ]
+            }
+          ],
+          "members": [
+            [
+              7,
+              2
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "C33-1:10",
+    "path": [
+      {
+        "type": "shape",
+        "id": "file"
+      },
+      {
+        "type": "move",
+        "id": "up"
+      },
+      {
+        "type": "move",
+        "id": "up"
+      },
+      {
+        "type": "move",
+        "id": "up"
+      },
+      {
+        "type": "move",
+        "id": "up"
+      },
+      {
+        "type": "move",
+        "id": "up"
+      },
+      {
+        "type": "shape",
+        "id": "wide"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "leader": [
+        2,
+        0
+      ],
+      "members": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "shape": "wide",
+      "moves": 5,
+      "last": {
+        "accepted": true,
+        "text": "兩後方成員依序走到兩側，展開扇形。"
+      },
+      "result": {
+        "success": true,
+        "reason": "三位成員皆通過窄道，並在接收區展回扇形。"
+      },
+      "trace": [
+        {
+          "type": "shape",
+          "steps": [
+            {
+              "member": 1,
+              "from": [
+                1,
+                6
+              ],
+              "to": [
+                2,
+                6
+              ]
+            },
+            {
+              "member": 2,
+              "from": [
+                3,
+                6
+              ],
+              "to": [
+                3,
+                7
+              ]
+            },
+            {
+              "member": 2,
+              "from": [
+                3,
+                7
+              ],
+              "to": [
+                2,
+                7
+              ]
+            }
+          ],
+          "members": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "type": "move",
+          "members": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "type": "shape",
+          "steps": [
+            {
+              "member": 2,
+              "from": [
+                2,
+                2
+              ],
+              "to": [
+                3,
+                2
+              ]
+            },
+            {
+              "member": 2,
+              "from": [
+                3,
+                2
+              ],
+              "to": [
+                3,
+                1
+              ]
+            },
+            {
+              "member": 1,
+              "from": [
+                2,
+                1
+              ],
+              "to": [
+                1,
+                1
+              ]
+            }
+          ],
+          "members": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "C33-2:06",
+    "path": [
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "gate",
+        "id": "lower"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "gate",
+        "id": "upper"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "gate",
+        "id": "lower"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "gate",
+        "id": "upper"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "agents": [
+        {
+          "id": "A",
+          "type": "both",
+          "status": "received",
+          "p": [
+            6,
+            5
+          ],
+          "route": "lower",
+          "index": 4
+        },
+        {
+          "id": "B",
+          "type": "upper",
+          "status": "received",
+          "p": [
+            5,
+            1
+          ],
+          "route": "upper",
+          "index": 3
+        },
+        {
+          "id": "C",
+          "type": "both",
+          "status": "received",
+          "p": [
+            7,
+            4
+          ],
+          "route": "lower",
+          "index": 4
+        },
+        {
+          "id": "D",
+          "type": "upper",
+          "status": "received",
+          "p": [
+            6,
+            2
+          ],
+          "route": "upper",
+          "index": 3
+        }
+      ],
+      "gate": "upper",
+      "steps": 13,
+      "last": {
+        "accepted": true,
+        "text": "本步移動／進場 1 位個體；占格以舊快照計算。"
+      },
+      "result": {
+        "success": true,
+        "reason": "所有個體依相容通路，逐格抵達未超容量的接收槽。"
+      },
+      "trace": [
+        [
+          {
+            "id": "A",
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "B",
+            "from": null,
+            "to": [
+              0,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              2,
+              4
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              2,
+              4
+            ],
+            "to": [
+              3,
+              4
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "C",
+            "from": null,
+            "to": [
+              0,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              3,
+              4
+            ],
+            "to": [
+              4,
+              4
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              2,
+              2
+            ]
+          },
+          {
+            "id": "C",
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              4,
+              4
+            ],
+            "to": [
+              5,
+              4
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ]
+          },
+          {
+            "id": "C",
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "D",
+            "from": null,
+            "to": [
+              0,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              5,
+              4
+            ],
+            "to": [
+              6,
+              4
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              3,
+              2
+            ],
+            "to": [
+              4,
+              2
+            ]
+          },
+          {
+            "id": "C",
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              2,
+              4
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              6,
+              4
+            ],
+            "to": [
+              6,
+              5
+            ],
+            "received": true
+          },
+          {
+            "id": "B",
+            "from": [
+              4,
+              2
+            ],
+            "to": [
+              5,
+              2
+            ]
+          },
+          {
+            "id": "C",
+            "from": [
+              2,
+              4
+            ],
+            "to": [
+              3,
+              4
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "B",
+            "from": [
+              5,
+              2
+            ],
+            "to": [
+              5,
+              1
+            ],
+            "received": true
+          },
+          {
+            "id": "C",
+            "from": [
+              3,
+              4
+            ],
+            "to": [
+              4,
+              4
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              2,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "id": "C",
+            "from": [
+              4,
+              4
+            ],
+            "to": [
+              5,
+              4
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "id": "C",
+            "from": [
+              5,
+              4
+            ],
+            "to": [
+              6,
+              4
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              3,
+              2
+            ],
+            "to": [
+              4,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "id": "C",
+            "from": [
+              6,
+              4
+            ],
+            "to": [
+              7,
+              4
+            ],
+            "received": true
+          },
+          {
+            "id": "D",
+            "from": [
+              4,
+              2
+            ],
+            "to": [
+              5,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "id": "D",
+            "from": [
+              5,
+              2
+            ],
+            "to": [
+              6,
+              2
+            ],
+            "received": true
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "key": "C33-2:11",
+    "path": [
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "gate",
+        "id": "upper"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "gate",
+        "id": "lower"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "gate",
+        "id": "upper"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      },
+      {
+        "type": "step"
+      }
+    ],
+    "state": {
+      "status": "complete",
+      "agents": [
+        {
+          "id": "A",
+          "type": "both",
+          "status": "received",
+          "p": [
+            5,
+            0
+          ],
+          "route": "upper",
+          "index": 4
+        },
+        {
+          "id": "B",
+          "type": "lower",
+          "status": "received",
+          "p": [
+            5,
+            5
+          ],
+          "route": "lower",
+          "index": 3
+        },
+        {
+          "id": "C",
+          "type": "both",
+          "status": "received",
+          "p": [
+            6,
+            1
+          ],
+          "route": "upper",
+          "index": 4
+        },
+        {
+          "id": "D",
+          "type": "upper",
+          "status": "received",
+          "p": [
+            5,
+            2
+          ],
+          "route": "upper",
+          "index": 4
+        }
+      ],
+      "gate": "upper",
+      "steps": 14,
+      "last": {
+        "accepted": true,
+        "text": "本步移動／進場 1 位個體；占格以舊快照計算。"
+      },
+      "result": {
+        "success": true,
+        "reason": "所有個體依相容通路，逐格抵達未超容量的接收槽。"
+      },
+      "trace": [
+        [
+          {
+            "id": "A",
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "B",
+            "from": null,
+            "to": [
+              0,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              2,
+              2
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              2,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "C",
+            "from": null,
+            "to": [
+              0,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              3,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              2,
+              4
+            ]
+          },
+          {
+            "id": "C",
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              3,
+              1
+            ],
+            "to": [
+              4,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              2,
+              4
+            ],
+            "to": [
+              3,
+              4
+            ]
+          },
+          {
+            "id": "C",
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "D",
+            "from": null,
+            "to": [
+              0,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              4,
+              1
+            ],
+            "to": [
+              5,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "from": [
+              3,
+              4
+            ],
+            "to": [
+              4,
+              4
+            ]
+          },
+          {
+            "id": "C",
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              2,
+              2
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              0,
+              3
+            ],
+            "to": [
+              1,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "from": [
+              5,
+              1
+            ],
+            "to": [
+              5,
+              0
+            ],
+            "received": true
+          },
+          {
+            "id": "B",
+            "from": [
+              4,
+              4
+            ],
+            "to": [
+              5,
+              4
+            ]
+          },
+          {
+            "id": "C",
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              2,
+              1
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              1,
+              3
+            ],
+            "to": [
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "id": "B",
+            "from": [
+              5,
+              4
+            ],
+            "to": [
+              5,
+              5
+            ],
+            "received": true
+          },
+          {
+            "id": "C",
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              3,
+              1
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              2,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "id": "C",
+            "from": [
+              3,
+              1
+            ],
+            "to": [
+              4,
+              1
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              2,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "id": "C",
+            "from": [
+              4,
+              1
+            ],
+            "to": [
+              5,
+              1
+            ]
+          },
+          {
+            "id": "D",
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              3,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "id": "C",
+            "from": [
+              5,
+              1
+            ],
+            "to": [
+              6,
+              1
+            ],
+            "received": true
+          },
+          {
+            "id": "D",
+            "from": [
+              3,
+              1
+            ],
+            "to": [
+              4,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "id": "D",
+            "from": [
+              4,
+              1
+            ],
+            "to": [
+              5,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "id": "D",
+            "from": [
+              5,
+              1
+            ],
+            "to": [
+              5,
+              2
+            ],
+            "received": true
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "key": "C68-1:04",
+    "allWorlds": [
+      {
+        "worldIndex": 0,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            0,
+            2
+          ],
+          "steps": 2,
+          "probes": 0,
+          "logs": [
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                0
+              ],
+              "value": 2
+            },
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                1
+              ],
+              "value": 1
+            }
+          ],
+          "collected": [
+            "A"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 A 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 1,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "1,1"
+          },
+          {
+            "type": "move",
+            "id": "2,1"
+          },
+          {
+            "type": "move",
+            "id": "2,0"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            2,
+            0
+          ],
+          "steps": 0,
+          "probes": 0,
+          "logs": [
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                0
+              ],
+              "value": 2
+            },
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                1
+              ],
+              "value": 3
+            }
+          ],
+          "collected": [
+            "B"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 B 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 2,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "1,0"
+          },
+          {
+            "type": "move",
+            "id": "2,0"
+          },
+          {
+            "type": "move",
+            "id": "2,1"
+          },
+          {
+            "type": "move",
+            "id": "2,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            2,
+            2
+          ],
+          "steps": 0,
+          "probes": 1,
+          "logs": [
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                0
+              ],
+              "value": 4
+            }
+          ],
+          "collected": [
+            "C"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 C 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "C68-1:05",
+    "allWorlds": [
+      {
+        "worldIndex": 0,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            0,
+            2
+          ],
+          "steps": 4,
+          "probes": 0,
+          "logs": [
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                0
+              ],
+              "value": 2
+            },
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                1
+              ],
+              "value": 1
+            }
+          ],
+          "collected": [
+            "A"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 A 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 1,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,0"
+          },
+          {
+            "type": "move",
+            "id": "1,0"
+          },
+          {
+            "type": "move",
+            "id": "2,0"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            2,
+            0
+          ],
+          "steps": 2,
+          "probes": 0,
+          "logs": [
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                0
+              ],
+              "value": 2
+            },
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                1
+              ],
+              "value": 3
+            }
+          ],
+          "collected": [
+            "B"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 B 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 2,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "1,0"
+          },
+          {
+            "type": "move",
+            "id": "2,0"
+          },
+          {
+            "type": "move",
+            "id": "3,0"
+          },
+          {
+            "type": "move",
+            "id": "3,1"
+          },
+          {
+            "type": "move",
+            "id": "3,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            3,
+            2
+          ],
+          "steps": 1,
+          "probes": 1,
+          "logs": [
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                0
+              ],
+              "value": 5
+            }
+          ],
+          "collected": [
+            "C"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 C 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 3,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "move",
+            "id": "0,2"
+          },
+          {
+            "type": "move",
+            "id": "1,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            1,
+            2
+          ],
+          "steps": 3,
+          "probes": 1,
+          "logs": [
+            {
+              "kind": "distance",
+              "p": [
+                0,
+                0
+              ],
+              "value": 3
+            }
+          ],
+          "collected": [
+            "D"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 D 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "C68-2:08",
+    "allWorlds": [
+      {
+        "worldIndex": 0,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "move",
+            "id": "0,0"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "move",
+            "id": "1,0"
+          },
+          {
+            "type": "move",
+            "id": "2,0"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            2,
+            0
+          ],
+          "steps": 2,
+          "probes": 1,
+          "logs": [
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                1
+              ],
+              "station": "N",
+              "value": 2
+            }
+          ],
+          "collected": [
+            "A",
+            "B"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 B 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 1,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "2,1"
+          },
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "1,1"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "move",
+            "id": "0,0"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "move",
+            "id": "0,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            0,
+            2
+          ],
+          "steps": 0,
+          "probes": 0,
+          "logs": [
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                1
+              ],
+              "station": "N",
+              "value": 1
+            },
+            {
+              "kind": "scan",
+              "p": [
+                2,
+                1
+              ],
+              "station": "E",
+              "value": 0
+            }
+          ],
+          "collected": [
+            "A",
+            "C"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 C 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 2,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "2,1"
+          },
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "2,0"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "move",
+            "id": "2,1"
+          },
+          {
+            "type": "move",
+            "id": "2,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            2,
+            2
+          ],
+          "steps": 2,
+          "probes": 0,
+          "logs": [
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                1
+              ],
+              "station": "N",
+              "value": 1
+            },
+            {
+              "kind": "scan",
+              "p": [
+                2,
+                1
+              ],
+              "station": "E",
+              "value": 2
+            }
+          ],
+          "collected": [
+            "B",
+            "D"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 D 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 3,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "move",
+            "id": "0,2"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "move",
+            "id": "1,2"
+          },
+          {
+            "type": "move",
+            "id": "2,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            2,
+            2
+          ],
+          "steps": 2,
+          "probes": 1,
+          "logs": [
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                1
+              ],
+              "station": "N",
+              "value": 0
+            }
+          ],
+          "collected": [
+            "C",
+            "D"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 D 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "C68-2:20",
+    "allWorlds": [
+      {
+        "worldIndex": 0,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "1,2"
+          },
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,2"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "move",
+            "id": "0,0"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "move",
+            "id": "1,0"
+          },
+          {
+            "type": "move",
+            "id": "2,0"
+          },
+          {
+            "type": "move",
+            "id": "3,0"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            3,
+            0
+          ],
+          "steps": 0,
+          "probes": 0,
+          "logs": [
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                1
+              ],
+              "station": "W",
+              "value": 1
+            },
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                2
+              ],
+              "station": "S",
+              "value": 0
+            }
+          ],
+          "collected": [
+            "A",
+            "B"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 B 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 1,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "move",
+            "id": "0,0"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "move",
+            "id": "0,1"
+          },
+          {
+            "type": "move",
+            "id": "0,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            0,
+            2
+          ],
+          "steps": 3,
+          "probes": 1,
+          "logs": [
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                1
+              ],
+              "station": "W",
+              "value": 2
+            }
+          ],
+          "collected": [
+            "A",
+            "C"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 C 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 2,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "1,0"
+          },
+          {
+            "type": "move",
+            "id": "2,0"
+          },
+          {
+            "type": "move",
+            "id": "3,0"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "move",
+            "id": "3,1"
+          },
+          {
+            "type": "move",
+            "id": "3,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            3,
+            2
+          ],
+          "steps": 2,
+          "probes": 1,
+          "logs": [
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                1
+              ],
+              "station": "W",
+              "value": 0
+            }
+          ],
+          "collected": [
+            "B",
+            "D"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 D 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "worldIndex": 3,
+        "path": [
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "1,2"
+          },
+          {
+            "type": "probe"
+          },
+          {
+            "type": "move",
+            "id": "0,2"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "move",
+            "id": "1,2"
+          },
+          {
+            "type": "move",
+            "id": "2,2"
+          },
+          {
+            "type": "move",
+            "id": "3,2"
+          },
+          {
+            "type": "collect"
+          }
+        ],
+        "state": {
+          "status": "complete",
+          "p": [
+            3,
+            2
+          ],
+          "steps": 2,
+          "probes": 0,
+          "logs": [
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                1
+              ],
+              "station": "W",
+              "value": 1
+            },
+            {
+              "kind": "scan",
+              "p": [
+                1,
+                2
+              ],
+              "station": "S",
+              "value": 2
+            }
+          ],
+          "collected": [
+            "C",
+            "D"
+          ],
+          "unique": true,
+          "last": {
+            "accepted": true,
+            "text": "已在當地取回 D 印記。"
+          },
+          "result": {
+            "success": true,
+            "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+          },
+          "moves": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      }
+    ]
+  }
+]

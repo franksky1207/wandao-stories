@@ -64,13 +64,13 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
    for(const row of rows){
     const card=element('article','iw-entry');card.dataset.playgroundId=row.id;
     const g=gameById.get(row.id);const playable=!!g||row.id==='Q';
-    card.append(element('h4','',row.id+' '+row.name),element('p','','歸屬第'+(row.stage??row.batch)+'批 ・ '+(playable?'代表原型可操作':'未施工／待實證')));
+    card.append(element('h4','',row.id+' '+row.name),element('p','','歸屬第'+(row.stage??row.batch)+'批 ・ '+(playable?'代表版本可操作':'未施工／待實證')));
     if(row.exception)card.append(element('p','iw-exception','核准特殊例外：僅適用已確認的學院'));
     if(row.id==='Q')card.append(element('p','','兩院隔離測試題庫；正式題庫未施工'));
     if(row.versions?.length){const d=element('details'),ul=element('ul');
       d.append(element('summary','',row.versions.length+'個正式版本・'+(g?g.versions.length+'個代表版本可操作':'尚未施工')));
       for(const v of row.versions){
-        const dv=g?.versions.find(x=>x.id===v.id),li=element('li','',v.name+'（'+v.id+'）'+(dv?'・原型可玩':'・未施工'));
+        const dv=g?.versions.find(x=>x.id===v.id),li=element('li','',v.name+'（'+v.id+'）'+(dv?'・代表題材可玩':'・未施工'));
         if(dv){
           const a=element('div','iw-version-themes');
           for(const t of dv.themes)a.append(action(academyNames.get(t.academyId)??t.label,()=>chooseGame(g.id,v.id,t.academyId,true)));

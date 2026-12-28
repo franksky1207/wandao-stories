@@ -1,0 +1,1332 @@
+{
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "key": "C36-1:32",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": "這個分岔需要轉 180°，超過 90° 上限。",
+      "pauseDone": false,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 318,
+      "feedback": "成功！實際依序取得兩印並抵出口。",
+      "marks": [
+        "B",
+        "A"
+      ],
+      "events": [
+        {
+          "type": "arrival",
+          "node": "J",
+          "tick": 55,
+          "marks": [],
+          "distance": 1
+        },
+        {
+          "type": "arrival",
+          "node": "B",
+          "tick": 132,
+          "marks": [
+            "B"
+          ],
+          "distance": 2.4142135623730994
+        },
+        {
+          "type": "arrival",
+          "node": "C",
+          "tick": 187,
+          "marks": [
+            "B"
+          ],
+          "distance": 3.414213562373111
+        },
+        {
+          "type": "arrival",
+          "node": "A",
+          "tick": 264,
+          "marks": [
+            "B",
+            "A"
+          ],
+          "distance": 4.828427124746222
+        },
+        {
+          "type": "arrival",
+          "node": "E",
+          "tick": 318,
+          "marks": [
+            "B",
+            "A"
+          ],
+          "distance": 5.828427124746233
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-1:39",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": "這個分岔需要轉 180°，超過 60° 上限。",
+      "pauseDone": false,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 315,
+      "feedback": "成功！實際依序取得兩印並抵出口。",
+      "marks": [
+        "P",
+        "A"
+      ],
+      "events": [
+        {
+          "type": "arrival",
+          "node": "J",
+          "tick": 60,
+          "marks": [],
+          "distance": 1
+        },
+        {
+          "type": "arrival",
+          "node": "P",
+          "tick": 120,
+          "marks": [
+            "P"
+          ],
+          "distance": 1.9999999999999951
+        },
+        {
+          "type": "arrival",
+          "node": "A",
+          "tick": 255,
+          "marks": [
+            "P",
+            "A"
+          ],
+          "distance": 4.236067977499781
+        },
+        {
+          "type": "arrival",
+          "node": "E",
+          "tick": 315,
+          "marks": [
+            "P",
+            "A"
+          ],
+          "distance": 5.2360679774997765
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-2:02",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": "木盤沒有載物。",
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 600,
+      "feedback": "成功！兩件必要礫石均實際接住並運到指定口。",
+      "events": [
+        {
+          "type": "miss",
+          "id": "D",
+          "tick": 120,
+          "x": 1,
+          "carrier": 0,
+          "occupied": null
+        },
+        {
+          "type": "catch",
+          "id": "A",
+          "tick": 240,
+          "x": 1,
+          "carrier": 1,
+          "occupied": null
+        },
+        {
+          "type": "deliver",
+          "id": "A",
+          "tick": 240,
+          "x": 1
+        },
+        {
+          "type": "catch",
+          "id": "B",
+          "tick": 360,
+          "x": 2,
+          "carrier": 2,
+          "occupied": null
+        },
+        {
+          "type": "deliver",
+          "id": "B",
+          "tick": 600,
+          "x": 4
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-2:37",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 720,
+      "feedback": "成功！合法時空會合、貨物只轉交一次，兩車分向抵站，B已送貨。",
+      "events": [
+        {
+          "type": "transfer",
+          "time": 2.9999999999999565,
+          "x": 2.9999999999999485,
+          "tick": 360,
+          "id": "印件"
+        },
+        {
+          "type": "deliver",
+          "tick": 720,
+          "x": 6
+        }
+      ],
+      "contact": {
+        "time": 2.9999999999999565,
+        "x": 2.9999999999999485,
+        "tick": 360
+      },
+      "sameRetry": true
+    },
+    {
+      "key": "C47-1:20",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 480,
+      "feedback": "成功！固定輸送段全部完成、平台與貨物停穩，所有貨件未滑出。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 1,
+          "A": 1
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 1,
+          "tick": 240,
+          "x": 1.9999999999999976,
+          "v": 1.9999999999999953,
+          "goods": [
+            {
+              "id": "A",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        },
+        {
+          "type": "segment",
+          "segment": 2,
+          "tick": 240,
+          "q": -1,
+          "A": -1
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 2,
+          "tick": 480,
+          "x": 3.999999999999995,
+          "v": 0,
+          "goods": [
+            {
+              "id": "A",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": 0,
+          "u": 0,
+          "slip": 0
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C47-1:06",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 480,
+      "feedback": "成功！固定輸送段全部完成、平台與貨物停穩，所有貨件未滑出。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0.9,
+          "A": 0.9
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 1,
+          "tick": 240,
+          "x": 1.7999999999999998,
+          "v": 1.8000000000000038,
+          "goods": [
+            {
+              "id": "A",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        },
+        {
+          "type": "segment",
+          "segment": 2,
+          "tick": 240,
+          "q": -0.9,
+          "A": -0.9
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 2,
+          "tick": 480,
+          "x": 3.600000000000001,
+          "v": 0,
+          "goods": [
+            {
+              "id": "A",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": 0,
+          "u": 0,
+          "slip": 0
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C47-2:36",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 480,
+      "feedback": "成功！固定輸送段全部完成、平台與貨物停穩，所有貨件未滑出。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0.8,
+          "A": 1
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 1,
+          "tick": 240,
+          "x": 1.9999999999999976,
+          "v": 1.9999999999999953,
+          "goods": [
+            {
+              "id": "A",
+              "x": -0.39999999999999997,
+              "u": -0.3999999999999991,
+              "slip": 0.39999999999999997
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        },
+        {
+          "type": "segment",
+          "segment": 2,
+          "tick": 240,
+          "q": -0.8,
+          "A": -1
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 2,
+          "tick": 480,
+          "x": 3.999999999999995,
+          "v": 0,
+          "goods": [
+            {
+              "id": "A",
+              "x": -0.7999999999999999,
+              "u": 0,
+              "slip": 0.7999999999999999
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": -0.7999999999999999,
+          "u": 0,
+          "slip": 0.7999999999999999
+        },
+        {
+          "id": "B",
+          "x": 0,
+          "u": 0,
+          "slip": 0
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C47-2:27",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 600,
+      "feedback": "成功！固定輸送段全部完成、平台與貨物停穩，所有貨件未滑出。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0.7,
+          "A": 0.8
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 1,
+          "tick": 300,
+          "x": 2.499999999999997,
+          "v": 1.9999999999999922,
+          "goods": [
+            {
+              "id": "A",
+              "x": -0.3124999999999998,
+              "u": -0.2499999999999991,
+              "slip": 0.3124999999999998
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        },
+        {
+          "type": "segment",
+          "segment": 2,
+          "tick": 300,
+          "q": -0.7,
+          "A": -0.8
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 2,
+          "tick": 600,
+          "x": 4.999999999999993,
+          "v": 0,
+          "goods": [
+            {
+              "id": "A",
+              "x": -0.6249999999999994,
+              "u": 0,
+              "slip": 0.6249999999999994
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": -0.6249999999999994,
+          "u": 0,
+          "slip": 0.6249999999999994
+        },
+        {
+          "id": "B",
+          "x": 0,
+          "u": 0,
+          "slip": 0
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-1:32",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 273,
+      "feedback": "失敗：已抵出口但缺少必要印記，免費重試。",
+      "marks": [],
+      "events": [
+        {
+          "type": "arrival",
+          "node": "J",
+          "tick": 55,
+          "marks": [],
+          "distance": 1
+        },
+        {
+          "type": "arrival",
+          "node": "K",
+          "tick": 164,
+          "marks": [],
+          "distance": 3.0000000000000115
+        },
+        {
+          "type": "arrival",
+          "node": "A",
+          "tick": 219,
+          "marks": [],
+          "distance": 4.000000000000023
+        },
+        {
+          "type": "arrival",
+          "node": "E",
+          "tick": 273,
+          "marks": [],
+          "distance": 5.000000000000035
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-1:39",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 325,
+      "feedback": "失敗：已抵出口但缺少必要印記，免費重試。",
+      "marks": [],
+      "events": [
+        {
+          "type": "arrival",
+          "node": "J",
+          "tick": 60,
+          "marks": [],
+          "distance": 1
+        },
+        {
+          "type": "arrival",
+          "node": "B",
+          "tick": 145,
+          "marks": [],
+          "distance": 2.4142135623730905
+        },
+        {
+          "type": "arrival",
+          "node": "A",
+          "tick": 265,
+          "marks": [],
+          "distance": 4.414213562373086
+        },
+        {
+          "type": "arrival",
+          "node": "E",
+          "tick": 325,
+          "marks": [],
+          "distance": 5.414213562373081
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-2:02",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 240,
+      "feedback": "失敗：方礫 A 在第 2 拍落到 1，木盤已載 D，未接住必要物。免費重試。",
+      "events": [
+        {
+          "type": "catch",
+          "id": "D",
+          "tick": 120,
+          "x": 1,
+          "carrier": 1,
+          "occupied": null
+        },
+        {
+          "type": "miss",
+          "id": "A",
+          "tick": 240,
+          "x": 1,
+          "carrier": 1,
+          "occupied": "D"
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-2:37",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 180,
+      "feedback": "失敗：兩車真相遇於 1.50 拍、位置 3.00，時間窗或會合區不符。免費重試。",
+      "events": [],
+      "contact": {
+        "time": 1.500000000000004,
+        "x": 3.0000000000000027,
+        "tick": 180
+      },
+      "sameRetry": true
+    },
+    {
+      "key": "C47-1:20",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 208,
+      "feedback": "失敗：A 木箱 相對位置 -1.502 超過槽緣 ±1.5，已實際滑出。免費重試。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0,
+          "A": 1
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": -1.5022222222222206,
+          "u": -1.7333333333333296,
+          "slip": 1.5022222222222206
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C47-1:06",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 204,
+      "feedback": "失敗：A 石籽箱 相對位置 -1.300 超過槽緣 ±1.3，已實際滑出。免費重試。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0,
+          "A": 0.9
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": -1.300499999999999,
+          "u": -1.5300000000000016,
+          "slip": 1.300499999999999
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C47-2:36",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 220,
+      "feedback": "失敗：A 滑盤 相對位置 -1.008 超過槽緣 ±1，已實際滑出。免費重試。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0.4,
+          "A": 1
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": -1.008333333333334,
+          "u": -1.0999999999999985,
+          "slip": 1.008333333333334
+        },
+        {
+          "id": "B",
+          "x": -0.16653125000000005,
+          "u": -0.18249999999999972,
+          "slip": 0.16653125000000005
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C47-2:27",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "boardPixels": [
+        738,
+        311.34375
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 253,
+      "feedback": "失敗：A 光滑胚片 相對位置 -1.000 超過槽緣 ±1，已實際滑出。免費重試。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0.35,
+          "A": 0.8
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": -1.0001406250000002,
+          "u": -0.9487500000000023,
+          "slip": 1.0001406250000002
+        },
+        {
+          "id": "B",
+          "x": -0.33074999999999993,
+          "u": -0.3149999999999988,
+          "slip": 0.33074999999999993
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-1:39",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "boardPixels": [
+        352,
+        148.5
+      ],
+      "reject": "這個分岔需要轉 180°，超過 60° 上限。",
+      "pauseDone": true,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 315,
+      "feedback": "成功！實際依序取得兩印並抵出口。",
+      "marks": [
+        "P",
+        "A"
+      ],
+      "events": [
+        {
+          "type": "arrival",
+          "node": "J",
+          "tick": 60,
+          "marks": [],
+          "distance": 1
+        },
+        {
+          "type": "arrival",
+          "node": "P",
+          "tick": 120,
+          "marks": [
+            "P"
+          ],
+          "distance": 1.9999999999999951
+        },
+        {
+          "type": "arrival",
+          "node": "A",
+          "tick": 255,
+          "marks": [
+            "P",
+            "A"
+          ],
+          "distance": 4.236067977499781
+        },
+        {
+          "type": "arrival",
+          "node": "E",
+          "tick": 315,
+          "marks": [
+            "P",
+            "A"
+          ],
+          "distance": 5.2360679774997765
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-2:37",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "boardPixels": [
+        352,
+        148.5
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 720,
+      "feedback": "成功！合法時空會合、貨物只轉交一次，兩車分向抵站，B已送貨。",
+      "events": [
+        {
+          "type": "transfer",
+          "time": 2.9999999999999565,
+          "x": 2.9999999999999485,
+          "tick": 360,
+          "id": "印件"
+        },
+        {
+          "type": "deliver",
+          "tick": 720,
+          "x": 6
+        }
+      ],
+      "contact": {
+        "time": 2.9999999999999565,
+        "x": 2.9999999999999485,
+        "tick": 360
+      },
+      "sameRetry": true
+    },
+    {
+      "key": "C47-1:06",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "boardPixels": [
+        352,
+        148.5
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 480,
+      "feedback": "成功！固定輸送段全部完成、平台與貨物停穩，所有貨件未滑出。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0.9,
+          "A": 0.9
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 1,
+          "tick": 240,
+          "x": 1.7999999999999998,
+          "v": 1.8000000000000038,
+          "goods": [
+            {
+              "id": "A",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        },
+        {
+          "type": "segment",
+          "segment": 2,
+          "tick": 240,
+          "q": -0.9,
+          "A": -0.9
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 2,
+          "tick": 480,
+          "x": 3.600000000000001,
+          "v": 0,
+          "goods": [
+            {
+              "id": "A",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": 0,
+          "u": 0,
+          "slip": 0
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C47-2:27",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "boardPixels": [
+        352,
+        148.5
+      ],
+      "reject": null,
+      "pauseDone": true,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 600,
+      "feedback": "成功！固定輸送段全部完成、平台與貨物停穩，所有貨件未滑出。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0.7,
+          "A": 0.8
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 1,
+          "tick": 300,
+          "x": 2.499999999999997,
+          "v": 1.9999999999999922,
+          "goods": [
+            {
+              "id": "A",
+              "x": -0.3124999999999998,
+              "u": -0.2499999999999991,
+              "slip": 0.3124999999999998
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        },
+        {
+          "type": "segment",
+          "segment": 2,
+          "tick": 300,
+          "q": -0.7,
+          "A": -0.8
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 2,
+          "tick": 600,
+          "x": 4.999999999999993,
+          "v": 0,
+          "goods": [
+            {
+              "id": "A",
+              "x": -0.6249999999999994,
+              "u": 0,
+              "slip": 0.6249999999999994
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": -0.6249999999999994,
+          "u": 0,
+          "slip": 0.6249999999999994
+        },
+        {
+          "id": "B",
+          "x": 0,
+          "u": 0,
+          "slip": 0
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-1:39",
+      "viewport": "landscape",
+      "actualSuccess": true,
+      "boardPixels": [
+        394.59375,
+        166.46875
+      ],
+      "reject": "這個分岔需要轉 180°，超過 60° 上限。",
+      "pauseDone": false,
+      "stageFreeze": false,
+      "activeGuard": true,
+      "tick": 315,
+      "feedback": "成功！實際依序取得兩印並抵出口。",
+      "marks": [
+        "P",
+        "A"
+      ],
+      "events": [
+        {
+          "type": "arrival",
+          "node": "J",
+          "tick": 60,
+          "marks": [],
+          "distance": 1
+        },
+        {
+          "type": "arrival",
+          "node": "P",
+          "tick": 120,
+          "marks": [
+            "P"
+          ],
+          "distance": 1.9999999999999951
+        },
+        {
+          "type": "arrival",
+          "node": "A",
+          "tick": 255,
+          "marks": [
+            "P",
+            "A"
+          ],
+          "distance": 4.236067977499781
+        },
+        {
+          "type": "arrival",
+          "node": "E",
+          "tick": 315,
+          "marks": [
+            "P",
+            "A"
+          ],
+          "distance": 5.2360679774997765
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C36-2:37",
+      "viewport": "landscape",
+      "actualSuccess": true,
+      "boardPixels": [
+        394.59375,
+        166.46875
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 720,
+      "feedback": "成功！合法時空會合、貨物只轉交一次，兩車分向抵站，B已送貨。",
+      "events": [
+        {
+          "type": "transfer",
+          "time": 2.9999999999999565,
+          "x": 2.9999999999999485,
+          "tick": 360,
+          "id": "印件"
+        },
+        {
+          "type": "deliver",
+          "tick": 720,
+          "x": 6
+        }
+      ],
+      "contact": {
+        "time": 2.9999999999999565,
+        "x": 2.9999999999999485,
+        "tick": 360
+      },
+      "sameRetry": true
+    },
+    {
+      "key": "C47-1:06",
+      "viewport": "landscape",
+      "actualSuccess": true,
+      "boardPixels": [
+        394.59375,
+        166.46875
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 480,
+      "feedback": "成功！固定輸送段全部完成、平台與貨物停穩，所有貨件未滑出。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0.9,
+          "A": 0.9
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 1,
+          "tick": 240,
+          "x": 1.7999999999999998,
+          "v": 1.8000000000000038,
+          "goods": [
+            {
+              "id": "A",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        },
+        {
+          "type": "segment",
+          "segment": 2,
+          "tick": 240,
+          "q": -0.9,
+          "A": -0.9
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 2,
+          "tick": 480,
+          "x": 3.600000000000001,
+          "v": 0,
+          "goods": [
+            {
+              "id": "A",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": 0,
+          "u": 0,
+          "slip": 0
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C47-2:27",
+      "viewport": "landscape",
+      "actualSuccess": true,
+      "boardPixels": [
+        394.59375,
+        166.46875
+      ],
+      "reject": null,
+      "pauseDone": false,
+      "stageFreeze": true,
+      "activeGuard": true,
+      "tick": 600,
+      "feedback": "成功！固定輸送段全部完成、平台與貨物停穩，所有貨件未滑出。",
+      "events": [
+        {
+          "type": "segment",
+          "segment": 1,
+          "tick": 0,
+          "q": 0.7,
+          "A": 0.8
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 1,
+          "tick": 300,
+          "x": 2.499999999999997,
+          "v": 1.9999999999999922,
+          "goods": [
+            {
+              "id": "A",
+              "x": -0.3124999999999998,
+              "u": -0.2499999999999991,
+              "slip": 0.3124999999999998
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        },
+        {
+          "type": "segment",
+          "segment": 2,
+          "tick": 300,
+          "q": -0.7,
+          "A": -0.8
+        },
+        {
+          "type": "segmentEnd",
+          "segment": 2,
+          "tick": 600,
+          "x": 4.999999999999993,
+          "v": 0,
+          "goods": [
+            {
+              "id": "A",
+              "x": -0.6249999999999994,
+              "u": 0,
+              "slip": 0.6249999999999994
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "u": 0,
+              "slip": 0
+            }
+          ]
+        }
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "x": -0.6249999999999994,
+          "u": 0,
+          "slip": 0.6249999999999994
+        },
+        {
+          "id": "B",
+          "x": 0,
+          "u": 0,
+          "slip": 0
+        }
+      ],
+      "sameRetry": true
+    }
+  ],
+  "errors": []
+}

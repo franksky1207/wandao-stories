@@ -1,0 +1,854 @@
+{
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "view": "desktop",
+      "key": "C37-3:06",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "history": [
+        {
+          "round": 0,
+          "config": {
+            "A": "right",
+            "B": "down"
+          },
+          "parts": [
+            [
+              "A",
+              "B"
+            ]
+          ],
+          "joins": [
+            {
+              "at": "2,2",
+              "ids": [
+                "A",
+                "B"
+              ]
+            }
+          ],
+          "transports": [
+            {
+              "id": "甲片",
+              "from": {
+                "x": 0,
+                "y": 2
+              },
+              "to": {
+                "x": 2,
+                "y": 4
+              },
+              "path": [
+                "0,2",
+                "1,2",
+                "2,2",
+                "2,3",
+                "2,4"
+              ]
+            }
+          ],
+          "remaining": {
+            "A": 1,
+            "B": 1
+          },
+          "success": true
+        },
+        {
+          "round": 1,
+          "config": {
+            "A": "right",
+            "B": "right"
+          },
+          "parts": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "joins": [],
+          "transports": [
+            {
+              "id": "乙片",
+              "from": {
+                "x": 0,
+                "y": 2
+              },
+              "to": {
+                "x": 5,
+                "y": 2
+              },
+              "path": [
+                "0,2",
+                "1,2",
+                "2,2",
+                "3,2",
+                "4,2",
+                "5,2"
+              ]
+            },
+            {
+              "id": "丙片",
+              "from": {
+                "x": 2,
+                "y": 0
+              },
+              "to": {
+                "x": 5,
+                "y": 0
+              },
+              "path": [
+                "2,0",
+                "3,0",
+                "4,0",
+                "5,0"
+              ]
+            }
+          ],
+          "remaining": {
+            "A": 0,
+            "B": 0
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C37-3:17",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "history": [
+        {
+          "round": 0,
+          "config": {
+            "A": "right",
+            "B": "down",
+            "C": "up"
+          },
+          "parts": [
+            [
+              "A",
+              "B",
+              "C"
+            ]
+          ],
+          "joins": [
+            {
+              "at": "2,2",
+              "ids": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "at": "4,2",
+              "ids": [
+                "A",
+                "C"
+              ]
+            }
+          ],
+          "transports": [
+            {
+              "id": "甲片",
+              "from": {
+                "x": 0,
+                "y": 2
+              },
+              "to": {
+                "x": 4,
+                "y": 0
+              },
+              "path": [
+                "0,2",
+                "1,2",
+                "2,2",
+                "3,2",
+                "4,2",
+                "4,1",
+                "4,0"
+              ]
+            }
+          ],
+          "remaining": {
+            "A": 1,
+            "B": 1,
+            "C": 1
+          },
+          "success": true
+        },
+        {
+          "round": 1,
+          "config": {
+            "A": "right",
+            "B": "down",
+            "C": "left"
+          },
+          "parts": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "joins": [
+            {
+              "at": "2,2",
+              "ids": [
+                "A",
+                "B"
+              ]
+            }
+          ],
+          "transports": [
+            {
+              "id": "乙片",
+              "from": {
+                "x": 0,
+                "y": 2
+              },
+              "to": {
+                "x": 2,
+                "y": 3
+              },
+              "path": [
+                "0,2",
+                "1,2",
+                "2,2",
+                "2,3"
+              ]
+            },
+            {
+              "id": "丙片",
+              "from": {
+                "x": 4,
+                "y": 4
+              },
+              "to": {
+                "x": 0,
+                "y": 4
+              },
+              "path": [
+                "4,4",
+                "3,4",
+                "2,4",
+                "1,4",
+                "0,4"
+              ]
+            }
+          ],
+          "remaining": {
+            "A": 0,
+            "B": 0,
+            "C": 0
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C50-1:05",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "ticks": 820,
+      "events": [
+        {
+          "kind": "wall",
+          "id": "B",
+          "x": 4,
+          "velocity": 1.414213562368723,
+          "tick": 170
+        },
+        {
+          "kind": "caught",
+          "id": "R",
+          "hole": "紅正洞",
+          "x": 4,
+          "velocity": 2.6457513110556885,
+          "tick": 318
+        },
+        {
+          "kind": "caught",
+          "id": "B",
+          "hole": "藍正洞",
+          "x": 0,
+          "velocity": -2.828427124752966,
+          "tick": 820
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C50-1:37",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "ticks": 860,
+      "events": [
+        {
+          "kind": "wall",
+          "id": "B",
+          "x": 0,
+          "velocity": -1.612451549665999,
+          "tick": 194
+        },
+        {
+          "kind": "caught",
+          "id": "R",
+          "hole": "紅正洞",
+          "x": 0,
+          "velocity": -2.898275349242605,
+          "tick": 348
+        },
+        {
+          "kind": "caught",
+          "id": "B",
+          "hole": "藍正洞",
+          "x": 5,
+          "velocity": 3.162277660161869,
+          "tick": 860
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C50-2:27",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "ticks": 896,
+      "events": [
+        {
+          "kind": "bypass",
+          "id": "B",
+          "hole": "小孔",
+          "x": 4,
+          "tick": 170
+        },
+        {
+          "kind": "caught",
+          "id": "R",
+          "hole": "小孔",
+          "x": 4,
+          "velocity": 2.4494897427813402,
+          "tick": 294
+        },
+        {
+          "kind": "wall",
+          "id": "B",
+          "x": 6,
+          "velocity": 2.4494897427813402,
+          "tick": 294
+        },
+        {
+          "kind": "bypass",
+          "id": "B",
+          "hole": "小孔",
+          "x": 4,
+          "tick": 720
+        },
+        {
+          "kind": "caught",
+          "id": "B",
+          "hole": "大孔",
+          "x": 0,
+          "velocity": -3.464101615129029,
+          "tick": 896
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C50-2:36",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "ticks": 929,
+      "events": [
+        {
+          "kind": "bypass",
+          "id": "B",
+          "hole": "小孔",
+          "x": 2.5,
+          "tick": 194
+        },
+        {
+          "kind": "caught",
+          "id": "R",
+          "hole": "小孔",
+          "x": 2.5,
+          "velocity": -2.6457513110556885,
+          "tick": 318
+        },
+        {
+          "kind": "wall",
+          "id": "B",
+          "x": 0,
+          "velocity": -2.7568097504321414,
+          "tick": 331
+        },
+        {
+          "kind": "bypass",
+          "id": "B",
+          "hole": "小孔",
+          "x": 2.5,
+          "tick": 749
+        },
+        {
+          "kind": "caught",
+          "id": "B",
+          "hole": "大孔",
+          "x": 7,
+          "velocity": 3.741657386766736,
+          "tick": 929
+        }
+      ]
+    },
+    {
+      "view": "portrait",
+      "key": "C37-3:06",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "history": [
+        {
+          "round": 0,
+          "config": {
+            "A": "right",
+            "B": "down"
+          },
+          "parts": [
+            [
+              "A",
+              "B"
+            ]
+          ],
+          "joins": [
+            {
+              "at": "2,2",
+              "ids": [
+                "A",
+                "B"
+              ]
+            }
+          ],
+          "transports": [
+            {
+              "id": "甲片",
+              "from": {
+                "x": 0,
+                "y": 2
+              },
+              "to": {
+                "x": 2,
+                "y": 4
+              },
+              "path": [
+                "0,2",
+                "1,2",
+                "2,2",
+                "2,3",
+                "2,4"
+              ]
+            }
+          ],
+          "remaining": {
+            "A": 1,
+            "B": 1
+          },
+          "success": true
+        },
+        {
+          "round": 1,
+          "config": {
+            "A": "right",
+            "B": "right"
+          },
+          "parts": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "joins": [],
+          "transports": [
+            {
+              "id": "乙片",
+              "from": {
+                "x": 0,
+                "y": 2
+              },
+              "to": {
+                "x": 5,
+                "y": 2
+              },
+              "path": [
+                "0,2",
+                "1,2",
+                "2,2",
+                "3,2",
+                "4,2",
+                "5,2"
+              ]
+            },
+            {
+              "id": "丙片",
+              "from": {
+                "x": 2,
+                "y": 0
+              },
+              "to": {
+                "x": 5,
+                "y": 0
+              },
+              "path": [
+                "2,0",
+                "3,0",
+                "4,0",
+                "5,0"
+              ]
+            }
+          ],
+          "remaining": {
+            "A": 0,
+            "B": 0
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "view": "portrait",
+      "key": "C50-1:37",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "ticks": 860,
+      "events": [
+        {
+          "kind": "wall",
+          "id": "B",
+          "x": 0,
+          "velocity": -1.612451549665999,
+          "tick": 194
+        },
+        {
+          "kind": "caught",
+          "id": "R",
+          "hole": "紅正洞",
+          "x": 0,
+          "velocity": -2.898275349242605,
+          "tick": 348
+        },
+        {
+          "kind": "caught",
+          "id": "B",
+          "hole": "藍正洞",
+          "x": 5,
+          "velocity": 3.162277660161869,
+          "tick": 860
+        }
+      ]
+    },
+    {
+      "view": "portrait",
+      "key": "C50-2:27",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "ticks": 896,
+      "events": [
+        {
+          "kind": "bypass",
+          "id": "B",
+          "hole": "小孔",
+          "x": 4,
+          "tick": 170
+        },
+        {
+          "kind": "caught",
+          "id": "R",
+          "hole": "小孔",
+          "x": 4,
+          "velocity": 2.4494897427813402,
+          "tick": 294
+        },
+        {
+          "kind": "wall",
+          "id": "B",
+          "x": 6,
+          "velocity": 2.4494897427813402,
+          "tick": 294
+        },
+        {
+          "kind": "bypass",
+          "id": "B",
+          "hole": "小孔",
+          "x": 4,
+          "tick": 720
+        },
+        {
+          "kind": "caught",
+          "id": "B",
+          "hole": "大孔",
+          "x": 0,
+          "velocity": -3.464101615129029,
+          "tick": 896
+        }
+      ]
+    },
+    {
+      "view": "landscape",
+      "key": "C37-3:17",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "history": [
+        {
+          "round": 0,
+          "config": {
+            "A": "right",
+            "B": "down",
+            "C": "up"
+          },
+          "parts": [
+            [
+              "A",
+              "B",
+              "C"
+            ]
+          ],
+          "joins": [
+            {
+              "at": "2,2",
+              "ids": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "at": "4,2",
+              "ids": [
+                "A",
+                "C"
+              ]
+            }
+          ],
+          "transports": [
+            {
+              "id": "甲片",
+              "from": {
+                "x": 0,
+                "y": 2
+              },
+              "to": {
+                "x": 4,
+                "y": 0
+              },
+              "path": [
+                "0,2",
+                "1,2",
+                "2,2",
+                "3,2",
+                "4,2",
+                "4,1",
+                "4,0"
+              ]
+            }
+          ],
+          "remaining": {
+            "A": 1,
+            "B": 1,
+            "C": 1
+          },
+          "success": true
+        },
+        {
+          "round": 1,
+          "config": {
+            "A": "right",
+            "B": "down",
+            "C": "left"
+          },
+          "parts": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "joins": [
+            {
+              "at": "2,2",
+              "ids": [
+                "A",
+                "B"
+              ]
+            }
+          ],
+          "transports": [
+            {
+              "id": "乙片",
+              "from": {
+                "x": 0,
+                "y": 2
+              },
+              "to": {
+                "x": 2,
+                "y": 3
+              },
+              "path": [
+                "0,2",
+                "1,2",
+                "2,2",
+                "2,3"
+              ]
+            },
+            {
+              "id": "丙片",
+              "from": {
+                "x": 4,
+                "y": 4
+              },
+              "to": {
+                "x": 0,
+                "y": 4
+              },
+              "path": [
+                "4,4",
+                "3,4",
+                "2,4",
+                "1,4",
+                "0,4"
+              ]
+            }
+          ],
+          "remaining": {
+            "A": 0,
+            "B": 0,
+            "C": 0
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "view": "landscape",
+      "key": "C50-1:05",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "ticks": 820,
+      "events": [
+        {
+          "kind": "wall",
+          "id": "B",
+          "x": 4,
+          "velocity": 1.414213562368723,
+          "tick": 170
+        },
+        {
+          "kind": "caught",
+          "id": "R",
+          "hole": "紅正洞",
+          "x": 4,
+          "velocity": 2.6457513110556885,
+          "tick": 318
+        },
+        {
+          "kind": "caught",
+          "id": "B",
+          "hole": "藍正洞",
+          "x": 0,
+          "velocity": -2.828427124752966,
+          "tick": 820
+        }
+      ]
+    },
+    {
+      "view": "landscape",
+      "key": "C50-2:36",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": true,
+      "retry": true,
+      "ticks": 929,
+      "events": [
+        {
+          "kind": "bypass",
+          "id": "B",
+          "hole": "小孔",
+          "x": 2.5,
+          "tick": 194
+        },
+        {
+          "kind": "caught",
+          "id": "R",
+          "hole": "小孔",
+          "x": 2.5,
+          "velocity": -2.6457513110556885,
+          "tick": 318
+        },
+        {
+          "kind": "wall",
+          "id": "B",
+          "x": 0,
+          "velocity": -2.7568097504321414,
+          "tick": 331
+        },
+        {
+          "kind": "bypass",
+          "id": "B",
+          "hole": "小孔",
+          "x": 2.5,
+          "tick": 749
+        },
+        {
+          "kind": "caught",
+          "id": "B",
+          "hole": "大孔",
+          "x": 7,
+          "velocity": 3.741657386766736,
+          "tick": 929
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
