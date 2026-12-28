@@ -16,6 +16,9 @@ function chooseHead(index,sex,r,player){
 function posesFor(index,event,sex,alt){
  const all=index.assets.filter(x=>x.kind==='body'&&x.gender===sex);
  const main=all.filter(x=>x.contest===event.artId);
+ // Music performance needs a two-hand playable pose in every phase, including
+ // ready and result. Generic S gestures have no natural lute playing posture.
+ if(event.artId==='05')return main.filter(x=>x.pose==='action'&&index.byId.get('05-lute')?.grips?.[x.id]);
  let eligibleAlt=all.filter(x=>!x.contest&&x.family===event.family);
  if(event.artId==='12'&&!['action','finish'].every(pose=>eligibleAlt.some(a=>a.pose===pose&&a.rideCompatible===true&&a.anchor?.mount)))eligibleAlt=[];
  return alt&&eligibleAlt.length?eligibleAlt:main.length?main:eligibleAlt;
@@ -39,19 +42,47 @@ export function commonApprovedSkinGains(head,bodies){
  if(!unique.length||unique.some(b=>!b.skinMaskPath||!head.skinCompatibleBodyIds?.includes(b.id)||!b.skinCompatibleHeadIds?.includes(head.id)))return [];
  return head.approvedSkinGains.filter(g=>typeof g==='number'&&g>0&&g<=1&&unique.every(b=>b.approvedSkinGains?.includes(g)));
 }
-// Every active pose must have a directly observed head-outfit-accessory
-// compatibility record. A head-only whitelist (from the original prototype)
-// is not sufficient for formal display.
+// A head fit is anchored to a reviewed hairstyle; a body fit is independent
+// of hairstyle and instead anchored to each complete clothing pose. Event
+// scope is used only where style/activity matters; all pose IDs must pass one rule.
+export function accessoryPlacement(accessory,head,body){
+ const fit=accessory?.fit;
+ if(fit){
+  const key=fit.space==='head'?head?.id:fit.space==='body'?body?.id:null;
+  const p=key?fit.placements?.[key]:null;
+  return p&&Array.isArray(p.point)&&p.point.length===2&&p.point.every(Number.isFinite)&&Number.isFinite(p.width)&&p.width>0?p:null;
+ }
+ // Historical metadata is accepted only by this legacy strict compatibility
+ // check (old fixtures), not used by newly authored formal accessory definitions.
+ const p=accessory?.placements?.[head?.id]??accessory?.positions?.[head?.id];
+ return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Number.isFinite(accessory?.scale)?{point:p,width:accessory.scale}:null;
+}
 export function isAccessoryCompatible(accessory,head,bodies,contestId){
- if(!accessory||!head||!accessory.headIds?.includes(head.id)||!Number.isFinite(accessory.scale)||accessory.scaleBasis!=='head-width')return false;
- const placement=accessory.placements?.[head.id]??accessory.positions?.[head.id];
- if(!Array.isArray(placement)||placement.length!==2||!placement.every(Number.isFinite))return false;
- const ids=[...new Set(bodies.filter(Boolean).map(b=>b.id))];
- if(!ids.length)return false;
- const c=contestId??bodies.find(b=>b?.contest)?.contest;
+ if(!accessory||!head)return false;
+ const unique=[...new Map(bodies.filter(Boolean).map(b=>[b.id,b])).values()];
+ if(!unique.length)return false;
+ if(unique.some(b=>head.gender&&b.gender&&head.gender!==b.gender))return false;
+ const c=contestId??unique.find(b=>b.contest)?.contest;
  if(!c)return false;
+ if(norm(c)==='05'&&unique.some(b=>b.contest!=='05'||b.pose!=='action'))return false;
+ if(accessory.fit){
+  const f=accessory.fit;
+  if(!['head','body'].includes(f.space)||!unique.every(b=>accessoryPlacement(accessory,head,b)))return false;
+  return (f.rules??[]).some(row=>
+   (!row.contestIds||row.contestIds.map(norm).includes(norm(c)))&&
+   (!row.headIds||row.headIds.includes(head.id))&&
+   (!row.bodyIds||unique.every(b=>row.bodyIds.includes(b.id))));
+ }
+ if(!accessory.headIds?.includes(head.id)||!Number.isFinite(accessory.scale)||accessory.scaleBasis!=='head-width'||!accessoryPlacement(accessory,head,unique[0]))return false;
  const rows=(accessory.compatibility??[]).filter(x=>x.headId===head.id&&norm(x.contestId)===norm(c));
- return rows.some(row=>ids.every(id=>row.bodyIds?.includes(id)));
+ return rows.some(row=>unique.every(b=>row.bodyIds?.includes(b.id)));
+}
+// No cross-product override: first form the original approved palettes, then
+// intersect each with the accessory's explicitly reviewed caps.
+export function accessoryColorOptions(accessory,head,back,bodies){
+ const policy=accessory?accessory.fit?.colorPolicy??{}:null;
+ const intersect=(values,key)=>policy?values.filter(x=>policy[key]?.includes(x)):values;
+ return {cloth:intersect(commonApprovedColors(bodies),'cloth'),hair:intersect(commonApprovedColors([head,back].filter(Boolean)),'hair'),skin:intersect(commonApprovedSkinGains(head,bodies),'skin')};
 }
 export function makeAppearance({index,event,sex='M',player=false,seed=1,used=[]}={}){
  const r=rng(seed),s=player?sex:(r()<.5?'M':'F');
@@ -64,12 +95,13 @@ export function makeAppearance({index,event,sex='M',player=false,seed=1,used=[]}
  const group=poseSet.neutral?.group??poseSet.neutral?.outfit;
  if(group)poseSet=bodyPoses(bodies.filter(x=>(x.group??x.outfit)===group));
  const back=index.assets.find(x=>x.kind==='back-hair'&&(x.headId===head?.id||x.parent===head?.id||head?.backHair===x.id||head?.backHairId===x.id||x.forHead===head?.id))??null;
- const accessory=null; // Accessories are inspectable props unless an approved head whitelist exists.
+ const accessory=null;
  const approvedAccessories=index.assets.filter(x=>x.kind==='accessory'&&isAccessoryCompatible(x,head,Object.values(poseSet),event.artId));
- const useAccessory=!player&&approvedAccessories.length&&r()<.35?sample(approvedAccessories,r):accessory;
- const color=player||useAccessory?null:sample(commonApprovedColors(Object.values(poseSet)),r);
- const headColor=player||useAccessory?null:sample(commonApprovedColors([head,back].filter(Boolean)),r);
- const gains=player||useAccessory?[]:commonApprovedSkinGains(head,Object.values(poseSet));const skinGain=gains.length?sample([1,...gains],r):1;
+ const useAccessory=!player&&approvedAccessories.length&&r()<.48?sample(approvedAccessories,r):accessory;
+ const colors=accessoryColorOptions(useAccessory,head,back,Object.values(poseSet));
+ const color=player?null:sample(colors.cloth,r);
+ const headColor=player?null:sample(colors.hair,r);
+ const gains=player?[]:colors.skin;const skinGain=gains.length?sample([1,...gains],r):1;
  return Object.freeze({sex:s,contestId:event.artId,head,back,poses:poseSet,accessory:useAccessory,color,headColor,skinGain,mirror:false,headId:head?.id??null});
 }
 export function findBackground(index,event){
@@ -80,7 +112,7 @@ export const PROPS=Object.freeze({
  '01':['01-lectern','01-scroll'],'02':['02-bow','02-arrow-glow','02-target'],
  '03':['shared-workbench','03-pot','03-ingredients','03-dish','03-tool'],
  '04':['shared-workbench','04-coins','04-crate','04-scale'],
- '05':['05-lute','05-drum','shared-pedestal'],'06':['shared-workbench','06-gear','06-housing','06-core','06-machine'],
+ '05':['05-lute'],'06':['shared-workbench','06-gear','06-housing','06-core','06-machine'],
  '07':['shared-workbench','07-board','07-piece-a','07-piece-b'],
  '08':['shared-workbench','08-dummy','08-kit','08-crystal'],
  '09':['shared-pedestal','09-planter','09-sprout','09-plant','09-stone'],

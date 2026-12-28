@@ -127,6 +127,10 @@ export function createContestEdition({state,week,stats,seed=1,cosmeticSeed=0}={}
    phase='round-active';
    return {token:pending.token,...snapshot()};
   },
+  // Read-only result for the result-consistent race presentation. Only the
+  // active token can read its frozen boolean. No public scores/multipliers,
+  // state mutation, opponent creation, or settlement happens here.
+  presentationResult(token){return phase==='round-active'&&pending?.token===token?pending.win:null},
   reveal(token){
    // Repeated or outdated render callbacks must be harmless.
    if(phase!=='round-active'||!pending||token!==pending.token)return snapshot();

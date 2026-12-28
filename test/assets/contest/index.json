@@ -22,7 +22,144 @@
       "sha256": "aad103aca8f5336998bbd6af1b3463b2cafb8847b67e9d3fcfeef99b67957722",
       "bytes": 48220,
       "role": "brooch",
-      "target": "chest"
+      "target": "chest",
+      "fit": {
+        "space": "body",
+        "placements": {
+          "03-f-action": {
+            "point": [
+              0.42,
+              0.13
+            ],
+            "width": 0.075,
+            "rotation": 0
+          },
+          "03-f-neutral": {
+            "point": [
+              0.52,
+              0.15
+            ],
+            "width": 0.075,
+            "rotation": 0
+          },
+          "07-f-action": {
+            "point": [
+              0.38,
+              0.16
+            ],
+            "width": 0.076,
+            "rotation": 0
+          },
+          "07-f-neutral": {
+            "point": [
+              0.42,
+              0.16
+            ],
+            "width": 0.076,
+            "rotation": 0
+          },
+          "11-f-action": {
+            "point": [
+              0.4,
+              0.15
+            ],
+            "width": 0.079,
+            "rotation": 0
+          },
+          "11-f-neutral": {
+            "point": [
+              0.44,
+              0.16
+            ],
+            "width": 0.079,
+            "rotation": 0
+          },
+          "13-f-action": {
+            "point": [
+              0.48,
+              0.15
+            ],
+            "width": 0.071,
+            "rotation": 0
+          },
+          "13-f-neutral": {
+            "point": [
+              0.55,
+              0.16
+            ],
+            "width": 0.071,
+            "rotation": 0
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "03"
+            ],
+            "bodyIds": [
+              "03-f-action",
+              "03-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "07"
+            ],
+            "bodyIds": [
+              "07-f-action",
+              "07-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "11"
+            ],
+            "bodyIds": [
+              "11-f-action",
+              "11-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "13"
+            ],
+            "bodyIds": [
+              "13-f-action",
+              "13-f-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
+          ]
+        },
+        "layer": "after-head"
+      }
     },
     {
       "id": "cap",
@@ -40,36 +177,170 @@
       "sha256": "c008c1eda6f75a7f6210962ee4c7dcb6e572a104e38cf1769f9e12f68f3aaa2c",
       "bytes": 33368,
       "role": "cap",
-      "headIds": [
-        "opp-m-05"
-      ],
       "target": "crown",
-      "placements": {
-        "opp-m-05": [
-          0.52,
-          0.11
-        ]
-      },
-      "scale": 0.86,
-      "scaleBasis": "head-width",
-      "compatibility": [
-        {
-          "headId": "opp-m-05",
-          "contestId": "01",
-          "bodyIds": [
-            "01-m-neutral",
-            "01-m-action"
+      "fit": {
+        "space": "head",
+        "placements": {
+          "opp-m-01": {
+            "point": [
+              0.53,
+              0.14
+            ],
+            "width": 0.94,
+            "rotation": 0
+          },
+          "opp-m-03": {
+            "point": [
+              0.51,
+              0.14
+            ],
+            "width": 0.96,
+            "rotation": 0
+          },
+          "opp-m-04": {
+            "point": [
+              0.48,
+              0.14
+            ],
+            "width": 0.94,
+            "rotation": 0
+          },
+          "opp-m-05": {
+            "point": [
+              0.52,
+              0.11
+            ],
+            "width": 0.86,
+            "rotation": 0
+          },
+          "opp-m-06": {
+            "point": [
+              0.52,
+              0.11
+            ],
+            "width": 0.96,
+            "rotation": 0
+          },
+          "opp-f-02": {
+            "point": [
+              0.52,
+              0.11
+            ],
+            "width": 0.96,
+            "rotation": 0
+          },
+          "opp-f-03": {
+            "point": [
+              0.52,
+              0.14
+            ],
+            "width": 0.91,
+            "rotation": 0
+          },
+          "opp-f-04": {
+            "point": [
+              0.5,
+              0.14
+            ],
+            "width": 0.93,
+            "rotation": 0
+          },
+          "opp-f-06": {
+            "point": [
+              0.52,
+              0.13
+            ],
+            "width": 0.85,
+            "rotation": 0
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "01"
+            ],
+            "bodyIds": [
+              "01-f-action",
+              "01-f-neutral",
+              "01-m-action",
+              "01-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "04"
+            ],
+            "bodyIds": [
+              "04-f-action",
+              "04-f-neutral",
+              "04-m-action",
+              "04-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "05"
+            ],
+            "bodyIds": [
+              "05-f-action",
+              "05-m-action"
+            ]
+          },
+          {
+            "contestIds": [
+              "07"
+            ],
+            "bodyIds": [
+              "07-f-action",
+              "07-f-neutral",
+              "07-m-action",
+              "07-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
           ]
         },
-        {
-          "headId": "opp-m-05",
-          "contestId": "05",
-          "bodyIds": [
-            "05-m-neutral",
-            "05-m-action"
-          ]
-        }
-      ]
+        "layer": "after-head"
+      }
     },
     {
       "id": "ear-clips",
@@ -91,7 +362,263 @@
       "sha256": "ddaa96b02955ff27039033023055f0c744ce046bfdeb420cbc42c40d2947785e",
       "bytes": 48844,
       "role": "ear-clips",
-      "target": "ears"
+      "target": "ears",
+      "fit": {
+        "space": "head",
+        "placements": {
+          "opp-f-02": {
+            "point": [
+              0.34,
+              0.64
+            ],
+            "width": 0.19,
+            "rotation": 0
+          },
+          "opp-f-03": {
+            "point": [
+              0.325,
+              0.64
+            ],
+            "width": 0.18,
+            "rotation": 0
+          },
+          "opp-f-04": {
+            "point": [
+              0.34,
+              0.64
+            ],
+            "width": 0.19,
+            "rotation": 0
+          },
+          "opp-f-06": {
+            "point": [
+              0.25,
+              0.65
+            ],
+            "width": 0.19,
+            "rotation": 0
+          },
+          "opp-m-02": {
+            "point": [
+              0.32,
+              0.64
+            ],
+            "width": 0.18,
+            "rotation": 0
+          },
+          "opp-m-03": {
+            "point": [
+              0.28,
+              0.64
+            ],
+            "width": 0.19,
+            "rotation": 0
+          },
+          "opp-m-04": {
+            "point": [
+              0.29,
+              0.59
+            ],
+            "width": 0.21,
+            "rotation": 0
+          },
+          "opp-m-05": {
+            "point": [
+              0.23,
+              0.61
+            ],
+            "width": 0.19,
+            "rotation": 0
+          },
+          "opp-m-06": {
+            "point": [
+              0.3,
+              0.58
+            ],
+            "width": 0.18,
+            "rotation": 0
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "01"
+            ],
+            "bodyIds": [
+              "01-f-action",
+              "01-f-neutral",
+              "01-m-action",
+              "01-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "02"
+            ],
+            "bodyIds": [
+              "02-f-action",
+              "02-f-finish",
+              "02-f-neutral",
+              "02-m-action",
+              "02-m-finish",
+              "02-m-neutral",
+              "body-alt-a-f-action",
+              "body-alt-a-f-finish",
+              "body-alt-a-f-neutral",
+              "body-alt-a-m-action",
+              "body-alt-a-m-finish",
+              "body-alt-a-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "04"
+            ],
+            "bodyIds": [
+              "04-f-action",
+              "04-f-neutral",
+              "04-m-action",
+              "04-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "05"
+            ],
+            "bodyIds": [
+              "05-f-action",
+              "05-m-action"
+            ]
+          },
+          {
+            "contestIds": [
+              "07"
+            ],
+            "bodyIds": [
+              "07-f-action",
+              "07-f-neutral",
+              "07-m-action",
+              "07-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "09"
+            ],
+            "bodyIds": [
+              "09-f-action",
+              "09-f-neutral",
+              "09-m-action",
+              "09-m-neutral",
+              "body-alt-w-f-action",
+              "body-alt-w-f-neutral",
+              "body-alt-w-m-action",
+              "body-alt-w-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "10"
+            ],
+            "bodyIds": [
+              "10-f-action",
+              "10-f-finish",
+              "10-f-neutral",
+              "10-m-action",
+              "10-m-finish",
+              "10-m-neutral",
+              "body-alt-c-f-action",
+              "body-alt-c-f-finish",
+              "body-alt-c-f-neutral",
+              "body-alt-c-m-action",
+              "body-alt-c-m-finish",
+              "body-alt-c-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "12"
+            ],
+            "bodyIds": [
+              "12-f-action",
+              "12-f-finish",
+              "12-f-neutral",
+              "12-m-action",
+              "12-m-finish",
+              "12-m-neutral",
+              "body-alt-r-f-action",
+              "body-alt-r-f-finish",
+              "body-alt-r-f-neutral",
+              "body-alt-r-m-action",
+              "body-alt-r-m-finish",
+              "body-alt-r-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "13"
+            ],
+            "bodyIds": [
+              "13-f-action",
+              "13-f-neutral",
+              "13-m-action",
+              "13-m-neutral",
+              "body-alt-s-f-action",
+              "body-alt-s-f-neutral",
+              "body-alt-s-m-action",
+              "body-alt-s-m-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
+          ]
+        },
+        "layer": "after-head",
+        "sourceRect": [
+          0,
+          0,
+          0.48,
+          1
+        ]
+      }
     },
     {
       "id": "goggles",
@@ -109,36 +636,130 @@
       "sha256": "e65f59c23ad81cca73ab45da0cec1b068f75c79cd661b046d76148308f1dd867",
       "bytes": 37274,
       "role": "goggles",
-      "headIds": [
-        "opp-m-03"
-      ],
       "target": "forehead",
-      "placements": {
-        "opp-m-03": [
-          0.52,
-          0.34
-        ]
-      },
-      "scale": 0.67,
-      "scaleBasis": "head-width",
-      "compatibility": [
-        {
-          "headId": "opp-m-03",
-          "contestId": "06",
-          "bodyIds": [
-            "06-m-neutral",
-            "06-m-action"
+      "fit": {
+        "space": "head",
+        "placements": {
+          "opp-m-03": {
+            "point": [
+              0.52,
+              0.34
+            ],
+            "width": 0.67,
+            "rotation": 0
+          },
+          "opp-m-04": {
+            "point": [
+              0.54,
+              0.3
+            ],
+            "width": 0.67,
+            "rotation": 0
+          },
+          "opp-m-05": {
+            "point": [
+              0.54,
+              0.27
+            ],
+            "width": 0.72,
+            "rotation": 0
+          },
+          "opp-m-06": {
+            "point": [
+              0.52,
+              0.29
+            ],
+            "width": 0.7,
+            "rotation": 0
+          },
+          "opp-f-03": {
+            "point": [
+              0.55,
+              0.24
+            ],
+            "width": 0.67,
+            "rotation": 0
+          },
+          "opp-f-04": {
+            "point": [
+              0.53,
+              0.3
+            ],
+            "width": 0.7,
+            "rotation": 0
+          },
+          "opp-f-06": {
+            "point": [
+              0.56,
+              0.29
+            ],
+            "width": 0.7,
+            "rotation": 0
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "06"
+            ],
+            "bodyIds": [
+              "06-f-action",
+              "06-f-neutral",
+              "06-m-action",
+              "06-m-neutral",
+              "body-alt-w-f-action",
+              "body-alt-w-f-neutral",
+              "body-alt-w-m-action",
+              "body-alt-w-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "08"
+            ],
+            "bodyIds": [
+              "08-f-action",
+              "08-f-neutral",
+              "08-m-action",
+              "08-m-neutral",
+              "body-alt-w-f-action",
+              "body-alt-w-f-neutral",
+              "body-alt-w-m-action",
+              "body-alt-w-m-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
           ]
         },
-        {
-          "headId": "opp-m-03",
-          "contestId": "06",
-          "bodyIds": [
-            "body-alt-w-m-neutral",
-            "body-alt-w-m-action"
-          ]
-        }
-      ]
+        "layer": "after-head"
+      }
     },
     {
       "id": "hairband",
@@ -160,7 +781,214 @@
       "sha256": "27bd73cfb359bf402c82e7d89c4ce3d7fa661f0f7d0228e7f8ef1b43b18ca20b",
       "bytes": 33906,
       "role": "hairband",
-      "target": "forehead"
+      "target": "forehead",
+      "fit": {
+        "space": "head",
+        "placements": {
+          "opp-f-03": {
+            "point": [
+              0.5,
+              0.21200000000000002
+            ],
+            "width": 0.84,
+            "rotation": 0
+          },
+          "opp-f-04": {
+            "point": [
+              0.51,
+              0.222
+            ],
+            "width": 0.83,
+            "rotation": 0
+          },
+          "opp-f-05": {
+            "point": [
+              0.51,
+              0.21200000000000002
+            ],
+            "width": 0.84,
+            "rotation": 0
+          },
+          "opp-f-06": {
+            "point": [
+              0.53,
+              0.21200000000000002
+            ],
+            "width": 0.83,
+            "rotation": 0
+          },
+          "opp-m-05": {
+            "point": [
+              0.53,
+              0.232
+            ],
+            "width": 0.87,
+            "rotation": 0
+          },
+          "opp-m-06": {
+            "point": [
+              0.51,
+              0.222
+            ],
+            "width": 0.81,
+            "rotation": 0
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "02"
+            ],
+            "bodyIds": [
+              "02-f-action",
+              "02-f-finish",
+              "02-f-neutral",
+              "02-m-action",
+              "02-m-finish",
+              "02-m-neutral",
+              "body-alt-a-f-action",
+              "body-alt-a-f-finish",
+              "body-alt-a-f-neutral",
+              "body-alt-a-m-action",
+              "body-alt-a-m-finish",
+              "body-alt-a-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "10"
+            ],
+            "bodyIds": [
+              "10-f-action",
+              "10-f-finish",
+              "10-f-neutral",
+              "10-m-action",
+              "10-m-finish",
+              "10-m-neutral",
+              "body-alt-c-f-action",
+              "body-alt-c-f-finish",
+              "body-alt-c-f-neutral",
+              "body-alt-c-m-action",
+              "body-alt-c-m-finish",
+              "body-alt-c-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "12"
+            ],
+            "bodyIds": [
+              "12-f-action",
+              "12-f-finish",
+              "12-f-neutral",
+              "12-m-action",
+              "12-m-finish",
+              "12-m-neutral",
+              "body-alt-r-f-action",
+              "body-alt-r-f-finish",
+              "body-alt-r-f-neutral",
+              "body-alt-r-m-action",
+              "body-alt-r-m-finish",
+              "body-alt-r-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "13"
+            ],
+            "bodyIds": [
+              "13-f-action",
+              "13-f-neutral",
+              "13-m-action",
+              "13-m-neutral",
+              "body-alt-s-f-action",
+              "body-alt-s-f-neutral",
+              "body-alt-s-m-action",
+              "body-alt-s-m-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
+          ]
+        },
+        "layer": "after-head",
+        "clipPolygon": [
+          [
+            0,
+            0.3
+          ],
+          [
+            0.145,
+            0.26
+          ],
+          [
+            0.19,
+            0.22
+          ],
+          [
+            0.255,
+            0.18
+          ],
+          [
+            0.35,
+            0.23
+          ],
+          [
+            0.49,
+            0.27
+          ],
+          [
+            0.65,
+            0.33
+          ],
+          [
+            0.83,
+            0.36
+          ],
+          [
+            0.95,
+            0.33
+          ],
+          [
+            1,
+            0.4
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
     },
     {
       "id": "hairclip",
@@ -178,45 +1006,301 @@
       "sha256": "d23e2b89733ed5db474d6833166a2090fac9cbc3994e6c897779b35a62c28596",
       "bytes": 30316,
       "role": "hairclip",
-      "headIds": [
-        "opp-f-01"
-      ],
       "target": "side-hair",
-      "placements": {
-        "opp-f-01": [
-          0.24,
-          0.34
-        ]
-      },
-      "scale": 0.29,
-      "scaleBasis": "head-width",
-      "compatibility": [
-        {
-          "headId": "opp-f-01",
-          "contestId": "01",
-          "bodyIds": [
-            "01-f-neutral",
-            "01-f-action"
+      "fit": {
+        "space": "head",
+        "placements": {
+          "opp-f-01": {
+            "point": [
+              0.24,
+              0.34
+            ],
+            "width": 0.29,
+            "rotation": 0
+          },
+          "opp-f-02": {
+            "point": [
+              0.23,
+              0.34
+            ],
+            "width": 0.28,
+            "rotation": 0.1745329
+          },
+          "opp-f-03": {
+            "point": [
+              0.24,
+              0.33
+            ],
+            "width": 0.25,
+            "rotation": -0.1745329
+          },
+          "opp-f-04": {
+            "point": [
+              0.25,
+              0.33
+            ],
+            "width": 0.27,
+            "rotation": 0
+          },
+          "opp-f-05": {
+            "point": [
+              0.24,
+              0.31
+            ],
+            "width": 0.25,
+            "rotation": -0.1745329
+          },
+          "opp-f-06": {
+            "point": [
+              0.21,
+              0.3
+            ],
+            "width": 0.28,
+            "rotation": -0.1745329
+          },
+          "opp-m-06": {
+            "point": [
+              0.24,
+              0.31
+            ],
+            "width": 0.26,
+            "rotation": 0
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "01"
+            ],
+            "bodyIds": [
+              "01-f-action",
+              "01-f-neutral",
+              "01-m-action",
+              "01-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "02"
+            ],
+            "bodyIds": [
+              "02-f-action",
+              "02-f-finish",
+              "02-f-neutral",
+              "02-m-action",
+              "02-m-finish",
+              "02-m-neutral",
+              "body-alt-a-f-action",
+              "body-alt-a-f-finish",
+              "body-alt-a-f-neutral",
+              "body-alt-a-m-action",
+              "body-alt-a-m-finish",
+              "body-alt-a-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "03"
+            ],
+            "bodyIds": [
+              "03-f-action",
+              "03-f-neutral",
+              "03-m-action",
+              "03-m-neutral",
+              "body-alt-w-f-action",
+              "body-alt-w-f-neutral",
+              "body-alt-w-m-action",
+              "body-alt-w-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "04"
+            ],
+            "bodyIds": [
+              "04-f-action",
+              "04-f-neutral",
+              "04-m-action",
+              "04-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "05"
+            ],
+            "bodyIds": [
+              "05-f-action",
+              "05-m-action"
+            ]
+          },
+          {
+            "contestIds": [
+              "06"
+            ],
+            "bodyIds": [
+              "06-f-action",
+              "06-f-neutral",
+              "06-m-action",
+              "06-m-neutral",
+              "body-alt-w-f-action",
+              "body-alt-w-f-neutral",
+              "body-alt-w-m-action",
+              "body-alt-w-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "07"
+            ],
+            "bodyIds": [
+              "07-f-action",
+              "07-f-neutral",
+              "07-m-action",
+              "07-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "08"
+            ],
+            "bodyIds": [
+              "08-f-action",
+              "08-f-neutral",
+              "08-m-action",
+              "08-m-neutral",
+              "body-alt-w-f-action",
+              "body-alt-w-f-neutral",
+              "body-alt-w-m-action",
+              "body-alt-w-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "09"
+            ],
+            "bodyIds": [
+              "09-f-action",
+              "09-f-neutral",
+              "09-m-action",
+              "09-m-neutral",
+              "body-alt-w-f-action",
+              "body-alt-w-f-neutral",
+              "body-alt-w-m-action",
+              "body-alt-w-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "10"
+            ],
+            "bodyIds": [
+              "10-f-action",
+              "10-f-finish",
+              "10-f-neutral",
+              "10-m-action",
+              "10-m-finish",
+              "10-m-neutral",
+              "body-alt-c-f-action",
+              "body-alt-c-f-finish",
+              "body-alt-c-f-neutral",
+              "body-alt-c-m-action",
+              "body-alt-c-m-finish",
+              "body-alt-c-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "11"
+            ],
+            "bodyIds": [
+              "11-f-action",
+              "11-f-neutral",
+              "11-m-action",
+              "11-m-neutral",
+              "body-alt-w-f-action",
+              "body-alt-w-f-neutral",
+              "body-alt-w-m-action",
+              "body-alt-w-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "12"
+            ],
+            "bodyIds": [
+              "12-f-action",
+              "12-f-finish",
+              "12-f-neutral",
+              "12-m-action",
+              "12-m-finish",
+              "12-m-neutral",
+              "body-alt-r-f-action",
+              "body-alt-r-f-finish",
+              "body-alt-r-f-neutral",
+              "body-alt-r-m-action",
+              "body-alt-r-m-finish",
+              "body-alt-r-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "13"
+            ],
+            "bodyIds": [
+              "13-f-action",
+              "13-f-neutral",
+              "13-m-action",
+              "13-m-neutral",
+              "body-alt-s-f-action",
+              "body-alt-s-f-neutral",
+              "body-alt-s-m-action",
+              "body-alt-s-m-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
           ]
         },
-        {
-          "headId": "opp-f-01",
-          "contestId": "05",
-          "bodyIds": [
-            "05-f-neutral",
-            "05-f-action"
-          ]
-        },
-        {
-          "headId": "opp-f-01",
-          "contestId": "10",
-          "bodyIds": [
-            "10-f-neutral",
-            "10-f-action",
-            "10-f-finish"
-          ]
-        }
-      ]
+        "layer": "after-head"
+      }
     },
     {
       "id": "horn",
@@ -234,38 +1318,150 @@
       "sha256": "560252e39569223f6a412e8c4de167acf0d90d591126041db6d435b7fafa91f4",
       "bytes": 36260,
       "role": "horn",
-      "headIds": [
-        "opp-m-04"
-      ],
       "target": "crown",
-      "placements": {
-        "opp-m-04": [
-          0.52,
-          0.13
-        ]
-      },
-      "scale": 0.78,
-      "scaleBasis": "head-width",
-      "compatibility": [
-        {
-          "headId": "opp-m-04",
-          "contestId": "10",
-          "bodyIds": [
-            "10-m-neutral",
-            "10-m-action",
-            "10-m-finish"
+      "fit": {
+        "space": "head",
+        "placements": {
+          "opp-m-01": {
+            "point": [
+              0.51,
+              0.13
+            ],
+            "width": 0.78,
+            "rotation": 0
+          },
+          "opp-m-03": {
+            "point": [
+              0.49,
+              0.13
+            ],
+            "width": 0.76,
+            "rotation": 0
+          },
+          "opp-m-04": {
+            "point": [
+              0.52,
+              0.13
+            ],
+            "width": 0.78,
+            "rotation": 0
+          },
+          "opp-m-05": {
+            "point": [
+              0.51,
+              0.13
+            ],
+            "width": 0.8,
+            "rotation": 0
+          },
+          "opp-m-06": {
+            "point": [
+              0.49,
+              0.11
+            ],
+            "width": 0.78,
+            "rotation": 0
+          },
+          "opp-f-03": {
+            "point": [
+              0.51,
+              0.13
+            ],
+            "width": 0.75,
+            "rotation": 0
+          },
+          "opp-f-04": {
+            "point": [
+              0.5,
+              0.13
+            ],
+            "width": 0.75,
+            "rotation": 0
+          },
+          "opp-f-05": {
+            "point": [
+              0.51,
+              0.13
+            ],
+            "width": 0.75,
+            "rotation": 0
+          },
+          "opp-f-06": {
+            "point": [
+              0.51,
+              0.12
+            ],
+            "width": 0.72,
+            "rotation": 0
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "10"
+            ],
+            "bodyIds": [
+              "10-f-action",
+              "10-f-finish",
+              "10-f-neutral",
+              "10-m-action",
+              "10-m-finish",
+              "10-m-neutral",
+              "body-alt-c-f-action",
+              "body-alt-c-f-finish",
+              "body-alt-c-f-neutral",
+              "body-alt-c-m-action",
+              "body-alt-c-m-finish",
+              "body-alt-c-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "13"
+            ],
+            "bodyIds": [
+              "13-f-action",
+              "13-f-neutral",
+              "13-m-action",
+              "13-m-neutral",
+              "body-alt-s-f-action",
+              "body-alt-s-f-neutral",
+              "body-alt-s-m-action",
+              "body-alt-s-m-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
           ]
         },
-        {
-          "headId": "opp-m-04",
-          "contestId": "10",
-          "bodyIds": [
-            "body-alt-c-m-neutral",
-            "body-alt-c-m-action",
-            "body-alt-c-m-finish"
-          ]
-        }
-      ]
+        "layer": "after-head"
+      }
     },
     {
       "id": "ribbon",
@@ -283,44 +1479,161 @@
       "sha256": "0efafa20d39f07774401475a915917c2ef2c507f66db0345f16dcaf7c6eb0eff",
       "bytes": 38334,
       "role": "ribbon",
-      "headIds": [
-        "opp-f-02"
-      ],
       "target": "hair",
-      "placements": {
-        "opp-f-02": [
-          0.68,
-          0.16
-        ]
-      },
-      "scale": 0.38,
-      "scaleBasis": "head-width",
-      "compatibility": [
-        {
-          "headId": "opp-f-02",
-          "contestId": "05",
-          "bodyIds": [
-            "05-f-neutral",
-            "05-f-action"
+      "fit": {
+        "space": "head",
+        "placements": {
+          "opp-f-01": {
+            "point": [
+              0.24,
+              0.24
+            ],
+            "width": 0.32,
+            "rotation": 0.1745329
+          },
+          "opp-f-02": {
+            "point": [
+              0.68,
+              0.16
+            ],
+            "width": 0.38,
+            "rotation": 0
+          },
+          "opp-f-03": {
+            "point": [
+              0.25,
+              0.24
+            ],
+            "width": 0.34,
+            "rotation": 0.1745329
+          },
+          "opp-f-04": {
+            "point": [
+              0.25,
+              0.22
+            ],
+            "width": 0.32,
+            "rotation": 0.1745329
+          },
+          "opp-f-05": {
+            "point": [
+              0.23,
+              0.24
+            ],
+            "width": 0.32,
+            "rotation": 0.1745329
+          },
+          "opp-f-06": {
+            "point": [
+              0.23,
+              0.23
+            ],
+            "width": 0.32,
+            "rotation": 0.1745329
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "01"
+            ],
+            "bodyIds": [
+              "01-f-action",
+              "01-f-neutral",
+              "01-m-action",
+              "01-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "04"
+            ],
+            "bodyIds": [
+              "04-f-action",
+              "04-f-neutral",
+              "04-m-action",
+              "04-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "05"
+            ],
+            "bodyIds": [
+              "05-f-action",
+              "05-m-action"
+            ]
+          },
+          {
+            "contestIds": [
+              "07"
+            ],
+            "bodyIds": [
+              "07-f-action",
+              "07-f-neutral",
+              "07-m-action",
+              "07-m-neutral",
+              "body-alt-t-f-action",
+              "body-alt-t-f-neutral",
+              "body-alt-t-m-action",
+              "body-alt-t-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "13"
+            ],
+            "bodyIds": [
+              "13-f-action",
+              "13-f-neutral",
+              "13-m-action",
+              "13-m-neutral",
+              "body-alt-s-f-action",
+              "body-alt-s-f-neutral",
+              "body-alt-s-m-action",
+              "body-alt-s-m-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
           ]
         },
-        {
-          "headId": "opp-f-02",
-          "contestId": "13",
-          "bodyIds": [
-            "13-f-neutral",
-            "13-f-action"
-          ]
-        },
-        {
-          "headId": "opp-f-02",
-          "contestId": "13",
-          "bodyIds": [
-            "body-alt-s-f-neutral",
-            "body-alt-s-f-action"
-          ]
-        }
-      ]
+        "layer": "after-head"
+      }
     },
     {
       "id": "scarf",
@@ -342,7 +1655,169 @@
       "sha256": "6a767a75588356b2fe35a4fe1f767b9d47ee2fc2757ed1ab4fa26d9e6d865202",
       "bytes": 43654,
       "role": "scarf",
-      "target": "neck"
+      "target": "neck",
+      "fit": {
+        "space": "body",
+        "placements": {
+          "03-m-action": {
+            "point": [
+              0.427651,
+              0.065
+            ],
+            "width": 0.163,
+            "rotation": 0,
+            "attach": [
+              0.5,
+              0.25
+            ]
+          },
+          "03-m-neutral": {
+            "point": [
+              0.53,
+              0.065
+            ],
+            "width": 0.163,
+            "rotation": 0,
+            "attach": [
+              0.5,
+              0.25
+            ]
+          },
+          "09-m-action": {
+            "point": [
+              0.387367,
+              0.057
+            ],
+            "width": 0.168,
+            "rotation": 0,
+            "attach": [
+              0.5,
+              0.25
+            ]
+          },
+          "09-m-neutral": {
+            "point": [
+              0.505564,
+              0.055
+            ],
+            "width": 0.168,
+            "rotation": 0,
+            "attach": [
+              0.5,
+              0.25
+            ]
+          },
+          "11-m-action": {
+            "point": [
+              0.38015299999999996,
+              0.065
+            ],
+            "width": 0.164,
+            "rotation": 0,
+            "attach": [
+              0.5,
+              0.25
+            ]
+          },
+          "11-m-neutral": {
+            "point": [
+              0.507966,
+              0.06
+            ],
+            "width": 0.164,
+            "rotation": 0,
+            "attach": [
+              0.5,
+              0.25
+            ]
+          },
+          "03-f-action": {
+            "point": [
+              0.398876,
+              0.06
+            ],
+            "width": 0.15,
+            "rotation": 0,
+            "attach": [
+              0.5,
+              0.25
+            ]
+          },
+          "03-f-neutral": {
+            "point": [
+              0.48610699999999996,
+              0.06
+            ],
+            "width": 0.15,
+            "rotation": 0,
+            "attach": [
+              0.5,
+              0.25
+            ]
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "03"
+            ],
+            "bodyIds": [
+              "03-m-action",
+              "03-m-neutral",
+              "03-f-action",
+              "03-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "09"
+            ],
+            "bodyIds": [
+              "09-m-action",
+              "09-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "11"
+            ],
+            "bodyIds": [
+              "11-m-action",
+              "11-m-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
+          ]
+        },
+        "layer": "before-head"
+      }
     },
     {
       "id": "shoulder-badge",
@@ -364,7 +1839,153 @@
       "sha256": "95028751f0c80a84c4172f3ae0d05eb137413841a47a1c1abdb773c88e16f5ca",
       "bytes": 34602,
       "role": "shoulder-badge",
-      "target": "shoulder"
+      "target": "shoulder",
+      "fit": {
+        "space": "body",
+        "placements": {
+          "02-f-action": {
+            "point": [
+              0.2,
+              0.125
+            ],
+            "width": 0.072,
+            "rotation": -0.1745329
+          },
+          "02-f-finish": {
+            "point": [
+              0.17,
+              0.13
+            ],
+            "width": 0.072,
+            "rotation": -0.1745329
+          },
+          "02-f-neutral": {
+            "point": [
+              0.24,
+              0.135
+            ],
+            "width": 0.072,
+            "rotation": -0.1745329
+          },
+          "07-f-action": {
+            "point": [
+              0.25,
+              0.145
+            ],
+            "width": 0.078,
+            "rotation": -0.1745329
+          },
+          "07-f-neutral": {
+            "point": [
+              0.3,
+              0.15
+            ],
+            "width": 0.078,
+            "rotation": -0.1745329
+          },
+          "09-m-action": {
+            "point": [
+              0.19,
+              0.125
+            ],
+            "width": 0.077,
+            "rotation": -0.1745329
+          },
+          "09-m-neutral": {
+            "point": [
+              0.32,
+              0.13
+            ],
+            "width": 0.077,
+            "rotation": -0.1745329
+          },
+          "11-m-action": {
+            "point": [
+              0.24,
+              0.14
+            ],
+            "width": 0.076,
+            "rotation": -0.1745329
+          },
+          "11-m-neutral": {
+            "point": [
+              0.33,
+              0.14
+            ],
+            "width": 0.076,
+            "rotation": -0.1745329
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "02"
+            ],
+            "bodyIds": [
+              "02-f-action",
+              "02-f-finish",
+              "02-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "07"
+            ],
+            "bodyIds": [
+              "07-f-action",
+              "07-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "09"
+            ],
+            "bodyIds": [
+              "09-m-action",
+              "09-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "11"
+            ],
+            "bodyIds": [
+              "11-m-action",
+              "11-m-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
+          ]
+        },
+        "layer": "after-head"
+      }
     },
     {
       "id": "waist-pouch",
@@ -386,7 +2007,153 @@
       "sha256": "bf4d378228dc6f8ec75f6c1256b9c72b419ec7e1110d96ee1bbeb5e41a81acd5",
       "bytes": 35826,
       "role": "waist-pouch",
-      "target": "waist"
+      "target": "waist",
+      "fit": {
+        "space": "body",
+        "placements": {
+          "02-f-action": {
+            "point": [
+              0.27,
+              0.36
+            ],
+            "width": 0.113,
+            "rotation": 0
+          },
+          "02-f-finish": {
+            "point": [
+              0.31,
+              0.35
+            ],
+            "width": 0.113,
+            "rotation": 0
+          },
+          "02-f-neutral": {
+            "point": [
+              0.28,
+              0.36
+            ],
+            "width": 0.113,
+            "rotation": 0
+          },
+          "07-f-action": {
+            "point": [
+              0.29,
+              0.345
+            ],
+            "width": 0.107,
+            "rotation": 0
+          },
+          "07-f-neutral": {
+            "point": [
+              0.3,
+              0.36
+            ],
+            "width": 0.107,
+            "rotation": 0
+          },
+          "09-f-action": {
+            "point": [
+              0.27,
+              0.36
+            ],
+            "width": 0.105,
+            "rotation": 0
+          },
+          "09-f-neutral": {
+            "point": [
+              0.28,
+              0.365
+            ],
+            "width": 0.105,
+            "rotation": 0
+          },
+          "11-f-action": {
+            "point": [
+              0.28,
+              0.36
+            ],
+            "width": 0.106,
+            "rotation": 0
+          },
+          "11-f-neutral": {
+            "point": [
+              0.29,
+              0.37
+            ],
+            "width": 0.106,
+            "rotation": 0
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "02"
+            ],
+            "bodyIds": [
+              "02-f-action",
+              "02-f-finish",
+              "02-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "07"
+            ],
+            "bodyIds": [
+              "07-f-action",
+              "07-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "09"
+            ],
+            "bodyIds": [
+              "09-f-action",
+              "09-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "11"
+            ],
+            "bodyIds": [
+              "11-f-action",
+              "11-f-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
+          ]
+        },
+        "layer": "after-head"
+      }
     },
     {
       "id": "wristband",
@@ -408,7 +2175,180 @@
       "sha256": "c1bc57099f37efbcc0599c00fd413178018bf4a5681f60be6dc100e9d8e03f52",
       "bytes": 35662,
       "role": "wristband",
-      "target": "wrist"
+      "target": "wrist",
+      "fit": {
+        "space": "body",
+        "placements": {
+          "03-f-action": {
+            "point": [
+              0.8,
+              0.174
+            ],
+            "width": 0.065,
+            "rotation": 1.5358897
+          },
+          "03-f-neutral": {
+            "point": [
+              0.125,
+              0.411
+            ],
+            "width": 0.066,
+            "rotation": 0
+          },
+          "09-f-action": {
+            "point": [
+              0.695,
+              0.172
+            ],
+            "width": 0.064,
+            "rotation": 1.5707963
+          },
+          "09-f-neutral": {
+            "point": [
+              0.125,
+              0.437
+            ],
+            "width": 0.063,
+            "rotation": 0
+          },
+          "09-m-action": {
+            "point": [
+              0.667,
+              0.205
+            ],
+            "width": 0.079,
+            "rotation": 1.4835299
+          },
+          "09-m-neutral": {
+            "point": [
+              0.145,
+              0.453
+            ],
+            "width": 0.081,
+            "rotation": 0
+          },
+          "11-f-action": {
+            "point": [
+              0.8,
+              0.182
+            ],
+            "width": 0.065,
+            "rotation": 1.4486233
+          },
+          "11-f-neutral": {
+            "point": [
+              0.172,
+              0.428
+            ],
+            "width": 0.065,
+            "rotation": 0
+          },
+          "13-f-action": {
+            "point": [
+              0.79,
+              0.171
+            ],
+            "width": 0.062,
+            "rotation": 1.4835299
+          },
+          "13-f-neutral": {
+            "point": [
+              0.164,
+              0.42
+            ],
+            "width": 0.066,
+            "rotation": 0
+          },
+          "11-m-action": {
+            "point": [
+              0.702,
+              0.205
+            ],
+            "width": 0.075,
+            "rotation": 1.0995574
+          },
+          "11-m-neutral": {
+            "point": [
+              0.15,
+              0.46
+            ],
+            "width": 0.078,
+            "rotation": 0
+          }
+        },
+        "rules": [
+          {
+            "contestIds": [
+              "03"
+            ],
+            "bodyIds": [
+              "03-f-action",
+              "03-f-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "09"
+            ],
+            "bodyIds": [
+              "09-f-action",
+              "09-f-neutral",
+              "09-m-action",
+              "09-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "11"
+            ],
+            "bodyIds": [
+              "11-f-action",
+              "11-f-neutral",
+              "11-m-action",
+              "11-m-neutral"
+            ]
+          },
+          {
+            "contestIds": [
+              "13"
+            ],
+            "bodyIds": [
+              "13-f-action",
+              "13-f-neutral"
+            ]
+          }
+        ],
+        "colorPolicy": {
+          "cloth": [
+            "#306657",
+            "#335975",
+            "#336959",
+            "#386c5d",
+            "#3b6e63",
+            "#3d7169",
+            "#456340",
+            "#474a75",
+            "#4a6645",
+            "#544a80",
+            "#592e73",
+            "#664045",
+            "#694a4f",
+            "#6e457d",
+            "#703d59",
+            "#7a454f",
+            "#7b4f82",
+            "#854d47"
+          ],
+          "hair": [
+            "#646d99",
+            "#895064"
+          ],
+          "skin": [
+            0.86
+          ]
+        },
+        "layer": "after-head"
+      }
     },
     {
       "id": "bg-contest-01",
@@ -5050,7 +6990,133 @@
             0.335
           ],
           "minHeight": 0.105,
-          "maxHeight": 0.225
+          "maxHeight": 0.225,
+          "foregroundHands": [
+            [
+              [
+                0.82249,
+                0.20169
+              ],
+              [
+                0.83432,
+                0.17458
+              ],
+              [
+                0.84615,
+                0.15424
+              ],
+              [
+                0.86982,
+                0.14915
+              ],
+              [
+                0.85799,
+                0.13729
+              ],
+              [
+                0.89349,
+                0.1322
+              ],
+              [
+                0.9142,
+                0.1339
+              ],
+              [
+                0.93491,
+                0.12373
+              ],
+              [
+                0.9645,
+                0.13051
+              ],
+              [
+                0.98817,
+                0.15085
+              ],
+              [
+                0.99408,
+                0.17119
+              ],
+              [
+                0.97633,
+                0.19492
+              ],
+              [
+                0.94675,
+                0.22034
+              ],
+              [
+                0.89645,
+                0.24407
+              ],
+              [
+                0.84911,
+                0.24068
+              ],
+              [
+                0.82249,
+                0.23051
+              ]
+            ],
+            [
+              [
+                0.23669,
+                0.32712
+              ],
+              [
+                0.27515,
+                0.31186
+              ],
+              [
+                0.33136,
+                0.31186
+              ],
+              [
+                0.38757,
+                0.31356
+              ],
+              [
+                0.42604,
+                0.32542
+              ],
+              [
+                0.45266,
+                0.34407
+              ],
+              [
+                0.45858,
+                0.3678
+              ],
+              [
+                0.44083,
+                0.38983
+              ],
+              [
+                0.4142,
+                0.38305
+              ],
+              [
+                0.39645,
+                0.37119
+              ],
+              [
+                0.36982,
+                0.37458
+              ],
+              [
+                0.33728,
+                0.38136
+              ],
+              [
+                0.28994,
+                0.37458
+              ],
+              [
+                0.23964,
+                0.35932
+              ]
+            ]
+          ]
         },
         "05-f-action": {
           "anchor": [
@@ -5062,31 +7128,145 @@
             0.275
           ],
           "minHeight": 0.105,
-          "maxHeight": 0.225
-        },
-        "body-alt-s-m-action": {
-          "anchor": [
-            0.91,
-            0.298
-          ],
-          "supportAnchor": [
-            0.49,
-            0.205
-          ],
-          "minHeight": 0.105,
-          "maxHeight": 0.225
-        },
-        "body-alt-s-f-action": {
-          "anchor": [
-            0.88,
-            0.24
-          ],
-          "supportAnchor": [
-            0.5,
-            0.158
-          ],
-          "minHeight": 0.105,
-          "maxHeight": 0.225
+          "maxHeight": 0.225,
+          "foregroundHands": [
+            [
+              [
+                0.77557,
+                0.13153
+              ],
+              [
+                0.8125,
+                0.10961
+              ],
+              [
+                0.85511,
+                0.08938
+              ],
+              [
+                0.85511,
+                0.07589
+              ],
+              [
+                0.88636,
+                0.06745
+              ],
+              [
+                0.92898,
+                0.0742
+              ],
+              [
+                0.96307,
+                0.08094
+              ],
+              [
+                0.98864,
+                0.09612
+              ],
+              [
+                0.98864,
+                0.11467
+              ],
+              [
+                0.97443,
+                0.13659
+              ],
+              [
+                0.96307,
+                0.15852
+              ],
+              [
+                0.94318,
+                0.16695
+              ],
+              [
+                0.91477,
+                0.15852
+              ],
+              [
+                0.88636,
+                0.14334
+              ],
+              [
+                0.85511,
+                0.15008
+              ],
+              [
+                0.81534,
+                0.16695
+              ],
+              [
+                0.77841,
+                0.17707
+              ]
+            ],
+            [
+              [
+                0.17045,
+                0.24621
+              ],
+              [
+                0.22727,
+                0.24115
+              ],
+              [
+                0.28125,
+                0.25464
+              ],
+              [
+                0.33239,
+                0.25126
+              ],
+              [
+                0.3892,
+                0.25126
+              ],
+              [
+                0.43466,
+                0.2597
+              ],
+              [
+                0.46023,
+                0.28499
+              ],
+              [
+                0.46875,
+                0.31197
+              ],
+              [
+                0.4375,
+                0.32715
+              ],
+              [
+                0.41193,
+                0.32209
+              ],
+              [
+                0.3892,
+                0.30185
+              ],
+              [
+                0.34943,
+                0.29342
+              ],
+              [
+                0.3125,
+                0.30185
+              ],
+              [
+                0.27273,
+                0.29511
+              ],
+              [
+                0.22159,
+                0.29174
+              ],
+              [
+                0.16761,
+                0.28499
+              ]
+            ]
+          ]
         }
       }
     },
@@ -5566,10 +7746,21 @@
     }
   ],
   "composition": {
-    "headDisplayScale": 0.8,
-    "headScalePolicy": "80% of original head draw; original body, foot, hand and ride-seat geometry fixed; 100/90/85/80/75 compared",
+    "headDisplayScale": 0.75,
+    "headScalePolicy": "Refined whole-body proportion: head 0.75 old base before normalized standing size; independent body width 1.02, upper/lower mapping, all anchors transform together.",
     "neckOverlapPolicy": "0.13 of new head draw only when measured head/body neck width ratio <0.9; otherwise 0.08",
-    "accessoryColorPolicy": "Accessory-equipped combinations use original cloth, hair and skin tones only; no independently unreviewed cross-product recoloring.",
-    "propGripPolicy": "Only directly visually approved exact body/pose grips; unapproved hand positions use grounded display support or omit held effect. All drum poses always use a low pedestal to avoid face occlusion."
+    "accessoryColorPolicy": "配件分頭部輪廓或衣體姿勢核可定位，正式相容情境須整組姿勢通過；服裝、頭髮與膚色採配件核可色票和原本遮罩契約交集，非全面禁改色。",
+    "propGripPolicy": "Only directly visually approved exact body/pose grips. Music 05 uses its dedicated two-hand lute poses for both mirrored sides throughout; approved original foreground hand pixels overlap the same lute, no drum/pedestal. Other unapproved holds use grounded display support or omit their effect.",
+    "bodyProportion": {
+      "width": 1.02,
+      "upperY": 1.055,
+      "lowerY": 1.235,
+      "waist": 0.5,
+      "rideUpperFactor": 0.4,
+      "rideLowerFactor": 0.12,
+      "normalization": "baseline-80-visible-standing-span",
+      "rideNormalization": "none"
+    },
+    "accessoryFitPolicy": "Head placements use per-head anchors and reviewed event/outfit families; ear-clips draws visible side only, hairband clips rear hoop. Body placements use each pose and transformed body-space coordinates, independent of head identity. All selected poses must satisfy one scoped rule."
   }
 }

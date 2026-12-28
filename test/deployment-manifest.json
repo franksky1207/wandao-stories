@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "614b1ef15dfff482571839cba1007c99c2132b9d",
+  "sourceCommit": "a9ba2d6b25d7c00a209b4fe76452f05942a2ac89",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/614b1ef15dfff482571839cba1007c99c2132b9d/",
-  "generatedAt": "2026-12-28T00:35:59.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/a9ba2d6b25d7c00a209b4fe76452f05942a2ac89/",
+  "generatedAt": "2026-12-28T01:26:06.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -193,8 +193,8 @@
         }
       }
     },
-    "candidateTracks": 12,
-    "policy": "新競賽正式採用及音樂裁決由使用者另行確認。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。"
+    "formalMusicTracks": 6,
+    "policy": "六首競賽BGM已由使用者正式選定，集中正式音訊工作室；人物演出以本次實際使用者複驗為準。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。"
   },
   "files": [
     {
@@ -209,8 +209,8 @@
     },
     {
       "path": "assets/contest/index.json",
-      "bytes": 127881,
-      "sha256": "5a52d25032e8f3732dec1cec0e8ec15a88004f9515306cb33eb05b3e85bc0af0"
+      "bytes": 177252,
+      "sha256": "04440b2e69a59d662c684f82abc951cf4187e9b4a8d9c0a1667bb944c98cfe5b"
     },
     {
       "path": "assets/gallery-index.json",
@@ -218,14 +218,9 @@
       "sha256": "136df75312b5c11aeb0acaa984d1a61c632e32dd0031aee87e775f09e49c36fa"
     },
     {
-      "path": "assets/music/contest-candidates/index.json",
-      "bytes": 21306,
-      "sha256": "8f96769d1aa42f2c10591ae70db03a520244fe2ef980e5d28038846442999c52"
-    },
-    {
       "path": "assets/music/music-index.json",
-      "bytes": 9257,
-      "sha256": "91be79e48383be1799dea9c1fd7222c6d6dbf3cff2d802096afd38be4a7d5f81"
+      "bytes": 14424,
+      "sha256": "58a757ea15147f82a2176a1ecf89d71ef73710109a334e06a03351a02c9e38f4"
     },
     {
       "path": "assets/sound-effects/sound-index.json",
@@ -239,8 +234,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 4740,
-      "sha256": "8f3d4c894923c33744516ad68b660575810b40980eb443340a02d7a9cbe14dbc"
+      "bytes": 4804,
+      "sha256": "feaafb876933cf00262f0a9e4dbc6b948c86b640ce290bfdef21a5241a83d1bd"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -439,33 +434,43 @@
     },
     {
       "path": "src/contest/authority.mjs",
-      "bytes": 9128,
-      "sha256": "d9190fc718095439ed1e0afa6c7db452e496bbb8b4420957698474d4fd002259"
+      "bytes": 9450,
+      "sha256": "747412b1859e30e25f653e84cc6628fc4233874987f09156db47cc49459663a0"
+    },
+    {
+      "path": "src/contest/music.mjs",
+      "bytes": 1149,
+      "sha256": "8c8806d266a8385064f66dd7b9e98d245037ed36e5aee88d77722941c8bc0fac"
     },
     {
       "path": "src/contest/presentation.mjs",
-      "bytes": 8712,
-      "sha256": "cac860cbf7d6464afe700c9d75c3e05c52c520bb6e6d372ddeface16557478a4"
+      "bytes": 10574,
+      "sha256": "1f4e46c798f51eff9f9869e8c21032b444abd5c1b3ecd0183f50902210668d4e"
+    },
+    {
+      "path": "src/contest/race.mjs",
+      "bytes": 3956,
+      "sha256": "e1b473349d057d4fa7d096c250b056160dc2e7b341f1b71970994946b984277d"
     },
     {
       "path": "src/contest/scene.mjs",
-      "bytes": 22969,
-      "sha256": "3d12fd4f93f4b8fd8aa5c1abbcae39d058403a7a6d5fe50a3f24894362b527a9"
+      "bytes": 28383,
+      "sha256": "91cce9ca2b0738dfd7c539048bbfd469867beb868145058155455bdce8d0713c"
     },
     {
       "path": "web/development-center/app.mjs",
-      "bytes": 35613,
-      "sha256": "a2ae57135e4a60dce9728d1a21a424cf1d493741ab4b5b445d60dec6e55732d3"
+      "bytes": 35475,
+      "sha256": "c2b0b68fb7118dcb9498f09f48a137a5400ab689aa09d6a2e62af91d1c039097"
     },
     {
       "path": "web/development-center/audio-workshop.css",
       "bytes": 10720,
-      "sha256": "7488489b57a228492403b39b225ffc4ba5dfc616708dce44b4b3792db31376e5"
+      "sha256": "285567d21b755bd5a14f316b32c53ba0c9e854c3cd8d0e33bdc763ee348ac19f"
     },
     {
       "path": "web/development-center/audio-workshop.mjs",
-      "bytes": 28794,
-      "sha256": "0f2eb52d0cae2b9621a24bc36f6488c8156450708f2b14e0be568e9bef385495"
+      "bytes": 29167,
+      "sha256": "e6786046b054e46eeec26c2fec9301e955631c3cb9d14972572eab3bae1d093b"
     },
     {
       "path": "web/development-center/battle-workshop.css",
@@ -478,19 +483,14 @@
       "sha256": "a3fecbc3291461f526cfdc304079c01b509547de26a4afa3e40091766559100c"
     },
     {
-      "path": "web/development-center/contest-music-workshop.mjs",
-      "bytes": 10900,
-      "sha256": "111984bc42428a63a78e37306ba50109f6ccc57a8da8d5543642975d901c0939"
-    },
-    {
       "path": "web/development-center/contest-workshop.css",
       "bytes": 5273,
       "sha256": "f414fc7dd9198e6000d397e0263930e427eca72d2da5449ba3c04f111d26b691"
     },
     {
       "path": "web/development-center/contest-workshop.mjs",
-      "bytes": 25920,
-      "sha256": "a7352d414bb3b847bde1277eddb12ab632f771d30674ac50f420d9303658a0be"
+      "bytes": 26475,
+      "sha256": "7d2c6dbc74a7d38d0134a1d9779293c4097ce52f67f49fb2f0a957bb9620508f"
     },
     {
       "path": "web/development-center/gallery.css",
@@ -509,8 +509,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 20887,
-      "sha256": "139ea43c88f1e22d573b04128a38243e0cc4f731110cca35fb41c5eab6892872"
+      "bytes": 19968,
+      "sha256": "733682ba5f0f8a25eed8830e274f4817fc50bf3595a34d13c9cd362adefc3af5"
     },
     {
       "path": "web/development-center/prototype.mjs",
@@ -519,8 +519,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 4740,
-      "sha256": "8f3d4c894923c33744516ad68b660575810b40980eb443340a02d7a9cbe14dbc"
+      "bytes": 4804,
+      "sha256": "feaafb876933cf00262f0a9e4dbc6b948c86b640ce290bfdef21a5241a83d1bd"
     },
     {
       "path": "web/development-center/studio.css",
@@ -530,8 +530,8 @@
   ],
   "assetSummary": {
     "policy": "Only runtime modules and public index projections are copied; all binary source assets including runtime atlas pages are fetched on demand from full main SHA. Total reachable bytes is NOT initial download.",
-    "pinnedResourceCount": 2432,
-    "pinnedResourceBytes": 187865787,
+    "pinnedResourceCount": 2438,
+    "pinnedResourceBytes": 199353182,
     "byRole": {
       "battle-art": {
         "files": 342,
@@ -546,8 +546,8 @@
         "bytes": 67512376
       },
       "bgm": {
-        "files": 11,
-        "bytes": 28067159
+        "files": 17,
+        "bytes": 39554554
       },
       "sfx": {
         "files": 123,
@@ -555,8 +555,8 @@
       }
     },
     "formalManifest": {
-      "files": 3376,
-      "bytes": 317929600,
+      "files": 3382,
+      "bytes": 329416995,
       "pathMembership": "all records checked against exact git commit; publication dependencies byte-verified; unrelated sparse-checkout originals not downloaded"
     },
     "formalEffects": {
@@ -567,7 +567,7 @@
       "audioRequirements": 369,
       "mappedSounds": 123
     },
-    "pinnedDigest": "3649c12845f537943d9b5afc8c5383219087608bbb243907a27fc800099982e2",
+    "pinnedDigest": "ee6f1a2156a5e071b89b1a65ccbe7aed5d337d7bc195b70906b23dbe77826b36",
     "schoolGallery": {
       "logical": 1798,
       "files": 3242,

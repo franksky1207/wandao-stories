@@ -25,7 +25,7 @@ function getReleaseInfo(){
       const horde=releaseInfo.stage==='HORDE',contest=releaseInfo.stage==='CONTEST',label=contest?'全校資源・校內競賽開發測試':horde?'大規模校外對戰・新版200關':releaseInfo.stage==='AV4'?'戰鬥演出重建・第四階段':'校外對戰・開發測試';
       for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent=label;
       for(const x of document.querySelectorAll('[data-release-title]'))x.textContent='目前階段：'+label;
-      if(contest)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='全校正式素材、校外對戰和競賽測試入口集中管理。新競賽演出及音樂候選待使用者驗收；正式玩家存檔及實機限制均不變。';
+      if(contest)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='全校正式素材、校外對戰和競賽測試入口集中管理。新競賽演出待使用者重新驗收，六首正式競賽BGM已選定；正式玩家存檔及實機限制均不變。';
       if(horde)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='新版正式200關、同版合法代表養成及第1關不足養成體驗均已接入。正式玩家存檔仍隔離，等待使用者遊玩驗收；手機真機及Safari相容性不冒稱已通過。';
     }
     $('version-label').title=stamp?('來源提交 '+stamp+(releaseInfo.publishedAt?' · '+releaseInfo.publishedAt:'')):'本地開發環境';
@@ -367,8 +367,7 @@ async function loadBattleWorkshop(){
 // late imports from leaving an active animation or audio player off-screen.
 const extendedRoutes={
   art:{id:'school-gallery',title:'美術資料館',load:()=>import('./gallery.mjs').then(m=>m.createGallery)},
-  contest:{id:'contest-workshop',title:'校內競賽測試',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)},
-  'contest-music':{id:'contest-music-workshop',title:'競賽音樂候選',load:()=>import('./contest-music-workshop.mjs').then(m=>m.createContestMusicWorkshop)}
+  contest:{id:'contest-workshop',title:'校內競賽測試',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)}
 };
 let extension=null,extensionRoute='',extensionToken=0;
 function stopExtension(){

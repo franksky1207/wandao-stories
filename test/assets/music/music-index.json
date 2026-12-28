@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "status": "正式10曲配置，正式遊戲未接線",
+  "status": "正式16曲配置；校外戰鬥及校內競賽隔離工作室已接入",
   "manifest": "assets/manifest.json",
-  "scope": "全遊戲共用音樂；目前僅正式校外對戰2池。未有資產分類不登記。",
+  "scope": "全遊戲共用音樂；正式校外對戰2池及校內競賽2池。未有資產分類不登記。",
   "format": "AAC-LC M4A",
   "playbackPolicy": {
-    "selection": "randomByEncounterCategory",
+    "selection": "randomByEncounterCategory; contestByEditionCategory",
     "retry": "redrawAllowSame",
     "bossStage": "boss pool at entry, no switch on boss spawn or death",
     "speedIndependent": true,
@@ -13,7 +13,8 @@
     "finish": "fadeOutAndCue; never delays result",
     "loop": "same track; intro only once on selected split track",
     "mixing": "independent music/sfx volume, global mute, important sfx ducking then restore",
-    "failure": "never blocks authoritative game; media support verified on target device later"
+    "failure": "never blocks authoritative game; media support verified on target device later",
+    "contest": "每屆依既定輕快/熱血類別等機率抽選一首（獨立音樂亂數），同屆八強、四強及決賽沿用；略過與重播不重抽、不影響權威結算。"
   },
   "pools": {
     "battle-general": [
@@ -29,6 +30,16 @@
       "bgm-battle-boss-03",
       "bgm-battle-boss-04",
       "bgm-battle-boss-05"
+    ],
+    "contest-light": [
+      "bgm-contest-light-01",
+      "bgm-contest-light-02",
+      "bgm-contest-light-03"
+    ],
+    "contest-heat": [
+      "bgm-contest-heat-01",
+      "bgm-contest-heat-02",
+      "bgm-contest-heat-03"
     ]
   },
   "tracks": [
@@ -277,6 +288,150 @@
           "sampleRateHz": 44100,
           "startSeconds": 0,
           "endSeconds": 145.8209977324263
+        }
+      }
+    },
+    {
+      "id": "bgm-contest-light-01",
+      "category": "contest-light",
+      "order": 11,
+      "candidateId": "CL01",
+      "title": "Sunny City",
+      "author": "MintoDog",
+      "style": "輕快競速爵士，薩克斯風、鋼琴，120 BPM",
+      "sourcePage": "https://opengameart.org/content/sunny-city",
+      "durationSeconds": 80,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "path": "assets/music/contest/light/01.m4a",
+          "startSeconds": 0,
+          "endSeconds": 80,
+          "durationSeconds": 80,
+          "sampleRateHz": 44100,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 3528000,
+          "manifestId": "bgm-contest-light-01"
+        }
+      }
+    },
+    {
+      "id": "bgm-contest-light-02",
+      "category": "contest-light",
+      "order": 12,
+      "candidateId": "CL03",
+      "title": "Bright Eyes",
+      "author": "tomcat",
+      "style": "快樂城鎮曲，鋼琴、口哨及長笛",
+      "sourcePage": "https://opengameart.org/content/bright-eyes",
+      "durationSeconds": 66.460998,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "path": "assets/music/contest/light/02.m4a",
+          "startSeconds": 0,
+          "endSeconds": 66.460998,
+          "durationSeconds": 66.460998,
+          "sampleRateHz": 44100,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 2930930,
+          "manifestId": "bgm-contest-light-02"
+        }
+      }
+    },
+    {
+      "id": "bgm-contest-light-03",
+      "category": "contest-light",
+      "order": 13,
+      "candidateId": "CL04",
+      "title": "Loop Town",
+      "author": "Fupi",
+      "style": "活潑城鎮，鋼琴、貝斯、鼓與豎琴",
+      "sourcePage": "https://opengameart.org/content/loop-town",
+      "durationSeconds": 118.469002,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "path": "assets/music/contest/light/03.m4a",
+          "startSeconds": 0,
+          "endSeconds": 118.469002,
+          "durationSeconds": 118.469002,
+          "sampleRateHz": 44100,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 5224483,
+          "manifestId": "bgm-contest-light-03"
+        }
+      }
+    },
+    {
+      "id": "bgm-contest-heat-01",
+      "category": "contest-heat",
+      "order": 14,
+      "candidateId": "CH01",
+      "title": "Determined Pursuit (epic orchestra loop)",
+      "author": "Emma_MA",
+      "style": "競速史詩管弦；急促弦樂、號角、鼓",
+      "sourcePage": "https://opengameart.org/content/determined-pursuit-epic-orchestra-loop",
+      "durationSeconds": 108,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "path": "assets/music/contest/heat/01.m4a",
+          "startSeconds": 0,
+          "endSeconds": 108,
+          "durationSeconds": 108,
+          "sampleRateHz": 44100,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 4762800,
+          "manifestId": "bgm-contest-heat-01"
+        }
+      }
+    },
+    {
+      "id": "bgm-contest-heat-02",
+      "category": "contest-heat",
+      "order": 15,
+      "candidateId": "CH03",
+      "title": "Fantasy - Battlegrounds",
+      "author": "Doge",
+      "style": "奇幻戰鬥管弦、弦樂及打擊樂",
+      "sourcePage": "https://opengameart.org/content/fantasy-battlegrounds",
+      "durationSeconds": 94.353991,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "path": "assets/music/contest/heat/02.m4a",
+          "startSeconds": 0,
+          "endSeconds": 94.353991,
+          "durationSeconds": 94.353991,
+          "sampleRateHz": 44100,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 4161011,
+          "manifestId": "bgm-contest-heat-02"
+        }
+      }
+    },
+    {
+      "id": "bgm-contest-heat-03",
+      "category": "contest-heat",
+      "order": 16,
+      "candidateId": "CH05",
+      "title": "Pure Raceway (Climax)",
+      "author": "MintoDog",
+      "style": "正向高速合成器競速決勝段，175 BPM",
+      "sourcePage": "https://opengameart.org/content/pure-raceway",
+      "durationSeconds": 87.770998,
+      "playback": {
+        "mode": "whole-track-loop",
+        "loop": {
+          "path": "assets/music/contest/heat/03.m4a",
+          "startSeconds": 0,
+          "endSeconds": 87.770998,
+          "durationSeconds": 87.770998,
+          "sampleRateHz": 44100,
+          "effectiveStartSample": 0,
+          "effectiveEndSampleExclusive": 3870701,
+          "manifestId": "bgm-contest-heat-03"
         }
       }
     }
