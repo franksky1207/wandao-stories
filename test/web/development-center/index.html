@@ -9,6 +9,7 @@
   <title>萬道學園｜開發測試中心</title>
   <link rel="stylesheet" href="./studio.css">
   <link rel="stylesheet" href="./battle-workshop.css">
+  <link rel="stylesheet" href="./effect-workshop.css">
   <link rel="stylesheet" href="./audio-workshop.css">
   <link rel="stylesheet" href="./gallery.css">
   <link rel="stylesheet" href="./contest-workshop.css">
@@ -35,24 +36,6 @@
         <a href="#art" data-nav="art"><span class="nav-icon" aria-hidden="true">▧</span>美術資料館 <span class="nav-tag">檢閱</span></a>
         <a href="#contest" data-nav="contest"><span class="nav-icon" aria-hidden="true">♜</span>校內競賽測試 <span class="nav-tag">13項</span></a>
       </nav>
-      <section id="profile-browser" class="profile-browser" hidden>
-        <button type="button" class="profile-toggle mobile-only" id="profile-toggle" aria-expanded="true" aria-controls="profile-controls">進階搜尋 <span id="profile-total-mobile">—</span><span>⌄</span></button>
-        <div id="profile-controls">
-          <details class="advanced-catalog" id="advanced-catalog"><summary>進階搜尋及篩選</summary>
-          <div class="section-eyebrow">效果庫 <span class="count" id="profile-total">—</span></div>
-          <label class="search-box" for="effect-search"><span aria-hidden="true">⌕</span><input id="effect-search" type="search" placeholder="搜尋技能、道具、編號…" autocomplete="off"><span class="search-shortcut">/</span></label>
-          <div class="filter-grid">
-            <label><span>學院</span><select id="school-filter"><option value="">全部學院</option></select></label>
-            <label><span>類型</span><select id="category-filter"><option value="">全部效果</option></select></label>
-            <label><span>階級</span><select id="tier-filter"><option value="">不限階級</option></select></label>
-            <label><span>特效模組</span><select id="module-filter"><option value="">不限模組</option></select></label>
-            <label class="full-filter"><span>測試樣本</span><select id="preview-kind-filter"><option value="">不限樣本</option><option value="representative">高風險代表樣本</option><option value="nominal">名目合法呈現</option><option value="conditional">條件式樣本</option></select></label>
-          </div>
-          <div class="result-banner"><span id="filter-result-count">—</span><button type="button" class="link-button" id="reset-filters">清除篩選</button></div>
-          <div id="effect-list" class="effect-list" role="list" aria-label="可預覽效果列表"></div>
-          </details>
-        </div>
-      </section>
       <footer class="sidebar-foot"><span class="status-dot"></span> 獨立開發環境 · 不讀寫玩家存檔</footer>
     </aside>
 
@@ -62,7 +45,7 @@
           <div class="hero-copy">
             <div class="eyebrow"><span class="small-line"></span> WANDAO DEVELOPMENT LAB</div>
             <h1>萬道學園<br><em>全校美術與演出</em></h1>
-            <p class="hero-description">集中檢閱正式美術、觀察13項競賽及校外對戰、選聽音樂和音效。新競賽演出與音樂候選待使用者裁決；測試與玩家存檔完全隔離。</p>
+            <p class="hero-description">集中檢閱正式美術、觀察13項競賽及校外對戰、選聽音樂和音效。競賽隔離演出已正式結案；測試與玩家存檔完全隔離。</p>
             <a href="#art" class="primary-button hero-button">檢閱美術資料館 <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-emblem" aria-hidden="true">
@@ -82,13 +65,13 @@
           <a class="module-card available" href="#contest">
             <span class="card-icon">♜</span><span class="card-status"><i></i> 開發測試</span>
             <h3>校內競賽測試</h3><p>13項競賽的共用結果演出、玩家與隨機對手配色、姿勢及各輪隔離測試。</p>
-            <span class="card-bottom"><span>等待使用者驗收</span><span>進入 ↗</span></span>
+            <span class="card-bottom"><span>隔離演出正式結案</span><span>進入 ↗</span></span>
           </a>
 
           <a class="module-card available" href="#effects">
             <span class="card-icon">✦</span><span class="card-status"><i></i> 已開放</span>
             <h3>戰鬥特效工作室</h3>
-            <p>選擇學院、技能／道具與階級，預覽296種正式效果的演出。</p>
+            <p>直接點選正式圖示，單一播放、跨院組合及連播296種正式效果。</p>
             <span class="card-bottom"><span id="home-profile-count">載入正式效果配置</span><span>進入 ↗</span></span>
           </a>
           <a class="module-card available" href="#audio">
@@ -105,93 +88,8 @@
         <div class="release-note"><span class="release-icon">i</span><div><strong data-release-title>目前階段：全校資源及競賽開發測試</strong><p data-release-note>正式視聽素材已接入，測試中心仍是獨立開發環境。正式玩家存檔及真機驗收不因測試發布而視為結案。</p></div></div>
       </section>
 
-      <section id="effects-view" class="view studio-view" hidden>
-        <div class="studio-top">
-          <div><div class="eyebrow">04 / BATTLE PRESENTATION</div><h1>戰鬥特效工作室</h1></div>
-          <span class="demo-badge">隔離合成事件 · 非正式引擎</span>
-        </div>
-        <section class="quick-effects" aria-label="選擇特效">
-          <div class="quick-effects-heading"><strong>選擇要看的效果</strong><span id="prototype-count" aria-live="polite">讀取正式特效資料…</span></div>
-          <div class="quick-effects-grid">
-            <label><span>1．學院</span><select id="quick-school"></select></label>
-            <label><span>2．技能／道具</span><select id="quick-ability"></select></label>
-            <label><span>3．階級</span><select id="quick-tier"></select></label>
-          </div>
-          <p id="prototype-status" class="prototype-status" role="status">選擇後自動播放代表情境；此處不進行實戰判定。</p>
-          <details id="prototype-assets" class="prototype-asset-viewer"><summary>檢視本效果的素材（獨立圖像）</summary><div id="prototype-asset-controls"><label>素材<select id="prototype-asset-select"></select></label><div class="prototype-asset-frame"><img id="prototype-asset-image" alt="正式特效素材預覽"></div><label>動畫幀 <input id="prototype-asset-frame" type="range" min="1" max="1" value="1" aria-label="素材動畫幀"><span id="prototype-asset-frame-label"></span></label></div><p class="field-note">此處僅展示獨立素材；不代表正式技能已實際命中或觸發。</p></details>
-        </section>
-        <div class="selection-title"><div class="selected-identity"><span id="active-effect-id" class="id-badge">—</span><h2 id="active-effect-name">選擇效果</h2></div><span id="active-effect-kind" class="subnote">正式效果配置</span></div>
-        <div class="studio-grid inspector-hidden">
-          <section class="scene-column" aria-label="戰鬥畫面與播放控制">
-            <div class="stage-toolbar">
-              <div class="stage-scene"><span class="status-dot"></span><span id="scene-name">載入場景資料…</span></div>
-              <div class="stage-toolbar-actions"><button type="button" id="toggle-inspector" class="small-button" aria-expanded="false" aria-controls="inspector">進階設定 <span aria-hidden="true">⌁</span></button><button type="button" id="fullscreen-button" class="small-button" title="放大戰場" aria-label="放大戰場">⛶</button></div>
-            </div>
-            <div class="battle-frame" id="battle-frame">
-              <canvas id="battle-canvas" width="700" height="700" aria-label="正方形戰場特效畫面"></canvas>
-              <div class="battle-overlay" id="battle-loading" hidden><div class="spinner"></div><span>載入場景資源…</span></div>
-              <span class="frame-corner nw"></span><span class="frame-corner ne"></span><span class="frame-corner sw"></span><span class="frame-corner se"></span>
-              <span class="scene-watermark" id="prototype-scene-label">正式特效預覽</span>
-            </div>
-            <div class="transport">
-              <div class="timeline-row"><span id="playback-time">0.00 / 0.00 秒</span><div class="timeline" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="timeline-fill"></i></div><span id="play-status">待播放</span></div>
-              <div class="transport-row">
-                <button type="button" class="primary-button play-button" id="play-once">▶ 單次播放</button>
-                <button type="button" class="secondary-button" id="replay">↻ 重播</button>
-                <button type="button" class="secondary-button" id="loop-play" aria-pressed="false">⇄ 連續播放</button>
-                <button type="button" class="secondary-button" id="pause-play">Ⅱ 暫停</button>
-              </div>
-            </div>
-            <details class="quick-diagnostics"><summary>即時呈現診斷</summary><div class="live-metrics" aria-label="呈現即時資料">
-              <div><span>FPS</span><strong id="metric-fps">—</strong></div><div><span>必要效果</span><strong id="metric-effects">—</strong></div><div><span>裝飾效果</span><strong id="metric-decorations">—</strong></div><div><span>事件數</span><strong id="metric-events">—</strong></div>
-            </div></details>
-            <p id="studio-alert" class="status-note" role="status" aria-live="polite"></p>
-          </section>
-
-          <aside id="inspector" class="inspector" aria-label="參數與資訊" hidden>
-            <div class="inspector-heading"><span>進階場景及效果參數</span><span>INSPECTOR</span></div>
-            <details class="inspector-section">
-              <summary>顯示配置 <span>01</span></summary>
-              <div class="parameter-grid">
-                <label>特效品質<select id="quality"><option value="full">完整</option><option value="standard" selected>標準（預設）</option><option value="minimal">精簡</option></select></label>
-                <label>傷害數字<select id="damage-mode"><option value="full">完整</option><option value="merged" selected>合併（預設）</option><option value="minimal">精簡</option><option value="off">關閉</option></select></label>
-                <label>播放速度<select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×（僅呈現測試）</option></select></label>
-                <label class="switch-label"><span>震動演出</span><input id="shake" type="checkbox" checked><i></i></label>
-              </div>
-              <p class="field-note">品質僅縮減裝飾，必要作用線與合法事件保留。4× 此處僅呈現，不代表正式解鎖。</p>
-            </details>
-            <details class="inspector-section">
-              <summary>場景素材 <span>02</span></summary>
-              <div class="parameter-grid stacked">
-                <label>背景<select id="background-select"><option>資料載入中…</option></select></label>
-                <label>玩家造型<select id="player-select"><option>資料載入中…</option></select></label>
-                <label>一般敵人<select id="enemy-select"><option>資料載入中…</option></select></label>
-                <label>魔王<select id="boss-select"><option>資料載入中…</option></select></label>
-              </div>
-              <p class="field-note">此處切換正式圖片；圖片大小、地錨點依戰鬥美術配置。按需載入當前使用資產。</p>
-            </details>
-            <details class="inspector-section">
-              <summary>測試情境 <span>03</span></summary>
-              <div class="parameter-grid">
-                <label>情境<select id="variant"><option value="normal">標準</option><option value="miss">未命中</option><option value="boss">魔王</option><option value="earlyDeath">提早死亡</option><option value="wall">邊界</option><option value="solo">單一目標</option></select></label>
-                <label>壓測密度<select id="density"><option value="30">30名角色</option><option value="67" selected>67名角色</option><option value="120">120名角色</option><option value="200">200名角色</option></select></label>
-                <label>施放陣營<select id="actor-side"><option value="player">玩家</option><option value="enemy">敵方（指定樣本）</option></select></label>
-              </div>
-              <div class="scenario-actions"><button type="button" class="secondary-button" id="add-combination">＋ 加入組合</button><button type="button" class="secondary-button" id="stress-test">⚑ 高密度測試</button></div>
-              <div class="combination-box"><div><span>多效果組合</span><button type="button" class="link-button" id="clear-combination">清除</button></div><div id="combination-list" class="combination-list">尚未加入效果</div><button type="button" id="play-combination" class="secondary-button" disabled>播放組合</button></div>
-              <p class="field-note">使用預先建立的合法合成事件樣本，不產生真正傷害結算。只提供該效果配置明示的合法情境。未證明的觸發僅示意必要資訊，不虛構正式事件。</p>
-            </details>
-            <details class="inspector-section">
-              <summary>效果資訊 <span>04</span></summary>
-              <div class="profile-detail" id="profile-detail">選擇一個效果以查看權威來源及模組。</div>
-            </details>
-            <details class="inspector-section diagnostics">
-              <summary>技術與除錯 <span>05</span></summary>
-              <dl id="debug-stats"><div><dt>畫面時間</dt><dd>—</dd></div></dl>
-              <p class="field-note">FPS與畫面時間是目前瀏覽器即時呈現資料，並非真機正式效能驗收。</p>
-            </details>
-          </aside>
-        </div>
+      <section id="effects-view" class="view effects-view" hidden>
+        <div id="effect-workshop"><p class="subnote">載入正式動態技能圖鑑…</p></div>
       </section>
 
       <section id="audio-view" class="view pending-view" hidden>
