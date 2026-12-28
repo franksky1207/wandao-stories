@@ -94,8 +94,11 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  const labLayout=mk('div','contest-layout contest-module-layout'),labFrame=mk('div','contest-stage'),labCanvas=mk('canvas','');labCanvas.setAttribute('aria-label','獨立Q版人物模組合成預覽');labFrame.append(labCanvas);
  const labPanel=mk('div','contest-panel');const labGender=mk('select',''),labHead=mk('select',''),labBody=mk('select',''),labAccessory=mk('select',''),labColor=mk('select',''),labHairColor=mk('select',''),labSkin=mk('select','');
  labGender.append(option('M','男'),option('F','女'));labGender.setAttribute('aria-label','合成試看性別');labHead.setAttribute('aria-label','合成試看頭部');labBody.setAttribute('aria-label','合成試看衣體姿勢');labAccessory.setAttribute('aria-label','合成試看配件');labColor.setAttribute('aria-label','合成試看衣料配色');labHairColor.setAttribute('aria-label','合成試看髮色');labSkin.setAttribute('aria-label','合成試看膚色');
- const labNote=mk('p','contest-note','配色只顯示核可遮罩色票；配件依髮型或衣體姿勢核可；配色只顯示原本遮罩與配件核可色票的交集。不相容配件可至美術資料館檢閱原圖。');
- labPanel.append(label('性別',labGender),label('完整頭部',labHead),label('衣體姿勢',labBody),label('配件（相容組合）',labAccessory),label('衣料配色',labColor),label('髮色（核可頭部）',labHairColor),label('膚色（核可配對）',labSkin),labNote);
+ const labNote=mk('p','contest-note','配色僅顯示已核可色票；對手衣料、髮色與膚色使用相同正式演出引擎。');
+ const labReason=mk('p','contest-note',''),labDiagnostic=mk('p','contest-note','');
+ const clothLabel=label('衣料配色',labColor),hairLabel=label('髮色（核可頭部）',labHairColor),skinLabel=label('膚色（核可配對）',labSkin);
+ labDiagnostic.setAttribute('role','status');labDiagnostic.setAttribute('aria-label','配色像素驗證');
+ labPanel.append(label('性別',labGender),label('完整頭部',labHead),label('衣體姿勢',labBody),label('配件（相容組合）',labAccessory),clothLabel,hairLabel,skinLabel,labNote,labReason,labDiagnostic);
  labLayout.append(labFrame,labPanel);moduleLab.append(labLayout);root.append(title,setup,note,advanced,grid,aud,moduleLab);container.replaceChildren(root);
  let labScene=null,labSeq=0;
  function refill(select,rows,empty=null){
@@ -111,15 +114,31 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
   const head=index.byId.get(labHead.value),body=index.byId.get(labBody.value);
   refill(labAccessory,index.assets.filter(a=>a.kind==='accessory'&&isAccessoryCompatible(a,head,[body],body?.contest??currentEvent().artId)).map(a=>[a.id,a.id]),'無配件');
  }
+ function paletteName(hex){
+  if(!/^#[0-9a-f]{6}$/i.test(hex))return hex;
+  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+  let hue=d===0?0:max===r?60*((g-b)/d%6):max===g?60*((b-r)/d+2):60*((r-g)/d+4);
+  if(hue<0)hue+=360;
+  const sat=max?d/max:0;
+  const tone=max<.32?'深':max>.68?'亮':'';
+  const name=sat<.17?(max<.35?'墨灰':'銀灰'):hue<18||hue>=345?'紅棕':hue<48?'棕金':hue<75?'橄欖':hue<155?'草綠':hue<200?'青綠':hue<255?'靛藍':hue<292?'紫羅蘭':'玫紫';
+  return tone+name+' '+hex;
+ }
+ const skinName=g=>({'0.92':'淺暖膚色','0.78':'自然中間膚色','0.64':'深暖膚色'}[String(g)]??'核可膚色 '+Math.round(g*100)+'%');
  function labRefreshColors(){
-  const body=index.byId.get(labBody.value),head=index.byId.get(labHead.value),back=index.byId.get(head?.backHairId??head?.backHair);
+  const body=index.byId.get(labBody.value),head=index.byId.get(labHead.value),back=index.byId.get(head?.backHairId??head?.backHair)??index.assets.find(x=>x.kind==='back-hair'&&(x.headId===head?.id||x.parent===head?.id||x.forHead===head?.id))??null;
   const accessory=index.byId.get(labAccessory.value);
   const approved=isAccessoryCompatible(accessory,head,[body],body?.contest??currentEvent().artId);
   const colors=accessoryColorOptions(approved?accessory:null,head,back,[body]);
-  refill(labColor,colors.cloth.map(c=>[c,c]),'原色');
-  refill(labHairColor,colors.hair.map(c=>[c,c]),'原髮色');
-  refill(labSkin,colors.skin.map(g=>[String(g),'核可膚色 '+Math.round(g*100)+'%']),'原膚色');
+  refill(labColor,colors.cloth.map(c=>[c,paletteName(c)]),'原色');
+  refill(labHairColor,colors.hair.map(c=>[c,paletteName(c)]),'原髮色');
+  refill(labSkin,colors.skin.map(g=>[String(g),skinName(g)]),'原膚色');
   for(const input of [labColor,labHairColor,labSkin])input.disabled=input.options.length<=1;
+  const reasons=[];
+  if(labColor.disabled)reasons.push('衣料：此姿勢或配件無核可替代色票。');
+  if(labHairColor.disabled)reasons.push(head?.variant==='player'?'髮色：正式玩家保留母體原髮色。':'髮色：此頭部／後髮或配件未核可替代色。');
+  if(labSkin.disabled)reasons.push(head?.variant==='player'?'膚色：正式玩家保留母體原膚色。':'膚色：此頭部、衣體或配件無共同核可膚色。');
+  labReason.textContent=reasons.join(' ')||'三類均有核可替代色；不相容才重設為原色。';
  }
  async function labRender(){
   if(disposed||!moduleLab.open||!labScene)return;
@@ -129,8 +148,17 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
   const approved=isAccessoryCompatible(accessory,head,[body],body.contest??currentEvent().artId);
   const actor={head,back,contestId:body.contest??currentEvent().artId,poses:{neutral:body,action:body,finish:body},accessory:approved?accessory:null,color:labColor.value||null,headColor:labHairColor.value||null,skinGain:Number(labSkin.value)||1};
   labNote.textContent='合成試看：'+head.id+' × '+body.id+(actor.accessory?' × '+actor.accessory.id:'')+'（競賽 '+actor.contestId+'）。未核可組合不接入正式演出與合成試看。';
-  await labScene.prepareActorPreview(actor,body.pose);
-  if(seq!==labSeq||disposed)return;
+  labDiagnostic.textContent='正在套用所選配色…';labDiagnostic.dataset.colorAudit='';
+  const renderer=labScene;
+  await renderer.prepareActorPreview(actor,body.pose);
+  if(seq!==labSeq||disposed||labScene!==renderer)return;
+  const actual=renderer.status;
+  const errors=[...actual.failures,...actual.colorErrors];
+  const ops=actual.colorResults.flatMap(r=>r.operations.map(o=>({...o,assetId:r.id})));
+  labDiagnostic.dataset.colorAudit=JSON.stringify({operations:ops,errors});
+  if(errors.length){labDiagnostic.textContent='配色或素材讀取失敗：'+errors.join('；')+'。未完成的配色保留原圖。';labDiagnostic.classList.add('contest-warning');}
+  else {labDiagnostic.textContent=ops.length?'實際像素已改色：'+ops.map(o=>(o.kind==='cloth'?'衣料':o.kind==='hair'?'髮色':'膚色')+' '+o.changedPixels.toLocaleString('zh-TW')+' 像素').join('；')+'。':'原色顯示（沒有套用替代色）。';labDiagnostic.classList.remove('contest-warning');}
+
  }
  moduleLab.ontoggle=()=>{
   if(moduleLab.open&&!labScene){labScene=new ContestScene({canvas:labCanvas,index,assetURL,reducedMotion});labRefreshOptions();labRefreshColors();void labRender()}
@@ -139,8 +167,8 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  labGender.onchange=()=>{labRefreshOptions();labRefreshColors();void labRender()};labBody.onchange=()=>{labRefreshAccessories();labRefreshColors();void labRender()};labHead.onchange=()=>{labRefreshAccessories();labRefreshColors();void labRender()};labAccessory.onchange=()=>{labRefreshColors();void labRender()};for(const x of [labColor,labHairColor,labSkin])x.onchange=()=>void labRender();
 
  const scene=new ContestScene({canvas,index,assetURL,effectIndex:effects??{},reducedMotion,onStatus:s=>{
-  const fail=s.failures.length+s.missing.length;
-  stageStatus.textContent=fail?'素材待補／讀取失敗 '+fail+' 項；不作完整美術驗收。':'當前場景必要素材依需載入（'+s.requested+' 項引用，已快取 '+s.cache+'）';
+  const fail=s.failures.length+s.missing.length+s.colorErrors.length;
+  stageStatus.textContent=fail?'素材或配色失敗 '+fail+' 項；'+s.colorErrors.join('；')+' 不作完整美術驗收。':'當前場景必要素材依需載入（'+s.requested+' 項引用，已快取 '+s.cache+'）';
   stageStatus.classList.toggle('contest-warning',fail>0);
  }});
  function syncAudio(p=pref.get()){music.value=p.music;sfx.value=p.sfx;mv.value=mv.textContent=p.music+'%';sv.value=sv.textContent=p.sfx+'%';mute.checked=p.muted;audio.setMusicVolume(p.music/100);audio.setSfxVolume(p.sfx/100);audio.setMuted(p.muted);}

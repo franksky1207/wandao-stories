@@ -190,3 +190,46 @@ test('category-specific accessory fit rules permit another head on approved clot
  assert.equal(isAccessoryCompatible(cap,head,[neutral,finish],'06'),true);
  assert.equal(isAccessoryCompatible(cap,h2,[neutral,finish],'06'),false);
 });
+
+test('hair-tone-v1 changes luminance and chroma only for masked hair; skin-target curve preserves endpoints, alpha and shading',async()=>{
+ const {recolorPixelsRGBA,skinPixelsRGBA}=await import('./scene.mjs');
+ const src=new Uint8ClampedArray([120,78,58,255,190,145,105,255,80,50,30,190,220,190,170,255]);
+ const mask=new Uint8Array([255,255,128,0]);
+ const dark=recolorPixelsRGBA(new Uint8ClampedArray(src),mask,'#403139',{colorAlgorithm:'hair-tone-v1',colorBaseLuma:.43});
+ const light=recolorPixelsRGBA(new Uint8ClampedArray(src),mask,'#b39663',{colorAlgorithm:'hair-tone-v1',colorBaseLuma:.43});
+ assert.notDeepEqual(dark,light);assert(dark[0]<light[0]);assert.deepEqual([...dark.slice(12)],[...src.slice(12)]);
+ for(let i=3;i<src.length;i+=4)assert.equal(dark[i],src[i]);
+ const a={skinBaseRGB:[190,145,105],skinToneTargets:{'0.92':[231,188,155],'0.78':[194,142,105],'0.64':[145,96,72]}};
+ const lighter=skinPixelsRGBA(new Uint8ClampedArray(src),mask,.92,a),deeper=skinPixelsRGBA(new Uint8ClampedArray(src),mask,.64,a);
+ assert.deepEqual([...lighter.slice(4,7)],[231,188,155]);assert.deepEqual([...deeper.slice(4,7)],[145,96,72]);assert(lighter[0]<lighter[4]);assert(deeper[0]<deeper[4]);assert.deepEqual([...deeper.slice(12)],[...src.slice(12)]);
+ for(let i=3;i<src.length;i+=4)assert.equal(lighter[i],src[i]);
+});
+
+test('formal color expansion covers all 88 bodies and 12 opponent heads, and keeps player colors fixed',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {normalizeContestIndex,makeAppearance,accessoryColorOptions,commonApprovedColors}=await import('./presentation.mjs');
+ const {OFFICIAL_CONTESTS}=await import('./authority.mjs');
+ const raw=JSON.parse(await readFile(new URL('../../assets/contest/index.json',import.meta.url),'utf8'));
+ const index=normalizeContestIndex(raw),bodies=index.assets.filter(a=>a.kind==='body'),heads=index.assets.filter(a=>a.kind==='head'&&a.variant!=='player');
+ assert.equal(bodies.length,88);assert.equal(heads.length,12);
+ for(const a of [...bodies,...heads]){
+  assert(a.maskPath&&a.approvedColors.length>=3,a.id);
+  assert(a.skinMaskPath&&a.approvedSkinGains.length===3,a.id);
+  assert.equal(index.assets.find(x=>x.path===a.maskPath)?.width,a.width);
+  assert.equal(index.assets.find(x=>x.path===a.skinMaskPath)?.height,a.height);
+ }
+ for(const head of heads){
+  const back=index.assets.find(a=>a.kind==='back-hair'&&(a.headId===head.id||head.backHairId===a.id));
+  if(back)assert(commonApprovedColors([head,back]).length>=3);
+ }
+ const seen=new Set();
+ for(const event of OFFICIAL_CONTESTS)for(let seed=1;seed<=200;seed++){
+  for(const sex of ['M','F']){const player=makeAppearance({index,event,sex,player:true,seed});assert.equal(player.color,null);assert.equal(player.headColor,null);assert.equal(player.skinGain,1)}
+  const actor=makeAppearance({index,event,seed:Math.imul(seed,2654435761)>>>0});
+  assert.deepEqual(actor,makeAppearance({index,event,seed:Math.imul(seed,2654435761)>>>0}));
+  const options=accessoryColorOptions(actor.accessory,actor.head,actor.back,Object.values(actor.poses));
+  if(actor.color)assert(options.cloth.includes(actor.color));if(actor.headColor)assert(options.hair.includes(actor.headColor));if(actor.skinGain!==1)assert(options.skin.includes(actor.skinGain));
+  if(actor.color&&actor.headColor&&actor.skinGain!==1)seen.add(event.artId);
+ }
+ assert.equal(seen.size,13,'each event can show actual combined cosmetic options');
+});

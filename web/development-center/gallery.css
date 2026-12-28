@@ -1,4 +1,4 @@
-.gallery-shell{min-width:0;--gallery-card:#1b272e;--gallery-muted:#96a8ad;color:var(--text,#f1ede0)}
+.gallery-shell{min-width:0;overflow-anchor:none;--gallery-card:#1b272e;--gallery-muted:#96a8ad;color:var(--text,#f1ede0)}
 .gallery-summary,.gallery-status{font-size:12px;color:var(--gallery-muted);line-height:1.7;margin:8px 0 14px}
 .gallery-group-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .gallery-tab{display:inline-flex;align-items:center;border:1px solid #43575a;border-radius:8px;background:#1a252b;padding:9px 12px;color:#c3d1d1;min-height:34px;font:inherit;font-size:12px;cursor:pointer}
@@ -6,7 +6,7 @@
 .gallery-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;padding:13px;background:#162027;border:1px solid #34434a;border-radius:10px}
 .gallery-field{min-width:0;display:grid;gap:5px;font-size:12px;color:#afc0c0}
 .gallery-field input,.gallery-field select{min-width:0;width:100%;height:36px;font-size:12px;color:#eee8d8;background:#10171d;border:1px solid #45555c;border-radius:6px;padding:5px 8px}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;align-items:start}
+.gallery-grid{scroll-margin-block-start:80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;align-items:start}
 .gallery-card{appearance:none;min-width:0;display:block;text-align:left;cursor:pointer;color:#e5e1d2;border:1px solid #344850;background:var(--gallery-card);padding:0;border-radius:10px;overflow:hidden;width:100%}
 .gallery-card:hover,.gallery-card:focus-visible{border-color:#d5c18d;outline:2px solid #d5c18d;outline-offset:-2px}
 .gallery-thumbnail{aspect-ratio:1;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:9px 9px 0 0}
@@ -30,6 +30,7 @@
 .gallery-modal-info{font-size:11px;color:#c5ceca;overflow-wrap:anywhere}
 .gallery-modal-controls input[type=range]{flex:1;min-width:80px;accent-color:#d3bd86}
 @media(max-width:860px){
+  .gallery-grid{scroll-margin-block-start:72px}
   .module-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   .module-nav a{min-width:0}
   .module-nav a .nav-tag{display:none}

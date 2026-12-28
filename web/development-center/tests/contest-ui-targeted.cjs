@@ -17,11 +17,11 @@ const fs=require('node:fs');const out=process.env.CONTEST_EVIDENCE||'/tmp/contes
  await color.selectOption('#703d59');await p.waitForTimeout(300);
  const image=p.locator('.contest-module-layout canvas');
  const source=await image.evaluate(c=>c.toDataURL());await image.screenshot({path:out+'/module-skin-original.png'});
- await skin.selectOption('0.86');await p.waitForTimeout(450);const shaded=await image.evaluate(c=>c.toDataURL());assert.notEqual(shaded,source);await image.screenshot({path:out+'/module-paired-skin.png'});
+ await skin.selectOption('0.64');await p.waitForTimeout(450);const shaded=await image.evaluate(c=>c.toDataURL());assert.notEqual(shaded,source);await image.screenshot({path:out+'/module-paired-skin.png'});
  const accessories=p.getByLabel('合成試看配件',{exact:true});
  const choices=()=>accessories.locator('option').evaluateAll(xs=>xs.map(x=>x.value));
- assert((await choices()).includes('scarf'));await accessories.selectOption('scarf');assert(!await skin.isDisabled());assert(!await color.isDisabled());assert.equal(await skin.inputValue(),'0.86');assert.equal(await color.inputValue(),'#703d59');await p.waitForTimeout(350);await image.screenshot({path:out+'/module-body-fit-skin-and-cloth.png'});
- await head.selectOption('opp-m-03');await p.waitForTimeout(300);assert.equal(await skin.locator('option').count(),1);
+ assert((await choices()).includes('scarf'));await accessories.selectOption('scarf');assert(!await skin.isDisabled());assert(!await color.isDisabled());assert.equal(await skin.inputValue(),'0.64');assert.equal(await color.inputValue(),'#703d59');await p.waitForTimeout(350);await image.screenshot({path:out+'/module-body-fit-skin-and-cloth.png'});
+ await head.selectOption('opp-m-03');await p.waitForTimeout(300);assert.equal(await skin.locator('option').count(),4);
  const opts=await choices();assert(opts.includes('scarf'),'body-fit unnecessarily tied to head');assert(!opts.includes('shoulder-badge'),'unreviewed 03 shoulder-badge exposed');
  await accessories.selectOption('scarf');await p.waitForTimeout(300);
  const original=await image.evaluate(c=>c.toDataURL());await hair.selectOption('#646d99');await p.waitForTimeout(400);assert.notEqual(await image.evaluate(c=>c.toDataURL()),original);await image.screenshot({path:out+'/module-hair-accessory.png'});
@@ -29,7 +29,7 @@ const fs=require('node:fs');const out=process.env.CONTEST_EVIDENCE||'/tmp/contes
  // Shared W body permits goggles in mechanical inventions/recovery (06/08), but not cooking (03).
  await p.getByRole('button',{name:'重新建立測試樣本'}).click();
  await p.getByLabel('競賽項目',{exact:true}).selectOption('06');await head.selectOption('opp-m-03');await body.selectOption('body-alt-w-m-neutral');
- assert((await accessories.locator('option').evaluateAll(xs=>xs.map(x=>x.value))).includes('goggles'));await accessories.selectOption('goggles');assert(await color.isDisabled());assert(!await hair.isDisabled());assert(await skin.isDisabled());assert.equal(await hair.inputValue(),'#646d99');await p.waitForTimeout(300);await image.screenshot({path:out+'/module-approved-goggles-06.png'});
+ assert((await accessories.locator('option').evaluateAll(xs=>xs.map(x=>x.value))).includes('goggles'));await accessories.selectOption('goggles');assert(!await color.isDisabled());assert(!await hair.isDisabled());assert(!await skin.isDisabled());assert.equal(await hair.inputValue(),'#646d99');await p.waitForTimeout(300);await image.screenshot({path:out+'/module-approved-goggles-06.png'});
  await p.getByLabel('競賽項目',{exact:true}).selectOption('03');assert(!(await accessories.locator('option').evaluateAll(xs=>xs.map(x=>x.value))).includes('goggles'));assert.equal(await accessories.inputValue(),'');assert(!await hair.isDisabled());
  await browser.close();assert.deepEqual(errors,[]);const evidence={chess:'single supported tabletop; no missing/failed resources',appearanceStable:true,garmentHairSkinActualCanvas:true,manualPreviewNoAuthorityChange:true,accessoryContextChangeRejects:true,bodyAccessoryHeadIndependent:true,accessoryRecolorRetained:true,headScale:.75,errors};
  fs.writeFileSync(out+'/targeted-final.json',JSON.stringify(evidence,null,2));console.log(evidence);

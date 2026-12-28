@@ -1,0 +1,904 @@
+{
+  "engine": "chromium",
+  "browser": "158.0.8127.0",
+  "public": false,
+  "meta": {
+    "release": {},
+    "title": "萬道學園｜開發測試中心",
+    "url": "http://127.0.0.1:40469/web/development-center/#contest",
+    "assetBase": "http://127.0.0.1:33221/"
+  },
+  "options": {
+    "cloth": [
+      {
+        "v": "#703d59",
+        "t": "玫紫 #703d59"
+      },
+      {
+        "v": "#8a4b59",
+        "t": "紅棕 #8a4b59"
+      },
+      {
+        "v": "#65538c",
+        "t": "紫羅蘭 #65538c"
+      },
+      {
+        "v": "#967042",
+        "t": "棕金 #967042"
+      }
+    ],
+    "hair": [
+      {
+        "v": "#403139",
+        "t": "深玫紫 #403139"
+      },
+      {
+        "v": "#b39663",
+        "t": "亮棕金 #b39663"
+      },
+      {
+        "v": "#646d99",
+        "t": "靛藍 #646d99"
+      },
+      {
+        "v": "#895064",
+        "t": "玫紫 #895064"
+      }
+    ],
+    "skin": [
+      {
+        "v": "0.92",
+        "t": "淺暖膚色"
+      },
+      {
+        "v": "0.78",
+        "t": "自然中間膚色"
+      },
+      {
+        "v": "0.64",
+        "t": "深暖膚色"
+      }
+    ],
+    "acc": [
+      {
+        "v": "scarf",
+        "t": "scarf"
+      }
+    ]
+  },
+  "baseImage": {
+    "name": "original",
+    "changedPixels": 0,
+    "alphaChanged": 0,
+    "meanRGBDelta": 0,
+    "digest": "de18dee5bb47da811940cd8387e0e536b8dadc9dc0112bc10d83e9c0257caffc"
+  },
+  "results": [
+    {
+      "kind": "cloth",
+      "val": "#703d59",
+      "px": {
+        "name": "03-purple",
+        "baseName": "original",
+        "changedPixels": 10647,
+        "alphaChanged": 0,
+        "meanRGBDelta": 16.551047243354937,
+        "digest": "667b274be58652758fafe3db67b5783910aef96c1668fa7095cd2477def29eee"
+      },
+      "audit": {
+        "operations": [
+          {
+            "kind": "cloth",
+            "value": "#703d59",
+            "maskPixels": 13377,
+            "changedPixels": 13346,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 18.25947849542934,
+            "assetId": "03-m-neutral"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "kind": "hair",
+      "val": "#403139",
+      "px": {
+        "name": "03-hair-1",
+        "baseName": "original",
+        "changedPixels": 10522,
+        "alphaChanged": 0,
+        "meanRGBDelta": 7.991256415130203,
+        "digest": "acfa0e6b4ed46280c2172519b324169dc730e639843deb4dbdc3961b397b67ea"
+      },
+      "audit": {
+        "operations": [
+          {
+            "kind": "hair",
+            "value": "#403139",
+            "maskPixels": 54995,
+            "changedPixels": 53494,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 15.447034558392842,
+            "assetId": "opp-m-05"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "kind": "hair",
+      "val": "#b39663",
+      "px": {
+        "name": "03-hair-2",
+        "baseName": "original",
+        "changedPixels": 10527,
+        "alphaChanged": 0,
+        "meanRGBDelta": 10.44108799594693,
+        "digest": "28741435cb596afab4e198daac9903b299d774c77e027cc8d5bf1b8d76fd1dd6"
+      },
+      "audit": {
+        "operations": [
+          {
+            "kind": "hair",
+            "value": "#b39663",
+            "maskPixels": 54995,
+            "changedPixels": 53454,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 20.307292251281478,
+            "assetId": "opp-m-05"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "kind": "hair",
+      "val": "#646d99",
+      "px": {
+        "name": "03-hair-3",
+        "baseName": "original",
+        "changedPixels": 10533,
+        "alphaChanged": 0,
+        "meanRGBDelta": 15.932972562422862,
+        "digest": "7e2a676081f2ab6da301c3b52be8c9f0977addb58d7797fbc970a318c7821cda"
+      },
+      "audit": {
+        "operations": [
+          {
+            "kind": "hair",
+            "value": "#646d99",
+            "maskPixels": 54995,
+            "changedPixels": 53574,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 32.82165478279265,
+            "assetId": "opp-m-05"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "kind": "skin",
+      "val": "0.92",
+      "px": {
+        "name": "03-skin-1",
+        "baseName": "original",
+        "changedPixels": 18556,
+        "alphaChanged": 0,
+        "meanRGBDelta": 13.593967809154272,
+        "digest": "07e985f2bf0ab78d930adb7f48b6eece0cd3d35080797862a9a457b6d7e33203"
+      },
+      "audit": {
+        "operations": [
+          {
+            "kind": "skin",
+            "value": 0.92,
+            "maskPixels": 12962,
+            "changedPixels": 11964,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 17.486626546305583,
+            "assetId": "03-m-neutral"
+          },
+          {
+            "kind": "skin",
+            "value": 0.92,
+            "maskPixels": 63270,
+            "changedPixels": 62764,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 17.547543177617744,
+            "assetId": "opp-m-05"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "kind": "skin",
+      "val": "0.78",
+      "px": {
+        "name": "03-skin-2",
+        "baseName": "original",
+        "changedPixels": 18488,
+        "alphaChanged": 0,
+        "meanRGBDelta": 11.921462570315882,
+        "digest": "b9782f2464e36edcb58f3db2f73d84e10df79c425e2e410550fd8d8be1094b55"
+      },
+      "audit": {
+        "operations": [
+          {
+            "kind": "skin",
+            "value": 0.78,
+            "maskPixels": 12962,
+            "changedPixels": 11935,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 12.535148722245497,
+            "assetId": "03-m-neutral"
+          },
+          {
+            "kind": "skin",
+            "value": 0.78,
+            "maskPixels": 63270,
+            "changedPixels": 62780,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 19.44021981522778,
+            "assetId": "opp-m-05"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "kind": "skin",
+      "val": "0.64",
+      "px": {
+        "name": "03-skin-3",
+        "baseName": "original",
+        "changedPixels": 18803,
+        "alphaChanged": 0,
+        "meanRGBDelta": 33.69448137708522,
+        "digest": "c66412a3bb449745bd5ea32964fd416d5b027dc04de27ec95bb6eeda104626a9"
+      },
+      "audit": {
+        "operations": [
+          {
+            "kind": "skin",
+            "value": 0.64,
+            "maskPixels": 12962,
+            "changedPixels": 12404,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 39.610287004192195,
+            "assetId": "03-m-neutral"
+          },
+          {
+            "kind": "skin",
+            "value": 0.64,
+            "maskPixels": 63270,
+            "changedPixels": 63071,
+            "changedOutside": 0,
+            "alphaChanged": 0,
+            "meanRGBDelta": 54.61798079413148,
+            "assetId": "opp-m-05"
+          }
+        ],
+        "errors": []
+      }
+    }
+  ],
+  "combinedPx": {
+    "name": "combined",
+    "baseName": "original",
+    "changedPixels": 29338,
+    "alphaChanged": 0,
+    "meanRGBDelta": 16.367327925102824,
+    "digest": "1aa5286d548c6372d57c2a297fcf57f50d2d6f2e1ee06a2927a3387ae5ab166d"
+  },
+  "accessoryResult": {
+    "id": "scarf",
+    "picked": {
+      "cloth": "#703d59",
+      "hair": "#403139",
+      "skin": "0.92"
+    },
+    "audit": {
+      "operations": [
+        {
+          "kind": "cloth",
+          "value": "#703d59",
+          "maskPixels": 13377,
+          "changedPixels": 13346,
+          "changedOutside": 0,
+          "alphaChanged": 0,
+          "meanRGBDelta": 18.25947849542934,
+          "assetId": "03-m-neutral"
+        },
+        {
+          "kind": "skin",
+          "value": 0.92,
+          "maskPixels": 12962,
+          "changedPixels": 11964,
+          "changedOutside": 0,
+          "alphaChanged": 0,
+          "meanRGBDelta": 17.486626546305583,
+          "assetId": "03-m-neutral"
+        },
+        {
+          "kind": "hair",
+          "value": "#403139",
+          "maskPixels": 54995,
+          "changedPixels": 53494,
+          "changedOutside": 0,
+          "alphaChanged": 0,
+          "meanRGBDelta": 15.447034558392842,
+          "assetId": "opp-m-05"
+        },
+        {
+          "kind": "skin",
+          "value": 0.92,
+          "maskPixels": 63270,
+          "changedPixels": 62764,
+          "changedOutside": 0,
+          "alphaChanged": 0,
+          "meanRGBDelta": 17.54678371890468,
+          "assetId": "opp-m-05"
+        }
+      ],
+      "errors": []
+    },
+    "px": {
+      "name": "combinedAccessory",
+      "baseName": "combined",
+      "changedPixels": 4651,
+      "alphaChanged": 0,
+      "meanRGBDelta": 51.29764208413962,
+      "digest": "8090abc039b1cb6c6569257599f7991533a5bca2577d158fa0368237983810bd"
+    }
+  },
+  "rapidAudit": {
+    "operations": [
+      {
+        "kind": "cloth",
+        "value": "#703d59",
+        "maskPixels": 13377,
+        "changedPixels": 13346,
+        "changedOutside": 0,
+        "alphaChanged": 0,
+        "meanRGBDelta": 18.25947849542934,
+        "assetId": "03-m-neutral"
+      }
+    ],
+    "errors": []
+  },
+  "longHair": {
+    "audit": {
+      "operations": [
+        {
+          "kind": "hair",
+          "value": "#403139",
+          "maskPixels": 211365,
+          "changedPixels": 209060,
+          "changedOutside": 0,
+          "alphaChanged": 0,
+          "meanRGBDelta": 24.210882043432505,
+          "assetId": "opp-f-06-backhair"
+        },
+        {
+          "kind": "hair",
+          "value": "#403139",
+          "maskPixels": 90221,
+          "changedPixels": 87063,
+          "changedOutside": 0,
+          "alphaChanged": 0,
+          "meanRGBDelta": 22.218684554096843,
+          "assetId": "opp-f-06"
+        }
+      ],
+      "errors": []
+    },
+    "pixel": {
+      "name": "longTint",
+      "baseName": "longOriginal",
+      "changedPixels": 25235,
+      "alphaChanged": 0,
+      "meanRGBDelta": 11.081553398058253,
+      "digest": "7d238be605a57bb5f620581592181bd381c01d36497a558761d0c7351ad97427"
+    }
+  },
+  "playerImmutable": true,
+  "dims": {
+    "viewport": 390,
+    "document": 390,
+    "canvas": 344.40625
+  },
+  "actualAnimation": {
+    "aim": {
+      "cs": 7,
+      "expected": {
+        "head": "opp-f-01",
+        "body": "body-alt-w-f-neutral",
+        "color": "#967042",
+        "headColor": "#b39663",
+        "skinGain": 0.64,
+        "accessory": "hairclip"
+      }
+    },
+    "frames": [
+      {
+        "phase": "start",
+        "appearance": {
+          "player": {
+            "sex": "F",
+            "head": "player-f3",
+            "back": "player-f3-backhair",
+            "poses": {
+              "neutral": "03-f-neutral",
+              "action": "03-f-action",
+              "finish": "03-f-action"
+            },
+            "accessory": null,
+            "color": null,
+            "headColor": null,
+            "skinGain": 1
+          },
+          "opponent": {
+            "sex": "F",
+            "head": "opp-f-01",
+            "back": null,
+            "poses": {
+              "neutral": "body-alt-w-f-neutral",
+              "action": "body-alt-w-f-action",
+              "finish": "body-alt-w-f-action"
+            },
+            "accessory": "hairclip",
+            "color": "#967042",
+            "headColor": "#b39663",
+            "skinGain": 0.64
+          }
+        },
+        "results": [
+          {
+            "id": "body-alt-w-f-neutral",
+            "path": "assets/contest/bodies/body-alt-w-f-neutral.webp",
+            "operations": [
+              {
+                "kind": "cloth",
+                "value": "#967042",
+                "maskPixels": 20285,
+                "changedPixels": 20285,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 11.219406786623942
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 5213,
+                "changedPixels": 5074,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 53.869662330836945
+              }
+            ]
+          },
+          {
+            "id": "opp-f-01",
+            "path": "assets/contest/heads/opp-f-01.webp",
+            "operations": [
+              {
+                "kind": "hair",
+                "value": "#b39663",
+                "maskPixels": 85723,
+                "changedPixels": 83301,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 19.28271369291285
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 46875,
+                "changedPixels": 46653,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 48.61007866589501
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "early",
+        "appearance": {
+          "player": {
+            "sex": "F",
+            "head": "player-f3",
+            "back": "player-f3-backhair",
+            "poses": {
+              "neutral": "03-f-neutral",
+              "action": "03-f-action",
+              "finish": "03-f-action"
+            },
+            "accessory": null,
+            "color": null,
+            "headColor": null,
+            "skinGain": 1
+          },
+          "opponent": {
+            "sex": "F",
+            "head": "opp-f-01",
+            "back": null,
+            "poses": {
+              "neutral": "body-alt-w-f-neutral",
+              "action": "body-alt-w-f-action",
+              "finish": "body-alt-w-f-action"
+            },
+            "accessory": "hairclip",
+            "color": "#967042",
+            "headColor": "#b39663",
+            "skinGain": 0.64
+          }
+        },
+        "results": [
+          {
+            "id": "body-alt-w-f-neutral",
+            "path": "assets/contest/bodies/body-alt-w-f-neutral.webp",
+            "operations": [
+              {
+                "kind": "cloth",
+                "value": "#967042",
+                "maskPixels": 20285,
+                "changedPixels": 20285,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 11.219406786623942
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 5213,
+                "changedPixels": 5074,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 53.869662330836945
+              }
+            ]
+          },
+          {
+            "id": "opp-f-01",
+            "path": "assets/contest/heads/opp-f-01.webp",
+            "operations": [
+              {
+                "kind": "hair",
+                "value": "#b39663",
+                "maskPixels": 85723,
+                "changedPixels": 83301,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 19.28271369291285
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 46875,
+                "changedPixels": 46653,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 48.61007866589501
+              }
+            ]
+          },
+          {
+            "id": "body-alt-w-f-action",
+            "path": "assets/contest/bodies/body-alt-w-f-action.webp",
+            "operations": [
+              {
+                "kind": "cloth",
+                "value": "#967042",
+                "maskPixels": 19769,
+                "changedPixels": 19769,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 10.986814372671018
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 6019,
+                "changedPixels": 5705,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 50.974291557113645
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "late",
+        "appearance": {
+          "player": {
+            "sex": "F",
+            "head": "player-f3",
+            "back": "player-f3-backhair",
+            "poses": {
+              "neutral": "03-f-neutral",
+              "action": "03-f-action",
+              "finish": "03-f-action"
+            },
+            "accessory": null,
+            "color": null,
+            "headColor": null,
+            "skinGain": 1
+          },
+          "opponent": {
+            "sex": "F",
+            "head": "opp-f-01",
+            "back": null,
+            "poses": {
+              "neutral": "body-alt-w-f-neutral",
+              "action": "body-alt-w-f-action",
+              "finish": "body-alt-w-f-action"
+            },
+            "accessory": "hairclip",
+            "color": "#967042",
+            "headColor": "#b39663",
+            "skinGain": 0.64
+          }
+        },
+        "results": [
+          {
+            "id": "body-alt-w-f-neutral",
+            "path": "assets/contest/bodies/body-alt-w-f-neutral.webp",
+            "operations": [
+              {
+                "kind": "cloth",
+                "value": "#967042",
+                "maskPixels": 20285,
+                "changedPixels": 20285,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 11.219406786623942
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 5213,
+                "changedPixels": 5074,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 53.869662330836945
+              }
+            ]
+          },
+          {
+            "id": "opp-f-01",
+            "path": "assets/contest/heads/opp-f-01.webp",
+            "operations": [
+              {
+                "kind": "hair",
+                "value": "#b39663",
+                "maskPixels": 85723,
+                "changedPixels": 83301,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 19.28271369291285
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 46875,
+                "changedPixels": 46653,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 48.61007866589501
+              }
+            ]
+          },
+          {
+            "id": "body-alt-w-f-action",
+            "path": "assets/contest/bodies/body-alt-w-f-action.webp",
+            "operations": [
+              {
+                "kind": "cloth",
+                "value": "#967042",
+                "maskPixels": 19769,
+                "changedPixels": 19769,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 10.986814372671018
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 6019,
+                "changedPixels": 5705,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 50.974291557113645
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "result",
+        "appearance": {
+          "player": {
+            "sex": "F",
+            "head": "player-f3",
+            "back": "player-f3-backhair",
+            "poses": {
+              "neutral": "03-f-neutral",
+              "action": "03-f-action",
+              "finish": "03-f-action"
+            },
+            "accessory": null,
+            "color": null,
+            "headColor": null,
+            "skinGain": 1
+          },
+          "opponent": {
+            "sex": "F",
+            "head": "opp-f-01",
+            "back": null,
+            "poses": {
+              "neutral": "body-alt-w-f-neutral",
+              "action": "body-alt-w-f-action",
+              "finish": "body-alt-w-f-action"
+            },
+            "accessory": "hairclip",
+            "color": "#967042",
+            "headColor": "#b39663",
+            "skinGain": 0.64
+          }
+        },
+        "results": [
+          {
+            "id": "body-alt-w-f-neutral",
+            "path": "assets/contest/bodies/body-alt-w-f-neutral.webp",
+            "operations": [
+              {
+                "kind": "cloth",
+                "value": "#967042",
+                "maskPixels": 20285,
+                "changedPixels": 20285,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 11.219406786623942
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 5213,
+                "changedPixels": 5074,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 53.869662330836945
+              }
+            ]
+          },
+          {
+            "id": "opp-f-01",
+            "path": "assets/contest/heads/opp-f-01.webp",
+            "operations": [
+              {
+                "kind": "hair",
+                "value": "#b39663",
+                "maskPixels": 85723,
+                "changedPixels": 83301,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 19.28271369291285
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 46875,
+                "changedPixels": 46653,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 48.61007866589501
+              }
+            ]
+          },
+          {
+            "id": "body-alt-w-f-action",
+            "path": "assets/contest/bodies/body-alt-w-f-action.webp",
+            "operations": [
+              {
+                "kind": "cloth",
+                "value": "#967042",
+                "maskPixels": 19769,
+                "changedPixels": 19769,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 10.986814372671018
+              },
+              {
+                "kind": "skin",
+                "value": 0.64,
+                "maskPixels": 6019,
+                "changedPixels": 5705,
+                "changedOutside": 0,
+                "alphaChanged": 0,
+                "meanRGBDelta": 50.974291557113645
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stageReadable": true,
+    "phase": "round-revealed",
+    "snapshot": {
+      "week": 3,
+      "event": {
+        "id": 3,
+        "index": 2,
+        "artId": "03",
+        "name": "料理大賽",
+        "axes": [
+          "感知",
+          "轉化",
+          "生命",
+          "時序"
+        ],
+        "material": "防具",
+        "family": "W",
+        "layout": "W"
+      },
+      "stats": [
+        45,
+        45,
+        45,
+        44
+      ],
+      "threshold": 12,
+      "phase": "round-revealed",
+      "place": null,
+      "round": 0,
+      "roundName": "八強賽",
+      "opponent": {
+        "name": "陸遙",
+        "stats": [
+          17.16361567859749,
+          16.933852244930513,
+          15.412462353450236,
+          18.910892119568373
+        ],
+        "cosmeticSeed": 2891643012,
+        "key": "03-3-0"
+      },
+      "lastRound": {
+        "round": 0,
+        "name": "八強賽",
+        "won": true,
+        "opponent": {
+          "name": "陸遙",
+          "stats": [
+            17.16361567859749,
+            16.933852244930513,
+            15.412462353450236,
+            18.910892119568373
+          ],
+          "cosmeticSeed": 2891643012,
+          "key": "03-3-0"
+        }
+      },
+      "totalOpponents": 1,
+      "receipt": null,
+      "nextThreshold": null
+    }
+  },
+  "errors": [],
+  "bad": []
+}

@@ -4,19 +4,19 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 1798,
-      "fileCount": 3242,
-      "bytes": 285392713,
+      "logicalCount": 1968,
+      "fileCount": 3412,
+      "bytes": 286366671,
       "originalImageFileCount": 1188,
       "originalImageBytes": 232483830,
       "effectLogicalCount": 402,
       "effectFileCount": 1846,
       "effectBytes": 33075888,
-      "countNote": "原1188張圖逐張為邏輯素材；特效依402種邏輯素材與1846實體影格分計。 競賽208索引檔含175獨立美術及33衍生遮罩，相互分計；logicalCount為可展示索引項，含遮罩。",
-      "contestFileCount": 208,
-      "contestBytes": 19832995,
+      "countNote": "原1188張圖逐張為邏輯素材；特效依402種邏輯素材與1846實體影格分計。競賽378索引檔含175獨立美術及203衍生遮罩，相互分計；logicalCount為可展示索引項，含遮罩。",
+      "contestFileCount": 378,
+      "contestBytes": 20806953,
       "contestIndependentArtUnits": 175,
-      "contestDerivedMaskFiles": 33
+      "contestDerivedMaskFiles": 203
     },
     "music": {
       "logicalCount": 16,
@@ -45,9 +45,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 1937,
-      "fileCount": 3382,
-      "bytes": 329416995
+      "logicalCount": 2107,
+      "fileCount": 3552,
+      "bytes": 330390953
     }
   },
   "items": [
@@ -134660,22 +134660,6 @@
       "status": "正式素材層A/B採用；整體演出驗收另記"
     },
     {
-      "id": "contest-03-m-neutral-fabric-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/03-m-neutral-fabric.png",
-      "format": "PNG",
-      "width": 279,
-      "height": 582,
-      "bytes": 5951,
-      "sha256": "c49695f9266b844e7a5090c5e4512d868d66d0c0f4c575577406c6c4bc5fbba8",
-      "grade": "B",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
       "id": "contest-03-m-action-fabric-mask",
       "type": "contest-mask",
       "path": "assets/contest/masks/03-m-action-fabric.png",
@@ -134700,22 +134684,6 @@
       "height": 587,
       "bytes": 8564,
       "sha256": "2f574411fad222df84b4b9d25621aba19c47d62e702accf62b25c63168db053f",
-      "grade": "B",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
-      "id": "contest-03-f-action-fabric-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/03-f-action-fabric.png",
-      "format": "PNG",
-      "width": 347,
-      "height": 587,
-      "bytes": 6697,
-      "sha256": "31194f8e93e568722ce73b5ae61848a84d4e544a4efb1e587d5f4bbd4b3cc7c0",
       "grade": "B",
       "source": {
         "tool": "derived mask",
@@ -135060,150 +135028,6 @@
       "status": "正式素材層A/B採用；整體演出驗收另記"
     },
     {
-      "id": "contest-10-f-neutral-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/10-f-neutral.png",
-      "format": "PNG",
-      "width": 265,
-      "height": 704,
-      "bytes": 9757,
-      "sha256": "dca851f822a0e7735955fc83d5df34d89468ca9193f31e57f39ccefe521e7411",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
-      "id": "contest-10-f-action-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/10-f-action.png",
-      "format": "PNG",
-      "width": 314,
-      "height": 705,
-      "bytes": 10152,
-      "sha256": "6f24fe60347944bc0d7bfd5f0e9fa65de81ffe265b7ac6c9790cba65f4fef8c3",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
-      "id": "contest-10-f-finish-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/10-f-finish.png",
-      "format": "PNG",
-      "width": 439,
-      "height": 703,
-      "bytes": 11367,
-      "sha256": "510aa5cb119ebba7d01e5f7d9dbaa4c5ea756c7f5446283f56f81d498e9235ab",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
-      "id": "contest-10-m-neutral-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/10-m-neutral.png",
-      "format": "PNG",
-      "width": 313,
-      "height": 700,
-      "bytes": 8999,
-      "sha256": "8936932517e850a7ef39afe0e58debd189e36406056fc88e440708aabd9a4100",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
-      "id": "contest-10-m-action-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/10-m-action.png",
-      "format": "PNG",
-      "width": 315,
-      "height": 699,
-      "bytes": 10130,
-      "sha256": "121894e3dc04cd75f7c2e565cb8f848ff256105204919b7139e4da6050d854fd",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
-      "id": "contest-10-m-finish-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/10-m-finish.png",
-      "format": "PNG",
-      "width": 509,
-      "height": 704,
-      "bytes": 11166,
-      "sha256": "dac647691e4f044d45b30f20ba267bc338a276fea302d117a25b143a75649982",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
-      "id": "contest-12-f-neutral-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/12-f-neutral.png",
-      "format": "PNG",
-      "width": 273,
-      "height": 702,
-      "bytes": 24613,
-      "sha256": "4b3ab1787f37cf1875f1efeee57df7e5f409258ade18f08d4279405077c74a6f",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
-      "id": "contest-12-f-action-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/12-f-action.png",
-      "format": "PNG",
-      "width": 351,
-      "height": 603,
-      "bytes": 21286,
-      "sha256": "d6c49c4bd4fb2f3f5b7265e3a44ba070392ec3412543e07bba1d5abc0e6066b9",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
-      "id": "contest-12-f-finish-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/12-f-finish.png",
-      "format": "PNG",
-      "width": 455,
-      "height": 590,
-      "bytes": 23200,
-      "sha256": "515b5878ae80b243efb36d9aeb1da06ee8ccab2968dadac4abd04098b9ea81aa",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
       "id": "contest-opp-f-04-backhair",
       "type": "contest-back-hair",
       "path": "assets/contest/heads/opp-f-04-backhair.webp",
@@ -135258,8 +135082,8 @@
       "format": "PNG",
       "width": 386,
       "height": 471,
-      "bytes": 15155,
-      "sha256": "4a23e9ebd652c81a4676db0190b875e46c4d63757fbb7c3d000ebc9a1d0b43d3",
+      "bytes": 9153,
+      "sha256": "40b41c3294618ae7d62199ed7dadc96628eb7bf66ad4629d5c53565b6ddfdee6",
       "grade": "B",
       "source": {
         "tool": "derived mask",
@@ -135274,8 +135098,8 @@
       "format": "PNG",
       "width": 380,
       "height": 474,
-      "bytes": 19289,
-      "sha256": "5b5fda4832823cb0681ff1ae77863e247d0b017989bcabf4ebdec5571e6f1c32",
+      "bytes": 9820,
+      "sha256": "a46c43cf7ce68452af6a8ee9a503c2c0a12b76a0e9299206b943a691747f135d",
       "grade": "B",
       "source": {
         "tool": "derived mask",
@@ -135290,8 +135114,8 @@
       "format": "PNG",
       "width": 364,
       "height": 487,
-      "bytes": 14215,
-      "sha256": "1f62eb6bbf23d8d0dadbfb0ce40f94b8ce2ad0f5eab2ca429cceb972e940dbb0",
+      "bytes": 8967,
+      "sha256": "2eb2fd67c62cc956782b08f31e3506c4ba4511a057933b38bd5492f9b8094ad4",
       "grade": "B",
       "source": {
         "tool": "derived mask",
@@ -135306,8 +135130,8 @@
       "format": "PNG",
       "width": 279,
       "height": 582,
-      "bytes": 7759,
-      "sha256": "4082f68852748737e616e6b028fe0c35d00bba3a254fea580896d6978e234eb4",
+      "bytes": 4977,
+      "sha256": "282ce95f84e6e5161e41835b3c3e4a1398ce714aa542ddfd4806fb7d33977090",
       "grade": "B",
       "source": {
         "tool": "derived mask",
@@ -135322,8 +135146,8 @@
       "format": "PNG",
       "width": 298,
       "height": 582,
-      "bytes": 7477,
-      "sha256": "22978f340e8ffe21f7e45db7ca0acce83bd55490202ccec48593abb5cdda6feb",
+      "bytes": 5182,
+      "sha256": "4bb08836097c6a6f319941e25b75ebba25556011d593fe16e31a5978baf504a9",
       "grade": "B",
       "source": {
         "tool": "derived mask",
@@ -135988,22 +135812,6 @@
       "status": "正式素材層A/B採用；整體演出驗收另記"
     },
     {
-      "id": "contest-05-f-neutral-mask",
-      "type": "contest-mask",
-      "path": "assets/contest/masks/05-f-neutral.png",
-      "format": "PNG",
-      "width": 277,
-      "height": 595,
-      "bytes": 26215,
-      "sha256": "3afe645d219910c8cf32e864a736b2b7cef267930b74cb43978b9b086eba494d",
-      "grade": "A",
-      "source": {
-        "tool": "derived mask",
-        "index": "assets/contest/index.json"
-      },
-      "status": "正式素材層A/B採用；整體演出驗收另記"
-    },
-    {
       "id": "contest-05-f-action",
       "type": "contest-body",
       "path": "assets/contest/bodies/05-f-action.webp",
@@ -136606,6 +136414,2918 @@
       },
       "status": "使用者正式採用，技術驗收完成",
       "reviewStatus": "原權利及音訊技術資料保留；使用者已正式選曲，校內競賽主觀實玩及真機待複核。"
+    },
+    {
+      "id": "contest-01-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/01-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 372,
+      "height": 593,
+      "bytes": 6013,
+      "sha256": "a0c43630b10bca41e37de776231d5e32e2f43126ffe362b1473309a59e48f0f0",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-01-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/01-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 280,
+      "height": 593,
+      "bytes": 5548,
+      "sha256": "0bc7852c7f74d5cd32624d37c3c2166bc91c83d0f84d06c222ca027d01af3371",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-01-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/01-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 372,
+      "height": 585,
+      "bytes": 6195,
+      "sha256": "0cc3ed48fdc8b85f6a0cea8079f5511792e10d0cf198555b5a9fc62c80239041",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-01-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/01-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 270,
+      "height": 585,
+      "bytes": 5918,
+      "sha256": "be453e81234b5a9095dd37034ff103902217419cc9b134f4bd2b5d63031f8680",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-02-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/02-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 443,
+      "height": 700,
+      "bytes": 8755,
+      "sha256": "cf06b625a6b818d707f85779695d294be8b9f19ecf3b8a54632e05a668f030dc",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-02-f-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/02-f-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 503,
+      "height": 700,
+      "bytes": 9102,
+      "sha256": "08703fc9be0300d3240b27ce59c12ecb5f4d6889739a5726b018e4ae11c5380c",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-02-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/02-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 275,
+      "height": 699,
+      "bytes": 10347,
+      "sha256": "f24c6f34dd5c2ff283c33afa5f3ad3e4c0df630a80a70b3b4a42aaf99c41c1b9",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-03-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/03-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 347,
+      "height": 587,
+      "bytes": 6193,
+      "sha256": "246e6fba1428e475f5fba61b9301af457472c0ff433d9ae344acd2147d5df43a",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-03-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/03-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 279,
+      "height": 582,
+      "bytes": 5436,
+      "sha256": "f1e1712ae6b5da2e925073ccbc02d27f681da5fe1ace42494b125c8ed80ef1c1",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-04-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/04-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 363,
+      "height": 598,
+      "bytes": 12467,
+      "sha256": "06f16729cfa9b06a7201e15ee95754fc97517e5c471c3d80eef14434c010675c",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-04-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/04-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 272,
+      "height": 598,
+      "bytes": 12016,
+      "sha256": "0054de5df6c5cd265f2abce5f558c84127a54f2237712fe5711aaedc5e831c30",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-05-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/05-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 277,
+      "height": 595,
+      "bytes": 25722,
+      "sha256": "cca6e9e2303d43f582b5dd3159187b8cc8f50b63f1c4c68833961102d69866f1",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-06-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/06-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 339,
+      "height": 592,
+      "bytes": 10622,
+      "sha256": "a142dffa40b66b0a3ddf1d0243dc69431676ab24603820a78acb36b486707d40",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-06-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/06-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 265,
+      "height": 592,
+      "bytes": 10849,
+      "sha256": "6881376c3ef728f6d2ea025c2581bbc42dc42ef82c3ebf8f44b595d6dd24d7b9",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-08-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/08-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 367,
+      "height": 593,
+      "bytes": 3216,
+      "sha256": "de6b5a34d34b9bd335a83b489d6656ef98c930d2a00d5adf87e750c871dee462",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-08-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/08-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 268,
+      "height": 592,
+      "bytes": 3900,
+      "sha256": "d51f18286d81dc568f2cbc0cb0cbb93017b135d94d220601981476467a32edec",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-08-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/08-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 322,
+      "height": 587,
+      "bytes": 5293,
+      "sha256": "b14726a654bbdf270747a6e57015b5a45d221d53fd19de6df7f5faa2e9f427b4",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-08-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/08-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 279,
+      "height": 587,
+      "bytes": 5853,
+      "sha256": "273ffdd779200a48e48a9adc42a9856315bd3bc262dca606dbf35c8b7f43ebef",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-09-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/09-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 335,
+      "height": 591,
+      "bytes": 2475,
+      "sha256": "9939da9a8bab8d8312b115bccd342955e68774254007ba3ec20d8f9a558676a6",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-09-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/09-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 280,
+      "height": 591,
+      "bytes": 2868,
+      "sha256": "1ee47d6398d897deba83113e7f98d85ed0e7cd6af25e49982d8a407219dcd365",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-09-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/09-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 319,
+      "height": 573,
+      "bytes": 4157,
+      "sha256": "871f8e142f000109e84a2a967db0440f0d628221c2745cbdd491deadaaf1221d",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-09-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/09-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 574,
+      "bytes": 3767,
+      "sha256": "2528acd33daaebb42760c497f7a0cc21b4cd174297f60f3e08ac33d9fbaa1e38",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 314,
+      "height": 705,
+      "bytes": 9382,
+      "sha256": "32a5c09e367a00a2c2ce3075355955e219eaf1731798f657342862243b17c90d",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-f-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-f-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 439,
+      "height": 703,
+      "bytes": 10820,
+      "sha256": "0ff41e785aa2360d2732e54f8f47910d4a25a3b8d8f8b67a94bfa307201508a6",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 265,
+      "height": 704,
+      "bytes": 9067,
+      "sha256": "d767862644bc6ce7c861e1028a668a0b87c0a05239a017c9893091d42b9352f2",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 315,
+      "height": 699,
+      "bytes": 9132,
+      "sha256": "3095b9f4bebef89cc8338cebcb0b4cc24b32a15ea6705bf4ed48e67ed2d13272",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-m-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-m-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 509,
+      "height": 704,
+      "bytes": 9985,
+      "sha256": "fbc94cb871fb68de70db5fbbdce664e1f3a2ceb7823f9d91da5c059edd1c14ee",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 313,
+      "height": 700,
+      "bytes": 8008,
+      "sha256": "3dfd3f7bceb7c5bd4bb8acfec7bb9d92b542f25f0e0649e649fa326f01f1d3fc",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-11-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/11-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 339,
+      "height": 592,
+      "bytes": 14197,
+      "sha256": "98da49b2a08d0b6d7687c7ef6eb4b9e90f5648b447e804ec1a57b51d868f58a4",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-11-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/11-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 276,
+      "height": 592,
+      "bytes": 14729,
+      "sha256": "019de2433ca7dea0b66c6975fad655733dcaad421140ba42ea9bbf32cb43fe33",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-11-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/11-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 327,
+      "height": 587,
+      "bytes": 3387,
+      "sha256": "52683467a88405f187c2375ac1c2ef8a7ade500ec73c4553800374df124b5ac1",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-11-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/11-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 295,
+      "height": 589,
+      "bytes": 3924,
+      "sha256": "d7366f1edf8a7bf23d6a32e515c92e7677fc651671a98285b845df9b20127235",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 351,
+      "height": 603,
+      "bytes": 20563,
+      "sha256": "6ca036262c8d54a6f255339417e275c489acace1f5ab31ae6c467d67d2d7f293",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-f-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-f-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 455,
+      "height": 590,
+      "bytes": 22847,
+      "sha256": "ad050007f15d3204b75be8e2aef7b24c5094717e625c993312475feaa67e72b5",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 273,
+      "height": 702,
+      "bytes": 23918,
+      "sha256": "59854be82ab256253b8a41a4e13de831dd59c5f61de89696477263bbf3a01619",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 344,
+      "height": 627,
+      "bytes": 3291,
+      "sha256": "f7b5ffb07967c14b442e40b172bae0e7ba0b2af3fbe7edce5e11fac870b40bcc",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-m-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-m-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 428,
+      "height": 614,
+      "bytes": 3694,
+      "sha256": "02ba10c9d272f30c3dc39a05a5059cab53d1c6010b7f9970ab4dc44d32af2397",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 309,
+      "height": 705,
+      "bytes": 3710,
+      "sha256": "364be54fd07c8eb4591548e689b6f8b44efe36310dda3b3c4f849dd1eddf08a3",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-13-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/13-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 348,
+      "height": 589,
+      "bytes": 3772,
+      "sha256": "1c49ca25d0a2c0dd79f80ba4cc7d3c3328cef6a7e37722e4a779d443e03b760d",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-13-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/13-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 263,
+      "height": 588,
+      "bytes": 4243,
+      "sha256": "bb1cd5960954743a280915b80078d4d3ae3e5fb99abafb0f044a4f229683a9b8",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-13-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/13-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 586,
+      "bytes": 3781,
+      "sha256": "8942ab8313408aa633bdf0ffbb81f409ef25465f617e5a3519eed53839c00674",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-13-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/13-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 273,
+      "height": 586,
+      "bytes": 4068,
+      "sha256": "e80458615101609a0c14988f69ac62a5ff25b534f12c0c07e162a03fe5312cbb",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 449,
+      "height": 666,
+      "bytes": 5257,
+      "sha256": "d43cbaef2dd17166561e007ce514370a321bf2b795565076d2ac0286484d1cbb",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-f-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-f-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 393,
+      "height": 666,
+      "bytes": 5676,
+      "sha256": "9a323f75537514d3b4199d783b8dc5735badca1aa562a16e046f758b363165ee",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 287,
+      "height": 666,
+      "bytes": 5884,
+      "sha256": "1095db04aa92097ec15f0d2c135294b4d2355d5f730aa1f9ba9d2b72c457b4dd",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 491,
+      "height": 676,
+      "bytes": 6007,
+      "sha256": "9e1c95801137ec73f8bfcd5989ae8d099498b19bbd8f0ef7a358ca0df99de20a",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-m-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-m-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 408,
+      "height": 676,
+      "bytes": 6568,
+      "sha256": "56a10774a98409d5aee49d158f005d335b7356aa925fa7037109cf32f4c4fe55",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 311,
+      "height": 675,
+      "bytes": 6559,
+      "sha256": "421c0c0ca556b533f5a7a548b07b1f4a6feaa0b4d74b8402a9592ed23a39a1ec",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 322,
+      "height": 709,
+      "bytes": 6834,
+      "sha256": "57bd55d8cb8ee4f75283014e0dd2ae33e5d8ea1f7bdce981cf1dd3e9e0df9011",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-f-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-f-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 475,
+      "height": 708,
+      "bytes": 7352,
+      "sha256": "dbb72d42d818198270c4a71c4b343d677266a864b928543655717192c19701d2",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 329,
+      "height": 720,
+      "bytes": 7228,
+      "sha256": "ac41854564f6e16212386c81e10fba0ae0c6c3eb1fc2751aa8a9250b01b2a5ac",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 325,
+      "height": 676,
+      "bytes": 7324,
+      "sha256": "96f1dcc831b9997568a187127e88db3ca922ede7d6db37dbfebf4daa4c352331",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-m-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-m-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 506,
+      "height": 676,
+      "bytes": 8419,
+      "sha256": "ab91744c9dd940011f6a22223d24a2714d32091ecba960fe83fcb065be117aa6",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 306,
+      "height": 676,
+      "bytes": 7644,
+      "sha256": "5571a28afe5bf2ec54040530605a363a30b241910dc2f7b18cdb2fcf663ceff5",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 377,
+      "height": 650,
+      "bytes": 5626,
+      "sha256": "75caeac0a638af03025fbe39cc83176718c4c45f53c9d7edbc1f26f71f257946",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-f-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-f-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 443,
+      "height": 630,
+      "bytes": 5329,
+      "sha256": "fda99abba537c9f1456cf485223a9f4a41e827f513682dc607f4d0b4fa5436bd",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 282,
+      "height": 683,
+      "bytes": 6068,
+      "sha256": "9890edd3f936c62eeb453753b61bbaf1142f7abea82846e5f3315cc00420789c",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 386,
+      "height": 588,
+      "bytes": 4757,
+      "sha256": "394eb941f5ef374fdd4558e8f336216280cec866104f2362453757ae08fa19bf",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-m-finish-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-m-finish-fabric-v2.png",
+      "format": "PNG",
+      "width": 463,
+      "height": 565,
+      "bytes": 4227,
+      "sha256": "7b733cb5fa0f4007cefd54bfc63d1f799dc213e1b96251570f985a5eec977a48",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 318,
+      "height": 696,
+      "bytes": 5424,
+      "sha256": "ce95d1899fdab67e84a62b7f47480b2c81875c49a41381dc2acb8bd42f161226",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-s-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-s-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 357,
+      "height": 564,
+      "bytes": 7756,
+      "sha256": "37d04478bee70a5e9517ec076903f6e421abbb4598b5cce5fa25a60c0791fcc7",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-s-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-s-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 564,
+      "bytes": 7836,
+      "sha256": "de1c9222ce4b7a03a71653acc461245b7a1b3230d246d18c7b81507b6ad56e3c",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-s-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-s-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 361,
+      "height": 560,
+      "bytes": 8593,
+      "sha256": "e5710ca2314ff89d14ef52f2b813abb36c9807ab22cef9a0d7b299fde46c42ae",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-s-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-s-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 261,
+      "height": 560,
+      "bytes": 8472,
+      "sha256": "60b61cf56e33e0a33ac2fc2260ef8f0bbdb7bedfcef3a7cf494b7593916e295a",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-t-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-t-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 365,
+      "height": 562,
+      "bytes": 3773,
+      "sha256": "072781ed5c29b9dd4f6a4117d72d595980152cd599adc94293974ae712c9ccfb",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-t-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-t-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 564,
+      "bytes": 3705,
+      "sha256": "480524335d23b197197a9f245a6af4971f22223e7f9ede22ca7c708ec97d1b74",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-t-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-t-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 331,
+      "height": 555,
+      "bytes": 5607,
+      "sha256": "c95a6b347959e16fd7c9edda16be141cab9b470e32cad3ddb60d15ff94ac85ef",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-t-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-t-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 555,
+      "bytes": 5406,
+      "sha256": "d097e9c575c0b6c76266a20be1a266672a0ea5df26773edf47f12b2030b0a2e9",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-w-f-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-w-f-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 326,
+      "height": 575,
+      "bytes": 7521,
+      "sha256": "8883c39ca7b45e145741c137874b15a00ce6439b15499d08628071cb1b4f5288",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-w-f-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-w-f-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 575,
+      "bytes": 7973,
+      "sha256": "5aa5e41e30ce8387c00322e04ae8967a305de78eaba22ae1752bc89f22549b5e",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-w-m-action-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-w-m-action-fabric-v2.png",
+      "format": "PNG",
+      "width": 334,
+      "height": 567,
+      "bytes": 8420,
+      "sha256": "37ccc5cae2814d2cefd998125f5abab9fe4cca8ec3df3b5712418d1246a62332",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-w-m-neutral-fabric-v2-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-w-m-neutral-fabric-v2.png",
+      "format": "PNG",
+      "width": 272,
+      "height": 570,
+      "bytes": 8775,
+      "sha256": "4d0e3d9d426bf3c9893ba29e90af164b7173f2443da2f71dfb8376868f61d2be",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-01-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-01-hair.png",
+      "format": "PNG",
+      "width": 415,
+      "height": 458,
+      "bytes": 10805,
+      "sha256": "ac0d79a2709d208c69b77b0395e8fa6dc07f87dcb2fc6f614b363d43359442c0",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-02-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-02-hair.png",
+      "format": "PNG",
+      "width": 401,
+      "height": 478,
+      "bytes": 11906,
+      "sha256": "7adcbd1198fa694a49cbf609c5f13712e131e9f5594c198718719da9e0788c43",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-04-backhair-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-04-backhair-hair.png",
+      "format": "PNG",
+      "width": 395,
+      "height": 711,
+      "bytes": 5788,
+      "sha256": "3ffa8b6f86491e836bf4d01f238370e12e27248b9462875dca3ead989f793f52",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-04-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-04-hair.png",
+      "format": "PNG",
+      "width": 393,
+      "height": 481,
+      "bytes": 13397,
+      "sha256": "b4697264615658a3e4c10fc5ee5579ea6a939a0f78fd0c0e51f6162cdba9fc4c",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-05-backhair-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-05-backhair-hair.png",
+      "format": "PNG",
+      "width": 377,
+      "height": 711,
+      "bytes": 4899,
+      "sha256": "3dcc05f333857708d116e592bc1c02d0ebd1c2521a4f470d95d578e74864aaec",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-05-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-05-hair.png",
+      "format": "PNG",
+      "width": 409,
+      "height": 481,
+      "bytes": 13580,
+      "sha256": "644dde38d819c812c50be51fe6b75d5bdfba14f8f4585334e31e62536a2fee20",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-06-backhair-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-06-backhair-hair.png",
+      "format": "PNG",
+      "width": 377,
+      "height": 713,
+      "bytes": 4605,
+      "sha256": "3a1142cc64990249df2bfd945793bc19fe5f2884ffb89fe41851ae307a636f22",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-06-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-06-hair.png",
+      "format": "PNG",
+      "width": 368,
+      "height": 498,
+      "bytes": 12689,
+      "sha256": "9166bc005c1deb09b937d6f88a65ad91d5e8673f01bcdd38d2f4c230f51ba7e1",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-01-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-01-hair.png",
+      "format": "PNG",
+      "width": 430,
+      "height": 475,
+      "bytes": 12649,
+      "sha256": "1ecc42c7942142bbb99caa0cd71f47dd67feed6763fce980bd97945599d11257",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-02-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-02-hair.png",
+      "format": "PNG",
+      "width": 419,
+      "height": 476,
+      "bytes": 11986,
+      "sha256": "898ed3e0ccf59d62cb32dbc7a79117366ec866ff8aadf81863b7523fc08f00c2",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-04-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-04-hair.png",
+      "format": "PNG",
+      "width": 400,
+      "height": 483,
+      "bytes": 10620,
+      "sha256": "9584c3b809974f7299c0e90ab6505445d756cb58352a4b25ae4d94bba43b6be5",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-05-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-05-hair.png",
+      "format": "PNG",
+      "width": 364,
+      "height": 487,
+      "bytes": 7131,
+      "sha256": "cec471907f17b7c6356cc776ef9d5db27a0caee32dd098a92616ee86b67f5de2",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-06-hair-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-06-hair.png",
+      "format": "PNG",
+      "width": 400,
+      "height": 532,
+      "bytes": 11712,
+      "sha256": "267b649921508acd437cebe972af6f39639ad062ac677fa85a909181ba1d0bbb",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-01-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/01-f-action-skin.png",
+      "format": "PNG",
+      "width": 372,
+      "height": 593,
+      "bytes": 4446,
+      "sha256": "2f3f58c570da3c94bcdde22b4f82f24e28bddcfa743383d933e08f44e0db9f7d",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-01-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/01-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 280,
+      "height": 593,
+      "bytes": 5078,
+      "sha256": "ea311428f3f49e8ca1e594ff758a27c4b9016e11561c1847f38ebab8a2cacf60",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-01-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/01-m-action-skin.png",
+      "format": "PNG",
+      "width": 372,
+      "height": 585,
+      "bytes": 3187,
+      "sha256": "77a2d54d864f3130833614486f414138168786f7c3fd6225e528f1219bde44f4",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-01-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/01-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 270,
+      "height": 585,
+      "bytes": 3071,
+      "sha256": "f1c5adf25032c23e66f541392e7e366443ef29be0b3d85e7bb8874b6492756c5",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-02-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/02-f-action-skin.png",
+      "format": "PNG",
+      "width": 443,
+      "height": 700,
+      "bytes": 4892,
+      "sha256": "79b9c01e56449c27d50a211b9833eed69a84e9db4fb92629a867606076fd84fb",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-02-f-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/02-f-finish-skin.png",
+      "format": "PNG",
+      "width": 503,
+      "height": 700,
+      "bytes": 5498,
+      "sha256": "1cd84c31c0ff2512114bd05c2ccc03ff5db9d24adb366331f9ee39edf0acb434",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-02-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/02-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 275,
+      "height": 699,
+      "bytes": 6143,
+      "sha256": "33bc423c5f0bbc4b75a67f3bc82b703f4ae2114d47a80863f966cad3288417f4",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-02-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/02-m-action-skin.png",
+      "format": "PNG",
+      "width": 495,
+      "height": 696,
+      "bytes": 6711,
+      "sha256": "462847dfd4bb36e3e30ba68d6219a89ebb9aa105ead02117141d95dae5bd28d0",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-02-m-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/02-m-finish-skin.png",
+      "format": "PNG",
+      "width": 551,
+      "height": 696,
+      "bytes": 5356,
+      "sha256": "751c7a105acf88bd56975b064034f14b4582286138672e29f87c8ffb14e01504",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-02-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/02-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 309,
+      "height": 696,
+      "bytes": 4549,
+      "sha256": "ac464134af728cb20f33ca269cb96998e72584047a78e101c0e382eefc72169c",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-03-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/03-f-action-skin.png",
+      "format": "PNG",
+      "width": 347,
+      "height": 587,
+      "bytes": 5253,
+      "sha256": "6af5b9a00229da517c34235fdb79c3d1c8ca1aaaaefb6f0e2caaa5ca3d80d887",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-03-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/03-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 262,
+      "height": 587,
+      "bytes": 4597,
+      "sha256": "f5bf12e3b15399006846c1399e8d006d55459e076a5d4ad00848bdbd21190ff9",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-04-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/04-f-action-skin.png",
+      "format": "PNG",
+      "width": 363,
+      "height": 598,
+      "bytes": 3567,
+      "sha256": "5b6eac4be60c72848ab8361442a396c805fe6451b267ff27f035bc984baa7280",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-04-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/04-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 272,
+      "height": 598,
+      "bytes": 3154,
+      "sha256": "229929927d35c34d0bc31d733b022ecd9b083a17dbaebca4ca7aec470ef9a2d1",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-04-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/04-m-action-skin.png",
+      "format": "PNG",
+      "width": 376,
+      "height": 591,
+      "bytes": 3515,
+      "sha256": "3cb59074626a55a6318e66e27b787426fa9e8d2385dddc40207e275af7a99e84",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-04-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/04-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 270,
+      "height": 591,
+      "bytes": 3712,
+      "sha256": "85b5f3f2b471a54634422654019f8ebbd0ba8ccd838676d8bbccaa8c0de7baf7",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-05-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/05-f-action-skin.png",
+      "format": "PNG",
+      "width": 352,
+      "height": 593,
+      "bytes": 3559,
+      "sha256": "53335512f6f78e7e68e879d8ac4fbd2c453430eb6947ffc5b7bef0e645d03a45",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-05-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/05-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 277,
+      "height": 595,
+      "bytes": 3316,
+      "sha256": "3e929666679fe623a7fb777da8937c8e4daae2de3ec485dccef8dc26b811baa6",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-05-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/05-m-action-skin.png",
+      "format": "PNG",
+      "width": 338,
+      "height": 590,
+      "bytes": 3995,
+      "sha256": "0e51eae835e254150815eb540f2de4aad941958836b64ec43c0d5deb07e1100a",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-05-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/05-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 272,
+      "height": 591,
+      "bytes": 3623,
+      "sha256": "ff03ccd8ee4ee08ac79f8655d22deee0a6e30c10ed8654a80a430d6bb687a883",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-06-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/06-f-action-skin.png",
+      "format": "PNG",
+      "width": 339,
+      "height": 592,
+      "bytes": 3048,
+      "sha256": "219d695e3f5f88c353dfaddf5ade5d82095d3859bf4401aa2e871ccf41dcc2bb",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-06-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/06-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 265,
+      "height": 592,
+      "bytes": 3584,
+      "sha256": "90eb7c34d81b81b9dbda7824c7a5f05b535781a7a60dc625c0a5060b30f231dc",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-06-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/06-m-action-skin.png",
+      "format": "PNG",
+      "width": 342,
+      "height": 588,
+      "bytes": 3406,
+      "sha256": "54d7ddd22c5e21b22c904783be223cd813ee234b90617f11cb89636606084e54",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-06-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/06-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 588,
+      "bytes": 3511,
+      "sha256": "e25d82aa93113c7e31785a1c6dc3edfe738ee5759aa482a16e67d0cf8af2a881",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-07-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/07-f-action-skin.png",
+      "format": "PNG",
+      "width": 359,
+      "height": 600,
+      "bytes": 3031,
+      "sha256": "f6e420f5f82c07784aa5e210929d90f843fc9f802b1c02fe7defc896b1780e6d",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-07-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/07-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 272,
+      "height": 602,
+      "bytes": 2951,
+      "sha256": "ad919118ad91d0d10deb1205756fb4466fe6fe669e9d3d54fc8fa59d0737a8f4",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-07-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/07-m-action-skin.png",
+      "format": "PNG",
+      "width": 372,
+      "height": 596,
+      "bytes": 2579,
+      "sha256": "780bd6ab94ba4e6d2786395df3b9bde53eb262f9203f2848ca8dde12256e19aa",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-07-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/07-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 270,
+      "height": 594,
+      "bytes": 2090,
+      "sha256": "e4ddfe508487cd019b0cda7583832b1ba00102eac24fa065dc6f6fb50c1209be",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-08-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/08-f-action-skin.png",
+      "format": "PNG",
+      "width": 367,
+      "height": 593,
+      "bytes": 4544,
+      "sha256": "c3aa913756ccf1b707d66e9dcfb9d9493d2a2213ac361231eb89d05b24e69cf9",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-08-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/08-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 268,
+      "height": 592,
+      "bytes": 3809,
+      "sha256": "b4bf6b0b68be3eb821ba9e4cebd36c88996444b6ea5d0766e3a316cc0bd9a813",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-08-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/08-m-action-skin.png",
+      "format": "PNG",
+      "width": 322,
+      "height": 587,
+      "bytes": 6070,
+      "sha256": "aadb28b9f7001e0fc54e6bc3fd9403a3b3878e85f442e596b2095e51f990a21a",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-08-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/08-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 279,
+      "height": 587,
+      "bytes": 4923,
+      "sha256": "5b4942c58a3f1b4c4e462f11f6ebf44db59774f8ea12ac730d5f3011d8460bea",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-09-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/09-f-action-skin.png",
+      "format": "PNG",
+      "width": 335,
+      "height": 591,
+      "bytes": 5441,
+      "sha256": "cf6a8482cdb0c7b32d90ad23bf86fef8ed6175d2063ee7d2608eb96e6d94b031",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-09-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/09-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 280,
+      "height": 591,
+      "bytes": 4271,
+      "sha256": "a8d11d07f232f8e6259d58062aab479c52a5abd1cabf11c6c0363c55170e803b",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-09-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/09-m-action-skin.png",
+      "format": "PNG",
+      "width": 319,
+      "height": 573,
+      "bytes": 6586,
+      "sha256": "4ba3c59f20188bcbf26b6af6af53f760592251c9f2416e163396a59f03468b7f",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-09-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/09-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 574,
+      "bytes": 4572,
+      "sha256": "cf02925a742c3e96cd476f586c5c389146011e755410ee9ed7db1cae91479ad8",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-f-action-skin.png",
+      "format": "PNG",
+      "width": 314,
+      "height": 705,
+      "bytes": 5142,
+      "sha256": "c6f00b9893053f995b2edd5aa19f96736cd45fac003e9e167ff5f5a35209de1f",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-f-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-f-finish-skin.png",
+      "format": "PNG",
+      "width": 439,
+      "height": 703,
+      "bytes": 4988,
+      "sha256": "75fa69dd8acfb290b5088e248678a006595737f2ccab0285b4474f87d20ae799",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 265,
+      "height": 704,
+      "bytes": 5929,
+      "sha256": "a9a9387d0fb84c15b061774273c065306909c36908bb582c3f14593d47b22596",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-m-action-skin.png",
+      "format": "PNG",
+      "width": 315,
+      "height": 699,
+      "bytes": 5907,
+      "sha256": "ebed3b9ad4f2dbf3c61bd052eb5af3a648040b42a36a1d4e859b40f18463a955",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-m-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-m-finish-skin.png",
+      "format": "PNG",
+      "width": 509,
+      "height": 704,
+      "bytes": 4225,
+      "sha256": "0ea1c0c4b1689647c16732d9551915d7dfd99f53e56ec82bbcbee4b0e1c72000",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-10-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/10-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 313,
+      "height": 700,
+      "bytes": 3504,
+      "sha256": "0ce142224e3d8681df2c23a90eb0e0424c2264015c41cf6e4d06ac28df249218",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-11-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/11-f-action-skin.png",
+      "format": "PNG",
+      "width": 339,
+      "height": 592,
+      "bytes": 5502,
+      "sha256": "aea1bc3acc283b5629fca908bbf752b6ce3cabb233a0b6301a666b543901f058",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-11-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/11-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 276,
+      "height": 592,
+      "bytes": 4603,
+      "sha256": "7d3d3e9a46ab64fd6ac704a746ced13b6b006305ae2c5da0357dc8471ffa1f40",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-11-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/11-m-action-skin.png",
+      "format": "PNG",
+      "width": 327,
+      "height": 587,
+      "bytes": 6988,
+      "sha256": "8d0a5c1d22140e33e38ec7649dc7fa9bb92eed1aa257a3f3f9551f91472de590",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-11-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/11-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 295,
+      "height": 589,
+      "bytes": 4904,
+      "sha256": "697480ac13a1d38c1372ecf17b30f849fd84144920e9f703819bfe961baf3141",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-f-action-skin.png",
+      "format": "PNG",
+      "width": 351,
+      "height": 603,
+      "bytes": 4866,
+      "sha256": "f967ad5d1376f9e5e68b3df4b4a0a31b22c27ce28c1f853b497a7eada55c3a50",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-f-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-f-finish-skin.png",
+      "format": "PNG",
+      "width": 455,
+      "height": 590,
+      "bytes": 5197,
+      "sha256": "fd9610028a7b7bc9518f5bba5ea6b48bc7faecdba08e2ed3ab4b98a31488c09b",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 273,
+      "height": 702,
+      "bytes": 4834,
+      "sha256": "4cd9019c78a9141dfa92bb680fae5819ae296daac123ddeb72efd9a3b4f3b2f7",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-m-action-skin.png",
+      "format": "PNG",
+      "width": 344,
+      "height": 627,
+      "bytes": 6512,
+      "sha256": "a887ac38b64db9bce94e970aaffc60b7b23a15afbf01cb1cacfa909eb6144a2a",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-m-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-m-finish-skin.png",
+      "format": "PNG",
+      "width": 428,
+      "height": 614,
+      "bytes": 6349,
+      "sha256": "6a980ae3a0fd945c2ab3637cb31321d48082393672cace0e23f70b2d99f4c178",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-12-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/12-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 309,
+      "height": 705,
+      "bytes": 6428,
+      "sha256": "7dc050acbfe1db79241c0083f3aee24a1b9b7a6a67d5e19a14b35f58149a625c",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-13-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/13-f-action-skin.png",
+      "format": "PNG",
+      "width": 348,
+      "height": 589,
+      "bytes": 6002,
+      "sha256": "7083356bd0d4b0bbfb76aa957d9f71c0b8decb30af8edcfaf435ba62c7ca44b2",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-13-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/13-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 263,
+      "height": 588,
+      "bytes": 4442,
+      "sha256": "60e84151618688f4b9d2c288578b57eed82a9836c752ab2c797bcbc7c6980046",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-13-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/13-m-action-skin.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 586,
+      "bytes": 5487,
+      "sha256": "3af3c52da3da187b5e8ec86e1b30403629bf17f090bdc54798320ac33a32f89e",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-13-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/13-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 273,
+      "height": 586,
+      "bytes": 5185,
+      "sha256": "440631824405f705f15f840dcf2c55f494ac56b2edc2583fc1cbea74a52f3c31",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-f-action-skin.png",
+      "format": "PNG",
+      "width": 449,
+      "height": 666,
+      "bytes": 2975,
+      "sha256": "d138732d821a3e2487cedf59305b9963d163c8593c84659584a15dbf3c94959d",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-f-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-f-finish-skin.png",
+      "format": "PNG",
+      "width": 393,
+      "height": 666,
+      "bytes": 2733,
+      "sha256": "ab1bb14680ec2e7f03556ac8766bb8d2b45762570f3053ab7c3cb38799ce780e",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 287,
+      "height": 666,
+      "bytes": 4071,
+      "sha256": "360ae11201eba8adc5c56c0238aedc2b6f651535c05dccb667067ee7187bdc69",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-m-action-skin.png",
+      "format": "PNG",
+      "width": 491,
+      "height": 676,
+      "bytes": 4294,
+      "sha256": "d531afff0c989629a4066719e2620d51d136b0bcc793cf8c62fbb4cbbd2734b8",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-m-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-m-finish-skin.png",
+      "format": "PNG",
+      "width": 408,
+      "height": 676,
+      "bytes": 3450,
+      "sha256": "c38fea23c00ef3fdb1534f43ac76a6eb8bd50085cd6a716c1f1ca10604ecc33e",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-a-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-a-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 311,
+      "height": 675,
+      "bytes": 3481,
+      "sha256": "d9c34c5756f855ecbebd0d62a9854de73ea0a253eea406a63c1d9342a0ef3ec0",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-f-action-skin.png",
+      "format": "PNG",
+      "width": 322,
+      "height": 709,
+      "bytes": 6821,
+      "sha256": "e312f379fe122723bcc8a1d577c5a8fddab5af8dee6ecb70864c406984cf663a",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-f-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-f-finish-skin.png",
+      "format": "PNG",
+      "width": 475,
+      "height": 708,
+      "bytes": 4380,
+      "sha256": "ac93adc9cbf34b7d4c6c8d8f319d81d6718d036079b682ddb3be792ae1fca37c",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 329,
+      "height": 720,
+      "bytes": 4214,
+      "sha256": "3afbc1a603e022281d4994ca4a6b72b520bae450fa36cec9610a537205743fb2",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-m-action-skin.png",
+      "format": "PNG",
+      "width": 325,
+      "height": 676,
+      "bytes": 6238,
+      "sha256": "54894ae28a1c3245ebf953fb743d619fcabba032ff4749a2e3f70fcc3ddffded",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-m-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-m-finish-skin.png",
+      "format": "PNG",
+      "width": 506,
+      "height": 676,
+      "bytes": 6043,
+      "sha256": "dae43a31c50a9ebebc4f59e21fcb15f5c62b4d5043212e4ce034ac61fa5478ef",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-c-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-c-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 306,
+      "height": 676,
+      "bytes": 4360,
+      "sha256": "59302bad579b9f3a2df7a9344f54ec3a5630b81342770574015b17f6ea50bd69",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-f-action-skin.png",
+      "format": "PNG",
+      "width": 377,
+      "height": 650,
+      "bytes": 4736,
+      "sha256": "ff06ced2d02b6e14531cb2db5c13ce21ff0b66d6bbe22e955fa6ea7ed581ea0d",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-f-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-f-finish-skin.png",
+      "format": "PNG",
+      "width": 443,
+      "height": 630,
+      "bytes": 5041,
+      "sha256": "1d6a3d98f2316b40ed74e2aa0d259c2d5ea06ddbf5105e50b3deab49821d120a",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 282,
+      "height": 683,
+      "bytes": 6978,
+      "sha256": "093ab87e2336b0360bf63014948057d67e6bb80052faf4ff1de9d8a21afdb61a",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-m-action-skin.png",
+      "format": "PNG",
+      "width": 386,
+      "height": 588,
+      "bytes": 7442,
+      "sha256": "145b5f1edb741327ad16c346be7bb01db56f8347abbdfa101f78867b856dc21b",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-m-finish-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-m-finish-skin.png",
+      "format": "PNG",
+      "width": 463,
+      "height": 565,
+      "bytes": 4885,
+      "sha256": "25fcc2222bfbdbbb2041226bfd99750f5e0b62756478b9cd58e3f31abc9b9333",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-r-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-r-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 318,
+      "height": 696,
+      "bytes": 5630,
+      "sha256": "541259cbd702270d28c8424cbcd8f765d9e110f0936c5ddc22c6834fdc91fc35",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-s-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-s-f-action-skin.png",
+      "format": "PNG",
+      "width": 357,
+      "height": 564,
+      "bytes": 5343,
+      "sha256": "c7a2e7d8a2c22b8b2f7bb4f76626085016e5ca60d80b0dc0bd7170601882328b",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-s-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-s-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 564,
+      "bytes": 3382,
+      "sha256": "e9fa7204e00ef5bee7fcd00026298cf481ab2e5d4832f0f0a52144c87e370571",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-s-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-s-m-action-skin.png",
+      "format": "PNG",
+      "width": 361,
+      "height": 560,
+      "bytes": 5870,
+      "sha256": "90f961e2e06613813377cc73e663f96e4a2cde2ccbaf629c003e62ef80b45d12",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-s-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-s-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 261,
+      "height": 560,
+      "bytes": 4845,
+      "sha256": "96a893b8bf27df9f042beb1960820ed5d86e4f223474715f10398432ddd973ba",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-t-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-t-f-action-skin.png",
+      "format": "PNG",
+      "width": 365,
+      "height": 562,
+      "bytes": 4222,
+      "sha256": "38b447e8f5db5053bdf0fa1173f8a68dbbfaafc3c0b567976e93893ed77cbb0c",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-t-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-t-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 564,
+      "bytes": 4174,
+      "sha256": "f68ea99089848b00995c4135893e11f66875a412815545fcc6820af67ca45a75",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-t-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-t-m-action-skin.png",
+      "format": "PNG",
+      "width": 331,
+      "height": 555,
+      "bytes": 3986,
+      "sha256": "20fb73a3d70f8f8b2998a1cf64ab112243c7632e429ba7e539903bcc7fe3ec43",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-t-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-t-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 555,
+      "bytes": 4210,
+      "sha256": "6e10a96e9b94d4e83bc831faa9aeb4785a912e2fa84faa7162ef989a073ffc44",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-w-f-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-w-f-action-skin.png",
+      "format": "PNG",
+      "width": 326,
+      "height": 575,
+      "bytes": 3077,
+      "sha256": "e5dd8f3c2b3be4ce0ee9a3c44695fe91c1578864868b241ced0156d8d6b8a4fc",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-w-f-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-w-f-neutral-skin.png",
+      "format": "PNG",
+      "width": 266,
+      "height": 575,
+      "bytes": 2375,
+      "sha256": "4b4c34dd8ff76a769ddb7ffe9098c5dd9c596db2916a6bd5491ac2e7b4c44c92",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-w-m-action-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-w-m-action-skin.png",
+      "format": "PNG",
+      "width": 334,
+      "height": 567,
+      "bytes": 2474,
+      "sha256": "70119c991827bc7d5d749dbe31c1aee72d36fc3c919d4fc9d3abdbaf7dc1dcfe",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-body-alt-w-m-neutral-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/body-alt-w-m-neutral-skin.png",
+      "format": "PNG",
+      "width": 272,
+      "height": 570,
+      "bytes": 2311,
+      "sha256": "53cb59734e93c3a176687ed35a3f7026f21448602f6a62640f258bccc9808467",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-01-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-01-skin.png",
+      "format": "PNG",
+      "width": 415,
+      "height": 458,
+      "bytes": 8278,
+      "sha256": "ac2a8c25693f0e66ed727fb6a16fa2d325121146fc20691925b7c097afaa9aac",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-02-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-02-skin.png",
+      "format": "PNG",
+      "width": 401,
+      "height": 478,
+      "bytes": 9058,
+      "sha256": "fdcecc077ed56e27bbef3b215e6615dc2cb45b4b9a6d2b735ed21558c361d7cc",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-03-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-03-skin.png",
+      "format": "PNG",
+      "width": 380,
+      "height": 474,
+      "bytes": 10436,
+      "sha256": "da3dbdddcc5e29594a90153cd2dc4e11d33d04fd4ec4e99a8f3b92a4deaf9a8e",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-04-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-04-skin.png",
+      "format": "PNG",
+      "width": 393,
+      "height": 481,
+      "bytes": 8680,
+      "sha256": "64be539ba2d12a292b0f3c3ae66aa41fb243f48e1743472f9c0c48d57f6041db",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-05-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-05-skin.png",
+      "format": "PNG",
+      "width": 409,
+      "height": 481,
+      "bytes": 9071,
+      "sha256": "c8b8f8e7582156762255a0051543aaa707657bb15adb485624483da72f34d8cd",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-f-06-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-f-06-skin.png",
+      "format": "PNG",
+      "width": 368,
+      "height": 498,
+      "bytes": 8407,
+      "sha256": "414ff7708702991b161e9386e469d0cf36d74196eaab1fb866b22fa6fe900880",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-01-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-01-skin.png",
+      "format": "PNG",
+      "width": 430,
+      "height": 475,
+      "bytes": 8680,
+      "sha256": "45e81c52f1463077a019d9525aecef3860e65640a5b35f154fac7800a9f92825",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-02-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-02-skin.png",
+      "format": "PNG",
+      "width": 419,
+      "height": 476,
+      "bytes": 9391,
+      "sha256": "d7dfc2c47567badda73288ae1d6407056ce6401c8a7947fbbf4ee4e4b0c8d327",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-03-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-03-skin.png",
+      "format": "PNG",
+      "width": 386,
+      "height": 471,
+      "bytes": 7843,
+      "sha256": "5c751216d281f5a71e05d495033fe4b69405bee5d2918be48587e979482d0def",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-04-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-04-skin.png",
+      "format": "PNG",
+      "width": 400,
+      "height": 483,
+      "bytes": 7362,
+      "sha256": "cf542fcf38094bba3f9c896c365e01a7faeaf97c7e83690bca657b10b9d0ca48",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
+    },
+    {
+      "id": "contest-opp-m-06-skin-mask",
+      "type": "contest-mask",
+      "path": "assets/contest/masks/opp-m-06-skin.png",
+      "format": "PNG",
+      "width": 400,
+      "height": 532,
+      "bytes": 8391,
+      "sha256": "cb49e37d0542d7f52b59f7b28b4bd78b5039e022666246e99ba58532483fc473",
+      "grade": "B",
+      "source": {
+        "tool": "derived mask",
+        "index": "assets/contest/index.json"
+      },
+      "status": "配色遮罩A/B核可；整體競賽使用者驗收另記"
     }
   ],
   "stage3MaterialIndexes": {

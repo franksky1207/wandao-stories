@@ -5,7 +5,7 @@
 
 ## 2026-12-28｜校內競賽美術架構重新研究
 
-[校內競賽美術架構重新研究](research/art/校內競賽美術風格與共用架構研究.md)。2026-12-28 07:26:54（臺灣時間）新版研究外部A、使用者採納第一階段，後續五階段已施工公開。08:15:58實玩後的[第一次比例與模組修正](research/art/contest-production/proportion-review/README.md)為歷史證據；09:06:33使用者重新實玩提出整體人體比例深化、配件活用及正式競賽BGM整合，09:16:36追加雙方同類弦樂器與六種競速連續軌跡及13項演出合理性。現行方案與實際驗收統一見[人體比例深化與配件整合](research/art/contest-production/human-proportion-deepening/README.md)。正式音樂為競賽輕快3首、熱血3首，編號11～16，與既有10首共16首；候選架構退役。校內競賽仍待ChatGPT外部複核及使用者重新實玩，不自行正式結案。
+[校內競賽美術架構重新研究](research/art/校內競賽美術風格與共用架構研究.md)。2026-12-28 07:26:54（臺灣時間）新版研究外部A、使用者採納第一階段，後續五階段已施工公開。08:15:58實玩後的[第一次比例與模組修正](research/art/contest-production/proportion-review/README.md)為歷史證據；09:06:33使用者重新實玩提出整體人體比例深化、配件活用及正式競賽BGM整合，09:16:36追加雙方同類弦樂器與六種競速連續軌跡及13項演出合理性。現行方案與實際驗收統一見[人體比例深化與配件整合](research/art/contest-production/human-proportion-deepening/README.md)。正式音樂為競賽輕快3首、熱血3首，編號11～16，與既有10首共16首；候選架構退役。校內競賽仍待ChatGPT外部複核及使用者重新實玩，不自行正式結案。 09:39:36再依實玩問題授權[三類配色全面活用及公開像素修正](research/art/contest-production/color-expansion/README.md)；09:48:46追加美術資料館分頁定位。仍待最終外審及使用者實玩，未正式結案。
 
 ## 2026-12-28 06:37:23（臺灣時間）｜新版前200關及打擊音訊正式結案
 - ChatGPT外部複核A級、使用者實玩無問題，正式接受新版數值規模節奏與視聽補強；獨立技術A、83/83定點與16/16介面證據沿用。保留原軟GPU C/P1、實體手機／Safari未驗及正式全遊戲接線限制。此次僅文件統整，不重測、不部署、不改程式、數值或素材。[正式結案](research/balance-model/off-campus-v2/horde-rebuild/hit-feedback/README.md)。

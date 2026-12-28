@@ -1,0 +1,89 @@
+{
+  "baseline": "a9ba2d6b25d7c00a209b4fe76452f05942a2ac89",
+  "originPair": {
+    "page": "http://127.0.0.1:38105",
+    "assets": "http://127.0.0.1:46763",
+    "assetsHeader": "Access-Control-Allow-Origin: *"
+  },
+  "results": [
+    {
+      "id": "same-original",
+      "color": null,
+      "readback": {
+        "ok": true,
+        "bytes": 3240000
+      },
+      "probe": "readable",
+      "sameImageObject": true,
+      "loaded": {
+        "cache": 5,
+        "pending": 0,
+        "failures": [],
+        "requested": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "same-purple",
+      "color": "#703d59",
+      "readback": {
+        "ok": true,
+        "bytes": 3240000
+      },
+      "probe": "readable",
+      "sameImageObject": false,
+      "loaded": {
+        "cache": 5,
+        "pending": 0,
+        "failures": [],
+        "requested": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "cross-original",
+      "color": null,
+      "readback": {
+        "ok": false,
+        "name": "SecurityError",
+        "message": "Failed to execute 'getImageData' on 'CanvasRenderingContext2D': The canvas has been tainted by cross-origin data."
+      },
+      "probe": "SecurityError",
+      "sameImageObject": true,
+      "loaded": {
+        "cache": 5,
+        "pending": 0,
+        "failures": [],
+        "requested": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "cross-purple",
+      "color": "#703d59",
+      "readback": {
+        "ok": false,
+        "name": "SecurityError",
+        "message": "Failed to execute 'getImageData' on 'CanvasRenderingContext2D': The canvas has been tainted by cross-origin data."
+      },
+      "probe": "SecurityError",
+      "sameImageObject": true,
+      "loaded": {
+        "cache": 5,
+        "pending": 0,
+        "failures": [],
+        "requested": 5,
+        "missing": []
+      }
+    }
+  ],
+  "corsControl": "readable",
+  "hashes": {
+    "same-original": "543494303afa9a29c8da6724fcf0c28f2f9d05a1e7f801d8078dc2936426baef",
+    "same-purple": "e72ced1775df3c03e48beb5931e13d040f4ce02d070a5b95f6371e41e03a49ca",
+    "cross-original": "543494303afa9a29c8da6724fcf0c28f2f9d05a1e7f801d8078dc2936426baef",
+    "cross-purple": "543494303afa9a29c8da6724fcf0c28f2f9d05a1e7f801d8078dc2936426baef"
+  },
+  "sameOriginColorChanged": true,
+  "crossOriginColorUnchanged": true
+}
