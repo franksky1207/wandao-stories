@@ -10,7 +10,60 @@ import {games as stackGames} from './challenge/batch1r-stack.mjs';
 import {games as probeGames} from './challenge/batch1r-probe.mjs';
 import {quizThemes} from './quiz/batch1-quiz.mjs';
 import {legacyPlayerGuides,quizPlayerGuides} from './shared/player-guides.mjs';
-export const games=Object.freeze([...gridGames,...realtimeGames,...flowGames,...assemblyGames,...spatialGames,...stealthGames,...stackGames,...probeGames]);
+import {games as batch2bGames} from './challenge/batch2-b.mjs';
+import {games as batch2cGames} from './challenge/batch2-c.mjs';
+import {games as batch2aGames} from './challenge/batch2-a.mjs';
+import {games as batch3aGames} from './challenge/batch3-a.mjs';
+// A named core may acquire additional independently implemented variants in a later batch.
+function mergeDescriptors(descriptors){
+ const byId=new Map();
+ for(const g of descriptors){
+  const prior=byId.get(g.id);
+  if(!prior){byId.set(g.id,g);continue;}
+  if(prior.name!==g.name||g.versions.some(v=>prior.versions.some(p=>p.id===v.id)))throw Error('重複核心或版本 '+g.id);
+  const owners=new Map([...prior.versions.map(v=>[v.id,prior]),...g.versions.map(v=>[v.id,g])]);
+  byId.set(g.id,{...prior,versions:[...prior.versions,...g.versions].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})),mount:options=>{
+   const owner=owners.get(options.versionId);if(!owner)throw Error('未實作具名版本 '+options.versionId);return owner.mount(options);
+  }});
+ }
+ return [...byId.values()];
+}
+import {games as batch3dGames} from './challenge/batch3-d.mjs';
+import {games as batch3cGames} from './challenge/batch3-c.mjs';
+import {games as batch3bGames} from './challenge/batch3-b.mjs';
+import {games as batch4abGames} from './challenge/batch4a-b.mjs';
+import {games as batch4aaGames} from './challenge/batch4a-a.mjs';
+import {games as batch4acGames} from './challenge/batch4a-c.mjs';
+import {games as batch4adGames} from './challenge/batch4a-d.mjs';
+import {games as batch4baGames} from './challenge/batch4b-a.mjs';
+import {games as batch4bcGames} from './challenge/batch4b-c.mjs';
+import {games as batch4bdGames} from './challenge/batch4b-d.mjs';
+import {games as batch4bbGames} from './challenge/batch4b-b.mjs';
+import {games as batch5aaGames} from './challenge/batch5a-a.mjs';
+import {games as batch5adGames} from './challenge/batch5a-d.mjs';
+import {games as batch5acGames} from './challenge/batch5a-c.mjs';
+import {games as batch5abGames} from './challenge/batch5a-b.mjs';
+import {games as batch5bdGames} from './challenge/batch5b-d.mjs';
+import {games as batch5bcGames} from './challenge/batch5b-c.mjs';
+import {games as batch5baGames} from './challenge/batch5b-a.mjs';
+import {games as batch5bbGames} from './challenge/batch5b-b.mjs';
+import {games as batch6dGames} from './challenge/batch6-d.mjs';
+import {games as batch6aGames} from './challenge/batch6-a.mjs';
+import {games as batch6cGames} from './challenge/batch6-c.mjs';
+import {games as batch6bGames} from './challenge/batch6-b.mjs';
+import {games as batch7dGames} from './challenge/batch7-d.mjs';
+import {games as batch7bGames} from './challenge/batch7-b.mjs';
+import {games as batch7aGames} from './challenge/batch7-a.mjs';
+import {games as batch7cGames} from './challenge/batch7-c.mjs';
+import {games as batch8bGames} from './challenge/batch8-b.mjs';
+import {games as batch8aGames} from './challenge/batch8-a.mjs';
+import {games as batch8cGames} from './challenge/batch8-c.mjs';
+import {games as batch8dGames} from './challenge/batch8-d.mjs';
+import {games as batch9dGames} from './challenge/batch9-d.mjs';
+import {games as batch9aGames} from './challenge/batch9-a.mjs';
+import {games as batch9cGames} from './challenge/batch9-c.mjs';
+import {games as batch9bGames} from './challenge/batch9-b.mjs';
+export const games=Object.freeze(mergeDescriptors([...gridGames,...realtimeGames,...flowGames,...assemblyGames,...spatialGames,...stealthGames,...stackGames,...probeGames,...batch2bGames,...batch2cGames,...batch2aGames,...batch3aGames,...batch3dGames,...batch3cGames,...batch3bGames,...batch4abGames,...batch4aaGames,...batch4acGames,...batch4adGames,...batch4baGames,...batch4bcGames,...batch4bdGames,...batch4bbGames,...batch5aaGames,...batch5adGames,...batch5acGames,...batch5abGames,...batch5bdGames,...batch5bcGames,...batch5baGames,...batch5bbGames,...batch6dGames,...batch6aGames,...batch6cGames,...batch6bGames,...batch7dGames,...batch7bGames,...batch7aGames,...batch7cGames,...batch8bGames,...batch8aGames,...batch8cGames,...batch8dGames,...batch9dGames,...batch9aGames,...batch9cGames,...batch9bGames]));
 export const gameById=new Map(games.map(g=>[g.id,g]));
 export const guideFor=(game,version,theme)=>theme?.playerGuide??version?.playerGuide??legacyPlayerGuides[version?.id+':'+theme?.academyId];
 export const quizGuideFor=academyId=>quizPlayerGuides[academyId];

@@ -26,10 +26,11 @@ function shuffledQuestions(bank, random) {
     const j = Math.floor(random() * (i + 1));
     [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
   }
-  return candidates.slice(0, 10);
+  return candidates.slice(0, QUIZ_RULES.questionCount);
 }
 
-const quizQuestionMs = 10000;
+export const QUIZ_RULES = Object.freeze({questionCount:10, questionMs:10000, passCorrect:6});
+const quizQuestionMs = QUIZ_RULES.questionMs;
 function recordAnswer(state, selectedIndex, timeout) {
   if (state.review || state.status !== 'active') return state;
   const q = state.question;
@@ -40,16 +41,19 @@ function recordAnswer(state, selectedIndex, timeout) {
     answers: [...state.answers, { questionId: q.id, correct, selectedIndex, timeout }] };
 }
 export function createQuizPrototype(bank, random=Math.random) {
-  if (!Array.isArray(bank) || bank.length<10 || new Set(bank.map(q=>q.id)).size!==bank.length ||
-      bank.some(q=>!q.id||!q.prompt||!Array.isArray(q.options)||q.options.length!==4||new Set(q.options).size!==4||
-        !Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||!q.explanation))
+  const nonblank = value => typeof value === 'string' && value.trim().length > 0;
+  if (!Array.isArray(bank) || bank.length < QUIZ_RULES.questionCount ||
+      Array.from(bank).some(q=>!q||!nonblank(q.id)||!nonblank(q.prompt)||!Array.isArray(q.options)||q.options.length!==4||
+        Array.from(q.options).some(o=>!nonblank(o))||new Set(q.options.map(o=>o.trim())).size!==4||
+        !Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||!nonblank(q.explanation)) ||
+      new Set(bank.map(q=>q.id.trim())).size!==bank.length)
     throw new Error('問答測資至少10個唯一題目、四個不同選項及唯一正解');
   const validatedBank=structuredClone(bank);
   return Object.freeze({
   kind: 'quiz', timed: true, canPause: false,
   initial() {
-    const questions = shuffledQuestions(validatedBank,random);
-    return { index: 0, total: 10, questions, question: questions[0],
+    const questions = structuredClone(shuffledQuestions(validatedBank,random));
+    return { index: 0, total: QUIZ_RULES.questionCount, questions, question: questions[0],
       remainingMs: quizQuestionMs, review: null, answers: [], result: null };
   },
   reduce(state, action) {
@@ -59,7 +63,7 @@ export function createQuizPrototype(bank, random=Math.random) {
     if (action.type !== 'next' || !state.review) return state;
     if (state.index + 1 >= state.total) {
       const correct = state.answers.filter(answer => answer.correct).length;
-      return { ...state, status: 'complete', result: { success: correct >= 6, correct, total: 10 } };
+      return { ...state, status: 'complete', result: { success: correct >= QUIZ_RULES.passCorrect, correct, total: QUIZ_RULES.questionCount } };
     }
     const index = state.index + 1;
     return { ...state, index, question: state.questions[index],

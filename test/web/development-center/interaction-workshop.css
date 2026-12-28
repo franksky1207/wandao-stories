@@ -87,3 +87,6 @@ body[data-view=interaction] .iw-frame,body[data-view=interaction] .iw-picker{scr
 @media(orientation:landscape) and (max-height:550px){html:has(body[data-view=interaction]){scroll-padding-top:0}}
 .iw-game-mount .igs-guide,.iw-game-mount .ig-stealth>header p{display:none}
 .iw-game-mount .igr-rule{display:none}
+
+/* Playable catalogue scales to all 70 cores, without crowding the stage. */
+.iw-game-find{display:flex;align-items:center;gap:8px;min-width:0}.iw-game-find .iw-game-search{flex:1;min-width:0;max-width:440px;padding:8px 10px;border-radius:8px;border:1px solid #9b8655;background:#162a2b;color:#f6ead0;font:inherit}.iw-game-choice-row .iw-choice-buttons{max-height:170px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;align-content:start;padding:1px 3px 3px 1px}.iw-game-find button{flex:none}@media(max-width:650px){.iw-game-choice-row .iw-choice-buttons{max-height:144px}}@media(orientation:landscape) and (max-height:550px){.iw-game-choice-row .iw-choice-buttons{max-height:100px}}

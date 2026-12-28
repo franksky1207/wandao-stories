@@ -5,7 +5,7 @@ import {presentationPreferences} from '../../src/audio/preferences.mjs';
 import {createAudioEngine} from '../../src/audio/audio-engine.mjs';
 import {quizThemes,getQuizTheme,makeThemeQuiz,quizDiagram} from '../../src/interaction/quiz/batch1-quiz.mjs';
 import {games,gameById,guideFor,quizGuideFor,verifyRegistry} from '../../src/interaction/registry.mjs';
-const categoryGames=()=>games;
+const categoryGames=()=>[...games].sort((a,b)=>a.id.localeCompare(b.id));
 
 const kinds={
  quiz:{label:'問答型',mark:'？',title:'十題知識試驗',rules:'每題10秒・四選一・全部10題完成・至少6題正確。解析不限時；失敗免費重新抽題。'},
@@ -24,7 +24,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
  const themeLabel=t=>{const n=academyNames.get(t.academyId);return n&&!t.label.includes(n)?n+'｜'+t.label:t.label;};
  const verified=verifyRegistry(roster);
  const pref=presentationPreferences(), settings=pref.get();
- let session=null,gameSession=null,gameId=null,versionId=null,academyId=null,quizAcademy='01',kind='quiz',disposed=false,ui=null,previous=null,clock=null,activeToken=0,audioEpoch=0,audio=null;
+ let session=null,gameSession=null,gameId=null,versionId=null,academyId=null,quizAcademy='01',kind='quiz',disposed=false,ui=null,previous=null,clock=null,activeToken=0,audioEpoch=0,audio=null,gameFilter='';
  // Fetch just the public audio index at mount, not all tracks or sound binaries.
  const signal=new AbortController();
  const audioStatus=element('p','iw-sub','共用音量；測試原型不自動播放背景音樂。');
@@ -33,7 +33,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
    const p=pref.get();audio=createAudioEngine({musicIndex:{tracks:[]},soundIndex,assetURL,
     settings:{musicVolume:p.music/100,sfxVolume:p.sfx/100,muted:p.muted}});
  }).catch(e=>{if(!disposed)audioStatus.textContent='音訊索引未載入；操作判定不受影響。'});
- const title=element('div','iw-title');title.append(element('h1','','關卡玩法工作室'),element('p','iw-sub','第1R-C批・用遊戲解題，不用猜規則｜13款挑戰代表原型'));
+ const title=element('div','iw-title');title.append(element('h1','','關卡玩法工作室'),element('p','iw-sub',`用遊戲解題，不用猜規則｜${verified.coreCount}款挑戰、${verified.implementedVersions}個正式版本可玩`));
  const tabs=element('div','iw-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','關卡類型');
  const tabButtons={};
  for(const [key,value] of Object.entries(kinds)){const b=element('button','iw-tab',value.mark+' '+value.label);b.type='button';b.setAttribute('role','tab');b.dataset.kind=key;b.onclick=()=>{if(key!==kind){select(key);if(innerWidth<860&&(key==='challenge'))picker.scrollIntoView({block:'start',behavior:'instant'});}};tabs.append(b);tabButtons[key]=b;}
@@ -64,13 +64,13 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
    for(const row of rows){
     const card=element('article','iw-entry');card.dataset.playgroundId=row.id;
     const g=gameById.get(row.id);const playable=!!g||row.id==='Q';
-    card.append(element('h4','',row.id+' '+row.name),element('p','','歸屬第'+(row.stage??row.batch)+'批 ・ '+(playable?'代表原型可操作':'未施工／待實證')));
+    card.append(element('h4','',row.id+' '+row.name),element('p','','歸屬第'+(row.stage??row.batch)+'批 ・ '+(playable?'代表版本可操作':'未施工／待實證')));
     if(row.exception)card.append(element('p','iw-exception','核准特殊例外：僅適用已確認的學院'));
     if(row.id==='Q')card.append(element('p','','兩院隔離測試題庫；正式題庫未施工'));
     if(row.versions?.length){const d=element('details'),ul=element('ul');
       d.append(element('summary','',row.versions.length+'個正式版本・'+(g?g.versions.length+'個代表版本可操作':'尚未施工')));
       for(const v of row.versions){
-        const dv=g?.versions.find(x=>x.id===v.id),li=element('li','',v.name+'（'+v.id+'）'+(dv?'・原型可玩':'・未施工'));
+        const dv=g?.versions.find(x=>x.id===v.id),li=element('li','',v.name+'（'+v.id+'）'+(dv?'・代表題材可玩':'・未施工'));
         if(dv){
           const a=element('div','iw-version-themes');
           for(const t of dv.themes)a.append(action(academyNames.get(t.academyId)??t.label,()=>chooseGame(g.id,v.id,t.academyId,true)));
@@ -119,7 +119,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
  function chooseGame(id,vid=null,aid=null,jump=false){
   const g=gameById.get(id);if(!g)return;const v=g.versions.find(x=>x.id===vid)??g.versions[0];const t=v.themes.find(x=>x.academyId===aid)??v.themes[0];
   clearSession();gameId=id;versionId=v.id;academyId=t.academyId;renderPicker();
-  ui=stageFrame({title:g.name+'・'+v.name,category:kinds[kind].label,academy:themeLabel(t),story:'第1R批・正式代表版本原型（隔離測試）',progress:'測試關卡 1／1',rules:'下方為本版本實際玩法規則及完成條件，測試不寫玩家存檔。'});
+  ui=stageFrame({title:g.name+'・'+v.name,category:kinds[kind].label,academy:themeLabel(t),story:'正式代表版本（隔離測試）',progress:'測試關卡 1／1',rules:'下方為本版本實際玩法規則及完成條件，測試不寫玩家存檔。'});
   ui.details.open=false;ui.frame.classList.add('iw-game-frame');stage.replaceChildren(ui.frame);
   const back=action('回玩法選擇',()=>picker.scrollIntoView({block:'start',behavior:'instant'}));back.classList.add('iw-back-types');ui.tags.append(back);
   const mount=element('div','iw-game-mount');ui.area.append(guidePanel(guideFor(g,v,t)),mount);const token=activeToken;let terminal=false;
@@ -131,7 +131,15 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
   if(kind==='quiz'){picker.append(choiceRow('學院題材',quizThemes.map(t=>({id:t.academyId,label:t.label})),quizAcademy,id=>{quizAcademy=id;select('quiz');},'academy'));return;}
   if(kind==='narrative')return;
   const list=categoryGames();
-  picker.append(choiceRow('玩法',list.map(g=>({id:g.id,label:g.name})),gameId,id=>chooseGame(id,null,null,true),'game'));
+  const filtered=()=>{const q=gameFilter.trim().toLowerCase();return list.filter(g=>!q||(g.id+' '+g.name+' '+g.versions.map(v=>v.name).join(' ')).toLowerCase().includes(q));};
+  const makeGameChoices=()=>{const items=filtered();const row=choiceRow('玩法',items.map(g=>({id:g.id,label:g.id+' '+g.name})),gameId,id=>chooseGame(id,null,null,true),'game');row.classList.add('iw-game-choice-row');if(!items.length)row.querySelector('.iw-choice-buttons').append(element('span','iw-sub','找不到符合的玩法。'));return row;};
+  if(list.length>20){
+   const find=element('input','iw-game-search');find.type='search';find.placeholder='輸入玩法名稱、編號或版本';find.setAttribute('aria-label','搜尋可玩玩法');find.value=gameFilter;
+   const findRow=element('div','iw-game-find');findRow.append(find,action('清除搜尋',()=>{gameFilter='';find.value='';picker.querySelector('.iw-game-choice-row')?.replaceWith(makeGameChoices());find.focus();}));
+   find.oninput=()=>{gameFilter=find.value;picker.querySelector('.iw-game-choice-row')?.replaceWith(makeGameChoices());};
+   picker.append(findRow);
+  }
+  picker.append(makeGameChoices());
   const g=gameById.get(gameId);if(!g)return;
   picker.append(choiceRow('正式版本',g.versions.map(v=>({id:v.id,label:v.name})),versionId,id=>chooseGame(g.id,id,academyId,true),'version'));
   const v=g.versions.find(x=>x.id===versionId);if(v)picker.append(choiceRow('學院題材',v.themes.map(t=>({id:t.academyId,label:themeLabel(t)})),academyId,id=>chooseGame(g.id,v.id,id,true),'academy'));
