@@ -39,7 +39,7 @@ export function commonApprovedColors(assets){
 export function commonApprovedSkinGains(head,bodies){
  if(!head||head.variant==='player'||!head.skinMaskPath||!Array.isArray(head.approvedSkinGains))return [];
  const unique=[...new Map(bodies.filter(Boolean).map(a=>[a.id,a])).values()];
- if(!unique.length||unique.some(b=>!b.skinMaskPath||!head.skinCompatibleBodyIds?.includes(b.id)||!b.skinCompatibleHeadIds?.includes(head.id)))return [];
+ if(!unique.length||unique.some(b=>(!b.skinMaskPath&&!b.skinCovered)||!head.skinCompatibleBodyIds?.includes(b.id)||!b.skinCompatibleHeadIds?.includes(head.id)))return [];
  return head.approvedSkinGains.filter(g=>typeof g==='number'&&g>0&&g<=1&&unique.every(b=>b.approvedSkinGains?.includes(g)));
 }
 // A head fit is anchored to a reviewed hairstyle; a body fit is independent
@@ -99,8 +99,8 @@ export function makeAppearance({index,event,sex='M',player=false,seed=1,used=[]}
  const approvedAccessories=index.assets.filter(x=>x.kind==='accessory'&&isAccessoryCompatible(x,head,Object.values(poseSet),event.artId));
  const useAccessory=!player&&approvedAccessories.length&&r()<.48?sample(approvedAccessories,r):accessory;
  const colors=accessoryColorOptions(useAccessory,head,back,Object.values(poseSet));
- const color=player?null:sample(colors.cloth,r);
- const headColor=player?null:sample(colors.hair,r);
+ const color=player?null:sample([null,...colors.cloth],r);
+ const headColor=player?null:sample([null,...colors.hair],r);
  const gains=player?[]:colors.skin;const skinGain=gains.length?sample([1,...gains],r):1;
  return Object.freeze({sex:s,contestId:event.artId,head,back,poses:poseSet,accessory:useAccessory,color,headColor,skinGain,mirror:false,headId:head?.id??null});
 }

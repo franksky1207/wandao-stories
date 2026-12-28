@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "policy": "僅正式來源索引投影；影格逐張檢閱。競賽素材等待本次外部複核與使用者裁決；派生遮罩與正式繪圖單元分計。",
   "statistics": {
-    "logical": 1798,
-    "files": 3242,
+    "logical": 1968,
+    "files": 3412,
     "existingFiles": 3034,
-    "contestFiles": 208,
+    "contestFiles": 378,
     "counts": {
       "scene": {
         "logical": 120,
@@ -103,8 +103,8 @@
         "label": "競賽後髮"
       },
       "contest-mask": {
-        "logical": 33,
-        "files": 33,
+        "logical": 203,
+        "files": 203,
         "label": "競賽配色遮罩"
       },
       "contest-prop": {
@@ -33388,24 +33388,6 @@
       ]
     },
     {
-      "id": "03-f-action-fabric-mask",
-      "kind": "contest-mask",
-      "name": "03-f-action-fabric-mask",
-      "gender": "F",
-      "pose": "action",
-      "contest": "03",
-      "contestName": "料理大賽",
-      "usage": "opponent",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/03-f-action-fabric.png",
-          "width": 347,
-          "height": 587
-        }
-      ]
-    },
-    {
       "id": "03-f-neutral-fabric-mask",
       "kind": "contest-mask",
       "name": "03-f-neutral-fabric-mask",
@@ -33446,7 +33428,7 @@
       "kind": "contest-mask",
       "name": "03-m-action-skin-mask",
       "gender": "M",
-      "usage": "opponent",
+      "usage": "player",
       "derived": true,
       "frames": [
         {
@@ -33457,29 +33439,11 @@
       ]
     },
     {
-      "id": "03-m-neutral-fabric-mask",
-      "kind": "contest-mask",
-      "name": "03-m-neutral-fabric-mask",
-      "gender": "M",
-      "pose": "neutral",
-      "contest": "03",
-      "contestName": "料理大賽",
-      "usage": "opponent",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/03-m-neutral-fabric.png",
-          "width": 279,
-          "height": 582
-        }
-      ]
-    },
-    {
       "id": "03-m-neutral-skin-mask",
       "kind": "contest-mask",
       "name": "03-m-neutral-skin-mask",
       "gender": "M",
-      "usage": "opponent",
+      "usage": "player",
       "derived": true,
       "frames": [
         {
@@ -33540,24 +33504,6 @@
           "path": "assets/contest/masks/05-f-action.png",
           "width": 352,
           "height": 593
-        }
-      ]
-    },
-    {
-      "id": "05-f-neutral-mask",
-      "kind": "contest-mask",
-      "name": "05-f-neutral-mask",
-      "gender": "F",
-      "pose": "neutral",
-      "contest": "05",
-      "contestName": "音樂演奏大賽",
-      "usage": "S",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/05-f-neutral.png",
-          "width": 277,
-          "height": 595
         }
       ]
     },
@@ -33702,168 +33648,6 @@
           "path": "assets/contest/masks/07-m-neutral.png",
           "width": 270,
           "height": 594
-        }
-      ]
-    },
-    {
-      "id": "10-f-action-mask",
-      "kind": "contest-mask",
-      "name": "10-f-action-mask",
-      "gender": "F",
-      "pose": "action",
-      "contest": "10",
-      "contestName": "魔法決鬥大賽",
-      "usage": "C",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/10-f-action.png",
-          "width": 314,
-          "height": 705
-        }
-      ]
-    },
-    {
-      "id": "10-f-finish-mask",
-      "kind": "contest-mask",
-      "name": "10-f-finish-mask",
-      "gender": "F",
-      "pose": "finish",
-      "contest": "10",
-      "contestName": "魔法決鬥大賽",
-      "usage": "C",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/10-f-finish.png",
-          "width": 439,
-          "height": 703
-        }
-      ]
-    },
-    {
-      "id": "10-f-neutral-mask",
-      "kind": "contest-mask",
-      "name": "10-f-neutral-mask",
-      "gender": "F",
-      "pose": "neutral",
-      "contest": "10",
-      "contestName": "魔法決鬥大賽",
-      "usage": "C",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/10-f-neutral.png",
-          "width": 265,
-          "height": 704
-        }
-      ]
-    },
-    {
-      "id": "10-m-action-mask",
-      "kind": "contest-mask",
-      "name": "10-m-action-mask",
-      "gender": "M",
-      "pose": "action",
-      "contest": "10",
-      "contestName": "魔法決鬥大賽",
-      "usage": "C",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/10-m-action.png",
-          "width": 315,
-          "height": 699
-        }
-      ]
-    },
-    {
-      "id": "10-m-finish-mask",
-      "kind": "contest-mask",
-      "name": "10-m-finish-mask",
-      "gender": "M",
-      "pose": "finish",
-      "contest": "10",
-      "contestName": "魔法決鬥大賽",
-      "usage": "C",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/10-m-finish.png",
-          "width": 509,
-          "height": 704
-        }
-      ]
-    },
-    {
-      "id": "10-m-neutral-mask",
-      "kind": "contest-mask",
-      "name": "10-m-neutral-mask",
-      "gender": "M",
-      "pose": "neutral",
-      "contest": "10",
-      "contestName": "魔法決鬥大賽",
-      "usage": "C",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/10-m-neutral.png",
-          "width": 313,
-          "height": 700
-        }
-      ]
-    },
-    {
-      "id": "12-f-action-mask",
-      "kind": "contest-mask",
-      "name": "12-f-action-mask",
-      "gender": "F",
-      "pose": "action",
-      "contest": "12",
-      "contestName": "幻獸競速大賽",
-      "usage": "R",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/12-f-action.png",
-          "width": 351,
-          "height": 603
-        }
-      ]
-    },
-    {
-      "id": "12-f-finish-mask",
-      "kind": "contest-mask",
-      "name": "12-f-finish-mask",
-      "gender": "F",
-      "pose": "finish",
-      "contest": "12",
-      "contestName": "幻獸競速大賽",
-      "usage": "R",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/12-f-finish.png",
-          "width": 455,
-          "height": 590
-        }
-      ]
-    },
-    {
-      "id": "12-f-neutral-mask",
-      "kind": "contest-mask",
-      "name": "12-f-neutral-mask",
-      "gender": "F",
-      "pose": "neutral",
-      "contest": "12",
-      "contestName": "幻獸競速大賽",
-      "usage": "R",
-      "derived": true,
-      "frames": [
-        {
-          "path": "assets/contest/masks/12-f-neutral.png",
-          "width": 273,
-          "height": 702
         }
       ]
     },
@@ -34409,6 +34193,2664 @@
           "path": "assets/contest/props/shared-workbench.webp",
           "width": 588,
           "height": 416
+        }
+      ]
+    },
+    {
+      "id": "01-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "01-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/01-f-action-fabric-v2.png",
+          "width": 372,
+          "height": 593
+        }
+      ]
+    },
+    {
+      "id": "01-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "01-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/01-f-neutral-fabric-v2.png",
+          "width": 280,
+          "height": 593
+        }
+      ]
+    },
+    {
+      "id": "01-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "01-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/01-m-action-fabric-v2.png",
+          "width": 372,
+          "height": 585
+        }
+      ]
+    },
+    {
+      "id": "01-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "01-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/01-m-neutral-fabric-v2.png",
+          "width": 270,
+          "height": 585
+        }
+      ]
+    },
+    {
+      "id": "02-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "02-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/02-f-action-fabric-v2.png",
+          "width": 443,
+          "height": 700
+        }
+      ]
+    },
+    {
+      "id": "02-f-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "02-f-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/02-f-finish-fabric-v2.png",
+          "width": 503,
+          "height": 700
+        }
+      ]
+    },
+    {
+      "id": "02-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "02-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/02-f-neutral-fabric-v2.png",
+          "width": 275,
+          "height": 699
+        }
+      ]
+    },
+    {
+      "id": "03-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "03-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/03-f-action-fabric-v2.png",
+          "width": 347,
+          "height": 587
+        }
+      ]
+    },
+    {
+      "id": "03-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "03-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/03-m-neutral-fabric-v2.png",
+          "width": 279,
+          "height": 582
+        }
+      ]
+    },
+    {
+      "id": "04-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "04-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/04-f-action-fabric-v2.png",
+          "width": 363,
+          "height": 598
+        }
+      ]
+    },
+    {
+      "id": "04-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "04-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/04-f-neutral-fabric-v2.png",
+          "width": 272,
+          "height": 598
+        }
+      ]
+    },
+    {
+      "id": "05-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "05-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/05-f-neutral-fabric-v2.png",
+          "width": 277,
+          "height": 595
+        }
+      ]
+    },
+    {
+      "id": "06-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "06-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/06-f-action-fabric-v2.png",
+          "width": 339,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "06-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "06-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/06-f-neutral-fabric-v2.png",
+          "width": 265,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "08-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "08-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/08-f-action-fabric-v2.png",
+          "width": 367,
+          "height": 593
+        }
+      ]
+    },
+    {
+      "id": "08-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "08-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/08-f-neutral-fabric-v2.png",
+          "width": 268,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "08-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "08-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/08-m-action-fabric-v2.png",
+          "width": 322,
+          "height": 587
+        }
+      ]
+    },
+    {
+      "id": "08-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "08-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/08-m-neutral-fabric-v2.png",
+          "width": 279,
+          "height": 587
+        }
+      ]
+    },
+    {
+      "id": "09-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "09-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/09-f-action-fabric-v2.png",
+          "width": 335,
+          "height": 591
+        }
+      ]
+    },
+    {
+      "id": "09-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "09-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/09-f-neutral-fabric-v2.png",
+          "width": 280,
+          "height": 591
+        }
+      ]
+    },
+    {
+      "id": "09-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "09-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/09-m-action-fabric-v2.png",
+          "width": 319,
+          "height": 573
+        }
+      ]
+    },
+    {
+      "id": "09-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "09-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/09-m-neutral-fabric-v2.png",
+          "width": 266,
+          "height": 574
+        }
+      ]
+    },
+    {
+      "id": "10-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "10-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-f-action-fabric-v2.png",
+          "width": 314,
+          "height": 705
+        }
+      ]
+    },
+    {
+      "id": "10-f-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "10-f-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-f-finish-fabric-v2.png",
+          "width": 439,
+          "height": 703
+        }
+      ]
+    },
+    {
+      "id": "10-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "10-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-f-neutral-fabric-v2.png",
+          "width": 265,
+          "height": 704
+        }
+      ]
+    },
+    {
+      "id": "10-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "10-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-m-action-fabric-v2.png",
+          "width": 315,
+          "height": 699
+        }
+      ]
+    },
+    {
+      "id": "10-m-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "10-m-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-m-finish-fabric-v2.png",
+          "width": 509,
+          "height": 704
+        }
+      ]
+    },
+    {
+      "id": "10-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "10-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-m-neutral-fabric-v2.png",
+          "width": 313,
+          "height": 700
+        }
+      ]
+    },
+    {
+      "id": "11-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "11-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/11-f-action-fabric-v2.png",
+          "width": 339,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "11-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "11-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/11-f-neutral-fabric-v2.png",
+          "width": 276,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "11-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "11-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/11-m-action-fabric-v2.png",
+          "width": 327,
+          "height": 587
+        }
+      ]
+    },
+    {
+      "id": "11-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "11-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/11-m-neutral-fabric-v2.png",
+          "width": 295,
+          "height": 589
+        }
+      ]
+    },
+    {
+      "id": "12-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "12-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-f-action-fabric-v2.png",
+          "width": 351,
+          "height": 603
+        }
+      ]
+    },
+    {
+      "id": "12-f-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "12-f-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-f-finish-fabric-v2.png",
+          "width": 455,
+          "height": 590
+        }
+      ]
+    },
+    {
+      "id": "12-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "12-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-f-neutral-fabric-v2.png",
+          "width": 273,
+          "height": 702
+        }
+      ]
+    },
+    {
+      "id": "12-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "12-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-m-action-fabric-v2.png",
+          "width": 344,
+          "height": 627
+        }
+      ]
+    },
+    {
+      "id": "12-m-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "12-m-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-m-finish-fabric-v2.png",
+          "width": 428,
+          "height": 614
+        }
+      ]
+    },
+    {
+      "id": "12-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "12-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-m-neutral-fabric-v2.png",
+          "width": 309,
+          "height": 705
+        }
+      ]
+    },
+    {
+      "id": "13-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "13-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/13-f-action-fabric-v2.png",
+          "width": 348,
+          "height": 589
+        }
+      ]
+    },
+    {
+      "id": "13-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "13-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/13-f-neutral-fabric-v2.png",
+          "width": 263,
+          "height": 588
+        }
+      ]
+    },
+    {
+      "id": "13-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "13-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/13-m-action-fabric-v2.png",
+          "width": 320,
+          "height": 586
+        }
+      ]
+    },
+    {
+      "id": "13-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "13-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/13-m-neutral-fabric-v2.png",
+          "width": 273,
+          "height": 586
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-f-action-fabric-v2.png",
+          "width": 449,
+          "height": 666
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-f-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-f-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-f-finish-fabric-v2.png",
+          "width": 393,
+          "height": 666
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-f-neutral-fabric-v2.png",
+          "width": 287,
+          "height": 666
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-m-action-fabric-v2.png",
+          "width": 491,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-m-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-m-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-m-finish-fabric-v2.png",
+          "width": 408,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-m-neutral-fabric-v2.png",
+          "width": 311,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-f-action-fabric-v2.png",
+          "width": 322,
+          "height": 709
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-f-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-f-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-f-finish-fabric-v2.png",
+          "width": 475,
+          "height": 708
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-f-neutral-fabric-v2.png",
+          "width": 329,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-m-action-fabric-v2.png",
+          "width": 325,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-m-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-m-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-m-finish-fabric-v2.png",
+          "width": 506,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-m-neutral-fabric-v2.png",
+          "width": 306,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-f-action-fabric-v2.png",
+          "width": 377,
+          "height": 650
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-f-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-f-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-f-finish-fabric-v2.png",
+          "width": 443,
+          "height": 630
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-f-neutral-fabric-v2.png",
+          "width": 282,
+          "height": 683
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-m-action-fabric-v2.png",
+          "width": 386,
+          "height": 588
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-m-finish-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-m-finish-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-m-finish-fabric-v2.png",
+          "width": 463,
+          "height": 565
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-m-neutral-fabric-v2.png",
+          "width": 318,
+          "height": 696
+        }
+      ]
+    },
+    {
+      "id": "body-alt-s-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-s-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-s-f-action-fabric-v2.png",
+          "width": 357,
+          "height": 564
+        }
+      ]
+    },
+    {
+      "id": "body-alt-s-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-s-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-s-f-neutral-fabric-v2.png",
+          "width": 266,
+          "height": 564
+        }
+      ]
+    },
+    {
+      "id": "body-alt-s-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-s-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-s-m-action-fabric-v2.png",
+          "width": 361,
+          "height": 560
+        }
+      ]
+    },
+    {
+      "id": "body-alt-s-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-s-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-s-m-neutral-fabric-v2.png",
+          "width": 261,
+          "height": 560
+        }
+      ]
+    },
+    {
+      "id": "body-alt-t-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-t-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-t-f-action-fabric-v2.png",
+          "width": 365,
+          "height": 562
+        }
+      ]
+    },
+    {
+      "id": "body-alt-t-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-t-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-t-f-neutral-fabric-v2.png",
+          "width": 266,
+          "height": 564
+        }
+      ]
+    },
+    {
+      "id": "body-alt-t-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-t-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-t-m-action-fabric-v2.png",
+          "width": 331,
+          "height": 555
+        }
+      ]
+    },
+    {
+      "id": "body-alt-t-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-t-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-t-m-neutral-fabric-v2.png",
+          "width": 266,
+          "height": 555
+        }
+      ]
+    },
+    {
+      "id": "body-alt-w-f-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-w-f-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-w-f-action-fabric-v2.png",
+          "width": 326,
+          "height": 575
+        }
+      ]
+    },
+    {
+      "id": "body-alt-w-f-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-w-f-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-w-f-neutral-fabric-v2.png",
+          "width": 266,
+          "height": 575
+        }
+      ]
+    },
+    {
+      "id": "body-alt-w-m-action-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-w-m-action-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-w-m-action-fabric-v2.png",
+          "width": 334,
+          "height": 567
+        }
+      ]
+    },
+    {
+      "id": "body-alt-w-m-neutral-fabric-v2-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-w-m-neutral-fabric-v2-mask",
+      "usage": "derived",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-w-m-neutral-fabric-v2.png",
+          "width": 272,
+          "height": 570
+        }
+      ]
+    },
+    {
+      "id": "opp-f-01-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-01-hair-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-01-hair.png",
+          "width": 415,
+          "height": 458
+        }
+      ]
+    },
+    {
+      "id": "opp-f-02-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-02-hair-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-02-hair.png",
+          "width": 401,
+          "height": 478
+        }
+      ]
+    },
+    {
+      "id": "opp-f-04-backhair-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-04-backhair-hair-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-04-backhair-hair.png",
+          "width": 395,
+          "height": 711
+        }
+      ]
+    },
+    {
+      "id": "opp-f-04-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-04-hair-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-04-hair.png",
+          "width": 393,
+          "height": 481
+        }
+      ]
+    },
+    {
+      "id": "opp-f-05-backhair-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-05-backhair-hair-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-05-backhair-hair.png",
+          "width": 377,
+          "height": 711
+        }
+      ]
+    },
+    {
+      "id": "opp-f-05-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-05-hair-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-05-hair.png",
+          "width": 409,
+          "height": 481
+        }
+      ]
+    },
+    {
+      "id": "opp-f-06-backhair-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-06-backhair-hair-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-06-backhair-hair.png",
+          "width": 377,
+          "height": 713
+        }
+      ]
+    },
+    {
+      "id": "opp-f-06-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-06-hair-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-06-hair.png",
+          "width": 368,
+          "height": 498
+        }
+      ]
+    },
+    {
+      "id": "opp-m-01-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-01-hair-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-01-hair.png",
+          "width": 430,
+          "height": 475
+        }
+      ]
+    },
+    {
+      "id": "opp-m-02-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-02-hair-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-02-hair.png",
+          "width": 419,
+          "height": 476
+        }
+      ]
+    },
+    {
+      "id": "opp-m-04-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-04-hair-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-04-hair.png",
+          "width": 400,
+          "height": 483
+        }
+      ]
+    },
+    {
+      "id": "opp-m-05-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-05-hair-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-05-hair.png",
+          "width": 364,
+          "height": 487
+        }
+      ]
+    },
+    {
+      "id": "opp-m-06-hair-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-06-hair-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-06-hair.png",
+          "width": 400,
+          "height": 532
+        }
+      ]
+    },
+    {
+      "id": "01-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "01-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/01-f-action-skin.png",
+          "width": 372,
+          "height": 593
+        }
+      ]
+    },
+    {
+      "id": "01-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "01-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/01-f-neutral-skin.png",
+          "width": 280,
+          "height": 593
+        }
+      ]
+    },
+    {
+      "id": "01-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "01-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/01-m-action-skin.png",
+          "width": 372,
+          "height": 585
+        }
+      ]
+    },
+    {
+      "id": "01-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "01-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/01-m-neutral-skin.png",
+          "width": 270,
+          "height": 585
+        }
+      ]
+    },
+    {
+      "id": "02-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "02-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/02-f-action-skin.png",
+          "width": 443,
+          "height": 700
+        }
+      ]
+    },
+    {
+      "id": "02-f-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "02-f-finish-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/02-f-finish-skin.png",
+          "width": 503,
+          "height": 700
+        }
+      ]
+    },
+    {
+      "id": "02-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "02-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/02-f-neutral-skin.png",
+          "width": 275,
+          "height": 699
+        }
+      ]
+    },
+    {
+      "id": "02-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "02-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/02-m-action-skin.png",
+          "width": 495,
+          "height": 696
+        }
+      ]
+    },
+    {
+      "id": "02-m-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "02-m-finish-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/02-m-finish-skin.png",
+          "width": 551,
+          "height": 696
+        }
+      ]
+    },
+    {
+      "id": "02-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "02-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/02-m-neutral-skin.png",
+          "width": 309,
+          "height": 696
+        }
+      ]
+    },
+    {
+      "id": "03-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "03-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/03-f-action-skin.png",
+          "width": 347,
+          "height": 587
+        }
+      ]
+    },
+    {
+      "id": "03-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "03-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/03-f-neutral-skin.png",
+          "width": 262,
+          "height": 587
+        }
+      ]
+    },
+    {
+      "id": "04-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "04-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/04-f-action-skin.png",
+          "width": 363,
+          "height": 598
+        }
+      ]
+    },
+    {
+      "id": "04-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "04-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/04-f-neutral-skin.png",
+          "width": 272,
+          "height": 598
+        }
+      ]
+    },
+    {
+      "id": "04-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "04-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/04-m-action-skin.png",
+          "width": 376,
+          "height": 591
+        }
+      ]
+    },
+    {
+      "id": "04-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "04-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/04-m-neutral-skin.png",
+          "width": 270,
+          "height": 591
+        }
+      ]
+    },
+    {
+      "id": "05-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "05-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/05-f-action-skin.png",
+          "width": 352,
+          "height": 593
+        }
+      ]
+    },
+    {
+      "id": "05-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "05-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/05-f-neutral-skin.png",
+          "width": 277,
+          "height": 595
+        }
+      ]
+    },
+    {
+      "id": "05-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "05-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/05-m-action-skin.png",
+          "width": 338,
+          "height": 590
+        }
+      ]
+    },
+    {
+      "id": "05-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "05-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/05-m-neutral-skin.png",
+          "width": 272,
+          "height": 591
+        }
+      ]
+    },
+    {
+      "id": "06-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "06-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/06-f-action-skin.png",
+          "width": 339,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "06-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "06-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/06-f-neutral-skin.png",
+          "width": 265,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "06-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "06-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/06-m-action-skin.png",
+          "width": 342,
+          "height": 588
+        }
+      ]
+    },
+    {
+      "id": "06-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "06-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/06-m-neutral-skin.png",
+          "width": 266,
+          "height": 588
+        }
+      ]
+    },
+    {
+      "id": "07-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "07-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/07-f-action-skin.png",
+          "width": 359,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "id": "07-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "07-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/07-f-neutral-skin.png",
+          "width": 272,
+          "height": 602
+        }
+      ]
+    },
+    {
+      "id": "07-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "07-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/07-m-action-skin.png",
+          "width": 372,
+          "height": 596
+        }
+      ]
+    },
+    {
+      "id": "07-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "07-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/07-m-neutral-skin.png",
+          "width": 270,
+          "height": 594
+        }
+      ]
+    },
+    {
+      "id": "08-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "08-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/08-f-action-skin.png",
+          "width": 367,
+          "height": 593
+        }
+      ]
+    },
+    {
+      "id": "08-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "08-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/08-f-neutral-skin.png",
+          "width": 268,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "08-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "08-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/08-m-action-skin.png",
+          "width": 322,
+          "height": 587
+        }
+      ]
+    },
+    {
+      "id": "08-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "08-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/08-m-neutral-skin.png",
+          "width": 279,
+          "height": 587
+        }
+      ]
+    },
+    {
+      "id": "09-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "09-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/09-f-action-skin.png",
+          "width": 335,
+          "height": 591
+        }
+      ]
+    },
+    {
+      "id": "09-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "09-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/09-f-neutral-skin.png",
+          "width": 280,
+          "height": 591
+        }
+      ]
+    },
+    {
+      "id": "09-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "09-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/09-m-action-skin.png",
+          "width": 319,
+          "height": 573
+        }
+      ]
+    },
+    {
+      "id": "09-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "09-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/09-m-neutral-skin.png",
+          "width": 266,
+          "height": 574
+        }
+      ]
+    },
+    {
+      "id": "10-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "10-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-f-action-skin.png",
+          "width": 314,
+          "height": 705
+        }
+      ]
+    },
+    {
+      "id": "10-f-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "10-f-finish-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-f-finish-skin.png",
+          "width": 439,
+          "height": 703
+        }
+      ]
+    },
+    {
+      "id": "10-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "10-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-f-neutral-skin.png",
+          "width": 265,
+          "height": 704
+        }
+      ]
+    },
+    {
+      "id": "10-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "10-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-m-action-skin.png",
+          "width": 315,
+          "height": 699
+        }
+      ]
+    },
+    {
+      "id": "10-m-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "10-m-finish-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-m-finish-skin.png",
+          "width": 509,
+          "height": 704
+        }
+      ]
+    },
+    {
+      "id": "10-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "10-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/10-m-neutral-skin.png",
+          "width": 313,
+          "height": 700
+        }
+      ]
+    },
+    {
+      "id": "11-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "11-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/11-f-action-skin.png",
+          "width": 339,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "11-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "11-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/11-f-neutral-skin.png",
+          "width": 276,
+          "height": 592
+        }
+      ]
+    },
+    {
+      "id": "11-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "11-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/11-m-action-skin.png",
+          "width": 327,
+          "height": 587
+        }
+      ]
+    },
+    {
+      "id": "11-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "11-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/11-m-neutral-skin.png",
+          "width": 295,
+          "height": 589
+        }
+      ]
+    },
+    {
+      "id": "12-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "12-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-f-action-skin.png",
+          "width": 351,
+          "height": 603
+        }
+      ]
+    },
+    {
+      "id": "12-f-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "12-f-finish-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-f-finish-skin.png",
+          "width": 455,
+          "height": 590
+        }
+      ]
+    },
+    {
+      "id": "12-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "12-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-f-neutral-skin.png",
+          "width": 273,
+          "height": 702
+        }
+      ]
+    },
+    {
+      "id": "12-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "12-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-m-action-skin.png",
+          "width": 344,
+          "height": 627
+        }
+      ]
+    },
+    {
+      "id": "12-m-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "12-m-finish-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-m-finish-skin.png",
+          "width": 428,
+          "height": 614
+        }
+      ]
+    },
+    {
+      "id": "12-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "12-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/12-m-neutral-skin.png",
+          "width": 309,
+          "height": 705
+        }
+      ]
+    },
+    {
+      "id": "13-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "13-f-action-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/13-f-action-skin.png",
+          "width": 348,
+          "height": 589
+        }
+      ]
+    },
+    {
+      "id": "13-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "13-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/13-f-neutral-skin.png",
+          "width": 263,
+          "height": 588
+        }
+      ]
+    },
+    {
+      "id": "13-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "13-m-action-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/13-m-action-skin.png",
+          "width": 320,
+          "height": 586
+        }
+      ]
+    },
+    {
+      "id": "13-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "13-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "player",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/13-m-neutral-skin.png",
+          "width": 273,
+          "height": 586
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-f-action-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-f-action-skin.png",
+          "width": 449,
+          "height": 666
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-f-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-f-finish-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-f-finish-skin.png",
+          "width": 393,
+          "height": 666
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-f-neutral-skin.png",
+          "width": 287,
+          "height": 666
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-m-action-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-m-action-skin.png",
+          "width": 491,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-m-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-m-finish-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-m-finish-skin.png",
+          "width": 408,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-a-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-a-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-a-m-neutral-skin.png",
+          "width": 311,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-f-action-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-f-action-skin.png",
+          "width": 322,
+          "height": 709
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-f-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-f-finish-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-f-finish-skin.png",
+          "width": 475,
+          "height": 708
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-f-neutral-skin.png",
+          "width": 329,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-m-action-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-m-action-skin.png",
+          "width": 325,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-m-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-m-finish-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-m-finish-skin.png",
+          "width": 506,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-c-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-c-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-c-m-neutral-skin.png",
+          "width": 306,
+          "height": 676
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-f-action-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-f-action-skin.png",
+          "width": 377,
+          "height": 650
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-f-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-f-finish-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-f-finish-skin.png",
+          "width": 443,
+          "height": 630
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-f-neutral-skin.png",
+          "width": 282,
+          "height": 683
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-m-action-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-m-action-skin.png",
+          "width": 386,
+          "height": 588
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-m-finish-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-m-finish-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-m-finish-skin.png",
+          "width": 463,
+          "height": 565
+        }
+      ]
+    },
+    {
+      "id": "body-alt-r-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-r-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-r-m-neutral-skin.png",
+          "width": 318,
+          "height": 696
+        }
+      ]
+    },
+    {
+      "id": "body-alt-s-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-s-f-action-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-s-f-action-skin.png",
+          "width": 357,
+          "height": 564
+        }
+      ]
+    },
+    {
+      "id": "body-alt-s-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-s-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-s-f-neutral-skin.png",
+          "width": 266,
+          "height": 564
+        }
+      ]
+    },
+    {
+      "id": "body-alt-s-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-s-m-action-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-s-m-action-skin.png",
+          "width": 361,
+          "height": 560
+        }
+      ]
+    },
+    {
+      "id": "body-alt-s-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-s-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-s-m-neutral-skin.png",
+          "width": 261,
+          "height": 560
+        }
+      ]
+    },
+    {
+      "id": "body-alt-t-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-t-f-action-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-t-f-action-skin.png",
+          "width": 365,
+          "height": 562
+        }
+      ]
+    },
+    {
+      "id": "body-alt-t-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-t-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-t-f-neutral-skin.png",
+          "width": 266,
+          "height": 564
+        }
+      ]
+    },
+    {
+      "id": "body-alt-t-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-t-m-action-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-t-m-action-skin.png",
+          "width": 331,
+          "height": 555
+        }
+      ]
+    },
+    {
+      "id": "body-alt-t-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-t-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-t-m-neutral-skin.png",
+          "width": 266,
+          "height": 555
+        }
+      ]
+    },
+    {
+      "id": "body-alt-w-f-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-w-f-action-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-w-f-action-skin.png",
+          "width": 326,
+          "height": 575
+        }
+      ]
+    },
+    {
+      "id": "body-alt-w-f-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-w-f-neutral-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-w-f-neutral-skin.png",
+          "width": 266,
+          "height": 575
+        }
+      ]
+    },
+    {
+      "id": "body-alt-w-m-action-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-w-m-action-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-w-m-action-skin.png",
+          "width": 334,
+          "height": 567
+        }
+      ]
+    },
+    {
+      "id": "body-alt-w-m-neutral-skin-mask",
+      "kind": "contest-mask",
+      "name": "body-alt-w-m-neutral-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/body-alt-w-m-neutral-skin.png",
+          "width": 272,
+          "height": 570
+        }
+      ]
+    },
+    {
+      "id": "opp-f-01-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-01-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-01-skin.png",
+          "width": 415,
+          "height": 458
+        }
+      ]
+    },
+    {
+      "id": "opp-f-02-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-02-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-02-skin.png",
+          "width": 401,
+          "height": 478
+        }
+      ]
+    },
+    {
+      "id": "opp-f-03-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-03-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-03-skin.png",
+          "width": 380,
+          "height": 474
+        }
+      ]
+    },
+    {
+      "id": "opp-f-04-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-04-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-04-skin.png",
+          "width": 393,
+          "height": 481
+        }
+      ]
+    },
+    {
+      "id": "opp-f-05-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-05-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-05-skin.png",
+          "width": 409,
+          "height": 481
+        }
+      ]
+    },
+    {
+      "id": "opp-f-06-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-f-06-skin-mask",
+      "gender": "F",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-f-06-skin.png",
+          "width": 368,
+          "height": 498
+        }
+      ]
+    },
+    {
+      "id": "opp-m-01-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-01-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-01-skin.png",
+          "width": 430,
+          "height": 475
+        }
+      ]
+    },
+    {
+      "id": "opp-m-02-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-02-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-02-skin.png",
+          "width": 419,
+          "height": 476
+        }
+      ]
+    },
+    {
+      "id": "opp-m-03-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-03-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-03-skin.png",
+          "width": 386,
+          "height": 471
+        }
+      ]
+    },
+    {
+      "id": "opp-m-04-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-04-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-04-skin.png",
+          "width": 400,
+          "height": 483
+        }
+      ]
+    },
+    {
+      "id": "opp-m-06-skin-mask",
+      "kind": "contest-mask",
+      "name": "opp-m-06-skin-mask",
+      "gender": "M",
+      "usage": "opponent",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/contest/masks/opp-m-06-skin.png",
+          "width": 400,
+          "height": 532
         }
       ]
     }

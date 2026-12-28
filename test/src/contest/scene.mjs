@@ -12,12 +12,13 @@ function isDrawable(img){return img&&(img.naturalWidth||img.width)&&(img.natural
 // Same luma-chroma-v1 transform as the reviewed character proof. Alpha is
 // untouched; grayscale mask values interpolate between unmodified RGB and target
 // chroma at the original luminance, clamped to the RGB gamut.
-export function recolorPixelsRGBA(rgba,mask,hex){
+export function recolorPixelsRGBA(rgba,mask,hex,asset=null){
  const target=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),weights=[.2126,.7152,.0722];
  const lum=x=>x[0]*weights[0]+x[1]*weights[1]+x[2]*weights[2],tl=lum(target),v=target.map(x=>x-tl);
  for(let i=0;i<rgba.length;i+=4){
   const z=mask[i/4]/255;if(!z||!rgba[i+3])continue;
-  const x=[rgba[i]/255,rgba[i+1]/255,rgba[i+2]/255],y=lum(x);
+  const x=[rgba[i]/255,rgba[i+1]/255,rgba[i+2]/255],oldY=lum(x);
+  const y=asset?.colorAlgorithm==='hair-tone-v1'&&finite(asset.colorBaseLuma)&&asset.colorBaseLuma>0?clamp(oldY*clamp(tl/asset.colorBaseLuma,.62,1.35),0,1):oldY;
   let mag=.8*clamp(y/.24,.35,1);
   for(const c of v){if(c>0)mag=Math.min(mag,(1-y)/c);else if(c<0)mag=Math.min(mag,y/-c);}
   for(let j=0;j<3;j++)rgba[i+j]=Math.round(clamp(x[j]*(1-z)+(y+v[j]*mag)*z,0,1)*255);
@@ -26,10 +27,17 @@ export function recolorPixelsRGBA(rgba,mask,hex){
 }
 // Reviewed paired skin transform: only a common white-listed gain is supplied,
 // using the matching grayscale skin mask. Preserve alpha and all unmasked RGB.
-export function skinPixelsRGBA(rgba,mask,gain){
+export function skinPixelsRGBA(rgba,mask,gain,asset=null){
+ const target=asset?.skinToneTargets?.[String(gain)],base=asset?.skinBaseRGB;
+ // Lookup table for the fixed asset/target makes the per-pixel cost bounded.
+ let mapped=null;
+ if(Array.isArray(target)&&Array.isArray(base)&&target.length===3&&base.length===3&&base.every(v=>finite(v)&&v>0)){
+  mapped=base.map((value,j)=>{const b=clamp(value,1,254),t=target[j];return Float32Array.from({length:256},(_,v)=>clamp(v<=b?v*t/b:t+(v-b)*(255-t)/(255-b),0,255));});
+ }
  for(let i=0;i<rgba.length;i+=4){
-  const z=mask[i/4]/255;if(!z||!rgba[i+3])continue;const m=1-z*(1-gain);
-  rgba[i]=Math.round(rgba[i]*m);rgba[i+1]=Math.round(rgba[i+1]*m);rgba[i+2]=Math.round(rgba[i+2]*m);
+  const z=mask[i/4]/255;if(!z||!rgba[i+3])continue;
+  if(mapped){for(let j=0;j<3;j++){const v=rgba[i+j];rgba[i+j]=Math.round(v*(1-z)+mapped[j][v]*z)}}
+  else {const m=1-z*(1-gain);rgba[i]=Math.round(rgba[i]*m);rgba[i+1]=Math.round(rgba[i+1]*m);rgba[i+2]=Math.round(rgba[i+2]*m);}
  }
  return rgba;
 }
@@ -75,14 +83,15 @@ export function actorGeometry({body,head,x=0,y=0,height,scale=1,headDisplayScale
 export class ContestScene{
  constructor({canvas,index,assetURL,effectIndex={},reducedMotion=false,onStatus=()=>{},headDisplayScale}){
   this.canvas=canvas;this.ctx=canvas.getContext('2d');this.index=index;this.assetURL=assetURL;this.effects=new Map((effectIndex.assets??[]).map(a=>[a.id,a]));
-  this.reducedMotion=reducedMotion;this.headDisplayScale=safeHeadDisplayScale(headDisplayScale??index.composition?.headDisplayScale);this.bodyProportion=index.composition?.bodyProportion??null;this.onStatus=onStatus;this.cache=new Map();this.tintCache=new Map();this.pending=new Map();this.wanted=new Set();this.errors=new Set();this.disposed=false;this.epoch=0;this.scene=null;
+  this.reducedMotion=reducedMotion;this.headDisplayScale=safeHeadDisplayScale(headDisplayScale??index.composition?.headDisplayScale);this.bodyProportion=index.composition?.bodyProportion??null;this.onStatus=onStatus;this.cache=new Map();this.tintCache=new Map();this.tintProof=new Map();this.colorResults=new Map();this.colorErrors=new Set();this.failedTints=new Set();this.colorReady=true;this.pending=new Map();this.wanted=new Set();this.errors=new Set();this.disposed=false;this.epoch=0;this.scene=null;
   this.width=900;canvas.width=900;canvas.height=900;
  }
- get status(){return {cache:this.cache.size,pending:this.pending.size,failures:[...this.errors],requested:this.wanted.size,missing:[...(this.scene?.missing??[])]};}
+ get status(){return {cache:this.cache.size,pending:this.pending.size,failures:[...this.errors],requested:this.wanted.size,missing:[...(this.scene?.missing??[])],colorErrors:[...this.colorErrors],colorResults:[...this.colorResults.values()]};}
  async load(path){
   if(!path||this.disposed)return null;if(this.cache.has(path)){const im=this.cache.get(path);this.cache.delete(path);this.cache.set(path,im);return im}
   if(this.pending.has(path))return this.pending.get(path);
-  const im=new Image();im.decoding='async';
+  // Anonymous CORS must be set BEFORE src; public Pages loads pinned raw GitHub assets.
+  const im=new Image();im.crossOrigin='anonymous';im.decoding='async';
   const promise=new Promise(resolve=>{im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=this.assetURL(path)});
   this.pending.set(path,promise);
   const result=await promise;this.pending.delete(path);
@@ -98,7 +107,7 @@ export class ContestScene{
    if(this.cache.size<=64)break;if(!this.wanted.has(key))this.cache.delete(key);
   }
   // A particular combination can need dozens of frames, but never all school images.
-  while(this.tintCache.size>20)this.tintCache.delete(this.tintCache.keys().next().value);
+  while(this.tintCache.size>20){const key=this.tintCache.keys().next().value;this.tintCache.delete(key);this.tintProof.delete(key);}
  }
  async prepare({event,player,opponent}){
   const epoch=++this.epoch;const missing=[];
@@ -115,14 +124,15 @@ export class ContestScene{
   for(const actor of actors){
    if(!actor.head)missing.push(actor.sex+'-head');if(!actor.poses.neutral)missing.push(event.artId+'-'+actor.sex+'-neutral');
    files.push(actor.head,actor.back,actor.accessory,...Object.values(actor.poses));
-   for(const a of [...Object.values(actor.poses),actor.head,actor.back]){if(a?.maskPath)files.push({path:a.maskPath});if(a?.skinMaskPath)files.push({path:a.skinMaskPath});}
+   for(const a of Object.values(actor.poses)){if(actor.color&&a?.maskPath)files.push({path:a.maskPath});if(actor.skinGain!==1&&a?.skinMaskPath)files.push({path:a.skinMaskPath});}
+   for(const a of [actor.head,actor.back]){if(actor.headColor&&a?.maskPath)files.push({path:a.maskPath});if(actor.skinGain!==1&&a?.skinMaskPath)files.push({path:a.skinMaskPath});}
   }
-  this.wanted=new Set(files.filter(Boolean).map(x=>x.path));this.errors=new Set();
+  this.wanted=new Set(files.filter(Boolean).map(x=>x.path));this.errors=new Set();this.colorResults.clear();this.colorErrors.clear();this.failedTints.clear();this.colorReady=false;
   this.scene={event,actors,background,props,fx,beasts,missing,progress:0,winner:null,racePlan:null};
   this.onStatus(this.status);this.render(0);
   await Promise.all([...this.wanted].map(p=>this.load(p)));
   if(epoch!==this.epoch||this.disposed)return false;
-  this.onStatus(this.status);this.render(0);return true;
+  this.colorReady=true;this.render(0);this.onStatus(this.status);return true;
  }
  // Use the accepted explicit mask only; preserve value/lighting by using a color blend
  // within the mask and alpha clip. Do not recolor unreviewed material regions.
@@ -133,24 +143,47 @@ export class ContestScene{
   const tint=asset.maskPath&&/^#[0-9a-f]{6}$/i.test(hex??'')&&(asset.approvedColors??asset.palette??[]).map(colorHex).includes(hex);
   const skin=asset.skinMaskPath&&skinGain!==1&&asset.approvedSkinGains?.includes(skinGain);
   if(!tint&&!skin)return img;
-  const key=asset.path+'|'+(tint?hex:'')+'|'+(skin?skinGain:1);if(this.tintCache.has(key))return this.tintCache.get(key);
+  if(!this.colorReady)return img;
+  const key=asset.path+'|'+(tint?hex:'')+'|'+(skin?skinGain:1);
+  if(this.failedTints.has(key))return img;
+  if(this.tintCache.has(key)){this.colorResults.set(key,this.tintProof.get(key));return this.tintCache.get(key);}
   const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
   const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
   try{
-   const data=ctx.getImageData(0,0,c.width,c.height);
+   const data=ctx.getImageData(0,0,c.width,c.height),proof={id:asset.id,path:asset.path,operations:[]};
    const readMask=path=>{
-    const mask=this.cache.get(path);if(!isDrawable(mask)||mask.naturalWidth!==img.naturalWidth||mask.naturalHeight!==img.naturalHeight)return null;
+    const mask=this.cache.get(path);
+    if(!isDrawable(mask))throw Error('遮罩未載入 '+path);
+    if(mask.naturalWidth!==img.naturalWidth||mask.naturalHeight!==img.naturalHeight)throw Error('遮罩尺寸不符 '+path);
     const mc=document.createElement('canvas');mc.width=c.width;mc.height=c.height;
     const m=mc.getContext('2d',{willReadFrequently:true});m.drawImage(mask,0,0);
     const pixels=m.getImageData(0,0,mc.width,mc.height),weights=new Uint8Array(c.width*c.height);let alphaOnly=false;
     for(let i=3;i<pixels.data.length;i+=4)if(pixels.data[i]!==255){alphaOnly=true;break;}
     for(let i=0;i<weights.length;i++){const j=i*4;weights[i]=alphaOnly?pixels.data[j+3]:pixels.data[j];}return weights;
    };
-   if(tint){const weights=readMask(asset.maskPath);if(weights)recolorPixelsRGBA(data.data,weights,hex)}
-   if(skin){const weights=readMask(asset.skinMaskPath);if(weights)skinPixelsRGBA(data.data,weights,skinGain)}
+   // Diagnostic counts real source pixel differences, not parameter/cache changes.
+   const apply=(kind,value,path,transform)=>{
+    const weights=readMask(path),before=new Uint8ClampedArray(data.data);transform(weights);
+    let changed=0,changedOutside=0,alphaChanged=0,maskPixels=0,sumDelta=0;
+    for(let i=0;i<weights.length;i++){const j=i*4;if(before[j+3]!==data.data[j+3])alphaChanged++;
+     if(!before[j+3])continue;if(weights[i])maskPixels++;
+     const delta=Math.abs(before[j]-data.data[j])+Math.abs(before[j+1]-data.data[j+1])+Math.abs(before[j+2]-data.data[j+2]);
+     if(delta){changed++;sumDelta+=delta;if(!weights[i])changedOutside++;}
+    }
+    if(!maskPixels||!changed||changedOutside||alphaChanged)throw Error(kind+' 色票沒有合法實際像素變化；遮罩 '+path);
+    proof.operations.push({kind,value,maskPixels,changedPixels:changed,changedOutside,alphaChanged,meanRGBDelta:sumDelta/changed/3});
+   };
+   if(tint)apply(asset.kind==='head'||asset.kind==='back-hair'?'hair':'cloth',hex,asset.maskPath,w=>recolorPixelsRGBA(data.data,w,hex,asset));
+   if(skin)apply('skin',skinGain,asset.skinMaskPath,w=>skinPixelsRGBA(data.data,w,skinGain,asset));
    ctx.putImageData(data,0,0);
-  }catch{return img} // A cross-origin browser mask restriction never corrupts original assets.
-  this.tintCache.set(key,c);this.evict();return c;
+   this.tintCache.set(key,c);this.tintProof.set(key,proof);this.colorResults.set(key,proof);this.evict();return c;
+  }catch(e){
+   const reason=asset.id+'：'+(e?.name==='SecurityError'?'跨來源Canvas像素讀取遭禁止':String(e?.message??e));
+   this.failedTints.add(key);
+   if(!this.colorErrors.has(reason)){this.colorErrors.add(reason);this.onStatus(this.status);}
+   return img; // Fallback is now explicitly reported; never cache a failed tint.
+  }
+
  }
  draw(asset,x,y,h,{anchor='foot',flip=false,color=null,skinGain=1,opacity=1,rotation=0}={}){
   const img=this.image(asset,color,skinGain);if(!isDrawable(img))return null;
@@ -395,16 +428,17 @@ export class ContestScene{
  async prepareActorPreview(actor,pose='neutral'){
   const body=actor?.poses?.[pose]??actor?.poses?.neutral;
   const instrument=body?.contest==='05'&&body.pose==='action'?this.index.byId.get('05-lute'):null;
-  const files=[body,actor?.head,actor?.back,actor?.accessory,instrument,...[body,actor?.head,actor?.back].filter(a=>a?.maskPath).map(a=>({path:a.maskPath})),...[body,actor?.head].filter(a=>a?.skinMaskPath).map(a=>({path:a.skinMaskPath}))].filter(Boolean);
-  this.wanted=new Set(files.map(a=>a.path));this.errors=new Set();
+  const files=[body,actor?.head,actor?.back,actor?.accessory,instrument,actor?.color&&body?.maskPath?{path:body.maskPath}:null,...[actor?.head,actor?.back].filter(a=>actor?.headColor&&a?.maskPath).map(a=>({path:a.maskPath})),...[body,actor?.head].filter(a=>actor?.skinGain!==1&&a?.skinMaskPath).map(a=>({path:a.skinMaskPath}))].filter(Boolean);
+  this.wanted=new Set(files.map(a=>a.path));this.errors=new Set();this.colorResults.clear();this.colorErrors.clear();this.failedTints.clear();this.colorReady=false;
   const epoch=++this.epoch;
   await Promise.all([...this.wanted].map(x=>this.load(x)));
   if(this.disposed||epoch!==this.epoch)return false;
+  this.colorReady=true;
   const c=this.ctx;c.setTransform(this.width,0,0,this.width,0,0);c.clearRect(0,0,1,1);
   const sky=c.createLinearGradient(0,0,1,1);sky.addColorStop(0,'#172332');sky.addColorStop(.5,'#25384b');sky.addColorStop(.5,'#d0c3b2');sky.addColorStop(1,'#e8e0d4');
   c.fillStyle=sky;c.fillRect(0,0,1,1);const drawn=this.actor(actor,.5,.92,.78,pose,{shadow:true});
   if(instrument)this.heldProp('05-lute',drawn,{boundsScale:.78/.32});
-  return true;
+  this.onStatus(this.status);return true;
  }
- dispose(){this.disposed=true;this.epoch++;this.cache.clear();this.tintCache.clear();this.pending.clear();this.scene=null;this.wanted.clear();this.ctx.clearRect(0,0,this.width,this.width)}
+ dispose(){this.disposed=true;this.epoch++;this.cache.clear();this.tintCache.clear();this.tintProof.clear();this.colorResults.clear();this.colorErrors.clear();this.failedTints.clear();this.pending.clear();this.scene=null;this.wanted.clear();this.ctx.clearRect(0,0,this.width,this.width)}
 }

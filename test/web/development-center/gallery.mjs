@@ -39,7 +39,16 @@ export async function createGallery({container,repoBase,assetBase,releaseInfo}){
   const all=node('button','gallery-tab','全部 '+rows.length);all.type='button';all.onclick=()=>{group='';category.select.value='';resetSecondary();refreshGroup()};groupTabs.append(all);groupButtons.set('',all);
   const reset=node('button','secondary-button','清除篩選');reset.type='button';reset.onclick=()=>{category.select.value='';resetSecondary();search.value='';refreshGroup()};
   toolbar.append(category.root,academy.root,gender.root,pose.root,contest.root,searchLabel,reset);
-  const grid=node('div','gallery-grid');grid.setAttribute('aria-label','素材清單');const pager=node('div','gallery-pagination');const prev=node('button','secondary-button','← 上一頁'),next=node('button','secondary-button','下一頁 →'),pageLabel=node('span');prev.type=next.type='button';prev.onclick=()=>{page--;renderPage();grid.scrollIntoView({block:'nearest'})};next.onclick=()=>{page++;renderPage();grid.scrollIntoView({block:'nearest'})};pager.append(prev,pageLabel,next);
+  const grid=node('div','gallery-grid');grid.setAttribute('aria-label','素材清單');grid.tabIndex=-1;
+  const pager=node('div','gallery-pagination');const prev=node('button','secondary-button','← 上一頁'),next=node('button','secondary-button','下一頁 →'),pageLabel=node('span');prev.type=next.type='button';
+  function changePage(delta){
+    page+=delta;renderPage();const shown=page;
+    // Existing square thumbnail boxes reserve the lazy-loaded image layout.
+    // Anchor the new list below the sticky appbar, not the website top or
+    // the old bottom-focused pager. No animation/late re-scroll.
+    requestAnimationFrame(()=>{if(disposed||page!==shown)return;grid.focus({preventScroll:true});grid.scrollIntoView({block:'start',inline:'nearest',behavior:'auto'});});
+  }
+  prev.onclick=()=>changePage(-1);next.onclick=()=>changePage(1);pager.append(prev,pageLabel,next);
   const dialog=node('dialog','gallery-dialog');dialog.setAttribute('aria-label','放大檢閱素材');const modalHead=node('div','gallery-modal-head'),modalTitle=node('h2'),close=node('button','secondary-button','關閉 ×');close.type='button';close.onclick=()=>closeModal();modalHead.append(modalTitle,close);
   const preview=node('div','gallery-large-preview checker');const big=node('img');big.alt='';big.decoding='async';preview.append(big);const modalInfo=node('p','gallery-modal-info');
   const controls=node('div','gallery-modal-controls'),frameRange=node('input'),frameLabel=node('span'),before=node('button','secondary-button','← 前一幀'),after=node('button','secondary-button','下一幀 →');
