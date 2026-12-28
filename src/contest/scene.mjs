@@ -1,4 +1,5 @@
-import {PROPS,EFFECTS,findBackground,presentationFrame,colorHex,isAccessoryCompatible} from './presentation.mjs';
+import {PROPS,EFFECTS,findBackground,presentationFrame,colorHex,isAccessoryCompatible,accessoryPlacement,accessoryColorOptions} from './presentation.mjs';
+import {RACE_START,RACE_FINISH,raceFrameAt} from './race.mjs';
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const point=(v,f)=>Array.isArray(v)&&v.length===2&&v.every(finite)?v:v&&finite(v.x)&&finite(v.y)?[v.x,v.y]:f;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -36,32 +37,45 @@ export function safeHeadDisplayScale(value){
  return finite(value)&&value>=.60&&value<=1.10?value:1;
 }
 /**
- * Keep the original foot anchor, garment scale and ride-seat geometry exactly
- * fixed. Shrink only the head, matching hair, and approved head accessory.
- * This avoids the old coupling where reducing the head unit also reduced the
- * whole body and preserved the old 3.25 ratio.
+ * Continuous two-band garment transform. Upper width/torso and lower leg
+ * proportions are independent of head scale. Preserve nominal standing height,
+ * recalculate every anchor in the SAME mapped space, and avoid leg stretch
+ * for seated riders. No authoritative coordinates or image pixels change.
  */
-export function actorGeometry({body,head,x=0,y=0,height,scale=1,headDisplayScale=1,flip=false,dy=0}){
+export function actorGeometry({body,head,x=0,y=0,height,scale=1,headDisplayScale=1,bodyProportion=null,flip=false,dy=0}){
  if(!body||!head||!finite(height)||height<=0)return null;
  const neck=point(body.anchor?.neck,[.5,.04]),foot=point(body.anchor?.foot,[.5,.98]),hn=point(head.anchor?.neck,[.5,.94]);
- const baseHead=height*scale/3.25;
- const headDraw=baseHead*safeHeadDisplayScale(headDisplayScale)/(finite(head.headHeightBasis)?Math.max(.5,head.headHeightBasis):1);
- const bodyDraw=baseHead*2.25*(finite(body.heightScale)?body.heightScale:1)/Math.max(.25,foot[1]-neck[1]);
- const bw=bodyDraw*body.width/body.height,headWidth=headDraw*head.width/head.height,side=flip?-1:1;
- const world=p=>[x+side*(p[0]-foot[0])*bw,y+dy+(p[1]-foot[1])*bodyDraw];
+ const baseHead=height*scale/3.25, basis=finite(head.headHeightBasis)?Math.max(.5,head.headHeightBasis):1;
+ const legacyBodyUnit=baseHead*2.25*(finite(body.heightScale)?body.heightScale:1)/Math.max(.25,foot[1]-neck[1]);
+ let headDraw=baseHead*safeHeadDisplayScale(headDisplayScale)/basis;
+ const k=bodyProportion??{},waist=clamp(k.waist??.5,.25,.75),riding=body.rideCompatible===true&&!!body.anchor?.mount;
+ const upper=1+((k.upperY??1)-1)*(riding?(k.rideUpperFactor??.4):1);
+ const lower=1+((k.lowerY??1)-1)*(riding?(k.rideLowerFactor??.12):1);
+ const ymap=p=>p<=waist?p*upper:waist*upper+(p-waist)*lower;
+ const widthFactor=k.width??1;
+ let norm=1;
+ if(bodyProportion&&!riding){
+  // Normalize the approximate standing silhouette to its previous 80% size.
+  const old=legacyBodyUnit*(foot[1]-neck[1])+baseHead*.8/basis*.92;
+  const current=legacyBodyUnit*(ymap(foot[1])-ymap(neck[1]))+headDraw*.92;
+  norm=current>0?old/current:1;
+ }
+ headDraw*=norm;const bodyUnit=legacyBodyUnit*norm,bodyDraw=bodyUnit*ymap(1);
+ const bw=bodyUnit*body.width/body.height*widthFactor,headWidth=headDraw*head.width/head.height,side=flip?-1:1;
+ const world=p=>[x+side*(p[0]-foot[0])*bw,y+dy+(ymap(p[1])-ymap(foot[1]))*bodyUnit];
  const [neckX,bodyNeckY]=world(neck);
  const headNeckWidth=head.anchor?.neckWidth,bodyNeckWidth=body.anchor?.neckWidth;
-  const neckRatio=finite(headNeckWidth)&&finite(bodyNeckWidth)&&bodyNeckWidth>0?headWidth*headNeckWidth/(bw*bodyNeckWidth):null;
-  const neckOverlap=safeHeadDisplayScale(headDisplayScale)<1&&finite(neckRatio)&&neckRatio<.9?.13:.08;
-  const neckY=bodyNeckY+headDraw*neckOverlap;
+ const neckRatio=finite(headNeckWidth)&&finite(bodyNeckWidth)&&bodyNeckWidth>0?headWidth*headNeckWidth/(bw*bodyNeckWidth):null;
+ const neckOverlap=safeHeadDisplayScale(headDisplayScale)<1&&finite(neckRatio)&&neckRatio<.9?.13:.08;
+ const neckY=bodyNeckY+headDraw*neckOverlap;
  const hand=body.anchor?.hand;
  const hp=Array.isArray(hand)&&hand.length===2&&hand.every(finite)?world(hand):null;
- return {neck,foot,hn,x,y:y+dy,neckX,neckY,bodyNeckY,bodyDraw,headDraw,bw,headWidth,neckRatio,neckOverlap,world,handX:hp?.[0]??null,handY:hp?.[1]??null,bodyId:body.id,pose:body.pose,flip,headDisplayScale:safeHeadDisplayScale(headDisplayScale)};
+ return {neck,foot,hn,x,y:y+dy,neckX,neckY,bodyNeckY,bodyDraw,bodyUnit,headDraw,bw,headWidth,neckRatio,neckOverlap,world,ymap,waist,upper,lower,norm,riding,handX:hp?.[0]??null,handY:hp?.[1]??null,bodyId:body.id,pose:body.pose,flip,headDisplayScale:safeHeadDisplayScale(headDisplayScale)};
 }
 export class ContestScene{
  constructor({canvas,index,assetURL,effectIndex={},reducedMotion=false,onStatus=()=>{},headDisplayScale}){
   this.canvas=canvas;this.ctx=canvas.getContext('2d');this.index=index;this.assetURL=assetURL;this.effects=new Map((effectIndex.assets??[]).map(a=>[a.id,a]));
-  this.reducedMotion=reducedMotion;this.headDisplayScale=safeHeadDisplayScale(headDisplayScale??index.composition?.headDisplayScale);this.onStatus=onStatus;this.cache=new Map();this.tintCache=new Map();this.pending=new Map();this.wanted=new Set();this.errors=new Set();this.disposed=false;this.epoch=0;this.scene=null;
+  this.reducedMotion=reducedMotion;this.headDisplayScale=safeHeadDisplayScale(headDisplayScale??index.composition?.headDisplayScale);this.bodyProportion=index.composition?.bodyProportion??null;this.onStatus=onStatus;this.cache=new Map();this.tintCache=new Map();this.pending=new Map();this.wanted=new Set();this.errors=new Set();this.disposed=false;this.epoch=0;this.scene=null;
   this.width=900;canvas.width=900;canvas.height=900;
  }
  get status(){return {cache:this.cache.size,pending:this.pending.size,failures:[...this.errors],requested:this.wanted.size,missing:[...(this.scene?.missing??[])]};}
@@ -104,7 +118,7 @@ export class ContestScene{
    for(const a of [...Object.values(actor.poses),actor.head,actor.back]){if(a?.maskPath)files.push({path:a.maskPath});if(a?.skinMaskPath)files.push({path:a.skinMaskPath});}
   }
   this.wanted=new Set(files.filter(Boolean).map(x=>x.path));this.errors=new Set();
-  this.scene={event,actors,background,props,fx,beasts,missing,progress:0,winner:null};
+  this.scene={event,actors,background,props,fx,beasts,missing,progress:0,winner:null,racePlan:null};
   this.onStatus(this.status);this.render(0);
   await Promise.all([...this.wanted].map(p=>this.load(p)));
   if(epoch!==this.epoch||this.disposed)return false;
@@ -153,11 +167,12 @@ export class ContestScene{
   if(!a)return;const body=a.poses[pose]??a.poses.neutral;const head=a.head;
   if(!isDrawable(this.image(body))||!isDrawable(this.image(head))){return}
   const headImg=this.image(head),bodyImg=this.image(body);
-  const geometry=actorGeometry({body:{...body,width:bodyImg.naturalWidth,height:bodyImg.naturalHeight},head:{...head,width:headImg.naturalWidth,height:headImg.naturalHeight},x,y,height:h,scale,headDisplayScale:this.headDisplayScale,flip,dy});
+  const geometry=actorGeometry({body:{...body,width:bodyImg.naturalWidth,height:bodyImg.naturalHeight},head:{...head,width:headImg.naturalWidth,height:headImg.naturalHeight},x,y,height:h,scale,headDisplayScale:this.headDisplayScale,bodyProportion:this.bodyProportion,flip,dy});
   if(!geometry)return;
   const {neckX,neckY,bodyDraw,headDraw,bw,hn,handX,handY}=geometry;
   const approvedAccessory=isAccessoryCompatible(a.accessory,head,Object.values(a.poses),a.contestId??this.scene?.event?.artId??body.contest);
-  const color=approvedAccessory?null:a.color,headColor=approvedAccessory?null:a.headColor,skinGain=approvedAccessory?1:a.skinGain;
+  const colors=accessoryColorOptions(approvedAccessory?a.accessory:null,head,a.back,Object.values(a.poses));
+  const color=colors.cloth.includes(a.color)?a.color:null,headColor=colors.hair.includes(a.headColor)?a.headColor:null,skinGain=colors.skin.includes(a.skinGain)?a.skinGain:1;
   if(shadow)this.shadow(x,y+.003,.080*scale,.013*scale);
   if(a.back){
    const back=this.image(a.back),backPoint=point(a.back.anchor?.neck,[.5,.30]);
@@ -168,21 +183,50 @@ export class ContestScene{
     this.draw({...a.back,anchor:{neck:[.53,(hn[1]-.04)/scale]}},neckX,neckY,backH,{anchor:'neck',flip,color:headColor,opacity});
    }
   }
-  this.draw(body,x,y+dy,bodyDraw,{anchor:'foot',flip,color,skinGain,opacity});
-  this.draw(head,neckX,neckY,headDraw,{anchor:'neck',flip,color:headColor,skinGain,opacity});
-  if(approvedAccessory){
-   const placement=a.accessory.placements?.[head.id]??a.accessory.positions?.[head.id],img=this.image(a.accessory);
-   if(isDrawable(img)){
-    const side=flip?-1:1,pos=point(placement,[.5,.5]),headWidth=geometry.headWidth;
-    const dx=side*(pos[0]-hn[0])*headWidth,dy=(pos[1]-hn[1])*headDraw;
-    const ah=headWidth*a.accessory.scale*img.naturalHeight/img.naturalWidth;
-    this.draw({...a.accessory,anchor:{center:point(a.accessory.anchor?.attach,[.5,.5])}},neckX+dx,neckY+dy,ah,{anchor:'center',flip,opacity});
-   }
+  // Render two contiguous bands from the same tinted source image; all
+  // attachments and feet use geometry.world, including mirror and ride.
+  const garment=this.image(body,color,skinGain),c=this.ctx;
+  if(isDrawable(garment)){
+   const iw=garment.naturalWidth||garment.width,ih=garment.naturalHeight||garment.height;
+   const split=Math.round(ih*geometry.waist),t=split/ih, mapped=geometry.ymap(t);
+   const top=-geometry.ymap(geometry.foot[1])*geometry.bodyUnit;
+   c.save();c.globalAlpha=opacity;c.translate(x,y+dy);if(flip)c.scale(-1,1);
+   const left=-geometry.foot[0]*bw;
+   if(split>0)c.drawImage(garment,0,0,iw,split,left,top,bw,mapped*geometry.bodyUnit);
+   if(split<ih)c.drawImage(garment,0,split,iw,ih-split,left,top+mapped*geometry.bodyUnit,bw,(geometry.ymap(1)-mapped)*geometry.bodyUnit);
+   c.restore();
   }
-  return {...geometry,w:bw,handX,handY};
+  if(approvedAccessory&&a.accessory.fit?.layer==='before-head')this.drawAccessory(a.accessory,head,body,geometry,opacity);
+  this.draw(head,neckX,neckY,headDraw,{anchor:'neck',flip,color:headColor,skinGain,opacity});
+  if(approvedAccessory&&a.accessory.fit?.layer!=='before-head')this.drawAccessory(a.accessory,head,body,geometry,opacity);
+  return {...geometry,w:bw,handX,handY,garment,opacity};
+ }
+ /** Per-head or transformed per-body coordinate. Overlay uses accessory-only
+  * clipping/cropping to avoid rendering a hidden second ear or rear headband
+  * arc on top of hair. The original binary image is retained unchanged. */
+ drawAccessory(accessory,head,body,g,opacity=1){
+  const p=accessoryPlacement(accessory,head,body),img=this.image(accessory);
+  if(!p||!isDrawable(img))return null;
+  const f=accessory.fit??{},flip=g.flip,side=flip?-1:1,
+   space=f.space??'head',r=f.sourceRect??[0,0,1,1],
+   size=[img.naturalWidth||img.width,img.naturalHeight||img.height],
+   sw=size[0]*(r[2]-r[0]),sh=size[1]*(r[3]-r[1]),
+   width=(space==='body'?g.bodyUnit:g.headWidth)*p.width,
+   height=width*sh/sw,
+   xy=space==='body'?g.world(p.point):[g.neckX+side*(p.point[0]-g.hn[0])*g.headWidth,g.neckY+(p.point[1]-g.hn[1])*g.headDraw],
+   attach=point(p.attach??accessory.anchor?.attach,[.5,.5]);
+  if(!finite(width)||!finite(height)||width<=0||height<=0||sw<=0||sh<=0)return null;
+  const c=this.ctx;c.save();c.globalAlpha=opacity;c.translate(...xy);
+  if(flip)c.scale(-1,1);if(p.rotation)c.rotate(p.rotation);
+  const left=-attach[0]*width,top=-attach[1]*height;
+  if(Array.isArray(f.clipPolygon)&&f.clipPolygon.length>=3){
+   c.beginPath();f.clipPolygon.forEach(([x,y],i)=>i?c.lineTo(left+x*width,top+y*height):c.moveTo(left+x*width,top+y*height));c.closePath();c.clip();
+  }
+  c.drawImage(img,size[0]*r[0],size[1]*r[1],sw,sh,left,top,width,height);c.restore();
+  return {x:xy[0],y:xy[1],width,height,space,flip};
  }
  /** A hand-held prop is displayed only for this exact visually accepted body pose. */
- heldProp(id,actor,{rotation=0}={}){
+ heldProp(id,actor,{rotation=0,boundsScale=1}={}){
   const asset=this.index.byId.get(id),grip=asset?.grips?.[actor?.bodyId];
   if(!actor||!grip||!Array.isArray(grip.anchor)||grip.anchor.length!==2||!grip.anchor.every(finite))return null;
   const [x,y]=actor.world(grip.anchor);
@@ -195,10 +239,30 @@ export class ContestScene{
    const sourceLen=Math.hypot(sx,sy);if(sourceLen<1e-5)return null;
    h=Math.hypot(dx,dy)/sourceLen;angle=Math.atan2(dy,dx)-Math.atan2(sy,sx);
    // Reject an implausibly sized instrument instead of drawing a detached second grip.
-   if(h<(grip.minHeight??.10)||h>(grip.maxHeight??.22))return null;
+   if(h<(grip.minHeight??.10)*boundsScale||h>(grip.maxHeight??.22)*boundsScale)return null;
   }
   if(!finite(h)||h<=0||!finite(angle))return null;
-  return this.draw(asset,x,y,h,{anchor:'hand',flip:actor.flip,rotation:angle});
+  const drawn=this.draw(asset,x,y,h,{anchor:'hand',flip:actor.flip,rotation:angle,opacity:actor.opacity??1});
+  if(drawn&&grip.foregroundHands?.length)this.drawHeldHands(actor,grip.foregroundHands);
+  return drawn;
+ }
+ /** Re-layer only reviewed original finger/palm pixels over the instrument.
+  * Their positions share the actual transformed body geometry and recolored
+  * source; no invented hands, external overlay art, or detached grip. */
+ drawHeldHands(actor,polygons){
+  const img=actor.garment;if(!isDrawable(img)||!actor.world)return;
+  const c=this.ctx,iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,
+   split=Math.round(ih*actor.waist),mapped=actor.ymap(split/ih),
+   left=-actor.foot[0]*actor.bw,top=-actor.ymap(actor.foot[1])*actor.bodyUnit;
+  for(const polygon of polygons){
+   if(!Array.isArray(polygon)||polygon.length<3)continue;
+   c.save();c.globalAlpha=actor.opacity??1;c.beginPath();
+   polygon.forEach((p,i)=>{const [x,y]=actor.world(p);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});c.closePath();c.clip();
+   c.translate(actor.x,actor.y);if(actor.flip)c.scale(-1,1);
+   if(split>0)c.drawImage(img,0,0,iw,split,left,top,actor.bw,mapped*actor.bodyUnit);
+   if(split<ih)c.drawImage(img,0,split,iw,ih-split,left,top+mapped*actor.bodyUnit,actor.bw,(actor.ymap(1)-mapped)*actor.bodyUnit);
+   c.restore();
+  }
  }
  prop(id,x,y,h,opts){const a=this.index.byId.get(id);return this.draw(a,x,y,h,opts);}
  frameFx(id,x,y,h,p,flip=false){
@@ -233,10 +297,9 @@ export class ContestScene{
    if(id==='03'){this.prop('shared-workbench',x,y+.055,.125);this.prop('03-pot',x-s*.044,tableTop,.069);if(!this.heldProp('03-tool',actor))this.prop('03-tool',x,tableTop,.041,{rotation:s*.80});this.prop(u>.55?'03-dish':'03-ingredients',x+s*.044,tableTop,.058);if(act)this.frameFx('fx-36-B-shortflame',x-s*.044,tableTop-.058,.055,u);}
    if(id==='04'){this.prop('shared-workbench',x,y+.055,.125);this.prop('04-crate',x-s*.042,tableTop,.064);this.prop('04-scale',x+s*.043,tableTop,.078);if(act)this.prop('04-coins',x+s*.006,tableTop,.033);}
    if(id==='05'){
-    // Lute may use a precisely reviewed hand pair; the round drum sits
-    // on its own low stand in every pose, preventing face occlusion.
-    const instrument=i===0?'05-lute':'05-drum';
-    if(i!==0||!this.heldProp(instrument,actor)){const px=x+s*.075;this.prop('shared-pedestal',px,y+.04,.12);this.prop(instrument,px,y-.065,.092,{flip});}
+    // Two musicians, same lute, mirrored by the exact reviewed two-hand grip.
+    // A missing grip is a data error, never a floating instrument or a drum.
+    this.heldProp('05-lute',actor);
    }
    if(id==='06'){this.prop('shared-workbench',x,y+.055,.125);this.prop(u>.62?'06-machine':'06-housing',x+s*.025,tableTop,.10);if(u<=.62){this.prop('06-gear',x-s*.040,tableTop-.020,.040,{anchor:'center',rotation:act?u*TAU:0});this.prop('06-core',x+s*.022,tableTop-.04,.041);}if(act&&u>.45)this.frameFx('fx-global-cast-glint',x+s*.032,tableTop-.078,.068,u);}
    if(id==='08'){this.prop('shared-workbench',x,y+.055,.125);this.prop('08-dummy',x,tableTop,.09);this.prop('08-kit',x-s*.045,tableTop,.051);this.prop('08-crystal',x+s*.044,tableTop,.050);if(act)this.frameFx('fx-13-D-soul',x,tableTop-.075,.12,u);}
@@ -248,6 +311,9 @@ export class ContestScene{
    }
   }
  }
+ setRacePlan(plan){
+  if(this.scene?.event.artId==='12')this.scene.racePlan=plan;
+ }
  race(event,frame,winner=null){
   const a=this.scene.actors,beasts=this.scene.beasts,c=this.ctx;
   const groups=new Map();
@@ -256,35 +322,47 @@ export class ContestScene{
    if(!groups.has(id))groups.set(id,[]);groups.get(id).push(b);
   }
   const options=[...groups.values()];
-  for(let i=0;i<Math.min(2,a.length);i++){
+  const lanes=raceFrameAt(this.scene.racePlan,frame.progress);
+  // The two lane finish markers are fixed in the same world-X, not at
+  // winner-dependent positions. The species' raster panel right edge is the
+  // presentation front reference; each four-frame group has identical dimensions.
+  c.save();c.strokeStyle='rgba(255,245,209,.88)';c.lineWidth=.005;c.setLineDash([.012,.006]);
+  for(const y of [.52,.80]){c.beginPath();c.moveTo(RACE_FINISH,y-.035);c.lineTo(RACE_FINISH,y+.026);c.stroke();}
+  c.restore();
+  this.prop('12-flag',RACE_FINISH,.87,.16);
+  // Far lane first, so the near lane's physical silhouette wins any overlap.
+  for(let i=Math.min(2,a.length)-1;i>=0;i--){
    const list=(options[i]??options[0]??[]).slice().sort((a,b)=>(a.frame??parseInt(a.id.split('-').at(-1)))-(b.frame??parseInt(b.id.split('-').at(-1))));
-   const frameNo=this.reducedMotion?0:Math.floor(frame.progress*20)%list.length;
+   const lane=lanes[i],distance=Math.max(0,lane.frontX-RACE_START);
+   // Stride animation advances with continuous travelled distance, not
+   // wall-clock strobing; no late-cycle restart at reveal.
+   const frameNo=this.reducedMotion?0:Math.floor(distance/.095*list.length)%Math.max(1,list.length);
    const beast=list[frameNo]??null;
-   const near=i===0,y=near?.80:.52;
-   // Stagger lanes during motion to keep the near rider’s head out of the far beast’s silhouette.
-   const x=winner==null?.23+frame.progress*.45+(near?-.075:.055):winner===i?.77:.65;
+   const near=i===0,y=near?.80:.52,bh=near?.20:.17;
+   const bw=beast?bh*beast.width/beast.height:0;
+   const foot=point(beast?.anchor?.foot,[.5,.98]);
+   const x=lane.frontX-(1-foot[0])*bw;
    this.shadow(x,y,near?.095:.080,near?.013:.011);
-   const b=this.draw(beast,x,y,near?.20:.17);
+   const b=this.draw(beast,x,y,bh);
    if(b){
     const mount=point(beast.anchor?.mount??beast.anchor?.seat,[.5,.49]);
     const mx=x+(mount[0]-b.anchor[0])*b.w,my=y+(mount[1]-b.anchor[1])*b.h;
     // Dedicated ride pose only; if not approved by the index, show rider at
     // start and finish rather than pretending a standing sprite is seated.
-    const pose=frame.pose==='finish'?'finish':'action';const ride=a[i]?.poses?.[pose];
+    const pose=!this.reducedMotion&&frame.progress>=.76?'finish':'action';const ride=a[i]?.poses?.[pose];
     if(ride&&ride.rideCompatible===true&&ride.anchor?.mount&&ride.pose!=='neutral'&&ride.pose!=='N'){
      const bodyImg=this.image(ride),mountA=point(ride.anchor?.mount,[.5,.50]),foot=point(ride.anchor?.foot,[.5,.98]);
      const neck=point(ride.anchor?.neck,[.5,.04]);
      if(bodyImg){
       const h=(near?.182:.153)*3.25/2.25;
-      const geo=actorGeometry({body:{...ride,width:bodyImg.naturalWidth,height:bodyImg.naturalHeight},head:a[i].head,height:h,headDisplayScale:this.headDisplayScale});
-      const hh=geo.bodyDraw,bw=geo.bw;
-      const fx=mx+(foot[0]-mountA[0])*bw,fy=my+(foot[1]-mountA[1])*hh;
+      const geo=actorGeometry({body:{...ride,width:bodyImg.naturalWidth,height:bodyImg.naturalHeight},head:a[i].head,height:h,headDisplayScale:this.headDisplayScale,bodyProportion:this.bodyProportion});
+      const [gx,gy]=geo.world(mountA);
+      const fx=mx-gx,fy=my-gy;
       this.actor(a[i],fx,fy,h,pose,{shadow:false,dy:0});
      }
     }else if(frame.progress<.12||frame.progress>.90)this.actor(a[i],x-.14,y,.25,'neutral',{shadow:true});
    }else this.actor(a[i],x,y,.28,'neutral');
   }
-  this.prop('12-flag',.87,.87,.18);
  }
  render(progress=0,winner=null){
   if(this.disposed||!this.scene)return;
@@ -316,14 +394,16 @@ export class ContestScene{
  }
  async prepareActorPreview(actor,pose='neutral'){
   const body=actor?.poses?.[pose]??actor?.poses?.neutral;
-  const files=[body,actor?.head,actor?.back,actor?.accessory,...[body,actor?.head,actor?.back].filter(a=>a?.maskPath).map(a=>({path:a.maskPath})),...[body,actor?.head].filter(a=>a?.skinMaskPath).map(a=>({path:a.skinMaskPath}))].filter(Boolean);
+  const instrument=body?.contest==='05'&&body.pose==='action'?this.index.byId.get('05-lute'):null;
+  const files=[body,actor?.head,actor?.back,actor?.accessory,instrument,...[body,actor?.head,actor?.back].filter(a=>a?.maskPath).map(a=>({path:a.maskPath})),...[body,actor?.head].filter(a=>a?.skinMaskPath).map(a=>({path:a.skinMaskPath}))].filter(Boolean);
   this.wanted=new Set(files.map(a=>a.path));this.errors=new Set();
   const epoch=++this.epoch;
   await Promise.all([...this.wanted].map(x=>this.load(x)));
   if(this.disposed||epoch!==this.epoch)return false;
   const c=this.ctx;c.setTransform(this.width,0,0,this.width,0,0);c.clearRect(0,0,1,1);
   const sky=c.createLinearGradient(0,0,1,1);sky.addColorStop(0,'#172332');sky.addColorStop(.5,'#25384b');sky.addColorStop(.5,'#d0c3b2');sky.addColorStop(1,'#e8e0d4');
-  c.fillStyle=sky;c.fillRect(0,0,1,1);this.actor(actor,.5,.92,.78,pose,{shadow:true});
+  c.fillStyle=sky;c.fillRect(0,0,1,1);const drawn=this.actor(actor,.5,.92,.78,pose,{shadow:true});
+  if(instrument)this.heldProp('05-lute',drawn,{boundsScale:.78/.32});
   return true;
  }
  dispose(){this.disposed=true;this.epoch++;this.cache.clear();this.tintCache.clear();this.pending.clear();this.scene=null;this.wanted.clear();this.ctx.clearRect(0,0,this.width,this.width)}

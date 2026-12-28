@@ -116,16 +116,77 @@ test('reviewed accessory combination does not stack independently reviewed hair,
  assert(equipped);assert.equal(equipped.color,null);assert.equal(equipped.headColor,null);assert.equal(equipped.skinGain,1);
 });
 
-test('music scene keeps drum on a low stand in every pose even if future metadata has a grip; lute stays hand-compatible',async()=>{
- const {ContestScene}=await import('./scene.mjs'),{readFile}=await import('node:fs/promises');
- const assets=JSON.parse(await readFile(new URL('../../assets/contest/index.json',import.meta.url))).assets;
- assert.equal(Object.keys(assets.find(a=>a.id==='05-drum').grips??{}).length,0);
- assert.equal(Object.keys(assets.find(a=>a.id==='05-lute').grips??{}).length,4);
- for(const pose of ['neutral','action','finish'])for(const flip of [false,true]){
-  const calls=[],y=.8,x=.69;
-  const receiver={heldProp:(...args)=>{calls.push(['held',...args]);return true},prop:(...args)=>calls.push(['prop',...args])};
-  const a={bodyId:'test-'+pose};ContestScene.prototype.theme.call(receiver,'05',{progress:.5,action:pose==='action'},[[0,.31,y,!flip,a],[1,x,y,flip,a]]);
-  assert.deepEqual(calls.map(c=>c.slice(0,2)),[['held','05-lute'],['prop','shared-pedestal'],['prop','05-drum']]);
-  assert.equal(calls[1][2],calls[2][2]);assert(calls[2][3]<calls[1][3]);assert(calls[2][3]>.7);assert.equal(calls[2][4],.092);
+test('music both sides retain the dedicated two-hand lute playing pose at ready, action and result; no drum or floating fallback',async()=>{
+ const {ContestScene,actorGeometry}=await import('./scene.mjs'),{readFile}=await import('node:fs/promises');
+ const raw=JSON.parse(await readFile(new URL('../../assets/contest/index.json',import.meta.url)));
+ const index=normalizeContestIndex(raw),event=OFFICIAL_CONTESTS.find(x=>x.artId==='05');
+ const lut=index.byId.get('05-lute'),drum=index.byId.get('05-drum');
+ assert(drum.path.endsWith('.webp')); // gallery art retained
+ assert.deepEqual(PROPS['05'],['05-lute']);
+ assert.deepEqual(Object.keys(lut.grips).sort(),['05-f-action','05-m-action']);
+ const checked=new Set();
+ for(let seed=1;seed<=500;seed++)for(const sex of ['M','F']){
+  for(const player of [false,true]){
+   const a=makeAppearance({index,event,seed,sex,player});
+   assert(Object.values(a.poses).every(p=>p?.id==='05-'+a.sex.toLowerCase()+'-action'));
+   checked.add(a.sex);
+  }
  }
+ assert.deepEqual([...checked].sort(),['F','M']);
+ for(const sex of ['M','F'])for(const flip of [false,true]){
+  const body=index.byId.get('05-'+sex.toLowerCase()+'-action');
+  const head=index.byId.get(sex==='M'?'player-m3':'player-f3');
+  const geometry=actorGeometry({body,head,x:.5,y:.79,height:.32,headDisplayScale:raw.composition.headDisplayScale,bodyProportion:raw.composition.bodyProportion,flip});
+  const draws=[],hands=[];
+  const receiver={index,draw:(...args)=>{draws.push(args);return {}},drawHeldHands:(...args)=>hands.push(args)};
+  assert(ContestScene.prototype.heldProp.call(receiver,'05-lute',geometry));
+  assert.equal(draws[0][0].id,'05-lute');assert(Math.abs(draws[0][1]-geometry.world(lut.grips[body.id].anchor)[0])<1e-12);
+  assert(Math.abs(draws[0][2]-geometry.world(lut.grips[body.id].anchor)[1])<1e-12);
+  assert.equal(draws[0][4].flip,flip);assert.equal(hands.length,1);assert.equal(hands[0][1].length,2);
+  assert(hands[0][1].every(poly=>poly.length>=3&&poly.every(p=>p.every(Number.isFinite))));
+ }
+ for(const progress of [0,.43,.78,1])for(const flip of [false,true])for(const works of [false,true]){
+  const calls=[],receiver={heldProp:(...args)=>{calls.push(['held',...args]);return works?{}:null},prop:(...args)=>calls.push(['prop',...args])};
+  const actor={bodyId:'test'};ContestScene.prototype.theme.call(receiver,'05',{progress,action:progress===.43},[[0,.31,.79,!flip,actor],[1,.69,.79,flip,actor]]);
+  assert.deepEqual(calls.map(c=>c.slice(0,2)),[['held','05-lute'],['held','05-lute']]);
+ }
+});
+
+test('refined garment warp is continuous, preserves foot, moves grip and maps mirrored and seated anchors without drift',async()=>{
+ const {actorGeometry}=await import('./scene.mjs');
+ const head={id:'h',width:300,height:400,anchor:{neck:[.52,.94],neckWidth:.16}};
+ const body={id:'b',width:300,height:620,anchor:{foot:[.53,.98],neck:[.47,.03],neckWidth:.2,hand:[.86,.36],mount:[.35,.58]}};
+ const bodyProportion={width:1.02,upperY:1.055,lowerY:1.235,waist:.5,rideUpperFactor:.4,rideLowerFactor:.12};
+ const args={body,head,x:.4,y:.8,height:.32,headDisplayScale:.75,bodyProportion};
+ const geo=actorGeometry(args),old=actorGeometry({...args,headDisplayScale:.8,bodyProportion:null});
+ assert.deepEqual(geo.world(body.anchor.foot),[.4,.8]);
+ assert(Math.abs(geo.ymap(.5-1e-9)-geo.ymap(.5+1e-9))<1e-8);
+ assert(geo.lower>geo.upper);assert.notEqual(geo.handY,old.handY);
+ assert(Math.abs((.8-geo.bodyNeckY)+geo.headDraw*.92-((.8-old.bodyNeckY)+old.headDraw*.92))<1e-12);
+ const mirrored=actorGeometry({...args,flip:true});assert(Math.abs(geo.handX+mirrored.handX-.8)<1e-12);assert.equal(geo.handY,mirrored.handY);
+ const rider={...body,rideCompatible:true};
+ const ref=actorGeometry({...args,body:rider,x:0,y:0});
+ assert(ref.lower-1<geo.lower-1);assert(ref.upper-1<geo.upper-1);
+ const saddle=[.67,.62],delta=ref.world(body.anchor.mount);
+ const anchored=actorGeometry({...args,body:rider,x:saddle[0]-delta[0],y:saddle[1]-delta[1]});
+ const actual=anchored.world(body.anchor.mount);
+ assert(Math.hypot(actual[0]-saddle[0],actual[1]-saddle[1])<1e-12);
+});
+
+test('category-specific accessory fit rules permit another head on approved clothing, reject unreviewed body poses and retain reviewed color intersections', async()=>{
+ const {isAccessoryCompatible,accessoryColorOptions,accessoryPlacement}=await import('./presentation.mjs');
+ const head={id:'h1',gender:'M',maskPath:'hm',approvedColors:['#123456','#abcdef']},h2={id:'h2',gender:'M'};
+ const body=(id,pose)=>({id,gender:'M',pose,maskPath:id,approvedColors:['#090909','#eeeeee']});
+ const neutral=body('n','neutral'),action=body('a','action'),finish=body('f','finish');
+ const p={point:[.5,.2],width:.1};
+ const bag={fit:{space:'body',placements:{n:p,a:p},rules:[{contestIds:['03'],bodyIds:['n','a']}],colorPolicy:{cloth:['#eeeeee'],hair:['#abcdef'],skin:[]}}};
+ assert.equal(isAccessoryCompatible(bag,head,[neutral,action],'03'),true);
+ assert.equal(isAccessoryCompatible(bag,h2,[neutral,action],'03'),true);
+ assert.equal(isAccessoryCompatible(bag,head,[neutral,finish],'03'),false);
+ assert.equal(isAccessoryCompatible(bag,head,[neutral,action],'06'),false);
+ assert.deepEqual(accessoryColorOptions(bag,head,null,[neutral,action]),{cloth:['#eeeeee'],hair:['#abcdef'],skin:[]});
+ const cap={fit:{space:'head',placements:{h1:p},rules:[{contestIds:['03','06'],bodyIds:['n','a','f']}] }};
+ assert.equal(accessoryPlacement(cap,head,neutral),p);
+ assert.equal(isAccessoryCompatible(cap,head,[neutral,finish],'06'),true);
+ assert.equal(isAccessoryCompatible(cap,h2,[neutral,finish],'06'),false);
 });

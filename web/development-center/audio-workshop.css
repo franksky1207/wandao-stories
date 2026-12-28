@@ -60,7 +60,7 @@
 .audio-audit-bar .field-note{margin:0;font-size:10px}
 .audio-audit-result{white-space:pre-wrap;overflow-wrap:anywhere;max-height:390px;overflow:auto;border:1px solid #415751;background:#0f191d;border-radius:7px;padding:11px;color:#d2eade;font:11px/1.5 ui-monospace,monospace}
 /* The common audition path is deliberately compact. Searchable lists and engineering controls stay available on demand. */
-.audio-simple-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.audio-simple-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
 .audio-simple-choice{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px;padding:11px;background:#111d24;border:1px solid #3b5353;border-radius:8px}
 .audio-simple-choice .audio-field{font-size:12px}
 .audio-simple-choice .audio-field select{font-size:12px;min-height:38px}

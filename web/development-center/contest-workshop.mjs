@@ -1,8 +1,10 @@
 import {OFFICIAL_CONTESTS,PLACE_LABELS,ROUND_LABELS,createContestState,createContestEdition,modelBands} from '../../src/contest/authority.mjs';
-import {normalizeContestIndex,makeAppearance,makeTimeline,DURATION,CUES,commonApprovedColors,commonApprovedSkinGains,isAccessoryCompatible} from '../../src/contest/presentation.mjs';
+import {normalizeContestIndex,makeAppearance,makeTimeline,DURATION,CUES,commonApprovedColors,commonApprovedSkinGains,isAccessoryCompatible,accessoryColorOptions} from '../../src/contest/presentation.mjs';
 import {ContestScene} from '../../src/contest/scene.mjs';
+import {chooseRacePlan} from '../../src/contest/race.mjs';
 import {createAudioEngine} from '../../src/audio/audio-engine.mjs';
 import {presentationPreferences} from '../../src/audio/preferences.mjs';
+import {chooseContestTrack} from '../../src/contest/music.mjs';
 
 const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const button=(cls,text)=>{const b=mk('button',cls,text);b.type='button';return b};
@@ -10,12 +12,10 @@ function option(value,label){const o=mk('option','',label);o.value=value;return 
 const label=(name,input)=>{const l=mk('label','contest-field');l.append(mk('span','',name),input);return l};
 function numberInput(v,min=0){const i=mk('input','');i.type='number';i.min=min;i.step='any';i.value=v;return i}
 const f=x=>Number.isFinite(x)?Number(x.toFixed(2)).toLocaleString('zh-TW'):'—';
-const TRACK_PREF_KEY='wandao.development-center.contest-music.v1';
 const AUTO_SKIP_KEY='wandao.development-center.contest-autoskip.v1';
 const TROPHY=['top8','top4','runnerup','champion'];
 const TEST_NAMES={custom:'自訂（正式公式）',qualification:'海選未通過',top8:'八強落敗',top4:'四強落敗',runnerup:'亞軍',champion:'冠軍完整測試'};
 const TEST_PLACES={qualification:1,top8:2,top4:3,runnerup:4,champion:5};
-const highStress=new Set(['02','10','12','13']);
 /** Select small legitimate deterministic test inputs without forcing any outcome. */
 export function selectContestFixture(event,Q,kind,seed=1){
  const floor=Math.ceil(Q);
@@ -38,7 +38,7 @@ export function selectContestFixture(event,Q,kind,seed=1){
  }
  return {stats:rawStats(start),seed};
 }
-export async function createContestWorkshop({container,repoBase=new URL('../../',import.meta.url),assetBase=repoBase.href,releaseInfo={},contestMusicIndex}={}){
+export async function createContestWorkshop({container,repoBase=new URL('../../',import.meta.url),assetBase=repoBase.href,releaseInfo={},musicIndexOverride}={}){
  if(!container)throw new TypeError('缺少競賽工作室容器');
  const base=String(assetBase).endsWith('/')?String(assetBase):String(assetBase)+'/';
  const assetURL=p=>new URL(String(p).replace(/^\/+/,''),base).href;
@@ -46,14 +46,14 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  const fetchJSON=async(p,mandatory=false)=>{try{const r=await fetch(assetURL(p));if(!r.ok)throw new Error(r.status);return await r.json()}catch(e){if(mandatory)throw new Error(p+'：'+e.message);return null}};
  const [manifest,soundIndex,effects,musicIndex]=await Promise.all([
   fetchJSON('assets/contest/index.json',true),fetchJSON('assets/sound-effects/sound-index.json'),fetchJSON('assets/battle/effects/index.json'),
-  contestMusicIndex?Promise.resolve(contestMusicIndex):fetchJSON('assets/music/contest-candidates/index.json')
+  musicIndexOverride?Promise.resolve(musicIndexOverride):fetchJSON('assets/music/music-index.json')
  ]);
  const index=normalizeContestIndex(manifest);
  const pref=presentationPreferences();const p0=pref.get();
  const reducedMotion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
  const audio=createAudioEngine({musicIndex:musicIndex??{tracks:[]},soundIndex:soundIndex??{sounds:[]},assetURL,settings:{musicVolume:p0.music/100,sfxVolume:p0.sfx/100,muted:p0.muted}});
  let disposed=false,active=null,viewState=null,testState=null,timeline=null,visualReady=false,loading=false,appearanceUsed=[],actorPlayer=null,actorOpponent=null,lastToken=null,activeSequence=0;
- let cosmeticSeed=1021;
+ let cosmeticSeed=1021,editionTrack=null;
  const root=mk('div','contest-workshop');
  const title=mk('section','contest-intro');title.append(mk('p','','短演出只揭曉既定勝負。測試使用隔離的研習值與週次，不改正式玩家存檔、不產生額外資源。'));
  const selector=mk('select','');selector.setAttribute('aria-label','競賽項目');for(const ev of OFFICIAL_CONTESTS)selector.append(option(ev.artId,ev.artId+' · '+ev.name));
@@ -87,13 +87,14 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  const sfx=mk('input','');sfx.type='range';sfx.min=0;sfx.max=100;sfx.value=p0.sfx;sfx.setAttribute('aria-label','音效音量');
  const mute=mk('input','');mute.type='checkbox';mute.checked=p0.muted;const ml=mk('label','contest-skip-label');ml.append(mute,mk('span','','全域靜音'));
  const mv=mk('output','',p0.music+'%'),sv=mk('output','',p0.sfx+'%');
- const soundDefaults=button('secondary-button','恢復預設音量');const audTitle=mk('div','contest-audio-title');const candidateLink=mk('a','link-button','競賽音樂候選試聽');candidateLink.href='#contest-music';audTitle.append(mk('strong','','共用音訊設定'),candidateLink);
- const audGrid=mk('div','contest-audio-grid');const mfield=label('音樂',music),sf=label('音效',sfx);mfield.append(mv);sf.append(sv);audGrid.append(mfield,sf,ml,soundDefaults);aud.append(audTitle,audGrid,mk('p','contest-note','使用合法候選音樂作測試預設，尚非正式選曲。離開或重新試玩時清理聲音。'));
+ const soundDefaults=button('secondary-button','恢復預設音量');const audTitle=mk('div','contest-audio-title');const audioLink=mk('a','link-button','正式音訊工作室');audioLink.href='#audio';audTitle.append(mk('strong','','共用音訊設定'),audioLink);
+ const musicStatus=mk('p','contest-note','每屆海選通過後依賽事類型，在三首正式曲目中抽選一首。');
+ const audGrid=mk('div','contest-audio-grid');const mfield=label('音樂',music),sf=label('音效',sfx);mfield.append(mv);sf.append(sv);audGrid.append(mfield,sf,ml,soundDefaults);aud.append(audTitle,audGrid,musicStatus,mk('p','contest-note','同一屆的所有輪次沿用同一首正式配樂；離開或重新試玩時清理聲音。'));
  const moduleLab=mk('details','contest-advanced contest-module-lab');moduleLab.append(mk('summary','','Q版頭身、姿勢、配件及配色合成試看（不影響競賽）'));
  const labLayout=mk('div','contest-layout contest-module-layout'),labFrame=mk('div','contest-stage'),labCanvas=mk('canvas','');labCanvas.setAttribute('aria-label','獨立Q版人物模組合成預覽');labFrame.append(labCanvas);
  const labPanel=mk('div','contest-panel');const labGender=mk('select',''),labHead=mk('select',''),labBody=mk('select',''),labAccessory=mk('select',''),labColor=mk('select',''),labHairColor=mk('select',''),labSkin=mk('select','');
  labGender.append(option('M','男'),option('F','女'));labGender.setAttribute('aria-label','合成試看性別');labHead.setAttribute('aria-label','合成試看頭部');labBody.setAttribute('aria-label','合成試看衣體姿勢');labAccessory.setAttribute('aria-label','合成試看配件');labColor.setAttribute('aria-label','合成試看衣料配色');labHairColor.setAttribute('aria-label','合成試看髮色');labSkin.setAttribute('aria-label','合成試看膚色');
- const labNote=mk('p','contest-note','配色只顯示核可遮罩色票；配件須通過本競賽及頭身合成檢查，佩戴時使用原本衣色、髮色及膚色。不相容配件可至美術資料館檢閱原圖。');
+ const labNote=mk('p','contest-note','配色只顯示核可遮罩色票；配件依髮型或衣體姿勢核可；配色只顯示原本遮罩與配件核可色票的交集。不相容配件可至美術資料館檢閱原圖。');
  labPanel.append(label('性別',labGender),label('完整頭部',labHead),label('衣體姿勢',labBody),label('配件（相容組合）',labAccessory),label('衣料配色',labColor),label('髮色（核可頭部）',labHairColor),label('膚色（核可配對）',labSkin),labNote);
  labLayout.append(labFrame,labPanel);moduleLab.append(labLayout);root.append(title,setup,note,advanced,grid,aud,moduleLab);container.replaceChildren(root);
  let labScene=null,labSeq=0;
@@ -111,11 +112,14 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
   refill(labAccessory,index.assets.filter(a=>a.kind==='accessory'&&isAccessoryCompatible(a,head,[body],body?.contest??currentEvent().artId)).map(a=>[a.id,a.id]),'無配件');
  }
  function labRefreshColors(){
-  const body=index.byId.get(labBody.value);const colors=body?.maskPath?(body.approvedColors??body.palette??[]):[];
-  refill(labColor,Array.isArray(colors)?colors.map(c=>typeof c==='string'?[c,c]:[c.color,c.name??c.color]).filter(c=>/^#[0-9a-f]{6}$/i.test(c[0]??'')):[],'原色');
-  const head=index.byId.get(labHead.value),back=index.byId.get(head?.backHairId??head?.backHair);refill(labHairColor,commonApprovedColors([head,back].filter(Boolean)).map(c=>[c,c]),'原髮色');refill(labSkin,commonApprovedSkinGains(head,[body]).map(g=>[String(g),'核可膚色 '+Math.round(g*100)+'%']),'原膚色');
-  const wearing=isAccessoryCompatible(index.byId.get(labAccessory.value),head,[body],body?.contest??currentEvent().artId);
-  for(const input of [labColor,labHairColor,labSkin]){input.disabled=wearing;if(wearing)input.value='';}
+  const body=index.byId.get(labBody.value),head=index.byId.get(labHead.value),back=index.byId.get(head?.backHairId??head?.backHair);
+  const accessory=index.byId.get(labAccessory.value);
+  const approved=isAccessoryCompatible(accessory,head,[body],body?.contest??currentEvent().artId);
+  const colors=accessoryColorOptions(approved?accessory:null,head,back,[body]);
+  refill(labColor,colors.cloth.map(c=>[c,c]),'原色');
+  refill(labHairColor,colors.hair.map(c=>[c,c]),'原髮色');
+  refill(labSkin,colors.skin.map(g=>[String(g),'核可膚色 '+Math.round(g*100)+'%']),'原膚色');
+  for(const input of [labColor,labHairColor,labSkin])input.disabled=input.options.length<=1;
  }
  async function labRender(){
   if(disposed||!moduleLab.open||!labScene)return;
@@ -123,7 +127,7 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
   if(!head||!body){labNote.textContent='目前缺少此性別的完整頭及衣體素材，等待正式清冊。';return}
   const back=index.byId.get(head.backHairId??head.backHair)??index.assets.find(x=>x.kind==='back-hair'&&(x.headId===head.id||x.parent===head.id||x.forHead===head.id))??null;
   const approved=isAccessoryCompatible(accessory,head,[body],body.contest??currentEvent().artId);
-  const actor={head,back,contestId:body.contest??currentEvent().artId,poses:{neutral:body,action:body,finish:body},accessory:approved?accessory:null,color:approved?null:labColor.value||null,headColor:approved?null:labHairColor.value||null,skinGain:approved?1:Number(labSkin.value)||1};
+  const actor={head,back,contestId:body.contest??currentEvent().artId,poses:{neutral:body,action:body,finish:body},accessory:approved?accessory:null,color:labColor.value||null,headColor:labHairColor.value||null,skinGain:Number(labSkin.value)||1};
   labNote.textContent='合成試看：'+head.id+' × '+body.id+(actor.accessory?' × '+actor.accessory.id:'')+'（競賽 '+actor.contestId+'）。未核可組合不接入正式演出與合成試看。';
   await labScene.prepareActorPreview(actor,body.pose);
   if(seq!==labSeq||disposed)return;
@@ -152,7 +156,7 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  }
  function getActorPlayer(event){return makeAppearance({index,event,sex:sex.value,player:true,seed:cosmeticSeed})}
  function resetTest({preserveInputs=false}={}){
-  activeSequence++;active?.abort();active=null;viewState=null;testState=null;timeline?.cancel();timeline=null;audio.stop();lastToken=null;appearanceUsed=[];
+  activeSequence++;active?.abort();active=null;viewState=null;testState=null;timeline?.cancel();timeline=null;audio.stop();editionTrack=null;lastToken=null;appearanceUsed=[];
   loading=false;visualReady=false;
   if(!preserveInputs)syncInput(true);
   cosmeticSeed=Number(cosmetic.value)||0;
@@ -189,6 +193,7 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
    result.replaceChildren(heading,line,mk('p','contest-note','下一屆門檻：'+f(v.nextThreshold)+'。本隔離樣本只產生一次結算。'));
   }else result.replaceChildren();
   if(st==='entry'||ready)setProgress(0);
+  musicStatus.textContent=editionTrack?'本屆配樂：'+(musicIndex?.tracks?.find(t=>t.id===editionTrack)?.title??editionTrack):'每屆海選通過後依賽事類型，在三首正式曲目中抽選一首。';
  }
  async function prepareRound(){
   const seq=++activeSequence;loading=true;visualReady=false;
@@ -203,21 +208,20 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  function updateInput(){syncInput(false);resetTest({preserveInputs:true})}
  selector.onchange=()=>{resetTest();if(moduleLab.open){labRefreshAccessories();labRefreshColors();void labRender()}};sex.onchange=()=>resetTest({preserveInputs:true});fixture.onchange=updateInput;for(const x of [threshold,seed])x.onchange=updateInput;for(const x of [week,cosmetic,...stats])x.onchange=()=>{if(x!==week&&x!==cosmetic)fixture.value='custom';resetTest({preserveInputs:true})};
  async function unlocked(){try{return await audio.unlock()}catch{return false}}
- function candidateTrack(e){
-  const type=highStress.has(e.artId)?'heat':'light',pool=musicIndex?.pools?.['contest-'+type]??[];
-  let wanted=null;try{wanted=JSON.parse(localStorage.getItem(TRACK_PREF_KEY)??'{}')?.[type]}catch{}
-  const id=pool.includes(wanted)?wanted:musicIndex?.defaults?.[type];
-  return pool.includes(id)?id:null;
- }
- async function playMusic(e,seq){
-  if(!await unlocked()||disposed||seq!==activeSequence)return;
-  const id=candidateTrack(e);if(id&&!audio.getStatus().playing)await audio.playTrack(id,{loop:true});
+ async function playMusic(seq){
+  if(!await unlocked()||disposed||seq!==activeSequence||viewState?.phase!=='round-active')return;
+  if(!editionTrack)return;
+  const state=audio.getStatus();
+  if(state.trackId!==editionTrack)await audio.playTrack(editionTrack,{loop:true});
+  else if(state.paused&&!document.hidden)await audio.resume();
  }
  async function soundCue(id,seq){if(!id)return;if(!await unlocked()||disposed||seq!==activeSequence)return;void audio.playEffect(id,{priority:1})}
  function doEnter(attend){
   try{
    viewState=attend?create().enter():create().decline();
-   actorPlayer=getActorPlayer(currentEvent());update();
+   actorPlayer=getActorPlayer(currentEvent());
+   editionTrack=viewState.phase==='round-ready'?chooseContestTrack(musicIndex,currentEvent().artId):null;
+   update();
    if(viewState.phase==='round-ready')void prepareRound();else {badge.textContent=PLACE_LABELS[viewState.place];audio.stop();}
   }catch(e){phase.textContent=e.message;active?.abort();active=null;}
  }
@@ -225,8 +229,14 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  start.onclick=()=>{
   if(!active||viewState?.phase!=='round-ready'||loading)return;
   timeline?.cancel();const v=active.beginRound();viewState=v;lastToken=v.token;update();badge.textContent=v.roundName;
+  if(v.event.artId==='12'){
+   // The plan is a cosmetic interpretation of one pre-frozen authority
+   // boolean. It stays with the loaded round scene during skip and replay.
+   const won=active.presentationResult(lastToken);
+   scene.setRacePlan(chooseRacePlan({won,cosmeticKey:v.opponent.cosmeticSeed+'|'+lastToken,playerStats:v.stats,opponentStats:v.opponent.stats}));
+  }
   const seq=++activeSequence,auto=skipCheck.checked;
-  if(!auto)void playMusic(v.event,seq);else void unlocked();
+  if(!auto)void playMusic(seq);else void unlocked();
   timeline=makeTimeline({duration:DURATION,onFrame:p=>{if(disposed||seq!==activeSequence)return;scene.render(p);setProgress(p)},
    onCue:()=>{if(!auto)void soundCue(CUES[v.event.artId],seq)},
    onReveal:()=>{
@@ -250,9 +260,9 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
   timeline.start();
  };
  reset.onclick=()=>resetTest();
- function onVisibility(){if(document.hidden){audio.pause()}else if(timeline?.running&&viewState?.phase==='round-active'){void audio.resume()}}
+ function onVisibility(){if(document.hidden){audio.pause()}else if(editionTrack===audio.getStatus().trackId&&['round-active','round-ready','round-revealed'].includes(viewState?.phase)){void audio.resume()}}
  document.addEventListener('visibilitychange',onVisibility);syncAudio();resetTest();
  return {dispose(){
   if(disposed)return;disposed=true;activeSequence++;timeline?.cancel();active?.abort();scene.dispose();labSeq++;labScene?.dispose();labScene=null;audio.dispose();document.removeEventListener('visibilitychange',onVisibility);container.replaceChildren();
- },getState:()=>{const visual=a=>a?{sex:a.sex,head:a.head?.id??null,back:a.back?.id??null,poses:Object.fromEntries(Object.entries(a.poses).map(([k,x])=>[k,x?.id??null])),accessory:a.accessory?.id??null,color:a.color??null,headColor:a.headColor??null,skinGain:a.skinGain??1}:null;return {view:viewState,appearance:{player:visual(actorPlayer),opponent:visual(actorOpponent)},scene:{...scene.status,headDisplayScale:scene.headDisplayScale},preferences:pref.get(),audio:audio.getStatus(),release:releaseInfo.sourceCommit??releaseInfo.commit??null}},};
+ },getState:()=>{const visual=a=>a?{sex:a.sex,head:a.head?.id??null,back:a.back?.id??null,poses:Object.fromEntries(Object.entries(a.poses).map(([k,x])=>[k,x?.id??null])),accessory:a.accessory?.id??null,color:a.color??null,headColor:a.headColor??null,skinGain:a.skinGain??1}:null;return {view:viewState,appearance:{player:visual(actorPlayer),opponent:visual(actorOpponent)},scene:{...scene.status,headDisplayScale:scene.headDisplayScale},preferences:pref.get(),musicTrackId:editionTrack,audio:audio.getStatus(),release:releaseInfo.sourceCommit??releaseInfo.commit??null}},};
 }

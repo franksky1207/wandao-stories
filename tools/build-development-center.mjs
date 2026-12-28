@@ -142,10 +142,17 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
   const original=frameByPath.get(p),page=atlas.pages[f.page];
   assert(original&&page&&Number.isInteger(f.page)&&[f.x,f.y,f.width,f.height].every(Number.isSafeInteger)&&f.width===original.width&&f.height===original.height&&f.x>=atlas.gutter&&f.y>=atlas.gutter&&f.x+f.width+atlas.gutter<=page.width&&f.y+f.height+atlas.gutter<=page.height,'atlas source frame/crop mismatch '+p);
  }
- assert(music.tracks.length===10,'10 formal battle BGM required');
+ const expectedMusicPools={'battle-general':5,'battle-boss':5,'contest-light':3,'contest-heat':3};
+ assert(music.tracks.length===16,'16 formal BGM required');
  const musicIDs=new Set(music.tracks.map(t=>t.id));
- assert(musicIDs.size===10,'duplicate music IDs');
- const pooled=Object.values(music.pools).flat();assert(pooled.length===10&&new Set(pooled).size===10&&pooled.every(id=>musicIDs.has(id)),'music pool reference mismatch');
+ assert(musicIDs.size===16,'duplicate music IDs');
+ const pooled=Object.values(music.pools).flat();
+ assert(pooled.length===16&&new Set(pooled).size===16&&pooled.every(id=>musicIDs.has(id)),'music pool reference mismatch');
+ for(const [key,count] of Object.entries(expectedMusicPools)){
+  const category=key.startsWith('battle-')?key.slice(7):key;
+  assert(music.pools[key]?.length===count&&music.pools[key].every(id=>music.tracks.some(t=>t.id===id&&t.category===category)),'music pool category/count mismatch '+key);
+ }
+ assert(music.tracks.filter(t=>t.category.startsWith('contest-')).every(t=>t.playback.loop.path.startsWith('assets/music/contest/')&&manifestByPath.has(t.playback.loop.path)),'contest formal BGM missing path/manifest');
  for(const t of music.tracks){assert(t.playback?.loop?.path,'music loop missing '+t.id);for(const k of ['intro','loop'])if(t.playback[k])register(t.playback[k],'bgm');}
  assert(sfx.sounds.length===123&&new Set(sfx.sounds.map(s=>s.id)).size===123,'formal 123 sounds unique');
  const sounds=new Set(sfx.sounds.map(s=>s.id));
@@ -220,7 +227,7 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
   assert(new Set(cids).size===13&&Array.from({length:13},(_,i)=>String(i+1).padStart(2,'0')).every(id=>cids.includes(id)),'contest IDs mismatch');
   const publicContest={
     version:contest.version,schemaVersion:contest.schemaVersion,status:'校內競賽開發測試；正式量產素材待外部複核及使用者裁決',
-    assets:contest.assets.map(a=>fields(a,['id','path','kind','contest','gender','pose','family','variant','anchor','anchors','maskPath','grade','width','height','sha256','bytes','name','label','frame','frames','headSocket','foot','hand','bodyType','skinTone','palette','colorRegions','tags','mirror','backHair','backHairId','z','requiredPose','sequence','role','species','group','outfit','headId','relativeHeight','scaleHeightToHead','heightScale','rideCompatible','approvedColors','headIds','target','colorAlgorithm','skinMaskPath','approvedSkinGains','skinCompatibleHeadIds','skinCompatibleBodyIds','skinAlgorithm','placements','scale','scaleBasis','headHeightBasis','earStyle','hairStyle','channel','palettes','targetId','compatibility','grips'])),
+    assets:contest.assets.map(a=>fields(a,['id','path','kind','contest','gender','pose','family','variant','anchor','anchors','maskPath','grade','width','height','sha256','bytes','name','label','frame','frames','headSocket','foot','hand','bodyType','skinTone','palette','colorRegions','tags','mirror','backHair','backHairId','z','requiredPose','sequence','role','species','group','outfit','headId','relativeHeight','scaleHeightToHead','heightScale','rideCompatible','approvedColors','headIds','target','colorAlgorithm','skinMaskPath','approvedSkinGains','skinCompatibleHeadIds','skinCompatibleBodyIds','skinAlgorithm','placements','scale','scaleBasis','headHeightBasis','earStyle','hairStyle','channel','palettes','targetId','compatibility','fit','grips'])),
     // Contest descriptors form the public runtime interface; retain explicit
     // names/positions/IDs but strip research or private provenance.
     contests:contest.contests.map(c=>fields(c,['id','name','title','background','family','poses','props','beasts','layout','anchors','variant','description','backgroundId','playerBodies','opponentBodies','requiredProps','positions','stages','motion','theme','layoutType'])),
@@ -229,30 +236,8 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
   await put('assets/contest/index.json',publicContest);
   const gallery=await buildSchoolGallery({root:ROOT,manifest:formalManifest,trackedAssets,contest:publicContest});
   await put('assets/gallery-index.json',gallery);
-  // Candidates stay strictly outside formal music index / manifest. Only the
-  // explicit, rights-verified candidate index can make these reachable in test.
-  const candidatePath='assets/music/contest-candidates/index.json';
-  let candidateIndex;
-  try{candidateIndex=JSON.parse(await readFile(path.join(ROOT,candidatePath),'utf8'));}
-  catch(e){if(e.code!=='ENOENT')throw e;candidateIndex={schemaVersion:1,status:'候選音樂尚未備齊',defaults:{},pools:{},tracks:[]};}
-  const candidateIDs=new Set(),candidatePaths=new Set();
-  for(const t of candidateIndex.tracks??[]){
-    assert(typeof t.id==='string'&&!candidateIDs.has(t.id)&&!candidatePaths.has(t.path),'duplicate candidate music '+t.id);
-    assert(['light','heat'].includes(t.category)&&/^assets\/music\/contest-candidates\/(?:light|heat)\/[0-9]{2}\.m4a$/.test(t.path)&&trackedAssets.has(t.path),'untracked/non-candidate audio '+t.path);
-    assert(!manifestByPath.has(t.path)&&t.license==='CC0-1.0'&&/^https?:\/\//.test(t.sourcePage||'')&&t.author&&t.title,'no verified public-domain candidate rights '+t.id);
-    const b=await readFile(path.join(ROOT,t.path));assert(Number.isFinite(t.durationSeconds)&&t.durationSeconds>0&&t.sha256===sha(b)&&(!t.bytes||t.bytes===b.length),'candidate bytes / SHA / duration '+t.id);
-    assert(t.playback?.loop?.path===t.path,'unregistered candidate playback '+t.id);
-    candidateIDs.add(t.id);candidatePaths.add(t.path);
-  }
-  assert(candidateIDs.size<=12,'candidate pool larger than intended');
-  const pooledCandidates=Object.values(candidateIndex.pools??{}).flat();
-  assert(pooledCandidates.length===candidateIDs.size&&new Set(pooledCandidates).size===candidateIDs.size&&pooledCandidates.every(id=>candidateIDs.has(id)),'candidate pool membership mismatch');
-  for(const category of ['light','heat']){const pool=candidateIndex.pools?.['contest-'+category]??[];assert(pool.length<=6&&pool.every(id=>candidateIndex.tracks.some(t=>t.id===id&&t.category===category)),'candidate pool category/count mismatch');}
-  for(const [category,id] of Object.entries(candidateIndex.defaults??{}))if(id)assert(candidateIndex.tracks.some(t=>t.id===id&&t.category===category),'candidate default not in matching pool');
-  await put(candidatePath,{...fields(candidateIndex,['schemaVersion','status','defaults','pools']),
-    tracks:(candidateIndex.tracks??[]).map(t=>fields(t,['id','category','title','author','durationSeconds','path','playback','sourcePage','license','style','usage','licenseUrl','licenseURL','licenseEvidence','sourceDownloadURL','loopEvidence','qualityEvidence','codec','profile','sampleRateHz','channels','lufs','truePeakDbTP','restrictions','licenseConditions','attribution','recommendation','sha256','bytes']))});
   contestReleaseSummary={competitionCount:13,sourceArtFiles:contestBinary.length,sourceArtBytes:sum(contestBinary),
-    gallery:gallery.statistics,candidateTracks:candidateIDs.size,policy:'新競賽正式採用及音樂裁決由使用者另行確認。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。'};
+    gallery:gallery.statistics,formalMusicTracks:6,policy:'六首競賽BGM已由使用者正式選定，集中正式音訊工作室；人物演出以本次實際使用者複驗為準。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。'};
   // No school art was decoded, copied, rejudged, or re-downloaded in order to
   // produce this public index. All old formal rows checked against exact Git tree.
   deploymentAssetSummary.schoolGallery={logical:gallery.statistics.logical,files:gallery.statistics.files,existingFiles:gallery.statistics.existingFiles,contestFiles:gallery.statistics.contestFiles};
