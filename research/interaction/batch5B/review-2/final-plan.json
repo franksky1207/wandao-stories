@@ -1,0 +1,7 @@
+[
+{"key":"C46-1:01","actions":["[data-b46=vx][data-value=\"0.75\"]","[data-b46=vy][data-value=\"3\"]","[data-b46=launch]",{"selector":"[data-b46=vx][data-value=\"1\"]","physical":true},{"waitFor":{"selector":".b46-status","text":"碰到第"}},"[data-action=reset]"]},
+{"key":"C46-1:05","viewport":"portrait","actions":["[data-b46=vx][data-value=\"1\"]","[data-b46=vy][data-value=\"4.5\"]","[data-b46=launch]",{"waitFor":{"selector":".b46-status","text":"超過允許"}},"[data-action=reset]"]},
+{"key":"C46-2:20","viewport":"portrait","actions":["help","[data-b46=start]",{"waitMs":220},"[data-action=pause]",{"svgState":".b46-board"},{"waitMs":800},{"svgState":".b46-board"},"[data-action=pause]","[data-b46=release]",{"waitFor":{"selector":".b46-status","text":"未通過"}},"[data-action=reset]"]},
+{"key":"C49-1:20","actions":["help","[data-d49-start]",{"waitClock":1.1},"[data-d49-pause]",{"svgState":".d49-board"},{"waitMs":1000},{"svgState":".d49-board"},"[data-d49-pause]",{"waitClock":2.0},"[data-d49-reset]"]},
+{"key":"C49-2:06","viewport":"landscape","actions":["help","[data-d49-start]",{"waitClock":0.7},"[data-d49-center=\"1\"]",{"waitFor":{"selector":".d49-status","text":"未受到保護"}},"[data-d49-reset]"]}
+]

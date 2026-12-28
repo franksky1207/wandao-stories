@@ -1,0 +1,6 @@
+/** M11 offline only. Legitimate finite controls, no solver or answer in runtime. */
+import {makePrototype,getFixture,arcResult,swingStep,swingState} from '../../src/interaction/challenge/batch5b-c.mjs';
+const witnesses={'C46-1:01':{vx:1,vy:4},'C46-1:05':{vx:1.5,vy:3},'C46-2:20':{tick:200},'C46-2:37':{tick:197}};
+export function witnessFor(key){return {...witnesses[key]};}
+export function replay(key,choice,{batch=1}={}){const p=makePrototype(key),f=getFixture(key);let s={...p.initial(),status:'active'};if(f.mode==='arc'){s=p.reduce(s,{type:'vx',value:choice.vx});s=p.reduce(s,{type:'vy',value:choice.vy});s=p.reduce(s,{type:'launch'});}else{s=p.reduce(s,{type:'start'});while(s.swingTick<choice.tick)s=p.reduce(s,{type:'advance',steps:Math.min(batch,choice.tick-s.swingTick)});s=p.reduce(s,{type:'release'});}let n=0;while(s.phase==='flight'){s=p.reduce(s,{type:'advance',steps:batch});if(++n>1500)throw Error('nonfinite flight');}return s;}
+export function swingSurvey(key,ticks=960){const f=getFixture(key),rows=[];let theta=f.initialAngle*Math.PI/180,omega=0;for(let i=1;i<=ticks;i++){({theta,omega}=swingStep(f,theta,omega));const origin=swingState(f,theta,omega);rows.push({tick:i,time:i/120,origin,...arcResult(f,origin)});}return rows;}

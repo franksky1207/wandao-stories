@@ -1,0 +1,6 @@
+[
+{"key":"C46-1:01","actions":["[data-b46=vx][data-value=\"1\"]","[data-b46=vy][data-value=\"4\"]","[data-b46=launch]",{"waitFor":{"selector":".b46-status","text":"成功"}}]},
+{"key":"C46-1:05","viewport":"portrait","actions":["[data-b46=vx][data-value=\"1.5\"]","[data-b46=vy][data-value=\"3\"]","[data-b46=launch]",{"waitFor":{"selector":".b46-status","text":"成功"}}]},
+{"key":"C46-2:20","viewport":"landscape","actions":["[data-b46=start]",{"motionRelease":{"direction":"向右","min":1.98}},{"waitFor":{"selector":".b46-status","text":"成功"}}]},
+{"key":"C46-2:37","actions":["[data-b46=start]",{"motionRelease":{"direction":"向左","min":2.44}},{"waitFor":{"selector":".b46-status","text":"成功"}}]}
+]

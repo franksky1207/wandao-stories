@@ -1,0 +1,63 @@
+{
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "key": "C45-2:20",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "boardPixels": [
+        352,
+        134.1875
+      ],
+      "pauseDone": true,
+      "gateCheck": false,
+      "rejectChecked": true,
+      "tick": 398,
+      "feedback": "成功！兩枚石都停穩在各自允許圈。",
+      "positions": [
+        2.4000000000000004,
+        4.689062499952409
+      ],
+      "contacts": [
+        {
+          "tick": 130,
+          "time": 1.0825546531627575,
+          "x": [
+            2.4000000000000004,
+            2.7
+          ],
+          "before": [
+            1.783956277469781,
+            0
+          ],
+          "after": [
+            0,
+            1.783956277469781
+          ]
+        }
+      ]
+    },
+    {
+      "key": "C48-1:37",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "boardPixels": [
+        352,
+        134.1875
+      ],
+      "pauseDone": false,
+      "gateCheck": true,
+      "rejectChecked": false,
+      "tick": 674,
+      "feedback": "成功！依序穿過入口、中門、終門，車體沿途未越界且方向合法。",
+      "positions": 2.4999569240109403,
+      "gates": [
+        "入口",
+        "中門",
+        "終門"
+      ],
+      "lateral": -2.5146757653891076
+    }
+  ],
+  "errors": []
+}
