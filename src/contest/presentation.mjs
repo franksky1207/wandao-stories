@@ -6,7 +6,7 @@ const acceptKind=x=>({'backgrounds':'background','bodies':'body','heads':'head',
 const gender=x=>({'male':'M','female':'F','m':'M','f':'F'}[x]??x);
 export function normalizeContestIndex(raw={}){
  const assets=(raw.assets??[]).map(a=>({...a,kind:acceptKind(a.kind??a.category),gender:gender(a.gender??a.sex),contest:a.contest==null?null:norm(a.contest),anchor:a.anchor??a.anchors??{}}));
- return {assets,contests:raw.contests??[],byId:new Map(assets.map(a=>[a.id,a]))};
+ return {assets,contests:raw.contests??[],composition:raw.composition??{},byId:new Map(assets.map(a=>[a.id,a]))};
 }
 const sample=(a,r)=>a.length?a[Math.floor(r()*a.length)]:null;
 function chooseHead(index,sex,r,player){
@@ -39,6 +39,20 @@ export function commonApprovedSkinGains(head,bodies){
  if(!unique.length||unique.some(b=>!b.skinMaskPath||!head.skinCompatibleBodyIds?.includes(b.id)||!b.skinCompatibleHeadIds?.includes(head.id)))return [];
  return head.approvedSkinGains.filter(g=>typeof g==='number'&&g>0&&g<=1&&unique.every(b=>b.approvedSkinGains?.includes(g)));
 }
+// Every active pose must have a directly observed head-outfit-accessory
+// compatibility record. A head-only whitelist (from the original prototype)
+// is not sufficient for formal display.
+export function isAccessoryCompatible(accessory,head,bodies,contestId){
+ if(!accessory||!head||!accessory.headIds?.includes(head.id)||!Number.isFinite(accessory.scale)||accessory.scaleBasis!=='head-width')return false;
+ const placement=accessory.placements?.[head.id]??accessory.positions?.[head.id];
+ if(!Array.isArray(placement)||placement.length!==2||!placement.every(Number.isFinite))return false;
+ const ids=[...new Set(bodies.filter(Boolean).map(b=>b.id))];
+ if(!ids.length)return false;
+ const c=contestId??bodies.find(b=>b?.contest)?.contest;
+ if(!c)return false;
+ const rows=(accessory.compatibility??[]).filter(x=>x.headId===head.id&&norm(x.contestId)===norm(c));
+ return rows.some(row=>ids.every(id=>row.bodyIds?.includes(id)));
+}
 export function makeAppearance({index,event,sex='M',player=false,seed=1,used=[]}={}){
  const r=rng(seed),s=player?sex:(r()<.5?'M':'F');
  const options=index.assets.filter(x=>x.kind==='head'&&x.gender===s&&(player?x.variant==='player':x.variant!=='player'));
@@ -51,12 +65,12 @@ export function makeAppearance({index,event,sex='M',player=false,seed=1,used=[]}
  if(group)poseSet=bodyPoses(bodies.filter(x=>(x.group??x.outfit)===group));
  const back=index.assets.find(x=>x.kind==='back-hair'&&(x.headId===head?.id||x.parent===head?.id||head?.backHair===x.id||head?.backHairId===x.id||x.forHead===head?.id))??null;
  const accessory=null; // Accessories are inspectable props unless an approved head whitelist exists.
- const approvedAccessories=index.assets.filter(x=>x.kind==='accessory'&&Array.isArray(x.headIds)&&x.headIds.includes(head?.id));
+ const approvedAccessories=index.assets.filter(x=>x.kind==='accessory'&&isAccessoryCompatible(x,head,Object.values(poseSet),event.artId));
  const useAccessory=!player&&approvedAccessories.length&&r()<.35?sample(approvedAccessories,r):accessory;
- const color=player?null:sample(commonApprovedColors(Object.values(poseSet)),r);
- const headColor=player?null:sample(commonApprovedColors([head,back].filter(Boolean)),r);
- const gains=player?[]:commonApprovedSkinGains(head,Object.values(poseSet));const skinGain=gains.length?sample([1,...gains],r):1;
- return Object.freeze({sex:s,head,back,poses:poseSet,accessory:useAccessory,color,headColor,skinGain,mirror:false,headId:head?.id??null});
+ const color=player||useAccessory?null:sample(commonApprovedColors(Object.values(poseSet)),r);
+ const headColor=player||useAccessory?null:sample(commonApprovedColors([head,back].filter(Boolean)),r);
+ const gains=player||useAccessory?[]:commonApprovedSkinGains(head,Object.values(poseSet));const skinGain=gains.length?sample([1,...gains],r):1;
+ return Object.freeze({sex:s,contestId:event.artId,head,back,poses:poseSet,accessory:useAccessory,color,headColor,skinGain,mirror:false,headId:head?.id??null});
 }
 export function findBackground(index,event){
  const named=index.contests.find(x=>norm(x.id)===event.artId)?.background;
@@ -66,7 +80,7 @@ export const PROPS=Object.freeze({
  '01':['01-lectern','01-scroll'],'02':['02-bow','02-arrow-glow','02-target'],
  '03':['shared-workbench','03-pot','03-ingredients','03-dish','03-tool'],
  '04':['shared-workbench','04-coins','04-crate','04-scale'],
- '05':['05-lute','05-drum'],'06':['shared-workbench','06-gear','06-housing','06-core','06-machine'],
+ '05':['05-lute','05-drum','shared-pedestal'],'06':['shared-workbench','06-gear','06-housing','06-core','06-machine'],
  '07':['shared-workbench','07-board','07-piece-a','07-piece-b'],
  '08':['shared-workbench','08-dummy','08-kit','08-crystal'],
  '09':['shared-pedestal','09-planter','09-sprout','09-plant','09-stone'],

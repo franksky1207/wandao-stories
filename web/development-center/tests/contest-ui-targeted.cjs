@@ -9,7 +9,7 @@ const fs=require('node:fs');const out=process.env.CONTEST_EVIDENCE||'/tmp/contes
  await p.waitForFunction(()=>{const s=window.WandaoDevelopmentCenter.getContest();return s.view?.phase==='round-ready'&&s.scene.pending===0});
  const before=await p.evaluate(()=>window.WandaoDevelopmentCenter.getContest().appearance);
  await p.getByRole('button',{name:'開始本輪'}).click();await p.waitForTimeout(1350);await p.locator('.contest-stage').first().screenshot({path:out+'/07-chess-grounded-action.png'});
- await p.getByRole('button',{name:'立即跳過'}).click();const after=await p.evaluate(()=>window.WandaoDevelopmentCenter.getContest());assert.deepEqual(after.appearance,before);assert.deepEqual(after.scene.missing,[]);assert.deepEqual(after.scene.failures,[]);
+ await p.getByRole('button',{name:'立即跳過'}).click();const after=await p.evaluate(()=>window.WandaoDevelopmentCenter.getContest());assert.deepEqual(after.appearance,before);assert.deepEqual(after.scene.missing,[]);assert.deepEqual(after.scene.failures,[]);assert.equal(after.scene.headDisplayScale,.8);
  await p.getByText('Q版頭身、姿勢、配件及配色合成試看（不影響競賽）',{exact:true}).click();
  await p.getByLabel('合成試看性別',{exact:true}).selectOption('M');
  const head=p.getByLabel('合成試看頭部',{exact:true}),body=p.getByLabel('合成試看衣體姿勢',{exact:true}),skin=p.getByLabel('合成試看膚色',{exact:true}),hair=p.getByLabel('合成試看髮色',{exact:true}),color=p.getByLabel('合成試看衣料配色',{exact:true});
@@ -19,9 +19,16 @@ const fs=require('node:fs');const out=process.env.CONTEST_EVIDENCE||'/tmp/contes
  const source=await image.evaluate(c=>c.toDataURL());await image.screenshot({path:out+'/module-skin-original.png'});
  await skin.selectOption('0.86');await p.waitForTimeout(450);const shaded=await image.evaluate(c=>c.toDataURL());assert.notEqual(shaded,source);await image.screenshot({path:out+'/module-paired-skin.png'});
  await head.selectOption('opp-m-03');await p.waitForTimeout(300);assert.equal(await skin.locator('option').count(),1);
- await p.getByLabel('合成試看配件',{exact:true}).selectOption('goggles');await p.waitForTimeout(300);
+ const accessories=p.getByLabel('合成試看配件',{exact:true});
+ const opts=await accessories.locator('option').evaluateAll(xs=>xs.map(x=>x.value));assert(!opts.includes('shoulder-badge'),'unreviewed accessory exposed');
+ if(opts.includes('goggles'))await accessories.selectOption('goggles');await p.waitForTimeout(300);
  const original=await image.evaluate(c=>c.toDataURL());await hair.selectOption('#646d99');await p.waitForTimeout(400);assert.notEqual(await image.evaluate(c=>c.toDataURL()),original);await image.screenshot({path:out+'/module-hair-accessory.png'});
  const unchanged=await p.evaluate(()=>window.WandaoDevelopmentCenter.getContest());assert.deepEqual(unchanged.appearance,before);assert.deepEqual(unchanged.view,after.view);
- await browser.close();assert.deepEqual(errors,[]);const evidence={chess:'single supported tabletop; no missing/failed resources',appearanceStable:true,garmentHairSkinActualCanvas:true,manualPreviewNoAuthorityChange:true,errors};
+ // Shared W body is only approved with goggles in mechanical inventions (06).
+ await p.getByRole('button',{name:'重新建立測試樣本'}).click();
+ await p.getByLabel('競賽項目',{exact:true}).selectOption('06');await head.selectOption('opp-m-03');await body.selectOption('body-alt-w-m-neutral');
+ assert((await accessories.locator('option').evaluateAll(xs=>xs.map(x=>x.value))).includes('goggles'));await accessories.selectOption('goggles');assert(await color.isDisabled());assert(await hair.isDisabled());assert(await skin.isDisabled());assert.equal(await hair.inputValue(),'');await p.waitForTimeout(300);await image.screenshot({path:out+'/module-approved-goggles-06.png'});
+ await p.getByLabel('競賽項目',{exact:true}).selectOption('03');assert(!(await accessories.locator('option').evaluateAll(xs=>xs.map(x=>x.value))).includes('goggles'));assert.equal(await accessories.inputValue(),'');assert(!await hair.isDisabled());
+ await browser.close();assert.deepEqual(errors,[]);const evidence={chess:'single supported tabletop; no missing/failed resources',appearanceStable:true,garmentHairSkinActualCanvas:true,manualPreviewNoAuthorityChange:true,accessoryContextChangeRejects:true,headScale:.8,errors};
  fs.writeFileSync(out+'/targeted-final.json',JSON.stringify(evidence,null,2));console.log(evidence);
 })().catch(e=>{console.error(e);process.exit(1)});

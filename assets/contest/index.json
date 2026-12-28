@@ -51,7 +51,25 @@
         ]
       },
       "scale": 0.86,
-      "scaleBasis": "head-width"
+      "scaleBasis": "head-width",
+      "compatibility": [
+        {
+          "headId": "opp-m-05",
+          "contestId": "01",
+          "bodyIds": [
+            "01-m-neutral",
+            "01-m-action"
+          ]
+        },
+        {
+          "headId": "opp-m-05",
+          "contestId": "05",
+          "bodyIds": [
+            "05-m-neutral",
+            "05-m-action"
+          ]
+        }
+      ]
     },
     {
       "id": "ear-clips",
@@ -102,7 +120,25 @@
         ]
       },
       "scale": 0.67,
-      "scaleBasis": "head-width"
+      "scaleBasis": "head-width",
+      "compatibility": [
+        {
+          "headId": "opp-m-03",
+          "contestId": "06",
+          "bodyIds": [
+            "06-m-neutral",
+            "06-m-action"
+          ]
+        },
+        {
+          "headId": "opp-m-03",
+          "contestId": "06",
+          "bodyIds": [
+            "body-alt-w-m-neutral",
+            "body-alt-w-m-action"
+          ]
+        }
+      ]
     },
     {
       "id": "hairband",
@@ -153,7 +189,34 @@
         ]
       },
       "scale": 0.29,
-      "scaleBasis": "head-width"
+      "scaleBasis": "head-width",
+      "compatibility": [
+        {
+          "headId": "opp-f-01",
+          "contestId": "01",
+          "bodyIds": [
+            "01-f-neutral",
+            "01-f-action"
+          ]
+        },
+        {
+          "headId": "opp-f-01",
+          "contestId": "05",
+          "bodyIds": [
+            "05-f-neutral",
+            "05-f-action"
+          ]
+        },
+        {
+          "headId": "opp-f-01",
+          "contestId": "10",
+          "bodyIds": [
+            "10-f-neutral",
+            "10-f-action",
+            "10-f-finish"
+          ]
+        }
+      ]
     },
     {
       "id": "horn",
@@ -182,7 +245,27 @@
         ]
       },
       "scale": 0.78,
-      "scaleBasis": "head-width"
+      "scaleBasis": "head-width",
+      "compatibility": [
+        {
+          "headId": "opp-m-04",
+          "contestId": "10",
+          "bodyIds": [
+            "10-m-neutral",
+            "10-m-action",
+            "10-m-finish"
+          ]
+        },
+        {
+          "headId": "opp-m-04",
+          "contestId": "10",
+          "bodyIds": [
+            "body-alt-c-m-neutral",
+            "body-alt-c-m-action",
+            "body-alt-c-m-finish"
+          ]
+        }
+      ]
     },
     {
       "id": "ribbon",
@@ -211,7 +294,33 @@
         ]
       },
       "scale": 0.38,
-      "scaleBasis": "head-width"
+      "scaleBasis": "head-width",
+      "compatibility": [
+        {
+          "headId": "opp-f-02",
+          "contestId": "05",
+          "bodyIds": [
+            "05-f-neutral",
+            "05-f-action"
+          ]
+        },
+        {
+          "headId": "opp-f-02",
+          "contestId": "13",
+          "bodyIds": [
+            "13-f-neutral",
+            "13-f-action"
+          ]
+        },
+        {
+          "headId": "opp-f-02",
+          "contestId": "13",
+          "bodyIds": [
+            "body-alt-s-f-neutral",
+            "body-alt-s-f-action"
+          ]
+        }
+      ]
     },
     {
       "id": "scarf",
@@ -1122,8 +1231,8 @@
           0.991429
         ],
         "hand": [
-          0.9007,
-          0.1429
+          0.901,
+          0.143
         ]
       },
       "width": 443,
@@ -1164,8 +1273,8 @@
           0.991429
         ],
         "hand": [
-          0.8926,
-          0.1714
+          0.893,
+          0.171
         ]
       },
       "width": 503,
@@ -1204,6 +1313,10 @@
         "foot": [
           0.510909,
           0.991416
+        ],
+        "hand": [
+          0.91,
+          0.467
         ]
       },
       "width": 275,
@@ -1244,8 +1357,8 @@
           0.991379
         ],
         "hand": [
-          0.8848,
-          0.1537
+          0.889,
+          0.153
         ]
       },
       "width": 495,
@@ -1292,8 +1405,8 @@
           0.991379
         ],
         "hand": [
-          0.8966,
-          0.1595
+          0.897,
+          0.159
         ]
       },
       "width": 551,
@@ -1338,6 +1451,10 @@
         "foot": [
           0.503236,
           0.991379
+        ],
+        "hand": [
+          0.89,
+          0.485
         ]
       },
       "width": 309,
@@ -1382,6 +1499,10 @@
         "foot": [
           0.399135,
           0.988075
+        ],
+        "hand": [
+          0.91,
+          0.17
         ]
       },
       "width": 347,
@@ -1425,6 +1546,10 @@
         "foot": [
           0.54771,
           0.988075
+        ],
+        "hand": [
+          0.91,
+          0.467
         ]
       },
       "width": 262,
@@ -1468,6 +1593,10 @@
         "foot": [
           0.437919,
           0.987973
+        ],
+        "hand": [
+          0.9,
+          0.207
         ]
       },
       "width": 298,
@@ -1518,6 +1647,10 @@
         "foot": [
           0.544803,
           0.987973
+        ],
+        "hand": [
+          0.92,
+          0.476
         ]
       },
       "width": 279,
@@ -1764,6 +1897,14 @@
         "foot": [
           0.40625,
           0.989882
+        ],
+        "hand": [
+          0.9,
+          0.122
+        ],
+        "supportHand": [
+          0.35,
+          0.275
         ]
       },
       "width": 352,
@@ -1810,6 +1951,10 @@
         "foot": [
           0.527076,
           0.989916
+        ],
+        "hand": [
+          0.92,
+          0.489
         ]
       },
       "width": 277,
@@ -1856,6 +2001,14 @@
         "foot": [
           0.400888,
           0.988136
+        ],
+        "hand": [
+          0.9,
+          0.186
+        ],
+        "supportHand": [
+          0.35,
+          0.335
         ]
       },
       "width": 338,
@@ -1902,6 +2055,10 @@
         "foot": [
           0.53125,
           0.988156
+        ],
+        "hand": [
+          0.9,
+          0.477
         ]
       },
       "width": 272,
@@ -3461,7 +3618,7 @@
         ],
         "hand": [
           0.93,
-          0.1
+          0.102
         ]
       },
       "width": 449,
@@ -3501,8 +3658,8 @@
           0.990991
         ],
         "hand": [
-          0.88,
-          0.43
+          0.89,
+          0.388
         ]
       },
       "width": 393,
@@ -3540,6 +3697,10 @@
         "foot": [
           0.5,
           0.990991
+        ],
+        "hand": [
+          0.91,
+          0.47
         ]
       },
       "width": 287,
@@ -3579,8 +3740,8 @@
           0.989645
         ],
         "hand": [
-          0.93,
-          0.1
+          0.91,
+          0.108
         ]
       },
       "width": 491,
@@ -3620,8 +3781,8 @@
           0.989645
         ],
         "hand": [
-          0.88,
-          0.43
+          0.89,
+          0.397
         ]
       },
       "width": 408,
@@ -3659,6 +3820,10 @@
         "foot": [
           0.495177,
           0.98963
+        ],
+        "hand": [
+          0.89,
+          0.49
         ]
       },
       "width": 311,
@@ -4198,8 +4363,12 @@
           0.989362
         ],
         "hand": [
-          0.91,
-          0.3
+          0.88,
+          0.24
+        ],
+        "supportHand": [
+          0.5,
+          0.158
         ]
       },
       "width": 357,
@@ -4237,6 +4406,10 @@
         "foot": [
           0.545113,
           0.989362
+        ],
+        "hand": [
+          0.91,
+          0.473
         ]
       },
       "width": 266,
@@ -4277,7 +4450,11 @@
         ],
         "hand": [
           0.91,
-          0.3
+          0.298
+        ],
+        "supportHand": [
+          0.49,
+          0.205
         ]
       },
       "width": 361,
@@ -4315,6 +4492,10 @@
         "foot": [
           0.54023,
           0.9875
+        ],
+        "hand": [
+          0.91,
+          0.482
         ]
       },
       "width": 261,
@@ -4510,8 +4691,8 @@
           0.987826
         ],
         "hand": [
-          0.91,
-          0.39
+          0.9,
+          0.363
         ]
       },
       "width": 326,
@@ -4549,6 +4730,10 @@
         "foot": [
           0.535714,
           0.987826
+        ],
+        "hand": [
+          0.91,
+          0.472
         ]
       },
       "width": 266,
@@ -4588,8 +4773,8 @@
           0.987654
         ],
         "hand": [
-          0.91,
-          0.39
+          0.89,
+          0.385
         ]
       },
       "width": 334,
@@ -4627,6 +4812,10 @@
         "foot": [
           0.547794,
           0.987719
+        ],
+        "hand": [
+          0.91,
+          0.46
         ]
       },
       "width": 272,
@@ -5807,13 +5996,111 @@
           0.9878
         ],
         "hand": [
-          0.41,
-          0.54
+          0.345,
+          0.535
         ]
       },
       "contest": "02",
       "role": "bow",
-      "bytes": 74298
+      "bytes": 74298,
+      "grips": {
+        "02-m-neutral": {
+          "anchor": [
+            0.89,
+            0.485
+          ],
+          "height": 0.115,
+          "rotation": 0.1
+        },
+        "02-f-neutral": {
+          "anchor": [
+            0.91,
+            0.467
+          ],
+          "height": 0.115,
+          "rotation": 0.1
+        },
+        "02-m-action": {
+          "anchor": [
+            0.889,
+            0.153
+          ],
+          "height": 0.132,
+          "rotation": 0.0
+        },
+        "02-f-action": {
+          "anchor": [
+            0.901,
+            0.143
+          ],
+          "height": 0.132,
+          "rotation": 0.0
+        },
+        "02-m-finish": {
+          "anchor": [
+            0.897,
+            0.159
+          ],
+          "height": 0.132,
+          "rotation": 0.0
+        },
+        "02-f-finish": {
+          "anchor": [
+            0.893,
+            0.171
+          ],
+          "height": 0.132,
+          "rotation": 0.0
+        },
+        "body-alt-a-m-neutral": {
+          "anchor": [
+            0.89,
+            0.49
+          ],
+          "height": 0.115,
+          "rotation": 0.1
+        },
+        "body-alt-a-f-neutral": {
+          "anchor": [
+            0.91,
+            0.47
+          ],
+          "height": 0.115,
+          "rotation": 0.1
+        },
+        "body-alt-a-m-action": {
+          "anchor": [
+            0.91,
+            0.108
+          ],
+          "height": 0.132,
+          "rotation": 0.0
+        },
+        "body-alt-a-f-action": {
+          "anchor": [
+            0.93,
+            0.102
+          ],
+          "height": 0.132,
+          "rotation": 0.0
+        },
+        "body-alt-a-m-finish": {
+          "anchor": [
+            0.89,
+            0.397
+          ],
+          "height": 0.132,
+          "rotation": 0.0
+        },
+        "body-alt-a-f-finish": {
+          "anchor": [
+            0.89,
+            0.388
+          ],
+          "height": 0.132,
+          "rotation": 0.0
+        }
+      }
     },
     {
       "id": "02-target",
@@ -5901,13 +6188,47 @@
           0.9865
         ],
         "hand": [
-          0.8,
-          0.12
+          0.72,
+          0.245
         ]
       },
       "contest": "03",
       "role": "tool",
-      "bytes": 70632
+      "bytes": 70632,
+      "grips": {
+        "03-m-action": {
+          "anchor": [
+            0.9,
+            0.207
+          ],
+          "height": 0.055,
+          "rotation": 0.26
+        },
+        "03-f-action": {
+          "anchor": [
+            0.91,
+            0.17
+          ],
+          "height": 0.055,
+          "rotation": 0.26
+        },
+        "body-alt-w-m-action": {
+          "anchor": [
+            0.89,
+            0.385
+          ],
+          "height": 0.055,
+          "rotation": 0.26
+        },
+        "body-alt-w-f-action": {
+          "anchor": [
+            0.9,
+            0.363
+          ],
+          "height": 0.055,
+          "rotation": 0.26
+        }
+      }
     },
     {
       "id": "04-coins",
@@ -5977,6 +6298,10 @@
           0.9896
         ],
         "hand": [
+          0.93,
+          0.45
+        ],
+        "supportHand": [
           0.5,
           0.48
         ]
@@ -5999,13 +6324,67 @@
           0.9919
         ],
         "hand": [
-          0.6,
-          0.35
+          0.67,
+          0.29
+        ],
+        "supportHand": [
+          0.3,
+          0.62
         ]
       },
       "contest": "05",
       "role": "lute",
-      "bytes": 104932
+      "bytes": 104932,
+      "grips": {
+        "05-m-action": {
+          "anchor": [
+            0.9,
+            0.186
+          ],
+          "supportAnchor": [
+            0.35,
+            0.335
+          ],
+          "minHeight": 0.105,
+          "maxHeight": 0.225
+        },
+        "05-f-action": {
+          "anchor": [
+            0.9,
+            0.122
+          ],
+          "supportAnchor": [
+            0.35,
+            0.275
+          ],
+          "minHeight": 0.105,
+          "maxHeight": 0.225
+        },
+        "body-alt-s-m-action": {
+          "anchor": [
+            0.91,
+            0.298
+          ],
+          "supportAnchor": [
+            0.49,
+            0.205
+          ],
+          "minHeight": 0.105,
+          "maxHeight": 0.225
+        },
+        "body-alt-s-f-action": {
+          "anchor": [
+            0.88,
+            0.24
+          ],
+          "supportAnchor": [
+            0.5,
+            0.158
+          ],
+          "minHeight": 0.105,
+          "maxHeight": 0.225
+        }
+      }
     },
     {
       "id": "06-core",
@@ -6502,5 +6881,12 @@
     "correctionGeneration": 5,
     "toolFailures": 0,
     "storageFailuresAfterSuccess": 3
+  },
+  "composition": {
+    "headDisplayScale": 0.8,
+    "headScalePolicy": "80% of original head draw; original body, foot, hand and ride-seat geometry fixed; 100/90/85/80/75 compared",
+    "neckOverlapPolicy": "0.13 of new head draw only when measured head/body neck width ratio <0.9; otherwise 0.08",
+    "accessoryColorPolicy": "Accessory-equipped combinations use original cloth, hair and skin tones only; no independently unreviewed cross-product recoloring.",
+    "propGripPolicy": "Only directly visually approved exact body/pose grips; unapproved hand positions use grounded display support or omit held effect. All drum poses always use a low pedestal to avoid face occlusion."
   }
 }

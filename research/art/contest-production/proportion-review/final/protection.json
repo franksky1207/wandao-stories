@@ -1,0 +1,68 @@
+{
+  "baseline": "4353d8d98677579fded9e4983046f157f613e8ff",
+  "all208RecordsBinaryFieldsIdentical": true,
+  "all208ActualSha256": true,
+  "unchangedFormalManifest": true,
+  "protectedAuthorityBattleAudioAndResearch": true,
+  "newImageGenerations": 0,
+  "metadataChanges": {
+    "accessory": 5,
+    "body": 28,
+    "prop": 4
+  },
+  "grips": {
+    "02-bow": 12,
+    "03-tool": 4,
+    "05-lute": 4
+  },
+  "accessoryCompatibility": {
+    "cap": {
+      "contexts": 2,
+      "poses": 4
+    },
+    "goggles": {
+      "contexts": 2,
+      "poses": 4
+    },
+    "hairclip": {
+      "contexts": 3,
+      "poses": 7
+    },
+    "horn": {
+      "contexts": 2,
+      "poses": 6
+    },
+    "ribbon": {
+      "contexts": 3,
+      "poses": 6
+    }
+  },
+  "composition": {
+    "headDisplayScale": 0.8,
+    "headScalePolicy": "80% of original head draw; original body, foot, hand and ride-seat geometry fixed; 100/90/85/80/75 compared",
+    "neckOverlapPolicy": "0.13 of new head draw only when measured head/body neck width ratio <0.9; otherwise 0.08",
+    "accessoryColorPolicy": "Accessory-equipped combinations use original cloth, hair and skin tones only; no independently unreviewed cross-product recoloring.",
+    "propGripPolicy": "Only directly visually approved exact body/pose grips; unapproved hand positions use grounded display support or omit held effect. All drum poses always use a low pedestal to avoid face occlusion."
+  },
+  "modifiedTrackedPathsAtCheck": [
+    "CHANGELOG.md",
+    "HANDOVER.md",
+    "README.md",
+    "assets/contest/README.md",
+    "assets/contest/index.json",
+    "docs/07-互動與演出規格.md",
+    "docs/10-美術與音樂規格.md",
+    "docs/15-開發計畫與進度.md",
+    "docs/16-待研究與未定案事項.md",
+    "docs/17-正式決策紀錄.md",
+    "research/art/contest-production/README.md",
+    "research/art/校內競賽美術風格與共用架構研究.md",
+    "src/contest/README.md",
+    "src/contest/presentation.mjs",
+    "src/contest/presentation.test.mjs",
+    "src/contest/scene.mjs",
+    "tools/build-development-center.mjs",
+    "web/development-center/contest-workshop.mjs",
+    "web/development-center/tests/contest-ui-targeted.cjs"
+  ]
+}
