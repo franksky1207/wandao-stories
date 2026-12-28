@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./audio-workshop.css">
   <link rel="stylesheet" href="./gallery.css">
   <link rel="stylesheet" href="./contest-workshop.css">
+  <link rel="stylesheet" href="./interaction-workshop.css">
 </head>
 <body>
   <header class="appbar">
@@ -35,6 +36,7 @@
         <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag">實戰</span></a>
         <a href="#art" data-nav="art"><span class="nav-icon" aria-hidden="true">▧</span>美術資料館 <span class="nav-tag">檢閱</span></a>
         <a href="#contest" data-nav="contest"><span class="nav-icon" aria-hidden="true">♜</span>校內競賽測試 <span class="nav-tag">13項</span></a>
+        <a href="#interaction" data-nav="interaction"><span class="nav-icon" aria-hidden="true">✧</span>關卡玩法工作室 <span class="nav-tag">第0批</span></a>
       </nav>
       <footer class="sidebar-foot"><span class="status-dot"></span> 獨立開發環境 · 不讀寫玩家存檔</footer>
     </aside>
@@ -84,6 +86,11 @@
             <h3>戰鬥測試中心</h3><p>使用唯一正式引擎執行正式200關、合法及隔離自訂養成、權威事件與結果檢查；無正式存檔寫入。</p>
             <span class="card-bottom"><span>正式引擎・隔離測試</span><span>進入 ↗</span></span>
           </a>
+          <a class="module-card available" href="#interaction">
+            <span class="card-icon">✧</span><span class="card-status"><i></i> 第0批原型</span>
+            <h3>關卡玩法工作室</h3><p>親自操作問答、參與、挑戰、劇情四類介面原型；檢閱49種正式玩法與110個互動版本的後續開發名冊。</p>
+            <span class="card-bottom"><span>隔離測試・未接玩家存檔</span><span>進入 ↗</span></span>
+          </a>
         </div>
         <div class="release-note"><span class="release-icon">i</span><div><strong data-release-title>目前階段：全校資源及競賽開發測試</strong><p data-release-note>正式視聽素材已接入，測試中心仍是獨立開發環境。正式玩家存檔及真機驗收不因測試發布而視為結案。</p></div></div>
       </section>
@@ -113,6 +120,9 @@
         <div class="eyebrow">CAMPUS / COMPETITION TEST</div><h1>校內競賽測試</h1>
         <div id="contest-workshop"><p class="subnote">實際競賽結果與呈現隔離；整合演出待使用者驗收。</p></div>
         <a href="#home" class="secondary-button return-link">← 回首頁</a>
+      </section>
+      <section id="interaction-view" class="view interaction-view" hidden>
+        <div id="interaction-workshop"><p class="subnote">載入關卡玩法工作室…</p></div>
       </section>
     </main>
   </div>

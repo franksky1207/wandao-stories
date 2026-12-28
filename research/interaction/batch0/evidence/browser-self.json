@@ -1,0 +1,525 @@
+{
+  "ok": true,
+  "browser": "143.0.7499.0",
+  "base": "http://127.0.0.1:8765/web/development-center/",
+  "scope": "Desktop/phone-size Chromium; no true phone/Safari. No full battle.",
+  "checks": [
+    {
+      "name": "desktop roster",
+      "ok": true
+    },
+    {
+      "name": "desktop quiz init",
+      "ok": true
+    },
+    {
+      "name": "desktop all options visible/no overflow",
+      "ok": true,
+      "detail": {
+        "width": 1366,
+        "height": 900,
+        "scrollWidth": 1366,
+        "options": [
+          {
+            "x": 300.515625,
+            "y": 523.1875,
+            "w": 357.265625,
+            "h": 68,
+            "bottom": 591.1875
+          },
+          {
+            "x": 665.78125,
+            "y": 523.1875,
+            "w": 357.265625,
+            "h": 68,
+            "bottom": 591.1875
+          },
+          {
+            "x": 300.515625,
+            "y": 599.1875,
+            "w": 357.265625,
+            "h": 68,
+            "bottom": 667.1875
+          },
+          {
+            "x": 665.78125,
+            "y": 599.1875,
+            "w": 357.265625,
+            "h": 68,
+            "bottom": 667.1875
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop correct option arrangement",
+      "ok": true,
+      "detail": [
+        {
+          "x": 300.515625,
+          "y": 523.1875,
+          "w": 357.265625,
+          "h": 68,
+          "bottom": 591.1875
+        },
+        {
+          "x": 665.78125,
+          "y": 523.1875,
+          "w": 357.265625,
+          "h": 68,
+          "bottom": 591.1875
+        },
+        {
+          "x": 300.515625,
+          "y": 599.1875,
+          "w": 357.265625,
+          "h": 68,
+          "bottom": 667.1875
+        },
+        {
+          "x": 665.78125,
+          "y": 599.1875,
+          "w": 357.265625,
+          "h": 68,
+          "bottom": 667.1875
+        }
+      ]
+    },
+    {
+      "name": "Q true 10-second timeout",
+      "ok": true
+    },
+    {
+      "name": "Q review 1",
+      "ok": true
+    },
+    {
+      "name": "Q review 2",
+      "ok": true
+    },
+    {
+      "name": "Q review 3",
+      "ok": true
+    },
+    {
+      "name": "Q review 4",
+      "ok": true
+    },
+    {
+      "name": "Q review 5",
+      "ok": true
+    },
+    {
+      "name": "Q review 6",
+      "ok": true
+    },
+    {
+      "name": "Q review 7",
+      "ok": true
+    },
+    {
+      "name": "Q review 8",
+      "ok": true
+    },
+    {
+      "name": "Q review 9",
+      "ok": true
+    },
+    {
+      "name": "Q all 10 exactly 6 true pass",
+      "ok": true
+    },
+    {
+      "name": "Q free new draw",
+      "ok": true
+    },
+    {
+      "name": "desktop P zero operation finish",
+      "ok": true
+    },
+    {
+      "name": "desktop P actual feedback",
+      "ok": true
+    },
+    {
+      "name": "desktop P arbitrary finish",
+      "ok": true
+    },
+    {
+      "name": "desktop C pause hides board",
+      "ok": true
+    },
+    {
+      "name": "desktop C real failure",
+      "ok": true
+    },
+    {
+      "name": "desktop C same board retry",
+      "ok": true
+    },
+    {
+      "name": "desktop C real success",
+      "ok": true
+    },
+    {
+      "name": "desktop N zero NPC",
+      "ok": true
+    },
+    {
+      "name": "desktop N one NPC",
+      "ok": true
+    },
+    {
+      "name": "desktop N two NPC speakers",
+      "ok": true
+    },
+    {
+      "name": "desktop square scene",
+      "ok": true,
+      "detail": {
+        "w": 384.0625,
+        "h": 384.0625
+      }
+    },
+    {
+      "name": "desktop N completes one per click",
+      "ok": true
+    },
+    {
+      "name": "desktop shared preferences",
+      "ok": true
+    },
+    {
+      "name": "desktop mute keeps values",
+      "ok": true
+    },
+    {
+      "name": "desktop dispose removes UI",
+      "ok": true
+    },
+    {
+      "name": "desktop prefs persist on reentry",
+      "ok": true
+    },
+    {
+      "name": "desktop restore defaults",
+      "ok": true
+    },
+    {
+      "name": "portrait roster",
+      "ok": true
+    },
+    {
+      "name": "portrait quiz init",
+      "ok": true
+    },
+    {
+      "name": "portrait all options visible/no overflow",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "options": [
+          {
+            "x": 22,
+            "y": 333.34375,
+            "w": 346,
+            "h": 44,
+            "bottom": 377.34375
+          },
+          {
+            "x": 22,
+            "y": 385.34375,
+            "w": 346,
+            "h": 44,
+            "bottom": 429.34375
+          },
+          {
+            "x": 22,
+            "y": 437.34375,
+            "w": 346,
+            "h": 44,
+            "bottom": 481.34375
+          },
+          {
+            "x": 22,
+            "y": 489.34375,
+            "w": 346,
+            "h": 44,
+            "bottom": 533.34375
+          }
+        ]
+      }
+    },
+    {
+      "name": "portrait correct option arrangement",
+      "ok": true,
+      "detail": [
+        {
+          "x": 22,
+          "y": 333.34375,
+          "w": 346,
+          "h": 44,
+          "bottom": 377.34375
+        },
+        {
+          "x": 22,
+          "y": 385.34375,
+          "w": 346,
+          "h": 44,
+          "bottom": 429.34375
+        },
+        {
+          "x": 22,
+          "y": 437.34375,
+          "w": 346,
+          "h": 44,
+          "bottom": 481.34375
+        },
+        {
+          "x": 22,
+          "y": 489.34375,
+          "w": 346,
+          "h": 44,
+          "bottom": 533.34375
+        }
+      ]
+    },
+    {
+      "name": "portrait P zero operation finish",
+      "ok": true
+    },
+    {
+      "name": "portrait P actual feedback",
+      "ok": true
+    },
+    {
+      "name": "portrait P arbitrary finish",
+      "ok": true
+    },
+    {
+      "name": "portrait C pause hides board",
+      "ok": true
+    },
+    {
+      "name": "portrait C real failure",
+      "ok": true
+    },
+    {
+      "name": "portrait C same board retry",
+      "ok": true
+    },
+    {
+      "name": "portrait C real success",
+      "ok": true
+    },
+    {
+      "name": "portrait N zero NPC",
+      "ok": true
+    },
+    {
+      "name": "portrait N one NPC",
+      "ok": true
+    },
+    {
+      "name": "portrait N two NPC speakers",
+      "ok": true
+    },
+    {
+      "name": "portrait square scene",
+      "ok": true,
+      "detail": {
+        "w": 346,
+        "h": 346
+      }
+    },
+    {
+      "name": "portrait N completes one per click",
+      "ok": true
+    },
+    {
+      "name": "portrait shared preferences",
+      "ok": true
+    },
+    {
+      "name": "portrait mute keeps values",
+      "ok": true
+    },
+    {
+      "name": "portrait dispose removes UI",
+      "ok": true
+    },
+    {
+      "name": "portrait prefs persist on reentry",
+      "ok": true
+    },
+    {
+      "name": "portrait restore defaults",
+      "ok": true
+    },
+    {
+      "name": "landscape roster",
+      "ok": true
+    },
+    {
+      "name": "landscape quiz init",
+      "ok": true
+    },
+    {
+      "name": "landscape all options visible/no overflow",
+      "ok": true,
+      "detail": {
+        "width": 844,
+        "height": 390,
+        "scrollWidth": 844,
+        "options": [
+          {
+            "x": 19,
+            "y": 202.734375,
+            "w": 399,
+            "h": 44,
+            "bottom": 246.734375
+          },
+          {
+            "x": 426,
+            "y": 202.734375,
+            "w": 399,
+            "h": 44,
+            "bottom": 246.734375
+          },
+          {
+            "x": 19,
+            "y": 254.734375,
+            "w": 399,
+            "h": 44,
+            "bottom": 298.734375
+          },
+          {
+            "x": 426,
+            "y": 254.734375,
+            "w": 399,
+            "h": 44,
+            "bottom": 298.734375
+          }
+        ]
+      }
+    },
+    {
+      "name": "landscape correct option arrangement",
+      "ok": true,
+      "detail": [
+        {
+          "x": 19,
+          "y": 202.734375,
+          "w": 399,
+          "h": 44,
+          "bottom": 246.734375
+        },
+        {
+          "x": 426,
+          "y": 202.734375,
+          "w": 399,
+          "h": 44,
+          "bottom": 246.734375
+        },
+        {
+          "x": 19,
+          "y": 254.734375,
+          "w": 399,
+          "h": 44,
+          "bottom": 298.734375
+        },
+        {
+          "x": 426,
+          "y": 254.734375,
+          "w": 399,
+          "h": 44,
+          "bottom": 298.734375
+        }
+      ]
+    },
+    {
+      "name": "landscape P zero operation finish",
+      "ok": true
+    },
+    {
+      "name": "landscape P actual feedback",
+      "ok": true
+    },
+    {
+      "name": "landscape P arbitrary finish",
+      "ok": true
+    },
+    {
+      "name": "landscape C pause hides board",
+      "ok": true
+    },
+    {
+      "name": "landscape C real failure",
+      "ok": true
+    },
+    {
+      "name": "landscape C same board retry",
+      "ok": true
+    },
+    {
+      "name": "landscape C real success",
+      "ok": true
+    },
+    {
+      "name": "landscape N zero NPC",
+      "ok": true
+    },
+    {
+      "name": "landscape N one NPC",
+      "ok": true
+    },
+    {
+      "name": "landscape N two NPC speakers",
+      "ok": true
+    },
+    {
+      "name": "landscape square scene",
+      "ok": true,
+      "detail": {
+        "w": 226.1875,
+        "h": 226.1875
+      }
+    },
+    {
+      "name": "landscape N completes one per click",
+      "ok": true
+    },
+    {
+      "name": "landscape shared preferences",
+      "ok": true
+    },
+    {
+      "name": "landscape mute keeps values",
+      "ok": true
+    },
+    {
+      "name": "landscape dispose removes UI",
+      "ok": true
+    },
+    {
+      "name": "landscape prefs persist on reentry",
+      "ok": true
+    },
+    {
+      "name": "landscape restore defaults",
+      "ok": true
+    },
+    {
+      "name": "no runtime JS exceptions",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "no unexpected HTTP failures",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}
