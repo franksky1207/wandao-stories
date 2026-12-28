@@ -1,5 +1,5 @@
 /**
- * Batch 0 isolated lifecycle host. Core contracts live in each named prototype,
+ * Shared isolated lifecycle host (quiz, challenge, narrative). Core contracts live in each named prototype,
  * not in the outer interface. No storage, progression or player result writes.
  *
  * prototype: { kind, initial(context), reduce(state,action), timed?, canPause? }
@@ -29,6 +29,7 @@ export function createSession({
   if (!prototype || typeof prototype.initial !== 'function' || typeof prototype.reduce !== 'function') {
     throw new TypeError('An explicit prototype contract is required.');
   }
+  if (!['quiz','challenge','narrative'].includes(prototype.kind)) throw new TypeError('關卡類型未列入正式三類契約');
   const metadata = Object.freeze(clone({
     gameplayId: 'prototype-' + prototype.kind,
     versionId: 'batch0-interface',
@@ -123,6 +124,7 @@ export function createSession({
     const previous = state;
     const updated = prototype.reduce(previous, action);
     if (updated === previous) return false;
+    if ((state.kind==='quiz'||state.kind==='challenge')&&updated.status==='complete'&&typeof updated.result?.success!=='boolean')throw new TypeError('結算須由玩法規則提供明確成功或未成功結果');
     state = updated;
     if (state.status === 'complete') {
       // Do not destroy the mount listeners; release resources bound to this round.

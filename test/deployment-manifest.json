@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "1f7fdc17162912c07b07b8b8608b591063c1af1d",
+  "sourceCommit": "c306599877eaaae34a84d628ed9c631563f10d22",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/1f7fdc17162912c07b07b8b8608b591063c1af1d/",
-  "generatedAt": "2026-12-28T09:50:41.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/c306599877eaaae34a84d628ed9c631563f10d22/",
+  "generatedAt": "2026-12-28T13:40:17.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -197,16 +197,17 @@
     "policy": "六首競賽BGM已由使用者正式選定，集中正式音訊工作室；人物演出及配色已獲使用者及外部審查接受。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。"
   },
   "interaction": {
-    "prototypeCount": 11,
-    "interactiveVersions": 20,
-    "versionAcademyPairs": 34,
+    "prototypeCount": 14,
+    "interactiveVersions": 23,
+    "versionAcademyPairs": 40,
     "quizTestAcademies": [
       "01",
       "02"
     ],
-    "formalRoster": 49,
-    "formalInteractiveVersions": 110,
-    "status": "第1批代表原型；非正式關卡題庫或全部適用院驗收"
+    "formalRoster": 71,
+    "formalInteractiveVersions": 158,
+    "formalChallengeCores": 70,
+    "status": "第1R批重構及代表原型；非正式關卡、題庫、全部自然適用院驗收"
   },
   "files": [
     {
@@ -251,8 +252,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 5130,
-      "sha256": "16872f04926769ace0e74cc86717c3d6305067c65b6ad2d2174833e9fdea5689"
+      "bytes": 5181,
+      "sha256": "4fd6f3371d892b1f2367afb750e731464643667d272defe280a2a10c0830c734"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -486,13 +487,23 @@
     },
     {
       "path": "src/interaction/catalogue.json",
-      "bytes": 33374,
-      "sha256": "806b86769bd1e561310c768cbc0f56d4c10196f7fdcd2cdc2493cfee4360075a"
+      "bytes": 116566,
+      "sha256": "d274741804f747c3510b280caad3aeaeffb0214f3ed8140302d7976e6b6d12d2"
+    },
+    {
+      "path": "src/interaction/challenge/batch1-assembly.mjs",
+      "bytes": 59678,
+      "sha256": "5cab79504581402cb3707fdbf2165dc6309d55dc83df3fcc18e57c6dad5c5c8a"
+    },
+    {
+      "path": "src/interaction/challenge/batch1-flow.mjs",
+      "bytes": 40432,
+      "sha256": "f4d6757b6af35231b8dc2ccf19a2c5234ac24824be24e458b9e8a14419eefa52"
     },
     {
       "path": "src/interaction/challenge/batch1-grid.mjs",
-      "bytes": 28824,
-      "sha256": "3534d6e0e653fd25fa10b8426972c0f02057bf5adb1e61229873b6d6c4aa47b2"
+      "bytes": 28817,
+      "sha256": "d1ca339a9cff562969df6edc8964582cf0a2672168733591e2300b35efa17a81"
     },
     {
       "path": "src/interaction/challenge/batch1-realtime.mjs",
@@ -500,19 +511,24 @@
       "sha256": "8f6ead7dbf8329acba5b23ccba517518e3f974b9dd775a82842505aef2a88c0d"
     },
     {
-      "path": "src/interaction/participation/batch1-assembly.mjs",
-      "bytes": 36972,
-      "sha256": "2282c97dcf4f8ffc73892ee5eb4c91a650938a6ee26e16f9a5d3e1d4df1652c7"
+      "path": "src/interaction/challenge/batch1-spatial.mjs",
+      "bytes": 45581,
+      "sha256": "a80ec325e32ec8df8230d7506ffb89249644b99cc910d374bd202d31af8041ea"
     },
     {
-      "path": "src/interaction/participation/batch1-flow.mjs",
-      "bytes": 40940,
-      "sha256": "d2e5a7eb9970cc6bcc437170cafda0bb05c69ee9096c194a660c01595e0e0d5e"
+      "path": "src/interaction/challenge/batch1r-probe.mjs",
+      "bytes": 17480,
+      "sha256": "733ce53f98224e0846abcd02d416ece80f532ff350a79916fb6d43369d91c247"
     },
     {
-      "path": "src/interaction/participation/batch1-spatial.mjs",
-      "bytes": 37581,
-      "sha256": "fc25960eb64c39005d9a9c4c28b1d002f16ed8bdcfe3d0360727c82b498e3a70"
+      "path": "src/interaction/challenge/batch1r-stack.mjs",
+      "bytes": 21061,
+      "sha256": "4b1b35d31e4f7a721841bacdb88f0fb85800dfaf9590dce74593ab0e246f9fce"
+    },
+    {
+      "path": "src/interaction/challenge/batch1r-stealth.mjs",
+      "bytes": 10946,
+      "sha256": "49bde670f8016e1639afa86172fcdc9e791a16c8ef03e31308ba8e7d93d2115f"
     },
     {
       "path": "src/interaction/quiz/batch1-quiz.mjs",
@@ -520,19 +536,29 @@
       "sha256": "fe2ba9cf1ab80362499d492e39509d04f505f3953e6012bfd62e236f5fa2eeef"
     },
     {
+      "path": "src/interaction/registry.mjs",
+      "bytes": 5378,
+      "sha256": "b18632325865648bf7157fe1769c5310fee337695b563c850415a76ad74c30ca"
+    },
+    {
+      "path": "src/interaction/shared/player-guides.mjs",
+      "bytes": 3308,
+      "sha256": "51eeebc9a30447e9ef71ee48d91f7f675b55ea7dc5a3ffdbee475619782ba67b"
+    },
+    {
       "path": "src/interaction/shared/prototypes.mjs",
-      "bytes": 6524,
-      "sha256": "6e04fce94a6e561de04fae6944c4952a316e6915455322b8a573b6fbf8c55f73"
+      "bytes": 6039,
+      "sha256": "93254a2f0ee271c3eb7bc405da6d34d761f65ace2e48bc8c337e5aa19dbb5e81"
     },
     {
       "path": "src/interaction/shared/session.mjs",
-      "bytes": 7744,
-      "sha256": "2aad8283a3adce046ca8886889c7c44502a5a48fe0b16549554d2d7901328424"
+      "bytes": 8116,
+      "sha256": "7b25ad76ed248df5cc252fff805e5d93825d7a0e2af4992545b5be85b32919c3"
     },
     {
       "path": "src/interaction/shared/view.mjs",
-      "bytes": 1987,
-      "sha256": "1e6dbbf4d291efee3a851722b60a8e25c18c78212450d95f89850690cc03af7e"
+      "bytes": 1988,
+      "sha256": "cebaba312475ec5bd41bd8b5a9608b8a6b8097ce39008d4c26b0015a0e79da7e"
     },
     {
       "path": "web/development-center/app.mjs",
@@ -601,23 +627,28 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 10278,
-      "sha256": "f41096d349dded44330dd03810a852e3a8984632a61373a19ea5143645354ebd"
+      "bytes": 10491,
+      "sha256": "e18d6540d22a8804583382945490dbd1f9e82c3c0b0cdd69ca91d00fe2e33dc2"
     },
     {
       "path": "web/development-center/interaction-assembly.css",
-      "bytes": 5594,
-      "sha256": "8dd2c9b6eb62866b9892c1a368929d0b55aafccdba506f5ea06dadc75253f80f"
+      "bytes": 10217,
+      "sha256": "131de3d6bb85c8acccd718fc83488476b7e5c85fb86661a6fa000b969e8e4a02"
     },
     {
       "path": "web/development-center/interaction-flow.css",
-      "bytes": 5705,
-      "sha256": "0d2594368d5fdfdbd6da5dca96a279ee33246f290c7fbca82549fbe350391e2b"
+      "bytes": 7840,
+      "sha256": "9df05260e938ef1a13ad61eda05b176ac64e2b8c1f17813557ea4f3983d97424"
     },
     {
       "path": "web/development-center/interaction-grid.css",
       "bytes": 9477,
       "sha256": "18c6764e759d140e156481fddda4e3ea3a822a67ca72f7643a1037e7c4cb42ec"
+    },
+    {
+      "path": "web/development-center/interaction-probe.css",
+      "bytes": 8343,
+      "sha256": "887b92a430fe25ead735a1a57de6bb54034564509ab300f71fc03b073ee4294d"
     },
     {
       "path": "web/development-center/interaction-realtime.css",
@@ -626,18 +657,28 @@
     },
     {
       "path": "web/development-center/interaction-spatial.css",
-      "bytes": 6603,
-      "sha256": "2a436095e43e92d2168b77d1d56f2f39babf00c6499a91831697d36a63af78c0"
+      "bytes": 7981,
+      "sha256": "f2046e90b4f54d15883d196b8540d06a73ee079273d179438202b8a30a114d01"
+    },
+    {
+      "path": "web/development-center/interaction-stack.css",
+      "bytes": 4352,
+      "sha256": "a623b39f577776193dea06e0952803dad7d6933709b1b14545f781059f26b78a"
+    },
+    {
+      "path": "web/development-center/interaction-stealth.css",
+      "bytes": 5461,
+      "sha256": "cbb7786423f9fdd4aa128ff095edf8552d97faa9e996b41cfa2381108ae14e24"
     },
     {
       "path": "web/development-center/interaction-workshop.css",
-      "bytes": 12892,
-      "sha256": "a7337873204b2257bb66066f0952a4d7004f76bdd03cfac080bbd0cbebf2daca"
+      "bytes": 11147,
+      "sha256": "99130aa39587524ce62849ee4bba4d4a72fa2c39744a665c6fe0e559f4557b33"
     },
     {
       "path": "web/development-center/interaction-workshop.mjs",
-      "bytes": 20360,
-      "sha256": "cf19920471d58936f925981e2010f7ceab7aa89cb09d6a265f0e0d7773950015"
+      "bytes": 18770,
+      "sha256": "fd144b88afd3d8f9bafa2fe830bd3e6abd70b798e21bc7482352b1dae59e8fd3"
     },
     {
       "path": "web/development-center/prototype.mjs",
@@ -646,8 +687,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 5130,
-      "sha256": "16872f04926769ace0e74cc86717c3d6305067c65b6ad2d2174833e9fdea5689"
+      "bytes": 5181,
+      "sha256": "4fd6f3371d892b1f2367afb750e731464643667d272defe280a2a10c0830c734"
     },
     {
       "path": "web/development-center/studio.css",

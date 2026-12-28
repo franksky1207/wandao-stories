@@ -1,0 +1,73 @@
+// Executable descriptor registry: only actual mounted challenge modules belong here.
+// Formal authority is catalogue.json; no offline solver/witness imports.
+import {games as gridGames} from './challenge/batch1-grid.mjs';
+import {games as realtimeGames} from './challenge/batch1-realtime.mjs';
+import {games as flowGames} from './challenge/batch1-flow.mjs';
+import {games as assemblyGames} from './challenge/batch1-assembly.mjs';
+import {games as spatialGames} from './challenge/batch1-spatial.mjs';
+import {games as stealthGames} from './challenge/batch1r-stealth.mjs';
+import {games as stackGames} from './challenge/batch1r-stack.mjs';
+import {games as probeGames} from './challenge/batch1r-probe.mjs';
+import {quizThemes} from './quiz/batch1-quiz.mjs';
+import {legacyPlayerGuides,quizPlayerGuides} from './shared/player-guides.mjs';
+export const games=Object.freeze([...gridGames,...realtimeGames,...flowGames,...assemblyGames,...spatialGames,...stealthGames,...stackGames,...probeGames]);
+export const gameById=new Map(games.map(g=>[g.id,g]));
+export const guideFor=(game,version,theme)=>theme?.playerGuide??version?.playerGuide??legacyPlayerGuides[version?.id+':'+theme?.academyId];
+export const quizGuideFor=academyId=>quizPlayerGuides[academyId];
+const fields=['goal','controls','success','failure'];
+const validGuide=g=>g&&fields.every(k=>typeof g[k]==='string'&&!!g[k].trim());
+const duplicate=list=>new Set(list).size!==list.length;
+export function verifyRegistry(roster){
+ const rows=roster?.playgrounds??[],versions=rows.flatMap(r=>r.versions??[]),rowMap=new Map(rows.map(r=>[r.id,r]));
+ if(roster.schemaVersion!==2||rows.length!==71||versions.length!==158||
+   duplicate(rows.map(r=>r.id))||duplicate(versions.map(v=>v.id))||
+   rows.filter(r=>r.category==='challenge').length!==70||
+   rows.filter(r=>r.category==='quiz').length!==1||rowMap.get('Q')?.category!=='quiz'||
+   Array.from({length:70},(_,i)=>'C'+String(i+1).padStart(2,'0')).some(id=>rowMap.get(id)?.category!=='challenge')||
+   rows.filter(r=>r.exception).map(r=>r.id).sort().join(',')!=='C55,C56,C63'||
+   rows.some(r=>r.category==='quiz'?r.versions.length!==0:!r.versions.length||r.versions.some(v=>!new RegExp('^'+r.id+'-[1-9][0-9]*$').test(v.id)))||
+   rows.some(r=>!Array.isArray(r.applicableAcademies)||duplicate(r.applicableAcademies)||r.applicableAcademies.some(a=>!/^([0-3][0-9]|40)$/.test(a)||a==='00')||(!r.exception&&r.applicableAcademies.length<10)))
+   throw Error('新版正式玩法名冊數量或分類不符');
+ if(duplicate(games.map(g=>g.id)))throw Error('重複可玩核心');
+ const versionPairs=new Set();
+ let implementedVersions=0;
+ for(const g of games){
+   const row=rowMap.get(g.id);
+   if(!row||row.category!=='challenge'||row.name!==g.name||typeof g.mount!=='function'||!g.versions?.length||duplicate(g.versions.map(v=>v.id)))throw Error('已實作核心接線不符 '+g.id);
+   for(const v of g.versions){
+     const rv=row.versions.find(x=>x.id===v.id);
+     if(!rv||rv.name!==v.name||!v.themes?.length||duplicate(v.themes.map(t=>t.academyId)))throw Error('已實作版本接線不符 '+v.id);
+     implementedVersions++;
+     for(const t of v.themes){
+       const key=v.id+':'+t.academyId;
+       if(!(rv.applicableAcademies??row.applicableAcademies).includes(t.academyId)||typeof t.label!=='string'||!validGuide(guideFor(g,v,t))||versionPairs.has(key))throw Error('學院／白話規則接線不符 '+key);
+       versionPairs.add(key);
+     }
+   }
+ }
+ if(duplicate(quizThemes.map(t=>t.academyId))||quizThemes.some(t=>!rowMap.get('Q').applicableAcademies.includes(t.academyId)||!validGuide(quizGuideFor(t.academyId))))throw Error('問答代表題材接線不符');
+ return {coreCount:games.length,implementedVersions,versionAcademyPairs:versionPairs.size,quizAcademies:quizThemes.map(t=>t.academyId),versionPairs:[...versionPairs].sort()};
+}
+export function verifySourceStatus(roster){
+ const verified=verifyRegistry(roster);
+ for(const r of roster.playgrounds){
+   const g=gameById.get(r.id),expected=r.id==='Q'?[...verified.quizAcademies].sort():[...new Set(g?.versions.flatMap(v=>v.themes.map(t=>t.academyId))??[])].sort();
+   if(JSON.stringify(r.implementedAcademies)!==JSON.stringify(expected)||(r.status!=='not-started')!==(expected.length>0))throw Error('正式核心實作狀態不同步 '+r.id);
+   for(const v of r.versions){
+     const expectedV=g?.versions.find(x=>x.id===v.id)?.themes.map(t=>t.academyId).sort()??[];
+     if(JSON.stringify(v.implementedAcademies)!==JSON.stringify(expectedV)||(v.status!=='not-started')!==(expectedV.length>0))throw Error('正式版本實作狀態不同步 '+v.id);
+   }
+ }
+ return verified;
+}
+export function publicCatalogue(roster){
+ const verified=verifyRegistry(roster);
+ return {
+  schemaVersion:roster.schemaVersion,playgrounds:roster.playgrounds.map(r=>{
+   const g=gameById.get(r.id);
+   return {id:r.id,name:r.name,batch:r.batch,stage:r.stage,category:r.category,exception:!!r.exception,
+    status:r.id==='Q'||g?'implemented-representative':'not-started',applicableAcademies:r.applicableAcademies,
+    versions:r.versions.map(v=>{const d=g?.versions.find(x=>x.id===v.id);return {id:v.id,name:v.name,applicableAcademies:v.applicableAcademies??r.applicableAcademies,status:d?'implemented-representative':'not-started',implementedAcademies:d?.themes.map(t=>t.academyId)??[]}})};
+  }),implemented:verified
+ };
+}
