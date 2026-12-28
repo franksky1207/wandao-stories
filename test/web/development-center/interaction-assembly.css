@@ -1,0 +1,41 @@
+/* P04/P05 use a shared crafted exhibit panel; all styles remain under .ig-assembly. */
+.ig-assembly{--ia-ink:#f6e6c5;--ia-muted:#c1c4ce;--ia-line:#9b805c;--ia-dark:#253047;--ia-accent:#efca84;width:100%;min-width:0;color:var(--ia-ink);font-family:inherit;display:grid;gap:9px;margin:0 auto;max-width:1000px}
+.ig-assembly *{box-sizing:border-box}
+.ig-assembly .ia-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:linear-gradient(115deg,#43384c,#243449);border:1px solid #ae8c62;border-radius:15px 15px 5px 5px;box-shadow:inset 0 0 16px #ccb17c14}
+.ig-assembly .ia-header h3{font:700 clamp(1rem,3.1vw,1.35rem)/1.15 inherit;margin:3px 0 0;font-weight:750;color:#ffe9b6;font-size:clamp(1rem,3.1vw,1.35rem);letter-spacing:.04em}
+.ig-assembly .ia-kicker{font-size:.72rem;letter-spacing:.12em;color:#e1c28b;margin:0}
+.ig-assembly .ia-description{font-size:.86rem;line-height:1.45;margin:0;color:inherit;padding:8px 12px;background:#2e374c;border-left:3px solid #c99b64;border-radius:4px}
+.ig-assembly .ia-stage{border:1px solid #aa9470;overflow:hidden;border-radius:15px;background:#202b40 center 58% / cover no-repeat;box-shadow:0 7px 15px #0002}
+.ig-assembly .ia-stage svg{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:16/7;overflow:hidden}
+.ig-assembly .ia-feedback{min-height:2em;line-height:1.35;font-size:.84rem;padding:6px 10px;margin:0;background:linear-gradient(100deg,#554657,#39384c);border:1px solid #96856d;border-radius:7px;color:#fff0c5}
+.ig-assembly .ia-controls{background:#232e44;border-radius:12px;border:1px solid #9c8467;padding:10px;display:grid;gap:10px;min-width:0}
+.ig-assembly .ia-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));gap:8px;min-width:0}
+.ig-assembly .ia-slot{padding:8px;border:1px solid #777483;background:linear-gradient(125deg,#39465b,#283447);border-radius:8px;min-width:0}
+.ig-assembly .ia-slot-heading{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:.78rem;margin-bottom:5px}
+.ig-assembly .ia-slot-heading span{color:#e9cea4;font-size:.7rem;overflow-wrap:anywhere}
+.ig-assembly .ia-parts{display:flex;align-items:stretch;gap:5px;flex-wrap:wrap}
+.ig-assembly button{border:1px solid #9b8a75;background:linear-gradient(145deg,#536079,#333e53);color:#f7e9d2;font:650 .8rem/1.15 inherit;font-size:.81rem;font-weight:650;padding:7px 10px;border-radius:7px;cursor:pointer;min-height:38px;touch-action:manipulation;white-space:normal;transition:box-shadow .12s,border-color .12s,background .12s;color-scheme:dark}
+.ig-assembly button:focus-visible{outline:3px solid #e6b976;outline-offset:2px}
+.ig-assembly button:hover,.ig-assembly button[aria-pressed="true"]{border-color:#f9d68d;box-shadow:inset 0 0 0 1px #eecb8f,0 2px 8px #0002;background:linear-gradient(145deg,#8b7a64,#514657)}
+.ig-assembly button[data-incompatible="true"]{border-style:dashed;opacity:.75}
+.ig-assembly button:disabled{opacity:.5;cursor:default}
+.ig-assembly .ia-part{flex:1 1 69px;padding:5px;display:grid;place-items:center;gap:3px;min-width:0}
+.ig-assembly .ia-sigil{display:grid;place-items:center;width:26px;height:26px;background:radial-gradient(circle,#c8ae7c40,#26364c);border:1px solid #b1a080;border-radius:8px;color:#f6cf83;font:700 1rem serif}
+.ig-assembly .ia-remove{background:#47394c;border-color:#aa7b81;color:#fee2d9;min-height:33px;padding:5px 7px}
+.ig-assembly .ia-toolbar,.ig-assembly .ia-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.ig-assembly .ia-toolbar .ia-primary,.ig-assembly .ia-foot .ia-primary{color:#251f30;background:linear-gradient(150deg,#f8e0ac,#c99a5e);border-color:#edcd91;box-shadow:inset 0 0 0 1px #fff2c8;font-size:.87rem;font-weight:800}
+.ig-assembly .ia-primary{padding:8px 17px}
+.ig-assembly .ia-foot .ia-primary{flex:1;min-height:42px}
+.ig-assembly .ia-range{display:flex;gap:6px;align-items:center;font-size:.78rem;flex:1;min-width:120px}
+.ig-assembly .ia-range input{width:100%;max-width:200px;accent-color:#e9bb77;min-width:50px}
+.ig-assembly .ia-timeline,.ig-assembly .ia-actions{display:grid;gap:6px;min-width:0}
+.ig-assembly .ia-beat{font-size:.75rem;color:#f4d6a4;margin:0;font-weight:650}
+.ig-assembly .ia-track{display:grid;gap:3px}
+.ig-assembly .ia-track strong{font-size:.72rem;color:#b9cad9}
+.ig-assembly .ia-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.ig-assembly .ia-cell{min-width:0;overflow-wrap:anywhere;padding:5px 2px;font-size:.72rem;min-height:41px}
+.ig-assembly .ia-cell[aria-pressed="true"]{background:#6e5f62;border-color:#f6cc82}
+.ig-assembly .ia-action-buttons{display:flex;gap:4px;flex-wrap:wrap}
+.ig-assembly .ia-action{padding:6px 8px;flex:1 1 80px;font-size:.75rem;min-height:33px}
+@media(max-width:640px){.ig-assembly{gap:6px}.ig-assembly .ia-header{padding:7px 9px}.ig-assembly .ia-description{font-size:.77rem;padding:6px 8px}.ig-assembly .ia-controls{padding:6px;gap:7px}.ig-assembly .ia-slots{gap:5px;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}.ig-assembly .ia-slot{padding:6px}.ig-assembly .ia-cells{grid-template-columns:repeat(3,minmax(0,1fr))}.ig-assembly .ia-cell{min-height:34px}.ig-assembly .ia-action{flex-basis:70px;font-size:.71rem}.ig-assembly .ia-part{min-height:39px;flex-basis:52px;font-size:.71rem}.ig-assembly .ia-sigil{width:21px;height:21px;font-size:.85rem}.ig-assembly .ia-feedback{font-size:.76rem;padding:5px 7px}.ig-assembly .ia-toolbar button,.ig-assembly .ia-foot button{min-height:35px}}
+@media(prefers-reduced-motion:reduce){.ig-assembly button{transition:none}}

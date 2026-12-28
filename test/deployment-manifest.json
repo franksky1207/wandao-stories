@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "270bdc01129a6b2a2e56efd4cd8daf06e667b46a",
+  "sourceCommit": "1f7fdc17162912c07b07b8b8608b591063c1af1d",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/270bdc01129a6b2a2e56efd4cd8daf06e667b46a/",
-  "generatedAt": "2026-12-28T09:24:20.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/1f7fdc17162912c07b07b8b8608b591063c1af1d/",
+  "generatedAt": "2026-12-28T09:50:41.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -196,6 +196,18 @@
     "formalMusicTracks": 6,
     "policy": "六首競賽BGM已由使用者正式選定，集中正式音訊工作室；人物演出及配色已獲使用者及外部審查接受。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。"
   },
+  "interaction": {
+    "prototypeCount": 11,
+    "interactiveVersions": 20,
+    "versionAcademyPairs": 34,
+    "quizTestAcademies": [
+      "01",
+      "02"
+    ],
+    "formalRoster": 49,
+    "formalInteractiveVersions": 110,
+    "status": "第1批代表原型；非正式關卡題庫或全部適用院驗收"
+  },
   "files": [
     {
       "path": "assets/battle/battle-index.json",
@@ -239,8 +251,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 4815,
-      "sha256": "39a5209d2674af0692b84584610d2c7517ed36abfbc6bf08c9d91028c049cae8"
+      "bytes": 5130,
+      "sha256": "16872f04926769ace0e74cc86717c3d6305067c65b6ad2d2174833e9fdea5689"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -474,13 +486,43 @@
     },
     {
       "path": "src/interaction/catalogue.json",
-      "bytes": 33154,
-      "sha256": "07efc2d1475d3cf1f8253ec768e506daa4a3d0c9aff38bd9d4c6515c4e4e7885"
+      "bytes": 33374,
+      "sha256": "806b86769bd1e561310c768cbc0f56d4c10196f7fdcd2cdc2493cfee4360075a"
+    },
+    {
+      "path": "src/interaction/challenge/batch1-grid.mjs",
+      "bytes": 28824,
+      "sha256": "3534d6e0e653fd25fa10b8426972c0f02057bf5adb1e61229873b6d6c4aa47b2"
+    },
+    {
+      "path": "src/interaction/challenge/batch1-realtime.mjs",
+      "bytes": 28748,
+      "sha256": "8f6ead7dbf8329acba5b23ccba517518e3f974b9dd775a82842505aef2a88c0d"
+    },
+    {
+      "path": "src/interaction/participation/batch1-assembly.mjs",
+      "bytes": 36972,
+      "sha256": "2282c97dcf4f8ffc73892ee5eb4c91a650938a6ee26e16f9a5d3e1d4df1652c7"
+    },
+    {
+      "path": "src/interaction/participation/batch1-flow.mjs",
+      "bytes": 40940,
+      "sha256": "d2e5a7eb9970cc6bcc437170cafda0bb05c69ee9096c194a660c01595e0e0d5e"
+    },
+    {
+      "path": "src/interaction/participation/batch1-spatial.mjs",
+      "bytes": 37581,
+      "sha256": "fc25960eb64c39005d9a9c4c28b1d002f16ed8bdcfe3d0360727c82b498e3a70"
+    },
+    {
+      "path": "src/interaction/quiz/batch1-quiz.mjs",
+      "bytes": 7111,
+      "sha256": "fe2ba9cf1ab80362499d492e39509d04f505f3953e6012bfd62e236f5fa2eeef"
     },
     {
       "path": "src/interaction/shared/prototypes.mjs",
-      "bytes": 5943,
-      "sha256": "0a7f058c22667d25c9b3b77d4517637b1b9b41c50c8ca4ebfc20cf362c14422c"
+      "bytes": 6524,
+      "sha256": "6e04fce94a6e561de04fae6944c4952a316e6915455322b8a573b6fbf8c55f73"
     },
     {
       "path": "src/interaction/shared/session.mjs",
@@ -559,18 +601,43 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 10014,
-      "sha256": "a19e52006ee23476496d21b28aaca2e22c9180d84f290bfbc24c093f39f8bed5"
+      "bytes": 10278,
+      "sha256": "f41096d349dded44330dd03810a852e3a8984632a61373a19ea5143645354ebd"
+    },
+    {
+      "path": "web/development-center/interaction-assembly.css",
+      "bytes": 5594,
+      "sha256": "8dd2c9b6eb62866b9892c1a368929d0b55aafccdba506f5ea06dadc75253f80f"
+    },
+    {
+      "path": "web/development-center/interaction-flow.css",
+      "bytes": 5705,
+      "sha256": "0d2594368d5fdfdbd6da5dca96a279ee33246f290c7fbca82549fbe350391e2b"
+    },
+    {
+      "path": "web/development-center/interaction-grid.css",
+      "bytes": 9477,
+      "sha256": "18c6764e759d140e156481fddda4e3ea3a822a67ca72f7643a1037e7c4cb42ec"
+    },
+    {
+      "path": "web/development-center/interaction-realtime.css",
+      "bytes": 3574,
+      "sha256": "9552f76587cf58ad2ae39c57caa12fb5da5cc7abf28182ee5acb2d40b298152c"
+    },
+    {
+      "path": "web/development-center/interaction-spatial.css",
+      "bytes": 6603,
+      "sha256": "2a436095e43e92d2168b77d1d56f2f39babf00c6499a91831697d36a63af78c0"
     },
     {
       "path": "web/development-center/interaction-workshop.css",
-      "bytes": 10901,
-      "sha256": "b6f3da29635996db4b100d470b50ea3342ec77c662d9b73c6fa2858036c0847d"
+      "bytes": 12892,
+      "sha256": "a7337873204b2257bb66066f0952a4d7004f76bdd03cfac080bbd0cbebf2daca"
     },
     {
       "path": "web/development-center/interaction-workshop.mjs",
-      "bytes": 14845,
-      "sha256": "9707e6a54fbb66207791b9053d35a4c4ad8fd098a045ac7eafa0b4897e738adc"
+      "bytes": 20360,
+      "sha256": "cf19920471d58936f925981e2010f7ceab7aa89cb09d6a265f0e0d7773950015"
     },
     {
       "path": "web/development-center/prototype.mjs",
@@ -579,8 +646,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 4815,
-      "sha256": "39a5209d2674af0692b84584610d2c7517ed36abfbc6bf08c9d91028c049cae8"
+      "bytes": 5130,
+      "sha256": "16872f04926769ace0e74cc86717c3d6305067c65b6ad2d2174833e9fdea5689"
     },
     {
       "path": "web/development-center/studio.css",
