@@ -1,0 +1,548 @@
+{
+  "match": [
+    {
+      "key": "C03-1:07",
+      "rows": 5,
+      "cols": 5,
+      "queues": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "maxMoves": 2,
+      "initialLegal": 5,
+      "oneMoveWins": 3,
+      "moves": [
+        {
+          "swap": [
+            7,
+            12
+          ],
+          "success": true,
+          "rounds": [
+            {
+              "by": {
+                "A": 6
+              },
+              "removed": 6,
+              "inserted": 0
+            }
+          ]
+        },
+        {
+          "swap": [
+            8,
+            13
+          ],
+          "success": false,
+          "rounds": [
+            {
+              "by": {
+                "A": 3
+              },
+              "removed": 3,
+              "inserted": 0
+            }
+          ]
+        },
+        {
+          "swap": [
+            11,
+            12
+          ],
+          "success": false,
+          "rounds": [
+            {
+              "by": {
+                "A": 5
+              },
+              "removed": 5,
+              "inserted": 0
+            }
+          ]
+        },
+        {
+          "swap": [
+            12,
+            13
+          ],
+          "success": true,
+          "rounds": [
+            {
+              "by": {
+                "A": 7
+              },
+              "removed": 7,
+              "inserted": 0
+            }
+          ]
+        },
+        {
+          "swap": [
+            12,
+            17
+          ],
+          "success": true,
+          "rounds": [
+            {
+              "by": {
+                "A": 6
+              },
+              "removed": 6,
+              "inserted": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "C03-1:21",
+      "rows": 5,
+      "cols": 5,
+      "queues": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "maxMoves": 1,
+      "initialLegal": 4,
+      "oneMoveWins": 4,
+      "moves": [
+        {
+          "swap": [
+            7,
+            12
+          ],
+          "success": true,
+          "rounds": [
+            {
+              "by": {
+                "A": 7
+              },
+              "removed": 7,
+              "inserted": 0
+            }
+          ]
+        },
+        {
+          "swap": [
+            11,
+            12
+          ],
+          "success": true,
+          "rounds": [
+            {
+              "by": {
+                "A": 7
+              },
+              "removed": 7,
+              "inserted": 0
+            }
+          ]
+        },
+        {
+          "swap": [
+            12,
+            13
+          ],
+          "success": true,
+          "rounds": [
+            {
+              "by": {
+                "A": 7
+              },
+              "removed": 7,
+              "inserted": 0
+            }
+          ]
+        },
+        {
+          "swap": [
+            12,
+            17
+          ],
+          "success": true,
+          "rounds": [
+            {
+              "by": {
+                "A": 7
+              },
+              "removed": 7,
+              "inserted": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "C03-2:07",
+      "rows": 4,
+      "cols": 4,
+      "queues": [
+        [],
+        [
+          "A",
+          "A",
+          "A"
+        ],
+        [],
+        []
+      ],
+      "maxMoves": 2,
+      "initialLegal": 3,
+      "oneMoveWins": 1,
+      "moves": [
+        {
+          "swap": [
+            4,
+            8
+          ],
+          "success": false,
+          "rounds": [
+            {
+              "by": {
+                "B": 3
+              },
+              "removed": 3,
+              "inserted": 1
+            }
+          ]
+        },
+        {
+          "swap": [
+            8,
+            9
+          ],
+          "success": true,
+          "rounds": [
+            {
+              "by": {
+                "B": 3
+              },
+              "removed": 3,
+              "inserted": 3
+            },
+            {
+              "by": {
+                "A": 3
+              },
+              "removed": 3,
+              "inserted": 0
+            }
+          ]
+        },
+        {
+          "swap": [
+            10,
+            14
+          ],
+          "success": false,
+          "rounds": [
+            {
+              "by": {
+                "A": 3
+              },
+              "removed": 3,
+              "inserted": 1
+            },
+            {
+              "by": {
+                "B": 3
+              },
+              "removed": 3,
+              "inserted": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "C03-2:21",
+      "rows": 3,
+      "cols": 3,
+      "queues": [
+        [
+          "C"
+        ],
+        [
+          "C"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "maxMoves": 1,
+      "initialLegal": 4,
+      "oneMoveWins": 1,
+      "moves": [
+        {
+          "swap": [
+            1,
+            4
+          ],
+          "success": true,
+          "rounds": [
+            {
+              "by": {
+                "A": 3,
+                "B": 3
+              },
+              "removed": 6,
+              "inserted": 3
+            },
+            {
+              "by": {
+                "C": 3
+              },
+              "removed": 3,
+              "inserted": 0
+            }
+          ]
+        },
+        {
+          "swap": [
+            3,
+            4
+          ],
+          "success": false,
+          "rounds": [
+            {
+              "by": {
+                "B": 3
+              },
+              "removed": 3,
+              "inserted": 1
+            },
+            {
+              "by": {
+                "C": 3
+              },
+              "removed": 3,
+              "inserted": 2
+            }
+          ]
+        },
+        {
+          "swap": [
+            4,
+            5
+          ],
+          "success": false,
+          "rounds": [
+            {
+              "by": {
+                "B": 3
+              },
+              "removed": 3,
+              "inserted": 1
+            },
+            {
+              "by": {
+                "C": 3
+              },
+              "removed": 3,
+              "inserted": 2
+            }
+          ]
+        },
+        {
+          "swap": [
+            4,
+            7
+          ],
+          "success": false,
+          "rounds": [
+            {
+              "by": {
+                "B": 3
+              },
+              "removed": 3,
+              "inserted": 3
+            },
+            {
+              "by": {
+                "C": 3
+              },
+              "removed": 3,
+              "inserted": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "key": "C24-1:04",
+      "groups": [
+        [
+          "H2",
+          "H2",
+          "V2"
+        ],
+        [
+          "H4",
+          "S",
+          "L"
+        ]
+      ],
+      "initialBoard": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "quota": 3,
+      "uniqueFirstRoundBoundaryStates": 977,
+      "firstRoundEarlyWins": 0,
+      "firstRoundFailureStates": 0,
+      "firstRoundEnumeratedStates": 1438,
+      "selectedBoundaryStates": 200,
+      "continuationWin": 196,
+      "continuationImpossible": 4,
+      "continuationUnknown": 0,
+      "visitedContinuationMemo": 1613,
+      "budgetLimit": 350000,
+      "sampleMethod": "evenly spaced deterministic sample; do not interpret as probability"
+    },
+    {
+      "key": "C24-1:05",
+      "groups": [
+        [
+          "O",
+          "O",
+          "O"
+        ],
+        [
+          "H6",
+          "V4",
+          "V4"
+        ],
+        [
+          "V2",
+          "V2",
+          "H6"
+        ]
+      ],
+      "initialBoard": [],
+      "quota": 4,
+      "uniqueFirstRoundBoundaryStates": 956,
+      "firstRoundEarlyWins": 0,
+      "firstRoundFailureStates": 0,
+      "firstRoundEnumeratedStates": 1716,
+      "selectedBoundaryStates": 50,
+      "continuationWin": 46,
+      "continuationImpossible": 4,
+      "continuationUnknown": 0,
+      "visitedContinuationMemo": 318,
+      "budgetLimit": 350000,
+      "sampleMethod": "evenly spaced deterministic sample; do not interpret as probability"
+    },
+    {
+      "key": "C24-2:39",
+      "groups": [
+        [
+          "V2",
+          "O",
+          "S"
+        ],
+        [
+          "S",
+          "S",
+          "S"
+        ]
+      ],
+      "initialBoard": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        10,
+        14
+      ],
+      "requirements": [
+        {
+          "rowsMin": 2
+        },
+        {
+          "colsMin": 1
+        }
+      ],
+      "uniqueFirstRoundBoundaryStates": 233,
+      "firstRoundEarlyWins": 0,
+      "firstRoundFailureStates": 370,
+      "firstRoundEnumeratedStates": 806,
+      "selectedBoundaryStates": 200,
+      "continuationWin": 200,
+      "continuationImpossible": 0,
+      "continuationUnknown": 0,
+      "visitedContinuationMemo": 1432,
+      "budgetLimit": 350000,
+      "sampleMethod": "evenly spaced deterministic sample; do not interpret as probability"
+    },
+    {
+      "key": "C24-2:04",
+      "groups": [
+        [
+          "H2",
+          "V2",
+          "S"
+        ],
+        [
+          "S",
+          "S",
+          "S"
+        ]
+      ],
+      "initialBoard": [
+        15,
+        16,
+        17,
+        20,
+        26,
+        32,
+        24,
+        25,
+        27,
+        29,
+        4,
+        10,
+        22,
+        34
+      ],
+      "requirements": [
+        {
+          "pair": [
+            2,
+            2
+          ]
+        },
+        {
+          "pair": [
+            4,
+            4
+          ]
+        }
+      ],
+      "uniqueFirstRoundBoundaryStates": 1,
+      "firstRoundEarlyWins": 0,
+      "firstRoundFailureStates": 1700,
+      "firstRoundEnumeratedStates": 2234,
+      "selectedBoundaryStates": 1,
+      "continuationWin": 1,
+      "continuationImpossible": 0,
+      "continuationUnknown": 0,
+      "visitedContinuationMemo": 597,
+      "budgetLimit": 350000,
+      "sampleMethod": "all unique boundary states"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+import {fixture,legalSwaps,resolveSwap} from '/tmp/wandao/src/interaction/challenge/batch3-b.mjs';
+import {getFixture as f22} from '/tmp/wandao/src/interaction/challenge/batch4a-c.mjs';
+const cases=[];
+for(let key of ['C03-1:07','C03-1:21','C03-2:07','C03-2:21']){let f=fixture(key),valid=legalSwaps(f,f.initial);let res=valid.map(([i,j])=>{let r=resolveSwap(f,f.initial,f.queues,i,j);return {i,j,achieved:r.achieved,phases:r.rounds.map(z=>z.by)}});cases.push({key,firstLegal:valid.length,firstWin:res.filter(x=>x.achieved).length,res})}
+let f=f22('C22-2:09'),valid=[],invalid=[];for(let bits=0;bits<2**f.batches.length;bits++){let s=[0,0],hist=[],ok=true;for(let i=0;i<f.batches.length;i++){let side=(bits>>i)&1;let before=s.slice();s[side]+=f.batches[i];if(s[side]>f.capacity[side]){ok=false;break;}s=s.map((q,k)=>Math.max(0,q-f.consume[k]));hist.push({side,stock:s.slice(),before});if(Math.abs(s[0]-s[1])>f.maxDiff){ok=false;break;}}if(s.some((q,k)=>q<f.finalMin[k]))ok=false;(ok?valid:invalid).push(hist)}
+console.log(JSON.stringify({cases,prefix:{batches:f.batches,valid:valid.length,invalid:invalid.length,greedyPath:valid.filter(seq=>seq.every(r=>r.before[r.side]<=r.before[1-r.side])).length}},null,2))
