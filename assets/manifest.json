@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2063,
-      "fileCount": 3537,
-      "bytes": 332448979,
+      "logicalCount": 2066,
+      "fileCount": 3540,
+      "bytes": 334141699,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 84,
-      "panoramaDerivedBytes": 41181818
+      "panoramaDerivedFileCount": 87,
+      "panoramaDerivedBytes": 42874538
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2202,
-      "fileCount": 3677,
-      "bytes": 376473261
+      "logicalCount": 2205,
+      "fileCount": 3680,
+      "bytes": 378165981
     }
   },
   "items": [
@@ -143008,6 +143008,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/06/README.md",
         "note": "原藍瓦小亭、透孔古白石、深綠水池、化石及漂木保留，左右延展古海岸且頂天空連續。"
+      }
+    },
+    {
+      "id": "bg-15-01-pano",
+      "type": "background-panorama",
+      "name": "兔耳峽棚・環景衍生",
+      "path": "assets/backgrounds/15/15-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 567824,
+      "sha256": "66fe0c63b8e5b662e6c1c90cf66de652d49f543c3a86f2b6deaa399ac567b7c4",
+      "derivedFrom": "bg-15-01",
+      "originalSha256": "fcc31e3e2e0c1a918f8b6ef7f4ca6a4378c9a4b226a3430accfbda13994943da",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/15/15-01.webp",
+        "report": "assets/backgrounds/15/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/15/README.md",
+        "note": "白石青紋倒鉤峭壁、巨鉤遠景、木質學習桌和三角遮陽棚保持；海谷與木欄延伸連續。"
+      }
+    },
+    {
+      "id": "bg-15-02-pano",
+      "type": "background-panorama",
+      "name": "六十窗塔下・環景衍生",
+      "path": "assets/backgrounds/15/15-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 523110,
+      "sha256": "1c196ab76fd27550bad95412324a555dd044242ee217f98f3bb9e644013b4694",
+      "derivedFrom": "bg-15-02",
+      "originalSha256": "a92312c4dd6a405796ece2be1890b557872d9c324e4173ecbe50b1eeefeed404",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/15/15-02.webp",
+        "report": "assets/backgrounds/15/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/15/README.md",
+        "note": "黑色高塔白扇雕飾、紫色瓦屋、象牙弧形屋簷與花窗保留；仰視可見同一高塔。"
+      }
+    },
+    {
+      "id": "bg-15-03-pano",
+      "type": "background-panorama",
+      "name": "瓷弧溪畔・環景衍生",
+      "path": "assets/backgrounds/15/15-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 601786,
+      "sha256": "991a120f2a44b1fb39f72d56ae7a32869a443b97da1b59570bd61f98e6976d2a",
+      "derivedFrom": "bg-15-03",
+      "originalSha256": "0316073afce5711de9bafbe118c4740c167e5df01df010cd72c21dc9f4b0346e",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/15/15-03.webp",
+        "report": "assets/backgrounds/15/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/15/README.md",
+        "note": "巨白色月牙鉤岩、玉紋、溪瀑、粉花林及木架保留，視角轉動仍連續。"
       }
     }
   ],
