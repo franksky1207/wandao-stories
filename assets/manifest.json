@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2036,
-      "fileCount": 3510,
-      "bytes": 319384779,
+      "logicalCount": 2039,
+      "fileCount": 3513,
+      "bytes": 320814713,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 57,
-      "panoramaDerivedBytes": 28117618
+      "panoramaDerivedFileCount": 60,
+      "panoramaDerivedBytes": 29547552
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2175,
-      "fileCount": 3650,
-      "bytes": 363409061
+      "logicalCount": 2178,
+      "fileCount": 3653,
+      "bytes": 364838995
     }
   },
   "items": [
@@ -142117,6 +142117,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/11/README.md",
         "note": "暮色、紫色礦泉與紅褐岩層保留，左右水盆與仰天空有效連續；寬角岩層有弧曲感，尚可接受。"
+      }
+    },
+    {
+      "id": "bg-18-01-pano",
+      "type": "background-panorama",
+      "name": "白冠草海・環景衍生",
+      "path": "assets/backgrounds/18/18-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 428578,
+      "sha256": "33e32a57593c4143587846080c33e5d7d5f68ca0c452243db26e420082874062",
+      "derivedFrom": "bg-18-01",
+      "originalSha256": "d185749980b33a773fe742873a5107cf22f81f8f2f1e7637133d78a223ce7420",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/18/18-01.webp",
+        "report": "assets/backgrounds/18/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/18/README.md",
+        "note": "巨齒白冠岩拱、遠方白冠丘、銅金環臺與石室完整，左右白岩斜坡、石徑與高天仰視連續；B為角密度限制。"
+      }
+    },
+    {
+      "id": "bg-18-02-pano",
+      "type": "background-panorama",
+      "name": "腳掌湖・最後一步茶岸・環景衍生",
+      "path": "assets/backgrounds/18/18-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 436620,
+      "sha256": "a9d6757c77f0dec8b724cafb4c52fe3b2e491458a5057ab84a9a9713c366476c",
+      "derivedFrom": "bg-18-02",
+      "originalSha256": "220e4bdca1a8b9beb8180fb5be9fbe6c1f03ff2f535bc21ea092b8d15d4ad1d5",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/18/18-02.webp",
+        "report": "assets/backgrounds/18/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/18/README.md",
+        "note": "巨人足跡、足型綠湖與五趾池、紅白層岩、石桌田舍保留，側向村屋及崖壁天空無缺。B為地標比例與細節些微變更。"
+      }
+    },
+    {
+      "id": "bg-18-03-pano",
+      "type": "background-panorama",
+      "name": "神喝剩的那條街・環景衍生",
+      "path": "assets/backgrounds/18/18-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 564736,
+      "sha256": "221b22bcb397163739dcd30c1a49113fbdc622593e4db8fe9de2c7abbe5e4018",
+      "derivedFrom": "bg-18-03",
+      "originalSha256": "efc337906f89812e383df80b56a5eb9a8eb42dfc5c863bd2f8b3eff790ba5236",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/18/18-03.webp",
+        "report": "assets/backgrounds/18/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/18/README.md",
+        "note": "巨匙狀遠岩、碗形白岩坑湖、銅紅遮簷與石巷、夕陽完整保留；相連的側巷屋舍及天空無缺。B為角密度與少量構圖偏移。"
       }
     }
   ],
