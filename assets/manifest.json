@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2042,
-      "fileCount": 3516,
-      "bytes": 322270745,
+      "logicalCount": 2045,
+      "fileCount": 3519,
+      "bytes": 323638787,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 63,
-      "panoramaDerivedBytes": 31003584
+      "panoramaDerivedFileCount": 66,
+      "panoramaDerivedBytes": 32371626
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2181,
-      "fileCount": 3656,
-      "bytes": 366295027
+      "logicalCount": 2184,
+      "fileCount": 3659,
+      "bytes": 367663069
     }
   },
   "items": [
@@ -142315,6 +142315,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/26/README.md",
         "note": "原暖黃半窗水碟、主前盆、右青湖與植栽保留，左岸樹根與碟坡、右開湖、仰角樹冠天空均有效，無黑角重複地標；廣角中心細節較軟，B。"
+      }
+    },
+    {
+      "id": "bg-29-01-pano",
+      "type": "background-panorama",
+      "name": "百舌曬場・環景衍生",
+      "path": "assets/backgrounds/29/29-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 461800,
+      "sha256": "0355488b5747292041bef15ca1aa698a0abdb03d8aa4528b4bc8b806b85d200a",
+      "derivedFrom": "bg-29-01",
+      "originalSha256": "6ee3237c535d3bac028153ba43b3ea8138213f739701b2dc05ecea58eecab3b5",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/29/29-01.webp",
+        "report": "assets/backgrounds/29/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/29/README.md",
+        "note": "原紅砂岩直立白石片、狹洞、木架平台及廊柱均保留，左右峭壁/廊道延伸連續；仰角為原山峽天空，組合角連續無空白。"
+      }
+    },
+    {
+      "id": "bg-29-02-pano",
+      "type": "background-panorama",
+      "name": "翻牌街市・環景衍生",
+      "path": "assets/backgrounds/29/29-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 568798,
+      "sha256": "068a3f49617b43519444d1139e514f6855527e68f2f850c6740756c821e2ebb7",
+      "derivedFrom": "bg-29-02",
+      "originalSha256": "081bef21cce424570c46821cb5ee89f3c93814a10a618670a1868be757344c5b",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/29/29-02.webp",
+        "report": "assets/backgrounds/29/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/29/README.md",
+        "note": "原紅白石街、圓拱窗、空木招框、階道水渠及遠拱橋連續保留，左右新街巷與上方屋簷方向一致、無文字或斷層。"
+      }
+    },
+    {
+      "id": "bg-29-03-pano",
+      "type": "background-panorama",
+      "name": "白鹽郵岸・環景衍生",
+      "path": "assets/backgrounds/29/29-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 337444,
+      "sha256": "a1ddf04f5c7477d0da1cba7533f46db3e11e3723f1fe9b25bc82b7ace15db274",
+      "derivedFrom": "bg-29-03",
+      "originalSha256": "dc154eae9082a9e7f3fe7c462ac6b0807e69ee3261d1b0bf2868272bab914450",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/29/29-03.webp",
+        "report": "assets/backgrounds/29/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/29/README.md",
+        "note": "鹽白平原、木架及右側棚架、紅岩山脈及原藍天維持；左右地貌接續，上仰雲紋稍有球面變形，視覺仍完整可用。"
       }
     }
   ],
