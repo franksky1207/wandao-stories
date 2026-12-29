@@ -1,0 +1,679 @@
+{
+  "summary": {
+    "pairCount": 94,
+    "versionCount": 47,
+    "coreCount": 23,
+    "distribution": {
+      "pairs": {
+        "funBefore": {
+          "A": 67,
+          "B": 25,
+          "C": 2,
+          "D": 0
+        },
+        "funAfter": {
+          "A": 70,
+          "B": 24,
+          "C": 0,
+          "D": 0
+        },
+        "uxBefore": {
+          "A": 46,
+          "B": 42,
+          "C": 6,
+          "D": 0
+        },
+        "uxAfter": {
+          "A": 48,
+          "B": 46,
+          "C": 0,
+          "D": 0
+        }
+      },
+      "versions": {
+        "funBefore": {
+          "A": 30,
+          "B": 16,
+          "C": 1,
+          "D": 0
+        },
+        "funAfter": {
+          "A": 31,
+          "B": 16,
+          "C": 0,
+          "D": 0
+        },
+        "uxBefore": {
+          "A": 23,
+          "B": 21,
+          "C": 3,
+          "D": 0
+        },
+        "uxAfter": {
+          "A": 24,
+          "B": 23,
+          "C": 0,
+          "D": 0
+        }
+      },
+      "cores": {
+        "funBefore": {
+          "A": 6,
+          "B": 16,
+          "C": 1,
+          "D": 0
+        },
+        "funAfter": {
+          "A": 7,
+          "B": 16,
+          "C": 0,
+          "D": 0
+        },
+        "uxBefore": {
+          "A": 9,
+          "B": 11,
+          "C": 3,
+          "D": 0
+        },
+        "uxAfter": {
+          "A": 9,
+          "B": 14,
+          "C": 0,
+          "D": 0
+        }
+      }
+    },
+    "directChanged": {
+      "pairs": [
+        "C52-2:06",
+        "C52-2:21",
+        "C58-1:20",
+        "C61-1:05",
+        "C61-1:23",
+        "C61-2:20",
+        "C61-2:22",
+        "C65-1:33",
+        "C65-1:36"
+      ],
+      "funPairs": [
+        "C52-2:06",
+        "C52-2:21",
+        "C58-1:20"
+      ],
+      "uxPairs": [
+        "C52-2:06",
+        "C52-2:21",
+        "C61-1:05",
+        "C61-1:23",
+        "C61-2:20",
+        "C61-2:22",
+        "C65-1:33",
+        "C65-1:36"
+      ]
+    }
+  },
+  "versions": [
+    {
+      "version": "C48-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C48-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C49-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C49-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C50-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C50-2",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C51-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C51-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C52-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C52-2",
+      "pairs": 2,
+      "funBefore": "C",
+      "funAfter": "A",
+      "uxBefore": "C",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C53-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C53-2",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C54-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C54-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C55-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C55-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C56-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C56-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C57-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C57-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C57-3",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C58-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C58-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C59-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C59-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C60-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C60-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C61-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "C",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C61-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C62-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C62-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C63-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C63-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C64-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C64-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C65-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "C",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C65-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C66-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C66-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C67-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C67-2",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C68-1",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C68-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C69-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C69-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "version": "C70-1",
+      "pairs": 2,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "version": "C70-2",
+      "pairs": 2,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    }
+  ],
+  "cores": [
+    {
+      "core": "C48",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "core": "C49",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "core": "C50",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "core": "C51",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C52",
+      "pairs": 4,
+      "funBefore": "C",
+      "funAfter": "A",
+      "uxBefore": "C",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C53",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C54",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C55",
+      "pairs": 4,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "core": "C56",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "core": "C57",
+      "pairs": 6,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C58",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C59",
+      "pairs": 4,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C60",
+      "pairs": 4,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C61",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "C",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C62",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C63",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "core": "C64",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "core": "C65",
+      "pairs": 4,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "C",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C66",
+      "pairs": 4,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C67",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    },
+    {
+      "core": "C68",
+      "pairs": 4,
+      "funBefore": "A",
+      "funAfter": "A",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C69",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "B",
+      "uxAfter": "B"
+    },
+    {
+      "core": "C70",
+      "pairs": 4,
+      "funBefore": "B",
+      "funAfter": "B",
+      "uxBefore": "A",
+      "uxAfter": "A"
+    }
+  ]
+}

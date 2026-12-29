@@ -1,0 +1,383 @@
+{
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "key": "C41-2:21",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": false,
+      "boardPixels": [
+        738,
+        437.625
+      ],
+      "reject": "下層被覆蓋，操作不可用；權威拒絕另由單元驗證",
+      "feedback": "成功！必要相鄰接觸形成保護層，頂窗與原紋可見條件皆符合。",
+      "stack": [
+        "M",
+        "W"
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C41-2:27",
+      "viewport": "desktop",
+      "actualSuccess": true,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": false,
+      "boardPixels": [
+        738,
+        481.625
+      ],
+      "reject": "下層被覆蓋，操作不可用；權威拒絕另由單元驗證",
+      "feedback": "成功！必要相鄰接觸形成保護層，頂窗與原紋可見條件皆符合。",
+      "stack": [
+        "M",
+        "N",
+        "W"
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C41-1:02",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": true,
+      "boardPixels": [
+        738,
+        293.0625
+      ],
+      "reject": null,
+      "feedback": "尚未達成：A 區。可調整透片、順序或翻面，再檢查。",
+      "stack": [
+        "Y",
+        "X",
+        "Z"
+      ],
+      "flipped": {
+        "X": false,
+        "Y": false,
+        "Z": false,
+        "W": false
+      },
+      "sameRetry": true
+    },
+    {
+      "key": "C41-1:40",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": true,
+      "boardPixels": [
+        738,
+        281.25
+      ],
+      "reject": null,
+      "feedback": "尚未達成：A 區。可調整透片、順序或翻面，再檢查。",
+      "stack": [
+        "Y",
+        "X",
+        "Z"
+      ],
+      "flipped": {
+        "X": false,
+        "Y": false,
+        "Z": false,
+        "W": false
+      },
+      "sameRetry": true
+    },
+    {
+      "key": "C41-2:21",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": true,
+      "boardPixels": [
+        738,
+        437.625
+      ],
+      "reject": null,
+      "feedback": "未達成：base→M 缺少 A、C 接觸；頂面尚未放窗片；B 原紋透過率不足。可以重新剝離及成層。",
+      "stack": [
+        "W",
+        "M",
+        "O"
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C41-2:27",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": true,
+      "boardPixels": [
+        738,
+        481.625
+      ],
+      "reject": null,
+      "feedback": "未達成：base→M 缺少 A、B 接觸；M→N 缺少 B 接觸；頂面尚未放窗片；D 原紋透過率不足。可以重新剝離及成層。",
+      "stack": [
+        "N",
+        "P",
+        "M"
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C41-3:05",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "actualTerminalFailure": true,
+      "actualAdjustableCounterexample": false,
+      "boardPixels": [
+        738,
+        141
+      ],
+      "reject": null,
+      "feedback": "失敗：D 保護原紋被壓頭實際覆寫／刮除，免費重試。",
+      "marks": [
+        [
+          "",
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "X",
+          1
+        ]
+      ],
+      "history": [
+        {
+          "tool": "X",
+          "depth": 1,
+          "hit": [
+            1,
+            2,
+            3
+          ],
+          "old": [
+            [
+              1,
+              "",
+              0
+            ],
+            [
+              2,
+              "",
+              0
+            ],
+            [
+              3,
+              "原",
+              1
+            ]
+          ],
+          "marks": [
+            [
+              "",
+              0
+            ],
+            [
+              "X",
+              1
+            ],
+            [
+              "X",
+              1
+            ],
+            [
+              "X",
+              1
+            ]
+          ]
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C41-3:39",
+      "viewport": "desktop",
+      "actualSuccess": false,
+      "actualTerminalFailure": true,
+      "actualAdjustableCounterexample": false,
+      "boardPixels": [
+        738,
+        242
+      ],
+      "reject": null,
+      "feedback": "失敗：C、F 保護原紋被壓頭實際覆寫／刮除，免費重試。",
+      "marks": [
+        [
+          "",
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "",
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "X",
+          1
+        ]
+      ],
+      "history": [
+        {
+          "tool": "X",
+          "depth": 1,
+          "hit": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "old": [
+            [
+              1,
+              "",
+              0
+            ],
+            [
+              2,
+              "原",
+              2
+            ],
+            [
+              4,
+              "",
+              0
+            ],
+            [
+              5,
+              "原",
+              1
+            ]
+          ],
+          "marks": [
+            [
+              "",
+              0
+            ],
+            [
+              "X",
+              1
+            ],
+            [
+              "X",
+              1
+            ],
+            [
+              "",
+              0
+            ],
+            [
+              "X",
+              1
+            ],
+            [
+              "X",
+              1
+            ]
+          ]
+        }
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C41-2:21",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": false,
+      "boardPixels": [
+        352,
+        226.625
+      ],
+      "reject": "下層被覆蓋，操作不可用；權威拒絕另由單元驗證",
+      "feedback": "成功！必要相鄰接觸形成保護層，頂窗與原紋可見條件皆符合。",
+      "stack": [
+        "M",
+        "W"
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C41-2:27",
+      "viewport": "portrait",
+      "actualSuccess": true,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": false,
+      "boardPixels": [
+        352,
+        270.625
+      ],
+      "reject": "下層被覆蓋，操作不可用；權威拒絕另由單元驗證",
+      "feedback": "成功！必要相鄰接觸形成保護層，頂窗與原紋可見條件皆符合。",
+      "stack": [
+        "M",
+        "N",
+        "W"
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C41-2:21",
+      "viewport": "landscape",
+      "actualSuccess": true,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": false,
+      "boardPixels": [
+        384.203125,
+        418.625
+      ],
+      "reject": "下層被覆蓋，操作不可用；權威拒絕另由單元驗證",
+      "feedback": "成功！必要相鄰接觸形成保護層，頂窗與原紋可見條件皆符合。",
+      "stack": [
+        "M",
+        "W"
+      ],
+      "sameRetry": true
+    },
+    {
+      "key": "C41-2:27",
+      "viewport": "landscape",
+      "actualSuccess": true,
+      "actualTerminalFailure": false,
+      "actualAdjustableCounterexample": false,
+      "boardPixels": [
+        384.203125,
+        462.625
+      ],
+      "reject": "下層被覆蓋，操作不可用；權威拒絕另由單元驗證",
+      "feedback": "成功！必要相鄰接觸形成保護層，頂窗與原紋可見條件皆符合。",
+      "stack": [
+        "M",
+        "N",
+        "W"
+      ],
+      "sameRetry": true
+    }
+  ],
+  "errors": []
+}

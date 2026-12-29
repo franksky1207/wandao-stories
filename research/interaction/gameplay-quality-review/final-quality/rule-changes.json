@@ -1,0 +1,30 @@
+[
+  {
+    "version": "C39-3",
+    "reason": "移除:08 480狀態中的冗餘額，:33仍有有效約束",
+    "authority": "catalogue.json",
+    "fixtures": [
+      "C39-3:08"
+    ],
+    "verification": "independent/ab-analysis.json"
+  },
+  {
+    "version": "C45-1",
+    "reason": "增加有意義表面片與安全線速度取捨",
+    "authority": "catalogue.json",
+    "fixtures": [
+      "C45-1:20"
+    ],
+    "verification": "independent/ab-analysis.json"
+  },
+  {
+    "version": "C52-2",
+    "reason": "無操作價值的固定等待改成邏輯事件時間",
+    "authority": "catalogue.json",
+    "fixtures": [
+      "C52-2:06",
+      "C52-2:21"
+    ],
+    "verification": "independent/c-analysis.json"
+  }
+]

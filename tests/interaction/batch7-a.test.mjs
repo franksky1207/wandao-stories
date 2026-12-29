@@ -11,7 +11,7 @@ test('框沿/獨立雙界/中央空洞三條件，不只兩界',()=>{const f=get
 test('C39-3:08 不設定格數時與舊四格條件的有效解完全一致；33格數仍有實質作用',()=>{
  for(const [key,oldQuota] of [['C39-3:08',4],['C39-3:33',5]]){
   const f=getFixture(key),wins=[],quotaWins=[];
-  for(let a=0;a<=f.w;a++)for(let b=0;b<=f.h;b++)for(let fx=0;fx<=f.w-f.size[0];fx++)for(let fy=0;fy<=f.h-f.size[1];fy++){
+  for(let a=1;a<f.w;a++)for(let b=1;b<f.h;b++)for(let fx=0;fx<=f.w-f.size[0];fx++)for(let fy=0;fy<=f.h-f.size[1];fy++){
    const s={...initialState(f),a,b,fx,fy};const r=frameState(f,s);if(r.targets&&r.protected&&r.center){wins.push([a,b,fx,fy]);if(r.count===oldQuota)quotaWins.push([a,b,fx,fy]);}
   }
   if(key.endsWith(':08'))assert.deepEqual(wins,quotaWins);

@@ -1,5 +1,7 @@
 # 萬道學園
 
+**關卡玩法現行階段：** 70挑戰核心／158版本／310代表題材與三類關卡比例不變；[最終趣味性及UI／UX專項](research/interaction/gameplay-quality-review/final-quality/README.md)記錄本次改善、獨立複核、發布及實玩待裁決狀態，未開始正式關卡量產。
+
 **第2～9批工程驗收完成（2026-12-29）：** 70／70挑戰核心、158／158版、310組代表題材，Q另2院與隔離劇情。新增270題材技術A270、體驗A140/B130/C0/D0，原40題材直接承接。詳[連續施工清冊](research/interaction/continuous/README.md)、[最終工程報告](research/interaction/continuous/final-report.md)。工程整合後已統一發布（來源7442b2b）；待外部複核與使用者遊玩裁決，未啟動第10、11批。
 
 

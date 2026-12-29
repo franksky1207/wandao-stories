@@ -1,0 +1,264 @@
+[
+  {
+    "id": "F01",
+    "type": "趣味／配置",
+    "core": "C20",
+    "versions": [
+      "C20-1"
+    ],
+    "pairs": [
+      "C20-1:22"
+    ],
+    "problem": "原最短5拍，配置未顯出長身、食序取捨",
+    "improvement": "13拍與15拍兩條真路，貪快3/5後碰撞，入門保留",
+    "treatment": "不改規則，配置深化",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "F02",
+    "type": "趣味／理解",
+    "core": "C39",
+    "versions": [
+      "C39-3"
+    ],
+    "pairs": [
+      "C39-3:08"
+    ],
+    "problem": ":08 格數冗餘，同時條件負擔",
+    "improvement": "480狀態舊新各唯一勝，:33保留獨立有效quota",
+    "treatment": "規則可選",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "F03",
+    "type": "趣味／深度",
+    "core": "C45",
+    "versions": [
+      "C45-1"
+    ],
+    "pairs": [
+      "C45-1:20"
+    ],
+    "problem": "原單石只有一種有效初速，少選擇",
+    "improvement": "18組3勝，兩材質策略，停點相同但安全線判勝負不同",
+    "treatment": "規則局部擴充",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "F04",
+    "type": "趣味／空等",
+    "core": "C52",
+    "versions": [
+      "C52-2"
+    ],
+    "pairs": [
+      "C52-2:06",
+      "C52-2:21"
+    ],
+    "problem": "三或四次固定5秒空等，無判斷",
+    "improvement": "送件或主動等到到件才走虛擬時計，保留共享槽與截止；真勝敗",
+    "treatment": "規則時間契約",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "F05",
+    "type": "趣味／觀察",
+    "core": "C58",
+    "versions": [
+      "C58-1"
+    ],
+    "pairs": [
+      "C58-1:20"
+    ],
+    "problem": "遮板都只藏未改物，側記錄非必要",
+    "improvement": "將一改材質移到遮住F，實際需要觀察，仍3差異",
+    "treatment": "不改規則，配置深化",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U01",
+    "type": "UX／回饋",
+    "core": "C18",
+    "versions": [
+      "C18-1",
+      "C18-2"
+    ],
+    "pairs": [
+      "C18-1:28",
+      "C18-1:37",
+      "C18-2:05",
+      "C18-2:28"
+    ],
+    "problem": "倒數或開始後仍說先看譜再開始",
+    "improvement": "真階段提示且不逐幀重報",
+    "treatment": "介面",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U02",
+    "type": "UX／預覽",
+    "core": "C19",
+    "versions": [
+      "C19-1",
+      "C19-2",
+      "C19-3"
+    ],
+    "pairs": [
+      "C19-1:06",
+      "C19-1:36",
+      "C19-2:06",
+      "C19-2:36",
+      "C19-3:06",
+      "C19-3:36"
+    ],
+    "problem": "供件只用色／淡化",
+    "improvement": "編號＋當前、下一、已用等真狀態",
+    "treatment": "介面",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U03",
+    "type": "UX／操作",
+    "core": "C24",
+    "versions": [
+      "C24-1",
+      "C24-2"
+    ],
+    "pairs": [
+      "C24-1:04",
+      "C24-1:05",
+      "C24-2:04",
+      "C24-2:39"
+    ],
+    "problem": "觸控無悬停預覽",
+    "improvement": "按住/移動實際合法影子，取消不提交",
+    "treatment": "介面",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U04",
+    "type": "UX／預覽殘留",
+    "core": "C26",
+    "versions": [
+      "C26-1",
+      "C26-2"
+    ],
+    "pairs": [
+      "C26-1:05",
+      "C26-1:33",
+      "C26-2:05",
+      "C26-2:28"
+    ],
+    "problem": "離開格子到托盤仍有舊輪廓",
+    "improvement": "離格/失焦/cancel清理，判定不變",
+    "treatment": "介面",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U05",
+    "type": "UX／說明",
+    "core": "C35",
+    "versions": [
+      "C35-1"
+    ],
+    "pairs": [
+      "C35-1:25",
+      "C35-1:32"
+    ],
+    "problem": "遊戲畫面混入工程與世界觀邊界詞",
+    "improvement": "玩家白話可操作說明",
+    "treatment": "介面",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U06",
+    "type": "UX／說明",
+    "core": "C37",
+    "versions": [
+      "C37-3"
+    ],
+    "pairs": [
+      "C37-3:06",
+      "C37-3:17"
+    ],
+    "problem": "工程限制代替遊戲引導",
+    "improvement": "真圖面操作說明",
+    "treatment": "介面",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U07",
+    "type": "UX／可操作物件",
+    "core": "C41",
+    "versions": [
+      "C41-2"
+    ],
+    "pairs": [
+      "C41-2:21",
+      "C41-2:27"
+    ],
+    "problem": "被其他層覆蓋卻提供剝離按鈕",
+    "improvement": "明確不可操作，權威拒絕仍在",
+    "treatment": "介面",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U08",
+    "type": "UX／失敗回饋",
+    "core": "C61",
+    "versions": [
+      "C61-1",
+      "C61-2"
+    ],
+    "pairs": [
+      "C61-1:05",
+      "C61-1:23",
+      "C61-2:20",
+      "C61-2:22"
+    ],
+    "problem": "動作時真回饋可能在視口外",
+    "improvement": "同一狀態移進觀察區，不重複",
+    "treatment": "介面",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U09",
+    "type": "UX／觸控",
+    "core": "C65",
+    "versions": [
+      "C65-1"
+    ],
+    "pairs": [
+      "C65-1:33",
+      "C65-1:36"
+    ],
+    "problem": "格間切線按鈕22或25–35px",
+    "improvement": "手機最小40px真觸控，保護線仍拒絕",
+    "treatment": "介面",
+    "implementation": "已完成；原始與重建逐題證據見分線矩陣及獨立複核",
+    "independent": "independent/"
+  },
+  {
+    "id": "U10",
+    "type": "共用UX",
+    "scope": "70/158/310，不重複計入直接題材",
+    "problem": "切換類型遺失上次挑戰選擇且回挑戰一律C01；長清單失去定位，結算缺一致識別",
+    "improvement": "記憶當次工作室選擇，返回時定位及焦點，權威結果狀態標示，不保留已離開局內進度",
+    "treatment": "共用工作室",
+    "implementation": "已完成",
+    "independent": "common/full-flow-chromium.json及獨立公開操作"
+  }
+]

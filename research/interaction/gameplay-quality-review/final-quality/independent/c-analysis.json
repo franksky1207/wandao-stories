@@ -1,0 +1,15 @@
+{
+  "reviewer": "independent C line, did not construct changes",
+  "scope": ["C52-2", "C58-1", "C61", "C65-1", "C67-2"],
+  "method": "Independent DFS over accepted runtime choices, not a player-facing solver. Terminal sequences count separate direction decisions; no manual timing branches. Unchanged cases are not claimed re-reviewed in full.",
+  "scheduling": [
+    {"key":"C52-2:06","winningTerminalPaths":1,"losingTerminalPaths":15,"acceptedEdges":24,"rejectedEdges":12,"winningPathsUsingWait":0,"winningLogicalMs":[15000],"firstQueue0CorrectDirectionWins":0,"firstQueue1CorrectDirectionWins":1},
+    {"key":"C52-2:21","winningTerminalPaths":2,"losingTerminalPaths":44,"acceptedEdges":96,"rejectedEdges":112,"winningPathsUsingWait":1,"winningLogicalMs":[20000,21000],"firstQueue0CorrectDirectionWins":0,"firstQueue1CorrectDirectionWins":2}
+  ],
+  "voxel": [
+    {"key":"C67-2:23","enumeratedStates":256,"wins":1,"winsWithoutSoleAnchor":1,"otherwiseMatchingUnsupported":0,"decision":"intro small board; redundant anchor as orientation teaching"},
+    {"key":"C67-2:27","enumeratedStates":4096,"wins":2,"winsWithoutEitherIndividualAnchor":[3,3],"otherwiseMatchingUnsupported":4,"decision":"advanced anchors and support both change problem; retain provision"}
+  ],
+  "hiddenDifference": {"key":"C58-1:20","changed":["B:facing","C:pos","F:material"],"FIsOccluded":true,"unchanged":"A material","decision":"side-record action now has meaningful observation; original same number of marks and rules"},
+  "ratings": {"C52-2":"A fun/UX after removing noninteractive waits; low-pressure planning","C58-1:20":"A fun/UX; observation rather than extra actions","C61":"A UX after feedback placement","C65-1":"A UX after hit-target enlargement","C67-2":"retain intro/advanced; no P4 rule change"}
+}

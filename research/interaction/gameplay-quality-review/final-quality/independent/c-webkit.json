@@ -1,0 +1,50 @@
+{
+  "engine": "webkit",
+  "browser": "26.5",
+  "cases": [
+    {
+      "key": "C52-2:06",
+      "w": 375,
+      "h": 667,
+      "wrongOrderFailsAt": 8001,
+      "logicalFinishes": [
+        5000,
+        10000,
+        15000
+      ],
+      "wallMs": 9813,
+      "thinkingNoTime": true,
+      "pauseNoTime": true,
+      "success": true
+    },
+    {
+      "key": "C52-2:21",
+      "w": 375,
+      "h": 667,
+      "wrongOrderFailsAt": 8001,
+      "logicalFinishes": [
+        5000,
+        10000,
+        15000,
+        20000
+      ],
+      "wallMs": 10670,
+      "thinkingNoTime": true,
+      "pauseNoTime": true,
+      "success": true
+    },
+    {
+      "key": "C65-1:33",
+      "w": 375,
+      "h": 667,
+      "minTarget": [
+        40,
+        40
+      ],
+      "success": true
+    }
+  ],
+  "errors": [],
+  "bad": [],
+  "leak": []
+}

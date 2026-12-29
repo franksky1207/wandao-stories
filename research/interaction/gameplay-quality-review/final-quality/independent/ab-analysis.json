@@ -1,0 +1,223 @@
+{
+  "C45": [
+    {
+      "surface": "near",
+      "speed": 2.55,
+      "analyticalStop": 3.3890624999999996,
+      "analyticalCross": 1.1236102527122114,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "near",
+      "speed": 2.7,
+      "analyticalStop": 3.8812500000000005,
+      "analyticalCross": 1.4317821063276355,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "near",
+      "speed": 2.75,
+      "analyticalStop": 4.0515625,
+      "analyticalCross": 1.523975065412817,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "near",
+      "speed": 2.9,
+      "analyticalStop": 4.58125,
+      "analyticalCross": 1.7804493814764855,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "near",
+      "speed": 3.05,
+      "analyticalStop": 5.1390625,
+      "analyticalCross": 2.0155644370746373,
+      "expected": true,
+      "actual": "success"
+    },
+    {
+      "surface": "near",
+      "speed": 3.2,
+      "analyticalStop": 5.725000000000001,
+      "analyticalCross": 2.2360679774997902,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "late",
+      "speed": 2.55,
+      "analyticalStop": 3.897,
+      "analyticalCross": 1.5305227865013966,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "late",
+      "speed": 2.7,
+      "analyticalStop": 4.212000000000001,
+      "analyticalCross": 1.7691806012954134,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "late",
+      "speed": 2.75,
+      "analyticalStop": 4.321,
+      "analyticalCross": 1.8445866745696717,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "late",
+      "speed": 2.9,
+      "analyticalStop": 4.66,
+      "analyticalCross": 2.0615528128088303,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "late",
+      "speed": 3.05,
+      "analyticalStop": 5.1390625,
+      "analyticalCross": 2.2677080940897127,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "late",
+      "speed": 3.2,
+      "analyticalStop": 5.725000000000001,
+      "analyticalCross": 2.465765601187591,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "smooth",
+      "speed": 2.55,
+      "analyticalStop": 4.424999999999999,
+      "analyticalCross": 1.5305227865013966,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "smooth",
+      "speed": 2.7,
+      "analyticalStop": 5.081250000000001,
+      "analyticalCross": 1.7691806012954134,
+      "expected": true,
+      "actual": "success"
+    },
+    {
+      "surface": "smooth",
+      "speed": 2.75,
+      "analyticalStop": 5.2515624999999995,
+      "analyticalCross": 1.8445866745696717,
+      "expected": true,
+      "actual": "success"
+    },
+    {
+      "surface": "smooth",
+      "speed": 2.9,
+      "analyticalStop": 5.78125,
+      "analyticalCross": 2.0615528128088303,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "smooth",
+      "speed": 3.05,
+      "analyticalStop": 6.339062499999999,
+      "analyticalCross": 2.2677080940897127,
+      "expected": false,
+      "actual": "failure"
+    },
+    {
+      "surface": "smooth",
+      "speed": 3.2,
+      "analyticalStop": 6.925000000000001,
+      "analyticalCross": 2.465765601187591,
+      "expected": false,
+      "actual": "failure"
+    }
+  ],
+  "C39": [
+    {
+      "key": "C39-3:08",
+      "N": 480,
+      "oldWin": 1,
+      "newWin": 1,
+      "withoutQuota": 1,
+      "diff": 0
+    },
+    {
+      "key": "C39-3:33",
+      "N": 360,
+      "oldWin": 1,
+      "newWin": 1,
+      "withoutQuota": 2,
+      "diff": 0
+    }
+  ],
+  "C20": {
+    "before": {
+      "wins": [
+        "RDLUU",
+        "RDDLUUU"
+      ],
+      "visited": 410
+    },
+    "after": {
+      "wins": [
+        "RDDRRRULUUULL",
+        "RDDRRRULUULUL"
+      ],
+      "visited": 1683
+    },
+    "replays": [
+      {
+        "seq": "RDDRRRULUUULL",
+        "eaten": 5,
+        "result": {
+          "success": true,
+          "reason": "成功！依序吃完全部 5 件食物，蛇身沒有碰撞。"
+        },
+        "beat": 13,
+        "head": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": "RDDRRRULUULUL",
+        "eaten": 5,
+        "result": {
+          "success": true,
+          "reason": "成功！依序吃完全部 5 件食物，蛇身沒有碰撞。"
+        },
+        "beat": 13,
+        "head": [
+          0,
+          2
+        ]
+      },
+      {
+        "seq": "RDRRRDLU",
+        "eaten": 3,
+        "result": {
+          "success": false,
+          "reason": "撞到自己的身體！第 8 步，還差 2 件食物。請免費重試同一盤。"
+        },
+        "beat": 8,
+        "head": [
+          4,
+          4
+        ]
+      }
+    ]
+  }
+}

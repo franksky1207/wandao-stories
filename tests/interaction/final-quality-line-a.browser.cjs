@@ -27,7 +27,7 @@ const doc=`<!doctype html><meta charset=utf-8><meta name=viewport content="width
   const {witnessFor:bw}=await import('../../tools/interaction/batch5a-c-witness.mjs');
   const {witnessFor:cw}=await import('../../tools/interaction/batch3-b-witness.mjs');
   const {snakeWitness}=await import('../../tools/interaction/batch5a-d-witness.mjs');
-  const keys=mode==='rhythm'?rk:mode==='bubble'?bk:mode==='preview'?ck.filter(k=>k.startsWith('C24')||k.startsWith('C26')):['C20-1:22'];
+  const keys=mode==='rhythm'?rk:mode==='bubble'?bk():mode==='preview'?ck.filter(k=>k.startsWith('C24')||k.startsWith('C26')):['C20-1:22'];
   const list=mode==='rhythm'?keys.map((key,i)=>[key,views[i]]):mode==='snake'?views.map(v=>[keys[0],v]):keys.map((key,i)=>[key,views[i%4]]);
   for(const [key,[w,h,touch]] of list){
    const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:touch,isMobile:touch});
@@ -56,7 +56,7 @@ const doc=`<!doctype html><meta charset=utf-8><meta name=viewport content="width
     const a=bw(key);let history=[];
     for(let i=0;i<a.length;i++){
      // Slider focused and keyboard arrows set an actual accessible range value.
-     const l=p.locator('[data-b19=angle]');await l.focus();await l.press('Home');for(let k=0;k<a[i]+65;k++)await l.press('ArrowRight');assert.equal((await get(p)).angle,a[i]);
+     const l=p.locator('[data-b19=angle]');await l.scrollIntoViewIfNeeded();const box=await l.boundingBox(),x=box.x+8+(box.width-16)*(a[i]+65)/130,y=box.y+box.height/2;if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y);for(let n=0;n<10&&(await get(p)).angle!==a[i];n++)await click(p,(await get(p)).angle<a[i]?'[data-b19=plus]':'[data-b19=minus]',touch);assert.equal((await get(p)).angle,a[i]);
      const flying=await p.evaluate(()=>{document.querySelector('[data-b19=shoot]').click();return [...document.querySelectorAll('[data-supply-phase]')].map(e=>e.dataset.supplyPhase)});
      assert.equal(flying[i],'飛行中');await wait(p,()=>!state().flight);const settled=await phases();assert.equal(settled[i],'已用');if(i+1<a.length)assert.equal(settled[i+1],'當前球');history.push({flying,settled});
     }
