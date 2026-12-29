@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2087,
-      "fileCount": 3561,
-      "bytes": 344003005,
+      "logicalCount": 2090,
+      "fileCount": 3564,
+      "bytes": 345525253,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 108,
-      "panoramaDerivedBytes": 52735844
+      "panoramaDerivedFileCount": 111,
+      "panoramaDerivedBytes": 54258092
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2226,
-      "fileCount": 3701,
-      "bytes": 388027287
+      "logicalCount": 2229,
+      "fileCount": 3704,
+      "bytes": 389549535
     }
   },
   "items": [
@@ -143800,6 +143800,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/08/README.md",
         "note": "唯一大型螺旋化石、石凳、欄杆及光隙保留；洞頂岩層有較強極點旋曲但無斷裂，維持原暗洞氣氛。"
+      }
+    },
+    {
+      "id": "bg-14-01-pano",
+      "type": "background-panorama",
+      "name": "夢折白崖・環景衍生",
+      "path": "assets/backgrounds/14/14-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 500886,
+      "sha256": "941248e1c0b12eaf85995f2f86bbe5dda1b8f975b364ccaf099f646d43c94c82",
+      "derivedFrom": "bg-14-01",
+      "originalSha256": "bd1ce81a6c24ae2c0b641525cff387b1c2d19bb61fe529c3a3c01986a81d8e3b",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/14/14-01.webp",
+        "report": "assets/backgrounds/14/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/14/README.md",
+        "note": "原圖兩三木架、白色層崖、石平台與欄杆保留；左右寬景、向上樹冠及藍天空完整連續。"
+      }
+    },
+    {
+      "id": "bg-14-02-pano",
+      "type": "background-panorama",
+      "name": "織簷戲埕・環景衍生",
+      "path": "assets/backgrounds/14/14-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 500370,
+      "sha256": "d641e659ecdaebc3d3e49b09d1d52146669df50cc6b8a3f81f564ef4d732f2e2",
+      "derivedFrom": "bg-14-02",
+      "originalSha256": "a29d1777c122e7b942e9e17fc6317dbeb1cca83fd55abebceb1e145e4ea5b000",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/14/14-02.webp",
+        "report": "assets/backgrounds/14/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/14/README.md",
+        "note": "曲瓦屋簷、木舞台、臺階及拱形木框、商舖色彩保留，左右庭路與仰角整體自然。"
+      }
+    },
+    {
+      "id": "bg-14-03-pano",
+      "type": "background-panorama",
+      "name": "空帆渡口・環景衍生",
+      "path": "assets/backgrounds/14/14-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 520992,
+      "sha256": "e6ae62e8d116a72bcc0d67cd0df2dd7025d64d380fe70b86aaeaaf2b5accc45c",
+      "derivedFrom": "bg-14-03",
+      "originalSha256": "b73f61f609f5174449f83b7f1897d07b0f0b77d4e72d6b550b2d019ec7690874",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/14/14-03.webp",
+        "report": "assets/backgrounds/14/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/14/README.md",
+        "note": "清藍河水、石岸、木柱索、弧頂木架、石凳及金葉樹均保存；左右河川與林道、向上樹冠天空有效，水線自然。"
       }
     }
   ],

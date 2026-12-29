@@ -101,3 +101,15 @@ Generate native square 1:1 full scene fantasy JRPG background, sophisticated hig
 第1次（first，UTC 2026-12-26T00:47:23+00:00 → 2026-12-26T00:50:21+00:00）：
 
 > Edit the referenced original WanDao academy square 2D game background into ONE full native square premium finely painted semi-realistic fantasy background, matching rendering fidelity, painterly realistic details, lighting, grounded geometry, composition and perspective of the source. This is a substantive cultural architecture redesign, not just recoloring; no people, labels, signage, readable text, UI, watermark, logos, mobile props, or magic effects. No interface/border/collage. Maintain original scene layout and recognisable necessary landmarks, clear NPC and interactive foreground. Dream academy ordinary open-air street theatre, original regional culture redesign. Rebuild the left shops and residential buildings into an original textile-and-plaster culture with thick light earthy/adobe walls, recessed deep-cut small arched or angled windows, strong geometric fine ceramic edge-band details, broad roofs with a recognisable fold-over corner like a turned quilt: functional layered curved fabric-like solid thick eaves/real supported textile shade over entrances, visually convincing tensioned short shade panels anchored to visible posts and wall supports, non-East-Asian architecture inspired by cross-cultural arid plaster craftsmanship yet warm, not generic European stone or market tents. Preserve airy open right golden meadow and low gentle distant landscape, ordinary timber stage middle-right/foreground with safe visible support legs and steps, aligned empty half-human-high wooden arc frames on back part of stage exactly recognisable, left shops include open little restaurant seating window and textile store with ordinary fabric stocks, no active show. Retain tree foliage at upper left, natural soft peach sun illuminating dappled stone pavement, clear accessible courtyard for NPC placement. No dream effects/dream clothes/characters/performers, no overlay text, no magic.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|夢折白崖|[14-01-pano.webp](14-01-pano.webp)|1|1774×887|500,886|A|原圖兩三木架、白色層崖、石平台與欄杆保留；左右寬景、向上樹冠及藍天空完整連續。|
+|織簷戲埕|[14-02-pano.webp](14-02-pano.webp)|1|1774×887|500,370|A|曲瓦屋簷、木舞台、臺階及拱形木框、商舖色彩保留，左右庭路與仰角整體自然。|
+|空帆渡口|[14-03-pano.webp](14-03-pano.webp)|1|1774×887|520,992|A|清藍河水、石岸、木柱索、弧頂木架、石凳及金葉樹均保存；左右河川與林道、向上樹冠天空有效，水線自然。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,522,248 bytes。等待全校統一外審及使用者實玩。
