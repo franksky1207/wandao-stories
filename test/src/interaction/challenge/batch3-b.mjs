@@ -278,7 +278,7 @@ function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=
   if(s.group+1<f.groups.length){future.append(el('h4','','後續固定拼片（不可提前使用）'));
    f.groups.slice(s.group+1).forEach((group,j)=>{const row=el('div','b3b-futurerow');row.append(el('strong','','第 '+(s.group+j+2)+' 組'));group.forEach((p,i)=>{const card=el('div','b3b-futurepiece');card.append(mini(p.shape,[],colors[i]),el('small','',p.shape.length+'格'));row.append(card);});future.append(row);});
   }else future.append(el('small','','沒有後續組'));
-  info.textContent='目前選擇：拼片 '+String.fromCharCode(65+s.selected)+'。小卡雙框標出外框左上角，點盤面放置；滑鼠移至格內可先看落點外框。'+(rq?'本輪：'+reqText(rq)+'；已清 '+s.roundRows+' 橫、'+s.roundCols+' 直。':'每組用完才補下一組；達目標可提前收。');
+  info.textContent='目前選擇：拼片 '+String.fromCharCode(65+s.selected)+'。小卡雙框是外框左上角。移鼠或手指按住格子可預覽，正常點放才會放置。'+(rq?'本輪：'+reqText(rq)+'；已清 '+s.roundRows+' 橫、'+s.roundCols+' 直。':'每組用完才補下一組；達目標可提前收。');
   events.replaceChildren();if(s.lastClear.cells.length)events.append(el('p','','上手同拍清除：'+s.lastClear.horizontal.map(i=>'第'+(i+1)+'橫列').concat(s.lastClear.vertical.map(i=>'第'+(i+1)+'直欄')).join('、')+'，共 '+s.lastClear.cells.length+' 格（交會格只算一次）。'));
   if(s.roundHistory.length)events.append(el('p','','已結束輪次：'+s.roundHistory.map((x,i)=>'第'+(i+1)+'組 '+x.rows+'橫/'+x.cols+'直').join('；')));
  }
@@ -305,14 +305,24 @@ function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=
  const session=createSession({prototype:makePrototype(key),context:{gameplayId:id,versionId,academyId,fixtureId:key},onChange:render});
  function clearPreview(){boards.forEach(board=>board.cells.forEach(cell=>{cell.classList.remove('preview','preview-bad');}));}
  function preview(e){
-  if(match)return;const b=e.target.closest('[data-cell]');if(!b||!host.contains(b))return;
+  if(match)return;const b=e.target.closest('[data-cell]');if(!b||!host.contains(b)){clearPreview();return;}
   clearPreview();const s=session.getState();if(!active(s)||s.paused)return;
   const zone=Number(b.dataset.zone),i=Number(b.dataset.cell);
   const check=lines?checkLinePlacement(f,s,s.selected,i):checkCoverPlacement(f,s,s.selected,zone,i);
   if(!check.ok){b.classList.add('preview-bad');return;}
   [...check.cells,...(check.air??[])].forEach(j=>boards[zone].cells[j].classList.add('preview'));
  }
- session.listen(host,'pointerover',preview);session.listen(host,'pointerleave',clearPreview);session.listen(host,'focusin',preview);
+ session.listen(host,'pointerover',preview);session.listen(host,'pointerleave',clearPreview);session.listen(host,'focusin',preview);session.listen(host,'pointercancel',clearPreview);session.listen(host,'focusout',e=>{if(!e.relatedTarget?.closest?.('[data-cell]')||!host.contains(e.relatedTarget))clearPreview();});
+ // Touch preview is visual only: implicit touch capture still allows us to inspect the
+ // actual cell below the finger. Only the existing browser click commits placement.
+ let touchPreview=null;
+ if(lines){
+  session.listen(host,'pointerdown',e=>{if(e.pointerType!=='touch'||!e.target.closest('[data-cell]'))return;touchPreview=e.pointerId;preview(e);});
+  session.listen(host,'pointermove',e=>{if(e.pointerId!==touchPreview)return;const target=document.elementFromPoint(e.clientX,e.clientY);if(target&&host.contains(target)&&target.closest('[data-cell]'))preview({target});else clearPreview();});
+  const endPreview=e=>{if(e.pointerId!==touchPreview)return;touchPreview=null;clearPreview();};
+  session.listen(host,'pointerup',endPreview);session.listen(host,'pointercancel',endPreview);session.listen(host,'lostpointercapture',endPreview);
+ }
+
  function reset(){onReset();announced=false;lastMove=0;session.reset();}
  function action(a){const before=session.getState();if(!session.dispatch(a))return;const after=session.getState();if(after.status!=='complete')playSound(after.type==='error'?'error':after.moves!==before.moves?'interaction':'click');}
  session.listen(host,'click',e=>{const b=e.target.closest('button');if(!b||!host.contains(b))return;const a=b.dataset.action;

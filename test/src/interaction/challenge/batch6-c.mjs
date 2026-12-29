@@ -3,8 +3,8 @@ import {createSession} from '../shared/session.mjs';
 const clone=structuredClone,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const relay=(id,label,x,y,options)=>({id,label,x,y,options});
 const signalFixtures={
- 'C35-1:25':{label:'資料郵站・雙件傳訊',skin:'data',intro:'資訊學院的普通桌面訊路傳送兩份既有訊件，不增生訊件。',nodes:[relay('S','來源',55,145,['A','B']),relay('A','甲轉接',190,65,['C','S']),relay('B','乙轉接',190,225,['D','A']),relay('C','中繼',345,65,['A','X']),relay('D','分件',345,225,['Z','Y']),relay('X','收件甲',550,65,[]),relay('Y','收件乙',550,225,[]),relay('Z','禁站',550,145,[])],targets:['X','Y'],forbidden:['Z'],maxHop:3,closeAfter:{X:['A','C']},defaults:{S:'A',A:'C',B:'D',C:'A',D:'Z'}},
- 'C35-1:32':{label:'窗戶有沒有入股・雙聲路',skin:'sound',intro:'街屋聲路桌面模型用兩次有限輕敲；只連既有聲路，不改天然聲場與隱藏世界觀。',nodes:[relay('S','聲盒',60,145,['A','B']),relay('A','屋簷',220,65,['H','X']),relay('B','短窄巷',220,225,['A','Z']),relay('H','響膜',390,145,['X','Y']),relay('X','前窗',555,45,[]),relay('Y','後窗',555,225,[]),relay('Z','吸音禁站',555,125,[])],targets:['X','Y'],forbidden:['Z'],maxHop:3,closeAfter:{X:['A','X']},defaults:{S:'B',A:'H',B:'Z',H:'X'}}
+ 'C35-1:25':{label:'資料郵站・雙件傳訊',skin:'data',intro:'郵站只剩兩份訊件，送到不同收件站。留意第一件抵達後關閉的接點。',nodes:[relay('S','來源',55,145,['A','B']),relay('A','甲轉接',190,65,['C','S']),relay('B','乙轉接',190,225,['D','A']),relay('C','中繼',345,65,['A','X']),relay('D','分件',345,225,['Z','Y']),relay('X','收件甲',550,65,[]),relay('Y','收件乙',550,225,[]),relay('Z','禁站',550,145,[])],targets:['X','Y'],forbidden:['Z'],maxHop:3,closeAfter:{X:['A','C']},defaults:{S:'A',A:'C',B:'D',C:'A',D:'Z'}},
+ 'C35-1:32':{label:'窗戶有沒有入股・雙聲路',skin:'sound',intro:'用兩次輕敲分別送聲到前窗、後窗。第一扇窗響起後，部分聲路會關閉。',nodes:[relay('S','聲盒',60,145,['A','B']),relay('A','屋簷',220,65,['H','X']),relay('B','短窄巷',220,225,['A','Z']),relay('H','響膜',390,145,['X','Y']),relay('X','前窗',555,45,[]),relay('Y','後窗',555,225,[]),relay('Z','吸音禁站',555,125,[])],targets:['X','Y'],forbidden:['Z'],maxHop:3,closeAfter:{X:['A','X']},defaults:{S:'B',A:'H',B:'Z',H:'X'}}
 };
 const loc=(id,x,y,label=id)=>({id,x,y,label});
 const dominoFixtures={

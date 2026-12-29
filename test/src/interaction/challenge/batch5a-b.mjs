@@ -66,7 +66,9 @@ function mount(key,{container,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
   banner.hidden=!(paused||!started||s.tick<0||active?.key===null||!!s.outcome);
   banner.textContent=paused?'已暫停':!started?'先看譜面，準備後按開始':s.outcome?(s.outcome==='success'?'達成目標！':'本次未達標'):s.tick<0?'準備 '+Math.ceil(-t):'休止・不要按';
   hud.textContent='命中 '+s.hits+'／'+f.real+'（需 '+f.min+'）｜誤按 '+s.errors+'（最多 '+f.errors+'）｜'+Math.max(0,t).toFixed(2)+'／'+(f.end*STEP).toFixed(2)+' 秒'+(f.each?'｜'+f.keys.map(k=>k+' '+s.perKey[k]+'/'+f.each).join('　'):'')+(f.required.length?'｜必要拍 '+f.required.map(i=>i+(s.marks[i-1]==='hit'?'✓':s.marks[i-1]==='pending'?'待':'×')).join('、'):'');
-  feedback.textContent=s.feedback;
+  // Phase labels are presentation only: don't repeat the idle instruction after Start.
+  const phaseMessage=s.outcome?s.feedback:paused?'已暫停。繼續後從目前拍點接續。':!started?s.feedback:s.tick<0?'倒數 '+Math.ceil(-t)+' 秒；此時按鍵不計。':s.feedback.startsWith('先看譜面')?'已開始。符號進入金色亮框時按對應鍵；遇休止不要按。':s.feedback;
+  if(feedback.textContent!==phaseMessage)feedback.textContent=phaseMessage;
   start.disabled=started;pause.disabled=!started||!!s.outcome;pause.textContent=paused?'繼續':'暫停';
   for(const k of f.keys){const b=controls[k];b.disabled=!started||paused||s.tick<0||!!s.outcome;b.classList.toggle('pressed',pressed.has(k));}
  }

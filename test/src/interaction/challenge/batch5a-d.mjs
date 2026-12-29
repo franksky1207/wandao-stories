@@ -3,7 +3,7 @@ import {createFixedClock} from './batch1-realtime.mjs';
 const V={U:[-1,0],R:[0,1],D:[1,0],L:[0,-1]},op={U:'D',D:'U',L:'R',R:'L'},labels={U:'↑ 上',R:'→ 右',D:'↓ 下',L:'← 左'},eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],clone=x=>JSON.parse(JSON.stringify(x));
 const fixtures={
  'C20-1:11':{academyId:'11',label:'小銀魚・紙魚試道',source:'11:11C17',rows:5,cols:5,body:[[2,2],[2,1],[2,0]],foods:[[2,3],[1,3],[1,2],[0,2]],walls:[],period:96,window:72,object:'露珠',snake:'紙魚',color:'#6ebbb3',trim:'#eaf6cf',bg:'11-03'},
- 'C20-1:22':{academyId:'22',label:'木珠長尾蛇・撤尾格試道',source:'22:22C13',rows:6,cols:6,body:[[2,1],[2,0]],foods:[[2,2],[3,2],[1,1]],walls:[],period:144,window:144,object:'魔光珠',snake:'木珠蛇',color:'#ae9adf',trim:'#fff0cb',bg:'22-02'},
+ 'C20-1:22':{academyId:'22',label:'木珠長尾蛇・撤尾格試道',source:'22:22C13',rows:6,cols:6,body:[[2,1],[2,0]],foods:[[2,2],[3,2],[3,5],[3,4],[0,2]],walls:[],period:144,window:144,object:'魔光珠',snake:'木珠蛇',color:'#ae9adf',trim:'#fff0cb',bg:'22-02'},
  'C20-2:25':{academyId:'25',label:'沿著低星岸繞回去',source:'25:25C21',rows:5,cols:5,body:[[2,2],[2,1],[2,0]],foods:[[1,2],[1,3],[2,3],[0,3]],walls:[[1,1],[3,3]],period:144,window:144,object:'光格果',snake:'光鳥長隊',color:'#e3ae76',trim:'#fff1cb',bg:'25-03'},
  'C20-2:06':{academyId:'06',label:'巨鵝巡隊越排越長・港灣狹道',source:'06:OC17',rows:4,cols:7,body:[[1,2],[1,1],[1,0]],foods:[[1,3],[1,2],[3,5],[0,6]],walls:[[1,4],[2,4]],period:144,window:144,object:'貝珠',snake:'紙鵝隊',color:'#8bc5db',trim:'#f9e8b1',bg:'06-01'}
 };
