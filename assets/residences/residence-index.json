@@ -1337,7 +1337,43 @@
       "name": "晶窟暖燈",
       "tier": 3,
       "path": "assets/residences/30.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-30"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-30",
+      "panorama": {
+        "path": "assets/residences/30-pano.webp",
+        "originalSha256": "78cdc7712b421755290cc25a48e21141f94921cb2d6d69384bc35f7220084ced",
+        "width": 1774,
+        "height": 887,
+        "bytes": 266278,
+        "sha256": "0f802f3d13707ee909a35ba734818d4138c5f9920871c32dda2157e2c38c48c7",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": -8.0,
+        "centerPitch": -4.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-31",

@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2129,
-      "fileCount": 3603,
-      "bytes": 359187465,
+      "logicalCount": 2130,
+      "fileCount": 3604,
+      "bytes": 359453743,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 30,
-      "residencePanoramaDerivedBytes": 9202070
+      "residencePanoramaDerivedFileCount": 31,
+      "residencePanoramaDerivedBytes": 9468348
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2268,
-      "fileCount": 3743,
-      "bytes": 403211747
+      "logicalCount": 2269,
+      "fileCount": 3744,
+      "bytes": 403478025
     }
   },
   "items": [
@@ -145188,6 +145188,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "暖橙牆地、金光雪山、斜玻璃窗與冰柱、暖座椅、壁內火爐皆保留，兩側玻璃景觀、室內拱門及木金屬屋頂完整。B為角密度及少許構圖偏移。"
+      }
+    },
+    {
+      "id": "residence-30-pano",
+      "type": "residence-panorama",
+      "name": "晶窟暖燈・環景衍生",
+      "path": "assets/residences/30-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 266278,
+      "sha256": "0f802f3d13707ee909a35ba734818d4138c5f9920871c32dda2157e2c38c48c7",
+      "derivedFrom": "residence-30",
+      "originalSha256": "78cdc7712b421755290cc25a48e21141f94921cb2d6d69384bc35f7220084ced",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/30.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "天然暖灰岩洞、白晶簇、深木構柱與書房拱閣、米白沙發、暖紙燈、暗木地板皆保留。左右晶洞及暖燈空間延伸自然，仰視岩層完整；B為構圖與角密度細差。"
       }
     }
   ],
