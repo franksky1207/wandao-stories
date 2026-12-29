@@ -103,3 +103,15 @@ Use case: stylized-concept. One original square 1:1 game environment background 
 第1次（first，UTC 2026-12-26T00:47:36+00:00 → 2026-12-26T00:48:21+00:00）：
 
 > Edit/reconstruct the actual supplied square game background into a substantially different cultural architectural vocabulary, not simply repaint. Keep the original lofty three-quarter camera over the amber flowing canal, same warm hazy clear day, left foreground empty stone pedestrian platform and two banks, bridgeheads and TWO masonry piers with open gap for separately rendered bridge deck (do not bridge them), background green hill. Crucial economic-law structures: domestic scale-beam roofs with clear DOUBLE WINGS balanced around visible CENTRAL pivot/axle support on every principal house; overhead sliding rails on firm supports, but no sliding chimneys, adjustable weights, lit moving objects or bridge deck (separately overlaid). New visual language: a distinctive retro river-port craft civilization, roofs are TWO horizontal gently curved convex metal-vault planes like wide scale pans on central physical bearings, riveted zinc/bronze ribbing, not traditional upturned eaves and not factories. Non-East Asian domestic façades: rough terracotta and lime rendered modular masonry, large simple round-cornered bays with curved glass segmented casements, deep square recessed loggias with slender cast-metal lintels, modest terraces, woven canvas shade canopy and stone steps descending to water; subtle different shades across buildings. Buildings are warmly habitable low-rise households, not classical palace, factories, or steampunk gears. Rail and pivot posts are real solid engineering; retain depth, lively uninhabited homes, elegant atmospheric hills, amber water, sunlit cobbles. Same highly polished fine painterly semi-realistic fantasy illustration, not photoreal or cartoon, no words, no people, no signage, no UI or watermarks. Native 1:1 full square.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|浮秤坪|[31-01-pano.webp](31-01-pano.webp)|1|1774×887|482,090|A|原石秤樑、中央圓軸與階台、懸石道、左木棚和遠山完整保留；左右高崖雲海延伸一致，仰角天空連續。|
+|千流滑軌市|[31-02-pano.webp](31-02-pano.webp)|1|1774×887|575,794|B|原琥珀運河、兩石墩、懸掛葉形屋頂及夕照街屋保留；左右商街與河岸連續，仰視雲流弧化稍大但全景完整。|
+|過氣泥沼|[31-03-pano.webp](31-03-pano.webp)|1|1774×887|377,982|A|原灰岩谷、右側黑門、積水及紫赭山稜保留，左右岩石和水紋延展合理，仰視霞雲與山面無斷層。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,435,866 bytes。等待全校統一外審及使用者實玩。

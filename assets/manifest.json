@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2078,
-      "fileCount": 3552,
-      "bytes": 339844707,
+      "logicalCount": 2081,
+      "fileCount": 3555,
+      "bytes": 341280573,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 99,
-      "panoramaDerivedBytes": 48577546
+      "panoramaDerivedFileCount": 102,
+      "panoramaDerivedBytes": 50013412
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2217,
-      "fileCount": 3692,
-      "bytes": 383868989
+      "logicalCount": 2220,
+      "fileCount": 3695,
+      "bytes": 385304855
     }
   },
   "items": [
@@ -143503,6 +143503,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/28/README.md",
         "note": "扇狀紅岩紋與蜿蜒藍水道、粉紅海及白色細紋保留；左右地勢各異，仰視天空延續，遠海視域略彎且細節較方圖少。"
+      }
+    },
+    {
+      "id": "bg-31-01-pano",
+      "type": "background-panorama",
+      "name": "浮秤坪・環景衍生",
+      "path": "assets/backgrounds/31/31-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 482090,
+      "sha256": "ca689e3f79d2d53f4ac7cdf25a68da1f89d2a194000b99c56e133dfa29a4f2ad",
+      "derivedFrom": "bg-31-01",
+      "originalSha256": "3087d90b84cbc4ade0f63a4c8235627ddfcda51011b2ebc93180ec3601314c1f",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/31/31-01.webp",
+        "report": "assets/backgrounds/31/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/31/README.md",
+        "note": "原石秤樑、中央圓軸與階台、懸石道、左木棚和遠山完整保留；左右高崖雲海延伸一致，仰角天空連續。"
+      }
+    },
+    {
+      "id": "bg-31-02-pano",
+      "type": "background-panorama",
+      "name": "千流滑軌市・環景衍生",
+      "path": "assets/backgrounds/31/31-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 575794,
+      "sha256": "249fb603c73ce8f4078ae5ee6f39e103eba357a414cce115beecbb3a095b2530",
+      "derivedFrom": "bg-31-02",
+      "originalSha256": "0350282015cc9179aea10b998f5446186c5ca5a4aac6103a6fe6aa4207025ef1",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/31/31-02.webp",
+        "report": "assets/backgrounds/31/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/31/README.md",
+        "note": "原琥珀運河、兩石墩、懸掛葉形屋頂及夕照街屋保留；左右商街與河岸連續，仰視雲流弧化稍大但全景完整。"
+      }
+    },
+    {
+      "id": "bg-31-03-pano",
+      "type": "background-panorama",
+      "name": "過氣泥沼・環景衍生",
+      "path": "assets/backgrounds/31/31-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 377982,
+      "sha256": "052c5320033f9dc8ea2d83d1e6599bb491410d59c5b9c2d4309bd9c1a5e8c768",
+      "derivedFrom": "bg-31-03",
+      "originalSha256": "b73abf878679fcbb403736f6719e53d40c23264053c9f99ba93152858d3d79c3",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/31/31-03.webp",
+        "report": "assets/backgrounds/31/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/31/README.md",
+        "note": "原灰岩谷、右側黑門、積水及紫赭山稜保留，左右岩石和水紋延展合理，仰視霞雲與山面無斷層。"
       }
     }
   ],
