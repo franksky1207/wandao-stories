@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2110,
-      "fileCount": 3584,
-      "bytes": 353238957,
+      "logicalCount": 2111,
+      "fileCount": 3585,
+      "bytes": 353472013,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 11,
-      "residencePanoramaDerivedBytes": 3253562
+      "residencePanoramaDerivedFileCount": 12,
+      "residencePanoramaDerivedBytes": 3486618
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2249,
-      "fileCount": 3724,
-      "bytes": 397263239
+      "logicalCount": 2250,
+      "fileCount": 3725,
+      "bytes": 397496295
     }
   },
   "items": [
@@ -144561,6 +144561,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "原紅磚夜室、藍綠地墊、唯一床、茶几紙燈及夜窗保持；中央兩側家具較原圖靠邊，左右轉向可完整觀賞，整體家具與站位自然。"
+      }
+    },
+    {
+      "id": "residence-11-pano",
+      "type": "residence-panorama",
+      "name": "腳尖閣樓・環景衍生",
+      "path": "assets/residences/11-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 233056,
+      "sha256": "7b666ef1b88a643eeb86be79bf970eeb800c86a84dcf897f4e1c12bc1ff35bde",
+      "derivedFrom": "residence-11",
+      "originalSha256": "3bbe79b7e2d01b81e660c304a68654005f44707565dab9fe9c3a0fa20e7d5438",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/11.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原閣樓床、短木梯、天窗與暖色木櫃保留，中央留空；仰視屋梁因圓頂投影有較強曲率，仍為連續木質結構。"
       }
     }
   ],

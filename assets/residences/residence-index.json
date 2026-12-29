@@ -501,7 +501,43 @@
       "name": "腳尖閣樓",
       "tier": 1,
       "path": "assets/residences/11.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-11"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-11",
+      "panorama": {
+        "path": "assets/residences/11-pano.webp",
+        "originalSha256": "3bbe79b7e2d01b81e660c304a68654005f44707565dab9fe9c3a0fa20e7d5438",
+        "width": 1774,
+        "height": 887,
+        "bytes": 233056,
+        "sha256": "7b666ef1b88a643eeb86be79bf970eeb800c86a84dcf897f4e1c12bc1ff35bde",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": -4.0,
+        "centerPitch": 0.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-12",
