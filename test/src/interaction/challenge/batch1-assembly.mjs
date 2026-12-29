@@ -484,6 +484,10 @@ function mountMachines(params,theme){
  const ui=challengeSetup({...params,theme});let state=initialMachines(theme),selected=0,preview=false;
  const machineList=add(ui.board,"div",{class:"ia-machine-list"}),stockEl=add(ui.board,"div",{class:"ia-stock"}),slots=add(ui.board,"div",{class:"ia-slots"}),tool=add(ui.board,"div",{class:"ia-toolbar"});
  const machinesTitle=theme.kind==="camera"?"三部相機":"三扇門";
+ const comparisonStyle=document.createElement("style");comparisonStyle.textContent='@media(max-width:540px){.ig-assembly .ia-machine-list{grid-template-columns:1fr}.ig-assembly .ia-machine{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:left}.ig-assembly .ia-rays{display:inline-grid;grid-template-columns:repeat(6,minmax(22px,1fr));gap:3px;max-width:100%}.ig-assembly .ia-rays i{min-width:0;font-size:12px}.ig-assembly [data-goal-rays],.ig-assembly [data-current-rays]{display:flex;align-items:flex-start;flex-direction:column;gap:4px;max-width:100%;width:100%}}';machineList.before(comparisonStyle);
+ const rays=(values,label)=>`<span class="ia-rays" aria-label="${label}">${values.map((x,j)=>`<i class="${x===true?"dark":x===false?"light":""}">${j+1}<br>${x===true?"暗":x===false?"亮":"任意"}</i>`).join("")}</span>`;
+ const cameraGoals=[[true,true,null,null,false,false],[false,true,true,true,true,false],[true,true,true,false,false,false]];
+ const soundGoals=[[60,"≤2",null],[80,"≥5",null],[45,"≥5","≥6"]];
  const trial=btn(theme.kind==="camera"?"投光試作":"試開門",()=>{if(ui.disposed||ui.result?.success)return;preview=true;render();ui.snd(theme.kind==="camera"?"interaction":"hit");ui.notify("已試作 "+machineLabels(theme)[selected]+"，可看下方目前效果與要求。"+machinesTitle+"都達標才通關。");},{class:"ia-secondary","data-trial":"1"});
  const input=mk("input",{type:"range",min:"0",max:"100",step:"25","aria-label":theme.kind==="camera"?"相機方向（左至右）":"開門幅度","data-control":"1"});
  const lab=mk("label",{class:"ia-range"},theme.kind==="camera"?"相機方向（左至右）":"開門幅度");lab.append(input);tool.append(lab,trial);
@@ -495,7 +499,7 @@ function mountMachines(params,theme){
   machineList.replaceChildren();for(let i=0;i<3;i++){
     const q=probeAssembly(theme,state.machines[i].parts,state.machines[i].control);
     const bt=btn(machineLabels(theme)[i],()=>{if(ui.disposed)return;selected=i;preview=false;render();},{class:"ia-machine","data-machine":String(i),"aria-pressed":String(i===selected)});
-    bt.innerHTML=`<b>${esc(machineLabels(theme)[i])} ${results.goals[i]?"✓":""}</b><small>${esc(machineRequirements(theme)[i])}</small>${theme.kind==="camera"?`<span class="ia-rays" aria-label="${q.blocked.map(x=>x?"暗":"亮").join("、")}">${q.blocked.map((x,j)=>`<i class="${x?"dark":"light"}">${j+1}<br>${x?"暗":"亮"}</i>`).join("")}</span>`:`<span>開幅 ${q.angle}・聲音 ${q.amplitude}・回響 ${q.decay}</span>`}`;
+    bt.innerHTML=`<b>${esc(machineLabels(theme)[i])} ${results.goals[i]?"✓":""}</b><small>${esc(machineRequirements(theme)[i])}</small>${theme.kind==="camera"?`<div data-goal-rays>目標 ${rays(cameraGoals[i],"目標射線")}${i===2?`或 ${rays([...cameraGoals[i]].reverse(),"另一種合法目標射線")}`:""}</div><div data-current-rays>目前 ${rays(q.blocked,q.blocked.map(x=>x?"暗":"亮").join("、"))}</div>`:`<div data-door-comparison style="display:grid;gap:2px"><span>開幅　${q.angle}／至少 ${soundGoals[i][0]}</span><span>聲音　${q.amplitude}／${soundGoals[i][1]}</span><span>回響　${q.decay}／${soundGoals[i][2]??"不限"}</span></div>`}`;
     machineList.append(bt);
   }
   const used=usedParts(state),stock=machineStock(theme),names=Object.fromEntries(theme.slots.flatMap(x=>x.parts.map(p=>[p.id,p.label])));
@@ -528,6 +532,7 @@ function mountPerformance(params,theme){
  const hints=theme.kind==="parade"?["","兔／鵲鞠躬","","鵲／熊","","兔／熊"]:theme.kind==="puppet"?["","中央","側","側","側","中央"]:theme.kind==="tea"?["","首位","首位","","第二位",""]:Array.from({length:6},(_,i)=>rainAt(i+1));
  const render=()=>{
    const planned=evaluateStage(theme,plan);
+   const snapshots=[];let future=challengeStageInitial(theme);for(const commands of plan){future=challengeStageStep(theme,future,commands);snapshots.push(future);}
    goalList(ui.goals,stageChecks(theme,planned.state),"按目前排法試演完的目標");
    ui.stage.innerHTML=stageSvg(theme,state,ui.uid);ui.status.innerHTML=`<span>第 ${state.beat} / ${theme.beats} 拍</span><span>${esc(summary())}</span><span>衝突 ${state.errors.length}</span>`;
    timeline.replaceChildren();
@@ -535,6 +540,14 @@ function mountPerformance(params,theme){
    add(timeline,"p",{class:"ia-beat"},esc(caption));
    const header=add(timeline,"div",{class:"ia-cells ia-windows"});
    hints.forEach((h,i)=>{if(theme.kind!=="umbrella"){add(header,"span",{},`<b>${i+1}</b>${esc(h||"—")}`);return;}const cell=add(header,"span",{class:"ia-rain-cell"},`<b>第${i+1}拍</b><svg viewBox="0 0 128 22" role="img" aria-label="第${i+1}拍四客雨落位置"><path d="M0 17H128" stroke="#94adc1" stroke-width="1.5"/>${[145,320,495].map((v,j)=>`<path d="M${v/5} 1V15" stroke="${["#e8a1a1","#99c7e9","#edd187"][j]}" stroke-width="2"/>`).join("")}${h.map((v,j)=>`<g><circle cx="${v/5}" cy="17" r="3.5" fill="#a5e8ff" stroke="#142333"/><text x="${v/5}" y="10" font-size="8" text-anchor="middle" fill="#eff7fb">${j+1}</text></g>`).join("")}</svg>`);cell.title="第"+(i+1)+"拍，四位賓客落雨位置由左至右。";});
+   if(theme.kind!=="umbrella"){
+     const row=add(timeline,"div",{class:"ia-track","data-resource-timeline":"1"});add(row,"strong",{},theme.kind==="tea"?"椅／杯":theme.kind==="puppet"?"棒／幕":"冠章／紙花");
+     const cells=add(row,"div",{class:"ia-cells"});
+     snapshots.forEach((snap,i)=>{const holder=name=>name===null||name===undefined?"空":theme.kind==="parade"?paradeActors[name]:theme.kind==="puppet"?puppets[name]:theme.tracks[name];
+       const status=theme.kind==="tea"?"椅："+holder(snap.seat)+"｜杯："+holder(snap.cup):theme.kind==="puppet"?"棒："+holder(snap.holder)+"｜"+(snap.cover?"側開":"中央開"):"冠："+holder(snap.holder)+"｜紙花 "+snap.paper;
+       const e=add(cells,"span",{"data-resource-beat":String(i+1),title:"第"+(i+1)+"拍結束後（依目前排表）"},esc(status));e.style.cssText="font-size:.72rem;line-height:1.3;padding:3px 1px;overflow-wrap:anywhere";});
+     add(timeline,"p",{class:"ia-beat"},"依當前排表預演，每拍結束後資源歸屬；"+(theme.kind==="tea"?"同拍先影子、後本尊。椅和杯各只有一個。":"空＝尚未交付；動作衝突仍由正式演出判定。"));
+   }
    for(let t=0;t<theme.tracks.length;t++){
      const row=add(timeline,"div",{class:"ia-track"});add(row,"strong",{},esc(theme.tracks[t]));const cells=add(row,"div",{class:"ia-cells"});
      for(let b=0;b<theme.beats;b++){

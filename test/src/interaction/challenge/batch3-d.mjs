@@ -133,8 +133,9 @@ function mountTangram({container,versionId,academyId,playSound,onReset=()=>{},on
   try{svg.setPointerCapture(e.pointerId);}catch{}
   if(!id)showGhost(pt[0],pt[1]);
  });
- function clearGhost(){svg.querySelector('[data-d3-ghost]')?.remove();}
- function showGhost(x,y){clearGhost();const id=s.selected;if(!id||fixed(f,id)||s.status!=='active')return;const d=s.draft[id],q=pose(id,snap(x),snap(y),d.rot,d.flip),ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('data-d3-ghost','1');g.setAttribute('pointer-events','none');const sh=document.createElementNS(ns,'polygon');sh.setAttribute('points',polygonPoints(piecePolygon(q)));sh.setAttribute('fill',colors[id]);sh.setAttribute('fill-opacity','.3');sh.setAttribute('stroke','#fff5be');sh.setAttribute('stroke-width','.055');sh.setAttribute('stroke-dasharray','.09 .06');g.append(sh);const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);dot.setAttribute('r','.064');dot.setAttribute('fill','#fff');dot.setAttribute('stroke','#21313b');dot.setAttribute('stroke-width','.035');g.append(dot);svg.append(g);}
+ function clearGhost(){svg.querySelector('[data-d3-ghost]')?.remove();preview.querySelector('[data-d3-placement]')?.remove();}
+ function showGhost(x,y){clearGhost();const id=s.selected;if(!id||fixed(f,id)||s.status!=='active')return;const d=s.draft[id],q=pose(id,snap(x),snap(y),d.rot,d.flip),ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('data-d3-ghost','1');g.setAttribute('pointer-events','none');const sh=document.createElementNS(ns,'polygon');sh.setAttribute('points',polygonPoints(piecePolygon(q)));const poly=piecePolygon(q),outside=area(poly)-cover(f,poly)>eps,collides=Object.values(s.placed).some(old=>old.id!==id&&overlapArea(poly,piecePolygon(old))>eps),ok=!outside&&!collides;
+ g.setAttribute('data-placement-ok',String(ok));sh.setAttribute('fill',colors[id]);sh.setAttribute('fill-opacity','.42');sh.setAttribute('stroke',ok?'#b9f3ad':'#ffab9f');sh.setAttribute('stroke-width','.055');sh.setAttribute('stroke-dasharray','.09 .06');g.append(sh);const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);dot.setAttribute('r','.064');dot.setAttribute('fill','#fff');dot.setAttribute('stroke','#21313b');dot.setAttribute('stroke-width','.035');g.append(dot);svg.append(g);const label=document.createElement('small');label.dataset.d3Placement='1';label.textContent=outside?'此位置會超出金框':collides?'此位置會和已放拼片重疊':'此位置拼片可放（未檢查整題解答）';label.style.color=ok?'#d5f8ba':'#ffc2b5';preview.append(label);}
  svg.addEventListener('pointermove',e=>{const p=point(e);if(!drag){if(s.selected&&!s.placed[s.selected])showGhost(...p);return;}if(drag.pointerId!==e.pointerId)return;if(Math.hypot(p[0]-drag.pt[0],p[1]-drag.pt[1])>.12)drag.moved=true;if(drag.id&&drag.moved)showGhost(drag.px+p[0]-drag.pt[0],drag.py+p[1]-drag.pt[1]);else if(!drag.id)showGhost(...p);});
  svg.addEventListener('pointerleave',()=>{if(!drag)clearGhost();});
  svg.addEventListener('pointerup',e=>{if(!drag||drag.pointerId!==e.pointerId)return;const d=drag;cancelDrag();const p=point(e);
@@ -171,7 +172,7 @@ function mountTangram({container,versionId,academyId,playSound,onReset=()=>{},on
 
 // Probe challenge apparatus holds actual hidden physical state. Public records and sufficiency only.
 const codeThemes={
- 'C57-1:20':{academyId:'20',label:'百幕機城・幕板接面序碼',site:'機械學院',style:'code',kind:'code',symbols:['齒','環','晶'],codes:[[0,1,2],[0,2,1],[1,0,2]],secret:[1,0,2],sample:[0,1,2],limit:1},
+ 'C57-1:20':{academyId:'20',label:'百幕機城・幕板接面序碼',site:'機械學院',style:'code',kind:'code',symbols:['齒','環','晶'],codes:[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]],secret:[1,0,2],sample:[0,0,0],limit:2},
  'C57-1:25':{academyId:'25',label:'百萬屜・重複落件封碼',site:'資訊學院',style:'code',kind:'code',symbols:['石','羽'],codes:[[0,0,1],[0,1,0],[1,0,0],[0,1,1]],secret:[0,1,0],sample:[0,1,1],limit:1}
 };
 const scaleThemes={
@@ -237,7 +238,7 @@ function pGuide(f){return f.kind==='code'?{
  goal:'找出被封住的三格排列。只知道幾個符號還不夠，要判斷它們在哪一格。',
  controls:'先看起始紀錄，再點三格換符號，按「送出探碼」。每次會告訴你有幾格符號和位置都對，以及有幾個符號對但位置不對。',
  success:'只有一個公開候選能解釋所有紀錄，而且你選對它，才可過關。',
- failure:'你只有一次額外探測機會；用完仍有多種可能，或已有唯一答案卻選錯，會保留紀錄並免費重試。',
+ failure:'你有 '+f.limit+' 次額外探測機會；用完仍有多種可能，或已有唯一答案卻選錯，會保留紀錄並免費重試。',
  rules:['重複符號只能依實際出現次數計算，不能一個符號算好幾次。','可先選答案再測，但不夠證據不能靠猜通關。'],demo:['假設真碼是日月星、你送日星月，會回報正位1、錯位2。'],hint:'重送相同的排列不會增加辨識力。比較哪些候選可能同時產生起始結果，想想用什麼不同排列能把它們區分。'
  }:{
  goal:'九個'+f.matter+'中剛好一個偏'+(f.heavier?'重':'輕')+'，用天秤找出它。',

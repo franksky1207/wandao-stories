@@ -10,11 +10,11 @@ const pen=(label,look,w,h,spirits,target,ink=null)=>({label,look,w,h,spirits,tar
 const fixtures={
 'C43-1:04':jump('摺面石階・穩足接力','stone',2,3,[1,1.4,1.5,1.8,2],[plat('起臺',0,0,.5),plat('石階',4,1,.5),plat('終臺',8,1,.5)]),
 'C43-1:37':jump('競技雙道・高低接棒','sport',2,3,[1,1.3,1.5,1.8,2],[plat('起臺',0,0,.5),plat('高臺',3.5,.75,.5),plat('終臺',8.1,.25,.55)]),
-'C43-2:20':jump('百幕機城・移動接貨臺','machine',2,2,[1,1.25,1.5,1.75,2,2.25,2.5],[plat('起臺',0,0,.5),plat('終臺',2,0,.46,{min:2,max:5,speed:.5})]),
+'C43-2:20':jump('百幕機城・移動接貨臺','machine',2,2,[1,1.25,1.5,1.75,2,2.25,2.5],[plat('起臺',0,0,.5),plat('中繼接貨臺',2,0,.46,{min:2,max:4.2,speed:.5}),plat('終臺',5.4,0,.46,{min:5.4,max:8.4,speed:.7})]),
 'C43-2:06':jump('白砂港・漂浮甲板接力','harbor',2,2.7,[1,1.2,1.4,1.5,1.6,1.8,2],[plat('起臺',0,0,.5),plat('漂浮臺',3,.5,.55,{min:3,max:5,speed:.45}),plat('終臺',8.25,.5,.6)]),
 'C69-1:33':pen('趕色早市・空框捕色','art',4,4,[spirit(3,1,'y',1,1,3,1,.2)],8),
 'C69-1:08':pen('掛影工坊・圈取光域','light',5,4,[spirit(1,2.5,'x',.6,.6,4.4)],8),
-'C69-2:27':pen('石織海・三珠分室','craft',6,4,[spirit(1,1,'y',1,1,3),spirit(3,2,'y',.8,1,3),spirit(5,3,'y',.9,1,3,-1)],{rooms:3,minArea:8},8),
+'C69-2:27':pen('石織海・雙珠分室','craft',5,4,[spirit(1,1,'y',1,1,3),spirit(4,3,'y',.9,1,3,-1)],{rooms:2,minArea:8},5),
 'C69-2:20':pen('百幕機城・清掃區分室','machine',6,5,[spirit(1,2.5,'x',.28,.5,4.5),spirit(3,2,'y',.8,.5,4.5),spirit(4.8,1,'y',.65,.5,4.5)],{rooms:3,minArea:10},10)
 };
 export const listFixtures=()=>Object.keys(fixtures);
@@ -219,7 +219,7 @@ function penSvg(f,s){
  for(const k of s.walls){const [a,b]=edgeCoords(k);out+=line(a,b,'#2a3540',8)+line(a,b,'#e6c687',4);}
  for(const k of s.trail){const [a,b]=edgeCoords(k);out+=line(a,b,'#fff5b1',5,'7 3');}
  if(s.drawing){const d=s.drawing,n=d.progress/EDGE_TICKS,head=plus(d.from,mul(dirs[d.dir],n));out+=line(d.from,head,'#fff5b1',5,'7 3')+'<circle cx="'+gx(head[0])+'" cy="'+gy(head[1])+'" r="6" fill="#ffffe1" stroke="#e2b95b" stroke-width="2"/>';}
- for(const v of s.spirits){const x=gx(v.x),y=gy(v.y),r=v.r*G;out+='<g transform="translate('+x+' '+y+')"><circle r="'+(r+3)+'" fill="'+theme[2]+'" opacity=".22"/><circle r="'+r+'" fill="'+theme[2]+'" stroke="#ffffdb" stroke-width="1.5"/><path d="M-'+(r*.65)+' 4Q0 -'+(r*.6)+' '+(r*.65)+' 4" stroke="#41626a" stroke-width="1.5" fill="none"/><text x="0" y="3" font-size="9" text-anchor="middle" fill="#ffffff">'+v.id+'</text></g>';}
+ for(const v of s.spirits){const x=gx(v.x),y=gy(v.y),r=v.r*G;if(f.ink!==null){const d=v.dir*19,dx=v.axis==='x'?d:0,dy=v.axis==='y'?d:0;out+='<path d="M'+x+' '+y+'l'+dx+' '+dy+'" stroke="#fff4cb" stroke-width="2.5" stroke-dasharray="3 2" pointer-events="none"/><text x="'+(x+dx*1.15)+'" y="'+(y+dy*1.15+4)+'" fill="#fff4cb" text-anchor="middle" font-size="16" pointer-events="none">'+(v.axis==='x'?(v.dir>0?'→':'←'):(v.dir>0?'↓':'↑'))+'</text>';}out+='<g transform="translate('+x+' '+y+')"><circle r="'+(r+3)+'" fill="'+theme[2]+'" opacity=".22"/><circle r="'+r+'" fill="'+theme[2]+'" stroke="#ffffdb" stroke-width="1.5"/><path d="M-'+(r*.65)+' 4Q0 -'+(r*.6)+' '+(r*.65)+' 4" stroke="#41626a" stroke-width="1.5" fill="none"/><text x="0" y="3" font-size="9" text-anchor="middle" fill="#ffffff">'+v.id+'</text></g>';}
  if(!s.drawing&&s.status==='active')for(let x=0;x<=f.w;x++)for(let y=0;y<=f.h;y++)if(safeVertex(s,[x,y])){
   const selected=eq(s.at,[x,y]);out+='<circle cx="'+gx(x)+'" cy="'+gy(y)+'" r="14" fill="transparent" role="button" tabindex="0" aria-label="安全起點 '+x+'，'+y+'" data-point="'+x+','+y+'"/><circle cx="'+gx(x)+'" cy="'+gy(y)+'" r="'+(selected?7:3)+'" fill="'+(selected?'#a9f4cf':'#e8d19b')+'" pointer-events="none" stroke="#1d2f3b"/>';
  }
@@ -228,7 +228,7 @@ function penSvg(f,s){
 function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
  const f=getFixture(versionId+':'+academyId),isJump=gameId==='C43',el=document.createElement('section');el.className='b5b '+(isJump?'b5b-jump':'b5b-pen');el.tabIndex=0;
  const w=isJump?(f.platforms.length===2?440:650):f.w*G+2*off,h=isJump?310:f.h*G+2*off;
- el.innerHTML='<style>'+css+'</style><header><strong>'+f.label+'</strong><span data-stat="time">0.0 秒</span></header><div class="b5b-layout"><svg class="b5b-board" viewBox="0 0 '+w+' '+h+'" tabindex="0" aria-label="'+(isJump?'接力平台與角色':'格邊封界、游靈及安全起點')+'"></svg><div class="b5b-panel"><p class="b5b-info"></p><p class="b5b-status" role="status" aria-live="polite"></p>'+(isJump?'<div class="b5b-speed">'+f.speeds.map(v=>btn('speed',v.toFixed(2),String(v))).join('')+'</div><div class="b5b-buttons">'+btn('start','開始觀察')+btn('jump','起跳','','class="primary"')+'</div><p class="b5b-tiny">速度為水平距離／秒；起跳向上速度 '+f.vy+'、重力 '+f.g+'。金線為有效落足區；綠線表示已踏足。</p>':'<div class="b5b-direction">'+btn('direction','↑ 上','up')+btn('direction','← 左','left')+btn('direction','↓ 下','down')+btn('direction','右 →','right')+'</div><p class="b5b-tiny">點金色牆上的格點，再選方向。每格0.5秒，畫線途中可預約下一格點轉向；虛線未閉、金線已封。</p>')+'<div class="b5b-controls">'+btn('pause','暫停')+btn('resume','繼續','','hidden')+btn('reset','免費重試')+'</div></div></div>';
+ el.innerHTML='<style>'+css+'</style><header><strong>'+f.label+'</strong><span data-stat="time">0.0 秒</span></header><div class="b5b-layout"><svg class="b5b-board" viewBox="0 0 '+w+' '+h+'" tabindex="0" aria-label="'+(isJump?'接力平台與角色':'格邊封界、游靈及安全起點')+'"></svg><div class="b5b-panel"><p class="b5b-info"></p><p class="b5b-status" role="status" aria-live="polite"></p>'+(isJump?'<div class="b5b-speed">'+f.speeds.map(v=>btn('speed',v.toFixed(2),String(v))).join('')+'</div><div class="b5b-buttons">'+btn('start','開始觀察')+btn('jump','起跳','','class="primary"')+'</div><p class="b5b-tiny">速度為水平距離／秒；起跳向上速度 '+f.vy+'、重力 '+f.g+'。金線為有效落足區；綠線表示已踏足。</p>':'<div class="b5b-direction">'+btn('direction','↑ 上','up')+btn('direction','← 左','left')+btn('direction','↓ 下','down')+btn('direction','右 →','right')+'</div><p class="b5b-tiny">點金色牆上的格點，再選方向。每格0.5秒，畫線途中可預約下一格點轉向；'+(f.ink!==null?'淡黃箭頭＝游靈目前方向（畫線時會沿牆反射）；':'')+'虛線未閉、金線已封。</p>')+'<div class="b5b-controls">'+btn('pause','暫停')+btn('resume','繼續','','hidden')+btn('reset','免費重試')+'</div></div></div>';
  container.append(el);const board=el.querySelector('.b5b-board'),status=el.querySelector('.b5b-status'),info=el.querySelector('.b5b-info'),act=id=>el.querySelector('[data-action='+id+']');
  let eventId=0,announced=false,raf=null,disposed=false,baseElapsed=null,baseTick=0,lastDrawing=false,renderKey='';
  function render(s){if(s.status==='idle')return;const complete=s.status==='complete',blocked=complete||s.paused;
@@ -243,7 +243,7 @@ function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResu
    for(const b of el.querySelectorAll('[data-action=speed]')){b.disabled=blocked;b.classList.toggle('chosen',Number(b.dataset.id)===s.speed);b.setAttribute('aria-pressed',String(Number(b.dataset.id)===s.speed));}
    act('start').hidden=s.started||complete;act('start').disabled=blocked;act('jump').disabled=blocked;
   }else{
-   const r=rooms(f,s);info.textContent=f.ink===null?'覆蓋 '+s.covered.length+'/'+f.target+' 格｜活動區 '+r.length:'房區 '+r.length+'/'+f.target.rooms+'｜墨 '+Math.max(0,f.ink-s.inkUsed/EDGE_TICKS).toFixed(1)+'/'+f.ink+'｜'+r.map((v,i)=>'區'+(i+1)+':'+v.cells.length+'格／'+v.ids.length+'靈').join('、');
+   const r=rooms(f,s);info.textContent=f.ink===null?'覆蓋 '+s.covered.length+'/'+f.target+' 格｜活動區 '+r.length:'房區 '+r.length+'/'+f.target.rooms+'｜墨 '+Math.max(0,f.ink-s.inkUsed/EDGE_TICKS).toFixed(1)+'/'+f.ink+'（餘 '+Math.max(0,Math.floor((f.ink*EDGE_TICKS-s.inkUsed)/EDGE_TICKS))+' 完整格）｜'+r.map((v,i)=>'區'+(i+1)+':'+v.cells.length+'格／'+v.ids.length+'靈').join('、');
    info.textContent+='｜游靈 '+s.spirits.map(v=>v.id+'號'+(v.axis==='x'?(v.dir>0?'→':'←'):(v.dir>0?'↓':'↑'))+v.speed+'/秒').join('、');
    for(const b of el.querySelectorAll('[data-action=direction]')){b.disabled=blocked;b.classList.toggle('chosen',s.drawing?.queued===b.dataset.id||(!s.drawing?.queued&&s.drawing?.dir===b.dataset.id));}
   }

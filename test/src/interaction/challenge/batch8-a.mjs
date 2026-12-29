@@ -110,8 +110,9 @@ function stem(f,k,s){
 function cellHtml(f,s,k){
  const grown=f.mode===1?Object.hasOwn(s.parents,k):s.grown.includes(k),root=f.mode===1?k===keyOf(f.root):exists(f.seeds,k),target=exists(f.targets,k),wall=exists(f.walls,k),protect=exists(f.protectedCells,k),fork=f.mode===1&&k===keyOf(f.fork),sel=f.mode===1?s.selected===k:s.feed.includes(k),iso=f.mode===2&&s.isolate.includes(k);
  const label=wall?'障礙':protect?'保護':root?'根':fork?'分叉':target?'接點':iso?'隔離':sel?'餵料':'';
- const name='第'+(xy(k)[1]+1)+'列第'+(xy(k)[0]+1)+'格 '+label+(grown?' 已生長':' 空格');
- return btn('cell',stem(f,k,s)+(label?'<span class="label">'+label+'</span>':''),k,'class="cell '+(wall?'wall ':'')+(protect?'protect ':'')+(target?'target ':'')+(sel?'selected ':'')+(iso?'isolate':'')+'" aria-label="'+name+'" aria-pressed="'+(sel||iso)+'"');
+ const predicted=f.mode===2&&waveCandidates(f,s).includes(k);
+ const name='第'+(xy(k)[1]+1)+'列第'+(xy(k)[0]+1)+'格 '+label+(grown?' 已生長':' 空格')+(predicted?(protect?' 本波會侵入保護格':' 本波將新生'):'');
+ return btn('cell',stem(f,k,s)+(label?'<span class="label">'+label+'</span>':'')+(predicted?'<span aria-hidden="true" style="position:absolute;bottom:1px;right:1px;background:#172b32;color:'+(protect?'#ffb8a6':'#d5ffb7')+';border:1px solid currentColor;border-radius:4px;padding:2px;font-size:10px">'+(protect?'!':'＋')+'</span>':''),k,'data-wave-predicted="'+predicted+'" data-wave-danger="'+(predicted&&protect)+'" class="cell '+(wall?'wall ':'')+(protect?'protect ':'')+(target?'target ':'')+(sel?'selected ':'')+(iso?'isolate':'')+'" aria-label="'+name+'" aria-pressed="'+(sel||iso)+'"');
 }
 function sampleSvg(f,stage){
  const crystal=f.look==='amber';let out='<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="114" rx="41" ry="9" fill="#172b30"/><path d="M25 90H95L85 116H35Z" fill="#a17c52" stroke="#e2c28b" stroke-width="2"/><ellipse cx="60" cy="90" rx="35" ry="8" fill="#705b42" stroke="#dbbc84"/>';
@@ -126,7 +127,7 @@ function cycleHtml(f,s){
 }
 function stateHtml(f,s){
  if(f.mode===1){const r=branchStatus(f,s),root=children(s,keyOf(f.root)),selected=s.selected?children(s,s.selected)+'/'+capacity(f,s.selected):'尚未選枝';return good('接點 '+r.targets.filter(Boolean).length+'/'+f.targets.length,r.targets.every(Boolean))+good('枝料 '+s.supply+'／至少留 '+f.reserve,r.reserve)+good('根口已用 '+root+'/2，須留一口',r.root)+'<p>選取枝端：'+(s.selected?position(s.selected):'無')+'｜分枝口 '+selected+'</p><p>續生方向：'+f.dirs.map(d=>dirNames[d]).join('、')+'；普通枝端1口、標記分叉2口。</p>';}
- if(f.mode===2){const r=waveStatus(f,s);return good('接點 '+r.targets.filter(Boolean).length+'/'+f.targets.length,r.targets.every(Boolean))+good('供料 '+s.supply+'／至少留 '+f.reserve,r.reserve)+good('保護用途格未被長入',r.protect)+'<p>本波餵料 '+s.feed.length+'/'+f.feedLimit+'（綠框）｜隔離 '+s.isolate.length+'/'+f.isoLimit+'（藍虛框）</p><p>已執行 '+s.steps+' 波｜已生長 '+s.grown.length+' 格</p>';}
+ if(f.mode===2){const r=waveStatus(f,s),next=waveCandidates(f,s),danger=next.filter(k=>exists(f.protectedCells,k));return '<p data-wave-preview style="border:1px dashed #c8e6af;padding:5px;border-radius:5px">本波將新增 '+next.length+' 格（＋）・需 '+next.length+' 份供料；'+(danger.length?'! 若執行會侵入 '+danger.length+' 個保護格':'無保護格衝突')+(next.length>s.supply?'；供料不足，整波拒絕':'')+'</p>'+good('接點 '+r.targets.filter(Boolean).length+'/'+f.targets.length,r.targets.every(Boolean))+good('供料 '+s.supply+'／至少留 '+f.reserve,r.reserve)+good('保護用途格未被長入',r.protect)+'<p>本波餵料 '+s.feed.length+'/'+f.feedLimit+'（綠框）｜隔離 '+s.isolate.length+'/'+f.isoLimit+'（藍虛框）</p><p>已執行 '+s.steps+' 波｜已生長 '+s.grown.length+' 格</p>';}
  const r=cycleStatus(f,s);return good('樣品A '+f.stages[s.stages.A]+'／要 '+f.stages[f.goal.A],r.A)+good('樣品B '+f.stages[s.stages.B]+'／要 '+f.stages[f.goal.B],r.B)+good('養料 '+s.supply+'／至少留 '+f.reserve,r.reserve)+'<p>回退劑剩 '+s.rolls+'/'+f.rolls+'｜兩樣品當前階段共同約束下一步。</p>';
 }
 function mountGame({container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
