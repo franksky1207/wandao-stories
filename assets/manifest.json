@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2112,
-      "fileCount": 3586,
-      "bytes": 353739843,
+      "logicalCount": 2113,
+      "fileCount": 3587,
+      "bytes": 354112633,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 13,
-      "residencePanoramaDerivedBytes": 3754448
+      "residencePanoramaDerivedFileCount": 14,
+      "residencePanoramaDerivedBytes": 4127238
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2251,
-      "fileCount": 3726,
-      "bytes": 397764125
+      "logicalCount": 2252,
+      "fileCount": 3727,
+      "bytes": 398136915
     }
   },
   "items": [
@@ -144627,6 +144627,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "原暖黃釉磚爐臺、毛毯、小冰霜窗與冷灰石室保持；左右延伸簡單木門與石牆、仰視木梁連續，不提高住宅豪華度。"
+      }
+    },
+    {
+      "id": "residence-13-pano",
+      "type": "residence-panorama",
+      "name": "玻璃雨鏈居・環景衍生",
+      "path": "assets/residences/13-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 372790,
+      "sha256": "f27b695ef19a6048177a3966ac93d969512da595440f6d0d8637ed0f624d9f49",
+      "derivedFrom": "residence-13",
+      "originalSha256": "d14544ac2f44bc5e77ef783f027ffb343ca867ed3ae53626e7cf203c0d984fbf",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/13.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原雨玻璃斜屋頂、水滴擺飾、單沙發及茶几保留；側向雨窗和通道自然，仰視玻璃框與樹葉景觀完整，中央木地板無阻。"
       }
     }
   ],
