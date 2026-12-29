@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2090,
-      "fileCount": 3564,
-      "bytes": 345525253,
+      "logicalCount": 2093,
+      "fileCount": 3567,
+      "bytes": 346893067,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 111,
-      "panoramaDerivedBytes": 54258092
+      "panoramaDerivedFileCount": 114,
+      "panoramaDerivedBytes": 55625906
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2229,
-      "fileCount": 3704,
-      "bytes": 389549535
+      "logicalCount": 2232,
+      "fileCount": 3707,
+      "bytes": 390917349
     }
   },
   "items": [
@@ -143899,6 +143899,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/14/README.md",
         "note": "清藍河水、石岸、木柱索、弧頂木架、石凳及金葉樹均保存；左右河川與林道、向上樹冠天空有效，水線自然。"
+      }
+    },
+    {
+      "id": "bg-21-01-pano",
+      "type": "background-panorama",
+      "name": "破壺礦材環廊・環景衍生",
+      "path": "assets/backgrounds/21/21-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 364508,
+      "sha256": "fcf9772e3e119433c4d1d240c270e43372d6204918c36d7797f6308f872d7e65",
+      "derivedFrom": "bg-21-01",
+      "originalSha256": "fd73308db3bc961340deac906aff14014fe45734905ea5f4e0984ee8ca4defb1",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/21/21-01.webp",
+        "report": "assets/backgrounds/21/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/21/README.md",
+        "note": "礦石樣本層架、白粉石拱穹、遠側金晶及紅白礦岩保留，左右連續陳列及仰視屋穹完整；B為角密度細差。"
+      }
+    },
+    {
+      "id": "bg-21-02-pano",
+      "type": "background-panorama",
+      "name": "百質簷下・環景衍生",
+      "path": "assets/backgrounds/21/21-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 582968,
+      "sha256": "ed003701065206c29fd9602bf5973e1d9fa6e9d9205e7c284dfeaa40cc3e06da",
+      "derivedFrom": "bg-21-02",
+      "originalSha256": "3fc831e66d1524132f8fdaf2021b6275ffa7810418121670321a39356529fee8",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/21/21-02.webp",
+        "report": "assets/backgrounds/21/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/21/README.md",
+        "note": "礦板裝飾遮棚、膠卷飾與狗圖招牌、商街空椅保留，左右延伸石屋與頂部琥珀窗棚完整；B為少量構圖偏移。"
+      }
+    },
+    {
+      "id": "bg-21-03-pano",
+      "type": "background-panorama",
+      "name": "泡石灘・白孔斜岸・環景衍生",
+      "path": "assets/backgrounds/21/21-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 420338,
+      "sha256": "90f12d9ffb1730ba3c9cc00f2324bafd1c361b552b003e14fe81f9408526a96e",
+      "derivedFrom": "bg-21-03",
+      "originalSha256": "c5bc6609b8dff4967d82b100516724b6d037a9bcd77027356cc2921d81a1db67",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/21/21-03.webp",
+        "report": "assets/backgrounds/21/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/21/README.md",
+        "note": "淡紫白色孔洞岩壁、巨坑、遠青山與晴空保留，左右複合礦岩及天空仰角完整；B為細節密度限制。"
       }
     }
   ],

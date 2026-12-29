@@ -95,3 +95,15 @@ Create ONE native square 1:1, exquisite semi-realistic painterly fantasy RPG nat
 第1次（first，UTC 2026-12-26T00:47:46+00:00 → 2026-12-26T00:50:49+00:00）：
 
 > Use case: stylized-concept. Create one native square 1:1 refined semi-realistic hand-painted premium fantasy RPG environment illustration, faithful painterly detail, physical materials, grounded perspective and complete square composition. Input image is the original asset and must guide the exact camera, perspective, foreground usable spaces, fixed story landmarks and time-of-day. Redesign the civilizational built-form itself, not just color or ornaments. Keep original high-quality composed framing. No people, figures, readable text, UI, borders, watermark, active moving props or supernatural effects. Redesign only the architectural language in this warm old downhill market street; camera still outside the small cinema at extreme left edge, looking almost broadside across a walkable street at shops opposite, NEVER return to centered canyon perspective. Aim for tactile retro-industrial artisanal material construction: pale thick masonry walls, dark bronze/brass practical fasteners, light riveted structured iron T-frame awnings bearing large individual fixed old inert mineral-skin sample panels that themselves form durable canopy infill (perforated ivory, rusty granular red, thin amber translucent patch, pale holes). Roof shape is low straight stepped industrial shed infill/stone cap with visible real posts, not Japanese/Chinese tiled eaves, not steam machinery. Window shape becomes softened horizontal/wide inset clean metal-framed transom windows, not grid wood lattices; building material as articulated masonry and visible attachment. Retain theater film-reel sculptural sign at left and blank changeable list frame, old material fragments fixed below opposite windows, breakfast counter and old ordinary shop, fixed tables/chairs along pavement, lower sloping lane bends left toward low arc flower-rock rack, inn white dog sign with six freckles/no text. Retain warm sunlight and dappled shadows, cozy civilian living not factory gallery. Leave clear lower pedestrian ground and ordinary shops. No loose experimental objects, no luminous magic.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|破壺礦材環廊|[21-01-pano.webp](21-01-pano.webp)|1|1774×887|364,508|B|礦石樣本層架、白粉石拱穹、遠側金晶及紅白礦岩保留，左右連續陳列及仰視屋穹完整；B為角密度細差。|
+|百質簷下|[21-02-pano.webp](21-02-pano.webp)|1|1774×887|582,968|B|礦板裝飾遮棚、膠卷飾與狗圖招牌、商街空椅保留，左右延伸石屋與頂部琥珀窗棚完整；B為少量構圖偏移。|
+|泡石灘・白孔斜岸|[21-03-pano.webp](21-03-pano.webp)|1|1774×887|420,338|B|淡紫白色孔洞岩壁、巨坑、遠青山與晴空保留，左右複合礦岩及天空仰角完整；B為細節密度限制。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,367,814 bytes。等待全校統一外審及使用者實玩。
