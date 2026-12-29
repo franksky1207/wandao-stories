@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2131,
-      "fileCount": 3605,
-      "bytes": 359864359,
+      "logicalCount": 2132,
+      "fileCount": 3606,
+      "bytes": 360243409,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 32,
-      "residencePanoramaDerivedBytes": 9878964
+      "residencePanoramaDerivedFileCount": 33,
+      "residencePanoramaDerivedBytes": 10258014
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2270,
-      "fileCount": 3745,
-      "bytes": 403888641
+      "logicalCount": 2271,
+      "fileCount": 3746,
+      "bytes": 404267691
     }
   },
   "items": [
@@ -145254,6 +145254,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "巨瀑崖壁、層疊淺木房間、暖窗格燈和白花苔石、兩組米色木沙發、廣石地面原豪華度保持；中心視覺擇128°/4/-8°保留瀑布，前側沙發轉右30°可見，仰視木梁自然。"
+      }
+    },
+    {
+      "id": "residence-32-pano",
+      "type": "residence-panorama",
+      "name": "赤霞織庭・環景衍生",
+      "path": "assets/residences/32-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 379050,
+      "sha256": "66be0694078ac0c1dfa7d39b488dc520d79467943fa1308cccee7df3c2545602",
+      "derivedFrom": "residence-32",
+      "originalSha256": "c672b55602b3285d84a87937ee0cc5abf7a76f16facd755c3702a888a676a884",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/32.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "朱紅四合院、粉櫻庭樹、紅帷幕、米色貴妃椅及地板留白保持；周邊亭室與仰視開放屋檐完整，同價位。"
       }
     }
   ],
