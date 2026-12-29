@@ -1,0 +1,198 @@
+// Prototype-only cosmetic state. No gameplay data or authoritative clocks read/written.
+import {createAudioEngine} from '../audio/audio-engine.mjs';
+import {normalizePresentationPreferences,presentationPreferences} from '../audio/preferences.mjs';
+const TIMES=['dawn','day','dusk','night'], WEATHER=['clear','cloud','rain'];
+const DENSITY=['fixed','medium','rich'], MODES=['silent','music','ambient','steps'];
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const overlays={
+ dawn:[255,194,128,.16],day:[255,244,216,0],dusk:[229,130,117,.25],night:[25,35,78,.47]
+};
+const weatherTones={clear:[255,255,255,0],cloud:[93,114,136,.19],rain:[63,96,130,.20]};
+const rng=(seed)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+function blend(a,b,t){return a.map((x,i)=>x+(b[i]-x)*t)}
+function rgba(a){return 'rgba('+a.slice(0,3).map(Math.round).join(',')+','+a[3]+')'}
+export class CityEnvironment {
+ constructor({random=Math.random}={}){
+  this.config={density:'medium',time:'day',weather:'clear',auto:false,audio:'silent'};
+  this.elapsed=0;this.cycle=60;this.weatherClock=0;this.paused=false;this.disposed=false;this.random=random;
+  this.targetTone=overlays.day.slice();this.tone=this.targetTone.slice();this.weatherTone=weatherTones.clear.slice();
+  const r=rng(31113);this.particles=Array.from({length:96},()=>({x:r(),y:r(),phase:r()*6.28,speed:.4+r(),size:.5+r()*1.3}));
+ }
+ set(key,value){
+  if(this.disposed)return false;
+  if(key==='time'&&!TIMES.includes(value))return false;
+  if(key==='weather'){value=({overcast:'cloud',cloudy:'cloud',sunny:'clear',softRain:'rain'})[value]??value;if(!WEATHER.includes(value))return false;this.weatherClock=0}
+  if(key==='density'){value=({low:'fixed',high:'rich',moderate:'medium',static:'fixed',none:'fixed'})[value]??value;if(!DENSITY.includes(value))return false}
+  if(key==='audio'&&!MODES.includes(value))return false;
+  if(key==='auto')value=Boolean(value);
+  if(!Object.hasOwn(this.config,key))return false;
+  this.config[key]=value;
+  if(key==='time'){this.cycle=60*TIMES.indexOf(value);this.targetTone=overlays[value]}
+  return true;
+ }
+ update(dt){
+  if(this.paused||this.disposed)return;
+  dt=clamp(Number(dt)||0,0,.25);this.elapsed+=dt;
+  if(this.config.auto){
+   this.cycle=(this.cycle+dt)%240;const i=Math.floor(this.cycle/60);this.config.time=TIMES[i];
+   const frac=(this.cycle%60)/60;this.targetTone=blend(overlays[TIMES[i]],overlays[TIMES[(i+1)%4]],clamp((frac-.75)*4,0,1));
+   this.weatherClock+=dt;
+   if(this.weatherClock>=32){this.weatherClock=0;const alternatives=WEATHER.filter(w=>w!==this.config.weather);this.config.weather=alternatives[Math.floor(clamp(this.random(),0,.999999)*alternatives.length)]}
+  }else this.targetTone=overlays[this.config.time];
+  const u=1-Math.exp(-dt*3);this.tone=blend(this.tone,this.targetTone,u);this.weatherTone=blend(this.weatherTone,weatherTones[this.config.weather],u);
+ }
+ draw(ctx,{width,height},camera={},map={}){
+  if(this.disposed||width<=0||height<=0)return;
+  ctx.save();
+  // Full-viewport color wash, not an enormous world-space overlay texture.
+  ctx.fillStyle=rgba(this.tone);ctx.fillRect(0,0,width,height);
+  // Dawn/dusk/night radial atmosphere. Source map remains a single crisp original.
+  if(ctx.createLinearGradient){
+   const g=ctx.createLinearGradient(0,0,0,height);
+   const night=this.config.time==='night';
+   g.addColorStop(0,night?'rgba(8,18,52,.16)':this.config.time==='dusk'?'rgba(245,163,95,.12)':'rgba(255,220,146,.04)');
+   g.addColorStop(.7,'rgba(0,0,0,0)');g.addColorStop(1,night?'rgba(16,22,48,.13)':'rgba(49,62,79,.04)');
+   ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+  }
+  ctx.fillStyle=rgba(this.weatherTone);ctx.fillRect(0,0,width,height);
+  // Door-local lamp glows use the same projected coordinates as map entry points,
+  // and never obscure a character or its labels rendered subsequently.
+  if((this.config.time==='night'||this.config.time==='dusk')&&ctx.createRadialGradient&&Array.isArray(map?.doors)){
+   const project=camera?.worldToScreen;
+   for(const d of map.doors){
+    const pos=typeof project==='function'?project(d.x,d.y):null;
+    if(!pos||!Number.isFinite(pos.x)||!Number.isFinite(pos.y))continue;
+    const x=pos.x,y=pos.y-12,r=28,flicker=this.config.density==='fixed'?1:.92+.08*Math.sin(this.elapsed*2.4+d.x);
+    if(x<-r||x>width+r||y<-r||y>height+r)continue;
+    const g=ctx.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,'rgba(255,220,137,'+ .21*flicker +')');g.addColorStop(1,'rgba(255,210,108,0)');
+    ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+   }
+  }
+  // "fixed" keeps the selected time/weather as static color treatment.
+  // medium/rich add a bounded amount of screen-space atmosphere; no particles consume input.
+  const active=this.config.density!=='fixed',rich=this.config.density==='rich',t=this.elapsed;
+  if(active&&this.config.weather==='rain'){
+   ctx.lineWidth=.85;ctx.strokeStyle='rgba(208,230,250,.29)';ctx.beginPath();
+   const n=rich?96:46;
+   for(const p of this.particles.slice(0,n)){
+    const x=((p.x*width-t*(40+p.speed*16))%(width+30)+width+30)%(width+30);
+    const y=(p.y*(height+32)+t*(190+p.speed*90))%(height+32)-20;
+    const len=11+p.speed*10;ctx.moveTo(x,y);ctx.lineTo(x-5,y+len);
+   }ctx.stroke();
+  }else if(active&&this.config.weather==='cloud'&&ctx.createRadialGradient){
+   const n=rich?4:2;for(let i=0;i<n;i++){
+    const p=this.particles[i],r=Math.max(width,height)*(.22+p.size*.12),x=(p.x*(width+r*2)+t*4*p.speed)%(width+r*2)-r,y=p.y*height*.75;
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(214,227,238,.09)');g.addColorStop(1,'rgba(214,227,238,0)');
+    ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+   }
+  }
+  if(active&&this.config.weather!=='rain'){
+   const night=this.config.time==='night'||this.config.time==='dusk',n=rich?35:15;
+   for(const p of this.particles.slice(0,n)){
+    const x=(p.x*width+t*(night?3:7)*p.speed)%width,y=(p.y*height+Math.sin(t*.7+p.phase)*9+height)%height;
+    const fade=.16+(Math.sin(t*1.3+p.phase)+1)*.1;
+    ctx.fillStyle=night?'rgba(255,217,125,'+fade+')':'rgba(255,238,175,'+(fade*.6)+')';ctx.beginPath();ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fill();
+   }
+  }
+  ctx.restore();
+ }
+ pause(){this.paused=true} resume(){if(!this.disposed)this.paused=false} dispose(){this.paused=true;this.disposed=true;this.particles=[]}
+}
+
+// Sound owner scoped to the prototype; existing formal index and shared engine are not modified.
+// An original filtered noise loop represents air/rain, not a musical composition.
+export class CityAudio {
+ constructor({assetBase,repoBase,fetcher=globalThis.fetch?.bind(globalThis),contextFactory=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)(),engineFactory=createAudioEngine}={}){
+  const fallback=new URL('../../',import.meta.url).href;
+  this.assetBase=assetBase||repoBase||fallback;this.repoBase=repoBase||assetBase||fallback;
+  this.fetcher=fetcher;this.contextFactory=contextFactory;this.engineFactory=engineFactory;
+  this.mode='silent';this.weather='clear';this.prefs=normalizePresentationPreferences(presentationPreferences().get());
+  this.context=null;this.engine=null;this.noise=null;this.noiseBuffer=null;this.noiseGain=null;this.filter=null;
+  this.paused=false;this.disposed=false;this.unlocked=false;this.moving=false;this.stepClock=0;this.trackWanted=false;
+  this.error='';this.epoch=0;this.metrics={steps:0,noiseStarts:0,trackStarts:0};
+  this.pending=null;
+ }
+ async _load(){
+  if(this.engine)return this.engine;
+  if(this.pending)return this.pending;
+  const url=p=>new URL(p,this.repoBase.endsWith('/')?this.repoBase:this.repoBase+'/').href;
+  this.pending=(async()=>{
+   const rs=await Promise.all(['assets/music/music-index.json','assets/sound-effects/sound-index.json'].map(p=>this.fetcher(url(p))));
+   if(rs.some(r=>!r.ok))throw Error('主城音訊索引載入失敗');
+   const [musicIndex,soundIndex]=await Promise.all(rs.map(r=>r.json()));
+   if(this.disposed)return null;
+   const track=musicIndex.tracks.find(t=>t.id==='bgm-contest-light-01');
+   const step=soundIndex.sounds.find(s=>s.id==='AV-STEP-LIGHT');
+   if(!track||!step)throw Error('原正式參考音源不存在');
+   this.engine=this.engineFactory({musicIndex:{tracks:[track]},soundIndex:{sounds:[step]},assetBase:this.assetBase,contextFactory:()=>this.context,fetcher:this.fetcher,settings:{musicVolume:this.prefs.music/100,sfxVolume:this.prefs.sfx/100,muted:this.prefs.muted}});
+   return this.engine;
+  })().catch(e=>{this.error=String(e.message||e);return null}).finally(()=>{this.pending=null});
+  return this.pending;
+ }
+ async unlock(){
+  if(this.disposed)return false;
+  try{
+   if(!this.context)this.context=this.contextFactory();
+   // Browser user gesture reaches AudioContext.resume before any network wait.
+   if(this.context.state!=='running')await this.context.resume();
+   this.unlocked=this.context.state==='running';
+   if(!this.unlocked)return false;
+   const engine=await this._load();if(!engine||this.disposed)return false;
+   await engine.unlock();this._sync();return this.unlocked&&!this.disposed;
+  }catch(e){this.error=String(e.message||e);return false}
+ }
+ setPrefs(prefs={}){this.prefs=normalizePresentationPreferences({...this.prefs,...prefs});this.engine?.setMusicVolume(this.prefs.music/100*.65);this.engine?.setSfxVolume(this.prefs.sfx/100);this.engine?.setMuted(this.prefs.muted||this.mode==='silent');this._syncNoise();return {...this.prefs}}
+ setMode(mode){if(!MODES.includes(mode)||this.disposed)return false;this.mode=mode;this._sync();return true}
+ setWeather(weather){weather=({overcast:'cloud',cloudy:'cloud',sunny:'clear'})[weather]??weather;if(WEATHER.includes(weather)&&weather!==this.weather){this.weather=weather;this._syncNoise()}}
+ setMoving(moving){this.moving=Boolean(moving);if(!moving)this.stepClock=0}
+ _sync(){
+  if(!this.engine||!this.unlocked||this.disposed)return;
+  this.engine.setMusicVolume(this.prefs.music/100*.65);this.engine.setSfxVolume(this.prefs.sfx/100);
+  this.engine.setMuted(this.prefs.muted||this.mode==='silent');
+  if(this.paused||this.mode==='silent'){
+   this.engine.pause();this._stopNoise();if(this.mode==='silent'){this.engine.stop();this.trackWanted=false;this.engine.clearCache()}
+   return;
+  }
+  if(!this.trackWanted){this.trackWanted=true;this.metrics.trackStarts++;void this.engine.playTrack('bgm-contest-light-01',{loop:true})}
+  else if(this.engine.getStatus().paused)void this.engine.resume();
+  this._syncNoise();
+ }
+ _stopNoise(){
+  if(this.noise){try{this.noise.stop();this.noise.disconnect()}catch{}this.noise=null}
+  try{this.filter?.disconnect();this.noiseGain?.disconnect()}catch{}
+  this.filter=null;this.noiseGain=null;
+ }
+ _syncNoise(){
+  if(!this.context||!this.unlocked||this.disposed||this.paused||this.prefs.muted||this.prefs.sfx<=0||!['ambient','steps'].includes(this.mode)){this._stopNoise();return}
+  try{
+   const c=this.context;
+   if(!this.noiseBuffer){
+    const n=Math.ceil(c.sampleRate*3),buffer=c.createBuffer(1,n,c.sampleRate),data=buffer.getChannelData(0),r=rng(792213);
+    let last=0;for(let i=0;i<n;i++){last=(last*.94+(r()*2-1)*.06);data[i]=last*.75}
+    // Smooth the loop seam by cross-fading to head samples, no melody.
+    const tail=Math.min(512,Math.floor(n/4));for(let i=0;i<tail;i++){const j=n-tail+i,k=i/tail;data[j]=data[j]*(1-k)+data[0]*k}
+    this.noiseBuffer=buffer;
+   }
+   if(!this.noise){
+    const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=this.noiseBuffer;src.loop=true;f.type='lowpass';src.connect(f);f.connect(g);g.connect(c.destination);g.gain.value=0;src.start();
+    this.noise=src;this.filter=f;this.noiseGain=g;this.metrics.noiseStarts++;
+   }
+   this.filter.frequency.setTargetAtTime(this.weather==='rain'?1900:this.weather==='cloud'?540:350,c.currentTime,.25);
+   this.noiseGain.gain.setTargetAtTime((this.weather==='rain'?.24:.14)*this.prefs.sfx/100,c.currentTime,.25);
+  }catch(e){this.error=String(e.message||e);this._stopNoise()}
+ }
+ update(dt,moving){
+  if(moving!==undefined)this.setMoving(moving);
+  if(this.paused||this.disposed||!this.unlocked||this.prefs.muted||this.mode!=='steps'||!this.moving||this.prefs.sfx<=0)return;
+  this.stepClock+=clamp(Number(dt)||0,0,.25);if(this.stepClock<.39)return;this.stepClock%=.39;
+  this.metrics.steps++;void this.engine?.playEffect('AV-STEP-LIGHT',{priority:2,background:true,trim:.65,mergeKey:'city-step',windowMs:280});
+ }
+ getStatus(){return {mode:this.mode,paused:this.paused,disposed:this.disposed,unlocked:this.unlocked,error:this.error||this.engine?.getStatus().lastError||'',ambient:!!this.noise,track:this.engine?.getStatus()??null,metrics:{...this.metrics}}}
+ pause(){this.paused=true;this.moving=false;this.stepClock=0;this.engine?.pause();this._stopNoise()}
+ resume(){if(this.disposed)return;this.paused=false;this._sync()}
+ async dispose(){
+  if(this.disposed)return;this.disposed=true;this.paused=true;this.moving=false;this._stopNoise();this.noiseBuffer=null;
+  if(this.engine){await this.engine.dispose();this.engine=null}else{try{await this.context?.close()}catch{}}
+  this.context=null;this.unlocked=false;this.trackWanted=false;
+ }
+}

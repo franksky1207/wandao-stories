@@ -81,7 +81,8 @@ const extendedRoutes={
   effects:{id:'effect-workshop',title:'戰鬥特效工作室',load:()=>import('./effect-workshop.mjs').then(m=>m.createEffectWorkshop)},
   art:{id:'school-gallery',title:'美術資料館',load:()=>import('./gallery.mjs').then(m=>m.createGallery)},
   contest:{id:'contest-workshop',title:'校內競賽測試',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)},
-  interaction:{id:'interaction-workshop',title:'關卡玩法工作室',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)}
+  interaction:{id:'interaction-workshop',title:'關卡玩法工作室',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
+  city:{id:'main-city-workshop',title:'主城原型',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
 };
 let extension=null,extensionRoute='',extensionToken=0;
 function stopExtension(){
@@ -118,6 +119,7 @@ async function navigate(){
   else if(extendedRoutes[view])await loadExtension(view);
 }
 window.addEventListener('hashchange',navigate);
+window.addEventListener('pageshow',e=>{if(e.persisted&&location.hash==='#city')navigate();});
 window.addEventListener('pagehide',()=>{stopBgm();stopBattleWorkshop();stopExtension();});
 getReleaseInfo();navigate();
 window.WandaoDevelopmentCenter={
@@ -129,5 +131,6 @@ window.WandaoDevelopmentCenter={
   getEffectStudioState:()=>state.view==='effects'?(extension?.getState?.()||null):null,
   getView:()=>state.view,getExtensionStats:()=>extension?.getStats?.()||null,
   getContest:()=>state.view==='contest'?(extension?.getState?.()||null):null,
-  getInteraction:()=>state.view==='interaction'?(extension?.getState?.()||null):null
+  getInteraction:()=>state.view==='interaction'?(extension?.getState?.()||null):null,
+  getCity:()=>state.view==='city'?(extension?.getStats?.()||null):null
 };

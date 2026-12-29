@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {CityEnvironment,CityAudio} from '../../src/main-city/environment.mjs';
+const env=new CityEnvironment({random:()=>0});
+assert.deepEqual(env.config,{density:'medium',time:'day',weather:'clear',auto:false,audio:'silent'});
+for(const time of ['dawn','day','dusk','night'])assert(env.set('time',time));
+assert(!env.set('time','bad'));assert(env.set('weather','overcast'));assert.equal(env.config.weather,'cloud');
+assert(env.set('density','low'));assert.equal(env.config.density,'fixed');
+env.set('density','rich');env.set('weather','rain');env.set('time','day');env.set('auto',true);
+for(let i=0;i<240;i++)env.update(.25);
+assert.equal(env.config.time,'dusk');assert.equal(env.config.weather,'clear');
+const saved=env.elapsed;env.pause();env.update(.25);assert.equal(env.elapsed,saved);env.resume();env.update(.25);assert.equal(env.elapsed,saved+.25);
+let fills=0,strokes=0,arcs=0,saves=0,restores=0;
+const g={addColorStop(){}},ctx={save(){saves++},restore(){restores++},fillRect(){fills++},createLinearGradient(){return g},createRadialGradient(){return g},beginPath(){},moveTo(){},lineTo(){},stroke(){strokes++},arc(){arcs++},fill(){}};
+for(const d of ['fixed','medium','rich'])for(const time of ['dawn','day','dusk','night'])for(const weather of ['clear','cloud','rain']){
+ env.set('auto',false);env.set('time',time);env.set('weather',weather);env.set('density',d);
+ env.update(.1);env.draw(ctx,{width:390,height:700},{worldToScreen:(x,y)=>({x,y})},{doors:[{x:150,y:150}]});
+}
+assert.equal(saves,36);assert.equal(restores,36);assert(fills>108);assert(strokes>0);assert(arcs>0);env.dispose();env.draw(ctx,{width:390,height:700});assert.equal(saves,36);
+let started=0,stopped=0,closed=0,effects=0,played=0,paused=0,resumed=0;
+const param={setTargetAtTime(){}};
+const fakeContext={state:'suspended',sampleRate:1000,currentTime:0,destination:{},async resume(){this.state='running'},async close(){closed++},createBuffer(ch,n){let data=new Float32Array(n);return {getChannelData:()=>data}},createBufferSource(){return {connect(){},disconnect(){},start(){started++},stop(){stopped++}}},createBiquadFilter(){return {frequency:param,connect(){},disconnect(){}}},createGain(){return {gain:{...param,value:0},connect(){},disconnect(){}}}};
+let fakePaused=true;
+const engine={async unlock(){return true},setMusicVolume(){},setSfxVolume(){},setMuted(){},getStatus(){return {paused:fakePaused}},async playTrack(id){assert.equal(id,'bgm-contest-light-01');played++;fakePaused=false},playEffect(id){assert.equal(id,'AV-STEP-LIGHT');effects++},pause(){fakePaused=true;paused++},resume(){fakePaused=false;resumed++},stop(){fakePaused=true},clearCache(){},async dispose(){await fakeContext.close()}};
+const aud=new CityAudio({assetBase:'https://example.invalid/',contextFactory:()=>fakeContext,engineFactory:()=>engine,fetcher:async url=>({ok:true,json:async()=>url.includes('music-index')?{tracks:[{id:'bgm-contest-light-01'}]}:{sounds:[{id:'AV-STEP-LIGHT'}]}})});
+aud.setMode('music');assert(await aud.unlock());assert.equal(played,1);assert.equal(started,0);
+aud.setMode('ambient');assert.equal(started,1);aud.setWeather('rain');assert.equal(started,1);
+aud.setMode('steps');aud.setMoving(true);aud.update(.2);aud.update(.2);assert.equal(effects,1);
+aud.setMoving(false);aud.update(.2);assert.equal(effects,1);
+aud.pause();assert.equal(stopped,1);aud.update(.2,true);assert.equal(effects,1);
+aud.resume();assert.equal(started,2);assert.equal(resumed,1);aud.setPrefs({muted:true});assert.equal(stopped,2);
+aud.setPrefs({muted:false});assert.equal(started,3);aud.setMode('silent');assert.equal(stopped,3);
+assert.equal(aud.getStatus().ambient,false);await aud.dispose();assert.equal(closed,1);assert.equal(aud.getStatus().disposed,true);assert.equal(await aud.unlock(),false);
+console.log('主城環境：36種組合繪製、循環／暫停、既有聲音owner模擬及釋放通過');

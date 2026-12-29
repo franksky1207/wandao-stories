@@ -29,7 +29,7 @@ async function copyTree(rel) {
 async function put(rel,value){const p=path.join(out,rel);await mkdir(path.dirname(p),{recursive:true});await writeFile(p,typeof value==='string'?value:JSON.stringify(value,null,2)+'\n')}
 // AV4 is fail-closed: publish only the actual browser entry's reachable code,
 // not every file that happens to have a browser-compatible extension.
-const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
+const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
 const codeFiles=new Set();
 let interactionReleaseSummary=null;
 function dependencySpecifiers(source,ext){
@@ -278,7 +278,22 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
  try {const proto=JSON.parse(await readFile(path.join(ROOT,'assets/sound-effects/prototype/prototype-index.json'),'utf8'));await put('assets/sound-effects/prototype/prototype-index.json',proto)}
  catch(e){if(e.code!=='ENOENT')throw e;if(stage==='AV2')throw Error('Missing required AV2 prototype index');}
 }
-const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{})};
+// City prototype only: whitelist referenced image assets, never source mothers or scratch evidence.
+let cityReleaseSummary=null;
+if(codeFiles.has('src/main-city/prototype.mjs')){
+ const {MAPS}=await import(new URL('../src/main-city/maps.mjs',import.meta.url).href);
+ const {CHARACTERS}=await import(new URL('../src/main-city/characters.mjs',import.meta.url).href);
+ const refs=new Set();
+ for(const m of MAPS){refs.add(m.background);for(const t of m.tiles||[])refs.add(t.path);}
+ for(const c of Object.values(CHARACTERS))for(const d of Object.values(c.frames))for(const p of [...d.idle,...d.walk])refs.add(p);
+ const tracked=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/main-city'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n'));
+ let bytes=0;
+ for(const rel of refs){if(typeof rel!=='string'||!/^assets\/main-city\/[A-Za-z0-9_./-]+\.(webp|png|jpg)$/.test(rel)||rel.includes('..')||!tracked.has(rel))throw Error('Untracked city prototype image '+rel);
+   const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);bytes+=(await stat(dest)).size;
+ }
+ cityReleaseSummary={maps:MAPS.length,characters:Object.keys(CHARACTERS).length,images:refs.size,bytes,scope:'隔離主城原型，候選未裁決'};
+}
+const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
 await put('index.html','<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=web/development-center/"><title>萬道學園｜開發測試中心</title><body style="background:#131820;color:#eae9dc;font-family:system-ui;padding:2rem"><h1>萬道學園｜開發測試中心</h1><p><a style="color:#88dce0" href="web/development-center/">進入開發測試中心</a></p></body></html>');
 const records=[];async function walk(rel=''){for(const e of await readdir(path.join(out,rel),{withFileTypes:true})){const r=path.posix.join(rel,e.name);if(e.isDirectory())await walk(r);else {const b=await readFile(path.join(out,r));records.push({path:r,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}}}
