@@ -1,0 +1,572 @@
+{
+  "coverage": {
+    "cores": 70,
+    "versions": 158,
+    "pairs": 310
+  },
+  "pairs": {
+    "beforeGrade": {
+      "A": 205,
+      "B": 60,
+      "C": 45,
+      "D": 0
+    },
+    "afterGrade": {
+      "A": 212,
+      "B": 98,
+      "C": 0,
+      "D": 0
+    }
+  },
+  "versions": {
+    "beforeGrade": {
+      "A": 103,
+      "B": 30,
+      "C": 25,
+      "D": 0
+    },
+    "afterGrade": {
+      "A": 106,
+      "B": 52,
+      "C": 0,
+      "D": 0
+    }
+  },
+  "cores": {
+    "beforeGrade": {
+      "A": 41,
+      "B": 15,
+      "C": 14,
+      "D": 0
+    },
+    "afterGrade": {
+      "A": 42,
+      "B": 28,
+      "C": 0,
+      "D": 0
+    }
+  },
+  "directLocal": {
+    "cores": 18,
+    "versions": 36,
+    "pairs": 71
+  },
+  "confirmedCD": {
+    "cores": 14,
+    "versions": 25,
+    "pairs": 45
+  },
+  "issues": {
+    "A05": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "管路盤面下方診斷原被圖例、重試隔開，移至操作盤旁；固定格、橋層及圖例保留。",
+      "pairsList": [
+        "C05-1:04",
+        "C05-1:35",
+        "C05-2:05",
+        "C05-2:31"
+      ]
+    },
+    "A11": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "連線橋層卡原各單獨佔一列，改合理並列；盤面、撤銷及即時回饋原已相鄰。",
+      "pairsList": [
+        "C11-1:14",
+        "C11-1:34",
+        "C11-2:03",
+        "C11-2:31"
+      ]
+    },
+    "A19": {
+      "cores": 1,
+      "versions": 3,
+      "pairs": 6,
+      "beforeGrade": {
+        "A": 0,
+        "B": 6,
+        "C": 0,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 6,
+        "C": 0,
+        "D": 0
+      },
+      "description": "泡泡盤、角度與送出原相鄰，但結果位於重複說明之後，將即時結果前置。",
+      "pairsList": [
+        "C19-1:06",
+        "C19-1:36",
+        "C19-2:06",
+        "C19-2:36",
+        "C19-3:06",
+        "C19-3:36"
+      ]
+    },
+    "A22D": {
+      "cores": 1,
+      "versions": 1,
+      "pairs": 2,
+      "beforeGrade": {
+        "A": 0,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      },
+      "description": "訪客逐一到場時按鈕原位於全部訪客卡之後，移至展台與訪客狀態之間。",
+      "pairsList": [
+        "C22-4:16",
+        "C22-4:40"
+      ]
+    },
+    "A22F": {
+      "cores": 1,
+      "versions": 1,
+      "pairs": 2,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 2,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      },
+      "description": "料路圖與閘門、前進、回收原垂直相隔；減少重複文字、合併觀察與控制群組，寬螢幕並列。",
+      "pairsList": [
+        "C22-3:05",
+        "C22-3:40"
+      ]
+    },
+    "A24": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "拼塊位置／拒絕結果原在整段後續供件與說明之後，移至拼片托盤緊鄰；預覽仍公開。",
+      "pairsList": [
+        "C24-1:04",
+        "C24-1:05",
+        "C24-2:04",
+        "C24-2:39"
+      ]
+    },
+    "B28": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 4,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "混合或加工按鈕在觀察區下方；固定顯示目前物件、目標與即時回饋，詳細對照移至操作後",
+      "pairsList": [
+        "C28-2:21",
+        "C28-2:36",
+        "C28-3:20",
+        "C28-3:36"
+      ]
+    },
+    "B31": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 4,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "拍槽、排演圖與動作選單分離；六拍同列、舞台固定",
+      "pairsList": [
+        "C31-1:01",
+        "C31-1:20",
+        "C31-2:03",
+        "C31-2:40"
+      ]
+    },
+    "B31P": {
+      "cores": 1,
+      "versions": 1,
+      "pairs": 2,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 2,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      },
+      "description": "週期選擇與長時間軸分離；保留控制列於視野",
+      "pairsList": [
+        "C31-3:02",
+        "C31-3:34"
+      ]
+    },
+    "B33": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 1,
+        "C": 3,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "團體位置盤面與下方方向控制較遠；盤面保持可觀察",
+      "pairsList": [
+        "C33-1:06",
+        "C33-1:10",
+        "C33-2:06",
+        "C33-2:11"
+      ]
+    },
+    "B37": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 3,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 3,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 3,
+        "C": 0,
+        "D": 0
+      },
+      "description": "水流圖、目標與來源操作分離；固定觀察圖與目標",
+      "pairsList": [
+        "C37-1:21",
+        "C37-2:07",
+        "C37-2:22"
+      ]
+    },
+    "B39": {
+      "cores": 1,
+      "versions": 1,
+      "pairs": 2,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 2,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      },
+      "description": "邊界框圖與多組調整按鈕分離；保持圖面可觀察",
+      "pairsList": [
+        "C39-3:08",
+        "C39-3:33"
+      ]
+    },
+    "B41": {
+      "cores": 1,
+      "versions": 1,
+      "pairs": 2,
+      "beforeGrade": {
+        "A": 0,
+        "B": 1,
+        "C": 1,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      },
+      "description": "疊層資訊與後段取放按鈕分離；固定輸出及層資訊",
+      "pairsList": [
+        "C41-2:21",
+        "C41-2:27"
+      ]
+    },
+    "B42": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 1,
+        "C": 3,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "折面與多組折線操作分離；固定投影",
+      "pairsList": [
+        "C42-1:02",
+        "C42-1:25",
+        "C42-2:33",
+        "C42-2:40"
+      ]
+    },
+    "C07-SVG": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 4,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 4,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "description": "WebKit原下一塊0×0像素，序列正確；明確SVG原生尺寸與防壓縮，棋盤/預覽並列；四視口獨立合法通關、WebKit實際像素。",
+      "pairsList": [
+        "C07-1:01",
+        "C07-1:20",
+        "C07-2:27",
+        "C07-2:31"
+      ]
+    },
+    "C32-ROUTE-COMPACT": {
+      "cores": 1,
+      "versions": 1,
+      "pairs": 2,
+      "beforeGrade": {
+        "A": 0,
+        "B": 1,
+        "C": 1,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      },
+      "description": "375 初版元件760px，零件及路線條件長；緊湊編排至715px，完整操作及成功重置通過；仍可能為檢查完整路線捲動，非反覆操作觀察障礙。",
+      "pairsList": [
+        "C32-1:01",
+        "C32-1:20"
+      ]
+    },
+    "C32-SUPPORT-COMPACT": {
+      "cores": 1,
+      "versions": 1,
+      "pairs": 2,
+      "beforeGrade": {
+        "A": 0,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 1,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "description": "375初版790px，梁、柱及控制排列較鬆；改善662px，所有載件支承及共享梁狀態保持，375及其他視口真實通關；小視口有需要時可短捲至結算。",
+      "pairsList": [
+        "C32-3:05",
+        "C32-3:39"
+      ]
+    },
+    "C32-TABS": {
+      "cores": 1,
+      "versions": 1,
+      "pairs": 2,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 2,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 2,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "description": "初版375高1213px、三門卡全展開，現單一門＋摘要，375/390/844/1366 UI真實通關；844最終479.7px且16次所有操作0捲動、場景完整可見。",
+      "pairsList": [
+        "C32-2:32",
+        "C32-2:40"
+      ]
+    },
+    "M-C53": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 4,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "多商家交易按鈕與行囊、成交回饋分開；行囊／目標／現況回饋改為手機捲動時常駐，移除重複買賣規則。",
+      "pairsList": [
+        "C53-1:31",
+        "C53-1:36",
+        "C53-2:06",
+        "C53-2:27"
+      ]
+    },
+    "M-C57": {
+      "cores": 1,
+      "versions": 1,
+      "pairs": 2,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 2,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 2,
+        "C": 0,
+        "D": 0
+      },
+      "description": "測試機本身相鄰，但選擇規則／確認後回饋原位於上方實驗區；將同一個狀態區移至當前操作階段、規則卡緊湊排列，保留全部公開候選。",
+      "pairsList": [
+        "C57-3:25",
+        "C57-3:29"
+      ]
+    },
+    "M-C61": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 4,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "護位選擇、開始及單拍推進原與路線圖被詳細路線卡分隔；將動作緊鄰圖且保留未來來球預告，橫式並排。",
+      "pairsList": [
+        "C61-1:05",
+        "C61-1:23",
+        "C61-2:20",
+        "C61-2:22"
+      ]
+    },
+    "M-C62": {
+      "cores": 1,
+      "versions": 2,
+      "pairs": 4,
+      "beforeGrade": {
+        "A": 0,
+        "B": 0,
+        "C": 4,
+        "D": 0
+      },
+      "afterGrade": {
+        "A": 0,
+        "B": 4,
+        "C": 0,
+        "D": 0
+      },
+      "description": "條款選擇與必要公開偏好原前後堆疊；手機同屏雙欄，全部輪次及門檻仍保留。",
+      "pairsList": [
+        "C62-1:11",
+        "C62-1:30",
+        "C62-2:35",
+        "C62-2:36"
+      ]
+    }
+  }
+}

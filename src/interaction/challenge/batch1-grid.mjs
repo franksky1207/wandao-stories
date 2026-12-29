@@ -882,12 +882,11 @@ function mountGrid(gameId,{container,versionId,academyId,onResult=()=>{},playSou
     <div class="ig-rules"><strong>怎麼玩</strong>　${lamp?'點燈片，自己和上、下、左、右一起切換；比對目標圖。':'點管子向右轉四分之一圈，讓每根管子的開口接在一起。'}<br><strong>通關</strong>　${lamp?'所有燈片和目標圖相同。':'所有入口、出口都接對，沒有斷口，沒有暗線、混線。'}</div>
     <div class="ig-stats" aria-live="polite"><span data-stat="moves"></span><span data-stat="progress"></span></div>
     <div class="ig-play ${lamp?'ig-lamp-play':'ig-pipe-play'}">
-      <div class="ig-current"><h4>${lamp?'現在的燈陣':'旋轉管件'}</h4><div class="ig-board" style="--cols:${f.cols};--rows:${f.rows}"></div></div>
+      <div class="ig-current"><h4>${lamp?'現在的燈陣':'旋轉管件'}</h4><div class="ig-board" style="--cols:${f.cols};--rows:${f.rows}"></div>${lamp?'':'<p class="ig-feedback" aria-live="polite"></p><p class="ig-status" role="status">點任一可操作格開始；不限時間、不限步數。</p>'}</div>
       ${lamp?`<aside class="ig-target"><h4>目標圖</h4><div class="ig-goal" style="--cols:${f.cols}">${f.target.map((v,i)=>`<div class="ig-mini ${v===null?'void':v?'lit':'dark'}" title="${v===null?'缺格':v?'亮':'暗'}">${lampSvg(f,v,f.locked.includes(i),true)}</div>`).join('')}</div><p>亮、暗必須逐格一致。✓ 表示目前相同；！表示還不同。</p></aside>`:`<aside class="ig-legend"><h4>管路標記</h4><span class="ig-tag"><b>●</b> ${h(f.a)}（圓形）</span>${f.b?`<span class="ig-tag"><b>◆</b> ${h(f.b)}（菱形）</span>`:''}<span class="ig-tag">⊗ 斷口　🔒 不能轉</span><span class="ig-tag">暗線／○：尚未接到入口。紅線／！：兩入口接在一起。</span>${f.style==='market'?'<span class="ig-tag">雙護欄是跨橋，上層和下層不相通。</span>':''}</aside>`}
       <div class="ig-overlay" hidden><strong>已暫停</strong><p>暫停後盤面不會改變。</p><button type="button" data-action="resume">繼續</button></div>
     </div>
-    <div class="ig-controls"><button type="button" data-action="pause">暫停</button><button type="button" data-action="reset">免費重試</button></div>
-    <p class="ig-feedback" aria-live="polite"></p><p class="ig-status" role="status">點任一可操作格開始；不限時間、不限步數。</p>`;
+    <div class="ig-controls"><button type="button" data-action="pause">暫停</button><button type="button" data-action="reset">免費重試</button></div>${lamp?'<p class="ig-feedback" aria-live="polite"></p><p class="ig-status" role="status">點任一可操作格開始；不限時間、不限步數。</p>':''}`;
   container.replaceChildren(el);
   const board=el.querySelector('.ig-board'),status=el.querySelector('.ig-status');
   const feedback=el.querySelector('.ig-feedback');

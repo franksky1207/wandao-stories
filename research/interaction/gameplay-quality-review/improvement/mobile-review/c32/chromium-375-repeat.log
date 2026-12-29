@@ -1,0 +1,29 @@
+baseline small C32-2:40 1345.8125 false 0
+baseline small C32-2:32 1213 false 0
+new small C32-2:40 720.421875 true 0
+new small C32-2:32 832.671875 true 0
+new small C32-1:01 715.296875 true 0
+locator.click: Target crashed
+Call log:
+[2m  - waiting for locator('.iw-picker [data-game=C32]')[22m
+[2m    - locator resolved to <button type="button" data-game="C32" aria-pressed="true" class="iw-button iw-choice">C32 裝置解謎</button>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - performing click action[22m
+
+    at /tmp/c32-mobile.cjs:15:133 {
+  log: [
+    "  - waiting for locator('.iw-picker [data-game=C32]')",
+    '    - locator resolved to <button type="button" data-game="C32" aria-pressed="true" class="iw-button iw-choice">C32 裝置解謎</button>',
+    '  - attempting click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - performing click action'
+  ],
+  name: 'Error'
+}

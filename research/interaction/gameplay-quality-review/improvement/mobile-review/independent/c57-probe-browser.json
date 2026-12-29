@@ -1,0 +1,100 @@
+{
+  "ok": true,
+  "browser": "131.0.6778.33",
+  "base": "http://127.0.0.1:8884/web/development-center/",
+  "checks": [
+    {
+      "name": "portrait muted setting",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 correct formal entry",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 responsive, six cards",
+      "ok": true,
+      "detail": {
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": 390,
+        "root": 356,
+        "stage": {
+          "w": 356,
+          "h": 347.640625
+        },
+        "choices": 6,
+        "minTile": 92.515625
+      }
+    },
+    {
+      "name": "portrait 25 no answer or survivors exposed",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 correct guess without evidence not success",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 first actual returned glyphs",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 one observation still not unique",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 repeated test true terminal failure",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 true reset same sample",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 mute persists through reset",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 probe 1 matches physical rule",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 probe 2 matches physical rule",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 two decisive probes then true success",
+      "ok": true
+    },
+    {
+      "name": "portrait 25 terminal disables action",
+      "ok": true
+    },
+    {
+      "name": "portrait dispose on game switch",
+      "ok": true
+    },
+    {
+      "name": "portrait home clears session",
+      "ok": true
+    },
+    {
+      "name": "No JS errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "No unexpected HTTP errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "No offline checker or witness fetched",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}
