@@ -102,3 +102,15 @@ UTC：2026-12-25T05:19:35Z 至 2026-12-25T05:19:55Z。實看三PNG，依原稿�
 第1次（first，UTC 2026-12-26T00:47:46+00:00 → 2026-12-26T00:49:15+00:00）：
 
 > Use case: stylized-concept. Create one native square 1:1 refined semi-realistic hand-painted premium fantasy RPG environment illustration, faithful painterly detail, physical materials, grounded perspective and complete square composition. Input image is the original asset and must guide the exact camera, perspective, foreground usable spaces, fixed story landmarks and time-of-day. Redesign the civilizational built-form itself, not just color or ornaments. Keep original high-quality composed framing. No people, figures, readable text, UI, borders, watermark, active moving props or supernatural effects. Transform this specific street into a distinctive original mineral-glaze shell civilization. Replace the conventional East Asian tiled roofs, visible rectilinear wooden lattice and red-stone timber framing with an authentic local architecture built around physically supported scalloped interlocking thin but sturdy ceramic-petal slabs, uneven tessellated warm ochre/blue-gray mineral wall panels, curved narrow windows and folded structural stone ribs. Some building walls are carved red-rock where appropriate; no generic castle, Victorian house, modern city, or giant living flower. Keep and enlarge the existing translucent amber-orange RED-RIMMED hollow petal-like eaves with natural stone ribs anchored into projecting beams, their warm morning sun patches, the original cup shop on LEFT with its large ordinary cup display window, the original two separate true adjacent ordinary doors on RIGHT with small blank plaques and wooden bench, the central small theatre's pair of ordinary door openings and unmistakable five-finger palm-shaped old amber glaze crest. Keep the intimate walkable street and clear ground. Nature's mineral glaze remains inert, physically supported, translucent rather than glowing; no portals, no animated blossoms. New buildings need distinct petal-shell engineering, not merely patterns pasted onto old roof tiles. Preserve local morning realism.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|山嘴之間|[16-01-pano.webp](16-01-pano.webp)|1|1774×887|516,592|B|木亭與雙山巨大殼洞、銅紅扇形地貌、遠景山谷均保留；兩側木構、臺階與仰視棚頂完整。B為少量構圖偏移與角密度限制。|
+|雙門花冠巷|[16-02-pano.webp](16-02-pano.webp)|1|1774×887|537,956|B|原街道朱紅扇形屋簷、暖褐木門、商街陶器、遠端主殿維持；側面與仰視花扇屋構連續完整。B為透視細節差。|
+|滿袖江・舊扇岸|[16-03-pano.webp](16-03-pano.webp)|1|1774×887|630,248|B|溪水、扇形洞穴、木屋碼頭、石階與樹冠完整；左右岸與屋簷仰視連續。B為角密度與中心構圖偏移。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,684,796 bytes。等待全校統一外審及使用者實玩。

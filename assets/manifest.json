@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2003,
-      "fileCount": 3477,
-      "bytes": 302375627,
+      "logicalCount": 2006,
+      "fileCount": 3480,
+      "bytes": 304060423,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 24,
-      "panoramaDerivedBytes": 11108466
+      "panoramaDerivedFileCount": 27,
+      "panoramaDerivedBytes": 12793262
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2142,
-      "fileCount": 3617,
-      "bytes": 346399909
+      "logicalCount": 2145,
+      "fileCount": 3620,
+      "bytes": 348084705
     }
   },
   "items": [
@@ -141028,6 +141028,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/09/README.md",
         "note": "朱紅地面、白岩拱門及青碧水流保留，左右地理相連，上仰天空有輕微極點旋紋，無明顯缺陷。"
+      }
+    },
+    {
+      "id": "bg-16-01-pano",
+      "type": "background-panorama",
+      "name": "山嘴之間・環景衍生",
+      "path": "assets/backgrounds/16/16-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 516592,
+      "sha256": "d73f947cc7d4ef66387c8c4e0f09c7fd908bc0eee7d15069d0475eddc3ab7587",
+      "derivedFrom": "bg-16-01",
+      "originalSha256": "c33d1ed0928a63aa0e63fca291ea0ccbbf4c1f3d8de3ef5809567254ca8133cc",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/16/16-01.webp",
+        "report": "assets/backgrounds/16/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/16/README.md",
+        "note": "木亭與雙山巨大殼洞、銅紅扇形地貌、遠景山谷均保留；兩側木構、臺階與仰視棚頂完整。B為少量構圖偏移與角密度限制。"
+      }
+    },
+    {
+      "id": "bg-16-02-pano",
+      "type": "background-panorama",
+      "name": "雙門花冠巷・環景衍生",
+      "path": "assets/backgrounds/16/16-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 537956,
+      "sha256": "70cacce6701b629e62d6748923fb7b14644c2bc66c3f138a2fac460926a0b717",
+      "derivedFrom": "bg-16-02",
+      "originalSha256": "a33e571accfd1593e6bf77b1d8923c5b540fcb819c3f8be48c8e3fc769d3063d",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/16/16-02.webp",
+        "report": "assets/backgrounds/16/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/16/README.md",
+        "note": "原街道朱紅扇形屋簷、暖褐木門、商街陶器、遠端主殿維持；側面與仰視花扇屋構連續完整。B為透視細節差。"
+      }
+    },
+    {
+      "id": "bg-16-03-pano",
+      "type": "background-panorama",
+      "name": "滿袖江・舊扇岸・環景衍生",
+      "path": "assets/backgrounds/16/16-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 630248,
+      "sha256": "fa41ccd16dca8cb8dc397ac465124cadbacc7c23e564da30da5d2ad79501c396",
+      "derivedFrom": "bg-16-03",
+      "originalSha256": "bda4abf7971592d0f253e297129daad4671915b59443a5b7a02046776f14f50c",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/16/16-03.webp",
+        "report": "assets/backgrounds/16/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/16/README.md",
+        "note": "溪水、扇形洞穴、木屋碼頭、石階與樹冠完整；左右岸與屋簷仰視連續。B為角密度與中心構圖偏移。"
       }
     }
   ],
