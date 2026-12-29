@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2108,
-      "fileCount": 3582,
-      "bytes": 352500223,
+      "logicalCount": 2109,
+      "fileCount": 3583,
+      "bytes": 352878699,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 9,
-      "residencePanoramaDerivedBytes": 2514828
+      "residencePanoramaDerivedFileCount": 10,
+      "residencePanoramaDerivedBytes": 2893304
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2247,
-      "fileCount": 3722,
-      "bytes": 396524505
+      "logicalCount": 2248,
+      "fileCount": 3723,
+      "bytes": 396902981
     }
   },
   "items": [
@@ -144495,6 +144495,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "原瓦院、白牆、木門、花樹和藤椅保留；左右見門框與院牆，仰視真實開放屋簷及天空，保持樸素。"
+      }
+    },
+    {
+      "id": "residence-09-pano",
+      "type": "residence-panorama",
+      "name": "樹上吊籃窩・環景衍生",
+      "path": "assets/residences/09-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 378476,
+      "sha256": "e95591347f00aa812de30f3a18a3c1af3628a8b78b9a17cb18e66bf6ec335e5b",
+      "derivedFrom": "residence-09",
+      "originalSha256": "5733b9b332a2b4b0e97a6f26a2859c597702ec164158833a4de4303cb46cc5fa",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/09.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原唯一藤編吊床、木箱燈、窗簾和藤枝繩網保持；左右門窗、仰視自然補齊木樑與藤網。"
       }
     }
   ],
