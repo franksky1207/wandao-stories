@@ -61,6 +61,8 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
     root.classList.toggle('pano-immersive',open);immersiveBtn.textContent=open?'離開沉浸':'沉浸試看';immersiveBtn.setAttribute('aria-pressed',String(open));requestPaint();
   }
   immersiveBtn.setAttribute('aria-pressed','false');head.append(title,sceneButtons,immersiveBtn);
+  const category=el('div','pano-category'),schoolCategory=btn('學院環景・120景',()=>{}),homeCategory=btn('住宅環景・量產中',()=>{});
+  schoolCategory.setAttribute('aria-pressed','true');homeCategory.disabled=true;category.append(schoolCategory,homeCategory);head.prepend(category);
   canvas.tabIndex=0;canvas.setAttribute('aria-label','環景畫面。拖曳或方向鍵觀景，Home重置。');canvas.setAttribute('role','img');
   stage.append(canvas,npcLayer,stageStatus);stageStatus.setAttribute('aria-live','polite');
   visual.append(stage);
