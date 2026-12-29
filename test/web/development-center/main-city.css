@@ -63,3 +63,20 @@
 .city-map-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .city-map-legend .city-btn{font-size:12px;line-height:1.2;text-align:left;padding:7px;min-height:36px}
 @media(max-width:540px){.city-map-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Stage 3: one shared, read-only catalogue/preview layout for both appearance entrances. */
+.city-appearance{display:grid;gap:8px;min-width:0}
+.city-appearance-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.city-appearance-filter input,.city-appearance-filter select{min-width:0;width:100%;font:inherit;font-size:13px;color:#fff4da;background:#1a3440;border:1px solid #cbb58180;border-radius:8px;padding:7px;min-height:38px}
+.city-appearance-filter input:focus-visible,.city-appearance-filter select:focus-visible{outline:2px solid var(--city-gold)}
+.city-appearance-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:10px}
+.city-appearance-image{width:100%;height:min(220px,39dvh);object-fit:contain;display:block}
+.city-appearance-image[hidden]{display:none}
+.city-appearance-summary{display:grid;gap:7px;min-width:0;overflow-wrap:anywhere}
+.city-appearance-summary .city-btn{font-size:12px;white-space:normal}
+.city-appearance-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.city-appearance-thumbs .city-btn{min-width:0;padding:4px;display:grid;place-items:center;gap:3px;line-height:1.15;font-size:10px;text-align:center;overflow-wrap:anywhere}
+.city-appearance-thumbs img{display:block;width:100%;height:46px;object-fit:contain}
+.city-home-preview{width:min(100%,390px);aspect-ratio:1;position:relative;overflow:hidden;justify-self:center;border-radius:9px;background:#19323b}
+.city-home-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.city-home-person{position:absolute;width:100%;height:58%;left:0;bottom:7%;object-fit:contain}
+@media(max-width:540px){.city-appearance-view{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:6px}.city-appearance-image{height:min(180px,36dvh)}.city-appearance-summary .city-btn{padding:6px}}
