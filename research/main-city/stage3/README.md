@@ -13,7 +13,7 @@
 - 測試BGM選單預設自動輪播，手選候選單首循環，可切回輪播。進出八入口須保留模式、曲目及實際播放進度；正式最終主城曲目、乃至正式是否需選曲UI均未裁決。本階段沿用既有音訊資源及偏好。
 - 第3階段UI不保留正式已淘汰候選的主要操作選單；人物切換、日夜／天氣手動與自動控制、BGM選曲、HUD、沉浸、地圖、快捷、靜音與音量保留，技術資訊可折疊。舊原型設定不可覆蓋新裁決。
 
-實際施工詳[收斂與修正](implementation.md)；本機真Chromium [25/25定點原始紀錄](evidence/browser-local.json)，三視口、桌機八門全過。[獨立複核 A11／B2／C0／D0](independent-review.md)；公開發布證據另補。
+實際施工詳[收斂與修正](implementation.md)；本機真Chromium [25/25定點原始紀錄](evidence/browser-local.json)，三視口、桌機八門全過。[獨立複核 A11／B2／C0／D0](independent-review.md)；[公開發布及使用者實玩](publication.md)已完成定點驗收，待外部複核及使用者重新實玩。
 
 ## 本次定點驗收範圍（實際證據另記）
 
