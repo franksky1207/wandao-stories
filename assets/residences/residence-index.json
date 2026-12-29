@@ -1,5 +1,5 @@
 {
-  "status": "既有40棟付費住宅文字規劃及背景美術已獲ChatGPT外部複核A級、使用者正式驗收並結案，名稱與六階配置不變；另於主城新第4階段追加非付費初始住宅residence-00，獨立美術審查A，主城新第4階段尚待外審及使用者實玩確認；實際素材及其驗收狀態以manifest.json為準。",
+  "status": "既有40棟付費住宅文字規劃及背景美術已獲ChatGPT外部複核A級、使用者正式驗收並結案，名稱與六階配置不變；另於主城新第4階段追加非付費初始住宅residence-00，獨立美術審查A，主城新第4階段已外部A級及使用者實玩正式結案；實際素材及其驗收狀態以manifest.json為準。",
   "purpose": "住宅配置索引：1棟免費初始住宅＋40棟付費住宅；非正式商品售價或正式持有權威。",
   "designSource": "research/art/住宅美術與配置規劃.md",
   "residences": [
@@ -17,7 +17,43 @@
       "defaultSelected": true,
       "purchaseEligible": false,
       "paidCollection": false,
-      "designSource": "research/main-city/stage4/visual-halls-b.md#residence-00"
+      "designSource": "research/main-city/stage4/visual-halls-b.md#residence-00",
+      "panorama": {
+        "path": "assets/residences/00-pano.webp",
+        "originalSha256": "6a9cb0f64effc5469e51223d1b7f040739ac2d19e15f703fdf3feae92f83baab",
+        "width": 1774,
+        "height": 887,
+        "bytes": 216272,
+        "sha256": "235e351f5cebca5f84577c454a2c6168a6579496c54f7026b3cf9d7fe4ef0744",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": -4.0,
+        "centerPitch": -12.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-01",
@@ -339,5 +375,6 @@
       "path": "assets/residences/40.webp",
       "designSource": "research/art/住宅美術與配置規劃.md#residence-40"
     }
-  ]
+  ],
+  "panoramaPolicy": "原41住宅方形背景全部保留，免費初始及40付費原規格不變；球面衍生一對一索引、原生2:1，實際左右各90°和向上60°。依已完成逐間內部驗收記錄。"
 }

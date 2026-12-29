@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2099,
-      "fileCount": 3573,
-      "bytes": 349985395,
+      "logicalCount": 2100,
+      "fileCount": 3574,
+      "bytes": 350201667,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -23,7 +23,9 @@
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
-      "panoramaDerivedBytes": 58718234
+      "panoramaDerivedBytes": 58718234,
+      "residencePanoramaDerivedFileCount": 1,
+      "residencePanoramaDerivedBytes": 216272
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2238,
-      "fileCount": 3713,
-      "bytes": 394009677
+      "logicalCount": 2239,
+      "fileCount": 3714,
+      "bytes": 394225949
     }
   },
   "items": [
@@ -144196,6 +144198,39 @@
         "decision": "adopt",
         "report": "assets/backgrounds/33/README.md",
         "note": "原黃紅藍三色厚油彩岩層、深反射水面與岩徑保留；左右油彩地層連續延展，上仰高崖與同質藍天構成自然。"
+      }
+    },
+    {
+      "id": "residence-00-pano",
+      "type": "residence-panorama",
+      "name": "晨窗學舍・環景衍生",
+      "path": "assets/residences/00-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 216272,
+      "sha256": "235e351f5cebca5f84577c454a2c6168a6579496c54f7026b3cf9d7fe4ef0744",
+      "derivedFrom": "residence-00",
+      "originalSha256": "6a9cb0f64effc5469e51223d1b7f040739ac2d19e15f703fdf3feae92f83baab",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/00.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "新生宿舍單床、衣櫃、右窗書桌及木地板完整，左右門房與窗角可辨，仰視木梁連接有效；廣角梁線略彎，正方圖獨立保留。"
       }
     }
   ],
