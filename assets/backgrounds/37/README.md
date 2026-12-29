@@ -105,3 +105,15 @@
 第1次（first，UTC 2026-12-26T00:51:19+00:00 → 2026-12-26T00:53:18+00:00）：
 
 > Reinterpret the actual reference image's architecture into a wholly different near-modern imaginative living neighborhood for residents with differing bodies, keeping the reference exact eye-level viewpoint under the shared deep roof, and the clear bifurcation: LEFT lower wet blue navigable canal with low receiving doors/low docking seats, RIGHT clearly higher dry stone pedestrian street. The central row is SHARED TWO-FRONT real shops with larger and smaller openings at two heights, faces both canal and dry path, all doors functional. Do not join two paths or turn into ordinary canal. Maintain close little stone-bounded sand/grass bed outside both paths, unobstructed dry street and canal, elegant golden late afternoon and blue reflection. New built culture: modern low shared shell shade roof with refined asymmetrical cantilever, ribbed white/gray/light tan mineral composite, a smoothly folded low roof envelope spanning the two elevations without tiled eaves and no classic arch/pillar or Gothic palace forms. On canal side real low semi rounded rectangular doors and docking seats in wall niches; on upper pedestrian side large rectangular service windows at standing heights with translucent amber glazing, thin wood/composite divider strips and vents, broad built-in benches, ridged tactile building blocks. Canopies in low sweeping planar geometric shapes, a few warm earth ceramic inlays and fixed woven shade inserts, no industrial bulk or mechanical devices. Way in distance more original modern masonry residential buildings with interlocking terraces and a long usable covered chat walkway, no church dome or classic arcade bridges. True support piers and weight-bearing columns, real circulation, waterline steps, cozy everyday life not arena, resort, Venetian palace or generic marketplace. Preserve warm light, tactile stone paving, plants, and existing viewpoint over both routes. Same refined semi-realistic fantasy painterly game asset (not glossy architecture render), no people, animals, signage, interactive items, magical path effect, letters/UI/watermark. Native 1:1 square full image.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|兩環之間|[37-01-pano.webp](37-01-pano.webp)|1|1774×887|531,590|B|岩洞觀景臺、巨大單一金色岩環與遠山谷、石椅欄杆保留；視覺校正中心-4°使金環完整，左右上視連續。|
+|牽水街|[37-02-pano.webp](37-02-pano.webp)|1|1774×887|550,004|B|奶油色現代奇幻館、水道、雕塑式屋檐和暖窗保留；延伸同水岸與競技場，仰視結構完整。|
+|白鞋湖邊|[37-03-pano.webp](37-03-pano.webp)|1|1774×887|444,280|B|三座巨大琥珀骨狀岩脊、湖岸、腳印及林亭延伸為連續場景；廣角仰視天空曲線為實際投影。|
+
+本院3張採用，實際生圖3次（其中補生0），衍生容量1,525,874 bytes。等待全校統一外審及使用者實玩。

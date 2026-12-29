@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 1997,
-      "fileCount": 3471,
-      "bytes": 299455657,
+      "logicalCount": 2000,
+      "fileCount": 3474,
+      "bytes": 300981531,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 18,
-      "panoramaDerivedBytes": 8188496
+      "panoramaDerivedFileCount": 21,
+      "panoramaDerivedBytes": 9714370
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2136,
-      "fileCount": 3611,
-      "bytes": 343479939
+      "logicalCount": 2139,
+      "fileCount": 3614,
+      "bytes": 345005813
     }
   },
   "items": [
@@ -140830,6 +140830,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/24/README.md",
         "note": "中心及五硬角實看，原赤海岸、黑水、左溪流懸布與近階欄等地標保留；左看岸樹布架、右看黑水和遠山，上看樹冠晴天且四角有效，無黑縫。極廣角遠海線有弧形，B。"
+      }
+    },
+    {
+      "id": "bg-37-01-pano",
+      "type": "background-panorama",
+      "name": "兩環之間・環景衍生",
+      "path": "assets/backgrounds/37/37-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 531590,
+      "sha256": "981b1258affb1cebdf954c5046b6f0918598545e923f4247859b22d42a8c3808",
+      "derivedFrom": "bg-37-01",
+      "originalSha256": "cf705b9d8c5c93a3f4d2d49c9f90ac855754e1f9c2110948f096af7ae8886af1",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/37/37-01.webp",
+        "report": "assets/backgrounds/37/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/37/README.md",
+        "note": "岩洞觀景臺、巨大單一金色岩環與遠山谷、石椅欄杆保留；視覺校正中心-4°使金環完整，左右上視連續。"
+      }
+    },
+    {
+      "id": "bg-37-02-pano",
+      "type": "background-panorama",
+      "name": "牽水街・環景衍生",
+      "path": "assets/backgrounds/37/37-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 550004,
+      "sha256": "fb849c763091e2e599bfd7b2dd1399c4496f35c189c0c4e4c071e582897c5b9e",
+      "derivedFrom": "bg-37-02",
+      "originalSha256": "f3a041d4dfada31ab84686ea62c25f1f297daff000f271c32215c18254b1e097",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/37/37-02.webp",
+        "report": "assets/backgrounds/37/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/37/README.md",
+        "note": "奶油色現代奇幻館、水道、雕塑式屋檐和暖窗保留；延伸同水岸與競技場，仰視結構完整。"
+      }
+    },
+    {
+      "id": "bg-37-03-pano",
+      "type": "background-panorama",
+      "name": "白鞋湖邊・環景衍生",
+      "path": "assets/backgrounds/37/37-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 444280,
+      "sha256": "a8e88a0f3b2272fad0a1a72908a364b01b27413a7cc086236bd6e1291bcb5329",
+      "derivedFrom": "bg-37-03",
+      "originalSha256": "7f614628a0cbd35e32f550515b6bf415664308ad74f0ea79dbdadd135def75ac",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/37/37-03.webp",
+        "report": "assets/backgrounds/37/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/37/README.md",
+        "note": "三座巨大琥珀骨狀岩脊、湖岸、腳印及林亭延伸為連續場景；廣角仰視天空曲線為實際投影。"
       }
     }
   ],
