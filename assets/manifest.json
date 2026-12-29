@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2096,
-      "fileCount": 3570,
-      "bytes": 348280105,
+      "logicalCount": 2099,
+      "fileCount": 3573,
+      "bytes": 349985395,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 117,
-      "panoramaDerivedBytes": 57012944
+      "panoramaDerivedFileCount": 120,
+      "panoramaDerivedBytes": 58718234
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2235,
-      "fileCount": 3710,
-      "bytes": 392304387
+      "logicalCount": 2238,
+      "fileCount": 3713,
+      "bytes": 394009677
     }
   },
   "items": [
@@ -144097,6 +144097,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/32/README.md",
         "note": "原巨大木門與門栓、藍瓦、懸垂飾物、暖燈及紫晚霞維持；兩側街道、屋簷、天幕月色連續，未新增人物文字。"
+      }
+    },
+    {
+      "id": "bg-33-01-pano",
+      "type": "background-panorama",
+      "name": "三秒純白・環景衍生",
+      "path": "assets/backgrounds/33/33-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 506600,
+      "sha256": "b9765054bef478efd851d09347a7211dd7f3577291bc4a7d2f7a61563af9798e",
+      "derivedFrom": "bg-33-01",
+      "originalSha256": "d698eec42eb7ae3c214dccddbc522fdf83540fa53c72c276cc86ac78e28c1028",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/33/33-01.webp",
+        "report": "assets/backgrounds/33/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/33/README.md",
+        "note": "原平地大白紙、矩框、山脊木畫架與淺色山岩保留；左右畫框地景延展自然，仰角藍天連續，無空白區（原景白紙是物件）。"
+      }
+    },
+    {
+      "id": "bg-33-02-pano",
+      "type": "background-panorama",
+      "name": "正面漂亮街・環景衍生",
+      "path": "assets/backgrounds/33/33-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 676808,
+      "sha256": "4e49cff3ff3e2c092293f36f65742bdc64012f5d910b534a60dd877792b38968",
+      "derivedFrom": "bg-33-02",
+      "originalSha256": "c1bd93bbf52c86527ca90db5bd8ce29d316f8caaf04364629c7bac40dd3d0f92",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/33/33-02.webp",
+        "report": "assets/backgrounds/33/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/33/README.md",
+        "note": "原彩繪紅藍街牆、懸框窗、階道、右側素描牆保留；側向延伸畫具與拱道合理，仰角石壁、藤葉及嵌窗連續。"
+      }
+    },
+    {
+      "id": "bg-33-03-pano",
+      "type": "background-panorama",
+      "name": "厚塗岩階・黑玻璃墨灘・環景衍生",
+      "path": "assets/backgrounds/33/33-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 521882,
+      "sha256": "36516330428c809922911927fa2f12a587695d4d1febff1139be34cb46e4d83b",
+      "derivedFrom": "bg-33-03",
+      "originalSha256": "7389c30cfae443c32910312689a7c6408ac2de00820e59c7efa30355a232db7a",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/33/33-03.webp",
+        "report": "assets/backgrounds/33/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/33/README.md",
+        "note": "原黃紅藍三色厚油彩岩層、深反射水面與岩徑保留；左右油彩地層連續延展，上仰高崖與同質藍天構成自然。"
       }
     }
   ],
