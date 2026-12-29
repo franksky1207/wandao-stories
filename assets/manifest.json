@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2138,
-      "fileCount": 3612,
-      "bytes": 362464791,
+      "logicalCount": 2139,
+      "fileCount": 3613,
+      "bytes": 362716031,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 39,
-      "residencePanoramaDerivedBytes": 12479396
+      "residencePanoramaDerivedFileCount": 40,
+      "residencePanoramaDerivedBytes": 12730636
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2277,
-      "fileCount": 3752,
-      "bytes": 406489073
+      "logicalCount": 2278,
+      "fileCount": 3753,
+      "bytes": 406740313
     }
   },
   "items": [
@@ -145485,6 +145485,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "原深藍木梁、立體燈架及花紋燈籠、白石階、沙發凹間與樓上休憩角保留；左右同質藏書/窗格及天頂木樑連續，維持高級住宅。"
+      }
+    },
+    {
+      "id": "residence-39-pano",
+      "type": "residence-panorama",
+      "name": "白鯨天廊・環景衍生",
+      "path": "assets/residences/39-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 251240,
+      "sha256": "147a930d630f97ef0dad91de94bad4c66e2115184ecf9a381762f329e74dedb7",
+      "derivedFrom": "residence-39",
+      "originalSha256": "1743f48d8a4176458e892f76b8d9b73b08969de3910245d2e83d768f8320208f",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/39.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原象牙白鯨骨狀天頂、青花圖紋、金邊巨大窗、雲上山景、書房樓層與白沙發保留；左右與仰角結構自然，空間華麗程度一致。"
       }
     }
   ],
