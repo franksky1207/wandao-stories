@@ -103,3 +103,15 @@ Q90選定理由：Q80細線、紋理略軟，Q85改善，Q90細節保留較佳�
 - 2026-12-25 原試作10:41:44～完成提交讀回合計9分21秒，原始紀錄至內容封存8分43秒；正式轉檔與匯入12:10:39～12:15:52，5分13秒。沒有可靠逐圖工時，不補造。
 - [早期試作原稿](https://github.com/franksky1207/wandao-stories/blob/bdd425b396189b639db0f87c44508035f7db7bc1/assets/art-trials/01-math-scenes/README.md)、[原始提示詞](https://github.com/franksky1207/wandao-stories/blob/bdd425b396189b639db0f87c44508035f7db7bc1/assets/art-trials/01-math-scenes/prompts.md)、[試作提交](https://github.com/franksky1207/wandao-stories/commit/89a93d527474521c7962434912abfca0f0843668)、[正式匯入提交](https://github.com/franksky1207/wandao-stories/commit/67776a341c2cb5b2b0fa9e12bbce040171da8483)；PNG保留於歷史而非現行。
 - 本次僅分流及整理原紀錄，不重新驗收或生成／轉檔，不改正式圖片。
+
+## 環景化第1階段（2026-12-29）
+
+使用者新增原圖衍生且保留原圖的裁決。上述3張正式背景及舊生產紀錄完全不變；只新增下列一對一原生1536×1024 WebP Q90／method6 衍生圖。關聯與投影幾何在[scene-index](../scene-index.json)各場景 `panorama` 欄位、實體登記於[manifest](../../manifest.json)，不另外建平行索引。素材角度為名義映射，非原畫真實光學測量；初始構圖相似、非逐像素相同，原圖模式獨立保留。
+
+|原景|環景衍生|實際生圖次數|採用容量|中立中心矩形|
+|---|---|---:|---:|---|
+|空王廣場|[01-01-pano.webp](01-01-pano.webp)|2|456,788 B|368,200,800,800|
+|立證萬物館|[01-02-pano.webp](01-02-pano.webp)|1|541,314 B|380,184,840,840|
+|白結草海|[01-03-pano.webp](01-03-pano.webp)|2|463,026 B|368,168,800,800|
+
+共5次ImageGen／採用3張，合計1,461,128 bytes；空王廣場第一次比較仰視及側向餘量不足，另原像素硬接有可見接縫，不採；白結草海第一張上方20px幾乎不能仰視，第二次位置引導擇優；立證萬物館首生。三景均保持原景核心辨識、藍白金美術及學院間區別，無其他院生圖。完整[研究、視覺比較及驗收](../../../research/panorama/stage1/README.md)。待外部複核及使用者實玩裁決。

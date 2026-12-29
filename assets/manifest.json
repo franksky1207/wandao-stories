@@ -4,15 +4,15 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 1979,
-      "fileCount": 3453,
-      "bytes": 291267161,
+      "logicalCount": 1982,
+      "fileCount": 3456,
+      "bytes": 292728289,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
       "effectFileCount": 1846,
       "effectBytes": 33075888,
-      "countNote": "原1188張圖逐張為邏輯素材；特效依402種邏輯素材與1846實體影格分計。競賽378索引檔含175獨立美術及203衍生遮罩，相互分計；logicalCount為可展示索引項，含遮罩。 新第4階段原1188獨立圖＋免費初始住宅1（原40付費不變）、主城10邏輯40實體（1地圖、7館、2角色各16影格）；地圖切片為衍生載入資源，不重複計正式獨立美術。",
+      "countNote": "原1188張圖逐張為邏輯素材；特效依402種邏輯素材與1846實體影格分計。競賽378索引檔含175獨立美術及203衍生遮罩，相互分計；logicalCount為可展示索引項，含遮罩。 新第4階段原1188獨立圖＋免費初始住宅1（原40付費不變）、主城10邏輯40實體（1地圖、7館、2角色各16影格）；地圖切片為衍生載入資源，不重複計正式獨立美術。 環景第1階段三張衍生圖為可展示索引項、非新增原景；原120景及originalImageFileCount不變。",
       "contestFileCount": 378,
       "contestBytes": 20806953,
       "contestIndependentArtUnits": 175,
@@ -21,7 +21,9 @@
       "mainCityFileCount": 40,
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
-      "paidResidenceFiles": 40
+      "paidResidenceFiles": 40,
+      "panoramaDerivedFileCount": 3,
+      "panoramaDerivedBytes": 1461128
     },
     "music": {
       "logicalCount": 16,
@@ -50,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2118,
-      "fileCount": 3593,
-      "bytes": 335291443
+      "logicalCount": 2121,
+      "fileCount": 3596,
+      "bytes": 336752571
     }
   },
   "items": [
@@ -140238,6 +140240,99 @@
       "initial": true,
       "paidCollection": false,
       "price": 0
+    },
+    {
+      "id": "bg-01-01-pano",
+      "type": "background-panorama",
+      "name": "空王廣場・環景衍生",
+      "path": "assets/backgrounds/01/01-01-pano.webp",
+      "format": "WebP",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 456788,
+      "sha256": "54b2b456dd8e5d968a11bc18202a007718ecc9786c0fdf87a8583a0374ca4c50",
+      "derivedFrom": "bg-01-01",
+      "originalSha256": "99b0947190ec86a648778bc2aef5dd7dd0cd8105efa2b054fa1bcfa6538ab9a9",
+      "status": "stage1_internal_adopted_for_prototype",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "report": "research/panorama/stage1/README.md",
+        "originalPath": "assets/backgrounds/01/01-01.webp"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "awaiting_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_stage1",
+        "report": "research/panorama/stage1/art-review.md",
+        "note": "保守採兩組獨立審查較低等級，中心非逐像素原圖。"
+      }
+    },
+    {
+      "id": "bg-01-02-pano",
+      "type": "background-panorama",
+      "name": "立證萬物館・環景衍生",
+      "path": "assets/backgrounds/01/01-02-pano.webp",
+      "format": "WebP",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 541314,
+      "sha256": "b71b8cf86ed9e1112447ad1bd08e64b9d77b38c28baf6ff39263f12c8b15be8c",
+      "derivedFrom": "bg-01-02",
+      "originalSha256": "de4ad6af5b85e752e9a683fb0706686b15d7d77308bee1b50dfd935251a464db",
+      "status": "stage1_internal_adopted_for_prototype",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "report": "research/panorama/stage1/README.md",
+        "originalPath": "assets/backgrounds/01/01-02.webp"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "awaiting_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt_stage1",
+        "report": "research/panorama/stage1/art-review.md",
+        "note": "保守採兩組獨立審查較低等級，中心非逐像素原圖。"
+      }
+    },
+    {
+      "id": "bg-01-03-pano",
+      "type": "background-panorama",
+      "name": "白結草海・環景衍生",
+      "path": "assets/backgrounds/01/01-03-pano.webp",
+      "format": "WebP",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 463026,
+      "sha256": "6993c1056dac1c2afbda658bcda0b3bf704bdc707909f22b6a68f5b4247c60f0",
+      "derivedFrom": "bg-01-03",
+      "originalSha256": "eaecd9ba56bad291b1c533b10b9f8e8fcc6d0e85cbf4fca28ca72c7afc6834a4",
+      "status": "stage1_internal_adopted_for_prototype",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "report": "research/panorama/stage1/README.md",
+        "originalPath": "assets/backgrounds/01/01-03.webp"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "awaiting_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt_stage1",
+        "report": "research/panorama/stage1/art-review.md",
+        "note": "保守採兩組獨立審查較低等級，中心非逐像素原圖。"
+      }
     }
   ],
   "stage3MaterialIndexes": {

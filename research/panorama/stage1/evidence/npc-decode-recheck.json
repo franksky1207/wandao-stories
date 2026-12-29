@@ -1,0 +1,323 @@
+{
+  "scope": "Cross-origin Chromium three simulated viewports; explicit decode + two animation frames, actual rendered stage difference by temporarily hiding one independently visible NPC",
+  "rows": [
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "state": {
+        "sceneId": "bg-01-02",
+        "mode": "cylindrical",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "draws": 4,
+        "lastDrawMs": 2.3,
+        "strips": 1,
+        "cacheEntries": 2,
+        "pending": 0,
+        "decodedBytes": 12582912,
+        "immersive": true,
+        "npcReady": [
+          true,
+          true
+        ],
+        "npcErrors": [],
+        "npcDecodedBytes": 12582912,
+        "canvasBytes": 1838736,
+        "warpBytes": 0,
+        "renderMethod": "exact-center-or-plane-2d",
+        "warpError": "",
+        "assetError": ""
+      },
+      "npcs": [
+        {
+          "name": "洛芙（Loff）",
+          "src": "http://127.0.0.1:8096/assets/characters/01/01-01.webp",
+          "ready": "true",
+          "complete": true,
+          "w": 1024,
+          "h": 1536,
+          "rect": {
+            "x": 151.7578125,
+            "y": 402.53125,
+            "width": 366.109375,
+            "height": 393.234375,
+            "top": 402.53125,
+            "right": 517.8671875,
+            "bottom": 795.765625,
+            "left": 151.7578125
+          },
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        {
+          "name": "百面先生",
+          "src": "http://127.0.0.1:8096/assets/characters/01/01-02.webp",
+          "ready": "true",
+          "complete": true,
+          "w": 1024,
+          "h": 1536,
+          "rect": {
+            "x": 436.5234375,
+            "y": 402.53125,
+            "width": 366.109375,
+            "height": 393.234375,
+            "top": 402.53125,
+            "right": 802.6328125,
+            "bottom": 795.765625,
+            "left": 436.5234375
+          },
+          "opacity": "1",
+          "visibility": "visible"
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "renderPixelDifference": {
+        "left": {
+          "changedPixelsAbsMaxGT8": 35804,
+          "fraction": 0.07732,
+          "stageSize": [
+            681,
+            680
+          ],
+          "diffBBox": [
+            100,
+            232,
+            306,
+            625
+          ]
+        },
+        "right": {
+          "changedPixelsAbsMaxGT8": 29455,
+          "fraction": 0.06361,
+          "stageSize": [
+            681,
+            680
+          ],
+          "diffBBox": [
+            386,
+            224,
+            618,
+            633
+          ]
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "sceneId": "bg-01-02",
+        "mode": "cylindrical",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "draws": 4,
+        "lastDrawMs": 7.2,
+        "strips": 1,
+        "cacheEntries": 2,
+        "pending": 0,
+        "decodedBytes": 12582912,
+        "immersive": true,
+        "npcReady": [
+          true,
+          true
+        ],
+        "npcErrors": [],
+        "npcDecodedBytes": 12582912,
+        "canvasBytes": 541696,
+        "warpBytes": 0,
+        "renderMethod": "exact-center-or-plane-2d",
+        "warpError": "",
+        "assetError": ""
+      },
+      "npcs": [
+        {
+          "name": "洛芙（Loff）",
+          "src": "http://127.0.0.1:8096/assets/characters/01/01-01.webp",
+          "ready": "true",
+          "complete": true,
+          "w": 1024,
+          "h": 1536,
+          "rect": {
+            "x": 18.359375,
+            "y": 333.125,
+            "width": 198.71875,
+            "height": 213.4375,
+            "top": 333.125,
+            "right": 217.078125,
+            "bottom": 546.5625,
+            "left": 18.359375
+          },
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        {
+          "name": "百面先生",
+          "src": "http://127.0.0.1:8096/assets/characters/01/01-02.webp",
+          "ready": "true",
+          "complete": true,
+          "w": 1024,
+          "h": 1536,
+          "rect": {
+            "x": 172.90625,
+            "y": 333.125,
+            "width": 198.71875,
+            "height": 213.4375,
+            "top": 333.125,
+            "right": 371.625,
+            "bottom": 546.5625,
+            "left": 172.90625
+          },
+          "opacity": "1",
+          "visibility": "visible"
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "renderPixelDifference": {
+        "left": {
+          "changedPixelsAbsMaxGT8": 10782,
+          "fraction": 0.07876,
+          "stageSize": [
+            370,
+            370
+          ],
+          "diffBBox": [
+            57,
+            126,
+            155,
+            340
+          ]
+        },
+        "right": {
+          "changedPixelsAbsMaxGT8": 9028,
+          "fraction": 0.06595,
+          "stageSize": [
+            370,
+            370
+          ],
+          "diffBBox": [
+            205,
+            117,
+            339,
+            349
+          ]
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "state": {
+        "sceneId": "bg-01-02",
+        "mode": "cylindrical",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "draws": 4,
+        "lastDrawMs": 2.4,
+        "strips": 1,
+        "cacheEntries": 2,
+        "pending": 0,
+        "decodedBytes": 12582912,
+        "immersive": true,
+        "npcReady": [
+          true,
+          true
+        ],
+        "npcErrors": [],
+        "npcDecodedBytes": 12582912,
+        "canvasBytes": 262144,
+        "warpBytes": 0,
+        "renderMethod": "exact-center-or-plane-2d",
+        "warpError": "",
+        "assetError": ""
+      },
+      "npcs": [
+        {
+          "name": "洛芙（Loff）",
+          "src": "http://127.0.0.1:8096/assets/characters/01/01-01.webp",
+          "ready": "true",
+          "complete": true,
+          "w": 1024,
+          "h": 1536,
+          "rect": {
+            "x": 70.9296875,
+            "y": 203.0625,
+            "width": 138.234375,
+            "height": 148.46875,
+            "top": 203.0625,
+            "right": 209.1640625,
+            "bottom": 351.53125,
+            "left": 70.9296875
+          },
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        {
+          "name": "百面先生",
+          "src": "http://127.0.0.1:8096/assets/characters/01/01-02.webp",
+          "ready": "true",
+          "complete": true,
+          "w": 1024,
+          "h": 1536,
+          "rect": {
+            "x": 178.4453125,
+            "y": 203.0625,
+            "width": 138.234375,
+            "height": 148.46875,
+            "top": 203.0625,
+            "right": 316.6796875,
+            "bottom": 351.53125,
+            "left": 178.4453125
+          },
+          "opacity": "1",
+          "visibility": "visible"
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "renderPixelDifference": {
+        "left": {
+          "changedPixelsAbsMaxGT8": 5410,
+          "fraction": 0.08096,
+          "stageSize": [
+            259,
+            258
+          ],
+          "diffBBox": [
+            40,
+            88,
+            109,
+            237
+          ]
+        },
+        "right": {
+          "changedPixelsAbsMaxGT8": 4537,
+          "fraction": 0.0679,
+          "stageSize": [
+            259,
+            258
+          ],
+          "diffBBox": [
+            141,
+            79,
+            239,
+            246
+          ]
+        }
+      }
+    }
+  ]
+}

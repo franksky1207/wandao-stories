@@ -29,7 +29,7 @@ async function copyTree(rel) {
 async function put(rel,value){const p=path.join(out,rel);await mkdir(path.dirname(p),{recursive:true});await writeFile(p,typeof value==='string'?value:JSON.stringify(value,null,2)+'\n')}
 // AV4 is fail-closed: publish only the actual browser entry's reachable code,
 // not every file that happens to have a browser-compatible extension.
-const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
+const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|panorama))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
 const codeFiles=new Set();
 let interactionReleaseSummary=null;
 function dependencySpecifiers(source,ext){
@@ -268,7 +268,7 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
     gallery:gallery.statistics,formalMusicTracks:6,policy:'六首競賽BGM已由使用者正式選定，集中正式音訊工作室；人物演出及配色已獲使用者及外部審查接受。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。'};
   // No school art was decoded, copied, rejudged, or re-downloaded in order to
   // produce this public index. All old formal rows checked against exact Git tree.
-  deploymentAssetSummary.schoolGallery={logical:gallery.statistics.logical,files:gallery.statistics.files,existingFiles:gallery.statistics.existingFiles,contestFiles:gallery.statistics.contestFiles};
+  deploymentAssetSummary.schoolGallery={logical:gallery.statistics.logical,files:gallery.statistics.files,existingFiles:gallery.statistics.existingFiles,contestFiles:gallery.statistics.contestFiles,panoramaFiles:gallery.statistics.panoramaFiles};
  }
 
 }else{
@@ -301,7 +301,33 @@ if(codeFiles.has('src/main-city/prototype.mjs')){
  await put('assets/main-city/index.json',formalCityIndex);
  cityReleaseSummary={maps:MAPS.length,characters:Object.keys(CHARACTERS).length,halls:7,residences:41,images:refs.size,bytes,scope:'第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段'};
 }
-const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{})};
+// Panorama assets are related derivatives, not replacements of the 120 original
+// backgrounds or independent formal gallery artwork. Pin their source bytes.
+let panoramaReleaseSummary=null;
+if(codeFiles.has('web/development-center/panorama-workshop.mjs')){
+ const source=JSON.parse(await readFile(path.join(ROOT,'assets/backgrounds/scene-index.json'),'utf8'));
+ const manifest=JSON.parse(await readFile(path.join(ROOT,'assets/manifest.json'),'utf8'));
+ const candidates=source.scenes.filter(a=>a.panorama).map(a=>({id:a.id,name:a.name,originalPath:a.path,...a.panorama}));
+ const tracked=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/backgrounds'],{cwd:ROOT,encoding:'utf8',maxBuffer:8*1024*1024}).trim().split('\n'));
+ const originals=source.scenes.filter(a=>a.academyNumber==='01');
+ if(originals.length!==3||candidates.length!==3||new Set(candidates.map(a=>a.id)).size!==3)throw Error('Panorama stage1 must contain only three Math source scenes');
+ const num=x=>Number.isFinite(x),hash=b=>createHash('sha256').update(b).digest('hex');
+ let bytes=0;
+ for(const r of candidates){
+  const original=originals.find(a=>a.id===r.id);
+  if(!original||r.originalPath!==original.path||r.path!==r.originalPath.replace('.webp','-pano.webp')||!tracked.has(r.path)||!tracked.has(r.originalPath))throw Error('Panorama derivative correspondence mismatch: '+r.id);
+  const [b,o]=await Promise.all([readFile(path.join(ROOT,r.path)),readFile(path.join(ROOT,r.originalPath))]);
+  const rec=manifest.items.find(a=>a.path===r.path&&a.derivedFrom===r.id);
+  if(!rec||rec.bytes!==r.bytes||rec.sha256!==r.sha256||r.bytes!==b.length||r.sha256!==hash(b)||r.originalSha256!==hash(o))throw Error('Panorama original/derivative digest mismatch: '+r.id);
+  const c=r.center;
+  if(![r.width,r.height,c.x,c.y,c.w,c.h].every(Number.isSafeInteger)||c.x<0||c.y<0||c.w<1||c.h<1||c.x+c.w>r.width||c.y+c.h>r.height||
+     !['cylindrical','rectilinear','perspective'].includes(r.projection)||!num(r.horizontalFov)||!num(r.verticalFov)||![r.yawRange,r.pitchRange].every(a=>a?.length===2&&a.every(num)&&a[0]<=0&&a[1]>=0))throw Error('Panorama projection geometry invalid: '+r.id);
+  bytes+=b.length;
+ }
+ await put('assets/backgrounds/scene-index.json',source);
+ panoramaReleaseSummary={mathScenes:3,bytes,scope:'第1階段衍生資源與隔離故事呈現原型；原120景完整保留、其餘117未施工；衍生和原圖皆按需以實際 main SHA 載入'};
+}
+const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
 await put('index.html','<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=web/development-center/"><title>萬道學園｜開發測試中心</title><body style="background:#131820;color:#eae9dc;font-family:system-ui;padding:2rem"><h1>萬道學園｜開發測試中心</h1><p><a style="color:#88dce0" href="web/development-center/">進入開發測試中心</a></p></body></html>');
 const records=[];async function walk(rel=''){for(const e of await readdir(path.join(out,rel),{withFileTypes:true})){const r=path.posix.join(rel,e.name);if(e.isDirectory())await walk(r);else {const b=await readFile(path.join(out,r));records.push({path:r,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}}}
