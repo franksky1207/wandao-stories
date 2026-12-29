@@ -66,17 +66,41 @@ export class CityEnvironment {
    ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
   }
   ctx.fillStyle=rgba(this.weatherTone);ctx.fillRect(0,0,width,height);
-  // Door-local lamp glows use the same projected coordinates as map entry points,
-  // and never obscure a character or its labels rendered subsequently.
-  if((this.config.time==='night'||this.config.time==='dusk')&&ctx.createRadialGradient&&Array.isArray(map?.doors)){
-   const project=camera?.worldToScreen;
-   for(const d of map.doors){
-    const pos=typeof project==='function'?project(d.x,d.y):null;
-    if(!pos||!Number.isFinite(pos.x)||!Number.isFinite(pos.y))continue;
-    const x=pos.x,y=pos.y-12,r=28,flicker=this.config.density==='fixed'?1:.92+.08*Math.sin(this.elapsed*2.4+d.x);
-    if(x<-r||x>width+r||y<-r||y>height+r)continue;
-    const g=ctx.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,'rgba(255,220,137,'+ .21*flicker +')');g.addColorStop(1,'rgba(255,210,108,0)');
-    ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+  // World-space animations attach to landmarks traced on the formal art,
+  // not to arbitrary screen points. Water highlights stay clipped to basins.
+  const projected=typeof camera.worldToScreen==='function'?camera.worldToScreen:null;
+  const scale=camera.scale||1,landmarks=map.environment||{},activeLandmarks=this.config.density!=='fixed';
+  const visible=(p,r=0)=>p&&p.x>=-r&&p.y>=-r&&p.x<=width+r&&p.y<=height+r;
+  if(projected&&activeLandmarks&&ctx.ellipse&&ctx.clip){
+   for(const [i,a] of (landmarks.water||[]).entries()){
+    const p=projected(a.x,a.y),rx=a.rx*scale,ry=a.ry*scale;if(!visible(p,Math.max(rx,ry)))continue;
+    ctx.save();ctx.beginPath();ctx.ellipse(p.x,p.y,rx,ry,0,0,Math.PI*2);ctx.clip();
+    for(let j=0;j<3;j++){const f=(this.elapsed*.42+j/3+i*.13)%1;ctx.strokeStyle='rgba(193,239,250,'+(.27*(1-f))+')';ctx.lineWidth=Math.max(.55,scale*.7);ctx.beginPath();
+     ctx.ellipse(p.x,p.y,Math.max(.1,rx*f),Math.max(.1,ry*f),0,0,Math.PI*2);ctx.stroke()}
+    ctx.restore();
+   }
+   for(const [i,a] of (landmarks.foliage||[]).entries()){
+    const p=projected(a.x,a.y);if(!visible(p,24))continue;const rx=a.rx*scale,ry=a.ry*scale;
+    ctx.save();ctx.beginPath();ctx.ellipse(p.x,p.y,rx,ry,0,0,Math.PI*2);ctx.clip();
+    for(let j=0;j<4;j++){const phase=this.elapsed*.9+i+j*.9,x=p.x+Math.sin(phase)*rx*.72,y=p.y+Math.cos(phase*.8)*ry*.65;ctx.fillStyle='rgba(239,244,193,'+(.10+.045*Math.sin(phase*2))+')';ctx.beginPath();ctx.ellipse(x,y,2.5*scale,1.2*scale,Math.sin(phase)*.7,0,Math.PI*2);ctx.fill()}
+    ctx.restore();
+   }
+   // Moving, subtle flag glints wholly inside the painted fabric (no fake
+   // opaque wave or shifting the architecture).
+   for(const [i,a] of (landmarks.flags||[]).entries()){
+    const p=projected(a.x,a.y);if(!visible(p,24))continue;
+    ctx.save();ctx.beginPath();ctx.rect(p.x-a.w*scale/2,p.y-a.h*scale/2,a.w*scale,a.h*scale);ctx.clip();
+    ctx.fillStyle='rgba(255,244,203,.14)';ctx.fillRect(p.x+(Math.sin(this.elapsed*2+i)*a.w*.35-a.w*.1)*scale,p.y-a.h*scale/2,a.w*.16*scale,a.h*scale);ctx.restore();
+   }
+  }
+  if(projected&&(this.config.time==='night'||this.config.time==='dusk')&&ctx.createRadialGradient){
+   // Use only authored window/lamp positions for formal map. Older map
+   // descriptors used doors as the approximate lamp locations.
+   const lamps=landmarks.lamps??(map.doors||[]).map(d=>({x:d.x,y:d.y-12,r:28}));
+   for(const a of lamps){
+    const p=projected(a.x,a.y),r=(a.r||20)*scale;if(!visible(p,r))continue;
+    const flicker=.95+.05*Math.sin(this.elapsed*2.3+a.x);
+    const g=ctx.createRadialGradient(p.x,p.y,1,p.x,p.y,r);g.addColorStop(0,'rgba(255,223,149,'+(.58*flicker)+')');g.addColorStop(.36,'rgba(255,201,102,.23)');g.addColorStop(1,'rgba(255,210,108,0)');ctx.fillStyle=g;ctx.fillRect(p.x-r,p.y-r,r*2,r*2);
    }
   }
   // "fixed" keeps the selected time/weather as static color treatment.
