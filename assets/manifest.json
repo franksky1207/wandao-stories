@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2135,
-      "fileCount": 3609,
-      "bytes": 361358535,
+      "logicalCount": 2136,
+      "fileCount": 3610,
+      "bytes": 361832297,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 36,
-      "residencePanoramaDerivedBytes": 11373140
+      "residencePanoramaDerivedFileCount": 37,
+      "residencePanoramaDerivedBytes": 11846902
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2274,
-      "fileCount": 3749,
-      "bytes": 405382817
+      "logicalCount": 2275,
+      "fileCount": 3750,
+      "bytes": 405856579
     }
   },
   "items": [
@@ -145386,6 +145386,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "巨葉脈綠棚、樹幹木梁、藤編米色沙發與水池花園維持，原奢華度與地面留白保持；仰頂樹葉結構連續。"
+      }
+    },
+    {
+      "id": "residence-36-pano",
+      "type": "residence-panorama",
+      "name": "虹石懸廳・環景衍生",
+      "path": "assets/residences/36-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 473762,
+      "sha256": "ce577e87e4944d54dfe630d2b803069f2f8955101efd1f3100f0d40f96d97ad4",
+      "derivedFrom": "residence-36",
+      "originalSha256": "437783373eee91e77c9f8ebf76c738bc7760fb757819974f46d3a24f9fdb9639",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/36.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "巨虹彩礦晶懸吊、巨木樹枝式梁架、暖木書廊、米色沙發與弧梯等高階住宅特色保持；仰頂完整，留白不縮窄。"
       }
     }
   ],
