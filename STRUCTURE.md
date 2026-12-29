@@ -1,6 +1,6 @@
 # 現行目錄架構及權責
 
-**關卡玩法正式新版目錄：** [開發規劃](research/interaction/關卡玩法開發規劃.md)；唯一名冊 src/interaction/catalogue.json（Q＋C01–70、158挑戰版）、shared/、quiz/、challenge/、narrative/、tests/interaction/、tools/interaction/、web/development-center/。舊participation/退役責任併入challenge，舊ID由[歷史承接](research/interaction/official-library/README.md)與Git追溯，不維持雙架構。第1R-C已正式結案，第2～9批工程驗收完成；[最終報告](research/interaction/continuous/final-report.md)，M11僅離線，玩家端無答案見證。
+**關卡玩法正式新版目錄：** [開發規劃](research/interaction/關卡玩法開發規劃.md)；唯一名冊 src/interaction/catalogue.json（Q＋C01–70、158挑戰版）、shared/、quiz/、challenge/、narrative/、tests/interaction/、tools/interaction/、web/development-center/。舊participation/退役責任併入challenge，舊ID由[歷史承接](research/interaction/official-library/README.md)與Git追溯，不維持雙架構。第0／1、1R及第2～9批與各品質改善全部正式結案；[最終結案](research/interaction/gameplay-quality-review/final-quality/README.md)及[連續施工證據](research/interaction/continuous/final-report.md)，M11僅離線，玩家端無答案見證。
 
 **現行｜校外對戰前200關及打擊音訊正式結案：** [新版完整研究](research/balance-model/off-campus-v2/horde-rebuild/README.md)與[打擊感及音訊結案](research/balance-model/off-campus-v2/horde-rebuild/hit-feedback/README.md)。220→1,500敵、共167,691敵、13,323波；隨興484週零洗煉合法200/200真首通、11快配置及不足敗證。新版前200關（BplusMicro）敵軍規模、數值、戰鬥節奏及打擊感／音訊補強經ChatGPT外部A級、使用者實際遊玩確認無問題，正式結案（2026-12-28 06:37:23（臺灣時間））。現有校外對戰隔離系統八批工作全部結案；非全遊戲正式存檔或真機驗收。使用者桌機198／200關實玩與權威時間僅差0.0幾秒（同步A）、流暢可接受；保留歷史軟體GPU C/P1、實體手機／Safari未驗、既有精度敏感、4倍鎖定及全遊戲存檔接線限制，不據此重啟工程。 已發布測試版來源 `a937af0`，結案為文件更新，不重新發布；公開來源以 release-info.json 為準。
 
