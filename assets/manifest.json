@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2033,
-      "fileCount": 3507,
-      "bytes": 317835117,
+      "logicalCount": 2036,
+      "fileCount": 3510,
+      "bytes": 319384779,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 54,
-      "panoramaDerivedBytes": 26567956
+      "panoramaDerivedFileCount": 57,
+      "panoramaDerivedBytes": 28117618
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2172,
-      "fileCount": 3647,
-      "bytes": 361859399
+      "logicalCount": 2175,
+      "fileCount": 3650,
+      "bytes": 363409061
     }
   },
   "items": [
@@ -142018,6 +142018,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/39/README.md",
         "note": "巨型青銅綠筒、空白銀幕、橘樹與地中海石階保留；海岸兩側及上視連續。"
+      }
+    },
+    {
+      "id": "bg-11-01-pano",
+      "type": "background-panorama",
+      "name": "漏日活席・環景衍生",
+      "path": "assets/backgrounds/11/11-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 525058,
+      "sha256": "60d5dee082f6980b5ea0e696a15585ba770d8b3494e1fff8ff28737c5614ff49",
+      "derivedFrom": "bg-11-01",
+      "originalSha256": "90bcb2b2bb2e102677618ddeb68d30923a275cc3d761b32a04be73b834d6ed98",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/11/11-01.webp",
+        "report": "assets/backgrounds/11/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/11/README.md",
+        "note": "秋紅斜坡、灰岩尖峰、白色網狀地貌及前景石牆保留；側角為連續山野，上仰天空有些微極點旋紋。"
+      }
+    },
+    {
+      "id": "bg-11-02-pano",
+      "type": "background-panorama",
+      "name": "兩分巷・環景衍生",
+      "path": "assets/backgrounds/11/11-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 566326,
+      "sha256": "9ec35f969753a4244509fa2172cd0a6a7392624dca67572b1d31536c2adf88f9",
+      "derivedFrom": "bg-11-02",
+      "originalSha256": "fba86b8affeb75e7939a6ba4f790163eb44d0ae0c457b93ddba59cc2111653d3",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/11/11-02.webp",
+        "report": "assets/backgrounds/11/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/11/README.md",
+        "note": "紅磚、淺石外牆、木門瓷瓦、夕色保留，兩側巷道及仰視屋瓦與樹冠自然，構圖與原圖甚近。"
+      }
+    },
+    {
+      "id": "bg-11-03-pano",
+      "type": "background-panorama",
+      "name": "晚霞水席・紫階石灘・環景衍生",
+      "path": "assets/backgrounds/11/11-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 458278,
+      "sha256": "250f9bbda5781813fa8870a123c440ef792e0d4ec09685ee2a9c9b21114f1d27",
+      "derivedFrom": "bg-11-03",
+      "originalSha256": "4bb374bc360f671510fdb01e6264806e8a1b59f90990ba50f2cbed262bbf7998",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/11/11-03.webp",
+        "report": "assets/backgrounds/11/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/11/README.md",
+        "note": "暮色、紫色礦泉與紅褐岩層保留，左右水盆與仰天空有效連續；寬角岩層有弧曲感，尚可接受。"
       }
     }
   ],
