@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2132,
-      "fileCount": 3606,
-      "bytes": 360243409,
+      "logicalCount": 2133,
+      "fileCount": 3607,
+      "bytes": 360628133,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 33,
-      "residencePanoramaDerivedBytes": 10258014
+      "residencePanoramaDerivedFileCount": 34,
+      "residencePanoramaDerivedBytes": 10642738
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2271,
-      "fileCount": 3746,
-      "bytes": 404267691
+      "logicalCount": 2272,
+      "fileCount": 3747,
+      "bytes": 404652415
     }
   },
   "items": [
@@ -145287,6 +145287,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "朱紅四合院、粉櫻庭樹、紅帷幕、米色貴妃椅及地板留白保持；周邊亭室與仰視開放屋檐完整，同價位。"
+      }
+    },
+    {
+      "id": "residence-33-pano",
+      "type": "residence-panorama",
+      "name": "環光鏡庭・環景衍生",
+      "path": "assets/residences/33-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 384724,
+      "sha256": "e98d0fabfd9fcd67aea9d5faddd356a8a58a03fbb8892abc012ef541ea71be15",
+      "derivedFrom": "residence-33",
+      "originalSha256": "463a39e118217c8d2fcc51f7cc8f73878f4f37ea2099fce05b537332ab9cc894",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/33.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "銀白雙層圓弧中庭、白花與紫藤、落地窗弧簷、白沙發與大片淺灰地板留白保持；上視玻璃頂連續，無人物。"
       }
     }
   ],
