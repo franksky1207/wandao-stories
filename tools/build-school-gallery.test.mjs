@@ -12,12 +12,13 @@ let contest=null;try{contest=JSON.parse(await readFile(path.join(root,'assets/co
 const ctx={root,manifest,trackedAssets,contest};
 const gallery=await buildSchoolGallery(ctx);
 const c=gallery.statistics.counts;
-assert.equal(c.scene.files,120);assert.equal(c.npc.files,80);assert.equal(c.residence.files,40);
+assert.equal(c.scene.files,120);assert.equal(c.npc.files,80);assert.equal(c.residence.files,41);
 assert.equal(c.player.files,2);assert.equal(c.outfit.files,240);assert.equal(c['skill-icon'].files,320);
 assert.equal(c['item-icon'].files,40);assert.equal(c['trophy-icon'].files,4);assert.equal(c['battle-player'].files,242);
 assert.equal(c['battle-enemy'].files,40);assert.equal(c['battle-boss'].files,40);assert.equal(c['battle-background'].files,20);
 assert.equal(c['battle-effect'].logical,402);assert.equal(c['battle-effect'].files,1846);
-assert.equal(gallery.statistics.existingFiles,3034);
+assert.equal(gallery.statistics.existingFiles,3075);
+assert.equal(c['city-map'].files,1);assert.equal(c['city-hall'].files,7);assert.equal(c['city-character'].logical,2);assert.equal(c['city-character'].files,32);
 const all=gallery.rows.flatMap(r=>r.frames.map(f=>f.path));assert.equal(new Set(all).size,all.length);
 assert.equal(gallery.rows.filter(r=>r.kind==='outfit'&&r.gender==='female').length,120);
 assert.equal(gallery.rows.filter(r=>r.kind==='outfit'&&r.gender==='male').length,120);

@@ -11,6 +11,7 @@ const kindLabels={
   'skill-icon':'技能圖示','item-icon':'學院道具圖示','trophy-icon':'競賽獎盃圖示',
   'battle-player':'背面戰鬥造型','battle-enemy':'一般怪物','battle-boss':'魔王',
   'battle-background':'校外戰鬥背景','battle-effect':'戰鬥特效',
+  'city-map':'主城地圖','city-hall':'主城館內場景','city-character':'主城Q版動畫',
   'contest-background':'競賽背景','contest-body':'競賽衣體姿勢','contest-head':'競賽頭部',
   'contest-hair':'競賽後髮','contest-accessory':'競賽配件','contest-prop':'競賽物件',
   'contest-beast':'競賽幻獸','contest-mask':'競賽配色遮罩'
@@ -24,6 +25,7 @@ export async function buildSchoolGallery({root,manifest,trackedAssets,contest=nu
     json('assets/ui/icons/icon-index.json'),json('assets/battle/battle-index.json'),
     json('assets/battle/effects/index.json'),json('world/academies/academy-index.json')
   ]);
+  const city=await json('assets/main-city/index.json');
   const rows=[],ids=new Set(),paths=new Set(),manifestMap=new Map(manifest.items.map(a=>[a.path,a]));
   const schoolMap=new Map(academy.academies.map(a=>[a.number,a.name]));
   const themes=new Map(outfit.themes.map(t=>[t.id,t.name]));
@@ -48,19 +50,22 @@ export async function buildSchoolGallery({root,manifest,trackedAssets,contest=nu
       ...(display.usage?{usage:String(display.usage)}:{}),...(display.derived?{derived:true}:{}),
       frames:(input.frames||[input]).map(f=>frame(f,{allowUnmanifested:!!display.derived}))});
   }
-  expect(scene.scenes.length===120&&npc.characters.length===80&&residence.residences.length===40&&outfit.outfits.length===242&&icons.items.length===364&&battle.assets.length===342,'established formal source index counts changed unexpectedly');
+  expect(scene.scenes.length===120&&npc.characters.length===80&&residence.residences.length===41&&residence.residences.filter(x=>x.id==='residence-00'&&x.free&&x.tier===null).length===1&&residence.residences.filter(x=>!x.free).length===40&&outfit.outfits.length===242&&icons.items.length===364&&battle.assets.length===342,'established formal source index counts changed unexpectedly');
   for(const a of scene.scenes)add(a,'scene',{academy:a.academyNumber,usage:a.isStudyBackground?'固定研習場景':'院景'});
   for(const a of npc.characters)add(a,'npc',{academy:a.academyNumber});
-  for(const a of residence.residences)add(a,'residence',{usage:'第 '+a.tier+' 階住宅'});
+  for(const a of residence.residences)add(a,'residence',{usage:a.free?'免費初始住宅':'第 '+a.tier+' 階住宅'});
   for(const a of outfit.outfits)add(a,a.academyNumber==='00'?'player':'outfit',{academy:a.academyNumber,gender:a.gender,name:a.academyNumber==='00'?'初始'+(a.gender==='male'?'男':'女')+'主角':themes.get(a.themeId),usage:'正面收藏造型'});
   for(const a of icons.items)add(a,a.type,{academy:a.academy,name:a.abilityName||a.name||manifestMap.get(a.path)?.name,usage:a.tier?'第 '+a.tier+' 階':undefined});
   for(const a of battle.assets)add(a,'battle-'+a.type,{academy:a.academy,gender:a.gender,usage:a.size_class});
-  expect(paths.size===1188,'base independent art files must be 1188, got '+paths.size);
+  expect(paths.size===1189,'base independent art files must be 1189, got '+paths.size+' (原1188＋免費初始住宅)');
+  expect(city.rows.length===10&&city.rows.filter(r=>r.kind==='city-hall').length===7&&city.rows.filter(r=>r.kind==='city-map').length===1&&city.rows.filter(r=>r.kind==='city-character').length===2,'formal city index mismatch');
+  for(const a of city.rows)add(a,a.kind,{name:a.name,gender:a.gender,usage:a.kind==='city-character'?'四面動畫影格':'正式主城場景'});
+  expect(paths.size===1229,'formal city physical frames mismatch');
   for(const a of effect.assets){
     const school=a.id.match(/^fx-(\d{2})-/)?.[1];
     add(a,'battle-effect',{academy:school,usage:a.mode});
   }
-  expect(effect.assets.length===402&&paths.size===3034,'FX logical/frame mismatch');
+  expect(effect.assets.length===402&&paths.size===3075,'FX logical/frame mismatch');
   const oldPaths=new Set(paths);
   const contestKind=(a)=>{
     const folder=a.path.split('/')[2],k={backgrounds:'background',bodies:'body',heads:'head',accessories:'accessory',props:'prop',beasts:'beast',masks:'mask',hair:'hair'}[folder];
@@ -89,6 +94,6 @@ export async function buildSchoolGallery({root,manifest,trackedAssets,contest=nu
   const expectedArt=manifest.items.filter(m=>publicAssetPath(m.path));
   expect(expectedArt.every(m=>paths.has(m.path)),'formal art missing from source indexes: '+expectedArt.filter(m=>!paths.has(m.path)).slice(0,12).map(x=>x.path).join(', '));
   const counts={};for(const a of rows){const c=counts[a.kind]??={logical:0,files:0,label:kindLabels[a.kind]||a.kind};c.logical++;c.files+=a.frames.length;}
-  return {schemaVersion:1,policy:'僅正式來源索引投影；影格逐張檢閱。競賽素材等待本次外部複核與使用者裁決；派生遮罩與正式繪圖單元分計。',
+  return {schemaVersion:1,policy:'僅正式來源索引投影；影格逐張檢閱。主城正式素材並入索引，已結案之既有素材照原權威承接；派生遮罩與正式繪圖單元分計。',
     statistics:{logical:rows.length,files:paths.size,existingFiles:oldPaths.size,contestFiles:paths.size-oldPaths.size,counts},rows};
 }

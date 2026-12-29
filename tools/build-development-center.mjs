@@ -278,20 +278,28 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
  try {const proto=JSON.parse(await readFile(path.join(ROOT,'assets/sound-effects/prototype/prototype-index.json'),'utf8'));await put('assets/sound-effects/prototype/prototype-index.json',proto)}
  catch(e){if(e.code!=='ENOENT')throw e;if(stage==='AV2')throw Error('Missing required AV2 prototype index');}
 }
-// City prototype only: whitelist referenced image assets, never source mothers or scratch evidence.
+// Formal city presentation in isolated test center: whitelist indexed images and map derivatives, never mothers or evidence.
 let cityReleaseSummary=null;
 if(codeFiles.has('src/main-city/prototype.mjs')){
  const {MAPS}=await import(new URL('../src/main-city/maps.mjs',import.meta.url).href);
  const {CHARACTERS}=await import(new URL('../src/main-city/characters.mjs',import.meta.url).href);
- const refs=new Set();
+ const formalCityIndex=JSON.parse(await readFile(path.join(ROOT,'assets/main-city/index.json'),'utf8'));
+ const refs=new Set(formalCityIndex.rows.flatMap(a=>a.frames?a.frames.map(f=>f.path):[a.path]));
  for(const m of MAPS){refs.add(m.background);for(const t of m.tiles||[])refs.add(t.path);}
  for(const c of Object.values(CHARACTERS))for(const d of Object.values(c.frames))for(const p of [...d.idle,...d.walk])refs.add(p);
  const tracked=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/main-city'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n'));
+ const listed=new Map([...formalCityIndex.rows.flatMap(a=>(a.frames||[a]).map(f=>[f.path,f])),...(formalCityIndex.derivedTiles||[]).map(f=>[f.path,f])]);
+ const initialResidence=JSON.parse(await readFile(path.join(ROOT,'assets/residences/residence-index.json'),'utf8')).residences.find(x=>x.id==='residence-00');
+ if(!initialResidence?.free||initialResidence.tier!==null)throw Error('Free residence missing');
+ const residenceBytes=await readFile(path.join(ROOT,initialResidence.path));
+ const residenceAsset=JSON.parse(await readFile(path.join(ROOT,'assets/manifest.json'),'utf8')).items.find(x=>x.path===initialResidence.path);
+ if(!residenceAsset||residenceAsset.sha256!==createHash('sha256').update(residenceBytes).digest('hex'))throw Error('Free residence SHA mismatch');
  let bytes=0;
  for(const rel of refs){if(typeof rel!=='string'||!/^assets\/main-city\/[A-Za-z0-9_./-]+\.(webp|png|jpg)$/.test(rel)||rel.includes('..')||!tracked.has(rel))throw Error('Untracked city prototype image '+rel);
-   const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);bytes+=(await stat(dest)).size;
+   const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);const b=await readFile(dest);const rec=listed.get(rel);if(rec&&(rec.sha256!==createHash('sha256').update(b).digest('hex')||rec.bytes!==b.length))throw Error('Formal city image mismatch '+rel);bytes+=b.length;
  }
- cityReleaseSummary={maps:MAPS.length,characters:Object.keys(CHARACTERS).length,images:refs.size,bytes,scope:'隔離主城原型，候選未裁決'};
+ await put('assets/main-city/index.json',formalCityIndex);
+ cityReleaseSummary={maps:MAPS.length,characters:Object.keys(CHARACTERS).length,halls:7,residences:41,images:refs.size,bytes,scope:'第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段'};
 }
 const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
