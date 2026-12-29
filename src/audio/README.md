@@ -12,7 +12,9 @@
 
 驗證：python tools/build-formal-audio-map.py --check；node src/audio/formal-event-audio.test.mjs（123檔SHA、369/296/829結構及3772個隔離事件輸入）；node src/audio/audio-engine.test.mjs；node src/audio/settlement.test.mjs。tools/battle-acceptance/audio-formal-browser.cjs 透過實際Chromium HTTP入口：123聲逐一解碼/播放啟動、8個本地正式BGM與密集音效離線PCM混音無削波，1～4倍速終端生命週期通過；詳見 research/art/battle-av-rebuild/stage4-audio/browser-audit.json。這些均非人耳聽感或實體Safari/iPhone驗收，不宣稱所有素材主觀品質完全證實。
 
-## 全校共用 AudioContext 與 owner 接線（B線）
+## 全校共用 AudioContext 與 owner 接線（B線，正式封版）
+
+2026-12-29 23:12外部複核A及使用者實玩接受正式結案；6個功能／9案例80項通過，依[結案證據](../../research/audio-unification/README.md)承接，不重開。
 
 - `shared-audio-manager.mjs` 是單一頁面執行期：`sharedAudioManager()` 安裝一組捕獲式可信手勢監聽，AudioContext 延遲到手勢才建立。滑鼠按下／觸控放開、touchend、click、非重複鍵盤事件仍可觸發重試。iOS 觸控 pointerdown 不當作解鎖；Safari interrupted／suspended 中先前未完成的 resume 不阻擋新手勢同步再次呼叫 resume。主城音訊啟動按鈕維持 click 專用；不假設瀏覽器一定允許／一定恢復。
 - `createAudioEngine({manager,ownerId,...})` 預設使用同一 manager。隨頁面／功能掛載建立 owner，仍保留各 owner 音樂、音效、結算、duck、限流及 master/limiter 規則。停止／暫停／釋放只清除該 owner 的 source、gain、事件及解碼需求，不能 close/suspend 共享 context；主城可跨一般功能保留 owner，環境音使用獨立 lease。`manager.acquire({ownerId,onRunning,onStateChange})` 回傳 `getContext()`、`unlock()`、`output()`（獨立 gain 接到 destination）、`decode(path,{fetcher,kind,signal})`、`clearCache()`、`release()`。實際路由的 owner 生命週期由呼叫端負責，不能依靠引擎自動猜測目前遊玩模式；非一般功能專屬音樂不新增播放規則。
