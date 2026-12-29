@@ -149,7 +149,43 @@
       "name": "摺紙白舍",
       "tier": 1,
       "path": "assets/residences/03.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-03"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-03",
+      "panorama": {
+        "path": "assets/residences/03-pano.webp",
+        "originalSha256": "4096a307881465d8a291ed0d2357f4686d9ad725ed3c13c82148e91f3dee869f",
+        "width": 1774,
+        "height": 887,
+        "bytes": 172480,
+        "sha256": "7d29e666b984f695cd254883a767eb4980b5e64c58f3501606b0afe787cbdaa9",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": 0.0,
+        "centerPitch": 0.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-04",

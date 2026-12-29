@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2102,
-      "fileCount": 3576,
-      "bytes": 350741179,
+      "logicalCount": 2103,
+      "fileCount": 3577,
+      "bytes": 350913659,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 3,
-      "residencePanoramaDerivedBytes": 755784
+      "residencePanoramaDerivedFileCount": 4,
+      "residencePanoramaDerivedBytes": 928264
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2241,
-      "fileCount": 3716,
-      "bytes": 394765461
+      "logicalCount": 2242,
+      "fileCount": 3717,
+      "bytes": 394937941
     }
   },
   "items": [
@@ -144297,6 +144297,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "暗藍窗榻、石灰牆、花桌、木箱、單壁燈保留，兩側親密房間與木門，仰視木頂及牆面連續；曲面梁與原正方構圖有所差異，細節保留原圖。"
+      }
+    },
+    {
+      "id": "residence-03-pano",
+      "type": "residence-panorama",
+      "name": "摺紙白舍・環景衍生",
+      "path": "assets/residences/03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 172480,
+      "sha256": "7d29e666b984f695cd254883a767eb4980b5e64c58f3501606b0afe787cbdaa9",
+      "derivedFrom": "residence-03",
+      "originalSha256": "4096a307881465d8a291ed0d2357f4686d9ad725ed3c13c82148e91f3dee869f",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/03.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原摺面白牆、紙鳥、木柱、單榻及採光格窗保留，兩側禪靜空間有連續對照，天頂木構與摺面相連；廣角屋架形變比原圖多。"
       }
     }
   ],
