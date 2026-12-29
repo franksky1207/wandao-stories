@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2122,
-      "fileCount": 3596,
-      "bytes": 356857247,
+      "logicalCount": 2123,
+      "fileCount": 3597,
+      "bytes": 357065909,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 23,
-      "residencePanoramaDerivedBytes": 6871852
+      "residencePanoramaDerivedFileCount": 24,
+      "residencePanoramaDerivedBytes": 7080514
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2261,
-      "fileCount": 3736,
-      "bytes": 400881529
+      "logicalCount": 2262,
+      "fileCount": 3737,
+      "bytes": 401090191
     }
   },
   "items": [
@@ -144957,6 +144957,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "粉土灰泥牆、圓孔小窗、壁龕、織毯與拱形床榻保存，兩側原材質和木梁天花接合一致。"
+      }
+    },
+    {
+      "id": "residence-23-pano",
+      "type": "residence-panorama",
+      "name": "一面墨浪・環景衍生",
+      "path": "assets/residences/23-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 208662,
+      "sha256": "302c316ba49856314158afcdfe31f109aa86a7a5e2d0593860871d2f24b49b56",
+      "derivedFrom": "residence-23",
+      "originalSha256": "c5ead94b8cbf960575e7e8fda1a4d322786ad340be9fc3f6bfcd01dc70bb1a68",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/23.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "黑灰水墨牆、低榻、小桌、青瓷與木格拉屏保留；左右及天花裝飾合理延伸，極角廣角框架略有弧曲。"
       }
     }
   ],
