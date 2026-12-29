@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2030,
-      "fileCount": 3504,
-      "bytes": 316208897,
+      "logicalCount": 2033,
+      "fileCount": 3507,
+      "bytes": 317835117,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 51,
-      "panoramaDerivedBytes": 24941736
+      "panoramaDerivedFileCount": 54,
+      "panoramaDerivedBytes": 26567956
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2169,
-      "fileCount": 3644,
-      "bytes": 360233179
+      "logicalCount": 2172,
+      "fileCount": 3647,
+      "bytes": 361859399
     }
   },
   "items": [
@@ -141919,6 +141919,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/25/README.md",
         "note": "實看原石溪橋凳、暮紫星空及五硬角，右溪流、左草丘與巨石連續、上方暗紫星天保持原氣氛，沒有黑縫或新主地標，遠坡廣角透視略柔/曲，B。"
+      }
+    },
+    {
+      "id": "bg-39-01-pano",
+      "type": "background-panorama",
+      "name": "空碟坪・環景衍生",
+      "path": "assets/backgrounds/39/39-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 543744,
+      "sha256": "a88e4a81b21a3dccf318cdc97c09a455fc520682b78945774c85418d3cef043b",
+      "derivedFrom": "bg-39-01",
+      "originalSha256": "7fb91a49c0c4e89019d14db9d0cc7c6f4e15f767f25a07a3080ca9504d100a63",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/39/39-01.webp",
+        "report": "assets/backgrounds/39/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/39/README.md",
+        "note": "山側石質巨弧形遺物、瀑布、木棧臺及棚架保留，左右及斜角延續山地和植被。"
+      }
+    },
+    {
+      "id": "bg-39-02-pano",
+      "type": "background-panorama",
+      "name": "鳥喙騎樓・環景衍生",
+      "path": "assets/backgrounds/39/39-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 528950,
+      "sha256": "382eea94cddd9bb26efade965d08b159b760cf4781d9fed0d6b4ff3dfb8b4bf8",
+      "derivedFrom": "bg-39-02",
+      "originalSha256": "8127921dcd8b039e2c3f8dac5c191f86c21dd6a9573f5e12971c0487e80f05f6",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/39/39-02.webp",
+        "report": "assets/backgrounds/39/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/39/README.md",
+        "note": "紅綠古街、石環、巨大木柄與青銅勺頂棚均保持，兩側是連續街景，無文字。"
+      }
+    },
+    {
+      "id": "bg-39-03-pano",
+      "type": "background-panorama",
+      "name": "湖畔退休大鐘・三階石岸・環景衍生",
+      "path": "assets/backgrounds/39/39-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 553526,
+      "sha256": "ac024e31ee05443dbbe7d5ab136b566eb59b86e01b5b51b220c13bc2a3349546",
+      "derivedFrom": "bg-39-03",
+      "originalSha256": "747ce6be56d72ed2961de1b1f8ec5ba766107eb435b81d0609a7f0b3351ce00c",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/39/39-03.webp",
+        "report": "assets/backgrounds/39/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/39/README.md",
+        "note": "巨型青銅綠筒、空白銀幕、橘樹與地中海石階保留；海岸兩側及上視連續。"
       }
     }
   ],
