@@ -1,5 +1,5 @@
-import {normalizeScene,boundPose,movePose,paintProjection,boundPerspectivePose,perspectiveRanges} from '../../src/panorama/projection.mjs';
-import {createWarpRenderer} from '../../src/panorama/warp-renderer.mjs';
+import {normalizeSphereScene,boundSpherePose,moveSpherePose,sphereFootprint} from '../../src/panorama/sphere.mjs';
+import {createSphereRenderer} from '../../src/panorama/warp-renderer.mjs';
 import {STORY_STEPS,storyStepIndexForScene,advanceStory} from '../../src/panorama/story-preview.mjs';
 const ids=['bg-01-01','bg-01-02','bg-01-03'];
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -14,11 +14,11 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
   const scenes=ids.map(id=>{
     const original=sceneIndex.scenes.find(s=>s.id===id),candidate=original?.panorama;
     if(!original)throw Error('場景未索引：'+id);
-    return {...original,pano:candidate?normalizeScene({...candidate,id:original.id,name:original.name,originalPath:original.path}):null};
+    return {...original,pano:candidate?.projection==='equirectangular'?normalizeSphereScene({...candidate,id:original.id,name:original.name,originalPath:original.path}):null};
   });
   const npcs=['npc-01-01','npc-01-02'].map(id=>npcIndex.characters.find(n=>n.id===id));
   if(npcs.some(n=>!n))throw Error('數學院NPC未索引');
-  let disposed=false,token=0,stepIndex=0,scene=scenes[0],pose={yaw:0,pitch:0},mode=scenes[0].pano?.projection??'original',story=true,loaded=null,pointer=null,frame=0,draws=0,lastDraw=0,stripCount=0,assetError='',choiceHistory='',warp=null,warpError='',renderMethod='none',npcToken=0,npcErrors=[];
+  let disposed=false,token=0,stepIndex=0,scene=scenes[0],pose={yaw:0,pitch:0},mode=scenes[0].pano?'sphere':'original',story=true,loaded=null,pointer=null,frame=0,draws=0,lastDraw=0,stripCount=0,assetError='',choiceHistory='',warp=null,warpError='',renderMethod='none',renderedPose=null,npcToken=0,npcErrors=[];
   const cache=new Map(),limit=4;let pending=0;
   function load(p){
     if(cache.has(p)){const item=cache.get(p);cache.delete(p);cache.set(p,item);return item.promise}
@@ -36,7 +36,7 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
     return item.promise;
   }
   const root=el('section','pano-root'),head=el('header','pano-head'),title=el('div'),sceneButtons=el('div','pano-scene-buttons'),controls=el('div','pano-controls'),modes=el('div','pano-modes'),body=el('div','pano-body'),visual=el('div','pano-visual'),stage=el('div','pano-stage'),canvas=el('canvas','pano-canvas'),npcLayer=el('div','pano-npcs'),stageStatus=el('div','pano-stage-status'),rail=el('div','pano-rail'),dialog=el('div','pano-dialog'),dialogSpeaker=el('strong','pano-speaker'),dialogText=el('p','pano-dialogtext'),actions=el('div','pano-dialog-actions'),status=el('p','pano-status'),coords=el('output','pano-coordinates'),diag=el('details','pano-diagnostics'),diagnosticText=el('pre','pano-diag-data');
-  title.append(el('h1','','數學學院・環景觀景'),el('p','pano-kicker','學院原景及局部環視原型｜不建立正式故事或進度'));
+  title.append(el('h1','','數學學院・環景觀景'),el('p','pano-kicker','學院原景及球面環景原型｜不建立正式故事或進度'));
   const immersiveBtn=btn('沉浸試看',()=>setImmersive(!root.classList.contains('pano-immersive')));
   function setImmersive(open){
     root.classList.toggle('pano-immersive',open);immersiveBtn.textContent=open?'離開沉浸':'沉浸試看';immersiveBtn.setAttribute('aria-pressed',String(open));requestPaint();
@@ -45,14 +45,14 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
   canvas.tabIndex=0;canvas.setAttribute('aria-label','環景畫面。拖曳或方向鍵觀景，Home重置。');canvas.setAttribute('role','img');
   stage.append(canvas,npcLayer,stageStatus);stageStatus.setAttribute('aria-live','polite');
   visual.append(stage);
-  const modeLabels={original:'正式原圖',rectilinear:'平面環視',cylindrical:'局部圓柱投影',perspective:'透視旋轉'};
+  const modeLabels={original:'正式原圖',sphere:'球面環景'};
   const modeButtons=Object.fromEntries(Object.entries(modeLabels).map(([k,label])=>[k,btn(label,()=>selectMode(k))]));
   modes.append(...Object.values(modeButtons));
   const storyBtn=btn('故事試看',()=>{story=true;updateStory()});
   const freeBtn=btn('純觀景',()=>{story=false;updateStory()});
   const resetBtn=btn('視角回正',()=>{pose={yaw:0,pitch:0};requestPaint()});
   const nav=el('div','pano-direction');
-  function boundForMode(p){return mode==='perspective'?boundPerspectivePose(scene.pano,p):boundPose(scene.pano,p)}
+  function boundForMode(p){return boundSpherePose(scene.pano,p)}
   function nudge(dx,dy){if(mode==='original'||!scene.pano)return;pose=boundForMode({yaw:pose.yaw+dx,pitch:pose.pitch+dy});requestPaint()}
   nav.append(btn('◀ 左',()=>nudge(-12,0)),btn('▲ 上',()=>nudge(0,8)),resetBtn,btn('▼ 下',()=>nudge(0,-8)),btn('右 ▶',()=>nudge(12,0)));
   controls.append(modes,nav,coords);
@@ -65,16 +65,17 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
   sceneButtons.append(...Object.values(sceneControls));
   function diagnostics(){
     if(disposed)return;
-    const info={sceneId:scene.id,mode,pose:{yaw:fmt(pose.yaw),pitch:fmt(pose.pitch)},draws,lastDrawMs:fmt(lastDraw),strips:stripCount,cacheEntries:cache.size,pending,decodedBytes:[...cache.values()].reduce((n,v)=>n+(v.ready?v.image.naturalWidth*v.image.naturalHeight*4:0),0),immersive:root.classList.contains('pano-immersive'),npcReady:npcImages.map(img=>!img.hidden&&img.dataset.ready==='true'),npcErrors:[...npcErrors],npcDecodedBytes:npcImages.reduce((n,img)=>n+(!img.hidden&&img.complete?img.naturalWidth*img.naturalHeight*4:0),0),canvasBytes:canvas.width*canvas.height*4,warpBytes:warp?.bytes??0,renderMethod,warpError,assetError};
+    const info={sceneId:scene.id,mode,pose:{yaw:fmt(pose.yaw),pitch:fmt(pose.pitch)},renderedPose:renderedPose?{...renderedPose}:null,footprint:mode==='sphere'&&renderedPose&&scene.pano?sphereFootprint(scene.pano,renderedPose):null,viewFov:scene.pano?.viewFov??null,coverage:scene.pano?.coverage??null,patchApproved:scene.pano?.patchApproved===true,yawRange:scene.pano?.yawRange??null,pitchRange:scene.pano?.pitchRange??null,draws,lastDrawMs:fmt(lastDraw),strips:stripCount,cacheEntries:cache.size,pending,decodedBytes:[...cache.values()].reduce((n,v)=>n+(v.ready?v.image.naturalWidth*v.image.naturalHeight*4:0),0),immersive:root.classList.contains('pano-immersive'),npcReady:npcImages.map(img=>!img.hidden&&img.dataset.ready==='true'),npcErrors:[...npcErrors],npcDecodedBytes:npcImages.reduce((n,img)=>n+(!img.hidden&&img.complete?img.naturalWidth*img.naturalHeight*4:0),0),canvasBytes:canvas.width*canvas.height*4,warpBytes:warp?.bytes??0,renderMethod,warpError,assetError};
     diagnosticText.textContent=JSON.stringify(info,null,2);return info;
   }
   function updateButtons(){
     for(const [k,b] of Object.entries(sceneControls))b.setAttribute('aria-pressed',String(k===scene.id));
-    for(const [k,b] of Object.entries(modeButtons)){b.setAttribute('aria-pressed',String(k===mode));b.disabled=k!=='original'&&!scene.pano||!!warpError&&['cylindrical','perspective'].includes(k)}
+    for(const [k,b] of Object.entries(modeButtons)){b.setAttribute('aria-pressed',String(k===mode));b.disabled=k==='sphere'&&(!scene.pano||!!warpError)}
     for(const b of nav.children)b.disabled=mode==='original'||!scene.pano;
-    const meta=scene.pano,ranges=meta&&mode==='perspective'?perspectiveRanges(meta):meta;
-    coords.textContent=meta?('方向 '+fmt(pose.yaw)+'° ／ 仰俯 '+fmt(pose.pitch)+'°　・　可轉 '+fmt(ranges.yawRange[0])+'～'+fmt(ranges.yawRange[1])+'° ／ '+fmt(ranges.pitchRange[0])+'～'+fmt(ranges.pitchRange[1])+'°'):'正式原圖（候選待載）';
-    status.textContent=meta?('素材覆蓋 '+meta.horizontalFov+'° × '+meta.verticalFov+'°（研究估算），中立視窗 '+fmt(meta.viewFov.horizontal)+'° × '+fmt(meta.viewFov.vertical)+'°；實際旋轉受中心裁切可用範圍限制。'+(mode==='perspective'?' 透視旋轉以固定視點回投同一畫面，合併轉動時依四角安全裁切。':'')):'目前此景只提供既有正式原圖。';
+    const meta=scene.pano;
+    coords.textContent=mode==='sphere'&&meta?('方向 '+fmt(pose.yaw)+'° ／ 仰俯 '+fmt(pose.pitch)+'°　・　左右 ±90° ／ 仰視 60°'):'正式原圖｜固定中立視角';
+    status.textContent=meta?('素材角域 360° × 180°，固定視場 '+fmt(meta.viewFov.horizontal)+'° × '+fmt(meta.viewFov.vertical)+'°；實際相機旋轉左右 ±90°、仰視 0～60°。相機固定位置，只旋轉觀測方向，不移動人物或場景物件。原方圖可獨立檢閱；球面環景從同一材質連續取樣，不在移動途中硬拼原圖。'+(warpError?' 此瀏覽器球面投影無法使用，保留原圖。':'')):'目前此景只提供既有正式原圖。新版球面素材尚未接入。';
+
   }
   function requestPaint(){
     if(disposed)return;updateButtons();if(!frame)frame=requestAnimationFrame(paint);
@@ -86,24 +87,32 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
     const dpr=Math.min(devicePixelRatio||1,2,1024/Math.max(cssWidth,cssHeight)),w=Math.max(1,Math.round(cssWidth*dpr)),h=Math.max(1,Math.round(cssHeight*dpr));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
     const ctx=canvas.getContext('2d');if(!ctx)return;
-    if(mode==='original'||!scene.pano){ctx.clearRect(0,0,w,h);ctx.drawImage(loaded,0,0,w,h);stripCount=1;renderMethod='original-2d'}
-    else if(mode==='rectilinear'||Math.abs(pose.yaw)+Math.abs(pose.pitch)<1e-7){stripCount=paintProjection(ctx,loaded,scene.pano,pose,'rectilinear',w,h);renderMethod='exact-center-or-plane-2d'}
-    else{
-      try{warp??=createWarpRenderer();stripCount=warp.draw(ctx,loaded,scene.pano,pose,mode,w,h);renderMethod='continuous-webgl'}
-      catch(e){warpError=e.message;warp?.dispose();warp=null;mode='rectilinear';pose=boundPose(scene.pano,pose);stripCount=paintProjection(ctx,loaded,scene.pano,pose,mode,w,h);renderMethod='explicit-plane-fallback';updateButtons();stageStatus.textContent='連續投影無法使用，已切換平面環視。';stageStatus.hidden=false}
+    if(mode==='original'||!scene.pano){
+      if(!loaded.original)return;ctx.clearRect(0,0,w,h);ctx.drawImage(loaded.original,0,0,w,h);stripCount=1;renderedPose={yaw:0,pitch:0};renderMethod=warpError?'explicit-original-fallback':'original-2d';
+    }else{
+      try{warp??=createSphereRenderer();stripCount=warp.draw(ctx,loaded.sphere,loaded.original,scene.pano,pose,w,h);renderedPose={...pose};renderMethod='real-spherical-webgl'}
+      catch(e){warpError=e.message;warp?.dispose();warp=null;mode='original';pose={yaw:0,pitch:0};renderedPose=null;updateButtons();
+        if(!loaded.original){loadCurrent();return}
+        ctx.clearRect(0,0,w,h);ctx.drawImage(loaded.original,0,0,w,h);stripCount=1;renderedPose={...pose};renderMethod='explicit-original-fallback';stageStatus.textContent='球面投影無法使用，已保留正式原圖；不提供虛假的轉向角度。';stageStatus.hidden=false}
     }
     draws++;lastDraw=performance.now()-start;diagnostics();
   }
   async function loadCurrent(){
-    const t=++token;loaded=null;assetError='';stageStatus.hidden=false;stageStatus.textContent='載入場景…';
+    const t=++token;loaded=null;renderedPose=null;assetError='';stageStatus.hidden=false;stageStatus.textContent='載入場景…';
     try{
-      const image=await load(mode==='original'||!scene.pano?scene.path:scene.pano.path);
-      if(disposed||t!==token)return;loaded=image;
-      stageStatus.hidden=true;requestPaint();
+      const [original,sphere]=await Promise.all([mode==='original'||scene.pano?.patchApproved===true?load(scene.path):Promise.resolve(null),mode==='sphere'&&scene.pano?load(scene.pano.path):Promise.resolve(null)]);
+      if(disposed||t!==token)return;
+      if(original&&original.naturalWidth!==original.naturalHeight)throw Error('正式原圖非1:1，拒絕拉伸');
+      if(sphere&&(sphere.naturalWidth!==scene.pano.width||sphere.naturalHeight!==scene.pano.height))throw Error('球面素材尺寸與索引不符');
+      loaded={original,sphere};stageStatus.hidden=!warpError;if(warpError)stageStatus.textContent='球面投影無法使用，已保留正式原圖；不提供虛假的轉向角度。';requestPaint();
     }catch(e){if(disposed||t!==token)return;assetError=e.message;stageStatus.textContent=e.message+'。可改選正式原圖。';diagnostics()}
   }
-  function selectMode(next){if(next!=='original'&&!scene.pano||warpError&&['cylindrical','perspective'].includes(next))return;const sameAsset=loaded&&mode!=='original'&&next!=='original';mode=next;pointer=null;canvas.classList.remove('pano-dragging');pose={yaw:0,pitch:0};updateButtons();if(sameAsset)requestPaint();else loadCurrent()}
-  function setScene(id){const next=scenes.find(s=>s.id===id);if(!next||next===scene)return;scene=next;pointer=null;canvas.classList.remove('pano-dragging');pose={yaw:0,pitch:0};if(mode!=='original'&&!scene.pano)mode='original';updateButtons();loadCurrent()}
+  function selectMode(next){
+    if(next==='sphere'&&(!scene.pano||warpError))return;
+    const reusable=loaded&&(next==='original'?loaded.original:loaded.sphere);mode=next;pointer=null;canvas.classList.remove('pano-dragging');pose={yaw:0,pitch:0};updateButtons();
+    if(reusable){stageStatus.hidden=!warpError;requestPaint()}else loadCurrent();
+  }
+  function setScene(id){const next=scenes.find(s=>s.id===id);if(!next||next===scene)return;scene=next;pointer=null;canvas.classList.remove('pano-dragging');pose={yaw:0,pitch:0};if(mode==='sphere'&&(!scene.pano||warpError))mode='original';updateButtons();loadCurrent()}
   const npcImages=npcs.map(n=>{const img=el('img','pano-npc');img.alt=n.name;img.decoding='async';img.crossOrigin='anonymous';return img});npcLayer.append(...npcImages);
   function updateStory(){
     const step=STORY_STEPS[stepIndex],t=++npcToken;npcErrors=[];storyBtn.setAttribute('aria-pressed',String(story));freeBtn.setAttribute('aria-pressed',String(!story));
@@ -136,7 +145,7 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
   }
   function advance(choice){const next=advanceStory(stepIndex,choice);if(next===stepIndex)return;if(choice)choiceHistory=choice;stepIndex=next;setScene(STORY_STEPS[next].scene);updateStory()}
   function down(e){if(mode==='original'||!scene.pano||!e.isPrimary||e.button!==0)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId);canvas.classList.add('pano-dragging');e.preventDefault()}
-  function move(e){if(!pointer||pointer.id!==e.pointerId)return;pose=boundForMode(movePose(scene.pano,pose,e.clientX-pointer.x,e.clientY-pointer.y,canvas.clientWidth,canvas.clientHeight));pointer.x=e.clientX;pointer.y=e.clientY;requestPaint()}
+  function move(e){if(!pointer||pointer.id!==e.pointerId)return;pose=boundForMode(moveSpherePose(scene.pano,pose,e.clientX-pointer.x,e.clientY-pointer.y,canvas.clientWidth,canvas.clientHeight));pointer.x=e.clientX;pointer.y=e.clientY;requestPaint()}
   function up(e){if(pointer?.id!==e.pointerId)return;pointer=null;canvas.classList.remove('pano-dragging')}
   function key(e){const directions={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,6],ArrowDown:[0,-6]};if(e.key==='Home'){resetBtn.click();e.preventDefault()}else if(directions[e.key]){nudge(...directions[e.key]);e.preventDefault()}}
   canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);canvas.addEventListener('keydown',key);

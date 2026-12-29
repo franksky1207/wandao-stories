@@ -6,7 +6,7 @@
     "images": {
       "logicalCount": 1982,
       "fileCount": 3456,
-      "bytes": 292728289,
+      "bytes": 292711983,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -23,7 +23,7 @@
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 3,
-      "panoramaDerivedBytes": 1461128
+      "panoramaDerivedBytes": 1444822
     },
     "music": {
       "logicalCount": 16,
@@ -54,7 +54,7 @@
     "total": {
       "logicalCount": 2121,
       "fileCount": 3596,
-      "bytes": 336752571
+      "bytes": 336736265
     }
   },
   "items": [
@@ -140247,29 +140247,30 @@
       "name": "空王廣場・環景衍生",
       "path": "assets/backgrounds/01/01-01-pano.webp",
       "format": "WebP",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 456788,
-      "sha256": "54b2b456dd8e5d968a11bc18202a007718ecc9786c0fdf87a8583a0374ca4c50",
+      "width": 1774,
+      "height": 887,
+      "bytes": 467448,
+      "sha256": "b62ee15591abee930d5bfc4be3b3407c2af0bce72609920f66711419cad0ef96",
       "derivedFrom": "bg-01-01",
       "originalSha256": "99b0947190ec86a648778bc2aef5dd7dd0cd8105efa2b054fa1bcfa6538ab9a9",
-      "status": "stage1_internal_adopted_for_prototype",
+      "status": "stage1_hard_angle_internal_preview",
       "source": {
         "tool": "OpenAI ImageGen",
-        "report": "research/panorama/stage1/README.md",
-        "originalPath": "assets/backgrounds/01/01-01.webp"
+        "originalPath": "assets/backgrounds/01/01-01.webp",
+        "report": "research/panorama/stage1/hard-angle-review.md",
+        "note": "原生2:1等距球面試作；替換已退役低角衍生，原方圖不變。"
       },
       "conversion": {
         "lossless": false,
         "quality": 90,
         "method": 6
       },
-      "reviewStatus": "awaiting_external_and_user",
+      "reviewStatus": "awaiting_user_play_and_external_review",
       "artReview": {
         "grade": "B",
-        "decision": "adopt_stage1",
-        "report": "research/panorama/stage1/art-review.md",
-        "note": "保守採兩組獨立審查較低等級，中心非逐像素原圖。"
+        "decision": "prototype_adopt",
+        "report": "research/panorama/stage1/hard-angle-review.md",
+        "note": "實際相機 yaw±90/pitch60；全球單張一體連續，原圖獨立精確對照。角密度與桌機清晰度較原方圖有限，待使用者實玩決定正式品質。"
       }
     },
     {
@@ -140278,29 +140279,30 @@
       "name": "立證萬物館・環景衍生",
       "path": "assets/backgrounds/01/01-02-pano.webp",
       "format": "WebP",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 541314,
-      "sha256": "b71b8cf86ed9e1112447ad1bd08e64b9d77b38c28baf6ff39263f12c8b15be8c",
+      "width": 1774,
+      "height": 887,
+      "bytes": 510232,
+      "sha256": "fa1f3fee29f8a73f2687d528bf17078f0a744db8723aaed484214f5d21acd694",
       "derivedFrom": "bg-01-02",
       "originalSha256": "de4ad6af5b85e752e9a683fb0706686b15d7d77308bee1b50dfd935251a464db",
-      "status": "stage1_internal_adopted_for_prototype",
+      "status": "stage1_hard_angle_internal_preview",
       "source": {
         "tool": "OpenAI ImageGen",
-        "report": "research/panorama/stage1/README.md",
-        "originalPath": "assets/backgrounds/01/01-02.webp"
+        "originalPath": "assets/backgrounds/01/01-02.webp",
+        "report": "research/panorama/stage1/hard-angle-review.md",
+        "note": "原生2:1等距球面試作；替換已退役低角衍生，原方圖不變。"
       },
       "conversion": {
         "lossless": false,
         "quality": 90,
         "method": 6
       },
-      "reviewStatus": "awaiting_external_and_user",
+      "reviewStatus": "awaiting_user_play_and_external_review",
       "artReview": {
         "grade": "B",
-        "decision": "adopt_stage1",
-        "report": "research/panorama/stage1/art-review.md",
-        "note": "保守採兩組獨立審查較低等級，中心非逐像素原圖。"
+        "decision": "prototype_adopt",
+        "report": "research/panorama/stage1/hard-angle-review.md",
+        "note": "實際相機 yaw±90/pitch60；全球單張一體連續，原圖獨立精確對照。角密度與桌機清晰度較原方圖有限，待使用者實玩決定正式品質。"
       }
     },
     {
@@ -140309,29 +140311,30 @@
       "name": "白結草海・環景衍生",
       "path": "assets/backgrounds/01/01-03-pano.webp",
       "format": "WebP",
-      "width": 1536,
-      "height": 1024,
-      "bytes": 463026,
-      "sha256": "6993c1056dac1c2afbda658bcda0b3bf704bdc707909f22b6a68f5b4247c60f0",
+      "width": 1774,
+      "height": 887,
+      "bytes": 467142,
+      "sha256": "35cba1dd49259fcbd777202be31895b550cb6a10239b0118fdf8b0db081d428b",
       "derivedFrom": "bg-01-03",
       "originalSha256": "eaecd9ba56bad291b1c533b10b9f8e8fcc6d0e85cbf4fca28ca72c7afc6834a4",
-      "status": "stage1_internal_adopted_for_prototype",
+      "status": "stage1_hard_angle_internal_preview",
       "source": {
         "tool": "OpenAI ImageGen",
-        "report": "research/panorama/stage1/README.md",
-        "originalPath": "assets/backgrounds/01/01-03.webp"
+        "originalPath": "assets/backgrounds/01/01-03.webp",
+        "report": "research/panorama/stage1/hard-angle-review.md",
+        "note": "原生2:1等距球面試作；替換已退役低角衍生，原方圖不變。"
       },
       "conversion": {
         "lossless": false,
         "quality": 90,
         "method": 6
       },
-      "reviewStatus": "awaiting_external_and_user",
+      "reviewStatus": "awaiting_user_play_and_external_review",
       "artReview": {
-        "grade": "A",
-        "decision": "adopt_stage1",
-        "report": "research/panorama/stage1/art-review.md",
-        "note": "保守採兩組獨立審查較低等級，中心非逐像素原圖。"
+        "grade": "B",
+        "decision": "prototype_adopt",
+        "report": "research/panorama/stage1/hard-angle-review.md",
+        "note": "實際相機 yaw±90/pitch60；全球單張一體連續，原圖獨立精確對照。角密度與桌機清晰度較原方圖有限，待使用者實玩決定正式品質。"
       }
     }
   ],

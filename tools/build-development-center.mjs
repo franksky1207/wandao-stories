@@ -311,21 +311,25 @@ if(codeFiles.has('web/development-center/panorama-workshop.mjs')){
  const tracked=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/backgrounds'],{cwd:ROOT,encoding:'utf8',maxBuffer:8*1024*1024}).trim().split('\n'));
  const originals=source.scenes.filter(a=>a.academyNumber==='01');
  if(originals.length!==3||candidates.length!==3||new Set(candidates.map(a=>a.id)).size!==3)throw Error('Panorama stage1 must contain only three Math source scenes');
- const num=x=>Number.isFinite(x),hash=b=>createHash('sha256').update(b).digest('hex');
+ const hash=b=>createHash('sha256').update(b).digest('hex');
+ const {normalizeSphereScene,sphereFootprint}=await import(new URL('../src/panorama/sphere.mjs',import.meta.url).href);
  let bytes=0;
  for(const r of candidates){
   const original=originals.find(a=>a.id===r.id);
   if(!original||r.originalPath!==original.path||r.path!==r.originalPath.replace('.webp','-pano.webp')||!tracked.has(r.path)||!tracked.has(r.originalPath))throw Error('Panorama derivative correspondence mismatch: '+r.id);
   const [b,o]=await Promise.all([readFile(path.join(ROOT,r.path)),readFile(path.join(ROOT,r.originalPath))]);
   const rec=manifest.items.find(a=>a.path===r.path&&a.derivedFrom===r.id);
-  if(!rec||rec.bytes!==r.bytes||rec.sha256!==r.sha256||r.bytes!==b.length||r.sha256!==hash(b)||r.originalSha256!==hash(o))throw Error('Panorama original/derivative digest mismatch: '+r.id);
-  const c=r.center;
-  if(![r.width,r.height,c.x,c.y,c.w,c.h].every(Number.isSafeInteger)||c.x<0||c.y<0||c.w<1||c.h<1||c.x+c.w>r.width||c.y+c.h>r.height||
-     !['cylindrical','rectilinear','perspective'].includes(r.projection)||!num(r.horizontalFov)||!num(r.verticalFov)||![r.yawRange,r.pitchRange].every(a=>a?.length===2&&a.every(num)&&a[0]<=0&&a[1]>=0))throw Error('Panorama projection geometry invalid: '+r.id);
+  if(!rec||rec.bytes!==r.bytes||rec.sha256!==r.sha256||rec.width!==r.width||rec.height!==r.height||r.bytes!==b.length||r.sha256!==hash(b)||r.originalSha256!==hash(o))throw Error('Panorama original/derivative digest mismatch: '+r.id);
+  if(r.width!==2*r.height)throw Error('Sphere must be native 2:1 equirectangular coverage: '+r.id);
+  const scene=normalizeSphereScene(r);
+  for(const yaw of [-90,0,90])for(const pitch of [0,60]){
+    const fp=sphereFootprint(scene,{yaw,pitch});
+    if(!fp.fullCoverage||[fp.center,fp.top,fp.bottom,...fp.corners].some(q=>!Number.isFinite(q.u)||!Number.isFinite(q.v)||q.u<0||q.u>1||q.v<0||q.v>1))throw Error('Required camera footprint outside sphere: '+r.id);
+  }
   bytes+=b.length;
  }
  await put('assets/backgrounds/scene-index.json',source);
- panoramaReleaseSummary={mathScenes:3,bytes,scope:'第1階段衍生資源與隔離故事呈現原型；原120景完整保留、其餘117未施工；衍生和原圖皆按需以實際 main SHA 載入'};
+ panoramaReleaseSummary={mathScenes:3,bytes,cameraYaw:[-90,90],cameraPitch:[0,60],assetCoverage:{yaw:[-180,180],pitch:[-90,90]},scope:'第1階段衍生資源與隔離故事呈現原型；原120景完整保留、其餘117未施工；衍生和原圖皆按需以實際 main SHA 載入'};
 }
 const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
