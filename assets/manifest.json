@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2117,
-      "fileCount": 3591,
-      "bytes": 355285305,
+      "logicalCount": 2118,
+      "fileCount": 3592,
+      "bytes": 355613709,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 18,
-      "residencePanoramaDerivedBytes": 5299910
+      "residencePanoramaDerivedFileCount": 19,
+      "residencePanoramaDerivedBytes": 5628314
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2256,
-      "fileCount": 3731,
-      "bytes": 399309587
+      "logicalCount": 2257,
+      "fileCount": 3732,
+      "bytes": 399637991
     }
   },
   "items": [
@@ -144792,6 +144792,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "藍色拱形船艙、厚木梁、書櫃床榻、吊燈與臨水窗保留；側視新增同類木作家具，上仰放射狀拱梁完整。"
+      }
+    },
+    {
+      "id": "residence-18-pano",
+      "type": "residence-panorama",
+      "name": "三角湯屋・環景衍生",
+      "path": "assets/residences/18-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 328404,
+      "sha256": "b87ba75eaff2aa21fc8c4b4b8e54696644fc4fab2b045d964862d7c1fc209598",
+      "derivedFrom": "residence-18",
+      "originalSha256": "22412ab1b539cade8f08422ea41d509993e686e4b92f96b7359b7fd429e7d8e4",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/18.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "青色三角池、彩玻璃隔屏、白石地、躺椅與天窗保留，調整中央視角兼顧三角池和彩窗，寬角近景仍稍有形變但空間連貫。"
       }
     }
   ],

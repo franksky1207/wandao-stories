@@ -809,7 +809,43 @@
       "name": "三角湯屋",
       "tier": 2,
       "path": "assets/residences/18.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-18"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-18",
+      "panorama": {
+        "path": "assets/residences/18-pano.webp",
+        "originalSha256": "22412ab1b539cade8f08422ea41d509993e686e4b92f96b7359b7fd429e7d8e4",
+        "width": 1774,
+        "height": 887,
+        "bytes": 328404,
+        "sha256": "b87ba75eaff2aa21fc8c4b4b8e54696644fc4fab2b045d964862d7c1fc209598",
+        "viewFov": {
+          "horizontal": 120.0,
+          "vertical": 120.0
+        },
+        "centerYaw": 4.0,
+        "centerPitch": -4.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-19",
