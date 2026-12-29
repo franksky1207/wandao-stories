@@ -105,7 +105,43 @@
       "name": "雨聲窩",
       "tier": 1,
       "path": "assets/residences/02.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-02"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-02",
+      "panorama": {
+        "path": "assets/residences/02-pano.webp",
+        "originalSha256": "e7a0530831f3f9855aed78707744a6f46e4c14f53871b7c0cbfc87e1108cbefc",
+        "width": 1774,
+        "height": 887,
+        "bytes": 233650,
+        "sha256": "5674d3bbbcdbee6349c9766455deb913d90e08a31ba2e1fc201a2b5c31c44d4f",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": -8.0,
+        "centerPitch": -12.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-03",

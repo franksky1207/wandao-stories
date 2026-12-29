@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2101,
-      "fileCount": 3575,
-      "bytes": 350507529,
+      "logicalCount": 2102,
+      "fileCount": 3576,
+      "bytes": 350741179,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 2,
-      "residencePanoramaDerivedBytes": 522134
+      "residencePanoramaDerivedFileCount": 3,
+      "residencePanoramaDerivedBytes": 755784
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2240,
-      "fileCount": 3715,
-      "bytes": 394531811
+      "logicalCount": 2241,
+      "fileCount": 3716,
+      "bytes": 394765461
     }
   },
   "items": [
@@ -144264,6 +144264,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "原橘色床榻、橘果籃、橘吊燈與小餐桌保留，左右延續牆壁及房門，斜上仰木梁完整；天頂弧線較誇張，不影響氛圍及辨識。"
+      }
+    },
+    {
+      "id": "residence-02-pano",
+      "type": "residence-panorama",
+      "name": "雨聲窩・環景衍生",
+      "path": "assets/residences/02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 233650,
+      "sha256": "5674d3bbbcdbee6349c9766455deb913d90e08a31ba2e1fc201a2b5c31c44d4f",
+      "derivedFrom": "residence-02",
+      "originalSha256": "e7a0530831f3f9855aed78707744a6f46e4c14f53871b7c0cbfc87e1108cbefc",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/02.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "暗藍窗榻、石灰牆、花桌、木箱、單壁燈保留，兩側親密房間與木門，仰視木頂及牆面連續；曲面梁與原正方構圖有所差異，細節保留原圖。"
       }
     }
   ],
