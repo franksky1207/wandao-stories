@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2114,
-      "fileCount": 3588,
-      "bytes": 354333747,
+      "logicalCount": 2115,
+      "fileCount": 3589,
+      "bytes": 354602199,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 15,
-      "residencePanoramaDerivedBytes": 4348352
+      "residencePanoramaDerivedFileCount": 16,
+      "residencePanoramaDerivedBytes": 4616804
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2253,
-      "fileCount": 3728,
-      "bytes": 398358029
+      "logicalCount": 2254,
+      "fileCount": 3729,
+      "bytes": 398626481
     }
   },
   "items": [
@@ -144693,6 +144693,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "琥珀葉紋透光壁面、空曠木地板、低座木台和兩圓坐墊、原小燈及細枝花器保持；仰視玻璃木梁連續，不增加豪華家具。"
+      }
+    },
+    {
+      "id": "residence-15-pano",
+      "type": "residence-panorama",
+      "name": "藍牆拾光・環景衍生",
+      "path": "assets/residences/15-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 268452,
+      "sha256": "4e22cd3cd7cac23f38889385ca8eb9fa0a3d7732ab0790d274698c37d9db496b",
+      "derivedFrom": "residence-15",
+      "originalSha256": "216c6208952e50c39770f01e7592bfb40d69d19d60b187459a47b748e8d2d39d",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/15.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "藍灰弧牆、上方彩色玻璃窗帶、木梁原頂、花器凹廊、淺色沙發及灰色磨石地面留白保持；轉向皆同一住宅，無新增豪華物件。"
       }
     }
   ],

@@ -677,7 +677,43 @@
       "name": "藍牆拾光",
       "tier": 2,
       "path": "assets/residences/15.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-15"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-15",
+      "panorama": {
+        "path": "assets/residences/15-pano.webp",
+        "originalSha256": "216c6208952e50c39770f01e7592bfb40d69d19d60b187459a47b748e8d2d39d",
+        "width": 1774,
+        "height": 887,
+        "bytes": 268452,
+        "sha256": "4e22cd3cd7cac23f38889385ca8eb9fa0a3d7732ab0790d274698c37d9db496b",
+        "viewFov": {
+          "horizontal": 120,
+          "vertical": 120
+        },
+        "centerYaw": 0,
+        "centerPitch": 0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-16",
