@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2124,
-      "fileCount": 3598,
-      "bytes": 357444631,
+      "logicalCount": 2125,
+      "fileCount": 3599,
+      "bytes": 357800481,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 25,
-      "residencePanoramaDerivedBytes": 7459236
+      "residencePanoramaDerivedFileCount": 26,
+      "residencePanoramaDerivedBytes": 7815086
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2263,
-      "fileCount": 3738,
-      "bytes": 401468913
+      "logicalCount": 2264,
+      "fileCount": 3739,
+      "bytes": 401824763
     }
   },
   "items": [
@@ -145023,6 +145023,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "紅磚拱穹、橘沙發、暖夕照大拱窗、紫地毯、中央弧形書櫃與隔壁客廳保留；左右室內家具與頂部磚拱連續，無人文字及缺口。"
+      }
+    },
+    {
+      "id": "residence-25-pano",
+      "type": "residence-panorama",
+      "name": "木心抱屋・環景衍生",
+      "path": "assets/residences/25-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 355850,
+      "sha256": "e2c1a800895df96abb09ee41767a3e69d53bdcc26013c5d1e20339b877b306f7",
+      "derivedFrom": "residence-25",
+      "originalSha256": "2e1435c84d99db280d274f1a92780d86e9abd86e72d44d98858bba5a6b0ab9f9",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/25.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "樹木弧形木構室、階梯抬高書房、金琥珀燈、原木書櫃與軟墊座位俱在，側門、書窗及上方木穹連續；B為角密度限制。"
       }
     }
   ],
