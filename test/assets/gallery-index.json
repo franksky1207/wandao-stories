@@ -2,11 +2,12 @@
   "schemaVersion": 1,
   "policy": "僅正式來源索引投影；影格逐張檢閱。主城正式素材並入索引，已結案之既有素材照原權威承接；派生遮罩與正式繪圖單元分計。",
   "statistics": {
-    "logical": 2147,
-    "files": 3621,
+    "logical": 2166,
+    "files": 3640,
     "existingFiles": 3075,
     "contestFiles": 378,
     "panoramaFiles": 168,
+    "cityUIFiles": 19,
     "counts": {
       "scene": {
         "logical": 120,
@@ -142,6 +143,16 @@
         "logical": 7,
         "files": 7,
         "label": "主城館內環景衍生"
+      },
+      "city-entry-ui": {
+        "logical": 18,
+        "files": 18,
+        "label": "主城功能美工"
+      },
+      "city-reader-ui": {
+        "logical": 1,
+        "files": 1,
+        "label": "紀事錄書本美工"
       }
     }
   },
@@ -39769,6 +39780,253 @@
           "path": "assets/main-city/halls/arcade-pano.webp",
           "width": 1774,
           "height": 887
+        }
+      ]
+    },
+    {
+      "id": "city-entry-craft",
+      "kind": "city-entry-ui",
+      "name": "製作裝備",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/craft.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-wash",
+      "kind": "city-entry-ui",
+      "name": "洗煉",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/wash.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-gear",
+      "kind": "city-entry-ui",
+      "name": "裝備管理",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/gear.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-materials",
+      "kind": "city-entry-ui",
+      "name": "材料清冊",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/materials.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-battle",
+      "kind": "city-entry-ui",
+      "name": "校外挑戰",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/battle.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-contest",
+      "kind": "city-entry-ui",
+      "name": "本週競賽",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/contest.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-trophy",
+      "kind": "city-entry-ui",
+      "name": "榮譽獎盃",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/trophy.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-arcade",
+      "kind": "city-entry-ui",
+      "name": "挑戰遊戲",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/arcade.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-week",
+      "kind": "city-entry-ui",
+      "name": "開始下一週／繼續故事",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/week.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-academies",
+      "kind": "city-entry-ui",
+      "name": "學院一覽",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/academies.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-stories",
+      "kind": "city-entry-ui",
+      "name": "故事一覽",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/stories.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-chronicle",
+      "kind": "city-entry-ui",
+      "name": "紀事錄",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/chronicle.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-abilities",
+      "kind": "city-entry-ui",
+      "name": "個人能力",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/abilities.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-study",
+      "kind": "city-entry-ui",
+      "name": "研習總覽",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/study.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-scenes",
+      "kind": "city-entry-ui",
+      "name": "學院場景圖鑑",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/scenes.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-replay",
+      "kind": "city-entry-ui",
+      "name": "故事回顧",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/replay.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-residence",
+      "kind": "city-entry-ui",
+      "name": "住宅（購買／更換共用）",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/residence.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-entry-outfit",
+      "kind": "city-entry-ui",
+      "name": "造型（購買／更換共用）",
+      "usage": "八館共用入口",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/entry/outfit.webp",
+          "width": 512,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "city-reader-book",
+      "kind": "city-reader-ui",
+      "name": "紀事錄・藍金厚書共用母材",
+      "usage": "書本閱讀原型",
+      "frames": [
+        {
+          "path": "assets/main-city/ui/chronicle/book.webp",
+          "width": 1536,
+          "height": 1024
         }
       ]
     }

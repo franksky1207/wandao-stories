@@ -1,0 +1,56 @@
+.chronicle-reader{min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:.45rem;color:#e9dec9}
+.chronicle-heading{font-size:1.12rem;font-weight:700;letter-spacing:.06em;color:#f9dfa0}
+.chronicle-note{font-size:.72rem;margin:0;text-align:center;line-height:1.5;color:#cbd3d1}
+.chronicle-book{width:min(100%,430px);aspect-ratio:.83;position:relative;isolation:isolate;overflow:hidden;border-radius:10px;filter:drop-shadow(0 8px 8px #0007)}
+.chronicle-art{position:absolute;height:100%;width:180%;max-width:none!important;right:0;top:0;object-fit:fill;pointer-events:none;z-index:0}
+.chronicle-spread{position:absolute;inset:8% 10% 8% 13%;display:grid;grid-template-columns:minmax(0,1fr);z-index:1}
+.chronicle-page{box-sizing:border-box;min-width:0;min-height:0;color:#37291d;font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:clamp(15px,4.1vw,18px);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;text-align:left;margin:0;padding:.3em;scrollbar-color:#a58855 transparent}
+.chronicle-page.chronicle-right{display:none}
+.chronicle-reader[data-font="small"] .chronicle-page{font-size:15px}.chronicle-reader[data-font="large"] .chronicle-page{font-size:21px}
+.chronicle-measure{position:absolute!important;left:0;top:0;visibility:hidden;pointer-events:none;display:block!important}
+.chronicle-reader[data-spread="double"] .chronicle-book{width:min(100%,860px);aspect-ratio:1.5}
+.chronicle-reader[data-spread="double"] .chronicle-art{width:100%;right:auto;left:0}
+.chronicle-reader[data-spread="double"] .chronicle-spread{inset:8% 7% 8% 7%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%}
+.chronicle-reader[data-spread="double"] .chronicle-right{display:block}
+.chronicle-page h2{font-size:1.05em;color:#543b20;margin:0 0 .55em;white-space:normal}
+.chronicle-page p{margin:0}
+.chronicle-page .chronicle-control{display:block;margin:.45em 0;width:100%;text-align:left;color:#51391f;border:1px solid #ad895d99;background:#ebdebf80}
+.chronicle-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem;width:100%}
+.chronicle-control{min-height:36px;border:1px solid #c3a56b75;color:#f3e6c5;background:#20343e;border-radius:5px;padding:5px 9px;font:inherit;cursor:pointer}
+.chronicle-control:disabled{opacity:.4;cursor:default}
+.chronicle-status{font-size:.8rem;min-width:8em;text-align:center}
+.chronicle-flap{display:none;position:absolute;inset:7% 8% 7% 10%;z-index:2;pointer-events:none;background:linear-gradient(100deg,#e1d1ad,#fff3d8 70%,#b99c6a);box-shadow:0 3px 9px #30220f5b;border-radius:1px 7px 7px 1px;transform-origin:left center;backface-visibility:hidden}
+.chronicle-reader[data-spread="double"] .chronicle-flap{left:50%;right:7%}
+.chronicle-reader[data-flipping="next"] .chronicle-flap{display:block;animation:chronicle-turn-next .28s ease-in-out both}
+.chronicle-reader[data-flipping="prev"] .chronicle-flap{display:block;animation:chronicle-turn-prev .28s ease-in-out both}
+@keyframes chronicle-turn-next{0%{transform:perspective(650px) rotateY(0);opacity:1}75%{opacity:1}100%{transform:perspective(650px) rotateY(-180deg);opacity:0}}
+@keyframes chronicle-turn-prev{0%{transform:perspective(650px) rotateY(-180deg);opacity:0}25%{opacity:1}100%{transform:perspective(650px) rotateY(0);opacity:1}}
+@media(max-height:480px){.chronicle-book{width:min(100%,calc((100dvh - 100px)*.83))}.chronicle-reader[data-spread="double"] .chronicle-book{width:min(100%,calc((100dvh - 100px)*1.5))}.chronicle-page{font-size:15px;line-height:1.52}}
+
+/* Use the actual reading pane height, not the outer viewport: no clipped
+   last rows or toolbar behind the city card, including short landscape. */
+.chronicle-reader{height:100%;min-height:0;container-type:size}
+.chronicle-heading,.chronicle-note,.chronicle-toolbar{flex:none}
+.chronicle-book{flex:none;width:min(100%,430px,max(140px,calc((100cqh - 112px)*.83)))}
+.chronicle-reader[data-spread="double"] .chronicle-book{width:min(100%,860px,max(210px,calc((100cqh - 105px)*1.5)))}
+.chronicle-control{min-height:40px}
+@media(max-width:540px) and (orientation:portrait){
+ .city-feature-overlay[data-layout="book"]{position:fixed;inset:0;background:#081b22ed;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
+ .city-stage:has(.city-feature-overlay[data-layout="book"]:not([hidden])){z-index:60}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .chronicle-reader{gap:3px}
+ .chronicle-heading{font-size:14px}
+ .chronicle-note{font-size:10px}
+ .chronicle-control{min-height:34px;padding:3px 8px}
+ .chronicle-book{width:min(100%,430px,max(140px,calc((100cqh - 82px)*.83)))}
+ .chronicle-reader[data-spread="double"] .chronicle-book{width:min(100%,860px,max(210px,calc((100cqh - 82px)*1.5)))}
+}
+/* Short landscape: a slightly wider book spread uses the available width
+   instead of shrinking both paper columns to a narrow vertical strip. */
+@media(max-height:480px) and (orientation:landscape){
+ .chronicle-reader[data-spread="double"] .chronicle-book{
+  width:min(100%,860px,max(210px,calc((100cqh - 82px)*2.02)));
+  aspect-ratio:2.02;
+ }
+}

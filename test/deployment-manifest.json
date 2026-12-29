@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "09029d3464d6bdee4ea612cf9bc05e020f8656ce",
+  "sourceCommit": "185a22189260a287d09ef17f63ad74aa0cd6a1d0",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/09029d3464d6bdee4ea612cf9bc05e020f8656ce/",
-  "generatedAt": "2026-12-29T22:43:34.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/185a22189260a287d09ef17f63ad74aa0cd6a1d0/",
+  "generatedAt": "2026-12-29T23:42:21.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -81,11 +81,12 @@
     "sourceArtFiles": 378,
     "sourceArtBytes": 20806953,
     "gallery": {
-      "logical": 2147,
-      "files": 3621,
+      "logical": 2166,
+      "files": 3640,
       "existingFiles": 3075,
       "contestFiles": 378,
       "panoramaFiles": 168,
+      "cityUIFiles": 19,
       "counts": {
         "scene": {
           "logical": 120,
@@ -221,6 +222,16 @@
           "logical": 7,
           "files": 7,
           "label": "主城館內環景衍生"
+        },
+        "city-entry-ui": {
+          "logical": 18,
+          "files": 18,
+          "label": "主城功能美工"
+        },
+        "city-reader-ui": {
+          "logical": 1,
+          "files": 1,
+          "label": "紀事錄書本美工"
         }
       }
     },
@@ -257,8 +268,10 @@
     "characters": 2,
     "halls": 7,
     "residences": 41,
-    "images": 53,
-    "bytes": 11058338,
+    "entryUI": 18,
+    "readerUI": 1,
+    "images": 72,
+    "bytes": 12732442,
     "scope": "第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段"
   },
   "panorama": {
@@ -314,8 +327,8 @@
     },
     {
       "path": "assets/gallery-index.json",
-      "bytes": 957365,
-      "sha256": "3998aea3dde2f113ba0ef828e7e91fbd825676059e551a32d6d6da9292f1bad6"
+      "bytes": 963368,
+      "sha256": "5ce37d7060dcb52e251651d7ce1b6c2e55ea718387b3c4c9dede31764bd14bb3"
     },
     {
       "path": "assets/main-city/characters/female-down-0.webp",
@@ -549,8 +562,8 @@
     },
     {
       "path": "assets/main-city/index.json",
-      "bytes": 19369,
-      "sha256": "1e449cb4c3df4a4231aadf563951bdb431a54341d8958f228593c34143ecc7a9"
+      "bytes": 26967,
+      "sha256": "bef94ed7a82ee437a09e059de5444ea1ca537df638831c47e1ceffc995c2b534"
     },
     {
       "path": "assets/main-city/maps/radial-formal-0-0.webp",
@@ -588,6 +601,101 @@
       "sha256": "7e41770bba6d33c071abfbf9b6bd840015ab65d2f25ad672fb037b836cf90d11"
     },
     {
+      "path": "assets/main-city/ui/chronicle/book.webp",
+      "bytes": 229492,
+      "sha256": "5c4524bbe1027896a2dd1ff7fef2df4317323b1bcec66e5ff923f953d4387e1b"
+    },
+    {
+      "path": "assets/main-city/ui/entry/abilities.webp",
+      "bytes": 71068,
+      "sha256": "f8800ca1c7a3698e0872ae43def6f752f3ea8fe9190bbe457c7bf4b5d84b21d4"
+    },
+    {
+      "path": "assets/main-city/ui/entry/academies.webp",
+      "bytes": 86472,
+      "sha256": "4ae182f75b7948f1dda22ca48d5a1459f715bd26d0dde41173a89a11a7060909"
+    },
+    {
+      "path": "assets/main-city/ui/entry/arcade.webp",
+      "bytes": 63100,
+      "sha256": "2092e8ebf3de921dd0c44d20106464289aa15dbbefef406e74eb74b58d4b6787"
+    },
+    {
+      "path": "assets/main-city/ui/entry/battle.webp",
+      "bytes": 74086,
+      "sha256": "df7816ea94cd61b2b56a8cd30298e31fe8d46342becafc47581944a7daf40497"
+    },
+    {
+      "path": "assets/main-city/ui/entry/chronicle.webp",
+      "bytes": 86880,
+      "sha256": "90d50fd5d456ee6279490f48e497659310ce0d00b782520823fa340a6fcfd0bb"
+    },
+    {
+      "path": "assets/main-city/ui/entry/contest.webp",
+      "bytes": 59138,
+      "sha256": "707fd02719ea01490f761c20f9b5f58107a0304d62ae63190898f2db89391864"
+    },
+    {
+      "path": "assets/main-city/ui/entry/craft.webp",
+      "bytes": 66558,
+      "sha256": "5bff779f0aa1ae5db7b0afe836876591e8ff9cc74c4f981a3d587ff9a4f538be"
+    },
+    {
+      "path": "assets/main-city/ui/entry/gear.webp",
+      "bytes": 98986,
+      "sha256": "1ccd22731076d76e6d543091da1a88c342f32a0369e022a546b85461d361d4f9"
+    },
+    {
+      "path": "assets/main-city/ui/entry/materials.webp",
+      "bytes": 95616,
+      "sha256": "717e3ad0c9cb8cc41e43a574a707c20b99f550c6811529faa36bc4b34da9d49a"
+    },
+    {
+      "path": "assets/main-city/ui/entry/outfit.webp",
+      "bytes": 95492,
+      "sha256": "de46d77ac1963e06bb73256e16e43cf1e0403c6c7c6b5d046de0093200a71f68"
+    },
+    {
+      "path": "assets/main-city/ui/entry/replay.webp",
+      "bytes": 69298,
+      "sha256": "fddc0d6af355a11d9e07d10915e7a13c769177f0f8193768af42b5c7e5a996f3"
+    },
+    {
+      "path": "assets/main-city/ui/entry/residence.webp",
+      "bytes": 99442,
+      "sha256": "bb1b25e2941eba04c6ccecba08e6f794b5c2d11464375779e62c391a25ee6a9f"
+    },
+    {
+      "path": "assets/main-city/ui/entry/scenes.webp",
+      "bytes": 58160,
+      "sha256": "8f86854992104a15c2bbaf36e545efc415604699e027eb5f5355cff95371c919"
+    },
+    {
+      "path": "assets/main-city/ui/entry/stories.webp",
+      "bytes": 80396,
+      "sha256": "c508468b9e54c33cf2cb489ba07f5b7c9bb9a95e8a32e526813d4c37c999d0e2"
+    },
+    {
+      "path": "assets/main-city/ui/entry/study.webp",
+      "bytes": 92000,
+      "sha256": "82bd5514f6020408091468f3bdfb1a7fac1651b2cd76381efa8a1d633ca6042f"
+    },
+    {
+      "path": "assets/main-city/ui/entry/trophy.webp",
+      "bytes": 87716,
+      "sha256": "73f8b79a8c02fca1af0709e8ae19d1882fb63cedd3e25f2505babd21b2ade78c"
+    },
+    {
+      "path": "assets/main-city/ui/entry/wash.webp",
+      "bytes": 89542,
+      "sha256": "617af020491ee147ee7aa32e394597863dc791b153b90ee6c28bcf104fc0d2ec"
+    },
+    {
+      "path": "assets/main-city/ui/entry/week.webp",
+      "bytes": 70662,
+      "sha256": "7dd89ecb6676aaeeb19925ab43981f56f2a543876db99cd420daebd84c2360c7"
+    },
+    {
       "path": "assets/music/music-index.json",
       "bytes": 14424,
       "sha256": "58a757ea15147f82a2176a1ecf89d71ef73710109a334e06a03351a02c9e38f4"
@@ -609,8 +717,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 6904,
-      "sha256": "4a98e359ed61a296027712ed7816602a196491dd6130ee6baa930dc335e7cdb1"
+      "bytes": 7221,
+      "sha256": "175654d90d957fb3283a8030837b48be1cc756dce8dac181f6ab6b2ea305b44f"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -1133,9 +1241,19 @@
       "sha256": "0fa25bfe3e22c555022f7e535b690ea32251b0ce1ff0339dc4b25bed3c68bcae"
     },
     {
+      "path": "src/main-city/chronicle-reader.mjs",
+      "bytes": 8509,
+      "sha256": "ce857590f0cb095588d11b3335372203b73fb75a6ba56b9722e717d68d22c706"
+    },
+    {
       "path": "src/main-city/environment.mjs",
       "bytes": 19770,
       "sha256": "ee2cf866015319cdb9ebbafebf8976b7019922a0aa1c0ef8134c71b334ee6d82"
+    },
+    {
+      "path": "src/main-city/fixture-pages.mjs",
+      "bytes": 11052,
+      "sha256": "7be15c9227e68d18addbc0e568d28627b6312b20e8dea9284a236f04083bd554"
     },
     {
       "path": "src/main-city/maps.mjs",
@@ -1159,8 +1277,8 @@
     },
     {
       "path": "src/main-city/ui.mjs",
-      "bytes": 31661,
-      "sha256": "85d97ed865469feef5aa94e3a4f31df4ced6b59cf0e5af87317b6490284d479e"
+      "bytes": 33025,
+      "sha256": "011bb5568a7eb71b04007f0d6e6808f216be2eb1d38cdd8d6c7298c6a59e389c"
     },
     {
       "path": "src/panorama/sphere-view.mjs",
@@ -1208,6 +1326,11 @@
       "sha256": "2ca5aec36ad03b3e16ba024cb9b62deea95d23b6c999245410f1ae3b0f47c4d4"
     },
     {
+      "path": "web/development-center/chronicle-reader.css",
+      "bytes": 5137,
+      "sha256": "8f1b75363260f4ca012582e60252b960eac7912f2712bac1c50e4cfafbd5e012"
+    },
+    {
       "path": "web/development-center/contest-workshop.css",
       "bytes": 5273,
       "sha256": "f414fc7dd9198e6000d397e0263930e427eca72d2da5449ba3c04f111d26b691"
@@ -1239,8 +1362,8 @@
     },
     {
       "path": "web/development-center/gallery.mjs",
-      "bytes": 13207,
-      "sha256": "cbe03b5105af772d938add2e365f51ebf579f0eeb50693e9568b66431a7137ec"
+      "bytes": 13258,
+      "sha256": "c3a3b667a62d7e7b836680cadd51aad1e18de34f451d652518d72690b6bbd51a"
     },
     {
       "path": "web/development-center/hall-panorama-workshop.mjs",
@@ -1309,8 +1432,8 @@
     },
     {
       "path": "web/development-center/main-city.css",
-      "bytes": 18620,
-      "sha256": "c04ba9faf8cca3ed7c9ce6dbc67ecb0f3602e0224de26dcd367dfdb6736f91d7"
+      "bytes": 25149,
+      "sha256": "0f4bd01192e3e401f6149aa8e632c4ceba034b67da477f7518d0597fd7cb2988"
     },
     {
       "path": "web/development-center/panorama-workshop.css",
@@ -1329,8 +1452,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 6904,
-      "sha256": "4a98e359ed61a296027712ed7816602a196491dd6130ee6baa930dc335e7cdb1"
+      "bytes": 7221,
+      "sha256": "175654d90d957fb3283a8030837b48be1cc756dce8dac181f6ab6b2ea305b44f"
     },
     {
       "path": "web/development-center/residence-panorama-workshop.mjs",
@@ -1375,8 +1498,8 @@
       }
     },
     "formalManifest": {
-      "files": 3761,
-      "bytes": 411338275,
+      "files": 3780,
+      "bytes": 413012379,
       "pathMembership": "all records checked against exact git commit; publication dependencies byte-verified; unrelated sparse-checkout originals not downloaded"
     },
     "formalEffects": {
@@ -1389,11 +1512,12 @@
     },
     "pinnedDigest": "ee6f1a2156a5e071b89b1a65ccbe7aed5d337d7bc195b70906b23dbe77826b36",
     "schoolGallery": {
-      "logical": 2147,
-      "files": 3621,
+      "logical": 2166,
+      "files": 3640,
       "existingFiles": 3075,
       "contestFiles": 378,
-      "panoramaFiles": 168
+      "panoramaFiles": 168,
+      "cityUIFiles": 19
     }
   }
 }

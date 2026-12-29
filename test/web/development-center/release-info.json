@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "09029d3464d6bdee4ea612cf9bc05e020f8656ce",
+  "sourceCommit": "185a22189260a287d09ef17f63ad74aa0cd6a1d0",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/09029d3464d6bdee4ea612cf9bc05e020f8656ce/",
-  "generatedAt": "2026-12-29T22:43:34.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/185a22189260a287d09ef17f63ad74aa0cd6a1d0/",
+  "generatedAt": "2026-12-29T23:42:21.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -81,11 +81,12 @@
     "sourceArtFiles": 378,
     "sourceArtBytes": 20806953,
     "gallery": {
-      "logical": 2147,
-      "files": 3621,
+      "logical": 2166,
+      "files": 3640,
       "existingFiles": 3075,
       "contestFiles": 378,
       "panoramaFiles": 168,
+      "cityUIFiles": 19,
       "counts": {
         "scene": {
           "logical": 120,
@@ -221,6 +222,16 @@
           "logical": 7,
           "files": 7,
           "label": "主城館內環景衍生"
+        },
+        "city-entry-ui": {
+          "logical": 18,
+          "files": 18,
+          "label": "主城功能美工"
+        },
+        "city-reader-ui": {
+          "logical": 1,
+          "files": 1,
+          "label": "紀事錄書本美工"
         }
       }
     },
@@ -257,8 +268,10 @@
     "characters": 2,
     "halls": 7,
     "residences": 41,
-    "images": 53,
-    "bytes": 11058338,
+    "entryUI": 18,
+    "readerUI": 1,
+    "images": 72,
+    "bytes": 12732442,
     "scope": "第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段"
   },
   "panorama": {
