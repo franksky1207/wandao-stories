@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2111,
-      "fileCount": 3585,
-      "bytes": 353472013,
+      "logicalCount": 2112,
+      "fileCount": 3586,
+      "bytes": 353739843,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 12,
-      "residencePanoramaDerivedBytes": 3486618
+      "residencePanoramaDerivedFileCount": 13,
+      "residencePanoramaDerivedBytes": 3754448
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2250,
-      "fileCount": 3725,
-      "bytes": 397496295
+      "logicalCount": 2251,
+      "fileCount": 3726,
+      "bytes": 397764125
     }
   },
   "items": [
@@ -144594,6 +144594,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "原閣樓床、短木梯、天窗與暖色木櫃保留，中央留空；仰視屋梁因圓頂投影有較強曲率，仍為連續木質結構。"
+      }
+    },
+    {
+      "id": "residence-12-pano",
+      "type": "residence-panorama",
+      "name": "冰糖窗窟・環景衍生",
+      "path": "assets/residences/12-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 267830,
+      "sha256": "83c87b002d73686dadc57517165f756705e5b00d074693da73f7412fa520d755",
+      "derivedFrom": "residence-12",
+      "originalSha256": "d7f517ea7bd669ff6f4b28e1e58ebaf8a64b67203d6d3bf31dc1f16d198aa00f",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/12.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原暖黃釉磚爐臺、毛毯、小冰霜窗與冷灰石室保持；左右延伸簡單木門與石牆、仰視木梁連續，不提高住宅豪華度。"
       }
     }
   ],
