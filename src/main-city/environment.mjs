@@ -2,7 +2,17 @@
 import {createAudioEngine} from '../audio/audio-engine.mjs';
 import {normalizePresentationPreferences,presentationPreferences} from '../audio/preferences.mjs';
 const TIMES=['dawn','day','dusk','night'], WEATHER=['clear','cloud','rain'];
-const DENSITY=['fixed','medium','rich'], MODES=['silent','music','ambient','steps'];
+const DENSITY=['fixed','medium','rich'];
+// The three existing contest-light recordings are provisional city audition tracks,
+// not newly created/ adopted formal city BGM. Their declared playback spans are
+// whole tracks from the existing music index.
+export const CITY_BGM_CHOICES=Object.freeze([
+ Object.freeze(['auto','自動輪播']),
+ Object.freeze(['bgm-contest-light-01','Sunny City']),
+ Object.freeze(['bgm-contest-light-02','Bright Eyes']),
+ Object.freeze(['bgm-contest-light-03','Loop Town'])
+]);
+const CITY_PLAYLIST=CITY_BGM_CHOICES.slice(1).map(([id])=>id);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const overlays={
  dawn:[255,194,128,.16],day:[255,244,216,0],dusk:[229,130,117,.25],night:[25,35,78,.47]
@@ -13,7 +23,7 @@ function blend(a,b,t){return a.map((x,i)=>x+(b[i]-x)*t)}
 function rgba(a){return 'rgba('+a.slice(0,3).map(Math.round).join(',')+','+a[3]+')'}
 export class CityEnvironment {
  constructor({random=Math.random}={}){
-  this.config={density:'medium',time:'day',weather:'clear',auto:false,audio:'silent'};
+  this.config={density:'rich',time:'day',weather:'clear',autoDay:true,autoWeather:true};
   this.elapsed=0;this.cycle=60;this.weatherClock=0;this.paused=false;this.disposed=false;this.random=random;
   this.targetTone=overlays.day.slice();this.tone=this.targetTone.slice();this.weatherTone=weatherTones.clear.slice();
   const r=rng(31113);this.particles=Array.from({length:96},()=>({x:r(),y:r(),phase:r()*6.28,speed:.4+r(),size:.5+r()*1.3}));
@@ -23,8 +33,7 @@ export class CityEnvironment {
   if(key==='time'&&!TIMES.includes(value))return false;
   if(key==='weather'){value=({overcast:'cloud',cloudy:'cloud',sunny:'clear',softRain:'rain'})[value]??value;if(!WEATHER.includes(value))return false;this.weatherClock=0}
   if(key==='density'){value=({low:'fixed',high:'rich',moderate:'medium',static:'fixed',none:'fixed'})[value]??value;if(!DENSITY.includes(value))return false}
-  if(key==='audio'&&!MODES.includes(value))return false;
-  if(key==='auto')value=Boolean(value);
+  if(key==='autoDay'||key==='autoWeather')value=Boolean(value);
   if(!Object.hasOwn(this.config,key))return false;
   this.config[key]=value;
   if(key==='time'){this.cycle=60*TIMES.indexOf(value);this.targetTone=overlays[value]}
@@ -33,12 +42,14 @@ export class CityEnvironment {
  update(dt){
   if(this.paused||this.disposed)return;
   dt=clamp(Number(dt)||0,0,.25);this.elapsed+=dt;
-  if(this.config.auto){
+  if(this.config.autoDay){
    this.cycle=(this.cycle+dt)%240;const i=Math.floor(this.cycle/60);this.config.time=TIMES[i];
    const frac=(this.cycle%60)/60;this.targetTone=blend(overlays[TIMES[i]],overlays[TIMES[(i+1)%4]],clamp((frac-.75)*4,0,1));
+  }else this.targetTone=overlays[this.config.time];
+  if(this.config.autoWeather){
    this.weatherClock+=dt;
    if(this.weatherClock>=32){this.weatherClock=0;const alternatives=WEATHER.filter(w=>w!==this.config.weather);this.config.weather=alternatives[Math.floor(clamp(this.random(),0,.999999)*alternatives.length)]}
-  }else this.targetTone=overlays[this.config.time];
+  }
   const u=1-Math.exp(-dt*3);this.tone=blend(this.tone,this.targetTone,u);this.weatherTone=blend(this.weatherTone,weatherTones[this.config.weather],u);
  }
  draw(ctx,{width,height},camera={},map={}){
@@ -99,63 +110,111 @@ export class CityEnvironment {
  pause(){this.paused=true} resume(){if(!this.disposed)this.paused=false} dispose(){this.paused=true;this.disposed=true;this.particles=[]}
 }
 
-// Sound owner scoped to the prototype; existing formal index and shared engine are not modified.
-// An original filtered noise loop represents air/rain, not a musical composition.
+// Audio owner lasts for the entire city subsystem, including all eight functional
+// fixtures. The scene and weather ambience have a shorter on-screen lifetime.
+// The original filtered noise bed represents weather, not a musical composition.
+// General-feature transitions MUST NOT pause, resume, select or replace BGM.
 export class CityAudio {
  constructor({assetBase,repoBase,fetcher=globalThis.fetch?.bind(globalThis),contextFactory=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)(),engineFactory=createAudioEngine}={}){
   const fallback=new URL('../../',import.meta.url).href;
   this.assetBase=String(assetBase||repoBase||fallback);this.repoBase=String(repoBase||assetBase||fallback);
   this.fetcher=fetcher;this.contextFactory=contextFactory;this.engineFactory=engineFactory;
-  this.mode='silent';this.weather='clear';this.prefs=normalizePresentationPreferences(presentationPreferences().get());
+  this.selection='auto';this.weather='clear';this.prefs=normalizePresentationPreferences(presentationPreferences().get());
   this.context=null;this.engine=null;this.noise=null;this.noiseBuffer=null;this.noiseGain=null;this.filter=null;
-  this.paused=false;this.disposed=false;this.unlocked=false;this.moving=false;this.stepClock=0;this.trackWanted=false;
-  this.error='';this.epoch=0;this.metrics={steps:0,noiseStarts:0,trackStarts:0};
-  this.pending=null;
+  this.paused=false;this.externalMusicActive=false;this.cityVisible=true;this.disposed=false;this.unlocked=false;this.trackWanted=null;
+  this.error='';this.metrics={steps:0,noiseStarts:0,trackStarts:0,rotations:0,engineCreates:0};
+  this.pending=null;this.unlockPending=null;this.unsubscribe=null;
  }
  async _load(){
   if(this.engine)return this.engine;
   if(this.pending)return this.pending;
   const url=p=>new URL(p,this.repoBase.endsWith('/')?this.repoBase:this.repoBase+'/').href;
   this.pending=(async()=>{
-   const rs=await Promise.all(['assets/music/music-index.json','assets/sound-effects/sound-index.json'].map(p=>this.fetcher(url(p))));
-   if(rs.some(r=>!r.ok))throw Error('主城音訊索引載入失敗');
-   const [musicIndex,soundIndex]=await Promise.all(rs.map(r=>r.json()));
+   const r=await this.fetcher(url('assets/music/music-index.json'));
+   if(!r.ok)throw Error('主城音訊索引載入失敗');
+   const musicIndex=await r.json();
    if(this.disposed)return null;
-   const track=musicIndex.tracks.find(t=>t.id==='bgm-contest-light-01');
-   const step=soundIndex.sounds.find(s=>s.id==='AV-STEP-LIGHT');
-   if(!track||!step)throw Error('原正式參考音源不存在');
-   this.engine=this.engineFactory({musicIndex:{tracks:[track]},soundIndex:{sounds:[step]},assetBase:this.assetBase,contextFactory:()=>this.context,fetcher:this.fetcher,settings:{musicVolume:this.prefs.music/100,sfxVolume:this.prefs.sfx/100,muted:this.prefs.muted}});
+   const tracks=CITY_PLAYLIST.map(id=>musicIndex.tracks.find(t=>t.id===id));
+   if(tracks.some(t=>!t))throw Error('原正式參考音源不存在');
+   // Global mute controls gain, never discards the BGM timeline. This owner
+   // creates no footstep or battle voices and does not need their sound index.
+   this.engine=this.engineFactory({musicIndex:{tracks},soundIndex:{sounds:[]},assetBase:this.assetBase,contextFactory:()=>this.context,fetcher:this.fetcher,settings:{musicVolume:this.prefs.muted?0:this.prefs.music/100*.65,sfxVolume:0,muted:false}});
+   this.metrics.engineCreates++;
+   this.unsubscribe=this.engine.subscribe(status=>this._trackStatus(status));
    return this.engine;
   })().catch(e=>{this.error=String(e.message||e);return null}).finally(()=>{this.pending=null});
   return this.pending;
  }
  async unlock(){
   if(this.disposed)return false;
-  try{
-   if(!this.context)this.context=this.contextFactory();
-   // Browser user gesture reaches AudioContext.resume before any network wait.
-   if(this.context.state!=='running')await this.context.resume();
-   this.unlocked=this.context.state==='running';
-   if(!this.unlocked)return false;
-   const engine=await this._load();if(!engine||this.disposed)return false;
-   await engine.unlock();this._sync();return this.unlocked&&!this.disposed;
-  }catch(e){this.error=String(e.message||e);return false}
+  if(this.unlocked&&this.context?.state==='running'&&this.engine)return true;
+  if(this.unlockPending)return this.unlockPending;
+  this.unlockPending=(async()=>{
+   try{
+    if(!this.context)this.context=this.contextFactory();
+    // Browser gesture reaches AudioContext.resume before any network wait.
+    if(this.context.state!=='running')await this.context.resume();
+    if(this.disposed)return false;
+    const engine=await this._load();if(!engine||this.disposed)return false;
+    this.unlocked=await engine.unlock();
+    this._syncMusic();this._syncNoise();return this.unlocked&&!this.disposed;
+   }catch(e){this.error=String(e.message||e);return false}
+  })().finally(()=>{this.unlockPending=null});
+  return this.unlockPending;
  }
- setPrefs(prefs={}){this.prefs=normalizePresentationPreferences({...this.prefs,...prefs});this.engine?.setMusicVolume(this.prefs.music/100*.65);this.engine?.setSfxVolume(this.prefs.sfx/100);this.engine?.setMuted(this.prefs.muted||this.mode==='silent');this._syncNoise();return {...this.prefs}}
- setMode(mode){if(!MODES.includes(mode)||this.disposed)return false;this.mode=mode;this._sync();return true}
- setWeather(weather){weather=({overcast:'cloud',cloudy:'cloud',sunny:'clear'})[weather]??weather;if(WEATHER.includes(weather)&&weather!==this.weather){this.weather=weather;this._syncNoise()}}
- setMoving(moving){this.moving=Boolean(moving);if(!moving)this.stepClock=0}
- _sync(){
-  if(!this.engine||!this.unlocked||this.disposed)return;
-  this.engine.setMusicVolume(this.prefs.music/100*.65);this.engine.setSfxVolume(this.prefs.sfx/100);
-  this.engine.setMuted(this.prefs.muted||this.mode==='silent');
-  if(this.paused||this.mode==='silent'){
-   this.engine.pause();this._stopNoise();if(this.mode==='silent'){this.engine.stop();this.trackWanted=false;this.engine.clearCache()}
-   return;
-  }
-  if(!this.trackWanted){this.trackWanted=true;this.metrics.trackStarts++;void this.engine.playTrack('bgm-contest-light-01',{loop:true})}
-  else if(this.engine.getStatus().paused)void this.engine.resume();
+ setPrefs(prefs={}){
+  this.prefs=normalizePresentationPreferences({...this.prefs,...prefs});
+  // Keep the audio clock advancing when volumes are zero or globally muted.
+  this.engine?.setMusicVolume(this.prefs.muted?0:this.prefs.music/100*.65);
+  this.engine?.setSfxVolume(0);
+  this._syncNoise();return {...this.prefs};
+ }
+ setSelection(id){
+  if(this.disposed||!(id==='auto'||CITY_PLAYLIST.includes(id)))return false;
+  if(id===this.selection)return true;
+  this.selection=id;
+  const next=id==='auto'?(this.trackWanted??CITY_PLAYLIST[0]):id;
+  // Changing the audition mode starts the selected track (or the current
+  // candidate in automatic mode). Entering or leaving a door never calls this.
+  this.trackWanted=null;
+  if(!this.paused&&!this.externalMusicActive&&this.engine&&this.unlocked)this._play(next);
+  else this._nextTrack=next;
+  return true;
+ }
+ setWeather(weather){
+  weather=({overcast:'cloud',cloudy:'cloud',sunny:'clear'})[weather]??weather;
+  if(WEATHER.includes(weather)&&weather!==this.weather){this.weather=weather;this._syncNoise()}
+ }
+ setCityVisible(visible){
+  if(this.disposed)return;
+  this.cityVisible=Boolean(visible);
   this._syncNoise();
+ }
+ // Reserved for a future authoritative story/contest/battle music coordinator.
+ // No current fixture invokes this. Visibility and external ownership are
+ // separate suspension reasons, so clearing one cannot unsuspend the other.
+ setExternalMusicActive(active){
+  active=Boolean(active);if(this.disposed||active===this.externalMusicActive)return;
+  this.externalMusicActive=active;
+  if(active)this.engine?.pause();else this._syncMusic();
+ }
+ // Existing scene loop may still call these; footsteps are permanently absent.
+ setMoving(){} update(){}
+ _play(id){
+  this.trackWanted=id;this._nextTrack=null;this.metrics.trackStarts++;
+  void this.engine.playTrack(id,{loop:this.selection!=='auto'});
+ }
+ _trackStatus(status){
+  // The formal engine emits from AudioBufferSourceNode.onended. This works
+  // while the city scene loop is paused in any feature; no frame tick/timer.
+  if(!this.unlocked||this.disposed||this.paused||this.externalMusicActive||this.selection!=='auto'||!this.trackWanted||status.trackId!==this.trackWanted||!status.paused||!(status.duration>0)||status.position<status.duration-.25)return;
+  const next=CITY_PLAYLIST[(CITY_PLAYLIST.indexOf(this.trackWanted)+1)%CITY_PLAYLIST.length];
+  this.metrics.rotations++;this._play(next);
+ }
+ _syncMusic(){
+  if(!this.engine||!this.unlocked||this.disposed||this.paused||this.externalMusicActive)return;
+  if(!this.trackWanted){this._play(this._nextTrack??(this.selection==='auto'?CITY_PLAYLIST[0]:this.selection));return}
+  if(this.engine.getStatus().paused)void this.engine.resume();
  }
  _stopNoise(){
   if(this.noise){try{this.noise.stop();this.noise.disconnect()}catch{}this.noise=null}
@@ -163,13 +222,12 @@ export class CityAudio {
   this.filter=null;this.noiseGain=null;
  }
  _syncNoise(){
-  if(!this.context||!this.unlocked||this.disposed||this.paused||this.prefs.muted||this.prefs.sfx<=0||!['ambient','steps'].includes(this.mode)){this._stopNoise();return}
+  if(!this.context||!this.unlocked||this.disposed||this.paused||!this.cityVisible||this.prefs.muted||this.prefs.sfx<=0){this._stopNoise();return}
   try{
    const c=this.context;
    if(!this.noiseBuffer){
     const n=Math.ceil(c.sampleRate*3),buffer=c.createBuffer(1,n,c.sampleRate),data=buffer.getChannelData(0),r=rng(792213);
     let last=0;for(let i=0;i<n;i++){last=(last*.94+(r()*2-1)*.06);data[i]=last*.75}
-    // Smooth the loop seam by cross-fading to head samples, no melody.
     const tail=Math.min(512,Math.floor(n/4));for(let i=0;i<tail;i++){const j=n-tail+i,k=i/tail;data[j]=data[j]*(1-k)+data[0]*k}
     this.noiseBuffer=buffer;
    }
@@ -181,18 +239,15 @@ export class CityAudio {
    this.noiseGain.gain.setTargetAtTime((this.weather==='rain'?.24:.14)*this.prefs.sfx/100,c.currentTime,.25);
   }catch(e){this.error=String(e.message||e);this._stopNoise()}
  }
- update(dt,moving){
-  if(moving!==undefined)this.setMoving(moving);
-  if(this.paused||this.disposed||!this.unlocked||this.prefs.muted||this.mode!=='steps'||!this.moving||this.prefs.sfx<=0)return;
-  this.stepClock+=clamp(Number(dt)||0,0,.25);if(this.stepClock<.39)return;this.stepClock%=.39;
-  this.metrics.steps++;void this.engine?.playEffect('AV-STEP-LIGHT',{priority:2,background:true,trim:.65,mergeKey:'city-step',windowMs:280});
- }
- getStatus(){return {mode:this.mode,paused:this.paused,disposed:this.disposed,unlocked:this.unlocked,error:this.error||this.engine?.getStatus().lastError||'',ambient:!!this.noise,track:this.engine?.getStatus()??null,metrics:{...this.metrics}}}
- pause(){this.paused=true;this.moving=false;this.stepClock=0;this.engine?.pause();this._stopNoise()}
- resume(){if(this.disposed)return;this.paused=false;this._sync()}
+ getStatus(){return {selection:this.selection,cityVisible:this.cityVisible,externalMusicActive:this.externalMusicActive,muted:this.prefs.muted,mode:'ambient',paused:this.paused,disposed:this.disposed,unlocked:this.unlocked,error:this.error||this.engine?.getStatus().lastError||'',ambient:!!this.noise,track:this.engine?.getStatus()??null,metrics:{...this.metrics}}}
+ // Only document invisibility pauses the BGM. A feature overlay uses
+ // setCityVisible(false), while the single city engine keeps its audio clock.
+ pause(){if(this.paused||this.disposed)return;this.paused=true;this.engine?.pause();this._stopNoise()}
+ resume(){if(this.disposed||!this.paused)return;this.paused=false;this._syncMusic();this._syncNoise()}
  async dispose(){
-  if(this.disposed)return;this.disposed=true;this.paused=true;this.moving=false;this._stopNoise();this.noiseBuffer=null;
+  if(this.disposed)return;this.disposed=true;this.paused=true;this._stopNoise();this.noiseBuffer=null;
+  this.unsubscribe?.();this.unsubscribe=null;
   if(this.engine){await this.engine.dispose();this.engine=null}else{try{await this.context?.close()}catch{}}
-  this.context=null;this.unlocked=false;this.trackWanted=false;
+  this.context=null;this.unlocked=false;this.trackWanted=null;
  }
 }

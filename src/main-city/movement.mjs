@@ -27,7 +27,7 @@ class Heap {
   get length(){return this.a.length;}
 }
 export class Movement {
-  constructor(map,{speed=112,radius=8,onEnter=()=>{}}={}){
+  constructor(map,{speed=135,radius=8,onEnter=()=>{}}={}){
     this.speed=speed;this.radius=radius;this.onEnter=onEnter;this.direction='down';this.generation=0;
     this.setMap(map);
   }

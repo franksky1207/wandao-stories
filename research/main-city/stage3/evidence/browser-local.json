@@ -1,0 +1,2195 @@
+{
+  "base": "http://127.0.0.1:8086/web/development-center/",
+  "natural": false,
+  "scope": "Real Chromium, simulated desktop/mobile viewport and CDP touch; not physical Safari/iPhone. Test-center fixture only.",
+  "checks": [
+    {
+      "name": "desktop accepted defaults, legacy ignored and UI simplified",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "mapId": "radial",
+          "gender": "male",
+          "size": 80,
+          "density": "rich",
+          "time": "day",
+          "weather": "clear",
+          "autoDay": true,
+          "autoWeather": true,
+          "bgmMode": "auto",
+          "audio": "ambient",
+          "shortcut": "route",
+          "mapMode": "route",
+          "returnMode": "door",
+          "immersive": false
+        },
+        "box": {
+          "x": 286.515625,
+          "y": 97,
+          "width": 755.96875,
+          "height": 628
+        },
+        "vp": {
+          "w": 1366,
+          "scroll": 1366
+        },
+        "position": {
+          "x": 768,
+          "y": 487
+        },
+        "speed": 135,
+        "resources": {
+          "tiles": {
+            "total": 6,
+            "loaded": 6,
+            "pending": 0,
+            "decodedBytes": 6291456,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "desktop four-direction actual drawing, gender switching, movement rate",
+      "ok": true,
+      "detail": {
+        "observations": [
+          {
+            "gender": "male",
+            "dir": "right",
+            "moved": 54,
+            "elapsed": 0.4,
+            "ratio": 135,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "left",
+            "moved": 40.486500000000206,
+            "elapsed": 0.29989999999999983,
+            "ratio": 135.00000000000077,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "down",
+            "moved": 38.245500000000106,
+            "elapsed": 0.28330000000000044,
+            "ratio": 135.00000000000017,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "up",
+            "moved": 51.75899999999973,
+            "elapsed": 0.3833999999999984,
+            "ratio": 134.99999999999986,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "right",
+            "moved": 42.75450000000012,
+            "elapsed": 0.31669999999999954,
+            "ratio": 135.00000000000057,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "left",
+            "moved": 40.50000000000023,
+            "elapsed": 0.2999999999999998,
+            "ratio": 135.00000000000082,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "down",
+            "moved": 38.245499999999936,
+            "elapsed": 0.2833000000000001,
+            "ratio": 134.99999999999972,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "up",
+            "moved": 51.74550000000016,
+            "elapsed": 0.3833000000000002,
+            "ratio": 135.00000000000037,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "right",
+            "moved": 35.99100000000033,
+            "elapsed": 0.26659999999999995,
+            "ratio": 135.00000000000125,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "left",
+            "moved": 38.245500000000106,
+            "elapsed": 0.2832999999999992,
+            "ratio": 135.00000000000074,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "down",
+            "moved": 36.00450000000018,
+            "elapsed": 0.26670000000000016,
+            "ratio": 135.0000000000006,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "up",
+            "moved": 38.24550000000022,
+            "elapsed": 0.28330000000000055,
+            "ratio": 135.0000000000005,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "right",
+            "moved": 40.50000000000068,
+            "elapsed": 0.2999999999999994,
+            "ratio": 135.00000000000256,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "left",
+            "moved": 40.50000000000068,
+            "elapsed": 0.3000000000000034,
+            "ratio": 135.00000000000077,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "down",
+            "moved": 38.245500000000106,
+            "elapsed": 0.2833000000000041,
+            "ratio": 134.9999999999984,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "up",
+            "moved": 40.486499999999864,
+            "elapsed": 0.2999000000000027,
+            "ratio": 134.99999999999832,
+            "loaded": 32,
+            "fallbacks": 0
+          }
+        ],
+        "drawing": {
+          "frames": 644,
+          "withSprite": 644,
+          "withoutSprite": 0,
+          "legacyDots": 0,
+          "paths": {
+            "male-down-0.webp": 74,
+            "male-right-2.webp": 13,
+            "male-right-3.webp": 10,
+            "male-right-0.webp": 44,
+            "male-left-2.webp": 23,
+            "male-left-1.webp": 6,
+            "male-left-3.webp": 6,
+            "male-left-0.webp": 40,
+            "male-down-3.webp": 3,
+            "male-down-2.webp": 19,
+            "male-down-1.webp": 11,
+            "male-up-3.webp": 12,
+            "male-up-2.webp": 18,
+            "male-up-1.webp": 9,
+            "male-up-0.webp": 39,
+            "female-up-0.webp": 54,
+            "female-right-2.webp": 18,
+            "female-right-1.webp": 12,
+            "female-right-3.webp": 7,
+            "female-right-0.webp": 33,
+            "female-left-3.webp": 11,
+            "female-left-2.webp": 17,
+            "female-left-1.webp": 8,
+            "female-left-0.webp": 36,
+            "female-down-1.webp": 6,
+            "female-down-2.webp": 18,
+            "female-down-3.webp": 9,
+            "female-down-0.webp": 44,
+            "female-up-1.webp": 10,
+            "female-up-2.webp": 19,
+            "female-up-3.webp": 10,
+            "male-right-1.webp": 6
+          },
+          "active": true,
+          "current": null
+        },
+        "spriteFallbacks": 0,
+        "sprites": {
+          "total": 32,
+          "loaded": 32,
+          "pending": 0,
+          "decodedBytes": 2097152,
+          "errors": [],
+          "active": "female",
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "name": "desktop audio starts on gesture, manual weather, mute and volume",
+      "ok": true,
+      "detail": {
+        "initial": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "error": "",
+          "ambient": true,
+          "track": {
+            "trackId": "bgm-contest-light-01",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 10.300952380952381,
+            "duration": 80,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "sfxCache": 0,
+              "musicCache": 1,
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 1,
+            "trackStarts": 1,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        },
+        "after": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "error": "",
+          "ambient": true,
+          "track": {
+            "trackId": "bgm-contest-light-01",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 12.979954648526078,
+            "duration": 80,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "sfxCache": 0,
+              "musicCache": 1,
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 2,
+            "trackStarts": 1,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "desktop map routes to door, approach confirmation and return",
+      "ok": true,
+      "detail": {
+        "start": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "door": {
+          "id": "activity",
+          "label": "活動總廳",
+          "icon": "🏛",
+          "x": 768,
+          "y": 307
+        },
+        "return": {
+          "x": 768,
+          "y": 307,
+          "direction": "up"
+        },
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 15.711201814058956,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "sfxCache": 0,
+            "musicCache": 1,
+            "ducking": false
+          }
+        }
+      }
+    },
+    {
+      "name": "desktop route path can be canceled by manual movement",
+      "ok": true,
+      "detail": {
+        "door": "residence",
+        "position": {
+          "x": 762.4276058668255,
+          "y": 535.2507132482466
+        }
+      }
+    },
+    {
+      "name": "desktop entry/return audio & scene pause, retained buffers",
+      "ok": true,
+      "detail": {
+        "chosen": "bgm-contest-light-01",
+        "visits": [
+          {
+            "id": "activity",
+            "before": {
+              "position": {
+                "x": 768,
+                "y": 487,
+                "direction": "down"
+              },
+              "track": 0.08997732426303884
+            },
+            "active": {
+              "position": {
+                "x": 768,
+                "y": 307
+              },
+              "track": 1.7298866213151953,
+              "draws": 1212
+            },
+            "inside": {
+              "track": 2.081088435374152,
+              "draws": 1212
+            },
+            "after": {
+              "position": {
+                "x": 768,
+                "y": 307,
+                "direction": "up"
+              },
+              "track": 2.200090702947847,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 4,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          },
+          {
+            "id": "workshop",
+            "before": {
+              "position": {
+                "x": 768,
+                "y": 307,
+                "direction": "up"
+              },
+              "track": 2.249433106575964
+            },
+            "active": {
+              "position": {
+                "x": 1013,
+                "y": 316
+              },
+              "track": 4.911020408163267,
+              "draws": 1318
+            },
+            "inside": {
+              "track": 5.270929705215419,
+              "draws": 1318
+            },
+            "after": {
+              "position": {
+                "x": 1013,
+                "y": 316,
+                "direction": "right"
+              },
+              "track": 5.4102494331065785,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 5,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          },
+          {
+            "id": "contest",
+            "before": {
+              "position": {
+                "x": 1013,
+                "y": 316,
+                "direction": "right"
+              },
+              "track": 5.430566893424036
+            },
+            "active": {
+              "position": {
+                "x": 1224,
+                "y": 401
+              },
+              "track": 7.650975056689344,
+              "draws": 1375
+            },
+            "inside": {
+              "track": 7.999274376417233,
+              "draws": 1375
+            },
+            "after": {
+              "position": {
+                "x": 1224,
+                "y": 401,
+                "direction": "right"
+              },
+              "track": 8.330158730158733,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 6,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          },
+          {
+            "id": "arcade",
+            "before": {
+              "position": {
+                "x": 1224,
+                "y": 401,
+                "direction": "right"
+              },
+              "track": 8.359183673469389
+            },
+            "active": {
+              "position": {
+                "x": 1220,
+                "y": 537
+              },
+              "track": 10.39092970521542,
+              "draws": 1442
+            },
+            "inside": {
+              "track": 10.750839002267575,
+              "draws": 1442
+            },
+            "after": {
+              "position": {
+                "x": 1220,
+                "y": 537,
+                "direction": "down"
+              },
+              "track": 10.808888888888891,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 7,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          },
+          {
+            "id": "residence",
+            "before": {
+              "position": {
+                "x": 1220,
+                "y": 537,
+                "direction": "down"
+              },
+              "track": 10.808888888888891
+            },
+            "active": {
+              "position": {
+                "x": 1181,
+                "y": 853
+              },
+              "track": 14.480544217687076,
+              "draws": 1655
+            },
+            "inside": {
+              "track": 14.881088435374153,
+              "draws": 1655
+            },
+            "after": {
+              "position": {
+                "x": 1181,
+                "y": 853,
+                "direction": "right"
+              },
+              "track": 15.609614512471659,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 8,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          },
+          {
+            "id": "shop",
+            "before": {
+              "position": {
+                "x": 1181,
+                "y": 853,
+                "direction": "right"
+              },
+              "track": 15.621224489795921
+            },
+            "active": {
+              "position": {
+                "x": 379,
+                "y": 848
+              },
+              "track": 21.759999999999998,
+              "draws": 2002
+            },
+            "inside": {
+              "track": 22.131519274376416,
+              "draws": 2002
+            },
+            "after": {
+              "position": {
+                "x": 379,
+                "y": 848,
+                "direction": "left"
+              },
+              "track": 22.63945578231293,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 9,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          },
+          {
+            "id": "battle",
+            "before": {
+              "position": {
+                "x": 379,
+                "y": 848,
+                "direction": "left"
+              },
+              "track": 22.65106575963719
+            },
+            "active": {
+              "position": {
+                "x": 296,
+                "y": 557
+              },
+              "track": 26.40979591836735,
+              "draws": 2182
+            },
+            "inside": {
+              "track": 26.78131519274376,
+              "draws": 2182
+            },
+            "after": {
+              "position": {
+                "x": 296,
+                "y": 557,
+                "direction": "left"
+              },
+              "track": 26.880000000000003,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 10,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          },
+          {
+            "id": "library",
+            "before": {
+              "position": {
+                "x": 296,
+                "y": 557,
+                "direction": "left"
+              },
+              "track": 26.90031746031746
+            },
+            "active": {
+              "position": {
+                "x": 413,
+                "y": 371
+              },
+              "track": 29.48063492063492,
+              "draws": 2305
+            },
+            "inside": {
+              "track": 29.84925170068027,
+              "draws": 2305
+            },
+            "after": {
+              "position": {
+                "x": 413,
+                "y": 371,
+                "direction": "up"
+              },
+              "track": 29.95083900226757,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 11,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop audition all tracks then restore auto",
+      "ok": true,
+      "detail": {
+        "seen": [
+          {
+            "id": "bgm-contest-light-01",
+            "duration": 80,
+            "position": 30.11047619047619,
+            "cache": 1
+          },
+          {
+            "id": "bgm-contest-light-02",
+            "duration": 66.460998,
+            "position": 0,
+            "cache": 1
+          },
+          {
+            "id": "bgm-contest-light-03",
+            "duration": 118.469002,
+            "position": 0,
+            "cache": 1
+          }
+        ],
+        "auto": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "error": "",
+          "ambient": true,
+          "track": {
+            "trackId": "bgm-contest-light-03",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 0,
+            "duration": 118.469002,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "sfxCache": 0,
+              "musicCache": 1,
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 11,
+            "trackStarts": 5,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "desktop immersion and navigation cleanup",
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "existingNav": 6,
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "female",
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "name": "portrait accepted defaults, legacy ignored and UI simplified",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "mapId": "radial",
+          "gender": "male",
+          "size": 80,
+          "density": "rich",
+          "time": "day",
+          "weather": "clear",
+          "autoDay": true,
+          "autoWeather": true,
+          "bgmMode": "auto",
+          "audio": "ambient",
+          "shortcut": "route",
+          "mapMode": "route",
+          "returnMode": "door",
+          "immersive": false
+        },
+        "box": {
+          "x": 12,
+          "y": 202,
+          "width": 366,
+          "height": 512.828125
+        },
+        "vp": {
+          "w": 390,
+          "scroll": 390
+        },
+        "position": {
+          "x": 768,
+          "y": 487
+        },
+        "speed": 135,
+        "resources": {
+          "tiles": {
+            "total": 4,
+            "loaded": 4,
+            "pending": 0,
+            "decodedBytes": 4194304,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "portrait four-direction actual drawing, gender switching, movement rate",
+      "ok": true,
+      "detail": {
+        "observations": [
+          {
+            "gender": "male",
+            "dir": "right",
+            "moved": 42.75450000000012,
+            "elapsed": 0.3167000000000003,
+            "ratio": 135.00000000000026,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "left",
+            "moved": 33.75,
+            "elapsed": 0.25,
+            "ratio": 135,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "down",
+            "moved": 36.004499999999894,
+            "elapsed": 0.26670000000000005,
+            "ratio": 134.99999999999957,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "up",
+            "moved": 36.004499999999894,
+            "elapsed": 0.2666999999999995,
+            "ratio": 134.99999999999986,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "right",
+            "moved": 35.99100000000067,
+            "elapsed": 0.2665999999999997,
+            "ratio": 135.00000000000264,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "left",
+            "moved": 33.750000000000455,
+            "elapsed": 0.24999999999999933,
+            "ratio": 135.0000000000022,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "down",
+            "moved": 65.2455000000001,
+            "elapsed": 0.4833000000000003,
+            "ratio": 135.00000000000014,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "up",
+            "moved": 33.73650000000009,
+            "elapsed": 0.2498999999999989,
+            "ratio": 135.00000000000097,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "right",
+            "moved": 33.736500000000206,
+            "elapsed": 0.24989999999999934,
+            "ratio": 135.00000000000117,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "left",
+            "moved": 33.736500000000206,
+            "elapsed": 0.24989999999999934,
+            "ratio": 135.00000000000117,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "down",
+            "moved": 33.75000000000034,
+            "elapsed": 0.2499999999999991,
+            "ratio": 135.00000000000185,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "up",
+            "moved": 36.004500000000576,
+            "elapsed": 0.2666999999999997,
+            "ratio": 135.0000000000023,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "right",
+            "moved": 33.750000000000455,
+            "elapsed": 0.24999999999999956,
+            "ratio": 135.00000000000205,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "left",
+            "moved": 33.75000000000057,
+            "elapsed": 0.24999999999999956,
+            "ratio": 135.0000000000025,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "down",
+            "moved": 36.004500000000576,
+            "elapsed": 0.2667000000000006,
+            "ratio": 135.00000000000185,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "up",
+            "moved": 33.75000000000034,
+            "elapsed": 0.25000000000000266,
+            "ratio": 134.99999999999991,
+            "loaded": 32,
+            "fallbacks": 0
+          }
+        ],
+        "drawing": {
+          "frames": 600,
+          "withSprite": 600,
+          "withoutSprite": 0,
+          "legacyDots": 0,
+          "paths": {
+            "male-down-0.webp": 62,
+            "male-right-2.webp": 12,
+            "male-right-3.webp": 10,
+            "male-right-1.webp": 9,
+            "male-right-0.webp": 43,
+            "male-left-1.webp": 7,
+            "male-left-2.webp": 15,
+            "male-left-3.webp": 8,
+            "male-left-0.webp": 36,
+            "male-down-3.webp": 5,
+            "male-down-2.webp": 16,
+            "male-down-1.webp": 10,
+            "male-up-1.webp": 8,
+            "male-up-2.webp": 14,
+            "male-up-3.webp": 10,
+            "male-up-0.webp": 45,
+            "female-up-0.webp": 48,
+            "female-right-3.webp": 3,
+            "female-right-2.webp": 16,
+            "female-right-1.webp": 12,
+            "female-right-0.webp": 41,
+            "female-left-2.webp": 14,
+            "female-left-1.webp": 9,
+            "female-left-3.webp": 7,
+            "female-left-0.webp": 51,
+            "female-down-1.webp": 5,
+            "female-down-2.webp": 14,
+            "female-down-3.webp": 9,
+            "female-down-0.webp": 32,
+            "female-up-2.webp": 18,
+            "female-up-3.webp": 10,
+            "female-up-1.webp": 2
+          },
+          "active": true,
+          "current": null
+        },
+        "spriteFallbacks": 0,
+        "sprites": {
+          "total": 32,
+          "loaded": 32,
+          "pending": 0,
+          "decodedBytes": 2097152,
+          "errors": [],
+          "active": "female",
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "name": "portrait audio starts on gesture, manual weather, mute and volume",
+      "ok": true,
+      "detail": {
+        "initial": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "error": "",
+          "ambient": true,
+          "track": {
+            "trackId": "bgm-contest-light-01",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 10.730521541950113,
+            "duration": 80,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "sfxCache": 0,
+              "musicCache": 1,
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 1,
+            "trackStarts": 1,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        },
+        "after": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "error": "",
+          "ambient": true,
+          "track": {
+            "trackId": "bgm-contest-light-01",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 11.978594104308389,
+            "duration": 80,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "sfxCache": 0,
+              "musicCache": 1,
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 2,
+            "trackStarts": 1,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "portrait map routes to door, approach confirmation and return",
+      "ok": true,
+      "detail": {
+        "start": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "door": {
+          "id": "activity",
+          "label": "活動總廳",
+          "icon": "🏛",
+          "x": 768,
+          "y": 307
+        },
+        "return": {
+          "x": 768,
+          "y": 307,
+          "direction": "up"
+        },
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 14.230929705215418,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "sfxCache": 0,
+            "musicCache": 1,
+            "ducking": false
+          }
+        }
+      }
+    },
+    {
+      "name": "portrait route path can be canceled by manual movement",
+      "ok": true,
+      "detail": {
+        "door": "residence",
+        "position": {
+          "x": 759.9941362343717,
+          "y": 515.2835238221148
+        }
+      }
+    },
+    {
+      "name": "portrait entry/return audio & scene pause, retained buffers",
+      "ok": true,
+      "detail": {
+        "chosen": "bgm-contest-light-01",
+        "visits": [
+          {
+            "id": "activity",
+            "before": {
+              "position": {
+                "x": 768,
+                "y": 487,
+                "direction": "down"
+              },
+              "track": 0.020317460317460956
+            },
+            "active": {
+              "position": {
+                "x": 768,
+                "y": 307
+              },
+              "track": 1.9795011337868509,
+              "draws": 1006
+            },
+            "inside": {
+              "track": 2.3394104308390027,
+              "draws": 1006
+            },
+            "after": {
+              "position": {
+                "x": 768,
+                "y": 307,
+                "direction": "up"
+              },
+              "track": 2.4003628117913856,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 4,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "portrait audition all tracks then restore auto",
+      "ok": true,
+      "detail": {
+        "seen": [
+          {
+            "id": "bgm-contest-light-01",
+            "duration": 80,
+            "position": 2.4293877551020415,
+            "cache": 1
+          },
+          {
+            "id": "bgm-contest-light-02",
+            "duration": 66.460998,
+            "position": 0,
+            "cache": 1
+          },
+          {
+            "id": "bgm-contest-light-03",
+            "duration": 118.469002,
+            "position": 0,
+            "cache": 1
+          }
+        ],
+        "auto": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "error": "",
+          "ambient": true,
+          "track": {
+            "trackId": "bgm-contest-light-03",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 0,
+            "duration": 118.469002,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "sfxCache": 0,
+              "musicCache": 1,
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 4,
+            "trackStarts": 5,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "portrait immersion and navigation cleanup",
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "existingNav": 6,
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "female",
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "name": "landscape accepted defaults, legacy ignored and UI simplified",
+      "ok": true,
+      "detail": {
+        "actual": {
+          "mapId": "radial",
+          "gender": "male",
+          "size": 80,
+          "density": "rich",
+          "time": "day",
+          "weather": "clear",
+          "autoDay": true,
+          "autoWeather": true,
+          "bgmMode": "auto",
+          "audio": "ambient",
+          "shortcut": "route",
+          "mapMode": "route",
+          "returnMode": "door",
+          "immersive": false
+        },
+        "box": {
+          "x": 15,
+          "y": 182,
+          "width": 814,
+          "height": 302.1875
+        },
+        "vp": {
+          "w": 844,
+          "scroll": 844
+        },
+        "position": {
+          "x": 768,
+          "y": 487
+        },
+        "speed": 135,
+        "resources": {
+          "tiles": {
+            "total": 6,
+            "loaded": 6,
+            "pending": 0,
+            "decodedBytes": 6291456,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "landscape four-direction actual drawing, gender switching, movement rate",
+      "ok": true,
+      "detail": {
+        "observations": [
+          {
+            "gender": "male",
+            "dir": "right",
+            "moved": 33.750000000000114,
+            "elapsed": 0.25,
+            "ratio": 135.00000000000045,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "left",
+            "moved": 33.76350000000002,
+            "elapsed": 0.2501000000000003,
+            "ratio": 134.99999999999991,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "down",
+            "moved": 36.00450000000012,
+            "elapsed": 0.26670000000000005,
+            "ratio": 135.00000000000043,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "up",
+            "moved": 33.749999999999886,
+            "elapsed": 0.25,
+            "ratio": 134.99999999999955,
+            "loaded": 16,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "right",
+            "moved": 36.004500000000576,
+            "elapsed": 0.2666999999999988,
+            "ratio": 135.00000000000276,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "left",
+            "moved": 35.99100000000033,
+            "elapsed": 0.26660000000000017,
+            "ratio": 135.00000000000114,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "down",
+            "moved": 38.245500000000106,
+            "elapsed": 0.2833000000000001,
+            "ratio": 135.0000000000003,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "up",
+            "moved": 35.991000000000156,
+            "elapsed": 0.2665999999999997,
+            "ratio": 135.0000000000007,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "right",
+            "moved": 44.99550000000045,
+            "elapsed": 0.3333000000000008,
+            "ratio": 135.00000000000102,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "left",
+            "moved": 33.75000000000034,
+            "elapsed": 0.2499999999999991,
+            "ratio": 135.00000000000185,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "down",
+            "moved": 36.00450000000029,
+            "elapsed": 0.2666999999999997,
+            "ratio": 135.00000000000125,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "male",
+            "dir": "up",
+            "moved": 33.736500000000035,
+            "elapsed": 0.2498999999999989,
+            "ratio": 135.00000000000074,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "right",
+            "moved": 36.00450000000069,
+            "elapsed": 0.26670000000000105,
+            "ratio": 135.00000000000205,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "left",
+            "moved": 33.750000000000455,
+            "elapsed": 0.25,
+            "ratio": 135.00000000000182,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "down",
+            "moved": 35.99100000000027,
+            "elapsed": 0.2665999999999995,
+            "ratio": 135.00000000000125,
+            "loaded": 32,
+            "fallbacks": 0
+          },
+          {
+            "gender": "female",
+            "dir": "up",
+            "moved": 35.990999999999985,
+            "elapsed": 0.26660000000000306,
+            "ratio": 134.9999999999984,
+            "loaded": 32,
+            "fallbacks": 0
+          }
+        ],
+        "drawing": {
+          "frames": 644,
+          "withSprite": 644,
+          "withoutSprite": 0,
+          "legacyDots": 0,
+          "paths": {
+            "male-down-0.webp": 61,
+            "male-right-2.webp": 13,
+            "male-right-1.webp": 11,
+            "male-right-3.webp": 6,
+            "male-right-0.webp": 55,
+            "male-left-2.webp": 13,
+            "male-left-1.webp": 12,
+            "male-left-3.webp": 5,
+            "male-left-0.webp": 53,
+            "male-down-3.webp": 6,
+            "male-down-2.webp": 19,
+            "male-down-1.webp": 7,
+            "male-up-1.webp": 5,
+            "male-up-2.webp": 15,
+            "male-up-3.webp": 9,
+            "male-up-0.webp": 39,
+            "female-up-0.webp": 60,
+            "female-right-2.webp": 17,
+            "female-right-1.webp": 9,
+            "female-right-0.webp": 37,
+            "female-left-1.webp": 3,
+            "female-left-2.webp": 13,
+            "female-left-3.webp": 8,
+            "female-left-0.webp": 51,
+            "female-down-2.webp": 16,
+            "female-down-3.webp": 9,
+            "female-down-1.webp": 7,
+            "female-down-0.webp": 51,
+            "female-up-2.webp": 14,
+            "female-up-3.webp": 9,
+            "female-up-1.webp": 6,
+            "female-right-3.webp": 6
+          },
+          "active": true,
+          "current": null
+        },
+        "spriteFallbacks": 0,
+        "sprites": {
+          "total": 32,
+          "loaded": 32,
+          "pending": 0,
+          "decodedBytes": 2097152,
+          "errors": [],
+          "active": "female",
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "name": "landscape audio starts on gesture, manual weather, mute and volume",
+      "ok": true,
+      "detail": {
+        "initial": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "error": "",
+          "ambient": true,
+          "track": {
+            "trackId": "bgm-contest-light-01",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 11.45904761904762,
+            "duration": 80,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "sfxCache": 0,
+              "musicCache": 1,
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 1,
+            "trackStarts": 1,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        },
+        "after": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "error": "",
+          "ambient": true,
+          "track": {
+            "trackId": "bgm-contest-light-01",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 13.88843537414966,
+            "duration": 80,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "sfxCache": 0,
+              "musicCache": 1,
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 2,
+            "trackStarts": 1,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "landscape map routes to door, approach confirmation and return",
+      "ok": true,
+      "detail": {
+        "start": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "door": {
+          "id": "activity",
+          "label": "活動總廳",
+          "icon": "🏛",
+          "x": 768,
+          "y": 307
+        },
+        "return": {
+          "x": 768,
+          "y": 307,
+          "direction": "up"
+        },
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 16.930249433106578,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "sfxCache": 0,
+            "musicCache": 1,
+            "ducking": false
+          }
+        }
+      }
+    },
+    {
+      "name": "landscape route path can be canceled by manual movement",
+      "ok": true,
+      "detail": {
+        "door": "residence",
+        "position": {
+          "x": 763.020185428175,
+          "y": 518.6080608615658
+        }
+      }
+    },
+    {
+      "name": "landscape entry/return audio & scene pause, retained buffers",
+      "ok": true,
+      "detail": {
+        "chosen": "bgm-contest-light-01",
+        "visits": [
+          {
+            "id": "activity",
+            "before": {
+              "position": {
+                "x": 768,
+                "y": 487,
+                "direction": "down"
+              },
+              "track": 0.060952380952379315
+            },
+            "active": {
+              "position": {
+                "x": 768,
+                "y": 307
+              },
+              "track": 1.5789569160997736,
+              "draws": 1129
+            },
+            "inside": {
+              "track": 1.9388662131519254,
+              "draws": 1129
+            },
+            "after": {
+              "position": {
+                "x": 768,
+                "y": 307,
+                "direction": "up"
+              },
+              "track": 1.9707936507936488,
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 4,
+                "trackStarts": 2,
+                "rotations": 0,
+                "engineCreates": 1
+              },
+              "sprites": {
+                "total": 32,
+                "loaded": 32,
+                "pending": 0,
+                "decodedBytes": 2097152,
+                "errors": [],
+                "active": "female",
+                "fallbacks": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "landscape audition all tracks then restore auto",
+      "ok": true,
+      "detail": {
+        "seen": [
+          {
+            "id": "bgm-contest-light-01",
+            "duration": 80,
+            "position": 2.0201360544217657,
+            "cache": 1
+          },
+          {
+            "id": "bgm-contest-light-02",
+            "duration": 66.460998,
+            "position": 0,
+            "cache": 1
+          },
+          {
+            "id": "bgm-contest-light-03",
+            "duration": 118.469002,
+            "position": 0,
+            "cache": 1
+          }
+        ],
+        "auto": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "error": "",
+          "ambient": true,
+          "track": {
+            "trackId": "bgm-contest-light-03",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 0,
+            "duration": 118.469002,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "sfxCache": 0,
+              "musicCache": 1,
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 4,
+            "trackStarts": 5,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "landscape immersion and navigation cleanup",
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "existingNav": 6,
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "female",
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "name": "page JS exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "httpErrors": [
+    {
+      "name": "desktop",
+      "url": "http://127.0.0.1:8086/release-info.json",
+      "status": 404
+    },
+    {
+      "name": "portrait",
+      "url": "http://127.0.0.1:8086/release-info.json",
+      "status": 404
+    },
+    {
+      "name": "landscape",
+      "url": "http://127.0.0.1:8086/release-info.json",
+      "status": 404
+    }
+  ],
+  "version": "158.0.8127.0",
+  "ok": true
+}

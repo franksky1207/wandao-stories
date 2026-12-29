@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "name": "Canvas建築圖示真點擊，自動走到門口、進入、返回",
+      "pass": true,
+      "start": {
+        "x": 768,
+        "y": 487
+      },
+      "transit": {
+        "x": 768,
+        "y": 471.259
+      },
+      "entered": {
+        "x": 768,
+        "y": 307
+      },
+      "returned": {
+        "x": 768,
+        "y": 307,
+        "direction": "up"
+      }
+    },
+    {
+      "name": "真輕點地面自動尋路",
+      "pass": true,
+      "start": {
+        "x": 768,
+        "y": 487,
+        "direction": "down"
+      },
+      "end": {
+        "x": 827.99998434996,
+        "y": 516.99999217498
+      },
+      "destination": {
+        "x": 828,
+        "y": 517
+      }
+    }
+  ],
+  "pageErrors": [],
+  "pass": true
+}

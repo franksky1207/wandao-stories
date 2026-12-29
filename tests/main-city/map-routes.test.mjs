@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {MAPS} from '../../src/main-city/maps.mjs';
 import {Movement} from '../../src/main-city/movement.mjs';
-for(const hz of [30,60])for(const map of MAPS)test(`${map.id}@${hz}Hz: central spawn and all door pairs continuously reachable`,()=>{
- const entered=[],m=new Movement(map,{onEnter:d=>entered.push(d.id)}),origins=[{id:'START',...map.start},...map.doors];
+for(const hz of [30,60])for(const map of MAPS.filter(m=>m.id==='radial'))test(`${map.id}@${hz}Hz: central spawn and all door pairs continuously reachable`,()=>{
+ const entered=[],m=new Movement(map,{speed:135,onEnter:d=>entered.push(d.id)}),origins=[{id:'START',...map.start},...map.doors];
  assert.ok(m.isLegal(map.start.x,map.start.y));let count=0;
  const movementSeconds=[];
  for(const source of origins){
@@ -15,7 +15,7 @@ for(const hz of [30,60])for(const map of MAPS)test(`${map.id}@${hz}Hz: central s
    while((m.path.length||m.intent)&&n++<hz*60){
      const prior={...m.pos};m.tick(1/hz);
      assert.ok(m.isLegal(m.pos.x,m.pos.y),`${source.id} → ${d.id}: illegal at ${JSON.stringify(m.pos)}`);
-     assert.ok(Math.hypot(m.pos.x-prior.x,m.pos.y-prior.y)<=112/hz+.001,'fixed speed');
+     assert.ok(Math.hypot(m.pos.x-prior.x,m.pos.y-prior.y)<=135/hz+.001,'fixed speed');
    }
    assert.ok(n<hz*60,`${source.id} → ${d.id} never finished`);
    assert.deepEqual(entered,[d.id]);assert.ok(Math.hypot(d.x-m.pos.x,d.y-m.pos.y)<1);

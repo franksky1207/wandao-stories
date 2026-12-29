@@ -8,7 +8,7 @@ const approx=(a,b,e=.005)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
 test('continuous motion and normalized speed independent of pointer radius',()=>{
  const a=new Movement(map),b=new Movement(map);
  a.setManual(3,4);b.setManual(300,400);run(a,.5);run(b,.5);
- approx(a.pos.x,70+33.6);approx(a.pos.y,70+44.8);approx(a.pos.x,b.pos.x);approx(a.pos.y,b.pos.y);
+ approx(a.pos.x,70+40.5);approx(a.pos.y,70+54);approx(a.pos.x,b.pos.x);approx(a.pos.y,b.pos.y);
  assert.equal(a.direction,'down');assert.equal(a.moving,true);
  a.stopManual();const p=a.snapshot();run(a,1);assert.deepEqual(a.snapshot(),p);assert.equal(a.moving,false);
 });
@@ -32,7 +32,7 @@ test('manual takeover, ordinary clicks, and replacement cancel auto entry',()=>{
  assert.equal(m.nearDoor().id,'residence');assert.equal(m.enterNear(),true);assert.deepEqual(entries,['residence']);
 });
 test('pointer release stops immediately; no hidden long catch-up',()=>{
- const m=new Movement(map);m.setManual(1,0);m.tick(4);approx(m.pos.x,81.2);
+ const m=new Movement(map);m.setManual(1,0);m.tick(4);approx(m.pos.x,83.5);
  m.stopManual();const p=m.snapshot();m.tick(10);assert.deepEqual(m.snapshot(),p);
 });
 test('same active elapsed time at 30Hz and 120Hz',()=>{
