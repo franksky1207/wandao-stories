@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2133,
-      "fileCount": 3607,
-      "bytes": 360628133,
+      "logicalCount": 2134,
+      "fileCount": 3608,
+      "bytes": 360889263,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 34,
-      "residencePanoramaDerivedBytes": 10642738
+      "residencePanoramaDerivedFileCount": 35,
+      "residencePanoramaDerivedBytes": 10903868
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2272,
-      "fileCount": 3747,
-      "bytes": 404652415
+      "logicalCount": 2273,
+      "fileCount": 3748,
+      "bytes": 404913545
     }
   },
   "items": [
@@ -145320,6 +145320,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "銀白雙層圓弧中庭、白花與紫藤、落地窗弧簷、白沙發與大片淺灰地板留白保持；上視玻璃頂連續，無人物。"
+      }
+    },
+    {
+      "id": "residence-34-pano",
+      "type": "residence-panorama",
+      "name": "霜花穹廬・環景衍生",
+      "path": "assets/residences/34-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 261130,
+      "sha256": "21512f22193f9dfff0b49a71d08946cad9c1e41c4ef5f86d31fbe612c11eee07",
+      "derivedFrom": "residence-34",
+      "originalSha256": "8954503672b1f07c9ac1adf0c77f8f0aabbf6ffb05156c17a55972c36e372a6a",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/34.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "冰白透光高拱宮室、藍灰華麗沙發、金球燈、玻璃枝紋及原灰亮地面留白保持；各角度同室。"
       }
     }
   ],
