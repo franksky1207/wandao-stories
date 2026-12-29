@@ -1,5 +1,7 @@
 # 第3階段公開發布與實玩交接
 
+> 歷史結案更新：2026-12-29 21:19，ChatGPT外審A、使用者授權正式結案。本文原驗收時點之等待說法僅為歷史，續由[新第4階段](../stage4/README.md)承接。
+
 已完成施工、內部定點驗收、獨立複核及統一測試頁發布；待ChatGPT外部複核與使用者新版實玩裁決。沒有正式結案第3階段或啟動第4階段。
 
 - [公開主城試玩](https://franksky1207.github.io/wandao-stories/test/web/development-center/?v=34b302f#city)

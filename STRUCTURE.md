@@ -1,5 +1,7 @@
 # 現行目錄架構及權責
 
+**2026-12-29 21:19 主城現行裁決：** 第3階段外審A並由使用者正式結案；新第4階段（原4、5及7本體）正式美術、固定男女動畫、八館第一層、初始住宅與本體驗收已獲授權；新第5階段（原6及7剩餘）正式功能、交易、存檔及整體驗收未授權。住宅總41張＝新免費初始residence-00（開局永久持有、預設使用、不列六階與付費收藏）＋原40付費不變；測試頁隔離全解鎖、9,922種理論搭配不生成合成。詳docs/19主城正式規格。
+
 **關卡玩法正式新版目錄：** [開發規劃](research/interaction/關卡玩法開發規劃.md)；唯一名冊 src/interaction/catalogue.json（Q＋C01–70、158挑戰版）、shared/、quiz/、challenge/、narrative/、tests/interaction/、tools/interaction/、web/development-center/。舊participation/退役責任併入challenge，舊ID由[歷史承接](research/interaction/official-library/README.md)與Git追溯，不維持雙架構。第0／1、1R及第2～9批與各品質改善全部正式結案；[最終結案](research/interaction/gameplay-quality-review/final-quality/README.md)及[連續施工證據](research/interaction/continuous/final-report.md)，M11僅離線，玩家端無答案見證。
 
 **現行｜校外對戰前200關及打擊音訊正式結案：** [新版完整研究](research/balance-model/off-campus-v2/horde-rebuild/README.md)與[打擊感及音訊結案](research/balance-model/off-campus-v2/horde-rebuild/hit-feedback/README.md)。220→1,500敵、共167,691敵、13,323波；隨興484週零洗煉合法200/200真首通、11快配置及不足敗證。新版前200關（BplusMicro）敵軍規模、數值、戰鬥節奏及打擊感／音訊補強經ChatGPT外部A級、使用者實際遊玩確認無問題，正式結案（2026-12-28 06:37:23（臺灣時間））。現有校外對戰隔離系統八批工作全部結案；非全遊戲正式存檔或真機驗收。使用者桌機198／200關實玩與權威時間僅差0.0幾秒（同步A）、流暢可接受；保留歷史軟體GPU C/P1、實體手機／Safari未驗、既有精度敏感、4倍鎖定及全遊戲存檔接線限制，不據此重啟工程。 已發布測試版來源 `a937af0`，結案為文件更新，不重新發布；公開來源以 release-info.json 為準。
@@ -34,7 +36,7 @@
 |紀事|[chronicles](chronicles/README.md)；只依正式素材及解鎖條件導出，不公開未解放內容|
 |素材|[assets](assets/README.md)，[背景責任](assets/backgrounds/README.md)及[120景配置索引](assets/backgrounds/scene-index.json)；120／120正式完成且結案，40院各3圖及唯一README。[人物責任及NPC正式SOP](assets/characters/README.md)、[80名NPC配置](assets/characters/npc-index.json)；同一characters目錄下40院各一份README，01～40院80張已正式結案（A74/B6/C0/D0），6位B接受；原240筆正式美術結案；第三階段後當時主表242筆（新增2初始母體，見[造型配置](assets/outfits/outfit-index.json)，外部A及使用者正式封版結案）；[造型共同規範](assets/outfits/README.md)及唯一配置包含120款學院主題、240張男女正面正式圖，40院各一份三款README（第五階段補修後120題240男女文字設計已外部A與使用者正式結案）及01／02／03子目錄，00母體獨立，學院圖240／240正式封版，正式素材主表共482筆；不登記未生成素材；[離線人物製作驗收工具](tools/npc_art.md)；[住宅素材規格](assets/residences/README.md)、[40棟配置](assets/residences/residence-index.json)、[詳細設計](research/art/住宅美術與配置規劃.md)；40／40住宅背景美術獲ChatGPT外部複核A級通過、使用者正式驗收通過並結案（A36/B4/C0/D0，合格率100%）；不再重製或橫向改善，無學院配額。[可用素材主表](assets/manifest.json)管理實際驗收檔，與配置索引分離。原背景試作原圖留Git歷史|
 |全遊戲音訊|[music](assets/music/README.md)及[音樂索引](assets/music/music-index.json)：正式10邏輯BGM、11實體檔；[sound-effects](assets/sound-effects/README.md)僅規格、未匯入；[manifest](assets/manifest.json)唯一實體主表，不建根audio/或候選副本。4C共用音訊管理尚未施工。|
-|主城專項|[19 正式規格](docs/19-主城系統規劃.md)、[research/main-city](research/main-city/README.md)及[第3階段紀錄](research/main-city/stage3/README.md)；隔離原型 src/main-city、assets/main-city、tests/main-city、web/development-center，主城專項與關卡玩法第10／11批分開；第4～7階段未授權。|
+|主城專項|[19 正式規格](docs/19-主城系統規劃.md)、[research/main-city](research/main-city/README.md)及[第3階段紀錄](research/main-city/stage3/README.md)；隔離原型 src/main-city、assets/main-city、tests/main-city、web/development-center，主城專項與關卡玩法第10／11批分開；原4～7已整併為新4（授權）、新5（未授權）。|
 |一般介面規格|[docs/11 介面設計規格](docs/11-介面設計規格.md)：75項及共同場景配置的詳細介面規格與追溯，主城例外依19，核心規則仍依主規劃、精確元件待原型|
 |後續開發責任|[src](src/README.md)、[web](web/README.md)、[tools](tools/README.md)、[scripts](scripts/README.md)、[tests](tests/README.md)；僅責任說明，不代表架構、子目錄或施工已定|
 |填寫及驗收工具|[templates](templates/README.md)為非正式資料格式之參考；按後續授權使用，不生成實例空殼|
