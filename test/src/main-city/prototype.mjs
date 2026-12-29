@@ -44,7 +44,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  movement.restore(current?.mapId===map.id?current.position||{}:{});
  const env=new CityEnvironment({assetBase,repoBase}),audio=new CityAudio({assetBase,repoBase});
  for(const k of ['density','time','weather','autoDay','autoWeather'])env.set(k,config[k]);
- audio.setSelection(config.bgmMode);audio.setPrefs(prefs);
+ audio.setSelection(config.bgmMode);audio.setPrefs(prefs);void audio.prepare();
  const tiles=new ImageCache(assetURL,10),sprites=new SpriteBank(assetURL);
  function save(force=false){const now=performance.now();if(!force&&now-saveAt<1000)return;saveAt=now;try{localStorage.setItem(STORAGE,JSON.stringify({mapId:map.id,position:movement.snapshot(),config:{...config,time:env.config.time,weather:env.config.weather,immersive:false}}))}catch{}}
  async function switchGender(v){
@@ -57,11 +57,11 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
   else{render();updateUI()}
  }
  function set(k,v){if(disposed)return;
-  if(['music','sfx','muted'].includes(k)){prefs=prefsStore.set({[k]:k==='muted'?!!v:Number(v)});audio.setPrefs(prefs);audio.unlock?.();updateUI();return}
+  if(['music','sfx','muted'].includes(k)){prefs=prefsStore.set({[k]:k==='muted'?!!v:Number(v)});audio.setPrefs(prefs);updateUI();return}
   if(k==='gender'){if(v!==config.gender||pendingGender)void switchGender(v);return}
   if(!['time','weather','autoDay','autoWeather','bgmMode','immersive'].includes(k))return;
   if(['autoDay','autoWeather','immersive'].includes(k))v=!!v;
-  if(k==='bgmMode'){if(!CITY_BGM_CHOICES.some(c=>c[0]===v))return;audio.setSelection(v);audio.unlock?.()}
+  if(k==='bgmMode'){if(!CITY_BGM_CHOICES.some(c=>c[0]===v))return;audio.setSelection(v)}
   if(['time','weather','autoDay','autoWeather'].includes(k)&&!env.set(k,v))return;
   config={...config,[k]:v};
   if(k==='immersive')container.closest('#city-view')?.classList.toggle('city-immersive-view',v);
@@ -69,9 +69,9 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  }
  function enterFeature(door,mode){if(!door||feature||disposed||!spriteReady)return;returnPos={x:door.x,y:door.y,direction:movement.direction};pressedEnd();movement.cancel();feature={...door,mode};entryCount++;save(true);stopLoop();env.pause();audio.setCityVisible(false);ui.showFeature(feature);updateUI();}
  function leaveFeature(){if(!feature)return;let dest=returnPos||{x:feature.x,y:feature.y,direction:movement.direction};movement.cancel();movement.restore(dest);feature=null;returnPos=null;returnCount++;ui.hideFeature();centerCamera(true);if(!hidden){env.resume();audio.resume()}audio.setCityVisible(true);save(true);updateUI();startLoop();}
- function goDoor(id){if(feature||hidden||!spriteReady)return false;const door=map.doors.find(d=>d.id===id);if(!door)return false;audio.unlock?.();return movement.goDoor(id)}
+ function goDoor(id){if(feature||hidden||!spriteReady)return false;const door=map.doors.find(d=>d.id===id);if(!door)return false;return movement.goDoor(id)}
  function reset(){if(feature)leaveFeature();pressedEnd();movement.cancel();movement.restore({x:map.start.x,y:map.start.y,direction:'down'});travel=0;travelSeconds=0;centerCamera(true);save(true);updateUI();}
- const ui=createCityUI(container,{onChange:set,onDoor:goDoor,onMap:id=>{if(!spriteReady)return false;ui.setMapOpen?.(false);const d=map.doors.find(d=>d.id===id);return d?movement.goTo(d.x,d.y):false},onEnterNear:()=>{audio.unlock?.();movement.enterNear()},onReturn:leaveFeature,onReset:reset,onImmersive:v=>set('immersive',v),bgmChoices:CITY_BGM_CHOICES,assetURL});
+ const ui=createCityUI(container,{onChange:set,onDoor:goDoor,onMap:id=>{if(!spriteReady)return false;ui.setMapOpen?.(false);const d=map.doors.find(d=>d.id===id);return d?movement.goTo(d.x,d.y):false},onEnterNear:()=>movement.enterNear(),onReturn:leaveFeature,onReset:reset,onImmersive:v=>set('immersive',v),bgmChoices:CITY_BGM_CHOICES,assetURL});
  const canvas=ui.canvas,ctx=canvas.getContext('2d',{alpha:false});
  if(!ctx)throw new Error('此裝置無法建立Canvas 2D');
  canvas.classList.add('city-canvas');canvas.style.touchAction='none';canvas.tabIndex=0;
@@ -112,7 +112,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
   if(!ready||!spriteReady){ctx.fillStyle='rgba(16,27,31,.82)';ctx.fillRect(12,12,146,30);ctx.fillStyle='#f4e7bf';ctx.font='13px system-ui';ctx.fillText((tiles.errors.length||sprites.errors.length)?'素材載入失敗，請重載':(!spriteReady?'載入角色完整影格…':'載入場景圖層…'),22,32)}
  }
  function stats(){const n=frames.length,sort=frames.slice().sort((a,b)=>a-b);return {position:{...movement.pos},direction:movement.direction,moving:movement.moving,path:movement.path.map(p=>({...p})),near:movement.nearDoor(),feature:feature&&{...feature},config:{...config,...env.config},mapId:map.id,resources:{tiles:tiles.stats(),sprites:sprites.stats()},frames:{samples:n,p50:n?sort[Math.floor(n*.5)]:0,p95:n?sort[Math.min(n-1,Math.floor(n*.95))]:0,long:n?frames.filter(v=>v>50).length/n:0,travel,distance:travel,elapsed:travelSeconds,fps:n?1000/(frames.reduce((a,b)=>a+b,0)/n):0,tiles:tiles.stats().loaded},audio:audio.getStatus?.(),paused:!!feature||hidden,viewport:{...viewport},camera:{...camera},doors:map.doors.map(d=>({...d})),entryCount,returnCount,appearance:ui.getAppearanceStats?.(),ready:ready&&spriteReady,spriteReady,pendingGender,spriteDraws,spriteFallbacks,speed:movement.speed}}
- function updateUI(){ui.update({maps:MAPS,map,position:{...movement.pos},direction:movement.direction,near:movement.nearDoor(),metrics:stats().frames,prefs,config:{...config,...env.config,pendingGender},feature});}
+ function updateUI(){ui.update({maps:MAPS,map,position:{...movement.pos},direction:movement.direction,near:movement.nearDoor(),metrics:stats().frames,prefs,audio:audio.getStatus(),config:{...config,...env.config,pendingGender},feature});}
  function tick(ts){raf=0;if(disposed||hidden||feature)return;let delta=last?ts-last:16.667;last=ts;const dt=delta>250?0:delta/1000;if(delta>0&&delta<1000){frames.push(delta);if(frames.length>600)frames.shift()}
   const p={...movement.pos};for(let remain=dt;remain>1e-6&&!feature;){const slice=Math.min(.05,remain);movement.tick(slice);remain-=slice;}const step=Math.hypot(movement.pos.x-p.x,movement.pos.y-p.y);travel+=step;if(step>.001)travelSeconds+=dt;if(feature)return;
   animationTime+=dt;env.update(dt,movement.moving);audio.setMoving(movement.moving);audio.setWeather?.(env.config.weather);audio.update?.(dt);centerCamera(false,dt);render();
@@ -123,16 +123,29 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
  function localPoint(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
  function pressedEnd(){if(gesture){try{if(canvas.hasPointerCapture(gesture.id))canvas.releasePointerCapture(gesture.id)}catch{}gesture=null}movement.stopManual();}
- function down(e){if(feature||hidden||disposed||!spriteReady||gesture||e.button>0)return;e.preventDefault();audio.unlock?.();const p=localPoint(e);gesture={id:e.pointerId,start:p,drag:false};movement.cancel();try{canvas.setPointerCapture(e.pointerId)}catch{}}
+ function down(e){if(feature||hidden||disposed||!spriteReady||gesture||e.button>0)return;e.preventDefault();const p=localPoint(e);gesture={id:e.pointerId,start:p,drag:false};movement.cancel();try{canvas.setPointerCapture(e.pointerId)}catch{}}
  function move(e){if(!gesture||e.pointerId!==gesture.id)return;e.preventDefault();const p=localPoint(e),dx=p.x-gesture.start.x,dy=p.y-gesture.start.y,dist=Math.hypot(dx,dy);if(dist>=10)gesture.drag=true;if(gesture.drag){if(dist<6)movement.setManual(0,0);else movement.setManual(dx,dy);}}
  function up(e){if(!gesture||gesture.id!==e.pointerId)return;e.preventDefault();const was=gesture.drag,p=localPoint(e);pressedEnd();if(!was){const x=p.x/camera.scale+camera.x,y=p.y/camera.scale+camera.y;const n=movement.nearDoor();const door=map.doors.find(d=>{const m=markerScreen(d,n),foot=worldScreen(d.x,d.y);return Math.hypot(p.x-m.x,p.y-m.y)<=24||Math.hypot(p.x-foot.x,p.y-foot.y)<=22});if(door)goDoor(door.id);else movement.goTo(x,y);}save(true);updateUI();}
  function cancel(e){if(gesture&&e.pointerId===gesture.id){pressedEnd();movement.cancel();save(true)}}
  function visibility(){hidden=document.hidden;if(hidden){pressedEnd();movement.cancel();save(true);stopLoop();env.pause();audio.pause()}else {audio.resume();if(!feature){env.resume();centerCamera(true);startLoop()}}}
- const unlockOnInteraction=()=>{if(!audio.unlocked)void audio.unlock?.()};
- container.addEventListener('pointerdown',unlockOnInteraction,true);container.addEventListener('keydown',unlockOnInteraction,true);
+ // Touch pointerdown is NOT a user-activation event on iOS. Capture the
+ // trusted release/click even when the canvas suppresses the following click.
+ // Mouse pointerdown and keyboard activation are still supported.
+ const audioGestures=['pointerdown','pointerup','touchend','click','keydown'];
+ const unlockOnInteraction=e=>{
+  if(!e.isTrusted||hidden||disposed||!audio.needsUnlock())return;
+  // Keep the fallback button stable through the full click; otherwise a
+  // successful release could remove the target before its synthesized click.
+  if(e.target?.closest?.('.city-audio-unlock')&&e.type!=='click')return;
+  if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;
+  if(e.type==='pointerup'&&e.pointerType==='mouse')return;
+  if(e.type==='keydown'&&(e.repeat||e.key==='Escape'||e.key==='Tab'))return;
+  void audio.unlock().then(()=>{if(!disposed)updateUI()});
+ };
+ for(const type of audioGestures)container.addEventListener(type,unlockOnInteraction,true);
  canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',cancel);
  document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',savePage);function savePage(){save(true)}
  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
  resize();centerCamera(true);updateUI();startLoop();void switchGender(config.gender);
- return {getStats:stats,dispose(){if(disposed)return;disposed=true;save(true);stopLoop();pressedEnd();movement.cancel();env.dispose();audio.dispose();tiles.dispose();sprites.dispose();resizeObserver.disconnect();container.removeEventListener('pointerdown',unlockOnInteraction,true);container.removeEventListener('keydown',unlockOnInteraction,true);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',savePage);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('lostpointercapture',cancel);container.closest('#city-view')?.classList.remove('city-immersive-view');ui.dispose();}}
+ return {getStats:stats,dispose(){if(disposed)return;disposed=true;save(true);stopLoop();pressedEnd();movement.cancel();env.dispose();audio.dispose();tiles.dispose();sprites.dispose();resizeObserver.disconnect();for(const type of audioGestures)container.removeEventListener(type,unlockOnInteraction,true);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',savePage);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('lostpointercapture',cancel);container.closest('#city-view')?.classList.remove('city-immersive-view');ui.dispose();}}
 }

@@ -51,6 +51,9 @@ export function createCityUI(container,cb={}){
  const menuBtn=button('功能',()=>{quick.hidden=!quick.hidden;menuBtn.setAttribute('aria-expanded',String(!quick.hidden))});
  const immerse=button('沉浸試玩',()=>{const v=!shell.classList.contains('city-immersive'); if(cb.onImmersive)cb.onImmersive(v);else ch('immersive',v)});
  const nearBtn=button('進入',()=>cb.onEnterNear?.());nearBtn.className='city-near city-btn';nearBtn.hidden=true;
+ // The trusted click is handled by the shared capture listener, even if the
+ // earlier touch gesture could not unlock audio. Never override mute.
+ const audioUnlock=button('點一下開啟音樂',()=>{});audioUnlock.classList.add('city-audio-unlock');
  actions.append(mapBtn,statBtn,menuBtn,immerse);
  const stats=el('aside','city-flyout city-stats');stats.hidden=true;
  stats.append(el('strong','','角色資訊｜測試資料'),el('p','','目前：自由活動 ・ 第1週'),el('p','','十項研習／材料／金錢摘要由既有結果投影，主城走動不改變任何數值。'));
@@ -59,7 +62,7 @@ export function createCityUI(container,cb={}){
  const quickHeading=el('strong','','功能入口');quick.append(quickHeading);
  const quickList=el('div','city-quick-list');quick.append(quickList);
  const hint=el('p','city-hint','輕點地面尋路 ・ 按住滑動自由移動 ・ 點建築圖示前往');
- const guidance=el('div','city-bottom'); guidance.append(hint,nearBtn);
+ const guidance=el('div','city-bottom'); guidance.append(hint,audioUnlock,nearBtn);
  const controls=el('details','city-controls');controls.open=globalThis.matchMedia?.('(min-width:981px)').matches??false;
  controls.append(el('summary','','試玩設定、音量與診斷'));
  const controlsContent=el('div','city-controls-content'),fields=el('div','city-fields'),metrics=el('output','city-metrics');
@@ -232,6 +235,7 @@ export function createCityUI(container,cb={}){
  let renderedMap='',renderedQuick='';
  function update(next={}){
   if(disposed)return;const previousGender=state.config?.gender;state={...state,...next};const {map,position,near,metrics:m={},prefs={},config:c={}}=state;
+  audioUnlock.hidden=Boolean(prefs.muted||Number(prefs.music)===0||!state.audio?.needsUnlock);
   const all={...c,...prefs};for(const [k,n] of Object.entries(refs)){if(k.endsWith('Out'))continue;let v=all[k];if(v==null)continue;if(k==='weather'&&v==='cloudy')v='cloud';if(n.type==='checkbox')n.checked=Boolean(v);else if(document.activeElement!==n&&n.value!==String(v))n.value=String(v);if(refs[k+'Out'])refs[k+'Out'].value=String(v)+'%';}
   if(map){name.textContent=map.label??map.id;const imageURL=state.mapImageURL??(cb.assetURL?cb.assetURL(map.background):map.background);const mk=map.id+'|'+imageURL;
    if(mk!==renderedMap){renderedMap=mk;mapBody.style.aspectRatio=map.width+'/'+map.height;if(imageURL&&mapOpen)mapImage.src=imageURL;else mapImage.removeAttribute('src');mapDoors.replaceChildren();mapLegend.replaceChildren();
