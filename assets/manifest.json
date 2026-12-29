@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2127,
-      "fileCount": 3601,
-      "bytes": 358544703,
+      "logicalCount": 2128,
+      "fileCount": 3602,
+      "bytes": 358905929,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 28,
-      "residencePanoramaDerivedBytes": 8559308
+      "residencePanoramaDerivedFileCount": 29,
+      "residencePanoramaDerivedBytes": 8920534
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2266,
-      "fileCount": 3741,
-      "bytes": 402568985
+      "logicalCount": 2267,
+      "fileCount": 3742,
+      "bytes": 402930211
     }
   },
   "items": [
@@ -145122,6 +145122,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "長餐桌綠桌巾、餐具花瓶、暖燈木椅、藤蔓木櫃、窗邊會客白椅與深綠帷幕保留，完整天花木樑及連續側牆。B為少許構圖及角密度差。"
+      }
+    },
+    {
+      "id": "residence-28-pano",
+      "type": "residence-panorama",
+      "name": "月壑鼓房・環景衍生",
+      "path": "assets/residences/28-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 361226,
+      "sha256": "89e90ddd4b8880232adf1c0d24e8160da43a20dddda66dfb2982f01044c48260",
+      "derivedFrom": "residence-28",
+      "originalSha256": "37a95076c5a9da39757043db1e49ec7a39a60b78d9e27415ee3e1cb16d82a36e",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/28.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "深紫音樂室、銅金波浪木板、雕花紫穹頂、紫絨長椅、鼓與琴櫃俱在，左右拱門、紫窗與仰視完整。B為透視與素材角密度變化。"
       }
     }
   ],
