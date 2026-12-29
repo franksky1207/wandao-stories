@@ -95,3 +95,15 @@ Native 1:1 square WanDao Academy of Information production background, 白草溪
 第1次（first，UTC 2026-12-26T00:47:46+00:00 → 2026-12-26T00:48:26+00:00）：
 
 > Use case: stylized-concept. Create one native square 1:1 refined semi-realistic hand-painted premium fantasy RPG environment illustration, faithful painterly detail, physical materials, grounded perspective and complete square composition. Input image is the original asset and must guide the exact camera, perspective, foreground usable spaces, fixed story landmarks and time-of-day. Redesign the civilizational built-form itself, not just color or ornaments. Keep original high-quality composed framing. No people, figures, readable text, UI, borders, watermark, active moving props or supernatural effects. Preserve street geography and the huge natural mineral frames in the red cliff behind, near street splits left and right/three branches clearly readable; true functioning protruding rectangular hollow intake attachment frames staggered on the homes’ facades must remain distinct and physically attached, some overlapping and shielded by practical cantilever shades. Rebuild the architecture entirely into a restrained future-looking fantasy housing culture made using non-electronic industrialized craftsmanship: sculptural modular matte warm-white ceramic-composite cuboid wall units with interlocking joints, deep graphite narrow inset windows, extruded angled slab canopy screens supported by substantial real ribbed posts, thin copper nonluminous joint seams, ceramic composite stacked panels flush-mounted without timber beams, wood lattices, bamboo shades or traditional roof-tile silhouettes. The real small homes and shops appear lived-in; stepped entrances, simple benches and stone display basins, muted clay planters can be preserved or translated in same composite material. Keep an open walkable paving and current perspective, warm morning natural sunlight, composition and orange cliff/natural black-and-white gigantic rectangular geological frames. The houses are not a shipping center; no computer screens, electronics, holograms, data streams, automatic devices, neon, fantasy light. Distinct material engineering and practical civilian building silhouettes should clearly look culturally different from old East Asian timber-and-plaster street.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|倒匣天原|[25-01-pano.webp](25-01-pano.webp)|1|1774×887|414,364|B|中心、左右90、仰60及組合角實看；近懸空巨石匣的白色空腔/斜剖面、遠端浮匣、石臺欄杆與谷地保留，仰視可見同一匣底及外緣立體結構。無黑角、無偽造浮空建築，細部柔化B。|
+|百萬屜街區|[25-02-pano.webp](25-02-pano.webp)|2|1774×887|439,766|B|首生仰視聯合角出現明顯脫離屋體木檐C，定點補生成後中心與五硬角均實看：原方窗米色層樓、紅崖巨凹槽與楓樹保留，兩側屋牆/階梯相接；上方檐底及橫樑已連續附於柱屋，無漂浮木平台或黑縫。中心細節少量重繪，B。|
+|草間低星|[25-03-pano.webp](25-03-pano.webp)|1|1774×887|357,744|B|實看原石溪橋凳、暮紫星空及五硬角，右溪流、左草丘與巨石連續、上方暗紫星天保持原氣氛，沒有黑縫或新主地標，遠坡廣角透視略柔/曲，B。|
+
+本院3張採用，實際生圖4次（其中額外呼叫（含工具交付未落盤或必要美術補修）1），衍生容量1,211,874 bytes。等待全校統一外審及使用者實玩。

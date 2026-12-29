@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2027,
-      "fileCount": 3501,
-      "bytes": 314997023,
+      "logicalCount": 2030,
+      "fileCount": 3504,
+      "bytes": 316208897,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 48,
-      "panoramaDerivedBytes": 23729862
+      "panoramaDerivedFileCount": 51,
+      "panoramaDerivedBytes": 24941736
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2166,
-      "fileCount": 3641,
-      "bytes": 359021305
+      "logicalCount": 2169,
+      "fileCount": 3644,
+      "bytes": 360233179
     }
   },
   "items": [
@@ -141820,6 +141820,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/05/README.md",
         "note": "保留唯一金邊天窗、照地光束、層岩與原木棚；中心向上校準讓天窗顯示，仰視各角洞頂自然，近原構圖但沙地略少。"
+      }
+    },
+    {
+      "id": "bg-25-01-pano",
+      "type": "background-panorama",
+      "name": "倒匣天原・環景衍生",
+      "path": "assets/backgrounds/25/25-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 414364,
+      "sha256": "8f77839b19c1eabd1597de781f317029817f805fa39085ece9cf88c78d25be76",
+      "derivedFrom": "bg-25-01",
+      "originalSha256": "de66e6deb396381fdd772ad136ed68fde735429da263b490ff40328bc5490ae2",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/25/25-01.webp",
+        "report": "assets/backgrounds/25/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/25/README.md",
+        "note": "中心、左右90、仰60及組合角實看；近懸空巨石匣的白色空腔/斜剖面、遠端浮匣、石臺欄杆與谷地保留，仰視可見同一匣底及外緣立體結構。無黑角、無偽造浮空建築，細部柔化B。"
+      }
+    },
+    {
+      "id": "bg-25-02-pano",
+      "type": "background-panorama",
+      "name": "百萬屜街區・環景衍生",
+      "path": "assets/backgrounds/25/25-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 439766,
+      "sha256": "5f73ab8ebc4a525c4b0c9cd205b2b116d87923923929f523f5c0ccd6284743b1",
+      "derivedFrom": "bg-25-02",
+      "originalSha256": "df5982155b13fdadfe3313196e62597393046fb83682b93db6bd30f58a8c0c7b",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/25/25-02.webp",
+        "report": "assets/backgrounds/25/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 2
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/25/README.md",
+        "note": "首生仰視聯合角出現明顯脫離屋體木檐C，定點補生成後中心與五硬角均實看：原方窗米色層樓、紅崖巨凹槽與楓樹保留，兩側屋牆/階梯相接；上方檐底及橫樑已連續附於柱屋，無漂浮木平台或黑縫。中心細節少量重繪，B。"
+      }
+    },
+    {
+      "id": "bg-25-03-pano",
+      "type": "background-panorama",
+      "name": "草間低星・環景衍生",
+      "path": "assets/backgrounds/25/25-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 357744,
+      "sha256": "d9ebf92c64aeb00164413f84dbb3ddd710d01fdd7e989e6c11c74d0e603f578f",
+      "derivedFrom": "bg-25-03",
+      "originalSha256": "e8398e6f933f1ce2fe65ac8a042f3de0f1df6427ace7a5dd4ea5e9f5e5357392",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/25/25-03.webp",
+        "report": "assets/backgrounds/25/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/25/README.md",
+        "note": "實看原石溪橋凳、暮紫星空及五硬角，右溪流、左草丘與巨石連續、上方暗紫星天保持原氣氛，沒有黑縫或新主地標，遠坡廣角透視略柔/曲，B。"
       }
     }
   ],
