@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2057,
-      "fileCount": 3531,
-      "bytes": 329641237,
+      "logicalCount": 2060,
+      "fileCount": 3534,
+      "bytes": 331073447,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 78,
-      "panoramaDerivedBytes": 38374076
+      "panoramaDerivedFileCount": 81,
+      "panoramaDerivedBytes": 39806286
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2196,
-      "fileCount": 3671,
-      "bytes": 373665519
+      "logicalCount": 2199,
+      "fileCount": 3674,
+      "bytes": 375097729
     }
   },
   "items": [
@@ -142810,6 +142810,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/27/README.md",
         "note": "兩座黑色石臺與金色淺灘層紋保留，水平及斜上仰皆有有效湖岸與天空；廣角邊緣岸線呈較大斜曲，自然地形仍辨識，保留原方圖觀看細節。"
+      }
+    },
+    {
+      "id": "bg-30-01-pano",
+      "type": "background-panorama",
+      "name": "畫線原・半乾河岸・環景衍生",
+      "path": "assets/backgrounds/30/30-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 502710,
+      "sha256": "565cdaa499fb8e274c374196218ed8be26410000273f003b6ebe08ce1d9a6352",
+      "derivedFrom": "bg-30-01",
+      "originalSha256": "13376159159713fecaef69f3d67967cb11d94d1190a99379f41b98f56c476e6f",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/30/30-01.webp",
+        "report": "assets/backgrounds/30/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/30/README.md",
+        "note": "法律院原雨晴、濕河乾路截然分區與紅界線保留，左右延伸為對應濕／晴地貌；上仰組合角天候硬分區屬原設定的規則邊界，透視弧度稍強，無缺色或黑邊。"
+      }
+    },
+    {
+      "id": "bg-30-02-pano",
+      "type": "background-panorama",
+      "name": "一線市場・環景衍生",
+      "path": "assets/backgrounds/30/30-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 558662,
+      "sha256": "7b5837f9e23a98e44d744cc6531880cba39dd03d24af03bf2973a4ac8e0cd2bd",
+      "derivedFrom": "bg-30-02",
+      "originalSha256": "402c6283868d7aa0575e24a4ed6cd7f14063af44da1e36f2a46522e2306e44a8",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/30/30-02.webp",
+        "report": "assets/backgrounds/30/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/30/README.md",
+        "note": "原紅磚灰綠屋、金色垂直界線、晾衣繩、花盆與日落街屋保留，左右街路及上方枝葉完整連續；無文字及漏色。"
+      }
+    },
+    {
+      "id": "bg-30-03-pano",
+      "type": "background-panorama",
+      "name": "彈人谷・環景衍生",
+      "path": "assets/backgrounds/30/30-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 370838,
+      "sha256": "c7264e69e9a9ef2fd589d5d90e2fdccd5f9683df9630bfa730727804d18f80b9",
+      "derivedFrom": "bg-30-03",
+      "originalSha256": "853b0ef03abdcb3b09cc976ef9dc10550ce65536311fad9c182a443482e59622",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/30/30-03.webp",
+        "report": "assets/backgrounds/30/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/30/README.md",
+        "note": "原白灰峽谷、鎖鏈黑箱、白方塊及紅線曲面留存，左右高崖和霧帶依場景延伸，仰角灰雲自然完整。"
       }
     }
   ],

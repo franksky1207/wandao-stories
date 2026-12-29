@@ -109,3 +109,15 @@ Use case: stylized-concept. Original square 1:1 fantasy RPG environmental illust
 第2次（local，UTC 2026-12-26T00:54:43+00:00 → 2026-12-26T00:55:23+00:00）：
 
 > Precision local edit only: using the supplied image, remove the black teapots, kettle, bowls, cups, tea service and any movable objects from the small near-left tea pavilion's wooden countertop. Keep tabletop completely empty, natural unbroken wooden surface, no kettles or cups. Preserve identical 1:1 scene and material boundary copper stripe, warm light, architecture, pavement, red stools, laundry, distant gateway, vegetation, all camera and framing; DO NOT change any other area. No characters or text. No extra objects. The tea service will be rendered separately in the game.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|畫線原・半乾河岸|[30-01-pano.webp](30-01-pano.webp)|1|1774×887|502,710|B|法律院原雨晴、濕河乾路截然分區與紅界線保留，左右延伸為對應濕／晴地貌；上仰組合角天候硬分區屬原設定的規則邊界，透視弧度稍強，無缺色或黑邊。|
+|一線市場|[30-02-pano.webp](30-02-pano.webp)|1|1774×887|558,662|A|原紅磚灰綠屋、金色垂直界線、晾衣繩、花盆與日落街屋保留，左右街路及上方枝葉完整連續；無文字及漏色。|
+|彈人谷|[30-03-pano.webp](30-03-pano.webp)|1|1774×887|370,838|A|原白灰峽谷、鎖鏈黑箱、白方塊及紅線曲面留存，左右高崖和霧帶依場景延伸，仰角灰雲自然完整。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,432,210 bytes。等待全校統一外審及使用者實玩。
