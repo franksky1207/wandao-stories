@@ -36,17 +36,17 @@ test('C55 actual winning trick with both gold same-suit and off-colour gold resp
 });
 test('C56 full pit sow, wrap into emptied source, capture only if true empty final own pit and paired nonempty',()=>{
  const f=fixture('C56-1:01'),x=sowStep(f,[5,0,0,0],0);assert.deepEqual(x.counts,[1,2,1,1]);assert.deepEqual(x.path,[1,2,3,0,1]);assert.equal(x.last,1);
- const c=fixture('C56-2:01'),n=sowStep(c,c.counts,0);assert.equal(n.capture.amount,3);assert.deepEqual(n.counts,[0,0,2,3,1,0,1]);
+ const c=fixture('C56-2:01'),n=sowStep(c,[1,0,2,0,1,2,1],0);assert.equal(n.capture.amount,3);assert.deepEqual(n.counts,[0,0,2,3,1,0,1]);
  const no=sowStep(c,[1,1,2,0,1,2,1],0);assert.equal(no.prior,1);assert.equal(no.capture,null);
  const no2=sowStep(c,[1,0,2,0,1,0,1],0);assert.equal(no2.capture,null);
- assert.equal(sowStep(c,c.counts,4),null);assert.equal(sowStep(c,c.counts,3),null);assert.equal(sowStep(c,c.counts,1),null);
+ assert.equal(sowStep(c,c.counts,4),null);assert.equal(sowStep(c,c.counts,3),null);assert.equal(sowStep(c,[1,0,2,0,1,2,1],1),null);
 });
 test('C56 true all reachable fixed states independent sow and total conservation',()=>{
  let compared=0;for(const key of fixtureKeys.filter(k=>k.startsWith('C56'))){const f=fixture(key);for(const branch of enumerateSowGame(f)){let counts=f.counts;for(const a of branch.path){const truth=referenceSow(f,counts,a.i),x=sowStep(f,counts,a.i);assert.deepEqual(x.counts,truth.counts);assert.deepEqual(x.path,truth.path);assert.equal(x.capture?.amount??0,truth.cap);assert.equal(sum(x.counts),sum(f.counts));counts=x.counts;compared++;}}}
  assert(compared>40);
 });
 test('C56 invalid pit/slot/opposite do not consume; capture required separately from amount',()=>{
- const f=fixture('C56-2:01'),s=initialSow(f);for(const i of [1,3,4]){const n=reduceSow(f,s,{type:'pit',i});assert.equal(n.type,'error');assert.deepEqual(n.counts,s.counts);assert.equal(n.moves,0);}
+ const f=fixture('C56-2:01'),s=initialSow({...f,counts:[1,0,2,0,1,2,1]});for(const i of [1,3,4]){const n=reduceSow(f,s,{type:'pit',i});assert.equal(n.type,'error');assert.deepEqual(n.counts,s.counts);assert.equal(n.moves,0);}
  const alternate=fixture('C56-2:12');const p=makePrototype('C56-2:12'),n=p.reduce(p.reduce(p.initial(),{type:'pit',i:1}),{type:'pit',i:0});assert.equal(n.result.success,true);assert.equal(n.capturedTotal,4);assert.equal(n.counts[3],4);
 });
 test('C63 exact optimal opponent exhaustively agrees with independent single/multi take theorem',()=>{

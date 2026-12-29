@@ -16,8 +16,8 @@ const M={
  'C03-2:21':{rows:6,cols:6,initial:parse(["ABBABB", "ABBACB", "BCCBCC", "ABABBA", "BAACAA", "ACBBAB"]),queues:[["B", "B", "C", "C"], ["C", "A", "A"], ["B", "A", "C", "C"], ["B", "B", "B", "B"], ["C", "A", "B"], ["B", "C"]],maxMoves:3,chain:[{symbol:'A',quota:3},{symbol:'C',quota:3}],symbols:{A:'赤晶',B:'青礦',C:'金晶'},label:'破壺城｜赤晶與金晶接力',context:'以本盤固定礦樣安排連鎖；先消赤晶，下一拍消金晶。補件不會隨機改變。',style:'alchemy'}
 };
 const P={
- 'C24-1:04':{cols:5,rows:5,initial:[0,1,2,5,6,7],groups:[shapes(['H2','H2','V2']),shapes(['H4','S','L'])],quota:3,label:'空間學院｜替大衣櫃空出三條路',context:'標本模型盤上，滿整列或欄的格片會一起清出。這是展示模型，不任意改變真實空間。',style:'space',piece:'模型片'},
- 'C24-1:05':{cols:6,rows:6,initial:[],groups:[shapes(['O','O','O']),shapes(['H6','V4','V4']),shapes(['V2','V2','H6'])],quota:4,label:'千肩原｜岩棚空盤接力',context:'六格岩片盤初始全空，用有限試樣拼出至少四條滿線；前一組留下的岩片能當下組鋪墊。',style:'earth',piece:'岩片'},
+ 'C24-1:04':{cols:5,rows:5,initial:[0,1,2,5,6,7],groups:[shapes(['H2','H2','V2']),shapes(['H4','V2','L'])],quota:4,label:'空間學院｜替大衣櫃空出四條路',context:'標本模型盤上，滿整列或欄的格片會一起清出。這是展示模型，不任意改變真實空間。',style:'space',piece:'模型片'},
+ 'C24-1:05':{cols:6,rows:6,initial:[],groups:[shapes(['O','O','H4']),shapes(['H6','V4','V4']),shapes(['V2','V2','H6'])],quota:5,label:'千肩原｜岩棚空盤接力',context:'六格岩片盤初始全空，第一組是兩塊方板與一塊長板，用有限試樣拼出至少五條滿線；前一組留下的岩片能當下組鋪墊。',style:'earth',piece:'岩片'},
  'C24-2:39':{cols:4,rows:4,initial:[0,1,2,4,5,6,10,14],groups:[shapes(['V2','O','S']),shapes(['S','S','S'])],requirements:[{rowsMin:2},{colsMin:1}],label:'遺座鄉｜先留地方給大板',context:'展示盤第3直欄起初就滿了，但要等你合法放下一片後才一起清掉。第一組清兩條橫列，第二組清一條直欄；每片都要用完。',style:'relic',piece:'托板'},
  'C24-2:04':{cols:6,rows:6,initial:coordsToIndices([[2,3],[2,4],[2,5],[3,2],[4,2],[5,2],[4,0],[4,1],[4,3],[4,5],[0,4],[1,4],[3,4],[5,4]],6),groups:[shapes(['H2','V2','S']),shapes(['S','S','S'])],requirements:[{pair:[2,2]},{pair:[4,4]}],label:'空間學院｜帽子樣品的十字洞',context:'兩組片要完成兩次不同的指定交叉，第3列及第3欄先一起滿，第5列及第5欄再一起滿，並用完所有片。',style:'space',piece:'帽模片'}
 };

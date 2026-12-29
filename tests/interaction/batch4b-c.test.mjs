@@ -11,7 +11,7 @@ for(const key of listFixtures())test(key+' actual legitimate success, second sol
  const hits=normal.events.filter(x=>x.kind==='blocked');assert.equal(new Set(hits.map(x=>x.round+':'+x.id)).size,hits.length);assert.ok(hits.every(x=>x.before===x.after+1&&x.after>=0));
 });
 test('same-tick order consumes actual one HP and leaves next ball moving; failure at model target',()=>{
- const key='C61-1:23',p=makePrototype(key);let s=p.reduce(start(key),{type:'place',node:'X'});s=p.reduce(s,{type:'launch'});s=p.reduce(s,{type:'step'});s=p.reduce(s,{type:'step'});assert.equal(s.barriers.X.hp,0);assert.equal(s.guests[0].status,'blocked');assert.equal(s.guests[1].status,'moving');assert.deepEqual(s.lastEvents.map(x=>[x.id,x.kind]),[['甲','blocked'],['乙','moved']]);
+ const key='C61-1:23',p=makePrototype(key);let s=p.reduce(start(key),{type:'place',node:'X'});s=p.reduce(s,{type:'launch'});s=p.reduce(s,{type:'step'});s=p.reduce(s,{type:'step'});assert.equal(s.barriers.X.hp,0);assert.equal(s.guests[0].status,'blocked');assert.equal(s.guests[1].status,'moving');assert.deepEqual(s.lastEvents.map(x=>[x.id,x.kind]),[['甲','blocked'],['乙','moved'],['丙','moved'],['丁','moved']]);
  s=p.reduce(s,{type:'resolve'});assert.equal(s.result.success,false);assert.match(s.feedback,/乙.*失守|乙.*展品靶/);assert.match(s.feedback,/耗盡/);assert.equal(s.breaches[0].id,'乙');
 });
 test('preset cannot stack, strong only allowed nodes and budget, removing refunds exactly, no building after launch',()=>{

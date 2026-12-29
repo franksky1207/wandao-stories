@@ -1,0 +1,259 @@
+{
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "view": "desktop",
+      "theme": "C28-3:36",
+      "recipe": [
+        "slice",
+        "boil",
+        "drain",
+        "sauce"
+      ],
+      "success": true,
+      "resources": {
+        "prep": 0,
+        "heat": 1,
+        "drain": 0,
+        "sauce": 0
+      },
+      "screenshot": "desktop-recipe-slice-boil-drain-sauce.jpg"
+    },
+    {
+      "view": "desktop",
+      "theme": "C28-3:36",
+      "recipe": [
+        "tender",
+        "steam",
+        "drain",
+        "sauce"
+      ],
+      "success": true,
+      "resources": {
+        "prep": 0,
+        "heat": 1,
+        "drain": 0,
+        "sauce": 0
+      },
+      "screenshot": "desktop-recipe-tender-steam-drain-sauce.jpg"
+    },
+    {
+      "view": "desktop",
+      "theme": "C28-3:36",
+      "recipe": [
+        "tender",
+        "steam",
+        "sauce",
+        "reduce"
+      ],
+      "success": true,
+      "resources": {
+        "prep": 0,
+        "heat": 0,
+        "drain": 1,
+        "sauce": 0
+      },
+      "screenshot": "desktop-recipe-tender-steam-sauce-reduce.jpg"
+    },
+    {
+      "view": "desktop",
+      "theme": "C28-3:36",
+      "recipe": [
+        "tender",
+        "marinade",
+        "steam",
+        "reduce"
+      ],
+      "success": true,
+      "resources": {
+        "prep": 0,
+        "heat": 0,
+        "drain": 1,
+        "sauce": 0
+      },
+      "screenshot": "desktop-recipe-tender-marinade-steam-reduce.jpg"
+    },
+    {
+      "view": "desktop",
+      "theme": "C28-3:36",
+      "recipe": [
+        "tender",
+        "marinade",
+        "steam",
+        "drain"
+      ],
+      "success": false,
+      "actualReason": "送驗未通過，還缺 有醬味。保留加工狀態，可免費重試。",
+      "screenshot": "desktop-recipe-fail.jpg"
+    },
+    {
+      "view": "desktop",
+      "theme": "C30-1:27",
+      "startFailure": true,
+      "actualReason": "展件尚不能完全通過左孔。可免費重試。"
+    },
+    {
+      "view": "desktop",
+      "theme": "C30-1:27",
+      "solution": [
+        3.5,
+        6.5
+      ],
+      "success": true,
+      "screenshot": "desktop-geometry-27-3.5-6.5.jpg"
+    },
+    {
+      "view": "desktop",
+      "theme": "C30-1:27",
+      "solution": [
+        4,
+        6
+      ],
+      "success": true,
+      "screenshot": "desktop-geometry-27-4-6.jpg"
+    },
+    {
+      "view": "desktop",
+      "theme": "C30-1:04",
+      "startFailure": true,
+      "actualReason": "展件尚不能完全通過左孔；右側保留孔被擠壓。可免費重試。"
+    },
+    {
+      "view": "desktop",
+      "theme": "C30-1:04",
+      "solution": [
+        6.5,
+        3.5
+      ],
+      "success": true,
+      "screenshot": "desktop-geometry-04-6.5-3.5.jpg"
+    },
+    {
+      "view": "portrait",
+      "theme": "C28-3:36",
+      "recipe": [
+        "tender",
+        "marinade",
+        "steam",
+        "reduce"
+      ],
+      "success": true,
+      "resources": {
+        "prep": 0,
+        "heat": 0,
+        "drain": 1,
+        "sauce": 0
+      },
+      "screenshot": "portrait-recipe-tender-marinade-steam-reduce.jpg"
+    },
+    {
+      "view": "portrait",
+      "theme": "C28-3:36",
+      "recipe": [
+        "tender",
+        "marinade",
+        "steam",
+        "drain"
+      ],
+      "success": false,
+      "actualReason": "送驗未通過，還缺 有醬味。保留加工狀態，可免費重試。",
+      "screenshot": "portrait-recipe-fail.jpg"
+    },
+    {
+      "view": "portrait",
+      "theme": "C30-1:27",
+      "startFailure": true,
+      "actualReason": "展件尚不能完全通過左孔。可免費重試。"
+    },
+    {
+      "view": "portrait",
+      "theme": "C30-1:27",
+      "solution": [
+        4,
+        6
+      ],
+      "success": true,
+      "screenshot": "portrait-geometry-27-4-6.jpg"
+    },
+    {
+      "view": "portrait",
+      "theme": "C30-1:04",
+      "startFailure": true,
+      "actualReason": "展件尚不能完全通過左孔；右側保留孔被擠壓。可免費重試。"
+    },
+    {
+      "view": "portrait",
+      "theme": "C30-1:04",
+      "solution": [
+        6.5,
+        3.5
+      ],
+      "success": true,
+      "screenshot": "portrait-geometry-04-6.5-3.5.jpg"
+    },
+    {
+      "view": "landscape",
+      "theme": "C28-3:36",
+      "recipe": [
+        "slice",
+        "boil",
+        "drain",
+        "sauce"
+      ],
+      "success": true,
+      "resources": {
+        "prep": 0,
+        "heat": 1,
+        "drain": 0,
+        "sauce": 0
+      },
+      "screenshot": "landscape-recipe-slice-boil-drain-sauce.jpg"
+    },
+    {
+      "view": "landscape",
+      "theme": "C28-3:36",
+      "recipe": [
+        "tender",
+        "marinade",
+        "steam",
+        "drain"
+      ],
+      "success": false,
+      "actualReason": "送驗未通過，還缺 有醬味。保留加工狀態，可免費重試。",
+      "screenshot": "landscape-recipe-fail.jpg"
+    },
+    {
+      "view": "landscape",
+      "theme": "C30-1:27",
+      "startFailure": true,
+      "actualReason": "展件尚不能完全通過左孔。可免費重試。"
+    },
+    {
+      "view": "landscape",
+      "theme": "C30-1:27",
+      "solution": [
+        4,
+        6
+      ],
+      "success": true,
+      "screenshot": "landscape-geometry-27-4-6.jpg"
+    },
+    {
+      "view": "landscape",
+      "theme": "C30-1:04",
+      "startFailure": true,
+      "actualReason": "展件尚不能完全通過左孔；右側保留孔被擠壓。可免費重試。"
+    },
+    {
+      "view": "landscape",
+      "theme": "C30-1:04",
+      "solution": [
+        6.5,
+        3.5
+      ],
+      "success": true,
+      "screenshot": "landscape-geometry-04-6.5-3.5.jpg"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,484 @@
+{
+  "relay": [
+    {
+      "id": "02",
+      "planCount": 18,
+      "successCount": 5,
+      "counts": {
+        "原件": 6,
+        "期限": 6,
+        "時間窗": 1
+      },
+      "rows": [
+        {
+          "pPhase": 1,
+          "rPhase": 4,
+          "reverse": false,
+          "success": true,
+          "reason": "成功！兩件指定原件都依序交到正確位置，第一件確實跨輪留存，留存槽已清空。",
+          "delivery": [
+            {
+              "id": "star-blue",
+              "destination": "晨光展示框",
+              "producedAt": 1,
+              "receivedAt": 4,
+              "age": 3,
+              "crossed": true
+            },
+            {
+              "id": "star-gold",
+              "destination": "暮光展示框",
+              "producedAt": 5,
+              "receivedAt": 8,
+              "age": 3,
+              "crossed": false
+            }
+          ]
+        },
+        {
+          "pPhase": 1,
+          "rPhase": 4,
+          "reverse": true,
+          "success": false,
+          "reason": "第4拍交錯物件：晨光展示框 需要 藍星觀測卡，實際領到 金星觀測卡。不能用另一件代替。",
+          "delivery": []
+        },
+        {
+          "pPhase": 1,
+          "rPhase": 5,
+          "reverse": false,
+          "success": false,
+          "reason": "第5拍留存超期：藍星觀測卡 已留 4 拍，超過 3 拍，不能交件。",
+          "delivery": []
+        },
+        {
+          "pPhase": 1,
+          "rPhase": 5,
+          "reverse": true,
+          "success": false,
+          "reason": "第5拍留存超期：金星觀測卡 已留 4 拍，超過 3 拍，不能交件。",
+          "delivery": []
+        },
+        {
+          "pPhase": 1,
+          "rPhase": 6,
+          "reverse": false,
+          "success": false,
+          "reason": "第5拍留存超期：藍星觀測卡 已留 4 拍，超過 3 拍，不能交件。",
+          "delivery": []
+        },
+        {
+          "pPhase": 1,
+          "rPhase": 6,
+          "reverse": true,
+          "success": false,
+          "reason": "第5拍留存超期：金星觀測卡 已留 4 拍，超過 3 拍，不能交件。",
+          "delivery": []
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 4,
+          "reverse": false,
+          "success": true,
+          "reason": "成功！兩件指定原件都依序交到正確位置，第一件確實跨輪留存，留存槽已清空。",
+          "delivery": [
+            {
+              "id": "star-blue",
+              "destination": "晨光展示框",
+              "producedAt": 2,
+              "receivedAt": 4,
+              "age": 2,
+              "crossed": true
+            },
+            {
+              "id": "star-gold",
+              "destination": "暮光展示框",
+              "producedAt": 6,
+              "receivedAt": 8,
+              "age": 2,
+              "crossed": false
+            }
+          ]
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 4,
+          "reverse": true,
+          "success": false,
+          "reason": "第4拍交錯物件：晨光展示框 需要 藍星觀測卡，實際領到 金星觀測卡。不能用另一件代替。",
+          "delivery": []
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 5,
+          "reverse": false,
+          "success": true,
+          "reason": "成功！兩件指定原件都依序交到正確位置，第一件確實跨輪留存，留存槽已清空。",
+          "delivery": [
+            {
+              "id": "star-blue",
+              "destination": "晨光展示框",
+              "producedAt": 2,
+              "receivedAt": 5,
+              "age": 3,
+              "crossed": true
+            },
+            {
+              "id": "star-gold",
+              "destination": "暮光展示框",
+              "producedAt": 6,
+              "receivedAt": 9,
+              "age": 3,
+              "crossed": false
+            }
+          ]
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 5,
+          "reverse": true,
+          "success": false,
+          "reason": "第5拍交錯物件：晨光展示框 需要 藍星觀測卡，實際領到 金星觀測卡。不能用另一件代替。",
+          "delivery": []
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 6,
+          "reverse": false,
+          "success": false,
+          "reason": "第6拍留存超期：藍星觀測卡 已留 4 拍，超過 3 拍，不能交件。",
+          "delivery": []
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 6,
+          "reverse": true,
+          "success": false,
+          "reason": "第6拍留存超期：金星觀測卡 已留 4 拍，超過 3 拍，不能交件。",
+          "delivery": []
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 4,
+          "reverse": false,
+          "success": true,
+          "reason": "成功！兩件指定原件都依序交到正確位置，第一件確實跨輪留存，留存槽已清空。",
+          "delivery": [
+            {
+              "id": "star-blue",
+              "destination": "晨光展示框",
+              "producedAt": 3,
+              "receivedAt": 4,
+              "age": 1,
+              "crossed": true
+            },
+            {
+              "id": "star-gold",
+              "destination": "暮光展示框",
+              "producedAt": 7,
+              "receivedAt": 8,
+              "age": 1,
+              "crossed": false
+            }
+          ]
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 4,
+          "reverse": true,
+          "success": false,
+          "reason": "第4拍交錯物件：晨光展示框 需要 藍星觀測卡，實際領到 金星觀測卡。不能用另一件代替。",
+          "delivery": []
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 5,
+          "reverse": false,
+          "success": true,
+          "reason": "成功！兩件指定原件都依序交到正確位置，第一件確實跨輪留存，留存槽已清空。",
+          "delivery": [
+            {
+              "id": "star-blue",
+              "destination": "晨光展示框",
+              "producedAt": 3,
+              "receivedAt": 5,
+              "age": 2,
+              "crossed": true
+            },
+            {
+              "id": "star-gold",
+              "destination": "暮光展示框",
+              "producedAt": 7,
+              "receivedAt": 9,
+              "age": 2,
+              "crossed": false
+            }
+          ]
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 5,
+          "reverse": true,
+          "success": false,
+          "reason": "第5拍交錯物件：晨光展示框 需要 藍星觀測卡，實際領到 金星觀測卡。不能用另一件代替。",
+          "delivery": []
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 6,
+          "reverse": false,
+          "success": false,
+          "reason": "第6拍不在 晨光展示框 的開放拍 4～5 內；原件仍持有但不能交。",
+          "delivery": []
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 6,
+          "reverse": true,
+          "success": false,
+          "reason": "第6拍交錯物件：晨光展示框 需要 藍星觀測卡，實際領到 金星觀測卡。不能用另一件代替。",
+          "delivery": []
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "planCount": 12,
+      "successCount": 3,
+      "counts": {
+        "原件": 3,
+        "滿槽先產": 6
+      },
+      "rows": [
+        {
+          "pPhase": 2,
+          "rPhase": 4,
+          "reverse": false,
+          "success": true,
+          "reason": "成功！兩件指定原件都依序交到正確位置，第一件確實跨輪留存，留存槽已清空。",
+          "delivery": [
+            {
+              "id": "mint-vial",
+              "destination": "配香臺",
+              "producedAt": 2,
+              "receivedAt": 4,
+              "age": 2,
+              "crossed": true
+            },
+            {
+              "id": "bubble-pot",
+              "destination": "茶席壺架",
+              "producedAt": 5,
+              "receivedAt": 8,
+              "age": 3,
+              "crossed": false
+            }
+          ]
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 4,
+          "reverse": true,
+          "success": false,
+          "reason": "第4拍交錯物件：配香臺 需要 薄荷樣瓶，實際領到 氣泡陶壺。不能用另一件代替。",
+          "delivery": []
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 5,
+          "reverse": false,
+          "success": false,
+          "reason": "第5拍留存槽已滿：薄荷樣瓶 尚未被領取，氣泡陶壺 無法放入。同拍先產後領，不能先偷拿。",
+          "delivery": []
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 5,
+          "reverse": true,
+          "success": false,
+          "reason": "第5拍留存槽已滿：氣泡陶壺 尚未被領取，薄荷樣瓶 無法放入。同拍先產後領，不能先偷拿。",
+          "delivery": []
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 6,
+          "reverse": false,
+          "success": false,
+          "reason": "第5拍留存槽已滿：薄荷樣瓶 尚未被領取，氣泡陶壺 無法放入。同拍先產後領，不能先偷拿。",
+          "delivery": []
+        },
+        {
+          "pPhase": 2,
+          "rPhase": 6,
+          "reverse": true,
+          "success": false,
+          "reason": "第5拍留存槽已滿：氣泡陶壺 尚未被領取，薄荷樣瓶 無法放入。同拍先產後領，不能先偷拿。",
+          "delivery": []
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 4,
+          "reverse": false,
+          "success": true,
+          "reason": "成功！兩件指定原件都依序交到正確位置，第一件確實跨輪留存，留存槽已清空。",
+          "delivery": [
+            {
+              "id": "mint-vial",
+              "destination": "配香臺",
+              "producedAt": 3,
+              "receivedAt": 4,
+              "age": 1,
+              "crossed": true
+            },
+            {
+              "id": "bubble-pot",
+              "destination": "茶席壺架",
+              "producedAt": 6,
+              "receivedAt": 8,
+              "age": 2,
+              "crossed": false
+            }
+          ]
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 4,
+          "reverse": true,
+          "success": false,
+          "reason": "第4拍交錯物件：配香臺 需要 薄荷樣瓶，實際領到 氣泡陶壺。不能用另一件代替。",
+          "delivery": []
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 5,
+          "reverse": false,
+          "success": true,
+          "reason": "成功！兩件指定原件都依序交到正確位置，第一件確實跨輪留存，留存槽已清空。",
+          "delivery": [
+            {
+              "id": "mint-vial",
+              "destination": "配香臺",
+              "producedAt": 3,
+              "receivedAt": 5,
+              "age": 2,
+              "crossed": true
+            },
+            {
+              "id": "bubble-pot",
+              "destination": "茶席壺架",
+              "producedAt": 6,
+              "receivedAt": 9,
+              "age": 3,
+              "crossed": false
+            }
+          ]
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 5,
+          "reverse": true,
+          "success": false,
+          "reason": "第5拍交錯物件：配香臺 需要 薄荷樣瓶，實際領到 氣泡陶壺。不能用另一件代替。",
+          "delivery": []
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 6,
+          "reverse": false,
+          "success": false,
+          "reason": "第6拍留存槽已滿：薄荷樣瓶 尚未被領取，氣泡陶壺 無法放入。同拍先產後領，不能先偷拿。",
+          "delivery": []
+        },
+        {
+          "pPhase": 3,
+          "rPhase": 6,
+          "reverse": true,
+          "success": false,
+          "reason": "第6拍留存槽已滿：氣泡陶壺 尚未被領取，薄荷樣瓶 無法放入。同拍先產後領，不能先偷拿。",
+          "delivery": []
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "fixtureChoices": 25,
+    "individualGoals": [
+      6,
+      2,
+      3
+    ],
+    "pairIndependentCount": 12,
+    "pairStockFeasible": 7,
+    "threeGoalIndependentCount": 36,
+    "stockBlocked": 33,
+    "threeGoalFeasible": 3,
+    "wins": [
+      [
+        {
+          "parts": {
+            "hood": "circle"
+          },
+          "control": 0
+        },
+        {
+          "parts": {
+            "adapter": "ring",
+            "hood": "square"
+          },
+          "control": 50
+        },
+        {
+          "parts": {
+            "adapter": "ring",
+            "hood": "tilt"
+          },
+          "control": 25
+        }
+      ],
+      [
+        {
+          "parts": {
+            "hood": "circle"
+          },
+          "control": 0
+        },
+        {
+          "parts": {
+            "adapter": "ring",
+            "hood": "tilt"
+          },
+          "control": 75
+        },
+        {
+          "parts": {
+            "adapter": "ring",
+            "hood": "square"
+          },
+          "control": 0
+        }
+      ],
+      [
+        {
+          "parts": {
+            "hood": "circle"
+          },
+          "control": 0
+        },
+        {
+          "parts": {
+            "adapter": "ring",
+            "hood": "tilt"
+          },
+          "control": 75
+        },
+        {
+          "parts": {
+            "adapter": "ring",
+            "hood": "square"
+          },
+          "control": 100
+        }
+      ]
+    ]
+  }
+}

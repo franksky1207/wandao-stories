@@ -17,8 +17,8 @@ const Cards={
 };
 const Sow={
  'C56-1:01':{counts:[1,2,0,0],names:['A','B','C','收集槽'],slot:3,allowed:[0,1,2],goal:2,budget:2,capture:false,label:'數學學院｜環槽收珠',context:'每手拿起一坑全部籌珠，沿固定方向每坑撒一顆。限2手收2珠。',style:'math'},
- 'C56-1:12':{counts:[0,2,2,2,0],names:['A','B','C','D','收集槽'],slot:4,allowed:[0,1,2,3],goal:3,budget:3,capture:false,label:'植物學院｜四盆播種試盤',context:'四盆種籌的模型遊戲；種籌只是計數物件，不會自動生長或補出。限3手收3籌。',style:'plant'},
- 'C56-2:01':{counts:[1,0,2,0,1,2,1],names:['A','B','C','收集槽','D','E','F'],slot:3,allowed:[0,1,2],goal:3,budget:1,capture:true,pairs:{0:6,1:5,2:4},label:'數學學院｜空坑取籌',context:'單人有限播種盤，另一側的籌珠固定，並沒有對手回合。末珠落進空己坑時，捕取相對坑的籌。',style:'math'},
+ 'C56-1:12':{counts:[2,3,1,0,0,0],names:['A','B','C','D','E','收集槽'],slot:5,allowed:[0,1,2,3,4],goal:3,budget:4,capture:false,label:'植物學院｜五盆播種試盤',context:'五盆種籌的模型遊戲；種籌只是計數物件，不會自動生長或補出。限4手收3籌。',style:'plant'},
+ 'C56-2:01':{counts:[1,2,1,0,2,2,1],names:['A','B','C','收集槽','D','E','F'],slot:3,allowed:[0,1,2],goal:5,budget:3,capture:true,pairs:{0:6,1:5,2:4},label:'數學學院｜空坑取籌',context:'單人有限播種盤，另一側的籌珠固定，並沒有對手回合。末珠落進空己坑時，捕取相對坑的籌。',style:'math'},
  'C56-2:12':{counts:[1,1,1,0,2,3,1],names:['A','B','C','收集槽','D','E','F'],slot:3,allowed:[0,1,2],goal:4,budget:2,capture:true,pairs:{0:6,1:5,2:4},label:'植物學院｜兩畦借位收籌',context:'兩畦種籌模型，另一側籌子固定。你有2手可安排先空出一坑、再用末珠捕籌，所有籌均來自現有坑。',style:'plant'}
 };
 const Take={

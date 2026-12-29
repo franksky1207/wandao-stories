@@ -7,7 +7,7 @@ test('one core, four named versions, eight distinct academy pairs, H1–H5',()=>
 for(const key of listFixtures())test(key+' initial stable and actual authority legal witness',()=>{const s=start(key),r=solved(key);assert.equal(s.result,null);assert.equal(r.state.result?.success,true,key+JSON.stringify(r.trace.slice(-4)));assert.deepEqual(start(key),s);});
 test('whole pieces: forbidden compatibility, insufficient capacity, no repeat / no partial allocation',()=>{
  const key='C22-1:06',p=makePrototype(key),s=start(key);let x=p.reduce(s,{type:'select',id:'箱乙'});x=p.reduce(x,{type:'allocate',side:1});assert.match(x.feedback,/相容/);assert.deepEqual(x.counts,[0,0]);x=p.reduce(x,{type:'select',id:'箱甲'});x=p.reduce(x,{type:'allocate',side:0});assert.match(x.feedback,/不可拆/);assert.deepEqual(x.counts,[0,0]);x=p.reduce(x,{type:'allocate',side:1});assert.deepEqual(x.counts,[0,3]);x=p.reduce(x,{type:'select',id:'箱甲'});assert.match(x.feedback,/已送出/);assert.deepEqual(x.counts,[0,3]);
- const other='C22-1:37',w=witnessFor(other),changed=[...w.slice(0,14),{type:'select',id:'梁'},{type:'allocate',side:1},{type:'select',id:'單甲'},{type:'allocate',side:0},{type:'select',id:'單乙'},{type:'allocate',side:0}];assert.equal(replay(other,changed).state.result?.success,true);
+ const other='C22-1:37',w=witnessFor(other),changed=[...w.slice(0,14),...['乾梁','濕梁','四聯','三聯','單甲'].flatMap((id,i)=>[{type:'select',id},{type:'allocate',side:[0,1,1,0,0][i]}])];assert.equal(replay(other,changed).state.result?.success,true);
 });
 test('09 cumulative per-round prefix: legal final not enough if earlier difference failed; input = stock + consumed',()=>{
  const key='C22-2:09',r=solved(key);assert.equal(r.state.input,r.state.stock.reduce((a,b)=>a+b,0)+r.state.consumed);assert.ok(r.state.history.every(h=>Math.abs(h.stock[0]-h.stock[1])<=2));
@@ -31,4 +31,17 @@ for(const key of ['C22-4:16','C22-4:40'])test(key+' autonomous public choices, n
  const f=getFixture(key),r=solved(key);assert.ok(r.state.occupancy.every((v,i)=>v<=f.slots[i].capacity));assert.ok(r.state.visits.filter(v=>v.required).every(v=>v.slot!==null));assert.ok(enumerateDemand(key).length>=1);
  const wrong=key.endsWith('16')?['fish','shade']:['flat','slim'],bad=replay(key,[...wrong.map((service,slot)=>({type:'place',slot,service})),{type:'start'},...f.visitors.map(()=>({type:'visit'}))]);assert.equal(bad.state.result.success,false);assert.match(bad.state.feedback,/必要訪客/);assert.ok(bad.state.visits.some(v=>v.required&&v.slot===null));
  const p=makePrototype(key),x=p.reduce(p.reduce(start(key),{type:'place',slot:0,service:f.services[0].id}),{type:'place',slot:1,service:f.services[0].id});assert.deepEqual(x.slots.slice(0,2),[null,f.services[0].id]);const launched=p.reduce(x,{type:'start'});assert.match(p.reduce(launched,{type:'place',slot:0,service:f.services[0].id}).feedback,/不能搬動/);
+});
+
+test('C22 richer last-round allocations create real alternative correct subsets and a locally legal dead end',()=>{
+ for(const key of ['C22-1:37','C22-1:06']){
+ const f=getFixture(key),r=f.rounds.at(-1),valid=[];
+ for(let mask=0;mask<(1<<r.items.length);mask++){let sum=[0,0],all=true;r.items.forEach((x,i)=>{const side=(mask>>i)&1;sum[side]+=x.size;if(!x.accept.includes(side))all=false;});if(all&&sum.every((x,i)=>x===r.cap[i]))valid.push(mask);}
+ assert(valid.length>=2);assert(valid.length<2**r.items.length);
+ // Select compatible smaller pieces into conflicting lanes; no arbitrary forced solution.
+ const p=makePrototype(key),prefix=witnessFor(key).slice(0,key.endsWith('37')?14:7);let state=replay(key,prefix).state;assert.equal(state.round,f.rounds.length-1);
+ const moves=key.endsWith('37')?[['三聯',1],['單甲',0],['乾梁',0],['濕梁',1]]:[['箱庚',0],['箱辛',1],['箱壬',0],['箱己',0],['箱戊',1]];
+ for(const[id,side] of moves){state=p.reduce(state,{type:'select',id});state=p.reduce(state,{type:'allocate',side});}
+ assert.equal(state.result?.success,false);
+ }
 });

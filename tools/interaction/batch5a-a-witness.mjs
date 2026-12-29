@@ -2,8 +2,8 @@
 import {getFixture,listFixtures,initialState,reduce,advance} from '../../src/interaction/challenge/batch5a-a.mjs';
 import {fileURLToPath} from 'node:url';
 const placement={
- 'C07-1:01':[[5,1],[0,1]],
- 'C07-1:20':[[0,0],[5,1]],
+ 'C07-1:01':[[0,1],[1,2],[5,1],[3,2]],
+ 'C07-1:20':[[1,2],[5,3],[4,0],[3,1]],
  'C07-2:27':[[4,0],[0,0],[0,0],[0,0],[2,0],[4,0]],
  'C07-2:31':[[0,0],[4,0],[0,0],[0,0],[4,0],[0,0],[6,1]]
 };

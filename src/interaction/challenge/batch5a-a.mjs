@@ -10,8 +10,8 @@ const shape={
 };
 const fixture=(label,look,w,h,base,pieces,target)=>({label,look,w,h,base,pieces,target});
 const fixtures={
-'C07-1:01':fixture('萬形原野・三層格碑','math',6,9,['000110','101110','111110'],['I','T'],3),
-'C07-1:20':fixture('百幕機城・雙層機件','mechanical',8,10,['00111000','00111011'],['O','L'],2),
+'C07-1:01':fixture('萬形原野・三層格碑','math',6,9,['010110','011100','011101'],['I','T','I','L'],4),
+'C07-1:20':fixture('百幕機城・三層機件','mechanical',8,10,['10011000','11011111','11000111'],['L','L','T','I'],3),
 'C07-2:27':fixture('有縫城・平整拼板','craft',6,10,[],['O','I','I','O','O','O'],4),
 'C07-2:31':fixture('千流城・整列貨架','market',7,12,[],['I','O','I','I','O','I','I'],4)
 };

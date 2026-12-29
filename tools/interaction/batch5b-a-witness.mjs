@@ -4,11 +4,11 @@ import {fileURLToPath} from 'node:url';
 const traces={
  'C43-1:04':[{type:'speed',value:1.5},{type:'jump'},{ticks:150},{type:'speed',value:1.4},{type:'jump'},{ticks:170}],
  'C43-1:37':[{type:'speed',value:1.3},{type:'jump'},{ticks:155},{type:'speed',value:1.5},{type:'jump'},{ticks:180}],
- 'C43-2:20':[{type:'speed',value:1.5},{type:'jump'},{ticks:120}],
+ 'C43-2:20':[{type:'speed',value:1.5},{type:'jump'},{ticks:116},{type:'speed',value:2.5},{type:'jump'},{ticks:140}],
  'C43-2:06':[{type:'speed',value:1.6},{type:'jump'},{ticks:145},{type:'speed',value:1.5},{type:'jump'},{ticks:155}],
  'C69-1:33':[{type:'select',point:[2,0]},{type:'direction',dir:'down'},{ticks:110}],
  'C69-1:08':[{type:'select',point:[3,0]},{type:'direction',dir:'down'},{ticks:110}],
- 'C69-2:27':[{type:'select',point:[2,0]},{type:'direction',dir:'down'},{ticks:110},{type:'select',point:[4,0]},{type:'direction',dir:'down'},{ticks:110}],
+ 'C69-2:27':[{type:'select',point:[2,0]},{type:'direction',dir:'down'},{ticks:110}],
  'C69-2:20':[{type:'select',point:[2,0]},{type:'direction',dir:'down'},{ticks:135},{type:'select',point:[4,0]},{type:'direction',dir:'down'},{ticks:135}]
 };
 export function witnessFor(key){return structuredClone(traces[key]);}

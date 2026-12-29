@@ -7,13 +7,13 @@ const clone=structuredClone;
 const piece=(id,size,accept=[0,1])=>({id,size,accept});
 const visitor=(id,needs,route,required=true)=>({id,needs,route,required});
 const fixtures={
- 'C22-1:37':{mode:'rounds',label:'雙入口的兩批茶杯',skin:'sport',object:'托盤',lanes:['乾入口','濕入口'],intro:'競技茶杯運送：雙托盤梁兩杯必須整組送，單托盤一次一杯。每輪依公開需求分配，不改正式競賽。',rounds:[
+ 'C22-1:37':{mode:'rounds',label:'雙入口的整聯茶杯',skin:'sport',object:'托盤',lanes:['乾入口','濕入口'],intro:'競技茶杯運送：整聯托盤不可拆，乾濕入口分別有指定相容件。每輪依公開需求分配，不改正式競賽。',rounds:[
   {cap:[3,1],items:[piece('梁',2),piece('乾小',1,[0]),piece('濕小',1,[1])]},
   {cap:[1,3],items:[piece('梁',2),piece('乾小',1,[0]),piece('濕小',1,[1])]},
-  {cap:[2,2],items:[piece('梁',2),piece('單甲',1),piece('單乙',1)]}]},
+  {cap:[6,6],items:[piece('乾梁',2,[0]),piece('濕梁',2,[1]),piece('四聯',4),piece('三聯',3),piece('單甲',1)]}]},
  'C22-1:06':{mode:'rounds',label:'白砂谷・港口乾濕貨箱',skin:'sea',object:'貨箱',lanes:['乾台','濕台'],intro:'港口試裝小貨箱依乾濕相容標記安排；整箱不可拆，未影響材料或真海。',rounds:[
   {cap:[2,4],items:[piece('箱甲',3),piece('箱乙',2,[0]),piece('箱丙',1,[1])]},
-  {cap:[4,3],items:[piece('箱丁',2),piece('箱戊',2,[1]),piece('箱己',2,[0]),piece('箱庚',1)]}]},
+  {cap:[7,6],items:[piece('箱戊',2,[1]),piece('箱己',2,[0]),piece('箱丁',4),piece('箱庚',1),piece('箱辛',2),piece('箱壬',2)]}]},
  'C22-2:09':{mode:'prefix',prefix:'consume',label:'戲服櫃的兩層不能差太多',skin:'cloth',object:'衣件',lanes:['左櫃','右櫃'],capacity:[6,6],batches:[2,2,3,3,2],consume:[1,1],maxDiff:2,finalMin:[1,1],intro:'展示間每批戲服不能拆，放入後兩櫃各取出至多1件等候展示，每輪都要守住差距。'},
  'C22-2:07':{mode:'prefix',prefix:'clear',label:'乾布借出去・雙收滴盤',skin:'weather',object:'水滴',lanes:['左盤','右盤'],capacity:[2,2],rounds:[{items:[piece('普通甲',1),piece('普通乙',1)],target:[1,1]},{items:[piece('粗滴',2),piece('普通丙',1)],target:[2,2]}],intro:'乾布試架收滴盤不會在回合間自動倒空；第二輪開始前只可倒空其中一盤一次，倒出的水進回收杯。'},
  'C22-3:05':{mode:'flow',label:'紅砂淺槽・三路分流',skin:'sand',object:'砂粒',intro:'上游紅砂只有12粒。兩層可轉分流板及共享槽讓砂粒逐拍前進，滿盤時砂留在原槽，不操控真地脈。',source:Array.from({length:12},(_,i)=>({id:'砂'+(i+1),type:'紅'})),bufferCap:[2,2],sinks:[{name:'左砂盤',capacity:3,accept:['紅']},{name:'中砂盤',capacity:4,accept:['紅']},{name:'右砂盤',capacity:4,accept:['紅']}],remain:1},

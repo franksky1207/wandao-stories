@@ -25,12 +25,15 @@ op('punch','熱態打孔','punch',{hot:true,hole:false},{hole:true,smooth:false}
 op('cool','冷卻定型','cool',{hot:true},{hot:false},'熱態才能冷卻；保持已打的孔。'),
 op('polish','磨平孔緣','polish',{hot:false,hole:true},{smooth:true,sealed:false},'須冷態有孔；磨平同時去除既有封膜。'),
 op('seal','塗封膜','seal',{hot:false,hole:true},{sealed:true},'須冷態有孔；封膜不會自動磨平孔緣。')],{hot:false,hole:true,smooth:true,sealed:true},{hot:true,hole:true}),
-'C28-3:36':process('開席谷・熟乾入味小菜','food',{prep:1,heat:1,drain:1,sauce:1},{prep:null,cooked:false,wet:false,flavor:false},[
-op('slice','切成薄片','prep',{prep:null,cooked:false},{prep:'薄片'},'生料先作薄片，可以汆燙。'),
-op('tender','拍鬆小塊','prep',{prep:null,cooked:false},{prep:'鬆塊'},'生料先拍成鬆塊，也可以汆燙。'),
-op('boil','汆燙熟化','heat',{prep:['薄片','鬆塊'],cooked:false},{cooked:true,wet:true},'薄片或鬆塊才能汆燙，熟後仍含水。'),
-op('drain','瀝去水分','drain',{wet:true},{wet:false,flavor:false},'瀝水會帶走已拌入的醬汁。'),
-op('sauce','拌入醬料','sauce',{cooked:true},{flavor:true},'熟料才能拌醬；濕料拌醬後再瀝會失去醬味。')],{prep:['薄片','鬆塊'],cooked:true,wet:false,flavor:true},{cooked:true,wet:true})
+'C28-3:36':process('開席谷・熟乾入味小菜','food',{prep:1,heat:2,drain:1,sauce:1},{prep:null,cooked:false,wet:false,flavor:false},[
+op('slice','切成薄片','prep',{prep:null,cooked:false},{prep:'薄片'},'生料切片，適合汆燙；薄片較薄，不適合久燜。'),
+op('tender','拍鬆小塊','prep',{prep:null,cooked:false},{prep:'鬆塊'},'生料拍鬆成小塊，吸汁較深，可用蒸燜。'),
+op('boil','汆燙熟化','heat',{prep:'薄片',cooked:false},{cooked:true,wet:true,flavor:false},'薄片快速汆燙，熟後含水，原先醬味會被沖淡。'),
+op('steam','蒸燜熟化','heat',{prep:'鬆塊',cooked:false},{cooked:true,wet:true},'小塊蒸熟且保留原醬味，熟後含水。'),
+op('drain','瀝去水分','drain',{wet:true},{wet:false,flavor:false},'瀝水耗濾網，會帶走已入料的醬味。'),
+op('sauce','拌入醬料','sauce',{cooked:true},{flavor:true},'熟料可拌醬；若仍含水，瀝水會再失醬味。'),
+op('marinade','醃入醬汁','sauce',{prep:'鬆塊',cooked:false},{flavor:true},'生小塊可先吸醬汁；占用唯一一份醬料。'),
+op('reduce','燜乾收汁','heat',{prep:'鬆塊',cooked:true,wet:true,flavor:true},{wet:false},'熟小塊含醬且仍濕時，可再耗一次熱源，收汁而不失醬味。')],{prep:['薄片','鬆塊'],cooked:true,wet:false,flavor:true},{cooked:true,wet:true})
 };
 export const listFixtures=()=>Object.keys(fixtures);
 export function getFixture(key){if(!fixtures[key])throw Error('未知題材');return clone({...fixtures[key],key,mode:Number(key.split('-')[1][0])});}

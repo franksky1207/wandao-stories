@@ -1,0 +1,1260 @@
+{
+  "method": "Bounded finite enumeration and authoritative replay; C43 sampled valid wait ticks and speed pairs only, not exhaustive continuous reaction model; no UI state injection; preserve real user entry for browser checks separately.",
+  "data": [
+    {
+      "key": "C14-1:22",
+      "before": {
+        "geometry": [
+          3,
+          3
+        ],
+        "locked": [],
+        "initial": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "target": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "shortest": [
+          1,
+          7
+        ],
+        "solutions": 1
+      },
+      "after": {
+        "geometry": [
+          4,
+          4
+        ],
+        "locked": [],
+        "initial": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "target": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "shortest": [
+          0,
+          3,
+          7,
+          9,
+          11
+        ],
+        "solutions": 16
+      }
+    },
+    {
+      "key": "C14-2:11",
+      "before": {
+        "geometry": [
+          3,
+          3
+        ],
+        "locked": [
+          4
+        ],
+        "initial": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "target": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "shortest": [
+          1,
+          5
+        ],
+        "solutions": 1
+      },
+      "after": {
+        "geometry": [
+          4,
+          4
+        ],
+        "locked": [
+          5,
+          10
+        ],
+        "initial": [
+          true,
+          false,
+          true,
+          null,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "target": [
+          false,
+          false,
+          false,
+          null,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "shortest": [
+          0,
+          2,
+          8,
+          9,
+          13
+        ],
+        "solutions": 2
+      }
+    },
+    {
+      "key": "C19-1:06",
+      "before": {
+        "targets": 6,
+        "supply": [
+          "R"
+        ],
+        "wins": 29,
+        "loss": 102,
+        "distinctWinningFirstAngles": 29,
+        "firstAnglesPop": 29,
+        "success": {
+          "path": [
+            -65
+          ],
+          "events": [
+            {
+              "angle": -65,
+              "popped": [
+                "0:3",
+                "0:4",
+                "shot-0"
+              ],
+              "dropped": [
+                "1:2",
+                "2:2",
+                "2:3",
+                "3:2"
+              ],
+              "bounces": 2,
+              "remaining": []
+            }
+          ]
+        },
+        "wrong": {
+          "path": [
+            -63
+          ],
+          "events": [
+            {
+              "angle": -63,
+              "popped": [],
+              "dropped": [],
+              "bounces": 1,
+              "remaining": [
+                "0:3",
+                "0:4",
+                "1:2",
+                "2:2",
+                "2:3",
+                "3:2"
+              ]
+            }
+          ]
+        }
+      },
+      "after": {
+        "targets": 9,
+        "supply": [
+          "R",
+          "B"
+        ],
+        "wins": 100,
+        "loss": 17061,
+        "distinctWinningFirstAngles": 10,
+        "firstAnglesPop": 10,
+        "success": {
+          "path": [
+            -35,
+            26
+          ],
+          "events": [
+            {
+              "angle": -35,
+              "popped": [
+                "0:1",
+                "0:2",
+                "shot-0"
+              ],
+              "dropped": [],
+              "bounces": 1,
+              "remaining": [
+                "1:1",
+                "2:2",
+                "2:3",
+                "0:4",
+                "0:5",
+                "1:4",
+                "2:4"
+              ]
+            },
+            {
+              "angle": 26,
+              "popped": [
+                "0:4",
+                "0:5",
+                "shot-1"
+              ],
+              "dropped": [
+                "1:1",
+                "2:2",
+                "2:3",
+                "1:4",
+                "2:4"
+              ],
+              "bounces": 1,
+              "remaining": []
+            }
+          ]
+        },
+        "wrong": {
+          "path": [
+            -65,
+            -65
+          ],
+          "events": [
+            {
+              "angle": -65,
+              "popped": [],
+              "dropped": [],
+              "bounces": 2,
+              "remaining": [
+                "0:1",
+                "0:2",
+                "1:1",
+                "2:2",
+                "2:3",
+                "0:4",
+                "0:5",
+                "1:4",
+                "2:4"
+              ]
+            },
+            {
+              "angle": -65,
+              "popped": [],
+              "dropped": [],
+              "bounces": 1,
+              "remaining": [
+                "0:1",
+                "0:2",
+                "1:1",
+                "2:2",
+                "2:3",
+                "0:4",
+                "0:5",
+                "1:4",
+                "2:4"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "C27-1:08",
+      "before": {
+        "board": [
+          5,
+          5
+        ],
+        "mirrors": 2,
+        "configurations": 4,
+        "valid": 1,
+        "shortest": 1,
+        "example": [
+          "m1"
+        ]
+      },
+      "after": {
+        "board": [
+          6,
+          6
+        ],
+        "mirrors": 6,
+        "configurations": 64,
+        "valid": 4,
+        "shortest": 4,
+        "example": [
+          "m1",
+          "m2",
+          "m3",
+          "m4"
+        ]
+      }
+    },
+    {
+      "key": "C43-2:20",
+      "before": {
+        "platforms": 2,
+        "moving": 1,
+        "sampledFirstWaits": 11,
+        "sampledStep50Hz": 10,
+        "paths": 77,
+        "wins": 19,
+        "losses": 58,
+        "example": {
+          "path": [
+            {
+              "wait": 0,
+              "speed": 1.5
+            }
+          ],
+          "landings": [
+            {
+              "platform": 1,
+              "time": 2,
+              "x": 3,
+              "center": 3,
+              "offset": 0
+            }
+          ]
+        },
+        "failure": {
+          "path": [
+            {
+              "wait": 0,
+              "speed": 1
+            }
+          ],
+          "landings": []
+        }
+      },
+      "after": {
+        "platforms": 3,
+        "moving": 2,
+        "sampledFirstWaits": 11,
+        "sampledStep50Hz": 10,
+        "paths": 1521,
+        "wins": 389,
+        "losses": 1132,
+        "example": {
+          "path": [
+            {
+              "wait": 0,
+              "speed": 1.5
+            },
+            {
+              "wait": 0,
+              "speed": 2.5
+            }
+          ],
+          "landings": [
+            {
+              "platform": 1,
+              "time": 2,
+              "x": 3,
+              "center": 3,
+              "offset": 0
+            },
+            {
+              "platform": 2,
+              "time": 4.300000000000001,
+              "x": 8.15,
+              "center": 8.39,
+              "offset": -0.2400000000000002
+            }
+          ]
+        },
+        "failure": {
+          "path": [
+            {
+              "wait": 0,
+              "speed": 1
+            }
+          ],
+          "landings": []
+        }
+      }
+    },
+    {
+      "key": "C56-1:12",
+      "before": {
+        "counts": [
+          0,
+          2,
+          2,
+          2,
+          0
+        ],
+        "budget": 3,
+        "goal": 3,
+        "branches": 17,
+        "wins": 2,
+        "losses": 15,
+        "shortest": 3,
+        "example": [
+          {
+            "type": "pit",
+            "i": 2
+          },
+          {
+            "type": "pit",
+            "i": 3
+          },
+          {
+            "type": "pit",
+            "i": 1
+          }
+        ],
+        "failure": [
+          {
+            "type": "pit",
+            "i": 1
+          },
+          {
+            "type": "pit",
+            "i": 2
+          },
+          {
+            "type": "pit",
+            "i": 0
+          }
+        ]
+      },
+      "after": {
+        "counts": [
+          2,
+          3,
+          1,
+          0,
+          0,
+          0
+        ],
+        "budget": 4,
+        "goal": 3,
+        "branches": 80,
+        "wins": 3,
+        "losses": 77,
+        "shortest": 4,
+        "example": [
+          {
+            "type": "pit",
+            "i": 0
+          },
+          {
+            "type": "pit",
+            "i": 1
+          },
+          {
+            "type": "pit",
+            "i": 2
+          },
+          {
+            "type": "pit",
+            "i": 3
+          }
+        ],
+        "failure": [
+          {
+            "type": "pit",
+            "i": 0
+          },
+          {
+            "type": "pit",
+            "i": 1
+          },
+          {
+            "type": "pit",
+            "i": 3
+          },
+          {
+            "type": "pit",
+            "i": 2
+          }
+        ]
+      }
+    },
+    {
+      "key": "C56-2:01",
+      "before": {
+        "counts": [
+          1,
+          0,
+          2,
+          0,
+          1,
+          2,
+          1
+        ],
+        "budget": 1,
+        "goal": 3,
+        "branches": 2,
+        "wins": 1,
+        "losses": 1,
+        "shortest": 1,
+        "example": [
+          {
+            "type": "pit",
+            "i": 0
+          }
+        ],
+        "failure": [
+          {
+            "type": "pit",
+            "i": 2
+          }
+        ]
+      },
+      "after": {
+        "counts": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          2,
+          1
+        ],
+        "budget": 3,
+        "goal": 5,
+        "branches": 7,
+        "wins": 3,
+        "losses": 4,
+        "shortest": 3,
+        "example": [
+          {
+            "type": "pit",
+            "i": 1
+          },
+          {
+            "type": "pit",
+            "i": 0
+          },
+          {
+            "type": "pit",
+            "i": 2
+          }
+        ],
+        "failure": [
+          {
+            "type": "pit",
+            "i": 0
+          },
+          {
+            "type": "pit",
+            "i": 1
+          },
+          {
+            "type": "pit",
+            "i": 2
+          }
+        ]
+      }
+    },
+    {
+      "key": "C57-1:20",
+      "before": {
+        "candidates": 3,
+        "limit": 1,
+        "publicSample": [
+          0,
+          1,
+          2
+        ],
+        "initialPublicGroups": [
+          1,
+          2
+        ]
+      },
+      "after": {
+        "candidates": 6,
+        "limit": 2,
+        "publicSample": [
+          0,
+          0,
+          0
+        ],
+        "initialPublicGroups": [
+          6
+        ],
+        "allTruths": [
+          {
+            "truth": [
+              0,
+              1,
+              2
+            ],
+            "queries": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "success": true
+          },
+          {
+            "truth": [
+              0,
+              2,
+              1
+            ],
+            "queries": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "success": true
+          },
+          {
+            "truth": [
+              1,
+              0,
+              2
+            ],
+            "queries": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "success": true
+          },
+          {
+            "truth": [
+              1,
+              2,
+              0
+            ],
+            "queries": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "success": true
+          },
+          {
+            "truth": [
+              2,
+              0,
+              1
+            ],
+            "queries": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "success": true
+          },
+          {
+            "truth": [
+              2,
+              1,
+              0
+            ],
+            "queries": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "success": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "C60-1:20",
+      "before": {
+        "slots": 2,
+        "cases": [
+          {
+            "id": "A",
+            "name": "短房間",
+            "goal": 2,
+            "closed": [],
+            "goods": []
+          },
+          {
+            "id": "B",
+            "name": "長房間",
+            "goal": 3,
+            "closed": [],
+            "goods": []
+          }
+        ],
+        "commands": [
+          "move"
+        ],
+        "winningPrograms": [
+          {
+            "loop": true,
+            "program": [
+              "move"
+            ],
+            "counts": [
+              2,
+              3
+            ]
+          }
+        ],
+        "failedPrograms": 2
+      },
+      "after": {
+        "slots": 4,
+        "cases": [
+          {
+            "id": "A",
+            "name": "短房間",
+            "goal": 2,
+            "closed": [],
+            "goods": [
+              2
+            ]
+          },
+          {
+            "id": "B",
+            "name": "長房間",
+            "goal": 6,
+            "closed": [],
+            "goods": [
+              2,
+              4,
+              6
+            ]
+          }
+        ],
+        "commands": [
+          "move",
+          "take"
+        ],
+        "winningPrograms": [
+          {
+            "loop": true,
+            "program": [
+              "move",
+              "move",
+              "take"
+            ],
+            "counts": [
+              3,
+              9
+            ]
+          }
+        ],
+        "failedPrograms": 43
+      }
+    },
+    {
+      "key": "C60-2:22",
+      "before": {
+        "slots": 2,
+        "cases": [
+          {
+            "id": "A",
+            "name": "無關門",
+            "goal": 1,
+            "closed": [],
+            "goods": []
+          },
+          {
+            "id": "B",
+            "name": "門已關",
+            "goal": 1,
+            "closed": [
+              1
+            ],
+            "goods": []
+          }
+        ],
+        "commands": [
+          "move",
+          "open",
+          "if-open"
+        ],
+        "winningPrograms": [
+          {
+            "loop": false,
+            "program": [
+              "if-open",
+              "move"
+            ],
+            "counts": [
+              1,
+              2
+            ]
+          }
+        ],
+        "failedPrograms": 11
+      },
+      "after": {
+        "slots": 5,
+        "cases": [
+          {
+            "id": "A",
+            "name": "短器座通道",
+            "goal": 2,
+            "closed": [
+              1
+            ],
+            "goods": []
+          },
+          {
+            "id": "B",
+            "name": "長器座通道",
+            "goal": 3,
+            "closed": [
+              2
+            ],
+            "goods": []
+          },
+          {
+            "id": "C",
+            "name": "長通道兩門皆關",
+            "goal": 3,
+            "closed": [
+              1,
+              2
+            ],
+            "goods": []
+          }
+        ],
+        "commands": [
+          "move",
+          "open",
+          "if-open"
+        ],
+        "winningPrograms": [
+          {
+            "loop": false,
+            "program": [
+              "if-open",
+              "move",
+              "if-open",
+              "move",
+              "move"
+            ],
+            "counts": [
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "failedPrograms": 362
+      }
+    },
+    {
+      "key": "C61-1:23",
+      "before": {
+        "budget": 2,
+        "balls": 2,
+        "types": {
+          "normal": {
+            "name": "普通護欄",
+            "cost": 1,
+            "hp": 1,
+            "allowed": [
+              "A",
+              "B",
+              "X",
+              "G"
+            ]
+          }
+        },
+        "winningPlacements": 6,
+        "failedPlacements": 5,
+        "example": [
+          {
+            "node": "X",
+            "type": "normal"
+          },
+          {
+            "node": "G",
+            "type": "normal"
+          }
+        ],
+        "alternate": [
+          {
+            "node": "A",
+            "type": "normal"
+          },
+          {
+            "node": "B",
+            "type": "normal"
+          }
+        ]
+      },
+      "after": {
+        "budget": 4,
+        "balls": 4,
+        "types": {
+          "normal": {
+            "name": "普通護欄",
+            "cost": 1,
+            "hp": 1,
+            "allowed": [
+              "X",
+              "Y",
+              "G",
+              "H"
+            ]
+          },
+          "strong": {
+            "name": "加厚護欄",
+            "cost": 2,
+            "hp": 2,
+            "allowed": [
+              "X",
+              "G"
+            ]
+          }
+        },
+        "winningPlacements": 5,
+        "failedPlacements": 26,
+        "example": [
+          {
+            "node": "Y",
+            "type": "normal"
+          },
+          {
+            "node": "G",
+            "type": "strong"
+          },
+          {
+            "node": "H",
+            "type": "normal"
+          }
+        ],
+        "alternate": [
+          {
+            "node": "X",
+            "type": "strong"
+          },
+          {
+            "node": "Y",
+            "type": "normal"
+          },
+          {
+            "node": "H",
+            "type": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "key": "C62-1:30",
+      "before": {
+        "cards": 3,
+        "budget": 2,
+        "people": 3,
+        "conflicts": [],
+        "wins": 1,
+        "loss": 2,
+        "rejected": 5,
+        "example": {
+          "cards": [
+            "L",
+            "B"
+          ],
+          "history": [
+            {
+              "round": 0,
+              "ids": [
+                "L",
+                "B"
+              ],
+              "votes": [
+                {
+                  "name": "通行代表",
+                  "weight": 2,
+                  "support": true,
+                  "veto": false
+                },
+                {
+                  "name": "市集代表",
+                  "weight": 2,
+                  "support": false,
+                  "veto": false
+                },
+                {
+                  "name": "安寧代表",
+                  "weight": 1,
+                  "support": true,
+                  "veto": false
+                }
+              ],
+              "score": 3,
+              "veto": [],
+              "threshold": 3
+            }
+          ]
+        },
+        "failed": {
+          "cards": [
+            "L"
+          ],
+          "history": [
+            {
+              "round": 0,
+              "ids": [
+                "L"
+              ],
+              "votes": [
+                {
+                  "name": "通行代表",
+                  "weight": 2,
+                  "support": false,
+                  "veto": false
+                },
+                {
+                  "name": "市集代表",
+                  "weight": 2,
+                  "support": false,
+                  "veto": false
+                },
+                {
+                  "name": "安寧代表",
+                  "weight": 1,
+                  "support": true,
+                  "veto": false
+                }
+              ],
+              "score": 1,
+              "veto": [],
+              "threshold": 3
+            }
+          ]
+        }
+      },
+      "after": {
+        "cards": 5,
+        "budget": 3,
+        "people": 5,
+        "conflicts": [
+          [
+            "B",
+            "D"
+          ]
+        ],
+        "wins": 2,
+        "loss": 8,
+        "rejected": 22,
+        "example": {
+          "cards": [
+            "L",
+            "B",
+            "G"
+          ],
+          "history": [
+            {
+              "round": 0,
+              "ids": [
+                "L",
+                "B",
+                "G"
+              ],
+              "votes": [
+                {
+                  "name": "通行代表",
+                  "weight": 2,
+                  "support": true,
+                  "veto": false
+                },
+                {
+                  "name": "市集代表",
+                  "weight": 3,
+                  "support": false,
+                  "veto": false
+                },
+                {
+                  "name": "安寧代表",
+                  "weight": 2,
+                  "support": true,
+                  "veto": false
+                },
+                {
+                  "name": "街坊代表",
+                  "weight": 1,
+                  "support": true,
+                  "veto": false
+                },
+                {
+                  "name": "守夜代表",
+                  "weight": 2,
+                  "support": true,
+                  "veto": false
+                }
+              ],
+              "score": 7,
+              "veto": [],
+              "threshold": 5
+            }
+          ]
+        },
+        "failed": {
+          "cards": [
+            "L"
+          ],
+          "history": [
+            {
+              "round": 0,
+              "ids": [
+                "L"
+              ],
+              "votes": [
+                {
+                  "name": "通行代表",
+                  "weight": 2,
+                  "support": false,
+                  "veto": false
+                },
+                {
+                  "name": "市集代表",
+                  "weight": 3,
+                  "support": false,
+                  "veto": false
+                },
+                {
+                  "name": "安寧代表",
+                  "weight": 2,
+                  "support": false,
+                  "veto": false
+                },
+                {
+                  "name": "街坊代表",
+                  "weight": 1,
+                  "support": false,
+                  "veto": false
+                },
+                {
+                  "name": "守夜代表",
+                  "weight": 2,
+                  "support": false,
+                  "veto": false
+                }
+              ],
+              "score": 0,
+              "veto": [],
+              "threshold": 5
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

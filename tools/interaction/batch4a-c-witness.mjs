@@ -6,8 +6,8 @@ const put=rows=>rows.flatMap(([id,side])=>[select(id),allocate(side)]);
 const place=(slot,service)=>({type:'place',slot,service});
 const visits=n=>[{type:'start'},...Array.from({length:n},()=>({type:'visit'}))];
 const witness={
- 'C22-1:37':[...put([['梁',0],['乾小',0],['濕小',1]]),{type:'next'},...put([['梁',1],['乾小',0],['濕小',1]]),{type:'next'},...put([['梁',0],['單甲',1],['單乙',1]])],
- 'C22-1:06':[...put([['箱甲',1],['箱乙',0],['箱丙',1]]),{type:'next'},...put([['箱丁',0],['箱戊',1],['箱己',0],['箱庚',1]])],
+ 'C22-1:37':[...put([['梁',0],['乾小',0],['濕小',1]]),{type:'next'},...put([['梁',1],['乾小',0],['濕小',1]]),{type:'next'},...put([['乾梁',0],['濕梁',1],['四聯',0],['三聯',1],['單甲',1]])],
+ 'C22-1:06':[...put([['箱甲',1],['箱乙',0],['箱丙',1]]),{type:'next'},...put([['箱丁',0],['箱戊',1],['箱己',0],['箱庚',0],['箱辛',1],['箱壬',1]])],
  'C22-2:09':[0,1,0,1,0].map(side=>({type:'batch',side})),
  'C22-2:07':[...put([['普通甲',0],['普通乙',1]]),{type:'next'},{type:'clear',side:0},...put([['粗滴',0],['普通丙',1]])],
  'C22-3:05':[pulse,pulse,pulse,feed,pulse,gate('A','B'),gate('B','Y'),feed,pulse,pulse,pulse,pulse,feed,pulse,pulse,gate('B','Z'),feed,pulse,pulse,pulse,pulse,feed,pulse,pulse],

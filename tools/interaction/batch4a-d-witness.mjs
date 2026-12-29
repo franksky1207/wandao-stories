@@ -1,7 +1,7 @@
 /** M11 only. Reconstruct and enumerate public legal mirror faces; no player import. */
 import {getMirrorFixture,createMirrorState,reduceMirror,traceAll,listMirrorFixtures} from '../../src/interaction/challenge/batch4a-d.mjs';
 export const mirrorWitness={
- 'C27-1:08':['m1'],
+ 'C27-1:08':['m1','m2','m3','m4'],
  'C27-1:35':['m1','m2','m3'],
  'C27-2:08':['m1','m2','m3','m5'],
  'C27-2:23':['m1','m4'],

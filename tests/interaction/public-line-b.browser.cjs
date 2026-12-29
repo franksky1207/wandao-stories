@@ -6,7 +6,7 @@ if(!SHA||SHA.length!==40)throw Error('exact release SHA needed');
 const a=(name,v)=>'[data-action="'+name+'"]'+(v===undefined?'':'[data-value="'+v+'"]'), cell=(i,zone)=>'[data-cell="'+i+'"]'+(zone===undefined?'':'[data-zone="'+zone+'"]');
 const changed=(x,y)=>JSON.stringify(x)!==JSON.stringify(y), wait=(expr)=>({wait:expr}), control=x=>'[data-control="'+x+'"]';
 const casesPlan=[
- ['C03-1:07',[cell(7,0),cell(12,0)],(b,s)=>s.moves===1&&changed(b.board,s.board)&&s.lastRounds.length>0],
+ ['C03-1:07',[cell(21,0),cell(22,0)],(b,s)=>s.moves===1&&changed(b.board,s.board)&&s.lastRounds.length>0],
  ['C09-1:01',[cell(0)],(b,s)=>s.moves===1&&changed(b.board,s.board)&&s.history.length>=1],
  ['C15-1:17',['[data-col="4"]'],(b,s)=>s.moves===1&&changed(b.board,s.board)&&s.history.length>=1],
  ['C16-1:20',[cell(21),'[data-dir="right"]'],(b,s)=>s.moves===1],

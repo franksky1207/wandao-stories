@@ -1,0 +1,73 @@
+[
+  {
+    "key": "C07-1:01",
+    "kind": "old",
+    "firstDistinctBoards": 9,
+    "winningFirstBoards": 1,
+    "base": [
+      "000110",
+      "101110",
+      "111110"
+    ],
+    "sequence": [
+      "I",
+      "T"
+    ],
+    "target": 3,
+    "method": "Top-level reachable shifts and rotations followed by hard drop only; does not cover mid-fall maneuver paths."
+  },
+  {
+    "key": "C07-1:01",
+    "kind": "new",
+    "firstDistinctBoards": 9,
+    "winningFirstBoards": 2,
+    "base": [
+      "010110",
+      "011100",
+      "011101"
+    ],
+    "sequence": [
+      "I",
+      "T",
+      "I",
+      "L"
+    ],
+    "target": 4,
+    "method": "Top-level reachable shifts and rotations followed by hard drop only; does not cover mid-fall maneuver paths."
+  },
+  {
+    "key": "C07-1:20",
+    "kind": "old",
+    "firstDistinctBoards": 7,
+    "winningFirstBoards": 1,
+    "base": [
+      "00111000",
+      "00111011"
+    ],
+    "sequence": [
+      "O",
+      "L"
+    ],
+    "target": 2,
+    "method": "Top-level reachable shifts and rotations followed by hard drop only; does not cover mid-fall maneuver paths."
+  },
+  {
+    "key": "C07-1:20",
+    "kind": "new",
+    "firstDistinctBoards": 26,
+    "winningFirstBoards": 2,
+    "base": [
+      "10011000",
+      "11011111",
+      "11000111"
+    ],
+    "sequence": [
+      "L",
+      "L",
+      "T",
+      "I"
+    ],
+    "target": 3,
+    "method": "Top-level reachable shifts and rotations followed by hard drop only; does not cover mid-fall maneuver paths."
+  }
+]

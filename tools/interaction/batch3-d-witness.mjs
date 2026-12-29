@@ -9,7 +9,7 @@ export const placements={
 };
 const pan=(l,r)=>Array.from({length:9},(_,i)=>l.includes(i)?'L':r.includes(i)?'R':'-');
 export const probeWitness={
- 'C57-1:20':{truth:[1,0,2],queries:[[0,2,1]],bad:[[0,1,2]]},
+ 'C57-1:20':{truth:[1,0,2],queries:[[0,0,1],[0,1,0]],bad:[[0,0,1],[0,0,2]]},
  'C57-1:25':{truth:[0,1,0],queries:[[0,0,1]],bad:[[0,1,1]]},
  'C57-2:21':{truth:7,queries:[pan([0,1,2],[3,4,5]),pan([6],[7])],bad:[pan([0],[1]),pan([2],[3])]},
  'C57-2:39':{truth:4,queries:[pan([0,1,2],[3,4,5]),pan([3],[4])],bad:[pan([0],[1]),pan([2],[3])]}
@@ -44,12 +44,20 @@ export function scaleStrategy(key,truth){
 // For each possible truth, identify a query whose observations are distinct for all candidates
 // compatible with the public sample. The hidden answer is not used to choose query.
 export function codeStrategy(key,truth){
- const f=getProbeFixture(key),sample=codeEvidence(f.sample,truth);
- const survivors=f.codes.filter(c=>JSON.stringify(codeEvidence(f.sample,c))===JSON.stringify(sample));
- if(survivors.length===1)return [];
+ const f=getProbeFixture(key),sample=codeEvidence(f.sample,truth),sig=JSON.stringify;
+ const survivors=f.codes.filter(c=>sig(codeEvidence(f.sample,c))===sig(sample));
  const queries=[];for(let a=0;a<f.symbols.length;a++)for(let b=0;b<f.symbols.length;b++)for(let c=0;c<f.symbols.length;c++)queries.push([a,b,c]);
- const q=queries.find(x=>new Set(survivors.map(t=>JSON.stringify(codeEvidence(x,t)))).size===survivors.length);
- if(!q)throw Error('no public distinguishing query');return [q];
+ // Choose a query that can distinguish every remaining public hypothesis within the remaining budget.
+ // Use the truth only to observe its response after the query is selected.
+ const pick=(set,budget,used)=>{if(set.length<=1)return null;if(!budget)return false;
+  for(const query of queries){if(used.some(q=>sig(q)===sig(query)))continue;const groups=new Map();
+   for(const t of set){const k=sig(codeEvidence(query,t));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t);}
+   if(groups.size===1)continue;
+   if([...groups.values()].every(g=>pick(g,budget-1,[...used,query])!==false))return query;
+  }return false;};
+ let active=survivors,used=[f.sample],answer=[];
+ while(active.length>1){const query=pick(active,f.limit-answer.length,used);if(!query)throw Error('no public distinguishing strategy');answer.push(query);used.push(query);const observation=sig(codeEvidence(query,truth));active=active.filter(t=>sig(codeEvidence(query,t))===observation);}
+ return answer;
 }
 // Exhaustive finite legal half-grid pose search for the anchored representative.
 export function anchoredSearch(key,{mirror=true}={}){

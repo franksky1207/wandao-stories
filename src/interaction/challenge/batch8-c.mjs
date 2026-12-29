@@ -2,9 +2,9 @@
 import {createSession} from '../shared/session.mjs';
 const clone=structuredClone,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const defs={
-'C60-1:20':{label:'那台機器叫爸・雙房間清掃器',skin:'machine',intro:'百幕機城小型普通清掃器在兩個房間試走，不能操控真巨械，也不新增正式資源。',mode:'loop',unit:'清掃器',slots:2,maxActions:4,commands:['move'],cases:[{id:'A',name:'短房間',goal:2,closed:[],goods:[]},{id:'B',name:'長房間',goal:3,closed:[],goods:[]}]},
+'C60-1:20':{label:'那台機器叫爸・雙房間清掃器',skin:'machine',intro:'百幕機城小型普通清掃器須在不同長度的房間前進並收集普通展示件；不能操控真巨械，也不新增正式資源。',mode:'loop',unit:'清掃器',slots:4,maxActions:9,commands:['move','take'],cases:[{id:'A',name:'短房間',goal:2,closed:[],goods:[2]},{id:'B',name:'長房間',goal:6,closed:[],goods:[2,4,6]}]},
 'C60-1:25':{label:'倒匣原・有限落件接盤',skin:'data',intro:'兩個桌上接盤通道放了數量已知的普通展示件。接盤器逐格到實際位置收件，不創造新落件或真物通行。',mode:'loop',unit:'接盤器',slots:3,maxActions:8,commands:['move','take'],cases:[{id:'A',name:'短接盤',goal:2,closed:[],goods:[1,2]},{id:'B',name:'長接盤',goal:3,closed:[],goods:[1,2,3]}]},
-'C60-2:22':{label:'刻邊器座・雙門態',skin:'magic',intro:'普通小器座在有限台座上展行；門的開閉公開，不能隔空穿過或憑空新增魔勢。',mode:'condition',unit:'器座',slots:2,maxActions:3,commands:['move','open','if-open'],cases:[{id:'A',name:'無關門',goal:1,closed:[],goods:[]},{id:'B',name:'門已關',goal:1,closed:[1],goods:[]}]},
+'C60-2:22':{label:'刻邊器座・雙門態',skin:'magic',intro:'普通小器座在有限台座上展行；門的開閉公開，不能隔空穿過或憑空新增魔勢。',mode:'condition',unit:'器座',slots:5,maxActions:5,commands:['move','open','if-open'],cases:[{id:'A',name:'短器座通道',goal:2,closed:[1],goods:[]},{id:'B',name:'長器座通道',goal:3,closed:[2],goods:[]},{id:'C',name:'長通道兩門皆關',goal:3,closed:[1,2],goods:[]}]},
 'C60-2:20':{label:'百幕機城・雙閘送料器',skin:'machine',intro:'普通桌上送料器有兩道窄門；每個測試的關門位置不同，使用同一組卡片，不操控正式機械戰鬥。',mode:'condition',unit:'送料器',slots:4,maxActions:5,commands:['move','open','if-open'],cases:[{id:'A',name:'第一門關',goal:2,closed:[1],goods:[]},{id:'B',name:'第二門關',goal:2,closed:[2],goods:[]},{id:'C',name:'兩門皆開',goal:2,closed:[],goods:[]}]}
 };
 export const listFixtures=()=>Object.keys(defs);

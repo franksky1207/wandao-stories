@@ -6,10 +6,10 @@ import {legacyPlayerGuides} from '../shared/player-guides.mjs';
 const clone = x => structuredClone(x);
 const parseBits = rows => rows.join('').split('').map(c => c === '#' ? null : c === '1');
 const LAMP = {
-  'C14-1:22': {rows:3,cols:3,initial:parseBits(['111','000','111']),target:parseBits(['000','000','000']),locked:[],label:'銅棚苞石的暗陣',academy:'魔法學院',style:'arcane',light:'苞石亮',dark:'苞石暗',description:'老銅棚的紙圖試盤。相鄰兩次翻轉會互相抵銷，無須任何真實法術或材料。'},
+  'C14-1:22': {rows:4,cols:4,initial:parseBits(["1110", "1111", "1100", "0101"]),target:parseBits(["0000", "0000", "0000", "0000"]),locked:[],label:'銅棚苞石的暗陣',academy:'魔法學院',style:'arcane',light:'苞石亮',dark:'苞石暗',description:'老銅棚的紙圖試盤。相鄰兩次翻轉會互相抵銷，無須任何真實法術或材料。'},
   'C14-1:39': {rows:3,cols:3,initial:parseBits(['000','101','000']),target:parseBits(['111','101','111']),locked:[],label:'空碟坪展扣',academy:'遺物學院',style:'relic',light:'展扣開',dark:'展扣閉',description:'讓留座展扣符合公開圖，中央座須維持原態；不是把所有展扣壓暗。'},
   'C14-2:24': {rows:3,cols:3,initial:parseBits(['#10','010','000']),target:parseBits(['#00','011','001']),locked:[4],label:'真沒有的那一格',academy:'異界學院',style:'rift',light:'亮片顯現',dark:'亮片消隱',description:'左上格缺失，中央鎖片不能碰卻會受鄰格傳翻；比對公開的不規則亮片圖。'},
-  'C14-2:11': {rows:3,cols:3,initial:parseBits(['110','011','001']),target:parseBits(['000','010','000']),locked:[4],label:'留一盞燈給滷味店',academy:'生態學院',style:'grove',light:'生態燈亮',dark:'生態燈暗',description:'盤面完整，中央鎖住的棲地燈不能按，但仍需透過鄰燈調節成公開的唯一亮點。'},
+  'C14-2:11': {rows:4,cols:4,initial:parseBits(["101#", "0010", "0100", "0010"]),target:parseBits(["000#", "0100", "0010", "0000"]),locked:[5,10],label:'滷味店的兩盞棲地燈',academy:'生態學院',style:'grove',light:'生態燈亮',dark:'生態燈暗',description:'右上沒有格子；兩盞鎖住的棲地燈不能按，但仍需透過鄰燈調節成公開的亮點圖。'},
 };
 const PIPES =
 {

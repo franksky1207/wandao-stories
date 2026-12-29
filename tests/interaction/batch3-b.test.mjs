@@ -32,7 +32,7 @@ test('C03 terminal wrong legal match uses available move but does not falsely wi
 });
 test('C24 simultaneous full row and column union; variant1 may stop with unused pieces',()=>{
  const b=[1,1,1,null,null,1,null,null,1];const n=fullLines(b,3,3);assert.deepEqual(n.horizontal,[0]);assert.deepEqual(n.vertical,[2]);assert.equal(n.cells.length,5);
- const r=replay('C24-1:04');assert.equal(r.result.success,true);assert.equal(r.totalRows+r.totalCols,3);assert.equal(r.group,1);assert.equal(r.used.length,1);
+ const r=replay('C24-1:04');assert.equal(r.result.success,true);assert.equal(r.totalRows+r.totalCols,4);assert.equal(r.group,1);assert.equal(r.used.length,2);
 });
 test('C24 original 39C30 retains exact board and corrected witness F41',()=>{
  const key='C24-2:39',f=fixture(key),actions=witnessFor(key);assert.deepEqual(f.initial,[0,1,2,4,5,6,10,14]);assert.equal(actions.at(-1).i,12);const r=replay(key);assert.equal(r.moves,6);assert.equal(r.roundHistory[0].rows,2);assert.equal(r.roundHistory[0].cols,1);assert.equal(r.roundHistory[1].cols,1);assert.equal(r.result.success,true);
@@ -65,5 +65,13 @@ test('four new C03 boards require multiple real decisions; at least two winning 
   function DFS(b,q,path){for(const [i,j]of legalSwaps(f,b)){const r=resolveSwap(f,b,q,i,j),p=[...path,[i,j]];if(r.achieved)paths.push(p);else if(p.length<f.maxMoves)DFS(r.board,r.queues,p);}}
   DFS(f.initial,f.queues,[]);assert(paths.length>0);assert(Math.min(...paths.map(p=>p.length))>=2);
   const branches=new Set(paths.map(p=>p[0].join(',')));assert(branches.size>=2&&branches.size<first.length);
+ }
+});
+
+test('C24 expanded pair has two substantially different legal witnesses, with new shape and line quota',()=>{
+ const alternatives={'C24-1:04':[[0,3],[1,23],[2,13],[2,3],[0,20]],'C24-1:05':[[1,27],[0,0],[2,2],[0,18],[1,3],[2,4],[2,30]]};
+ for(const [key,moves] of Object.entries(alternatives)){
+ const f=fixture(key),r=replay(key,moves.flatMap(([p,i])=>[{type:'select',p},{type:'place',i}]));
+ assert.equal(r.result.success,true);assert(r.totalRows+r.totalCols>=f.quota);
  }
 });
