@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2116,
-      "fileCount": 3590,
-      "bytes": 354942511,
+      "logicalCount": 2117,
+      "fileCount": 3591,
+      "bytes": 355285305,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 17,
-      "residencePanoramaDerivedBytes": 4957116
+      "residencePanoramaDerivedFileCount": 18,
+      "residencePanoramaDerivedBytes": 5299910
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2255,
-      "fileCount": 3730,
-      "bytes": 398966793
+      "logicalCount": 2256,
+      "fileCount": 3731,
+      "bytes": 399309587
     }
   },
   "items": [
@@ -144759,6 +144759,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "夕照木屋露台、藤編吊椅、陶瓦與鮮花、木地板及屋頂城市景均保留，側向花架與天花木梁連續自然。"
+      }
+    },
+    {
+      "id": "residence-17-pano",
+      "type": "residence-panorama",
+      "name": "舟腹家・環景衍生",
+      "path": "assets/residences/17-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 342794,
+      "sha256": "1df1bb644583a6cd6cf60d6308513ab74fd0a0de3600a92cb6dc814e6546b4fb",
+      "derivedFrom": "residence-17",
+      "originalSha256": "858147b24ca3735f85687f48b820a1dba7546fccc238e111fee3509f4494c242",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/17.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "藍色拱形船艙、厚木梁、書櫃床榻、吊燈與臨水窗保留；側視新增同類木作家具，上仰放射狀拱梁完整。"
       }
     }
   ],
