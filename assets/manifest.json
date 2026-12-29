@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2045,
-      "fileCount": 3519,
-      "bytes": 323638787,
+      "logicalCount": 2048,
+      "fileCount": 3522,
+      "bytes": 325164801,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 66,
-      "panoramaDerivedBytes": 32371626
+      "panoramaDerivedFileCount": 69,
+      "panoramaDerivedBytes": 33897640
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2184,
-      "fileCount": 3659,
-      "bytes": 367663069
+      "logicalCount": 2187,
+      "fileCount": 3662,
+      "bytes": 369189083
     }
   },
   "items": [
@@ -142414,6 +142414,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/29/README.md",
         "note": "鹽白平原、木架及右側棚架、紅岩山脈及原藍天維持；左右地貌接續，上仰雲紋稍有球面變形，視覺仍完整可用。"
+      }
+    },
+    {
+      "id": "bg-12-01-pano",
+      "type": "background-panorama",
+      "name": "蝴蝶結市場・環景衍生",
+      "path": "assets/backgrounds/12/12-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 643744,
+      "sha256": "daf29db1df6b64ffe53e2ac581b8079e317af79aa4944739ff0e0cd4e3f4d7a8",
+      "derivedFrom": "bg-12-01",
+      "originalSha256": "c7371830205f115c08dfe01fc68c0424a777566ca852ddf470d803d443f129b1",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/12/12-01.webp",
+        "report": "assets/backgrounds/12/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/12/README.md",
+        "note": "巨型蝴蝶結藤蔓、林間吊橋、樹屋與攤棚、峽谷垂直地貌保留；左右及仰角樹冠、藤蔓橋自然連續。"
+      }
+    },
+    {
+      "id": "bg-12-02-pano",
+      "type": "background-panorama",
+      "name": "倒掛森林下・環景衍生",
+      "path": "assets/backgrounds/12/12-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 478570,
+      "sha256": "8bb0cdaa76495980abf679e60922b5a9cc4e3d6a41208b968dd299df740f24f0",
+      "derivedFrom": "bg-12-02",
+      "originalSha256": "645dc09dd228517279c1ca123549c5f69d6b27c3e31b19c314ffe46de379a052",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/12/12-02.webp",
+        "report": "assets/backgrounds/12/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/12/README.md",
+        "note": "倒懸白根樹島、下垂花葉及白石平台保留；上仰空中根系有效完整，寬角石平台稍有弧曲，無明顯缺損。"
+      }
+    },
+    {
+      "id": "bg-12-03-pano",
+      "type": "background-panorama",
+      "name": "倒栽原・爆莢坡・環景衍生",
+      "path": "assets/backgrounds/12/12-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 403700,
+      "sha256": "c4e0f78d4e05b344d1c77c4fb9e4072047b1f0fd58f86c95cf4043794cfa1924",
+      "derivedFrom": "bg-12-03",
+      "originalSha256": "6e967b9bfcfe10bdbdb7caa661867318f23caef13d96a70848dbe5f3bbbdfb42",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/12/12-03.webp",
+        "report": "assets/backgrounds/12/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/12/README.md",
+        "note": "白色無葉金芽樹、紅褐花苞、土徑及橙霞保留；兩側丘陵合理銜接，上仰霞光連續自然。"
       }
     }
   ],
