@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2018,
-      "fileCount": 3492,
-      "bytes": 310271975,
+      "logicalCount": 2021,
+      "fileCount": 3495,
+      "bytes": 311912155,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 39,
-      "panoramaDerivedBytes": 19004814
+      "panoramaDerivedFileCount": 42,
+      "panoramaDerivedBytes": 20644994
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2157,
-      "fileCount": 3632,
-      "bytes": 354296257
+      "logicalCount": 2160,
+      "fileCount": 3635,
+      "bytes": 355936437
     }
   },
   "items": [
@@ -141523,6 +141523,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/17/README.md",
         "note": "銀葉大樹、苔石圓形研習空間、木桌坐墊、清溪白花均保留，左右林徑溪流及頭頂銀葉連續；B為角密度限制與少量構圖偏移。"
+      }
+    },
+    {
+      "id": "bg-38-01-pano",
+      "type": "background-panorama",
+      "name": "伸臂赤峽・環景衍生",
+      "path": "assets/backgrounds/38/38-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 572740,
+      "sha256": "b3240134c3689a25586ffb7b43d03f77746cd4efefe22fa242ba0f34f2093b8d",
+      "derivedFrom": "bg-38-01",
+      "originalSha256": "91e30edb5226c4b021fea1e09e3822194624bdb662c1d6d01be02bfeb0541872",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/38/38-01.webp",
+        "report": "assets/backgrounds/38/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/38/README.md",
+        "note": "峽谷紅色針狀礫片、武術臺、青河流與東方殿簷保持，左右仰視保留獨特岩片。"
+      }
+    },
+    {
+      "id": "bg-38-02-pano",
+      "type": "background-panorama",
+      "name": "搭手半步・環景衍生",
+      "path": "assets/backgrounds/38/38-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 527748,
+      "sha256": "9464db73af409f8addec5a607bd5af52a2f40bdf41c7675e1254f0592e9a8d28",
+      "derivedFrom": "bg-38-02",
+      "originalSha256": "0ae77e5a04a0eec5f4829fa35670b6120742aab3cdd2f9c0e96c69e547bfaca4",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/38/38-02.webp",
+        "report": "assets/backgrounds/38/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/38/README.md",
+        "note": "南美式梯形紅土建築、幾何飾帶、中央石拱與梯道保留，仰視紅岩及藍天自然。"
+      }
+    },
+    {
+      "id": "bg-38-03-pano",
+      "type": "background-panorama",
+      "name": "金扇岸・環景衍生",
+      "path": "assets/backgrounds/38/38-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 539692,
+      "sha256": "f5a8a3fcc482bd70a15bda8fc1438f77b0e1340d096806cec7d71b0bce07187f",
+      "derivedFrom": "bg-38-03",
+      "originalSha256": "33cef4877f2aca4337831d154e88d752ab7976504671f71193a7c412e70b63e1",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/38/38-03.webp",
+        "report": "assets/backgrounds/38/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/38/README.md",
+        "note": "晚霞湖面、圓石桌、木椅及原木欄架保持，林木與湖岸自然延伸，斜角無破圖。"
       }
     }
   ],

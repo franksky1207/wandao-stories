@@ -98,3 +98,15 @@ Original high-quality, refined semi-realistic hand-painted fantasy landscape, fu
 第1次（first，UTC 2026-12-26T00:47:36+00:00 → 2026-12-26T00:49:02+00:00）：
 
 > Reconstruct the supplied exact square refined semi-realistic fantasy game environment into a radically different cliff-dwelling civilization while maintaining the open street at eye level, the cliff's huge striated warm red wall, SAME sweeping long stone arch supports spanning the pedestrian street, genuine passable tunnel, integrated gentle ramp ABOVE and narrow true masonry staircase alongside; staggered houses on elevated terraces have actual doors accessible from stairs or level landings, use real stone supports (no floating). Keep the quiet warm golden afternoon and clear broad foreground game interaction space, cliff foliage, depth. New cultural vernacular: red-sandstone highland houses sculpted with thick earthen walls, deep trapezoid recessed entrance niches and straight broad stone lintels, low parapets over FLAT stepped terrace roofs, protruding thick angular sandstone buttresses and adobe accents with small geometric ochre-and-turquoise masonry inlays, occasional long woven horizontal band, narrow angular recessed openings cut deeply into stony facades (not timber grid windows or tiled upturned eaves). Houses should distinctively be slope-supported, integrate with massive real cliff and step/half-step walking teaching function, not generic desert bazaars, no domes or minarets, no European castle, no East Asian roof, no stone carving excess. Keep the central long open arch, true multiple usable stair, ramp and landings, grounded retaining walls, simple stalls at edges only if fixed structure; foreground path unobstructed. High detail same project painterly semi-realistic fantasy style, no people, signage, legible text, UI, magical effect or fog covering spatial structure. Native 1:1 full square.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|伸臂赤峽|[38-01-pano.webp](38-01-pano.webp)|1|1774×887|572,740|B|峽谷紅色針狀礫片、武術臺、青河流與東方殿簷保持，左右仰視保留獨特岩片。|
+|搭手半步|[38-02-pano.webp](38-02-pano.webp)|1|1774×887|527,748|B|南美式梯形紅土建築、幾何飾帶、中央石拱與梯道保留，仰視紅岩及藍天自然。|
+|金扇岸|[38-03-pano.webp](38-03-pano.webp)|1|1774×887|539,692|B|晚霞湖面、圓石桌、木椅及原木欄架保持，林木與湖岸自然延伸，斜角無破圖。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,640,180 bytes。等待全校統一外審及使用者實玩。
