@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2039,
-      "fileCount": 3513,
-      "bytes": 320814713,
+      "logicalCount": 2042,
+      "fileCount": 3516,
+      "bytes": 322270745,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 60,
-      "panoramaDerivedBytes": 29547552
+      "panoramaDerivedFileCount": 63,
+      "panoramaDerivedBytes": 31003584
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2178,
-      "fileCount": 3653,
-      "bytes": 364838995
+      "logicalCount": 2181,
+      "fileCount": 3656,
+      "bytes": 366295027
     }
   },
   "items": [
@@ -142216,6 +142216,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/18/README.md",
         "note": "巨匙狀遠岩、碗形白岩坑湖、銅紅遮簷與石巷、夕陽完整保留；相連的側巷屋舍及天空無缺。B為角密度與少量構圖偏移。"
+      }
+    },
+    {
+      "id": "bg-26-01-pano",
+      "type": "background-panorama",
+      "name": "萬階鯨岸・環景衍生",
+      "path": "assets/backgrounds/26/26-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 369620,
+      "sha256": "cdab2c24494901afa4630217f533289748e5388554ee8cf0be6eb6455b781512",
+      "derivedFrom": "bg-26-01",
+      "originalSha256": "72f90c3554a768f061ce999f6fd1fe5762f804180772bb6e0083ef9185e987bb",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/26/26-01.webp",
+        "report": "assets/backgrounds/26/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/26/README.md",
+        "note": "階岩湖岸、近左棚及紅色長欄、晚霞映水在中心保留；兩側切至岩棚與寬湖，仰角有原生岩崖自然遮擋及暖天空。五硬角無黑縫重複；中心角度與石紋略重繪，B。"
+      }
+    },
+    {
+      "id": "bg-26-02-pano",
+      "type": "background-panorama",
+      "name": "八腳手套坊・環景衍生",
+      "path": "assets/backgrounds/26/26-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 566620,
+      "sha256": "2833f0667457cffda466d7ff45bc21fefa47913fdfae3bfb98d09f3ce7b279a8",
+      "derivedFrom": "bg-26-02",
+      "originalSha256": "2604c8207a3bb401180984abd05eae1aeb1ed8e27253d732c2a11e75a426fbbb",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/26/26-02.webp",
+        "report": "assets/backgrounds/26/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/26/README.md",
+        "note": "原紫瓦白屋、手套狀石凸件、左櫥窗與右拱橋原材質保留，左右90街巷/橋廊不同，上60及兩組合角為連續瓦屋頂、樹冠天空，無黑邊或浮物。中心窗牆細節略變，B。"
+      }
+    },
+    {
+      "id": "bg-26-03-pano",
+      "type": "background-panorama",
+      "name": "半窟坡・七十二碟雨岸・環景衍生",
+      "path": "assets/backgrounds/26/26-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 519792,
+      "sha256": "a0b030e1117c3d38b707208f29d7693974180458336037b9ef2c713231bf75dc",
+      "derivedFrom": "bg-26-03",
+      "originalSha256": "f233bad50cdd70b97effce1c46e2bf4b9258e9188494970f5dab021c51d1c07a",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/26/26-03.webp",
+        "report": "assets/backgrounds/26/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/26/README.md",
+        "note": "原暖黃半窗水碟、主前盆、右青湖與植栽保留，左岸樹根與碟坡、右開湖、仰角樹冠天空均有效，無黑角重複地標；廣角中心細節較軟，B。"
       }
     }
   ],
