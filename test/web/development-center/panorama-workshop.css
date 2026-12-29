@@ -29,3 +29,8 @@
 @media(max-width:680px){.pano-scene-position{font-size:11px}}
 
 .pano-category{display:flex;gap:6px;flex-basis:100%;grid-column:1/-1}.pano-category>.pano-btn{min-height:32px;font-size:12px;padding:5px 9px}
+
+.res-pano-original,.res-pano-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.res-pano-canvas{touch-action:none;cursor:grab;z-index:1}.res-pano-canvas[hidden]{display:none!important}
+.res-pano-person{position:absolute;z-index:2;pointer-events:none;left:0;width:100%;bottom:7%;height:58%;object-fit:contain}
+.res-pano-field{display:grid;gap:3px;min-width:0;color:var(--pano-gold);font-size:12px}.res-pano-field select{width:100%;margin:0}

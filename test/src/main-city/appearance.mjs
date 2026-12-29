@@ -5,7 +5,7 @@ export function buildAppearanceCatalogue(residenceIndex,outfitIndex){
  const themes=new Map(outfitIndex.themes.map(t=>[t.id,t]));
  const residence=residenceIndex.residences.map(v=>{
   const free=v.id==='residence-00';
-  return {id:v.id,name:v.name,path:v.path,tier:free?0:v.tier,order:String(v.number).padStart(2,'0'),free,price:free?0:20000*2**(v.tier-1),description:free?'學園免費提供的初始私人宿舍・永久可用':'第'+v.tier+'階住宅・無購買前置'};
+  return {id:v.id,name:v.name,path:v.path,panorama:v.panorama??null,tier:free?0:v.tier,order:String(v.number).padStart(2,'0'),free,price:free?0:20000*2**(v.tier-1),description:free?'學園免費提供的初始私人宿舍・永久可用':'第'+v.tier+'階住宅・無購買前置'};
  }).sort((a,b)=>a.order.localeCompare(b.order));
  const outfit=outfitIndex.outfits.filter(v=>v.view==='front').map(v=>{
   const t=themes.get(v.themeId),free=v.free===true||!t;
@@ -55,7 +55,8 @@ export function createDisplayImageCache({assetURL,imageFactory=()=>new Image(),l
   row.promise=new Promise((resolve,reject)=>{
    image.onload=async()=>{try{if(typeof image.decode==='function')await image.decode();row.ready=true;resolve(image)}catch(e){errors++;if(entries.get(path)===row)entries.delete(path);reject(e)}};
    image.onerror=()=>{errors++;if(entries.get(path)===row)entries.delete(path);reject(Error('圖片載入失敗：'+path))};
-   image.src=assetURL(path);
+   if(path.endsWith("-pano.webp"))image.crossOrigin="anonymous";
+  image.src=assetURL(path);
   });
   entries.set(path,row);trim();return row.promise;
  }

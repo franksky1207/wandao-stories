@@ -158,3 +158,12 @@
  .city-stage:has(.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]):not([hidden])){height:clamp(250px,78dvh,530px)}
  .city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([hidden]){position:fixed;inset:0;padding:10px max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left));background:#081b22ed}
 }
+
+/* Residential backgrounds reuse the same sphere shader and camera; the avatar
+   is a separate non-interactive fixed layer, never rotated with the background. */
+.city-home-panorama{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;z-index:1}
+.city-home-panorama[hidden],.city-home-pano-controls[hidden]{display:none!important}
+.city-home-person{z-index:2;pointer-events:none}
+.city-home-pano-controls{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.city-home-pano-controls .city-btn{min-height:32px;font-size:12px;padding:4px 8px}
+.city-home-pano-status{font-size:11px;color:#e2d0a4;flex-basis:100%}
