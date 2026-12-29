@@ -82,7 +82,7 @@ const extendedRoutes={
   art:{id:'school-gallery',title:'美術資料館',load:()=>import('./gallery.mjs').then(m=>m.createGallery)},
   contest:{id:'contest-workshop',title:'校內競賽測試',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)},
   interaction:{id:'interaction-workshop',title:'關卡玩法工作室',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
-  city:{id:'main-city-workshop',title:'主城原型',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
+  city:{id:'main-city-workshop',title:'主城本體試玩',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
 };
 let extension=null,extensionRoute='',extensionToken=0;
 function stopExtension(){

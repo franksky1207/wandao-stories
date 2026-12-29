@@ -1,14 +1,49 @@
-// Native source pixel coordinates; hand traced on 1152 × 768 inspection previews.
-const s=4/3;
-const point=([x,y])=>({x:Math.round(x*s),y:Math.round(y*s)});
+// Formal stage-4 map. Coordinates are native source pixels traced from the adopted
+// art; the prototype radial and mixed files remain historical evidence only.
+const point=([x,y])=>({x,y});
 const polygon=p=>p.map(point);
-const doors=(list)=>list.map(([id,label,icon,x,y])=>({id,label,icon,...point([x,y])}));
-const tiles=id=>Array.from({length:6},(_,i)=>({path:`assets/main-city/maps/${id}-${i%3}-${Math.floor(i/3)}.webp`,x:(i%3)*512,y:Math.floor(i/3)*512,w:512,h:512}));
-const make=(id,label,view,layout,start,walkable,obstacles,entries)=>({id,label,view,layout,width:1536,height:1024,background:`assets/main-city/maps/${id}.webp`,tiles:tiles(id),start:point(start),walkable:walkable.map(polygon),obstacles:obstacles.map(polygon),doors:doors(entries)});
-export const MAPS=[
- make('radial','萬道廣場・中央放射','斜俯視融合','中央放射・開闊',[576,365],
-  [[[237,312],[285,260],[391,211],[456,203],[557,201],[595,201],[700,214],[767,203],[823,226],[890,269],[958,299],[909,326],[913,358],[937,409],[924,440],[873,475],[832,500],[795,563],[805,599],[890,625],[948,630],[947,657],[860,670],[791,660],[701,653],[675,661],[451,661],[434,650],[344,658],[293,667],[238,650],[271,614],[317,590],[356,551],[332,519],[289,497],[252,463],[242,432],[207,433],[207,400],[235,392]]],
-  [],
-  [['activity','活動總廳','🏛',576,230],['library','資料館','📚',310,278],['workshop','工坊','⚒',760,237],['contest','競賽館','🏆',918,301],['battle','校外對戰','⚔',222,418],['arcade','遊藝館','🎮',915,403],['shop','外觀商店','🛍',284,636],['residence','住宅','🏠',886,640]])
-];
+const doors=list=>list.map(([id,label,icon,x,y])=>({id,label,icon,x,y}));
+const tiles=Array.from({length:6},(_,i)=>({path:`assets/main-city/maps/radial-formal-${i%3}-${Math.floor(i/3)}.webp`,x:(i%3)*512,y:Math.floor(i/3)*512,w:512,h:512}));
+export const MAPS=[{
+ id:'radial',label:'萬道廣場・中央放射',view:'正式斜俯視',layout:'中央放射・開闊',
+ width:1536,height:1024,background:'assets/main-city/maps/radial-formal.webp',tiles,
+ start:{x:768,y:490},
+ // Single visible paved polygon traces each approach; garden beds, fountains,
+ // building foundations, stairs and foreground balustrade are natural boundaries.
+ walkable:[polygon([
+ [350,292],[420,286],[445,311],[474,304],[527,286],[549,267],[611,277],[685,268],
+ [724,257],[738,242],[796,242],[812,261],[895,271],[932,272],[971,260],[1006,276],
+ [1030,274],[1054,266],[1107,266],[1110,287],[1089,313],[1094,341],[1133,363],[1166,397],
+ [1195,412],[1220,410],[1265,401],[1296,392],[1366,400],[1369,430],[1308,442],[1251,453],
+ [1229,444],[1210,461],[1199,477],[1172,497],[1150,534],[1148,553],[1160,568],[1202,579],
+ [1234,584],[1254,581],[1310,582],[1320,608],[1302,612],[1262,611],[1220,611],[1180,610],
+ [1150,620],[1116,635],[1082,661],[1056,683],[1028,706],[1000,726],[1009,766],[1035,814],
+ [1066,841],[1106,850],[1165,839],[1196,820],[1203,807],[1258,812],[1267,834],[1244,853],
+ [1208,872],[1168,890],[1120,907],[1080,906],[1022,883],[978,865],[949,869],[901,886],
+ [633,886],[592,877],[562,862],[525,854],[474,883],[431,893],[389,887],[340,875],[267,862],
+ [256,838],[271,820],[315,819],[353,832],[414,843],[468,845],[490,826],[524,776],[501,757],
+ [478,741],[455,715],[424,684],[400,665],[355,623],[325,607],[281,601],[232,585],[180,575],[151,572],
+ [143,552],[153,536],[200,536],[226,541],[256,548],[296,553],[301,533],[305,491],[315,455],
+ [339,411],[366,383],[393,356],[433,338],[403,322],[365,313]
+ ])],
+ obstacles:[],
+ doors:doors([
+ ['activity','活動總廳','🏛',768,266],
+ ['library','資料館','📚',382,303],
+ ['workshop','工坊','⚒',1076,286],
+ ['contest','競賽館','🏆',1330,414],
+ ['battle','校外對戰','⚔',174,552],
+ ['arcade','遊藝館','🎮',1264,596],
+ ['shop','外觀商店','🛍',292,837],
+ ['residence','住宅','🏠',1226,826]
+ ]),
+ // Measured local detail anchors from the adopted artwork. Water ellipses are
+ // inside visible pools; lamps are in lit windows/lanterns, not on walkable ground.
+ environment:{
+  water:[{x:117,y:629,rx:53,ry:23},{x:307,y:348,rx:47,ry:14},{x:1146,y:342,rx:31,ry:10},{x:1437,y:600,rx:39,ry:14},{x:1414,y:914,rx:40,ry:15}],
+  flags:[{x:1300,y:181,w:33,h:11},{x:1346,y:166,w:34,h:11},{x:1392,y:177,w:31,h:10},{x:1435,y:192,w:29,h:10}],
+  lamps:[{x:638,y:198,r:10},{x:899,y:198,r:10},{x:991,y:232,r:9},{x:1162,y:245,r:10},{x:54,y:532,r:10},{x:279,y:476,r:10},{x:1220,y:538,r:11},{x:1331,y:553,r:11},{x:253,y:778,r:9},{x:346,y:787,r:9},{x:1173,y:749,r:10},{x:1282,y:764,r:10},{x:1430,y:799,r:10}],
+  foliage:[{x:550,y:200,rx:36,ry:16},{x:215,y:272,rx:32,ry:18},{x:358,y:652,rx:32,ry:18},{x:1101,y:712,rx:38,ry:16},{x:1356,y:786,rx:36,ry:17},{x:1505,y:661,rx:25,ry:18}]
+ }
+}];
 export default MAPS;

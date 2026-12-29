@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "34b302f507a6c72c2db3c6d3aa3368186c7e4351",
+  "sourceCommit": "ccd9c86946558b0daa7768d3b639558fce95c3c5",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/34b302f507a6c72c2db3c6d3aa3368186c7e4351/",
-  "generatedAt": "2026-12-29T13:00:15.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/ccd9c86946558b0daa7768d3b639558fce95c3c5/",
+  "generatedAt": "2026-12-29T13:42:00.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -81,9 +81,9 @@
     "sourceArtFiles": 378,
     "sourceArtBytes": 20806953,
     "gallery": {
-      "logical": 1968,
-      "files": 3412,
-      "existingFiles": 3034,
+      "logical": 1979,
+      "files": 3453,
+      "existingFiles": 3075,
       "contestFiles": 378,
       "counts": {
         "scene": {
@@ -97,8 +97,8 @@
           "label": "學院 NPC"
         },
         "residence": {
-          "logical": 40,
-          "files": 40,
+          "logical": 41,
+          "files": 41,
           "label": "住宅背景"
         },
         "player": {
@@ -145,6 +145,21 @@
           "logical": 20,
           "files": 20,
           "label": "校外戰鬥背景"
+        },
+        "city-map": {
+          "logical": 1,
+          "files": 1,
+          "label": "主城地圖"
+        },
+        "city-hall": {
+          "logical": 7,
+          "files": 7,
+          "label": "主城館內場景"
+        },
+        "city-character": {
+          "logical": 2,
+          "files": 32,
+          "label": "主城Q版動畫"
         },
         "battle-effect": {
           "logical": 402,
@@ -224,9 +239,11 @@
   "city": {
     "maps": 1,
     "characters": 2,
-    "images": 39,
-    "bytes": 3437030,
-    "scope": "隔離主城原型，候選未裁決"
+    "halls": 7,
+    "residences": 41,
+    "images": 46,
+    "bytes": 6946798,
+    "scope": "第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段"
   },
   "files": [
     {
@@ -246,8 +263,8 @@
     },
     {
       "path": "assets/gallery-index.json",
-      "bytes": 884472,
-      "sha256": "8cdd776bde339bf00f13becebdb98560971812042da0abe2938df8f5e9a349ea"
+      "bytes": 892189,
+      "sha256": "d993b08d20f9a2e3a01101e17840ceda4a6e4d2d58307ab84ecaa978e9a094ee"
     },
     {
       "path": "assets/main-city/characters/female-down-0.webp",
@@ -410,39 +427,79 @@
       "sha256": "7cecf0e60c038307f38364f7a2defb6a7e99fc8313ad1c23af9e091239feef75"
     },
     {
-      "path": "assets/main-city/maps/radial-0-0.webp",
-      "bytes": 429434,
-      "sha256": "3ecd54f1fdf2d6f07ba9e33412cd8e138d90479a45a44a260673b8cff269bd02"
+      "path": "assets/main-city/halls/activity.webp",
+      "bytes": 502518,
+      "sha256": "7ac20f6af36cba4c069b85f59379c4149d09795cdac697ba9304edbe9a64eead"
     },
     {
-      "path": "assets/main-city/maps/radial-0-1.webp",
-      "bytes": 425016,
-      "sha256": "7f8c2219d63332b0522538d74294f7b52f5f7a8c534514dc1ef4f06b7eab46d0"
+      "path": "assets/main-city/halls/arcade.webp",
+      "bytes": 574172,
+      "sha256": "05033b5ad4cd4f575c8695468673890e6dfc232d5149824c0890223ffa583fda"
     },
     {
-      "path": "assets/main-city/maps/radial-1-0.webp",
-      "bytes": 373344,
-      "sha256": "3b8506f7cab6d02d0ae27e581536fc7b56895a4d25faa01e02eacb7f54c6e57a"
+      "path": "assets/main-city/halls/battle.webp",
+      "bytes": 411012,
+      "sha256": "bf4cf05a674095140de7bd9105e32482902ecd4eaf78a2d8835a902f80aa9511"
     },
     {
-      "path": "assets/main-city/maps/radial-1-1.webp",
-      "bytes": 319990,
-      "sha256": "b5e42dca8e2431e208a9ff7e57f9336645141bac8504637a1808c746003a5a64"
+      "path": "assets/main-city/halls/contest.webp",
+      "bytes": 471436,
+      "sha256": "1ade428cea86e54fa67cbf35acd424cae8932def33d36fd465a3b3d9283f7f55"
     },
     {
-      "path": "assets/main-city/maps/radial-2-0.webp",
-      "bytes": 411868,
-      "sha256": "7cb4a9bc66c13b0e24b771d3a1a72e118140c37853075d1177f69b38755d9aaa"
+      "path": "assets/main-city/halls/library.webp",
+      "bytes": 626786,
+      "sha256": "7e56054c483168a21c9eb6a9f26f7277e87be45789a5e123ada6582c4fed5f33"
     },
     {
-      "path": "assets/main-city/maps/radial-2-1.webp",
-      "bytes": 423438,
-      "sha256": "8d0613ec4464a0bf0ff9dc9aede73680f3dbba4263a5e1116e9363f1a3b3d0f6"
+      "path": "assets/main-city/halls/shop.webp",
+      "bytes": 579494,
+      "sha256": "8e3fe1eaaf873714896f0968238e08bc84cd6f2ae4553ccb1ab966bf214f74c5"
     },
     {
-      "path": "assets/main-city/maps/radial.webp",
-      "bytes": 878504,
-      "sha256": "07ae4844e5639d0b9c3dbfefc0bd45a0828b47b2435399c99b09b1352e6c0751"
+      "path": "assets/main-city/halls/workshop.webp",
+      "bytes": 644186,
+      "sha256": "6583e23be0706c0ae89cff88a20d766dc281d150cabf9690c6dc8d1179ac5bf5"
+    },
+    {
+      "path": "assets/main-city/index.json",
+      "bytes": 12663,
+      "sha256": "c9b650e2cbed8108bc02df3970abf61874e5fd3dc1117c6f9702a6718cd1169e"
+    },
+    {
+      "path": "assets/main-city/maps/radial-formal-0-0.webp",
+      "bytes": 400186,
+      "sha256": "893cc04a6c2742abea5fda13966b9dd0b12e5f3063cbb2fc447c3e5661acd051"
+    },
+    {
+      "path": "assets/main-city/maps/radial-formal-0-1.webp",
+      "bytes": 403872,
+      "sha256": "1379ff6c18709a8526a4c7e5aaf8bf92974b1cc8b6f296cd815c59565dfa0cae"
+    },
+    {
+      "path": "assets/main-city/maps/radial-formal-1-0.webp",
+      "bytes": 365674,
+      "sha256": "30ba17e0381da4b4cc3a709ffba72688a886b73f0c99d78e478d6d05f7f3d19e"
+    },
+    {
+      "path": "assets/main-city/maps/radial-formal-1-1.webp",
+      "bytes": 315616,
+      "sha256": "c8abb4483e96e101ae1cc201b4004c6700d934c547cf011627e33025e39a6e32"
+    },
+    {
+      "path": "assets/main-city/maps/radial-formal-2-0.webp",
+      "bytes": 404632,
+      "sha256": "0f35f7ade1d7374f2387384cfc08acae5f9b3cb0f88372fa25b603f82f58bb01"
+    },
+    {
+      "path": "assets/main-city/maps/radial-formal-2-1.webp",
+      "bytes": 412276,
+      "sha256": "ce95d2ccd1090d5a50b2c13aa9c08dadd2864344aa3e2c81841571051cd25d27"
+    },
+    {
+      "path": "assets/main-city/maps/radial-formal.webp",
+      "bytes": 659502,
+      "sha256": "7e41770bba6d33c071abfbf9b6bd840015ab65d2f25ad672fb037b836cf90d11"
     },
     {
       "path": "assets/music/music-index.json",
@@ -466,8 +523,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 5462,
-      "sha256": "dd3ba673279eefb63f9c5b1dcacfd016a773d3035755b40ff5127f82edaa4da8"
+      "bytes": 5904,
+      "sha256": "cd22261c06fc3b0893f90046ce447c4916e9968a63c922f3b51a3ba600b8d437"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -975,19 +1032,24 @@
       "sha256": "cebaba312475ec5bd41bd8b5a9608b8a6b8097ce39008d4c26b0015a0e79da7e"
     },
     {
+      "path": "src/main-city/appearance.mjs",
+      "bytes": 5222,
+      "sha256": "024adcd963fd3e5d7c55cf70ce7d6299d22c9cb83fa10d67660e047f5fe59721"
+    },
+    {
       "path": "src/main-city/characters.mjs",
       "bytes": 3366,
       "sha256": "0fa25bfe3e22c555022f7e535b690ea32251b0ce1ff0339dc4b25bed3c68bcae"
     },
     {
       "path": "src/main-city/environment.mjs",
-      "bytes": 15392,
-      "sha256": "50dd4f118c64a89560ae2796dd6d32a4899de297ee46f830d402d1115b9dd636"
+      "bytes": 17339,
+      "sha256": "53807a8d9f4af88f847456e4f757eb2b504e7522e6f7cda55951624ece037833"
     },
     {
       "path": "src/main-city/maps.mjs",
-      "bytes": 1606,
-      "sha256": "25276a29ca0555cfee96cbb48a3a52378bf831058d081c504fca2cd7169c7fa3"
+      "bytes": 3375,
+      "sha256": "185accfad0a16aa4e11e29256dc93ace7001f8fce26f979e06adaa59a23419a0"
     },
     {
       "path": "src/main-city/movement.mjs",
@@ -996,8 +1058,8 @@
     },
     {
       "path": "src/main-city/prototype.mjs",
-      "bytes": 16985,
-      "sha256": "afe7008fe9d3d26f2d09a9888578371c2f7d6c05d82fc15bcb9881fd3f817090"
+      "bytes": 17027,
+      "sha256": "6b3034d4b65c9bb3d18f6d7a6c663f44115b647d2e2096144e866aae648f7db6"
     },
     {
       "path": "src/main-city/sprite-bank.mjs",
@@ -1006,13 +1068,13 @@
     },
     {
       "path": "src/main-city/ui.mjs",
-      "bytes": 22439,
-      "sha256": "e9acadb87e3d0e34729d1ff91db1fc0f2f00d47372e4d854489898e75ae196dc"
+      "bytes": 27561,
+      "sha256": "acc328e42df00b70f2bc41140291d470831fbfa26de0c3f195473f7b49c4c277"
     },
     {
       "path": "web/development-center/app.mjs",
-      "bytes": 8957,
-      "sha256": "f4d7cabcf36eb3281ead63ca5f66e16cb4ab864bd19837ef7a8013a628429d9d"
+      "bytes": 8963,
+      "sha256": "5906083ef65d860dff33d61749d6bc06339072d5e4234dd4e8604cc4a3cd9814"
     },
     {
       "path": "web/development-center/audio-workshop.css",
@@ -1066,8 +1128,8 @@
     },
     {
       "path": "web/development-center/gallery.mjs",
-      "bytes": 12916,
-      "sha256": "fec78e3ca72de20e238240c50c067688ff91513821d271e2788124e762704023"
+      "bytes": 12983,
+      "sha256": "2dda7c6827a567a8c7320d51a2630ace651c83805be6f775ba279aad066fc785"
     },
     {
       "path": "web/development-center/horde-profiles.mjs",
@@ -1076,8 +1138,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 11181,
-      "sha256": "6b2e63e66db238d96d7af114575a74f5d53d241135e5e6f0829782dd6d9fb0b1"
+      "bytes": 11203,
+      "sha256": "fef8105054d0d84ea7b242481ef85f853a5dcbd67c4a3169caf29712692d182a"
     },
     {
       "path": "web/development-center/interaction-assembly.css",
@@ -1131,8 +1193,8 @@
     },
     {
       "path": "web/development-center/main-city.css",
-      "bytes": 10812,
-      "sha256": "d9ac4113697e13bac9c5a28ecaa7e93b2a0efc84f4353976ff8adbfc43206314"
+      "bytes": 17979,
+      "sha256": "9309c592fbe7cda9a3c6461c6647ec4501fd4cafd1032a9372e5ba119c24b9bb"
     },
     {
       "path": "web/development-center/prototype.mjs",
@@ -1141,8 +1203,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 5462,
-      "sha256": "dd3ba673279eefb63f9c5b1dcacfd016a773d3035755b40ff5127f82edaa4da8"
+      "bytes": 5904,
+      "sha256": "cd22261c06fc3b0893f90046ce447c4916e9968a63c922f3b51a3ba600b8d437"
     },
     {
       "path": "web/development-center/studio.css",
@@ -1182,8 +1244,8 @@
       }
     },
     "formalManifest": {
-      "files": 3552,
-      "bytes": 330390953,
+      "files": 3593,
+      "bytes": 335291443,
       "pathMembership": "all records checked against exact git commit; publication dependencies byte-verified; unrelated sparse-checkout originals not downloaded"
     },
     "formalEffects": {
@@ -1196,9 +1258,9 @@
     },
     "pinnedDigest": "ee6f1a2156a5e071b89b1a65ccbe7aed5d337d7bc195b70906b23dbe77826b36",
     "schoolGallery": {
-      "logical": 1968,
-      "files": 3412,
-      "existingFiles": 3034,
+      "logical": 1979,
+      "files": 3453,
+      "existingFiles": 3075,
       "contestFiles": 378
     }
   }

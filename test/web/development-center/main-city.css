@@ -80,3 +80,81 @@
 .city-home-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .city-home-person{position:absolute;width:100%;height:58%;left:0;bottom:7%;object-fit:contain}
 @media(max-width:540px){.city-appearance-view{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:6px}.city-appearance-image{height:min(180px,36dvh)}.city-appearance-summary .city-btn{padding:6px}}
+/* Stage 4: full square hall scene, layered navigation and shared preview.
+   Horizontal = natural square at left; narrow portrait = complete art first. */
+.city-feature-card{width:min(900px,100%);padding:12px}
+.city-feature-card .city-dialog-header{position:sticky;top:0;z-index:3;background:#1b343bfa;border-radius:8px;padding:4px 0 8px}
+.city-feature-back{display:flex;flex-wrap:wrap;justify-content:end;gap:6px}
+.city-feature-back .city-btn{font-size:12px;padding:6px 9px;min-height:40px}
+.city-feature-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:12px;align-items:start;min-width:0}
+.city-feature-scene{min-width:0;display:grid;gap:5px;align-content:start}
+.city-scene-imagebox{position:relative;aspect-ratio:1;width:100%;max-width:100%;overflow:hidden;border:1px solid #baa57777;border-radius:10px;background:#19323b}
+.city-hall-background{width:100%;height:100%;display:block;object-fit:contain}
+.city-scene-imagebox .city-home-preview{width:100%;height:100%;border-radius:0}
+.city-scene-caption{font-size:12px;line-height:1.4;color:#e2d0a4;margin:0}
+.city-scene-loading{font-size:12px;color:#ffe4a4;margin:0}
+.city-feature-right{display:grid;gap:8px;min-width:0;align-content:start}
+.city-feature-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:7px}
+.city-feature-entry{display:grid;gap:4px;align-content:start;min-width:0;padding:6px;border:1px solid #bca87c40;border-radius:10px;background:#152c35}
+.city-feature-entry button{width:100%;min-height:42px;white-space:normal;font-size:13px}
+.city-feature-entry small{font-size:11px;line-height:1.35;color:#d4c9ae;text-align:center}
+.city-contest-week{grid-column:1/-1;margin:0;color:#ffeca8;font-size:13px;line-height:1.5}
+.city-feature-gender{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
+.city-feature-gender button{min-height:36px;padding:5px 12px}
+.city-feature-gender button[aria-pressed=true]{opacity:1}
+.city-feature-gender[hidden],.city-feature-tabs[hidden],.city-feature-detail[hidden],.city-scene-loading[hidden]{display:none!important}
+.city-feature-detail{padding:9px;min-width:0}
+.city-appearance-view{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.city-appearance-filter select[aria-label="跳至外觀"]{grid-column:1/-1;text-overflow:ellipsis}
+.city-appearance-thumbs .city-btn{min-height:54px}
+@media(max-width:540px){
+ .city-feature-card{padding:8px}
+ .city-feature-layout{grid-template-columns:minmax(0,1fr);gap:7px}
+ .city-feature-scene{max-width:min(100%,330px);width:100%;justify-self:center}
+ .city-feature-card .city-dialog-header strong{font-size:14px}
+ .city-feature-back .city-btn{min-height:36px;padding:5px 7px}
+ .city-feature-entry{padding:4px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .city-feature-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px}
+ .city-feature-scene{max-width:min(100%,240px);justify-self:center;width:100%}
+ .city-feature-card .city-dialog-header{padding:0 0 5px}
+ .city-feature-back .city-btn{min-height:34px}
+}
+
+/* Appearance catalogue: keep the entire live scene anchored while browsing.
+   Only the control column scrolls; the dialog/header cannot slide over the art.
+   On portrait, the preview remains above a scrollable catalogue. */
+.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-card{height:100%;overflow:hidden}
+.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-dialog-header{position:static;flex:none}
+.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-layout{flex:1 1 0;min-height:0;overflow:hidden;container-type:size}
+.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-right{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:3px}
+.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-scene{width:100%;max-width:min(100%,calc(69dvh - 140px));max-width:min(100%,calc(100cqh - 38px));justify-self:center}
+.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-card>small{flex:none;margin:0}
+@media(max-width:540px) and (orientation:portrait){
+ .city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-layout{grid-template-rows:auto minmax(0,1fr)}
+ .city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-scene{max-width:min(100%,clamp(156px,28dvh,245px));max-width:min(100%,clamp(156px,52cqh,245px))}
+ .city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-right{min-height:0}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-scene{max-width:min(100%,calc(78dvh - 115px));max-width:min(100%,calc(100cqh - 38px))}
+}
+/* Give both panels a practical viewport budget on phones. The isolation notice
+   already appears inside the catalogue; avoid a second fixed footer there. */
+@media(max-width:540px) and (orientation:portrait){
+ .city-stage:has(.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]):not([hidden])){height:clamp(350px,72dvh,680px)}
+ .city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-card>small{display:none}
+ .city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-scene{max-width:min(100%,clamp(178px,45cqh,235px))}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .city-stage:has(.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]):not([hidden])){height:clamp(250px,88dvh,530px)}
+ .city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]) .city-feature-card>small{display:none}
+}
+/* In a short landscape viewport, the studio's own sticky navigation and page
+   scroll must not obscure the appearance modal. Keep both catalogue pages in
+   the same viewport layer, without resizing the underlying stage on entry. */
+@media(max-height:550px) and (orientation:landscape){
+ .city-stage:has(.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([hidden])){z-index:60}
+ .city-stage:has(.city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([data-city-page="hall"]):not([hidden])){height:clamp(250px,78dvh,530px)}
+ .city-feature-overlay:is([data-city-hall="residence"],[data-city-hall="shop"]):not([hidden]){position:fixed;inset:0;padding:10px max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left));background:#081b22ed}
+}

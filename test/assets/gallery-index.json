@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "policy": "僅正式來源索引投影；影格逐張檢閱。競賽素材等待本次外部複核與使用者裁決；派生遮罩與正式繪圖單元分計。",
+  "policy": "僅正式來源索引投影；影格逐張檢閱。主城正式素材並入索引，已結案之既有素材照原權威承接；派生遮罩與正式繪圖單元分計。",
   "statistics": {
-    "logical": 1968,
-    "files": 3412,
-    "existingFiles": 3034,
+    "logical": 1979,
+    "files": 3453,
+    "existingFiles": 3075,
     "contestFiles": 378,
     "counts": {
       "scene": {
@@ -18,8 +18,8 @@
         "label": "學院 NPC"
       },
       "residence": {
-        "logical": 40,
-        "files": 40,
+        "logical": 41,
+        "files": 41,
         "label": "住宅背景"
       },
       "player": {
@@ -66,6 +66,21 @@
         "logical": 20,
         "files": 20,
         "label": "校外戰鬥背景"
+      },
+      "city-map": {
+        "logical": 1,
+        "files": 1,
+        "label": "主城地圖"
+      },
+      "city-hall": {
+        "logical": 7,
+        "files": 7,
+        "label": "主城館內場景"
+      },
+      "city-character": {
+        "logical": 2,
+        "files": 32,
+        "label": "主城Q版動畫"
       },
       "battle-effect": {
         "logical": 402,
@@ -3032,6 +3047,19 @@
           "path": "assets/characters/40/40-02.webp",
           "width": 1024,
           "height": 1569
+        }
+      ]
+    },
+    {
+      "id": "residence-00",
+      "kind": "residence",
+      "name": "晨窗學舍",
+      "usage": "免費初始住宅",
+      "frames": [
+        {
+          "path": "assets/residences/00.webp",
+          "width": 1254,
+          "height": 1254
         }
       ]
     },
@@ -17984,6 +18012,288 @@
           "path": "assets/battle/backgrounds/20.webp",
           "width": 1254,
           "height": 1254
+        }
+      ]
+    },
+    {
+      "id": "city-map-radial",
+      "kind": "city-map",
+      "name": "萬道廣場・中央放射",
+      "usage": "正式主城場景",
+      "frames": [
+        {
+          "path": "assets/main-city/maps/radial-formal.webp",
+          "width": 1536,
+          "height": 1024
+        }
+      ]
+    },
+    {
+      "id": "city-hall-activity",
+      "kind": "city-hall",
+      "name": "活動總廳",
+      "usage": "正式主城場景",
+      "frames": [
+        {
+          "path": "assets/main-city/halls/activity.webp",
+          "width": 1254,
+          "height": 1254
+        }
+      ]
+    },
+    {
+      "id": "city-hall-workshop",
+      "kind": "city-hall",
+      "name": "工坊",
+      "usage": "正式主城場景",
+      "frames": [
+        {
+          "path": "assets/main-city/halls/workshop.webp",
+          "width": 1254,
+          "height": 1254
+        }
+      ]
+    },
+    {
+      "id": "city-hall-battle",
+      "kind": "city-hall",
+      "name": "校外門",
+      "usage": "正式主城場景",
+      "frames": [
+        {
+          "path": "assets/main-city/halls/battle.webp",
+          "width": 1254,
+          "height": 1254
+        }
+      ]
+    },
+    {
+      "id": "city-hall-contest",
+      "kind": "city-hall",
+      "name": "競賽館",
+      "usage": "正式主城場景",
+      "frames": [
+        {
+          "path": "assets/main-city/halls/contest.webp",
+          "width": 1254,
+          "height": 1254
+        }
+      ]
+    },
+    {
+      "id": "city-hall-shop",
+      "kind": "city-hall",
+      "name": "外觀商店",
+      "usage": "正式主城場景",
+      "frames": [
+        {
+          "path": "assets/main-city/halls/shop.webp",
+          "width": 1254,
+          "height": 1254
+        }
+      ]
+    },
+    {
+      "id": "city-hall-library",
+      "kind": "city-hall",
+      "name": "資料館",
+      "usage": "正式主城場景",
+      "frames": [
+        {
+          "path": "assets/main-city/halls/library.webp",
+          "width": 1254,
+          "height": 1254
+        }
+      ]
+    },
+    {
+      "id": "city-hall-arcade",
+      "kind": "city-hall",
+      "name": "遊藝館",
+      "usage": "正式主城場景",
+      "frames": [
+        {
+          "path": "assets/main-city/halls/arcade.webp",
+          "width": 1254,
+          "height": 1254
+        }
+      ]
+    },
+    {
+      "id": "city-character-male",
+      "kind": "city-character",
+      "name": "男主城Q版四面",
+      "gender": "male",
+      "usage": "四面動畫影格",
+      "frames": [
+        {
+          "path": "assets/main-city/characters/male-down-0.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-down-1.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-down-2.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-down-3.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-up-0.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-up-1.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-up-2.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-up-3.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-left-0.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-left-1.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-left-2.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-left-3.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-right-0.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-right-1.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-right-2.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/male-right-3.webp",
+          "width": 128,
+          "height": 128
+        }
+      ]
+    },
+    {
+      "id": "city-character-female",
+      "kind": "city-character",
+      "name": "女主城Q版四面",
+      "gender": "female",
+      "usage": "四面動畫影格",
+      "frames": [
+        {
+          "path": "assets/main-city/characters/female-down-0.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-down-1.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-down-2.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-down-3.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-up-0.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-up-1.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-up-2.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-up-3.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-left-0.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-left-1.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-left-2.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-left-3.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-right-0.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-right-1.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-right-2.webp",
+          "width": 128,
+          "height": 128
+        },
+        {
+          "path": "assets/main-city/characters/female-right-3.webp",
+          "width": 128,
+          "height": 128
         }
       ]
     },

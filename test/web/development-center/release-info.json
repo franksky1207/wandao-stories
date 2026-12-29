@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "34b302f507a6c72c2db3c6d3aa3368186c7e4351",
+  "sourceCommit": "ccd9c86946558b0daa7768d3b639558fce95c3c5",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/34b302f507a6c72c2db3c6d3aa3368186c7e4351/",
-  "generatedAt": "2026-12-29T13:00:15.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/ccd9c86946558b0daa7768d3b639558fce95c3c5/",
+  "generatedAt": "2026-12-29T13:42:00.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -81,9 +81,9 @@
     "sourceArtFiles": 378,
     "sourceArtBytes": 20806953,
     "gallery": {
-      "logical": 1968,
-      "files": 3412,
-      "existingFiles": 3034,
+      "logical": 1979,
+      "files": 3453,
+      "existingFiles": 3075,
       "contestFiles": 378,
       "counts": {
         "scene": {
@@ -97,8 +97,8 @@
           "label": "學院 NPC"
         },
         "residence": {
-          "logical": 40,
-          "files": 40,
+          "logical": 41,
+          "files": 41,
           "label": "住宅背景"
         },
         "player": {
@@ -145,6 +145,21 @@
           "logical": 20,
           "files": 20,
           "label": "校外戰鬥背景"
+        },
+        "city-map": {
+          "logical": 1,
+          "files": 1,
+          "label": "主城地圖"
+        },
+        "city-hall": {
+          "logical": 7,
+          "files": 7,
+          "label": "主城館內場景"
+        },
+        "city-character": {
+          "logical": 2,
+          "files": 32,
+          "label": "主城Q版動畫"
         },
         "battle-effect": {
           "logical": 402,
@@ -224,8 +239,10 @@
   "city": {
     "maps": 1,
     "characters": 2,
-    "images": 39,
-    "bytes": 3437030,
-    "scope": "隔離主城原型，候選未裁決"
+    "halls": 7,
+    "residences": 41,
+    "images": 46,
+    "bytes": 6946798,
+    "scope": "第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段"
   }
 }
