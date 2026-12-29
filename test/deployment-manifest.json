@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "52f86bbe46d136422fa8ba01085faef97632b379",
+  "sourceCommit": "7a1949f787d547e70eecc3dfb42ace83a5addf61",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/52f86bbe46d136422fa8ba01085faef97632b379/",
-  "generatedAt": "2026-12-29T14:05:52.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/7a1949f787d547e70eecc3dfb42ace83a5addf61/",
+  "generatedAt": "2026-12-29T14:53:15.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -81,10 +81,11 @@
     "sourceArtFiles": 378,
     "sourceArtBytes": 20806953,
     "gallery": {
-      "logical": 1979,
-      "files": 3453,
+      "logical": 1982,
+      "files": 3456,
       "existingFiles": 3075,
       "contestFiles": 378,
+      "panoramaFiles": 3,
       "counts": {
         "scene": {
           "logical": 120,
@@ -205,6 +206,11 @@
           "logical": 36,
           "files": 36,
           "label": "競賽物件"
+        },
+        "scene-panorama": {
+          "logical": 3,
+          "files": 3,
+          "label": "學院環景衍生"
         }
       }
     },
@@ -245,7 +251,35 @@
     "bytes": 6946798,
     "scope": "第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段"
   },
+  "panorama": {
+    "mathScenes": 3,
+    "bytes": 1444822,
+    "cameraYaw": [
+      -90,
+      90
+    ],
+    "cameraPitch": [
+      0,
+      60
+    ],
+    "assetCoverage": {
+      "yaw": [
+        -180,
+        180
+      ],
+      "pitch": [
+        -90,
+        90
+      ]
+    },
+    "scope": "第1階段衍生資源與隔離故事呈現原型；原120景完整保留、其餘117未施工；衍生和原圖皆按需以實際 main SHA 載入"
+  },
   "files": [
+    {
+      "path": "assets/backgrounds/scene-index.json",
+      "bytes": 28823,
+      "sha256": "ace57a9b259a3bc8ea40eda6d5a71d65f51509029288a9dc54ee8191853301ce"
+    },
     {
       "path": "assets/battle/battle-index.json",
       "bytes": 310345,
@@ -263,8 +297,8 @@
     },
     {
       "path": "assets/gallery-index.json",
-      "bytes": 892189,
-      "sha256": "d993b08d20f9a2e3a01101e17840ceda4a6e4d2d58307ab84ecaa978e9a094ee"
+      "bytes": 893528,
+      "sha256": "6dc76df9845a3c2a5d706555079616ca2f70e1cc6b95332c3a7f005bf0a1b7e7"
     },
     {
       "path": "assets/main-city/characters/female-down-0.webp",
@@ -523,8 +557,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 5904,
-      "sha256": "c35d2dfa5cb55011c3caebcd4ed8804ffa8cdb2437a46ffed2e6554e5d741bcb"
+      "bytes": 6502,
+      "sha256": "a79f5168474e46008d88a7a985f37507bee3ccc5b2844befeaa780821f4df154"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -1072,9 +1106,24 @@
       "sha256": "17fec3454fa8e345f23322b8017dacbb53d3d187efbc78625109ea62f8cba020"
     },
     {
+      "path": "src/panorama/sphere.mjs",
+      "bytes": 4122,
+      "sha256": "9a0608e9703c0c348f1609fb309136ff8c05d143ba3e2ce8aced1bce9f928645"
+    },
+    {
+      "path": "src/panorama/story-preview.mjs",
+      "bytes": 1338,
+      "sha256": "67b0c281c4e045a61554f15b44ca6bbea04ab1fa9ad01f9e913ab440280abfde"
+    },
+    {
+      "path": "src/panorama/warp-renderer.mjs",
+      "bytes": 6976,
+      "sha256": "3df7ac697751d8b99dd68e6a7a3cb536685f5fc31cb09daf0590b14aaab00e41"
+    },
+    {
       "path": "web/development-center/app.mjs",
-      "bytes": 8963,
-      "sha256": "5906083ef65d860dff33d61749d6bc06339072d5e4234dd4e8604cc4a3cd9814"
+      "bytes": 9184,
+      "sha256": "8332dfb0ffd57221dacb54f8bfc357006bbe702ff05960526e88e189a11059e5"
     },
     {
       "path": "web/development-center/audio-workshop.css",
@@ -1128,8 +1177,8 @@
     },
     {
       "path": "web/development-center/gallery.mjs",
-      "bytes": 12983,
-      "sha256": "2dda7c6827a567a8c7320d51a2630ace651c83805be6f775ba279aad066fc785"
+      "bytes": 13086,
+      "sha256": "6e873e5ce41789c6f9cec4122b903f17917c326c359a9b5ca675911235398c41"
     },
     {
       "path": "web/development-center/horde-profiles.mjs",
@@ -1138,8 +1187,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 11203,
-      "sha256": "fef8105054d0d84ea7b242481ef85f853a5dcbd67c4a3169caf29712692d182a"
+      "bytes": 11962,
+      "sha256": "82362330ce6c322e6fad04b53c0dd9e3bb5dd2e96f55817371bfae1da9d9fa59"
     },
     {
       "path": "web/development-center/interaction-assembly.css",
@@ -1197,14 +1246,24 @@
       "sha256": "9309c592fbe7cda9a3c6461c6647ec4501fd4cafd1032a9372e5ba119c24b9bb"
     },
     {
+      "path": "web/development-center/panorama-workshop.css",
+      "bytes": 5390,
+      "sha256": "a11aecdf43e4da15f81e16dc29546b24ca73e4a122ac7d1618bf2cbf269b5aa4"
+    },
+    {
+      "path": "web/development-center/panorama-workshop.mjs",
+      "bytes": 16425,
+      "sha256": "686e2e36c31666a226c9c15f7502082a39181d6f26a3062a05f4d98b2584c4f4"
+    },
+    {
       "path": "web/development-center/prototype.mjs",
       "bytes": 1665,
       "sha256": "f10330043e8e2d57e843713b6cee3854c0e06c9574623896ce728d117cef954e"
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 5904,
-      "sha256": "c35d2dfa5cb55011c3caebcd4ed8804ffa8cdb2437a46ffed2e6554e5d741bcb"
+      "bytes": 6502,
+      "sha256": "a79f5168474e46008d88a7a985f37507bee3ccc5b2844befeaa780821f4df154"
     },
     {
       "path": "web/development-center/studio.css",
@@ -1244,8 +1303,8 @@
       }
     },
     "formalManifest": {
-      "files": 3593,
-      "bytes": 335291443,
+      "files": 3596,
+      "bytes": 336736265,
       "pathMembership": "all records checked against exact git commit; publication dependencies byte-verified; unrelated sparse-checkout originals not downloaded"
     },
     "formalEffects": {
@@ -1258,10 +1317,11 @@
     },
     "pinnedDigest": "ee6f1a2156a5e071b89b1a65ccbe7aed5d337d7bc195b70906b23dbe77826b36",
     "schoolGallery": {
-      "logical": 1979,
-      "files": 3453,
+      "logical": 1982,
+      "files": 3456,
       "existingFiles": 3075,
-      "contestFiles": 378
+      "contestFiles": 378,
+      "panoramaFiles": 3
     }
   }
 }

@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "52f86bbe46d136422fa8ba01085faef97632b379",
+  "sourceCommit": "7a1949f787d547e70eecc3dfb42ace83a5addf61",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/52f86bbe46d136422fa8ba01085faef97632b379/",
-  "generatedAt": "2026-12-29T14:05:52.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/7a1949f787d547e70eecc3dfb42ace83a5addf61/",
+  "generatedAt": "2026-12-29T14:53:15.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -81,10 +81,11 @@
     "sourceArtFiles": 378,
     "sourceArtBytes": 20806953,
     "gallery": {
-      "logical": 1979,
-      "files": 3453,
+      "logical": 1982,
+      "files": 3456,
       "existingFiles": 3075,
       "contestFiles": 378,
+      "panoramaFiles": 3,
       "counts": {
         "scene": {
           "logical": 120,
@@ -205,6 +206,11 @@
           "logical": 36,
           "files": 36,
           "label": "競賽物件"
+        },
+        "scene-panorama": {
+          "logical": 3,
+          "files": 3,
+          "label": "學院環景衍生"
         }
       }
     },
@@ -244,5 +250,28 @@
     "images": 46,
     "bytes": 6946798,
     "scope": "第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段"
+  },
+  "panorama": {
+    "mathScenes": 3,
+    "bytes": 1444822,
+    "cameraYaw": [
+      -90,
+      90
+    ],
+    "cameraPitch": [
+      0,
+      60
+    ],
+    "assetCoverage": {
+      "yaw": [
+        -180,
+        180
+      ],
+      "pitch": [
+        -90,
+        90
+      ]
+    },
+    "scope": "第1階段衍生資源與隔離故事呈現原型；原120景完整保留、其餘117未施工；衍生和原圖皆按需以實際 main SHA 載入"
   }
 }

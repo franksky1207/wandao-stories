@@ -2,10 +2,11 @@
   "schemaVersion": 1,
   "policy": "僅正式來源索引投影；影格逐張檢閱。主城正式素材並入索引，已結案之既有素材照原權威承接；派生遮罩與正式繪圖單元分計。",
   "statistics": {
-    "logical": 1979,
-    "files": 3453,
+    "logical": 1982,
+    "files": 3456,
     "existingFiles": 3075,
     "contestFiles": 378,
+    "panoramaFiles": 3,
     "counts": {
       "scene": {
         "logical": 120,
@@ -126,6 +127,11 @@
         "logical": 36,
         "files": 36,
         "label": "競賽物件"
+      },
+      "scene-panorama": {
+        "logical": 3,
+        "files": 3,
+        "label": "學院環景衍生"
       }
     }
   },
@@ -37161,6 +37167,54 @@
           "path": "assets/contest/masks/opp-m-06-skin.png",
           "width": 400,
           "height": 532
+        }
+      ]
+    },
+    {
+      "id": "bg-01-01-pano",
+      "kind": "scene-panorama",
+      "name": "空王廣場・環景衍生",
+      "academy": "01",
+      "academyName": "數學學院",
+      "usage": "原場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/backgrounds/01/01-01-pano.webp",
+          "width": 1774,
+          "height": 887
+        }
+      ]
+    },
+    {
+      "id": "bg-01-02-pano",
+      "kind": "scene-panorama",
+      "name": "立證萬物館・環景衍生",
+      "academy": "01",
+      "academyName": "數學學院",
+      "usage": "原場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/backgrounds/01/01-02-pano.webp",
+          "width": 1774,
+          "height": 887
+        }
+      ]
+    },
+    {
+      "id": "bg-01-03-pano",
+      "kind": "scene-panorama",
+      "name": "白結草海・環景衍生",
+      "academy": "01",
+      "academyName": "數學學院",
+      "usage": "原場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/backgrounds/01/01-03-pano.webp",
+          "width": 1774,
+          "height": 887
         }
       ]
     }

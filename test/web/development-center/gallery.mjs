@@ -3,7 +3,7 @@
 const PAGE_SIZE=24;
 const genderLabel={male:'男',female:'女'};
 const byKindGroup={
-  'city-map':'主城','city-hall':'主城','city-character':'主城',scene:'學院與住宅',npc:'學院與住宅',residence:'學院與住宅',player:'玩家造型',outfit:'玩家造型',
+  'city-map':'主城','city-hall':'主城','city-character':'主城',scene:'學院與住宅','scene-panorama':'學院與住宅',npc:'學院與住宅',residence:'學院與住宅',player:'玩家造型',outfit:'玩家造型',
   'skill-icon':'技能／道具／獎盃','item-icon':'技能／道具／獎盃','trophy-icon':'技能／道具／獎盃',
   'battle-player':'校外對戰','battle-enemy':'校外對戰','battle-boss':'校外對戰','battle-background':'校外對戰','battle-effect':'校外對戰'
 };
@@ -62,7 +62,7 @@ export async function createGallery({container,repoBase,assetBase,releaseInfo}){
   function showFrame(){
     if(!modalAsset)return;modalFrame=clamp(modalFrame,0,modalAsset.frames.length-1);
     const f=modalAsset.frames[modalFrame];big.src=assetURL(f.path);big.alt=modalAsset.name+' 影格 '+(modalFrame+1);
-    modalInfo.textContent=[modalAsset.id,label(modalAsset),f.width+' × '+f.height,modalAsset.derived?'派生遮罩，不計獨立繪圖':null,modalAsset.kind==='contest-mask'?null:modalAsset.pose].filter(Boolean).join(' ・ ');
+    modalInfo.textContent=[modalAsset.id,label(modalAsset),f.width+' × '+f.height,modalAsset.kind==='scene-panorama'?'原景衍生，不計新場景':modalAsset.derived?'派生遮罩，不計獨立繪圖':null,modalAsset.kind==='contest-mask'?null:modalAsset.pose].filter(Boolean).join(' ・ ');
     frameRange.max=String(modalAsset.frames.length);frameRange.value=String(modalFrame+1);frameLabel.textContent=(modalFrame+1)+' / '+modalAsset.frames.length;before.disabled=modalFrame===0;after.disabled=modalFrame===modalAsset.frames.length-1;controls.hidden=modalAsset.frames.length<=1;
   }
   function openModal(asset,trigger){modalAsset=asset;modalFrame=0;modalTitle.textContent=asset.name;modalTrigger=trigger;showFrame();dialog.showModal();close.focus();}
