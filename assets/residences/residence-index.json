@@ -281,7 +281,43 @@
       "name": "青瓷月窗",
       "tier": 1,
       "path": "assets/residences/06.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-06"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-06",
+      "panorama": {
+        "path": "assets/residences/06-pano.webp",
+        "originalSha256": "1b51ad26f442588129f931ba941474bd4cece267ef42c1fe6897dc7654cf6996",
+        "width": 1774,
+        "height": 887,
+        "bytes": 134464,
+        "sha256": "a852e0476b8b62b4bcbe3ee027d2cc1d06fa78a3bc4e789f3bbae7c8053b8874",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": 0.0,
+        "centerPitch": 0.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-07",

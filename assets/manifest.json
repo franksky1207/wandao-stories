@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2105,
-      "fileCount": 3579,
-      "bytes": 351626863,
+      "logicalCount": 2106,
+      "fileCount": 3580,
+      "bytes": 351761327,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 6,
-      "residencePanoramaDerivedBytes": 1641468
+      "residencePanoramaDerivedFileCount": 7,
+      "residencePanoramaDerivedBytes": 1775932
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2244,
-      "fileCount": 3719,
-      "bytes": 395651145
+      "logicalCount": 2245,
+      "fileCount": 3720,
+      "bytes": 395785609
     }
   },
   "items": [
@@ -144396,6 +144396,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "紅陶灶台及彩陶、銅鍋、暖磚地與窗邊植物保留；新增左右廚物櫃與房門符合原室，仰視木梁和灶管不懸空。廣角板梁輕度彎曲。"
+      }
+    },
+    {
+      "id": "residence-06-pano",
+      "type": "residence-panorama",
+      "name": "青瓷月窗・環景衍生",
+      "path": "assets/residences/06-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 134464,
+      "sha256": "a852e0476b8b62b4bcbe3ee027d2cc1d06fa78a3bc4e789f3bbae7c8053b8874",
+      "derivedFrom": "residence-06",
+      "originalSha256": "1b51ad26f442588129f931ba941474bd4cece267ef42c1fe6897dc7654cf6996",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/06.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "保留湖藍圓窗、月景、天窗、單一內嵌床、藤櫃與淺綠方磚；各角度軟曲牆體連續，仰視雙類窗位置可辨；低光及表面細節較原方圖柔化。"
       }
     }
   ],
