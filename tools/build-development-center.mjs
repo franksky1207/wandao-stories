@@ -268,7 +268,7 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
     gallery:gallery.statistics,formalMusicTracks:6,policy:'六首競賽BGM已由使用者正式選定，集中正式音訊工作室；人物演出及配色已獲使用者及外部審查接受。既有戰鬥全部保留；所有素材從完整main SHA按需讀取。'};
   // No school art was decoded, copied, rejudged, or re-downloaded in order to
   // produce this public index. All old formal rows checked against exact Git tree.
-  deploymentAssetSummary.schoolGallery={logical:gallery.statistics.logical,files:gallery.statistics.files,existingFiles:gallery.statistics.existingFiles,contestFiles:gallery.statistics.contestFiles,panoramaFiles:gallery.statistics.panoramaFiles};
+  deploymentAssetSummary.schoolGallery={logical:gallery.statistics.logical,files:gallery.statistics.files,existingFiles:gallery.statistics.existingFiles,contestFiles:gallery.statistics.contestFiles,panoramaFiles:gallery.statistics.panoramaFiles,cityUIFiles:gallery.statistics.cityUIFiles};
  }
 
 }else{
@@ -285,21 +285,27 @@ if(codeFiles.has('src/main-city/prototype.mjs')){
  const {CHARACTERS}=await import(new URL('../src/main-city/characters.mjs',import.meta.url).href);
  const formalCityIndex=JSON.parse(await readFile(path.join(ROOT,'assets/main-city/index.json'),'utf8'));
  const refs=new Set(formalCityIndex.rows.flatMap(a=>a.frames?a.frames.map(f=>f.path):[a.path,...(a.panorama?[a.panorama.path]:[])]));
+ for(const item of formalCityIndex.uiAssets||[])refs.add(item.path);
  for(const m of MAPS){refs.add(m.background);for(const t of m.tiles||[])refs.add(t.path);}
  for(const c of Object.values(CHARACTERS))for(const d of Object.values(c.frames))for(const p of [...d.idle,...d.walk])refs.add(p);
  const tracked=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/main-city'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n'));
- const listed=new Map([...formalCityIndex.rows.flatMap(a=>(a.frames||[a,...(a.panorama?[a.panorama]:[])]).map(f=>[f.path,f])),...(formalCityIndex.derivedTiles||[]).map(f=>[f.path,f])]);
+ const listed=new Map([...formalCityIndex.rows.flatMap(a=>(a.frames||[a,...(a.panorama?[a.panorama]:[])]).map(f=>[f.path,f])),...(formalCityIndex.derivedTiles||[]).map(f=>[f.path,f]),...(formalCityIndex.uiAssets||[]).map(f=>[f.path,f])]);
  const initialResidence=JSON.parse(await readFile(path.join(ROOT,'assets/residences/residence-index.json'),'utf8')).residences.find(x=>x.id==='residence-00');
  if(!initialResidence?.free||initialResidence.tier!==null)throw Error('Free residence missing');
  const residenceBytes=await readFile(path.join(ROOT,initialResidence.path));
- const residenceAsset=JSON.parse(await readFile(path.join(ROOT,'assets/manifest.json'),'utf8')).items.find(x=>x.path===initialResidence.path);
+ const cityManifest=JSON.parse(await readFile(path.join(ROOT,'assets/manifest.json'),'utf8')).items;
+ const residenceAsset=cityManifest.find(x=>x.path===initialResidence.path);
+ const entryUI=(formalCityIndex.uiAssets||[]).filter(x=>x.kind==='city-entry-ui');
+ const bookUI=(formalCityIndex.uiAssets||[]).filter(x=>x.kind==='city-reader-ui');
+ if(entryUI.length!==18||bookUI.length<1||new Set(entryUI.map(x=>x.id)).size!==18)throw Error('City UI index must include 18 unique entry images and reader art');
+ for(const item of formalCityIndex.uiAssets){const m=cityManifest.find(x=>x.path===item.path&&x.id===item.id);if(!m||m.sha256!==item.sha256||m.bytes!==item.bytes||m.width!==item.width||m.height!==item.height)throw Error('City UI manifest mismatch '+item.path)}
  if(!residenceAsset||residenceAsset.sha256!==createHash('sha256').update(residenceBytes).digest('hex'))throw Error('Free residence SHA mismatch');
  let bytes=0;
  for(const rel of refs){if(typeof rel!=='string'||!/^assets\/main-city\/[A-Za-z0-9_./-]+\.(webp|png|jpg)$/.test(rel)||rel.includes('..')||!tracked.has(rel))throw Error('Untracked city prototype image '+rel);
    const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);const b=await readFile(dest);const rec=listed.get(rel);if(rec&&(rec.sha256!==createHash('sha256').update(b).digest('hex')||rec.bytes!==b.length))throw Error('Formal city image mismatch '+rel);bytes+=b.length;
  }
  await put('assets/main-city/index.json',formalCityIndex);
- cityReleaseSummary={maps:MAPS.length,characters:Object.keys(CHARACTERS).length,halls:7,residences:41,images:refs.size,bytes,scope:'第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段'};
+ cityReleaseSummary={maps:MAPS.length,characters:Object.keys(CHARACTERS).length,halls:7,residences:41,entryUI:entryUI.length,readerUI:bookUI.length,images:refs.size,bytes,scope:'第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段'};
 }
 // Panorama assets are related derivatives, not replacements of the 120 original
 // backgrounds or independent formal gallery artwork. Pin their source bytes.

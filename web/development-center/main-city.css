@@ -1,3 +1,4 @@
+@import url('./chronicle-reader.css');
 .city-ui{--city-ink:#fff9e5;--city-edge:#baa577;--city-panel:#142c34;--city-gold:#f6d591;display:grid;grid-template-columns:minmax(0,1fr) minmax(218px,275px);gap:12px;max-width:100%;color:var(--city-ink);font-family:inherit}
 .city-stage{isolation:isolate;position:relative;min-width:0;min-height:420px;height:clamp(420px,70vh,760px);height:clamp(420px,70dvh,760px);overflow:hidden;box-shadow:0 8px 24px #0007;border:1px solid #c6ae7b80;border-radius:15px;background:#1e4750}
 .city-canvas{width:100%;height:100%;display:block;touch-action:none;outline:none}
@@ -167,3 +168,72 @@
 .city-home-pano-controls{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .city-home-pano-controls .city-btn{min-height:32px;font-size:12px;padding:4px 8px}
 .city-home-pano-status{font-size:11px;color:#e2d0a4;flex-basis:100%}
+
+/* Unified eight-hall entry cards: square panorama stays independent of controls. */
+.city-feature-scene[hidden],.city-feature-right .city-note[hidden]{display:none!important}
+.city-feature-overlay[data-layout="content"] .city-feature-layout,.city-feature-overlay[data-layout="book"] .city-feature-layout{grid-template-columns:minmax(0,1fr)}
+.city-feature-overlay[data-layout="content"] .city-feature-detail{width:100%}
+.city-feature-overlay[data-layout="book"] .city-feature-card{width:min(1130px,100%);height:100%;overflow:hidden}
+.city-feature-overlay[data-layout="book"] .city-feature-layout,.city-feature-overlay[data-layout="book"] .city-feature-right{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.city-feature-overlay[data-layout="book"] .city-feature-detail{display:block;flex:1;min-height:0;overflow:hidden;padding:0;background:none;border:0;border-radius:0}
+.city-feature-overlay[data-layout="book"] .city-feature-card>small{display:none}
+.city-feature-overlay[data-city-page="hall"] .city-feature-tabs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;align-content:start}
+.city-feature-overlay[data-city-page="hall"] .city-feature-tabs[data-entry-count="1"]{grid-template-columns:minmax(0,180px);justify-content:center}
+.city-feature-overlay[data-city-hall="library"][data-city-page="hall"] .city-feature-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.city-feature-tabs .city-feature-entry{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;min-height:44px;text-align:center;white-space:normal;line-height:1.25;box-sizing:border-box;background:#152c3580;border:1px solid #bca87c40;transition:background .16s,transform .16s,border-color .16s}
+.city-feature-tabs .city-feature-entry:hover,.city-feature-tabs .city-feature-entry:focus-visible{background:#234952;border-color:#e9c67b}
+.city-feature-tabs .city-feature-entry:active{transform:scale(.97)}
+.city-entry-art{width:min(100%,112px);aspect-ratio:1;object-fit:contain;display:block;pointer-events:none}
+.city-entry-label{font-weight:600;font-size:clamp(11px,1.4vw,14px);color:#f7e8c5;pointer-events:none;overflow-wrap:anywhere}
+.city-fixture-label{font-size:12px!important;color:#f4d98e!important}
+.city-fixture-content{display:grid;gap:10px;min-width:0}
+.city-fixture-block{padding:9px;border:1px solid #bca87c55;border-radius:8px;display:grid;gap:8px}
+.city-fixture-select{display:grid;gap:4px;min-width:0;font-size:13px}
+.city-fixture-select select,.city-test-select{color:inherit;background:#1a3440;border:1px solid #cbb58180;border-radius:8px;padding:7px;max-width:100%;min-height:40px}
+.city-data-table{border-collapse:collapse;width:100%;font-size:clamp(11px,1.3vw,14px);table-layout:fixed}
+.city-data-table th,.city-data-table td{text-align:left;padding:7px 4px;border-bottom:1px solid #baa57755;overflow-wrap:anywhere}
+.city-data-table th{color:#f4d98e}
+.city-fixture-actions,.city-fixture-cards,.city-test-links{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.city-fixture-check{display:flex;align-items:center;gap:6px;min-height:40px}
+.city-fixture-ability{display:flex;align-items:center;gap:8px;min-width:0;padding:5px;background:#152c35;border-radius:8px;font-size:13px}
+.city-fixture-ability img{width:64px;height:64px;object-fit:contain;flex:none}
+.city-test-tools{font-size:12px;border-block-start:1px solid #bca87c55}
+.city-test-tools summary{padding:6px!important}
+.city-test-tools .city-btn,.city-fixture-content a{text-decoration:none;text-align:center;display:grid;place-items:center}
+@media(orientation:portrait){
+ .city-feature-overlay[data-city-page="hall"] .city-feature-layout{grid-template-columns:minmax(0,1fr)}
+ .city-feature-overlay[data-city-page="hall"] .city-feature-scene{width:100%;max-width:min(100%,420px);justify-self:center}
+ .city-feature-overlay[data-city-page="hall"] .city-feature-entry .city-entry-art{width:min(100%,92px)}
+ .city-feature-overlay[data-city-hall="library"][data-city-page="hall"] .city-feature-entry .city-entry-art{width:min(100%,76px)}
+ .city-feature-overlay[data-layout="book"]{padding:5px}
+}
+@media(max-width:320px) and (orientation:portrait){.city-feature-overlay[data-city-hall="library"][data-city-page="hall"] .city-feature-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:550px) and (orientation:landscape){
+ .city-feature-overlay[data-city-page="hall"] .city-feature-entry .city-entry-art{width:min(100%,72px)}
+ .city-feature-overlay[data-city-page="hall"] .city-feature-entry{padding:4px}
+ .city-feature-overlay[data-city-page="hall"] .city-feature-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+ .city-feature-overlay[data-layout="content"] .city-feature-layout,.city-feature-overlay[data-layout="book"] .city-feature-layout{grid-template-columns:minmax(0,1fr)}
+ .city-feature-overlay[data-layout="book"],.city-feature-overlay[data-layout="content"]{position:fixed;inset:0}
+ .city-stage:has(.city-feature-overlay:not([hidden])){z-index:60}
+}
+.city-fixture-trophy{width:100%;height:min(100px,24dvh);object-fit:contain}
+/* The reader uses a size container; explicitly stretch it across the flex
+   column so intrinsic containment cannot collapse the content to 0px. */
+.city-feature-overlay[data-layout="book"] .city-feature-layout,
+.city-feature-overlay[data-layout="book"] .city-feature-right{align-items:stretch;width:100%}
+.city-feature-overlay[data-layout="book"] .city-feature-detail{width:100%}
+/* Mobile first-layer modal uses the whole viewport, rather than the small
+   test-center stage beneath the navigation. Scene stays square and controls
+   remain outside; only genuine overflow scrolls inside the card. */
+@media(max-width:540px) and (orientation:portrait),(max-height:550px) and (orientation:landscape){
+ .city-feature-overlay[data-city-page="hall"]:not([hidden]){
+  position:fixed;inset:0;background:#081b22ed;
+  padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));
+ }
+ .city-stage:has(.city-feature-overlay[data-city-page="hall"]:not([hidden])){z-index:60}
+ .city-feature-overlay[data-city-page="hall"] .city-feature-card{max-height:100%;overflow-y:auto}
+}
+@media(max-width:540px) and (orientation:portrait){
+ .city-feature-overlay:not([hidden]){position:fixed;inset:0;background:#081b22ed;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
+ .city-stage:has(.city-feature-overlay:not([hidden])){z-index:60}
+}

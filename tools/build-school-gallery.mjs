@@ -11,7 +11,7 @@ const kindLabels={
   'skill-icon':'技能圖示','item-icon':'學院道具圖示','trophy-icon':'競賽獎盃圖示',
   'battle-player':'背面戰鬥造型','battle-enemy':'一般怪物','battle-boss':'魔王',
   'battle-background':'校外戰鬥背景','battle-effect':'戰鬥特效',
-  'city-map':'主城地圖','city-hall':'主城館內場景','city-hall-panorama':'主城館內環景衍生','city-character':'主城Q版動畫',
+  'city-map':'主城地圖','city-hall':'主城館內場景','city-hall-panorama':'主城館內環景衍生','city-entry-ui':'主城功能美工','city-reader-ui':'紀事錄書本美工','city-character':'主城Q版動畫',
   'contest-background':'競賽背景','contest-body':'競賽衣體姿勢','contest-head':'競賽頭部',
   'contest-hair':'競賽後髮','contest-accessory':'競賽配件','contest-prop':'競賽物件',
   'contest-beast':'競賽幻獸','contest-mask':'競賽配色遮罩'
@@ -96,9 +96,11 @@ export async function buildSchoolGallery({root,manifest,trackedAssets,contest=nu
   for(const a of residence.residences.filter(s=>s.panorama)){expect(manifestMap.has(a.panorama.path),'residence panorama not in formal manifest '+a.panorama.path);add({...a.panorama,id:a.id+'-pano'},'residence-panorama',{name:a.name+'・環景衍生',usage:'原住宅一對一衍生',derived:true});}
   for(const a of city.rows.filter(s=>s.kind==='city-hall'&&s.panorama)){expect(manifestMap.has(a.panorama.path),'hall panorama not in formal manifest '+a.panorama.path);add({...a.panorama,id:a.id+'-pano'},'city-hall-panorama',{name:a.name+'・環景衍生',usage:'原館內場景一對一衍生',derived:true});}
   const panoramaFiles=paths.size-oldPaths.size-contestFiles;
+  let cityUIFiles=0;
+  for(const a of city.uiAssets||[]){expect(['city-entry-ui','city-reader-ui'].includes(a.kind),'unknown city UI asset '+a.id);add(a,a.kind,{name:a.name,usage:a.kind==='city-entry-ui'?'八館共用入口':'書本閱讀原型'});cityUIFiles++;}
   const expectedArt=manifest.items.filter(m=>publicAssetPath(m.path));
   expect(expectedArt.every(m=>paths.has(m.path)),'formal art missing from source indexes: '+expectedArt.filter(m=>!paths.has(m.path)).slice(0,12).map(x=>x.path).join(', '));
   const counts={};for(const a of rows){const c=counts[a.kind]??={logical:0,files:0,label:kindLabels[a.kind]||a.kind};c.logical++;c.files+=a.frames.length;}
   return {schemaVersion:1,policy:'僅正式來源索引投影；影格逐張檢閱。主城正式素材並入索引，已結案之既有素材照原權威承接；派生遮罩與正式繪圖單元分計。',
-    statistics:{logical:rows.length,files:paths.size,existingFiles:oldPaths.size,contestFiles,panoramaFiles,counts},rows};
+    statistics:{logical:rows.length,files:paths.size,existingFiles:oldPaths.size,contestFiles,panoramaFiles,cityUIFiles,counts},rows};
 }

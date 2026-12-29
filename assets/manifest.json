@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2147,
-      "fileCount": 3621,
-      "bytes": 367313993,
+      "logicalCount": 2166,
+      "fileCount": 3640,
+      "bytes": 368988097,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -27,7 +27,11 @@
       "residencePanoramaDerivedFileCount": 41,
       "residencePanoramaDerivedBytes": 13217058,
       "cityHallPanoramaDerivedFileCount": 7,
-      "cityHallPanoramaDerivedBytes": 4111540
+      "cityHallPanoramaDerivedBytes": 4111540,
+      "cityEntryUiFiles": 18,
+      "cityEntryUiBytes": 1444612,
+      "cityReaderUiFiles": 1,
+      "cityReaderUiBytes": 229492
     },
     "music": {
       "logicalCount": 16,
@@ -56,9 +60,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2286,
-      "fileCount": 3761,
-      "bytes": 411338275
+      "logicalCount": 2305,
+      "fileCount": 3780,
+      "bytes": 413012379
     }
   },
   "items": [
@@ -145784,6 +145788,557 @@
         "decision": "adopt",
         "report": "assets/main-city/README.md",
         "note": "紫金穹頂、星儀、晶棋與投球臺辨識良好，近極點穹頂形變。"
+      }
+    },
+    {
+      "id": "city-entry-craft",
+      "name": "製作裝備",
+      "path": "assets/main-city/ui/entry/craft.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 66558,
+      "sha256": "5bff779f0aa1ae5db7b0afe836876591e8ff9cc74c4f981a3d587ff9a4f538be",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-1",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-wash",
+      "name": "洗煉",
+      "path": "assets/main-city/ui/entry/wash.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 89542,
+      "sha256": "617af020491ee147ee7aa32e394597863dc791b153b90ee6c28bcf104fc0d2ec",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-1",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-gear",
+      "name": "裝備管理",
+      "path": "assets/main-city/ui/entry/gear.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 98986,
+      "sha256": "1ccd22731076d76e6d543091da1a88c342f32a0369e022a546b85461d361d4f9",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-1",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-materials",
+      "name": "材料清冊",
+      "path": "assets/main-city/ui/entry/materials.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 95616,
+      "sha256": "717e3ad0c9cb8cc41e43a574a707c20b99f550c6811529faa36bc4b34da9d49a",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-1",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-battle",
+      "name": "校外挑戰",
+      "path": "assets/main-city/ui/entry/battle.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 74086,
+      "sha256": "df7816ea94cd61b2b56a8cd30298e31fe8d46342becafc47581944a7daf40497",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-2",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-contest",
+      "name": "本週競賽",
+      "path": "assets/main-city/ui/entry/contest.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 59138,
+      "sha256": "707fd02719ea01490f761c20f9b5f58107a0304d62ae63190898f2db89391864",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-2",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-trophy",
+      "name": "榮譽獎盃",
+      "path": "assets/main-city/ui/entry/trophy.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 87716,
+      "sha256": "73f8b79a8c02fca1af0709e8ae19d1882fb63cedd3e25f2505babd21b2ade78c",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-2",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-arcade",
+      "name": "挑戰遊戲",
+      "path": "assets/main-city/ui/entry/arcade.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 63100,
+      "sha256": "2092e8ebf3de921dd0c44d20106464289aa15dbbefef406e74eb74b58d4b6787",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-2",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-week",
+      "name": "開始下一週／繼續故事",
+      "path": "assets/main-city/ui/entry/week.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 70662,
+      "sha256": "7dd89ecb6676aaeeb19925ab43981f56f2a543876db99cd420daebd84c2360c7",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-3",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-academies",
+      "name": "學院一覽",
+      "path": "assets/main-city/ui/entry/academies.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 86472,
+      "sha256": "4ae182f75b7948f1dda22ca48d5a1459f715bd26d0dde41173a89a11a7060909",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-3",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-stories",
+      "name": "故事一覽",
+      "path": "assets/main-city/ui/entry/stories.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 80396,
+      "sha256": "c508468b9e54c33cf2cb489ba07f5b7c9bb9a95e8a32e526813d4c37c999d0e2",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-3",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-chronicle",
+      "name": "紀事錄",
+      "path": "assets/main-city/ui/entry/chronicle.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 86880,
+      "sha256": "90d50fd5d456ee6279490f48e497659310ce0d00b782520823fa340a6fcfd0bb",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-3",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-abilities",
+      "name": "個人能力",
+      "path": "assets/main-city/ui/entry/abilities.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 71068,
+      "sha256": "f8800ca1c7a3698e0872ae43def6f752f3ea8fe9190bbe457c7bf4b5d84b21d4",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-4",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-study",
+      "name": "研習總覽",
+      "path": "assets/main-city/ui/entry/study.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 92000,
+      "sha256": "82bd5514f6020408091468f3bdfb1a7fac1651b2cd76381efa8a1d633ca6042f",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-4",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-scenes",
+      "name": "學院場景圖鑑",
+      "path": "assets/main-city/ui/entry/scenes.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 58160,
+      "sha256": "8f86854992104a15c2bbaf36e545efc415604699e027eb5f5355cff95371c919",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-4",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-replay",
+      "name": "故事回顧",
+      "path": "assets/main-city/ui/entry/replay.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 69298,
+      "sha256": "fddc0d6af355a11d9e07d10915e7a13c769177f0f8193768af42b5c7e5a996f3",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-4",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-residence",
+      "name": "住宅（購買／更換共用）",
+      "path": "assets/main-city/ui/entry/residence.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 99442,
+      "sha256": "bb1b25e2941eba04c6ccecba08e6f794b5c2d11464375779e62c391a25ee6a9f",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-5",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-entry-outfit",
+      "name": "造型（購買／更換共用）",
+      "path": "assets/main-city/ui/entry/outfit.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 95492,
+      "sha256": "de46d77ac1963e06bb73256e16e43cf1e0403c6c7c6b5d046de0093200a71f68",
+      "type": "city-entry-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "entry-group-6",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "city-reader-book",
+      "name": "紀事錄・藍金厚書共用母材",
+      "path": "assets/main-city/ui/chronicle/book.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 229492,
+      "sha256": "5c4524bbe1027896a2dd1ff7fef2df4317323b1bcec66e5ff923f953d4387e1b",
+      "type": "city-reader-ui",
+      "format": "WebP",
+      "status": "internal_pass_pending_external_and_user",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "group": "reader-book",
+        "report": "assets/main-city/README.md"
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 95,
+        "method": 6,
+        "alpha_quality": 100,
+        "exact": true
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md"
       }
     }
   ],

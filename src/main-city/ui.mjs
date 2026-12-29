@@ -1,50 +1,46 @@
+import {createChronicleReader} from './chronicle-reader.mjs';
+import {renderCityFixture} from './fixture-pages.mjs';
 import {createSphereCanvasView} from '../panorama/sphere-view.mjs';
 import {createAppearanceStore,createDisplayImageCache,filterAppearanceRows} from './appearance.mjs';
 import {OFFICIAL_CONTESTS} from '../contest/authority.mjs';
 import {normalizeContestIndex,findBackground} from '../contest/presentation.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 const button=(text,fn)=>{const n=el('button','city-btn',text);n.type='button';n.addEventListener('click',fn);return n};
-const GROUPS={
- activity:{title:'活動總廳',symbol:'✦',desc:'每週正式活動仍須由玩家確認；踏入總廳不會開週。',items:[
- ['開始下一週','週末自由活動','先選活動，再正式確認。'],
- ['故事週','120條故事・40關','合法路線與關卡資格才可進場。'],
- ['研習週','十項研習數值','一週選一套六日研習方案。'],
- ['問答關','故事內 1,200 關','每題10秒、答對6題通過。'],
- ['挑戰關','故事內 2,400 關','需達成客觀必要目標。'],
- ['劇情關','故事內 1,200 關','依劇情完成邊界續接。']]},
+export const GROUPS={
+ activity:{title:'活動總廳',symbol:'✦',desc:'每週正式活動須由玩家確認；踏入總廳不會開週。',items:[
+ ['開始下一週','週日自由活動','先選活動，再正式確認。','week']]},
  workshop:{title:'工坊',symbol:'⚒',desc:'查看既有工坊與裝備資訊，不進行正式耗料或交易。',items:[
- ['製作裝備','示意：武器／防具／飾品','依合法技能階級及所需材料。'],
- ['洗煉','示意：詞綴與鎖定','保留既有交易及待選責任。'],
- ['裝備管理','穿戴、鎖定、分解','已裝備或鎖定的物品不可分解。'],
- ['材料清冊','11種材料','顯示持有及產量；不在主城採集。']]},
- battle:{title:'校外對戰門',symbol:'⚔',desc:'示意玩家尚未習得具傷害能力的主動技能。',items:[
- ['校外挑戰','第1／200關｜尚未開放','須習得至少一個具傷害能力主動技能。失敗免費重試。']]},
+ ['製作裝備','武器／防具／飾品','依合法技能階級及所需材料。','craft'],
+ ['洗煉','詞綴與鎖定','保留既有交易及待選責任。','wash'],
+ ['裝備管理','穿戴、鎖定、分解','已裝備或鎖定的物品不可分解。','gear'],
+ ['材料清冊','11種材料','顯示持有及產量；不在主城採集。','materials']]},
+ battle:{title:'校外門',symbol:'⚔',desc:'示意玩家尚未習得具傷害能力的主動技能。',items:[
+ ['校外挑戰','第1／200關｜尚未開放','須習得至少一個具傷害能力主動技能。失敗免費重試。','battle']]},
  contest:{title:'競賽館',symbol:'♜',desc:'當屆競賽、既有參賽資格及獎盃。',items:[
- ['本週競賽','示意：第1週・尚未參加','須達正式海選門檻，每屆一次。'],
- ['榮譽獎盃','最近獎盃／累計','只投影既有正式比賽結果。']]},
- shop:{title:'外觀商店',symbol:'♧',desc:'購買造型與住宅的入口。展示正式素材與既有研究定價，購買依正式金錢及解鎖條件；本階段不交易。',items:[
- ['造型商品','全部120款造型','男女對應正式立繪；一般及高階造型的購入條件沿用既有規格。'],
- ['住宅商品','全部40棟住宅','住宅無購買前置；購買不等於換裝或切換住宅。']]},
+ ['本週競賽','第1週・尚未參加','須達正式海選門檻，每屆一次。','contest'],
+ ['榮譽獎盃','最近獎盃／累計','只投影既有正式比賽結果。','trophy']]},
+ shop:{title:'外觀商店',symbol:'♧',desc:'展示正式素材及研究定價；本階段不交易。',items:[
+ ['購買住宅','40棟付費住宅','住宅無購買前置；購買不等於切換住宅。','residence'],
+ ['購買造型','120款造型','一般及高階造型購入條件沿用既有規格。','outfit']]},
  library:{title:'資料館',symbol:'▤',desc:'閱讀、圖鑑及週日故事回顧；不由資料館啟動正式新故事或研習。',items:[
- ['個人能力','技能、道具及門檻','依正式取得狀態顯示。'],
- ['研習總覽','十項研習資訊','讀取既有養成，不影響週次。'],
- ['學院一覽','40院資料','合法可見資訊，不揭露劇透。'],
- ['故事一覽','120條故事','僅查閱既有解鎖與進度。'],
- ['學院場景圖鑑','40院・120景','首次正式故事造訪永久解鎖；故事週暫停及週日免費環視。'],
- ['故事回顧','週日・已通關40關的故事','從第1關開始，每關可遊玩或跳過；不影響正式進度或收益。'],
- ['紀事錄','已解鎖篇章','未知內容不以提示暴露。']]},
- arcade:{title:'遊藝館',symbol:'◇',desc:'首次正式進入挑戰即永久解鎖；目前只示意入口。',items:[
- ['挑戰收藏','首次正式進入的具體挑戰','自由進入、離開、重玩，不重得故事資源。']]},
- residence:{title:'私人住宅',symbol:'⌂',desc:'目前住宅場景與完整玩家立繪。測試頁可免費試換全部外觀；不提供購買，也沒有室內走動。',items:[
- ['目前住宅','居所與角色','主城Q版與住宅完整立繪分開。'],
- ['我的造型','121種測試造型','初始造型與120款學院造型皆可試換，不影響主城Q版。'],
- ['我的住宅','41款測試住宅','免費初始住宅及40棟付費收藏可自由試換，不改主城景觀。']]}
+ ['個人能力','技能、道具及門檻','依正式取得狀態顯示。','abilities'],
+ ['研習總覽','十項研習資訊','讀取既有養成，不影響週次。','study'],
+ ['學院一覽','40院資料','合法可見資訊，不揭露劇透。','academies'],
+ ['故事一覽','120條故事','僅查閱既有解鎖與進度。','stories'],
+ ['學院場景圖鑑','40院・120景','首次正式故事造訪永久解鎖；故事週暫停及週日免費環視。','scenes'],
+ ['故事回顧','週日・已通關40關的故事','從第1關開始，每關可遊玩或跳過；不影響正式進度或收益。','replay'],
+ ['紀事錄','已解鎖篇章','未知內容不以提示暴露。','chronicle']]},
+ arcade:{title:'遊藝館',symbol:'◇',desc:'第一次正式進入挑戰即永久解鎖；測試資料不影響正式通關。',items:[
+ ['挑戰遊戲','首次正式進入的具體挑戰','自由進入、離開、重玩，不重得故事資源。','arcade']]},
+ residence:{title:'私人住宅',symbol:'⌂',desc:'目前住宅與完整玩家立繪。測試頁可免費試換；不提供購買或室內走動。',items:[
+ ['更換住宅','41款測試住宅','免費初始住宅及40棟付費收藏可自由試換。','residence'],
+ ['更換造型','121種測試造型','初始造型與120款學院造型皆可試換。','outfit']]}
 };
 export function createCityUI(container,cb={}){
  container.replaceChildren();
  const shell=el('section','city-ui'), stage=el('div','city-stage'), canvas=el('canvas','city-canvas');
  canvas.tabIndex=0;canvas.setAttribute('aria-label','主城可行走畫面，輕點尋路、按住滑動移動');
- let state={},mapOpen=false,currentFeature=null,selectedGroupItem=null,disposed=false;
+ let state={},mapOpen=false,currentFeature=null,selectedGroupItem=null,disposed=false,fixturePhase='sunday',reader=null;
  const ch=(key,value)=>cb.onChange?.(key,value);
  const hud=el('div','city-hud'), title=el('div','city-heading'), eyebrow=el('span','city-kicker','萬道學園 ・ 正式萬道廣場'), name=el('strong','city-map-name','主城'), badge=el('span','city-indicator','隔離測試');
  title.append(eyebrow,name);hud.append(title,badge);
@@ -86,7 +82,13 @@ export function createCityUI(container,cb={}){
   const w=el('label','city-control'),i=el('input'),o=el('output');i.type='range';i.dataset.cityControl=k;i.min=0;i.max=100;i.step=1;i.addEventListener('input',()=>{o.value=i.value+'%';ch(k,Number(i.value))});w.append(el('span','',t),i,o);fields.append(w);refs[k]=i;refs[k+'Out']=o;
  }
  const reset=button('重置測試位置',()=>cb.onReset?.());
- controlsContent.append(fields,metrics,reset,el('p','city-note','主城設定已裁決收斂。保留曲目試聽與日夜、天氣測試；正式BGM曲目及週期仍待後續裁決。'));controls.append(controlsContent);
+ const isolatedTools=el('details','city-test-tools');isolatedTools.append(el('summary','','隔離開發工具（非正式入口）'));
+ const phase=el('select','city-test-select');phase.setAttribute('aria-label','測試週狀態');
+ for(const [v,t] of [['sunday','週日自由活動'],['paused','故事週暫停']]){const o=el('option','',t);o.value=v;phase.append(o)}
+ phase.addEventListener('change',()=>{fixturePhase=phase.value;if(currentFeature==='activity')renderPage(selectedGroupItem)});
+ const testLinks=el('div','city-test-links');for(const [t,href] of [['問答／挑戰關試玩','#interaction'],['劇情關試玩','#panorama'],['戰鬥測試中心','#battle'],['競賽試玩','#contest']]){const a=el('a','city-btn',t);a.href=href;testLinks.append(a)}
+ isolatedTools.append(el('label','','活動總廳狀態示意'),phase,testLinks);
+ controlsContent.append(fields,metrics,reset,isolatedTools,el('p','city-note','主城設定已裁決收斂。保留曲目試聽與日夜、天氣測試；正式BGM曲目及週期仍待後續裁決。'));controls.append(controlsContent);
  const mapPanel=el('div','city-overlay city-map-overlay');mapPanel.hidden=true;mapPanel.setAttribute('role','dialog');mapPanel.setAttribute('aria-modal','true');mapPanel.setAttribute('aria-label','完整主城地圖');
  const mapCard=el('div','city-dialog'),mapHeader=el('header','city-dialog-header'),mapBody=el('div','city-map-body'),mapImage=el('img','city-map-image'),marker=el('span','city-map-player','●'),mapDoors=el('div','city-map-doors'),mapLegend=el('div','city-map-legend'),mapExplain=el('p','city-note');
  mapImage.alt='主城完整背景';mapBody.append(mapImage,mapDoors,marker);mapHeader.append(el('strong','','完整主城地圖'),button('關閉地圖',()=>setMapOpen(false)));mapCard.append(mapHeader,mapBody,mapExplain,mapLegend);mapPanel.append(mapCard);
@@ -126,7 +128,7 @@ export function createCityUI(container,cb={}){
  const fixtureWeek=1,fixtureContest=OFFICIAL_CONTESTS[(fixtureWeek-1)%OFFICIAL_CONTESTS.length];
  const group=()=>GROUPS[currentFeature]??null;
  function setGenderButtons(){
-  genderSwitch.hidden=!['residence','shop'].includes(currentFeature);
+  genderSwitch.hidden=!(currentFeature==='shop'&&selectedGroupItem===1);genderSwitch.firstChild.textContent='造型性別試看（正式變更40,000金錢）';
   for(const [k,b] of Object.entries(genderBtns)){b.setAttribute('aria-pressed',String(k===gender()));b.disabled=!!state.config?.pendingGender||k===gender()}
  }
  function sceneError(error,token){if(!disposed&&token===sceneGeneration){sceneLoad.textContent='場景尚未載入：'+String(error?.message??error);sceneLoad.hidden=false}}
@@ -135,12 +137,12 @@ export function createCityUI(container,cb={}){
   if(!hallIndexPromise)hallIndexPromise=fetch(resolveAsset('assets/main-city/index.json')).then(r=>{if(!r.ok)throw Error('主城索引 '+r.status);return r.json()}).then(index=>new Map(index.rows.filter(r=>r.kind==='city-hall').map(r=>[r.path,r]))).catch(e=>{hallIndexPromise=null;throw e});
   return hallIndexPromise;
  }
- function displayHall(path,caption){
+ function displayHall(path,caption,explicitRow=null){
   const token=++sceneGeneration,key='hall|'+path,isCityHall=path.startsWith('assets/main-city/halls/');
   if(activeSceneKey===key&&sceneImageBox.firstChild?.naturalWidth>0){sceneCaption.textContent=caption;sceneLoad.hidden=true;return}
   releaseHomeSphere();activeSceneKey='';
   sceneLoad.textContent='載入場景…';sceneLoad.hidden=false;
-  Promise.all([images.load(path),isCityHall?hallIndex().then(rows=>rows.get(path)):Promise.resolve(null)]).then(([,row])=>{
+  Promise.all([images.load(path),explicitRow?Promise.resolve(explicitRow):isCityHall?hallIndex().then(rows=>rows.get(path)):Promise.resolve(null)]).then(([,row])=>{
    if(disposed||token!==sceneGeneration)return;
    const img=el('img','city-hall-background');img.alt=caption;img.src=resolveAsset(path);sceneImageBox.replaceChildren(img);
    if(row){
@@ -150,19 +152,19 @@ export function createCityUI(container,cb={}){
    activeSceneKey=key;sceneCaption.textContent=caption;sceneLoad.hidden=true;
   }).catch(e=>sceneError(e,token));
  }
- function displayHome(){
+ function displayHome(override=null,kind=null){
   const token=++sceneGeneration;sceneLoad.textContent='載入住宅與立繪…';sceneLoad.hidden=false;
   appearance.load().then(async()=>{
-   if(disposed||token!==sceneGeneration||currentFeature!=='residence')return;
-   const scene=appearance.current('residence',gender()),person=appearance.current('outfit',gender());
+   if(disposed||token!==sceneGeneration||!['residence','shop'].includes(currentFeature))return;
+   const scene=kind==='residence'&&override?override:appearance.current('residence',gender()),person=kind==='outfit'&&override?override:appearance.current('outfit',gender());
    if(!scene||!person)throw Error('初始住宅或性別立繪不在正式索引');
    await Promise.all([images.load(scene.path),images.load(person.path)]);
-   if(disposed||token!==sceneGeneration||currentFeature!=='residence')return;
+   if(disposed||token!==sceneGeneration||!['residence','shop'].includes(currentFeature))return;
    let composition=sceneImageBox.querySelector('.city-home-preview');
    if(!composition){composition=el('div','city-home-preview');const surface=el('canvas','city-home-panorama');surface.hidden=true;surface.tabIndex=0;surface.setAttribute('aria-label','住宅環景，以單指直接滑動');composition.append(el('img','city-home-background'),el('img','city-home-person'),surface);sceneImageBox.replaceChildren(composition)}
    const background=composition.children[0],character=composition.children[1];
    background.alt=scene.name;character.alt=person.name+'完整立繪';const homeURL=resolveAsset(scene.path),personURL=resolveAsset(person.path);if(background.getAttribute('src')!==homeURL)background.src=homeURL;if(character.getAttribute('src')!==personURL)character.src=personURL;
-   configureHomeSphere(composition,scene);activeSceneKey='home|'+scene.path+'|'+person.path;sceneCaption.textContent='目前住宅：'+scene.name+' ／ 目前造型：'+person.name;sceneLoad.hidden=true;
+   configureHomeSphere(composition,scene);activeSceneKey='home|'+scene.path+'|'+person.path;sceneCaption.textContent=(override&&kind==='residence'?'預覽住宅：':'目前住宅：')+scene.name+' ／ '+(override&&kind==='outfit'?'預覽造型：':'目前造型：')+person.name;sceneLoad.hidden=true;
   }).catch(e=>sceneError(e,token));
  }
  function contestBackground(){
@@ -170,7 +172,7 @@ export function createCityUI(container,cb={}){
   return contestPromise.then(index=>findBackground(index,fixtureContest));
  }
  function displayScene(){
-  if(currentFeature==='residence'){displayHome();return}
+  if(currentFeature==='residence'||(currentFeature==='shop'&&selectedGroupItem!==null)){displayHome();return}
   if(currentFeature==='contest'&&selectedGroupItem===0){
    const token=++sceneGeneration;sceneLoad.hidden=false;sceneLoad.textContent='載入當週競賽場景…';
    contestBackground().then(bg=>{
@@ -221,13 +223,13 @@ export function createCityUI(container,cb={}){
     // Only the viewed item's decoded resource is warmed; adjacent thumbnails
     // are lazy visible DOM images. No all-collection image allocation.
     images.load(item.path).catch(()=>{if(drawToken===req&&host.isConnected)im.alt=item.name+'（暫未載入）'});
-    const active=appearance.current(type,sex)?.id===item.id;
+    const active=appearance.current(type,sex)?.id===item.id;displayHome(active?null:item,type);
     summary.append(el('h3','',item.name),el('p','',item.description),el('p','city-note',(owned(item.id)?'示意已持有':'示意未持有')+(active?' ・ 目前試用':'')));
     if(isShop){
      summary.append(el('p','','研究定價：'+item.price.toLocaleString('zh-TW')+' 金錢（非正式售價）'));
      const b=button(owned(item.id)?'已持有 ・ 前往私人住宅更換':'購買（第5階段接線）',()=>{});b.disabled=true;summary.append(b);
     }else{
-     const b=button(active?'目前使用':'試換此'+(type==='residence'?'住宅':'造型')+'（僅示意）',()=>{if(appearance.choose(type,item.id,sex)){displayHome();sync()}});b.disabled=active;summary.append(b);
+     const b=button(active?'目前使用':'試換此'+(type==='residence'?'住宅':'造型')+'（僅示意）',()=>{if(appearance.choose(type,item.id,sex)){sync()}});b.disabled=active;summary.append(b);
     }
     for(let j=Math.max(0,index-1);j<=Math.min(items.length-1,index+1);j++){
      const candidate=items[j],b=button('',()=>{index=j;sync()}),img=el('img'),label=el('span','',candidate.name);img.alt='';img.loading='lazy';img.decoding='async';img.src=resolveAsset(candidate.path);b.setAttribute('aria-label','試看 '+candidate.name);b.setAttribute('aria-pressed',String(j===index));b.append(img,label);thumbs.append(b);
@@ -237,28 +239,31 @@ export function createCityUI(container,cb={}){
   }).catch(()=>{if(disposed||token!==appearanceGeneration||!host.isConnected)return;host.replaceChildren(el('p','city-note','外觀目錄暫時無法載入。尚未執行任何正式操作。'),button('重新載入外觀目錄',()=>{host.replaceChildren();renderAppearance(type,mode,host)}))});
  }
  function renderPage(i){
-  const g=group();if(!g)return;appearanceGeneration++;selectedGroupItem=i;feature.dataset.cityPage=i===null?'hall':String(i);
-  featureTitle.textContent=g.title;featureDesc.textContent=g.desc;setGenderButtons();backHallBtn.hidden=i===null;tabs.hidden=i!==null;detail.hidden=i===null;
+  const g=group();if(!g)return;reader?.dispose();reader=null;const pageGeneration=++appearanceGeneration;selectedGroupItem=i;feature.dataset.cityPage=i===null?'hall':String(i);
+  const kind=i===null?'hall':g.items[i][3],book=kind==='chronicle',scene=i===null||['residence','outfit','contest','scenes'].includes(kind);
+  feature.dataset.layout=book?'book':scene?'scene':'content';featureTitle.textContent=i===null?g.title:kind==='week'&&fixturePhase==='paused'?'繼續故事':g.items[i][0];
+  featureDesc.hidden=i!==null;featureDesc.textContent=g.desc;setGenderButtons();backHallBtn.hidden=i===null;tabs.hidden=i!==null;detail.hidden=i===null;
+  scenePane.hidden=!scene;if(!scene)clearScene();
   tabs.replaceChildren();detail.replaceChildren();
   if(i===null){
-   g.items.forEach(([title,status],j)=>{const wrap=el('div','city-feature-entry');const b=button(title,()=>{if(currentFeature==='residence'&&j===0){displayHome();return}renderPage(j);backHallBtn.focus({preventScroll:true})});wrap.append(b,el('small','',status));tabs.append(wrap)});
+   tabs.dataset.entryCount=String(g.items.length);
+   g.items.forEach(([label,status,description,asset],j)=>{const title=asset==='week'&&fixturePhase==='paused'?'繼續故事':label;const b=button('',()=>{renderPage(j);backHallBtn.focus({preventScroll:true})});b.classList.add('city-feature-entry');b.dataset.entryId=asset;const im=el('img','city-entry-art');im.alt='';im.decoding='async';im.src=resolveAsset('assets/main-city/ui/entry/'+asset+'.webp');b.append(im,el('span','city-entry-label',title));tabs.append(b)});
    if(currentFeature==='contest'){const info=el('p','city-contest-week','第'+fixtureWeek+'週 · '+fixtureContest.name+'｜'+fixtureContest.axes.join('、'));tabs.prepend(info)}
    displayScene();return;
   }
-  const [title,status,description]=g.items[i];detail.append(el('div','city-feature-status',status),el('h3','',title),el('p','',description));
+  if(book){reader=createChronicleReader({container:detail,assetURL:resolveAsset});return}
+  const [title,status,description]=g.items[i];
   if(currentFeature==='shop'||currentFeature==='residence'){
-   const host=el('div','city-appearance');detail.append(host);
-   renderAppearance(currentFeature==='shop'?(i===0?'outfit':'residence'):(i===1?'outfit':'residence'),currentFeature==='shop'?'shop':'private',host);
-  }else if(currentFeature==='contest'&&i===0){
-   detail.append(el('strong','',fixtureContest.name),el('p','','第'+fixtureWeek+'週測試資料・參賽四項：'+fixtureContest.axes.join('、')),el('p','','既有競賽權威與演出保留；此處僅展示當週入口，正式參賽留第5階段。'));
-   const apply=button('參加競賽（正式接線待啟動）',()=>{});apply.disabled=true;detail.append(apply);
-  }else{
-   const sample=el('div','city-fixture');sample.append(el('span','','狀態｜僅示意'),el('strong','',title==='校外挑戰'?'資格未滿足':title==='開始下一週'?'尚未正式確認':'可查看'));detail.append(sample);
+   const host=el('div','city-appearance');detail.append(el('div','city-feature-status',status),host);
+   renderAppearance(kind==='outfit'?'outfit':'residence',currentFeature==='shop'?'shop':'private',host);
+   return;
   }
-  displayScene();
+  if(scene&&kind!=='scenes')displayScene();else if(kind==='scenes')clearScene();
+  renderCityFixture({host:detail,kind,phase:fixturePhase,assetURL:resolveAsset,contest:fixtureContest,displayScene:(row)=>{displayHall(row.path,row.name,row)},isCurrent:()=>!disposed&&appearanceGeneration===pageGeneration&&group()===g&&selectedGroupItem===i});
  }
+
  function hideFeature(){
-  if(currentFeature!==null){currentFeature=null;selectedGroupItem=null;appearanceGeneration++;clearScene();feature.hidden=true;delete feature.dataset.cityHall;delete feature.dataset.cityPage;detail.replaceChildren();tabs.replaceChildren();canvas.focus({preventScroll:true})}
+  if(currentFeature!==null){reader?.dispose();reader=null;currentFeature=null;selectedGroupItem=null;appearanceGeneration++;clearScene();feature.hidden=true;delete feature.dataset.cityHall;delete feature.dataset.cityPage;detail.replaceChildren();tabs.replaceChildren();canvas.focus({preventScroll:true})}
  }
  const clickDoor=(id,mode)=>{quick.hidden=true;cb.onDoor?.(id,mode)};
  let renderedMap='',renderedQuick='';
@@ -282,5 +287,5 @@ export function createCityUI(container,cb={}){
   if(previousGender&&previousGender!==c.gender&&['shop','residence'].includes(currentFeature))renderPage(selectedGroupItem);
  }
  const keydown=e=>{if(e.key==='Escape'){if(mapOpen)setMapOpen(false);else if(!quick.hidden)quick.hidden=true;else if(!stats.hidden)stats.hidden=true;else if(currentFeature){if(selectedGroupItem!==null)renderPage(null);else cb.onReturn?.()}}};shell.addEventListener('keydown',keydown);
- return {canvas,shell,stage,update,showFeature,hideFeature,setMapOpen,getAppearanceStats(){return {...appearance.stats(),gender:gender(),images:images.stats(),hall:currentFeature,page:selectedGroupItem===null?'hall':selectedGroupItem,panorama:homeSphere?.status()??null}},dispose(){disposed=true;releaseHomeSphere();appearanceGeneration++;sceneGeneration++;appearance.dispose();images.dispose();shell.removeEventListener('keydown',keydown);shell.remove()}};
+ return {canvas,shell,stage,update,showFeature,hideFeature,setMapOpen,getAppearanceStats(){return {...appearance.stats(),gender:gender(),images:images.stats(),hall:currentFeature,page:selectedGroupItem===null?'hall':selectedGroupItem,panorama:homeSphere?.status()??null}},dispose(){disposed=true;reader?.dispose();reader=null;releaseHomeSphere();appearanceGeneration++;sceneGeneration++;appearance.dispose();images.dispose();shell.removeEventListener('keydown',keydown);shell.remove()}};
 }

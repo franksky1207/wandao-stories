@@ -8,3 +8,5 @@
 - [正式主城素材索引](../../assets/main-city/index.json)、[住宅索引](../../assets/residences/residence-index.json)及程式 `src/main-city/`、`src/audio/` 是正式現行成果。測試中心 #city 為隔離試玩，正式遊戲持有、交易、養成與存檔尚待接線。
 
 兩套尺度與布局、240款主城角色／八面、直接瞬移、舊隔離資料、比較截圖、成本候選、測試過程原始紀錄均已退役，不重做、不遷移至正式存檔。歷史原始資料可由[瘦身前固定Git版本](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/research/main-city)回查；未實測全裝置、發熱及耗電等不列阻礙或新增待辦。
+
+2026-12-30 07:23 八館UI研究外審A；使用者正式裁決20入口與18獨立美工，授權隔離介面、資料館紀事錄閱讀原型與公開試玩。入口裁決見[19](../../docs/19-主城系統規劃.md)，其餘待實玩裁決，不開正式新5。
