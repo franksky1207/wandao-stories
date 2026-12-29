@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2075,
-      "fileCount": 3549,
-      "bytes": 338397521,
+      "logicalCount": 2078,
+      "fileCount": 3552,
+      "bytes": 339844707,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 96,
-      "panoramaDerivedBytes": 47130360
+      "panoramaDerivedFileCount": 99,
+      "panoramaDerivedBytes": 48577546
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2214,
-      "fileCount": 3689,
-      "bytes": 382421803
+      "logicalCount": 2217,
+      "fileCount": 3692,
+      "bytes": 383868989
     }
   },
   "items": [
@@ -143404,6 +143404,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/20/README.md",
         "note": "深青鉚接公軌跨屋、紅磚暖窗、木工作臺、石檯與遠丘巨機械手指仍可見；側向工坊與木屋頂天際連續。B為視角細節密度限制。"
+      }
+    },
+    {
+      "id": "bg-28-01-pano",
+      "type": "background-panorama",
+      "name": "倒街底下・環景衍生",
+      "path": "assets/backgrounds/28/28-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 443454,
+      "sha256": "fec21640444706246780ed4ae212892fdacf1d911d146e0d12e1f36f1670864e",
+      "derivedFrom": "bg-28-01",
+      "originalSha256": "7d3e940342472ea9d97d1015fe894abfb028ac52629285f597ffc7cedd01cbee",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/28/28-01.webp",
+        "report": "assets/backgrounds/28/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/28/README.md",
+        "note": "連續厚岩頂、海岸城鎮、雙木長椅及梯欄保留；左右區分城鎮與海，仰視清楚看原岩層，廣角石板及欄略彎，原方圖細節較清楚。"
+      }
+    },
+    {
+      "id": "bg-28-02-pano",
+      "type": "background-panorama",
+      "name": "千層街・失業門廊・環景衍生",
+      "path": "assets/backgrounds/28/28-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 611126,
+      "sha256": "4b7e7a66290459c8290632bc1477236dd66770bddf8d7ddb76d19660c7fd2afa",
+      "derivedFrom": "bg-28-02",
+      "originalSha256": "5dbd57972df9edbca35dc29543f80f4377b5409db92da58110907d8dd51ce7dd",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/28/28-02.webp",
+        "report": "assets/backgrounds/28/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/28/README.md",
+        "note": "紅色巨木門、雙層橋梁、鐘塔及白石房屋延續，左右新街梯可辨，斜仰木底與石橋有合理連接，廣角透視較誇張但沒有黑域或懸空橋。"
+      }
+    },
+    {
+      "id": "bg-28-03-pano",
+      "type": "background-panorama",
+      "name": "赭紅河原・石花海岸・環景衍生",
+      "path": "assets/backgrounds/28/28-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 392606,
+      "sha256": "19a9912bebaf0d46a02942f30bf8af49e1e02d1dc51d17fdee2c551fcb68d43c",
+      "derivedFrom": "bg-28-03",
+      "originalSha256": "e0bff8dbc25d4954c511c6d880e38c8906ce71772b7230193e28d8b20023ff24",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/28/28-03.webp",
+        "report": "assets/backgrounds/28/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/28/README.md",
+        "note": "扇狀紅岩紋與蜿蜒藍水道、粉紅海及白色細紋保留；左右地勢各異，仰視天空延續，遠海視域略彎且細節較方圖少。"
       }
     }
   ],
