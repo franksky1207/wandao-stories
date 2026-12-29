@@ -55,3 +55,4 @@
 歷史4A～8與早期原型驗收詳 [固定Git版本](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/web/development-center/README.md)，不作現行待辦。
 
 主城七館新增同一環景分類的「主城七館環景」（`?pano=hall#panorama`），七館可選及原圖切換、回正；主城試玩七館直接顯示相應環景、住宅41張切換沿用既有球面及固定立繪。正式故事與持有權威不提前接入。
+七館環景及故事流程、資料館規格已於2026-12-30 06:57獲外部A及使用者正式結案；公開來源 `09029d3464d6bdee4ea612cf9bc05e020f8656ce`，發布 `32f928fd76dc680f23371cc315d0a203c067c3ee`。
