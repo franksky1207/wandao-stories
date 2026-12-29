@@ -34,7 +34,8 @@
 |紀事|[chronicles](chronicles/README.md)；只依正式素材及解鎖條件導出，不公開未解放內容|
 |素材|[assets](assets/README.md)，[背景責任](assets/backgrounds/README.md)及[120景配置索引](assets/backgrounds/scene-index.json)；120／120正式完成且結案，40院各3圖及唯一README。[人物責任及NPC正式SOP](assets/characters/README.md)、[80名NPC配置](assets/characters/npc-index.json)；同一characters目錄下40院各一份README，01～40院80張已正式結案（A74/B6/C0/D0），6位B接受；原240筆正式美術結案；第三階段後當時主表242筆（新增2初始母體，見[造型配置](assets/outfits/outfit-index.json)，外部A及使用者正式封版結案）；[造型共同規範](assets/outfits/README.md)及唯一配置包含120款學院主題、240張男女正面正式圖，40院各一份三款README（第五階段補修後120題240男女文字設計已外部A與使用者正式結案）及01／02／03子目錄，00母體獨立，學院圖240／240正式封版，正式素材主表共482筆；不登記未生成素材；[離線人物製作驗收工具](tools/npc_art.md)；[住宅素材規格](assets/residences/README.md)、[40棟配置](assets/residences/residence-index.json)、[詳細設計](research/art/住宅美術與配置規劃.md)；40／40住宅背景美術獲ChatGPT外部複核A級通過、使用者正式驗收通過並結案（A36/B4/C0/D0，合格率100%）；不再重製或橫向改善，無學院配額。[可用素材主表](assets/manifest.json)管理實際驗收檔，與配置索引分離。原背景試作原圖留Git歷史|
 |全遊戲音訊|[music](assets/music/README.md)及[音樂索引](assets/music/music-index.json)：正式10邏輯BGM、11實體檔；[sound-effects](assets/sound-effects/README.md)僅規格、未匯入；[manifest](assets/manifest.json)唯一實體主表，不建根audio/或候選副本。4C共用音訊管理尚未施工。|
-|一般介面規格|[docs/11 介面設計規格](docs/11-介面設計規格.md)：75項及共同場景配置的唯一詳細介面規格與追溯，核心規則仍依主規劃、精確元件待原型|
+|主城專項|[19 正式規格](docs/19-主城系統規劃.md)、[research/main-city](research/main-city/README.md)研究入口及路線；第0階段只有文件，不建assets／src／tests／tools子目錄，與關卡玩法第10批分開。|
+|一般介面規格|[docs/11 介面設計規格](docs/11-介面設計規格.md)：75項及共同場景配置的詳細介面規格與追溯，主城例外依19，核心規則仍依主規劃、精確元件待原型|
 |後續開發責任|[src](src/README.md)、[web](web/README.md)、[tools](tools/README.md)、[scripts](scripts/README.md)、[tests](tests/README.md)；僅責任說明，不代表架構、子目錄或施工已定|
 |填寫及驗收工具|[templates](templates/README.md)為非正式資料格式之參考；按後續授權使用，不生成實例空殼|
 |校外對戰專項管理|[18 校外對戰後續開發路線圖](docs/18-校外對戰後續開發路線圖.md)（40項、4A～4D與八批依存；不取代玩法正式權威、不授權施工）|
