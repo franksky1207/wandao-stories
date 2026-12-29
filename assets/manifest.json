@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2139,
-      "fileCount": 3613,
-      "bytes": 362716031,
+      "logicalCount": 2140,
+      "fileCount": 3614,
+      "bytes": 363202453,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 40,
-      "residencePanoramaDerivedBytes": 12730636
+      "residencePanoramaDerivedFileCount": 41,
+      "residencePanoramaDerivedBytes": 13217058
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2278,
-      "fileCount": 3753,
-      "bytes": 406740313
+      "logicalCount": 2279,
+      "fileCount": 3754,
+      "bytes": 407226735
     }
   },
   "items": [
@@ -145518,6 +145518,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "原象牙白鯨骨狀天頂、青花圖紋、金邊巨大窗、雲上山景、書房樓層與白沙發保留；左右與仰角結構自然，空間華麗程度一致。"
+      }
+    },
+    {
+      "id": "residence-40-pano",
+      "type": "residence-panorama",
+      "name": "山腹永春園・環景衍生",
+      "path": "assets/residences/40-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 486422,
+      "sha256": "45faf58095be5920dcc62afcbb6822da3812d2e6422aba01c2c61fbc14ea6b3d",
+      "derivedFrom": "residence-40",
+      "originalSha256": "3597f1c8902f6287a5dcdf3a34c24fcc2e90a5095781e7966e2f5be950cd5618",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/40.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原暖金色洞岩、玉綠礦脈、木造住宅梯台、花樹庭園、瀑布及翠池保留；左右庭園及仰視岩頂採光完整連續，維持私人豪華居所。"
       }
     }
   ],

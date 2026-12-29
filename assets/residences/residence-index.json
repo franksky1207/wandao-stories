@@ -1777,7 +1777,43 @@
       "name": "山腹永春園",
       "tier": 6,
       "path": "assets/residences/40.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-40"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-40",
+      "panorama": {
+        "path": "assets/residences/40-pano.webp",
+        "originalSha256": "3597f1c8902f6287a5dcdf3a34c24fcc2e90a5095781e7966e2f5be950cd5618",
+        "width": 1774,
+        "height": 887,
+        "bytes": 486422,
+        "sha256": "45faf58095be5920dcc62afcbb6822da3812d2e6422aba01c2c61fbc14ea6b3d",
+        "viewFov": {
+          "horizontal": 100.0,
+          "vertical": 100.0
+        },
+        "centerYaw": 0.0,
+        "centerPitch": 0.0,
+        "grade": "A",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     }
   ],
   "panoramaPolicy": "原41住宅方形背景全部保留，免費初始及40付費原規格不變；球面衍生一對一索引、原生2:1，實際左右各90°和向上60°。依已完成逐間內部驗收記錄。"
