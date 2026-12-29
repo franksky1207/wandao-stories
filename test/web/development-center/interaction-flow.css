@@ -72,3 +72,12 @@
 .ig-flow .irc-flow-goals li,.ig-flow .irc-flow-forecast li{overflow-wrap:anywhere}
 .ig-flow .ig-flow-legend{line-height:1.35}
 @media(max-width:800px){.ig-flow .irc-flow-forecast{grid-column:1/-1}.ig-flow .irc-flow-forecast ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}}
+
+/* Repeated source adjustments must not lose the flow diagram and live goals. */
+@media(max-width:700px) and (orientation:portrait){
+ .ig-flow-field .ig-flow-stage{position:sticky;top:0;z-index:2;align-self:start;background:#162b36;box-shadow:0 4px 8px #10212988}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .ig-flow-field .ig-flow-stage{position:sticky;top:0;z-index:2;align-self:start;background:#162b36}
+ .ig-flow-field .ig-flow-stage .irc-flow-goals ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

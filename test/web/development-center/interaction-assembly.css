@@ -119,3 +119,21 @@
  .ig-assembly .ia-controls{grid-row:4/8}
  .ig-assembly .ia-foot{grid-row:8}
 }
+
+/* Mobile performance editor: keep six-beat sequence in a single row, and keep
+   the stage visible during edits / rehearsal instead of requiring a return scroll. */
+@media(max-width:640px) and (orientation:portrait){
+ .ig-assembly:is([data-assembly-theme=parade],[data-assembly-theme=puppet],[data-assembly-theme=tea],[data-assembly-theme=umbrella]){
+  overflow:visible;
+ }
+ .ig-assembly:is([data-assembly-theme=parade],[data-assembly-theme=puppet],[data-assembly-theme=tea],[data-assembly-theme=umbrella]) .ia-stage{
+  position:sticky;top:0;z-index:2;align-self:start;
+ }
+ .ig-assembly:is([data-assembly-theme=parade],[data-assembly-theme=puppet],[data-assembly-theme=tea],[data-assembly-theme=umbrella]) .ia-cells{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+ }
+ .ig-assembly:is([data-assembly-theme=parade],[data-assembly-theme=puppet],[data-assembly-theme=tea],[data-assembly-theme=umbrella]) .ia-cell{min-height:44px}
+}
+@media(max-height:500px) and (min-width:700px) and (max-width:950px){
+ .ig-assembly:is([data-assembly-theme=parade],[data-assembly-theme=puppet],[data-assembly-theme=tea],[data-assembly-theme=umbrella]) .ia-stage{position:sticky;top:0;z-index:2;align-self:start}
+}

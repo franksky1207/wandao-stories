@@ -226,13 +226,14 @@ function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=
  if(cover){controls.append(btn('轉90°',{action:'rotate'}),btn('取回本片',{action:'take'}));side.append(controls);}
  const queueHead=el('div','b3b-queuehead'),future=el('div','b3b-future');
  if(match){queueHead.style.setProperty('--cols',f.cols);queueHead.setAttribute('aria-label','各欄固定補件順序');}
- if(lines)side.append(future);
+
  const retry=btn('免費重試',{action:'reset'});retry.className='b3b-reset';
  const info=el('div','b3b-text'),events=el('div','b3b-events'),note=el('div','b3b-feedback');note.setAttribute('aria-live','polite');note.setAttribute('role','status');
  if(cover){const wrapper=el('div','b3b-regions');boards.forEach((b,i)=>{const r=el('div','b3b-region');r.style.setProperty('--region-w',(f.regions[i].cols*65)+'px');if(boards.length>1)r.append(el('h4','',i===0?'左區':'右區'));r.append(b.b);wrapper.append(r);});play.append(wrapper,side);}
- else if(lines)play.append(boards[0].b,side);
+ else if(lines){side.append(note,future);play.append(boards[0].b,side);}
  else {const wrap=el('div','b3b-match-wrap');wrap.append(queueHead,boards[0].b);play.append(wrap);}
  if(match)host.append(summary,play,info,note,events,retry);
+ else if(lines)host.append(summary,play,info,events,retry);
  else host.append(summary,play,info,note,events,retry);
  container.append(host);let announced=false,lastMove=0;
  function renderMatch(s,animate){

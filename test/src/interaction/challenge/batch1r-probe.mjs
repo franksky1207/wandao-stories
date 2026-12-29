@@ -129,7 +129,7 @@ function mountProbe({container,versionId,academyId,assetURL,playSound,onReset=()
  const tray=add(machine,"div",{class:"pr-tray"});add(tray,"p",{class:"pr-tray-caption"},theme.kind==="order"?"要送出的三格圖案・點一下換形狀":"要送出的三張牌・點一下翻正背面");
  const tiles=add(tray,"div",{class:"pr-input-rack"});
  const slotButtons=[];
- const tell=(message,error=false)=>{status.textContent=message;status.dataset.kind=error?"error":"info";};
+ const tell=(message,error=false,target="test")=>{if(target==="rule")rules.insertBefore(status,foot);else lab.insertBefore(status,history);status.textContent=message;status.dataset.kind=error?"error":"info";};
  const snd=cue=>{if(!disposed)try{playSound?.(cue);}catch{}};
  for(let i=0;i<3;i++){
    const b=button(tiles,"",()=>{if(disposed)return;const next=toggleProbeInput(theme,state,i);if(next===state)return;state=next;snd("interaction");render();},{class:"pr-slot","data-probe-slot":i});
@@ -153,14 +153,14 @@ function mountProbe({container,versionId,academyId,assetURL,playSound,onReset=()
  const ruleButtons=new Map();
  for(const r of theme.rules){
    const b=button(ruleList,r.name,()=>{
-     if(disposed)return;const next=selectProbeRule(theme,state,r.id);if(next===state)return;state=next;snd("interaction");tell("已選「"+r.name+"」。你也可以先送出測試取得更多證據，再確認規則。");render();
+     if(disposed)return;const next=selectProbeRule(theme,state,r.id);if(next===state)return;state=next;snd("interaction");tell("已選「"+r.name+"」。可先取得更多證據，再確認規則。",false,"rule");render();
    },{class:"pr-rule","data-probe-rule":r.id,"aria-pressed":"false",title:r.name});
    b.innerHTML=ruleHTML(theme,r);ruleButtons.set(r.id,b);
  }
- const foot=add(root,"div",{class:"pr-foot"});
+ const foot=add(rules,"div",{class:"pr-foot"});
  const submit=button(foot,"確認所選規則",()=>{
    if(disposed)return;const r=submitProbe(theme,state);const prev=state.status;state=r.state;
-   tell(r.reason,state.status==="failure"||!r.accepted);
+   tell(r.reason,state.status==="failure"||!r.accepted,"rule");
    if(prev==="active"&&state.status!=="active"){snd(state.result.success?"success":"failure");onResult({...state.result});}
    else if(!r.accepted)snd("error");render();
  },{class:"pr-primary","data-probe-submit":"1"});

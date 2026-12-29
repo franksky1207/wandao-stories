@@ -81,3 +81,17 @@
 .ig-probe .pr-rule[aria-pressed="true"]:disabled{opacity:1;border-color:#f8dda2}
 /* 1R-C: only an actual contradiction of the submitted rule is highlighted. */
 .ig-probe .pr-record.pr-record-conflict{outline:2px solid #f9a799;outline-offset:-2px;background:#59353b;color:#ffe0d0}
+
+/* The evidence ledger leads straight into the rule choice. Keep final feedback by the submit controls. */
+@media(max-width:580px){
+ .ig-probe .pr-history,.ig-probe .pr-rulebook{padding:7px;gap:5px}
+ .ig-probe .pr-machine{gap:5px}
+ .ig-probe .pr-machine-title{padding:4px}
+ .ig-probe .pr-tray,.ig-probe .pr-received{gap:4px}
+ .ig-probe .pr-rules{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .ig-probe .pr-rule{min-height:80px;padding:4px;gap:3px}
+ .ig-probe .pr-rule[aria-pressed="true"]{padding:3px}
+ .ig-probe .pr-map{gap:1px}
+ .ig-probe .pr-dependency{gap:1px}
+ .ig-probe .pr-dependency span{padding:2px}
+}

@@ -72,3 +72,11 @@
 @media(max-width:560px){.ig-spatial .igs-proofset .igs-proof,.ig-spatial .igs-shot-status{font-size:11px}.ig-spatial .igs-fold-row .igs-button{min-width:42px}}
 .ig-spatial .igs-proofgroup{flex:1 1 180px;display:flex;gap:4px;flex-wrap:wrap;align-content:start;border-bottom:1px solid #647d68;padding-bottom:4px}
 .ig-spatial .igs-proofheading{flex:0 0 100%;font-size:12px;color:#ffe2aa}
+
+/* Keep folding/projection visible when working through several fold controls. */
+@media(max-width:640px) and (orientation:portrait){
+ .ig-spatial:has([data-action="fold"]) .igs-stage{position:sticky;top:0;z-index:2;align-self:start}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .ig-spatial:has([data-action="fold"]) .igs-stage{position:sticky;top:0;z-index:2;align-self:start}
+}

@@ -90,3 +90,12 @@ body[data-view=interaction] .iw-frame,body[data-view=interaction] .iw-picker{scr
 
 /* Playable catalogue scales to all 70 cores, without crowding the stage. */
 .iw-game-find{display:flex;align-items:center;gap:8px;min-width:0}.iw-game-find .iw-game-search{flex:1;min-width:0;max-width:440px;padding:8px 10px;border-radius:8px;border:1px solid #9b8655;background:#162a2b;color:#f6ead0;font:inherit}.iw-game-choice-row .iw-choice-buttons{max-height:170px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;align-content:start;padding:1px 3px 3px 1px}.iw-game-find button{flex:none}@media(max-width:650px){.iw-game-choice-row .iw-choice-buttons{max-height:144px}}@media(orientation:landscape) and (max-height:550px){.iw-game-choice-row .iw-choice-buttons{max-height:100px}}
+
+/* Mobile challenge play: let the global navigation scroll away.
+   Keep it reachable above the game; do not reserve a sticky header over the board.
+   The goal/controls/conditions stay readable and the full guidance stays available. */
+@media (max-width:860px) {
+  body[data-view=interaction]:has(.iw-game-frame) .appbar { position:relative; top:auto; }
+  html:has(body[data-view=interaction] .iw-game-frame) { scroll-padding-top:0; }
+  body[data-view=interaction] .iw-game-frame { scroll-margin-top:6px; }
+}

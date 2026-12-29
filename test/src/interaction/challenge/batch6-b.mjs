@@ -126,6 +126,19 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
  let s=initial(),disposed=false,reported=false;const root=el('section','b6b'),style=el('style','',css),status=el('p','status'),board=el('div','board'),controls=el('div','controls'),toolbar=el('div','toolbar'),feedback=el('p','feedback'),nav=el('div','nav'),reset=btn('重試','reset');
  root.dataset.version=key.split(':')[0];root.dataset.academy=key.split(':')[1];root.dataset.kind=f.kind;feedback.setAttribute('aria-live','polite');nav.append(reset);
  toolbar.hidden=kind!=='support';root.append(style,el('h3','',f.label),status,toolbar,board,controls,nav,feedback);container.append(root);
+ if(kind==='support'){
+  root.classList.add('support-compact');
+  // Keep all selectable loads, ports and common support actions adjacent.
+  style.textContent+=`
+  .b6b.support-compact{gap:5px;padding:6px}.b6b.support-compact .board{padding:5px;gap:4px}
+  .b6b.support-compact .pillar,.b6b.support-compact .beam{padding:5px;gap:3px}
+  .b6b.support-compact .ports,.b6b.support-compact .pillar-grid,.b6b.support-compact .controls,.b6b.support-compact .toolbar{gap:4px}
+  .b6b.support-compact .port{min-height:44px;padding:4px;font-size:.82rem;line-height:1.2}
+  .b6b.support-compact button{min-height:44px;padding:4px}.b6b.support-compact .status,.b6b.support-compact .sub{font-size:.82rem;line-height:1.3}
+  .b6b.support-compact .duct{min-height:44px}.b6b.support-compact .feedback{min-height:0}
+  `;
+ }
+
  function row(parent,label,options,a,chosen){const r=el('div','row');if(label)parent.append(el('p','sub',label));for(const [v,t] of options){const b=btn(t,a,v);if(String(v)===String(chosen)){b.classList.add('chosen');b.setAttribute('aria-pressed','true');}else b.setAttribute('aria-pressed','false');r.append(b);}parent.append(r);}
  function renderSupport(){const e=evaluateSupport(f,s);status.textContent='已掛 '+(f.loads.length-e.missing.length)+'／'+f.loads.length+'｜'+Object.entries(e.totals).map(([k,w])=>k+'柱 '+w+'/'+f.columns[k]).join('　')+(f.beam?'｜共用梁 '+e.beamLoad+'/'+f.beam.capacity:'');
   board.append(el('p','stage-label','承托試桌｜接面高度、已掛重量與容量'));

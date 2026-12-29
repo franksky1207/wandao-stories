@@ -457,6 +457,25 @@ function slotControls(host,theme,parts,changed,disabled){
 function mountRoute(params,theme){
  const ui=challengeSetup({...params,theme}),b=routeBoard(theme);let state=initialRoute(theme);
  const routeTray=add(ui.board,"div",{class:"ia-route-tray"}),slots=add(ui.board,"div",{class:"ia-slots"}),stats=add(ui.board,"div",{class:"ia-board-note"});
+ ui.root.classList.add("ia-route-mode");
+ const routeWork=mk("section",{class:"ia-route-workspace","aria-label":"行進與改裝操作"}),view=add(routeWork,"div",{class:"ia-route-observation"}),edit=add(routeWork,"div",{class:"ia-route-editor"});
+ ui.stage.before(routeWork);view.append(ui.stage,ui.status,routeTray,ui.goals);edit.append(slots,stats,ui.live,ui.foot);ui.board.remove();
+ const help=mk("details",{class:"ia-route-help"});add(help,"summary",{},"零件用途與相容性");for(const slot of theme.slots)for(const p of slot.parts)add(help,"p",{},esc(p.label+"："+p.description));routeWork.after(help);
+ const routeStyle=document.createElement("style");routeStyle.textContent=`
+ .ig-assembly.ia-route-mode{display:block}.ia-route-mode>.ia-header,.ia-route-mode>.ia-goal,.ia-route-mode>.ia-rules,.ia-route-mode>.ia-route-help{margin-bottom:6px}
+ .ia-route-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:6px;align-items:start}
+ .ia-route-observation,.ia-route-editor{display:grid;gap:5px;min-width:0}
+ .ig-assembly.ia-route-mode .ia-status,.ig-assembly.ia-route-mode .irc-goals{gap:3px;font-size:.78rem;line-height:1.3}
+ .ig-assembly.ia-route-mode .ia-route-tray{padding:4px;gap:3px}.ig-assembly.ia-route-mode .ia-route-options{gap:3px}
+ .ig-assembly.ia-route-mode .ia-route-button{min-height:44px;padding:4px;font-size:.84rem;line-height:1.25}
+ .ig-assembly.ia-route-mode .ia-slots{grid-template-columns:1fr;gap:4px}.ig-assembly.ia-route-mode .ia-slot{padding:4px}.ig-assembly.ia-route-mode .ia-parts{gap:3px}
+ .ig-assembly.ia-route-mode .ia-part{min-height:44px;flex:1 1 0;display:block;font-size:.82rem;padding:4px 2px}
+ .ig-assembly.ia-route-mode .ia-part .ia-sigil,.ig-assembly.ia-route-mode .ia-part .irc-part-read{display:none}
+ .ig-assembly.ia-route-mode .ia-remove,.ig-assembly.ia-route-mode .ia-foot button{min-height:44px}
+ .ia-route-mode .ia-board-note,.ia-route-mode .ia-feedback,.ia-route-help{font-size:.82rem;padding:4px}
+ @media(max-width:640px){.ia-route-workspace{grid-template-columns:1fr}.ia-route-observation,.ia-route-editor{display:contents}.ia-route-workspace .ia-stage{order:0}.ia-route-workspace .ia-status{order:1}.ia-route-workspace .ia-slots{order:2}.ia-route-workspace .ia-board-note{order:3}.ia-route-workspace .ia-route-tray{order:4}.ia-route-workspace .irc-goals{order:5}.ia-route-workspace .ia-feedback{order:6}.ia-route-workspace .ia-foot{order:7}}
+ `;routeWork.before(routeStyle);
+
  const render=(animation=null)=>{
   ui.stage.innerHTML=routeSvg(theme,state,ui.uid,animation);
   ui.status.innerHTML=`<span>📍 ${esc(b.labels[state.location])}</span><span>${theme.kind==="vase"?"花材":"展品"} ${state.cargo.length} / 2</span><span>電量 ${state.energy} / ${b.energy}</span><span>改裝剩 ${state.swaps}</span>`;
@@ -484,11 +503,57 @@ function mountMachines(params,theme){
  const ui=challengeSetup({...params,theme});let state=initialMachines(theme),selected=0,preview=false;
  const machineList=add(ui.board,"div",{class:"ia-machine-list"}),stockEl=add(ui.board,"div",{class:"ia-stock"}),slots=add(ui.board,"div",{class:"ia-slots"}),tool=add(ui.board,"div",{class:"ia-toolbar"});
  const machinesTitle=theme.kind==="camera"?"三部相機":"三扇門";
- const comparisonStyle=document.createElement("style");comparisonStyle.textContent='@media(max-width:540px){.ig-assembly .ia-machine-list{grid-template-columns:1fr}.ig-assembly .ia-machine{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:left}.ig-assembly .ia-rays{display:inline-grid;grid-template-columns:repeat(6,minmax(22px,1fr));gap:3px;max-width:100%}.ig-assembly .ia-rays i{min-width:0;font-size:12px}.ig-assembly [data-goal-rays],.ig-assembly [data-current-rays]{display:flex;align-items:flex-start;flex-direction:column;gap:4px;max-width:100%;width:100%}}';machineList.before(comparisonStyle);
- const rays=(values,label)=>`<span class="ia-rays" aria-label="${label}">${values.map((x,j)=>`<i class="${x===true?"dark":x===false?"light":""}">${j+1}<br>${x===true?"暗":x===false?"亮":"任意"}</i>`).join("")}</span>`;
+ // One active machine detail, with persistent state for all three. Keep the live
+ // observation and controls in the same workspace rather than stacking three cards.
+ ui.root.classList.add("ia-machine-mode");
+ const workspace=mk("section",{class:"ia-machine-workspace", "aria-label":"相機或房門操作與觀察"});
+ const observation=add(workspace,"div",{class:"ia-observation"}), editor=add(workspace,"div",{class:"ia-machine-editor"});
+ const comparison=mk("div",{class:"ia-active-comparison","aria-label":"目前裝置目標與實況"});
+ ui.stage.before(workspace);
+ observation.append(machineList,ui.stage,comparison);editor.append(tool,slots,stockEl,ui.live,ui.foot);
+ ui.status.remove();ui.board.remove();
+ const checks=mk("details",{class:"ia-machine-detail"});add(checks,"summary",{},"逐項檢查（進階）");checks.append(ui.goals);workspace.after(checks);
+ const options=mk("details",{class:"ia-machine-detail"});add(options,"summary",{},"零件用途與相容性");for(const slot of theme.slots)for(const p of slot.parts)add(options,"p",{},esc(p.label+"："+p.description));checks.after(options);
+ const comparisonStyle=document.createElement("style");comparisonStyle.textContent=`
+ .ig-assembly.ia-machine-mode{display:block}
+ .ia-machine-mode>.ia-header,.ia-machine-mode>.ia-goal,.ia-machine-mode>.ia-rules,.ia-machine-mode>.ia-machine-detail{margin-bottom:6px}
+ .ig-assembly.ia-machine-mode .ia-machine-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:7px;align-items:start;min-width:0}
+ .ia-machine-mode .ia-observation,.ia-machine-mode .ia-machine-editor{display:grid;gap:6px;min-width:0}
+ .ig-assembly.ia-machine-mode .ia-machine-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .ig-assembly.ia-machine-mode .ia-machine{min-height:44px;display:block;padding:5px 3px;text-align:center;font-size:.82rem;line-height:1.25}
+ .ia-machine-mode .ia-machine small{display:block;font-size:.76rem}
+ .ia-machine-mode .ia-active-comparison{padding:5px 7px;border:1px solid #81999a;background:#263b46;border-radius:8px;display:grid;gap:4px;font-size:.82rem}
+ .ia-machine-mode [data-goal-rays],.ia-machine-mode [data-current-rays]{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:3px;align-items:center}
+ .ia-machine-mode .ia-rays{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+ .ia-machine-mode .ia-rays i{font-size:.78rem;line-height:1.5;white-space:nowrap;min-width:0;overflow:visible}
+ .ig-assembly.ia-machine-mode .ia-slots{display:grid;grid-template-columns:1fr;gap:4px}
+ .ig-assembly.ia-machine-mode .ia-slot{padding:5px}
+ .ig-assembly.ia-machine-mode .ia-parts{gap:3px}
+ .ig-assembly.ia-machine-mode .ia-part{min-height:44px;flex:1 1 0;display:block;font-size:.82rem;padding:5px 3px}
+ .ig-assembly.ia-machine-mode .ia-part .ia-sigil,.ig-assembly.ia-machine-mode .ia-part .irc-part-read{display:none}
+ .ig-assembly.ia-machine-mode .ia-remove{min-height:44px}
+ .ig-assembly.ia-machine-mode .ia-toolbar button,.ig-assembly.ia-machine-mode .ia-foot button{min-height:44px}
+ .ig-assembly.ia-machine-mode .ia-range{min-width:0;min-height:44px}
+ .ig-assembly.ia-machine-mode .ia-range input{max-width:none;min-height:34px}
+ .ig-assembly.ia-machine-mode .ia-stock{gap:3px;font-size:.78rem}
+ .ig-assembly.ia-machine-mode .ia-stock span{padding:2px 4px}
+ .ia-machine-mode .ia-machine-detail{padding:6px;border:1px solid #81999a;border-radius:6px;font-size:.85rem}
+ .ia-machine-mode .ia-machine-detail p{margin:4px 0}
+ @media(max-width:640px){.ig-assembly.ia-machine-mode .ia-machine-workspace{grid-template-columns:1fr}.ia-machine-mode .ia-machine-editor{gap:4px}}
+ @media(orientation:landscape) and (max-height:550px){
+ .ig-assembly.ia-machine-mode .ia-slot{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:center;gap:2px;padding:3px}
+ .ig-assembly.ia-machine-mode .ia-slot-heading{display:grid;gap:2px;font-size:.78rem}
+ .ig-assembly.ia-machine-mode .ia-machine-editor{gap:3px}
+ .ig-assembly.ia-machine-mode .ia-stock{gap:2px}
+ .ig-assembly.ia-machine-mode .ia-stock span{padding:1px 3px}
+ .ig-assembly.ia-machine-mode .ia-feedback{font-size:.78rem;padding:3px;min-height:0}
+ }
+
+ `;workspace.before(comparisonStyle);
+ const rays=(values,label)=>`<span class="ia-rays" aria-label="${label}">${values.map((x,j)=>`<i class="${x===true?"dark":x===false?"light":""}">${j+1}${x===true?"暗":x===false?"亮":"任"}</i>`).join("")}</span>`;
  const cameraGoals=[[true,true,null,null,false,false],[false,true,true,true,true,false],[true,true,true,false,false,false]];
  const soundGoals=[[60,"≤2",null],[80,"≥5",null],[45,"≥5","≥6"]];
- const trial=btn(theme.kind==="camera"?"投光試作":"試開門",()=>{if(ui.disposed||ui.result?.success)return;preview=true;render();ui.snd(theme.kind==="camera"?"interaction":"hit");ui.notify("已試作 "+machineLabels(theme)[selected]+"，可看下方目前效果與要求。"+machinesTitle+"都達標才通關。");},{class:"ia-secondary","data-trial":"1"});
+ const trial=btn(theme.kind==="camera"?"投光試作":"試開門",()=>{if(ui.disposed||ui.result?.success)return;preview=true;render();ui.snd(theme.kind==="camera"?"interaction":"hit");ui.notify("已試作 "+machineLabels(theme)[selected]+"，可看目前效果與要求。"+machinesTitle+"都達標才通關。");},{class:"ia-secondary","data-trial":"1"});
  const input=mk("input",{type:"range",min:"0",max:"100",step:"25","aria-label":theme.kind==="camera"?"相機方向（左至右）":"開門幅度","data-control":"1"});
  const lab=mk("label",{class:"ia-range"},theme.kind==="camera"?"相機方向（左至右）":"開門幅度");lab.append(input);tool.append(lab,trial);
  input.addEventListener("input",()=>{if(ui.disposed||ui.result?.success)return;ui.clearReport();state=machineControl(theme,state,selected,Number(input.value));preview=false;render();});
@@ -497,11 +562,12 @@ function mountMachines(params,theme){
   ui.status.innerHTML=`<span>已達標 ${results.goals.filter(Boolean).length} / 3</span><span>目前：${esc(machineLabels(theme)[selected])}</span>`;
   goalList(ui.goals,results.checks[selected],machineLabels(theme)[selected]+"的條件");
   machineList.replaceChildren();for(let i=0;i<3;i++){
-    const q=probeAssembly(theme,state.machines[i].parts,state.machines[i].control);
     const bt=btn(machineLabels(theme)[i],()=>{if(ui.disposed)return;selected=i;preview=false;render();},{class:"ia-machine","data-machine":String(i),"aria-pressed":String(i===selected)});
-    bt.innerHTML=`<b>${esc(machineLabels(theme)[i])} ${results.goals[i]?"✓":""}</b><small>${esc(machineRequirements(theme)[i])}</small>${theme.kind==="camera"?`<div data-goal-rays>目標 ${rays(cameraGoals[i],"目標射線")}${i===2?`或 ${rays([...cameraGoals[i]].reverse(),"另一種合法目標射線")}`:""}</div><div data-current-rays>目前 ${rays(q.blocked,q.blocked.map(x=>x?"暗":"亮").join("、"))}</div>`:`<div data-door-comparison style="display:grid;gap:2px"><span>開幅　${q.angle}／至少 ${soundGoals[i][0]}</span><span>聲音　${q.amplitude}／${soundGoals[i][1]}</span><span>回響　${q.decay}／${soundGoals[i][2]??"不限"}</span></div>`}`;
+    bt.innerHTML=`<b>${esc(machineLabels(theme)[i])}</b><small>${results.goals[i]?"✓ 已達標":"○ "+results.checks[i].filter(c=>c.ok).length+"/"+results.checks[i].length+" 條"}</small>`;
     machineList.append(bt);
   }
+  const q=probeAssembly(theme,m.parts,m.control),i=selected;
+  comparison.innerHTML=theme.kind==="camera"?`<div data-goal-rays><b>目標</b>${rays(cameraGoals[i],"目標射線")}${i===2?`<b>或</b>${rays([...cameraGoals[i]].reverse(),"另一種合法目標射線")}`:""}</div><div data-current-rays><b>目前</b>${rays(q.blocked,q.blocked.map(x=>x?"暗":"亮").join("、"))}</div><small>${m.parts.hood?"✓ 已裝遮光罩":"○ 尚未裝遮光罩"} ・ ${results.goals[i]?"✓ 已達標":"○ 尚未達標"}</small>`:`<div data-door-comparison><b>目前／目標</b><div>開幅 ${q.angle}／至少 ${soundGoals[i][0]} ・ 聲音 ${q.amplitude}／${soundGoals[i][1]}</div><div>回響 ${q.decay}／${soundGoals[i][2]??"不限"} ・ ${m.parts.hinge?"✓鉸鏈":"○鉸鏈"} ${m.parts.strike?"✓碰片":"○碰片"}</div><small>${results.goals[i]?"✓ 已達標":"○ 尚未達標"}</small></div>`;
   const used=usedParts(state),stock=machineStock(theme),names=Object.fromEntries(theme.slots.flatMap(x=>x.parts.map(p=>[p.id,p.label])));
   stockEl.innerHTML="<strong>共享庫存</strong>"+Object.entries(stock).map(([id,n])=>`<span>${esc(names[id])} <b>${n-(used[id]??0)}/${n}</b></span>`).join("");
   slotControls(slots,theme,m.parts,(slot,id)=>{

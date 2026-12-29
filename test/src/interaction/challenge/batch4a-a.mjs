@@ -278,7 +278,7 @@ function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResu
     b.classList.toggle('done',con);b.classList.toggle('current',s.selected===p.id);b.disabled=blocked;b.setAttribute('aria-pressed',String(s.selected===p.id));b.setAttribute('aria-label','從端點重畫 '+p.id+' '+p.name+' '+pos(f,p.a));
     const item=mk('span',con?'ok':'',(con?'✓ ':'◌ ')+p.name+' '+(con?'接通':s.paths[p.id].length?'未接妥':'尚未開始'));lines.append(item);
    }
-   for(const i of f.bridges){const row=mk('div','');row.dataset.bridgeSection=String(i);row.style.cssText='display:grid;gap:3px;padding:5px;border:1px solid #adbea8;border-radius:6px;width:100%';row.append(mk('strong','','橋 '+pos(f,i)+' ・上下不相通'));
+   for(const i of f.bridges){const row=mk('div','');row.dataset.bridgeSection=String(i);row.style.cssText='display:grid;gap:3px;padding:5px;border:1px solid #adbea8;border-radius:6px;flex:1 1 140px;min-width:0';row.append(mk('strong','','橋 '+pos(f,i)+' ・上下不相通'));
    for(const [layer,title,dir] of [['h','上層','← →'],['v','下層','↑ ↓']]){const occupant=st.occupied.get(key(i,layer)),tail=on.at(-1)===key(i,layer),part=mk('span','',''+dir+' '+title+'：'+(occupant?'已用 '+occupant:'空')+(tail?'・目前線尾':''));part.dataset.layer=layer;part.dataset.occupant=occupant??'';part.style.cssText='display:block;padding:3px;border:2px '+(layer==='h'?'solid':'dashed')+' '+(tail?'#fff4b5':occupant?colors[occupant].c:'#a9b4b7')+';border-radius:4px';row.append(part);}lines.append(row);}
    for(let i=0;i<cells.length;i++){
     const b=cells[i],endpoint=endpointAt(f,i),bridge=f.bridges.includes(i),o=st.occupied.get(key(i)),h=st.occupied.get(key(i,'h')),v=st.occupied.get(key(i,'v')),tail=on.length&&physical(on.at(-1))===i;
