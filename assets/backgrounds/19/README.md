@@ -100,3 +100,15 @@ Use case: stylized-concept, polished semi-realistic fantasy game environment ill
 第1次（first，UTC 2026-12-26T00:51:19+00:00 → 2026-12-26T00:52:15+00:00）：
 
 > Reinterpret the provided square game background image's architecture into a distinctive mysterious non-East-Asian hillside dwelling culture, using the existing image as exact camera/composition, lighting and landmarks reference. Keep foreground oblique wide ordinary empty wooden table and chair(s) at left/bottom beneath protective veranda with sturdy posts, a very wide CLEAR paved courtyard in middle right, true stone staircase uphill between dwellings, focal blind ornamental flower-and-bird EMPTY DOOR plaque on right (not a functioning portal; relief of bird and plant, no writing), warm glowing inhabited windows contrasted against dark empty square WINDOW-SHAPED rock marks on same white cliff at upper right, rock marks not glowing. The late twilight sky is soft mauve/lavender, cliffs cold, amber warm windows, peaceful life, not a haunted plot event. Architectural change throughout all dwellings: a basalt-and-clay hillside settlement of robust black-gray roughly coursed stone plinths, sculpted pale gray warm lime-earth walls with gently rounded massing, flat slab roof edges and stepped low parapets, deep inset amber glass in wide rounded-trapezoid thick wall recesses, heavy simple stone lintels and locally carved linear reed-and-vine ornament in a matte gray band, deeply recessed dark wooden entry frames. Foreground shelter use solid squared/rough stone posts and simple flat timber beam canopy (no Asian bracketwork or upturned tiled eaves, no grid lattices, no pagoda, no Gothic or European palace). Keep decorative empty door recognizable as false sealed relief with local stylized floral bird motif not a normal door. Three-dimensional physical supports and believable walkability. Keep cozy warm inhabited sense and beautiful subtle plant life; no people, lettering, supernatural effects, movable props on table, sign text, UI, or watermark. Same high-detail semi-realistic richly painted fantasy game illustration, native full 1:1 square.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|七十二扇沒開的門|[19-01-pano.webp](19-01-pano.webp)|1|1774×887|538,462|B|白石門階、藤蔓石凳與遠山斜斜巨門框、密集石門及山谷村落保留，左右白石山徑、天空樹冠完整；B為細節與視角密度差。|
+|萬戶城・空椅長街|[19-02-pano.webp](19-02-pano.webp)|1|1774×887|476,846|B|木桌空椅、深色石柱及木棚、暖窗鳥花壁雕與遠崖方窗保留，連續兩側 courtyard 和仰視木屋頂完整；B為原構圖略偏。|
+|紫幕溪橋|[19-03-pano.webp](19-03-pano.webp)|1|1774×887|660,652|B|白樹紫葉、前景木臺、拱橋、清溪與坡谷保留，側向河道林徑和仰視樹冠合理連續；B為原畫細節密度限制。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,675,960 bytes。等待全校統一外審及使用者實玩。

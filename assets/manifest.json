@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2051,
-      "fileCount": 3525,
-      "bytes": 326487729,
+      "logicalCount": 2054,
+      "fileCount": 3528,
+      "bytes": 328163689,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 72,
-      "panoramaDerivedBytes": 35220568
+      "panoramaDerivedFileCount": 75,
+      "panoramaDerivedBytes": 36896528
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2190,
-      "fileCount": 3665,
-      "bytes": 370512011
+      "logicalCount": 2193,
+      "fileCount": 3668,
+      "bytes": 372187971
     }
   },
   "items": [
@@ -142612,6 +142612,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/22/README.md",
         "note": "根縛白石口狀地形、玉綠湖水、石臺與小木碼頭保持；左右仰視林冠湖岸自然延伸，無人物文字。"
+      }
+    },
+    {
+      "id": "bg-19-01-pano",
+      "type": "background-panorama",
+      "name": "七十二扇沒開的門・環景衍生",
+      "path": "assets/backgrounds/19/19-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 538462,
+      "sha256": "33c58836ee1987200bd4dc2d513da2cb52172f7bb6387da24bcb94d8d452b4ff",
+      "derivedFrom": "bg-19-01",
+      "originalSha256": "58e2bb442e31503d0197f86573a86a40816f0f24442a83810de8e6949e27816d",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/19/19-01.webp",
+        "report": "assets/backgrounds/19/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/19/README.md",
+        "note": "白石門階、藤蔓石凳與遠山斜斜巨門框、密集石門及山谷村落保留，左右白石山徑、天空樹冠完整；B為細節與視角密度差。"
+      }
+    },
+    {
+      "id": "bg-19-02-pano",
+      "type": "background-panorama",
+      "name": "萬戶城・空椅長街・環景衍生",
+      "path": "assets/backgrounds/19/19-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 476846,
+      "sha256": "994f25cb993aad0a22009f2955cedc435294c05547b9b8c741205c064ec9b91e",
+      "derivedFrom": "bg-19-02",
+      "originalSha256": "6f7ecd6f3b510b0dc8511a76fe52e541066aedd1cfa9e92c62abd4aca35d72e1",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/19/19-02.webp",
+        "report": "assets/backgrounds/19/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/19/README.md",
+        "note": "木桌空椅、深色石柱及木棚、暖窗鳥花壁雕與遠崖方窗保留，連續兩側 courtyard 和仰視木屋頂完整；B為原構圖略偏。"
+      }
+    },
+    {
+      "id": "bg-19-03-pano",
+      "type": "background-panorama",
+      "name": "紫幕溪橋・環景衍生",
+      "path": "assets/backgrounds/19/19-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 660652,
+      "sha256": "f64c16676949eb24ff80905c395053a40ae7fd8fa8a7bdd349b0c7400d23a43c",
+      "derivedFrom": "bg-19-03",
+      "originalSha256": "53863e2fa055b456742a19967370d03ed75220573c20c8a98e33827f730d4792",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/19/19-03.webp",
+        "report": "assets/backgrounds/19/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/19/README.md",
+        "note": "白樹紫葉、前景木臺、拱橋、清溪與坡谷保留，側向河道林徑和仰視樹冠合理連續；B為原畫細節密度限制。"
       }
     }
   ],
