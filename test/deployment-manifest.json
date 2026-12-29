@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "c515c952542cdcf14402911f84824fb6a60cd7ad",
+  "sourceCommit": "73f3b24dd3b4b0dd5b1ac517fa410db93c15eceb",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/c515c952542cdcf14402911f84824fb6a60cd7ad/",
-  "generatedAt": "2026-12-29T14:56:15.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/73f3b24dd3b4b0dd5b1ac517fa410db93c15eceb/",
+  "generatedAt": "2026-12-29T15:36:29.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -81,11 +81,11 @@
     "sourceArtFiles": 378,
     "sourceArtBytes": 20806953,
     "gallery": {
-      "logical": 1982,
-      "files": 3456,
+      "logical": 2099,
+      "files": 3573,
       "existingFiles": 3075,
       "contestFiles": 378,
-      "panoramaFiles": 3,
+      "panoramaFiles": 120,
       "counts": {
         "scene": {
           "logical": 120,
@@ -208,8 +208,8 @@
           "label": "競賽物件"
         },
         "scene-panorama": {
-          "logical": 3,
-          "files": 3,
+          "logical": 120,
+          "files": 120,
           "label": "學院環景衍生"
         }
       }
@@ -253,7 +253,9 @@
   },
   "panorama": {
     "mathScenes": 3,
-    "bytes": 1444822,
+    "academies": 40,
+    "scenes": 120,
+    "bytes": 58718234,
     "cameraYaw": [
       -90,
       90
@@ -272,13 +274,13 @@
         90
       ]
     },
-    "scope": "第1階段衍生資源與隔離故事呈現原型；原120景完整保留、其餘117未施工；衍生和原圖皆按需以實際 main SHA 載入"
+    "scope": "全校逐院驗收之環景衍生資源及隔離故事呈現試玩；原120景完整保留；衍生和原圖皆按需以實際 main SHA 載入"
   },
   "files": [
     {
       "path": "assets/backgrounds/scene-index.json",
-      "bytes": 28823,
-      "sha256": "ace57a9b259a3bc8ea40eda6d5a71d65f51509029288a9dc54ee8191853301ce"
+      "bytes": 135406,
+      "sha256": "3177d57a9797292c989a0dbd1ffd5b57b96ca7635edf1e6cb61faa5d0ce6548a"
     },
     {
       "path": "assets/battle/battle-index.json",
@@ -297,8 +299,8 @@
     },
     {
       "path": "assets/gallery-index.json",
-      "bytes": 893528,
-      "sha256": "6dc76df9845a3c2a5d706555079616ca2f70e1cc6b95332c3a7f005bf0a1b7e7"
+      "bytes": 940643,
+      "sha256": "4f15457d9e76a5df46f114ec581216a3b03075c0eefe18a103fe8aafb7d98321"
     },
     {
       "path": "assets/main-city/characters/female-down-0.webp",
@@ -557,8 +559,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 6502,
-      "sha256": "45f79cbb3e02e31b4958ce57367d39428e99985c20e37d2907d6e89fda82fc0b"
+      "bytes": 6545,
+      "sha256": "a6522404aa6a9f5022dadb5085d23febb3fc6459f224d8691d063285b1bb466a"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -1192,8 +1194,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 11962,
-      "sha256": "82362330ce6c322e6fad04b53c0dd9e3bb5dd2e96f55817371bfae1da9d9fa59"
+      "bytes": 11955,
+      "sha256": "83d8467e77e50291bed9ac718640a4d40f6b7e9e73560ff9c95bfa65fc61757e"
     },
     {
       "path": "web/development-center/interaction-assembly.css",
@@ -1252,13 +1254,13 @@
     },
     {
       "path": "web/development-center/panorama-workshop.css",
-      "bytes": 5390,
-      "sha256": "a11aecdf43e4da15f81e16dc29546b24ca73e4a122ac7d1618bf2cbf269b5aa4"
+      "bytes": 6060,
+      "sha256": "1c557a83f82a116b509db96d8557c2518e1ae11554e009574ddd1bf08768c913"
     },
     {
       "path": "web/development-center/panorama-workshop.mjs",
-      "bytes": 16425,
-      "sha256": "686e2e36c31666a226c9c15f7502082a39181d6f26a3062a05f4d98b2584c4f4"
+      "bytes": 19936,
+      "sha256": "e011dbd7d72863168eb25f2725f8533bd1757ad2efe5ae616c5193bb1d060284"
     },
     {
       "path": "web/development-center/prototype.mjs",
@@ -1267,8 +1269,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 6502,
-      "sha256": "45f79cbb3e02e31b4958ce57367d39428e99985c20e37d2907d6e89fda82fc0b"
+      "bytes": 6545,
+      "sha256": "a6522404aa6a9f5022dadb5085d23febb3fc6459f224d8691d063285b1bb466a"
     },
     {
       "path": "web/development-center/studio.css",
@@ -1308,8 +1310,8 @@
       }
     },
     "formalManifest": {
-      "files": 3596,
-      "bytes": 336736265,
+      "files": 3713,
+      "bytes": 394009677,
       "pathMembership": "all records checked against exact git commit; publication dependencies byte-verified; unrelated sparse-checkout originals not downloaded"
     },
     "formalEffects": {
@@ -1322,11 +1324,11 @@
     },
     "pinnedDigest": "ee6f1a2156a5e071b89b1a65ccbe7aed5d337d7bc195b70906b23dbe77826b36",
     "schoolGallery": {
-      "logical": 1982,
-      "files": 3456,
+      "logical": 2099,
+      "files": 3573,
       "existingFiles": 3075,
       "contestFiles": 378,
-      "panoramaFiles": 3
+      "panoramaFiles": 120
     }
   }
 }
