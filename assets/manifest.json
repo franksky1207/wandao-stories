@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2118,
-      "fileCount": 3592,
-      "bytes": 355613709,
+      "logicalCount": 2119,
+      "fileCount": 3593,
+      "bytes": 355876585,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 19,
-      "residencePanoramaDerivedBytes": 5628314
+      "residencePanoramaDerivedFileCount": 20,
+      "residencePanoramaDerivedBytes": 5891190
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2257,
-      "fileCount": 3732,
-      "bytes": 399637991
+      "logicalCount": 2258,
+      "fileCount": 3733,
+      "bytes": 399900867
     }
   },
   "items": [
@@ -144825,6 +144825,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "青色三角池、彩玻璃隔屏、白石地、躺椅與天窗保留，調整中央視角兼顧三角池和彩窗，寬角近景仍稍有形變但空間連貫。"
+      }
+    },
+    {
+      "id": "residence-19-pano",
+      "type": "residence-panorama",
+      "name": "書階暖房・環景衍生",
+      "path": "assets/residences/19-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 262876,
+      "sha256": "aa482458c3a77d598e55294ecce8fcc4210e16bcf84970d4ccfdbb4223079be9",
+      "derivedFrom": "residence-19",
+      "originalSha256": "7ff7c3783d9b21f9e7a46079b3b8db729831b81baf9432548219d1742033364f",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/19.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "木書牆、階梯形書櫃、紙燈、長窗床榻與素毯保留；兩側及拱頂延伸完整，寬視角地毯略有弧曲。"
       }
     }
   ],

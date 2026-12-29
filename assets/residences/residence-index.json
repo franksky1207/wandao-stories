@@ -853,7 +853,43 @@
       "name": "書階暖房",
       "tier": 2,
       "path": "assets/residences/19.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-19"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-19",
+      "panorama": {
+        "path": "assets/residences/19-pano.webp",
+        "originalSha256": "7ff7c3783d9b21f9e7a46079b3b8db729831b81baf9432548219d1742033364f",
+        "width": 1774,
+        "height": 887,
+        "bytes": 262876,
+        "sha256": "aa482458c3a77d598e55294ecce8fcc4210e16bcf84970d4ccfdbb4223079be9",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": 8.0,
+        "centerPitch": -8.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-20",
