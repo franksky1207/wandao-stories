@@ -104,7 +104,7 @@ export class CityEnvironment {
 export class CityAudio {
  constructor({assetBase,repoBase,fetcher=globalThis.fetch?.bind(globalThis),contextFactory=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)(),engineFactory=createAudioEngine}={}){
   const fallback=new URL('../../',import.meta.url).href;
-  this.assetBase=assetBase||repoBase||fallback;this.repoBase=repoBase||assetBase||fallback;
+  this.assetBase=String(assetBase||repoBase||fallback);this.repoBase=String(repoBase||assetBase||fallback);
   this.fetcher=fetcher;this.contextFactory=contextFactory;this.engineFactory=engineFactory;
   this.mode='silent';this.weather='clear';this.prefs=normalizePresentationPreferences(presentationPreferences().get());
   this.context=null;this.engine=null;this.noise=null;this.noiseBuffer=null;this.noiseGain=null;this.filter=null;

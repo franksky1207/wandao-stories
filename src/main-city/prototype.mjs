@@ -5,6 +5,7 @@ import {Movement} from './movement.mjs';
 import {CityEnvironment,CityAudio} from './environment.mjs';
 import {createCityUI} from './ui.mjs';
 import {presentationPreferences} from '../audio/preferences.mjs';
+const WORLD_SCALE=.78; // Fixed for both maps and all devices; not a zoom control.
 const STORAGE='wandao.development-center.city.stage2.v1';
 const initial={mapId:MAPS[0].id,gender:'male',size:64,density:'medium',time:'day',weather:'clear',auto:false,audio:'silent',shortcut:'walk',mapMode:'view',returnMode:'origin',immersive:false};
 const safeRead=()=>{try{return JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch{return {}}};
@@ -50,7 +51,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
   if(k==='gender'&&v!==config.gender)sprites.clear();
   config={...config,[k]:v};
   if(['density','time','weather','auto','audio'].includes(k))env.set(k,v);
-  if(k==='audio'){audio.setMode(v);audio.unlock?.();}
+  if(k==='audio'){audio.setMode(v);if(v!=='silent')audio.unlock?.();}
   if(k==='immersive')container.closest('#city-view')?.classList.toggle('city-immersive-view',v);
   save(true);render();updateUI();
  }
@@ -66,30 +67,32 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
   if(w===viewport.width&&h===viewport.height&&dpr===viewport.dpr)return;
   viewport={width:w,height:h,dpr};canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);centerCamera(true);render();
  }
- function centerCamera(snap=false,dt=0){const {width:w,height:h}=viewport,scale=1;const tx=map.width<w?(map.width-w)/2:clamp(movement.pos.x-w/2,0,map.width-w),ty=map.height<h?(map.height-h)/2:clamp(movement.pos.y-h/2,0,map.height-h);let blend=snap?1:1-Math.exp(-dt/0.075);camera={x:camera.x+(tx-camera.x)*blend,y:camera.y+(ty-camera.y)*blend,scale,width:w,height:h};if(Math.abs(camera.x-tx)>27)camera.x=tx+Math.sign(camera.x-tx)*27;if(Math.abs(camera.y-ty)>27)camera.y=ty+Math.sign(camera.y-ty)*27}
+ function centerCamera(snap=false,dt=0){const scale=WORLD_SCALE,w=viewport.width/scale,h=viewport.height/scale;const tx=map.width<w?(map.width-w)/2:clamp(movement.pos.x-w/2,0,map.width-w),ty=map.height<h?(map.height-h)/2:clamp(movement.pos.y-h/2,0,map.height-h);let blend=snap?1:1-Math.exp(-dt/0.075);camera={x:camera.x+(tx-camera.x)*blend,y:camera.y+(ty-camera.y)*blend,scale,width:w,height:h};if(Math.abs(camera.x-tx)>27)camera.x=tx+Math.sign(camera.x-tx)*27;if(Math.abs(camera.y-ty)>27)camera.y=ty+Math.sign(camera.y-ty)*27}
  function drawMap(){const pinned=new Set(),w=camera.width,h=camera.height;let visible=0,loaded=0;
   const rects=map.tiles?.length?map.tiles:[{path:map.background,x:0,y:0,w:map.width,h:map.height}];
   // Visible tiles only, plus a narrow prefetch margin, not the whole decompressed map.
   const intersect=(r,b=0)=>r.x+r.w>=camera.x-b&&r.x<=camera.x+w+b&&r.y+r.h>=camera.y-b&&r.y<=camera.y+h+b;
-  for(const r of rects){if(!intersect(r))continue;visible++;pinned.add(r.path);const image=tiles.get(r.path);if(image){loaded++;ctx.drawImage(image, r.x-camera.x,r.y-camera.y,r.w,r.h)}}
+  for(const r of rects){if(!intersect(r))continue;visible++;pinned.add(r.path);const image=tiles.get(r.path);if(image){loaded++;const k=camera.scale,d=viewport.dpr,px=v=>Math.round(v*d)/d;const x=px((r.x-camera.x)*k),y=px((r.y-camera.y)*k),right=px((r.x+r.w-camera.x)*k),bottom=px((r.y+r.h-camera.y)*k);ctx.drawImage(image,x,y,right-x,bottom-y)}}
   let next=0;for(const r of rects){if(next>=2||pinned.has(r.path)||!intersect(r,100))continue;pinned.add(r.path);tiles.get(r.path);next++;}
   ready=visible>0&&visible===loaded;tiles.trim(pinned);
  }
+ function worldScreen(x,y){return {x:(x-camera.x)*camera.scale,y:(y-camera.y)*camera.scale}}
+ function markerScreen(door,near=movement.nearDoor()){const p=worldScreen(door.x,door.y),hero=worldScreen(movement.pos.x,movement.pos.y);const overlap=Math.abs(p.x-hero.x)<36&&Math.abs((p.y-23)-(hero.y-config.size/2))<config.size/2+20;return {x:p.x,y:p.y-((near?.id===door.id||overlap)?config.size+27:23)}}
  function render(){if(!ctx||disposed||feature||hidden||viewport.width<=1)return;
   const {width:w,height:h,dpr}=viewport;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#172b32';ctx.fillRect(0,0,w,h);
   drawMap();
-  env.draw(ctx,{width:w,height:h},{...camera,worldToScreen:(x,y)=>({x:x-camera.x,y:y-camera.y})},map);
+  env.draw(ctx,{width:w,height:h},{...camera,worldToScreen:worldScreen},map);
   const ch=CHARACTERS[config.gender]||CHARACTERS.male;const dir=ch.frames[movement.direction]||ch.frames.down;const list=movement.moving?dir.walk:dir.idle;const idx=Math.floor(animationTime*(movement.moving?9:2))%list.length;
   // Load only the selected direction first; cache other directions on demand.
   const path=list[idx]||list[0];const pinned=new Set([...dir.idle,...dir.walk]);for(const p of pinned)sprites.get(p);
-  const img=sprites.get(path)||sprites.get(dir.idle[0]);const x=movement.pos.x-camera.x,y=movement.pos.y-camera.y;const size=config.size/(ch.visibleHeight||110);
+  const img=sprites.get(path)||sprites.get(dir.idle[0]);const {x,y}=worldScreen(movement.pos.x,movement.pos.y);const size=config.size/(ch.visibleHeight||110);
   ctx.save();ctx.fillStyle='rgba(12,18,28,.32)';ctx.beginPath();ctx.ellipse(x,y-1,10,4,0,0,Math.PI*2);ctx.fill();
   if(img)ctx.drawImage(img,x-ch.footX*size,y-ch.footY*size,ch.width*size,ch.height*size);
   else {ctx.fillStyle='#efe7b8';ctx.beginPath();ctx.arc(x,y-12,8,0,Math.PI*2);ctx.fill()}ctx.restore();sprites.trim(pinned);
   // World marker layer stays outside night/rain tint and is independently clickable.
-  const near=movement.nearDoor();for(const door of map.doors){const dx=door.x-camera.x,dy=door.y-camera.y;
+  const near=movement.nearDoor();for(const door of map.doors){const {x:dx,y:dy}=markerScreen(door,near);
    if(dx<-32||dy<-56||dx>w+32||dy>h+56)continue;
-   ctx.save();ctx.translate(dx,dy-23);ctx.shadowColor='#19231a';ctx.shadowBlur=5;ctx.fillStyle=near?.id===door.id?'#fff0af':'#25323a';ctx.strokeStyle='#e8d5a1';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(-16,-16,32,32,9);ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.font='17px system-ui';ctx.fillStyle=near?.id===door.id?'#332c17':'#ffe6a3';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(door.icon||'✦',0,0);
+   ctx.save();ctx.translate(dx,dy);ctx.shadowColor='#19231a';ctx.shadowBlur=5;ctx.fillStyle=near?.id===door.id?'#fff0af':'#25323a';ctx.strokeStyle='#e8d5a1';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(-16,-16,32,32,9);ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.font='17px system-ui';ctx.fillStyle=near?.id===door.id?'#332c17':'#ffe6a3';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(door.icon||'✦',0,0);
    if(near?.id===door.id){ctx.font='bold 13px system-ui';const tw=ctx.measureText(door.label).width+16;ctx.fillStyle='rgba(22,31,38,.94)';ctx.beginPath();ctx.roundRect(-tw/2,-43,tw,21,6);ctx.fill();ctx.fillStyle='#fff3c8';ctx.fillText(door.label,0,-32);}
    ctx.restore();
   }
@@ -97,8 +100,8 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  }
  function stats(){const n=frames.length,sort=frames.slice().sort((a,b)=>a-b);return {position:{...movement.pos},direction:movement.direction,moving:movement.moving,path:movement.path.map(p=>({...p})),near:movement.nearDoor(),feature:feature&&{...feature},config:{...config,...env.config},mapId:map.id,resources:{tiles:tiles.stats(),sprites:sprites.stats()},frames:{samples:n,p50:n?sort[Math.floor(n*.5)]:0,p95:n?sort[Math.min(n-1,Math.floor(n*.95))]:0,long:n?frames.filter(v=>v>50).length/n:0,travel,distance:travel,elapsed:travelSeconds,fps:n?1000/(frames.reduce((a,b)=>a+b,0)/n):0,tiles:tiles.stats().loaded},audio:audio.getStatus?.(),paused:!!feature||hidden,viewport:{...viewport},camera:{...camera},doors:map.doors.map(d=>({...d})),entryCount,returnCount,ready}}
  function updateUI(){ui.update({maps:MAPS,map,position:{...movement.pos},direction:movement.direction,near:movement.nearDoor(),metrics:stats().frames,prefs,config:{...config,...env.config},feature});}
- function tick(ts){raf=0;if(disposed||hidden||feature)return;let delta=last?ts-last:16.667;last=ts;const dt=delta>100?0:delta/1000;if(delta>0&&delta<1000){frames.push(delta);if(frames.length>600)frames.shift()}
-  const p={...movement.pos};movement.tick(dt);const step=Math.hypot(movement.pos.x-p.x,movement.pos.y-p.y);travel+=step;if(step>.001)travelSeconds+=dt;if(feature)return;
+ function tick(ts){raf=0;if(disposed||hidden||feature)return;let delta=last?ts-last:16.667;last=ts;const dt=delta>250?0:delta/1000;if(delta>0&&delta<1000){frames.push(delta);if(frames.length>600)frames.shift()}
+  const p={...movement.pos};for(let remain=dt;remain>1e-6&&!feature;){const slice=Math.min(.05,remain);movement.tick(slice);remain-=slice;}const step=Math.hypot(movement.pos.x-p.x,movement.pos.y-p.y);travel+=step;if(step>.001)travelSeconds+=dt;if(feature)return;
   animationTime+=dt;env.update(dt,movement.moving);audio.setMoving(movement.moving);audio.setWeather?.(env.config.weather);audio.update?.(dt);centerCamera(false,dt);render();
   if(ts-uiAt>160){uiAt=ts;updateUI()}if(movement.moving)save();
   raf=requestAnimationFrame(tick);
@@ -109,7 +112,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  function pressedEnd(){if(gesture){try{if(canvas.hasPointerCapture(gesture.id))canvas.releasePointerCapture(gesture.id)}catch{}gesture=null}movement.stopManual();}
  function down(e){if(feature||hidden||disposed||gesture||e.button>0)return;e.preventDefault();audio.unlock?.();const p=localPoint(e);gesture={id:e.pointerId,start:p,drag:false};movement.cancel();try{canvas.setPointerCapture(e.pointerId)}catch{}}
  function move(e){if(!gesture||e.pointerId!==gesture.id)return;e.preventDefault();const p=localPoint(e),dx=p.x-gesture.start.x,dy=p.y-gesture.start.y,dist=Math.hypot(dx,dy);if(dist>=10)gesture.drag=true;if(gesture.drag){if(dist<6)movement.setManual(0,0);else movement.setManual(dx,dy);}}
- function up(e){if(!gesture||gesture.id!==e.pointerId)return;e.preventDefault();const was=gesture.drag,p=localPoint(e);pressedEnd();if(!was){const x=p.x+camera.x,y=p.y+camera.y;const door=map.doors.find(d=>Math.hypot(x-d.x,y-(d.y-23))<=24||Math.hypot(x-d.x,y-d.y)<=22);if(door)goDoor(door.id);else movement.goTo(x,y);}save(true);updateUI();}
+ function up(e){if(!gesture||gesture.id!==e.pointerId)return;e.preventDefault();const was=gesture.drag,p=localPoint(e);pressedEnd();if(!was){const x=p.x/camera.scale+camera.x,y=p.y/camera.scale+camera.y;const n=movement.nearDoor();const door=map.doors.find(d=>{const m=markerScreen(d,n),foot=worldScreen(d.x,d.y);return Math.hypot(p.x-m.x,p.y-m.y)<=24||Math.hypot(p.x-foot.x,p.y-foot.y)<=22});if(door)goDoor(door.id);else movement.goTo(x,y);}save(true);updateUI();}
  function cancel(e){if(gesture&&e.pointerId===gesture.id){pressedEnd();movement.cancel();save(true)}}
  function visibility(){hidden=document.hidden;if(hidden){pressedEnd();movement.cancel();save(true);stopLoop();env.pause();audio.pause()}else if(!feature){env.resume();audio.resume();centerCamera(true);startLoop()}}
  canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',cancel);

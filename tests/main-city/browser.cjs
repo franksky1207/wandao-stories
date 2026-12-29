@@ -11,6 +11,7 @@ const output=arg('out')||'/tmp/city-browser';
 const expectedSha=arg('expected-sha');
 const engine=arg('engine')||'chromium';
 const limit=arg('quick')==='true';
+const targeted=arg('targeted')==='true';
 const results={engine,base,expectedSha,scope:'Real browser, emulated mobile viewports/touch; physical mobile/Safari NOT tested. No true gameplay/save writes.',checks:[],pageErrors:[],failedRequests:[],httpErrors:[]};
 const city=()=>window.WandaoDevelopmentCenter?.getCity?.();
 const stat=p=>p.evaluate(city);
@@ -45,10 +46,11 @@ async function run(){
    if(name==='desktop'&&expectedSha){await step('source SHA',async()=>{let data=await page.evaluate(async()=>fetch(new URL('./release-info.json',location.href)).then(x=>x.json()));assert.equal(data.sourceCommit,expectedSha);return data.sourceCommit;});}
    await step(name+' route and viewport',async()=>{
     const box=await canvas.boundingBox(),s=await stat(page),dw=await page.evaluate(()=>({width:innerWidth,doc:document.documentElement.scrollWidth}));assert.ok(box&&box.width>200&&box.height>120);assert.ok(dw.doc<=dw.width+1);assert.ok(s.ready);await shot('initial');return {box,viewport:dw,mapId:s.mapId,position:s.position,resource:s.resources};});
+   await step(name+' warm frame timing',async()=>{await sleep(5000);const s=await stat(page);assert.ok(s.frames.samples>30);return {frames:s.frames,resources:s.resources,viewport:s.viewport};});
    await step(name+' frames and gesture',async()=>{
     let original=(await stat(page)).position, moved=false;
     const box=await canvas.boundingBox(),s=await stat(page),c=s.camera;
-    const x=Math.round(box.x+s.position.x-s.camera.x),y=Math.round(box.y+s.position.y-s.camera.y);
+    const x=Math.round(box.x+(s.position.x-s.camera.x)*(s.camera.scale||1)),y=Math.round(box.y+(s.position.y-s.camera.y)*(s.camera.scale||1));
     if(engine==='chromium'&&touch){
      const cdp=await ctx.newCDPSession(page);
      for(const [dx,dy] of [[50,0],[-50,0],[0,50],[0,-50]]){
@@ -64,7 +66,7 @@ async function run(){
     const end=(await stat(page)).position;await sleep(400);const later=(await stat(page));
     assert.ok(moved,'real pointer drag did not move character');assert.ok(delta(end,later.position)<=2,'release should stop movement');assert.equal(later.moving,false);assert.ok(later.frames.samples>0);return {original,end,later:later.position,direction:later.direction,touch};
    });
-   if(!limit||name==='desktop'){
+   if(!targeted&&(!limit||name==='desktop')){
    // Candidate switches, all real selects, no hidden state mutation.
    for(const key of ['mapId','gender','size','density','time','weather','shortcut','mapMode','returnMode']){
     await step(name+' candidate '+key,async()=>{const opts=await values(key);assert.ok(opts.length>=2,key+' requires alternatives');const observations=[];for(const v of opts){await change(key,v);await waitReady();let s=await stat(page);observations.push({value:v,map:s.mapId,config:s.config?.[key],direction:s.direction,resources:s.resources});if(key==='mapId')await shot('map-'+v.replace(/[^a-zA-Z0-9_-]/g,'_'));if(key==='mapId')assert.equal(s.mapId,v);else assert.equal(String(s.config?.[key]),key==='weather'&&v==='cloudy'&&s.config?.weather==='cloud'?'cloud':String(v));}return observations;});
@@ -92,19 +94,19 @@ async function run(){
     await ui.locator('.city-feature-overlay').waitFor({state:'visible',timeout:45000});const active=await stat(page);assert.ok(active.feature&&active.entryCount>first.entryCount);await featureReturn().click();const near=ui.locator('.city-near');await near.waitFor({state:'visible',timeout:3000});assert.equal((await stat(page)).feature??null,null);await page.waitForTimeout(200);assert.equal((await stat(page)).feature??null,null,'simply being near door must not re-enter');await near.click();await ui.locator('.city-feature-overlay').waitFor({state:'visible'});await featureReturn().click();return {entryCount:(await stat(page)).entryCount};
    });
    await step(name+' audio and immersive controls',async()=>{
-    for(const mode of ['silent','music','ambient','steps','silent']){await change('audio',mode);assert.equal((await stat(page)).config?.audio,mode);}
+    const audioEvidence=[];await change('audio','music');await page.waitForFunction(()=>{const a=window.WandaoDevelopmentCenter?.getCity?.()?.audio;return a?.unlocked&&a.track?.playing&&a.track.position>0.05},null,{timeout:25000});audioEvidence.push((await stat(page)).audio);await change('audio','ambient');await page.waitForFunction(()=>window.WandaoDevelopmentCenter?.getCity?.()?.audio?.ambient);audioEvidence.push((await stat(page)).audio);await change('shortcut','direct');await button('功能').click();await ui.locator('.city-quick-list button').first().click();await ui.locator('.city-feature-overlay').waitFor({state:'visible'});let suspended=(await stat(page)).audio;assert.ok(suspended.paused&&!suspended.ambient&&!suspended.track?.playing);audioEvidence.push(suspended);await featureReturn().click();await page.waitForFunction(()=>{const a=window.WandaoDevelopmentCenter?.getCity?.()?.audio;return a?.ambient&&a.track?.playing});audioEvidence.push((await stat(page)).audio);await change('audio','steps');await page.waitForTimeout(120);audioEvidence.push((await stat(page)).audio);await change('audio','silent');await page.waitForFunction(()=>{const a=window.WandaoDevelopmentCenter?.getCity?.()?.audio;return !a?.ambient&&!a?.track?.playing});audioEvidence.push((await stat(page)).audio);
     await select('muted').check();assert.ok(await select('muted').isChecked());await select('muted').uncheck();await select('auto').check();assert.equal((await stat(page)).config?.auto,true);await select('auto').uncheck();assert.equal((await stat(page)).config?.auto,false);
     await button('沉浸試玩').click();assert.ok(await ui.evaluate(x=>x.classList.contains('city-immersive')));await shot('immersive');await button('退出沉浸').click();
     // restore controls disclosure if immersive mode collapses them.
     const details=ui.locator('details.city-controls');if(!(await details.evaluate(x=>x.open)))await details.locator('summary').click();
-    return {controls:true};
+    return {controls:true,audioEvidence};
    });
    await step(name+' ground tap and invalid storage fallback',async()=>{
-    await button('重置測試位置').click();let start=await stat(page),success=false;
+    await button('重置測試位置').click();await canvas.scrollIntoViewIfNeeded();await page.waitForTimeout(250);let start=await stat(page),success=false;
     for(const [dx,dy] of [[50,35],[-50,35],[50,-35],[-50,-35]]){
       const box=await canvas.boundingBox(),cur=await stat(page);
-      const x=box.x+cur.position.x-cur.camera.x+dx,y=box.y+cur.position.y-cur.camera.y+dy;
-      if(x<box.x+4||x>box.x+box.width-4||y<box.y+4||y>box.y+box.height-4)continue;
+      const x=box.x+(cur.position.x-cur.camera.x)*(cur.camera.scale||1)+dx,y=box.y+(cur.position.y-cur.camera.y)*(cur.camera.scale||1)+dy;
+      if(x<box.x+4||x>box.x+box.width-4||y<box.y+4||y>box.y+box.height-4||x<0||x>w||y<0||y>h)continue;
       if(touch)await page.touchscreen.tap(x,y);else await page.mouse.click(x,y);
       await sleep(650);const after=await stat(page);
       if(after.feature){await featureReturn().click();continue;}
