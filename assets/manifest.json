@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2021,
-      "fileCount": 3495,
-      "bytes": 311912155,
+      "logicalCount": 2024,
+      "fileCount": 3498,
+      "bytes": 313693743,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 42,
-      "panoramaDerivedBytes": 20644994
+      "panoramaDerivedFileCount": 45,
+      "panoramaDerivedBytes": 22426582
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2160,
-      "fileCount": 3635,
-      "bytes": 355936437
+      "logicalCount": 2163,
+      "fileCount": 3638,
+      "bytes": 357718025
     }
   },
   "items": [
@@ -141622,6 +141622,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/38/README.md",
         "note": "晚霞湖面、圓石桌、木椅及原木欄架保持，林木與湖岸自然延伸，斜角無破圖。"
+      }
+    },
+    {
+      "id": "bg-40-01-pano",
+      "type": "background-panorama",
+      "name": "七盞瀑庭・環景衍生",
+      "path": "assets/backgrounds/40/40-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 550468,
+      "sha256": "7d81ec0c41458c2f7f6e5ddb7bae74b8344d9ba6e98fbdb9ec30c6cfacb3b279",
+      "derivedFrom": "bg-40-01",
+      "originalSha256": "1e78484cdcdcdbb911a4cd1f1ee5ad8f65836c0ca7082ff24d2b111895e5d47e",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/40/40-01.webp",
+        "report": "assets/backgrounds/40/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/40/README.md",
+        "note": "乳白巨扇殼形地貌、瀑布、綠谷、水域與木棚保持，延伸同一異常地貌及天空。"
+      }
+    },
+    {
+      "id": "bg-40-02-pano",
+      "type": "background-panorama",
+      "name": "扁魚樓下・環景衍生",
+      "path": "assets/backgrounds/40/40-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 626038,
+      "sha256": "6f18813f5d1017d0f3283c0997a4d799a397b758921435cb14fe8e940dceb069",
+      "derivedFrom": "bg-40-02",
+      "originalSha256": "1960b60ba3d5f763a5448b171a0b82c1941be41219980e17b408f959e91876c0",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/40/40-02.webp",
+        "report": "assets/backgrounds/40/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/40/README.md",
+        "note": "有機殼形屋簷、問號狀裝飾、暖紅木屋、巷道與木桌全保留，左右和仰視延續建築語言。"
+      }
+    },
+    {
+      "id": "bg-40-03-pano",
+      "type": "background-panorama",
+      "name": "爛瓜河・歪瓜淺洲・環景衍生",
+      "path": "assets/backgrounds/40/40-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 605082,
+      "sha256": "47c318fa4e6430f439b697ac06363e78fe790d13ddc61a48fb977fea1064695e",
+      "derivedFrom": "bg-40-03",
+      "originalSha256": "4b733887f7b72f6d7e47c2013e9f0ae040e315ef5a691d5ca8de1caca29378c2",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/40/40-03.webp",
+        "report": "assets/backgrounds/40/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/40/README.md",
+        "note": "淺玉波形島、河床、木橋與平台保留，左右仰視和斜角自然延伸。"
       }
     }
   ],
