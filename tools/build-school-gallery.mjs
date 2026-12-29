@@ -7,7 +7,7 @@ import path from 'node:path';
 const publicAssetPath=p=>typeof p==='string' && /^assets\/[A-Za-z0-9_./-]+\.(?:webp|png|svg)$/i.test(p)
   && !p.split('/').some(x=>!x||['.','..','raw','originals','research','private','candidates','evidence'].includes(x.toLowerCase()));
 const kindLabels={
-  scene:'學院場景','scene-panorama':'學院環景衍生',npc:'學院 NPC',residence:'住宅背景',player:'玩家母體',outfit:'收藏造型',
+  scene:'學院場景','scene-panorama':'學院環景衍生',npc:'學院 NPC',residence:'住宅背景','residence-panorama':'住宅環景衍生',player:'玩家母體',outfit:'收藏造型',
   'skill-icon':'技能圖示','item-icon':'學院道具圖示','trophy-icon':'競賽獎盃圖示',
   'battle-player':'背面戰鬥造型','battle-enemy':'一般怪物','battle-boss':'魔王',
   'battle-background':'校外戰鬥背景','battle-effect':'戰鬥特效',
@@ -93,6 +93,7 @@ export async function buildSchoolGallery({root,manifest,trackedAssets,contest=nu
   }
   const contestFiles=paths.size-oldPaths.size;
   for(const a of scene.scenes.filter(s=>s.panorama)){expect(manifestMap.has(a.panorama.path),'panorama not in formal manifest '+a.panorama.path);add({...a.panorama,id:a.id+'-pano'},'scene-panorama',{name:a.name+'・環景衍生',academy:a.academyNumber,usage:'原場景一對一衍生',derived:true});}
+  for(const a of residence.residences.filter(s=>s.panorama)){expect(manifestMap.has(a.panorama.path),'residence panorama not in formal manifest '+a.panorama.path);add({...a.panorama,id:a.id+'-pano'},'residence-panorama',{name:a.name+'・環景衍生',usage:'原住宅一對一衍生',derived:true});}
   const panoramaFiles=paths.size-oldPaths.size-contestFiles;
   const expectedArt=manifest.items.filter(m=>publicAssetPath(m.path));
   expect(expectedArt.every(m=>paths.has(m.path)),'formal art missing from source indexes: '+expectedArt.filter(m=>!paths.has(m.path)).slice(0,12).map(x=>x.path).join(', '));
