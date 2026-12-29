@@ -93,3 +93,15 @@ Use case: stylized-concept. Original game environmental background, native 1:1 s
 第1次（first，UTC 2026-12-26T00:47:23+00:00 → 2026-12-26T00:50:20+00:00）：
 
 > Edit the referenced original WanDao academy square 2D game background into ONE full native square premium finely painted semi-realistic fantasy background, matching rendering fidelity, painterly realistic details, lighting, grounded geometry, composition and perspective of the source. This is a substantive cultural architecture redesign, not just recoloring; no people, labels, signage, readable text, UI, watermark, logos, mobile props, or magic effects. No interface/border/collage. Maintain original scene layout and recognisable necessary landmarks, clear NPC and interactive foreground. Soul academy lived-in door-handle street. Use the same close low pedestrian angle exactly. Rebuild the old dark red wood framed tile facades into locally hand-crafted early modernist neighborhood housing with thick pale limestone/plaster reveals, colorful matte glazed enamel panels and richly varied actual architectural recesses, different angled slim window cuts and inset tangible hardware, integrated sun hoods without East Asian roof tiles or lattice (not futuristic shining plastic, not generic factory). Preserve THREE distinct adjacent full-size practical doors visible right next to one another in left foreground, each exactly one clearly legible different handle matching original (first horizontal long rod/bar, second circular pull ring, third flat bent tab/lever), none is a portal. Preserve the right umbrella workshop shopfront displaying visibly different sized fixed wooden/rattan hoops plus blue fabric, and actual outdoor empty table with TWO benches positioned on each side and clear path. Far giant spreading shade tree remains, sunlight dappled on worn stone pavement, warm familiar human scale. No extra doors blocking the three symbols, no loose tabletop objects, no people. Materials and size must be credible and finely lit.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|見身湖岸|[13-01-pano.webp](13-01-pano.webp)|2|1774×887|600,914|B|金黃草原、藍色半月環石、湖水及巨白月牙岩完整保留；首生水線弧曲後追加校正生圖，採第2張並重新中心配準。極角仍有寬角湖岸弧曲感，B級，無接縫與灰缺。|
+|三把手街|[13-02-pano.webp](13-02-pano.webp)|1|1774×887|534,202|A|並列木門、花紋門框、金色圓形飾品、藍簾棚與石路保留，左右巷道及仰視大樹屋簷完整自然。|
+|醜鴨釉棚|[13-03-pano.webp](13-03-pano.webp)|1|1774×887|460,752|A|木製工作桌、玻璃瓶、藍石托盤、圓盤、陶瓷小鴨及暖光木亭保留；左右工作區和園林、仰視木梁延伸完整。|
+
+本院3張採用，實際生圖4次（其中額外呼叫（含工具交付未落盤或必要美術補修）1），衍生容量1,595,868 bytes。等待全校統一外審及使用者實玩。

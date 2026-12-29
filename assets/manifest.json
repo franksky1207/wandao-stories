@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2069,
-      "fileCount": 3543,
-      "bytes": 335310063,
+      "logicalCount": 2072,
+      "fileCount": 3546,
+      "bytes": 336905931,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 90,
-      "panoramaDerivedBytes": 44042902
+      "panoramaDerivedFileCount": 93,
+      "panoramaDerivedBytes": 45638770
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2208,
-      "fileCount": 3683,
-      "bytes": 379334345
+      "logicalCount": 2211,
+      "fileCount": 3686,
+      "bytes": 380930213
     }
   },
   "items": [
@@ -143206,6 +143206,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/07/README.md",
         "note": "唯一方框瞭望窗口、石凳與灰谷維持；左右洞室和頂岩連續，広角下窗框稍彎，未新增多個窗口。"
+      }
+    },
+    {
+      "id": "bg-13-01-pano",
+      "type": "background-panorama",
+      "name": "見身湖岸・環景衍生",
+      "path": "assets/backgrounds/13/13-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 600914,
+      "sha256": "11f71da5fe41854de4c3adebe848129070ba670fbe9653b16f59fb2c038abba3",
+      "derivedFrom": "bg-13-01",
+      "originalSha256": "da7e21ce8be5d417741f58e24632735b419ee9681a808d7635c897cef789b1cb",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/13/13-01.webp",
+        "report": "assets/backgrounds/13/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 2
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/13/README.md",
+        "note": "金黃草原、藍色半月環石、湖水及巨白月牙岩完整保留；首生水線弧曲後追加校正生圖，採第2張並重新中心配準。極角仍有寬角湖岸弧曲感，B級，無接縫與灰缺。"
+      }
+    },
+    {
+      "id": "bg-13-02-pano",
+      "type": "background-panorama",
+      "name": "三把手街・環景衍生",
+      "path": "assets/backgrounds/13/13-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 534202,
+      "sha256": "fa08698f0d38f0eee9590070b4b85e6b4376b5ea183f96b2c60e134fde3443de",
+      "derivedFrom": "bg-13-02",
+      "originalSha256": "2d83f462dad6b8011c5735ccc502617c36837ac858f08b3993c21ed263d561a7",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/13/13-02.webp",
+        "report": "assets/backgrounds/13/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/13/README.md",
+        "note": "並列木門、花紋門框、金色圓形飾品、藍簾棚與石路保留，左右巷道及仰視大樹屋簷完整自然。"
+      }
+    },
+    {
+      "id": "bg-13-03-pano",
+      "type": "background-panorama",
+      "name": "醜鴨釉棚・環景衍生",
+      "path": "assets/backgrounds/13/13-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 460752,
+      "sha256": "b1ba95a663c328b7a7bc379ef42629e125bf1109a52b76e7ea06b21e8ad1b695",
+      "derivedFrom": "bg-13-03",
+      "originalSha256": "296ba489334a34cdd76ae5bdcfea86896f24edf96d783803d9cc7e5da81b341b",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/13/13-03.webp",
+        "report": "assets/backgrounds/13/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/13/README.md",
+        "note": "木製工作桌、玻璃瓶、藍石托盤、圓盤、陶瓷小鴨及暖光木亭保留；左右工作區和園林、仰視木梁延伸完整。"
       }
     }
   ],
