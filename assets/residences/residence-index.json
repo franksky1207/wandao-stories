@@ -369,7 +369,43 @@
       "name": "橘瓦天井房",
       "tier": 1,
       "path": "assets/residences/08.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-08"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-08",
+      "panorama": {
+        "path": "assets/residences/08-pano.webp",
+        "originalSha256": "bca2cb01ce276c0ac652495942a19fedd5fb14f08a0aa84d5470726635397a71",
+        "width": 1774,
+        "height": 887,
+        "bytes": 339200,
+        "sha256": "e81a635e3cc433a763347d59aba2208d3a7dd218c1a4fbe4f863a7340e1ee5a0",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": -12.0,
+        "centerPitch": -4.0,
+        "grade": "A",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-09",

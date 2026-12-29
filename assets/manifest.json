@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2107,
-      "fileCount": 3581,
-      "bytes": 352161023,
+      "logicalCount": 2108,
+      "fileCount": 3582,
+      "bytes": 352500223,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 8,
-      "residencePanoramaDerivedBytes": 2175628
+      "residencePanoramaDerivedFileCount": 9,
+      "residencePanoramaDerivedBytes": 2514828
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2246,
-      "fileCount": 3721,
-      "bytes": 396185305
+      "logicalCount": 2247,
+      "fileCount": 3722,
+      "bytes": 396524505
     }
   },
   "items": [
@@ -144462,6 +144462,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "濱海藍木板、草帽繩索、原床及敞門保留，右轉真正顯示海岸，左轉收納木凳，仰視屋梁完整無缺口。原構圖局部略改及極角梁彎為B。"
+      }
+    },
+    {
+      "id": "residence-08-pano",
+      "type": "residence-panorama",
+      "name": "橘瓦天井房・環景衍生",
+      "path": "assets/residences/08-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 339200,
+      "sha256": "e81a635e3cc433a763347d59aba2208d3a7dd218c1a4fbe4f863a7340e1ee5a0",
+      "derivedFrom": "residence-08",
+      "originalSha256": "bca2cb01ce276c0ac652495942a19fedd5fb14f08a0aa84d5470726635397a71",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/08.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原瓦院、白牆、木門、花樹和藤椅保留；左右見門框與院牆，仰視真實開放屋簷及天空，保持樸素。"
       }
     }
   ],
