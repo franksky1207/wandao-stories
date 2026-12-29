@@ -1,0 +1,721 @@
+{
+  "rows": [
+    {
+      "k": "C30-2:10",
+      "before": {
+        "actual": [
+          {
+            "text": "✓ 雙腳接近平衡",
+            "met": true
+          },
+          {
+            "text": "○ 雙腳達最低接觸線",
+            "met": false
+          },
+          {
+            "text": "✓ 入口不受阻",
+            "met": true
+          },
+          {
+            "text": "○ 試件尚未放上",
+            "met": false
+          }
+        ],
+        "expected": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "checks": [
+        {
+          "action": {
+            "type": "pin",
+            "id": "2"
+          },
+          "actual": [
+            {
+              "text": "○ 雙腳接近平衡",
+              "met": false
+            },
+            {
+              "text": "○ 雙腳達最低接觸線",
+              "met": false
+            },
+            {
+              "text": "✓ 入口不受阻",
+              "met": true
+            },
+            {
+              "text": "○ 試件尚未放上",
+              "met": false
+            }
+          ],
+          "expected": [
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "action": {
+            "type": "pin",
+            "id": "4"
+          },
+          "actual": [
+            {
+              "text": "✓ 雙腳接近平衡",
+              "met": true
+            },
+            {
+              "text": "✓ 雙腳達最低接觸線",
+              "met": true
+            },
+            {
+              "text": "✓ 入口不受阻",
+              "met": true
+            },
+            {
+              "text": "○ 試件尚未放上",
+              "met": false
+            }
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "action": {
+            "type": "load"
+          },
+          "actual": [
+            {
+              "text": "✓ 雙腳接近平衡",
+              "met": true
+            },
+            {
+              "text": "✓ 雙腳達最低接觸線",
+              "met": true
+            },
+            {
+              "text": "✓ 入口不受阻",
+              "met": true
+            },
+            {
+              "text": "✓ 試件已放上",
+              "met": true
+            }
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "after": {
+        "actual": [
+          {
+            "text": "✓ 雙腳接近平衡",
+            "met": true
+          },
+          {
+            "text": "✓ 雙腳達最低接觸線",
+            "met": true
+          },
+          {
+            "text": "✓ 入口不受阻",
+            "met": true
+          },
+          {
+            "text": "✓ 試件已放上",
+            "met": true
+          }
+        ],
+        "expected": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "k": "C30-2:23",
+      "before": {
+        "actual": [
+          {
+            "text": "✓ 雙腳接近平衡",
+            "met": true
+          },
+          {
+            "text": "○ 雙腳達最低接觸線",
+            "met": false
+          },
+          {
+            "text": "✓ 入口不受阻",
+            "met": true
+          },
+          {
+            "text": "○ 試件尚未放上",
+            "met": false
+          }
+        ],
+        "expected": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "checks": [
+        {
+          "action": {
+            "type": "pin",
+            "id": "4"
+          },
+          "actual": [
+            {
+              "text": "○ 雙腳接近平衡",
+              "met": false
+            },
+            {
+              "text": "○ 雙腳達最低接觸線",
+              "met": false
+            },
+            {
+              "text": "○ 入口不受阻",
+              "met": false
+            },
+            {
+              "text": "○ 試件尚未放上",
+              "met": false
+            }
+          ],
+          "expected": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "action": {
+            "type": "pin",
+            "id": "6"
+          },
+          "actual": [
+            {
+              "text": "✓ 雙腳接近平衡",
+              "met": true
+            },
+            {
+              "text": "✓ 雙腳達最低接觸線",
+              "met": true
+            },
+            {
+              "text": "○ 入口不受阻",
+              "met": false
+            },
+            {
+              "text": "○ 試件尚未放上",
+              "met": false
+            }
+          ],
+          "expected": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "action": {
+            "type": "load"
+          },
+          "actual": [
+            {
+              "text": "✓ 雙腳接近平衡",
+              "met": true
+            },
+            {
+              "text": "✓ 雙腳達最低接觸線",
+              "met": true
+            },
+            {
+              "text": "✓ 入口不受阻",
+              "met": true
+            },
+            {
+              "text": "✓ 試件已放上",
+              "met": true
+            }
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "after": {
+        "actual": [
+          {
+            "text": "✓ 雙腳接近平衡",
+            "met": true
+          },
+          {
+            "text": "✓ 雙腳達最低接觸線",
+            "met": true
+          },
+          {
+            "text": "✓ 入口不受阻",
+            "met": true
+          },
+          {
+            "text": "✓ 試件已放上",
+            "met": true
+          }
+        ],
+        "expected": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "k": "C39-3:08",
+      "before": {
+        "actual": [
+          {
+            "text": "○ 作用格 6/4",
+            "met": false
+          },
+          {
+            "text": "○ ★作用點達成",
+            "met": false
+          },
+          {
+            "text": "○ 盾保護點在未作用框沿",
+            "met": false
+          },
+          {
+            "text": "○ 孔中央位於交集仍安全",
+            "met": false
+          }
+        ],
+        "expected": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "checks": [
+        {
+          "action": {
+            "type": "adjust",
+            "id": "a",
+            "delta": 1
+          },
+          "actual": [
+            {
+              "text": "✓ 作用格 4/4",
+              "met": true
+            },
+            {
+              "text": "○ ★作用點達成",
+              "met": false
+            },
+            {
+              "text": "○ 盾保護點在未作用框沿",
+              "met": false
+            },
+            {
+              "text": "○ 孔中央位於交集仍安全",
+              "met": false
+            }
+          ],
+          "expected": [
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "action": {
+            "type": "adjust",
+            "id": "a",
+            "delta": 1
+          },
+          "actual": [
+            {
+              "text": "○ 作用格 3/4",
+              "met": false
+            },
+            {
+              "text": "○ ★作用點達成",
+              "met": false
+            },
+            {
+              "text": "○ 盾保護點在未作用框沿",
+              "met": false
+            },
+            {
+              "text": "○ 孔中央位於交集仍安全",
+              "met": false
+            }
+          ],
+          "expected": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "action": {
+            "type": "adjust",
+            "id": "b",
+            "delta": 1
+          },
+          "actual": [
+            {
+              "text": "○ 作用格 2/4",
+              "met": false
+            },
+            {
+              "text": "○ ★作用點達成",
+              "met": false
+            },
+            {
+              "text": "○ 盾保護點在未作用框沿",
+              "met": false
+            },
+            {
+              "text": "○ 孔中央位於交集仍安全",
+              "met": false
+            }
+          ],
+          "expected": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "action": {
+            "type": "adjust",
+            "id": "fx",
+            "delta": 1
+          },
+          "actual": [
+            {
+              "text": "○ 作用格 3/4",
+              "met": false
+            },
+            {
+              "text": "○ ★作用點達成",
+              "met": false
+            },
+            {
+              "text": "✓ 盾保護點在未作用框沿",
+              "met": true
+            },
+            {
+              "text": "○ 孔中央位於交集仍安全",
+              "met": false
+            }
+          ],
+          "expected": [
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "action": {
+            "type": "adjust",
+            "id": "fy",
+            "delta": 1
+          },
+          "actual": [
+            {
+              "text": "✓ 作用格 4/4",
+              "met": true
+            },
+            {
+              "text": "✓ ★作用點達成",
+              "met": true
+            },
+            {
+              "text": "✓ 盾保護點在未作用框沿",
+              "met": true
+            },
+            {
+              "text": "✓ 孔中央位於交集仍安全",
+              "met": true
+            }
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "after": {
+        "actual": [
+          {
+            "text": "✓ 作用格 4/4",
+            "met": true
+          },
+          {
+            "text": "✓ ★作用點達成",
+            "met": true
+          },
+          {
+            "text": "✓ 盾保護點在未作用框沿",
+            "met": true
+          },
+          {
+            "text": "✓ 孔中央位於交集仍安全",
+            "met": true
+          }
+        ],
+        "expected": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "k": "C39-3:33",
+      "before": {
+        "actual": [
+          {
+            "text": "○ 作用格 12/5",
+            "met": false
+          },
+          {
+            "text": "○ ★作用點達成",
+            "met": false
+          },
+          {
+            "text": "○ 盾保護點在未作用框沿",
+            "met": false
+          },
+          {
+            "text": "✓ 孔中央位於交集仍安全",
+            "met": true
+          }
+        ],
+        "expected": [
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      "checks": [
+        {
+          "action": {
+            "type": "adjust",
+            "id": "a",
+            "delta": -1
+          },
+          "actual": [
+            {
+              "text": "○ 作用格 12/5",
+              "met": false
+            },
+            {
+              "text": "○ ★作用點達成",
+              "met": false
+            },
+            {
+              "text": "○ 盾保護點在未作用框沿",
+              "met": false
+            },
+            {
+              "text": "✓ 孔中央位於交集仍安全",
+              "met": true
+            }
+          ],
+          "expected": [
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "action": {
+            "type": "adjust",
+            "id": "a",
+            "delta": -1
+          },
+          "actual": [
+            {
+              "text": "○ 作用格 12/5",
+              "met": false
+            },
+            {
+              "text": "○ ★作用點達成",
+              "met": false
+            },
+            {
+              "text": "○ 盾保護點在未作用框沿",
+              "met": false
+            },
+            {
+              "text": "✓ 孔中央位於交集仍安全",
+              "met": true
+            }
+          ],
+          "expected": [
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "action": {
+            "type": "adjust",
+            "id": "b",
+            "delta": -1
+          },
+          "actual": [
+            {
+              "text": "○ 作用格 12/5",
+              "met": false
+            },
+            {
+              "text": "○ ★作用點達成",
+              "met": false
+            },
+            {
+              "text": "○ 盾保護點在未作用框沿",
+              "met": false
+            },
+            {
+              "text": "✓ 孔中央位於交集仍安全",
+              "met": true
+            }
+          ],
+          "expected": [
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "action": {
+            "type": "adjust",
+            "id": "fx",
+            "delta": 1
+          },
+          "actual": [
+            {
+              "text": "○ 作用格 8/5",
+              "met": false
+            },
+            {
+              "text": "○ ★作用點達成",
+              "met": false
+            },
+            {
+              "text": "○ 盾保護點在未作用框沿",
+              "met": false
+            },
+            {
+              "text": "✓ 孔中央位於交集仍安全",
+              "met": true
+            }
+          ],
+          "expected": [
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "action": {
+            "type": "adjust",
+            "id": "fy",
+            "delta": 1
+          },
+          "actual": [
+            {
+              "text": "✓ 作用格 5/5",
+              "met": true
+            },
+            {
+              "text": "✓ ★作用點達成",
+              "met": true
+            },
+            {
+              "text": "✓ 盾保護點在未作用框沿",
+              "met": true
+            },
+            {
+              "text": "✓ 孔中央位於交集仍安全",
+              "met": true
+            }
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "after": {
+        "actual": [
+          {
+            "text": "✓ 作用格 5/5",
+            "met": true
+          },
+          {
+            "text": "✓ ★作用點達成",
+            "met": true
+          },
+          {
+            "text": "✓ 盾保護點在未作用框沿",
+            "met": true
+          },
+          {
+            "text": "✓ 孔中央位於交集仍安全",
+            "met": true
+          }
+        ],
+        "expected": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  ],
+  "errors": []
+}
