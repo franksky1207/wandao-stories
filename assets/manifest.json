@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 1994,
-      "fileCount": 3468,
-      "bytes": 297944129,
+      "logicalCount": 1997,
+      "fileCount": 3471,
+      "bytes": 299455657,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 15,
-      "panoramaDerivedBytes": 6676968
+      "panoramaDerivedFileCount": 18,
+      "panoramaDerivedBytes": 8188496
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2133,
-      "fileCount": 3608,
-      "bytes": 341968411
+      "logicalCount": 2136,
+      "fileCount": 3611,
+      "bytes": 343479939
     }
   },
   "items": [
@@ -140731,6 +140731,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/03/README.md",
         "note": "唯一白布木亭、海蝕石岸與原沙灘保留，側面潮景和仰視落日雲自然。"
+      }
+    },
+    {
+      "id": "bg-24-01-pano",
+      "type": "background-panorama",
+      "name": "白鰭盆谷・環景衍生",
+      "path": "assets/backgrounds/24/24-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 498398,
+      "sha256": "aeeee8db698a22ba36210183cf1c8db78d02b436ba860fce14d5e4653ddd182e",
+      "derivedFrom": "bg-24-01",
+      "originalSha256": "9fef0d621796ec2005234a06e6485db0b5c7178737d9cdd593b093d89b91e3f8",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/24/24-01.webp",
+        "report": "assets/backgrounds/24/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/24/README.md",
+        "note": "中心及左右90/仰60/組合角均實看，原白色階降水盆、墨青湖與右棚保留；左右為不同石盆/紅土岸、仰視沿崖穹與晚霞，完整有效無黑縫。中心略廣、石紋與遠景細節較柔，B。"
+      }
+    },
+    {
+      "id": "bg-24-02-pano",
+      "type": "background-panorama",
+      "name": "銅匙半餐街・環景衍生",
+      "path": "assets/backgrounds/24/24-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 520038,
+      "sha256": "c7972322dd6a5a52354c41232625f9cd186a770bb9958d04d5aeead99c87fc00",
+      "derivedFrom": "bg-24-02",
+      "originalSha256": "0182a43b59b82db9b905fd2053bccdcd36457083f8fd3fffdb2aedea5ebd5d84",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/24/24-02.webp",
+        "report": "assets/backgrounds/24/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/24/README.md",
+        "note": "中心及五硬角實看，原木桌銅壺、曲面青布座、砂色拱街和青水留存；左轉室內窗架、右轉拱口遠海，上看砂岩檐與植栽，無重複主桌及黑縫。中心重繪和角密度限制B。"
+      }
+    },
+    {
+      "id": "bg-24-03-pano",
+      "type": "background-panorama",
+      "name": "大地拉鍊・環景衍生",
+      "path": "assets/backgrounds/24/24-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 493092,
+      "sha256": "c3f88a8bdf4b0e598e44160811875af9901ca1fcbbe5603d9001b772755d1928",
+      "derivedFrom": "bg-24-03",
+      "originalSha256": "b952537a847fdb8d88e15c9f8064702b64ba67e4e95c5e88268edb841037d3d2",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/24/24-03.webp",
+        "report": "assets/backgrounds/24/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/24/README.md",
+        "note": "中心及五硬角實看，原赤海岸、黑水、左溪流懸布與近階欄等地標保留；左看岸樹布架、右看黑水和遠山，上看樹冠晴天且四角有效，無黑縫。極廣角遠海線有弧形，B。"
       }
     }
   ],
