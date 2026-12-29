@@ -192,17 +192,17 @@ async function createAcademyPanoramaWorkshop({container,repoBase,assetBase}={}){
 export async function createPanoramaWorkshop(args={}){
  const {container}=args,root=el('div','pano-root'),category=el('div','pano-category'),host=el('div');
  let child=null,serial=0,disposed=false,kind='academy';
- const school=btn('學院環景・120景',()=>switchTo('academy')),home=btn('住宅環景・41間',()=>switchTo('residence'));
- category.append(school,home);root.append(category,host);container.replaceChildren(root);
+ const school=btn('學院環景・120景',()=>switchTo('academy')),home=btn('住宅環景・41間',()=>switchTo('residence')),hall=btn('主城七館環景',()=>switchTo('hall'));
+ category.append(school,home,hall);root.append(category,host);container.replaceChildren(root);
  async function switchTo(next){
   if(disposed||(kind===next&&child))return;
-  const t=++serial;kind=next;child?.dispose();child=null;school.setAttribute('aria-pressed',String(kind==='academy'));home.setAttribute('aria-pressed',String(kind==='residence'));
+  const t=++serial;kind=next;child?.dispose();child=null;school.setAttribute('aria-pressed',String(kind==='academy'));home.setAttribute('aria-pressed',String(kind==='residence'));hall.setAttribute('aria-pressed',String(kind==='hall'));
   const mount=el('div');host.replaceChildren(mount);
   try{
-   const create=next==='academy'?createAcademyPanoramaWorkshop:(await import('./residence-panorama-workshop.mjs')).createResidencePanoramaWorkshop;
+   const create=next==='academy'?createAcademyPanoramaWorkshop:next==='hall'?(await import('./hall-panorama-workshop.mjs')).createHallPanoramaWorkshop:(await import('./residence-panorama-workshop.mjs')).createResidencePanoramaWorkshop;
    const view=await create({...args,container:mount});if(disposed||t!==serial){view.dispose();return}child=view;
   }catch(e){if(!disposed&&t===serial)mount.textContent='載入環景失敗：'+e.message;}
  }
- await switchTo(new URL(location.href).searchParams.get('pano')==='residence'?'residence':'academy');
+ const requested=new URL(location.href).searchParams.get('pano');await switchTo(['residence','hall'].includes(requested)?requested:'academy');
  return {root,getStats(){const stats=child?.getStats?.();return stats?{...stats,category:kind}:null},dispose(){disposed=true;serial++;child?.dispose();child=null;root.remove()}};
 }

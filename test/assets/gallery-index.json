@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "policy": "僅正式來源索引投影；影格逐張檢閱。主城正式素材並入索引，已結案之既有素材照原權威承接；派生遮罩與正式繪圖單元分計。",
   "statistics": {
-    "logical": 2140,
-    "files": 3614,
+    "logical": 2147,
+    "files": 3621,
     "existingFiles": 3075,
     "contestFiles": 378,
-    "panoramaFiles": 161,
+    "panoramaFiles": 168,
     "counts": {
       "scene": {
         "logical": 120,
@@ -137,6 +137,11 @@
         "logical": 41,
         "files": 41,
         "label": "住宅環景衍生"
+      },
+      "city-hall-panorama": {
+        "logical": 7,
+        "files": 7,
+        "label": "主城館內環景衍生"
       }
     }
   },
@@ -39664,6 +39669,104 @@
       "frames": [
         {
           "path": "assets/residences/40-pano.webp",
+          "width": 1774,
+          "height": 887
+        }
+      ]
+    },
+    {
+      "id": "city-hall-activity-pano",
+      "kind": "city-hall-panorama",
+      "name": "活動總廳・環景衍生",
+      "usage": "原館內場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/main-city/halls/activity-pano.webp",
+          "width": 1774,
+          "height": 887
+        }
+      ]
+    },
+    {
+      "id": "city-hall-workshop-pano",
+      "kind": "city-hall-panorama",
+      "name": "工坊・環景衍生",
+      "usage": "原館內場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/main-city/halls/workshop-pano.webp",
+          "width": 1774,
+          "height": 887
+        }
+      ]
+    },
+    {
+      "id": "city-hall-battle-pano",
+      "kind": "city-hall-panorama",
+      "name": "校外門・環景衍生",
+      "usage": "原館內場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/main-city/halls/battle-pano.webp",
+          "width": 1774,
+          "height": 887
+        }
+      ]
+    },
+    {
+      "id": "city-hall-contest-pano",
+      "kind": "city-hall-panorama",
+      "name": "競賽館・環景衍生",
+      "usage": "原館內場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/main-city/halls/contest-pano.webp",
+          "width": 1774,
+          "height": 887
+        }
+      ]
+    },
+    {
+      "id": "city-hall-shop-pano",
+      "kind": "city-hall-panorama",
+      "name": "外觀商店・環景衍生",
+      "usage": "原館內場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/main-city/halls/shop-pano.webp",
+          "width": 1774,
+          "height": 887
+        }
+      ]
+    },
+    {
+      "id": "city-hall-library-pano",
+      "kind": "city-hall-panorama",
+      "name": "資料館・環景衍生",
+      "usage": "原館內場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/main-city/halls/library-pano.webp",
+          "width": 1774,
+          "height": 887
+        }
+      ]
+    },
+    {
+      "id": "city-hall-arcade-pano",
+      "kind": "city-hall-panorama",
+      "name": "遊藝館・環景衍生",
+      "usage": "原館內場景一對一衍生",
+      "derived": true,
+      "frames": [
+        {
+          "path": "assets/main-city/halls/arcade-pano.webp",
           "width": 1774,
           "height": 887
         }

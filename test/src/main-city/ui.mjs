@@ -25,14 +25,16 @@ const GROUPS={
  shop:{title:'外觀商店',symbol:'♧',desc:'購買造型與住宅的入口。展示正式素材與既有研究定價，購買依正式金錢及解鎖條件；本階段不交易。',items:[
  ['造型商品','全部120款造型','男女對應正式立繪；一般及高階造型的購入條件沿用既有規格。'],
  ['住宅商品','全部40棟住宅','住宅無購買前置；購買不等於換裝或切換住宅。']]},
- library:{title:'資料館',symbol:'▤',desc:'閱讀及查詢，不由資料館啟動故事或研習。',items:[
+ library:{title:'資料館',symbol:'▤',desc:'閱讀、圖鑑及週日故事回顧；不由資料館啟動正式新故事或研習。',items:[
  ['個人能力','技能、道具及門檻','依正式取得狀態顯示。'],
  ['研習總覽','十項研習資訊','讀取既有養成，不影響週次。'],
  ['學院一覽','40院資料','合法可見資訊，不揭露劇透。'],
  ['故事一覽','120條故事','僅查閱既有解鎖與進度。'],
+ ['學院場景圖鑑','40院・120景','首次正式故事造訪永久解鎖；故事週暫停及週日免費環視。'],
+ ['故事回顧','週日・已通關40關的故事','從第1關開始，每關可遊玩或跳過；不影響正式進度或收益。'],
  ['紀事錄','已解鎖篇章','未知內容不以提示暴露。']]},
- arcade:{title:'遊藝館',symbol:'◇',desc:'收藏開放時機仍待正式裁決；只示意入口。',items:[
- ['挑戰收藏','已通關的具體挑戰','自由進入、離開、重玩，不重得故事資源。']]},
+ arcade:{title:'遊藝館',symbol:'◇',desc:'首次正式進入挑戰即永久解鎖；目前只示意入口。',items:[
+ ['挑戰收藏','首次正式進入的具體挑戰','自由進入、離開、重玩，不重得故事資源。']]},
  residence:{title:'私人住宅',symbol:'⌂',desc:'目前住宅場景與完整玩家立繪。測試頁可免費試換全部外觀；不提供購買，也沒有室內走動。',items:[
  ['目前住宅','居所與角色','主城Q版與住宅完整立繪分開。'],
  ['我的造型','121種測試造型','初始造型與120款學院造型皆可試換，不影響主城Q版。'],
@@ -105,20 +107,20 @@ export function createCityUI(container,cb={}){
  const resolveAsset=p=>cb.assetURL?cb.assetURL(p):'../../'+p;
  const appearance=createAppearanceStore({assetURL:resolveAsset}),images=createDisplayImageCache({assetURL:resolveAsset,limit:6});
  const browsePrefs=new Map();
- let appearanceGeneration=0,sceneGeneration=0,contestPromise=null,activeSceneKey='',homeSphere=null,homeSphereKey='',homeMode='sphere';
+ let appearanceGeneration=0,sceneGeneration=0,contestPromise=null,hallIndexPromise=null,activeSceneKey='',homeSphere=null,homeSphereKey='',homeMode='sphere';
  function releaseHomeSphere(){homeSphere?.dispose();homeSphere=null;homeSphereKey='';homePanoControls.hidden=true}
  function markHomeMode(mode){homePanoOriginal.setAttribute('aria-pressed',String(mode==='original'));homePanoSphere.setAttribute('aria-pressed',String(mode==='sphere'));homePanoReset.disabled=mode!=='sphere'}
- function changeHomeMode(mode){homeMode=mode;markHomeMode(mode);if(!homeSphere)return;if(mode==='sphere')void homeSphere.show();else{homeSphere.hide();homePanoStatus.textContent='原始方形住宅'}}
+ function changeHomeMode(mode){homeMode=mode;markHomeMode(mode);if(!homeSphere)return;if(mode==='sphere')void homeSphere.show();else{homeSphere.hide();homePanoStatus.textContent='正式原始場景'}}
  function configureHomeSphere(composition,scene){
   homePanoControls.hidden=false;
   homePanoSphere.disabled=!scene.panorama;homePanoReset.disabled=!scene.panorama||homeMode!=='sphere';
-  if(!scene.panorama){releaseHomeSphere();homePanoControls.hidden=false;homePanoSphere.disabled=true;homePanoReset.disabled=true;markHomeMode('original');homePanoReset.disabled=true;homePanoStatus.textContent='此住宅環景尚未完成';return}
+  if(!scene.panorama){releaseHomeSphere();homePanoControls.hidden=false;homePanoSphere.disabled=true;homePanoReset.disabled=true;markHomeMode('original');homePanoReset.disabled=true;homePanoStatus.textContent='此場景環景尚未完成';return}
   if(homeSphereKey===scene.path&&homeSphere)return;
   releaseHomeSphere();homePanoControls.hidden=false;homePanoSphere.disabled=false;
   const surface=composition.querySelector('.city-home-panorama');
-  const view=createSphereCanvasView({canvas:surface,raw:{id:scene.id,...scene.panorama},load:path=>images.load(path),onChange:s=>{if(!s.visible)return;homePanoStatus.textContent=s.renderedPose?'左右 '+Math.round(s.renderedPose.yaw)+'° ／ 仰視 '+Math.round(s.renderedPose.pitch)+'°':'載入環景…'},onError:e=>{markHomeMode('original');homePanoStatus.textContent='環景暫不可用，保留原圖：'+e.message;}});
+  const view=createSphereCanvasView({canvas:surface,raw:{id:scene.id,...scene.panorama},load:path=>images.load(path),onChange:s=>{if(!s.visible)return;homePanoStatus.textContent=s.renderedPose?'左右 '+Math.round(s.renderedPose.yaw)+'° ／ 仰視 '+Math.round(s.renderedPose.pitch)+'°':'載入環景…'},onError:e=>{homeMode='original';markHomeMode('original');homePanoStatus.textContent='環景暫不可用，保留原圖：'+e.message;}});
   homeSphere=view;homeSphereKey=scene.path;markHomeMode(homeMode);
-  if(homeMode==='sphere')void homeSphere.show();else homePanoStatus.textContent='原始方形住宅';
+  if(homeMode==='sphere')void homeSphere.show();else homePanoStatus.textContent='正式原始場景';
  }
  const gender=()=>state.config?.gender??'male';
  const fixtureWeek=1,fixtureContest=OFFICIAL_CONTESTS[(fixtureWeek-1)%OFFICIAL_CONTESTS.length];
@@ -129,13 +131,23 @@ export function createCityUI(container,cb={}){
  }
  function sceneError(error,token){if(!disposed&&token===sceneGeneration){sceneLoad.textContent='場景尚未載入：'+String(error?.message??error);sceneLoad.hidden=false}}
  function clearScene(){sceneGeneration++;activeSceneKey='';releaseHomeSphere();sceneImageBox.replaceChildren();sceneCaption.textContent='';sceneLoad.hidden=true}
+ function hallIndex(){
+  if(!hallIndexPromise)hallIndexPromise=fetch(resolveAsset('assets/main-city/index.json')).then(r=>{if(!r.ok)throw Error('主城索引 '+r.status);return r.json()}).then(index=>new Map(index.rows.filter(r=>r.kind==='city-hall').map(r=>[r.path,r]))).catch(e=>{hallIndexPromise=null;throw e});
+  return hallIndexPromise;
+ }
  function displayHall(path,caption){
-  const token=++sceneGeneration,key='hall|'+path;
+  const token=++sceneGeneration,key='hall|'+path,isCityHall=path.startsWith('assets/main-city/halls/');
   if(activeSceneKey===key&&sceneImageBox.firstChild?.naturalWidth>0){sceneCaption.textContent=caption;sceneLoad.hidden=true;return}
+  releaseHomeSphere();activeSceneKey='';
   sceneLoad.textContent='載入場景…';sceneLoad.hidden=false;
-  images.load(path).then(()=>{
+  Promise.all([images.load(path),isCityHall?hallIndex().then(rows=>rows.get(path)):Promise.resolve(null)]).then(([,row])=>{
    if(disposed||token!==sceneGeneration)return;
-   const img=el('img','city-hall-background');img.alt=caption;img.src=resolveAsset(path);sceneImageBox.replaceChildren(img);activeSceneKey=key;sceneCaption.textContent=caption;sceneLoad.hidden=true;
+   const img=el('img','city-hall-background');img.alt=caption;img.src=resolveAsset(path);sceneImageBox.replaceChildren(img);
+   if(row){
+    const surface=el('canvas','city-home-panorama');surface.hidden=true;surface.tabIndex=0;surface.setAttribute('aria-label',caption+'環景，以單指直接滑動');sceneImageBox.append(surface);
+    configureHomeSphere(sceneImageBox,row);
+   }
+   activeSceneKey=key;sceneCaption.textContent=caption;sceneLoad.hidden=true;
   }).catch(e=>sceneError(e,token));
  }
  function displayHome(){
@@ -159,7 +171,6 @@ export function createCityUI(container,cb={}){
  }
  function displayScene(){
   if(currentFeature==='residence'){displayHome();return}
-  releaseHomeSphere();
   if(currentFeature==='contest'&&selectedGroupItem===0){
    const token=++sceneGeneration;sceneLoad.hidden=false;sceneLoad.textContent='載入當週競賽場景…';
    contestBackground().then(bg=>{
