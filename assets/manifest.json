@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2084,
-      "fileCount": 3558,
-      "bytes": 342868471,
+      "logicalCount": 2087,
+      "fileCount": 3561,
+      "bytes": 344003005,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 105,
-      "panoramaDerivedBytes": 51601310
+      "panoramaDerivedFileCount": 108,
+      "panoramaDerivedBytes": 52735844
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2223,
-      "fileCount": 3698,
-      "bytes": 386892753
+      "logicalCount": 2226,
+      "fileCount": 3701,
+      "bytes": 388027287
     }
   },
   "items": [
@@ -143701,6 +143701,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/34/README.md",
         "note": "深靛星夜、赤草湖岸、巨舊船艉、遠處帆船及石骨遺跡保持，左右仰視同一寂靜湖谷。"
+      }
+    },
+    {
+      "id": "bg-08-01-pano",
+      "type": "background-panorama",
+      "name": "日光之翼・環景衍生",
+      "path": "assets/backgrounds/08/08-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 392464,
+      "sha256": "4b5140603b8e09a28fdacf558b3f0fabab1ad32c59e380d4ca66928b970d6f18",
+      "derivedFrom": "bg-08-01",
+      "originalSha256": "1dffa9f244989ae09afd2382cd850a7ea5a3a173e0db21b72663e62aa227c95f",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/08/08-01.webp",
+        "report": "assets/backgrounds/08/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/08/README.md",
+        "note": "原木亭、銳角白岩與日照石臺保持；左右欄廊及仰視木梁、白岩與天空結構自然。"
+      }
+    },
+    {
+      "id": "bg-08-02-pano",
+      "type": "background-panorama",
+      "name": "掛影騎樓・環景衍生",
+      "path": "assets/backgrounds/08/08-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 433966,
+      "sha256": "58cfaab744663b78446d392af4ce9a01f6ad8579df65961e9d73027c3a7c05c9",
+      "derivedFrom": "bg-08-02",
+      "originalSha256": "7a04e1b9dd7a54d279ed5a1d6ffea1624dc06ffb1c1e78610e1ed17adcd2b458",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/08/08-02.webp",
+        "report": "assets/backgrounds/08/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/08/README.md",
+        "note": "原空白投映牆、布棚、暖燈與木欄保留；兩側延伸走廊，仰視曲面帆棚結構清楚。"
+      }
+    },
+    {
+      "id": "bg-08-03-pano",
+      "type": "background-panorama",
+      "name": "古海洞・白螺回廊・環景衍生",
+      "path": "assets/backgrounds/08/08-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 308104,
+      "sha256": "af463b85dbdbd1096464ee301f0050f69a105c3feb6a69025f62404edcff224a",
+      "derivedFrom": "bg-08-03",
+      "originalSha256": "5cacc780cd45571b02d19453649680979dc4cdf45549e467c085acb1745b38eb",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/08/08-03.webp",
+        "report": "assets/backgrounds/08/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/08/README.md",
+        "note": "唯一大型螺旋化石、石凳、欄杆及光隙保留；洞頂岩層有較強極點旋曲但無斷裂，維持原暗洞氣氛。"
       }
     }
   ],

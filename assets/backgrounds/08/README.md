@@ -97,3 +97,15 @@ Single complete 1:1 native square game environment concept illustration, exquisi
 第2次（local，UTC 2026-12-26T00:51:09+00:00 → 2026-12-26T00:52:02+00:00）：
 
 > Edit the referenced WanDao academy official 2D game environment into ONE native square finely painted semi-realistic fantasy background, same realistic painterly detail and coherent perspective, lighting and grounded scene composition. Actual cultural architectural improvement, not just recoloring. No people, text, watermark, interface, borders, logos, independent moving props or magic effects. Preserve original scene, landmarks, gameplay layer separation and NPC standing spaces. TARGETED localized revision. Keep existing excellent shell-like long shade canopy, massive blank white wall right, rail, table, pavement, lanterns, deeply shaded porch, mountain, sun and original viewpoint unchanged. Revise remaining repeated East Asian curved tiled roofs and lattice sliding doors ONLY on the upper right row and on the shop façade farther down corridor: replace the curved tiled upturned roof edges with a quiet sculpted integral shell-drape roofing made of broad thin ceramic segments, ending in squared sloped fascia not East Asian upturned ends. Replace repetitive thin wooden grid panels in shopfront with deep solid asymmetric hand-finished slab doors, simple narrow inset glass strips and alternating vertical solid relief fins, which act as physical light louvers. Thin copper framing and wood grain for character, genuine hand worked materials not futuristic tech. Keep doors genuine and open path; leave large blank light-shadow receptive wall completely untouched. Preserve rendering quality original look and no visual clutter.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|日光之翼|[08-01-pano.webp](08-01-pano.webp)|1|1774×887|392,464|A|原木亭、銳角白岩與日照石臺保持；左右欄廊及仰視木梁、白岩與天空結構自然。|
+|掛影騎樓|[08-02-pano.webp](08-02-pano.webp)|1|1774×887|433,966|A|原空白投映牆、布棚、暖燈與木欄保留；兩側延伸走廊，仰視曲面帆棚結構清楚。|
+|古海洞・白螺回廊|[08-03-pano.webp](08-03-pano.webp)|1|1774×887|308,104|B|唯一大型螺旋化石、石凳、欄杆及光隙保留；洞頂岩層有較強極點旋曲但無斷裂，維持原暗洞氣氛。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,134,534 bytes。等待全校統一外審及使用者實玩。
