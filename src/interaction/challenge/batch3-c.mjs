@@ -9,14 +9,14 @@ const truth=(role,object,equal=true)=>({role,object,equal});
 const fixtures={
  'C52-1:27':{mode:'sort',label:'百面袖套・有限改判',skin:'craft',object:'扣件',a:['尖孔','圓孔'],b:['條紋','點紋'],items:[item('A',0,1),item('B',1,0),item('C',0,1,true),item('D',0,0)],caps:[2,2],switchLimit:1,intro:'扣件只按試具上目前公開的孔形／紋理規則入匣，不會改變實材接性。'},
  'C52-1:25':{mode:'sort',label:'百萬屜・改線落件',skin:'data',object:'落件',a:['小容量','大容量'],b:['順路','逆路'],items:[item('A',0,1),item('B',1,0),item('C',0,1,true),item('D',1,1),item('E',0,0),item('F',1,0)],caps:[3,3],switchLimit:1,intro:'已交付落件只用外觀容量、方向標籤分流，不能讀取未交付訊息。'},
- 'C52-2:06':{mode:'timed',label:'港乾濕・雙隊小貨件',skin:'sea',object:'貨件',a:['輕貨','重貨'],b:['乾船','濕船'],items:[item('A1',0,1,false,{queue:0,arrival:0,due:14000}),item('B1',0,1,false,{queue:1,arrival:0,due:8000}),item('A2',1,0,false,{queue:0,arrival:3000,due:21000})],slotMs:5000,switchLimit:1,queueNames:['重量隊','船型隊'],intro:'港口模型共用一個驗貨台，兩隊依不同公開外標決定通道；不操作真海。'},
- 'C52-2:21':{mode:'timed',label:'蛻質試樣・共享檢驗槽',skin:'alchem',object:'試樣',a:['硬殼','柔殼'],b:['雙環','單環'],items:[item('A1',1,0,false,{queue:0,arrival:0,due:14000}),item('B1',1,0,false,{queue:1,arrival:0,due:8000}),item('B2',0,1,false,{queue:1,arrival:6000,due:27000}),item('A2',0,1,false,{queue:0,arrival:10000,due:22000})],slotMs:5000,switchLimit:2,queueNames:['材質隊','接面隊'],intro:'試樣只按外在材質與接面標記送槽，不製造物料、不影響正式洗煉。'},
+ 'C52-2:06':{mode:'timed',label:'港乾濕・雙隊小貨件',skin:'sea',object:'貨件',a:['輕貨','重貨'],b:['乾船','濕船'],items:[item('A1',0,1,false,{queue:0,arrival:0,due:14000}),item('B1',0,1,false,{queue:1,arrival:0,due:8000}),item('A2',1,0,false,{queue:0,arrival:3000,due:21000})],slotMs:5000,switchLimit:1,queueNames:['重量隊','船型隊'],intro:'港口模型共用一個驗貨台，兩隊依各自的外標規則選擇左右通道。'},
+ 'C52-2:21':{mode:'timed',label:'蛻質試樣・共享檢驗槽',skin:'alchem',object:'試樣',a:['硬殼','柔殼'],b:['雙環','單環'],items:[item('A1',1,0,false,{queue:0,arrival:0,due:14000}),item('B1',1,0,false,{queue:1,arrival:0,due:8000}),item('B2',0,1,false,{queue:1,arrival:6000,due:27000}),item('A2',0,1,false,{queue:0,arrival:10000,due:22000})],slotMs:5000,switchLimit:2,queueNames:['材質隊','接面隊'],intro:'兩隊試樣各看不同外標：材質或接面標記。共用一個檢驗槽。'},
  'C58-1:08':{mode:'diff',label:'古海床晶岩・先後光跡',skin:'light',cols:3,rows:2,intro:'只比對已可見的光影試架前後記錄；移開記錄視角的遮板即可看到實物，不把短時留紋當永久真相。',
   before:[record('A','晶柱',0,'U','晶'),record('B','光窗',1,'R','銅'),record('C','反照石',2,'D','晶'),record('D','留紋板',3,'L','木'),record('E','試片',5,'U','銅')],
   after:[record('A','晶柱',0,'R','晶'),record('B','光窗',1,'R','銅'),record('C','反照石',4,'D','晶'),record('D','留紋板',3,'L','木'),record('E','試片',5,'U','銅')],occluded:['B']},
- 'C58-1:20':{mode:'diff',label:'百幕機城・工作臺回件記錄',skin:'metal',cols:4,rows:2,intro:'觀察機城的縮尺零件架，不更改天幕，也不控制真正機城。',
+ 'C58-1:20':{mode:'diff',label:'百幕機城・工作臺回件記錄',skin:'metal',cols:4,rows:2,intro:'比對機城縮尺零件架的前後兩張記錄；遮板後也可能有變動。',
   before:[record('A','銜接管',0,'U','銅'),record('B','凸輪',1,'R','鐵'),record('C','腕軸',2,'D','鐵'),record('D','套筒',3,'L','銅'),record('E','試扣',4,'U','木'),record('F','展簧',6,'R','鐵')],
-  after:[record('A','銜接管',0,'U','鐵'),record('B','凸輪',1,'D','鐵'),record('C','腕軸',7,'D','鐵'),record('D','套筒',3,'L','銅'),record('E','試扣',4,'U','木'),record('F','展簧',6,'R','鐵')],occluded:['F']},
+  after:[record('A','銜接管',0,'U','銅'),record('B','凸輪',1,'D','鐵'),record('C','腕軸',7,'D','鐵'),record('D','套筒',3,'L','銅'),record('E','試扣',4,'U','木'),record('F','展簧',6,'R','銅')],occluded:['F']},
  'C58-2:19':{mode:'track',label:'空窗崖・相擦怪椅',skin:'ghost',object:'怪椅',duration:4700,intro:'只追蹤已曝光的兩張怪椅在展場有限錯位移動，沒有把傳聞當歷史真相。',tracks:[
   {id:'甲',layer:1,end:1,path:[[45,65],[122,96],[198,129],[270,166],[355,198]]},
   {id:'乙',layer:0,end:0,path:[[45,198],[122,164],[198,129],[270,93],[355,65]]}]},
@@ -50,7 +50,7 @@ function win(s,feedback='成功！所有公開條件均達成。'){return {...s,
 function reject(s,feedback){return {...s,rejected:s.rejected+1,feedback,error:true};}
 const change=(s,feedback,extra={})=>({...s,...extra,moves:s.moves+1,feedback,error:false});
 export function available(f,s,q){return f.items.filter(x=>x.queue===q&&!s.records.some(r=>r.id===x.id)&&s.pending?.id!==x.id).sort((a,b)=>a.arrival-b.arrival||a.id.localeCompare(b.id))[0]??null;}
-/** Timed authority: all timestamps are elapsed effective clock, independent of rendering refresh.
+/** Scheduling authority: timestamps are logical queue time, independent of thinking and rendering refresh.
  * Advance settles a shared slot exactly once at finish, before checking deadline expiry.
  * Arrivals, expiry and direction use public fixture data; no frame-dependent shortcut. */
 export function advanceTimed(f,s,now){
@@ -65,6 +65,16 @@ export function advanceTimed(f,s,now){
  if(late)return fail(out,late.id+' 已超過截止 '+seconds(late.due)+(out.pending?.id===late.id?'，當時仍在驗貨':'，尚未完成驗貨')+'。'+latestSend(f,late)+'驗貨台空閒後，可立即送接近截止的必需件。');
  if(out.records.length===f.items.length){const wrong=out.records.filter(x=>!x.correct);return wrong.length?fail(out,'未通過：'+wrong.map(x=>x.id+' 送錯方向').join('、')+'。下次請依各隊自己的公開規則。'):win(out);}
  return out;
+}
+// Public next-arrival option is calculated from actual current queue heads, not a winning route.
+export function nextQueueArrival(f,s){
+ const future=[0,1].map(q=>available(f,s,q)).filter(it=>it&&it.arrival>s.now);
+ return future.length?Math.min(...future.map(it=>it.arrival)):null;
+}
+function scheduleAdvance(f,s,target){
+ // Exact deadline is inclusive; stop at the first exceeded deadline, even during another item's slot.
+ const earliestMiss=Math.min(...f.items.filter(it=>!s.records.some(r=>r.id===it.id)).map(it=>it.due+1));
+ return advanceTimed(f,s,Math.min(target,earliestMiss));
 }
 export function makePrototype(key){
  const f=getFixture(key),mode=f.mode;
@@ -88,17 +98,19 @@ export function makePrototype(key){
    return out;
   }
   if(mode==='timed'){
-   if(a.type==='start'&&!s.started)return change(s,'開始驗貨；先看兩隊公開規則、到達與截止，單次共用驗貨台。',{started:true,now:0});
+   if(a.type==='start'&&!s.started)return change(s,'開始排程。思考不計時；每次送件占用檯面 '+seconds(f.slotMs)+'，時間立即推進。',{started:true,now:0});
    if(!s.started)return s;
-   if(!['tick','dispatch'].includes(a.type))return s;
-   let out=advanceTimed(f,s,a.now);if(out.status==='complete'||a.type==='tick')return out;
+   if(a.type==='wait'){const target=nextQueueArrival(f,s);return target===null?reject(s,'沒有尚未到達的隊首。請選現在可送的貨件。'):scheduleAdvance(f,change(s,'已等至下一件到達：'+seconds(target)+'。'),target);}
+   if(a.type!=='dispatch')return s;
+   const out=s;
    if(![0,1].includes(a.queue)||![0,1].includes(a.side))return out;
    if(out.pending)return reject(out,'驗貨台正處理 '+out.pending.id+'，完成前不能送第二件。');
    const it=available(f,out,a.queue);if(!it||it.arrival>out.now)return reject(out,'該隊目前沒有可送的貨件，請看等候時間。');
    const switched=out.activeQueue!==null&&out.activeQueue!==a.queue;
    if(switched&&out.switches>=f.switchLimit)return reject(out,'換隊卡已用完，再換隊不能使用驗貨台。');
    const correct=a.side===sortSide(it,it.queue);
-   return change(out,correct?'已將 '+it.id+' 放入共用驗貨台；'+seconds(f.slotMs)+'後完成。':it.id+' 屬 '+(it.queue?f.b[it.b]:f.a[it.a])+'，方向與'+f.queueNames[it.queue]+'的規則不符；此件仍會完成但不算正確。',{activeQueue:a.queue,switches:out.switches+(switched?1:0),pending:{id:it.id,queue:a.queue,side:a.side,correct,finish:out.now+f.slotMs}});
+   const finish=out.now+f.slotMs,submitted=change(out,'送入 '+it.id+'。',{activeQueue:a.queue,switches:out.switches+(switched?1:0),pending:{id:it.id,queue:a.queue,side:a.side,correct,finish}});
+   return scheduleAdvance(f,submitted,finish);
   }
   if(mode==='diff'){
    if(a.type==='side')return change(s,a.value?'已顯示側記錄，可看到遮板後方原有物件。':'切回一般後記錄。',{side:!!a.value});
@@ -143,7 +155,7 @@ export function makePrototype(key){
 function ruleLabel(f,q){const vs=q===0?f.a:f.b;return vs[0]+' → 左；'+vs[1]+' → 右';}
 function guide(f){
  if(f.mode==='sort')return {goal:'將全部'+f.object+'投入左右通道，各恰 '+f.caps[0]+' 件，★件一定要到右通道。',controls:'先看目前規則，把隊首物件送左／右；先依初始規則送第一件；之後只有一張改判卡，可在兩件之間決定改用第二種規則。',success:'每件都符合投入時規則，左右通道剛好各滿，且★件在右。',failure:'不限時間。已投入不能移回；錯規則會拒絕，★送錯或無合法空位會失敗，免費原盤重試。',rules:[f.intro,'初規則：'+ruleLabel(f,0)+'。改判後：'+ruleLabel(f,1)+'。改判永久生效，不可切回。'],demo:'假設第一規則看物件形狀，第二規則看表面，同一件物件切規前後可能要送相反方向。',hint:'先看全部物件與★件，想想這幾件依兩種規則各要去哪、左右剩多少位置；規則切換時機比按得快重要。'};
- if(f.mode==='timed')return {goal:'讓兩隊全部'+f.object+'依各自規則，在各件公開截止前完成驗貨。',controls:'閱讀後按「開始」。每隊隊首旁有大顆左／右送件按鈕；驗貨台同時只能處理一件、每件5秒。',success:'所有貨件方向正確、完成時間未過截止；換隊不超過 '+f.switchLimit+' 次。',failure:'逾期、送錯方向或切隊資源不合法都不能通關。可暫停、原盤免費重試，暫停與切離頁面不走有效時間。',rules:[f.intro,f.queueNames[0]+'：'+ruleLabel(f,0)+'。'+f.queueNames[1]+'：'+ruleLabel(f,1)+'。','起初選任何一隊不耗卡，後續換隊用一張。驗貨台忙碌時不能送第二件；看截止是完成時間，不是按下時間。'],demo:'某貨件剩8秒、台上每件要5秒；若先送別件再回頭，可能會超時。',hint:'先比各隊截止與台上剩餘時間，安排較急的件，同時留意換隊卡。不要只照畫面順序點。'};
+ if(f.mode==='timed')return {goal:'讓兩隊全部'+f.object+'依各自規則，在各件公開截止前完成驗貨。',controls:'按「開始排程」。選隊首送左／右，驗貨台一次處理一件，送件即推進虛擬時間 '+seconds(f.slotMs)+'。也可等到下一個尚未到達的隊首；思考時不走表。',success:'所有貨件方向正確、完成時間未過截止；換隊不超過 '+f.switchLimit+' 次。',failure:'逾期、送錯方向或切隊資源不合法都不能通關。虛擬時間只隨送件或主動等待推進；原盤免費重試。',rules:[f.intro,f.queueNames[0]+'：'+ruleLabel(f,0)+'。'+f.queueNames[1]+'：'+ruleLabel(f,1)+'。','起初選任何一隊不耗卡，後續換隊用一張。單槽處理時段不能重疊；截止看完成時間，不是送入時間。'],demo:'例如一件貨剩 8 秒、每件需 5 秒時，若先送別件再回頭，可能會超時。',hint:'比較各隊截止時間、單件處理時間與剩餘換隊卡，先規劃再送件。'};
  if(f.mode==='diff')return {goal:'找出前後記錄中真正改變的 '+diffSet(f).length+' 項物件屬性，並標記是哪個物件的哪個屬性。',controls:'比對兩幅固定記錄；點下方物件的「位置／朝向／材質」選項，可再點取消。遮板擋住時按側記錄。',success:'只標記全部真實變動，不多不少，再按確認。',failure:'沒有倒數，可反覆看；錯誤標記仍保留在結算，免費原盤重試。',rules:[f.intro,'格位、箭頭及材質文字都可讀，單純視覺遮擋不是物件自身改變。'],demo:'例如一張未移動的圖牌箭頭從 ↑ 改成 →，只標記「朝向」，不標記位置。',hint:'用物件字母核對同一件，不要只找不同顏色；先對照格位，再比箭頭及材質。看不到的物件先切側記錄。'};
  if(f.mode==='track')return {goal:'追蹤從起點出發的每件'+f.object+'，將原本的姓名配回正確終點。',controls:'按播放原始記錄，可暫停、拖時間條、逐格前後、重看。姓名在起點可見，移動中只看連續去向與上下層。',success:'記錄到末端，每個終點的身份標籤都正確且互不重複。',failure:'無反應倒數、不限回看。錯配保留，免費原盤重試。',rules:[f.intro,'交會時實線／上標是上層、虛線／下標是下層；不是碰到就互換身份。'],demo:'兩件物體擦身時若甲在上層連續往右，就追著該物體的路走，不是按最靠近起點的終點。',hint:'一次只追一件，交會前後停下比它的層級及來向；把已確認的身份配給終點後再追下一件。'};
  const testimony=f.mode==='testimony';return {goal:testimony?'配回每位的不同圖牌，'+(f.proofs.length?'讓實物證據全部成立，':'')+'讓證詞恰有 '+f.trueCount+' 句真。':'把每位的不同圖牌配對，使所有公開實物證據都成立。',controls:'每人那一列點一個圖牌，已選可再點取消；同一圖牌只能給一人。看上方短圖證與目前推測的真假。',success:testimony?'一對一配滿，'+(f.proofs.length?'全部實物證據成立，':'')+'證詞恰好 '+f.trueCount+' 句真，再確認。':'一對一配滿、每條實物證據同時成立，再確認。',failure:'不限時；重複圖牌會拒絕，未配滿不能結算，矛盾會說明是哪條證據或真數不符。同難免費重試。',rules:[f.intro,testimony?(f.proofs.length?'實物證據必真；':'')+'證詞可能真或假，不是某個人天生說謊，真偽由目前圖牌配對算出。':'每條圖證直接明示「有」或「沒有」某個圖牌，不必猜人物心意。'],demo:'若圖證指出甲沒有星印，甲不能配星印；若只有一枚星印，分配給乙後其他人不可再拿。',hint:testimony?'想像一種完整配對，再問每句證詞是真是假；不要把所有證詞都當真，也要留意同一物不能給兩人。':'先把最明確的配對定下來，再用互斥與排除找剩下的牌。'};
@@ -171,8 +183,8 @@ function rulesView(f,on=null){return '<div class="b3c-rules">'+[0,1].map(q=>'<di
 function sortView(f,s){return rulesView(f,s.rule)+'<p class="b3c-meta">改判卡 <strong>'+(f.switchLimit-s.switches)+'／'+f.switchLimit+'</strong> ・ 已投 '+s.index+'／'+f.items.length+' 件</p><div class="b3c-queue">'+f.items.map((x,i)=>itemCard(f,x,i===s.index?'current':i<s.index?'done':'',i===s.index?'<small>目前</small>':i<s.index?'<small>已送</small>':'')).join('')+'</div><div class="b3c-control">'+btn('使用改判卡（永久切規）','data-b3c="switch" '+(s.switches>=f.switchLimit?'disabled':''))+'</div>'+heading('左右通道')+'<div class="b3c-lanes">'+[0,1].map(q=>'<div class="b3c-lane"><b>'+sideName(q)+'</b><div class="b3c-blocks">'+Array.from({length:f.caps[q]},(_,i)=>{const r=s.records.filter(r=>r.side===q)[i];return '<span class="b3c-block '+(r?'':'blank')+'">'+(r?r.id:'空')+'</span>';}).join('')+'</div><div class="empty">'+s.counts[q]+'／'+f.caps[q]+' 件'+(q===1?'・必收★':'')+'</div>'+btn('送'+(q?'右 →':'← 左'),'data-b3c="sort" data-side="'+q+'"',true)+'</div>').join('')+'</div>';}
 export function timedWindows(f,s){return f.items.map(x=>({id:x.id,queue:x.queue,arrival:x.arrival,latest:x.due-f.slotMs,due:x.due,active:x.queue===s.activeQueue,busy:s.pending?.id===x.id,done:s.records.some(r=>r.id===x.id)}));}
 function timeline(f,s){const rows=timedWindows(f,s),max=Math.max(...rows.map(x=>x.due)),X=t=>54+Math.max(0,Math.min(max,t))/max*516,ht=rows.length*24+28;
- return '<svg viewBox="0 0 590 '+ht+'" role="img" aria-label="已公開到貨、最晚送入、截止時窗與目前時間" style="width:100%;display:block"><rect width="590" height="'+ht+'" rx="8" fill="#203846"/>'+rows.map((x,i)=>{const y=20+i*24;return '<g opacity="'+(x.done?.4:1)+'"><text x="8" y="'+(y+4)+'" fill="#fff0ca" font-size="13">'+(x.active?'▶':'　')+esc(x.id)+'</text><path d="M54 '+y+'H570" stroke="#718891" stroke-width="1"/><path d="M'+X(x.arrival)+' '+y+'H'+X(x.latest)+'" stroke="#a9e1c4" stroke-width="8"/><path d="M'+X(x.latest)+' '+y+'H'+X(x.due)+'" stroke="#e1b385" stroke-width="8" stroke-dasharray="3 2"/>'+(x.busy?'<path d="M'+X(s.now)+' '+(y+6)+'H'+X(s.pending.finish)+'" stroke="#fff4cd" stroke-width="3"/>':'')+'<path d="M'+X(x.due)+' '+(y-6)+'v12" stroke="#ffc9b0" stroke-width="2"/></g>';}).join('')+'<path d="M'+X(s.now)+' 4V'+(ht-18)+'" stroke="#fff0c7" stroke-width="2"/><text x="54" y="'+(ht-4)+'" fill="#ddd" font-size="12">0秒</text><text x="570" y="'+(ht-4)+'" text-anchor="end" fill="#ddd" font-size="12">'+seconds(max)+'</text></svg>';}
-function timedStructure(f,s){return rulesView(f,s.activeQueue)+'<div class="b3c-clock"><strong data-b3c-clock>'+(!s.started?'尚未開始':seconds(s.now))+'</strong><div data-b3c-slot>'+(!s.started?'讀完規則後再開始驗貨。':s.pending?'驗貨台忙碌：'+s.pending.id:'驗貨台可使用')+'</div><meter min="0" max="'+f.slotMs+'" value="0" data-b3c-meter></meter></div><div data-b3c-timeline>'+timeline(f,s)+'</div><p class="b3c-meta">▶目前隊｜綠＝可送入｜橙虛線＝最晚送入至截止｜白線＝現在／忙碌餘段</p><p class="b3c-meta">換隊卡 <strong>'+(f.switchLimit-s.switches)+'／'+f.switchLimit+'</strong> ・ 已完成 '+s.records.length+'／'+f.items.length+' 件</p>'+(!s.started?'<div class="b3c-control">'+btn('開始計時','data-b3c="start"',true)+'</div>':'')+'<div class="b3c-queues">'+[0,1].map(q=>{const it=available(f,s,q),queued=f.items.filter(x=>x.queue===q);return '<section class="b3c-q"><h4>'+esc(f.queueNames[q])+'</h4><div class="b3c-queue">'+queued.map(x=>{const r=s.records.find(r=>r.id===x.id);return itemCard(f,x,r?'done':it?.id===x.id?'current':'','<small>到 '+seconds(x.arrival)+'<br>截止 '+seconds(x.due)+'<br>最晚送入 '+seconds(x.due-f.slotMs)+'</small>'+(r?'<small>'+(r.correct?'✓ 正確':'× 送錯')+'</small>':''));}).join('')+'</div><p class="b3c-qline" data-b3c-queue-status="'+q+'"></p><div class="b3c-q-buttons">'+[0,1].map(side=>btn(side?'送右 →':'← 送左','data-b3c="dispatch" data-queue="'+q+'" data-side="'+side+'"',true)).join('')+'</div></section>';}).join('')+'</div>';}
+ return '<svg viewBox="0 0 590 '+ht+'" role="img" aria-label="已公開到貨、最晚送入、截止時窗與目前時間" style="width:100%;display:block"><rect width="590" height="'+ht+'" rx="8" fill="#203846"/>'+rows.map((x,i)=>{const y=20+i*24;return '<g opacity="'+(x.done?.4:1)+'"><text x="8" y="'+(y+4)+'" fill="#fff0ca" font-size="13">'+(x.active?'▶':'　')+esc(x.id)+'</text><path d="M54 '+y+'H570" stroke="#718891" stroke-width="1"/><path d="M'+X(x.arrival)+' '+y+'H'+X(x.latest)+'" stroke="#a9e1c4" stroke-width="8"/><path d="M'+X(x.latest)+' '+y+'H'+X(x.due)+'" stroke="#e1b385" stroke-width="8" stroke-dasharray="3 2"/>'+(x.busy?'<path d="M'+X(s.pending.finish-f.slotMs)+' '+(y+6)+'H'+X(s.now)+'" stroke="#ffd0bc" stroke-width="3"/>':x.done?'<path d="M'+X(s.records.find(r=>r.id===x.id).finished-f.slotMs)+' '+(y+6)+'H'+X(s.records.find(r=>r.id===x.id).finished)+'" stroke="#fff4cd" stroke-width="3"/>':'')+'<path d="M'+X(x.due)+' '+(y-6)+'v12" stroke="#ffc9b0" stroke-width="2"/></g>';}).join('')+'<path d="M'+X(s.now)+' 4V'+(ht-18)+'" stroke="#fff0c7" stroke-width="2"/><text x="54" y="'+(ht-4)+'" fill="#ddd" font-size="12">0秒</text><text x="570" y="'+(ht-4)+'" text-anchor="end" fill="#ddd" font-size="12">'+seconds(max)+'</text></svg>';}
+function timedStructure(f,s){return rulesView(f,s.activeQueue)+'<div class="b3c-clock"><strong data-b3c-clock>'+(!s.started?'尚未開始':seconds(s.now))+'</strong><div data-b3c-slot>'+(!s.started?'思考不計時，開始後每次送件才推進。':s.pending?'截止已過，未完成：'+s.pending.id:'驗貨台可使用')+'</div></div><div data-b3c-timeline>'+timeline(f,s)+'</div><p class="b3c-meta">▶目前隊｜綠＝可送入｜橙虛線＝最晚送入至截止｜白直線＝現在｜細線＝實際處理時段</p><p class="b3c-meta">換隊卡 <strong>'+(f.switchLimit-s.switches)+'／'+f.switchLimit+'</strong> ・ 已完成 '+s.records.length+'／'+f.items.length+' 件</p>'+(!s.started?'<div class="b3c-control">'+btn('開始排程','data-b3c="start"',true)+'</div>':'')+(s.started&&nextQueueArrival(f,s)!==null?'<div class="b3c-control">'+btn('等到下一隊首 '+seconds(nextQueueArrival(f,s)),'data-b3c="wait"')+'</div>':'')+'<div class="b3c-queues">'+[0,1].map(q=>{const it=available(f,s,q),queued=f.items.filter(x=>x.queue===q);return '<section class="b3c-q"><h4>'+esc(f.queueNames[q])+'</h4><div class="b3c-queue">'+queued.map(x=>{const r=s.records.find(r=>r.id===x.id);return itemCard(f,x,r?'done':it?.id===x.id?'current':'','<small>到 '+seconds(x.arrival)+'<br>截止 '+seconds(x.due)+'<br>最晚送入 '+seconds(x.due-f.slotMs)+'</small>'+(r?'<small>'+(r.correct?'✓ 正確':'× 送錯')+'・完成 '+seconds(r.finished)+'</small>':''));}).join('')+'</div><p class="b3c-qline" data-b3c-queue-status="'+q+'"></p><div class="b3c-q-buttons">'+[0,1].map(side=>btn(side?'送右 →':'← 送左','data-b3c="dispatch" data-queue="'+q+'" data-side="'+side+'"',true)).join('')+'</div></section>';}).join('')+'</div>';}
 function drawRecord(f,which,s){const data=f[which];return '<div class="b3c-record-frame">'+heading(which==='before'?'先前記錄':s.side?'後記錄・側視':'後記錄')+'<div class="b3c-grid" style="--cols:'+f.cols+'">'+Array.from({length:f.rows*f.cols},(_,i)=>{const a=data.find(x=>x.pos===i),coord=(Math.floor(i/f.cols)+1)+'-'+(i%f.cols+1);if(!a)return '<div class="b3c-obj blank"><span class="coord">'+coord+'</span><small>空</small></div>';if(which==='after'&&!s.side&&f.occluded.includes(a.id))return '<div class="b3c-obj shadow"><span class="coord">'+coord+'</span><b>遮板</b><small>可看側記錄</small></div>';return '<div class="b3c-obj"><span class="coord">'+coord+'</span><b>'+esc(a.id)+' '+esc(a.name)+'</b><span class="sign">'+arrow[a.facing]+'</span><small>朝'+dirName[a.facing]+'／'+esc(({晶:'◇',銅:'◎',木:'▤',鐵:'▧'}[a.material]??'')+' '+a.material)+'</small></div>';}).join('')+'</div></div>';}
 function diffView(f,s){return '<div class="b3c-control">'+['both','before','after'].map((v,i)=>btn(['並排比較','只看先前','只看後來'][i],'data-b3c="frame" data-frame="'+v+'" aria-pressed="'+(s.frame===v)+'"')).join('')+btn(s.side?'切回一般記錄':'查看側記錄','data-b3c="side" aria-pressed="'+s.side+'"')+'</div><div class="b3c-records">'+(s.frame!=='after'?drawRecord(f,'before',s):'')+(s.frame!=='before'?drawRecord(f,'after',s):'')+'</div><p class="b3c-meta">標記 <strong>'+s.selected.length+'／'+diffSet(f).length+'</strong> 項；相同物件用字母辨識。點選後可取消。</p><div class="b3c-marktable">'+f.before.map(x=>'<div class="b3c-row"><span class="b3c-row-label">'+esc(x.id+' '+x.name)+'</span>'+Object.keys(attrName).map(a=>btn(attrName[a],'data-b3c="mark" data-id="'+x.id+'" data-attr="'+a+'" aria-pressed="'+s.selected.includes(x.id+':'+a)+'"')).join('')+'</div>').join('')+'</div><div class="b3c-control">'+btn('確認變動','data-b3c="submit"',true)+'</div>';}
 function assignmentView(roles,objects,marks,s){
@@ -186,21 +198,20 @@ function proofView(f,s){const e=puzzleChecks(f,s.assign);return proofCards(f,f.p
 function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
  const f=getFixture(key),el=document.createElement('section');el.className='b3c '+f.skin;el.innerHTML='<style>'+css+'</style><p class="b3c-intro">'+esc(f.intro)+'</p><div class="b3c-shell"><div class="b3c-msg" role="status" aria-live="polite"></div><div class="b3c-game"></div><p class="b3c-paused" hidden>已暫停，恢復後繼續原局。</p><div class="b3c-control"><button type="button" class="b3c-button" data-action="pause">暫停</button><button type="button" class="b3c-button" data-action="reset">免費重試</button></div></div>';container.append(el);
  const query=q=>el.querySelector(q),root=query('.b3c-game');let disposed=false,announced=false,startAt=null,raf=0,lastTick=-1,lastSignature='',lastFeedback='';
- function signature(s){if(f.mode==='timed')return JSON.stringify([s.started,s.pending?.id,s.records,s.activeQueue,s.switches,s.status,s.paused]);if(f.mode==='track')return JSON.stringify([s.assign,s.playing,s.status,s.paused]);return JSON.stringify([s.moves,s.rejected,s.status,s.paused,s.frame,s.side,s.selected,s.assign,s.rule,s.index,s.records,s.switches,s.error]);}
+ function signature(s){if(f.mode==='timed')return JSON.stringify([s.started,s.now,s.pending?.id,s.records,s.activeQueue,s.switches,s.status,s.paused]);if(f.mode==='track')return JSON.stringify([s.assign,s.playing,s.status,s.paused]);return JSON.stringify([s.moves,s.rejected,s.status,s.paused,s.frame,s.side,s.selected,s.assign,s.rule,s.index,s.records,s.switches,s.error]);}
  function render(s){
   if(disposed||s.status==='idle')return;const complete=s.status==='complete',mode=f.mode;
-  const msg=query('.b3c-msg'),feedback=s.feedback||({sort:'先看目前規則、隊列、通道容量與★件。',timed:'讀完兩隊規則和公開時窗，再按開始計時。',diff:'對照同一字母物件，選擇真正變更的屬性。',track:'先在起點認出物件姓名，再按播放追蹤。',proof:'依公開圖證選擇圖牌；每個人須配不同一張。',testimony:'依實物及恰定真數，嘗試人物圖牌配對。'}[mode]);
+  const msg=query('.b3c-msg'),feedback=s.feedback||({sort:'先看目前規則、隊列、通道容量與★件。',timed:'先看兩隊規則及公開時窗，再按開始排程；思考不走表。',diff:'對照同一字母物件，選擇真正變更的屬性。',track:'先在起點認出物件姓名，再按播放追蹤。',proof:'依公開圖證選擇圖牌；每個人須配不同一張。',testimony:'依實物及恰定真數，嘗試人物圖牌配對。'}[mode]);
   if(feedback!==lastFeedback){msg.textContent=feedback;lastFeedback=feedback;}msg.classList.toggle('error',s.error);
   const sig=signature(s);if(sig!==lastSignature){
    lastSignature=sig;const focused=document.activeElement&&root.contains(document.activeElement)?document.activeElement.dataset:null;
    root.innerHTML=mode==='sort'?sortView(f,s):mode==='timed'?timedStructure(f,s):mode==='diff'?diffView(f,s):mode==='track'?trackView(f,s):proofView(f,s);
-   if(focused?.b3c&&mode!=='timed'){const found=[...root.querySelectorAll('button')].find(b=>Object.keys(focused).every(k=>b.dataset[k]===focused[k]));if(found&&!complete&&!s.paused)found.focus({preventScroll:true});}
+   if(focused?.b3c){const found=[...root.querySelectorAll('button')].find(b=>Object.keys(focused).every(k=>b.dataset[k]===focused[k]));if(found&&!complete&&!s.paused)found.focus({preventScroll:true});}
   }
   if(mode==='timed'&&s.started){
    query('[data-b3c-timeline]').innerHTML=timeline(f,s);
-   query('[data-b3c-clock]').textContent='有效時間 '+seconds(s.now);
-   query('[data-b3c-slot]').textContent=s.pending?'驗貨台：'+s.pending.id+' ・還需 '+seconds(s.pending.finish-s.now):'驗貨台空閒。';
-   query('[data-b3c-meter]').value=s.pending?Math.max(0,f.slotMs-(s.pending.finish-s.now)):0;
+   query('[data-b3c-clock]').textContent='排程時間 '+seconds(s.now);
+   query('[data-b3c-slot]').textContent=s.pending?'截止已過・未完成 '+s.pending.id:s.records.length?'上一件 '+s.records.at(-1).id+' 已於 '+seconds(s.records.at(-1).finished)+' 完成・驗貨台空閒。':'驗貨台空閒。';
    for(const q of [0,1]){const it=available(f,s,q),v=query('[data-b3c-queue-status="'+q+'"]');v.textContent=it?it.arrival>s.now?it.id+' 尚未到達・剩 '+seconds(it.arrival-s.now):it.id+' 截止尚餘 '+seconds(it.due-s.now)+'；最晚 '+seconds(it.due-f.slotMs)+' 送入'+(s.now>it.due-f.slotMs?'（已過最晚送入時間）':''):'本隊目前無待送貨件';}
   }
   if(mode==='track'){const input=query('[data-b3c-range]');if(input&&document.activeElement!==input)input.value=Math.round(s.playhead*100);query('[data-b3c-track-time]').textContent=Math.round(s.playhead*100)+'%';for(const t of f.tracks){const xy=trackPosition(t,s.playhead);query('[data-token="'+tokenKey(f,t)+'"]').setAttribute('transform','translate('+xy.join(' ')+')');query('[data-track-label="'+tokenKey(f,t)+'"]').textContent=s.playhead<=.08?t.id:'';}}
@@ -218,7 +229,8 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
   if(d.action==='reset'){reset();return;}if(d.action==='pause'){session.getState().paused?session.resume():session.pause();return;}
   const type=d.b3c;if(!type)return;
   if(type==='start'){startAt=session.getState().elapsedMs;dispatch({type});}
-  else if(type==='dispatch')dispatch({type,queue:Number(d.queue),side:Number(d.side),now:elapsed()});
+  else if(type==='dispatch')dispatch({type,queue:Number(d.queue),side:Number(d.side)});
+  else if(type==='wait')dispatch({type});
   else if(type==='sort')dispatch({type,side:Number(d.side)});
   else if(type==='switch'||type==='submit'||type==='stop')dispatch({type});
   else if(type==='side')dispatch({type,value:!session.getState().side});
@@ -230,8 +242,8 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
   else if(type==='step')dispatch({type:'seek',head:Math.max(0,Math.min(1,session.getState().playhead+Number(d.d)))});
  });
  session.listen(el,'input',e=>{if(e.target.matches('[data-b3c-range]'))dispatch({type:'seek',head:Number(e.target.value)/100});});
- function ensureTick(){if(!disposed&&!raf&&['timed','track'].includes(f.mode)&&session.getState().status==='active')raf=requestAnimationFrame(tick);}
- function tick(){raf=0;if(disposed)return;const s=session.getState(),t=elapsed();if(s.status==='active'&&!s.paused){if(f.mode==='timed'&&s.started&&t-lastTick>=100){lastTick=t;dispatch({type:'tick',now:t});}else if(f.mode==='track'&&s.playing)dispatch({type:'tick',now:t});}ensureTick();}
+ function ensureTick(){if(!disposed&&!raf&&f.mode==='track'&&session.getState().status==='active')raf=requestAnimationFrame(tick);}
+ function tick(){raf=0;if(disposed)return;const s=session.getState(),t=elapsed();if(s.status==='active'&&!s.paused){if(f.mode==='track'&&s.playing)dispatch({type:'tick',now:t});}ensureTick();}
  session.start();session.bindFocus(document,window);ensureTick();
  return {dispose(){disposed=true;cancelAnimationFrame(raf);session.leave();el.remove();},reset,getState:session.getState};
 }

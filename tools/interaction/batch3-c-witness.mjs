@@ -9,7 +9,7 @@ export function witnessFor(key){
  if(f.mode==='sort')return [{type:'sort',side:0},{type:'sort',side:1},{type:'switch'},...f.items.slice(2).map(x=>({type:'sort',side:x.b}))];
  if(f.mode==='timed'){
   const q=f.items.length===3?[1,0,0]:[1,0,0,1];const seen=new Set();const acts=[{type:'start'}];
-  q.forEach((queue,i)=>{const x=f.items.find(x=>x.queue===queue&&!seen.has(x.id));seen.add(x.id);const now=100+i*(f.slotMs+100);acts.push({type:'dispatch',queue,side:queue?x.b:x.a,now},{type:'tick',now:now+f.slotMs});});return acts;
+  q.forEach(queue=>{const x=f.items.find(x=>x.queue===queue&&!seen.has(x.id));seen.add(x.id);acts.push({type:'dispatch',queue,side:queue?x.b:x.a});});return acts;
  }
  if(f.mode==='diff')return [...diffSet(f).map(k=>{const [id,attr]=k.split(':');return {type:'mark',id,attr};}),{type:'submit'}];
  if(f.mode==='track')return [{type:'seek',head:1},...f.tracks.map((t,i)=>({type:'assign',role:t.end,object:i})),{type:'submit'}];

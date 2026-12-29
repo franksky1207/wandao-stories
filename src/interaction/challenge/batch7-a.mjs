@@ -22,7 +22,7 @@ const fixtures={
 'C39-2:06':domain('白砂港・浮標移圍','harbor',[object('A','青浮標',4,.5,'left',[.5,2.5]),object('B','黃浮標',6,.5,'right',[7.5,9.5])]),
 'C39-2:12':domain('藤蔓懸圃・相容種籽模型','leaf',[object('A','小種籽',2,.5,'left',[.5,1]),object('B','大種籽',4,.5,'left',[1.5,2]),object('C','耐乾珠',6.5,.75,'right',[8,9.25])]),
 'C39-3:33':frame('留白丘・雙界空框','art','lt',[4,4],{a:6,b:5,fx:0,fy:0},[[2,1],[1,3]],[[4,2],[1,4]],[2,2],5),
-'C39-3:08':frame('掛影工坊・雙遮門空框','light','ge',[4,3],{a:1,b:1,fx:1,fy:0},[[5,2],[3,3]],[[2,2],[5,1]],[4,2],4)
+'C39-3:08':frame('掛影工坊・雙遮門空框','light','ge',[4,3],{a:1,b:1,fx:1,fy:0},[[5,2],[3,3]],[[2,2],[5,1]],[4,2],null)
 };
 export const listFixtures=()=>Object.keys(fixtures);
 export function getFixture(key){if(!fixtures[key])throw Error('未知題材');return clone({...fixtures[key],key,gameId:key.split('-')[0],mode:Number(key.split('-')[1][0])});}
@@ -105,7 +105,7 @@ export function reduce(f,s,a){
  }
  if(f.gameId==='C39'&&f.mode===3){
   if(a.type==='adjust'){const lim={a:[1,f.w-1],b:[1,f.h-1],fx:[0,f.w-f.size[0]],fy:[0,f.h-f.size[1]]}[a.id];if(!lim||![1,-1].includes(a.delta))return s;const v=s[a.id]+a.delta;if(v<lim[0]||v>lim[1])return event(s,false,'這條界線／框已到邊界限位。');return event({...s,[a.id]:v},true,'已調整獨立界線或空框，實際交集及框沿重新計算。');}
-  if(a.type==='submit'){const r=frameState(f,s),miss=[r.count!==f.quota?'作用格數不符':null,!r.targets?'必要作用點未生效':null,!r.protected?'保護點不在未作用框沿':null,!r.center?'中央安全格未在雙域交集的空孔內':null].filter(Boolean);return finish(s,!miss.length,miss.length?miss.join('；')+'。可免費重試。':'必要作用格、空孔安全、保護框沿及作用格數皆符合。');}
+  if(a.type==='submit'){const r=frameState(f,s),miss=[f.quota!==null&&r.count!==f.quota?'作用格數不符':null,!r.targets?'必要作用點未生效':null,!r.protected?'保護點不在未作用框沿':null,!r.center?'中央安全格未在雙域交集的空孔內':null].filter(Boolean);return finish(s,!miss.length,miss.length?miss.join('；')+'。可免費重試。':'必要作用格、空孔安全、保護框沿'+(f.quota!==null?'及指定格數':'')+'皆符合。');}
  }
  return s;
 }
@@ -169,7 +169,7 @@ function stateHtml(f,s){
  if(f.gameId==='C30'&&f.mode===3){const h=grooveHeights(f,s);return '<p>珠子在 '+s.at+'｜目標凹袋 '+f.target+'｜'+(s.pressed===null?'未施力':'壓在 '+s.pressed)+'</p>'+good('卸力後目標承托',s.pressed===null&&s.at===f.target)+'<p>目前各高度：'+h.map((v,i)=>i+':'+v.toFixed(1)).join('　')+'</p><p>最近滑行：'+s.path.join(' → ')+'</p>';}
  if(f.gameId==='C39'&&f.mode===1)return areaState(f,s).map(p=>good(p.name+' '+Math.round(p.fraction*100)+'%（要 '+Math.round(p.min*100)+'～'+Math.round(p.max*100)+'%）'+(p.met?'・'+p.meaning:''),p.met)).join('')+'<p>作用域在界線'+(f.side==='left'?'左':'右')+'側；上錨 '+s.top+'、下錨 '+s.bottom+'</p>';
  if(f.gameId==='C39'&&f.mode===2){const r=domainState(f,s);return good('界線 '+s.bound+'（最後回 4.5～5.5）',r.bound)+s.objects.map((o,i)=>good(o.id+' '+o.name+'：'+o.x.toFixed(2)+'（目標 '+o.range.join('～')+'）',r.items[i].met)).join('');}
- const r=frameState(f,s);return good('作用格 '+r.count+'/'+f.quota,r.count===f.quota)+good('★作用點達成',r.targets)+good('盾保護點在未作用框沿',r.protected)+good('孔中央位於交集仍安全',r.center)+frameLayers(f,s);
+ const r=frameState(f,s);return (f.quota===null?'':good('作用格 '+r.count+'/'+f.quota,r.count===f.quota))+good('★作用點達成',r.targets)+good('盾保護點在未作用框沿',r.protected)+good('孔中央位於交集仍安全',r.center)+frameLayers(f,s);
 }
 const adjustable=(id,label,value,step=.5)=>'<div class="b7a-adjust">'+btn('adjust',(['b','fy'].includes(id)?'− ↑':'− ←'),id,'data-delta="'+(-step)+'" aria-label="'+label+'減少"')+'<b>'+label+'<br>'+value+'</b>'+btn('adjust',(['b','fy'].includes(id)?'＋ ↓':'＋ →'),id,'data-delta="'+step+'" aria-label="'+label+'增加"')+'</div>';
 function controls(f,s){
@@ -205,7 +205,7 @@ function guide(f){
  if(f.gameId==='C30'&&f.mode===3)return {goal:'用可回彈的軟槽讓珠子滑進 '+f.target+' 號凹袋；最後卸力仍留在凹袋內。',controls:'點「壓 N」改變一處凹槽；上一處同時卸力，珠子會依實際斜度自行滑行。按卸力回彈讓表面回復。',success:'所有壓力已卸掉，珠子實際停在指定凹袋並受承托。',failure:'珠子滑到0或'+(f.rest.length-1)+'的無承托外端就落下，免費重試。',rules:['同時最多一處壓凹，中心下降1.2、相鄰位置下降0.3；其餘是原本高度。','珠子從當前位置逐格朝較低且高度差超過0.1的一側滑；兩側同低時不動。','水平移動不能直接拖珠子，只有改變槽形才能改變珠子位置；卸力後也依實際斜度重新滑行。'],demo:['例（非本關）：珠子在2高度，鄰位置變1.5，它會滑向低處；把遠處壓低、但中間沒有下坡，珠子不會跳過去。'],hint:'觀察珠子附近的高度變化，不要只壓目標很遠的槽。移動凹槽時，上一處會立即回彈。'};
  if(f.gameId==='C39'&&f.mode===1)return {goal:'移動斜界讓每個固定樣片的實際作用比例符合公開範圍。',controls:'調整上下端＋／−（每次0.5），作用域在界線'+(f.side==='left'?'左':'右')+'側。看每片實際覆蓋百分比與功能，再送驗。',success:'所有樣片的實際相交面積比例都在要求範圍，必要功能均成立。',failure:'錨點超限、柔邊伸差超限會拒絕；比例未達任一要求送驗失敗，免費重試。',rules:['固定樣片不移動，斜界裁切樣片的真正相交面積／原面積就是作用比例。','上下端限3～7，差最多3。作用域內的樣片局部才有對應作用。','框色顯示目前是否符合各自比例，而非只換整片顏色。'],demo:['例（非本關）：矩形一半落在作用區，實際作用50%；一部分跨線不等於整片作用。'],hint:'先讓必須作用的部位進入作用區，再觀察保護部位是否被界線侵入；斜率可以分別照顧高低位置。'};
  if(f.gameId==='C39'&&f.mode===2)return {goal:'只移相容界線，使每個物件停在指定目標帶，最後界線回到4.5～5.5。',controls:'按界線−／＋每次移0.5。縮小一側時，碰界物件被實際推退；放寬時原物不動。看各物件中心及目標範圍後送驗。',success:'所有物件在自己的相容域與目標帶內，不重疊，界線回到指定範圍。',failure:'若推退會把物件擠出外壁，整步拒絕；送驗未達位置或相容要求即可免費重試。',rules:['綠色左域與金色右域只能留各自相容物件；物件有實際半徑，界線不能穿過。','縮小領域只推到剛好合法的位置；相鄰物件碰到會連續推退。放寬領域不自動把物件拉回。','目標帶按物件中心位置判斷；不准直接拖動物件。'],demo:['例（非本關）：左珠中心4、半徑0.5，界移到3時珠中心被推到2.5；界回5時珠仍停2.5。'],hint:'縮域可以推物件，擴域不會拉它回來；最後還要把界線放回中間。'};
- return {goal:'調整獨立直界、橫界與空框，讓交集中的框沿恰有 '+f.quota+' 格作用；必須保護指定框沿與中央空孔。',controls:'用四組＋／−移動兩條線與空框左右上下；★作用、盾保護、孔安皆有明確格位，看狀態再送驗。',success:'★在雙域交集的框沿且作用，盾仍在框沿但不作用，孔安在兩域交集的空心中央仍安全；作用總格一致。',failure:'移動超盤會拒絕；送驗任一條件不符就未通過，免費重試。',rules:['直界作用側為'+(f.dir==='lt'?'左':'右')+'，橫界作用側為'+(f.dir==='lt'?'上':'下')+'；兩者皆成立才是交集。','金色框沿厚一格，空框中央不是框沿，即使位於交集也不作用。','作用 = 直界內 AND 橫界內 AND 框沿。框本身不能改尺寸。'],demo:['例（非本關）：某格在直界內、橫界內而且是框中央，仍不作用；三項條件皆真才是作用框沿。'],hint:'分開想「框移到哪裡才讓孔安全」與「兩條界線如何裁掉多餘框沿」。只顧其中一條界線不夠。'};
+ return {goal:'調整獨立直界、橫界與空框，讓交集中的必要框沿作用'+(f.quota!==null?'，恰有 '+f.quota+' 格作用':'')+'；必須保護指定框沿與中央空孔。',controls:'用四組＋／−移動兩條線與空框左右上下；★作用、盾保護、孔安皆有明確格位，看狀態再送驗。',success:'★在雙域交集的框沿且作用，盾仍在框沿但不作用，孔安在兩域交集的空心中央仍安全'+(f.quota!==null?'；作用總格一致':'')+'。',failure:'移動超盤會拒絕；送驗任一條件不符就未通過，免費重試。',rules:['直界作用側為'+(f.dir==='lt'?'左':'右')+'，橫界作用側為'+(f.dir==='lt'?'上':'下')+'；兩者皆成立才是交集。','金色框沿厚一格，空框中央不是框沿，即使位於交集也不作用。','作用 = 直界內 AND 橫界內 AND 框沿。框本身不能改尺寸。'],demo:['例（非本關）：某格在直界內、橫界內而且是框中央，仍不作用；三項條件皆真才是作用框沿。'],hint:'分開想「框移到哪裡才讓孔安全」與「兩條界線如何裁掉多餘框沿」。只顧其中一條界線不夠。'};
 }
 const defs=[['C30','柔形機關',[['C30-1','孔形過門',['04','27']],['C30-2','柔面承托',['23','10']],['C30-3','壓槽回彈',['27','21']]]],['C39','分界移控',[['C39-1','局部區界',['08','21']],['C39-2','相容接域',['06','12']],['C39-3','多界空框',['33','08']]]]];
 export const games=defs.map(([id,name,vs])=>({id,name,versions:vs.map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:guide(f)};})})),mount:o=>mountGame(id,o)}));

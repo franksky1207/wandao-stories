@@ -8,3 +8,13 @@ test('壓槽共享鄰格、珠只逐段下坡、卸力實位置及外端落下',
 test('裁切真面積與兩側互補，局部非整片作用',()=>{const f=getFixture('C39-1:08'),s={...initialState(f),top:5,bottom:5},r={x:4,y:2,w:2,h:2};assert.equal(coverage(f,s,r),.5);assert.equal(coverage({...f,side:'right'},s,r),.5);const q={...s,top:6,bottom:4};assert.ok(Math.abs(coverage(f,q,{x:4,y:0,w:2,h:6})-.5)<1e-8);});
 test('界線縮小推退、擴大不拉回、同側串推及越壁拒絕',()=>{const f=getFixture('C39-2:12'),s=initialState(f),p=pushedObjects(f,s,2.5);assert.equal(p.find(x=>x.id==='A').x,1);assert.equal(p.find(x=>x.id==='B').x,2);assert.deepEqual(pushedObjects(f,{...s,objects:p},5).map(o=>o.x),p.map(o=>o.x));assert.equal(pushedObjects(f,s,1.5),null);const n=reduce(f,{...s,bound:2,objects:pushedObjects(f,s,2)},{type:'adjust',id:'bound',delta:-.5});assert.equal(n.last.accepted,false);assert.equal(n.bound,2);});
 test('框沿/獨立雙界/中央空洞三條件，不只兩界',()=>{const f=getFixture('C39-3:33'),s={...initialState(f),fx:1,fy:1,a:4,b:4};assert.deepEqual(frameState(f,s),{count:5,targets:true,protected:true,center:true});const c=frameCell(f,s,2,2);assert.equal(c.A&&c.B,true);assert.equal(c.active,false);assert.equal(frameCell(f,s,4,2).ring,true);assert.equal(frameCell(f,s,4,2).active,false);});
+test('C39-3:08 不設定格數時與舊四格條件的有效解完全一致；33格數仍有實質作用',()=>{
+ for(const [key,oldQuota] of [['C39-3:08',4],['C39-3:33',5]]){
+  const f=getFixture(key),wins=[],quotaWins=[];
+  for(let a=0;a<=f.w;a++)for(let b=0;b<=f.h;b++)for(let fx=0;fx<=f.w-f.size[0];fx++)for(let fy=0;fy<=f.h-f.size[1];fy++){
+   const s={...initialState(f),a,b,fx,fy};const r=frameState(f,s);if(r.targets&&r.protected&&r.center){wins.push([a,b,fx,fy]);if(r.count===oldQuota)quotaWins.push([a,b,fx,fy]);}
+  }
+  if(key.endsWith(':08'))assert.deepEqual(wins,quotaWins);
+  else assert(wins.length>quotaWins.length);
+ }
+});

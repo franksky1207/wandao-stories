@@ -4,8 +4,8 @@ const clone=structuredClone,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;'
 const DIR={right:[1,0,'右'],left:[-1,0,'左'],up:[0,-1,'上'],down:[0,1,'下'],off:[0,0,'停']};
 const point=(x,y)=>({x,y}),cell=p=>p.x+','+p.y,src=(id,x,y,options,initial)=>({id,x,y,options,initial});
 const topology={
- 'C37-3:06':{label:'白砂港・亮物流橋',skin:'sea',intro:'普通潮流模型中的三枚既有漂流片，只有水路接合後才可跨流；不控制真海、鉑色蝦或生命。',sources:[src('A',0,2,{right:5,up:2},'up'),src('B',2,0,{down:4,right:3},'right')],rounds:[{label:'合流接橋',parts:[['A','B']],cargo:[{id:'甲片',from:point(0,2),to:point(2,4)}]},{label:'分開兩出口',parts:[['A'],['B']],cargo:[{id:'乙片',from:point(0,2),to:point(5,2)},{id:'丙片',from:point(2,0),to:point(5,0)}]}],budget:2},
- 'C37-3:17':{label:'問號魚模型・三流分合',skin:'mind',intro:'三股獨立水紋的非生命桌面模型，暫時連接與分開形成可通行的水路；不是操控念絮或製造自主生命。',sources:[src('A',0,2,{right:5,down:2},'down'),src('B',2,0,{down:3,right:3},'right'),src('C',4,4,{up:4,left:4},'left')],rounds:[{label:'三股匯成一橋',parts:[['A','B','C']],cargo:[{id:'甲片',from:point(0,2),to:point(4,0)}]},{label:'留 A、B 相連，C 獨流',parts:[['A','B'],['C']],cargo:[{id:'乙片',from:point(0,2),to:point(2,3)},{id:'丙片',from:point(4,4),to:point(0,4)}]}],budget:2}
+ 'C37-3:06':{label:'白砂港・亮物流橋',skin:'sea',intro:'先讓兩股水流接成橋，送過甲片；再分開兩股水流，各送一片到指定出口。',sources:[src('A',0,2,{right:5,up:2},'up'),src('B',2,0,{down:4,right:3},'right')],rounds:[{label:'合流接橋',parts:[['A','B']],cargo:[{id:'甲片',from:point(0,2),to:point(2,4)}]},{label:'分開兩出口',parts:[['A'],['B']],cargo:[{id:'乙片',from:point(0,2),to:point(5,2)},{id:'丙片',from:point(2,0),to:point(5,0)}]}],budget:2},
+ 'C37-3:17':{label:'問號魚模型・三流分合',skin:'mind',intro:'先把三股水流接成通路，再只留 A、B 相連，讓 C 單獨運送。漂流片須沿連通水路抵達指定位置。',sources:[src('A',0,2,{right:5,down:2},'down'),src('B',2,0,{down:3,right:3},'right'),src('C',4,4,{up:4,left:4},'left')],rounds:[{label:'三股匯成一橋',parts:[['A','B','C']],cargo:[{id:'甲片',from:point(0,2),to:point(4,0)}]},{label:'留 A、B 相連，C 獨流',parts:[['A','B'],['C']],cargo:[{id:'乙片',from:point(0,2),to:point(2,3)},{id:'丙片',from:point(4,4),to:point(0,4)}]}],budget:2}
 };
 const bead=(id,r,x,lane,wanted)=>({id,r,x,lane,wanted,v:0,held:false}),hole=(id,x,maxR,accept)=>({id,x,maxR,accept});
 const tiltFixtures={

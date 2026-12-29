@@ -1,0 +1,301 @@
+{
+  "browser": "131.0.6778.33",
+  "cases": [
+    {
+      "view": "desktop",
+      "key": "C35-1:25",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "events": [
+        {
+          "packet": 0,
+          "from": "S",
+          "to": "A",
+          "hop": 1
+        },
+        {
+          "packet": 0,
+          "from": "A",
+          "to": "C",
+          "hop": 2
+        },
+        {
+          "packet": 0,
+          "from": "C",
+          "to": "X",
+          "hop": 3
+        },
+        {
+          "packet": 1,
+          "from": "S",
+          "to": "B",
+          "hop": 1
+        },
+        {
+          "packet": 1,
+          "from": "B",
+          "to": "D",
+          "hop": 2
+        },
+        {
+          "packet": 1,
+          "from": "D",
+          "to": "Y",
+          "hop": 3
+        }
+      ],
+      "history": [
+        {
+          "packet": 0,
+          "target": "X",
+          "path": [
+            "S",
+            "A",
+            "C",
+            "X"
+          ]
+        },
+        {
+          "packet": 1,
+          "target": "Y",
+          "path": [
+            "S",
+            "B",
+            "D",
+            "Y"
+          ]
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C35-1:32",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "events": [
+        {
+          "packet": 0,
+          "from": "S",
+          "to": "A",
+          "hop": 1
+        },
+        {
+          "packet": 0,
+          "from": "A",
+          "to": "X",
+          "hop": 2
+        },
+        {
+          "packet": 1,
+          "from": "S",
+          "to": "A",
+          "hop": 1
+        },
+        {
+          "packet": 1,
+          "from": "A",
+          "to": "H",
+          "hop": 2
+        },
+        {
+          "packet": 1,
+          "from": "H",
+          "to": "Y",
+          "hop": 3
+        }
+      ],
+      "history": [
+        {
+          "packet": 0,
+          "target": "X",
+          "path": [
+            "S",
+            "A",
+            "X"
+          ]
+        },
+        {
+          "packet": 1,
+          "target": "Y",
+          "path": [
+            "S",
+            "A",
+            "H",
+            "Y"
+          ]
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C51-1:01",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "events": [
+        {
+          "tick": 3,
+          "kind": "contact",
+          "from": "S",
+          "to": "A",
+          "arm": 0,
+          "tilt": 45
+        },
+        {
+          "tick": 6,
+          "kind": "contact",
+          "from": "A",
+          "to": "B",
+          "arm": 0,
+          "tilt": 45
+        },
+        {
+          "tick": 9,
+          "kind": "goal",
+          "from": "B",
+          "to": "T",
+          "tilt": 45
+        }
+      ],
+      "hitGoals": [
+        "T"
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C51-1:05",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "events": [
+        {
+          "tick": 3,
+          "kind": "contact",
+          "from": "S",
+          "to": "A",
+          "arm": 0,
+          "tilt": 45
+        },
+        {
+          "tick": 6,
+          "kind": "contact",
+          "from": "A",
+          "to": "B",
+          "arm": 45,
+          "tilt": 45
+        },
+        {
+          "tick": 9,
+          "kind": "goal",
+          "from": "B",
+          "to": "T",
+          "tilt": 45
+        }
+      ],
+      "hitGoals": [
+        "T"
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C51-2:20",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "events": [
+        {
+          "tick": 3,
+          "kind": "contact",
+          "from": "S",
+          "to": "J",
+          "arm": 0,
+          "tilt": 45
+        },
+        {
+          "tick": 6,
+          "kind": "goal",
+          "from": "J",
+          "to": "T1",
+          "tilt": 45
+        },
+        {
+          "tick": 6,
+          "kind": "goal",
+          "from": "J",
+          "to": "T2",
+          "tilt": 45
+        }
+      ],
+      "hitGoals": [
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "view": "desktop",
+      "key": "C51-2:27",
+      "success": true,
+      "failure": true,
+      "pause": true,
+      "touch": false,
+      "retry": true,
+      "events": [
+        {
+          "tick": 3,
+          "kind": "contact",
+          "from": "S",
+          "to": "J",
+          "arm": 0,
+          "tilt": 45
+        },
+        {
+          "tick": 6,
+          "kind": "contact",
+          "from": "J",
+          "to": "A",
+          "arm": 45,
+          "tilt": 45
+        },
+        {
+          "tick": 6,
+          "kind": "contact",
+          "from": "J",
+          "to": "B",
+          "arm": -45,
+          "tilt": 45
+        },
+        {
+          "tick": 9,
+          "kind": "goal",
+          "from": "A",
+          "to": "T1",
+          "tilt": 45
+        },
+        {
+          "tick": 9,
+          "kind": "goal",
+          "from": "B",
+          "to": "T2",
+          "tilt": 45
+        }
+      ],
+      "hitGoals": [
+        "T1",
+        "T2"
+      ]
+    }
+  ],
+  "errors": []
+}

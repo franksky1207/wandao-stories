@@ -1,4 +1,4 @@
-/** Real mount DOM/browser operation; no state injection. Timed queue uses true elapsed seconds. */
+/** Real mount DOM/browser operation; no state injection. Timed queue uses deterministic logical slots, with no idle wait. */
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..'),out=process.env.OUT_DIR||'/tmp/b3c-evidence';
@@ -16,7 +16,7 @@ const doc='<!doctype html><meta charset=utf-8><meta name=viewport content="width
  const {witnessFor,enumeration}=await import('../../tools/interaction/batch3-c-witness.mjs');
  try{
   const p=await browser.newPage({viewport:{width:1366,height:900},hasTouch:true});p.on('pageerror',e=>errors.push(String(e)));
-  for(const [view,w,h,mobile] of [['desktop',1366,900,false],['portrait',390,844,true],['landscape',844,390,true]].filter(v=>!process.env.VIEW_FILTER||v[0]===process.env.VIEW_FILTER)){
+  for(const [view,w,h,mobile] of [['desktop',1366,900,false],['portrait',390,844,true],...(process.env.ALL_VIEWS?[['small',375,667,true]]:[]),['landscape',844,390,true]].filter(v=>!process.env.VIEW_FILTER||v[0]===process.env.VIEW_FILTER)){
    await p.setViewportSize({width:w,height:h});await p.goto('http://127.0.0.1:'+server.address().port+'/');await p.waitForFunction(()=>typeof mount==='function');
    const button=async selector=>{const l=p.locator(selector);if(mobile)await l.tap();else await l.click();};
    const click=async(action,attrs='')=>button('[data-b3c="'+action+'"]'+attrs);
@@ -32,18 +32,16 @@ const doc='<!doctype html><meta charset=utf-8><meta name=viewport content="width
      for(const a of witnessFor(key).slice(1))await action(a);
     }else if(f.mode==='timed'){
      if(view==='desktop'){
-      await click('start');const it=f.items.find(x=>x.queue===0);await action({type:'dispatch',queue:0,side:it.a});await action({type:'dispatch',queue:1,side:0});assert.match(await feedback(),/正處理/);
-      await p.waitForFunction(()=>state().status==='complete',{},{timeout:13000});assert.equal((await get()).result.success,false);assert.match(await feedback(),/截止/);assert.match(await feedback(),/最晚須於 3.0 秒/);extra.wrongOrderFailure=true;await button('[data-action=reset]');
+      await click('start');const it=f.items.find(x=>x.queue===0);await action({type:'dispatch',queue:0,side:it.a});await action({type:'dispatch',queue:1,side:0});assert.equal((await get()).result.success,false);assert.equal((await get()).now,8001);assert.match(await feedback(),/截止/);assert.match(await feedback(),/最晚須於 3.0 秒/);extra.wrongOrderFailure=true;await button('[data-action=reset]');
      }
-     await click('start');const actions=witnessFor(key).filter(a=>a.type==='dispatch');
-     for(let i=0;i<actions.length;i++){const a=actions[i];if(i>0)await p.waitForFunction(()=>state().pending===null||state().status==='complete',{},{timeout:8000});assert.equal((await get()).status,'active',key+' premature deadline');
-      // Wait until the known public arrival of the next queued item if needed; clicking itself is ordinary UI.
-      const done=(await get()).records.map(r=>r.id),next=f.items.find(x=>x.queue===a.queue&&!done.includes(x.id));await p.waitForFunction(n=>state().now>=n,next.arrival,{timeout:6000});await action(a);
+     await click('start');const actions=witnessFor(key).filter(a=>a.type==='dispatch'),wallStart=Date.now();
+     for(let i=0;i<actions.length;i++){assert.equal((await get()).status,'active',key+' premature deadline');await action(actions[i]);
+      const st=await get();assert.equal(st.now,(i+1)*f.slotMs);assert.equal(st.records.length,i+1);assert.equal(st.pending,null);
       if(i===0){await button('[data-action=pause]');const t=(await get()).now;await p.waitForTimeout(250);assert.equal((await get()).now,t);await button('[data-action=pause]');await p.screenshot({path:path.join(out,view+'-'+key.replace(':','-')+'.png'),fullPage:true});}
      }
-     await p.waitForFunction(()=>state().status==='complete',{},{timeout:8000});extra.gameTimeMs=(await get()).now;extra.actualRecords=(await get()).records;const stopped=(await get()).now;await p.waitForTimeout(250);assert.equal((await get()).now,stopped);
+     extra.wallTimeMs=Date.now()-wallStart;assert.equal((await get()).status,'complete');extra.gameTimeMs=(await get()).now;extra.actualRecords=(await get()).records;const stopped=(await get()).now;await p.waitForTimeout(250);assert.equal((await get()).now,stopped);
     }else if(f.mode==='diff'){
-     await click('submit');assert.match(await feedback(),/目前標記 0/);await click('side');assert.match(await feedback(),/側記錄/);assert.ok(await p.locator('.b3c-record-frame').count());
+     await click('submit');assert.match(await feedback(),/目前標記 0/);if(key==='C58-1:20'){assert.match(await p.locator('.b3c-record-frame').last().innerText(),/遮板/);assert.doesNotMatch(await p.locator('.b3c-record-frame').last().innerText(),/F 展簧/);}await click('side');if(key==='C58-1:20'){assert.match(await p.locator('.b3c-record-frame').last().innerText(),/F 展簧/);extra.actualHiddenDifference=true;}assert.match(await feedback(),/側記錄/);assert.ok(await p.locator('.b3c-record-frame').count());
      if(view==='desktop'){const correct=diffSet(f),falseKey=f.before.flatMap(x=>['pos','facing','material'].map(k=>x.id+':'+k)).find(k=>!correct.includes(k));for(const k of [...correct.slice(1),falseKey]){const [id,attr]=k.split(':');await action({type:'mark',id,attr});}await click('submit');assert.equal((await get()).result.success,false);assert.match(await feedback(),/1 項不符合/);extra.wrongDiffFailure=true;await button('[data-action=reset]');await click('side');}
      const witness=witnessFor(key);await action(witness[0]);await p.screenshot({path:path.join(out,view+'-'+key.replace(':','-')+'.png'),fullPage:true});for(const a of witness.slice(1))await action(a);
     }else if(f.mode==='track'){

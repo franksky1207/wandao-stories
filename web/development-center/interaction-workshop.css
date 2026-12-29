@@ -99,3 +99,11 @@ body[data-view=interaction] .iw-frame,body[data-view=interaction] .iw-picker{scr
   html:has(body[data-view=interaction] .iw-game-frame) { scroll-padding-top:0; }
   body[data-view=interaction] .iw-game-frame { scroll-margin-top:6px; }
 }
+
+/* Final quality: compact live identity and outcome across every challenge.
+   Keep the original per-game result, board and free-retry control intact. */
+.iw-game-frame .iw-round-status{font-weight:700}
+.iw-game-frame[data-result=success] .iw-round-status{color:#e4ffdf;background:#234939;border-color:#a7e2a4}
+.iw-game-frame[data-result=failure] .iw-round-status{color:#ffe2c8;background:#55352e;border-color:#eac0a0}
+.iw-game-frame .iw-game-back{display:inline-flex;align-items:center;min-height:32px;padding:4px 8px;margin-left:auto;font-size:12px}
+.iw-game-choice-row .iw-choice-buttons{position:relative}
