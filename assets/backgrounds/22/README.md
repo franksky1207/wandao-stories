@@ -91,3 +91,15 @@ Native square 1:1 polished semi-realistic fantasy environment illustration. New 
 第1次（first，UTC 2026-12-26T00:47:46+00:00 → 2026-12-26T00:49:51+00:00）：
 
 > Use case: stylized-concept. Create one native square 1:1 refined semi-realistic hand-painted premium fantasy RPG environment illustration, faithful painterly detail, physical materials, grounded perspective and complete square composition. Input image is the original asset and must guide the exact camera, perspective, foreground usable spaces, fixed story landmarks and time-of-day. Redesign the civilizational built-form itself, not just color or ornaments. Keep original high-quality composed framing. No people, figures, readable text, UI, borders, watermark, active moving props or supernatural effects. A complete cultural reimagining of the small everyday lane beneath the giant copper box canopy. Keep EXACT previous intimate low camera standing under the massive SINGLE weathered dark reddish copper sheet overhead, dominant upper half with thick edge and one row drilled round rivet holes, patina, real heavy grounded timber posts and bracing. Keep muted violet slice sky and warm copper evening reflected light. Redesign the background street and facing low homes into a distinct original copper-ceramic shell culture: substantial earth-colored irregular carved stone walls that step in and out, curved or diagonal slotted inset window openings with translucent shell/stone-glaze framed edges, interlocking thin folded terracotta and copper-shell facade panels, nonuniform folded cap roof slabs. Architectural shapes are practical solid rooted material, not decorative stamped fantasy motifs, not Victorian industrial factory. Use small humble domestic door openings and varied niche shop facades instead of repeated East Asian wooden lattice, curved upturned clay roof tiles or plaster-timber post grid. Copper overhead stays ONE old solid salvaged box panel with actual holes and supports, no decorative segmented ceiling, no machinery, no electronic light. Retain fixed low benches along left wall, short empty flag stand (no fabric), wall-side loading platform with steps and plain fixed empty stall, open paved area under roof, right lane visibly open to sky and traversable. No fixed active spell effects, no moving goods, no modern city or lab. Preserve original camera and important twilight visual identity.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|兩掌間的風|[22-01-pano.webp](22-01-pano.webp)|1|1774×887|373,558|B|金色山脈草原、高臺與桌面原始石材件保持；兩側延伸同一山谷，仰視及斜角連續。|
+|銅盒底下|[22-02-pano.webp](22-02-pano.webp)|1|1774×887|396,438|B|氧化銅巨大反光屋檐、木柱、異形暖窗與紫霞街景保留，仰視仍是連續銅棚。|
+|吹花湖・白口柳岸|[22-03-pano.webp](22-03-pano.webp)|1|1774×887|552,932|B|根縛白石口狀地形、玉綠湖水、石臺與小木碼頭保持；左右仰視林冠湖岸自然延伸，無人物文字。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,322,928 bytes。等待全校統一外審及使用者實玩。

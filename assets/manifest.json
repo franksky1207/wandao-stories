@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2048,
-      "fileCount": 3522,
-      "bytes": 325164801,
+      "logicalCount": 2051,
+      "fileCount": 3525,
+      "bytes": 326487729,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 69,
-      "panoramaDerivedBytes": 33897640
+      "panoramaDerivedFileCount": 72,
+      "panoramaDerivedBytes": 35220568
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2187,
-      "fileCount": 3662,
-      "bytes": 369189083
+      "logicalCount": 2190,
+      "fileCount": 3665,
+      "bytes": 370512011
     }
   },
   "items": [
@@ -142513,6 +142513,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/12/README.md",
         "note": "白色無葉金芽樹、紅褐花苞、土徑及橙霞保留；兩側丘陵合理銜接，上仰霞光連續自然。"
+      }
+    },
+    {
+      "id": "bg-22-01-pano",
+      "type": "background-panorama",
+      "name": "兩掌間的風・環景衍生",
+      "path": "assets/backgrounds/22/22-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 373558,
+      "sha256": "88bf3765b01aff92387168378e9cb10083aad12cb6c17cec3ad11823fc675bad",
+      "derivedFrom": "bg-22-01",
+      "originalSha256": "1183265c7875cf33ca12c9cb51b925a2ea6fb6cc2f46d3837c87ff8e3e552b60",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/22/22-01.webp",
+        "report": "assets/backgrounds/22/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/22/README.md",
+        "note": "金色山脈草原、高臺與桌面原始石材件保持；兩側延伸同一山谷，仰視及斜角連續。"
+      }
+    },
+    {
+      "id": "bg-22-02-pano",
+      "type": "background-panorama",
+      "name": "銅盒底下・環景衍生",
+      "path": "assets/backgrounds/22/22-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 396438,
+      "sha256": "bf13bb2aeea467e89d566df40db0a71912bff0210fd7bc519a78bca50eb76ab5",
+      "derivedFrom": "bg-22-02",
+      "originalSha256": "3719505fa8c8e4d87c717d5c9858a58e70d1d4120ed64482977f73bc3e408a3e",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/22/22-02.webp",
+        "report": "assets/backgrounds/22/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/22/README.md",
+        "note": "氧化銅巨大反光屋檐、木柱、異形暖窗與紫霞街景保留，仰視仍是連續銅棚。"
+      }
+    },
+    {
+      "id": "bg-22-03-pano",
+      "type": "background-panorama",
+      "name": "吹花湖・白口柳岸・環景衍生",
+      "path": "assets/backgrounds/22/22-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 552932,
+      "sha256": "042ada8e08ac2022ee5c6d7ad677650402105b8902ba5419640733edcb3611da",
+      "derivedFrom": "bg-22-03",
+      "originalSha256": "7cc34cb5710371fbd0a3192b4cfea602799c6231778825783b8db823e05c24cb",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/22/22-03.webp",
+        "report": "assets/backgrounds/22/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/22/README.md",
+        "note": "根縛白石口狀地形、玉綠湖水、石臺與小木碼頭保持；左右仰視林冠湖岸自然延伸，無人物文字。"
       }
     }
   ],
