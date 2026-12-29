@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2121,
-      "fileCount": 3595,
-      "bytes": 356582959,
+      "logicalCount": 2122,
+      "fileCount": 3596,
+      "bytes": 356857247,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 22,
-      "residencePanoramaDerivedBytes": 6597564
+      "residencePanoramaDerivedFileCount": 23,
+      "residencePanoramaDerivedBytes": 6871852
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2260,
-      "fileCount": 3735,
-      "bytes": 400607241
+      "logicalCount": 2261,
+      "fileCount": 3736,
+      "bytes": 400881529
     }
   },
   "items": [
@@ -144924,6 +144924,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "藤竹格窗、吊籃燈、半牆分區、藤編沙發與茶桌、植物窗簾保留；兩側與竹梁茅頂連續自然。"
+      }
+    },
+    {
+      "id": "residence-22-pano",
+      "type": "residence-panorama",
+      "name": "粉砂避暑所・環景衍生",
+      "path": "assets/residences/22-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 274288,
+      "sha256": "88e520ad95ce49a5a9217ff53dd08fd7119e4dfaecce02e3f86c3650f637dfac",
+      "derivedFrom": "residence-22",
+      "originalSha256": "75a458c4beec7d5e37c671756fc238eb7e9c6e06e17408ec239407961db5c4ac",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/22.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "粉土灰泥牆、圓孔小窗、壁龕、織毯與拱形床榻保存，兩側原材質和木梁天花接合一致。"
       }
     }
   ],

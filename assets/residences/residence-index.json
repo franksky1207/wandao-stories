@@ -985,7 +985,43 @@
       "name": "粉砂避暑所",
       "tier": 2,
       "path": "assets/residences/22.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-22"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-22",
+      "panorama": {
+        "path": "assets/residences/22-pano.webp",
+        "originalSha256": "75a458c4beec7d5e37c671756fc238eb7e9c6e06e17408ec239407961db5c4ac",
+        "width": 1774,
+        "height": 887,
+        "bytes": 274288,
+        "sha256": "88e520ad95ce49a5a9217ff53dd08fd7119e4dfaecce02e3f86c3650f637dfac",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": -4.0,
+        "centerPitch": -8.0,
+        "grade": "A",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-23",
