@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2066,
-      "fileCount": 3540,
-      "bytes": 334141699,
+      "logicalCount": 2069,
+      "fileCount": 3543,
+      "bytes": 335310063,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 87,
-      "panoramaDerivedBytes": 42874538
+      "panoramaDerivedFileCount": 90,
+      "panoramaDerivedBytes": 44042902
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2205,
-      "fileCount": 3680,
-      "bytes": 378165981
+      "logicalCount": 2208,
+      "fileCount": 3683,
+      "bytes": 379334345
     }
   },
   "items": [
@@ -143107,6 +143107,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/15/README.md",
         "note": "巨白色月牙鉤岩、玉紋、溪瀑、粉花林及木架保留，視角轉動仍連續。"
+      }
+    },
+    {
+      "id": "bg-07-01-pano",
+      "type": "background-panorama",
+      "name": "晴處等雨・環景衍生",
+      "path": "assets/backgrounds/07/07-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 337306,
+      "sha256": "3454fc6822f33991d47d9450d782d3131ebd711395873d3b1dc610c40dbfab33",
+      "derivedFrom": "bg-07-01",
+      "originalSha256": "ff57c674064197ba0237fdbce6ed5334636e14df215b76a88730598a6a112451",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/07/07-01.webp",
+        "report": "assets/backgrounds/07/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/07/README.md",
+        "note": "石臺、兩天候觀測器、遠方屋與開闊金草原保持；偏航配準讓核心器具完整入中央，四向及天空連續。"
+      }
+    },
+    {
+      "id": "bg-07-02-pano",
+      "type": "background-panorama",
+      "name": "帆廊天井・環景衍生",
+      "path": "assets/backgrounds/07/07-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 528488,
+      "sha256": "203f51812e24f58716fd32b37514d8a85779fc09e167887bcdd5da6b0a96a22a",
+      "derivedFrom": "bg-07-02",
+      "originalSha256": "de3c63fadb2f8c09b51b30ceebbbe5563d85f3a57df60935c7e9945ba87f8385",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/07/07-02.webp",
+        "report": "assets/backgrounds/07/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/07/README.md",
+        "note": "原峽谷橋、扶欄、帆棚及圓桌保留，側向見瀑谷及帆棚街景，仰視結構遮蔽與天空自然。"
+      }
+    },
+    {
+      "id": "bg-07-03-pano",
+      "type": "background-panorama",
+      "name": "雷篩石窗・環景衍生",
+      "path": "assets/backgrounds/07/07-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 302570,
+      "sha256": "aa8e48cdf8b0341721fa6d049ba5d184b8ec3a30aeaae001c93af79a9c378eb3",
+      "derivedFrom": "bg-07-03",
+      "originalSha256": "203a03bfbff6631cb0df4e40ee3862573616c5bd98079148c01ff3039f309d4a",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/07/07-03.webp",
+        "report": "assets/backgrounds/07/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/07/README.md",
+        "note": "唯一方框瞭望窗口、石凳與灰谷維持；左右洞室和頂岩連續，広角下窗框稍彎，未新增多個窗口。"
       }
     }
   ],

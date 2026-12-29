@@ -93,3 +93,15 @@ Original native square 1:1 premium refined semi-realistic fantasy RPG game envir
 第1次（first，UTC 2026-12-26T00:51:09+00:00 → 2026-12-26T00:53:42+00:00）：
 
 > Edit the referenced WanDao academy official 2D game environment into ONE native square finely painted semi-realistic fantasy background, same realistic painterly detail and coherent perspective, lighting and grounded scene composition. Actual cultural architectural improvement, not just recoloring. No people, text, watermark, interface, borders, logos, independent moving props or magic effects. Preserve original scene, landmarks, gameplay layer separation and NPC standing spaces. Meteorological academy's Wind Lane City sinkhole courtyard. Preserve entire giant deeply sunken open-rock pit, its exact outline and deep visible floor, the stone arched bridge crossing with safe solid parapets against the white-wall shops in the midground, original copper vertical post front left on stone pedestal and small fixed hat cap, fixed table at right foreground, dry open back-wind corridor along pit right and warm windows, sunny sky and intimate perspective. Redesign whole repetitive gable/roof and eave structures along both sides as a culturally original wind-oriented craft settlement: practical asymmetrical fixed tensioned curved sail roof surfaces visibly anchored with tensile ropes, graceful angled stone buttresses and copper rainwater collecting support heads under the lowest roof edge, compact facades with softened deep stone openings and separate short eave flaps; canopy cloth can look thick canvas with seams, taut and truly structurally supported, not floating or magically animated. Distinct material culture from generic Mediterranean white stucco red roofs; design buildings as entirely solid functional architecture with shelter, not tents or floating airships. Keep bridge walking access and foreground table. No fog, weather effects, windbag, flag, floating clouds within pit, moveable chairs, people, wind or rain effects.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|晴處等雨|[07-01-pano.webp](07-01-pano.webp)|1|1774×887|337,306|A|石臺、兩天候觀測器、遠方屋與開闊金草原保持；偏航配準讓核心器具完整入中央，四向及天空連續。|
+|帆廊天井|[07-02-pano.webp](07-02-pano.webp)|1|1774×887|528,488|A|原峽谷橋、扶欄、帆棚及圓桌保留，側向見瀑谷及帆棚街景，仰視結構遮蔽與天空自然。|
+|雷篩石窗|[07-03-pano.webp](07-03-pano.webp)|1|1774×887|302,570|B|唯一方框瞭望窗口、石凳與灰谷維持；左右洞室和頂岩連續，広角下窗框稍彎，未新增多個窗口。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,168,364 bytes。等待全校統一外審及使用者實玩。
