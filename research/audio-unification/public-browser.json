@@ -1,0 +1,1526 @@
+{
+  "scope": "Actual Chromium WebAudio, final native destination signal via unity analyser, real UI gestures; synthetic pending/rejection and visibility event explicitly labelled, no physical Safari/iPhone, human hearing or full battle simulation.",
+  "checks": [
+    {
+      "name": "city 初入不於手勢前建立Context",
+      "pass": true,
+      "detail": {
+        "count": 0,
+        "manager": {
+          "state": "not-created",
+          "contextCreates": 0,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 0,
+          "cacheEntries": 0,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "contexts": [],
+        "attempts": [],
+        "events": [],
+        "traces": []
+      }
+    },
+    {
+      "name": "city 最終數位輸出確有非零樣本",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "manager": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "contexts": [
+          {
+            "id": 1,
+            "state": "running",
+            "currentTime": 8.440453514739229,
+            "rms": 0.10871615484310908,
+            "peak": 0.30799293518066406,
+            "connections": 1,
+            "createdInTrustedGesture": true,
+            "starts": 1,
+            "loopStarts": 0,
+            "active": 1
+          }
+        ],
+        "attempts": [],
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "trust": true,
+            "activation": true,
+            "wall": 12286.899999999907
+          },
+          {
+            "type": "pointerup",
+            "pointerType": "touch",
+            "trust": true,
+            "activation": true,
+            "wall": 12287.299999999814
+          },
+          {
+            "type": "touchend",
+            "trust": true,
+            "activation": true,
+            "wall": 12287.5
+          },
+          {
+            "type": "click",
+            "pointerType": "touch",
+            "trust": true,
+            "activation": true,
+            "wall": 12295.299999999814
+          }
+        ],
+        "traces": [
+          {
+            "id": 1,
+            "state": "running",
+            "wall": 12358.199999999953
+          }
+        ]
+      }
+    },
+    {
+      "name": "city 只建立一個native Context",
+      "pass": true,
+      "detail": {
+        "first": {
+          "count": 1,
+          "manager": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "contexts": [
+            {
+              "id": 1,
+              "state": "running",
+              "currentTime": 8.440453514739229,
+              "rms": 0.10871615484310908,
+              "peak": 0.30799293518066406,
+              "connections": 1,
+              "createdInTrustedGesture": true,
+              "starts": 1,
+              "loopStarts": 0,
+              "active": 1
+            }
+          ],
+          "attempts": [],
+          "events": [
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12286.899999999907
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.299999999814
+            },
+            {
+              "type": "touchend",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.5
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12295.299999999814
+            }
+          ],
+          "traces": [
+            {
+              "id": 1,
+              "state": "running",
+              "wall": 12358.199999999953
+            }
+          ]
+        },
+        "later": {
+          "count": 1,
+          "manager": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "contexts": [
+            {
+              "id": 1,
+              "state": "running",
+              "currentTime": 8.870022675736962,
+              "rms": 0.08047806861158484,
+              "peak": 0.20770300924777985,
+              "connections": 1,
+              "createdInTrustedGesture": true,
+              "starts": 1,
+              "loopStarts": 0,
+              "active": 1
+            }
+          ],
+          "attempts": [],
+          "events": [
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12286.899999999907
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.299999999814
+            },
+            {
+              "type": "touchend",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.5
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12295.299999999814
+            }
+          ],
+          "traces": [
+            {
+              "id": 1,
+              "state": "running",
+              "wall": 12358.199999999953
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "city 原生currentTime前進",
+      "pass": true,
+      "detail": {
+        "samples": [
+          {
+            "t": [
+              8.452063492063493
+            ],
+            "rms": [
+              0.10305489110944785
+            ],
+            "active": [
+              1
+            ]
+          },
+          {
+            "t": [
+              8.530430839002268
+            ],
+            "rms": [
+              0.07851602019500739
+            ],
+            "active": [
+              1
+            ]
+          },
+          {
+            "t": [
+              8.600090702947846
+            ],
+            "rms": [
+              0.03388359852794982
+            ],
+            "active": [
+              1
+            ]
+          },
+          {
+            "t": [
+              8.672653061224489
+            ],
+            "rms": [
+              0.03039638779213675
+            ],
+            "active": [
+              1
+            ]
+          },
+          {
+            "t": [
+              8.791655328798186
+            ],
+            "rms": [
+              0.0732090369576205
+            ],
+            "active": [
+              1
+            ]
+          },
+          {
+            "t": [
+              8.870022675736962
+            ],
+            "rms": [
+              0.08047806861158484
+            ],
+            "active": [
+              1
+            ]
+          }
+        ],
+        "maxRms": 0.10305489110944785,
+        "first": {
+          "count": 1,
+          "manager": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "contexts": [
+            {
+              "id": 1,
+              "state": "running",
+              "currentTime": 8.452063492063493,
+              "rms": 0.10305489110944785,
+              "peak": 0.30799293518066406,
+              "connections": 1,
+              "createdInTrustedGesture": true,
+              "starts": 1,
+              "loopStarts": 0,
+              "active": 1
+            }
+          ],
+          "attempts": [],
+          "events": [
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12286.899999999907
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.299999999814
+            },
+            {
+              "type": "touchend",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.5
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12295.299999999814
+            }
+          ],
+          "traces": [
+            {
+              "id": 1,
+              "state": "running",
+              "wall": 12358.199999999953
+            }
+          ]
+        },
+        "last": {
+          "count": 1,
+          "manager": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "contexts": [
+            {
+              "id": 1,
+              "state": "running",
+              "currentTime": 8.870022675736962,
+              "rms": 0.08047806861158484,
+              "peak": 0.20770300924777985,
+              "connections": 1,
+              "createdInTrustedGesture": true,
+              "starts": 1,
+              "loopStarts": 0,
+              "active": 1
+            }
+          ],
+          "attempts": [],
+          "events": [
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12286.899999999907
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.299999999814
+            },
+            {
+              "type": "touchend",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.5
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12295.299999999814
+            }
+          ],
+          "traces": [
+            {
+              "id": 1,
+              "state": "running",
+              "wall": 12358.199999999953
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "city 離開 末端無殘留輸出",
+      "pass": true,
+      "detail": {
+        "samples": [
+          {
+            "t": [
+              9.711746031746031
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              9.78140589569161
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              9.851065759637189
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              9.941043083900226
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              10.010702947845806
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              10.112290249433107
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          }
+        ],
+        "maxRms": 0,
+        "first": {
+          "count": 1,
+          "manager": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 0,
+            "owners": [],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "contexts": [
+            {
+              "id": 1,
+              "state": "running",
+              "currentTime": 9.711746031746031,
+              "rms": 0,
+              "peak": 0,
+              "connections": 1,
+              "createdInTrustedGesture": true,
+              "starts": 1,
+              "loopStarts": 0,
+              "active": 0
+            }
+          ],
+          "attempts": [],
+          "events": [
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12286.899999999907
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.299999999814
+            },
+            {
+              "type": "touchend",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.5
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12295.299999999814
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22232.5
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22239.799999999814
+            },
+            {
+              "type": "click",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22239.899999999907
+            }
+          ],
+          "traces": [
+            {
+              "id": 1,
+              "state": "running",
+              "wall": 12358.199999999953
+            }
+          ]
+        },
+        "last": {
+          "count": 1,
+          "manager": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 0,
+            "owners": [],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "contexts": [
+            {
+              "id": 1,
+              "state": "running",
+              "currentTime": 10.112290249433107,
+              "rms": 0,
+              "peak": 0,
+              "connections": 1,
+              "createdInTrustedGesture": true,
+              "starts": 1,
+              "loopStarts": 0,
+              "active": 0
+            }
+          ],
+          "attempts": [],
+          "events": [
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12286.899999999907
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.299999999814
+            },
+            {
+              "type": "touchend",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.5
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12295.299999999814
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22232.5
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22239.799999999814
+            },
+            {
+              "type": "click",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22239.899999999907
+            }
+          ],
+          "traces": [
+            {
+              "id": 1,
+              "state": "running",
+              "wall": 12358.199999999953
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "city 離開後所有來源已停止且owner釋放",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "manager": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 0,
+          "owners": [],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "contexts": [
+          {
+            "id": 1,
+            "state": "running",
+            "currentTime": 10.112290249433107,
+            "rms": 0,
+            "peak": 0,
+            "connections": 1,
+            "createdInTrustedGesture": true,
+            "starts": 1,
+            "loopStarts": 0,
+            "active": 0
+          }
+        ],
+        "attempts": [],
+        "events": [
+          {
+            "type": "pointerdown",
+            "pointerType": "touch",
+            "trust": true,
+            "activation": true,
+            "wall": 12286.899999999907
+          },
+          {
+            "type": "pointerup",
+            "pointerType": "touch",
+            "trust": true,
+            "activation": true,
+            "wall": 12287.299999999814
+          },
+          {
+            "type": "touchend",
+            "trust": true,
+            "activation": true,
+            "wall": 12287.5
+          },
+          {
+            "type": "click",
+            "pointerType": "touch",
+            "trust": true,
+            "activation": true,
+            "wall": 12295.299999999814
+          },
+          {
+            "type": "pointerdown",
+            "pointerType": "mouse",
+            "trust": true,
+            "activation": true,
+            "wall": 22232.5
+          },
+          {
+            "type": "pointerup",
+            "pointerType": "mouse",
+            "trust": true,
+            "activation": true,
+            "wall": 22239.799999999814
+          },
+          {
+            "type": "click",
+            "pointerType": "mouse",
+            "trust": true,
+            "activation": true,
+            "wall": 22239.899999999907
+          }
+        ],
+        "traces": [
+          {
+            "id": 1,
+            "state": "running",
+            "wall": 12358.199999999953
+          }
+        ]
+      }
+    },
+    {
+      "name": "總整合公開環景可進入",
+      "pass": true,
+      "detail": {
+        "sceneId": "bg-01-01",
+        "mode": "sphere",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "renderedPose": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "footprint": {
+          "center": {
+            "world": [
+              0,
+              0,
+              1
+            ],
+            "worldLon": 0,
+            "worldLat": 0,
+            "lon": -2,
+            "lat": 2,
+            "u": 0.49444444444444446,
+            "v": 0.4888888888888889
+          },
+          "corners": [
+            {
+              "world": [
+                -0.5964727848720999,
+                -0.5964727848720999,
+                0.5370665078124341
+              ],
+              "worldLon": -48.00000000000001,
+              "worldLat": 36.6176949569966,
+              "lon": -51.14163514150299,
+              "lat": 37.94122384394496,
+              "u": 0.3579399023847139,
+              "v": 0.2892154230891947
+            },
+            {
+              "world": [
+                0.5964727848720999,
+                -0.5964727848720999,
+                0.5370665078124341
+              ],
+              "worldLon": 48.00000000000001,
+              "worldLat": 36.6176949569966,
+              "lon": 47.141635141502995,
+              "lat": 37.94122384394496,
+              "u": 0.630948986504175,
+              "v": 0.2892154230891947
+            },
+            {
+              "world": [
+                -0.5964727848720999,
+                0.5964727848720999,
+                0.5370665078124341
+              ],
+              "worldLon": -48.00000000000001,
+              "worldLat": -36.6176949569966,
+              "lon": -48.93143044614698,
+              "lat": -35.26549910406296,
+              "u": 0.36407935987181395,
+              "v": 0.6959194394670165
+            },
+            {
+              "world": [
+                0.5964727848720999,
+                0.5964727848720999,
+                0.5370665078124341
+              ],
+              "worldLon": 48.00000000000001,
+              "worldLat": -36.6176949569966,
+              "lon": 44.93143044614698,
+              "lat": -35.26549910406296,
+              "u": 0.624809529017075,
+              "v": 0.6959194394670165
+            }
+          ],
+          "top": {
+            "world": [
+              0,
+              -0.7431448254773942,
+              0.6691306063588581
+            ],
+            "worldLon": 0,
+            "worldLat": 48.00000000000001,
+            "lon": -2,
+            "lat": 50,
+            "u": 0.49444444444444446,
+            "v": 0.2222222222222222
+          },
+          "bottom": {
+            "world": [
+              0,
+              0.7431448254773942,
+              0.6691306063588581
+            ],
+            "worldLon": 0,
+            "worldLat": -48.00000000000001,
+            "lon": -1.9999999999999996,
+            "lat": -46.00000000000001,
+            "u": 0.49444444444444446,
+            "v": 0.7555555555555555
+          },
+          "fullCoverage": true
+        },
+        "viewFov": {
+          "horizontal": 96,
+          "vertical": 96
+        },
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "patchApproved": false,
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "draws": 1,
+        "lastDrawMs": 165.1,
+        "strips": 1,
+        "cacheEntries": 1,
+        "pending": 0,
+        "decodedBytes": 6294152,
+        "immersive": false,
+        "npcReady": [
+          false,
+          false
+        ],
+        "npcErrors": [],
+        "npcDecodedBytes": 0,
+        "canvasBytes": 535824,
+        "warpBytes": 6829980,
+        "renderMethod": "real-spherical-webgl",
+        "warpError": "",
+        "assetError": ""
+      }
+    },
+    {
+      "name": "公開環景不持有音訊owner",
+      "pass": true,
+      "detail": {
+        "state": "running",
+        "contextCreates": 1,
+        "unlockAttempts": 0,
+        "activeOwners": 0,
+        "owners": [],
+        "cacheBytes": 28224000,
+        "cacheEntries": 1,
+        "pendingDecodes": 0,
+        "lastError": null
+      }
+    },
+    {
+      "name": "所有驗收無JS例外及音訊HTTP缺檔",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "httpErrors": []
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "direct-city",
+      "fault": null,
+      "before": {
+        "count": 0,
+        "manager": {
+          "state": "not-created",
+          "contextCreates": 0,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 0,
+          "cacheEntries": 0,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "contexts": [],
+        "attempts": [],
+        "events": [],
+        "traces": []
+      },
+      "play": {
+        "audio": {
+          "selection": "auto",
+          "cityVisible": true,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": true,
+          "contextState": "running",
+          "needsUnlock": false,
+          "error": "",
+          "ambient": false,
+          "track": {
+            "trackId": "bgm-contest-light-01",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 0.583401360544217,
+            "duration": 80,
+            "unlocked": true,
+            "activeVoices": 0,
+            "speed": 1,
+            "loop": false,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 2,
+              "owners": [
+                "city-ambience",
+                "city-bgm"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 28224000,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 0,
+            "trackStarts": 1,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        },
+        "output": {
+          "samples": [
+            {
+              "t": [
+                8.452063492063493
+              ],
+              "rms": [
+                0.10305489110944785
+              ],
+              "active": [
+                1
+              ]
+            },
+            {
+              "t": [
+                8.530430839002268
+              ],
+              "rms": [
+                0.07851602019500739
+              ],
+              "active": [
+                1
+              ]
+            },
+            {
+              "t": [
+                8.600090702947846
+              ],
+              "rms": [
+                0.03388359852794982
+              ],
+              "active": [
+                1
+              ]
+            },
+            {
+              "t": [
+                8.672653061224489
+              ],
+              "rms": [
+                0.03039638779213675
+              ],
+              "active": [
+                1
+              ]
+            },
+            {
+              "t": [
+                8.791655328798186
+              ],
+              "rms": [
+                0.0732090369576205
+              ],
+              "active": [
+                1
+              ]
+            },
+            {
+              "t": [
+                8.870022675736962
+              ],
+              "rms": [
+                0.08047806861158484
+              ],
+              "active": [
+                1
+              ]
+            }
+          ],
+          "maxRms": 0.10305489110944785,
+          "first": {
+            "count": 1,
+            "manager": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 2,
+              "owners": [
+                "city-ambience",
+                "city-bgm"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "contexts": [
+              {
+                "id": 1,
+                "state": "running",
+                "currentTime": 8.452063492063493,
+                "rms": 0.10305489110944785,
+                "peak": 0.30799293518066406,
+                "connections": 1,
+                "createdInTrustedGesture": true,
+                "starts": 1,
+                "loopStarts": 0,
+                "active": 1
+              }
+            ],
+            "attempts": [],
+            "events": [
+              {
+                "type": "pointerdown",
+                "pointerType": "touch",
+                "trust": true,
+                "activation": true,
+                "wall": 12286.899999999907
+              },
+              {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "trust": true,
+                "activation": true,
+                "wall": 12287.299999999814
+              },
+              {
+                "type": "touchend",
+                "trust": true,
+                "activation": true,
+                "wall": 12287.5
+              },
+              {
+                "type": "click",
+                "pointerType": "touch",
+                "trust": true,
+                "activation": true,
+                "wall": 12295.299999999814
+              }
+            ],
+            "traces": [
+              {
+                "id": 1,
+                "state": "running",
+                "wall": 12358.199999999953
+              }
+            ]
+          },
+          "last": {
+            "count": 1,
+            "manager": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 2,
+              "owners": [
+                "city-ambience",
+                "city-bgm"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "contexts": [
+              {
+                "id": 1,
+                "state": "running",
+                "currentTime": 8.870022675736962,
+                "rms": 0.08047806861158484,
+                "peak": 0.20770300924777985,
+                "connections": 1,
+                "createdInTrustedGesture": true,
+                "starts": 1,
+                "loopStarts": 0,
+                "active": 1
+              }
+            ],
+            "attempts": [],
+            "events": [
+              {
+                "type": "pointerdown",
+                "pointerType": "touch",
+                "trust": true,
+                "activation": true,
+                "wall": 12286.899999999907
+              },
+              {
+                "type": "pointerup",
+                "pointerType": "touch",
+                "trust": true,
+                "activation": true,
+                "wall": 12287.299999999814
+              },
+              {
+                "type": "touchend",
+                "trust": true,
+                "activation": true,
+                "wall": 12287.5
+              },
+              {
+                "type": "click",
+                "pointerType": "touch",
+                "trust": true,
+                "activation": true,
+                "wall": 12295.299999999814
+              }
+            ],
+            "traces": [
+              {
+                "id": 1,
+                "state": "running",
+                "wall": 12358.199999999953
+              }
+            ]
+          }
+        }
+      },
+      "quiet": {
+        "samples": [
+          {
+            "t": [
+              9.711746031746031
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              9.78140589569161
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              9.851065759637189
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              9.941043083900226
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              10.010702947845806
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          },
+          {
+            "t": [
+              10.112290249433107
+            ],
+            "rms": [
+              0
+            ],
+            "active": [
+              0
+            ]
+          }
+        ],
+        "maxRms": 0,
+        "first": {
+          "count": 1,
+          "manager": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 0,
+            "owners": [],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "contexts": [
+            {
+              "id": 1,
+              "state": "running",
+              "currentTime": 9.711746031746031,
+              "rms": 0,
+              "peak": 0,
+              "connections": 1,
+              "createdInTrustedGesture": true,
+              "starts": 1,
+              "loopStarts": 0,
+              "active": 0
+            }
+          ],
+          "attempts": [],
+          "events": [
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12286.899999999907
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.299999999814
+            },
+            {
+              "type": "touchend",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.5
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12295.299999999814
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22232.5
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22239.799999999814
+            },
+            {
+              "type": "click",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22239.899999999907
+            }
+          ],
+          "traces": [
+            {
+              "id": 1,
+              "state": "running",
+              "wall": 12358.199999999953
+            }
+          ]
+        },
+        "last": {
+          "count": 1,
+          "manager": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 0,
+            "owners": [],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "contexts": [
+            {
+              "id": 1,
+              "state": "running",
+              "currentTime": 10.112290249433107,
+              "rms": 0,
+              "peak": 0,
+              "connections": 1,
+              "createdInTrustedGesture": true,
+              "starts": 1,
+              "loopStarts": 0,
+              "active": 0
+            }
+          ],
+          "attempts": [],
+          "events": [
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12286.899999999907
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.299999999814
+            },
+            {
+              "type": "touchend",
+              "trust": true,
+              "activation": true,
+              "wall": 12287.5
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trust": true,
+              "activation": true,
+              "wall": 12295.299999999814
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22232.5
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22239.799999999814
+            },
+            {
+              "type": "click",
+              "pointerType": "mouse",
+              "trust": true,
+              "activation": true,
+              "wall": 22239.899999999907
+            }
+          ],
+          "traces": [
+            {
+              "id": 1,
+              "state": "running",
+              "wall": 12358.199999999953
+            }
+          ]
+        }
+      },
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "browser": "158.0.8127.0",
+  "pass": true
+}
