@@ -1,0 +1,2001 @@
+{
+  "source": "0d40e82f26507322f4219cbfe22776c56d8276ca",
+  "rows": [
+    {
+      "view": "desktop",
+      "key": "C32-2:40",
+      "before": {
+        "machines": [
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          }
+        ],
+        "selected": 0,
+        "finished": false,
+        "result": null,
+        "disposed": false
+      },
+      "after": {
+        "machines": [
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          }
+        ],
+        "selected": 1,
+        "finished": false,
+        "result": null,
+        "disposed": false
+      },
+      "detail": "three machines, six actual and goal rays each"
+    },
+    {
+      "view": "desktop",
+      "key": "C41-1:40",
+      "before": {
+        "stack": [],
+        "flipped": {
+          "X": false,
+          "Y": false,
+          "Z": false,
+          "W": false
+        },
+        "selected": "X",
+        "status": "active",
+        "moves": 0,
+        "feedback": "先選透片，加到最上層；看各區的亮紋、表面色與底光透過率。"
+      },
+      "after": {
+        "stack": [
+          "X"
+        ],
+        "flipped": {
+          "X": false,
+          "Y": false,
+          "Z": false,
+          "W": false
+        },
+        "selected": "X",
+        "status": "active",
+        "moves": 1,
+        "feedback": "X 已放在最上層，重新計算四區的疊光。",
+        "type": "info"
+      },
+      "detail": "創世學院｜鼻涕燈籠的透明層\n\n層架 1/3｜四區 2/4 符合\n\n正面看到的表面紋色／底紋實際透過（✧）\n\n孔＝原樣全透；半透＝上下兩色各一半、底光再減半；遮實＝上片自身色、底光0%。\n\nA\n紅/綠/藍 8/4/4\n底光 50%\nA 表面藍色占優、底紋透25%\n尚未符合\nB\n紅/綠/藍 8/4/4\n底光 50%\nB 表面紅色占優、底紋透50%\n✓ 已符合\nC\n紅/綠/藍 8/8/8\n底光 100%\nC 最亮色階≤4、底紋遮住\n尚未符合\nD\n紅/綠/藍 8/8/8\n底光 100%\nD 底光全透、表面原白\n✓ 已符合\nX 疊入後\nA 50%\nB 50%\nC 100%\nD 100%\n\n層序：由上到下（最上方是正面）\n\n1 X 頂\nA 半透 8/0/0\nB 半透 8/0/0\nC 孔・全透\nD 孔・全透\n選片\nX 暖紅薄殼 ・架上\nA 半透 8/0/0\nB 半透 8/0/0\nC 孔・全透\nD 孔・全透\nY 冷藍透明片 ・手上\nA 半透 0/0/8\nB 孔・全透\nC 半透 0/0/8\nD 孔・全透\nZ 深色遮片 ・手上\nA 孔・全透\nB 孔・全透\nC 遮實 0/0/0\nD 孔・全透\nW 綠色孔片 ・手上\nA 孔・全透\nB 半透 0/8/"
+    },
+    {
+      "view": "desktop",
+      "key": "C67-2:27",
+      "before": {
+        "voxels": [],
+        "layer": 0,
+        "rotation": 0,
+        "status": "active",
+        "result": null,
+        "last": "先選一層，點格子放置或取出方塊。",
+        "error": false,
+        "moves": 0,
+        "summary": {
+          "p": {
+            "xy": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "xz": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "yz": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "mismatch": [
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 0,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            }
+          ],
+          "anchors": [
+            {
+              "x": 0,
+              "y": 0,
+              "z": 1,
+              "actual": null
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "z": 1,
+              "actual": null
+            }
+          ],
+          "unsupported": [],
+          "count": 0,
+          "valid": true,
+          "success": false
+        },
+        "disposed": false,
+        "versionId": "C67-2",
+        "academyId": "27"
+      },
+      "after": {
+        "voxels": [
+          "0,0,0"
+        ],
+        "layer": 1,
+        "rotation": 0,
+        "status": "active",
+        "result": null,
+        "last": "上層方塊不能浮空；正下方要先有方塊。",
+        "error": true,
+        "moves": 1,
+        "summary": {
+          "p": {
+            "xy": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "xz": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "yz": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "mismatch": [
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            }
+          ],
+          "anchors": [
+            {
+              "x": 0,
+              "y": 0,
+              "z": 1,
+              "actual": 0
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "z": 1,
+              "actual": null
+            }
+          ],
+          "unsupported": [],
+          "count": 1,
+          "valid": true,
+          "success": false
+        },
+        "disposed": false,
+        "versionId": "C67-2",
+        "academyId": "27"
+      },
+      "detail": {
+        "text": "藍框：X2 Y1 第2層 → 三視圖 ・ 上層方塊不能浮空；正下方要先有方塊。",
+        "linked": [
+          [
+            "xy",
+            0,
+            1
+          ],
+          [
+            "xz",
+            1,
+            1
+          ],
+          [
+            "yz",
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "view": "desktop",
+      "key": "C44-2:20",
+      "before": {
+        "status": "ready",
+        "counter": null,
+        "x": 0,
+        "tick": 0,
+        "seg": 0,
+        "segTick": 0,
+        "checked": 0,
+        "pose": null,
+        "min": null,
+        "max": null,
+        "result": null,
+        "last": "請先選擇一個配重位置，再開始試驗。",
+        "failure": null,
+        "records": [],
+        "paused": false,
+        "disposed": false,
+        "versionId": "C44-2",
+        "academyId": "20"
+      },
+      "after": {
+        "status": "success",
+        "counter": -0.5,
+        "x": 0,
+        "tick": 840,
+        "seg": 3,
+        "segTick": 0,
+        "checked": 841,
+        "pose": {
+          "mass": 8,
+          "moment": -1,
+          "com": -0.125,
+          "x": 0,
+          "c": -0.5,
+          "lo": -0.9,
+          "hi": 0.9,
+          "cargoSupported": true,
+          "stable": true
+        },
+        "min": -0.875,
+        "max": 0.875,
+        "result": {
+          "success": true,
+          "reason": "成功！完整走完 3 段試驗路徑，每一姿態的重心均在安全區。"
+        },
+        "last": "成功！完整走完 3 段試驗路徑，每一姿態的重心均在安全區。",
+        "failure": null,
+        "records": [
+          {
+            "segment": 1,
+            "tick": 240,
+            "x": 2,
+            "com": 0.875,
+            "stable": true
+          },
+          {
+            "segment": 2,
+            "tick": 660,
+            "x": -1.5,
+            "com": -0.875,
+            "stable": true
+          },
+          {
+            "segment": 3,
+            "tick": 840,
+            "x": 0,
+            "com": -0.125,
+            "stable": true
+          }
+        ],
+        "paused": false,
+        "disposed": false,
+        "versionId": "C44-2",
+        "academyId": "20"
+      },
+      "detail": "five counterweight positions and selected -0.5"
+    },
+    {
+      "view": "desktop",
+      "key": "C69-2:27",
+      "before": {
+        "status": "active",
+        "started": false,
+        "tick": 0,
+        "drawTick": 0,
+        "walls": [
+          "0,0|1,0",
+          "0,4|1,4",
+          "1,0|2,0",
+          "1,4|2,4",
+          "2,0|3,0",
+          "2,4|3,4",
+          "3,0|4,0",
+          "3,4|4,4",
+          "4,0|5,0",
+          "4,4|5,4",
+          "0,0|0,1",
+          "5,0|5,1",
+          "0,1|0,2",
+          "5,1|5,2",
+          "0,2|0,3",
+          "5,2|5,3",
+          "0,3|0,4",
+          "5,3|5,4"
+        ],
+        "covered": [],
+        "spirits": [
+          {
+            "x": 1,
+            "y": 1,
+            "axis": "y",
+            "speed": 1,
+            "min": 1,
+            "max": 3,
+            "dir": 1,
+            "r": 0.18,
+            "id": 1
+          },
+          {
+            "x": 4,
+            "y": 3,
+            "axis": "y",
+            "speed": 0.9,
+            "min": 1,
+            "max": 3,
+            "dir": -1,
+            "r": 0.18,
+            "id": 2
+          }
+        ],
+        "at": null,
+        "drawing": null,
+        "trail": [],
+        "path": [],
+        "inkUsed": 0,
+        "eventId": 0,
+        "last": null,
+        "result": null,
+        "closures": [],
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C69",
+          "versionId": "C69-2",
+          "academyId": "27",
+          "fixtureId": "test-only"
+        },
+        "sessionId": 3,
+        "elapsedMs": 18.5999999998603
+      },
+      "after": {
+        "status": "complete",
+        "started": true,
+        "tick": 100,
+        "drawTick": 100,
+        "walls": [
+          "0,0|1,0",
+          "0,4|1,4",
+          "1,0|2,0",
+          "1,4|2,4",
+          "2,0|3,0",
+          "2,4|3,4",
+          "3,0|4,0",
+          "3,4|4,4",
+          "4,0|5,0",
+          "4,4|5,4",
+          "0,0|0,1",
+          "5,0|5,1",
+          "0,1|0,2",
+          "5,1|5,2",
+          "0,2|0,3",
+          "5,2|5,3",
+          "0,3|0,4",
+          "5,3|5,4",
+          "2,0|2,1",
+          "2,1|2,2",
+          "2,2|2,3",
+          "2,3|2,4"
+        ],
+        "covered": [],
+        "spirits": [
+          {
+            "x": 1,
+            "y": 3,
+            "axis": "y",
+            "speed": 1,
+            "min": 1,
+            "max": 3,
+            "dir": 1,
+            "r": 0.18,
+            "id": 1
+          },
+          {
+            "x": 4,
+            "y": 1.2000000000000106,
+            "axis": "y",
+            "speed": 0.9,
+            "min": 1,
+            "max": 3,
+            "dir": -1,
+            "r": 0.18,
+            "id": 2
+          }
+        ],
+        "at": [
+          2,
+          4
+        ],
+        "drawing": null,
+        "trail": [],
+        "path": [],
+        "inkUsed": 100,
+        "eventId": 3,
+        "last": {
+          "accepted": true,
+          "text": "封線成功，現在有 2 個活動區。",
+          "kind": "close"
+        },
+        "result": {
+          "success": true,
+          "reason": "已形成 2 個房區，每房一靈且面積符合要求。"
+        },
+        "closures": [
+          {
+            "tick": 100,
+            "wallCount": 22,
+            "covered": 0,
+            "rooms": [
+              {
+                "area": 8,
+                "ids": [
+                  1
+                ]
+              },
+              {
+                "area": 12,
+                "ids": [
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C69",
+          "versionId": "C69-2",
+          "academyId": "27",
+          "fixtureId": "test-only"
+        },
+        "sessionId": 3,
+        "elapsedMs": 2167.0999999998603
+      },
+      "detail": "two one-spirit rooms, actual success"
+    },
+    {
+      "view": "portrait",
+      "key": "C32-2:40",
+      "before": {
+        "machines": [
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          }
+        ],
+        "selected": 0,
+        "finished": false,
+        "result": null,
+        "disposed": false
+      },
+      "after": {
+        "machines": [
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          }
+        ],
+        "selected": 1,
+        "finished": false,
+        "result": null,
+        "disposed": false
+      },
+      "detail": "three machines, six actual and goal rays each"
+    },
+    {
+      "view": "portrait",
+      "key": "C41-1:40",
+      "before": {
+        "stack": [],
+        "flipped": {
+          "X": false,
+          "Y": false,
+          "Z": false,
+          "W": false
+        },
+        "selected": "X",
+        "status": "active",
+        "moves": 0,
+        "feedback": "先選透片，加到最上層；看各區的亮紋、表面色與底光透過率。"
+      },
+      "after": {
+        "stack": [
+          "X"
+        ],
+        "flipped": {
+          "X": false,
+          "Y": false,
+          "Z": false,
+          "W": false
+        },
+        "selected": "X",
+        "status": "active",
+        "moves": 1,
+        "feedback": "X 已放在最上層，重新計算四區的疊光。",
+        "type": "info"
+      },
+      "detail": "創世學院｜鼻涕燈籠的透明層\n\n層架 1/3｜四區 2/4 符合\n\n正面看到的表面紋色／底紋實際透過（✧）\n\n孔＝原樣全透；半透＝上下兩色各一半、底光再減半；遮實＝上片自身色、底光0%。\n\nA\n紅/綠/藍 8/4/4\n底光 50%\nA 表面藍色占優、底紋透25%\n尚未符合\nB\n紅/綠/藍 8/4/4\n底光 50%\nB 表面紅色占優、底紋透50%\n✓ 已符合\nC\n紅/綠/藍 8/8/8\n底光 100%\nC 最亮色階≤4、底紋遮住\n尚未符合\nD\n紅/綠/藍 8/8/8\n底光 100%\nD 底光全透、表面原白\n✓ 已符合\nX 疊入後\nA 50%\nB 50%\nC 100%\nD 100%\n\n層序：由上到下（最上方是正面）\n\n1 X 頂\nA 半透 8/0/0\nB 半透 8/0/0\nC 孔・全透\nD 孔・全透\n選片\nX 暖紅薄殼 ・架上\nY 冷藍透明片 ・手上\nA 半透 0/0/8\nB 孔・全透\nC 半透 0/0/8\nD 孔・全透\nZ 深色遮片 ・手上\nA 孔・全透\nB 孔・全透\nC 遮實 0/0/0\nD 孔・全透\nW 綠色孔片 ・手上\nA 孔・全透\nB 半透 0/8/0\nC 半透 0/8/0\nD 孔・全透\n加到頂層\n取下選片\n左右翻片\n向"
+    },
+    {
+      "view": "portrait",
+      "key": "C67-2:27",
+      "before": {
+        "voxels": [],
+        "layer": 0,
+        "rotation": 0,
+        "status": "active",
+        "result": null,
+        "last": "先選一層，點格子放置或取出方塊。",
+        "error": false,
+        "moves": 0,
+        "summary": {
+          "p": {
+            "xy": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "xz": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "yz": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "mismatch": [
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 0,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            }
+          ],
+          "anchors": [
+            {
+              "x": 0,
+              "y": 0,
+              "z": 1,
+              "actual": null
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "z": 1,
+              "actual": null
+            }
+          ],
+          "unsupported": [],
+          "count": 0,
+          "valid": true,
+          "success": false
+        },
+        "disposed": false,
+        "versionId": "C67-2",
+        "academyId": "27"
+      },
+      "after": {
+        "voxels": [
+          "0,0,0"
+        ],
+        "layer": 1,
+        "rotation": 0,
+        "status": "active",
+        "result": null,
+        "last": "上層方塊不能浮空；正下方要先有方塊。",
+        "error": true,
+        "moves": 1,
+        "summary": {
+          "p": {
+            "xy": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "xz": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "yz": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "mismatch": [
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            }
+          ],
+          "anchors": [
+            {
+              "x": 0,
+              "y": 0,
+              "z": 1,
+              "actual": 0
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "z": 1,
+              "actual": null
+            }
+          ],
+          "unsupported": [],
+          "count": 1,
+          "valid": true,
+          "success": false
+        },
+        "disposed": false,
+        "versionId": "C67-2",
+        "academyId": "27"
+      },
+      "detail": {
+        "text": "藍框：X2 Y1 第2層 → 三視圖 ・ 上層方塊不能浮空；正下方要先有方塊。",
+        "linked": [
+          [
+            "xy",
+            0,
+            1
+          ],
+          [
+            "xz",
+            1,
+            1
+          ],
+          [
+            "yz",
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "view": "portrait",
+      "key": "C44-2:20",
+      "before": {
+        "status": "ready",
+        "counter": null,
+        "x": 0,
+        "tick": 0,
+        "seg": 0,
+        "segTick": 0,
+        "checked": 0,
+        "pose": null,
+        "min": null,
+        "max": null,
+        "result": null,
+        "last": "請先選擇一個配重位置，再開始試驗。",
+        "failure": null,
+        "records": [],
+        "paused": false,
+        "disposed": false,
+        "versionId": "C44-2",
+        "academyId": "20"
+      },
+      "after": {
+        "status": "ready",
+        "counter": -0.5,
+        "x": 0,
+        "tick": 0,
+        "seg": 0,
+        "segTick": 0,
+        "checked": 0,
+        "pose": {
+          "mass": 8,
+          "moment": -1,
+          "com": -0.125,
+          "x": 0,
+          "c": -0.5,
+          "lo": -0.9,
+          "hi": 0.9,
+          "cargoSupported": true,
+          "stable": true
+        },
+        "min": null,
+        "max": null,
+        "result": null,
+        "last": "已固定配重在 -0.5。初態站穩，仍須走完全程才知道結果。",
+        "failure": null,
+        "records": [],
+        "paused": false,
+        "disposed": false,
+        "versionId": "C44-2",
+        "academyId": "20"
+      },
+      "detail": "five counterweight positions and selected -0.5"
+    },
+    {
+      "view": "portrait",
+      "key": "C69-2:27",
+      "before": {
+        "status": "active",
+        "started": false,
+        "tick": 0,
+        "drawTick": 0,
+        "walls": [
+          "0,0|1,0",
+          "0,4|1,4",
+          "1,0|2,0",
+          "1,4|2,4",
+          "2,0|3,0",
+          "2,4|3,4",
+          "3,0|4,0",
+          "3,4|4,4",
+          "4,0|5,0",
+          "4,4|5,4",
+          "0,0|0,1",
+          "5,0|5,1",
+          "0,1|0,2",
+          "5,1|5,2",
+          "0,2|0,3",
+          "5,2|5,3",
+          "0,3|0,4",
+          "5,3|5,4"
+        ],
+        "covered": [],
+        "spirits": [
+          {
+            "x": 1,
+            "y": 1,
+            "axis": "y",
+            "speed": 1,
+            "min": 1,
+            "max": 3,
+            "dir": 1,
+            "r": 0.18,
+            "id": 1
+          },
+          {
+            "x": 4,
+            "y": 3,
+            "axis": "y",
+            "speed": 0.9,
+            "min": 1,
+            "max": 3,
+            "dir": -1,
+            "r": 0.18,
+            "id": 2
+          }
+        ],
+        "at": null,
+        "drawing": null,
+        "trail": [],
+        "path": [],
+        "inkUsed": 0,
+        "eventId": 0,
+        "last": null,
+        "result": null,
+        "closures": [],
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C69",
+          "versionId": "C69-2",
+          "academyId": "27",
+          "fixtureId": "test-only"
+        },
+        "sessionId": 3,
+        "elapsedMs": 20.299999999813735
+      },
+      "after": {
+        "status": "complete",
+        "started": true,
+        "tick": 100,
+        "drawTick": 100,
+        "walls": [
+          "0,0|1,0",
+          "0,4|1,4",
+          "1,0|2,0",
+          "1,4|2,4",
+          "2,0|3,0",
+          "2,4|3,4",
+          "3,0|4,0",
+          "3,4|4,4",
+          "4,0|5,0",
+          "4,4|5,4",
+          "0,0|0,1",
+          "5,0|5,1",
+          "0,1|0,2",
+          "5,1|5,2",
+          "0,2|0,3",
+          "5,2|5,3",
+          "0,3|0,4",
+          "5,3|5,4",
+          "2,0|2,1",
+          "2,1|2,2",
+          "2,2|2,3",
+          "2,3|2,4"
+        ],
+        "covered": [],
+        "spirits": [
+          {
+            "x": 1,
+            "y": 3,
+            "axis": "y",
+            "speed": 1,
+            "min": 1,
+            "max": 3,
+            "dir": 1,
+            "r": 0.18,
+            "id": 1
+          },
+          {
+            "x": 4,
+            "y": 1.2000000000000106,
+            "axis": "y",
+            "speed": 0.9,
+            "min": 1,
+            "max": 3,
+            "dir": -1,
+            "r": 0.18,
+            "id": 2
+          }
+        ],
+        "at": [
+          2,
+          4
+        ],
+        "drawing": null,
+        "trail": [],
+        "path": [],
+        "inkUsed": 100,
+        "eventId": 3,
+        "last": {
+          "accepted": true,
+          "text": "封線成功，現在有 2 個活動區。",
+          "kind": "close"
+        },
+        "result": {
+          "success": true,
+          "reason": "已形成 2 個房區，每房一靈且面積符合要求。"
+        },
+        "closures": [
+          {
+            "tick": 100,
+            "wallCount": 22,
+            "covered": 0,
+            "rooms": [
+              {
+                "area": 8,
+                "ids": [
+                  1
+                ]
+              },
+              {
+                "area": 12,
+                "ids": [
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C69",
+          "versionId": "C69-2",
+          "academyId": "27",
+          "fixtureId": "test-only"
+        },
+        "sessionId": 3,
+        "elapsedMs": 2569.5999999998603
+      },
+      "detail": "two one-spirit rooms, actual success"
+    },
+    {
+      "view": "landscape",
+      "key": "C32-2:40",
+      "before": {
+        "machines": [
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          }
+        ],
+        "selected": 0,
+        "finished": false,
+        "result": null,
+        "disposed": false
+      },
+      "after": {
+        "machines": [
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          },
+          {
+            "parts": {},
+            "control": 50
+          }
+        ],
+        "selected": 1,
+        "finished": false,
+        "result": null,
+        "disposed": false
+      },
+      "detail": "three machines, six actual and goal rays each"
+    },
+    {
+      "view": "landscape",
+      "key": "C41-1:40",
+      "before": {
+        "stack": [],
+        "flipped": {
+          "X": false,
+          "Y": false,
+          "Z": false,
+          "W": false
+        },
+        "selected": "X",
+        "status": "active",
+        "moves": 0,
+        "feedback": "先選透片，加到最上層；看各區的亮紋、表面色與底光透過率。"
+      },
+      "after": {
+        "stack": [
+          "X"
+        ],
+        "flipped": {
+          "X": false,
+          "Y": false,
+          "Z": false,
+          "W": false
+        },
+        "selected": "X",
+        "status": "active",
+        "moves": 1,
+        "feedback": "X 已放在最上層，重新計算四區的疊光。",
+        "type": "info"
+      },
+      "detail": "創世學院｜鼻涕燈籠的透明層\n\n層架 1/3｜四區 2/4 符合\n\n正面看到的表面紋色／底紋實際透過（✧）\n\n孔＝原樣全透；半透＝上下兩色各一半、底光再減半；遮實＝上片自身色、底光0%。\n\nA\n紅/綠/藍 8/4/4\n底光 50%\nA 表面藍色占優、底紋透25%\n尚未符合\nB\n紅/綠/藍 8/4/4\n底光 50%\nB 表面紅色占優、底紋透50%\n✓ 已符合\nC\n紅/綠/藍 8/8/8\n底光 100%\nC 最亮色階≤4、底紋遮住\n尚未符合\nD\n紅/綠/藍 8/8/8\n底光 100%\nD 底光全透、表面原白\n✓ 已符合\nX 疊入後\nA 50%\nB 50%\nC 100%\nD 100%\n\n層序：由上到下（最上方是正面）\n\n1 X 頂\nA 半透 8/0/0\nB 半透 8/0/0\nC 孔・全透\nD 孔・全透\n選片\nX 暖紅薄殼 ・架上\nA 半透 8/0/0\nB 半透 8/0/0\nC 孔・全透\nD 孔・全透\nY 冷藍透明片 ・手上\nA 半透 0/0/8\nB 孔・全透\nC 半透 0/0/8\nD 孔・全透\nZ 深色遮片 ・手上\nA 孔・全透\nB 孔・全透\nC 遮實 0/0/0\nD 孔・全透\nW 綠色孔片 ・手上\nA 孔・全透\nB 半透 0/8/"
+    },
+    {
+      "view": "landscape",
+      "key": "C67-2:27",
+      "before": {
+        "voxels": [],
+        "layer": 0,
+        "rotation": 0,
+        "status": "active",
+        "result": null,
+        "last": "先選一層，點格子放置或取出方塊。",
+        "error": false,
+        "moves": 0,
+        "summary": {
+          "p": {
+            "xy": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "xz": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "yz": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "mismatch": [
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 0,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            }
+          ],
+          "anchors": [
+            {
+              "x": 0,
+              "y": 0,
+              "z": 1,
+              "actual": null
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "z": 1,
+              "actual": null
+            }
+          ],
+          "unsupported": [],
+          "count": 0,
+          "valid": true,
+          "success": false
+        },
+        "disposed": false,
+        "versionId": "C67-2",
+        "academyId": "27"
+      },
+      "after": {
+        "voxels": [
+          "0,0,0"
+        ],
+        "layer": 1,
+        "rotation": 0,
+        "status": "active",
+        "result": null,
+        "last": "上層方塊不能浮空；正下方要先有方塊。",
+        "error": true,
+        "moves": 1,
+        "summary": {
+          "p": {
+            "xy": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "xz": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "yz": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "mismatch": [
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xy",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 0,
+              "col": 2,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "xz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 0,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 0,
+              "actual": 0,
+              "target": 1
+            },
+            {
+              "view": "yz",
+              "row": 1,
+              "col": 1,
+              "actual": 0,
+              "target": 1
+            }
+          ],
+          "anchors": [
+            {
+              "x": 0,
+              "y": 0,
+              "z": 1,
+              "actual": 0
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "z": 1,
+              "actual": null
+            }
+          ],
+          "unsupported": [],
+          "count": 1,
+          "valid": true,
+          "success": false
+        },
+        "disposed": false,
+        "versionId": "C67-2",
+        "academyId": "27"
+      },
+      "detail": {
+        "text": "藍框：X2 Y1 第2層 → 三視圖 ・ 上層方塊不能浮空；正下方要先有方塊。",
+        "linked": [
+          [
+            "xy",
+            0,
+            1
+          ],
+          [
+            "xz",
+            1,
+            1
+          ],
+          [
+            "yz",
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "view": "landscape",
+      "key": "C44-2:20",
+      "before": {
+        "status": "ready",
+        "counter": null,
+        "x": 0,
+        "tick": 0,
+        "seg": 0,
+        "segTick": 0,
+        "checked": 0,
+        "pose": null,
+        "min": null,
+        "max": null,
+        "result": null,
+        "last": "請先選擇一個配重位置，再開始試驗。",
+        "failure": null,
+        "records": [],
+        "paused": false,
+        "disposed": false,
+        "versionId": "C44-2",
+        "academyId": "20"
+      },
+      "after": {
+        "status": "ready",
+        "counter": -0.5,
+        "x": 0,
+        "tick": 0,
+        "seg": 0,
+        "segTick": 0,
+        "checked": 0,
+        "pose": {
+          "mass": 8,
+          "moment": -1,
+          "com": -0.125,
+          "x": 0,
+          "c": -0.5,
+          "lo": -0.9,
+          "hi": 0.9,
+          "cargoSupported": true,
+          "stable": true
+        },
+        "min": null,
+        "max": null,
+        "result": null,
+        "last": "已固定配重在 -0.5。初態站穩，仍須走完全程才知道結果。",
+        "failure": null,
+        "records": [],
+        "paused": false,
+        "disposed": false,
+        "versionId": "C44-2",
+        "academyId": "20"
+      },
+      "detail": "five counterweight positions and selected -0.5"
+    },
+    {
+      "view": "landscape",
+      "key": "C69-2:27",
+      "before": {
+        "status": "active",
+        "started": false,
+        "tick": 0,
+        "drawTick": 0,
+        "walls": [
+          "0,0|1,0",
+          "0,4|1,4",
+          "1,0|2,0",
+          "1,4|2,4",
+          "2,0|3,0",
+          "2,4|3,4",
+          "3,0|4,0",
+          "3,4|4,4",
+          "4,0|5,0",
+          "4,4|5,4",
+          "0,0|0,1",
+          "5,0|5,1",
+          "0,1|0,2",
+          "5,1|5,2",
+          "0,2|0,3",
+          "5,2|5,3",
+          "0,3|0,4",
+          "5,3|5,4"
+        ],
+        "covered": [],
+        "spirits": [
+          {
+            "x": 1,
+            "y": 1,
+            "axis": "y",
+            "speed": 1,
+            "min": 1,
+            "max": 3,
+            "dir": 1,
+            "r": 0.18,
+            "id": 1
+          },
+          {
+            "x": 4,
+            "y": 3,
+            "axis": "y",
+            "speed": 0.9,
+            "min": 1,
+            "max": 3,
+            "dir": -1,
+            "r": 0.18,
+            "id": 2
+          }
+        ],
+        "at": null,
+        "drawing": null,
+        "trail": [],
+        "path": [],
+        "inkUsed": 0,
+        "eventId": 0,
+        "last": null,
+        "result": null,
+        "closures": [],
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C69",
+          "versionId": "C69-2",
+          "academyId": "27",
+          "fixtureId": "test-only"
+        },
+        "sessionId": 3,
+        "elapsedMs": 15.800000000046566
+      },
+      "after": {
+        "status": "complete",
+        "started": true,
+        "tick": 100,
+        "drawTick": 100,
+        "walls": [
+          "0,0|1,0",
+          "0,4|1,4",
+          "1,0|2,0",
+          "1,4|2,4",
+          "2,0|3,0",
+          "2,4|3,4",
+          "3,0|4,0",
+          "3,4|4,4",
+          "4,0|5,0",
+          "4,4|5,4",
+          "0,0|0,1",
+          "5,0|5,1",
+          "0,1|0,2",
+          "5,1|5,2",
+          "0,2|0,3",
+          "5,2|5,3",
+          "0,3|0,4",
+          "5,3|5,4",
+          "2,0|2,1",
+          "2,1|2,2",
+          "2,2|2,3",
+          "2,3|2,4"
+        ],
+        "covered": [],
+        "spirits": [
+          {
+            "x": 1,
+            "y": 3,
+            "axis": "y",
+            "speed": 1,
+            "min": 1,
+            "max": 3,
+            "dir": 1,
+            "r": 0.18,
+            "id": 1
+          },
+          {
+            "x": 4,
+            "y": 1.2000000000000106,
+            "axis": "y",
+            "speed": 0.9,
+            "min": 1,
+            "max": 3,
+            "dir": -1,
+            "r": 0.18,
+            "id": 2
+          }
+        ],
+        "at": [
+          2,
+          4
+        ],
+        "drawing": null,
+        "trail": [],
+        "path": [],
+        "inkUsed": 100,
+        "eventId": 3,
+        "last": {
+          "accepted": true,
+          "text": "封線成功，現在有 2 個活動區。",
+          "kind": "close"
+        },
+        "result": {
+          "success": true,
+          "reason": "已形成 2 個房區，每房一靈且面積符合要求。"
+        },
+        "closures": [
+          {
+            "tick": 100,
+            "wallCount": 22,
+            "covered": 0,
+            "rooms": [
+              {
+                "area": 8,
+                "ids": [
+                  1
+                ]
+              },
+              {
+                "area": 12,
+                "ids": [
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C69",
+          "versionId": "C69-2",
+          "academyId": "27",
+          "fixtureId": "test-only"
+        },
+        "sessionId": 3,
+        "elapsedMs": 2141.9000000001397
+      },
+      "detail": "two one-spirit rooms, actual success"
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "leaks": []
+}
