@@ -1,0 +1,29 @@
+✔ 41 residences and 242 outfits are indexed once; shop excludes free starter and initial outfit (19.248215ms)
+✔ shared filters preserve free/paid categories and independent shop ownership (3.833741ms)
+✔ display image cache only keeps a bounded set of decoded references (1.42079ms)
+✔ formal environment uses traced world landmarks with bounded local water/foliage/flag/lamp layers (5.512734ms)
+主城第3階段：日夜／天氣獨立；八次功能進出BGM同源及時鐘延續、功能內自然輪播、單曲循環、靜音及0%仍輪播、背景頁pause/resume、無腳步、唯一音訊owner和dispose通過（共享引擎＋模擬音訊時鐘）。
+✔ tests/main-city/environment.test.mjs (254.208902ms)
+radial 30 64 routes, seconds min/mean/max: 1.67 5.52 8.67
+radial 60 64 routes, seconds min/mean/max: 1.67 5.51 8.67
+✔ radial@30Hz: central spawn and all door pairs continuously reachable (1459.767072ms)
+✔ radial@60Hz: central spawn and all door pairs continuously reachable (1196.822698ms)
+✔ continuous motion and normalized speed independent of pointer radius (14.642869ms)
+✔ swept disc cannot tunnel through obstacle and can slide on wall (19.332836ms)
+✔ polygon-aware route detours and enters only once (13.899035ms)
+✔ manual takeover, ordinary clicks, and replacement cancel auto entry (8.805232ms)
+✔ pointer release stops immediately; no hidden long catch-up (1.187583ms)
+✔ same active elapsed time at 30Hz and 120Hz (0.595063ms)
+✔ invalid save returns same map safe start; legal save restores facing (0.290571ms)
+✔ unreachable disconnected island cannot silently teleport (6.322992ms)
+✔ overlapping walkable polygon corridor permits crossing union seam (1.025533ms)
+✔ all 16 directional assets decoded before switching; old frame remains valid; both genders bounded (3.914432ms)
+✔ rapid reversal and decode failure do not publish partially prepared gender (3.943865ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2837.339708

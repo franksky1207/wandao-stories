@@ -152,7 +152,7 @@ export function createCityUI(container,cb={}){
  function showFeature(door){
   const id=typeof door==='string'?door:door?.id;if(!GROUPS[id])return;currentFeature=id;selectedGroupItem=null;clearScene();
   feature.dataset.cityHall=id;quick.hidden=true;stats.hidden=true;if(mapOpen){mapOpen=false;mapPanel.hidden=true}
-  feature.hidden=false;renderPage(null);returnBtn.focus();
+  feature.hidden=false;renderPage(null);returnBtn.focus({preventScroll:true});
  }
  function renderAppearance(type,mode,host){
   const token=++appearanceGeneration;host.append(el('p','city-note','載入既有正式外觀目錄…'));
@@ -209,7 +209,7 @@ export function createCityUI(container,cb={}){
   featureTitle.textContent=g.title;featureDesc.textContent=g.desc;setGenderButtons();backHallBtn.hidden=i===null;tabs.hidden=i!==null;detail.hidden=i===null;
   tabs.replaceChildren();detail.replaceChildren();
   if(i===null){
-   g.items.forEach(([title,status],j)=>{const wrap=el('div','city-feature-entry');const b=button(title,()=>{if(currentFeature==='residence'&&j===0){displayHome();return}renderPage(j);backHallBtn.focus()});wrap.append(b,el('small','',status));tabs.append(wrap)});
+   g.items.forEach(([title,status],j)=>{const wrap=el('div','city-feature-entry');const b=button(title,()=>{if(currentFeature==='residence'&&j===0){displayHome();return}renderPage(j);backHallBtn.focus({preventScroll:true})});wrap.append(b,el('small','',status));tabs.append(wrap)});
    if(currentFeature==='contest'){const info=el('p','city-contest-week','第'+fixtureWeek+'週 · '+fixtureContest.name+'｜'+fixtureContest.axes.join('、'));tabs.prepend(info)}
    displayScene();return;
   }
@@ -226,7 +226,7 @@ export function createCityUI(container,cb={}){
   displayScene();
  }
  function hideFeature(){
-  if(currentFeature!==null){currentFeature=null;selectedGroupItem=null;appearanceGeneration++;clearScene();feature.hidden=true;delete feature.dataset.cityHall;delete feature.dataset.cityPage;detail.replaceChildren();tabs.replaceChildren();canvas.focus()}
+  if(currentFeature!==null){currentFeature=null;selectedGroupItem=null;appearanceGeneration++;clearScene();feature.hidden=true;delete feature.dataset.cityHall;delete feature.dataset.cityPage;detail.replaceChildren();tabs.replaceChildren();canvas.focus({preventScroll:true})}
  }
  const clickDoor=(id,mode)=>{quick.hidden=true;cb.onDoor?.(id,mode)};
  let renderedMap='',renderedQuick='';
