@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2093,
-      "fileCount": 3567,
-      "bytes": 346893067,
+      "logicalCount": 2096,
+      "fileCount": 3570,
+      "bytes": 348280105,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 114,
-      "panoramaDerivedBytes": 55625906
+      "panoramaDerivedFileCount": 117,
+      "panoramaDerivedBytes": 57012944
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2232,
-      "fileCount": 3707,
-      "bytes": 390917349
+      "logicalCount": 2235,
+      "fileCount": 3710,
+      "bytes": 392304387
     }
   },
   "items": [
@@ -143998,6 +143998,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/21/README.md",
         "note": "淡紫白色孔洞岩壁、巨坑、遠青山與晴空保留，左右複合礦岩及天空仰角完整；B為細節密度限制。"
+      }
+    },
+    {
+      "id": "bg-32-01-pano",
+      "type": "background-panorama",
+      "name": "天空長弦・鳴雪原・環景衍生",
+      "path": "assets/backgrounds/32/32-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 475216,
+      "sha256": "87a25fb70868d59d3d2fd072462f40422ced135a8eb8c9bd5c0815ea2cbb8d7d",
+      "derivedFrom": "bg-32-01",
+      "originalSha256": "f036b562217602012b607ed17be90c30d68c4a4ef3827cecec08ac8b72920867",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/32/32-01.webp",
+        "report": "assets/backgrounds/32/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/32/README.md",
+        "note": "原紅峽谷細弦線、遠處白波形建築與近銀草保留；側視弦線與地貌有效延展，仰角雲弧略強但連續完整。"
+      }
+    },
+    {
+      "id": "bg-32-02-pano",
+      "type": "background-panorama",
+      "name": "高原聲廊・環景衍生",
+      "path": "assets/backgrounds/32/32-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 423506,
+      "sha256": "1b305c1a369edc51eec37efdfbe811e4fdc56506f8d736d7a3f76a3711a48fcc",
+      "derivedFrom": "bg-32-02",
+      "originalSha256": "fa32fe913daedc9cd8c4b514a9eb8edf5d16f1b6e450a352a7abb3029be66439",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/32/32-02.webp",
+        "report": "assets/backgrounds/32/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/32/README.md",
+        "note": "原木頂白石柱廊、空白板、長凳與湖山保留；左右柱廊及湖畔接續，仰角木梁建構自然，無字無缺口。"
+      }
+    },
+    {
+      "id": "bg-32-03-pano",
+      "type": "background-panorama",
+      "name": "藍瓦街・醜聲展館・環景衍生",
+      "path": "assets/backgrounds/32/32-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 488316,
+      "sha256": "af4480e4d16fa8dd9c8ab600bc2b25b7950db00c38815f6f9a1841c2b955dcba",
+      "derivedFrom": "bg-32-03",
+      "originalSha256": "825602c56f7bc0ff3be548a97aedecca85d1f63449f5408e9d40f6d3746b37cc",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/32/32-03.webp",
+        "report": "assets/backgrounds/32/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/32/README.md",
+        "note": "原巨大木門與門栓、藍瓦、懸垂飾物、暖燈及紫晚霞維持；兩側街道、屋簷、天幕月色連續，未新增人物文字。"
       }
     }
   ],
