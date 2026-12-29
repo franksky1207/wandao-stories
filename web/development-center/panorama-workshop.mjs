@@ -1,7 +1,7 @@
 import {normalizeSphereScene,boundSpherePose,moveSpherePose,sphereFootprint} from '../../src/panorama/sphere.mjs';
 import {createSphereRenderer} from '../../src/panorama/warp-renderer.mjs';
-import {STORY_STEPS,storyStepIndexForScene,advanceStory} from '../../src/panorama/story-preview.mjs';
-const ids=['bg-01-01','bg-01-02','bg-01-03'];
+import {STORY_STEPS,advanceStory} from '../../src/panorama/story-preview.mjs';
+
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const btn=(text,cb)=>{const b=el('button','pano-btn',text);b.type='button';b.addEventListener('click',cb);return b};
 const fmt=n=>Math.round(n*10)/10;
@@ -11,14 +11,25 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
   const local=p=>new URL(p,repoBase??new URL('../../',import.meta.url)).href;
   const json=async (p,published=false)=>{const r=await fetch(published?local(p):url(p));if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json()};
   const [sceneIndex,npcIndex]=await Promise.all([json('assets/backgrounds/scene-index.json',true),json('assets/characters/npc-index.json')]);
-  const scenes=ids.map(id=>{
-    const original=sceneIndex.scenes.find(s=>s.id===id),candidate=original?.panorama;
-    if(!original)throw Error('場景未索引：'+id);
+  const scenes=sceneIndex.scenes.map(original=>{
+    const candidate=original.panorama;
     return {...original,pano:candidate?.projection==='equirectangular'?normalizeSphereScene({...candidate,id:original.id,name:original.name,originalPath:original.path}):null};
   });
-  const npcs=['npc-01-01','npc-01-02'].map(id=>npcIndex.characters.find(n=>n.id===id));
-  if(npcs.some(n=>!n))throw Error('數學院NPC未索引');
-  let disposed=false,token=0,stepIndex=0,scene=scenes[0],pose={yaw:0,pitch:0},mode=scenes[0].pano?'sphere':'original',story=true,loaded=null,pointer=null,frame=0,draws=0,lastDraw=0,stripCount=0,assetError='',choiceHistory='',warp=null,warpError='',renderMethod='none',renderedPose=null,npcToken=0,npcErrors=[];
+  // Only academies with three verified, indexed derivatives appear. The original
+  // 120 remain authoritative, and uncompleted assets cannot be selected.
+  const academyIds=[...new Set(scenes.map(s=>s.academyNumber))].filter(a=>scenes.filter(s=>s.academyNumber===a&&s.pano).length===3);
+  if(!academyIds.length)throw Error('目前沒有完整環景學院');
+  const group=a=>scenes.filter(s=>s.academyNumber===a&&s.pano);
+  const npcGroup=a=>npcIndex.characters.filter(n=>n.academyNumber===a).sort((a,b)=>a.npcNumber.localeCompare(b.npcNumber));
+  let academy=academyIds[0],academyScenes=group(academy),npcs=npcGroup(academy);
+  if(npcs.length!==2)throw Error('學院NPC未完整索引');
+  const academyName=a=>npcGroup(a)[0]?.academyName??('學院 '+a);
+  // For non-math campuses the same isolated navigation/overlay fixture is
+  // reused with the official local scene and NPC IDs, not a new story.
+  const stepsFor=a=>a==='01'?STORY_STEPS:STORY_STEPS.map((step,i)=>({...step,scene:group(a)[Math.floor(i/2)]?.id,text:i===0?group(a)[0].name+'｜背景獨立觀景測試。以手指直接滑動背景。':i===4?group(a)[2].name+'｜跨場景檢閱，新的觀景位置回正。':step.text}));
+  let steps=stepsFor(academy);
+  const stepIndexForScene=id=>Math.max(0,steps.findIndex(x=>x.scene===id));
+  let disposed=false,token=0,stepIndex=0,scene=academyScenes[0],pose={yaw:0,pitch:0},mode=academyScenes[0].pano?'sphere':'original',story=true,loaded=null,pointer=null,frame=0,draws=0,lastDraw=0,stripCount=0,assetError='',choiceHistory='',warp=null,warpError='',renderMethod='none',renderedPose=null,npcToken=0,npcErrors=[];
   const cache=new Map(),limit=4;let pending=0;
   function load(p){
     if(cache.has(p)){const item=cache.get(p);cache.delete(p);cache.set(p,item);return item.promise}
@@ -36,7 +47,15 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
     return item.promise;
   }
   const root=el('section','pano-root'),head=el('header','pano-head'),title=el('div'),sceneButtons=el('div','pano-scene-buttons'),controls=el('div','pano-controls'),modes=el('div','pano-modes'),body=el('div','pano-body'),visual=el('div','pano-visual'),stage=el('div','pano-stage'),canvas=el('canvas','pano-canvas'),npcLayer=el('div','pano-npcs'),stageStatus=el('div','pano-stage-status'),rail=el('div','pano-rail'),dialog=el('div','pano-dialog'),dialogSpeaker=el('strong','pano-speaker'),dialogText=el('p','pano-dialogtext'),actions=el('div','pano-dialog-actions'),status=el('p','pano-status'),coords=el('output','pano-coordinates'),diag=el('details','pano-diagnostics'),diagnosticText=el('pre','pano-diag-data');
-  title.append(el('h1','','數學學院・環景觀景'),el('p','pano-kicker','學院原景及球面環景原型｜不建立正式故事或進度'));
+    const heading=el('h1','',academyName(academy)+'・環景觀景'),academySelect=el('select','pano-academy-select'),scenePosition=el('output','pano-scene-position'),sceneNavigation=el('div','pano-scene-navigation');
+  academySelect.setAttribute('aria-label','選擇學院');
+  for(const a of [...new Set(scenes.map(s=>s.academyNumber))].sort()){const available=academyIds.includes(a);const option=el('option','',a+' '+academyName(a)+(available?'':'（未完成）'));option.value=a;option.disabled=!available;academySelect.append(option)}
+  academySelect.value=academy;
+  academySelect.addEventListener('change',()=>switchAcademy(academySelect.value));
+    const prevScene=btn('◀ 上一景',()=>browseScene(-1)),nextScene=btn('下一景 ▶',()=>browseScene(1));
+  sceneNavigation.append(prevScene,scenePosition,nextScene);
+  title.append(heading,el('p','pano-kicker','原景及球面環景試玩｜不建立正式故事或進度'),academySelect,sceneNavigation);
+
   const immersiveBtn=btn('沉浸試看',()=>setImmersive(!root.classList.contains('pano-immersive')));
   function setImmersive(open){
     root.classList.toggle('pano-immersive',open);immersiveBtn.textContent=open?'離開沉浸':'沉浸試看';immersiveBtn.setAttribute('aria-pressed',String(open));requestPaint();
@@ -61,14 +80,26 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
   diag.append(el('summary','','資源與投影診斷'),diagnosticText);
   rail.append(storyTools,dialog,status,diag);
   body.append(visual,rail);root.append(head,controls,body);container.replaceChildren(root);
-  const sceneControls=Object.fromEntries(scenes.map(s=>[s.id,btn(s.name,()=>{stepIndex=storyStepIndexForScene(s.id);setScene(s.id);updateStory()})]));
-  sceneButtons.append(...Object.values(sceneControls));
+  let sceneControls={};
+  function renderSceneButtons(){sceneControls=Object.fromEntries(academyScenes.map(s=>[s.id,btn(s.name,()=>{stepIndex=stepIndexForScene(s.id);setScene(s.id);updateStory()})]));sceneButtons.replaceChildren(...Object.values(sceneControls))}
+  const availableScenes=scenes.filter(s=>academyIds.includes(s.academyNumber)&&s.pano);
+  function browseScene(delta){const i=availableScenes.findIndex(s=>s.id===scene.id);const next=availableScenes[i+delta];if(!next)return;if(next.academyNumber!==academy){switchAcademy(next.academyNumber,next.id);return}stepIndex=stepIndexForScene(next.id);setScene(next.id);updateStory()}
+  function switchAcademy(a,sceneId=null){
+    if(a===academy||!academyIds.includes(a))return;
+    const next=npcGroup(a);if(next.length!==2)return;
+    ++npcToken;academy=a;academyScenes=group(a);npcs=next;steps=stepsFor(a);stepIndex=0;choiceHistory='';
+    for(const im of npcImages){im.hidden=true;im.removeAttribute('src');delete im.dataset.ready}
+    for(let i=0;i<npcImages.length;i++)npcImages[i].alt=npcs[i].name;
+    heading.textContent=academyName(a)+'・環景觀景';academySelect.value=a;renderSceneButtons();const id=sceneId??academyScenes[0].id;stepIndex=stepIndexForScene(id);setScene(id);updateStory();
+  }
+  renderSceneButtons();
   function diagnostics(){
     if(disposed)return;
-    const info={sceneId:scene.id,mode,pose:{yaw:fmt(pose.yaw),pitch:fmt(pose.pitch)},renderedPose:renderedPose?{...renderedPose}:null,footprint:mode==='sphere'&&renderedPose&&scene.pano?sphereFootprint(scene.pano,renderedPose):null,viewFov:scene.pano?.viewFov??null,coverage:scene.pano?.coverage??null,patchApproved:scene.pano?.patchApproved===true,yawRange:scene.pano?.yawRange??null,pitchRange:scene.pano?.pitchRange??null,draws,lastDrawMs:fmt(lastDraw),strips:stripCount,cacheEntries:cache.size,pending,decodedBytes:[...cache.values()].reduce((n,v)=>n+(v.ready?v.image.naturalWidth*v.image.naturalHeight*4:0),0),immersive:root.classList.contains('pano-immersive'),npcReady:npcImages.map(img=>!img.hidden&&img.dataset.ready==='true'),npcErrors:[...npcErrors],npcDecodedBytes:npcImages.reduce((n,img)=>n+(!img.hidden&&img.complete?img.naturalWidth*img.naturalHeight*4:0),0),canvasBytes:canvas.width*canvas.height*4,warpBytes:warp?.bytes??0,renderMethod,warpError,assetError};
+    const info={academy,availableAcademies:academyIds.length,availableScenes:academyIds.length*3,sceneId:scene.id,mode,pose:{yaw:fmt(pose.yaw),pitch:fmt(pose.pitch)},renderedPose:renderedPose?{...renderedPose}:null,footprint:mode==='sphere'&&renderedPose&&scene.pano?sphereFootprint(scene.pano,renderedPose):null,viewFov:scene.pano?.viewFov??null,coverage:scene.pano?.coverage??null,patchApproved:scene.pano?.patchApproved===true,yawRange:scene.pano?.yawRange??null,pitchRange:scene.pano?.pitchRange??null,draws,lastDrawMs:fmt(lastDraw),strips:stripCount,cacheEntries:cache.size,pending,decodedBytes:[...cache.values()].reduce((n,v)=>n+(v.ready?v.image.naturalWidth*v.image.naturalHeight*4:0),0),immersive:root.classList.contains('pano-immersive'),npcReady:npcImages.map(img=>!img.hidden&&img.dataset.ready==='true'),npcErrors:[...npcErrors],npcDecodedBytes:npcImages.reduce((n,img)=>n+(!img.hidden&&img.complete?img.naturalWidth*img.naturalHeight*4:0),0),canvasBytes:canvas.width*canvas.height*4,warpBytes:warp?.bytes??0,renderMethod,warpError,assetError};
     diagnosticText.textContent=JSON.stringify(info,null,2);return info;
   }
   function updateButtons(){
+    const i=availableScenes.findIndex(s=>s.id===scene.id);prevScene.disabled=i<=0;nextScene.disabled=i>=availableScenes.length-1;scenePosition.textContent=academy+' '+academyName(academy)+'・'+scene.name+'｜'+(scenes.indexOf(scene)+1)+' / '+scenes.length;
     for(const [k,b] of Object.entries(sceneControls))b.setAttribute('aria-pressed',String(k===scene.id));
     for(const [k,b] of Object.entries(modeButtons)){b.setAttribute('aria-pressed',String(k===mode));b.disabled=k==='sphere'&&(!scene.pano||!!warpError)}
     for(const b of nav.children)b.disabled=mode==='original'||!scene.pano;
@@ -115,7 +146,7 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
   function setScene(id){const next=scenes.find(s=>s.id===id);if(!next||next===scene)return;scene=next;pointer=null;canvas.classList.remove('pano-dragging');pose={yaw:0,pitch:0};if(mode==='sphere'&&(!scene.pano||warpError))mode='original';updateButtons();loadCurrent()}
   const npcImages=npcs.map(n=>{const img=el('img','pano-npc');img.alt=n.name;img.decoding='async';img.crossOrigin='anonymous';return img});npcLayer.append(...npcImages);
   function updateStory(){
-    const step=STORY_STEPS[stepIndex],t=++npcToken;npcErrors=[];storyBtn.setAttribute('aria-pressed',String(story));freeBtn.setAttribute('aria-pressed',String(!story));
+    const step=steps[stepIndex],t=++npcToken;npcErrors=[];storyBtn.setAttribute('aria-pressed',String(story));freeBtn.setAttribute('aria-pressed',String(!story));
     dialog.hidden=!story;npcLayer.hidden=!story;
     if(!story){for(const im of npcImages){im.hidden=true;im.removeAttribute('src');delete im.dataset.ready}return}
     const count=step.visible.length;
@@ -130,20 +161,20 @@ export async function createPanoramaWorkshop({container,repoBase,assetBase}={}){
       if(im.getAttribute('src')!==url(npcs[i].path))im.src=url(npcs[i].path);
       const ready=typeof im.decode==='function'?im.decode():im.complete&&im.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{im.addEventListener('load',resolve,{once:true});im.addEventListener('error',reject,{once:true})});
       Promise.resolve(ready).then(()=>{
-        if(disposed||t!==npcToken||!story||!STORY_STEPS[stepIndex].visible.includes(i))return;
+        if(disposed||t!==npcToken||!story||!steps[stepIndex].visible.includes(i))return;
         if(im.naturalWidth<=0)throw Error('NPC素材沒有有效像素');
         im.dataset.ready='true';im.hidden=false;diagnostics();
       }).catch(e=>{if(disposed||t!==npcToken)return;npcErrors.push(npcs[i].name+'：'+(e.message||'立繪載入失敗'));stageStatus.textContent=npcErrors.join('、');stageStatus.hidden=false;diagnostics()});
     }
-    dialogSpeaker.textContent=(step.speaker==null?'旁白':npcs[step.speaker].name)+'　·　'+(stepIndex+1)+'／'+STORY_STEPS.length;
+    dialogSpeaker.textContent=(step.speaker==null?'旁白':npcs[step.speaker].name)+'　·　'+(stepIndex+1)+'／'+steps.length;
     dialogText.textContent=step.text;actions.replaceChildren();
     if(step.choices.length){for(const choice of step.choices)actions.append(btn(choice,()=>advance(choice)))}
-    else if(stepIndex<STORY_STEPS.length-1)actions.append(btn('下一段',()=>advance()));
-    else actions.append(btn('重新試看',()=>{stepIndex=0;choiceHistory='';setScene(STORY_STEPS[0].scene);updateStory()}));
-    if(stepIndex>0)actions.append(btn('上一段',()=>{stepIndex--;setScene(STORY_STEPS[stepIndex].scene);updateStory()}));
+    else if(stepIndex<steps.length-1)actions.append(btn('下一段',()=>advance()));
+    else actions.append(btn('重新試看',()=>{stepIndex=0;choiceHistory='';setScene(steps[0].scene);updateStory()}));
+    if(stepIndex>0)actions.append(btn('上一段',()=>{stepIndex--;setScene(steps[stepIndex].scene);updateStory()}));
     if(choiceHistory)actions.append(el('small','pano-choice-result','剛才選擇：'+choiceHistory+'（僅測試）'));
   }
-  function advance(choice){const next=advanceStory(stepIndex,choice);if(next===stepIndex)return;if(choice)choiceHistory=choice;stepIndex=next;setScene(STORY_STEPS[next].scene);updateStory()}
+  function advance(choice){const next=advanceStory(stepIndex,choice);if(next===stepIndex)return;if(choice)choiceHistory=choice;stepIndex=next;setScene(steps[next].scene);updateStory()}
   function down(e){if(mode==='original'||!scene.pano||!e.isPrimary||e.button!==0)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId);canvas.classList.add('pano-dragging');e.preventDefault()}
   function move(e){if(!pointer||pointer.id!==e.pointerId)return;pose=boundForMode(moveSpherePose(scene.pano,pose,e.clientX-pointer.x,e.clientY-pointer.y,canvas.clientWidth,canvas.clientHeight));pointer.x=e.clientX;pointer.y=e.clientY;requestPaint()}
   function up(e){if(pointer?.id!==e.pointerId)return;pointer=null;canvas.classList.remove('pano-dragging')}

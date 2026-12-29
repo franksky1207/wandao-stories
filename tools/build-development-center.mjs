@@ -309,8 +309,10 @@ if(codeFiles.has('web/development-center/panorama-workshop.mjs')){
  const manifest=JSON.parse(await readFile(path.join(ROOT,'assets/manifest.json'),'utf8'));
  const candidates=source.scenes.filter(a=>a.panorama).map(a=>({id:a.id,name:a.name,originalPath:a.path,...a.panorama}));
  const tracked=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/backgrounds'],{cwd:ROOT,encoding:'utf8',maxBuffer:8*1024*1024}).trim().split('\n'));
- const originals=source.scenes.filter(a=>a.academyNumber==='01');
- if(originals.length!==3||candidates.length!==3||new Set(candidates.map(a=>a.id)).size!==3)throw Error('Panorama stage1 must contain only three Math source scenes');
+ const originals=source.scenes;
+ if(originals.length!==120||candidates.length<3||candidates.length>120||candidates.length%3!==0||new Set(candidates.map(a=>a.id)).size!==candidates.length)throw Error('Panorama inconsistent original/derivative count');
+ const groups=new Map();for(const r of candidates){const a=r.id.split('-')[1];groups.set(a,(groups.get(a)||0)+1)}
+ if(groups.get('01')!==3||[...groups.values()].some(n=>n!==3))throw Error('Panorama may publish only complete academies');
  const hash=b=>createHash('sha256').update(b).digest('hex');
  const {normalizeSphereScene,sphereFootprint}=await import(new URL('../src/panorama/sphere.mjs',import.meta.url).href);
  let bytes=0;
@@ -329,7 +331,7 @@ if(codeFiles.has('web/development-center/panorama-workshop.mjs')){
   bytes+=b.length;
  }
  await put('assets/backgrounds/scene-index.json',source);
- panoramaReleaseSummary={mathScenes:3,bytes,cameraYaw:[-90,90],cameraPitch:[0,60],assetCoverage:{yaw:[-180,180],pitch:[-90,90]},scope:'第1階段衍生資源與隔離故事呈現原型；原120景完整保留、其餘117未施工；衍生和原圖皆按需以實際 main SHA 載入'};
+ panoramaReleaseSummary={mathScenes:3,academies:groups.size,scenes:candidates.length,bytes,cameraYaw:[-90,90],cameraPitch:[0,60],assetCoverage:{yaw:[-180,180],pitch:[-90,90]},scope:'全校逐院驗收之環景衍生資源及隔離故事呈現試玩；原120景完整保留；衍生和原圖皆按需以實際 main SHA 載入'};
 }
 const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);

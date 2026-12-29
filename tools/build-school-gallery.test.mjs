@@ -12,7 +12,7 @@ let contest=null;try{contest=JSON.parse(await readFile(path.join(root,'assets/co
 const ctx={root,manifest,trackedAssets,contest};
 const gallery=await buildSchoolGallery(ctx);
 const c=gallery.statistics.counts;
-assert.equal(c.scene.files,120);assert.equal(c['scene-panorama'].files,3);assert.equal(gallery.statistics.panoramaFiles,3);assert.equal(c.npc.files,80);assert.equal(c.residence.files,41);
+const sceneIndex=JSON.parse(await readFile(path.join(root,'assets/backgrounds/scene-index.json'),'utf8'));const panoramaCount=sceneIndex.scenes.filter(x=>x.panorama).length;assert.equal(c.scene.files,120);assert.equal(c['scene-panorama'].files,panoramaCount);assert.equal(gallery.statistics.panoramaFiles,panoramaCount);assert.ok(panoramaCount>=3&&panoramaCount<=120&&panoramaCount%3===0);assert.equal(c.npc.files,80);assert.equal(c.residence.files,41);
 assert.equal(c.player.files,2);assert.equal(c.outfit.files,240);assert.equal(c['skill-icon'].files,320);
 assert.equal(c['item-icon'].files,40);assert.equal(c['trophy-icon'].files,4);assert.equal(c['battle-player'].files,242);
 assert.equal(c['battle-enemy'].files,40);assert.equal(c['battle-boss'].files,40);assert.equal(c['battle-background'].files,20);
