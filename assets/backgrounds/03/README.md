@@ -81,3 +81,15 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 第1次（first，UTC 2026-12-26T00:47:22+00:00 → 2026-12-26T00:50:18+00:00）：
 
 > Edit the referenced original WanDao academy square 2D game background into ONE full native square premium finely painted semi-realistic fantasy background, matching rendering fidelity, painterly realistic details, lighting, grounded geometry, composition and perspective of the source. This is a substantive cultural architecture redesign, not just recoloring; no people, labels, signage, readable text, UI, watermark, logos, mobile props, or magic effects. No interface/border/collage. Maintain original scene layout and recognisable necessary landmarks, clear NPC and interactive foreground. Time academy three-height mountain town. Rebuild all the repeated East Asian timber tiled/eaved houses into a coherent highland civilisation of massive earth-toned ashlar masonry, tapered trapezoidal recessed entrances on visibly thick irregular rock walls, squat terraced flat or very low-angle stone slab roofs, compact cantilevered geometrical wood sunshades and deep narrow window niches. Distinct indigenous high-altitude earthy terraced urban architecture, not European Gothic or Mediterranean or generic industrial fantasy. No ornate roof tiles and wooden grid lattice. Preserve precisely the upper exposed sunny hill and higher houses, intermediate visible stone stairs and market terrace connected to upper, lower blue-gray shadowed paved alley and visible stone arch/arcade passage on left, thick grounded masonry supports; right near door remains thick real wooden tavern door, next to empty recessed noodle shop frontage and enough free paved area for movable three-number table later. Warm gold upper sun and cool deep shade lower, cliff/foliage skyline. No clocks/gears, time devices, time effects, cloth, smoke, steam, bowls, tables, postal box.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|懸雨崖|[03-01-pano.webp](03-01-pano.webp)|1|1774×887|340,216|A|原階梯狀峭壁與霧谷保留，左右自然石草地及仰視陰雲連續。|
+|三拍子巷|[03-02-pano.webp](03-02-pano.webp)|1|1774×887|544,238|B|原厚石門廊、凹窗鋪臺和石階保留；左右街巷、頭頂黃葉屋簷清楚，廣角近處石道略變形。|
+|未定砂岸|[03-03-pano.webp](03-03-pano.webp)|1|1774×887|434,802|A|唯一白布木亭、海蝕石岸與原沙灘保留，側面潮景和仰視落日雲自然。|
+
+本院3張採用，實際生圖3次（其中補生0），衍生容量1,319,256 bytes。等待全校統一外審及使用者實玩。

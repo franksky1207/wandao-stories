@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 1991,
-      "fileCount": 3465,
-      "bytes": 296624873,
+      "logicalCount": 1994,
+      "fileCount": 3468,
+      "bytes": 297944129,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 12,
-      "panoramaDerivedBytes": 5357712
+      "panoramaDerivedFileCount": 15,
+      "panoramaDerivedBytes": 6676968
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2130,
-      "fileCount": 3605,
-      "bytes": 340649155
+      "logicalCount": 2133,
+      "fileCount": 3608,
+      "bytes": 341968411
     }
   },
   "items": [
@@ -140632,6 +140632,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/35/README.md",
         "note": "木橋、透明溪流、岩岸與林蔭同場景延續；仰視可見樹冠，前方中心構圖近似。"
+      }
+    },
+    {
+      "id": "bg-03-01-pano",
+      "type": "background-panorama",
+      "name": "懸雨崖・環景衍生",
+      "path": "assets/backgrounds/03/03-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 340216,
+      "sha256": "09618e3316d13a53904a80e880a5522d9763f7187012ac6cd7eadfc406ed2980",
+      "derivedFrom": "bg-03-01",
+      "originalSha256": "2c6909c3ccbbfb5ce4a12eaa11f3e96137146e6b19feab11ab3edceb14cf9529",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/03/03-01.webp",
+        "report": "assets/backgrounds/03/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/03/README.md",
+        "note": "原階梯狀峭壁與霧谷保留，左右自然石草地及仰視陰雲連續。"
+      }
+    },
+    {
+      "id": "bg-03-02-pano",
+      "type": "background-panorama",
+      "name": "三拍子巷・環景衍生",
+      "path": "assets/backgrounds/03/03-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 544238,
+      "sha256": "317610bd6f77d504865bae4c129d7085f4c8f7bc07dc7a16c3e41815fb298aff",
+      "derivedFrom": "bg-03-02",
+      "originalSha256": "309c7991747f05ecf91a55cfb72789c735f452905f26f5ae400012623e13bbb2",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/03/03-02.webp",
+        "report": "assets/backgrounds/03/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/03/README.md",
+        "note": "原厚石門廊、凹窗鋪臺和石階保留；左右街巷、頭頂黃葉屋簷清楚，廣角近處石道略變形。"
+      }
+    },
+    {
+      "id": "bg-03-03-pano",
+      "type": "background-panorama",
+      "name": "未定砂岸・環景衍生",
+      "path": "assets/backgrounds/03/03-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 434802,
+      "sha256": "4ec42dc23202df6593b341a99670e660d059b6be8b0606e1783a97527e97af22",
+      "derivedFrom": "bg-03-03",
+      "originalSha256": "bee87589e586a9b001c943bea6735ac3d24616b6da0be4f6f7c54c37c21d5298",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/03/03-03.webp",
+        "report": "assets/backgrounds/03/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/03/README.md",
+        "note": "唯一白布木亭、海蝕石岸與原沙灘保留，側面潮景和仰視落日雲自然。"
       }
     }
   ],
