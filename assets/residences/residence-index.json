@@ -193,7 +193,43 @@
       "name": "豆莢屋",
       "tier": 1,
       "path": "assets/residences/04.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-04"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-04",
+      "panorama": {
+        "path": "assets/residences/04-pano.webp",
+        "originalSha256": "65e0949f0dc06efc24d0ebb13feeefad60f9a8bd3f946b85ec42744c23ccc586",
+        "width": 1774,
+        "height": 887,
+        "bytes": 376842,
+        "sha256": "b6de5db552634c5d11c42efb7c5fdcee3922d9abe7f5d9ab9f3a8073e50903a0",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": 0.0,
+        "centerPitch": -4.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-05",
