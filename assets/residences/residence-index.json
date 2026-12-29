@@ -721,7 +721,43 @@
       "name": "瓦海上的黃昏",
       "tier": 2,
       "path": "assets/residences/16.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-16"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-16",
+      "panorama": {
+        "path": "assets/residences/16-pano.webp",
+        "originalSha256": "9cebffbda61a0ab18703f31deeeb02d1eb541e4ea01a5bcb01e39c6c06e60af3",
+        "width": 1774,
+        "height": 887,
+        "bytes": 340312,
+        "sha256": "07587f2137d0a9f161423b0d13203e309edc87874362e1e5729a82e1200ffb14",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": 4.0,
+        "centerPitch": -8.0,
+        "grade": "A",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-17",

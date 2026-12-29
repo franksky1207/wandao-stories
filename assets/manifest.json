@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2115,
-      "fileCount": 3589,
-      "bytes": 354602199,
+      "logicalCount": 2116,
+      "fileCount": 3590,
+      "bytes": 354942511,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 16,
-      "residencePanoramaDerivedBytes": 4616804
+      "residencePanoramaDerivedFileCount": 17,
+      "residencePanoramaDerivedBytes": 4957116
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2254,
-      "fileCount": 3729,
-      "bytes": 398626481
+      "logicalCount": 2255,
+      "fileCount": 3730,
+      "bytes": 398966793
     }
   },
   "items": [
@@ -144726,6 +144726,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "藍灰弧牆、上方彩色玻璃窗帶、木梁原頂、花器凹廊、淺色沙發及灰色磨石地面留白保持；轉向皆同一住宅，無新增豪華物件。"
+      }
+    },
+    {
+      "id": "residence-16-pano",
+      "type": "residence-panorama",
+      "name": "瓦海上的黃昏・環景衍生",
+      "path": "assets/residences/16-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 340312,
+      "sha256": "07587f2137d0a9f161423b0d13203e309edc87874362e1e5729a82e1200ffb14",
+      "derivedFrom": "residence-16",
+      "originalSha256": "9cebffbda61a0ab18703f31deeeb02d1eb541e4ea01a5bcb01e39c6c06e60af3",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/16.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "夕照木屋露台、藤編吊椅、陶瓦與鮮花、木地板及屋頂城市景均保留，側向花架與天花木梁連續自然。"
       }
     }
   ],
