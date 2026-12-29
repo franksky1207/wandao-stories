@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2104,
-      "fileCount": 3578,
-      "bytes": 351290501,
+      "logicalCount": 2105,
+      "fileCount": 3579,
+      "bytes": 351626863,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 5,
-      "residencePanoramaDerivedBytes": 1305106
+      "residencePanoramaDerivedFileCount": 6,
+      "residencePanoramaDerivedBytes": 1641468
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2243,
-      "fileCount": 3718,
-      "bytes": 395314783
+      "logicalCount": 2244,
+      "fileCount": 3719,
+      "bytes": 395651145
     }
   },
   "items": [
@@ -144363,6 +144363,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "有機綠牆曲面、圓窗、單床、弧形櫃及橢圓門保留；環視延續木肋骨與草編質感，天頂上下有效，透視較寬但家具辨識維持。"
+      }
+    },
+    {
+      "id": "residence-05-pano",
+      "type": "residence-panorama",
+      "name": "暖陶圓廚・環景衍生",
+      "path": "assets/residences/05-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 336362,
+      "sha256": "d7f576e4f2e16dc3da42278846285fc9496c36a6654ecd7541b661422b0cf8d7",
+      "derivedFrom": "residence-05",
+      "originalSha256": "dc3a7f4d06c4d11ff1499edbddb51dc09534aad08cbb442ee6e6fd8fab6ceb5e",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/05.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "紅陶灶台及彩陶、銅鍋、暖磚地與窗邊植物保留；新增左右廚物櫃與房門符合原室，仰視木梁和灶管不懸空。廣角板梁輕度彎曲。"
       }
     }
   ],
