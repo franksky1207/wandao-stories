@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2009,
-      "fileCount": 3483,
-      "bytes": 305659481,
+      "logicalCount": 2012,
+      "fileCount": 3486,
+      "bytes": 307156803,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 30,
-      "panoramaDerivedBytes": 14392320
+      "panoramaDerivedFileCount": 33,
+      "panoramaDerivedBytes": 15889642
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2148,
-      "fileCount": 3623,
-      "bytes": 349683763
+      "logicalCount": 2151,
+      "fileCount": 3626,
+      "bytes": 351181085
     }
   },
   "items": [
@@ -141226,6 +141226,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/04/README.md",
         "note": "原紅砂岩洞口、紫花草原及藍天保持；中央開口比原圖寬，轉向及上視看見獨立石柱和岩頂，無拼貼接縫。"
+      }
+    },
+    {
+      "id": "bg-36-01-pano",
+      "type": "background-panorama",
+      "name": "開席谷・千味石臺・環景衍生",
+      "path": "assets/backgrounds/36/36-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 601950,
+      "sha256": "c861bfcee9f14f659ea2072e1cd4ac9f4433ddc40ca5058d9e887bb641747217",
+      "derivedFrom": "bg-36-01",
+      "originalSha256": "4fa2f47faabefae797be716952427f761f384ed315a68768320b3e54b2c60540",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/36/36-01.webp",
+        "report": "assets/backgrounds/36/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/36/README.md",
+        "note": "巨岩閉嘴、谷地、餐桌及石階完整保留，夕光與兩側建築河谷連續，不增第二張臉。"
+      }
+    },
+    {
+      "id": "bg-36-02-pano",
+      "type": "background-panorama",
+      "name": "多添一張椅子・環景衍生",
+      "path": "assets/backgrounds/36/36-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 432996,
+      "sha256": "39296bf6f94781611d5603c4408a805e9eb2e9fe234ba16929971e77bf49c910",
+      "derivedFrom": "bg-36-02",
+      "originalSha256": "1f6a670100d76140b406c201a78f670a18521e514a9af0659611466909ca4fe4",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/36/36-02.webp",
+        "report": "assets/backgrounds/36/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/36/README.md",
+        "note": "暖色拱廊、鐘、花盆、長凳及晚霞谷地同場景延伸，左右和仰視梁架自然。"
+      }
+    },
+    {
+      "id": "bg-36-03-pano",
+      "type": "background-panorama",
+      "name": "荒宴原・走香白崖・環景衍生",
+      "path": "assets/backgrounds/36/36-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 462376,
+      "sha256": "241543a43cc1f5743a9b320f8e41c961d41f9aa03ec418381df0a7ba627b9823",
+      "derivedFrom": "bg-36-03",
+      "originalSha256": "6b956d9d88f36798f6cfe9c853fb9951fb6a3ef93d06429e7522f2c660140f6f",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/36/36-03.webp",
+        "report": "assets/backgrounds/36/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/36/README.md",
+        "note": "白直立峭壁、紅岩、原木護欄與紅霞峽谷保留，近景連續，仰視夕雲圓弧屬真球面視野。"
       }
     }
   ],
