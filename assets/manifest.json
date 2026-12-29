@@ -4,15 +4,15 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 1982,
-      "fileCount": 3456,
-      "bytes": 292711983,
+      "logicalCount": 1985,
+      "fileCount": 3459,
+      "bytes": 293913129,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
       "effectFileCount": 1846,
       "effectBytes": 33075888,
-      "countNote": "原1188張圖逐張為邏輯素材；特效依402種邏輯素材與1846實體影格分計。競賽378索引檔含175獨立美術及203衍生遮罩，相互分計；logicalCount為可展示索引項，含遮罩。 新第4階段原1188獨立圖＋免費初始住宅1（原40付費不變）、主城10邏輯40實體（1地圖、7館、2角色各16影格）；地圖切片為衍生載入資源，不重複計正式獨立美術。 環景第1階段三張衍生圖為可展示索引項、非新增原景；原120景及originalImageFileCount不變。",
+      "countNote": "原1188張圖逐張為邏輯素材；特效依402種邏輯素材與1846實體影格分計。競賽378索引檔含175獨立美術及203衍生遮罩，相互分計；logicalCount為可展示索引項，含遮罩。 新第4階段原1188獨立圖＋免費初始住宅1（原40付費不變）、主城10邏輯40實體（1地圖、7館、2角色各16影格）；地圖切片為衍生載入資源，不重複計正式獨立美術。 環景衍生為可展示索引項、非新增原景；原120景及originalImageFileCount不變。",
       "contestFileCount": 378,
       "contestBytes": 20806953,
       "contestIndependentArtUnits": 175,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 3,
-      "panoramaDerivedBytes": 1444822
+      "panoramaDerivedFileCount": 6,
+      "panoramaDerivedBytes": 2645968
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2121,
-      "fileCount": 3596,
-      "bytes": 336736265
+      "logicalCount": 2124,
+      "fileCount": 3599,
+      "bytes": 337937411
     }
   },
   "items": [
@@ -140253,7 +140253,7 @@
       "sha256": "b62ee15591abee930d5bfc4be3b3407c2af0bce72609920f66711419cad0ef96",
       "derivedFrom": "bg-01-01",
       "originalSha256": "99b0947190ec86a648778bc2aef5dd7dd0cd8105efa2b054fa1bcfa6538ab9a9",
-      "status": "stage1_hard_angle_internal_preview",
+      "status": "stage1_closed",
       "source": {
         "tool": "OpenAI ImageGen",
         "originalPath": "assets/backgrounds/01/01-01.webp",
@@ -140265,10 +140265,10 @@
         "quality": 90,
         "method": 6
       },
-      "reviewStatus": "awaiting_user_play_and_external_review",
+      "reviewStatus": "external_A_user_accepted",
       "artReview": {
         "grade": "B",
-        "decision": "prototype_adopt",
+        "decision": "user_accepted",
         "report": "research/panorama/stage1/hard-angle-review.md",
         "note": "實際相機 yaw±90/pitch60；全球單張一體連續，原圖獨立精確對照。角密度與桌機清晰度較原方圖有限，待使用者實玩決定正式品質。"
       }
@@ -140285,7 +140285,7 @@
       "sha256": "fa1f3fee29f8a73f2687d528bf17078f0a744db8723aaed484214f5d21acd694",
       "derivedFrom": "bg-01-02",
       "originalSha256": "de4ad6af5b85e752e9a683fb0706686b15d7d77308bee1b50dfd935251a464db",
-      "status": "stage1_hard_angle_internal_preview",
+      "status": "stage1_closed",
       "source": {
         "tool": "OpenAI ImageGen",
         "originalPath": "assets/backgrounds/01/01-02.webp",
@@ -140297,10 +140297,10 @@
         "quality": 90,
         "method": 6
       },
-      "reviewStatus": "awaiting_user_play_and_external_review",
+      "reviewStatus": "external_A_user_accepted",
       "artReview": {
         "grade": "B",
-        "decision": "prototype_adopt",
+        "decision": "user_accepted",
         "report": "research/panorama/stage1/hard-angle-review.md",
         "note": "實際相機 yaw±90/pitch60；全球單張一體連續，原圖獨立精確對照。角密度與桌機清晰度較原方圖有限，待使用者實玩決定正式品質。"
       }
@@ -140317,7 +140317,7 @@
       "sha256": "35cba1dd49259fcbd777202be31895b550cb6a10239b0118fdf8b0db081d428b",
       "derivedFrom": "bg-01-03",
       "originalSha256": "eaecd9ba56bad291b1c533b10b9f8e8fcc6d0e85cbf4fca28ca72c7afc6834a4",
-      "status": "stage1_hard_angle_internal_preview",
+      "status": "stage1_closed",
       "source": {
         "tool": "OpenAI ImageGen",
         "originalPath": "assets/backgrounds/01/01-03.webp",
@@ -140329,12 +140329,111 @@
         "quality": 90,
         "method": 6
       },
-      "reviewStatus": "awaiting_user_play_and_external_review",
+      "reviewStatus": "external_A_user_accepted",
       "artReview": {
         "grade": "B",
-        "decision": "prototype_adopt",
+        "decision": "user_accepted",
         "report": "research/panorama/stage1/hard-angle-review.md",
         "note": "實際相機 yaw±90/pitch60；全球單張一體連續，原圖獨立精確對照。角密度與桌機清晰度較原方圖有限，待使用者實玩決定正式品質。"
+      }
+    },
+    {
+      "id": "bg-02-01-pano",
+      "type": "background-panorama",
+      "name": "白環之下・環景衍生",
+      "path": "assets/backgrounds/02/02-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 207154,
+      "sha256": "140b0418f92665a9a4c9988a01d4a566a42d997f12ca8805cf19fc587f51c56f",
+      "derivedFrom": "bg-02-01",
+      "originalSha256": "55f86968f03e157df51155ceb55834a2b29e06972a5fbcda894cb6dcca85b7c4",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/02/02-01.webp",
+        "report": "assets/backgrounds/02/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/02/README.md",
+        "note": "雙環、三足與夜色保留；側向平台及仰視星空自然，主環邊緣廣角變形略見，無必要地標遺失。"
+      }
+    },
+    {
+      "id": "bg-02-02-pano",
+      "type": "background-panorama",
+      "name": "早餐兩次街・環景衍生",
+      "path": "assets/backgrounds/02/02-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 580760,
+      "sha256": "6aab46d9fec7c01592dab9e1fde4e3bddb1a445bbc41fb29d82744cf0151764c",
+      "derivedFrom": "bg-02-02",
+      "originalSha256": "00cbdb16171a20483f06824e690b5b763e8e86b2c5b45d849a107f569c016a46",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/02/02-02.webp",
+        "report": "assets/backgrounds/02/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/02/README.md",
+        "note": "原磚石屋、綠銅雨簷、圓窗與山城巷道清楚；左右街道及頭頂樹冠實際延伸自然。"
+      }
+    },
+    {
+      "id": "bg-02-03-pano",
+      "type": "background-panorama",
+      "name": "倒星垂崖・環景衍生",
+      "path": "assets/backgrounds/02/02-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 413232,
+      "sha256": "8afae4f763f231b811dfe4c74cbe088ba4c6ec6eb675c634c59f2c24a44dc9bf",
+      "derivedFrom": "bg-02-03",
+      "originalSha256": "23f231900a753c8bb54c7c8aa8e91f10e95202871587a33931e12f4bb85afe77",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/02/02-03.webp",
+        "report": "assets/backgrounds/02/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/02/README.md",
+        "note": "晶石懸崖、紫暮天空及層谷延伸；仰視天空連續，原崖與地坪細節改寫屬輕微限制。"
       }
     }
   ],

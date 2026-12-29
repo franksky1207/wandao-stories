@@ -49,7 +49,7 @@
         ],
         "patchApproved": false,
         "grade": "B",
-        "reviewStatus": "stage1_hard_angle_preview_pending_user"
+        "reviewStatus": "stage1_closed_external_A_user_accepted"
       }
     },
     {
@@ -93,7 +93,7 @@
         ],
         "patchApproved": false,
         "grade": "B",
-        "reviewStatus": "stage1_hard_angle_preview_pending_user"
+        "reviewStatus": "stage1_closed_external_A_user_accepted"
       }
     },
     {
@@ -137,7 +137,7 @@
         ],
         "patchApproved": false,
         "grade": "B",
-        "reviewStatus": "stage1_hard_angle_preview_pending_user"
+        "reviewStatus": "stage1_closed_external_A_user_accepted"
       }
     },
     {
@@ -146,7 +146,43 @@
       "sceneNumber": "01",
       "name": "白環之下",
       "path": "assets/backgrounds/02/02-01.webp",
-      "isStudyBackground": true
+      "isStudyBackground": true,
+      "panorama": {
+        "path": "assets/backgrounds/02/02-01-pano.webp",
+        "originalSha256": "55f86968f03e157df51155ceb55834a2b29e06972a5fbcda894cb6dcca85b7c4",
+        "width": 1774,
+        "height": 887,
+        "bytes": 207154,
+        "sha256": "140b0418f92665a9a4c9988a01d4a566a42d997f12ca8805cf19fc587f51c56f",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": -8.0,
+        "centerPitch": 0.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_academy_internal_pass"
+      }
     },
     {
       "id": "bg-02-02",
@@ -154,7 +190,43 @@
       "sceneNumber": "02",
       "name": "早餐兩次街",
       "path": "assets/backgrounds/02/02-02.webp",
-      "isStudyBackground": false
+      "isStudyBackground": false,
+      "panorama": {
+        "path": "assets/backgrounds/02/02-02-pano.webp",
+        "originalSha256": "00cbdb16171a20483f06824e690b5b763e8e86b2c5b45d849a107f569c016a46",
+        "width": 1774,
+        "height": 887,
+        "bytes": 580760,
+        "sha256": "6aab46d9fec7c01592dab9e1fde4e3bddb1a445bbc41fb29d82744cf0151764c",
+        "viewFov": {
+          "horizontal": 100.0,
+          "vertical": 100.0
+        },
+        "centerYaw": 0.0,
+        "centerPitch": 0.0,
+        "grade": "A",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_academy_internal_pass"
+      }
     },
     {
       "id": "bg-02-03",
@@ -162,7 +234,43 @@
       "sceneNumber": "03",
       "name": "倒星垂崖",
       "path": "assets/backgrounds/02/02-03.webp",
-      "isStudyBackground": false
+      "isStudyBackground": false,
+      "panorama": {
+        "path": "assets/backgrounds/02/02-03-pano.webp",
+        "originalSha256": "23f231900a753c8bb54c7c8aa8e91f10e95202871587a33931e12f4bb85afe77",
+        "width": 1774,
+        "height": 887,
+        "bytes": 413232,
+        "sha256": "8afae4f763f231b811dfe4c74cbe088ba4c6ec6eb675c634c59f2c24a44dc9bf",
+        "viewFov": {
+          "horizontal": 110.0,
+          "vertical": 110.0
+        },
+        "centerYaw": -4.0,
+        "centerPitch": 0.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_academy_internal_pass"
+      }
     },
     {
       "id": "bg-03-01",
@@ -1078,5 +1186,5 @@
     }
   ],
   "sourceNote": "學院名冊鎖定編號；各院完整創作稿第二章的名稱、順序及研習背景逐筆與第06批120景表核對。上述來源均固定於 sourceCommit。",
-  "panoramaPolicy": "原120景保留，01院3景為2:1原生全球等距球面衍生，真實相機最低相對中立左右各90度、向上60度；視窗FOV與素材角域分列。其餘117未施工；待實玩裁決清晰度及正式量產。"
+  "panoramaPolicy": "原120方形背景完整保留；已驗收環景原生全球2:1等距球面，真實相機相對中立左右各90°、向上60°；FOV與素材角域分列。第1階段數學院已外審A／使用者接受；第2階段逐院驗收登記。"
 }
