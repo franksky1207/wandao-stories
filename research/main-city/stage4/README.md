@@ -28,3 +28,5 @@
 - [新正式主城資源索引](../../../assets/main-city/index.json)、[初始住宅與原40付費](../../../assets/residences/residence-index.json)、[全域素材主表](../../../assets/manifest.json)，[獨立索引完整性](evidence/index-independent.json)：舊40付費住宅及242正面角色索引與Git路徑保留，41×242＝9922種可自由搭配，由同一渲染提供，未生成任何個別合成圖。正式素材總3593實體，335,291,443 bytes（含既有音訊及圖；主城10邏輯40實體、另1初始住宅、6地圖衍生切片不重複作獨立藝術計）。
 - [Node定點18/18](evidence/node-targeted.txt)，[完整真Chromium三視口及八館紀錄](evidence/browser-independent.json) 26/26工程測試；本地未建置release-info的3次404為預期，0JS及0失敗請求。有效角色畫面965個均有正確影格，無缺幀、無圓點；桌/直/橫3秒真RAF 178/179/170，P95 16.7/16.8/16.8ms，非真機或整機效能結論。貼圖6片解碼6MiB，兩性32圖2MiB，重複進出帳本不增。住宅及商店同一隔離外觀共用模組，六筆解碼快取（依內容實際像素大小計）。既有BGM音訊引擎及模式、功能畫面音樂繼續、環境及場景暫停，無腳步。
 - [獨立複核](independent-review.md)及實際畫面原始證據；初輪視覺C：試換子頁原本捲動整個dialog導致合成畫面被遮（資料及程式26/26不掩蓋此UX）。先改桌直橫子頁為獨立控制區捲動，桌直複驗4/4完全可見；橫向外層焦點跳動二次定點修正fixed viewport及preventScroll，橫向2/2完全可見（100%可視），原C已解除，不重跑已通過的26項。正式結案／發布狀態另記。
+
+追加定點補修：[iPhone Safari 首次音訊解鎖](first-audio-start.md)，待使用者實機確認；第4階段尚未正式結案。

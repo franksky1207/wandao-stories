@@ -68,3 +68,18 @@ assert(await aud.unlock());assert.equal(contextCreates,1);assert.equal(status().
 assert(!aud.setSelection('invalid'));assert.equal(status().selection,'auto');
 await aud.dispose();assert.equal(closed,1);assert.equal(status().disposed,true);assert.equal(await aud.unlock(),false);assert.equal(status().ambient,false);
 console.log('主城第3階段：日夜／天氣獨立；八次功能進出BGM同源及時鐘延續、功能內自然輪播、單曲循環、靜音及0%仍輪播、背景頁pause/resume、無腳步、唯一音訊owner和dispose通過（共享引擎＋模擬音訊時鐘）。');
+
+// First contact: index preparation must not create or resume a context.
+// An unresolved resume must not consume the next valid user gesture.
+let resumes=0,strictGesture=false;
+const blockedContext={...fakeContext,state:'suspended',currentTime:0,resume(){resumes++;if(!strictGesture)return new Promise(()=>{});this.state='running';return Promise.resolve()}};
+let created=0;const retry=new CityAudio({assetBase:'https://example.invalid/',contextFactory:()=>{created++;return blockedContext},fetcher:fakeFetcher});
+await retry.prepare();assert.equal(created,0);assert.equal(retry.getStatus().needsUnlock,true);
+void retry.unlock();assert.equal(created,1);assert.equal(resumes,1);
+strictGesture=true;assert(await retry.unlock());strictGesture=false;await flush();
+assert.equal(resumes,2);assert.equal(retry.getStatus().contextState,'running');assert.equal(retry.getStatus().metrics.trackStarts,1);
+const recovered=activeMusic();blockedContext.currentTime=3;assert(await retry.unlock());assert.equal(activeMusic(),recovered);assert.equal(resumes,2);
+assert.equal(retry.getStatus().track.position,3);
+retry.setPrefs({muted:true});assert.equal(retry.getStatus().track.musicVolume,0);assert(await retry.unlock());assert.equal(retry.getStatus().muted,true);
+await retry.dispose();
+console.log('首次啟動：預備索引不建立 context；未完成 resume 可由下一次手勢接管；不重播、不解除靜音。');
