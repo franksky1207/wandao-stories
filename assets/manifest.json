@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2000,
-      "fileCount": 3474,
-      "bytes": 300981531,
+      "logicalCount": 2003,
+      "fileCount": 3477,
+      "bytes": 302375627,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 21,
-      "panoramaDerivedBytes": 9714370
+      "panoramaDerivedFileCount": 24,
+      "panoramaDerivedBytes": 11108466
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2139,
-      "fileCount": 3614,
-      "bytes": 345005813
+      "logicalCount": 2142,
+      "fileCount": 3617,
+      "bytes": 346399909
     }
   },
   "items": [
@@ -140929,6 +140929,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/37/README.md",
         "note": "三座巨大琥珀骨狀岩脊、湖岸、腳印及林亭延伸為連續場景；廣角仰視天空曲線為實際投影。"
+      }
+    },
+    {
+      "id": "bg-09-01-pano",
+      "type": "background-panorama",
+      "name": "遠山的哈欠・環景衍生",
+      "path": "assets/backgrounds/09/09-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 509156,
+      "sha256": "fb87550ebc50db1e8b06a361e7a891db6286f8e2286a73ad8eddb7deb901f150",
+      "derivedFrom": "bg-09-01",
+      "originalSha256": "d069852687b96e579fdbdc7a51222dd9fa756eb20c6cbb80ad55bf88623a5801",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/09/09-01.webp",
+        "report": "assets/backgrounds/09/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 2
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/09/README.md",
+        "note": "原圖透明巨帆、石觀景台及峽谷瀑布保留，左右延伸自然；仰角天空輕微極點旋紋，無灰缺／人物／文字。第1次工具交付未落盤，本次可驗收生圖1次。"
+      }
+    },
+    {
+      "id": "bg-09-02-pano",
+      "type": "background-panorama",
+      "name": "空衣三層席・環景衍生",
+      "path": "assets/backgrounds/09/09-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 517860,
+      "sha256": "97c051a81d95b49b37dbe59f9912ee4884159ea6f1d6b9d0e7bebfa9c69a127c",
+      "derivedFrom": "bg-09-02",
+      "originalSha256": "8eddfc538c67b7a90274c13591610b652574eefc05e56d3cf21ac5267bcb14aa",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/09/09-02.webp",
+        "report": "assets/backgrounds/09/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 2
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/09/README.md",
+        "note": "紅褐石建築、玫瑰花形彩窗、花草與暖色光保留；左右建築道路及仰視樹枝和屋簷自然。第1次工具交付未落盤，本次可驗收生圖1次。"
+      }
+    },
+    {
+      "id": "bg-09-03-pano",
+      "type": "background-panorama",
+      "name": "白殼赭溪・環景衍生",
+      "path": "assets/backgrounds/09/09-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 367080,
+      "sha256": "a4d3028a76553c6b7849f57f2fc17737c90586e1cde3cf00325d1ce3da0ee104",
+      "derivedFrom": "bg-09-03",
+      "originalSha256": "56754aeed2a67ff8eeb1d12e1c94074550db30cd2b51492cc516f4f7ab0a8315",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/09/09-03.webp",
+        "report": "assets/backgrounds/09/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/09/README.md",
+        "note": "朱紅地面、白岩拱門及青碧水流保留，左右地理相連，上仰天空有輕微極點旋紋，無明顯缺陷。"
       }
     }
   ],
