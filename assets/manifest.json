@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2012,
-      "fileCount": 3486,
-      "bytes": 307156803,
+      "logicalCount": 2015,
+      "fileCount": 3489,
+      "bytes": 308749107,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 33,
-      "panoramaDerivedBytes": 15889642
+      "panoramaDerivedFileCount": 36,
+      "panoramaDerivedBytes": 17481946
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2151,
-      "fileCount": 3626,
-      "bytes": 351181085
+      "logicalCount": 2154,
+      "fileCount": 3629,
+      "bytes": 352773389
     }
   },
   "items": [
@@ -141325,6 +141325,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/36/README.md",
         "note": "白直立峭壁、紅岩、原木護欄與紅霞峽谷保留，近景連續，仰視夕雲圓弧屬真球面視野。"
+      }
+    },
+    {
+      "id": "bg-10-01-pano",
+      "type": "background-panorama",
+      "name": "原野在呼吸・環景衍生",
+      "path": "assets/backgrounds/10/10-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 491460,
+      "sha256": "085b7a8f6ce384a52ff29c4a13036961d46a4d0ded0f764d50a03809d63fe872",
+      "derivedFrom": "bg-10-01",
+      "originalSha256": "bf3b3658e1a804348da3ee7afad23b7fff9e0542a8332ed9bf8e9bd7573bf9cd",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/10/10-01.webp",
+        "report": "assets/backgrounds/10/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/10/README.md",
+        "note": "金色草原、巨岩、木觀景台及遠山完整保留，夕陽與草坡左右自然延伸，極角天空有效連續。"
+      }
+    },
+    {
+      "id": "bg-10-02-pano",
+      "type": "background-panorama",
+      "name": "磨背街坊・環景衍生",
+      "path": "assets/backgrounds/10/10-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 552082,
+      "sha256": "199c4fc0733b8c7b26562c0ca2696c6a52d2e61a0b512c3c2e623876f618033b",
+      "derivedFrom": "bg-10-02",
+      "originalSha256": "4c0968bceb5c9de3663116a1e54de1a5c4289c3432dad60e6738547c7fa8d7bc",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/10/10-02.webp",
+        "report": "assets/backgrounds/10/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/10/README.md",
+        "note": "圓頂木石建築、石路、坡地層疊及綠柱保留；左右小路與仰視樹冠、屋簷自然連續。"
+      }
+    },
+    {
+      "id": "bg-10-03-pano",
+      "type": "background-panorama",
+      "name": "落鱗谷・銀金河磨背崖・環景衍生",
+      "path": "assets/backgrounds/10/10-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 548762,
+      "sha256": "638294f62bc1c5235518bb100d9f112d353d1cef24772a110d186e9c4259fe24",
+      "derivedFrom": "bg-10-03",
+      "originalSha256": "c49ad3c6041f3c5f1a4efdb96f6e850c43c575d02123ac9f4eb1c64fbc37bf1d",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/10/10-03.webp",
+        "report": "assets/backgrounds/10/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/10/README.md",
+        "note": "多孔石柱、木架、石灰岩峽谷及礫石道路保留；側視延伸不同透視地形、仰視兩側峭壁及天空自然。"
       }
     }
   ],
