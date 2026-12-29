@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2126,
-      "fileCount": 3600,
-      "bytes": 358235095,
+      "logicalCount": 2127,
+      "fileCount": 3601,
+      "bytes": 358544703,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 27,
-      "residencePanoramaDerivedBytes": 8249700
+      "residencePanoramaDerivedFileCount": 28,
+      "residencePanoramaDerivedBytes": 8559308
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2265,
-      "fileCount": 3740,
-      "bytes": 402259377
+      "logicalCount": 2266,
+      "fileCount": 3741,
+      "bytes": 402568985
     }
   },
   "items": [
@@ -145089,6 +145089,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "暖木地板、金銅曲梁雨滴玻璃頂、茂密植栽、兩張奶白沙發與暖燈完整，側門及上方玻璃藤架連續，保留原住宅氛圍與豪華程度。"
+      }
+    },
+    {
+      "id": "residence-27-pano",
+      "type": "residence-panorama",
+      "name": "開飯前留一席・環景衍生",
+      "path": "assets/residences/27-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 309608,
+      "sha256": "2aaaf0e5688f9f78212fb85ab91b80d9cf24c61fbddac07c73f65777f05394d5",
+      "derivedFrom": "residence-27",
+      "originalSha256": "ff89bc6c0d0eb1ae066a2e29488bd22ae1b2e963b6941ac7d2edfe006488f28e",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/27.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "長餐桌綠桌巾、餐具花瓶、暖燈木椅、藤蔓木櫃、窗邊會客白椅與深綠帷幕保留，完整天花木樑及連續側牆。B為少許構圖及角密度差。"
       }
     }
   ],
