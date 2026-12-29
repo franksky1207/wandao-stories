@@ -28,7 +28,7 @@ function rememberedRandomCount(){
 }
 function rememberRandomCount(n){try{globalThis.localStorage?.setItem(randomCountKey,String(n));}catch{}}
 
-export async function createEffectWorkshop({container,repoBase,assetBase=repoBase.href}={}){
+export async function createEffectWorkshop({container,repoBase,assetBase=repoBase.href,isCurrent=()=>true}={}){
   const getJson=async p=>{const r=await fetch(new URL(p,repoBase));if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json();};
   const assetURL=p=>typeof p==='string'&&!/^(https?:|blob:|data:)/i.test(p)?new URL(p.replace(/^\/+/,''),assetBase.endsWith('/')?assetBase:assetBase+'/').href:p;
   const [manifest,academyIndex,iconIndex,battleIndex,soundIndex,musicIndex]=await Promise.all([
@@ -41,7 +41,8 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
   const coverage=prototypeCoverage(manifest);
   if(formal.some(p=>!coverage.get(p.id)?.complete))throw Error('正式特效配置未完整接線');
   const preferences=presentationPreferences(),initial=preferences.get();
-  const audio=createAudioEngine({musicIndex,soundIndex,assetURL,settings:{musicVolume:initial.music/100,sfxVolume:initial.sfx/100,muted:initial.muted}});
+  if(!isCurrent())return null;
+  const audio=createAudioEngine({ownerId:'effect-workshop',musicIndex,soundIndex,assetURL,settings:{musicVolume:initial.music/100,sfxVolume:initial.sfx/100,muted:initial.muted}});
   const assetGroups={};for(const a of battleIndex.assets)(assetGroups[a.type]??=[]).push(a);
   const defaultPlayer=assetGroups.player.find(a=>a.id==='battle-player-00-male')||assetGroups.player[0];
   const enemies=assetGroups.enemy;

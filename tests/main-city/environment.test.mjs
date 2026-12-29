@@ -83,3 +83,19 @@ assert.equal(retry.getStatus().track.position,3);
 retry.setPrefs({muted:true});assert.equal(retry.getStatus().track.musicVolume,0);assert(await retry.unlock());assert.equal(retry.getStatus().muted,true);
 await retry.dispose();
 console.log('首次啟動：預備索引不建立 context；未完成 resume 可由下一次手勢接管；不重播、不解除靜音。');
+
+// A different subsystem/global trusted release can resume the shared context
+// while a city-owned previous resume promise remains indefinitely pending.
+const {createSharedAudioManager}=await import('../../src/audio/shared-audio-manager.mjs');
+let releaseGesture=false,sharedResumes=0;
+const globalRecoveryContext={...fakeContext,state:'suspended',currentTime:0,resume(){
+ sharedResumes++;if(!releaseGesture)return new Promise(()=>{});this.state='running';return Promise.resolve();
+}};
+const recoveryManager=createSharedAudioManager({contextFactory:()=>globalRecoveryContext,gestureTarget:null,closeWhenIdle:true});
+const recoveredCity=new CityAudio({manager:recoveryManager,assetBase:'https://example.invalid/',fetcher:fakeFetcher});
+await recoveredCity.prepare();void recoveredCity.unlock();
+releaseGesture=true;assert(await recoveryManager.unlock());await flush();await flush();
+assert.equal(sharedResumes,2);assert.equal(recoveredCity.getStatus().unlocked,true);
+assert.equal(recoveredCity.getStatus().track.playing,true);assert.equal(recoveredCity.getStatus().metrics.trackStarts,1);
+await recoveredCity.dispose();assert.equal(recoveryManager.getStatus().activeOwners,0);
+console.log('共享 context 全域恢復：舊 City resume 永不resolve，獨立共用手勢恢復後仍僅一次開播。');
