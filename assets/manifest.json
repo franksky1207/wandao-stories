@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2120,
-      "fileCount": 3594,
-      "bytes": 356150683,
+      "logicalCount": 2121,
+      "fileCount": 3595,
+      "bytes": 356582959,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 21,
-      "residencePanoramaDerivedBytes": 6165288
+      "residencePanoramaDerivedFileCount": 22,
+      "residencePanoramaDerivedBytes": 6597564
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2259,
-      "fileCount": 3734,
-      "bytes": 400174965
+      "logicalCount": 2260,
+      "fileCount": 3735,
+      "bytes": 400607241
     }
   },
   "items": [
@@ -144891,6 +144891,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "深棕木作、斜梁、暖燈牆龕、棕沙發、淺色雕塑和地毯保留，左右與天花板連貫；寬角地毯略弧曲。"
+      }
+    },
+    {
+      "id": "residence-21-pano",
+      "type": "residence-panorama",
+      "name": "藤光午睡屋・環景衍生",
+      "path": "assets/residences/21-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 432276,
+      "sha256": "244dc0577039244f91eea9e3e9c36fa615bc3006f44d332cef8225f1d897603c",
+      "derivedFrom": "residence-21",
+      "originalSha256": "60a739226e3fd0c1ed8ec60ac67166398ee4ea2e69ae4fc7a6ddeae2824fe85a",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/21.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "藤竹格窗、吊籃燈、半牆分區、藤編沙發與茶桌、植物窗簾保留；兩側與竹梁茅頂連續自然。"
       }
     }
   ],
