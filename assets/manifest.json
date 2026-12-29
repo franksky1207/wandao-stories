@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 1988,
-      "fileCount": 3462,
-      "bytes": 295227793,
+      "logicalCount": 1991,
+      "fileCount": 3465,
+      "bytes": 296624873,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 9,
-      "panoramaDerivedBytes": 3960632
+      "panoramaDerivedFileCount": 12,
+      "panoramaDerivedBytes": 5357712
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2127,
-      "fileCount": 3602,
-      "bytes": 339252075
+      "logicalCount": 2130,
+      "fileCount": 3605,
+      "bytes": 340649155
     }
   },
   "items": [
@@ -140533,6 +140533,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/23/README.md",
         "note": "實看中心及五個硬角，白色弧頂屋群、近左蓮池與中間階梯多層橋廊保留，左90連池面/曲拱、右90沿屋側階下街、上60天空與梁頂自然連續。無黑邊或重複主地標；細節及透視較原圖稍不同，B可採。"
+      }
+    },
+    {
+      "id": "bg-35-01-pano",
+      "type": "background-panorama",
+      "name": "山在鼓掌・環景衍生",
+      "path": "assets/backgrounds/35/35-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 509110,
+      "sha256": "755a952a6cb125014eff3838488ba09f241bd824de9cc66914b92501904ace5b",
+      "derivedFrom": "bg-35-01",
+      "originalSha256": "633d81d521d8370d1dd10ffea72eeb1ba6feb01279a97ba1a60e6875cb00d2d8",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/35/35-01.webp",
+        "report": "assets/backgrounds/35/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/35/README.md",
+        "note": "原峽谷、岩片、河谷、草石前景保留，中心及左右仰角連續；新球面中心構圖近似非原方圖。"
+      }
+    },
+    {
+      "id": "bg-35-02-pano",
+      "type": "background-panorama",
+      "name": "下場城後台・環景衍生",
+      "path": "assets/backgrounds/35/35-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 364870,
+      "sha256": "bfabd3cd44c3c776e934f530a861d5706e77a8294701c3e41094bcf056482037",
+      "derivedFrom": "bg-35-02",
+      "originalSha256": "3a28c1e478ab83f56af223065674b1dca6322688cb1357f359fc4ac91b77b0ec",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/35/35-02.webp",
+        "report": "assets/backgrounds/35/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/35/README.md",
+        "note": "木棚架、朱柱、對面眼形窗與屋檐保留；廣角曲率較大但實際投影全域可用，無明顯裂縫。"
+      }
+    },
+    {
+      "id": "bg-35-03-pano",
+      "type": "background-panorama",
+      "name": "黑溪洗手灘・環景衍生",
+      "path": "assets/backgrounds/35/35-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 523100,
+      "sha256": "6f66f56f30314cec9a1f343298f96bef75339ffa7549565050c6699432e20db3",
+      "derivedFrom": "bg-35-03",
+      "originalSha256": "31e4521d5666fd37bf28b46074b1ae9e2310189bce6532f1543fa656a2c7c940",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/35/35-03.webp",
+        "report": "assets/backgrounds/35/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/35/README.md",
+        "note": "木橋、透明溪流、岩岸與林蔭同場景延續；仰視可見樹冠，前方中心構圖近似。"
       }
     }
   ],

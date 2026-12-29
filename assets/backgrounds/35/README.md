@@ -102,3 +102,15 @@ Create a truly new square 1:1 refined semi-realistic fantasy game environment pa
 第1次（first，UTC 2026-12-26T00:47:36+00:00 → 2026-12-26T00:49:39+00:00）：
 
 > Edit/reconstruct supplied original square refined semi-realistic fantasy RPG background with a materially different near-modern theater-workshop vernacular, preserving this exact side-on working-courtyard camera and atmosphere, not a generic street. Foreground left enormous three horizontal EMPTY rigid loading shelves, physically useful platforms with real firmly grounded corner supports, cross X braces and repaired pinned joints on stone foundations; camera shows shelf back and side, preserve X braces and real shelves. Overhead and two close columns enclose open side corridor; across broad clear EMPTY flagstone courtyard, true back-of-house workrooms with real tall loading double door and small walk-in door, tiger-eye shaped ventilation window, and far right genuine deep masonry passage reveals town street/green mountain to side. New construction must not read East Asian wood tiled eaves: light laminated planar-beam workshop canopy with diagonal web truss and wide flat shallow roof planes, pale sand-colored fiber-composite panels, soft dark petrol and muted rust support accents, large geometric modern recessed flush wood doors, thin casement framed windows, one distinctive tiger-eye window constructed as a folded oval faceted ventilator; distant roofscape with staggered standing-seam shallow roof and modern work-shed glass/wood fiber panels. Ground plane tactile not concrete factory; warm late afternoon sun across open court and cool shaded foreground, a few autumn leaves, keep settled inhabited but unpopulated stage-workers' life. No East Asian roof-curves, pagoda, ornate classical arches, factory machinery/steampunk gears, movable scenery/props/crates, fixed people, activity stage, curtains, lettering or UI. Preserve real circulation, same composition, foreground ratio and function, exquisite hand-painted warm stone material and atmospheric depth. Native 1:1 square.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|山在鼓掌|[35-01-pano.webp](35-01-pano.webp)|1|1774×887|509,110|B|原峽谷、岩片、河谷、草石前景保留，中心及左右仰角連續；新球面中心構圖近似非原方圖。|
+|下場城後台|[35-02-pano.webp](35-02-pano.webp)|1|1774×887|364,870|B|木棚架、朱柱、對面眼形窗與屋檐保留；廣角曲率較大但實際投影全域可用，無明顯裂縫。|
+|黑溪洗手灘|[35-03-pano.webp](35-03-pano.webp)|1|1774×887|523,100|B|木橋、透明溪流、岩岸與林蔭同場景延續；仰視可見樹冠，前方中心構圖近似。|
+
+本院3張採用，實際生圖3次（其中補生0），衍生容量1,397,080 bytes。等待全校統一外審及使用者實玩。
