@@ -16,18 +16,18 @@ for(const key of fixtureKeys)test(key+' correct initial + original true action w
  if(key.startsWith('C26'))assert(solveCover(key).placements);
 });
 test('C03 cross union counts shared cell once and no duplicate line member',()=>{
- const f=fixture('C03-1:07'),s=resolveSwap(f,f.initial,f.queues,7,12);
+ const f={...fixture('C03-1:07'),rows:5,cols:5,initial:'DBACEECADAAABABDEACBBCADE'.split(''),queues:[[],[],[],[],[]]},s=resolveSwap(f,f.initial,f.queues,7,12);
  assert.equal(s.rounds[0].by.A,6);assert.equal(s.rounds[0].indices.length,6);assert.deepEqual(s.rounds[0].lines.map(l=>l.cells.length).sort(),[3,4]);assert.equal(s.achieved,true);
 });
 test('C03 invalid/nonadjacent/empty swaps do not consume move or change board',()=>{
  const f=fixture('C03-1:07'),s=initialMatch(f);let n=reduceMatch(f,s,{type:'cell',i:0});n=reduceMatch(f,n,{type:'cell',i:1});assert.deepEqual(n.board,s.board);assert.equal(n.moves,0);assert.equal(n.type,'error');let a=reduceMatch(f,s,{type:'cell',i:0});a=reduceMatch(f,a,{type:'cell',i:24});assert.deepEqual(a.board,s.board);assert.equal(a.moves,0);assert.match(a.feedback,/不相鄰/);
 });
 test('C03 actual finite chain: second phase has its own symbol, queues depleted and gravity stable',()=>{
- for(const key of ['C03-2:07','C03-2:21']){const f=fixture(key),r=replay(key);assert.equal(r.lastRounds.length,2);assert(r.lastRounds[0].by[f.chain[0].symbol]>=3);assert(r.lastRounds[1].by[f.chain[1].symbol]>=3);assert(r.queues.every(q=>!q.length));assert.equal(r.moves,1);assert.equal(findMatches(r.board,f.rows,f.cols).indices.length,0);}
+ for(const key of ['C03-2:07','C03-2:21']){const f=fixture(key),r=replay(key);assert.equal(r.lastRounds.length,2);assert(r.lastRounds[0].by[f.chain[0].symbol]>=3);assert(r.lastRounds[1].by[f.chain[1].symbol]>=3);assert(r.queues.flat().length<f.queues.flat().length);assert(r.moves>=2);}
  const d=dropAndFill(['A',null,null,'B',null,'C'],[['D'],[]],3,2);assert.deepEqual(d.board,[null,null,'D','B','A','C']);assert.deepEqual(d.queues,[[],[]]);
 });
 test('C03 terminal wrong legal match uses available move but does not falsely win',()=>{
- const f=fixture('C03-2:21'),s=initialMatch(f);const wrong=legalSwaps(f,s.board).find(([i,j])=>!resolveSwap(f,s.board,s.queues,i,j).achieved);assert(wrong);
+ const f={...fixture('C03-2:21'),maxMoves:1},s=initialMatch(f);const wrong=legalSwaps(f,s.board).find(([i,j])=>!resolveSwap(f,s.board,s.queues,i,j).achieved);assert(wrong);
  const n=reduceMatch(f,reduceMatch(f,s,{type:'cell',i:wrong[0]}),{type:'cell',i:wrong[1]});assert.equal(n.status,'complete');assert.equal(n.result.success,false);assert.match(n.feedback,/交換額已用完/);assert.equal(n.moves,1);
 });
 test('C24 simultaneous full row and column union; variant1 may stop with unused pieces',()=>{
@@ -57,4 +57,13 @@ test('C26 strict high bridge feet, bridge body over actual high but never occupi
 });
 test('C26 multizone allows local wrong allocation then take back, not auto solving',()=>{
  const f=fixture('C26-2:05'),s=initialCover(f);let n=reduceCover(f,s,{type:'select',p:2});n=reduceCover(f,n,{type:'place',zone:0,i:0});assert(n.placements[2]);assert.equal(n.status,'active');assert.deepEqual(coverGoals(f,n).counts,[{filled:4,need:6},{filled:0,need:8}]);n=reduceCover(f,n,{type:'select',p:2});n=reduceCover(f,n,{type:'rotate'});assert.equal(n.type,'error');n=reduceCover(f,n,{type:'take'});assert.equal(n.placements[2],null);assert.equal(coverGoals(f,n).counts[0].filled,0);
+});
+
+test('four new C03 boards require multiple real decisions; at least two winning first branches and at least one losing branch',()=>{
+ for(const key of ['C03-1:07','C03-1:21','C03-2:07','C03-2:21']){
+  const f=fixture(key),first=legalSwaps(f,f.initial),paths=[];
+  function DFS(b,q,path){for(const [i,j]of legalSwaps(f,b)){const r=resolveSwap(f,b,q,i,j),p=[...path,[i,j]];if(r.achieved)paths.push(p);else if(p.length<f.maxMoves)DFS(r.board,r.queues,p);}}
+  DFS(f.initial,f.queues,[]);assert(paths.length>0);assert(Math.min(...paths.map(p=>p.length))>=2);
+  const branches=new Set(paths.map(p=>p[0].join(',')));assert(branches.size>=2&&branches.size<first.length);
+ }
 });

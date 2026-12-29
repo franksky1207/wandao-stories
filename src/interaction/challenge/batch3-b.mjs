@@ -10,10 +10,10 @@ const coordsToIndices=(cells,w)=>cells.map(([r,c])=>r*w+c);
 const defs={S:[[0,0]],H2:[[0,0],[0,1]],H3:[[0,0],[0,1],[0,2]],H4:[[0,0],[0,1],[0,2],[0,3]],H6:range(6).map(c=>[0,c]),V2:[[0,0],[1,0]],V4:range(4).map(r=>[r,0]),O:[[0,0],[0,1],[1,0],[1,1]],L:[[0,0],[1,0],[1,1]]};
 const shapes=names=>names.map(type=>({shape:defs[type],type}));
 const M={
- 'C03-1:07':{rows:5,cols:5,initial:parse(['DBACE','ECADA','AABAB','DEACB','BCADE']),queues:[[],[],[],[],[]],maxMoves:2,target:'A',quota:6,needCross:true,symbols:{A:'水珠',B:'冰霰',C:'薄霧',D:'雲片',E:'風紋'},label:'氣象學院｜兩股水痕相遇',context:'收集氣象樣品盤的水珠，橫直交會同一顆只計一次。不是控制真實天氣。',style:'weather'},
- 'C03-1:21':{rows:5,cols:5,initial:parse(['BCABC','CBACB','AABAA','BCABC','CBACB']),queues:[[],[],[],[],[]],maxMoves:1,target:'A',quota:7,needCross:true,symbols:{A:'赤晶',B:'青礦',C:'金晶'},label:'破壺城｜長簷兩排礦樣',context:'同一拍收集七枚赤晶；取現有礦樣，不會憑空合成材料。',style:'alchemy'},
- 'C03-2:07':{rows:4,cols:4,initial:parse(['DBAC','ABBD','BACA','CDAC']),queues:[[],['A','A','A'],[],[]],maxMoves:2,chain:[{symbol:'B',quota:3},{symbol:'A',quota:3}],symbols:{A:'清水滴',B:'冷冰霰',C:'霧珠',D:'雲片'},label:'氣象學院｜冰霰落後水滴接力',context:'第2欄存有三枚固定清水滴，讓消掉的冷冰霰騰出連鎖空位。',style:'weather'},
- 'C03-2:21':{rows:3,cols:3,initial:parse(['ABA','BAB','CBC']),queues:[['C'],['C'],['C']],maxMoves:1,chain:[{symbol:'A',quota:3},{symbol:'C',quota:3}],symbols:{A:'赤晶',B:'青礦',C:'金晶'},label:'破壺城｜僅剩三枚金晶',context:'三欄僅各一枚金晶補件；先消赤晶，落下的金晶要接成新一拍。',style:'alchemy'}
+ 'C03-1:07':{rows:6,cols:6,initial:parse(["CBAABD", "BABBDB", "AAEBAC", "ADEDBD", "DEAECE", "ACDDAD"]),queues:[[], [], [], [], [], []],maxMoves:3,target:'A',quota:6,needCross:true,symbols:{A:'水珠',B:'冰霰',C:'薄霧',D:'雲片',E:'風紋'},label:'氣象學院｜兩股水痕相遇',context:'收集氣象樣品盤的水珠；橫直交會同一顆只計一次。三次交換內須安排前置消除。',style:'weather'},
+ 'C03-1:21':{rows:6,cols:6,initial:parse(["CACBCA", "BCCABB", "CCBACB", "CACBBA", "AABAAC", "ABABBC"]),queues:[[], [], [], [], [], []],maxMoves:3,target:'A',quota:7,needCross:true,symbols:{A:'赤晶',B:'青礦',C:'金晶'},label:'破壺城｜長簷赤晶交會',context:'三次交換內須安排前置消除，同一拍收集七枚赤晶；取現有礦樣，不會憑空合成材料。',style:'alchemy'},
+ 'C03-2:07':{rows:6,cols:6,initial:parse(["DCBDAB", "ABBADC", "ABDADD", "DCBDBA", "CCBACB", "BDCBCC"]),queues:[["B", "B", "C", "B"], ["C", "D", "B", "D"], ["C", "B", "B"], ["D", "A", "D", "D"], ["C", "D", "A"], ["D", "D", "B"]],maxMoves:3,chain:[{symbol:'B',quota:3},{symbol:'A',quota:3}],symbols:{A:'清水滴',B:'冷冰霰',C:'霧珠',D:'雲片'},label:'氣象學院｜冰霰落後水滴接力',context:'各欄固定補件依實際欄頭次序落入；先創造合適局勢，再讓冷冰霰與清水滴在同一手連鎖。',style:'weather'},
+ 'C03-2:21':{rows:6,cols:6,initial:parse(["ABBABB", "ABBACB", "BCCBCC", "ABABBA", "BAACAA", "ACBBAB"]),queues:[["B", "B", "C", "C"], ["C", "A", "A"], ["B", "A", "C", "C"], ["B", "B", "B", "B"], ["C", "A", "B"], ["B", "C"]],maxMoves:3,chain:[{symbol:'A',quota:3},{symbol:'C',quota:3}],symbols:{A:'赤晶',B:'青礦',C:'金晶'},label:'破壺城｜赤晶與金晶接力',context:'以本盤固定礦樣安排連鎖；先消赤晶，下一拍消金晶。補件不會隨機改變。',style:'alchemy'}
 };
 const P={
  'C24-1:04':{cols:5,rows:5,initial:[0,1,2,5,6,7],groups:[shapes(['H2','H2','V2']),shapes(['H4','S','L'])],quota:3,label:'空間學院｜替大衣櫃空出三條路',context:'標本模型盤上，滿整列或欄的格片會一起清出。這是展示模型，不任意改變真實空間。',style:'space',piece:'模型片'},
@@ -172,11 +172,11 @@ const guide=(key)=>{
  const f=fixture(key),family=key.slice(0,3);
  if(family==='C03'){
   const goal=f.chain?'同一次交換後連續兩拍：第一拍至少消 '+f.chain[0].quota+' 枚'+f.symbols[f.chain[0].symbol]+'，第二拍至少消 '+f.chain[1].quota+' 枚'+f.symbols[f.chain[1].symbol]+'。':'在同一拍消除至少 '+f.quota+' 枚'+f.symbols[f.target]+'，而且其中有橫、直真正交會的同符長線。';
-  return {goal,controls:'點選兩個上下或左右相鄰物件交換；排成至少3個相同符號連線才算有效交換。不符合會復原。一拍是同時消除一次；掉下來再連成線，就算下一拍。',success:goal.replace(/。$/,'')+'；最多 '+f.maxMoves+' 次有效交換。',failure:'沒有匹配的交換不計額。交換額耗盡，或無任何合法交換而還沒達標，才算失敗；可免費同盤重試。',rules:[f.context,'同一拍所有相同符號的橫直三連以上一起消除；兩線共享的那格只算一次。消除後每欄向底部落下，仍有固定補件才從低處空格依序補；補件用完空格保留。',f.chain?'落定後再檢查下一拍，兩拍須來自同一次交換。各欄的固定供應就在盤下公開，不能隨機補件。':'橫直同色線要至少有一格實際交會；這題沒有補件，留意有效交換額。'],demo:'例：A、A、B、A 同列，若能交換其中的 B 讓三個以上 A 相連才算有效手；橫線3、直線3共享一格時共消5枚，而非6枚。',hint:f.chain?'看盤下每欄等待補入的符號。想想哪一欄先消掉，落下和補件後可能接成另一條線。':'盤面找橫線和直線差一枚的交會處。只看顏色不夠，符號相同才算，交會格不會重複計數。'};
+  return {goal,controls:'點選兩個上下或左右相鄰物件交換；排成至少3個相同符號連線才算有效交換。不符合會復原。一拍是同時消除一次；掉下來再連成線，就算下一拍。',success:goal.replace(/。$/,'')+'；最多 '+f.maxMoves+' 次有效交換。',failure:'沒有匹配的交換不計額。交換額耗盡，或無任何合法交換而還沒達標，才算失敗；可免費同盤重試。',rules:[f.context,'同一拍所有相同符號的橫直三連以上一起消除；兩線共享的那格只算一次。消除後每欄向底部落下，仍有固定補件才從低處空格依序補；補件用完空格保留。',f.chain?'落定後再檢查下一拍，兩拍須來自同一次交換。各欄的固定供應就在盤面上方公開，不能隨機補件。':'橫直同色線要至少有一格實際交會；這題沒有補件，留意有效交換額。'],demo:'例：A、A、B、A 同列，若能交換其中的 B 讓三個以上 A 相連才算有效手；橫線3、直線3共享一格時共消5枚，而非6枚。',hint:f.chain?'看盤面欄頭等待補入的圖示。想想哪一欄先消掉，落下和補件後可能接成另一條線。':'盤面找橫線和直線差一枚的交會處。只看顏色不夠，符號相同才算，交會格不會重複計數。'};
  }
  if(family==='C24'){
   const requirements=f.requirements?.map((r,i)=>'第'+(i+1)+'組：'+(r.pair?'同一手清第'+(r.pair[0]+1)+'橫列和第'+(r.pair[1]+1)+'直欄':(r.rowsMin?'清至少 '+r.rowsMin+' 橫列':'')+(r.colsMin?'清至少 '+r.colsMin+' 直欄':''))).join('；');
-  return {goal:f.quota?'使用有限'+f.piece+'累計清掉 '+f.quota+' 條橫／直滿線。':requirements+'，所有拼片全用。',controls:'先選托盤的拼片，再點盤面要放它外框左上角的位置。拼片方向固定、只能填空格。',success:f.quota?'任何合法次序累計 '+f.quota+' 條線即通關，可提前收，不必用完餘件。':requirements+'；各組所有片均須合法放完。',failure:'沒有合法落點、有限拼片全用仍沒達標，或指定輪的拼片用完且該輪條件未達，會失敗。可以免費重試同一盤，無倒數或額外步額。',rules:[f.context,'每次放片後，先找全盤所有滿的橫列及直欄，再同時清掉。橫直都滿算兩條，但交會的格只清一次。每組片用完才給下一組，原盤保留。','拼片不可旋轉。放置越界或重疊不計手，不扣片。'],demo:'例如一橫列和一直欄都在交會格差一格，放入最後一格後兩條線同時清除。',hint:'觀察缺洞形狀，先留能擺大拼片的區域；前一輪留下的拼片也可幫助下一輪。'+(f.requirements?'每組的指定方向不同，不要只盯著已經達成的線數。':'清滿一線能騰出空間，但不要把所有空地切成小碎格。')};
+  return {goal:f.quota?'使用有限'+f.piece+'累計清掉 '+f.quota+' 條橫／直滿線。':requirements+'，所有拼片全用。',controls:'先選托盤的拼片，再點盤面要放它外框左上角的位置。拼片方向固定、只能填空格。',success:f.quota?'任何合法次序累計 '+f.quota+' 條線即通關，可提前收，不必用完餘件。':requirements+'；各組所有片均須合法放完。',failure:'沒有合法落點、有限拼片全用仍沒達標，或指定輪的拼片用完且該輪條件未達，會失敗。可以免費重試同一盤，無倒數或額外步額。',rules:[f.context,'每次放片後，先找全盤所有滿的橫列及直欄，再同時清掉。橫直都滿算兩條，但交會的格只清一次。每組片用完才給下一組，原盤保留。未來組拼片在托盤下方公開。','拼片不可旋轉。放置越界或重疊不計手，不扣片。'],demo:'例如一橫列和一直欄都在交會格差一格，放入最後一格後兩條線同時清除。',hint:'觀察缺洞形狀，先留能擺大拼片的區域；前一輪留下的拼片也可幫助下一輪。'+(f.requirements?'每組的指定方向不同，不要只盯著已經達成的線數。':'清滿一線能騰出空間，但不要把所有空地切成小碎格。')};
  }
  const total=f.regions.reduce((t,r)=>t+r.rows*r.cols-r.holes.length,0),multi=f.regions.length>1,bridge=f.pieces.some(p=>p.air.length);
  return {goal:'將全部有限'+f.piece+'恰好填滿'+(multi?'兩個分離的區域':'有效框')+'的 '+total+' 格。洞與禁區要留空。'+(bridge?'跨橋片兩腳著地、拱身要跨凸高光。':''),controls:'點選拼片，按「轉90°」選方向，再點它外框左上角要放的位置。已放片可選後按「取回本片」重放。',success:'每個能填的格子都填滿，沒有拼片重疊或壓進禁區，全部拼片都已放好。'+(multi?'單片不可跨框。':'')+(bridge?'橋身只跨高光障礙，不占它底下的格。':''),failure:'沒有倒數、步數限制、永久失敗；重疊、出界或禁區放置會拒絕。可取回已放片反覆調整、免費重試。',rules:[f.context,'所有片可四向旋轉，但不可鏡射翻面。以拼片最小外框左上角作為落點，即使外框左上角本身不著地也可點。',multi?'各區大小不同，任一片可嘗試任一區；只要當下合法便能放，不會由系統替玩家猜正確分配。':'洞不算需要填滿的格。'],demo:'例如 L 形三格片，左上定位框只有三格實體；缺的第四格不占盤面。',hint:multi?'先比較兩區還缺多少格與未用片的格數、形狀；不必照固定次序，自由調整組合。':bridge?'注意橋身與兩腳不是同一塊著地面，凸高光本身不能被填掉；先確認周圍是否留有足夠的腳位。':'看看邊角與狹窄缺口，較大的片通常需要連續空位；如果剩下的形狀不合，可以取回前片再轉向。'};
@@ -200,6 +200,8 @@ const CSS=`
 @media(max-width:650px){.b3b{padding:.45rem}.b3b .b3b-play{grid-template-columns:minmax(0,1fr)}.b3b .b3b-tray{grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:.25rem}.b3b .b3b-piece{min-height:66px}.b3b .b3b-board{width:min(100%,365px)}.b3b .b3b-regions{flex-wrap:nowrap}.b3b .b3b-region .b3b-board{max-width:100%}}
 @media(orientation:landscape) and (max-height:550px){.b3b .b3b-board{max-width:min(405px,calc(100vh - 86px))}.b3b .b3b-region{max-width:calc((100vh - 86px) * .72)}.b3b .b3b-play:not(.match){grid-template-columns:minmax(0,1fr) minmax(122px,165px)}.b3b .b3b-tray{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:425px) and (orientation:portrait){.b3b .b3b-board{gap:2px;padding:4px;width:min(100%,318px)}.b3b .b3b-cell{border-radius:5px}.b3b .b3b-legend{font-size:.72rem}.b3b .symbol-id{font-size:.57rem}.b3b .b3b-tray{grid-template-columns:repeat(auto-fit,minmax(55px,1fr));gap:.17rem}.b3b .b3b-mini{--miniSize:10px}}
+.b3b .b3b-match-wrap{min-width:0;width:100%}.b3b .b3b-queuehead{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;width:min(100%,405px);padding:0 6px;margin:auto;box-sizing:border-box}.b3b .b3b-queue-caption{grid-column:1/-1;text-align:center;font-size:.76rem;margin:2px 0;color:#f7e4ae}.b3b .b3b-queuecol{min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;background:#142438;border-radius:5px;color:#e4eefa;padding:2px}.b3b .b3b-queuecol small{font-size:.63rem;white-space:nowrap}.b3b .b3b-queuetoken{display:flex;align-items:center;justify-content:center;gap:1px;width:100%;height:24px}.b3b .b3b-queuetoken .gem-svg{width:20px;height:20px}.b3b .b3b-future{border-top:1px solid #7896ae77;margin-top:8px;padding-top:5px}.b3b .b3b-futurerow{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:4px 0}.b3b .b3b-futurerow strong{width:100%;font-size:.74rem}.b3b .b3b-futurepiece{font-size:.7rem;text-align:center;background:#203245;border-radius:4px;padding:2px 4px}.b3b .b3b-futurepiece .b3b-mini{--miniSize:8px!important}
+@media(max-width:650px){.b3b .b3b-queuehead{width:min(100%,365px)}}@media(max-width:425px) and (orientation:portrait){.b3b .b3b-queuehead{width:min(100%,318px);gap:2px;padding:0 5px}}@media(orientation:landscape) and (max-height:550px){.b3b .b3b-queuehead{max-width:min(405px,calc(100vh - 86px))}.b3b .b3b-queuetoken{height:19px}.b3b .b3b-queuetoken .gem-svg{height:16px;width:16px}}
 @media(prefers-reduced-motion:reduce){.b3b .b3b-cell{animation:none!important}}
 `;
 function gem(symbol,style){
@@ -222,11 +224,14 @@ function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=
  const summary=el('div','b3b-summary'),play=el('div','b3b-play'+(match?' match':'')),boards=match||lines?[boardElement(f.rows,f.cols)]:f.regions.map((r,z)=>boardElement(r.rows,r.cols,z));
  const controls=el('div','b3b-desk'),tray=el('div','b3b-tray'),side=el('div','b3b-side');side.append(el('h4','','拼片托盤'),tray);
  if(cover){controls.append(btn('轉90°',{action:'rotate'}),btn('取回本片',{action:'take'}));side.append(controls);}
+ const queueHead=el('div','b3b-queuehead'),future=el('div','b3b-future');
+ if(match){queueHead.style.setProperty('--cols',f.cols);queueHead.setAttribute('aria-label','各欄固定補件順序');}
+ if(lines)side.append(future);
  const retry=btn('免費重試',{action:'reset'});retry.className='b3b-reset';
  const info=el('div','b3b-text'),events=el('div','b3b-events'),note=el('div','b3b-feedback');note.setAttribute('aria-live','polite');note.setAttribute('role','status');
  if(cover){const wrapper=el('div','b3b-regions');boards.forEach((b,i)=>{const r=el('div','b3b-region');r.style.setProperty('--region-w',(f.regions[i].cols*65)+'px');if(boards.length>1)r.append(el('h4','',i===0?'左區':'右區'));r.append(b.b);wrapper.append(r);});play.append(wrapper,side);}
  else if(lines)play.append(boards[0].b,side);
- else play.append(boards[0].b);
+ else {const wrap=el('div','b3b-match-wrap');wrap.append(queueHead,boards[0].b);play.append(wrap);}
  if(match)host.append(summary,play,info,note,events,retry);
  else host.append(summary,play,info,note,events,retry);
  container.append(host);let announced=false,lastMove=0;
@@ -241,9 +246,14 @@ function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=
    b.setAttribute('aria-label',spot(i,f.cols)+'：'+(v?f.symbols[v]+' '+v:'空格')+(s.selected===i?'（已選）':''));b.setAttribute('aria-pressed',String(s.selected===i));b.disabled=s.paused||s.status==='complete';
   });
   const legend=el('div','b3b-legend');Object.keys(f.symbols).forEach(v=>{const item=el('span','',glyphs[v]+' '+v+' '+f.symbols[v]);item.style.color=ca(v);legend.append(item);});
-  const queues=el('div','b3b-queues');if(f.queues.some(q=>q.length)){s.queues.forEach((q,i)=>queues.append(el('span','', '第'+(i+1)+'欄：'+(q.length?q.join('→'):'無'))));}
-  else queues.append(el('span','','本盤沒有補件。'));
-  info.replaceChildren(legend,queues);events.replaceChildren();
+  queueHead.replaceChildren();
+  if(f.queues.some(q=>q.length)){
+   queueHead.append(el('p','b3b-queue-caption','固定補件：由上往下依序，先補低處空格'));
+   s.queues.forEach((q,i)=>{const col=el('div','b3b-queuecol');col.setAttribute('aria-label','第'+(i+1)+'欄：'+(q.length?q.map(v=>f.symbols[v]).join('、'):'無補件'));col.append(el('small','','第'+(i+1)+'欄'));
+    q.forEach((v,j)=>{const token=el('span','b3b-queuetoken');token.innerHTML=gem(v,f.style);token.append(el('small','',String(j+1)+'・'+v));token.title=f.symbols[v];col.append(token);});
+    if(!q.length)col.append(el('small','','無'));queueHead.append(col);});
+  }else queueHead.append(el('p','b3b-queue-caption','本盤沒有補件，消除留下空格。'));
+  info.replaceChildren(legend);events.replaceChildren();
   if(s.lastRounds.length){events.append(el('strong','','上次交換的真實消除紀錄'));const row=el('div','b3b-rounds');
    s.lastRounds.forEach((r,i)=>{const card=el('div','b3b-round');card.append(el('strong','','第'+(i+1)+'拍／'+r.indices.length+'枚'));
     const grid=el('div','b3b-round-grid');grid.style.setProperty('--cols',f.cols);r.before.forEach((v,p)=>grid.append(el('span',r.indices.includes(p)?'removed':'',v??'·')));
@@ -263,6 +273,10 @@ function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=
   tray.replaceChildren();group.forEach((p,i)=>{
    const used=s.used.includes(i),b=btn('',{piece:String(i)});b.className='b3b-piece'+(s.selected===i&&!used?' active':'')+(used?' used':'');b.append(mini(p.shape,[],colors[i]),el('span','',String.fromCharCode(65+i)+'・'+p.shape.length+'格'+(used?' ✓':'')));b.setAttribute('aria-label','拼片 '+String.fromCharCode(65+i)+' '+p.shape.length+'格'+(used?'已使用':'可選'));b.setAttribute('aria-pressed',String(s.selected===i));b.disabled=s.paused||s.status==='complete';tray.append(b);
   });
+  future.replaceChildren();
+  if(s.group+1<f.groups.length){future.append(el('h4','','後續固定拼片（不可提前使用）'));
+   f.groups.slice(s.group+1).forEach((group,j)=>{const row=el('div','b3b-futurerow');row.append(el('strong','','第 '+(s.group+j+2)+' 組'));group.forEach((p,i)=>{const card=el('div','b3b-futurepiece');card.append(mini(p.shape,[],colors[i]),el('small','',p.shape.length+'格'));row.append(card);});future.append(row);});
+  }else future.append(el('small','','沒有後續組'));
   info.textContent='目前選擇：拼片 '+String.fromCharCode(65+s.selected)+'。小卡雙框標出外框左上角，點盤面放置；滑鼠移至格內可先看落點外框。'+(rq?'本輪：'+reqText(rq)+'；已清 '+s.roundRows+' 橫、'+s.roundCols+' 直。':'每組用完才補下一組；達目標可提前收。');
   events.replaceChildren();if(s.lastClear.cells.length)events.append(el('p','','上手同拍清除：'+s.lastClear.horizontal.map(i=>'第'+(i+1)+'橫列').concat(s.lastClear.vertical.map(i=>'第'+(i+1)+'直欄')).join('、')+'，共 '+s.lastClear.cells.length+' 格（交會格只算一次）。'));
   if(s.roundHistory.length)events.append(el('p','','已結束輪次：'+s.roundHistory.map((x,i)=>'第'+(i+1)+'組 '+x.rows+'橫/'+x.cols+'直').join('；')));

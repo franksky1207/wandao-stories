@@ -1,7 +1,7 @@
 /** M11 offline. Direct historical legal witnesses and bounded exact-cover search. Never imported by runtime. */
 import {fixtureKeys,fixture,makePrototype,initialCover,checkCoverPlacement,coverGoals,rotatePiece,reduceCover} from '../../src/interaction/challenge/batch3-b.mjs';
 const matchPairs={
- 'C03-1:07':[[7,12]],'C03-1:21':[[7,12]],'C03-2:07':[[9,8]],'C03-2:21':[[1,4]]
+ 'C03-1:07':[[21,22],[25,26],[18,19]],'C03-1:21':[[19,20],[22,23],[21,27]],'C03-2:07':[[1,2],[21,22]],'C03-2:21':[[6,12],[27,28]]
 };
 const lineMoves={
  'C24-1:04':[[0,3],[1,8],[2,15],[0,16]],
