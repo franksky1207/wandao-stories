@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2130,
-      "fileCount": 3604,
-      "bytes": 359453743,
+      "logicalCount": 2131,
+      "fileCount": 3605,
+      "bytes": 359864359,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 31,
-      "residencePanoramaDerivedBytes": 9468348
+      "residencePanoramaDerivedFileCount": 32,
+      "residencePanoramaDerivedBytes": 9878964
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2269,
-      "fileCount": 3744,
-      "bytes": 403478025
+      "logicalCount": 2270,
+      "fileCount": 3745,
+      "bytes": 403888641
     }
   },
   "items": [
@@ -145221,6 +145221,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "天然暖灰岩洞、白晶簇、深木構柱與書房拱閣、米白沙發、暖紙燈、暗木地板皆保留。左右晶洞及暖燈空間延伸自然，仰視岩層完整；B為構圖與角密度細差。"
+      }
+    },
+    {
+      "id": "residence-31-pano",
+      "type": "residence-panorama",
+      "name": "長瀑懸庭・環景衍生",
+      "path": "assets/residences/31-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 410616,
+      "sha256": "ec409b85c350a75ec638615af4c68ff82929d9300c6436b9625ea12101186bea",
+      "derivedFrom": "residence-31",
+      "originalSha256": "d08ecae3fd2e7c0023279bdd6d7ad2debbe9b918b148bc52e814e8fcec280242",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/31.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "巨瀑崖壁、層疊淺木房間、暖窗格燈和白花苔石、兩組米色木沙發、廣石地面原豪華度保持；中心視覺擇128°/4/-8°保留瀑布，前側沙發轉右30°可見，仰視木梁自然。"
       }
     }
   ],
