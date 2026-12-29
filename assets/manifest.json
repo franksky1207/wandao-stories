@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 1985,
-      "fileCount": 3459,
-      "bytes": 293913129,
+      "logicalCount": 1988,
+      "fileCount": 3462,
+      "bytes": 295227793,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 6,
-      "panoramaDerivedBytes": 2645968
+      "panoramaDerivedFileCount": 9,
+      "panoramaDerivedBytes": 3960632
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2124,
-      "fileCount": 3599,
-      "bytes": 337937411
+      "logicalCount": 2127,
+      "fileCount": 3602,
+      "bytes": 339252075
     }
   },
   "items": [
@@ -140434,6 +140434,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/02/README.md",
         "note": "晶石懸崖、紫暮天空及層谷延伸；仰視天空連續，原崖與地坪細節改寫屬輕微限制。"
+      }
+    },
+    {
+      "id": "bg-23-01-pano",
+      "type": "background-panorama",
+      "name": "曬房間的地方・環景衍生",
+      "path": "assets/backgrounds/23/23-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 426762,
+      "sha256": "71cbcee2108c82da4e45288685bee53155197b8f7b25f15378c7691896fbdeac",
+      "derivedFrom": "bg-23-01",
+      "originalSha256": "30583589029cd3576779669366d71002dadb4bddad38323815bf8470b238f104",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/23/23-01.webp",
+        "report": "assets/backgrounds/23/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/23/README.md",
+        "note": "實看中心、左右90、仰60及兩組合角。半透明拱窗布幔、木支架、原石盆和紅土山坡均保留，側面不同支架排列與自然山地；四角完整、無硬接縫或文字人物。中央構圖較廣及遠景細節較軟，B可採。"
+      }
+    },
+    {
+      "id": "bg-23-02-pano",
+      "type": "background-panorama",
+      "name": "百院借簷・環景衍生",
+      "path": "assets/backgrounds/23/23-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 399666,
+      "sha256": "3ef1adb0a08357a86bb732dbb545fd65b2e5115d23843786a3a7a5dc2602e619",
+      "derivedFrom": "bg-23-02",
+      "originalSha256": "443264ac4d167589a2bca212f01bc1d613034ccde9d51ba6bab07b7b6d5a5687",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/23/23-02.webp",
+        "report": "assets/backgrounds/23/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/23/README.md",
+        "note": "實看中心及五個硬角，紅色連拱頂、天空狹槽、灰柱、左店屋及右階梯保留，左右轉向各自走廊相異，聯合仰角梁弧連續無黑角。廣角較原方圖稍柔軟及中立柱距微變，B可採。"
+      }
+    },
+    {
+      "id": "bg-23-03-pano",
+      "type": "background-panorama",
+      "name": "蓮池在屋頂・環景衍生",
+      "path": "assets/backgrounds/23/23-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 488236,
+      "sha256": "a362fa3e9a50c72775db4f8e51ae32ae495777e09b15e0a410f319c3da32ecb1",
+      "derivedFrom": "bg-23-03",
+      "originalSha256": "1bf60f5c4ecf64229f6fbe2ca1e52d59b912444c0ae9c9f903aa86f5efb1ef0f",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/23/23-03.webp",
+        "report": "assets/backgrounds/23/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/23/README.md",
+        "note": "實看中心及五個硬角，白色弧頂屋群、近左蓮池與中間階梯多層橋廊保留，左90連池面/曲拱、右90沿屋側階下街、上60天空與梁頂自然連續。無黑邊或重複主地標；細節及透視較原圖稍不同，B可採。"
       }
     }
   ],

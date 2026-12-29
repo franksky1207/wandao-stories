@@ -113,3 +113,15 @@ Use case: stylized-concept. One native square 1:1 PNG fantasy RPG environment pa
 第1次（first，UTC 2026-12-26T00:51:49+00:00 → 2026-12-26T00:53:27+00:00）：
 
 > Use case: precise-object-edit. Refined semi-realistic hand-painted premium fantasy RPG environment art. Use provided original image as edit target. Preserve native square 1:1 overall perspective and composition, fixed world landmark and usable open ground, current daylight direction, believable architecture and tactile materials. Improve cultural diversity by truly redesigning only built form indicated; not merely change color. No text, UI, watermark, people, flowing dynamic rain water or movable props. Preserve the huge red-chestnut solid overhead vault exactly, the true blue-gray masonry buttresses supporting it, the real long central open skylight slot exposing blue sky, its scale relative to mundane street, all upper giant arches and current light, open pedestrian street, broad stone freight stair and bench on right. The SMALL houses on BOTH sides beneath the vast covering need a new culturally distinct original building tradition: replace tiny East-Asian curved roof tiles and flat conventional timber shop frames with modest interlocking thin structural ceramic-rib shells and varied angular protective molded earthen slab caps. Balconies/different depth shopfronts can genuinely borrow each other's narrow eaves. Use sophisticated clay-colored ceramic wall slabs with visible pale seams, compressed shallow faceted door jambs and purposeful swallowtail-inspired openings (actual visible voids, shapes not ethnic ornaments). Keep the original nearby four-opening shop visibly four distinct useable openings, grounded stone plinth, tiny everyday fixed storefront counters, true functioning doors, far end lane. The structural roof of the small homes should be an inventive thin curved or angular composite ceramic eave typology rather than old wooden rafters with upswept tiles; not simply more giant identical arches and not brutalist concrete. Quiet humble residential market, open street unobstructed. Original warm reds may be translated into muted terracotta, pale rose and ochre, while big roof and physical daylight remain clearly red and unchanged. Preserve right stair, stone bench, vegetation, camera and giant long vault. No goods or other event overlays.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|曬房間的地方|[23-01-pano.webp](23-01-pano.webp)|1|1774×887|426,762|B|實看中心、左右90、仰60及兩組合角。半透明拱窗布幔、木支架、原石盆和紅土山坡均保留，側面不同支架排列與自然山地；四角完整、無硬接縫或文字人物。中央構圖較廣及遠景細節較軟，B可採。|
+|百院借簷|[23-02-pano.webp](23-02-pano.webp)|1|1774×887|399,666|B|實看中心及五個硬角，紅色連拱頂、天空狹槽、灰柱、左店屋及右階梯保留，左右轉向各自走廊相異，聯合仰角梁弧連續無黑角。廣角較原方圖稍柔軟及中立柱距微變，B可採。|
+|蓮池在屋頂|[23-03-pano.webp](23-03-pano.webp)|1|1774×887|488,236|B|實看中心及五個硬角，白色弧頂屋群、近左蓮池與中間階梯多層橋廊保留，左90連池面/曲拱、右90沿屋側階下街、上60天空與梁頂自然連續。無黑邊或重複主地標；細節及透視較原圖稍不同，B可採。|
+
+本院3張採用，實際生圖3次（其中補生0），衍生容量1,314,664 bytes。等待全校統一外審及使用者實玩。
