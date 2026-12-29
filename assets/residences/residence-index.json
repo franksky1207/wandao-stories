@@ -325,7 +325,43 @@
       "name": "海鹽藍門房",
       "tier": 1,
       "path": "assets/residences/07.webp",
-      "designSource": "research/art/住宅美術與配置規劃.md#residence-07"
+      "designSource": "research/art/住宅美術與配置規劃.md#residence-07",
+      "panorama": {
+        "path": "assets/residences/07-pano.webp",
+        "originalSha256": "0373a436ae275c9db1fe48c4897ad2bf7466354bd9a6a674f41e6312e712d35e",
+        "width": 1774,
+        "height": 887,
+        "bytes": 399696,
+        "sha256": "ebe4e9fc93f51f48cc9475c65ad5fedc66b4bcc7fc95d22112134e3641cd7de2",
+        "viewFov": {
+          "horizontal": 100.0,
+          "vertical": 100.0
+        },
+        "centerYaw": 4.0,
+        "centerPitch": -12.0,
+        "grade": "B",
+        "projection": "equirectangular",
+        "coverage": {
+          "yaw": [
+            -180,
+            180
+          ],
+          "pitch": [
+            -90,
+            90
+          ]
+        },
+        "yawRange": [
+          -90,
+          90
+        ],
+        "pitchRange": [
+          0,
+          60
+        ],
+        "patchApproved": false,
+        "reviewStatus": "stage2_residence_internal_pass"
+      }
     },
     {
       "id": "residence-08",
