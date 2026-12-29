@@ -1,5 +1,9 @@
 // Unified development-center routing. Each workshop owns and disposes its isolated session.
 import {profiles} from '../../src/battle/presentation/fixtures.mjs';
+import {sharedAudioManager} from '../../src/audio/shared-audio-manager.mjs';
+// Install trusted-gesture recovery before lazy route imports. The manager
+// does not create or resume an AudioContext until an eligible user gesture.
+const audioManager=sharedAudioManager();
 const $=id=>document.getElementById(id);
 const repoBase=new URL('../../',import.meta.url);
 const localURL=path=>new URL(path.replace(/^\/+/,''),repoBase).href;
@@ -42,11 +46,12 @@ async function loadBgm(){
   const token=++audioRouteToken;
   audioLoadPromise=(async()=>{
     await getReleaseInfo();
-    const box=$('bgm-library');box.replaceChildren(element('p','audio-status','正在載入共用音訊工作室…'));
+    if(token!==audioRouteToken||state.view!=='audio')return null;
+    const box=$('bgm-library'),mount=element('div','audio-route-mount');box.replaceChildren(mount);mount.append(element('p','audio-status','正在載入共用音訊工作室…'));
     try{
       const {createAudioWorkshop}=await import('./audio-workshop.mjs');
       if(token!==audioRouteToken||state.view!=='audio')return null;
-      const result=await createAudioWorkshop({container:box,repoBase,assetBase,stage:'4C'});
+      const result=await createAudioWorkshop({container:mount,repoBase,assetBase,stage:'4C',isCurrent:()=>token===audioRouteToken&&state.view==='audio'});
       if(token!==audioRouteToken||state.view!=='audio'){result?.dispose();return null;}
       audioWorkshop=result;return result;
     }catch(error){if(token===audioRouteToken){box.textContent='音訊工作室載入失敗：'+error.message;audioLoadPromise=null;}console.error(error);return null;}
@@ -64,11 +69,12 @@ async function loadBattleWorkshop(){
   const token=++battleRouteToken;
   battleLoadPromise=(async()=>{
     await getReleaseInfo();
-    const box=$('live-battle-workshop');box.replaceChildren(element('p','battle-note','正在載入正式權威戰鬥引擎…'));
+    if(token!==battleRouteToken||state.view!=='battle')return null;
+    const box=$('live-battle-workshop'),mount=element('div','battle-route-mount');box.replaceChildren(mount);mount.append(element('p','battle-note','正在載入正式權威戰鬥引擎…'));
     try{
       const {createBattleWorkshop}=await import('./battle-workshop.mjs');
       if(token!==battleRouteToken||state.view!=='battle')return null;
-      const result=await createBattleWorkshop({container:box,repoBase,assetBase,releaseInfo});
+      const result=await createBattleWorkshop({container:mount,repoBase,assetBase,releaseInfo,isCurrent:()=>token===battleRouteToken&&state.view==='battle'});
       if(token!==battleRouteToken||state.view!=='battle'){result?.dispose();return null;}
       battleWorkshop=result;return result;
     }catch(error){if(token===battleRouteToken){box.textContent='正式戰鬥測試中心載入失敗：'+error.message;battleLoadPromise=null;}console.error(error);return null;}
@@ -100,7 +106,7 @@ async function loadExtension(view){
   try{
     await getReleaseInfo();
     const create=await spec.load();if(token!==extensionToken||state.view!==view)return;
-    const result=await create({container:mount,repoBase,assetBase,releaseInfo});
+    const result=await create({container:mount,repoBase,assetBase,releaseInfo,isCurrent:()=>token===extensionToken&&state.view===view});
     if(token!==extensionToken||state.view!==view){result?.dispose();return;}
     extension=result;
   }catch(error){if(token===extensionToken){mount.textContent=spec.title+'載入失敗：'+error.message;extensionRoute='';}console.error(error);}
@@ -120,8 +126,8 @@ async function navigate(){
   else if(extendedRoutes[view])await loadExtension(view);
 }
 window.addEventListener('hashchange',navigate);
-window.addEventListener('pageshow',e=>{if(e.persisted&&location.hash==='#city')navigate();});
-window.addEventListener('pagehide',()=>{stopBgm();stopBattleWorkshop();stopExtension();});
+window.addEventListener('pageshow',e=>{if(e.persisted)navigate();});
+window.addEventListener('pagehide',e=>{stopBgm();stopBattleWorkshop();stopExtension();if(!e.persisted)void audioManager.dispose();});
 getReleaseInfo();navigate();
 window.WandaoDevelopmentCenter={
   getStats:()=>state.view==='effects'?(extension?.getStats?.()||null):null,
@@ -130,7 +136,7 @@ window.WandaoDevelopmentCenter={
   getRelease:()=>({...releaseInfo}),getVisualMode:()=> 'rebuild',
   getPrototypeCoverage:()=>state.view==='effects'?(extension?.getCoverage?.()||[]):[],
   getEffectStudioState:()=>state.view==='effects'?(extension?.getState?.()||null):null,
-  getView:()=>state.view,getExtensionStats:()=>extension?.getStats?.()||null,
+  getView:()=>state.view,getAudioRuntime:()=>audioManager.getStatus(),getExtensionStats:()=>extension?.getStats?.()||null,
   getContest:()=>state.view==='contest'?(extension?.getState?.()||null):null,
   getInteraction:()=>state.view==='interaction'?(extension?.getState?.()||null):null,
   getCity:()=>state.view==='city'?(extension?.getStats?.()||null):null,

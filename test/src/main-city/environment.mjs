@@ -1,5 +1,6 @@
 // Prototype-only cosmetic state. No gameplay data or authoritative clocks read/written.
 import {createAudioEngine} from '../audio/audio-engine.mjs';
+import {sharedAudioManager,createSharedAudioManager} from '../audio/shared-audio-manager.mjs';
 import {normalizePresentationPreferences,presentationPreferences} from '../audio/preferences.mjs';
 const TIMES=['dawn','day','dusk','night'], WEATHER=['clear','cloud','rain'];
 const DENSITY=['fixed','medium','rich'];
@@ -139,15 +140,21 @@ export class CityEnvironment {
 // The original filtered noise bed represents weather, not a musical composition.
 // General-feature transitions MUST NOT pause, resume, select or replace BGM.
 export class CityAudio {
- constructor({assetBase,repoBase,fetcher=globalThis.fetch?.bind(globalThis),contextFactory=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)(),engineFactory=createAudioEngine}={}){
+ constructor({assetBase,repoBase,fetcher=globalThis.fetch?.bind(globalThis),contextFactory,manager,engineFactory=createAudioEngine}={}){
   const fallback=new URL('../../',import.meta.url).href;
   this.assetBase=String(assetBase||repoBase||fallback);this.repoBase=String(repoBase||assetBase||fallback);
-  this.fetcher=fetcher;this.contextFactory=contextFactory;this.engineFactory=engineFactory;
+  this.fetcher=fetcher;this.engineFactory=engineFactory;
+  // Browser playback shares one document-wide context; the injected factory is
+  // only for deterministic tests and isolated diagnostics.
+  this.manager=manager??(contextFactory?createSharedAudioManager({contextFactory,closeWhenIdle:true,gestureTarget:null}):sharedAudioManager());
   this.selection='auto';this.weather='clear';this.prefs=normalizePresentationPreferences(presentationPreferences().get());
   this.context=null;this.engine=null;this.noise=null;this.noiseBuffer=null;this.noiseGain=null;this.filter=null;
   this.paused=false;this.externalMusicActive=false;this.cityVisible=true;this.disposed=false;this.unlocked=false;this.trackWanted=null;
   this.error='';this.metrics={steps:0,noiseStarts:0,trackStarts:0,rotations:0,engineCreates:0};
   this.pending=null;this.unlockPending=null;this.unlockAttempt=0;this.unsubscribe=null;
+  this.lease=this.manager.acquire({ownerId:'city-ambience',onRunning:()=>{
+   if(this.disposed)return;this._context();if(this.needsUnlock())void this.unlock({recover:true});
+  }});
  }
  async _load(){
   if(this.engine)return this.engine;
@@ -162,7 +169,7 @@ export class CityAudio {
    if(tracks.some(t=>!t))throw Error('原正式參考音源不存在');
    // Global mute controls gain, never discards the BGM timeline. This owner
    // creates no footstep or battle voices and does not need their sound index.
-   this.engine=this.engineFactory({musicIndex:{tracks},soundIndex:{sounds:[]},assetBase:this.assetBase,contextFactory:()=>this._context(),fetcher:this.fetcher,settings:{musicVolume:this.prefs.muted?0:this.prefs.music/100*.65,sfxVolume:0,muted:false}});
+   this.engine=this.engineFactory({musicIndex:{tracks},soundIndex:{sounds:[]},assetBase:this.assetBase,manager:this.manager,ownerId:'city-bgm',fetcher:this.fetcher,settings:{musicVolume:this.prefs.muted?0:this.prefs.music/100*.65,sfxVolume:0,muted:false}});
    this.metrics.engineCreates++;
    this.unsubscribe=this.engine.subscribe(status=>this._trackStatus(status));
    return this.engine;
@@ -172,35 +179,39 @@ export class CityAudio {
  // Prepare only metadata on mount, like the audio workshop. No context or
  // audio playback is created before an eligible user gesture.
  prepare(){return this._load()}
- _context(){return this.context??(this.context=this.contextFactory())}
+ _context(){return this.context??(this.context=this.lease.getContext())}
  needsUnlock(){return !this.disposed&&(!this.unlocked||this.context?.state!=='running'||!this.engine?.getStatus().unlocked)}
- async unlock(){
+ async unlock({recover=false}={}){
   if(this.disposed)return false;
   if(!this.needsUnlock()&&this.engine)return true;
-  if(this.unlockPending&&this.context?.state==='running')return this.unlockPending;
+  if(!recover&&this.unlockPending&&this.context?.state==='running')return this.unlockPending;
   // A suspended resume can remain pending until another real gesture. Do
   // not let an earlier attempt suppress that gesture (notably iOS touchup).
   const attempt=++this.unlockAttempt;
+  // onRunning can recover even when a previous resume promise never settles.
+  // A completed but superseded caller follows the latest non-cyclic attempt.
+  const latest=()=>this.disposed?false:(this.unlockPending&&this.unlockPending!==task?this.unlockPending:this.unlocked);
   const prepared=this.engine;
   let activation;
   try{
    // Same path as the audio workshop: create/connect the engine and invoke
    // resume synchronously inside the gesture, BEFORE the first await.
+   const c=this._context();
    if(prepared)activation=prepared.unlock();
-   else {const c=this._context();activation=c.state==='running'?true:c.resume()}
+   else activation=c.state==='running'?true:this.lease.unlock();
   }catch(e){this.error=String(e.message||e);return false}
   const task=(async()=>{
    try{
     const ok=await activation;
-    if(this.disposed||attempt!==this.unlockAttempt)return false;
+    if(this.disposed)return false;if(attempt!==this.unlockAttempt)return latest();
     if(ok===false||this.context?.state!=='running'){this.unlocked=false;return false}
     const engine=prepared??await this._load();
-    if(!engine||this.disposed||attempt!==this.unlockAttempt)return false;
+    if(!engine||this.disposed)return false;if(attempt!==this.unlockAttempt)return latest();
     // Slow index fetch: never attempt a new resume outside the gesture.
     if(this.context?.state!=='running'){this.unlocked=false;return false}
-    this.unlocked=prepared?true:await engine.unlock();
-    if(this.disposed||attempt!==this.unlockAttempt)return false;
-    if(this.unlocked)this.error='';
+    const unlocked=prepared?true:await engine.unlock();
+    if(this.disposed)return false;if(attempt!==this.unlockAttempt)return latest();
+    this.unlocked=unlocked;if(this.unlocked)this.error='';
     this._syncMusic();this._syncNoise();return this.unlocked&&!this.disposed;
    }catch(e){if(attempt===this.unlockAttempt){this.unlocked=false;this.error=String(e.message||e)}return false}
   })();
@@ -277,14 +288,14 @@ export class CityAudio {
     this.noiseBuffer=buffer;
    }
    if(!this.noise){
-    const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=this.noiseBuffer;src.loop=true;f.type='lowpass';src.connect(f);f.connect(g);g.connect(c.destination);g.gain.value=0;src.start();
+    const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=this.noiseBuffer;src.loop=true;f.type='lowpass';src.connect(f);f.connect(g);g.connect(this.lease.output());g.gain.value=0;src.start();
     this.noise=src;this.filter=f;this.noiseGain=g;this.metrics.noiseStarts++;
    }
    this.filter.frequency.setTargetAtTime(this.weather==='rain'?1900:this.weather==='cloud'?540:350,c.currentTime,.25);
    this.noiseGain.gain.setTargetAtTime((this.weather==='rain'?.24:.14)*this.prefs.sfx/100,c.currentTime,.25);
   }catch(e){this.error=String(e.message||e);this._stopNoise()}
  }
- getStatus(){return {selection:this.selection,cityVisible:this.cityVisible,externalMusicActive:this.externalMusicActive,muted:this.prefs.muted,mode:'ambient',paused:this.paused,disposed:this.disposed,unlocked:this.unlocked&&this.context?.state==='running',contextState:this.context?.state??'not-created',needsUnlock:this.needsUnlock(),error:this.error||this.engine?.getStatus().lastError||'',ambient:!!this.noise,track:this.engine?.getStatus()??null,metrics:{...this.metrics}}}
+ getStatus(){return {selection:this.selection,cityVisible:this.cityVisible,externalMusicActive:this.externalMusicActive,muted:this.prefs.muted,mode:'ambient',paused:this.paused,disposed:this.disposed,unlocked:this.unlocked&&this.context?.state==='running',contextState:this.context?.state??this.manager.getStatus().state,needsUnlock:this.needsUnlock(),error:this.error||this.engine?.getStatus().lastError||'',ambient:!!this.noise,track:this.engine?.getStatus()??null,metrics:{...this.metrics}}}
  // Only document invisibility pauses the BGM. A feature overlay uses
  // setCityVisible(false), while the single city engine keeps its audio clock.
  pause(){if(this.paused||this.disposed)return;this.paused=true;this.engine?.pause();this._stopNoise()}
@@ -293,8 +304,9 @@ export class CityAudio {
   if(this.disposed)return;this.disposed=true;this.paused=true;this._stopNoise();this.noiseBuffer=null;
   this.unsubscribe?.();this.unsubscribe=null;
   if(this.engine){await this.engine.dispose();this.engine=null}
-  // Prepared metadata may own an engine before its context was attached.
-  if(this.context&&this.context.state!=='closed'){try{await this.context.close()}catch{}}
+  // Release only the city's ambient owner. Other workshops and document
+  // gesture activation keep the shared context alive.
+  await this.lease.release();
   this.context=null;this.unlocked=false;this.trackWanted=null;
  }
 }

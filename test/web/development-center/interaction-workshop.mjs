@@ -17,9 +17,10 @@ const scenePath='assets/backgrounds/01/01-01.webp';
 const npcPaths=['assets/characters/01/01-01.webp','assets/characters/01/01-02.webp'];
 const image=(path,alt,cls,assetURL)=>{const e=element('img',cls);e.alt=alt;e.decoding='async';e.src=assetURL(path);return e;};
 
-export async function createInteractionWorkshop({container,repoBase,assetBase}){
+export async function createInteractionWorkshop({container,repoBase,assetBase,isCurrent=()=>true}){
  const base=new URL(repoBase),assetURL=p=>new URL(p,assetBase||base).href;
  const [roster,schoolIndex]=await Promise.all([fetchJSON(new URL('src/interaction/catalogue.json',base)),fetchJSON(new URL('world/academies/academy-index.json',base))]);
+ if(!isCurrent())return null;
  const academyNames=new Map(schoolIndex.academies.map(a=>[String(a.number).padStart(2,'0'),a.name]));
  const themeLabel=t=>{const n=academyNames.get(t.academyId);return n&&!t.label.includes(n)?n+'｜'+t.label:t.label;};
  const verified=verifyRegistry(roster);
@@ -30,7 +31,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase}){
  const audioStatus=element('p','iw-sub','共用音量；測試原型不自動播放背景音樂。');
  void fetchJSON(new URL('assets/sound-effects/sound-index.json',base),signal.signal).then(soundIndex=>{
    if(disposed)return;
-   const p=pref.get();audio=createAudioEngine({musicIndex:{tracks:[]},soundIndex,assetURL,
+   const p=pref.get();audio=createAudioEngine({ownerId:'interaction-workshop',musicIndex:{tracks:[]},soundIndex,assetURL,
     settings:{musicVolume:p.music/100,sfxVolume:p.sfx/100,muted:p.muted}});
  }).catch(e=>{if(!disposed)audioStatus.textContent='音訊索引未載入；操作判定不受影響。'});
  const title=element('div','iw-title');title.append(element('h1','','關卡玩法工作室'),element('p','iw-sub',`用遊戲解題，不用猜規則｜${verified.coreCount}款挑戰、${verified.implementedVersions}個正式版本可玩`));

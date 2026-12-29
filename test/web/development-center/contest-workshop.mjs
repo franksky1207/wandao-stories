@@ -38,7 +38,7 @@ export function selectContestFixture(event,Q,kind,seed=1){
  }
  return {stats:rawStats(start),seed};
 }
-export async function createContestWorkshop({container,repoBase=new URL('../../',import.meta.url),assetBase=repoBase.href,releaseInfo={},musicIndexOverride}={}){
+export async function createContestWorkshop({container,repoBase=new URL('../../',import.meta.url),assetBase=repoBase.href,releaseInfo={},musicIndexOverride,isCurrent=()=>true}={}){
  if(!container)throw new TypeError('缺少競賽工作室容器');
  const base=String(assetBase).endsWith('/')?String(assetBase):String(assetBase)+'/';
  const assetURL=p=>new URL(String(p).replace(/^\/+/,''),base).href;
@@ -51,7 +51,8 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  const index=normalizeContestIndex(manifest);
  const pref=presentationPreferences();const p0=pref.get();
  const reducedMotion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
- const audio=createAudioEngine({musicIndex:musicIndex??{tracks:[]},soundIndex:soundIndex??{sounds:[]},assetURL,settings:{musicVolume:p0.music/100,sfxVolume:p0.sfx/100,muted:p0.muted}});
+ if(!isCurrent())return null;
+ const audio=createAudioEngine({ownerId:'contest-workshop',musicIndex:musicIndex??{tracks:[]},soundIndex:soundIndex??{sounds:[]},assetURL,settings:{musicVolume:p0.music/100,sfxVolume:p0.sfx/100,muted:p0.muted}});
  let disposed=false,active=null,viewState=null,testState=null,timeline=null,visualReady=false,loading=false,appearanceUsed=[],actorPlayer=null,actorOpponent=null,lastToken=null,activeSequence=0;
  let cosmeticSeed=1021,editionTrack=null;
  const root=mk('div','contest-workshop');

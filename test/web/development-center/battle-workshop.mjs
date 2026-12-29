@@ -109,7 +109,7 @@ function stageDescription(stage){
   return [stage.kind==='boss'||stage.bossId?'魔王關':'一般關',stage.bossName||'',stage.plannedEnemies!=null?'預定敵人 '+stage.plannedEnemies+' 位':'',stage.waveCount!=null?stage.waveCount+' 波':'',stage.timeout?stage.timeout+' 秒上限':''].filter(Boolean).join(' · ');
 }
 
-export async function createBattleWorkshop({container,repoBase,assetBase,releaseInfo={}}={}){
+export async function createBattleWorkshop({container,repoBase,assetBase,releaseInfo={},isCurrent=()=>true}={}){
   if(!container||!repoBase)throw TypeError('battle workshop needs container and repository URL');
   if(['HORDE','CONTEST'].includes(releaseInfo.stage)&&releaseInfo.formalBattle?.formalVersion!==formalStageConfig.version)throw Error('公開發布資訊與正式關卡版本不一致；中止測試以避免誤用舊資料。');
   const base=assetBase||repoBase.href;
@@ -117,15 +117,18 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const getJson=async p=>{let r=await fetch(new URL(p,repoBase).href);if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json();};
   container.replaceChildren(el('p','battle-note','載入正式關卡、資產與共用引擎資料…'));
   const [gameAssets,visualPrototype]=await Promise.all([getJson('assets/battle/battle-index.json'),loadVisualPrototype(repoBase)]);
+  if(!isCurrent())return null;
   const assets=(gameAssets.assets||[]).filter(x=>x.path&&x.id);
   if(assets.length!==342)throw new Error('戰鬥美術配置數量不符（預期正式342筆）');
   if(stages.length!==200||!profiles.length)throw new Error('正式200關／測試配置未完整載入');
   let audio=null,audioNote='';
   const visualMode='rebuild';
   try{const [musicIndex,soundIndex]=await Promise.all([getJson('assets/music/music-index.json'),getJson('assets/sound-effects/sound-index.json')]);
-    audio=createAudioEngine({musicIndex,soundIndex,assetBase:base});
+    if(!isCurrent())return null;
+    audio=createAudioEngine({ownerId:'battle-workshop',musicIndex,soundIndex,assetBase:base});
   }
   catch(e){audioNote='音訊模組無法載入，仍可進行戰鬥：'+e.message;}
+  if(!isCurrent())return null;
   const byAsset=new Map(assets.map(a=>[a.id,a])),playerAssets=assets.filter(x=>x.type==='player');
   const state={disposed:false,serial:0,inFlight:false,pausing:false,initializing:false,backend:null,quickObservation:true,quickPreset:true,quickInsufficient:false,activeQuickMode:null,activeObservation:false,stage:Number(stages[0].stage),profileId:profiles[0].id,custom:false,draft:null,checked:null,session:null,renderer:null,bridge:null,raf:null,lastWall:null,frameIntervals:[],target:0,speed:1,lastSnapshot:null,running:false,paused:false,hiddenPause:false,done:false,seed:null,selectedPlayerAsset:'battle-player-00-male',recent:[],debugEvents:[],lastUiTime:-Infinity,wallStart:0,actualWallMs:0,runStartWall:null,lastResult:null,lastError:null,lockedConfig:false,enemyChecked:null};
   container.replaceChildren();
