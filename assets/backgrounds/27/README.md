@@ -97,3 +97,15 @@ Square 1:1 semi-realistic fantasy environment concept illustration for WanDao cr
 第1次（first，UTC 2026-12-26T00:51:49+00:00 → 2026-12-26T00:54:28+00:00）：
 
 > Use case: precise-object-edit. Refined semi-realistic hand-painted premium fantasy RPG environment art. Use provided original image as edit target. Preserve native square 1:1 overall perspective and composition, fixed world landmark and usable open ground, current daylight direction, believable architecture and tactile materials. Improve cultural diversity by truly redesigning only built form indicated; not merely change color. No text, UI, watermark, people, flowing dynamic rain water or movable props. Preserve EXACT original side-on upward near-wall view (near huge façade occupies left/center, sunlit street bends to level end platform at right), warm noon light, small colorful flower niches, true door openings, and two top-to-bottom dry fish-shaped drain spouts with real channels and apertures (NO flowing water). Redesign this specific Craft Academy street into a new distinct woven earthen fiber architectural tradition: interlocked thick split-cane/raffia woven screens and compressed clay panels with visible crafted reed lattice infill (not wooden grid windows), flexible woven shading strips secured by real poles, rustic clay-and-natural-fiber framed recesses and different-sized interlocking ceramic plug/joint elements, tangible visible earthen-fiber splices and pegged joining geometry, practical window shutters with distinctive woven textures, molded shallow rough terracotta shading slabs rather than East-Asian roof tiles. Keep some visible strong fabric/cane load-bearing structure with grounded support; old wooden skeleton need not remain. Distinctive functional circular/deep and protruding flower-hole niches with actual colorful trailing yellow/pink flowers, clay nest-like holders, rough tactile surface. Preserve actual separate shop signs: a single wooden chair leg, an undecorated black ring, a quirky silver-tailed penguin emblem, all mounted on real supports. Keep route to far right sunny platform and true stairs; no composition regression to deep centered street. No fantasy ornaments unrelated to craft, no temporary hanging festival fish or flags, no people, no readable text. Retain local street scale and artisanal warmth; architectural structure is now craft woven shell/clay joints, not old European/East Asian half timber or just pottery attached to white walls.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|大衣底下・百孔庭|[27-01-pano.webp](27-01-pano.webp)|1|1774×887|459,954|B|紅色四孔圓石、拼布帷幕與繫線可辨；左右及上仰幕布繫於岩石，連續有效。原方圖獨立保持，球面細節密度較低。|
+|花穴織街|[27-02-pano.webp](27-02-pano.webp)|1|1774×887|619,672|B|竹編陶土牆、植栽圓孔、魚頭排水及環形飾件保留；左右延續狹巷，斜上仰木棚與屋簷交接合理，枝葉細節簡化。|
+|方河馬在發呆|[27-03-pano.webp](27-03-pano.webp)|1|1774×887|397,922|B|兩座黑色石臺與金色淺灘層紋保留，水平及斜上仰皆有有效湖岸與天空；廣角邊緣岸線呈較大斜曲，自然地形仍辨識，保留原方圖觀看細節。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,477,548 bytes。等待全校統一外審及使用者實玩。

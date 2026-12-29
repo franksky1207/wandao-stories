@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2054,
-      "fileCount": 3528,
-      "bytes": 328163689,
+      "logicalCount": 2057,
+      "fileCount": 3531,
+      "bytes": 329641237,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 75,
-      "panoramaDerivedBytes": 36896528
+      "panoramaDerivedFileCount": 78,
+      "panoramaDerivedBytes": 38374076
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2193,
-      "fileCount": 3668,
-      "bytes": 372187971
+      "logicalCount": 2196,
+      "fileCount": 3671,
+      "bytes": 373665519
     }
   },
   "items": [
@@ -142711,6 +142711,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/19/README.md",
         "note": "白樹紫葉、前景木臺、拱橋、清溪與坡谷保留，側向河道林徑和仰視樹冠合理連續；B為原畫細節密度限制。"
+      }
+    },
+    {
+      "id": "bg-27-01-pano",
+      "type": "background-panorama",
+      "name": "大衣底下・百孔庭・環景衍生",
+      "path": "assets/backgrounds/27/27-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 459954,
+      "sha256": "924d91754671ba81f06af02736f135622a0567031525c267f93f24043695ab65",
+      "derivedFrom": "bg-27-01",
+      "originalSha256": "075d4125585bb07986b9751bacbd457e6f9cdefbd65eb1f79b949ff5fb437973",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/27/27-01.webp",
+        "report": "assets/backgrounds/27/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/27/README.md",
+        "note": "紅色四孔圓石、拼布帷幕與繫線可辨；左右及上仰幕布繫於岩石，連續有效。原方圖獨立保持，球面細節密度較低。"
+      }
+    },
+    {
+      "id": "bg-27-02-pano",
+      "type": "background-panorama",
+      "name": "花穴織街・環景衍生",
+      "path": "assets/backgrounds/27/27-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 619672,
+      "sha256": "813ef6fdb47053332c8a27affec250afa82bb14112d6dc725b80c1d80ce4fa43",
+      "derivedFrom": "bg-27-02",
+      "originalSha256": "895e9c29de0288311b8f79d2fd6f421c3c199bded6b5a2f16b4ea3982fd55cbc",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/27/27-02.webp",
+        "report": "assets/backgrounds/27/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/27/README.md",
+        "note": "竹編陶土牆、植栽圓孔、魚頭排水及環形飾件保留；左右延續狹巷，斜上仰木棚與屋簷交接合理，枝葉細節簡化。"
+      }
+    },
+    {
+      "id": "bg-27-03-pano",
+      "type": "background-panorama",
+      "name": "方河馬在發呆・環景衍生",
+      "path": "assets/backgrounds/27/27-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 397922,
+      "sha256": "453d34b41342a6fc7ac12d0c0136ff7007528e5eb88e0e0729e16432b4c46682",
+      "derivedFrom": "bg-27-03",
+      "originalSha256": "8459b9e46def35a6046b5f7341f7480a45ac8c1b3ed3b96635cd4028dfebd163",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/27/27-03.webp",
+        "report": "assets/backgrounds/27/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/27/README.md",
+        "note": "兩座黑色石臺與金色淺灘層紋保留，水平及斜上仰皆有有效湖岸與天空；廣角邊緣岸線呈較大斜曲，自然地形仍辨識，保留原方圖觀看細節。"
       }
     }
   ],
