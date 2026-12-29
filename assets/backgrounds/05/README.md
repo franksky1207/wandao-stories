@@ -79,3 +79,15 @@ Create ONE complete square 1:1 native-resolution background illustration, not a 
 第1次（first，UTC 2026-12-26T00:51:09+00:00 → 2026-12-26T00:52:45+00:00）：
 
 > Edit the referenced WanDao academy official 2D game environment into ONE native square finely painted semi-realistic fantasy background, same realistic painterly detail and coherent perspective, lighting and grounded scene composition. Actual cultural architectural improvement, not just recoloring. No people, text, watermark, interface, borders, logos, independent moving props or magic effects. Preserve original scene, landmarks, gameplay layer separation and NPC standing spaces. Earth academy. Preserve colossal red flat slanted mountain underside, concrete overlapping angled giant natural stone ribs visibly load bearing physically interlocked against distant valley wall, glimpses of pale blue sky and chalk-white mountains; no floating rocks or change to giant geology. Maintain original viewpoint, warm diagonal sun and dark shelter, human scale stable street, central long stone stairs and arch, near left tiny 60cm commemorative door next to normal full height door and small fixed stone plinth, separate breakfast storefront on left and small theatre facade right, clear dry paving forecourt. Rebuild local human-scale buildings into a distinctive rock-carved indigenous terracotta canyon architecture: warm sandstone/adobe façades cut as part of the massive supporting rock, simple flat horizontal heavy stone lintels; deeply cut rectangular door and window openings, masonry built into cliff instead of tiled East Asian wooden eaves, occasional geometrically carved bands in stone, sturdy stone openings and woven shade strips with fixed practical ties, authentic densely textured geology. No East Asian grid window, no pagoda or European decorative arch or industrial steampunk, no surface-only repaint, no stalls full of loose items, no movable stools or people. Rock-carved construction contrasting the original wooden town, but small scale and human.
+
+## 第2階段環景衍生｜逐院自檢及獨立複核
+
+承接已正式結案數學院全球球面方案，原三景完整不變。原生2:1、Q90 WebP，實際左右90°／上仰60°及組合角實看；原始方形及衍生獨立載入。
+
+|正式場景|素材|生成次數|原生尺寸|bytes|內部美術|觀景複核|
+|---|---|---:|---|---:|---|---|
+|山擔底下|[05-01-pano.webp](05-01-pano.webp)|1|1774×887|517,196|A|原交錯紅色岩樑、石屋與階梯完整；環視延伸村道，仰視岩梁結構清楚且連續。|
+|兩碑等山|[05-02-pano.webp](05-02-pano.webp)|1|1774×887|419,700|A|兩立石、剖面石臺、綠布木棚和斜層彩岩山群保留；側向梁棚與山谷、仰視藍天自然。|
+|斗笠底下|[05-03-pano.webp](05-03-pano.webp)|1|1774×887|366,384|B|保留唯一金邊天窗、照地光束、層岩與原木棚；中心向上校準讓天窗顯示，仰視各角洞頂自然，近原構圖但沙地略少。|
+
+本院3張採用，實際生圖3次（其中額外呼叫（含工具交付未落盤或必要美術補修）0），衍生容量1,303,280 bytes。等待全校統一外審及使用者實玩。

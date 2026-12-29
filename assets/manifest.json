@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2024,
-      "fileCount": 3498,
-      "bytes": 313693743,
+      "logicalCount": 2027,
+      "fileCount": 3501,
+      "bytes": 314997023,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 45,
-      "panoramaDerivedBytes": 22426582
+      "panoramaDerivedFileCount": 48,
+      "panoramaDerivedBytes": 23729862
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2163,
-      "fileCount": 3638,
-      "bytes": 357718025
+      "logicalCount": 2166,
+      "fileCount": 3641,
+      "bytes": 359021305
     }
   },
   "items": [
@@ -141721,6 +141721,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/40/README.md",
         "note": "淺玉波形島、河床、木橋與平台保留，左右仰視和斜角自然延伸。"
+      }
+    },
+    {
+      "id": "bg-05-01-pano",
+      "type": "background-panorama",
+      "name": "山擔底下・環景衍生",
+      "path": "assets/backgrounds/05/05-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 517196,
+      "sha256": "717dc8d4894ea40f04b6a7b80584537d1944ba7b0552dcaac70482192ccd26b2",
+      "derivedFrom": "bg-05-01",
+      "originalSha256": "77741ace481fd4cfdc7c163233a7138e89ceef1a59e8e0153a8045aece942d4f",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/05/05-01.webp",
+        "report": "assets/backgrounds/05/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/05/README.md",
+        "note": "原交錯紅色岩樑、石屋與階梯完整；環視延伸村道，仰視岩梁結構清楚且連續。"
+      }
+    },
+    {
+      "id": "bg-05-02-pano",
+      "type": "background-panorama",
+      "name": "兩碑等山・環景衍生",
+      "path": "assets/backgrounds/05/05-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 419700,
+      "sha256": "d0e2c3117444d27627aa46da575ae36211ef6f9c965398538996cc307ca1de0a",
+      "derivedFrom": "bg-05-02",
+      "originalSha256": "601203ba5feddc80ccf262b6e38465a997afc09bee50b55da9eab361288d38c8",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/05/05-02.webp",
+        "report": "assets/backgrounds/05/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/05/README.md",
+        "note": "兩立石、剖面石臺、綠布木棚和斜層彩岩山群保留；側向梁棚與山谷、仰視藍天自然。"
+      }
+    },
+    {
+      "id": "bg-05-03-pano",
+      "type": "background-panorama",
+      "name": "斗笠底下・環景衍生",
+      "path": "assets/backgrounds/05/05-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 366384,
+      "sha256": "b99662ff85cd06c97e2e2bae8243d6d8ed80b9e694bf7874173cac209a16735e",
+      "derivedFrom": "bg-05-03",
+      "originalSha256": "8491b014d0b380782f75f51901d38383e02e9cfef3edecf6511b5d343acb1d28",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/05/05-03.webp",
+        "report": "assets/backgrounds/05/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/05/README.md",
+        "note": "保留唯一金邊天窗、照地光束、層岩與原木棚；中心向上校準讓天窗顯示，仰視各角洞頂自然，近原構圖但沙地略少。"
       }
     }
   ],
