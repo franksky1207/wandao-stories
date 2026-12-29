@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2137,
-      "fileCount": 3611,
-      "bytes": 362107499,
+      "logicalCount": 2138,
+      "fileCount": 3612,
+      "bytes": 362464791,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 38,
-      "residencePanoramaDerivedBytes": 12122104
+      "residencePanoramaDerivedFileCount": 39,
+      "residencePanoramaDerivedBytes": 12479396
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2276,
-      "fileCount": 3751,
-      "bytes": 406131781
+      "logicalCount": 2277,
+      "fileCount": 3752,
+      "bytes": 406489073
     }
   },
   "items": [
@@ -145452,6 +145452,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "原深海玻璃拱架、鯨魚遠影、深木書櫃盆景、白藍長沙發與石磚地板保留；左右/仰角玻璃及金屬肋骨連續，上方弧肋略有彎折，整體維持高級居室。"
+      }
+    },
+    {
+      "id": "residence-38-pano",
+      "type": "residence-panorama",
+      "name": "萬燈錦樓・環景衍生",
+      "path": "assets/residences/38-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 357292,
+      "sha256": "df12f76d28f39bc271ee00c7836d649c6a450fee5b5a9e1fe1ca0f407b0f4413",
+      "derivedFrom": "residence-38",
+      "originalSha256": "d29f013c7038da3c194a91cb6f061d2ecd228627422828cb85d4f8e428a5b340",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/38.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原深藍木梁、立體燈架及花紋燈籠、白石階、沙發凹間與樓上休憩角保留；左右同質藏書/窗格及天頂木樑連續，維持高級住宅。"
       }
     }
   ],
