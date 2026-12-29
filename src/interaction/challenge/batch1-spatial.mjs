@@ -262,9 +262,10 @@ function renderViewSVG(s,t,assetURL,id='camera',photo=false){
   art=['beacon1','beacon2','beacon3'].map((k,i)=>`<g transform="translate(${f(o[k].x)} 0)"><circle r=".15" fill="#f3c977" stroke="#fff3c5" stroke-width=".018"/><path d="M-.1 0H.1M0 -.1V.1" stroke="#fffae5" stroke-width=".023"/><circle r=".042" fill="#965b46"/></g>`).join('')+
   `<path d="${d}" fill-rule="evenodd" fill="url(#${id}-rock)" stroke="#e8c594" stroke-width=".025"/><g transform="translate(${f(mx)} 0)"><path d="M-.33 -.36L-.18 .1 -.3 .63 .25 .67 .31 .09 .14 -.35Z" fill="#263f48" fill-opacity=".9" stroke="#9b9290" stroke-width=".016"/><path d="M-1.5 -.10L-1.28 -.49 -1.1 -.8 - .72 -.48M.54 -.32L1.13 -.73 1.45 -.26" stroke="#f0c18b" stroke-opacity=".52" stroke-width=".022" fill="none"/></g>`.replace('- .72','-.72');
  }
+ let guideMarks='';if(!photo&&s.kind==='glass'){const fish=[circ(o.fish1),circ(o.fish2)],shoe=shift(shoePoly,o.shoe.x,o.shoe.y),proof=viewProof(s),circles=fish.map((e,i)=>{const inside=inFrameEllipse(e,frame),over=circleIntersectsPoly(e,shoe);return '<circle data-camera-fish="'+i+'" cx="'+f(x+[o.fish1,o.fish2][i].x*scale)+'" cy="'+y+'" r="'+(.2*scale+3)+'" fill="none" stroke="'+(inside?'#9deac4':'#faac8c')+'" stroke-width="'+(over?4:2)+'" stroke-dasharray="'+(over?'none':'5 3')+'"/>';}).join('');guideMarks=circles+'<polygon data-shoe-guide="true" points="'+points(shoe.map(([a,b])=>[x+a*scale,y+b*scale]))+'" fill="none" stroke="'+(proof.criteria[1][2][1]?'#9deac4':'#f6c48b')+'" stroke-width="2" stroke-dasharray="3 3"/>'+'<text x="20" y="44" fill="#fff1b7" font-size="13" paint-order="stroke" stroke="#20313b" stroke-width="3">'+proof.detail.join(' ・ ')+'</text>';}else if(!photo&&s.kind==='mountain'){const holeGuides=mountainHoles.map(([a,b,r])=>'<circle cx="'+f(x+(a+o.mountain.x)*scale)+'" cy="'+f(y+b*scale)+'" r="'+f(r*scale)+'" fill="none" stroke="#e7d49e" stroke-width="2" stroke-dasharray="4 2"/>').join('');const proof=viewProof(s);guideMarks=holeGuides+proof.detail.map((v,i)=>'<text data-camera-lamp="'+i+'" x="'+(25+i*200)+'" y="44" font-size="13" fill="'+(v.includes('✓')?'#b4f0c7':'#ffceac')+'" paint-order="stroke" stroke="#20313b" stroke-width="3">'+v+'</text>').join('');}
  const labels=photo?'':(s.kind==='moon'?[['月亮',o.moon.x,0],['魚嘴空洞',o.fish.x,-.69],['亮標',o.mark.x,-.2]]:s.kind==='cup'?[['城堡',o.city.x,-.46],['杯口',o.cup.x,.11],['印章',o.mark.x,-.18]]:s.kind==='glass'?[['左魚',o.fish1.x,.34],['右魚',o.fish2.x,.34],['鞋影',o.shoe.x,-.4]]:[['山洞',o.mountain.x,-.96],['黑色礦帶',o.mountain.x,.69]]).filter(([,a,b])=>x+a*scale>=24&&x+a*scale<=616&&y+b*scale>=22&&y+b*scale<=318).map(([name,a,b])=>`<text x="${f(x+a*scale)}" y="${f(y+b*scale)}" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff2cb" paint-order="stroke" stroke="#20313b" stroke-width="3">${name}</text>`).join('');
  return svgOpen+defs+`<image href="${asset(t,assetURL)}" x="-15" y="-170" width="670" height="670" preserveAspectRatio="xMidYMid slice"/><rect width="640" height="340" fill="#10262d" opacity=".57"/><g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`+
- (photo?'':`<path d="M0 0H640V340H0Z M${f(x-fw)} ${f(y-fh)}h${f(2*fw)}v${f(2*fh)}h${f(-2*fw)}Z" fill="#0a1721" opacity=".47" fill-rule="evenodd"/><rect x="${f(x-fw)}" y="${f(y-fh)}" width="${f(2*fw)}" height="${f(2*fh)}" rx="4" fill="none" stroke="#ffdca0" stroke-width="2.4"/><text x="22" y="25" font-size="15" fill="#ffedbb">取景預覽</text><text x="618" y="320" text-anchor="end" font-size="13" fill="#ffe4ac">金框內才會入鏡</text>`)+labels+'</svg>';
+ (photo?'':`<path d="M0 0H640V340H0Z M${f(x-fw)} ${f(y-fh)}h${f(2*fw)}v${f(2*fh)}h${f(-2*fw)}Z" fill="#0a1721" opacity=".47" fill-rule="evenodd"/><rect x="${f(x-fw)}" y="${f(y-fh)}" width="${f(2*fw)}" height="${f(2*fh)}" rx="4" fill="none" stroke="#ffdca0" stroke-width="2.4"/><text x="22" y="25" font-size="15" fill="#ffedbb">取景預覽</text><text x="618" y="320" text-anchor="end" font-size="13" fill="#ffe4ac">金框內才會入鏡</text>`)+labels+guideMarks+'</svg>';
 }
 
 function texturedFace(kind,i,front,w,h){
@@ -284,7 +285,7 @@ function texturedFace(kind,i,front,w,h){
  return `<g transform="translate(${X} 0) scale(${Math.min(w/95,h/100)} 1)">${art}</g><rect x="4" y="${-Y+4}" width="${Math.max(1,w-8)}" height="${h-8}" rx="2" fill="none" stroke="${front?'#f4e0b3':'#d2c8a7'}" stroke-opacity=".63" stroke-width="1.2"/>`;
 }
 
-function renderFoldSVG(s,t,assetURL,id='fold',preview='right',displayAngles=null,largePlan=false){
+function renderFoldSVG(s,t,assetURL,id='fold',preview='right',displayAngles=null,largePlan=false,highlightedHinge=null){
  const d=foldDefinition(s.versionId,s.academyId),g=foldGeometry(s,s.selected,displayAngles??s.racks[s.selected].angles),b=bbox(g.parts);
  let xpos=(p)=>p[0]+p[1]*.40, ycoord=p=>p[1]*.31;
  const all=g.parts.flat(),l=Math.min(...all.map(xpos)),r=Math.max(...all.map(xpos)),zt=Math.min(...all.map(ycoord)),zb=Math.max(...all.map(ycoord));
@@ -307,17 +308,17 @@ function renderFoldSVG(s,t,assetURL,id='fold',preview='right',displayAngles=null
  const bb=bbox([...g.parts,...extras]),ps=Math.min(largePlan?7:3,540/Math.max(1,bb.right-bb.left),(largePlan?258:128)/Math.max(1,bb.bottom-bb.top));
  const pp=p=>[320+(p[0]-(bb.left+bb.right)/2)*ps,(largePlan?172:260)+(p[1]-(bb.top+bb.bottom)/2)*ps];
  const planPoly=(p,fill,stroke='#f0d5a4',other='')=>`<polygon points="${points(p.map(pp))}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" ${other}/>`;
- let plan=cs?planPoly(extras[0],'#1c3537','#dcc08b','stroke-dasharray="5 4"')+cs.corridor.map(p=>planPoly(p,'#6eb9a127','#7db7a1','stroke-dasharray="3 3"')).join('')+planPoly(cs.box,'#e8b965','#f5dca7'):'';
+ let plan=cs?planPoly(extras[0],'#1c3537','#dcc08b','stroke-dasharray="5 4"')+cs.corridor.map(p=>planPoly(p,g.parts.some(q=>satOverlap(q,p))?'#e99a8240':'#6eb9a127',g.parts.some(q=>satOverlap(q,p))?'#ff9a89':'#7db7a1','stroke-dasharray="3 3"')).join('')+planPoly(cs.box,'#e8b965','#f5dca7'):'';
  if(d.attachment){
    const slot=s.racks[s.selected].stored;
-   if(!slot||slot==='deep')plan+=planPoly(extras[0],'#67bca21b','#93c5b4','stroke-dasharray="5 4"');
-   if(!slot||slot==='thin')plan+=planPoly(extras[1],'#dbac661b','#f4c27a','stroke-dasharray="2 3"');
+   if(!slot||slot==='deep')plan+=planPoly(extras[0],'#67bca21b',boundsFit(g,...d.deep)?'#93c5b4':'#ff9a89','stroke-dasharray="5 4"');
+   if(!slot||slot==='thin')plan+=planPoly(extras[1],'#dbac661b',boundsFit(g,...d.thin)?'#f4c27a':'#ff9a89','stroke-dasharray="2 3"');
  }
- plan+=g.panels.map((p,i)=>{const mid=pp([(p.origin[0]+p.end[0])/2,(p.origin[1]+p.end[1])/2]);return planPoly(p.poly,['#cb8c63','#7bb1a0','#b29dc9','#6da4ba'][i%4],s.blockedParts?.includes('板 '+(i+1))?'#ff9a89':'#f0d5a4',s.blockedParts?.includes('板 '+(i+1))?'stroke-dasharray="4 2"':'')+`<text x="${mid[0]}" y="${mid[1]-5}" fill="#fff0c6" font-weight="bold" font-size="11" text-anchor="middle" paint-order="stroke" stroke="#20353e" stroke-width="2">板${i+1}</text>`;}).join('');
+ plan+=g.panels.map((p,i)=>{const mid=pp([(p.origin[0]+p.end[0])/2,(p.origin[1]+p.end[1])/2]),outside=d.attachment?[[...d.deep],[...d.thin]].map(([w,dep])=>p.poly.some(([x,y])=>x>b.left+w+EPS||y>b.top+dep+EPS)):[];return planPoly(p.poly,['#cb8c63','#7bb1a0','#b29dc9','#6da4ba'][i%4],s.blockedParts?.includes('板 '+(i+1))?'#ff9a89':highlightedHinge!==null&&i>=highlightedHinge?'#83d7ff':'#f0d5a4',s.blockedParts?.includes('板 '+(i+1))?'stroke-dasharray="4 2"':'')+(highlightedHinge!==null&&i>=highlightedHinge?planPoly(p.poly,'#83d7ff30','#83d7ff','data-affected-panel="'+i+'" stroke-dasharray="3 2"'):'')+(outside.some(Boolean)?`<circle cx="${mid[0]}" cy="${mid[1]+6}" r="6" fill="#f6ae90" stroke="#633c39"/><title>超出${outside[0]?'深櫃':''}${outside[1]?'薄箱':''}</title>`:'')+`<text x="${mid[0]}" y="${mid[1]-5}" fill="#fff0c6" font-weight="bold" font-size="11" text-anchor="middle" paint-order="stroke" stroke="#20353e" stroke-width="2">板${i+1}</text>`;}).join('');
  if(g.attachment)plan+=planPoly(g.attachment,'#e2b46d',s.blockedParts?.includes('掛件')?'#ff9a89':'#fff0c2',s.blockedParts?.includes('掛件')?'stroke-dasharray="4 2"':'');
  const w=f(b.right-b.left),dep=f(b.bottom-b.top);
- if(largePlan)return `<svg viewBox="0 0 640 340" role="img" aria-label="放大俯視幾何" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="340" fill="#193038"/><text x="20" y="24" font-size="16" fill="#f4d9a4">放大從上往下看・厚度 ${T}</text>${plan}<text x="620" y="325" text-anchor="end" font-size="15" fill="#f1dbb0">寬 ${w} × 深 ${dep}</text>${d.attachment?'<text x="20" y="322" font-size="13" fill="#b8e3ca">綠虛框：深櫃・金虛框：薄箱</text>':''}</svg>`;
- return `<svg viewBox="0 0 640 340" role="img" aria-label="${esc(t.title)}剛性折面與俯視" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}-desk" x2="1" y2="1"><stop stop-color="#4f645c"/><stop offset="1" stop-color="#1e363d"/></linearGradient></defs><image href="${asset(t,assetURL)}" x="-16" y="-180" width="672" height="672"/><rect width="640" height="340" fill="#142f39" opacity=".48"/><path d="M15 62H625L639 179H1Z" fill="url(#${id}-desk)" opacity=".84" stroke="#b09b73" stroke-width="2"/><text x="20" y="22" fill="#fff0b9" font-size="15">立體折面</text>${faces.sort((a,b)=>a.z-b.z).map(x=>x.svg).join('')}<rect x="10" y="184" width="620" height="151" rx="8" fill="#193038" stroke="#a99a73"/><text x="22" y="201" fill="#f5d5a1" font-size="12">從上往下看・厚度 ${T} ・${d.attachment?'綠虛框深櫃・金虛框薄箱':preview==='left'?'左展架預覽':'右展架預覽'}</text>${plan}<text x="620" y="328" text-anchor="end" fill="#e4deb9" font-size="13">寬 ${w} × 深 ${dep}</text></svg>`;
+ if(largePlan)return `<svg viewBox="0 0 640 340" role="img" aria-label="放大俯視幾何" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="340" fill="#193038"/><text x="20" y="24" font-size="16" fill="#f4d9a4">放大從上往下看・厚度 ${T}</text>${plan}<text x="620" y="325" text-anchor="end" font-size="15" fill="#f1dbb0">寬 ${w} × 深 ${dep}</text>${d.attachment?'<text x="20" y="322" font-size="13" fill="#b8e3ca">深櫃長虛線・薄箱短虛線・紅框未容納／紅點超界</text>':''}</svg>`;
+ return `<svg viewBox="0 0 640 340" role="img" aria-label="${esc(t.title)}剛性折面與俯視" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}-desk" x2="1" y2="1"><stop stop-color="#4f645c"/><stop offset="1" stop-color="#1e363d"/></linearGradient></defs><image href="${asset(t,assetURL)}" x="-16" y="-180" width="672" height="672"/><rect width="640" height="340" fill="#142f39" opacity=".48"/><path d="M15 62H625L639 179H1Z" fill="url(#${id}-desk)" opacity=".84" stroke="#b09b73" stroke-width="2"/><text x="20" y="22" fill="#fff0b9" font-size="15">立體折面</text>${faces.sort((a,b)=>a.z-b.z).map(x=>x.svg).join('')}<rect x="10" y="184" width="620" height="151" rx="8" fill="#193038" stroke="#a99a73"/><text x="22" y="201" fill="#f5d5a1" font-size="12">從上往下看・厚度 ${T} ・${d.attachment?'深櫃長虛線・薄箱短虛線・紅框未容納':preview==='left'?'左展架預覽':'右展架預覽'}</text>${plan}<text x="620" y="328" text-anchor="end" fill="#e4deb9" font-size="13">寬 ${w} × 深 ${dep}</text></svg>`;
 }
 
 let sequence=0;
@@ -377,19 +378,19 @@ function mountView({container,versionId,academyId,onResult,onReset=()=>{},playSo
 }
 function mountFold({container,versionId,academyId,onResult,onReset=()=>{},playSound,assetURL}){
  const t=theme(versionId,academyId),id='igs-'+(++sequence),u=shell(container,t,versionId==='C42-1'?'連接板片':'雙架收納');
- let s=initialFold(versionId,academyId),preview='right',largePlan=false,display=s.racks[0].angles.slice(),raf=0,token=0,disposed=false,animating=false,reported=false;
+ let s=initialFold(versionId,academyId),preview='right',largePlan=false,highlightedHinge=null,display=s.racks[0].angles.slice(),raf=0,token=0,disposed=false,animating=false,reported=false;
  const d=foldDefinition(versionId,academyId);
  const selection=el('div','igs-row'),rows=el('div','igs-fold-control'),proof=el('div','igs-proofset'),actions=el('div','igs-row');
  if(d.attachment){selection.append(btn('甲架','select',0),btn('乙架','select',1));}else{selection.append(btn('左展架預覽','preview','left'),btn('右展架預覽','preview','right'));}
  const zoom=btn('放大俯視','zoomPlan');selection.append(zoom);
  u.controls.append(selection,rows,proof,actions);
- function draw(){if(!disposed)u.stage.innerHTML=renderFoldSVG(s,t,assetURL,id,preview,display,largePlan);}
+ function draw(){if(!disposed)u.stage.innerHTML=renderFoldSVG(s,t,assetURL,id,preview,display,largePlan,highlightedHinge);}
  function controls(){
   if(disposed)return;
   const r=s.racks[s.selected];
   zoom.textContent=largePlan?'返回立體圖':'放大俯視';selection.querySelectorAll('button').forEach(b=>{let chosen=b.dataset.action==='select'?+b.dataset.value===s.selected:b.dataset.action==='zoomPlan'?largePlan:b.dataset.value===preview;b.disabled=animating||(reported&&b.dataset.action!=='zoomPlan');b.classList.toggle('igs-active',chosen);b.setAttribute('aria-pressed',String(chosen));});
   rows.replaceChildren();for(let i=1;i<r.angles.length;i++){
-   const row=el('div','igs-fold-row');row.append(el('span','igs-hinge','折線 '+i+'（板 '+i+'／'+(i+1)+' 間）'));
+   const row=el('div','igs-fold-row');row.addEventListener('pointerenter',()=>{highlightedHinge=i;draw();});row.addEventListener('focusin',()=>{highlightedHinge=i;draw();});row.append(el('span','igs-hinge','折線 '+i+'（板 '+i+'／'+(i+1)+' 間）'));
    for(const a of A){const b=btn(a===0?'攤開':(a<0?'↺ ':'↻ ')+Math.abs(a)+'°','fold',a);b.dataset.panel=i;b.disabled=animating||reported||!!r.stored;
     b.classList.toggle('igs-active',r.angles[i]===a);b.setAttribute('aria-pressed',String(r.angles[i]===a));row.append(b);
    }rows.append(row);
@@ -412,11 +413,11 @@ function mountFold({container,versionId,academyId,onResult,onReset=()=>{},playSo
   const tick=now=>{if(disposed||mine!==token)return;const p=dur?Math.min(1,(now-start)/dur):1,q=p*p*(3-2*p);display=from.map((a,i)=>a+(to[i]-a)*q);draw();if(p<1)raf=requestAnimationFrame(tick);else{raf=0;animating=false;controls();}};
   tick(start);
  }
- function reset(){if(disposed)return;onReset();stop();reported=false;preview='right';largePlan=false;s=initialFold(versionId,academyId);display=s.racks[0].angles.slice();draw();controls();}
+ function reset(){if(disposed)return;onReset();stop();reported=false;preview='right';largePlan=false;highlightedHinge=null;s=initialFold(versionId,academyId);display=s.racks[0].angles.slice();draw();controls();}
  function click(e){
   const b=e.target.closest('button[data-action]');if(!b||disposed||b.disabled)return;const act=b.dataset.action;if(act==='reset')return reset();if(act==='zoomPlan'){largePlan=!largePlan;draw();controls();return;}if(reported||animating)return;
   if(act==='preview'){preview=b.dataset.value;draw();controls();return;}
-  const old=s.racks[s.selected].angles.join(',');
+  if(act==='fold')highlightedHinge=+b.dataset.panel;else if(act==='select')highlightedHinge=null;const old=s.racks[s.selected].angles.join(',');
   s=updateFold(s,act,act==='fold'?{panel:+b.dataset.panel,target:+b.dataset.value}:b.dataset.value);const target=s.racks[s.selected].angles;
   playSound?.(s.completed?'success':'interaction');
   if(s.completed){reported=true;onResult?.({success:true,gameplayId:'C42',versionId,academyId});}

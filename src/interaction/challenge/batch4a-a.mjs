@@ -220,7 +220,7 @@ function drawFlowCell(f,s,index,stats){
   out+='<path d="M0 24H48" fill="none" stroke="#24353c" stroke-width="16"/><path d="M0 24H48" fill="none" stroke="#d0bb8f" stroke-width="9"/><path d="M0 24H48" fill="none" stroke="#56655e" stroke-width="4"/>';
   if(hp)out+=drawSegment(f,h,s.paths[hp],colors[hp].c,false);
   out+='<text x="4" y="11" class="bridge-text">上</text><text x="36" y="43" class="bridge-text">下</text>';
-  if(selected===h||selected===v)out+='<circle cx="24" cy="24" r="9" fill="none" stroke="#fff4b5" stroke-width="2.5"/>';
+  if(selected===h||selected===v){const d=selected===h?'M1 13H47V35H1Z':'M13 1H35V47H13Z';out+='<path data-current-bridge-layer="'+(selected===h?'上':'下')+'" d="'+d+'" fill="none" stroke="#fff4b5" stroke-width="2.5" stroke-dasharray="'+(selected===h?'':'3 2')+'"/>';}
  }else{
   const owner=stats.occupied.get(normal);
   if(owner)out+=drawSegment(f,normal,s.paths[owner],colors[owner].c,false);
@@ -278,7 +278,8 @@ function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResu
     b.classList.toggle('done',con);b.classList.toggle('current',s.selected===p.id);b.disabled=blocked;b.setAttribute('aria-pressed',String(s.selected===p.id));b.setAttribute('aria-label','從端點重畫 '+p.id+' '+p.name+' '+pos(f,p.a));
     const item=mk('span',con?'ok':'',(con?'✓ ':'◌ ')+p.name+' '+(con?'接通':s.paths[p.id].length?'未接妥':'尚未開始'));lines.append(item);
    }
-   for(const i of f.bridges){const h=st.occupied.has(key(i,'h')),v=st.occupied.has(key(i,'v'));lines.append(mk('span',h&&v?'ok':'','橋 '+pos(f,i)+'：上'+(h?' ✓':' ○')+' 下'+(v?' ✓':' ○')));}
+   for(const i of f.bridges){const row=mk('div','');row.dataset.bridgeSection=String(i);row.style.cssText='display:grid;gap:3px;padding:5px;border:1px solid #adbea8;border-radius:6px;width:100%';row.append(mk('strong','','橋 '+pos(f,i)+' ・上下不相通'));
+   for(const [layer,title,dir] of [['h','上層','← →'],['v','下層','↑ ↓']]){const occupant=st.occupied.get(key(i,layer)),tail=on.at(-1)===key(i,layer),part=mk('span','',''+dir+' '+title+'：'+(occupant?'已用 '+occupant:'空')+(tail?'・目前線尾':''));part.dataset.layer=layer;part.dataset.occupant=occupant??'';part.style.cssText='display:block;padding:3px;border:2px '+(layer==='h'?'solid':'dashed')+' '+(tail?'#fff4b5':occupant?colors[occupant].c:'#a9b4b7')+';border-radius:4px';row.append(part);}lines.append(row);}
    for(let i=0;i<cells.length;i++){
     const b=cells[i],endpoint=endpointAt(f,i),bridge=f.bridges.includes(i),o=st.occupied.get(key(i)),h=st.occupied.get(key(i,'h')),v=st.occupied.get(key(i,'v')),tail=on.length&&physical(on.at(-1))===i;
     b.className='b4a-cell'+(endpoint?' endpoint':'')+(bridge?' bridge':'')+(bridge&&h&&v?' both':'')+(tail?' tail':'')+(s.last?.where===i&&!s.last.accepted?' refuse':'');b.disabled=blocked;

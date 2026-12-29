@@ -147,9 +147,10 @@ function shape(p,x,i,n,ghost=false){
  }
  return `<g transform="translate(${cx} ${b})" ${ghost?'class="stack-preview" opacity=".66"':'filter="url(#sh-'+n+')"'}>${art}${mark}<text x="0" y="-52" text-anchor="middle" fill="#fff1cc" paint-order="stroke" stroke="#19303b" stroke-width="2.5" font-size="15" font-weight="700">${p.label} · ${p.mass}</text>${ghost?`<rect x="${l}" y="-74" width="${2*w}" height="74" rx="3" fill="none" stroke="#ffe3a0" stroke-width="2" stroke-dasharray="7 5"/>`:''}</g>`;
 }
-function checkMark(q){
+export function previewStackSupport(s){return s.status==='active'&&s.selected ? stability(s,[...s.stack,{id:s.selected,x:s.previewX}]) : [];}
+function checkMark(q,preview=false){
  const y=Y(q.layer-1),[l,r]=q.contact,[lo,hi]=q.valid,cx=X(q.com),color=q.stable?'#abf0b6':'#ff9890',a=X(l),b=X(r);
- return `<g class="stack-check" pointer-events="none">
+ return `<g class="stack-check" data-preview-layer="${preview?q.layer:''}" data-stable="${q.stable}" pointer-events="none">
  ${b>a?`<path d="M${a} ${y}H${b}" stroke="#111d25" stroke-width="8"/><path d="M${a} ${y}H${b}" stroke="#e6c58d" stroke-width="4"/>`:''}
  ${hi>=lo?`<path d="M${X(lo)} ${y}H${X(hi)}" stroke="${color}" stroke-width="2.5"/>`:''}
  <path d="M${cx} ${y-21}V${y+7}" stroke="${color}" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M${cx-6} ${y-8}L${cx} ${y} ${cx+6} ${y-8}" fill="${color}"/><circle cx="${cx}" cy="${y+7}" r="5.5" fill="${color}" stroke="#1c302b" stroke-width="1.3"/>
@@ -179,8 +180,9 @@ function stage(s,n){
   const q=s.stack[i];h+=shape(spec(s,q.id),q.x,i,n);
  }
  if(pivot)h+='</g>';
- s.checks.forEach(q=>{h+=checkMark(q);});
- if(active&&s.selected){const p=spec(s,s.selected);h+=shape(p,s.previewX,s.stack.length,n,true)+`<rect x="55" y="38" width="590" height="306" fill="transparent" data-stack-drag="1" class="stack-drag"/><text x="350" y="58" text-anchor="middle" font-size="16" fill="#e1eab9" pointer-events="none">虛線預覽 · 尚未安放</text><path d="M${X(s.previewX)} 366v13" stroke="#f7db91" stroke-width="3" pointer-events="none"/>`;}
+ if(!(active&&s.selected))s.checks.forEach(q=>{h+=checkMark(q);});
+ if(active&&s.selected){const p=spec(s,s.selected);h+=shape(p,s.previewX,s.stack.length,n,true)+`<rect x="55" y="38" width="590" height="306" fill="transparent" data-stack-drag="1" class="stack-drag"/><text x="350" y="58" text-anchor="middle" font-size="16" fill="#e1eab9" pointer-events="none">虛線預覽・各層承重（尚未放置）</text><path d="M${X(s.previewX)} 366v13" stroke="#f7db91" stroke-width="3" pointer-events="none"/>`;}
+ if(active&&s.selected)previewStackSupport(s).forEach(q=>{h+=checkMark(q,true);});
  if(!active)h+=`<rect x="251" y="36" width="198" height="33" rx="13" fill="${s.result.success?'#285b46':'#65323b'}" stroke="${s.result.success?'#b6e8a9':'#ef9c8c'}"/><text x="350" y="59" text-anchor="middle" font-size="19" font-weight="700" fill="#fff0d0">${s.result.success?'作品穩定完成 ✓':'支承失衡 · 翻倒'}</text>`;
  return h;
 }
@@ -203,7 +205,7 @@ function mount({container,versionId,academyId,onResult,onReset=()=>{},playSound}
   <div class="stack-position"><span>${p?'位置：'+fmt(s.previewX):'全部材料已放上'}</span><div class="stack-two">${button('move','← 左移一格','data-dir="-1"',!active||!p||s.previewX<=MIN_X)}${button('move','右移一格 →','data-dir="1"',!active||!p||s.previewX>=MAX_X)}</div></div>
   ${button('place','放上去 ↓','class="stack-primary"',!active||!p)}${button('retrieve','收回最上面一件','',!active||!s.stack.length)}
   <p>拖曳舞臺預覽件、點盤面，或用左右鈕。沒有時間或步數限制。</p>`;
-  contacts.innerHTML=s.checks.length?s.checks.map(q=>`<span class="${q.stable?'is-stable':'is-unstable'}">第${q.layer}層 ${q.stable?'穩 ✓':'失衡 !'} ・承重 ${q.mass}</span>`).join(''):'<span>尚未安放材料</span>';
+  const projected=previewStackSupport(s),shown=projected.length?projected:s.checks;contacts.innerHTML=(projected.length?'<span>預覽（尚未放置）</span>':'')+(shown.length?shown.map(q=>`<span class="${q.stable?'is-stable':'is-unstable'}">第${q.layer}層 ${q.stable?'穩 ✓':'失衡 !'} ・承重 ${q.mass}</span>`) .join(''):'<span>尚未安放材料</span>');
   root.querySelector('[data-stack-goals]').replaceChildren(...stackProgress(s).map(([label,ok])=>{const el=document.createElement('span');el.className=ok?'is-stable':'goal-pending';el.textContent=(ok?'✓ ':'○ ')+label;return el;}));root.querySelector('[data-feedback]').textContent=s.feedback;root.querySelector('[data-status]').textContent=active?'局內狀態':s.result.success?'挑戰成功':'未成功';root.dataset.result=active?'active':s.result.success?'success':'failure';
  }
  function dispatch(a,quiet=false){if(disposed||s.status!=='active')return;s=reduceStack(s,a);redraw();if(s.status==='complete'&&!reported){reported=true;release();sound(s.result.success?'success':'failure');onResult?.({success:s.result.success,status:'complete',kind:'challenge',id:'C44',versionId,academyId,reason:s.feedback,feedback:s.feedback});}else if(!quiet)sound('interaction');}

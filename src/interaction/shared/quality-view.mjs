@@ -23,21 +23,3 @@ export function publicSequence(label,items,{empty='無後續供件',render=(x)=>
  items.forEach((v,i)=>box.append(card('第 '+(i+1)+' 個',render(v,i))));
  return panel;
 }
-// S02: show actual vs required side by side, with independent status and no solution.
-export function publicComparison(label,rows){
- const {panel,box}=grid(label,rows.length);
- for(const r of rows){const pair=make('div');pair.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:.25rem;align-items:start';pair.append(card('現在',r.current),card('目標',r.target,{status:r.ok}));const title=make('strong',r.label);title.style.cssText='grid-column:1/-1;font-size:.82rem';pair.prepend(title);box.append(pair);}
- return panel;
-}
-// S03: actual selected action, position/direction or risk (caller computes from authoritative state).
-export function publicForecast(label,items){
- const {panel,box}=grid(label,items.length);
- for(const r of items)box.append(card(r.label,r.value,{status:r.ok}));
- return panel;
-}
-// S04: chronological public stages; avoid adding a mandatory tutorial.
-export function publicTimeline(label,steps,active){
- const {panel,box}=grid(label,steps.length);
- steps.forEach((step,i)=>{const c=card((i+1)+' · '+step.label,step.value??'',{status:step.ok});if(i===active){c.style.outline='2px solid #e6bb72';c.setAttribute('aria-current','step');}box.append(c);});
- return panel;
-}

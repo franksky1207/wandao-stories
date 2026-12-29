@@ -1,0 +1,1365 @@
+{
+  "compared": 439,
+  "changed": [],
+  "records": [
+    {
+      "file": "batch1-assembly.mjs",
+      "oldExports": [
+        "assemblyThemes",
+        "challengeStageInitial",
+        "challengeStageStep",
+        "changePart",
+        "evaluateStage",
+        "games",
+        "initialMachines",
+        "initialRoute",
+        "initialStage",
+        "machineChecks",
+        "machineControl",
+        "machineLabels",
+        "machinePart",
+        "machineRequirements",
+        "machineResult",
+        "machineStock",
+        "probeAssembly",
+        "routeBoard",
+        "routeChecks",
+        "routeMove",
+        "routePart",
+        "stageChecks",
+        "stageResult",
+        "stageThemes",
+        "umbrellaCoverage",
+        "usedParts"
+      ],
+      "newExports": [
+        "assemblyThemes",
+        "challengeStageInitial",
+        "challengeStageStep",
+        "changePart",
+        "evaluateStage",
+        "games",
+        "initialMachines",
+        "initialRoute",
+        "initialStage",
+        "machineChecks",
+        "machineControl",
+        "machineLabels",
+        "machinePart",
+        "machineRequirements",
+        "machineResult",
+        "machineStock",
+        "probeAssembly",
+        "routeBoard",
+        "routeChecks",
+        "routeMove",
+        "routePart",
+        "stageChecks",
+        "stageResult",
+        "stageThemes",
+        "umbrellaCoverage",
+        "usedParts"
+      ]
+    },
+    {
+      "file": "batch1-flow.mjs",
+      "oldExports": [
+        "coverage",
+        "flowChecks",
+        "flowReduce",
+        "forces",
+        "games",
+        "linkChecks",
+        "linkPose",
+        "linkReduce",
+        "mechanismGeometry",
+        "newFlow",
+        "newLink",
+        "ray",
+        "simultaneousJunction",
+        "themeCatalog"
+      ],
+      "newExports": [
+        "coverage",
+        "flowChecks",
+        "flowReduce",
+        "forces",
+        "games",
+        "linkChecks",
+        "linkPose",
+        "linkReduce",
+        "mechanismGeometry",
+        "newFlow",
+        "newLink",
+        "ray",
+        "simultaneousJunction",
+        "themeCatalog"
+      ]
+    },
+    {
+      "file": "batch1-grid.mjs",
+      "oldExports": [
+        "createGridPrototype",
+        "evaluatePipe",
+        "flipLamp",
+        "games",
+        "getFixture",
+        "lampSuccess",
+        "listFixtures",
+        "neighbours",
+        "rotatePipe"
+      ],
+      "newExports": [
+        "createGridPrototype",
+        "evaluatePipe",
+        "flipLamp",
+        "games",
+        "getFixture",
+        "lampSuccess",
+        "listFixtures",
+        "neighbours",
+        "rotatePipe"
+      ]
+    },
+    {
+      "file": "batch1-realtime.mjs",
+      "oldExports": [
+        "BREAKER",
+        "BRICK_FIXTURES",
+        "LANE_FIXTURES",
+        "STEP",
+        "SURVIVAL_FIXTURES",
+        "brickFeedback",
+        "brickServe",
+        "brickStep",
+        "brickTarget",
+        "circleRectTOI",
+        "createBrickState",
+        "createFixedClock",
+        "createLaneState",
+        "games",
+        "laneChoose",
+        "laneFeedback",
+        "laneInputReason",
+        "laneStep"
+      ],
+      "newExports": [
+        "BREAKER",
+        "BRICK_FIXTURES",
+        "LANE_FIXTURES",
+        "STEP",
+        "SURVIVAL_FIXTURES",
+        "brickFeedback",
+        "brickServe",
+        "brickStep",
+        "brickTarget",
+        "circleRectTOI",
+        "createBrickState",
+        "createFixedClock",
+        "createLaneState",
+        "games",
+        "laneChoose",
+        "laneFeedback",
+        "laneInputReason",
+        "laneStep"
+      ]
+    },
+    {
+      "file": "batch1-spatial.mjs",
+      "oldExports": [
+        "fixedWorld",
+        "foldBlocked",
+        "foldDefinition",
+        "foldDisplayCriteria",
+        "foldGeometry",
+        "foldProof",
+        "games",
+        "initialFold",
+        "initialView",
+        "photoFeedback",
+        "spatialThemes",
+        "sweptFold",
+        "updateFold",
+        "updateView",
+        "viewProjection",
+        "viewProof",
+        "viewResult"
+      ],
+      "newExports": [
+        "fixedWorld",
+        "foldBlocked",
+        "foldDefinition",
+        "foldDisplayCriteria",
+        "foldGeometry",
+        "foldProof",
+        "games",
+        "initialFold",
+        "initialView",
+        "photoFeedback",
+        "spatialThemes",
+        "sweptFold",
+        "updateFold",
+        "updateView",
+        "viewProjection",
+        "viewProof",
+        "viewResult"
+      ]
+    },
+    {
+      "file": "batch1r-probe.mjs",
+      "oldExports": [
+        "applyProbeRule",
+        "createProbeState",
+        "games",
+        "probeProgress",
+        "probeThemes",
+        "resetProbeDraft",
+        "selectProbeRule",
+        "sendProbe",
+        "submitProbe",
+        "toggleProbeInput"
+      ],
+      "newExports": [
+        "applyProbeRule",
+        "createProbeState",
+        "games",
+        "probeProgress",
+        "probeThemes",
+        "resetProbeDraft",
+        "selectProbeRule",
+        "sendProbe",
+        "submitProbe",
+        "toggleProbeInput"
+      ]
+    },
+    {
+      "file": "batch1r-stack.mjs",
+      "oldExports": [
+        "createStack",
+        "games",
+        "goal",
+        "reduceStack",
+        "stability",
+        "stackProgress",
+        "stackThemes"
+      ],
+      "newExports": [
+        "createStack",
+        "games",
+        "goal",
+        "previewStackSupport",
+        "reduceStack",
+        "stability",
+        "stackProgress",
+        "stackThemes"
+      ]
+    },
+    {
+      "file": "batch1r-stealth.mjs",
+      "oldExports": [
+        "boardFor",
+        "games",
+        "newStealth",
+        "stealthReduce",
+        "stealthThemes",
+        "transition",
+        "visibleCells"
+      ],
+      "newExports": [
+        "boardFor",
+        "games",
+        "newStealth",
+        "stealthReduce",
+        "stealthThemes",
+        "transition",
+        "visibleCells"
+      ]
+    },
+    {
+      "file": "batch2-a.mjs",
+      "oldExports": [
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "reduceSokoban",
+        "reduceState",
+        "reduceTraffic",
+        "sokobanSummary",
+        "trafficSummary",
+        "vehicleCells"
+      ],
+      "newExports": [
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "reduceSokoban",
+        "reduceState",
+        "reduceTraffic",
+        "sokobanSummary",
+        "trafficSummary",
+        "vehicleCells"
+      ]
+    },
+    {
+      "file": "batch2-b.mjs",
+      "oldExports": [
+        "canMergeMove",
+        "compressedBoard",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "makePrototype",
+        "mergeGoals",
+        "mergeInitial",
+        "mergeLine",
+        "reduceMerge",
+        "reduceSlide",
+        "slideGoals",
+        "slideInitial",
+        "slidePath",
+        "spawnIndex"
+      ],
+      "newExports": [
+        "canMergeMove",
+        "compressedBoard",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "makePrototype",
+        "mergeGoals",
+        "mergeInitial",
+        "mergeLine",
+        "reduceMerge",
+        "reduceSlide",
+        "slideGoals",
+        "slideInitial",
+        "slidePath",
+        "spawnIndex"
+      ]
+    },
+    {
+      "file": "batch2-c.mjs",
+      "oldExports": [
+        "adjacent",
+        "axisShift",
+        "games",
+        "getFixture",
+        "goalState",
+        "listFixtures",
+        "makePrototype",
+        "rollFaces",
+        "rollStep",
+        "slideTile"
+      ],
+      "newExports": [
+        "adjacent",
+        "axisShift",
+        "games",
+        "getFixture",
+        "goalState",
+        "listFixtures",
+        "makePrototype",
+        "rollFaces",
+        "rollStep",
+        "slideTile"
+      ]
+    },
+    {
+      "file": "batch3-a.mjs",
+      "oldExports": [
+        "allowedFirst",
+        "allowedSecond",
+        "clueAt",
+        "games",
+        "getFixture",
+        "initialState",
+        "lineStats",
+        "listFixtures",
+        "matchCard",
+        "mineStats",
+        "near",
+        "neighbors",
+        "playerGuide",
+        "reduceState",
+        "runs",
+        "weightAt"
+      ],
+      "newExports": [
+        "allowedFirst",
+        "allowedSecond",
+        "clueAt",
+        "games",
+        "getFixture",
+        "initialState",
+        "lineStats",
+        "listFixtures",
+        "matchCard",
+        "mineStats",
+        "near",
+        "neighbors",
+        "playerGuide",
+        "reduceState",
+        "runs",
+        "weightAt"
+      ]
+    },
+    {
+      "file": "batch3-b.mjs",
+      "oldExports": [
+        "checkCoverPlacement",
+        "checkLinePlacement",
+        "coverGoals",
+        "dropAndFill",
+        "findMatches",
+        "fixture",
+        "fixtureKeys",
+        "fullLines",
+        "games",
+        "getCoverage",
+        "initialCover",
+        "initialLines",
+        "initialMatch",
+        "legalLinePlacement",
+        "legalSwaps",
+        "makePrototype",
+        "reduceCover",
+        "reduceLines",
+        "reduceMatch",
+        "resolveSwap",
+        "rotatePiece"
+      ],
+      "newExports": [
+        "checkCoverPlacement",
+        "checkLinePlacement",
+        "coverGoals",
+        "dropAndFill",
+        "findMatches",
+        "fixture",
+        "fixtureKeys",
+        "fullLines",
+        "games",
+        "getCoverage",
+        "initialCover",
+        "initialLines",
+        "initialMatch",
+        "legalLinePlacement",
+        "legalSwaps",
+        "makePrototype",
+        "reduceCover",
+        "reduceLines",
+        "reduceMatch",
+        "resolveSwap",
+        "rotatePiece"
+      ]
+    },
+    {
+      "file": "batch3-c.mjs",
+      "oldExports": [
+        "advanceTimed",
+        "available",
+        "diffSet",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "puzzleChecks",
+        "trackPosition"
+      ],
+      "newExports": [
+        "advanceTimed",
+        "available",
+        "diffSet",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "puzzleChecks",
+        "timedWindows",
+        "trackPosition"
+      ]
+    },
+    {
+      "file": "batch3-d.mjs",
+      "oldExports": [
+        "codeEvidence",
+        "createProbeStateD",
+        "createTangramState",
+        "games",
+        "getProbeFixture",
+        "getTangramFixture",
+        "inspectTangram",
+        "listProbeFixtures",
+        "listTangramFixtures",
+        "piecePolygon",
+        "probeProgressD",
+        "probeReduceD",
+        "scaleEvidence",
+        "tangramReduce"
+      ],
+      "newExports": [
+        "codeEvidence",
+        "createProbeStateD",
+        "createTangramState",
+        "games",
+        "getProbeFixture",
+        "getTangramFixture",
+        "inspectTangram",
+        "listProbeFixtures",
+        "listTangramFixtures",
+        "piecePolygon",
+        "probeProgressD",
+        "probeReduceD",
+        "scaleEvidence",
+        "tangramReduce"
+      ]
+    },
+    {
+      "file": "batch4a-a.mjs",
+      "oldExports": [
+        "channelStep",
+        "edgeChoices",
+        "endpointAt",
+        "flowStats",
+        "games",
+        "getFixture",
+        "initialState",
+        "layerOf",
+        "listFixtures",
+        "pathComplete",
+        "physical",
+        "playerGuide",
+        "reduceState"
+      ],
+      "newExports": [
+        "channelStep",
+        "edgeChoices",
+        "endpointAt",
+        "flowStats",
+        "games",
+        "getFixture",
+        "initialState",
+        "layerOf",
+        "listFixtures",
+        "pathComplete",
+        "physical",
+        "playerGuide",
+        "reduceState"
+      ]
+    },
+    {
+      "file": "batch4a-b.mjs",
+      "oldExports": [
+        "chooseConnectOpponent",
+        "chooseOthelloOpponent",
+        "connectDrop",
+        "connectLegal",
+        "connectLines",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialConnect",
+        "initialOthello",
+        "makePrototype",
+        "othelloFlips",
+        "othelloLegal",
+        "othelloPlace",
+        "reduceConnect",
+        "reduceOthello"
+      ],
+      "newExports": [
+        "chooseConnectOpponent",
+        "chooseOthelloOpponent",
+        "connectDrop",
+        "connectLegal",
+        "connectLines",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialConnect",
+        "initialOthello",
+        "makePrototype",
+        "othelloFlips",
+        "othelloLegal",
+        "othelloPlace",
+        "reduceConnect",
+        "reduceOthello"
+      ]
+    },
+    {
+      "file": "batch4a-c.mjs",
+      "oldExports": [
+        "clearPrefix",
+        "consumePrefix",
+        "flowGoal",
+        "flowMass",
+        "flowPulse",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "visitorChoice",
+        "wholeItem"
+      ],
+      "newExports": [
+        "clearPrefix",
+        "consumePrefix",
+        "flowGoal",
+        "flowMass",
+        "flowPulse",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "visitorChoice",
+        "wholeItem"
+      ]
+    },
+    {
+      "file": "batch4a-d.mjs",
+      "oldExports": [
+        "createMirrorState",
+        "games",
+        "getMirrorFixture",
+        "listMirrorFixtures",
+        "reduceMirror",
+        "reflect",
+        "traceAll",
+        "traceMirror",
+        "validateMirrorFixture"
+      ],
+      "newExports": [
+        "createMirrorState",
+        "games",
+        "getMirrorFixture",
+        "listMirrorFixtures",
+        "reduceMirror",
+        "reflect",
+        "traceAll",
+        "traceMirror",
+        "validateMirrorFixture"
+      ]
+    },
+    {
+      "file": "batch4b-a.mjs",
+      "oldExports": [
+        "games",
+        "getFixture",
+        "initialState",
+        "legalProposal",
+        "listFixtures",
+        "marketGoal",
+        "marketHasLegalTrade",
+        "reduce",
+        "tally",
+        "terms"
+      ],
+      "newExports": [
+        "games",
+        "getFixture",
+        "initialState",
+        "legalProposal",
+        "listFixtures",
+        "marketGoal",
+        "marketHasLegalTrade",
+        "reduce",
+        "tally",
+        "terms"
+      ]
+    },
+    {
+      "file": "batch4b-b.mjs",
+      "oldExports": [
+        "chooseTakeOpponent",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialCards",
+        "initialSow",
+        "initialTake",
+        "legalFollow",
+        "makePrototype",
+        "reduceCards",
+        "reduceSow",
+        "reduceTake",
+        "sowStep",
+        "takeLegal",
+        "trickWinner"
+      ],
+      "newExports": [
+        "chooseTakeOpponent",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialCards",
+        "initialSow",
+        "initialTake",
+        "legalFollow",
+        "makePrototype",
+        "reduceCards",
+        "reduceSow",
+        "reduceTake",
+        "sowStep",
+        "takeLegal",
+        "trickWinner"
+      ]
+    },
+    {
+      "file": "batch4b-c.mjs",
+      "oldExports": [
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "prepare",
+        "stepWave"
+      ],
+      "newExports": [
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "prepare",
+        "stepWave"
+      ]
+    },
+    {
+      "file": "batch4b-d.mjs",
+      "oldExports": [
+        "createDraftState",
+        "games",
+        "getDraftFixture",
+        "listDraftFixtures",
+        "reduceDraft",
+        "summarizeDraft",
+        "validateDraftFixture"
+      ],
+      "newExports": [
+        "createDraftState",
+        "games",
+        "getDraftFixture",
+        "listDraftFixtures",
+        "reduceDraft",
+        "summarizeDraft",
+        "validateDraftFixture"
+      ]
+    },
+    {
+      "file": "batch5a-a.mjs",
+      "oldExports": [
+        "GRAVITY_TICKS",
+        "STEP_MS",
+        "advance",
+        "dimensions",
+        "fits",
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "reduce",
+        "rotateCells"
+      ],
+      "newExports": [
+        "GRAVITY_TICKS",
+        "STEP_MS",
+        "advance",
+        "dimensions",
+        "fits",
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "reduce",
+        "rotateCells"
+      ]
+    },
+    {
+      "file": "batch5a-b.mjs",
+      "oldExports": [
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialRhythm",
+        "rhythmPress",
+        "rhythmStep"
+      ],
+      "newExports": [
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialRhythm",
+        "rhythmPress",
+        "rhythmStep"
+      ]
+    },
+    {
+      "file": "batch5a-c.mjs",
+      "oldExports": [
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "neighbors",
+        "pos",
+        "resolve",
+        "trace"
+      ],
+      "newExports": [
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "neighbors",
+        "pos",
+        "resolve",
+        "trace"
+      ]
+    },
+    {
+      "file": "batch5a-d.mjs",
+      "oldExports": [
+        "createSnake",
+        "games",
+        "getSnakeFixture",
+        "snakeInput",
+        "snakeStep",
+        "startSnake"
+      ],
+      "newExports": [
+        "createSnake",
+        "games",
+        "getSnakeFixture",
+        "snakeInput",
+        "snakeStep",
+        "startSnake"
+      ]
+    },
+    {
+      "file": "batch5b-a.mjs",
+      "oldExports": [
+        "DT",
+        "STEP_MS",
+        "advance",
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "platformX",
+        "reduce",
+        "rooms",
+        "safeVertex",
+        "sweptContact"
+      ],
+      "newExports": [
+        "DT",
+        "STEP_MS",
+        "advance",
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "platformX",
+        "reduce",
+        "rooms",
+        "safeVertex",
+        "sweptContact"
+      ]
+    },
+    {
+      "file": "batch5b-b.mjs",
+      "oldExports": [
+        "choosePower",
+        "curveCommand",
+        "curveStep",
+        "driftCommand",
+        "driftStep",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialCurve",
+        "initialDrift",
+        "initialStone",
+        "launchStone",
+        "stoneStep"
+      ],
+      "newExports": [
+        "choosePower",
+        "curveCommand",
+        "curveStep",
+        "driftCommand",
+        "driftStep",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialCurve",
+        "initialDrift",
+        "initialStone",
+        "launchStone",
+        "motionForecast",
+        "stoneStep"
+      ]
+    },
+    {
+      "file": "batch5b-c.mjs",
+      "oldExports": [
+        "arcResult",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "swingState",
+        "swingStep"
+      ],
+      "newExports": [
+        "arcResult",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "swingState",
+        "swingStep"
+      ]
+    },
+    {
+      "file": "batch5b-d.mjs",
+      "oldExports": [
+        "createGuard",
+        "games",
+        "getGuardFixture",
+        "guardAim",
+        "guardStart",
+        "guardStep",
+        "guardSwitch"
+      ],
+      "newExports": [
+        "createGuard",
+        "games",
+        "getGuardFixture",
+        "guardAim",
+        "guardStart",
+        "guardStep",
+        "guardSwitch"
+      ]
+    },
+    {
+      "file": "batch6-a.mjs",
+      "oldExports": [
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "mixRequirements",
+        "reduce",
+        "slotStatus"
+      ],
+      "newExports": [
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "mixRequirements",
+        "reduce",
+        "slotStatus"
+      ]
+    },
+    {
+      "file": "batch6-b.mjs",
+      "oldExports": [
+        "covered",
+        "evaluateSupport",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialMask",
+        "initialMechanism",
+        "initialSupport",
+        "reduceMask",
+        "reduceMechanism",
+        "reduceSupport"
+      ],
+      "newExports": [
+        "covered",
+        "evaluateSupport",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialMask",
+        "initialMechanism",
+        "initialSupport",
+        "reduceMask",
+        "reduceMechanism",
+        "reduceSupport"
+      ]
+    },
+    {
+      "file": "batch6-c.mjs",
+      "oldExports": [
+        "contacts",
+        "dominoLabel",
+        "dominoStep",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "pointSegmentDistance",
+        "tip"
+      ],
+      "newExports": [
+        "contacts",
+        "dominoLabel",
+        "dominoStep",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "pointSegmentDistance",
+        "tip"
+      ]
+    },
+    {
+      "file": "batch6-d.mjs",
+      "oldExports": [
+        "createLoad",
+        "games",
+        "getLoadFixture",
+        "loadPose",
+        "loadStep",
+        "selectCounter",
+        "startLoad"
+      ],
+      "newExports": [
+        "createLoad",
+        "games",
+        "getLoadFixture",
+        "loadPose",
+        "loadStep",
+        "selectCounter",
+        "startLoad"
+      ]
+    },
+    {
+      "file": "batch7-a.mjs",
+      "oldExports": [
+        "aperture",
+        "areaState",
+        "coverage",
+        "domainState",
+        "frameCell",
+        "frameState",
+        "games",
+        "getFixture",
+        "grooveHeights",
+        "initialState",
+        "listFixtures",
+        "membrane",
+        "pushedObjects",
+        "reduce",
+        "supportState"
+      ],
+      "newExports": [
+        "aperture",
+        "areaState",
+        "coverage",
+        "domainState",
+        "frameCell",
+        "frameState",
+        "games",
+        "getFixture",
+        "grooveHeights",
+        "initialState",
+        "listFixtures",
+        "membrane",
+        "pushedObjects",
+        "reduce",
+        "supportState"
+      ]
+    },
+    {
+      "file": "batch7-b.mjs",
+      "oldExports": [
+        "evaluateLaminate",
+        "evaluateLight",
+        "fixture",
+        "fixtureKeys",
+        "footprint",
+        "games",
+        "initialLaminate",
+        "initialLight",
+        "initialStamp",
+        "plateCells",
+        "reduceLaminate",
+        "reduceLight",
+        "reduceStamp"
+      ],
+      "newExports": [
+        "evaluateLaminate",
+        "evaluateLight",
+        "fixture",
+        "fixtureKeys",
+        "footprint",
+        "games",
+        "initialLaminate",
+        "initialLight",
+        "initialStamp",
+        "plateCells",
+        "reduceLaminate",
+        "reduceLight",
+        "reduceStamp"
+      ]
+    },
+    {
+      "file": "batch7-c.mjs",
+      "oldExports": [
+        "allCells",
+        "allEdges",
+        "games",
+        "getFixture",
+        "groups",
+        "hangStatus",
+        "intersects",
+        "listFixtures",
+        "makePrototype",
+        "matches",
+        "pointSeg",
+        "summary",
+        "treeEdges",
+        "windingNumber"
+      ],
+      "newExports": [
+        "allCells",
+        "allEdges",
+        "games",
+        "getFixture",
+        "groups",
+        "hangStatus",
+        "intersects",
+        "listFixtures",
+        "makePrototype",
+        "matches",
+        "pointSeg",
+        "summary",
+        "treeEdges",
+        "windingNumber",
+        "windingProgress"
+      ]
+    },
+    {
+      "file": "batch7-d.mjs",
+      "oldExports": [
+        "createVoxel",
+        "games",
+        "getVoxelFixture",
+        "inspectVoxel",
+        "projection",
+        "submitVoxel",
+        "topDepth",
+        "voxelToggle"
+      ],
+      "newExports": [
+        "createVoxel",
+        "games",
+        "getVoxelFixture",
+        "inspectVoxel",
+        "projection",
+        "submitVoxel",
+        "topDepth",
+        "voxelToggle"
+      ]
+    },
+    {
+      "file": "batch8-a.mjs",
+      "oldExports": [
+        "branchStatus",
+        "cycleStatus",
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "reduce",
+        "waveCandidates",
+        "waveStatus"
+      ],
+      "newExports": [
+        "branchStatus",
+        "cycleStatus",
+        "games",
+        "getFixture",
+        "initialState",
+        "listFixtures",
+        "reduce",
+        "waveCandidates",
+        "waveStatus"
+      ]
+    },
+    {
+      "file": "batch8-b.mjs",
+      "oldExports": [
+        "evaluatePhase",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialPhase",
+        "reducePhase"
+      ],
+      "newExports": [
+        "evaluatePhase",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialPhase",
+        "reducePhase"
+      ]
+    },
+    {
+      "file": "batch8-c.mjs",
+      "oldExports": [
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype"
+      ],
+      "newExports": [
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype"
+      ]
+    },
+    {
+      "file": "batch8-d.mjs",
+      "oldExports": [
+        "createRelay",
+        "games",
+        "getRelayFixture",
+        "relayConfigure",
+        "relaySchedule",
+        "relayStep",
+        "startRelay"
+      ],
+      "newExports": [
+        "createRelay",
+        "games",
+        "getRelayFixture",
+        "relayConfigure",
+        "relaySchedule",
+        "relayStep",
+        "startRelay"
+      ]
+    },
+    {
+      "file": "batch9-a.mjs",
+      "oldExports": [
+        "compatibleWorlds",
+        "formationGoal",
+        "games",
+        "getFixture",
+        "inArea",
+        "initialState",
+        "listFixtures",
+        "reduce"
+      ],
+      "newExports": [
+        "compatibleWorlds",
+        "formationGoal",
+        "games",
+        "getFixture",
+        "inArea",
+        "initialState",
+        "listFixtures",
+        "reduce"
+      ]
+    },
+    {
+      "file": "batch9-b.mjs",
+      "oldExports": [
+        "catchCommand",
+        "catchStep",
+        "duoCommand",
+        "duoStep",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialCatch",
+        "initialDuo",
+        "initialRoute",
+        "initialTray",
+        "routeCommand",
+        "routeStep",
+        "slideStep",
+        "trayCommand",
+        "trayStep"
+      ],
+      "newExports": [
+        "catchCommand",
+        "catchStep",
+        "duoCommand",
+        "duoStep",
+        "fixture",
+        "fixtureKeys",
+        "games",
+        "initialCatch",
+        "initialDuo",
+        "initialRoute",
+        "initialTray",
+        "routeCommand",
+        "routeStep",
+        "slideStep",
+        "trayCommand",
+        "trayMotionHint",
+        "trayStep"
+      ]
+    },
+    {
+      "file": "batch9-c.mjs",
+      "oldExports": [
+        "advanceBead",
+        "flowNetwork",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "route"
+      ],
+      "newExports": [
+        "advanceBead",
+        "beadMotionHint",
+        "flowNetwork",
+        "games",
+        "getFixture",
+        "listFixtures",
+        "makePrototype",
+        "route"
+      ]
+    },
+    {
+      "file": "batch9-d.mjs",
+      "oldExports": [
+        "createShadow",
+        "games",
+        "getShadowFixture",
+        "lampAt",
+        "lit",
+        "rectHit",
+        "shadowDirection",
+        "shadowStart",
+        "shadowStep",
+        "shadowStop",
+        "shadowTarget"
+      ],
+      "newExports": [
+        "createShadow",
+        "games",
+        "getShadowFixture",
+        "lampAt",
+        "lit",
+        "rectHit",
+        "shadowDirection",
+        "shadowStart",
+        "shadowStep",
+        "shadowStop",
+        "shadowTarget"
+      ]
+    }
+  ]
+}
