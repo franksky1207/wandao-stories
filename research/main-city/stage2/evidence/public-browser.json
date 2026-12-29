@@ -1,0 +1,2157 @@
+{
+  "engine": "chromium",
+  "base": "https://franksky1207.github.io/wandao-stories/test/web/development-center/?v=cdbb86a",
+  "expectedSha": "cdbb86abc5a4b501f52c1be0a3c9a85388597928",
+  "scope": "Real browser, emulated mobile viewports/touch; physical mobile/Safari NOT tested. No true gameplay/save writes.",
+  "checks": [
+    {
+      "name": "source SHA",
+      "ok": true,
+      "detail": "cdbb86abc5a4b501f52c1be0a3c9a85388597928"
+    },
+    {
+      "name": "desktop route and viewport",
+      "ok": true,
+      "detail": {
+        "box": {
+          "x": 286.515625,
+          "y": 97,
+          "width": 755.96875,
+          "height": 628
+        },
+        "viewport": {
+          "width": 1366,
+          "doc": 1366
+        },
+        "mapId": "radial",
+        "position": {
+          "x": 768,
+          "y": 487
+        },
+        "resource": {
+          "tiles": {
+            "total": 6,
+            "loaded": 6,
+            "pending": 0,
+            "decodedBytes": 6291456,
+            "errors": []
+          },
+          "sprites": {
+            "total": 4,
+            "loaded": 4,
+            "pending": 0,
+            "decodedBytes": 262144,
+            "errors": []
+          }
+        }
+      }
+    },
+    {
+      "name": "desktop warm frame timing",
+      "ok": true,
+      "detail": {
+        "frames": {
+          "samples": 352,
+          "p50": 16.700000000000728,
+          "p95": 16.799999999999272,
+          "long": 0.002840909090909091,
+          "travel": 0,
+          "distance": 0,
+          "elapsed": 0,
+          "fps": 56.323000889487396,
+          "tiles": 6
+        },
+        "resources": {
+          "tiles": {
+            "total": 6,
+            "loaded": 6,
+            "pending": 0,
+            "decodedBytes": 6291456,
+            "errors": []
+          },
+          "sprites": {
+            "total": 4,
+            "loaded": 4,
+            "pending": 0,
+            "decodedBytes": 262144,
+            "errors": []
+          }
+        },
+        "viewport": {
+          "width": 756,
+          "height": 628,
+          "dpr": 1
+        }
+      }
+    },
+    {
+      "name": "desktop frames and gesture",
+      "ok": true,
+      "detail": {
+        "original": {
+          "x": 768,
+          "y": 487
+        },
+        "end": {
+          "x": 844.529600000001,
+          "y": 487
+        },
+        "later": {
+          "x": 844.529600000001,
+          "y": 487
+        },
+        "direction": "right",
+        "touch": false
+      }
+    },
+    {
+      "name": "desktop candidate mapId",
+      "ok": true,
+      "detail": [
+        {
+          "value": "radial",
+          "map": "radial",
+          "config": "radial",
+          "direction": "right",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 8,
+              "loaded": 8,
+              "pending": 0,
+              "decodedBytes": 524288,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "mixed",
+          "map": "mixed",
+          "config": "mixed",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 8,
+              "loaded": 8,
+              "pending": 0,
+              "decodedBytes": 524288,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop candidate gender",
+      "ok": true,
+      "detail": [
+        {
+          "value": "male",
+          "map": "mixed",
+          "config": "male",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 8,
+              "loaded": 8,
+              "pending": 0,
+              "decodedBytes": 524288,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "female",
+          "map": "mixed",
+          "config": "female",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 1,
+              "pending": 3,
+              "decodedBytes": 65536,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop candidate size",
+      "ok": true,
+      "detail": [
+        {
+          "value": "48",
+          "map": "mixed",
+          "config": 48,
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "54",
+          "map": "mixed",
+          "config": 54,
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "64",
+          "map": "mixed",
+          "config": 64,
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "80",
+          "map": "mixed",
+          "config": 80,
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop candidate density",
+      "ok": true,
+      "detail": [
+        {
+          "value": "fixed",
+          "map": "mixed",
+          "config": "fixed",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "medium",
+          "map": "mixed",
+          "config": "medium",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "rich",
+          "map": "mixed",
+          "config": "rich",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop candidate time",
+      "ok": true,
+      "detail": [
+        {
+          "value": "dawn",
+          "map": "mixed",
+          "config": "dawn",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "day",
+          "map": "mixed",
+          "config": "day",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "dusk",
+          "map": "mixed",
+          "config": "dusk",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "night",
+          "map": "mixed",
+          "config": "night",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop candidate weather",
+      "ok": true,
+      "detail": [
+        {
+          "value": "clear",
+          "map": "mixed",
+          "config": "clear",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "cloud",
+          "map": "mixed",
+          "config": "cloud",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "rain",
+          "map": "mixed",
+          "config": "rain",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop candidate shortcut",
+      "ok": true,
+      "detail": [
+        {
+          "value": "walk",
+          "map": "mixed",
+          "config": "walk",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "direct",
+          "map": "mixed",
+          "config": "direct",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "route",
+          "map": "mixed",
+          "config": "route",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "mixed",
+          "map": "mixed",
+          "config": "mixed",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop candidate mapMode",
+      "ok": true,
+      "detail": [
+        {
+          "value": "view",
+          "map": "mixed",
+          "config": "view",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "route",
+          "map": "mixed",
+          "config": "route",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop candidate returnMode",
+      "ok": true,
+      "detail": [
+        {
+          "value": "origin",
+          "map": "mixed",
+          "config": "origin",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        },
+        {
+          "value": "door",
+          "map": "mixed",
+          "config": "door",
+          "direction": "down",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 262144,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop map read-only, route and true entry",
+      "ok": true,
+      "detail": {
+        "doors": 8,
+        "routed": {
+          "position": {
+            "x": 820.149973800918,
+            "y": 795.0335987745395
+          },
+          "path": [
+            {
+              "x": 558,
+              "y": 690
+            },
+            {
+              "x": 546,
+              "y": 642
+            },
+            {
+              "x": 668,
+              "y": 339
+            }
+          ],
+          "feature": null
+        }
+      }
+    },
+    {
+      "name": "desktop direct shortcut, feature pause and return policies",
+      "ok": true,
+      "detail": {
+        "entryCount": 2,
+        "returnCount": 2,
+        "origin": {
+          "x": 860,
+          "y": 811,
+          "direction": "down"
+        },
+        "door": {
+          "x": 668,
+          "y": 339,
+          "direction": "down"
+        }
+      }
+    },
+    {
+      "name": "desktop routed shortcut & manual entrance",
+      "ok": true,
+      "detail": {
+        "entryCount": 4
+      }
+    },
+    {
+      "name": "desktop audio and immersive controls",
+      "ok": true,
+      "detail": {
+        "controls": true,
+        "audioEvidence": [
+          {
+            "mode": "music",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.06965986394557788,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 0,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.23219954648526198,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 1,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "ambient",
+            "paused": true,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": false,
+              "paused": true,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.7314285714285731,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 1,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.7720634920634915,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 2,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "steps",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 1.1406802721088454,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 2,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "silent",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": null,
+              "playing": false,
+              "paused": true,
+              "muted": true,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0,
+              "duration": 0,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 0,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 0,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 2,
+              "trackStarts": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop ground tap and invalid storage fallback",
+      "ok": true,
+      "detail": {
+        "safe": {
+          "x": 860,
+          "y": 811,
+          "direction": "down"
+        },
+        "fallback": {
+          "x": 860,
+          "y": 811
+        }
+      }
+    },
+    {
+      "name": "desktop position state reload",
+      "ok": true,
+      "detail": {
+        "before": {
+          "x": 860,
+          "y": 811,
+          "direction": "down"
+        },
+        "after": {
+          "x": 860,
+          "y": 811,
+          "direction": "down"
+        },
+        "direction": "down"
+      }
+    },
+    {
+      "name": "desktop leave route cleanup",
+      "ok": true,
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "name": "portrait route and viewport",
+      "ok": true,
+      "detail": {
+        "box": {
+          "x": 12,
+          "y": 202,
+          "width": 366,
+          "height": 512.828125
+        },
+        "viewport": {
+          "width": 390,
+          "doc": 390
+        },
+        "mapId": "radial",
+        "position": {
+          "x": 768,
+          "y": 487
+        },
+        "resource": {
+          "tiles": {
+            "total": 4,
+            "loaded": 4,
+            "pending": 0,
+            "decodedBytes": 4194304,
+            "errors": []
+          },
+          "sprites": {
+            "total": 4,
+            "loaded": 4,
+            "pending": 0,
+            "decodedBytes": 262144,
+            "errors": []
+          }
+        }
+      }
+    },
+    {
+      "name": "portrait warm frame timing",
+      "ok": true,
+      "detail": {
+        "frames": {
+          "samples": 323,
+          "p50": 16.700000000000728,
+          "p95": 16.80000000000291,
+          "long": 0.015479876160990712,
+          "travel": 0,
+          "distance": 0,
+          "elapsed": 0,
+          "fps": 53.985689947981534,
+          "tiles": 4
+        },
+        "resources": {
+          "tiles": {
+            "total": 4,
+            "loaded": 4,
+            "pending": 0,
+            "decodedBytes": 4194304,
+            "errors": []
+          },
+          "sprites": {
+            "total": 4,
+            "loaded": 4,
+            "pending": 0,
+            "decodedBytes": 262144,
+            "errors": []
+          }
+        },
+        "viewport": {
+          "width": 366,
+          "height": 513,
+          "dpr": 1
+        }
+      }
+    },
+    {
+      "name": "portrait frames and gesture",
+      "ok": true,
+      "detail": {
+        "original": {
+          "x": 768,
+          "y": 487
+        },
+        "end": {
+          "x": 835.2000000000004,
+          "y": 487
+        },
+        "later": {
+          "x": 835.2000000000004,
+          "y": 487
+        },
+        "direction": "right",
+        "touch": true
+      }
+    },
+    {
+      "name": "portrait map read-only, route and true entry",
+      "ok": true,
+      "detail": {
+        "doors": 8,
+        "routed": {
+          "position": {
+            "x": 816.2718641699017,
+            "y": 436.29963616937914
+          },
+          "path": [
+            {
+              "x": 768,
+              "y": 307
+            }
+          ],
+          "feature": null
+        }
+      }
+    },
+    {
+      "name": "portrait direct shortcut, feature pause and return policies",
+      "ok": true,
+      "detail": {
+        "entryCount": 2,
+        "returnCount": 2,
+        "origin": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "door": {
+          "x": 768,
+          "y": 307,
+          "direction": "down"
+        }
+      }
+    },
+    {
+      "name": "portrait routed shortcut & manual entrance",
+      "ok": true,
+      "detail": {
+        "entryCount": 4
+      }
+    },
+    {
+      "name": "portrait audio and immersive controls",
+      "ok": true,
+      "detail": {
+        "controls": true,
+        "audioEvidence": [
+          {
+            "mode": "music",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.06965986394557788,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 0,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.3715192743764142,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 1,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "ambient",
+            "paused": true,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": false,
+              "paused": true,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.7314285714285695,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 1,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.8126984126984134,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 2,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "steps",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 1.071020408163264,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 2,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "silent",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": null,
+              "playing": false,
+              "paused": true,
+              "muted": true,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0,
+              "duration": 0,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 0,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 0,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 2,
+              "trackStarts": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "portrait ground tap and invalid storage fallback",
+      "ok": true,
+      "detail": {
+        "safe": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "fallback": {
+          "x": 768,
+          "y": 487
+        }
+      }
+    },
+    {
+      "name": "portrait position state reload",
+      "ok": true,
+      "detail": {
+        "before": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "after": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "direction": "down"
+      }
+    },
+    {
+      "name": "portrait leave route cleanup",
+      "ok": true,
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "name": "landscape route and viewport",
+      "ok": true,
+      "detail": {
+        "box": {
+          "x": 15,
+          "y": 182,
+          "width": 814,
+          "height": 302.1875
+        },
+        "viewport": {
+          "width": 844,
+          "doc": 844
+        },
+        "mapId": "radial",
+        "position": {
+          "x": 768,
+          "y": 487
+        },
+        "resource": {
+          "tiles": {
+            "total": 6,
+            "loaded": 6,
+            "pending": 0,
+            "decodedBytes": 6291456,
+            "errors": []
+          },
+          "sprites": {
+            "total": 4,
+            "loaded": 4,
+            "pending": 0,
+            "decodedBytes": 262144,
+            "errors": []
+          }
+        }
+      }
+    },
+    {
+      "name": "landscape warm frame timing",
+      "ok": true,
+      "detail": {
+        "frames": {
+          "samples": 309,
+          "p50": 16.69999999999891,
+          "p95": 33.29999999999927,
+          "long": 0.012944983818770227,
+          "travel": 0,
+          "distance": 0,
+          "elapsed": 0,
+          "fps": 54.21369353683295,
+          "tiles": 6
+        },
+        "resources": {
+          "tiles": {
+            "total": 6,
+            "loaded": 6,
+            "pending": 0,
+            "decodedBytes": 6291456,
+            "errors": []
+          },
+          "sprites": {
+            "total": 4,
+            "loaded": 4,
+            "pending": 0,
+            "decodedBytes": 262144,
+            "errors": []
+          }
+        },
+        "viewport": {
+          "width": 814,
+          "height": 302,
+          "dpr": 1
+        }
+      }
+    },
+    {
+      "name": "landscape frames and gesture",
+      "ok": true,
+      "detail": {
+        "original": {
+          "x": 768,
+          "y": 487
+        },
+        "end": {
+          "x": 842.6592000000005,
+          "y": 487
+        },
+        "later": {
+          "x": 842.6592000000005,
+          "y": 487
+        },
+        "direction": "right",
+        "touch": true
+      }
+    },
+    {
+      "name": "landscape map read-only, route and true entry",
+      "ok": true,
+      "detail": {
+        "doors": 8,
+        "routed": {
+          "position": {
+            "x": 824.7829067951458,
+            "y": 443.901054700909
+          },
+          "path": [
+            {
+              "x": 768,
+              "y": 307
+            }
+          ],
+          "feature": null
+        }
+      }
+    },
+    {
+      "name": "landscape direct shortcut, feature pause and return policies",
+      "ok": true,
+      "detail": {
+        "entryCount": 2,
+        "returnCount": 2,
+        "origin": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "door": {
+          "x": 768,
+          "y": 307,
+          "direction": "down"
+        }
+      }
+    },
+    {
+      "name": "landscape routed shortcut & manual entrance",
+      "ok": true,
+      "detail": {
+        "entryCount": 4
+      }
+    },
+    {
+      "name": "landscape audio and immersive controls",
+      "ok": true,
+      "detail": {
+        "controls": true,
+        "audioEvidence": [
+          {
+            "mode": "music",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.0522448979591843,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 0,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.2205895691609996,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 1,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "ambient",
+            "paused": true,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": false,
+              "paused": true,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.6327437641723357,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 1,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0.7517460317460305,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 2,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "steps",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 1.021678004535147,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 28224000,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 1,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 2,
+              "trackStarts": 1
+            }
+          },
+          {
+            "mode": "silent",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": null,
+              "playing": false,
+              "paused": true,
+              "muted": true,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0.35,
+              "position": 0,
+              "duration": 0,
+              "unlocked": true,
+              "activeVoices": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 0,
+                "errors": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "sfxCache": 0,
+                "musicCache": 0,
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 2,
+              "trackStarts": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "landscape ground tap and invalid storage fallback",
+      "ok": true,
+      "detail": {
+        "safe": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "fallback": {
+          "x": 768,
+          "y": 487
+        }
+      }
+    },
+    {
+      "name": "landscape position state reload",
+      "ok": true,
+      "detail": {
+        "before": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "after": {
+          "x": 768,
+          "y": 487,
+          "direction": "down"
+        },
+        "direction": "down"
+      }
+    },
+    {
+      "name": "landscape leave route cleanup",
+      "ok": true,
+      "detail": {
+        "ready": true
+      }
+    },
+    {
+      "name": "page JS exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "version": "158.0.8127.0",
+  "ok": true
+}
