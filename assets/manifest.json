@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2015,
-      "fileCount": 3489,
-      "bytes": 308749107,
+      "logicalCount": 2018,
+      "fileCount": 3492,
+      "bytes": 310271975,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 36,
-      "panoramaDerivedBytes": 17481946
+      "panoramaDerivedFileCount": 39,
+      "panoramaDerivedBytes": 19004814
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2154,
-      "fileCount": 3629,
-      "bytes": 352773389
+      "logicalCount": 2157,
+      "fileCount": 3632,
+      "bytes": 354296257
     }
   },
   "items": [
@@ -141424,6 +141424,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/10/README.md",
         "note": "多孔石柱、木架、石灰岩峽谷及礫石道路保留；側視延伸不同透視地形、仰視兩側峭壁及天空自然。"
+      }
+    },
+    {
+      "id": "bg-17-01-pano",
+      "type": "background-panorama",
+      "name": "懸浪港・環景衍生",
+      "path": "assets/backgrounds/17/17-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 380582,
+      "sha256": "1dfccfd2aa4494a98bc1ed5348060ff63ac989f8e728dde58d7f11d2e4e1aae6",
+      "derivedFrom": "bg-17-01",
+      "originalSha256": "2bd494ca0a0a3e6f0e010cda5fd3840c19e17b033be9fec97a3fd8a90a50a276",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/17/17-01.webp",
+        "report": "assets/backgrounds/17/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/17/README.md",
+        "note": "粉花浮島白根、湖面藍色光紋、紫暮天、紅石階、木碼頭燈火均保留；左右岸與頂天空完整。B為頂天雲弧與角密度限制。"
+      }
+    },
+    {
+      "id": "bg-17-02-pano",
+      "type": "background-panorama",
+      "name": "半心露臺劇場・環景衍生",
+      "path": "assets/backgrounds/17/17-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 597506,
+      "sha256": "a42344e5ab8d2d3f9637c4f4bf400381cf83b665f226483c2e51199cc1752730",
+      "derivedFrom": "bg-17-02",
+      "originalSha256": "52be0e720d0a06e4b6b015096369832f619b08e436cc4dea916582966bd096e4",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/17/17-02.webp",
+        "report": "assets/backgrounds/17/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/17/README.md",
+        "note": "金花拱門紅幕、木舞臺、環形座席、暖色街屋與浮島天幕保留，左右座席與頂端藤架仰角連續；B為原構圖與角密度細差。"
+      }
+    },
+    {
+      "id": "bg-17-03-pano",
+      "type": "background-panorama",
+      "name": "寂聲森林・聽花庭・環景衍生",
+      "path": "assets/backgrounds/17/17-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 544780,
+      "sha256": "9654617905b34e83b1754d36399351b40de5351e6757c356315da6b9c5ada8ff",
+      "derivedFrom": "bg-17-03",
+      "originalSha256": "b0d9e848f781f31c00a189ca0ffcfcf6c022e86d86fb6ecf6fb7540b9dd6fa75",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/17/17-03.webp",
+        "report": "assets/backgrounds/17/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/17/README.md",
+        "note": "銀葉大樹、苔石圓形研習空間、木桌坐墊、清溪白花均保留，左右林徑溪流及頭頂銀葉連續；B為角密度限制與少量構圖偏移。"
       }
     }
   ],
