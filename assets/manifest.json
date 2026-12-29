@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2136,
-      "fileCount": 3610,
-      "bytes": 361832297,
+      "logicalCount": 2137,
+      "fileCount": 3611,
+      "bytes": 362107499,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 37,
-      "residencePanoramaDerivedBytes": 11846902
+      "residencePanoramaDerivedFileCount": 38,
+      "residencePanoramaDerivedBytes": 12122104
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2275,
-      "fileCount": 3750,
-      "bytes": 405856579
+      "logicalCount": 2276,
+      "fileCount": 3751,
+      "bytes": 406131781
     }
   },
   "items": [
@@ -145419,6 +145419,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "巨虹彩礦晶懸吊、巨木樹枝式梁架、暖木書廊、米色沙發與弧梯等高階住宅特色保持；仰頂完整，留白不縮窄。"
+      }
+    },
+    {
+      "id": "residence-37-pano",
+      "type": "residence-panorama",
+      "name": "海心玻璃宅・環景衍生",
+      "path": "assets/residences/37-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 275202,
+      "sha256": "03d1920fa86f988ea4c5382b901e1815eb8a5fc70fe21580feee5ebde2af2dc1",
+      "derivedFrom": "residence-37",
+      "originalSha256": "238116db013e46ce109cc144d2b2e4469ab42af4daa87f1b29a93e052960d6c2",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/37.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "原深海玻璃拱架、鯨魚遠影、深木書櫃盆景、白藍長沙發與石磚地板保留；左右/仰角玻璃及金屬肋骨連續，上方弧肋略有彎折，整體維持高級居室。"
       }
     }
   ],
