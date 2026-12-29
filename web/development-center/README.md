@@ -53,3 +53,5 @@
 現有音訊工作室、主城、競賽、校外對戰、特效及關卡玩法工作室共用頁面唯一lazy Context與各owner；原曲庫、音量、靜音及事件語義不變，真正退出頁面才關閉Context。詳[音訊正式結案](../../research/audio-unification/README.md)。
 
 歷史4A～8與早期原型驗收詳 [固定Git版本](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/web/development-center/README.md)，不作現行待辦。
+
+主城七館新增同一環景分類的「主城七館環景」（`?pano=hall#panorama`），七館可選及原圖切換、回正；主城試玩七館直接顯示相應環景、住宅41張切換沿用既有球面及固定立繪。正式故事與持有權威不提前接入。

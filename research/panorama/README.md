@@ -5,3 +5,6 @@
 - [硬角研究有效結論](stage1/hard-angle-review.md)及[量產正式結案](stage2/README.md)。161球面總71,935,292 bytes，原120+41原作未改。A線已封版；B線音訊獨立封版；C線造型旋轉[正式終止](../art/outfit-rotation/README.md)。
 
 原始階段研究、證據與驗收仍可由[此文件清理前固定Git版本](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/panorama/README.md)完整追溯，不再維護重複比較資料。
+
+## 七館追加（2026-12-30）
+使用者新授權獨立新增七館室內球面衍生，不重開原161景。各館原圖不改、依原名追加-pano，採原生2:1 Q90、相機±90°與仰60°。七館共7次生成、0補生，獨立美術 A3／B4／C0／D0；現共168張。沿用同一 #panorama 類別並接主城七館與41住宅，前景操作及音訊不變；本次待外審及使用者實玩，正式接線第5階段不啟動。詳[主城索引](../../assets/main-city/README.md)。

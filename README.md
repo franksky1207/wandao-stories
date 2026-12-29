@@ -37,3 +37,5 @@
 純文件、研究及結案更新只需提交 main；實際改變公開程式或資源才按需建置發布。公開建置來源是實際使用的完整 main SHA，不要求與最新純文件 main 相同。公開版來源與驗收見 [release-info.json](https://franksky1207.github.io/wandao-stories/test/release-info.json)。
 
 已結案研究保留正式結論、必要輸入、可重現工具及承接契約；中間過程、淘汰候選及大量原始驗收資料由 [本次瘦身前固定版本](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618) 追溯，不建立第二套權威或備份目錄。[變更紀錄](CHANGELOG.md)。
+
+2026-12-30 新增七館室內環景，現共168張衍生；原161結案成果不變，新七館待外部複核與使用者裁決。

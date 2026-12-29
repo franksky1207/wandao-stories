@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2140,
-      "fileCount": 3614,
-      "bytes": 363202453,
+      "logicalCount": 2147,
+      "fileCount": 3621,
+      "bytes": 367313993,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -25,7 +25,9 @@
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
       "residencePanoramaDerivedFileCount": 41,
-      "residencePanoramaDerivedBytes": 13217058
+      "residencePanoramaDerivedBytes": 13217058,
+      "cityHallPanoramaDerivedFileCount": 7,
+      "cityHallPanoramaDerivedBytes": 4111540
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +56,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2279,
-      "fileCount": 3754,
-      "bytes": 407226735
+      "logicalCount": 2286,
+      "fileCount": 3761,
+      "bytes": 411338275
     }
   },
   "items": [
@@ -145551,6 +145553,237 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "原暖金色洞岩、玉綠礦脈、木造住宅梯台、花樹庭園、瀑布及翠池保留；左右庭園及仰視岩頂採光完整連續，維持私人豪華居所。"
+      }
+    },
+    {
+      "id": "city-hall-activity-pano",
+      "type": "city-hall-panorama",
+      "name": "活動總廳・環景衍生",
+      "path": "assets/main-city/halls/activity-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 530366,
+      "sha256": "28ae362e90b9b4d6d9cba0b3e3446c8ff11a87b723628e3061fae84fe1d9e4ec",
+      "originalSha256": "7ac20f6af36cba4c069b85f59379c4149d09795cdac697ba9304edbe9a64eead",
+      "derivedFrom": "city-hall-activity",
+      "status": "hall_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/main-city/halls/activity.webp",
+        "report": "assets/main-city/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md",
+        "note": "金色花窗、藍金旗、櫃檯與光影保留，穹頂廣角略重繪。"
+      }
+    },
+    {
+      "id": "city-hall-workshop-pano",
+      "type": "city-hall-panorama",
+      "name": "工坊・環景衍生",
+      "path": "assets/main-city/halls/workshop-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 578204,
+      "sha256": "bc5466fa2dfb9eea539d203f14b235a0f53362282482e9a37e84b590c8770a63",
+      "originalSha256": "6583e23be0706c0ae89cff88a20d766dc281d150cabf9690c6dc8d1179ac5bf5",
+      "derivedFrom": "city-hall-workshop",
+      "status": "hall_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/main-city/halls/workshop.webp",
+        "report": "assets/main-city/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md",
+        "note": "中央熔爐、天文儀、樓梯及工藝工作臺延伸自然。"
+      }
+    },
+    {
+      "id": "city-hall-battle-pano",
+      "type": "city-hall-panorama",
+      "name": "校外門・環景衍生",
+      "path": "assets/main-city/halls/battle-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 488820,
+      "sha256": "e072634209747c9fbc1e9575651d013d3bb5dc1364352cb5b36aa5afebc760e6",
+      "originalSha256": "bf4cf05a674095140de7bd9105e32482902ecd4eaf78a2d8835a902f80aa9511",
+      "derivedFrom": "city-hall-battle",
+      "status": "hall_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/main-city/halls/battle.webp",
+        "report": "assets/main-city/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md",
+        "note": "灰石大門、山谷、裝備及物資櫃延伸連續。"
+      }
+    },
+    {
+      "id": "city-hall-contest-pano",
+      "type": "city-hall-panorama",
+      "name": "競賽館・環景衍生",
+      "path": "assets/main-city/halls/contest-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 628612,
+      "sha256": "f9271153e03b8ee83a0769b45c52c373af840fd3e81da2cd8e489239bd002e84",
+      "originalSha256": "1ade428cea86e54fa67cbf35acd424cae8932def33d36fd465a3b3d9283f7f55",
+      "derivedFrom": "city-hall-contest",
+      "status": "hall_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/main-city/halls/contest.webp",
+        "report": "assets/main-city/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md",
+        "note": "獎杯、金紅翠裝飾、競技場及玻璃穹頂一致。"
+      }
+    },
+    {
+      "id": "city-hall-shop-pano",
+      "type": "city-hall-panorama",
+      "name": "外觀商店・環景衍生",
+      "path": "assets/main-city/halls/shop-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 643064,
+      "sha256": "8df95ff7e8e7b593b00ab5112c5abd0968be8f28fe0a3cf56e4649c423a629e3",
+      "originalSha256": "8e3fe1eaaf873714896f0968238e08bc84cd6f2ae4553ccb1ab966bf214f74c5",
+      "derivedFrom": "city-hall-shop",
+      "status": "hall_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/main-city/halls/shop.webp",
+        "report": "assets/main-city/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md",
+        "note": "服裝、模型、橘藍織物與拱廊保留；細節重繪。"
+      }
+    },
+    {
+      "id": "city-hall-library-pano",
+      "type": "city-hall-panorama",
+      "name": "資料館・環景衍生",
+      "path": "assets/main-city/halls/library-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 633820,
+      "sha256": "4f9c212fbcd0df5e9f71440ee39f3b37734cdfc61b57b8ab21622e86d6ad0e83",
+      "originalSha256": "7e56054c483168a21c9eb6a9f26f7277e87be45789a5e123ada6582c4fed5f33",
+      "derivedFrom": "city-hall-library",
+      "status": "hall_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/main-city/halls/library.webp",
+        "report": "assets/main-city/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md",
+        "note": "藍金環形書房、扶欄與彩玻天穹保留，角度細節略重繪。"
+      }
+    },
+    {
+      "id": "city-hall-arcade-pano",
+      "type": "city-hall-panorama",
+      "name": "遊藝館・環景衍生",
+      "path": "assets/main-city/halls/arcade-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 608654,
+      "sha256": "462ccf2d5581b8ba85efac2b607315ec2e99a2c4ec8851abae37f082c897ac2b",
+      "originalSha256": "05033b5ad4cd4f575c8695468673890e6dfc232d5149824c0890223ffa583fda",
+      "derivedFrom": "city-hall-arcade",
+      "status": "hall_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/main-city/halls/arcade.webp",
+        "report": "assets/main-city/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/main-city/README.md",
+        "note": "紫金穹頂、星儀、晶棋與投球臺辨識良好，近極點穹頂形變。"
       }
     }
   ],

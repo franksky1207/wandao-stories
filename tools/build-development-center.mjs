@@ -284,11 +284,11 @@ if(codeFiles.has('src/main-city/prototype.mjs')){
  const {MAPS}=await import(new URL('../src/main-city/maps.mjs',import.meta.url).href);
  const {CHARACTERS}=await import(new URL('../src/main-city/characters.mjs',import.meta.url).href);
  const formalCityIndex=JSON.parse(await readFile(path.join(ROOT,'assets/main-city/index.json'),'utf8'));
- const refs=new Set(formalCityIndex.rows.flatMap(a=>a.frames?a.frames.map(f=>f.path):[a.path]));
+ const refs=new Set(formalCityIndex.rows.flatMap(a=>a.frames?a.frames.map(f=>f.path):[a.path,...(a.panorama?[a.panorama.path]:[])]));
  for(const m of MAPS){refs.add(m.background);for(const t of m.tiles||[])refs.add(t.path);}
  for(const c of Object.values(CHARACTERS))for(const d of Object.values(c.frames))for(const p of [...d.idle,...d.walk])refs.add(p);
  const tracked=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/main-city'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n'));
- const listed=new Map([...formalCityIndex.rows.flatMap(a=>(a.frames||[a]).map(f=>[f.path,f])),...(formalCityIndex.derivedTiles||[]).map(f=>[f.path,f])]);
+ const listed=new Map([...formalCityIndex.rows.flatMap(a=>(a.frames||[a,...(a.panorama?[a.panorama]:[])]).map(f=>[f.path,f])),...(formalCityIndex.derivedTiles||[]).map(f=>[f.path,f])]);
  const initialResidence=JSON.parse(await readFile(path.join(ROOT,'assets/residences/residence-index.json'),'utf8')).residences.find(x=>x.id==='residence-00');
  if(!initialResidence?.free||initialResidence.tier!==null)throw Error('Free residence missing');
  const residenceBytes=await readFile(path.join(ROOT,initialResidence.path));
@@ -308,7 +308,7 @@ if(codeFiles.has('web/development-center/panorama-workshop.mjs')){
  const source=JSON.parse(await readFile(path.join(ROOT,'assets/backgrounds/scene-index.json'),'utf8'));
  const manifest=JSON.parse(await readFile(path.join(ROOT,'assets/manifest.json'),'utf8'));
  const candidates=source.scenes.filter(a=>a.panorama).map(a=>({id:a.id,name:a.name,originalPath:a.path,...a.panorama}));
- const tracked=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/backgrounds','assets/residences'],{cwd:ROOT,encoding:'utf8',maxBuffer:8*1024*1024}).trim().split('\n'));
+ const tracked=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/backgrounds','assets/residences','assets/main-city'],{cwd:ROOT,encoding:'utf8',maxBuffer:8*1024*1024}).trim().split('\n'));
  const originals=source.scenes;
  if(originals.length!==120||candidates.length<3||candidates.length>120||candidates.length%3!==0||new Set(candidates.map(a=>a.id)).size!==candidates.length)throw Error('Panorama inconsistent original/derivative count');
  const groups=new Map();for(const r of candidates){const a=r.id.split('-')[1];groups.set(a,(groups.get(a)||0)+1)}
@@ -343,7 +343,21 @@ if(codeFiles.has('web/development-center/panorama-workshop.mjs')){
   for(const yaw of [-90,0,90])for(const pitch of [0,60]){const fp=sphereFootprint(scene,{yaw,pitch});if(!fp.fullCoverage||[fp.center,fp.top,fp.bottom,...fp.corners].some(q=>!Number.isFinite(q.u)||!Number.isFinite(q.v)||q.u<0||q.u>1||q.v<0||q.v>1))throw Error('Residence camera footprint outside sphere '+original.id)}
   residenceCount++;residenceBytes+=b.length;
  }
- panoramaReleaseSummary={mathScenes:3,academies:groups.size,scenes:candidates.length,bytes,residences:residenceCount,residenceBytes,cameraYaw:[-90,90],cameraPitch:[0,60],assetCoverage:{yaw:[-180,180],pitch:[-90,90]},scope:'全校逐院驗收之環景衍生資源及隔離故事呈現試玩；原120景完整保留；衍生和原圖皆按需以實際 main SHA 載入'};
+ const citySource=JSON.parse(await readFile(path.join(ROOT,'assets/main-city/index.json'),'utf8'));
+ const hallRows=citySource.rows.filter(a=>a.kind==='city-hall');
+ if(hallRows.length!==7||hallRows.some(a=>!a.panorama))throw Error('Seven hall panoramas missing');
+ let hallBytes=0;
+ for(const original of hallRows){
+  const r=original.panorama,scene=normalizeSphereScene({id:original.id,...r});
+  if(r.path!==original.path.replace('.webp','-pano.webp')||!tracked.has(r.path)||!tracked.has(original.path)||r.width!==2*r.height)throw Error('Hall panorama correspondence mismatch '+original.id);
+  const [b,o]=await Promise.all([readFile(path.join(ROOT,r.path)),readFile(path.join(ROOT,original.path))]);
+  const rec=manifest.items.find(a=>a.derivedFrom===original.id&&a.path===r.path);
+  if(!rec||b.length!==r.bytes||hash(b)!==r.sha256||hash(o)!==r.originalSha256||rec.sha256!==r.sha256||rec.bytes!==r.bytes||rec.width!==r.width||rec.height!==r.height)throw Error('Hall panorama digest mismatch '+original.id);
+  for(const yaw of [-90,0,90])for(const pitch of [0,60]){const fp=sphereFootprint(scene,{yaw,pitch});if(!fp.fullCoverage||[fp.center,fp.top,fp.bottom,...fp.corners].some(q=>!Number.isFinite(q.u)||!Number.isFinite(q.v)||q.u<0||q.u>1||q.v<0||q.v>1))throw Error('Hall camera footprint outside sphere '+original.id)}
+  hallBytes+=b.length;
+ }
+ await put('assets/main-city/index.json',citySource);
+ panoramaReleaseSummary={halls:hallRows.length,hallBytes,total:candidates.length+residenceCount+hallRows.length,mathScenes:3,academies:groups.size,scenes:candidates.length,bytes,residences:residenceCount,residenceBytes,cameraYaw:[-90,90],cameraPitch:[0,60],assetCoverage:{yaw:[-180,180],pitch:[-90,90]},scope:'學院120、住宅41、主城七館環景衍生；原圖完整保留；衍生和原圖皆按需以實際 main SHA 載入'};
 }
 const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
