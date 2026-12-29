@@ -16,10 +16,10 @@
 
 ## 施工自檢及限制
 
-- [單元測試](unit-tests.txt) 11/11：四題材正常成功、不同策略、真失敗、固定優先及真不可二次選牌；雙功能隊位、先禁真排除必要功能等反例。
+- [單元測試](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4B/line-d/unit-tests.txt) 11/11：四題材正常成功、不同策略、真失敗、固定優先及真不可二次選牌；雙功能隊位、先禁真排除必要功能等反例。
 - [離線枚舉](enumeration.json) 四盤全部具成功與失敗合法序列；C54-1兩盤各48種完整合法輪抽行動序列（各2勝46敗），C54-2兩盤各384種合法禁／抽序列（20院12勝372敗；26院28勝356敗）。每個對手動作均依明示當前仍在牌池最高順位，無私有反制。數字僅為確定性行為空間，不是玩家勝率、不以測試數量判斷趣味。M11工具不進玩家端。
-- [首輪真工作室](browser-initial.json) 158/158，四桌機題材真正成功與終局失敗，代表兩版手機直橫各實際單指真成功；被取／被禁拒絕、紀錄、固定對手、三席功能、同難重試、離開清理。零 JS／非預期HTTP／M11載入。
+- [首輪真工作室](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4B/line-d/browser-initial.json) 158/158，四桌機題材真正成功與終局失敗，代表兩版手機直橫各實際單指真成功；被取／被禁拒絕、紀錄、固定對手、三席功能、同難重試、離開清理。零 JS／非預期HTTP／M11載入。
 - 實看手機與桌機：公開順位原重複列很長，終局灰化文字偏淡；已把最上方公開順位縮成順位＋卡牌字母（每張牌仍明示完整牌名、功能、抽／禁順位），目標及當前阶段靠近牌池，終局保留充分對比，權威規則未改。將定點複驗。
 - 新增生成美術0、正式圖檔/音檔0；重用10/20/26/35現行正式背景、既有音效，新增程式SVG物件圖符及卡牌介面。不得把AI盲玩及模擬觸控當成人類新手或真機、Safari已驗；代表題材不等正式關卡量產。
 ### 可讀性修正後定點
-[先禁後選高差異題材三視口63/63](browser-readability-final.json)：實際正常勝負／同難重試、手機直橫觸控、固定順位、雙方牌、公開功能狀態及可見結果均正常，零JS/HTTP/M11載入；同一題材重疊的檢查不相加成獨立題材。圖證：[四代表題材桌機正常真勝合圖](desktop-four.webp)、[兩代表終局失敗合圖](desktop-failures.webp)、[兩版手機直／橫實際操作合圖](mobile-four.webp)。高差異題材26使用可讀性修正後截圖；其餘首輪真操作證據直接承接（局修未改權威、牌池及功能資料）。
+[先禁後選高差異題材三視口63/63](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4B/line-d/browser-readability-final.json)：實際正常勝負／同難重試、手機直橫觸控、固定順位、雙方牌、公開功能狀態及可見結果均正常，零JS/HTTP/M11載入；同一題材重疊的檢查不相加成獨立題材。圖證：[四代表題材桌機正常真勝合圖](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4B/line-d/desktop-four.webp)、[兩代表終局失敗合圖](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4B/line-d/desktop-failures.webp)、[兩版手機直／橫實際操作合圖](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4B/line-d/mobile-four.webp)。高差異題材26使用可讀性修正後截圖；其餘首輪真操作證據直接承接（局修未改權威、牌池及功能資料）。

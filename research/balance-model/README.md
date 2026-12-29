@@ -1,12 +1,16 @@
 # 跨系統數值整合｜重現說明
 
-**校外對戰第3批正式結案（2026-12-27 13:45:20，臺灣）：** C終極難度最終整合獲ChatGPT外部A級及使用者正式採納，[正式200關數值與名單唯一入口](off-campus-v2/formal-200.json)、[完整驗證及13A局修](off-campus-v2/study3-bf/endgame/final-c/README.md)。原極密厚王C、v3c及A/B僅歷史比較。校外對戰3／8批正式結案；105/170/175/180剩餘旗標、5組終局勝敗翻轉、13A飛行等待及時序交第7、8批引擎與驗收，研究模型非正式引擎驗收。第4～8批未授權。
+**現行正式基準：** 校外對戰新版 BplusMicro 前200關、打擊感與音訊均已正式結案，歷史 C 與 A/B 數值方案不得取代現行規格。正式資料及技術承接以 [200關權威](off-campus-v2/formal-200.json)、[新版重建結案](off-campus-v2/horde-rebuild/README.md) 及現有遊戲規格為準；原總結的速度、勝敗與養成研究皆非玩家保證。
 
-**命名歷史說明（第六階段）：**本研究保留當時名稱及原始評級、創作與驗收證據；現行名稱以[第六階段正式對照](../art/全校480項命名優化暨世界觀美術相容性研究.md)及各配置索引為準，不以此歷史稱呼覆蓋新正式名稱。美術圖、設計及評級不變。
+**研究檔案精簡（2026-12-30）：** 正式數值、權威配置、編譯所需來源、200關固定名單、合法快選與必要重現工具原樣保留。舊版原始大量模擬輸出與過時結果專屬測試移至 [精簡前完整 Git 歷史](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model)，不複製存放於現行主線。下方為歷史重現與報告索引；指令涉及退役結果、逐欄比較或原始證據時，在完整 clone 的固定歷史 worktree 執行，不能要求現行樹存在已退役輸出，也不重跑舊大型模擬。小型研究程式仍保留以便將來依既定權威調整，非現行正式遊戲。原始檔案專屬的 B10、舊 C 曲線／終局／184關探針與成本統計工具亦隨固定歷史退役；現行比較測試中，僅有原始證據不存在時依法略過的歷史校驗分支，不將略過計為本輪驗收通過。
 
-**2026-12-27歷史研究標記：** 由於200關正式改為160一般＋40魔王、每5關魔王且各一次，以下原C之設定與模型輸出是歷史比較證據，未重算且不能當新版正式數值。所有原研究資料及程式保留不改；新版數值待另案授權。詳[正式玩法](../../遊戲玩法構想.md#enemy-ability-sharing)。
+```sh
+git worktree add --detach /tmp/wandao-balance-history 6089c00ab97469adff054b4efbb82d3979616618
+cd /tmp/wandao-balance-history
+# 不修改現行 main；依下列各研究既定指令按需重現。
+```
 
-研究重現入口：[200 關三候選](#三條-200-關密度曲線第八至十批補充)｜[先前全十批整合](#全十批整合現行研究)。下方舊批次保留為可重現的歷史比較，不套進現行正式公式。
+**歷史命名與研究狀態：** 早期方案使用原命名、歷史 C 結果、已退休的校外戰鬥及競賽候選；現行實裝應遵循正式規格及 [第六階段命名對照](../art/全校480項命名優化暨世界觀美術相容性研究.md)，不由原始研究結果反推現行規格。
 
 唯讀使用 GitHub main 基準 `a8d9ace4a62e58e83a2f7aabba92fb168a9d1dd6`。僅用 Node.js 20+ 及 Git 內建模組，沒有安裝、網路請求、遊戲程式、網站部署或權限變更。
 
@@ -30,9 +34,9 @@ node research/balance-model/run.mjs /tmp/wandao-balance-model --verify
 
 ## 校內競賽
 
-前次「26／18／72%」及其他高難度組只供對照，不是現行建議。以下原始 6,384 條萬週研究證據原檔保留；本輪重校準採同一座標與養成基準，另以年度回饋及首冠時間檢查。
+前次「26／18／72%」及其他高難度組只供對照，不是現行建議。以下原始 6,384 條萬週研究證據於固定 Git 歷史保留；本輪重校準採同一座標與養成基準，另以年度回饋及首冠時間檢查。
 
-現行研究用四軸海選與三級 NPC，沒有其他參賽者或完整淘汰賽。正式流程和未定案候選參數分開；見[研究正文](../../全系統數值平衡研究.md#校內競賽長期成長)。單對手早期實驗 `npc-*.json` 保持歷史用途，前一個七名 NPC 模型及輸出只在 [Git 歷史](https://github.com/franksky1207/wandao-stories/tree/983848fb9288a1a33e27cde41f1def078f1323c3/research/balance-model) 查閱。
+現行研究用四軸海選與三級 NPC，沒有其他參賽者或完整淘汰賽。正式流程和未定案候選參數分開；見[研究正文](../../全系統數值平衡研究.md#校內競賽長期成長)。單對手早期實驗 `npc-*.json` 在固定 Git 歷史保持歷史用途，前一個七名 NPC 模型及輸出只在 [Git 歷史](https://github.com/franksky1207/wandao-stories/tree/983848fb9288a1a33e27cde41f1def078f1323c3/research/balance-model) 查閱。
 
 由 repo 根目錄執行。臨場數值及生涯使用 Node.js 20+；40 院配置搜尋用 Python 3、NumPy、SciPy（線性／整數求解）。實際重跑環境 Node 24.24.0、NumPy 2.3.5、SciPy 1.17.0。請勿拿變更過的研習表驗證這批結果。
 
@@ -53,8 +57,8 @@ cmp research/balance-model/contest-careers.json "$tmp/play/contest-careers.json"
 
 - [配置與研習成本](contest-portfolio-results.json)：三案合法配置、40 院覆蓋、Q=40 無大成功排程、LP 平均量尺、雙向轉移、專精與週序。正式排程未定。
 - [臨場分布](contest-noise.json)：15 種幅度／分布的單場、三輪與混合對手機率；解析積分、對調及獨立抽樣檢查。
-- [聯合模擬結果](contest-results.json)：`input` 記錄參數、策略、共同種子及樣本數，`digest` 是便覽，`evidence` 包含完整 `slices` 與 `diagnostics`，含分母、首次達成、逐週與長期曲線、同期對照。
-- [代表生涯](contest-careers.json)：每種代表策略的逐週結果字串和原始數值、對手、三輪及門檻軌跡；範例為研究模擬，不是正式人物或競賽紀錄。完整階段明細只記入代表性抽樣週，逐週結果仍完整保存。
+- [聯合模擬結果](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/contest-results.json)：`input` 記錄參數、策略、共同種子及樣本數，`digest` 是便覽，`evidence` 包含完整 `slices` 與 `diagnostics`，含分母、首次達成、逐週與長期曲線、同期對照。
+- [代表生涯](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/contest-careers.json)：每種代表策略的逐週結果字串和原始數值、對手、三輪及門檻軌跡；範例為研究模擬，不是正式人物或競賽紀錄。完整階段明細只記入代表性抽樣週，逐週結果仍完整保存。
 
 `evidence` 採 gzip + Base64 後直接放進同一份 JSON，避免在 repo 並存解壓前後兩套結果。可用任一檔案替換下方輸入：
 
@@ -64,7 +68,7 @@ node --input-type=module -e 'import {readFileSync} from "node:fs"; import {gunzi
 
 ### 難度重校準與年度回饋（歷史候選）
 
-使用原四數值模型的研習路線、三級比賽、臨場與成長函式。前次的結果原檔不覆寫；本次三個候選、歷史對照、試算結果與各次搜尋的候選設定另存在同一研究目錄的[重校準資料](contest-recalibration-results.json)，不建立另外的報告或版本目錄。
+使用原四數值模型的研習路線、三級比賽、臨場與成長函式。前次的結果原檔由固定 Git 歷史保留；本次三個候選、歷史對照、試算結果與各次搜尋的候選設定另存在同一研究目錄的[重校準資料](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/contest-recalibration-results.json)，不建立另外的報告或版本目錄。
 
 ```sh
 tmp=$(mktemp -d)
@@ -90,8 +94,8 @@ cmp research/balance-model/contest-final-results.json "$tmp/results.json"
 cmp research/balance-model/contest-final-outcomes.json "$tmp/outcomes.json"
 ```
 
-- [本輪統計、配對及樣本快照](contest-final-results.json)：包含正式種子、賽表、量尺、14 種策略的年度／尾段，11 個指定週點的十軸研習及 13 項門檻與三級上下界、自然與追趕分解、獎盃／原料／金錢所得。四種單次對照用同一批種子與固定行為；材料不回饋成績。
-- [正式組逐週原始名次](contest-final-outcomes.json)：解壓後為 `{策略:{種子:"名次字元"}}`，每串是完整 10,000 週。字元依序 0 缺席、1 海選未過、2 八強、3 四強、4 亞軍、5 冠軍。收入、獎盃、等值 IV 時數及年度有冠可按正式週序從原始結果重算。
+- [本輪統計、配對及樣本快照](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/contest-final-results.json)：包含正式種子、賽表、量尺、14 種策略的年度／尾段，11 個指定週點的十軸研習及 13 項門檻與三級上下界、自然與追趕分解、獎盃／原料／金錢所得。四種單次對照用同一批種子與固定行為；材料不回饋成績。
+- [正式組逐週原始名次](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/contest-final-outcomes.json)：解壓後為 `{策略:{種子:"名次字元"}}`，每串是完整 10,000 週。字元依序 0 缺席、1 海選未過、2 八強、3 四強、4 亞軍、5 冠軍。收入、獎盃、等值 IV 時數及年度有冠可按正式週序從原始結果重算。
 - 兩個檔案的 `evidence` 同上段以 gzip + Base64 裝入 JSON；統計檔內 `compact` 與 `paired` 可直接閱讀。研究模型的勝率、連霸及原始結果不是正式玩家存檔欄位。
 
 ## 第三批校外戰鬥架構與初始數值驗證
@@ -111,7 +115,7 @@ node "$tmp/pinned/research/balance-model/battle-third.mjs" "$tmp"
 cmp research/balance-model/battle-third-results.json "$tmp/battle-third-results.json"
 ```
 
-- [第三批研究結果](battle-third-results.json)：`jobs`、`variants`、`encounterOverrides` 是測試格與敵群組態；`configurations` 包含既有技能 ID、配裝、故事與研習達標見證。時鐘、敵人與玩家初值不可從結果重推為 200 關正式數字。
+- [第三批研究結果](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/battle-third-results.json)：`jobs`、`variants`、`encounterOverrides` 是測試格與敵群組態；`configurations` 包含既有技能 ID、配裝、故事與研習達標見證。時鐘、敵人與玩家初值不可從結果重推為 200 關正式數字。
 - `summary` 含各格的分母、勝敗、Wilson 95% 區間、各時段平均／中位／P10／P90 及極端種子；`pairs` 只比較共有的種子前綴；`speedProofs` 是同一邏輯時序的倍速重播，不是瀏覽器測試。
 - `raw` 為依測試格與 `seeds` 順序儲存的數值陣列，欄名按 `fields`。有配對組，但不同事件數的打法不保證有相同的逐擊亂數。舊原始引擎未輸出的欄位保留 `null`；這些欄位不能直接作同欄新舊比較。
 - `traces` 保留具代表性的完整事件、逐秒資料及未四捨五入數值。下方以 `raw`、`traces` 為輸入各執行一次解壓；它們都是 gzip + Base64，原始檔與解壓資料不必並存於 Git。

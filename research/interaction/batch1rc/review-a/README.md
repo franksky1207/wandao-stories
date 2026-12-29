@@ -50,11 +50,11 @@
 
 |類別與證據|重放範圍|結果|
 |---|---|---|
-|[technical-assembly.json](technical-assembly.json)|開發中心入口，C31四組及C32四組，桌面|62/62檢核，八組真UI成功、未成拒絕或空排／空機未達、重新挑戰／整體清理；排演暫停預演、回第一拍保留排表。|
-|[technical-routes.json](technical-routes.json)|C32兩條R1路線實際合法終局負例|20/20，兩版先取得一件展品／花材後提前抵達出口真失敗（不是文字假失敗），同難重試後取得兩件並真勝。|
-|[technical-flow.json](technical-flow.json)|開發中心入口，C37三＋C38三，桌面、手機直／橫模擬觸控，共18組 |18/18，錯計畫真終局敗（C37）／限位及固定拒絕仍可玩（C38），真勝、重試、零JS/HTTP錯誤。|
-|[technical-grid.json](technical-grid.json)|正式JS mount隔離瀏覽器夾具；C05四＋C14四，共24組|24/24，正常格操作變更、固定／空格拒絕、全部合法見證真勝及免費重試；手機直／橫/桌面無水平溢出，零錯誤。初見階段八組均已透過實際開發中心操作。|
-|[technical-realtime.json](technical-realtime.json)|正式JS mount隔離瀏覽器夾具；C08兩、C17兩各真UI合法勝，桌面及模擬手機直向，額外橫向凍結及重試|15項紀錄，4/4全部合法勝；單指拖曳、暫停／恢復、背景凍結（確定性模擬visibility事件）、實際miss、資源釋放均通過，0錯誤。非原生手機。|
-|[technical-realtime-failures.json](technical-realtime-failures.json)|正式JS mount隔離定點5種負例|全通。C08-1第二輪中線撞擊（tick480）、重覆選擇／跨線拒絕；C08-2抵達終點但△少2枚（tick1680）；C17-1/2用完4球仍剩4/3磚，明說中央／左側掉球，畫面保留落點，免費重試。|
+|[technical-assembly.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/review-a/technical-assembly.json)|開發中心入口，C31四組及C32四組，桌面|62/62檢核，八組真UI成功、未成拒絕或空排／空機未達、重新挑戰／整體清理；排演暫停預演、回第一拍保留排表。|
+|[technical-routes.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/review-a/technical-routes.json)|C32兩條R1路線實際合法終局負例|20/20，兩版先取得一件展品／花材後提前抵達出口真失敗（不是文字假失敗），同難重試後取得兩件並真勝。|
+|[technical-flow.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/review-a/technical-flow.json)|開發中心入口，C37三＋C38三，桌面、手機直／橫模擬觸控，共18組 |18/18，錯計畫真終局敗（C37）／限位及固定拒絕仍可玩（C38），真勝、重試、零JS/HTTP錯誤。|
+|[technical-grid.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/review-a/technical-grid.json)|正式JS mount隔離瀏覽器夾具；C05四＋C14四，共24組|24/24，正常格操作變更、固定／空格拒絕、全部合法見證真勝及免費重試；手機直／橫/桌面無水平溢出，零錯誤。初見階段八組均已透過實際開發中心操作。|
+|[technical-realtime.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/review-a/technical-realtime.json)|正式JS mount隔離瀏覽器夾具；C08兩、C17兩各真UI合法勝，桌面及模擬手機直向，額外橫向凍結及重試|15項紀錄，4/4全部合法勝；單指拖曳、暫停／恢復、背景凍結（確定性模擬visibility事件）、實際miss、資源釋放均通過，0錯誤。非原生手機。|
+|[technical-realtime-failures.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/review-a/technical-realtime-failures.json)|正式JS mount隔離定點5種負例|全通。C08-1第二輪中線撞擊（tick480）、重覆選擇／跨線拒絕；C08-2抵達終點但△少2枚（tick1680）；C17-1/2用完4球仍剩4/3磚，明說中央／左側掉球，畫面保留落點，免費重試。|
 
 **定點修正再實玩（正常開發中心）：** C32-1:20 空槽的低瓶梗、行走及晃動條件已由虛假✓修成「○ 需要低瓶梗（尚未裝瓶梗）」「○ 行走至少120（零件尚未裝齊）」；C32音樂題材已改「檢查三扇門」且點擊能逐扇回饋；C38左耳繩回饋單一正確句號；C14空洞無障礙名稱已改「第1列第1格 空洞，不須對照」，實際點空格提示沒有物件，吻合數不變。這些皆已重新載入當前版本並獨立實玩確認，不回填修改前評級。當前重大理解／操作阻斷 C/D = 0；剩餘B為密集雙網、雨位與多面板窄螢幕的閱讀／自然捲動，並非規則不透明或不能合法操作。視聽主觀喜好仍由使用者實玩裁決。

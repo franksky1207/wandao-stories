@@ -9,12 +9,12 @@
 
 ## 已取得瀏覽器證據
 官方 Chromium 131.0.6778.33（Chrome for Testing headless shell），由同一實際工作室入口 `/web/development-center/#interaction` 讀取本機開發來源。
-- [base-browser.json](base-browser.json)：74/74檢查，桌機1366×900、手機直向390×844、手機橫向844×390。Q實際十秒逾時、完整十題六題通過、免費重抽；C14-2真實操作、不以初態通關、暫停、重置同盤、成功；劇情0/1/2位NPC與逐段推進；設定共享、靜音、離開釋放、重新進入偏好保留；0 JS例外／0 HTTP失敗。
-- [phase-a-all-browser.json](phase-a-all-browser.json)：323/323檢查，74次版本／學院實際選擇（桌機34題材全數；手機直橫各20版代表），每題材均有白話guide，無初態假成功，0 JS、0 HTTP錯誤。此項包含真實掛載及代表操作，並非所有重構玩法完整勝敗證據。
-- 原尺寸Q90 WebP三視口代表圖：[桌機挑戰](desktop-challenge.webp)、[手機直向](portrait-challenge.webp)、[手機橫向](landscape-challenge.webp)、[桌機問答](desktop-quiz.webp)。轉檔不改尺寸；原PNG不留重複檔。
+- [base-browser.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/architecture/base-browser.json)：74/74檢查，桌機1366×900、手機直向390×844、手機橫向844×390。Q實際十秒逾時、完整十題六題通過、免費重抽；C14-2真實操作、不以初態通關、暫停、重置同盤、成功；劇情0/1/2位NPC與逐段推進；設定共享、靜音、離開釋放、重新進入偏好保留；0 JS例外／0 HTTP失敗。
+- [phase-a-all-browser.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/architecture/phase-a-all-browser.json)：323/323檢查，74次版本／學院實際選擇（桌機34題材全數；手機直橫各20版代表），每題材均有白話guide，無初態假成功，0 JS、0 HTTP錯誤。此項包含真實掛載及代表操作，並非所有重構玩法完整勝敗證據。
+- 原尺寸Q90 WebP三視口代表圖：[桌機挑戰](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/architecture/desktop-challenge.webp)、[手機直向](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/architecture/portrait-challenge.webp)、[手機橫向](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/architecture/landscape-challenge.webp)、[桌機問答](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/architecture/desktop-quiz.webp)。轉檔不改尺寸；原PNG不留重複檔。
 
 上述是模擬手機視口，不是實體手機或Safari，亦不表示使用者已同意趣味及美術評級。## 第1R-B與最終公開驗收準備
 - B三具名模組及其CSS均已接入正式registry（C44-1 工藝／建築；C57-3 資訊／語言；C66-1 建築／表演）。正式可操作範圍合計13挑戰核心、23個挑戰版本、40個挑戰版本×院別及2問答題材，共42組；其他正式版本／適用院仍標為待實作。
-- [phase-b-browser.json](phase-b-browser.json)：正式本機工作室三視口110/110檢查；18次實際題材操作（6 B題材×3視口），以可見操作按鈕和玩法規則狀態轉移驗證，0 JS／HTTP錯誤。各新玩法完整勝敗由作者及獨立複核另留證據。
-- [phase-a-public-selector-local.json](phase-a-public-selector-local.json)：定點驗證公開測試新操作腳本，六類A重構全22題材，每題材均以公開UI實際操作且只讀狀態確認變更，不注入答案、不改內部狀態，不重跑完整A階段勝敗。0 JS／HTTP錯誤。
+- [phase-b-browser.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/architecture/phase-b-browser.json)：正式本機工作室三視口110/110檢查；18次實際題材操作（6 B題材×3視口），以可見操作按鈕和玩法規則狀態轉移驗證，0 JS／HTTP錯誤。各新玩法完整勝敗由作者及獨立複核另留證據。
+- [phase-a-public-selector-local.json](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/architecture/phase-a-public-selector-local.json)：定點驗證公開測試新操作腳本，六類A重構全22題材，每題材均以公開UI實際操作且只讀狀態確認變更，不注入答案、不改內部狀態，不重跑完整A階段勝敗。0 JS／HTTP錯誤。
 - 公開測試預設走所有40C題材（含A22/B6）及Q兩院；九個重構/新核心每個題材至少一次真操作，並核來源SHA與既有主要入口。本機證據不冒稱已部署，最終公開URL驗收由主協調另記。

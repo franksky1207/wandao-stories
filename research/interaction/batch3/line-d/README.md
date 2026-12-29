@@ -22,18 +22,18 @@
 
 ## 施工自檢及修正證據
 
-- [正式單元](unit-tests.txt)：16/16（4盤、合法覆蓋/超框、重疊/錨固定、鏡向差異、四類資訊探測正例及終局/拒絕、每個候選真值的策略可達、多重集、2個錨片版八方向半格完整搜尋）。[錨片搜尋](anchored-exhaustive.json) P不翻面均無解，真翻面有實際合法解。離線見證在 tools/interaction/batch3-d-witness.mjs，不進玩家端。
-- [首輪真實Chromium操作](browser-initial.json)：158/158，8桌機題材逐題合法成功，手機直、橫視口各4代表版本實際觸控；成功／重試、拒絕與C57不足證據失敗、真成功、工作室離開。0 JS/HTTP/M11載入錯誤。這是施工者自檢，不是獨立初見驗收；各次重疊不得相加為不重複成功數。
+- [正式單元](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/unit-tests.txt)：16/16（4盤、合法覆蓋/超框、重疊/錨固定、鏡向差異、四類資訊探測正例及終局/拒絕、每個候選真值的策略可達、多重集、2個錨片版八方向半格完整搜尋）。[錨片搜尋](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/anchored-exhaustive.json) P不翻面均無解，真翻面有實際合法解。離線見證在 tools/interaction/batch3-d-witness.mjs，不進玩家端。
+- [首輪真實Chromium操作](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/browser-initial.json)：158/158，8桌機題材逐題合法成功，手機直、橫視口各4代表版本實際觸控；成功／重試、拒絕與C57不足證據失敗、真成功、工作室離開。0 JS/HTTP/M11載入錯誤。這是施工者自檢，不是獨立初見驗收；各次重疊不得相加為不重複成功數。
 - 實看首輪圖發現 C57 天秤梁傾斜方向與實際文字相反；已修正 SVG 右重右端下斜，左重反向，不改權威結果，針對兩院及代表視口定點複驗。C01 加入材質漸層與中文短名。
 - C01 獨立初次玩家指出點放定位基準不明（點輪廓內但拼片超框）；已修正 H1/2、每片及選片較大白色定位圓、白話「非片中心」說明與真滑鼠/觸控指針、拖移幾何預覽（不顯示答案或最佳擺位）；要求獨立者重載定點複驗。
-- [初輪生命週期](browser-lifecycle.json) 34/34：真滑鼠及CDP單指拖移改變權威座標、pointercancel無移動、重置/離開捕捉清理、重入無殘留。後續加入document hidden主動取消、dispose移除該監聽，無window級監聽；模擬背景事件有真捕捉效果驗收，不宣稱真手機或Safari背景測試。無時鐘的玩法可在同難同盤停留，不增加強制暫停。
+- [初輪生命週期](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/browser-lifecycle.json) 34/34：真滑鼠及CDP單指拖移改變權威座標、pointercancel無移動、重置/離開捕捉清理、重入無殘留。後續加入document hidden主動取消、dispose移除該監聽，無window級監聽；模擬背景事件有真捕捉效果驗收，不宣稱真手機或Safari背景測試。無時鐘的玩法可在同難同盤停留，不增加強制暫停。
 - 既有C57-3保留；全線新增生圖0、圖片/音檔0；以高辨識度SVG與既有共用合法點擊/成功/失敗音效適配，截圖只作研究驗收，不進正式部署素材。
 - 局內測試資料不是正式故事關卡；AI／瀏覽器視口不是真人／實體裝置及 Safari，主觀趣味/聽感留待使用者。獨立品質結果由主協調者彙整並保存，無正式個別關卡位置或答案提供予玩家端。
 
 ### 最後定點回歸及圖證（施工者）
 
-- [C01定位新手修正後實際操作](anchor-final.json) 104/104，4題材桌機合法成功、兩版代表手機直橫觸控真合法成功、定位白點、公開幾何預覽不改規則狀態、非法拒絕及重置；0JS/HTTP/M11載入。
-- [最終拖曳取消與背景定點](gesture-final.json) 43/43：桌機滑鼠與手機直、橫向Chromium單指真CDP觸控，指針ghost不等於權威狀態，實際落點才改位置；pointercancel保留原位、模擬hidden事件取消、reset中斷捕捉及離開捕捉釋放、新進無殘；無真機Safari證據。[背景首次定點](background-lifecycle.json) 40/40。
-- [C57-2 偏重三視口](beam21-regression.json) 35/35、[偏輕桌機](beam39-regression.json) 15/15，真結果方向與實際SVG梁傾斜一致（左重左端向下、右重右端向下、平衡水平）、合法成功及重要失敗。C01單獨成色定點 [14/14](tangram-style-regression.json) 被最後定位修正覆蓋；所有回歸結果有重疊，不相加為獨立題材數。
-- 實際操作圖證（合圖保留各題材名稱與真畫面）：[C01四題材桌機](desktop-C01-four.webp)、[C57新四題材桌機](desktop-C57-four.webp)、[代表手機直橫](mobile-portrait-landscape.webp)、[白點定位培訓及ghost](desktop-anchor-preview.webp)。這些是畫面證據，不代替正式玩家主觀體驗。
-- C57 獨立初見4題材：3組盲玩成功；機械院初玩重複送出免費起始樣式耗完額度，為真實且合理的失敗。依建議補當額度耗盡且證據仍不唯一時，直接明示「探測已用完且紀錄仍有不同答案符合；本局不能成功，請重新挑戰。」保留權威確認失敗、同難重試及所有觀測內容，不提供候選答案。[四題材桌機定點50/50](probe-exhausted-h3.json)（含耗盡訊息、失敗及真合法通關），零JS/HTTP/M11載入。
+- [C01定位新手修正後實際操作](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/anchor-final.json) 104/104，4題材桌機合法成功、兩版代表手機直橫觸控真合法成功、定位白點、公開幾何預覽不改規則狀態、非法拒絕及重置；0JS/HTTP/M11載入。
+- [最終拖曳取消與背景定點](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/gesture-final.json) 43/43：桌機滑鼠與手機直、橫向Chromium單指真CDP觸控，指針ghost不等於權威狀態，實際落點才改位置；pointercancel保留原位、模擬hidden事件取消、reset中斷捕捉及離開捕捉釋放、新進無殘；無真機Safari證據。[背景首次定點](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/background-lifecycle.json) 40/40。
+- [C57-2 偏重三視口](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/beam21-regression.json) 35/35、[偏輕桌機](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/beam39-regression.json) 15/15，真結果方向與實際SVG梁傾斜一致（左重左端向下、右重右端向下、平衡水平）、合法成功及重要失敗。C01單獨成色定點 [14/14](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/tangram-style-regression.json) 被最後定位修正覆蓋；所有回歸結果有重疊，不相加為獨立題材數。
+- 實際操作圖證（合圖保留各題材名稱與真畫面）：[C01四題材桌機](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/desktop-C01-four.webp)、[C57新四題材桌機](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/desktop-C57-four.webp)、[代表手機直橫](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/mobile-portrait-landscape.webp)、[白點定位培訓及ghost](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/desktop-anchor-preview.webp)。這些是畫面證據，不代替正式玩家主觀體驗。
+- C57 獨立初見4題材：3組盲玩成功；機械院初玩重複送出免費起始樣式耗完額度，為真實且合理的失敗。依建議補當額度耗盡且證據仍不唯一時，直接明示「探測已用完且紀錄仍有不同答案符合；本局不能成功，請重新挑戰。」保留權威確認失敗、同難重試及所有觀測內容，不提供候選答案。[四題材桌機定點50/50](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch3/line-d/probe-exhausted-h3.json)（含耗盡訊息、失敗及真合法通關），零JS/HTTP/M11載入。

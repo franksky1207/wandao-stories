@@ -21,8 +21,8 @@
 ### 實際公開驗收（2026-12-28 約21:45臺灣）
 
 - 發布來源main：`c306599877eaaae34a84d628ed9c631563f10d22`；gh-pages：`811719a5ee4307cfbdfa2ccdb6fa49a65e0f930b`。公開 [關卡玩法工作室](https://franksky1207.github.io/wandao-stories/test/web/development-center/#interaction) 已實際載入同一來源。
-- [建置證據](public/build.txt)：99個test檔（含清冊），加 .nojekyll 共100；公開目錄中98個清冊列檔的SHA-256逐一校驗，GitHub遠端ref、commit tree及全100路徑/ blob SHA與建置相同，[遠端證據](public/remote-readback.json)。未混入M11、研究、測試答案或退役participation模組；資源仍按需由完整來源SHA載入。正式圖音、戰鬥、競賽、世界與故事資料維持基準。
-- [公開Chromium檢查JSON](public/browser.json)：196/196，0頁面JS錯、0HTTP載入錯，公開來源SHA符合。40個挑戰版×院皆實際掛載與guide/視口檢查；其中1R-A/B 28題材各自至少一次真UI規則狀態變動，Q兩院實際選答與解析，原四挑戰代表性實際動作/即時開始暫停；劇情操作及切換清理。其他五入口（戰鬥/特效/音訊/美術/競賽）實際可達。公開為直向模擬；桌機及橫向真Chrome視口本地已驗。未首次虛構全玩法、實體Safari、手機或使用者主觀趣味通過。
-- 公開代表實際截圖（原尺寸轉WebP Q90）：[重心疊塔](public/C44-C44-1.webp)、[主動探碼](public/C57-C57-3.webp)、[影櫃巡探](public/C66-C66-1.webp)。
+- [建置證據](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/public/build.txt)：99個test檔（含清冊），加 .nojekyll 共100；公開目錄中98個清冊列檔的SHA-256逐一校驗，GitHub遠端ref、commit tree及全100路徑/ blob SHA與建置相同，[遠端證據](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/public/remote-readback.json)。未混入M11、研究、測試答案或退役participation模組；資源仍按需由完整來源SHA載入。正式圖音、戰鬥、競賽、世界與故事資料維持基準。
+- [公開Chromium檢查JSON](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/public/browser.json)：196/196，0頁面JS錯、0HTTP載入錯，公開來源SHA符合。40個挑戰版×院皆實際掛載與guide/視口檢查；其中1R-A/B 28題材各自至少一次真UI規則狀態變動，Q兩院實際選答與解析，原四挑戰代表性實際動作/即時開始暫停；劇情操作及切換清理。其他五入口（戰鬥/特效/音訊/美術/競賽）實際可達。公開為直向模擬；桌機及橫向真Chrome視口本地已驗。未首次虛構全玩法、實體Safari、手機或使用者主觀趣味通過。
+- 公開代表實際截圖（原尺寸轉WebP Q90）：[重心疊塔](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/public/C44-C44-1.webp)、[主動探碼](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/public/C57-C57-3.webp)、[影櫃巡探](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/public/C66-C66-1.webp)。
 
 第1R四階段及公開驗收當時已完成並停止施工；其後已正式結案，原待外審及實玩狀態為歷史。後續資料證據提交main僅更新文件，不要求gh-pages追最新main。

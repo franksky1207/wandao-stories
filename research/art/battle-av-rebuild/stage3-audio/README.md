@@ -1,11 +1,6 @@
-# 第三階段音效量產、選用及驗收證據
+# 第三階段音效量產｜正式成果及來源
+2026-12-27 22:37:26使用者與外部A採用123個聲源：17舊聲、30原型、76新加工。技術A111/B12，語義情境A113/B10，不是人耳聆聽評等。369需求、296效果/829段、13全域需求保留編譯及對照。
+- [正式音效](../../../../assets/sound-effects/rebuild/index.json)、[整合索引](../../../../assets/sound-effects/sound-index.json)、[來源庫](../../../../assets/sound-effects/SOURCE-LIBRARY.md)；[effect-audio-map.json](effect-audio-map.json)、[requirement-decisions.json](requirement-decisions.json)、[source-evidence.json](source-evidence.json)為映射直接輸入及來源加工授權證據。
+- 第四階段37未採候選退役。舊位階比較配方、建置審查腳本、臨時驗收及全部研究原包可在固定Git查閱。
 
-2026-12-27 22:37:26第三階段外部階段性A級及使用者正式裁決，採用123聲；原位置直接登記正式主表，接受較原估719精簡成果。第四階段須留意過度共用、技能聽感辨識及真機實戰，未授權接線。
-
-- [唯一材料採用索引](../../../../assets/sound-effects/rebuild/index.json)；需求逐列決策 `requirement-decisions.json`，296效果/829段守門與映射 `effect-audio-map.json`，13全域需求另在索引；全部源自第一階段清冊，不改權威事件。
-- 84候選同條件PCM測量，既有42 A36/B6、第二階段42 A37/B5。實際採用123唯一SHA：舊17、原型30、加工76。技術A111/B12及語義情境A113/B10，無C/D。主協調獨立核對123全檔SHA、容量、WAV解碼、唯一性及369需求ID和296效果ID、829段完整。並非人耳聆聽或正式實戰A級，保留該限制。
-- 四層（技術品質、瞬態頻譜與材質、情境/角色/階級/合法事件、密集混音）詳quality-audit、source-evidence、mix-evidence。真實專案一般01與魔王01的既有BGM原檔SHA配合所有選用聲音16組離線壓力（1～4倍／普魔兩池／勝敗）驗證；受控峰值0.702341、0削波、最多16聲、非受控133聲，結算清理通過。非正式WebAudio瀏覽器、非手機及主觀聽感。舊勝敗G04/G05經同等材料比較暫選，遵守高優先切換與淡出；第四階段仍可擇優替換。
-- 新檔優先CC0，來源頁、原始檔雜湊、合法裁切與加工配方見source-evidence及補充資料；全校來源庫64入口。素材來源原始包、未採檔不新納入正式目錄，原42/42不提前刪；第四階段查正式引用後清理。
-- 研究工具資料：配方及選擇TSV、建置與審查腳本。重現時需按source-evidence取用合法非音樂原始音源（或既有使用者專案檔），使用前設定工作路徑；不可直接將研究工具作遊戲正式runtime。
-
-歷史配方重現須以第四階段清理前已正式保存的 [5e8155d基準](https://github.com/franksky1207/wandao-stories/tree/5e8155d552064581af18d082770b9aab9293b914) 隔離checkout；現行main已故意退役原型比較索引與37未採音檔，不從現行主線重建淘汰檔。重現前把本資料夾的配方、需求決策及來源證據複製至獨立暫存目錄，設定 `WANDAO_STAGE3_AUDIO_WORK`；原始CC0包位置設 `WANDAO_STAGE3_AUDIO_SOURCES`。如僅重驗現有採用檔，將正式音訊索引複製為暫存目錄 `index-fragment.json`，新增音效複製至暫存 `files/`；預備使用者專案既有兩首原檔及其正式manifest至 `bgm-test/`。不要覆寫正式證據或發布檔。
+[清理前固定Git版本](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/art/battle-av-rebuild/stage3-audio/README.md)保有原始逐項研究、畫面與驗收證據。只保留有效結論及必要輸入；不重跑已結案工程。

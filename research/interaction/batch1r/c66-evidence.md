@@ -7,8 +7,8 @@
 - 工作室瀏覽器驗證：stealth.browser.cjs，實際現行工作室Chromium 131.0.6778.33桌面1366×900滑鼠、390×844及844×390觸控模擬；6組失敗、重試及成功，根頁結算標記正確；不假稱真手機或Safari驗收。保留實際工作室代表截圖（原尺寸 WebP Q90），不納入其餘重複 PNG。
 
 ## 代表性證據
-- [六組瀏覽器結果（JSON）](stealth/report.json)
-- [desktop-23-initial](stealth/desktop-23-initial.webp)
-- [portrait-23-initial](stealth/portrait-23-initial.webp)
-- [landscape-35-initial](stealth/landscape-35-initial.webp)
-- [landscape-35-success](stealth/landscape-35-success.webp)
+- [六組瀏覽器結果（JSON）](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/stealth/report.json)
+- [desktop-23-initial](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/stealth/desktop-23-initial.webp)
+- [portrait-23-initial](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/stealth/portrait-23-initial.webp)
+- [landscape-35-initial](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/stealth/landscape-35-initial.webp)
+- [landscape-35-success](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/stealth/landscape-35-success.webp)

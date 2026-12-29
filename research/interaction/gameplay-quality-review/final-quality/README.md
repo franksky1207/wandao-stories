@@ -1,5 +1,7 @@
 # 全校挑戰玩法開發及品質優化｜正式結案
 
+> 2026-12-30精簡後：本報告保存結案當時之實際範圍、已驗收結論、總矩陣、固定規則/分析及承接依據。逐案原始瀏覽器紀錄、畫面、日誌等歷史證據改由[固定Git快照](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/gameplay-quality-review/final-quality)讀取，並未再執行驗收；以下原始保存狀態描述的是結案當時，不是精簡後工作樹。
+
 **正式裁決｜2026-12-29 17:51:24（臺灣）：** ChatGPT外部複核整體A、建議通過（公開逐筆驗收證據完整性B，不必因此重跑大型驗收）；使用者已實際遊玩建議題材、接受整體成果，正式裁決結案。使用者仍認為部分代表題材過簡，特別C19有一眼可判斷射擊方向且配置過簡的情況；同意不再對現有代表題材展開大型改善，正式關卡難度及策略深度移交後續配置、量產，非本批核心缺陷待修。此裁決不表示310題材全由使用者實玩、難度已達正式品質上限或實體手機/Safari完成驗收。
 
 ## 結案範圍與來源
@@ -50,8 +52,8 @@
 另C45-1進階分段摩擦及公開安全線之正式規則改善一併封版；C20、C58為具名題材配置改善。以上P4與C45-1均不列待裁決。
 
 ### 定點整合
-- [225/225單元](integrated-unit.txt)：只包含被影響及共用模組。三區修改皆實際合法流程，含四視口依風險抽測；另 [共用Chromium真勝/真敗及選擇、重試、Q與劇情4視口](common/full-flow-chromium.json)。
-- [獨立機制](independent/ab-analysis.json)、[P4](independent/ab-p4.json)、[C52/C67](independent/c-analysis.json)、[Chromium AB](independent/ab-ui-chromium.json)、[Chromium C](independent/c-chromium.json)、[WebKit AB](independent/ab-ui-webkit.json)、[WebKit C](independent/c-webkit.json)。實際瀏覽器正常控制操作，離線見證僅測試端；Linux WebKit 26.5 非實體iPhone或原生Safari。當時仍待使用者真人實玩；現已接受整體成果，並非全題或普通玩家驗證。
+- [225/225單元](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/gameplay-quality-review/final-quality/integrated-unit.txt)：只包含被影響及共用模組。三區修改皆實際合法流程，含四視口依風險抽測；另 [共用Chromium真勝/真敗及選擇、重試、Q與劇情4視口](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/gameplay-quality-review/final-quality/common/full-flow-chromium.json)。
+- [獨立機制](independent/ab-analysis.json)、[P4](independent/ab-p4.json)、[C52/C67](independent/c-analysis.json)、[Chromium AB](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/gameplay-quality-review/final-quality/independent/ab-ui-chromium.json)、[Chromium C](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/gameplay-quality-review/final-quality/independent/c-chromium.json)、[WebKit AB](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/gameplay-quality-review/final-quality/independent/ab-ui-webkit.json)、[WebKit C](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/gameplay-quality-review/final-quality/independent/c-webkit.json)。實際瀏覽器正常控制操作，離線見證僅測試端；Linux WebKit 26.5 非實體iPhone或原生Safari。當時仍待使用者真人實玩；現已接受整體成果，並非全題或普通玩家驗證。
 - UI/UX：C18倒數／暫停／進行提示、C19供件真狀態非只靠色、C24觸控按住預覽、C26離格清除殘影、C35／C37玩家白話、C41-2被覆蓋層明确不可剝離、C61狀態靠近盤面、C65切線手機觸控40px。共用工作室選擇記憶、返回定位及權威結果標示。沒有生成作答提示或最佳操作。
 
 ### 原建議實玩清單（使用者已實玩建議題材）

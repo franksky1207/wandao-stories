@@ -33,10 +33,10 @@
 
 ## 實際瀏覽器回歸
 使用原有開發中心入口本地 HTTP＋Chromium 131.0.6778.33，桌機1366×900、模擬觸控直式390×844及橫式844×390；非真機、Safari或真人初見證據。
-- [攝影／摺面](rules-b-evidence/spatial-browser.json)：8桌機題材、直橫各4代表，共16/16次實際按鈕操作、失敗/收納拒絕、合法成功、重試，無JS或HTTP錯誤。兩組相等 -1 未重疊錯診於此後由獨立者發現，定點補驗另見獨立紀錄與新增單元斷言。
-- [重心疊塔](rules-b-evidence/stack-browser.json)：2題材×3視口共6/6真滑鼠/CDP觸控、下層失衡、取回、重試及合法成功，無JS或HTTP錯誤。
-- [主動探碼](rules-b-evidence/probe-browser.json)：2題材×3視口、實際送入圖案／收到圖案、證據不足、重複輸入後終局失敗、合法成功、重置、替代策略及單次足證通過，87/87檢查，無JS/HTTP錯誤、離線解法網路讀取0。其後局部新增矛盾紀錄框為實際提交後才可見，獨立定點複驗另記。
-- [最新單元證據](rules-b-evidence/unit.txt) 41/41。截圖為代表性實際工作室輸出，不是正式素材、不新增生圖。
-- [影櫃巡探](rules-b-evidence/stealth-browser.json)：2題材×3視口共6/6，曝光失敗、重置及合法路線完成，實際滑鼠／模擬觸控。無JS或HTTP錯誤。
+- [攝影／摺面](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/rules-b-evidence/spatial-browser.json)：8桌機題材、直橫各4代表，共16/16次實際按鈕操作、失敗/收納拒絕、合法成功、重試，無JS或HTTP錯誤。兩組相等 -1 未重疊錯診於此後由獨立者發現，定點補驗另見獨立紀錄與新增單元斷言。
+- [重心疊塔](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/rules-b-evidence/stack-browser.json)：2題材×3視口共6/6真滑鼠/CDP觸控、下層失衡、取回、重試及合法成功，無JS或HTTP錯誤。
+- [主動探碼](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/rules-b-evidence/probe-browser.json)：2題材×3視口、實際送入圖案／收到圖案、證據不足、重複輸入後終局失敗、合法成功、重置、替代策略及單次足證通過，87/87檢查，無JS/HTTP錯誤、離線解法網路讀取0。其後局部新增矛盾紀錄框為實際提交後才可見，獨立定點複驗另記。
+- [最新單元證據](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/rules-b-evidence/unit.txt) 41/41。截圖為代表性實際工作室輸出，不是正式素材、不新增生圖。
+- [影櫃巡探](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/rules-b-evidence/stealth-browser.json)：2題材×3視口共6/6，曝光失敗、重置及合法路線完成，實際滑鼠／模擬觸控。無JS或HTTP錯誤。
 A組基線交叉核對後補充：C42每個櫃子的實際寬/深及限制值，同時列出實際越出展架哪一側、各方向是否有板／應保持開放；直接承接原同一外框與射線判定，不改關卡。
 獨立複核另外指出 C42-2 終局仍顯示「櫃尚未占用」為未達的矛盾。現將 `foldDisplayCriteria` 與可收納資格分開：占用的櫃顯示實際哪架完成收納及其掛件條件；尚未占用且選的是已收納架則提示切換架子。完成終局兩櫃都顯示達成，不影響原收納判定。新增兩院中間與終局狀態1項定點斷言。

@@ -1,5 +1,8 @@
 # 第3批終局難度專項｜三候選比較（歷史實證）
 
+**歷史資料精簡定位（2026-12-30）：** 本報告中的既有評級與實驗證據不變；大量歷史輸出已精簡，正式輸入及直接共用工具相依仍保留。若下列重現步驟、證據名稱或檔案路徑屬已退役輸出，請從[精簡前固定 Git 歷史](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/off-campus-v2/study3-bf/endgame)取回完整研究工作樹再執行，禁止將歷史結果誤當作現行正式配置。
+
+
 **校外對戰第3批正式結案（2026-12-27 13:45:20，臺灣）：** C終極難度最終整合獲ChatGPT外部A級及使用者正式採納，[正式200關數值與名單唯一入口](../../formal-200.json)、[完整驗證及13A局修](final-c/README.md)。原極密厚王C、v3c及A/B僅歷史比較。校外對戰3／8批正式結案；105/170/175/180剩餘旗標、5組終局勝敗翻轉、13A飛行等待及時序交第7、8批引擎與驗收，研究模型非正式引擎驗收。第4～8批未授權。
 
 **研究候選，非正式數值。** 2026-12-27 13:07:03臺灣授權。原3B～3F研究外部A級，使用者因均衡316週全III技能及III裝、隨興479週零洗煉可完成200關及四品質末段48場主測全勝，暫不採納原數值及200關配置，第3批正式結案。當時只供選案，不進行三案各全200戰鬥重驗、不重跑780週順序生涯。原[3B～3F成果](../README.md)、[v3c-195-alternative版本](../candidate-versions.json)及原證據保留。
@@ -14,7 +17,7 @@
 
 ## 二、全200關數學曲線
 
-以下每格中型HP/ATK；王HP/ATK；王關為個別倍率後實值，非王關的王值僅公式基準。完整逐關含每關倍率、總HP及敵人ATK和（靜態工作量而非DPS）、最大逐關成長與王個別例 [curve-check.json.gz](curve-check.json.gz)。
+以下每格中型HP/ATK；王HP/ATK；王關為個別倍率後實值，非王關的王值僅公式基準。完整逐關含每關倍率、總HP及敵人ATK和（靜態工作量而非DPS）、最大逐關成長與王個別例 [curve-check.json.gz](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/off-campus-v2/study3-bf/endgame/curve-check.json.gz)。
 
 |關|原配置|A 高|B 極高|C 終極|
 |---:|---|---|---|---|
@@ -63,7 +66,7 @@
 
 全完整戰鬥以雙worker相互獨立分塊，實測批次牆鐘合計358.302秒（5分58.30秒），thread CPU665.945秒（不與兩worker牆鐘加總），三純公式工作線並行。無新的大規模效能研究，非模擬時段不虛構各線工時，整體自13:07:03計至最終讀回。各批詳[運算統計](summary.json)。
 
-- [原始有效證據](evidence.json.gz)：每批jobs及逐場模型/來源/參數/輸入指紋、權威摘要、實際結算/最低生命/承傷/治療，不保存逐擊垃圾輸出。[分層精度配對索引](evidence-index.json.gz)及[真首通完整玩家](career-builds.json)。
+- [原始有效證據](evidence.json.gz)：每批jobs及逐場模型/來源/參數/輸入指紋、權威摘要、實際結算/最低生命/承傷/治療，不保存逐擊垃圾輸出。[分層精度配對索引](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/off-campus-v2/study3-bf/endgame/evidence-index.json.gz)及[真首通完整玩家](career-builds.json)。
 - 重現：解壓證據取jobs，從study3-bf執行 node endgame/run.mjs --jobs=抽取jobs.json --out=臨時檔 --workers=2。候選依version讀取，唯一[原runner](../runner.mjs)與共用3A模型。[precision.mjs](precision.mjs)、[summarize.mjs](summarize.mjs)承接原3F comparator邏輯；[report-tables.py](report-tables.py)重建表（解壓精度索引）。只變輸入候選，原模型／來源指紋不變。
 - [獨立複核](independent-audit.md)：332筆指紋、116配對、100細步、13未決及品質統計重核一致；三案600關結構及105個前35關原樣、一切合法持有與原正式來源受保護。未額外執行戰鬥。
 - **當時停止點**：三案足以區分，不追加研究以逼出精確勝率；下一步須外部複核、使用者選案及另行授權必要完整整合驗證。第3批正式結案，保留原v3c、舊證據、1,188圖、296矩陣、80敵、技能、道具、正式機制及原模型；無4A～4D、正式引擎與其他開發。

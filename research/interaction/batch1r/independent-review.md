@@ -55,4 +55,4 @@
 - 第0／1批的問答及原四挑戰不作本批新原型計數，原有架構及回歸另以主協調實際整合證據為準；總註冊範圍13個挑戰核心23版40院題材及Q兩院42組代表。未施工版本不得稱可玩。這不是正式2,400位置、全院量產、故事、玩家保存、養成或收藏接線。
 - 獨立局部規則及三視口操作證據通過；保留B限制。最終公開部署與遠端驗證、使用者趣味／主觀視聽及實體裝置皆不由此報告冒稱已通過；等待主協調公開驗收及外部複核，使用者實玩後方可結案。
 
-**發布後主協調證據：** [公開驗收](public/browser.json)及[遠端讀回](public/remote-readback.json)已由主協調真實公開Chrome完成，非獨立驗收者重跑；因此本文件的獨立本機證據範圍與使用者實玩限制不擴大。
+**發布後主協調證據：** [公開驗收](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/public/browser.json)及[遠端讀回](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1r/public/remote-readback.json)已由主協調真實公開Chrome完成，非獨立驗收者重跑；因此本文件的獨立本機證據範圍與使用者實玩限制不擴大。

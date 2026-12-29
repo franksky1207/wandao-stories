@@ -47,14 +47,14 @@
 |198|清敵完成|149/149|33.300|598.95|
 |200|清敵完成|39/39|82.332|349.17|
 
-[11關實際隔離結果](stage2-evidence/quick-observation-11.json)。各關來源本就是首勝快照，這11場不可能證明致死阻止本身；另以真正第198關starter seed42弱配置定點對照：原正式0.54秒死亡HP0；隔離版2秒仍存活HP1、42筆玩家hit、23次致死阻止、0 player death，raw保留而actual依法封頂，無合成治療及規則外輸出。6/6隔離測試涵蓋標記拒絕、指紋、連續致死、控制、正常敵人清除、Node Worker/direct及切回正式；正式12個runtimeCodeHashes完整相符。
+[11關實際隔離結果](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/art/battle-av-rebuild/stage2-evidence/quick-observation-11.json)。各關來源本就是首勝快照，這11場不可能證明致死阻止本身；另以真正第198關starter seed42弱配置定點對照：原正式0.54秒死亡HP0；隔離版2秒仍存活HP1、42筆玩家hit、23次致死阻止、0 player death，raw保留而actual依法封頂，無合成治療及規則外輸出。6/6隔離測試涵蓋標記拒絕、指紋、連續致死、控制、正常敵人清除、Node Worker/direct及切回正式；正式12個runtimeCodeHashes完整相符。
 
 高密度流暢度仍承接第二階段實證限制；本次目的使玩家能觀察而非修改渲染架構，不能將Node實算時間誤作實戰牆鐘效能。
 
 ## 實際操作回歸（真Chrome）
 - 11個快捷選項均直接套用該關合法完整配置、eligible=true，可立即開始；切換正式權威模式保留原配裝操作，再按快速198會回到不死觀察，快選模式進階預設隱藏。
 - 390px窄屏無水平溢出。198快選直接以seed1498946282、歷史20III/44IV及三IV裝備進入Worker隔離觀察，定點推進至12.149遊戲秒，玩家HP1992.755698、23,723事件、1,520原型繪製、資產失敗0；定點未冒充完整瀏覽器戰鬥。11場完整清敵是在隔離Node同源引擎完成。
-- 切回正式第1關，觀察marker不存在、activeObservation=false；退出不讀寫正式存檔，頁面錯誤0；本地可選release-info.json 404非發布資產錯誤。詳細[瀏覽器證據](stage2-evidence/quick-observation-browser.json)。
+- 切回正式第1關，觀察marker不存在、activeObservation=false；退出不讀寫正式存檔，頁面錯誤0；本地可選release-info.json 404非發布資產錯誤。詳細[瀏覽器證據](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/art/battle-av-rebuild/stage2-evidence/quick-observation-browser.json)。
 - 最終既有及新增自動回歸合計73/73通過；正式引擎模型與12個runtime來源hash相符，既有C/圖音完全不變。非死亡測試屬隔離演出工具，不是正式遊戲新能力。
 
 重現11關：由repo根目錄執行 node tools/battle-acceptance/quick-observation-11.mjs /tmp/quick-observation-11.json。

@@ -61,4 +61,4 @@ assets/music/
 ## 校內競賽正式播放
 既有13項賽事的輕快／熱血分類不變：02神射手、10魔法決鬥、12幻獸競速、13煙火使用熱血池，其餘9項使用輕快池。每屆海選通過時，由獨立音樂亂數（32位元拒絕抽樣，三曲等機率）選一首，八強、四強、決賽使用同一首，重新建立另一屆才重抽。選曲不讀寫權威／外觀亂數；跳過或重播不重抽、不影響結算。音量、靜音、循環、淡出、停止與釋放使用既有共用引擎。
 
-6首正式檔原SHA全部維持不變，共11,487,395 bytes；6首未採用檔退役（6,354,635 bytes），原候選清冊、工作室及介面不再維護。正式音樂合計39,554,554 bytes；123個正式音效未變更。12首來源及歷史還原資訊統一保留於[音源庫](../sound-effects/SOURCE-LIBRARY.md)，不另外建立候選音樂來源文件。技術及回歸證據見[本次定點驗收](../../research/art/contest-production/music-integration/audio-evidence.json)。
+6首正式檔原SHA全部維持不變，共11,487,395 bytes；6首未採用檔退役（6,354,635 bytes），原候選清冊、工作室及介面不再維護。正式音樂合計39,554,554 bytes；123個正式音效未變更。12首來源及歷史還原資訊統一保留於[音源庫](../sound-effects/SOURCE-LIBRARY.md)，不另外建立候選音樂來源文件。技術及回歸證據見[本次定點驗收](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/art/contest-production/music-integration/audio-evidence.json)。

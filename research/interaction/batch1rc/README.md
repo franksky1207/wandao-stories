@@ -17,7 +17,7 @@
 ## 共用工程
 任務、怎麼玩、過關條件直接呈現；規則與操作示例、卡關思考方向按需展開。各玩法按實際權威狀態揭露當前未達項目、拒絕原因、失敗地點與時間。未完成不假裝成功、不給答案、最佳一步或另建假判定。共用H1～H5契約與正式玩法數量不變，沿用CSS/SVG/Canvas、正式場景及音效。
 
-Q：明示已答對數及目標、解析顯示自己的答案（逾時說明）、正確答案與原因，十題結算區分5/6門檻；劇情直接顯示目前段數、最後一段按結束，不強制動畫。三種視口定點真瀏覽器驗證：[紀錄](shared/shared-results.json)（157 checks），[Q數學](shared/Q-01.webp)、[Q天文](shared/Q-02.webp)、[劇情](shared/narrative.webp)。本次非實體手機、Safari或真人驗收。
+Q：明示已答對數及目標、解析顯示自己的答案（逾時說明）、正確答案與原因，十題結算區分5/6門檻；劇情直接顯示目前段數、最後一段按結束，不強制動畫。三種視口定點真瀏覽器驗證：[紀錄](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/shared/shared-results.json)（157 checks），[Q數學](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/shared/Q-01.webp)、[Q天文](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/shared/Q-02.webp)、[劇情](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/shared/narrative.webp)。本次非實體手機、Safari或真人驗收。
 
 ## 逐核心改善（全23版本、40題材）
 |玩法|已處理組數|重點改善|規則|
@@ -39,11 +39,11 @@ Q：明示已答對數及目標、解析顯示自己的答案（逾時說明）�
 例如「所有有效通路須接源、零混流」改為「所有管子都有入口供應、同標記出口接通，沒有斷口，也沒有兩種流體混在一起」；「先裝好必需零件」改為實際指出缺件；「尚未達成必要演出」改成漏項、衝突拍、角色/物件；「檢查俯視圖及空間條件」改為當下實際未符合的空間/尺寸/通道條件。各題材仍獨立使用其實際公開目標。
 
 ## 技術自檢與交叉修正
-- [完整單元](unit-tests.txt) 125/125（含既有98與新增回饋、引導與契約檢查），保護名冊71核心／158版的全部原始規則欄位與正式資源。
-- [整合真瀏覽器](integration/local-browser.json) 466/466，桌機1366×900、直390×844、橫844×390，所有40題材桌機可達、各版本手機代表、H1/H5實際可展開、Q/N及離開/清理。代表截圖[格盤手機](integration/portrait-C14-C14-1.webp)、[裝置桌機](integration/desktop-C32-C32-1.webp)、[巡探橫向](integration/landscape-C66-C66-1.webp)為整合過程實圖；局部修正後另由獨立組定點確認。
-- [格盤、即時及失敗證據](legacy/)：24/24格盤三種視口真通關/拒絕/重試，15項原即時定點加5項真失敗分支；無 JS/HTTP 錯誤。
+- [完整單元](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/unit-tests.txt) 125/125（含既有98與新增回饋、引導與契約檢查），保護名冊71核心／158版的全部原始規則欄位與正式資源。
+- [整合真瀏覽器](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/integration/local-browser.json) 466/466，桌機1366×900、直390×844、橫844×390，所有40題材桌機可達、各版本手機代表、H1/H5實際可展開、Q/N及離開/清理。代表截圖[格盤手機](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/integration/portrait-C14-C14-1.webp)、[裝置桌機](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/integration/desktop-C32-C32-1.webp)、[巡探橫向](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/integration/landscape-C66-C66-1.webp)為整合過程實圖；局部修正後另由獨立組定點確認。
+- [格盤、即時及失敗證據](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/legacy)：24/24格盤三種視口真通關/拒絕/重試，15項原即時定點加5項真失敗分支；無 JS/HTTP 錯誤。
 - [裝置、時序及流場證據](assembly-flow/)：C31/32 desktop真UI 8題材62斷言，手機代表、C37/38六題材三視口18回合。另4,000排演及30,000次裝置/流/連桿操作與原始權威同輸入，規則狀態相同（排除呈現診斷敘述）。非以生成次數或盲猜逼過。
-- [攝影、折面、重心、探碼、巡探](rules-b-evidence/)：16組（C40/42）、6組（C44）、87項（C57）、6組（C66）真瀏覽器，皆含原規則代表成功與實際拒絕／失敗，零JS/HTTP錯誤。
+- [攝影、折面、重心、探碼、巡探](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/rules-b-evidence)：16組（C40/42）、6組（C44）、87項（C57）、6組（C66）真瀏覽器，皆含原規則代表成功與實際拒絕／失敗，零JS/HTTP錯誤。
 - 獨立組發現並修正：缺瓶梗時高度規格顯示勾選（改為尚待確認，不改判定）；照片都沒重疊魚卻錯誤稱同一魚（只在兩張皆有合法魚索引時比較）。空洞標籤、臺灣用詞、重複說明及sticky控制適配亦定點調整。正式核心、初態、解答、限制與數值未變；無新增生圖、正式音檔及圖檔。
 
 ## 最終獨立驗收與發布
@@ -54,9 +54,9 @@ Q：明示已答對數及目標、解析顯示自己的答案（逾時說明）�
 - 最終局修改善包括C42已收納深／薄櫃從權威占用狀態正確顯示完成，而非誤報缺項；C32瓶梗待裝狀態、音樂題材三扇門字樣；C38標點、C14真空洞及臺灣用詞。無規則放寬。
 
 ## 正式發布、遠端及公開操作證據
-- main實際建置來源 `6268a61ca8ad7bc90832c6fedcf52320ab2ab798`，tree `ba0d6f1cacdd685353e00db1c46a6c892b1237c6`，從承接基準新增124／修改40／刪除0，164個變更路徑逐檔Git blob SHA讀回一致；[main讀回](public/main-readback.json)。
-- gh-pages `b4c54c585ca73328ea174323b4437843bbf28b30`，tree `f07911ca9a2dd05cb479330407f994f131f63a05`；99個test檔＋.nojekyll，共100/100逐路徑Git blob SHA一致，98清冊SHA256本機核對，25個發布變更、保留其他頁面。[建置](public/build.txt)、[發布讀回](public/pages-readback.json)、[公開來源](public/release-live.json)。
-- 實際公開 [關卡玩法工作室](https://franksky1207.github.io/wandao-stories/test/web/development-center/#interaction)，Chromium 131.0.6778.33、直向390×844；[244/244公開檢查](public/browser.json)：40/40可達且H1及H5實際可見、28組1R-A/B真實操作狀態改變、原12組真實格操作或即時開始／暫停／重試、Q兩院實答解析、劇情及離開清理；五個既有入口實際載入，零JS及HTTP錯誤。公開此輪是操作與接線驗收，40/40合法通關為獨立本機真UI證據，不把公開操作冒稱公開逐關通關。
-- 公開實圖：[燈陣](public/portrait-C14-C14-1.webp)｜[排演](public/portrait-C31-C31-1.webp)｜[重心](public/portrait-C44-C44-1.webp)｜[探碼](public/portrait-C57-C57-3.webp)。
+- main實際建置來源 `6268a61ca8ad7bc90832c6fedcf52320ab2ab798`，tree `ba0d6f1cacdd685353e00db1c46a6c892b1237c6`，從承接基準新增124／修改40／刪除0，164個變更路徑逐檔Git blob SHA讀回一致；[main讀回](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/public/main-readback.json)。
+- gh-pages `b4c54c585ca73328ea174323b4437843bbf28b30`，tree `f07911ca9a2dd05cb479330407f994f131f63a05`；99個test檔＋.nojekyll，共100/100逐路徑Git blob SHA一致，98清冊SHA256本機核對，25個發布變更、保留其他頁面。[建置](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/public/build.txt)、[發布讀回](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/public/pages-readback.json)、[公開來源](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/public/release-live.json)。
+- 實際公開 [關卡玩法工作室](https://franksky1207.github.io/wandao-stories/test/web/development-center/#interaction)，Chromium 131.0.6778.33、直向390×844；[244/244公開檢查](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/public/browser.json)：40/40可達且H1及H5實際可見、28組1R-A/B真實操作狀態改變、原12組真實格操作或即時開始／暫停／重試、Q兩院實答解析、劇情及離開清理；五個既有入口實際載入，零JS及HTTP錯誤。公開此輪是操作與接線驗收，40/40合法通關為獨立本機真UI證據，不把公開操作冒稱公開逐關通關。
+- 公開實圖：[燈陣](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/public/portrait-C14-C14-1.webp)｜[排演](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/public/portrait-C31-C31-1.webp)｜[重心](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/public/portrait-C44-C44-1.webp)｜[探碼](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/public/portrait-C57-C57-3.webp)。
 - 素材／戰鬥／競賽／音訊受保護，新增生圖0、音檔0、正式美術檔0。所有正式名冊原始核心及版本內容相同，新增唯一H1～H5引導契約；程式診斷及呈現局修不改正式機制。
 - 本次唯一正式部署；後續純文件與驗收證據提交main不再同步gh-pages或來源標記。2026-12-28 22:40:03（臺灣）收到本批指令，23:11前完成所有實際公開操作，約31分鐘至公開驗收；其後僅文件保存及讀回。本批當時等待外部複核與使用者實玩裁決；其後已正式結案。

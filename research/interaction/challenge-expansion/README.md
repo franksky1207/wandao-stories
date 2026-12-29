@@ -75,7 +75,7 @@
 |[原42核心](baseline-tags.tsv)、[原101版本](baseline-versions.tsv)、[基準分析](baseline-analysis.md)|完整承接對照|
 |[A組原稿](creator-a.md)、[B組原稿](creator-b.tsv)、[C組原稿](creator-c.tsv)|互相獨立的65原始案；各組另有index便於查找|
 |[逐候選整合初評](candidate-screen.tsv)、[方法](screening.md)、[舊版比較](compare-new-old.tsv)、[新案互比](compare-new-new.tsv)、[近鄰理由](pair-risk.tsv)|全部65初篩、6,565舊版比較格、2,080不重複新候選對；結構篩檢不是逐格實玩或數學同構證明|
-|[深化A](refined-a.md)、[深化B](refined-b.md)、[深化C](refined-c.md)、[A算術證據](refined-a-probe.txt)、[B版索引](refined-b-variants.tsv)、[C版索引](refined-c-index.tsv)|28核心／57具名版的規則、可重現小見證、風險及實作需求|
+|[深化A](refined-a.md)、[深化B](refined-b.md)、[深化C](refined-c.md)、[A算術證據](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/challenge-expansion/refined-a-probe.txt)、[B版索引](refined-b-variants.tsv)、[C版索引](refined-c-index.tsv)|28核心／57具名版的規則、可重現小見證、風險及實作需求|
 |[40院法則來源](academy-basis.tsv)、[1,120院評估](applicability.tsv)、[院數摘要](applicability-summary.tsv)|候選適用、法則限界、未決及例外|
 |[2,400方向](candidate-relations.tsv)、[承接、成本與架構](candidate-impact-and-batches.md)、[最終批次](integrated-batches.tsv)、[多樣性標記](integrated-tags.tsv)|不改正式配置；70暫編中3例外不進67推薦批次|
 |[獨立複核](independent-review.md)|實質見證抽核、缺陷及修正、剩餘原型/藝術/裝置驗收限制|

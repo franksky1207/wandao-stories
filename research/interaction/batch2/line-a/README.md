@@ -28,9 +28,9 @@
 
 ## 離線與程式驗證
 
-- [M11見證工具](../../../../tools/interaction/batch2-a-witness.mjs)對有限真狀態BFS，每步只能使用與玩家相同的合法操作；程式與資料不含答案、不將 M11 打包到玩家端。見證非正式解法提示。[離線結果](m11-paths.txt)8題材，最短步數 16、18、17、14、11、9、14、14；在實際佔位狀態取得成功。
-- [單元測試](../../../../tests/interaction/batch2-a.test.mjs)及[結果](unit-tests.txt)：每題正常勝證、佔位及不突變、終局拒絕重複、重試初態；雙箱非法推、角落死箱、不同材料限制、錯目標、軸向、錯邊、部分出場、固定柱、雙目標未成等。共16項。
+- [M11見證工具](../../../../tools/interaction/batch2-a-witness.mjs)對有限真狀態BFS，每步只能使用與玩家相同的合法操作；程式與資料不含答案、不將 M11 打包到玩家端。見證非正式解法提示。[離線結果](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch2/line-a/m11-paths.txt)8題材，最短步數 16、18、17、14、11、9、14、14；在實際佔位狀態取得成功。
+- [單元測試](../../../../tests/interaction/batch2-a.test.mjs)及[結果](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch2/line-a/unit-tests.txt)：每題正常勝證、佔位及不突變、終局拒絕重複、重試初態；雙箱非法推、角落死箱、不同材料限制、錯目標、軸向、錯邊、部分出場、固定柱、雙目標未成等。共16項。
 - [真瀏覽器操作測試](../../../../tests/interaction/batch2-a.browser.cjs)：使用同一正式模組 mount（隔離頁，正式工作室 H1/H2/H5欄位及真控制，不注入勝利狀態），每題材逐步操作合法見證、個別拒絕測試、暫停/恢復、重試一次清理、音效 cue callback及離開。桌機滑鼠，直／橫手機觸控模擬；實際整合工作室、獨立盲玩及視覺分級由主協調者另行驗證。無真人、實體手機/Safari或人類主觀聽感聲明。
-- [瀏覽器結果](browser.json)：Chromium 131.0.6778.33，8題材×三視口，共24回實際從初態到合法成功；桌機1366×900滑鼠，直向390×844及橫向844×390實際Playwright觸控tap。無水平溢出、無未預期JS錯誤。隔離頁盤面寬桌機511px、直向374px、橫向304px，橫/桌與控制並排。每回確認阻擋、暫停恢復、合法通關一次、同盤重試、釋放；C12明確驗部分離場仍未成功。音效為既有播放事件呼叫，不冒稱主觀聽感。
-- [八題材桌機初態合圖](desktop-theme-grid.webp)和[手機直橫代表初態/成功合圖](touch-and-success-grid.webp)為必要壓縮研究證據，非正式資產；其餘每題/每視口數值與合法操作在JSON及可重現實際瀏覽器程式。玩家使用的正式工作室及獨立首次遊玩評級另見本批總驗收。
-- 版面局修：手機橫式短車牌的物件圖符和左右箭頭原本垂直堆疊較擠，將橫車改成左圖符、右姓名／方向，出口箭頭與名字同框；[定點橫式複測](landscape-followup.json)8題材皆實際操作成功、無誤，未與前24回重複計為新題材。規則及權威狀態不變。
+- [瀏覽器結果](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch2/line-a/browser.json)：Chromium 131.0.6778.33，8題材×三視口，共24回實際從初態到合法成功；桌機1366×900滑鼠，直向390×844及橫向844×390實際Playwright觸控tap。無水平溢出、無未預期JS錯誤。隔離頁盤面寬桌機511px、直向374px、橫向304px，橫/桌與控制並排。每回確認阻擋、暫停恢復、合法通關一次、同盤重試、釋放；C12明確驗部分離場仍未成功。音效為既有播放事件呼叫，不冒稱主觀聽感。
+- [八題材桌機初態合圖](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch2/line-a/desktop-theme-grid.webp)和[手機直橫代表初態/成功合圖](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch2/line-a/touch-and-success-grid.webp)為必要壓縮研究證據，非正式資產；其餘每題/每視口數值與合法操作在JSON及可重現實際瀏覽器程式。玩家使用的正式工作室及獨立首次遊玩評級另見本批總驗收。
+- 版面局修：手機橫式短車牌的物件圖符和左右箭頭原本垂直堆疊較擠，將橫車改成左圖符、右姓名／方向，出口箭頭與名字同框；[定點橫式複測](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch2/line-a/landscape-followup.json)8題材皆實際操作成功、無誤，未與前24回重複計為新題材。規則及權威狀態不變。

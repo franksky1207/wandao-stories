@@ -1,5 +1,8 @@
 # BplusMicro正式候選｜同週養成及合法裝備價值局部獨立補充
 
+**歷史資料精簡定位（2026-12-30）：** 本報告中的既有評級與實驗證據不變；大量歷史輸出已精簡，正式輸入及直接共用工具相依仍保留。若下列重現步驟、證據名稱或檔案路徑屬已退役輸出，請從[精簡前固定 Git 歷史](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/off-campus-v2/horde-rebuild/value)取回完整研究工作樹再執行，禁止將歷史結果誤當作現行正式配置。
+
+
 ## 範圍及合法性
 
 不改敵數、名單、公式、玩家或技能。所有實戰皆於選定BplusMicro同凍結研究環境，configHash 758204d68b6e25f13b3202522647395882a3b341eeb032a601dfd054e3ce7005、modelHash 05875f5bbbea86565b7c66a624785e4e22e9c0ce4109d321d1e9f7e5210b10d7、sourceHash 9d83fb227ffbd39e6308ed9a72286c5c4fd6da8b8ed061d9c694297d03caefe9；候選精確檔SHA256 3703231fe1c024b1719f5d6f74a5a2291503d6602646673d1b55ba7b9a95ed2b。個別輸入指紋及權威摘要、合法樣本、來源均見JSON/JSONL。不使用A/B探索的不同候選結果作cache。即使合法所有權可沿用，也不挪舊C勝敗。

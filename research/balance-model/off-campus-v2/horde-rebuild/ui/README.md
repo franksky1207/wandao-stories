@@ -1,5 +1,8 @@
 # 新版測試中心｜UI、合法快速配置及發布守門
 
+**歷史資料精簡定位（2026-12-30）：** 本報告中的既有評級與實驗證據不變；大量歷史輸出已精簡，正式輸入及直接共用工具相依仍保留。若下列重現步驟、證據名稱或檔案路徑屬已退役輸出，請從[精簡前固定 Git 歷史](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/research/balance-model/off-campus-v2/horde-rebuild/ui)取回完整研究工作樹再執行，禁止將歷史結果誤當作現行正式配置。
+
+
 本線只更動 `web/development-center` 與既有 `tools/build-development-center.mjs`。資料及程式更新後，使用新正式引擎正常戰／不死觀察／不足養成／進階自訂四模式，進階保留全部200關；不另建戰鬥引擎，不改數值、命中、事件、素材或存檔。用前中後期實戰來驗證呈現，而非讓使用者逐項設定。
 
 ## 同版快速配置資料

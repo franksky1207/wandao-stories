@@ -9,9 +9,9 @@
 
 ## 真規則回歸、實際工作室操作證據
 
-- `node --test tests/interaction/assembly.test.mjs tests/interaction/flow.test.mjs tests/interaction/batch1rc-assembly-flow.test.mjs`：**37/37**，原9+14項與新14項（具體拒絕、失敗原因、狀態變化及缺件回歸）。[輸出](unit-tests.txt)。
-- [authority-compare.json](authority-compare.json)：從基準Git源碼重現的固定種子32453對照；4,000個 C31 排表、6,000個 C32 路段/裝件操作、6,000個 C32 機具操作、9,000個 C37 流場操作、9,000個 C38 牽引操作，真實權威狀態與成功／拒絕完全一致（比對時排除新回饋文字、錯誤的軌號細節）。[可重現腳本](authority-compare.mjs)，非額外正式關卡/量產。
-- C31/C32 實際桌機全8題材 62/62斷言；手機直、橫各2代表題材及跨玩法清理42/42；[桌機](assembly-desktop-browser.json)／[手機](assembly-mobile-browser.json)。等效失敗判定、正規操作至成功、重置、排演暫停、回播與切換清理；不是盲玩或真人。
+- `node --test tests/interaction/assembly.test.mjs tests/interaction/flow.test.mjs tests/interaction/batch1rc-assembly-flow.test.mjs`：**37/37**，原9+14項與新14項（具體拒絕、失敗原因、狀態變化及缺件回歸）。[輸出](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/assembly-flow/unit-tests.txt)。
+- [authority-compare.json](authority-compare.json)：從基準Git源碼重現的固定種子32453對照；4,000個 C31 排表、6,000個 C32 路段/裝件操作、6,000個 C32 機具操作、9,000個 C37 流場操作、9,000個 C38 牽引操作，真實權威狀態與成功／拒絕完全一致（比對時排除新回饋文字、錯誤的軌號細節）。[可重現腳本](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/assembly-flow/authority-compare.mjs)，非額外正式關卡/量產。
+- C31/C32 實際桌機全8題材 62/62斷言；手機直、橫各2代表題材及跨玩法清理42/42；[桌機](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/assembly-flow/assembly-desktop-browser.json)／[手機](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/assembly-flow/assembly-mobile-browser.json)。等效失敗判定、正規操作至成功、重置、排演暫停、回播與切換清理；不是盲玩或真人。
 - C37/C38 實際 [3視口 × 6題材驗收](flow-browser.md)：18/18；均先錯誤，回饋確認後重置並正常勝利，零 JS／HTTP錯誤。
-- 追加 [實際場景定點回饋](direct-feedback-browser.json) 10/10，手機390×844尺寸；花瓶缺梗未達條件/拒絕、相機缺環及6道光標號、排演具體衝突拍槽與終局保留、厚殼超厚位址、紙手限位。保留錄屏式實際截圖；WebP原尺寸壓縮證據，不在正式素材及發布範圍。
+- 追加 [實際場景定點回饋](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch1rc/assembly-flow/direct-feedback-browser.json) 10/10，手機390×844尺寸；花瓶缺梗未達條件/拒絕、相機缺環及6道光標號、排演具體衝突拍槽與終局保留、厚殼超厚位址、紙手限位。保留錄屏式實際截圖；WebP原尺寸壓縮證據，不在正式素材及發布範圍。
 - 技術自檢A；UI／場景B建議：現行程式具象圖與控制有清楚動作辨識、條件和定位，但六拍雙軌排演、路線多種機能與多流操作仍需少量垂直捲動；學習深度並非移除。使用者實玩、主觀趣味與人耳音效未驗，實體手機/Safari未驗。獨立審查由其他非施工者承接。

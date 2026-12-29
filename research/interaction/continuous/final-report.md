@@ -45,7 +45,7 @@
 
 ### D. 整合／發布清冊
 
-全量必要單元709/709，三視口共同搜尋與切換／卸載通過。獨立[整合複核](integration/independent.md)整合A，51/51接續回歸，158個具名版唯一原始owner、58 runtime模組92相對import邊、M11零相依。見[第9整合單元](../batch9/integration/unit.txt)與[名冊](integration/registry-and-guides.json)。正式關卡2,400位置、4,800故事關、12,000正式題庫、全遊戲存檔／收藏解鎖／獎勵、第10／11批仍未授權及未施工。實體手機／Safari未驗；AI初玩不代表一般玩家實際體驗。遇到B級多條件、操作手感、手機直式捲動或視聽喜好，當時留待使用者與外審；現接受整體成果但非全部310題材真人實玩。
+全量必要單元709/709，三視口共同搜尋與切換／卸載通過。獨立[整合複核](integration/independent.md)整合A，51/51接續回歸，158個具名版唯一原始owner、58 runtime模組92相對import邊、M11零相依。見[第9整合單元](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch9/integration/unit.txt)與[名冊](integration/registry-and-guides.json)。正式關卡2,400位置、4,800故事關、12,000正式題庫、全遊戲存檔／收藏解鎖／獎勵、第10／11批仍未授權及未施工。實體手機／Safari未驗；AI初玩不代表一般玩家實際體驗。遇到B級多條件、操作手感、手機直式捲動或視聽喜好，當時留待使用者與外審；現接受整體成果但非全部310題材真人實玩。
 
 ### E. 建議使用者醒來後的代表性實玩路線
 
@@ -55,10 +55,10 @@
 ## F. 正式發布、公開檢查與來源完整性
 
 - 實際唯一建置來源 main `7442b2b2276d3a85eb7bef66bd0ce98c1b148c44`，發布分支 `d094f037bc107eacd4d066ff0ea8b768868715cd`（Git tree `171cefc907c4baf2bc433f5aad9cb23493a4ec70`）。整個連續施工只於第9批完成後統一發布一次；之後此驗收紀錄為main純文件及測試證據，不重發Pages。發布來源標記固定實際建置提交，最新main文件提交不是舊的發布版本落後。
-- [正式建置紀錄](integration/final-build.log)：138個測試中心檔案（含manifest），overlay總139（含.nojekyll），實際內容10,007,458 bytes，137個manifest內容為9,977,051 bytes。API逐檔Git blob SHA讀回139/139，49檔改、0刪除；非test其他頁一致。[部署記錄](integration/public-deployment.json)。
-- 2026-12-29 02:57:12（臺灣）首次從真公開網址讀到新來源。HTTP逐檔[manifest 137/137雜湊及大小](integration/public-http-manifest.json)與實際建置完全相符。白名單沒有研究、測試、工具、離線M11、退役參與型入口；Git差異確認正式戰鬥、音訊、競賽、資產、故事及世界資料未被改動。3552正式素材檔案／330,390,953 bytes的索引保持；已固定2,438正式校外資源／199,353,182 bytes（不是初始載入量）、既有正式主圖/圖集/16邏輯BGM/123音效不重製，依原完整SHA按需載入。
-- 真公開頁Chromium直向視口透過正式選擇面板巡覽全部310題材（兩段155）而非改狀態；版／院身份、可見H1任務／操作／成功條件、盤面、無水平溢出均確認，公開[前155](integration/public-all-first.json)、[後155](integration/public-all-second.json)。Q兩院正常開始及作答進解析、劇情實際推進、特效／音訊／校外對戰／美術資料館／競賽五入口實際打開，離開工作室狀態清除。0 JS／HTTP異常。
-- 真公開每個新增核心至少一次實際正常操作，有盤面或真權威前後狀態；[A18](integration/public-a.md)、[B17及C18再驗](integration/public-b-first.json)、[C17](integration/public-c.json)、[D10](integration/public-d.md)，聯圖與可重現腳本同目錄。總計62個不同核心，包括**57/57新核心**與額外5既有核心新版定點，非62個新增與非全部公開通關。[精確覆蓋交集](integration/public-core-coverage.json)。C18首次確有漏拍／過晚輸入真敗，後正常鍵盤真命中0誤；C36、C52/C58/C70/C22等初時測試定位與新舊容器的問題保留證據，補驗通過，沒有修改發布程式。公開頁從已配置代理正常連線，初次直連DNS無法解析不是遊戲缺陷。
+- [正式建置紀錄](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/continuous/integration/final-build.log)：138個測試中心檔案（含manifest），overlay總139（含.nojekyll），實際內容10,007,458 bytes，137個manifest內容為9,977,051 bytes。API逐檔Git blob SHA讀回139/139，49檔改、0刪除；非test其他頁一致。[部署記錄](integration/public-deployment.json)。
+- 2026-12-29 02:57:12（臺灣）首次從真公開網址讀到新來源。HTTP逐檔[manifest 137/137雜湊及大小](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/continuous/integration/public-http-manifest.json)與實際建置完全相符。白名單沒有研究、測試、工具、離線M11、退役參與型入口；Git差異確認正式戰鬥、音訊、競賽、資產、故事及世界資料未被改動。3552正式素材檔案／330,390,953 bytes的索引保持；已固定2,438正式校外資源／199,353,182 bytes（不是初始載入量）、既有正式主圖/圖集/16邏輯BGM/123音效不重製，依原完整SHA按需載入。
+- 真公開頁Chromium直向視口透過正式選擇面板巡覽全部310題材（兩段155）而非改狀態；版／院身份、可見H1任務／操作／成功條件、盤面、無水平溢出均確認，公開[前155](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/continuous/integration/public-all-first.json)、[後155](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/continuous/integration/public-all-second.json)。Q兩院正常開始及作答進解析、劇情實際推進、特效／音訊／校外對戰／美術資料館／競賽五入口實際打開，離開工作室狀態清除。0 JS／HTTP異常。
+- 真公開每個新增核心至少一次實際正常操作，有盤面或真權威前後狀態；[A18](integration/public-a.md)、[B17及C18再驗](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/continuous/integration/public-b-first.json)、[C17](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/continuous/integration/public-c.json)、[D10](integration/public-d.md)，聯圖與可重現腳本同目錄。總計62個不同核心，包括**57/57新核心**與額外5既有核心新版定點，非62個新增與非全部公開通關。[精確覆蓋交集](integration/public-core-coverage.json)。C18首次確有漏拍／過晚輸入真敗，後正常鍵盤真命中0誤；C36、C52/C58/C70/C22等初時測試定位與新舊容器的問題保留證據，補驗通過，沒有修改發布程式。公開頁從已配置代理正常連線，初次直連DNS無法解析不是遊戲缺陷。
 - 不另行部署或創立網站。公開總入口：https://franksky1207.github.io/wandao-stories/test/；工作室直達：https://franksky1207.github.io/wandao-stories/test/web/development-center/#interaction 。所有正式代表實作均發布，沒有未發布的新runtime；最新main僅此最終證據與重現測試更新。
 
 公開與工程證據統整完成時間：2026-12-29 03:01:27（臺灣），自授權時點至此共3小時5分41秒（包含等待公開切換與定點操作；最終證據文件推送及遠端讀回另計，聊天室回報包含最後時間）。期間曾發生環境暫時卸離，重新附接保留原有效成果，未重做已完成工作；沒有因用量耗盡而漏批或排程接續。當時停止待外審和使用者實玩；後續已正式結案，不開第10、11批。

@@ -20,10 +20,10 @@
 
 - [離線枚舉](enumeration.json) 6題材全部可達，4／8／32／16／16／8個配置，解數1／1／2／1／1／1；兩禁照盤均有一個指定屏已照但禁屏仍被照的反例。既有08C04干擾鏡非必轉，兩合法解不強迫唯一。
 - M11：tools/interaction/batch4a-d-witness.mjs，正式權威 src/interaction/challenge/batch4a-d.mjs 不匯入該工具。測試含完整8種入射方向－鏡面映射、循環依源/格/入射方向去重、錯屏吸收、固定鏡不能改、兩交叉格真實有向路徑。
-- [正式單元](unit-tests.txt) 13/13；[首輪真工作室](browser-initial.json) 119/119（六桌機題材正常操作真成功、三版手機直橫各代表，固定鏡拒絕、甲達而禁照失敗、真完成、同難重試、離開清理、無JS/HTTP/M11載入）。實看手機原成功訊息落在資訊卡下方，已安排頂部明白標示成功及前移狀態，純呈現。
+- [正式單元](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4A/line-d/unit-tests.txt) 13/13；[首輪真工作室](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4A/line-d/browser-initial.json) 119/119（六桌機題材正常操作真成功、三版手機直橫各代表，固定鏡拒絕、甲達而禁照失敗、真完成、同難重試、離開清理、無JS/HTTP/M11載入）。實看手機原成功訊息落在資訊卡下方，已安排頂部明白標示成功及前移狀態，純呈現。
 - 本批新增生圖0、正式圖檔及音檔0；採適合鏡面幾何玩法之正式程式畫面，沿用共用音效。測試題材不等全院適配或正式2,400關位置；主觀聽感與實體手機/Safari未驗，不當真人玩家驗收。
 
 ### 定點局修與最後證據
-- [頂部通關成功及狀態提前顯示複驗](status-final.json) 37/37（三視口C27-3:08，真合法操作、禁照尚未成功的獨立反例、重新挑戰、頂部明示成功；真單指觸控）。
-- 獨立複核指出C27-2:23原公開任務及板上有禁屏、過關文字未明示所有紅色禁屏不得被照。只補公開成功條件「所有紅色禁止屏也不能被任何光照亮」，不改實判。 [23雙束局修複驗](red-final.json) 40/40（桌機、直橫代表真UI：開局紅屏實際亮且未成、公開條件、正常合法通關、真雙束交叉、重試），零 JS/HTTP/M11 載入。已請獨立複核者重新確認。
-- [六題材桌機真成功合圖](desktop-six.webp)，[三版代表手機直向／橫向真成功合圖](mobile-six.webp) 顯示實際瀏覽器畫面。兩個局修受影響的圖證以最新來源替換；其他首輪合法操作證據直接承接。不同測試有重疊，不將檢查相加成獨立題材數。
+- [頂部通關成功及狀態提前顯示複驗](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4A/line-d/status-final.json) 37/37（三視口C27-3:08，真合法操作、禁照尚未成功的獨立反例、重新挑戰、頂部明示成功；真單指觸控）。
+- 獨立複核指出C27-2:23原公開任務及板上有禁屏、過關文字未明示所有紅色禁屏不得被照。只補公開成功條件「所有紅色禁止屏也不能被任何光照亮」，不改實判。 [23雙束局修複驗](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4A/line-d/red-final.json) 40/40（桌機、直橫代表真UI：開局紅屏實際亮且未成、公開條件、正常合法通關、真雙束交叉、重試），零 JS/HTTP/M11 載入。已請獨立複核者重新確認。
+- [六題材桌機真成功合圖](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4A/line-d/desktop-six.webp)，[三版代表手機直向／橫向真成功合圖](https://github.com/franksky1207/wandao-stories/blob/6089c00ab97469adff054b4efbb82d3979616618/research/interaction/batch4A/line-d/mobile-six.webp) 顯示實際瀏覽器畫面。兩個局修受影響的圖證以最新來源替換；其他首輪合法操作證據直接承接。不同測試有重疊，不將檢查相加成獨立題材數。

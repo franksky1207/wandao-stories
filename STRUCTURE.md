@@ -1,51 +1,26 @@
 # 現行目錄架構及權責
 
-**主城現行裁決（2026-12-29，臺灣）：** 第0～4階段正式結案；新第4階段正式萬道廣場、固定男女動畫、八館首層、初始住宅及本體驗收，含Safari首次音訊定點補修，均獲ChatGPT外部複核A級、使用者實玩接受。正式功能、交易、持有、存檔及跨系統整體驗收留新第5階段，尚未授權。未取得的其他裝置、耗電與發熱證據只作歷史限制，取消待辦及結案阻礙，不重跑測試。住宅總41張＝免費初始residence-00（開局永久持有、預設使用、不列六階與付費收藏）＋原40付費不變；測試頁隔離全解鎖、9,922種理論搭配不生成合成。詳docs/19主城正式規格。
-
-**關卡玩法正式新版目錄：** [開發規劃](research/interaction/關卡玩法開發規劃.md)；唯一名冊 src/interaction/catalogue.json（Q＋C01–70、158挑戰版）、shared/、quiz/、challenge/、narrative/、tests/interaction/、tools/interaction/、web/development-center/。舊participation/退役責任併入challenge，舊ID由[歷史承接](research/interaction/official-library/README.md)與Git追溯，不維持雙架構。第0／1、1R及第2～9批與各品質改善全部正式結案；[最終結案](research/interaction/gameplay-quality-review/final-quality/README.md)及[連續施工證據](research/interaction/continuous/final-report.md)，M11僅離線，玩家端無答案見證。
-
-**現行｜校外對戰前200關及打擊音訊正式結案：** [新版完整研究](research/balance-model/off-campus-v2/horde-rebuild/README.md)與[打擊感及音訊結案](research/balance-model/off-campus-v2/horde-rebuild/hit-feedback/README.md)。220→1,500敵、共167,691敵、13,323波；隨興484週零洗煉合法200/200真首通、11快配置及不足敗證。新版前200關（BplusMicro）敵軍規模、數值、戰鬥節奏及打擊感／音訊補強經ChatGPT外部A級、使用者實際遊玩確認無問題，正式結案（2026-12-28 06:37:23（臺灣時間））。現有校外對戰隔離系統八批工作全部結案；非全遊戲正式存檔或真機驗收。使用者桌機198／200關實玩與權威時間僅差0.0幾秒（同步A）、流暢可接受；保留歷史軟體GPU C/P1、實體手機／Safari未驗、既有精度敏感、4倍鎖定及全遊戲存檔接線限制，不據此重啟工程。 已發布測試版來源 `a937af0`，結案為文件更新，不重新發布；公開來源以 release-info.json 為準。
-
-**歷史結案｜2026-12-27 20:02 戰鬥視聽演出重建第一階段：** [第一階段全量研究與素材清冊](research/art/battle-av-rebuild/README.md)已獲ChatGPT外部A級通過及使用者正式結案（20:29補修）。使用者實玩不接受原幾何式特效與動態品質；正式美術以遊戲級視聽、技能特色及打擊感優先，不以程式優先、42音效或合圖密度上限限制。296效果／829來源段研究結案，素材均未實作。42舊聲及網路候選平等擇優（勝敗亦同），維持最高結算優先／BGM淡出及生命週期；10BGM不變。既有立繪以程式作基本待機、蓄力、施法、受擊、死亡，不新增動作圖、不需要特寫及邊框。敵人移動及位置同步由Dot後續權威紀錄／實際瀏覽器驗收，不預判有錯；1倍流暢與完整視聽最高優先，2–4倍非必要、可全取消，現行程式及解鎖不改。共通素材自然跨技能擇優，不設共用率。第1～3批正式結案不變；第4～8批先前技術證據保留、視聽需重建，精度、真機與4倍速等未決不消失。既有正式200關、權威引擎、342張戰鬥主圖、10首BGM不變。本期僅研究，不生圖、不製聲、不施工、不發布。
-
-**歷史｜2026-12-27 14:54:44 第4～8批正式連續授權：** [開發路線圖](docs/18-校外對戰後續開發路線圖.md)；本次4A～第8批由Dot內部自檢、獨立複核及必要回歸後直接接續，最後整體仍待外部複核與正式裁決。永久開發測試中心僅作開發用途；正式唯一來源 main；依 19:05 修訂裁決，統一發布分支 gh-pages、測試中心 /test/。14:54:58補充：必要新特效合圖拆分為可獨立使用素材、透明邊緣/定位驗收、可重建執行用圖集與座標索引；只依實際需求新增，區分獨立單元數、檔案數、圖集數及容量。
-
-**歷史｜校外對戰第3批正式結案（2026-12-27 13:45:20，臺灣）：** C終極難度最終整合獲ChatGPT外部A級及使用者正式採納，[當時C歷史數值與名單](research/balance-model/off-campus-v2/formal-200-C-20261227.json)、[完整驗證及13A局修](research/balance-model/off-campus-v2/study3-bf/endgame/final-c/README.md)。原極密厚王C、v3c及A/B僅歷史比較。校外對戰3／8批正式結案；105/170/175/180剩餘旗標、5組終局勝敗翻轉、13A飛行等待及時序交第7、8批引擎與驗收，研究模型非正式引擎驗收。第4～8批當時未授權（14:54:44已補充正式授權）。
-
-**2026-12-27 戰鬥第四階段前置研究正式結案（外部A級及使用者裁決）：** 64主動技256階與40道具共296筆、829候選段、16類共用呈現責任候選、232程序／22共用圖候選／42待原型／0確定專屬圖、296筆音效映射均經外部複核通過。不重做研究；32項演出及音訊設計已正式裁決，當時技術實證參數待4A～4D，現已全部接入及結案，第四階段前置研究已結案，施工按14:54:44新授權及現行進度。 [研究](research/art/戰鬥第四階段前置研究.md)、[逐項矩陣](research/art/battle-stage4-effects.json)。 **敵方能力與新版200關結構已正式裁決**：一般敵人1～2技能／0～1道具，魔王2～4技能／0～2道具，共用296種效果並保留基本攻擊；160場一般敵群＋40場魔王，每5關一魔王且各一次。具體80組及登場順序[專項研究外部A級及使用者正式結案](research/enemy-ability/README.md)；80組177技能位／23道具效果位正式採納，一般首次登場以正式C逐關名單為準。舊C為歷史比較基準，新版第200關C正式數值已採納並結案。[參戰資格](遊戲玩法構想.md#battle-entry-eligibility)已定案：實際習得具傷害主動技能；[角色尺寸](research/art/戰鬥呈現與美術規劃.md#battle-size-pending)仍待研究。詳[正式設計方向](遊戲玩法構想.md#enemy-ability-sharing)。
-
-**戰鬥主體美術正式結案：** 2026-12-27 08:48:22（臺灣時間）ChatGPT外部文件及資料完整性複核A級通過，使用者正式接受全部現行成果。第一階段試作、第二階段輕量原型、第三階段四批量產及全342張橫向改善均正式結案：242玩家、40一般敵人、40Boss、20背景，A272／B70／C0／D0；戰鬥54,740,636 bytes，全校1,188張、232,483,830 bytes。四批首生114、定點補修12、重製2，最終P2補修2，130次成功生成、工具失敗0；連續量產至遠端驗收及排程停用1小時18分03秒（84次提交）。橫向P1=0、P2=1已修正、P3=18低效益已裁決、P4=323。原846＋18圖及其SHA不變。不再追加戰鬥主體生圖、複核或補修；第四階段前置研究已正式結案、正式技能特效／道具演出及戰鬥音效施工尚未開始，正式戰鬥引擎與真機效能待後續開發，當時校內競賽美術當時暫停（12-28已外部A並恢復施工）。
-
-
-- [技能、道具及獎盃圖示美術工程](assets/ui/icons/README.md)：364項封版配置（320技能、40道具、4獎盃）；第一、二階段外部A級及使用者正式結案，13張Q95已按院別及獎盃目錄匯入，428,288 bytes；第三階段02～10院81張外部A及使用者正式結案；第四階段11～20院90張（A78/B12）外部A及使用者正式結案；圖示第一至第七階段全部正式結案；全校364張圖示（320技能、40道具、4獎盃）正式封版，圖示容量4,976,462 bytes，圖示結案當時全校846筆、177,743,194 bytes。第七階段全校研究P1/P2=0、P3=10、P4=354獲ChatGPT外部A級；使用者2026-12-26 22:33:30授權8院10張實做及直接結案，8次定點補修，9張擇優替換、1張保留原圖；不再追加圖示美術改善。後續實機顯示、介面整合及載入驗證屬正式開發。 [全校364張圖示橫向美術複核](research/art/全校364張圖示橫向美術複核.md)。
-
-**校內競賽美術與隔離演出正式結案：** 2026-12-28 10:07:48（臺灣時間）使用者已實際檢閱最新公開競賽／美術資料館，確認沒有問題並正式裁決結案；ChatGPT外部文件與技術複核A級、配色合成美術B級正式接受。13項共用演出與175獨立美術、203衍生遮罩（88衣料、15髮色、100膚色，合計378檔，生圖累計56次；後續修正0次）、約4.38頭身全身映射、12配件／12對手頭／13競賽之689情境與1,509逐姿核可、6首競賽BGM（正式11～16，輕快3／熱血3，候選退役）、雙方同類弦樂器、六種競速連續軌跡、三類配色全面活用與公開跨來源像素修正、美術館分頁定位，均正式採用。全校現行3,412圖像檔、1,968邏輯展示、3,552正式主表實體檔（330,390,953 bytes）。13週序、門檻、獎勵、4款獎盃、勝負權威與每輪4秒可立即跳過／自動略過契約維持不變。 [結案總覽](research/art/contest-production/README.md)、[人體比例／配件／弦樂器與競速](research/art/contest-production/human-proportion-deepening/README.md)、[配色／公開CORS及分頁](research/art/contest-production/color-expansion/README.md)。本次只結案隔離競賽演出、美術及測試中心，不代表全遊戲週次、養成、正式玩家存檔及完整流程已接入；實體手機／原生Safari未取得獨立全量驗證，保留既有設備及輕微美術限制。已採用成果不再追加生圖、改色重製、重驗或重選音樂，後續正式接線另案。
-
-**戰鬥呈現及美術規劃（2026-12-26 20:03:02）：** 固定45度斜俯視2D正方形前方防守，342張新增主體素材（242玩家、80敵人、20背景）；846既有正式圖片封版不變。18%人物高度有靜態試作、隔離輕量呈現原型已實測，正式引擎尚待另案；4倍速有條件；原多視角及方向圖規劃退役。第一階段外部A級通過、使用者正式採用18張，原WebP原樣匯入；玩家固定同院同性三格、一般／Boss四格優先、背景單張。量產前置基準為18張、全校864張（歷史）；既有846圖不變。第二階段輕量原型及前置見§十二；四批連續量產及橫向改善見§十三、十四，第一至三階段已正式結案。 [詳細規劃](research/art/戰鬥呈現與美術規劃.md)。
-
-**第七階段現行進度（2026-12-26）：** 2026-12-26 19:14:41（臺灣時間）ChatGPT外部文件及驗收證據複核A級通過，使用者正式裁決第七階段及整體七階段美術相容性與造型工程結案。120款、240張男女正面造型正式封版；方案B 28張試作，21採用（A16／B5全部接受）、7保留；Antigravity 11張正式退役。第七階段結案當時正式素材482張、172,766,732 bytes；單側主髮束同口徑73／120→60／120（50%），六批與改善有效成功生成278次（249＋29，不含母體與已退役工程）。不再追加髮型、服裝、命名或文化美術改善；其他美術、實機整合及正式開發須另案授權。
-
-## 正式資料責任
-|資料|權威位置與用途|
+| 路徑 | 作用與權威 |
 |---|---|
-|正式規則／裁決|[遊戲玩法構想](遊戲玩法構想.md)、[docs](docs/README.md)、各詳細規格；[正式決策紀錄](docs/17-正式決策紀錄.md)保留時序|
-|40院名冊與內容|[world/academies](world/academies/README.md)，academy-index.json唯一正式名冊；每院README與唯一完整創作稿.md，原12主題及profile框架已退役|
-|世界共同法則|[world/core](world/core/README.md)指向現行權威；具體地方素材用院稿，不另建全校平行設定|
-|研究證據|[research](research/README.md)，[16批結案](四十院整體橫向研究規劃.md)；原數值模型、故事配置研究、完整原稿追溯及工具／資料不刪|
-|故事與固定路線|[stories](stories/README.md)，[路線規格](stories/routes/README.md)。三個舊空索引保留作原配置程式輸入，非正式schema；正式內容未施工|
-|紀事|[chronicles](chronicles/README.md)；只依正式素材及解鎖條件導出，不公開未解放內容|
-|素材|[assets](assets/README.md)，[背景責任](assets/backgrounds/README.md)及[120景配置索引](assets/backgrounds/scene-index.json)；120／120正式完成且結案，40院各3圖及唯一README。[人物責任及NPC正式SOP](assets/characters/README.md)、[80名NPC配置](assets/characters/npc-index.json)；同一characters目錄下40院各一份README，01～40院80張已正式結案（A74/B6/C0/D0），6位B接受；原240筆正式美術結案；第三階段後當時主表242筆（新增2初始母體，見[造型配置](assets/outfits/outfit-index.json)，外部A及使用者正式封版結案）；[造型共同規範](assets/outfits/README.md)及唯一配置包含120款學院主題、240張男女正面正式圖，40院各一份三款README（第五階段補修後120題240男女文字設計已外部A與使用者正式結案）及01／02／03子目錄，00母體獨立，學院圖240／240正式封版，正式素材主表共482筆；不登記未生成素材；[離線人物製作驗收工具](tools/npc_art.md)；[住宅素材規格](assets/residences/README.md)、[40棟配置](assets/residences/residence-index.json)、[詳細設計](research/art/住宅美術與配置規劃.md)；40／40住宅背景美術獲ChatGPT外部複核A級通過、使用者正式驗收通過並結案（A36/B4/C0/D0，合格率100%）；不再重製或橫向改善，無學院配額。[可用素材主表](assets/manifest.json)管理實際驗收檔，與配置索引分離。原背景試作原圖留Git歷史|
-|全遊戲音訊|[music](assets/music/README.md)及[音樂索引](assets/music/music-index.json)：正式10邏輯BGM、11實體檔；[sound-effects](assets/sound-effects/README.md)僅規格、未匯入；[manifest](assets/manifest.json)唯一實體主表，不建根audio/或候選副本。4C共用音訊管理尚未施工。|
-|主城專項|[19 正式規格](docs/19-主城系統規劃.md)、[research/main-city](research/main-city/README.md)及[第3階段紀錄](research/main-city/stage3/README.md)；隔離原型 src/main-city、assets/main-city、tests/main-city、web/development-center，主城專項與關卡玩法第10／11批分開；原4～7已整併為新4（正式結案）、新5（未授權）。|
-|一般介面規格|[docs/11 介面設計規格](docs/11-介面設計規格.md)：75項及共同場景配置的詳細介面規格與追溯，主城例外依19，核心規則仍依主規劃、精確元件待原型|
-|後續開發責任|[src](src/README.md)、[web](web/README.md)、[tools](tools/README.md)、[scripts](scripts/README.md)、[tests](tests/README.md)；僅責任說明，不代表架構、子目錄或施工已定|
-|填寫及驗收工具|[templates](templates/README.md)為非正式資料格式之參考；按後續授權使用，不生成實例空殼|
-|校外對戰專項管理|[18 校外對戰後續開發路線圖](docs/18-校外對戰後續開發路線圖.md)（40項、4A～4D與八批依存；不取代玩法正式權威、不授權施工）|
-|戰鬥特效工作室（正式結案）|[專項操作契約與驗收](research/art/effect-studio-catalogue/README.md)；[永久開發測試中心](web/development-center/README.md)；只讀正式索引＋隔離演出，非獨立玩法引擎。公開跨院實測與使用者裁決已通過。|
-|接手|[AGENTS](AGENTS.md)、[README](README.md)、[HANDOVER](HANDOVER.md)、[進度](docs/15-開發計畫與進度.md)、[未定事項](docs/16-待研究與未定案事項.md)、[CHANGELOG](CHANGELOG.md)|
+| [遊戲玩法構想](遊戲玩法構想.md)、[docs/](docs/README.md) | 主玩法、細部正式規格、決策與未定事項；各檔按職責維護。 |
+| [world/](world/README.md) | 40院完整創作、唯一院名冊及世界共同法則；各院權威稿不合併成巨型總檔。 |
+| [stories/](stories/README.md)、[chronicles/](chronicles/README.md) | 正式故事、路線／節點及紀事責任。現有研究基礎不等同4,800正式關已量產；不生成空殼。 |
+| [assets/](assets/README.md) | 正式原圖、音訊、角色、場景、戰鬥、競賽、主城及必要衍生；[manifest](assets/manifest.json)與各配置索引共同管理，不另設副本。 |
+| [src/](src/README.md) | 正式可重用程式及已結案獨立系統；battle、contest、interaction、main-city、panorama、audio、shared等，不因尚未正式接線而退役。 |
+| [web/](web/README.md) | [永久開發測試中心](web/development-center/README.md)，維持各正式獨立試玩；不是正式遊戲。 |
+| [tools/](tools/README.md)、[scripts/](scripts/README.md) | 建置、素材處理、離線驗證、量產及必要可重現工具；離線見證不得進玩家端。 |
+| [tests/](tests/README.md) | 有效測試及固定資料，按變更影響定點回歸。 |
+| [research/](research/README.md) | 正式研究結論、必要矩陣、模型、建置相依與後續直接承接資料。已結案過程交 Git 歷史，不因所在目錄而誤刪正式輸入。 |
+| [templates/](templates/README.md) | 未來創作及驗收參考，非獨立正式資料源。 |
+| [HANDOVER](HANDOVER.md)、[CHANGELOG](CHANGELOG.md) | 現行承接與重要變更；歷史過程以固定 commit 查閱。 |
 
-固定名冊40院的詳細目錄統一由[學院入口](world/academies/README.md)定位，不再列重複逐院檔案表。全校16批正式結案，後續工作須另案授權。原初始化完整目錄及責任、各退役文件仍可在[固定Git版本](https://github.com/franksky1207/wandao-stories/blob/26005a9304b4e24ac3fbf6d21bc22fb7e8caa48a/STRUCTURE.md)回查；不建archive、backup或平行資料庫。
+## 正式資料入口
 
-第六階段2026-12-26 11:53:05獲ChatGPT外部A及使用者正式結案：480項正式名稱封版，更名255、保留225（P1 12/12解決、P4 181/181保留）；299項雙作者擇優、604新候選、897初選選項，W2 31/31、W3 4/4、W4核心變更0；終驗A476／B4／C0／D0，四項B正式接受、不再補修。第六階段結案當時242張正式圖共99,609,190 bytes、學院造型0／240，第一至六階段皆結案。第七階段六批量產、全校正式橫向、髮型專項與方案B改善均已完成及正式結案；17步造型量產SOP不變。2026-12-26 19:14:41（臺灣時間）ChatGPT外部文件及驗收證據複核A級通過，使用者正式裁決第七階段及整體七階段美術相容性與造型工程結案。120款、240張男女正面造型正式封版；方案B 28張試作，21採用（A16／B5全部接受）、7保留；Antigravity 11張正式退役。第七階段結案當時正式素材482張、172,766,732 bytes；單側主髮束同口徑73／120→60／120（50%），六批與改善有效成功生成278次（249＋29，不含母體與已退役工程）。不再追加髮型、服裝、命名或文化美術改善；其他美術、實機整合及正式開發須另案授權。 [全校480項正式命名研究及新舊對照](research/art/全校480項命名優化暨世界觀美術相容性研究.md)。
+- [40院](world/academies/academy-index.json)，每院正式完整稿；120條能力故事基礎、480里程碑及固定參訪保留。
+- [學院場景](assets/backgrounds/scene-index.json)、[NPC](assets/characters/npc-index.json)、[造型](assets/outfits/outfit-index.json)、[住宅](assets/residences/residence-index.json)。環景衍生 `assets/backgrounds/AA/AA-SS-pano.webp`、`assets/residences/NN-pano.webp`；與原圖同索引、一對一，無平行資料庫。
+- [音樂](assets/music/music-index.json)、[音效](assets/sound-effects/README.md) 及全域實體主表；16邏輯BGM／17物理音檔、123正式音效，統一 `src/audio/`，保留個別播放契約。
+- [戰鬥正式200關](research/balance-model/off-campus-v2/formal-200.json)，[正式戰鬥資源](assets/battle/battle-index.json)、[校外規劃](docs/18-校外對戰後續開發路線圖.md)；資料與權威引擎共同承接。
+- [玩法名冊](src/interaction/catalogue.json)、[關卡開發規劃](research/interaction/關卡玩法開發規劃.md)：70挑戰核心／158版／310代表題材，另問答、劇情原型；正式配置與量產尚未開始。
+- [主城規格](docs/19-主城系統規劃.md)，第0～4階段已結案、第5階段未授權。
 
-- `assets/backgrounds/AA/AA-SS-pano.webp`：學院環景衍生圖（40院120景，正式結案），統一擴充既有scene-index及manifest，原背景與正式場景ID不變；`src/panorama/`：學院與住宅共用球面投影、隔離試玩底座；`assets/residences/NN-pano.webp`：41住宅衍生；`research/panorama/`：已結案研究、量產及驗收證據；`research/art/outfit-rotation/`：已終止、不採用的造型旋轉研究。
+歷史完整目錄、退役研究及驗收產物見 [瘦身前固定版本](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618)。不建archive、backup或平行權威。main是正式來源，gh-pages統一發布測試中心；純文件更新不部署。
