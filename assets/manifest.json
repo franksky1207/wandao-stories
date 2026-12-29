@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2060,
-      "fileCount": 3534,
-      "bytes": 331073447,
+      "logicalCount": 2063,
+      "fileCount": 3537,
+      "bytes": 332448979,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 81,
-      "panoramaDerivedBytes": 39806286
+      "panoramaDerivedFileCount": 84,
+      "panoramaDerivedBytes": 41181818
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2199,
-      "fileCount": 3674,
-      "bytes": 375097729
+      "logicalCount": 2202,
+      "fileCount": 3677,
+      "bytes": 376473261
     }
   },
   "items": [
@@ -142909,6 +142909,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/30/README.md",
         "note": "原白灰峽谷、鎖鏈黑箱、白方塊及紅線曲面留存，左右高崖和霧帶依場景延伸，仰角灰雲自然完整。"
+      }
+    },
+    {
+      "id": "bg-06-01-pano",
+      "type": "background-panorama",
+      "name": "白砂雙門・環景衍生",
+      "path": "assets/backgrounds/06/06-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 517292,
+      "sha256": "bd670105f8483db7b77fe8f294e530ac05804b2e13e51ee1485158e0e7b2b86b",
+      "derivedFrom": "bg-06-01",
+      "originalSha256": "6fad14598f99363f47b7e2915bd5155b3a775ecae27ee7e5b6363fc379ca3a65",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/06/06-01.webp",
+        "report": "assets/backgrounds/06/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/06/README.md",
+        "note": "兩種拱門、青瓦石城、水道及階梯保留；側向水岸自然，天頂細雲有輕微集中紋路。"
+      }
+    },
+    {
+      "id": "bg-06-02-pano",
+      "type": "background-panorama",
+      "name": "翻山的海・環景衍生",
+      "path": "assets/backgrounds/06/06-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 395266,
+      "sha256": "f4b31b00e744e41179e6cafd3d9cbec0d49f1e2ea6a3c95569f22e5bb5edc184",
+      "derivedFrom": "bg-06-02",
+      "originalSha256": "35b9ea6999bdabeb13b541407342e4f9f8f7c0661f62b3d4acc7442e2bda9291",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/06/06-02.webp",
+        "report": "assets/backgrounds/06/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 2
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/06/README.md",
+        "note": "斜行海、前臺繩欄石階完整；環景後經線局修使左右邊色差MAE16.15→7.85/255，斜角邊緣仍有廣角斜海變形，無硬色裂縫。"
+      }
+    },
+    {
+      "id": "bg-06-03-pano",
+      "type": "background-panorama",
+      "name": "深潭螺窗・環景衍生",
+      "path": "assets/backgrounds/06/06-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 462974,
+      "sha256": "a209b36b4387a7ffdf4088e7c58c0ca487b6a0c98e9fca9adc2149db6c12a6a5",
+      "derivedFrom": "bg-06-03",
+      "originalSha256": "4a6ecc4294262053ae927d8058d8b6b308973103851fd33862b7dc17d1919810",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/06/06-03.webp",
+        "report": "assets/backgrounds/06/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "A",
+        "decision": "adopt",
+        "report": "assets/backgrounds/06/README.md",
+        "note": "原藍瓦小亭、透孔古白石、深綠水池、化石及漂木保留，左右延展古海岸且頂天空連續。"
       }
     }
   ],
