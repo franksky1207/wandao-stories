@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2072,
-      "fileCount": 3546,
-      "bytes": 336905931,
+      "logicalCount": 2075,
+      "fileCount": 3549,
+      "bytes": 338397521,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -22,8 +22,8 @@
       "mainCityBytes": 4644542,
       "freeInitialResidenceFiles": 1,
       "paidResidenceFiles": 40,
-      "panoramaDerivedFileCount": 93,
-      "panoramaDerivedBytes": 45638770
+      "panoramaDerivedFileCount": 96,
+      "panoramaDerivedBytes": 47130360
     },
     "music": {
       "logicalCount": 16,
@@ -52,9 +52,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2211,
-      "fileCount": 3686,
-      "bytes": 380930213
+      "logicalCount": 2214,
+      "fileCount": 3689,
+      "bytes": 382421803
     }
   },
   "items": [
@@ -143305,6 +143305,105 @@
         "decision": "adopt",
         "report": "assets/backgrounds/13/README.md",
         "note": "木製工作桌、玻璃瓶、藍石托盤、圓盤、陶瓷小鴨及暖光木亭保留；左右工作區和園林、仰視木梁延伸完整。"
+      }
+    },
+    {
+      "id": "bg-20-01-pano",
+      "type": "background-panorama",
+      "name": "巨人捧著一座湖・環景衍生",
+      "path": "assets/backgrounds/20/20-01-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 557956,
+      "sha256": "3b9827b08692062168d886f1096f351cc42fab87673b609f2267cafa95c36f9a",
+      "derivedFrom": "bg-20-01",
+      "originalSha256": "baa95941bcca8a50a393febc9e53f39c2f6bcd039095483c1042867857b5a866",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/20/20-01.webp",
+        "report": "assets/backgrounds/20/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/20/README.md",
+        "note": "白金無頭巨機構本人雙掌托左城右湖、胸部轉輪橋及遠丘機械球體均保留，左右各延展峽谷花園與瀑布、仰視第二日完全可見。B為原圖中心校準保留機械球後，掌端略裁但環視可見，角密度限制。"
+      }
+    },
+    {
+      "id": "bg-20-02-pano",
+      "type": "background-panorama",
+      "name": "倒城劇場・環景衍生",
+      "path": "assets/backgrounds/20/20-02-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 363134,
+      "sha256": "32f55a29063f27c75bfac797e2abd5a6165137d61de3635b611073f9b36f0f2e",
+      "derivedFrom": "bg-20-02",
+      "originalSha256": "d7e5c89720fb6770aa488b4ea8a959420b70fc609e580410e60365af607b1f89",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/20/20-02.webp",
+        "report": "assets/backgrounds/20/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/20/README.md",
+        "note": "紅色崖壁、藍金帷幕、倒懸城堡、銅獅與機械軌道浮雕門皆保留，側向梯道住屋與仰視天幕連續。B為原圖比例與角密度略差。"
+      }
+    },
+    {
+      "id": "bg-20-03-pano",
+      "type": "background-panorama",
+      "name": "走物巷・環景衍生",
+      "path": "assets/backgrounds/20/20-03-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 570500,
+      "sha256": "c14af3f3ce5e1fa30bc9e5fdb1b015d9dd447ef5fb85d63264fe2258f7228298",
+      "derivedFrom": "bg-20-03",
+      "originalSha256": "91c8fc6b1682dd65f51ebbab161f8566f5b56a7181496a1fd798de9f4c9d3b9d",
+      "status": "stage2_academy_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/backgrounds/20/20-03.webp",
+        "report": "assets/backgrounds/20/README.md",
+        "note": "原生全球2:1等距球面；原方圖完整不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/backgrounds/20/README.md",
+        "note": "深青鉚接公軌跨屋、紅磚暖窗、木工作臺、石檯與遠丘巨機械手指仍可見；側向工坊與木屋頂天際連續。B為視角細節密度限制。"
       }
     }
   ],
