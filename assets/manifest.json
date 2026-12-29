@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2125,
-      "fileCount": 3599,
-      "bytes": 357800481,
+      "logicalCount": 2126,
+      "fileCount": 3600,
+      "bytes": 358235095,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -24,8 +24,8 @@
       "paidResidenceFiles": 40,
       "panoramaDerivedFileCount": 120,
       "panoramaDerivedBytes": 58718234,
-      "residencePanoramaDerivedFileCount": 26,
-      "residencePanoramaDerivedBytes": 7815086
+      "residencePanoramaDerivedFileCount": 27,
+      "residencePanoramaDerivedBytes": 8249700
     },
     "music": {
       "logicalCount": 16,
@@ -54,9 +54,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2264,
-      "fileCount": 3739,
-      "bytes": 401824763
+      "logicalCount": 2265,
+      "fileCount": 3740,
+      "bytes": 402259377
     }
   },
   "items": [
@@ -145056,6 +145056,39 @@
         "decision": "adopt",
         "report": "assets/residences/README.md",
         "note": "樹木弧形木構室、階梯抬高書房、金琥珀燈、原木書櫃與軟墊座位俱在，側門、書窗及上方木穹連續；B為角密度限制。"
+      }
+    },
+    {
+      "id": "residence-26-pano",
+      "type": "residence-panorama",
+      "name": "露珠暖室・環景衍生",
+      "path": "assets/residences/26-pano.webp",
+      "format": "WebP",
+      "width": 1774,
+      "height": 887,
+      "bytes": 434614,
+      "sha256": "8319594b75a8762d495e9ba5dc613ecd7b24974c4bc7b85174afb84fcfc6bacd",
+      "derivedFrom": "residence-26",
+      "originalSha256": "1d49b096506b047a8659038337b7f73a9b22cb4c39d9bdd8a40782d96fd9d4e3",
+      "status": "stage2_residence_internal_pass",
+      "source": {
+        "tool": "OpenAI ImageGen",
+        "originalPath": "assets/residences/26.webp",
+        "report": "assets/residences/README.md",
+        "note": "全球2:1等距球面衍生；原方圖不變。",
+        "imagegenCalls": 1
+      },
+      "conversion": {
+        "lossless": false,
+        "quality": 90,
+        "method": 6
+      },
+      "reviewStatus": "internal_pass_pending_final_external_and_user",
+      "artReview": {
+        "grade": "B",
+        "decision": "adopt",
+        "report": "assets/residences/README.md",
+        "note": "暖木地板、金銅曲梁雨滴玻璃頂、茂密植栽、兩張奶白沙發與暖燈完整，側門及上方玻璃藤架連續，保留原住宅氛圍與豪華程度。"
       }
     }
   ],
