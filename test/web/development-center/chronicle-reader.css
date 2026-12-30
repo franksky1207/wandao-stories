@@ -3,7 +3,7 @@
 .chronicle-note{font-size:.72rem;margin:0;text-align:center;line-height:1.5;color:#cbd3d1}
 .chronicle-book{width:min(100%,430px);aspect-ratio:.83;position:relative;isolation:isolate;overflow:hidden;border-radius:10px;filter:drop-shadow(0 8px 8px #0007)}
 .chronicle-art{position:absolute;height:100%;width:180%;max-width:none!important;right:0;top:0;object-fit:fill;pointer-events:none;z-index:0}
-.chronicle-spread{position:absolute;inset:8% 10% 8% 13%;display:grid;grid-template-columns:minmax(0,1fr);z-index:1}
+.chronicle-spread{position:absolute;inset:8% 14.5% 8% 13%;display:grid;grid-template-columns:minmax(0,1fr);z-index:1}
 .chronicle-page{box-sizing:border-box;min-width:0;min-height:0;color:#37291d;font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:clamp(15px,4.1vw,18px);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;text-align:left;margin:0;padding:.3em;scrollbar-color:#a58855 transparent}
 .chronicle-page.chronicle-right{display:none}
 .chronicle-reader[data-font="small"] .chronicle-page{font-size:15px}
@@ -19,34 +19,6 @@
 .chronicle-control{min-height:36px;border:1px solid #c3a56b75;color:#f3e6c5;background:#20343e;border-radius:5px;padding:5px 9px;font:inherit;cursor:pointer}
 .chronicle-control:disabled{opacity:.4;cursor:default}
 .chronicle-status{font-size:.8rem;min-width:8em;text-align:center}
-/* The leaf is registered to the painted spine and paper silhouette. Both
-   faces use the existing book texture; only a soft fold/shadow is procedural. */
-.chronicle-flap{display:none;position:absolute;left:10%;right:12%;top:6.4%;bottom:8%;z-index:3;pointer-events:none;transform-origin:left center;transform-style:preserve-3d}
-.chronicle-reader[data-spread="double"] .chronicle-flap{left:50%;right:7.5%}
-.chronicle-reader[data-spread="double"] .chronicle-flap[data-leaf="left"]{left:7.5%;right:50%;transform-origin:right center}
-.chronicle-leaf{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background-image:var(--paper-art);background-size:var(--paper-size);background-position:var(--paper-x) var(--paper-y);background-repeat:no-repeat;border-radius:5% 4% 3% 2% / 3% 3% 3% 2%;clip-path:polygon(0 3%,10% 1%,29% 0,63% .2%,94% 0,99% 1.5%,100% 4%,100% 96%,98% 99%,94% 100%,62% 99.5%,30% 99.5%,10% 98%,0 100%)}
-.chronicle-flap[data-leaf="left"] .chronicle-leaf{clip-path:polygon(100% 3%,90% 1%,71% 0,37% .2%,6% 0,1% 1.5%,0 4%,0 96%,2% 99%,6% 100%,38% 99.5%,70% 99.5%,90% 98%,100% 100%)}
-.chronicle-leaf-back{transform:rotateY(180deg);background-position:var(--paper-back-x) var(--paper-y)}
-.chronicle-leaf-copy{position:absolute!important;display:block!important;margin:0}
-.chronicle-leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#74533142 0%,#fff9ed00 27%,#fff9e969 58%,#805e3530 78%,#74533138 92%,#fff5da55 98%,#74533145 100%);opacity:0;pointer-events:none}
-.chronicle-flap[data-leaf="left"] .chronicle-leaf::after{transform:scaleX(-1)}
-.chronicle-reader[data-flipping] .chronicle-flap{display:block;animation:chronicle-paper-next 600ms ease-in-out both}
-.chronicle-reader[data-flipping="prev"][data-spread="double"] .chronicle-flap{animation-name:chronicle-paper-prev}
-.chronicle-reader[data-flipping][data-spread="single"] .chronicle-flap{animation-name:chronicle-paper-single}
-.chronicle-reader[data-flipping="prev"][data-spread="single"] .chronicle-flap{animation-direction:reverse}
-.chronicle-reader[data-flipping] .chronicle-leaf{animation:chronicle-leaf-bend 600ms ease-in-out both}
-.chronicle-reader[data-flipping] .chronicle-leaf::after{animation:chronicle-leaf-light 600ms ease-in-out both}
-.chronicle-reader[data-flipping] .chronicle-book::after{content:"";position:absolute;z-index:2;top:7%;bottom:8%;left:50%;width:42.5%;transform-origin:left center;pointer-events:none;background:linear-gradient(90deg,#6b492b55,transparent 85%);animation:chronicle-fold-shadow 600ms ease-in-out both}
-.chronicle-reader[data-flipping="next"][data-spread="double"] .chronicle-book::after{left:7.5%;transform-origin:right center;background:linear-gradient(270deg,#6b492b55,transparent 85%)}
-.chronicle-reader[data-flipping][data-spread="single"] .chronicle-book::after{left:10%;width:82.5%}
-@keyframes chronicle-paper-next{0%{transform:perspective(1800px) rotateY(0) skewY(0)}22%{transform:perspective(1800px) rotateY(-32deg) skewY(-1deg) scaleY(.97)}50%{transform:perspective(1800px) rotateY(-86deg) skewY(-2deg) scaleY(.94)}77%{transform:perspective(1800px) rotateY(-145deg) skewY(1deg) scaleY(.97)}100%{transform:perspective(1800px) rotateY(-180deg) skewY(0)}}
-@keyframes chronicle-paper-prev{0%{transform:perspective(1800px) rotateY(0) skewY(0)}22%{transform:perspective(1800px) rotateY(32deg) skewY(1deg) scaleY(.97)}50%{transform:perspective(1800px) rotateY(86deg) skewY(2deg) scaleY(.94)}77%{transform:perspective(1800px) rotateY(145deg) skewY(-1deg) scaleY(.97)}100%{transform:perspective(1800px) rotateY(180deg) skewY(0)}}
-@keyframes chronicle-paper-single{0%{transform:perspective(1800px) rotateY(0) skewY(0)}25%{transform:perspective(1800px) rotateY(-24deg) skewY(-1deg) scaleY(.97)}60%{transform:perspective(1800px) rotateY(-60deg) skewY(-2deg) scaleY(.94)}100%{transform:perspective(1800px) rotateY(-90deg) skewY(0)}}
-@keyframes chronicle-leaf-bend{0%,100%{clip-path:polygon(0 3%,10% 1%,29% 0,63% .2%,94% 0,99% 1.5%,100% 4%,100% 96%,98% 99%,94% 100%,62% 99.5%,30% 99.5%,10% 98%,0 100%)}43%,58%{clip-path:polygon(0 3%,10% 1.4%,29% 1.7%,63% 3%,91% 6%,96.5% 8%,98% 11%,100% 88%,98% 92%,92% 95%,62% 98%,30% 99%,10% 98%,0 100%);border-radius:5% 8% 7% 2% / 3% 7% 6% 2%}}
-.chronicle-reader[data-flipping] .chronicle-flap[data-leaf="left"] .chronicle-leaf{animation-name:chronicle-leaf-bend-left}
-@keyframes chronicle-leaf-bend-left{0%,100%{clip-path:polygon(100% 3%,90% 1%,71% 0,37% .2%,6% 0,1% 1.5%,0 4%,0 96%,2% 99%,6% 100%,38% 99.5%,70% 99.5%,90% 98%,100% 100%)}43%,58%{clip-path:polygon(100% 3%,90% 1.4%,71% 1.7%,37% 3%,9% 6%,3.5% 8%,2% 11%,0 88%,2% 92%,8% 95%,38% 98%,70% 99%,90% 98%,100% 100%);border-radius:8% 5% 2% 7% / 7% 3% 2% 6%}}
-@keyframes chronicle-leaf-light{0%,100%{opacity:0}35%,65%{opacity:.9}}
-@keyframes chronicle-fold-shadow{0%,100%{opacity:0;transform:scaleX(.05)}42%,64%{opacity:.75;transform:scaleX(.75)}}
 @media(max-height:480px){.chronicle-book{width:min(100%,calc((100dvh - 100px)*.83))}.chronicle-reader[data-spread="double"] .chronicle-book{width:min(100%,calc((100dvh - 100px)*1.5))}.chronicle-page{font-size:15px;line-height:1.52}}
 
 /* Use the actual reading pane height, not the outer viewport: no clipped
