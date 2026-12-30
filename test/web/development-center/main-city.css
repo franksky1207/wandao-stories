@@ -237,3 +237,21 @@
  .city-feature-overlay:not([hidden]){position:fixed;inset:0;background:#081b22ed;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
  .city-stage:has(.city-feature-overlay:not([hidden])){z-index:60}
 }
+
+/* Shared study/workshop map selector: one row outside the walkable view. */
+.city-map-picker{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0;padding:0 2px;font-size:13px;color:#ffe5aa;font-weight:700}
+.city-map-select{min-width:0;max-width:100%;width:min(260px,75%);min-height:40px;border-radius:9px;background:#1a3440;color:#fff9e5;border:1px solid #cbb58180;padding:6px 10px;font:inherit}
+.city-map-select:focus-visible{outline:2px solid #f6d591;outline-offset:1px}
+.city-immersive .city-map-picker{display:none}
+@media(max-width:540px){.city-map-picker{gap:6px}.city-map-select{min-height:42px;flex:1}}
+
+/* Keep overview image and world-coordinate markers in the same aspect ratio.
+   A short landscape viewport uses a map/legend split instead of squeezing the map. */
+.city-map-overlay .city-map-body{flex:none;max-height:none;width:min(100%,calc(max(160px,58dvh - 95px)*var(--city-map-ratio,1)))}
+@media(max-height:550px) and (orientation:landscape){
+ .city-map-overlay .city-dialog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto auto 1fr;align-items:start;gap:6px}
+ .city-map-overlay .city-dialog-header{grid-column:1/-1}
+ .city-map-overlay .city-map-body{grid-column:1;grid-row:2/4;width:min(100%,calc(max(126px,78dvh - 90px)*var(--city-map-ratio,1)));max-width:100%;justify-self:center}
+ .city-map-overlay .city-note{grid-column:2;grid-row:2;margin:0}
+ .city-map-overlay .city-map-legend{grid-column:2;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}
+}

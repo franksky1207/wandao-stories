@@ -1,5 +1,7 @@
 // Isolated city prototype; no player progression or authoritative save integration.
 import {MAPS} from './maps.mjs';
+import {ACADEMY_MAPS} from '../academies/maps.mjs';
+const WORKSHOP_MAPS=[...MAPS,...ACADEMY_MAPS];
 import {CHARACTERS} from './characters.mjs';
 import {Movement} from './movement.mjs';
 import {CityEnvironment,CityAudio,CITY_BGM_CHOICES} from './environment.mjs';
@@ -36,21 +38,25 @@ class ImageCache {
 }
 export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  const current=read(STORAGE),legacy=read(LEGACY),saved=current||legacy||{};
- let config=normalizeConfig(current?.config||{gender:legacy?.config?.gender}), map=MAPS[0];
- const assetURL=path=>new URL(path.replace(/^\//,''),path.startsWith('assets/main-city/')?repoBase:assetBase).href;
+ const returning=consumeCityReturn();
+ let config=normalizeConfig(current?.config||{gender:legacy?.config?.gender}), map=returning?MAPS[0]:(WORKSHOP_MAPS.find(m=>m.id===current?.mapId)||MAPS[0]);
+ const positions={...(current?.positions||{})};if(current?.mapId&&current.position)positions[current.mapId]=current.position;
+ config.mapId=map.id;
+ const doorAllowed=id=>map.kind==='academy'?map.doors.some(d=>d.id===id):canEnterCityHall(id);
+ const assetURL=path=>new URL(path.replace(/^\//,''),/^(assets\/main-city\/|assets\/academies\/)/.test(path)?repoBase:assetBase).href;
  const prefsStore=presentationPreferences();
  let prefs=prefsStore.get(),feature=null,disposed=false,hidden=document.hidden,raf=0,last=0,saveAt=0,uiAt=0,entryCount=0,returnCount=0,gesture=null,animationTime=0,travel=0,travelSeconds=0,returnPos=null,viewport={width:1,height:1,dpr:1},camera={x:0,y:0,scale:1,width:1,height:1},frames=[],ready=false;
  let spriteReady=false,pendingGender=null,spriteToken=0,spriteDraws=0,spriteFallbacks=0;
  const movement=new Movement(map,{speed:SPEED,radius:8,onEnter:door=>enterFeature(door,'route')});
- const returning=consumeCityReturn(),returnDoor=map.doors.find(d=>d.id===returning?.hall);
+ const returnDoor=map.doors.find(d=>d.id===returning?.hall);
  let openReturningLibrary=returnDoor?.id==='library';
- const previousPosition=current?.mapId===map.id?current.position||{}:{};
+ const previousPosition=positions[map.id]||{};
  movement.restore(returnDoor?{x:returnDoor.x,y:returnDoor.y,direction:previousPosition.direction||'down'}:previousPosition);
  const env=new CityEnvironment({assetBase,repoBase}),audio=new CityAudio({assetBase,repoBase});
  for(const k of ['density','time','weather','autoDay','autoWeather'])env.set(k,config[k]);
  audio.setSelection(config.bgmMode);audio.setPrefs(prefs);void audio.prepare();
  const tiles=new ImageCache(assetURL,10),sprites=new SpriteBank(assetURL);
- function save(force=false){const now=performance.now();if(!force&&now-saveAt<1000)return;saveAt=now;try{localStorage.setItem(STORAGE,JSON.stringify({mapId:map.id,position:movement.snapshot(),config:{...config,time:env.config.time,weather:env.config.weather,immersive:false}}))}catch{}}
+ function save(force=false){const now=performance.now();if(!force&&now-saveAt<1000)return;saveAt=now;positions[map.id]=movement.snapshot();try{localStorage.setItem(STORAGE,JSON.stringify({mapId:map.id,position:positions[map.id],positions,config:{...config,time:env.config.time,weather:env.config.weather,immersive:false}}))}catch{}}
  async function switchGender(v){
   if(!CHARACTERS[v]||disposed)return;
   const token=++spriteToken;pendingGender=v;updateUI();
@@ -62,7 +68,14 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
   }
   else{render();updateUI()}
  }
+ function switchMap(id){
+  const next=WORKSHOP_MAPS.find(m=>m.id===id);if(!next||next===map||disposed)return false;
+  if(feature)leaveFeature();pressedEnd();movement.cancel();positions[map.id]=movement.snapshot();
+  map=next;config={...config,mapId:map.id};movement.setMap(map,positions[map.id]);tiles.clear();ready=false;
+  travel=0;travelSeconds=0;centerCamera(true);save(true);render();updateUI();startLoop();return true;
+ }
  function set(k,v){if(disposed)return;
+  if(k==='mapId'){switchMap(v);return;}
   if(['music','sfx','muted'].includes(k)){prefs=prefsStore.set({[k]:k==='muted'?!!v:Number(v)});audio.setPrefs(prefs);updateUI();return}
   if(k==='gender'){if(v!==config.gender||pendingGender)void switchGender(v);return}
   if(!['time','weather','autoDay','autoWeather','bgmMode','immersive'].includes(k))return;
@@ -73,11 +86,11 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
   if(k==='immersive')container.closest('#city-view')?.classList.toggle('city-immersive-view',v);
   save(true);render();updateUI();
  }
- function enterFeature(door,mode){if(!door||feature||disposed||!spriteReady)return;if(!canEnterCityHall(door.id)){movement.cancel();ui.showHallClosed();updateUI();return;}returnPos={x:door.x,y:door.y,direction:movement.direction};pressedEnd();movement.cancel();feature={...door,mode};entryCount++;save(true);stopLoop();env.pause();audio.setCityVisible(false);ui.showFeature(feature);updateUI();}
+ function enterFeature(door,mode){if(!door||feature||disposed||!spriteReady)return;if(!doorAllowed(door.id)){movement.cancel();ui.showHallClosed();updateUI();return;}returnPos={x:door.x,y:door.y,direction:movement.direction};pressedEnd();movement.cancel();feature={...door,mode};entryCount++;save(true);stopLoop();env.pause();audio.setCityVisible(false);ui.showFeature(feature);updateUI();}
  function leaveFeature(){if(!feature)return;let dest=returnPos||{x:feature.x,y:feature.y,direction:movement.direction};movement.cancel();movement.restore(dest);feature=null;returnPos=null;returnCount++;ui.hideFeature();centerCamera(true);if(!hidden){env.resume();audio.resume()}audio.setCityVisible(true);save(true);updateUI();startLoop();}
- function goDoor(id){if(feature||hidden||!spriteReady)return false;if(!canEnterCityHall(id)){ui.showHallClosed();return false;}const door=map.doors.find(d=>d.id===id);if(!door)return false;return movement.goDoor(id)}
+ function goDoor(id){if(feature||hidden||!spriteReady)return false;if(!doorAllowed(id)){ui.showHallClosed();return false;}const door=map.doors.find(d=>d.id===id);if(!door)return false;return movement.goDoor(id)}
  function reset(){if(feature)leaveFeature();pressedEnd();movement.cancel();movement.restore({x:map.start.x,y:map.start.y,direction:'down'});travel=0;travelSeconds=0;centerCamera(true);save(true);updateUI();}
- const ui=createCityUI(container,{onChange:set,onDoor:goDoor,onMap:id=>{if(!spriteReady||!canEnterCityHall(id))return false;ui.setMapOpen?.(false);const d=map.doors.find(d=>d.id===id);return d?movement.goTo(d.x,d.y):false},onEnterNear:()=>{const door=movement.nearDoor();return door&&canEnterCityHall(door.id)?movement.enterNear():false},onReturn:leaveFeature,onReset:reset,onImmersive:v=>set('immersive',v),bgmChoices:CITY_BGM_CHOICES,assetURL});
+ const ui=createCityUI(container,{onChange:set,onDoor:goDoor,onMap:id=>{if(!spriteReady||!doorAllowed(id))return false;ui.setMapOpen?.(false);const d=map.doors.find(d=>d.id===id);return d?movement.goTo(d.x,d.y):false},onEnterNear:()=>{const door=movement.nearDoor();return door&&doorAllowed(door.id)?movement.enterNear():false},onReturn:leaveFeature,onMapSwitch:switchMap,onReset:reset,onImmersive:v=>set('immersive',v),bgmChoices:CITY_BGM_CHOICES,assetURL});
  const canvas=ui.canvas,ctx=canvas.getContext('2d',{alpha:false});
  if(!ctx)throw new Error('此裝置無法建立Canvas 2D');
  canvas.classList.add('city-canvas');canvas.style.touchAction='none';canvas.tabIndex=0;
@@ -111,14 +124,14 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
   // World marker layer stays outside night/rain tint and is independently clickable.
   const near=movement.nearDoor();for(const door of map.doors){const {x:dx,y:dy}=markerScreen(door,near);
    if(dx<-32||dy<-56||dx>w+32||dy>h+56)continue;
-   ctx.save();ctx.translate(dx,dy);ctx.shadowColor='#19231a';ctx.shadowBlur=5;ctx.fillStyle=!canEnterCityHall(door.id)?'#3d4348':near?.id===door.id?'#fff0af':'#25323a';ctx.strokeStyle='#e8d5a1';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(-16,-16,32,32,9);ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.font='17px system-ui';ctx.fillStyle=near?.id===door.id?'#332c17':'#ffe6a3';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(!canEnterCityHall(door.id)?'🔒':door.icon||'✦',0,0);
+   ctx.save();ctx.translate(dx,dy);ctx.shadowColor='#19231a';ctx.shadowBlur=5;ctx.fillStyle=!doorAllowed(door.id)?'#3d4348':near?.id===door.id?'#fff0af':'#25323a';ctx.strokeStyle='#e8d5a1';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(-16,-16,32,32,9);ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.font='17px system-ui';ctx.fillStyle=near?.id===door.id?'#332c17':'#ffe6a3';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(!doorAllowed(door.id)?'🔒':door.icon||'✦',0,0);
    if(near?.id===door.id){ctx.font='bold 13px system-ui';const tw=ctx.measureText(door.label).width+16;ctx.fillStyle='rgba(22,31,38,.94)';ctx.beginPath();ctx.roundRect(-tw/2,-43,tw,21,6);ctx.fill();ctx.fillStyle='#fff3c8';ctx.fillText(door.label,0,-32);}
    ctx.restore();
   }
   if(!ready||!spriteReady){ctx.fillStyle='rgba(16,27,31,.82)';ctx.fillRect(12,12,146,30);ctx.fillStyle='#f4e7bf';ctx.font='13px system-ui';ctx.fillText((tiles.errors.length||sprites.errors.length)?'素材載入失敗，請重載':(!spriteReady?'載入角色完整影格…':'載入場景圖層…'),22,32)}
  }
  function stats(){const n=frames.length,sort=frames.slice().sort((a,b)=>a-b);return {position:{...movement.pos},direction:movement.direction,moving:movement.moving,path:movement.path.map(p=>({...p})),near:movement.nearDoor(),feature:feature&&{...feature},storyBridge:cityStoryStatus(),config:{...config,...env.config},mapId:map.id,resources:{tiles:tiles.stats(),sprites:sprites.stats()},frames:{samples:n,p50:n?sort[Math.floor(n*.5)]:0,p95:n?sort[Math.min(n-1,Math.floor(n*.95))]:0,long:n?frames.filter(v=>v>50).length/n:0,travel,distance:travel,elapsed:travelSeconds,fps:n?1000/(frames.reduce((a,b)=>a+b,0)/n):0,tiles:tiles.stats().loaded},audio:audio.getStatus?.(),paused:!!feature||hidden,viewport:{...viewport},camera:{...camera},doors:map.doors.map(d=>({...d})),entryCount,returnCount,appearance:ui.getAppearanceStats?.(),ready:ready&&spriteReady,spriteReady,pendingGender,spriteDraws,spriteFallbacks,speed:movement.speed}}
- function updateUI(){ui.update({maps:MAPS,map,position:{...movement.pos},direction:movement.direction,near:movement.nearDoor(),metrics:stats().frames,prefs,audio:audio.getStatus(),config:{...config,...env.config,pendingGender},feature});}
+ function updateUI(){ui.update({maps:WORKSHOP_MAPS,map,position:{...movement.pos},direction:movement.direction,near:movement.nearDoor(),metrics:stats().frames,prefs,audio:audio.getStatus(),config:{...config,...env.config,pendingGender},feature});}
  function tick(ts){raf=0;if(disposed||hidden||feature)return;let delta=last?ts-last:16.667;last=ts;const dt=delta>250?0:delta/1000;if(delta>0&&delta<1000){frames.push(delta);if(frames.length>600)frames.shift()}
   const p={...movement.pos};for(let remain=dt;remain>1e-6&&!feature;){const slice=Math.min(.05,remain);movement.tick(slice);remain-=slice;}const step=Math.hypot(movement.pos.x-p.x,movement.pos.y-p.y);travel+=step;if(step>.001)travelSeconds+=dt;if(feature)return;
   animationTime+=dt;env.update(dt,movement.moving);audio.setMoving(movement.moving);audio.setWeather?.(env.config.weather);audio.update?.(dt);centerCamera(false,dt);render();

@@ -90,7 +90,7 @@ const extendedRoutes={
   interaction:{id:'interaction-workshop',title:'關卡玩法工作室',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
   panorama:{id:'panorama-workshop',title:'故事環景試玩',load:()=>import('./panorama-workshop.mjs').then(m=>m.createPanoramaWorkshop)},
   story:{id:'story-workshop',title:'故事系統試玩',load:()=>import('../../src/story/workshop.mjs').then(m=>m.createStoryWorkshop)},
-  city:{id:'main-city-workshop',title:'主城本體試玩',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
+  city:{id:'main-city-workshop',title:'地圖試玩',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
 };
 let extension=null,extensionRoute='',extensionToken=0;
 function stopExtension(){

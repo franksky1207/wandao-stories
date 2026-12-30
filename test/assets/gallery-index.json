@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "policy": "僅正式來源索引投影；影格逐張檢閱。主城正式素材並入索引，已結案之既有素材照原權威承接；派生遮罩與正式繪圖單元分計。",
   "statistics": {
-    "logical": 2166,
-    "files": 3640,
+    "logical": 2167,
+    "files": 3641,
     "existingFiles": 3075,
     "contestFiles": 378,
     "panoramaFiles": 168,
@@ -153,6 +153,11 @@
         "logical": 1,
         "files": 1,
         "label": "紀事錄書本美工"
+      },
+      "academy-map": {
+        "logical": 1,
+        "files": 1,
+        "label": "學院主地圖"
       }
     }
   },
@@ -40027,6 +40032,21 @@
           "path": "assets/main-city/ui/chronicle/book.webp",
           "width": 1536,
           "height": 1024
+        }
+      ]
+    },
+    {
+      "id": "academy-map-01",
+      "kind": "academy-map",
+      "name": "數學學院・幾何庭園",
+      "academy": "01",
+      "academyName": "數學學院",
+      "usage": "正式試做學院主地圖",
+      "frames": [
+        {
+          "path": "assets/academies/01/maps/math-formal.webp",
+          "width": 1536,
+          "height": 1536
         }
       ]
     }
