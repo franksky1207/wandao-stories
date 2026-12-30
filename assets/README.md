@@ -60,4 +60,4 @@
 
 - 主城七館新增7環景，原圖保留；目前120學院＋41住宅＋7館內共168張環景衍生。詳[主城正式素材索引](main-city/README.md)。
 
-- 01數學學院第二版主地圖2048²及16衍生512切片（原路徑替換；第一版留Git歷史），索引 [academies/index.json](academies/index.json)，完整圖進manifest及美術館，切片依索引分計；既有120原景不變。
+- 40院正式主地圖統一2048²及各16衍生512切片（01第二版已結案，其他依逐院量產進度登錄；第一版留Git歷史），索引 [academies/index.json](academies/index.json)，完整圖進manifest及美術館，切片依索引分計；既有120原景不變。
