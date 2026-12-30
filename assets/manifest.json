@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2181,
-      "fileCount": 3655,
-      "bytes": 390189343,
+      "logicalCount": 2182,
+      "fileCount": 3656,
+      "bytes": 391683135,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -32,9 +32,9 @@
       "cityEntryUiBytes": 1444612,
       "cityReaderUiFiles": 1,
       "cityReaderUiBytes": 229492,
-      "academyMapLogicalCount": 15,
-      "academyMapFileCount": 15,
-      "academyMapBytes": 21201246
+      "academyMapLogicalCount": 16,
+      "academyMapFileCount": 16,
+      "academyMapBytes": 22695038
     },
     "music": {
       "logicalCount": 16,
@@ -63,9 +63,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2320,
-      "fileCount": 3795,
-      "bytes": 434213625
+      "logicalCount": 2321,
+      "fileCount": 3796,
+      "bytes": 435707417
     }
   },
   "items": [
@@ -146687,6 +146687,29 @@
         "grade": "A",
         "decision": "production-adopt",
         "report": "research/academies/map-design/16.md"
+      }
+    },
+    {
+      "id": "academy-map-21",
+      "name": "鍊金學院・半輪礦材廊、異質岩坪、工坊街與泡石側谷",
+      "path": "assets/academies/21/maps/academy-21-formal.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1493792,
+      "sha256": "32cb1526056872cf1efb2ce596ddda0b62538b685ed5e06fe65600831d308527",
+      "type": "academy-map",
+      "academy": "21",
+      "format": "WebP",
+      "status": "formal_art_internal_review_completed",
+      "reviewStatus": "production_internal_review_completed",
+      "source": {
+        "note": "1254×1254原生重新構圖；Lanczos等比重取樣為2048×2048世界座標（原生不同時非新增原生細節）；切片自正式WebP解碼無損裁切",
+        "report": "research/academies/map-design/21.md"
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "production-adopt",
+        "report": "research/academies/map-design/21.md"
       }
     }
   ],
