@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "61f75acd5b1e9cd3dbd03f3b72dc18ee6a5fe8f1",
+  "sourceCommit": "eb7bbb6b87d71f1b5dc832fcd5053a14a525e052",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/61f75acd5b1e9cd3dbd03f3b72dc18ee6a5fe8f1/",
-  "generatedAt": "2026-12-30T01:43:58.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/eb7bbb6b87d71f1b5dc832fcd5053a14a525e052/",
+  "generatedAt": "2026-12-30T04:57:49.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -304,6 +304,14 @@
     },
     "scope": "學院120、住宅41、主城七館環景衍生；原圖完整保留；衍生和原圖皆按需以實際 main SHA 載入"
   },
+  "story": {
+    "scope": "第10批共用故事與三類關卡隔離試玩；非正式故事或存檔",
+    "testStories": 3,
+    "testLevels": 10,
+    "reviewFixtureSlots": 40,
+    "catalogueScenes": 120,
+    "catalogueNPCs": 80
+  },
   "files": [
     {
       "path": "assets/backgrounds/scene-index.json",
@@ -319,6 +327,11 @@
       "path": "assets/battle/effects/index.json",
       "bytes": 1732565,
       "sha256": "1d5a897f70391db966490d4a335a2834c9f6e26d986c0984b014cc7e6e513bc8"
+    },
+    {
+      "path": "assets/characters/npc-index.json",
+      "bytes": 14220,
+      "sha256": "d0ec46a3f0035df0db5d9d7ef2f6ca3c520780486a5e4d32a3851ae26a94c351"
     },
     {
       "path": "assets/contest/index.json",
@@ -717,8 +730,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 7221,
-      "sha256": "b8c1f53c343bc1a925184d7a5e6aa663461dde10f0d653fdf139f0b713916332"
+      "bytes": 7456,
+      "sha256": "55f6ca2dced3ffad817788c7a936b6b3998c6f9e98adcbd66e230c58da37a307"
     },
     {
       "path": "src/audio/audio-engine.mjs",
@@ -1257,8 +1270,8 @@
     },
     {
       "path": "src/main-city/fixture-pages.mjs",
-      "bytes": 11006,
-      "sha256": "497808c17a647b1f8de5f259436dd8e2f77611975cda712f0dab908292010bfa"
+      "bytes": 11949,
+      "sha256": "002b6bdfa9de1858b42720c140957f93f6f992133cd753bd9616a17d02b83c33"
     },
     {
       "path": "src/main-city/maps.mjs",
@@ -1272,8 +1285,8 @@
     },
     {
       "path": "src/main-city/prototype.mjs",
-      "bytes": 17707,
-      "sha256": "199bd1387115088b8363c3f0cc39bdd7b61313aec1de96edb4e7e6199f28650b"
+      "bytes": 18548,
+      "sha256": "38aca4c96d99ebf0f6d12d2be0d5399504fd67baf483617770cbfd9eaa627f29"
     },
     {
       "path": "src/main-city/sprite-bank.mjs",
@@ -1282,8 +1295,8 @@
     },
     {
       "path": "src/main-city/ui.mjs",
-      "bytes": 32779,
-      "sha256": "6cf2605f2739a941d9dd56a5bc186873a94c1a5d91927eb27f8bb3e86dd0dde9"
+      "bytes": 35173,
+      "sha256": "b7fb836d250fc92174b7cee36a6a5a8a822a5a11e535e135bcb83b705bc23a8e"
     },
     {
       "path": "src/panorama/sphere-view.mjs",
@@ -1306,9 +1319,39 @@
       "sha256": "3df7ac697751d8b99dd68e6a7a3cb536685f5fc31cb09daf0590b14aaab00e41"
     },
     {
+      "path": "src/story/city-bridge.mjs",
+      "bytes": 1562,
+      "sha256": "068139a0455eafb547edfc1d3e14e4aed7a6556365d86193dc362dc43e2bf42d"
+    },
+    {
+      "path": "src/story/fixtures.mjs",
+      "bytes": 4930,
+      "sha256": "6c32fae19d2fa516e023f15ad8d7864dc8a5614aff268c8541785e5f8c58fd73"
+    },
+    {
+      "path": "src/story/level-adapter.mjs",
+      "bytes": 12966,
+      "sha256": "6cf019faa3a1afa08f3c87d74025f504f2cf6023774ddb85355ddefd460f35f0"
+    },
+    {
+      "path": "src/story/progress.mjs",
+      "bytes": 9770,
+      "sha256": "bd12c2245ecdf4429424a9d328d0f85dd0ce6e371b81bedb882f3d07d9428972"
+    },
+    {
+      "path": "src/story/scene-view.mjs",
+      "bytes": 20405,
+      "sha256": "3f389f411f26dc64fccf417d477247eaebdeffc3ca4794b0f78150727c30dd5c"
+    },
+    {
+      "path": "src/story/workshop.mjs",
+      "bytes": 16674,
+      "sha256": "9a997e1ff6120e15ca1a3090366969e2e5c0b7bf12baa5653b26158f1db795a3"
+    },
+    {
       "path": "web/development-center/app.mjs",
-      "bytes": 9956,
-      "sha256": "ae4337220b1d274541899073c66cbb0dfd14249d503fa04f2b292631a2a95651"
+      "bytes": 10167,
+      "sha256": "536703c549b3297999750863c7ad74b29cad65ef58c57673874df808f427d5c5"
     },
     {
       "path": "web/development-center/audio-workshop.css",
@@ -1382,8 +1425,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 11955,
-      "sha256": "83d8467e77e50291bed9ac718640a4d40f6b7e9e73560ff9c95bfa65fc61757e"
+      "bytes": 12763,
+      "sha256": "7cc8602592ce1ef381350e81eb6110e9d3a9de28bcfc274677ec6e30d484e040"
     },
     {
       "path": "web/development-center/interaction-assembly.css",
@@ -1457,13 +1500,23 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 7221,
-      "sha256": "b8c1f53c343bc1a925184d7a5e6aa663461dde10f0d653fdf139f0b713916332"
+      "bytes": 7456,
+      "sha256": "55f6ca2dced3ffad817788c7a936b6b3998c6f9e98adcbd66e230c58da37a307"
     },
     {
       "path": "web/development-center/residence-panorama-workshop.mjs",
       "bytes": 6892,
       "sha256": "e19ea3f50367678554b1ee5276376d768515f29300abc226088561a31a1fdbff"
+    },
+    {
+      "path": "web/development-center/story-view.css",
+      "bytes": 5936,
+      "sha256": "3078b31a7bf3c529ea4ea225e353c06edd6bcc31f12a0b25dd9de6753b514fc5"
+    },
+    {
+      "path": "web/development-center/story-workshop.css",
+      "bytes": 7368,
+      "sha256": "a953fe6dd4db6cdf4ba0fedd7c18846db893259b5205e68991849cc1c7e06f59"
     },
     {
       "path": "web/development-center/studio.css",

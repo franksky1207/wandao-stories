@@ -1,0 +1,77 @@
+/* Formal-shaped story presentation, separate from technical preview controls. */
+.story-workshop{max-width:1120px;margin:auto;color:#f1ead8;display:grid;gap:12px;min-width:0}
+.story-workshop [hidden]{display:none!important}
+.story-header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:5px 0}
+.story-heading{min-width:0;flex:1}
+.story-heading h1{font-family:"Noto Serif TC","PMingLiU",serif;font-size:clamp(22px,3vw,30px);margin:4px 0;color:#ebd5a2}
+.story-kicker{margin:0;color:#a7c9bf;letter-spacing:.035em;font-size:12px}
+.story-header-actions,.story-round-actions,.story-preset-row,.story-school-grid{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.story-btn{font:inherit;min-height:42px;color:#efe9d8;background:#2b3a39;border:1px solid #8a9b8588;border-radius:8px;padding:8px 13px;cursor:pointer}
+.story-btn:hover,.story-btn:focus-visible,.story-btn[aria-pressed=true]{border-color:#eed49a;background:#3b4b41;outline:none}
+.story-primary{color:#25322f;background:#e2ca91;border-color:#e2ca91;font-weight:700}
+.story-primary:hover,.story-primary:focus-visible{background:#f4dba5;color:#192621}
+.story-meter{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #7a857b55;padding-bottom:9px}
+.story-pill{color:#c0d8d0;border:1px solid #52756970;border-radius:15px;background:#223431;padding:4px 9px;font-size:12px;white-space:nowrap}
+.story-picker{min-width:0;background:linear-gradient(135deg,#273d39,#19252c);border:1px solid #9c91634d;border-radius:14px;padding:clamp(12px,2vw,24px);display:grid;gap:12px;align-items:start}
+.story-picker h2,.story-choice-section h2{font-size:18px;margin:0 0 3px;color:#ead9ad}
+.story-choice-section{display:grid;gap:7px;min-width:0;padding:8px 0;border-bottom:1px solid #88988633}
+.story-card{display:grid;gap:5px;text-align:left;min-height:60px;width:100%;background:#2b3c3c;border:1px solid #9ba68a66;border-radius:9px;padding:12px;color:#f1e9d6;cursor:pointer;font:inherit}
+.story-card:hover,.story-card:focus-visible{border-color:#e6cc94;outline:none;background:#354f48}
+.story-card strong{font-size:17px}.story-card span,.story-small{font-size:13px;color:#b6cbc4;line-height:1.55;margin:0}
+.story-review-icon{width:48px;height:48px;object-fit:contain}
+.story-volume{position:relative;color:#c7d6cc;z-index:10}
+.story-volume summary{cursor:pointer;padding:10px;border:1px solid #8a9b8588;border-radius:8px;background:#273938;font-size:13px}
+.story-volume[open]{padding:8px;border:1px solid #7b9482;background:#223432;border-radius:8px;min-width:180px}
+.story-volume-row{display:flex;align-items:center;gap:8px;font-size:12px;margin:8px 0}.story-volume-row input[type=range]{max-width:102px}
+.story-diagnostics{border-top:1px solid #56706677;padding:8px 0;color:#adc1bb;font-size:12px}
+.story-diagnostics summary{cursor:pointer}.story-diagnostics p{margin:10px 0}
+.story-preset-row .story-btn{font-size:12px;min-height:34px}
+.story-game-host,.story-scene-host{min-width:0}
+.story-feedback{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.story-feedback:empty,.story-round-actions:empty{display:none}
+.story-result-note{margin:0;color:#ead3b0;font-size:14px}.story-result-note.success{color:#a4e1b5}
+.story-round-actions{justify-content:flex-end}.story-round-actions .story-btn{font-size:13px}
+.story-game-host .story-level-frame{max-width:900px;margin:0 auto}
+.story-game-host .iw-player-guide{margin-top:0}
+@media(max-width:860px){body[data-view=story] .sidebar{display:none}body[data-view=story] .app-layout{display:block}body[data-view=story] .appbar{height:45px}body[data-view=story] .story-workshop-view{padding:8px 10px 16px}body[data-view=story] .story-header{padding:0}body[data-view=story] .story-workshop{gap:8px}.story-heading h1{font-size:20px;margin:1px 0}.story-btn{min-height:40px;padding:7px 10px}.story-kicker{font-size:10px}.story-meter{padding-bottom:5px;gap:4px}.story-pill{font-size:11px;padding:3px 6px}.story-volume summary{padding:8px}.story-header-actions{gap:5px}}
+@media(orientation:landscape) and (max-height:500px){body[data-view=story] .appbar{display:none}.story-header{gap:4px}.story-meter{gap:4px}.story-heading h1{font-size:17px}.story-workshop{gap:5px}.story-header-actions .story-btn{min-height:34px}.story-round-actions .story-btn{min-height:34px}}
+/* The outer story meter is the one persistent heading, not a second header. */
+.story-workshop .story-view-head{display:none}
+.story-workshop .story-view-stage{max-width:min(100%,calc(100dvh - 210px));justify-self:center}
+.story-workshop .story-view-camera-tools{width:min(100%,calc(100dvh - 210px));justify-self:center}
+.story-workshop[data-round=active] .story-header-actions>a{display:none}
+.story-workshop .story-round-actions .story-btn{color:#f0c2b0;border-color:#a8786e88;background:#382d30}
+@media(max-width:720px) and (orientation:portrait){
+ .story-workshop .story-view-stage,.story-workshop .story-view-camera-tools{max-width:100%;width:100%}
+ .story-workshop .story-header-actions{flex-wrap:nowrap}
+ .story-workshop .story-header-actions .story-btn{font-size:12px}
+ .story-workshop .story-header-actions summary{font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .story-workshop .story-view-body{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:start}
+ .story-workshop .story-view-stage,.story-workshop .story-view-camera-tools{width:min(100%,calc(100dvh - 132px));max-width:none;justify-self:center}
+ .story-workshop .story-view-camera-tools .story-view-button{min-height:34px;padding:5px 8px;font-size:12px}
+ .story-workshop .story-view-camera-tools .story-view-caption{font-size:12px}
+ .story-workshop .story-view-dialog{padding:12px;gap:8px}
+ .story-workshop .story-view-dialog-text{font-size:14px;line-height:1.6}
+ .story-workshop .story-view-actions button{min-height:36px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .story-workshop .story-view-stage,.story-workshop .story-view-camera-tools{width:min(100%,calc(100dvh - 164px))}
+}
+
+/* Story-only touch polish. Existing standalone challenge/quiz studio is untouched.
+   In the shortest landscape quiz, the diagram still leaves room for 44 px targets.
+   A single-pile board keeps its action and immediate feedback alongside the pile. */
+.story-level-frame .b4bb .amounts button{min-height:44px;min-width:44px}
+@media (orientation:landscape) and (max-height:550px){
+ body[data-view=story] .story-level-frame:has(.iq-diagram) .iw-option{min-height:44px}
+ .story-level-frame .b4bb:has(.take-area.single){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:8px;align-items:start}
+ .story-level-frame .b4bb:has(.take-area.single)>:is(.title,.summary,.recent,.reset){grid-column:1/-1}
+ .story-level-frame .b4bb:has(.take-area.single)>.play{grid-column:1;grid-row:3/span 2;width:100%;min-width:0;margin:0}
+ .story-level-frame .b4bb:has(.take-area.single)>.feedback{grid-column:2;grid-row:3;margin:0}
+ .story-level-frame .b4bb:has(.take-area.single)>.smallnote{grid-column:2;grid-row:4}
+ .story-level-frame .b4bb .stage:has(.take-area.single){grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .story-level-frame .b4bb .stage:has(.take-area.single)>h4{grid-column:1/-1}
+ .story-level-frame .b4bb .stage:has(.take-area.single)>.amounts{display:grid;gap:6px;margin:0}
+}
