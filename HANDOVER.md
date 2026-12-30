@@ -25,7 +25,7 @@
 3. 12,000正式題庫、120條故事4,800關、正式挑戰資料及流程；再做正式存檔、養成與各隔離系統接線及整合驗收。每批遊戲級視聽／操作同步，不以最低成本優先，不重製已接受的美術。
 4. 已完成的公開測試中心不得視為正式遊戲發布。純文件更新不部署；改變公開內容才由 main 真實建置 SHA 發布 gh-pages。
 
-現行研究索引見 [research](research/README.md)。最新公開來源 `f598bb7fab4388130c7169300eca1f1caed630e0`、發布 `46f243513436e65f43023404e41469314e0d5f89`（01學院正式品質地圖試做，保留第10批、紀事錄與其他既有封版成果）；[公開版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)，[開發測試中心](https://franksky1207.github.io/wandao-stories/test/) HTTP 200；原完整交接與歷史研究產物見 [瘦身前版本](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618)，不在現行 main 重複保存。
+現行研究索引見 [research](research/README.md)。最新公開來源 `ecd715bbd26c68fde212534fb3c25b2f71aff91c`、發布 `288ba81dc69fad7fcc9be9b2701b56296381afe7`（01學院2048²第二版直接替換第一版，保留第10批、紀事錄與其他既有封版成果）；[公開版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)，[開發測試中心](https://franksky1207.github.io/wandao-stories/test/) HTTP 200；原完整交接與歷史研究產物見 [瘦身前版本](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618)，不在現行 main 重複保存。
 
 故事流程、遊藝館與資料館規格及七館環景工程獲ChatGPT外部A、使用者正式裁決結案；原161景不變。共168景統一環景試玩及主城隔離試玩，不啟動正式第5階段。
 
@@ -33,4 +33,4 @@
 
 ## 新架構地圖試做（待外審及使用者實玩）
 
-01數學學院第二版試做：2048²、16切片、有效50.77%（比第一版面積+17.35%）、三景及共同對外口，沿用主城單一底座。39/39單元與24/24桌機／手機視口定點測試通過；第二版依使用者指示直接取代第一版。詳[01紀錄](research/academies/01-map-trial.md)、[改版討論](關卡設計再思考.md)；尚未授權02～40美術量產、NPC、任務、正式傳送、第11批及主城第5階段。
+01數學學院第二版試做：2048²、16切片、有效50.77%（比第一版面積+17.35%）、三景及共同對外口，沿用主城單一底座。39/39單元與24/24桌機／手機視口定點測試通過；第二版依使用者指示直接取代第一版；公開24/24異動檔HTTP200與正式發布SHA256一致，實際完整圖2048²、四入口及對外口返回主城通過。詳[01紀錄](research/academies/01-map-trial.md)、[改版討論](關卡設計再思考.md)；尚未授權02～40美術量產、NPC、任務、正式傳送、第11批及主城第5階段。
