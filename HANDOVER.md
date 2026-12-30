@@ -21,7 +21,7 @@
 3. 12,000正式題庫、120條故事4,800關、正式挑戰資料及流程；再做正式存檔、養成與各隔離系統接線及整合驗收。每批遊戲級視聽／操作同步，不以最低成本優先，不重製已接受的美術。
 4. 已完成的公開測試中心不得視為正式遊戲發布。純文件更新不部署；改變公開內容才由 main 真實建置 SHA 發布 gh-pages。
 
-現行研究索引見 [research](research/README.md)。最新公開來源 `d3ec201402e77908eb9cd495520811c918130192`、發布 `52388bdb39812695318115a99282cf08bb85d3a6`（八館UI實玩修正、正式結案）；[公開版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)，[開發測試中心](https://franksky1207.github.io/wandao-stories/test/) HTTP 200；原完整交接與歷史研究產物見 [瘦身前版本](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618)，不在現行 main 重複保存。
+現行研究索引見 [research](research/README.md)。最新公開來源 `3be2650c4bde61f602514c5664ee9e35a433e4d1`、發布 `06bed0ff0884894a39c9a34e8e345e4e3273c3cc`（八館UI正式結案後紀事錄翻頁視覺補修）；[公開版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)，[開發測試中心](https://franksky1207.github.io/wandao-stories/test/) HTTP 200；原完整交接與歷史研究產物見 [瘦身前版本](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618)，不在現行 main 重複保存。
 
 故事流程、遊藝館與資料館規格及七館環景工程獲ChatGPT外部A、使用者正式裁決結案；原161景不變。共168景統一環景試玩及主城隔離試玩，不啟動正式第5階段。
 
