@@ -12,7 +12,6 @@ import {canEnterCityHall,cityStoryStatus,consumeCityReturn} from '../story/city-
 const WORLD_SCALE=.78; // Fixed for both maps and all devices; not a zoom control.
 const STORAGE='wandao.development-center.city.stage4.v1';
 const LEGACY='wandao.development-center.city.stage3.v1';
-const SPEED=135;
 const initial={mapId:'radial',gender:'male',size:80,density:'rich',time:'day',weather:'clear',autoDay:true,autoWeather:true,bgmMode:'auto',audio:'ambient',shortcut:'route',mapMode:'route',returnMode:'door',immersive:false};
 const read=key=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}};
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -51,7 +50,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  const prefsStore=presentationPreferences();
  let prefs=prefsStore.get(),feature=null,disposed=false,hidden=document.hidden,raf=0,last=0,saveAt=0,uiAt=0,entryCount=0,returnCount=0,gesture=null,animationTime=0,travel=0,travelSeconds=0,returnPos=null,viewport={width:1,height:1,dpr:1},camera={x:0,y:0,scale:1,width:1,height:1},frames=[],ready=false;
  let spriteReady=false,pendingGender=null,spriteToken=0,spriteDraws=0,spriteFallbacks=0;
- const movement=new Movement(map,{speed:SPEED,radius:8,onEnter:door=>enterFeature(door,'route')});
+ const movement=new Movement(map,{radius:8,onEnter:door=>enterFeature(door,'route')});
  const returnDoor=map.doors.find(d=>d.id===returning?.hall);
  let openReturningLibrary=returnDoor?.id==='library';
  const previousPosition=positions[map.id]||{};
@@ -94,7 +93,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  function leaveFeature(){if(!feature)return;let dest=returnPos||{x:feature.x,y:feature.y,direction:movement.direction};movement.cancel();movement.restore(dest);feature=null;returnPos=null;returnCount++;ui.hideFeature();centerCamera(true);if(!hidden){env.resume();audio.resume()}audio.setCityVisible(true);save(true);updateUI();startLoop();}
  function goDoor(id){if(feature||hidden||!spriteReady)return false;if(!doorAllowed(id)){ui.showHallClosed();return false;}const door=map.doors.find(d=>d.id===id);if(!door)return false;return movement.goDoor(id)}
  function reset(){if(feature)leaveFeature();pressedEnd();movement.cancel();movement.restore({x:map.start.x,y:map.start.y,direction:'down'});travel=0;travelSeconds=0;centerCamera(true);save(true);updateUI();}
- const ui=createCityUI(container,{onChange:set,onDoor:goDoor,onMap:id=>{if(!spriteReady||!doorAllowed(id))return false;ui.setMapOpen?.(false);const d=map.doors.find(d=>d.id===id);return d?movement.goTo(d.x,d.y):false},onEnterNear:()=>{const door=movement.nearDoor();return door&&doorAllowed(door.id)?movement.enterNear():false},onReturn:leaveFeature,onMapSwitch:switchMap,onReset:reset,onImmersive:v=>set('immersive',v),bgmChoices:CITY_BGM_CHOICES,assetURL});
+ const ui=createCityUI(container,{onChange:set,onDoor:goDoor,onMap:id=>{if(!spriteReady||!doorAllowed(id))return false;ui.setMapOpen?.(false);const d=map.doors.find(d=>d.id===id);return d?(map.kind==='academy'?movement.goDoor(id):movement.goTo(d.x,d.y)):false},onEnterNear:()=>{const door=movement.nearDoor();return door&&doorAllowed(door.id)?movement.enterNear():false},onReturn:leaveFeature,onMapSwitch:switchMap,onReset:reset,onImmersive:v=>set('immersive',v),bgmChoices:CITY_BGM_CHOICES,assetURL});
  const canvas=ui.canvas,ctx=canvas.getContext('2d',{alpha:false});
  if(!ctx)throw new Error('此裝置無法建立Canvas 2D');
  canvas.classList.add('city-canvas');canvas.style.touchAction='none';canvas.tabIndex=0;
@@ -118,7 +117,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
   drawMap();
   env.draw(ctx,{width:w,height:h},{...camera,worldToScreen:worldScreen},map);
   const ch=CHARACTERS[config.gender]||CHARACTERS.male;const dir=ch.frames[movement.direction]||ch.frames.down;const list=movement.moving?dir.walk:dir.idle;
-  const idx=Math.floor(animationTime*(movement.moving?9*SPEED/112:2))%list.length;
+  const idx=Math.floor(animationTime*(movement.moving?9*movement.speed/112:2))%list.length;
   const path=list[idx]||list[0],img=spriteReady?sprites.get(path):null;const {x,y}=worldScreen(movement.pos.x,movement.pos.y);const size=config.size/(ch.visibleHeight||110);
   // No placeholder dot: initial UI waits for complete decode; during any
   // transient miss, use the last valid sprite, never a geometric stand-in.

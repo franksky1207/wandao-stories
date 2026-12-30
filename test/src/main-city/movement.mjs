@@ -26,13 +26,14 @@ class Heap {
   pop(){const a=this.a,v=a[0],last=a.pop();if(a.length){let i=0;while(i*2+1<a.length){let c=i*2+1;if(c+1<a.length&&a[c+1].f<a[c].f)c++;if(a[c].f>=last.f)break;a[i]=a[c];i=c;}a[i]=last;}return v;}
   get length(){return this.a.length;}
 }
+export const mapMovementSpeed=map=>map?.kind==='academy'?180:135;
 export class Movement {
-  constructor(map,{speed=135,radius=8,onEnter=()=>{}}={}){
-    this.speed=speed;this.radius=radius;this.onEnter=onEnter;this.direction='down';this.generation=0;
+  constructor(map,{speed,radius=8,onEnter=()=>{}}={}){
+    this.speedOverride=speed;this.radius=radius;this.onEnter=onEnter;this.direction='down';this.generation=0;
     this.setMap(map);
   }
   setMap(map,position){
-    this.map=map;this.walkable=(map.walkable||[]).filter(polygon);this.obstacles=(map.obstacles||[]).filter(polygon);
+    this.map=map;this.speed=this.speedOverride??mapMovementSpeed(map);this.walkable=(map.walkable||[]).filter(polygon);this.obstacles=(map.obstacles||[]).filter(polygon);
     this.mapEdges=[...this.walkable,...this.obstacles].flatMap(poly=>poly.map((a,i)=>[a,poly[(i+1)%poly.length]]));
     this.grid=null;this.cancel();
     const saved=finite(position)&&this.isLegal(position.x,position.y)?position:null;
