@@ -89,7 +89,7 @@ export function createChronicleReader({container,assetURL=p=>p}){
     busy=true;fontSelect.disabled=true;root.dataset.flipping=dir>0?'next':'prev';book.setAttribute('aria-busy','true');
     // Do not replace DOM text until blank turn leaf finishes.
     const done=()=>{if(!busy||disposed)return;clearTimeout(timer);flap.removeEventListener('animationend',done);busy=false;fontSelect.disabled=false;delete root.dataset.flipping;book.removeAttribute('aria-busy');action();if(queued){const q=queued;queued=null;transition(q.action,q.dir)}};
-    flap.addEventListener('animationend',done,{once:true});timer=setTimeout(done,390);
+    flap.addEventListener('animationend',done,{once:true});timer=setTimeout(done,710);
   }
   function move(dir){if(chapter<0)return;transition(()=>{page=Math.max(0,Math.min(pages.length-1,page+dir*displayCount));if(displayCount===2)page-=page%2;render()},dir)}
   root.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});

@@ -21,8 +21,8 @@
 .chronicle-status{font-size:.8rem;min-width:8em;text-align:center}
 .chronicle-flap{display:none;position:absolute;inset:7% 8% 7% 10%;z-index:2;pointer-events:none;background:linear-gradient(100deg,#e1d1ad,#fff3d8 70%,#b99c6a);box-shadow:0 3px 9px #30220f5b;border-radius:1px 7px 7px 1px;transform-origin:left center;backface-visibility:hidden}
 .chronicle-reader[data-spread="double"] .chronicle-flap{left:50%;right:7%}
-.chronicle-reader[data-flipping="next"] .chronicle-flap{display:block;animation:chronicle-turn-next .28s ease-in-out both}
-.chronicle-reader[data-flipping="prev"] .chronicle-flap{display:block;animation:chronicle-turn-prev .28s ease-in-out both}
+.chronicle-reader[data-flipping="next"] .chronicle-flap{display:block;animation:chronicle-turn-next .6s ease-in-out both}
+.chronicle-reader[data-flipping="prev"] .chronicle-flap{display:block;animation:chronicle-turn-prev .6s ease-in-out both}
 @keyframes chronicle-turn-next{0%{transform:perspective(650px) rotateY(0);opacity:1}75%{opacity:1}100%{transform:perspective(650px) rotateY(-180deg);opacity:0}}
 @keyframes chronicle-turn-prev{0%{transform:perspective(650px) rotateY(-180deg);opacity:0}25%{opacity:1}100%{transform:perspective(650px) rotateY(0);opacity:1}}
 @media(max-height:480px){.chronicle-book{width:min(100%,calc((100dvh - 100px)*.83))}.chronicle-reader[data-spread="double"] .chronicle-book{width:min(100%,calc((100dvh - 100px)*1.5))}.chronicle-page{font-size:15px;line-height:1.52}}

@@ -1,12 +1,11 @@
 // Read-only appearance catalogues and in-memory test display selection.
 // This module never grants ownership, executes transactions, or accesses a save.
-const lexical=(a,b)=>a.localeCompare(b,'zh-Hant');
 export function buildAppearanceCatalogue(residenceIndex,outfitIndex){
  const themes=new Map(outfitIndex.themes.map(t=>[t.id,t]));
  const residence=residenceIndex.residences.map(v=>{
   const free=v.id==='residence-00';
   return {id:v.id,name:v.name,path:v.path,panorama:v.panorama??null,tier:free?0:v.tier,order:String(v.number).padStart(2,'0'),free,price:free?0:20000*2**(v.tier-1),description:free?'學園免費提供的初始私人宿舍・永久可用':'第'+v.tier+'階住宅・無購買前置'};
- }).sort((a,b)=>a.order.localeCompare(b.order));
+ });
  const outfit=outfitIndex.outfits.filter(v=>v.view==='front').map(v=>{
   const t=themes.get(v.themeId),free=v.free===true||!t;
   return {id:v.themeId??'initial',name:t?.name??'初始造型',gender:v.gender,path:v.path,order:v.academyNumber+'-'+v.theme,tier:t?.tier==='advanced'?2:t?1:0,free,price:free?0:t.tier==='advanced'?6000:2000,description:t?(t.academyNumber+'院・'+(t.tier==='advanced'?'高階造型，須買齊該院兩款一般造型':'一般造型，同院兩款同價')):'免費初始造型'};
@@ -16,11 +15,9 @@ export function buildAppearanceCatalogue(residenceIndex,outfitIndex){
  if(new Set(residence.map(x=>x.id)).size!==residence.length||new Set(outfit.map(x=>x.gender+'|'+x.id)).size!==outfit.length)throw Error('外觀目錄含重複識別碼');
  return {residence,outfit};
 }
-export function filterAppearanceRows(rows,{query='',sort='index',tier='all',owned='all',isOwned=()=>false}={}){
+export function filterAppearanceRows(rows,{query='',tier='all',owned='all',isOwned=()=>false}={}){
  const q=query.trim().toLocaleLowerCase();
- let result=rows.filter(v=>(tier==='all'||String(v.tier)===tier)&&(owned==='all'||(owned==='owned'?isOwned(v.id):!isOwned(v.id)))&&(!q||(v.name+' '+v.description).toLocaleLowerCase().includes(q)));
- if(sort==='name')result.sort((a,b)=>lexical(a.name,b.name));else if(sort==='tier')result.sort((a,b)=>a.tier-b.tier||a.order.localeCompare(b.order));
- return result;
+ return rows.filter(v=>(tier==='all'||String(v.tier)===tier)&&(owned==='all'||(owned==='owned'?isOwned(v.id):!isOwned(v.id)))&&(!q||(v.name+' '+v.description).toLocaleLowerCase().includes(q)));
 }
 export function createAppearanceStore({assetURL,fetcher=fetch}={}){
  let data=null,pending=null,disposed=false;
