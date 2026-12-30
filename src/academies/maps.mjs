@@ -1,3 +1,4 @@
+import map19 from './map-19.mjs';
 import map03 from './map-03.mjs';
 import map34 from './map-34.mjs';
 import map10 from './map-10.mjs';
@@ -108,4 +109,4 @@ export const ACADEMY_MAPS=[{
   door('academy-exit','學院對外出入口','↪',[610,1206])
  ],
  environment:{water:[landmark(1182,613,30,16),landmark(797,689,32,12)],foliage:[landmark(33,452,20,14),landmark(561,302,20,13),landmark(1190,973,19,12)],lamps:[lamp(212,393,13),lamp(795,366,11),lamp(253,938,11),lamp(1047,920,11)],flags:[]}
-},map02,map10,map34,map03].sort((a,b)=>a.academy.localeCompare(b.academy));
+},map02,map10,map34,map03,map19].sort((a,b)=>a.academy.localeCompare(b.academy));

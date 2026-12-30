@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2171,
-      "fileCount": 3645,
-      "bytes": 375786203,
+      "logicalCount": 2172,
+      "fileCount": 3646,
+      "bytes": 377161543,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -32,9 +32,9 @@
       "cityEntryUiBytes": 1444612,
       "cityReaderUiFiles": 1,
       "cityReaderUiBytes": 229492,
-      "academyMapLogicalCount": 5,
-      "academyMapFileCount": 5,
-      "academyMapBytes": 6798106
+      "academyMapLogicalCount": 6,
+      "academyMapFileCount": 6,
+      "academyMapBytes": 8173446
     },
     "music": {
       "logicalCount": 16,
@@ -63,9 +63,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2310,
-      "fileCount": 3785,
-      "bytes": 419810485
+      "logicalCount": 2311,
+      "fileCount": 3786,
+      "bytes": 421185825
     }
   },
   "items": [
@@ -146457,6 +146457,29 @@
         "grade": "B",
         "decision": "production-adopt",
         "report": "research/academies/map-design/03.md"
+      }
+    },
+    {
+      "id": "academy-map-19",
+      "name": "怪談學院・白門山腳S形街、雙院落迴路與紫幕溪岸",
+      "path": "assets/academies/19/maps/academy-19-formal.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1375340,
+      "sha256": "460a33a5cb96144a9442d2ad8fb3a12cc18ac7d0adadf852677d166136bf2538",
+      "type": "academy-map",
+      "academy": "19",
+      "format": "WebP",
+      "status": "formal_art_internal_review_completed",
+      "reviewStatus": "production_internal_review_completed",
+      "source": {
+        "note": "1254×1254原生重新構圖；Lanczos等比重取樣為2048×2048世界座標（原生不同時非新增原生細節）；切片自正式WebP解碼無損裁切",
+        "report": "research/academies/map-design/19.md"
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "production-adopt",
+        "report": "research/academies/map-design/19.md"
       }
     }
   ],
