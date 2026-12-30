@@ -23,18 +23,29 @@ for(const chapter of CHRONICLE_SAMPLE_CHAPTERS)for(const chars of [45,120,260,35
  let at=0;for(const p of pages){assert.equal(p.start,at);at+=Array.from(p.text).length}
 });
 
-import {geometry} from '../../src/main-city/chronicle-page-curl.mjs';
-test('curved mesh has continuous finite vertices and correct binding in both directions',()=>{
- for(const left of [false,true])for(const full of [false,true])for(const incoming of [false,true]){
-  const args={w:260,h:380,left,hinge:300,y:20,full,incoming};
-  for(const p of [0,.2,.5,.8,1]){
-   const nodes=geometry({...args,p});
-   assert.equal(nodes.length,37);assert.equal(nodes[0].x,args.hinge);
-   for(const n of nodes){assert.ok([n.x,n.top,n.bot,n.z,n.shade].every(Number.isFinite));assert.ok(n.bot>n.top)}
-   for(let i=1;i<nodes.length;i++)assert.ok(Math.abs(nodes[i].x-nodes[i-1].x)<9);
+import {BOOK_PAGE_TRACE,paperPoint,createPaperModel,geometry} from '../../src/main-city/chronicle-page-curl.mjs';
+test('traced page outlines, spine and endpoint UVs map exactly in three layouts',()=>{
+ for(const [width,height,artWidth,artLeft] of [[390,470,702,-312],[870,430,870,0],[620,413,620,0]])for(const left of [false,true]){
+  const m=createPaperModel({bookWidth:width,bookHeight:height,artLeft,artTop:0,artWidth,artHeight:height,left});
+  const first=geometry({p:0,model:m}),last=geometry({p:1,model:m});
+  assert.ok(first.length>36);
+  for(let i=0;i<m.sections.length;i++)for(let j=0;j<m.sections[i].points.length;j++){
+   const q=m.sections[i].points[j],a=first[i].points[j],b=last[i].points[j];
+   assert.deepEqual([a.x,a.y],q.front);assert.deepEqual([b.x,b.y],q.back);
+   assert.ok(Math.abs(m.front.x+a.frontUV[0]*m.front.width-a.x)<1e-7);
+   assert.ok(Math.abs(m.back.y+b.backUV[1]*m.back.height-b.y)<1e-7);
   }
-  const a=geometry({...args,p:incoming?1:0}).at(-1),b=geometry({...args,p:incoming?0:1}).at(-1);
-  assert.ok(Math.abs(a.x-(args.hinge+(left?-1:1)*args.w))<.001);
-  assert.ok(Math.abs(b.x-(full?args.hinge+(left?1:-1)*args.w:args.hinge))<.001);
+  for(const p of [0,.15,.35,.5,.65,.85,1]){
+   const g=geometry({p,model:m});
+   for(let j=0;j<g[0].points.length;j++)assert.deepEqual([g[0].points[j].x,g[0].points[j].y],m.sections[0].points[j].spine);
+   for(const c of g)for(const q of c.points)assert.ok([q.x,q.y,q.z].every(Number.isFinite));
+  }
+ }
+ for(const side of ['left','right']){
+  const trace=BOOK_PAGE_TRACE[side];
+  for(const [edge,v] of [['top',0],['bottom',1]]){
+   const points=trace[edge];const x0=points[0][0],span=points.at(-1)[0]-x0;
+   for(const q of points){const got=paperPoint(side,(q[0]-x0)/span,v);assert.ok(Math.hypot(got[0]-q[0],got[1]-q[1])<1e-7)}
+  }
  }
 });

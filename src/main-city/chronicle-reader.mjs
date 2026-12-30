@@ -42,47 +42,15 @@ export function createChronicleReader({container,assetURL=p=>p}){
   const spread=el('div','chronicle-spread');
   const pageL=el('article','chronicle-page chronicle-left'),pageR=el('article','chronicle-page chronicle-right');
   const measure=el('article','chronicle-page chronicle-measure');measure.setAttribute('aria-hidden','true');spread.append(pageL,pageR,measure);book.append(spread);
-  const flap=el('div','chronicle-flap');flap.setAttribute('aria-hidden','true');flap.inert=true;
-  const front=el('div','chronicle-leaf chronicle-leaf-front'),back=el('div','chronicle-leaf chronicle-leaf-back');flap.append(front,back);book.append(flap);
-  // The moving leaf samples the actual painted paper, never the cover/whole spread.
-  flap.style.setProperty('--paper-art', 'url('+JSON.stringify(art.src)+')');
   const curl=createPageCurl(book,art);
   let movingPage=null,cancelCurl=null;
   function withCurlArgs(dir,run){
-    const left=displayCount===2&&dir<0,incoming=displayCount===1&&dir<0;
-    flap.dataset.leaf=left?'left':'right';flap.dataset.incoming=String(incoming);
-    flap.style.display='block';flap.style.visibility='hidden';
-    try{return run({flap,source:incoming?null:left?pageL:displayCount===2?pageR:pageL,left,incoming,full:displayCount===2});}
-    finally{flap.style.removeProperty('display');flap.style.removeProperty('visibility');}
+    const left=dir<0,incoming=displayCount===1&&dir<0;
+    return run({source:incoming?null:left?pageL:displayCount===2?pageR:pageL,left,incoming});
   }
   function prewarm(){curl.warm(prepare=>{if(disposed||busy)return;withCurlArgs(-1,prepare);return withCurlArgs(1,prepare);});}
   art.addEventListener('load',prewarm);
-  function prepareLeaf(dir){
-    const isLeft=displayCount===2&&dir<0, incoming=displayCount===1&&dir<0;
-    flap.dataset.leaf=isLeft?'left':'right';
-    flap.dataset.incoming=String(incoming);
-    // Layout while hidden for exactly registered paper and text coordinates.
-    flap.style.display='block';flap.style.visibility='hidden';
-    const r=flap.getBoundingClientRect(),a=art.getBoundingClientRect();
-    if(r.width&&r.height){
-      flap.style.setProperty('--paper-size',a.width+'px '+a.height+'px');
-      flap.style.setProperty('--paper-x',(a.left-r.left)+'px');
-      flap.style.setProperty('--paper-y',(a.top-r.top)+'px');
-      const opposite=isLeft?r.left+r.width:r.left-r.width;
-      flap.style.setProperty('--paper-back-x',(displayCount===2?a.left-opposite:a.left-r.left)+'px');
-      front.replaceChildren();
-      if(!incoming){
-        movingPage=isLeft?pageL:displayCount===2?pageR:pageL;
-        const t=movingPage.getBoundingClientRect(),copy=movingPage.cloneNode(true);
-        copy.className='chronicle-page chronicle-leaf-copy';
-        Object.assign(copy.style,{left:t.left-r.left+'px',top:t.top-r.top+'px',width:t.width+'px',height:t.height+'px'});
-        front.append(copy);
-        movingPage.style.visibility='hidden';
-      }
-    }
-    flap.style.removeProperty('display');flap.style.removeProperty('visibility');
-  }
-  function clearLeaf(){if(movingPage)movingPage.style.removeProperty('visibility');movingPage=null;front.replaceChildren();}
+  function clearLeaf(){if(movingPage)movingPage.style.removeProperty('visibility');movingPage=null;}
   const toolbar=el('div','chronicle-toolbar');
   const status=el('output','chronicle-status');status.setAttribute('aria-live','polite');
   let disposed=false,chapter=-1, pages=[],page=0,readingAnchor=0,busy=false,timer=0,queued=null,resizeTimer=0,lastSize='',font='standard';
@@ -131,9 +99,9 @@ export function createChronicleReader({container,assetURL=p=>p}){
     if(reduced){action();return}
     busy=true;fontSelect.disabled=true;book.setAttribute('aria-busy','true');
     // Commit new text only when the entire leaf has reached its destination.
-    const done=(e)=>{if(e&&e.target!==flap)return;if(!busy||disposed)return;clearTimeout(timer);cancelCurl?.();cancelCurl=null;flap.removeEventListener('animationend',done);busy=false;fontSelect.disabled=false;delete root.dataset.flipping;clearLeaf();book.removeAttribute('aria-busy');action();if(queued){const q=queued;queued=null;transition(q.action,q.dir)}};
+    const done=()=>{if(!busy||disposed)return;clearTimeout(timer);cancelCurl?.();cancelCurl=null;busy=false;fontSelect.disabled=false;clearLeaf();book.removeAttribute('aria-busy');action();if(queued){const q=queued;queued=null;transition(q.action,q.dir)}};
     try{cancelCurl=withCurlArgs(dir,args=>{const stop=curl.start(args,done);movingPage=args.source;if(movingPage)movingPage.style.visibility='hidden';return stop});}
-    catch{prepareLeaf(dir);root.dataset.flipping=dir>0?'next':'prev';flap.addEventListener('animationend',done);timer=setTimeout(done,710);}
+    catch{timer=setTimeout(done,600);}
   }
   function move(dir){if(chapter<0)return;transition(()=>{page=Math.max(0,Math.min(pages.length-1,page+dir*displayCount));if(displayCount===2)page-=page%2;const selected=pages[page];readingAnchor=selected?selected.start+Array.from(selected.text.match(/^\s*/u)?.[0]??'').length:0;render()},dir)}
   root.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
