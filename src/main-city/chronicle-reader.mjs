@@ -41,7 +41,37 @@ export function createChronicleReader({container,assetURL=p=>p}){
   const spread=el('div','chronicle-spread');
   const pageL=el('article','chronicle-page chronicle-left'),pageR=el('article','chronicle-page chronicle-right');
   const measure=el('article','chronicle-page chronicle-measure');measure.setAttribute('aria-hidden','true');spread.append(pageL,pageR,measure);book.append(spread);
-  const flap=el('div','chronicle-flap');flap.setAttribute('aria-hidden','true');book.append(flap);
+  const flap=el('div','chronicle-flap');flap.setAttribute('aria-hidden','true');flap.inert=true;
+  const front=el('div','chronicle-leaf chronicle-leaf-front'),back=el('div','chronicle-leaf chronicle-leaf-back');flap.append(front,back);book.append(flap);
+  // The moving leaf samples the actual painted paper, never the cover/whole spread.
+  flap.style.setProperty('--paper-art', 'url('+JSON.stringify(art.src)+')');
+  let movingPage=null;
+  function prepareLeaf(dir){
+    const isLeft=displayCount===2&&dir<0, incoming=displayCount===1&&dir<0;
+    flap.dataset.leaf=isLeft?'left':'right';
+    flap.dataset.incoming=String(incoming);
+    // Layout while hidden for exactly registered paper and text coordinates.
+    flap.style.display='block';flap.style.visibility='hidden';
+    const r=flap.getBoundingClientRect(),a=art.getBoundingClientRect();
+    if(r.width&&r.height){
+      flap.style.setProperty('--paper-size',a.width+'px '+a.height+'px');
+      flap.style.setProperty('--paper-x',(a.left-r.left)+'px');
+      flap.style.setProperty('--paper-y',(a.top-r.top)+'px');
+      const opposite=isLeft?r.left+r.width:r.left-r.width;
+      flap.style.setProperty('--paper-back-x',(displayCount===2?a.left-opposite:a.left-r.left)+'px');
+      front.replaceChildren();
+      if(!incoming){
+        movingPage=isLeft?pageL:displayCount===2?pageR:pageL;
+        const t=movingPage.getBoundingClientRect(),copy=movingPage.cloneNode(true);
+        copy.className='chronicle-page chronicle-leaf-copy';
+        Object.assign(copy.style,{left:t.left-r.left+'px',top:t.top-r.top+'px',width:t.width+'px',height:t.height+'px'});
+        front.append(copy);
+        movingPage.style.visibility='hidden';
+      }
+    }
+    flap.style.removeProperty('display');flap.style.removeProperty('visibility');
+  }
+  function clearLeaf(){if(movingPage)movingPage.style.removeProperty('visibility');movingPage=null;front.replaceChildren();}
   const toolbar=el('div','chronicle-toolbar');
   const status=el('output','chronicle-status');status.setAttribute('aria-live','polite');
   let disposed=false,chapter=-1, pages=[],page=0,busy=false,timer=0,queued=null,resizeTimer=0,lastSize='',font='medium';
@@ -86,10 +116,10 @@ export function createChronicleReader({container,assetURL=p=>p}){
     if(disposed)return;if(busy){queued={action,dir};return}
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduced){action();return}
-    busy=true;fontSelect.disabled=true;root.dataset.flipping=dir>0?'next':'prev';book.setAttribute('aria-busy','true');
-    // Do not replace DOM text until blank turn leaf finishes.
-    const done=()=>{if(!busy||disposed)return;clearTimeout(timer);flap.removeEventListener('animationend',done);busy=false;fontSelect.disabled=false;delete root.dataset.flipping;book.removeAttribute('aria-busy');action();if(queued){const q=queued;queued=null;transition(q.action,q.dir)}};
-    flap.addEventListener('animationend',done,{once:true});timer=setTimeout(done,710);
+    busy=true;fontSelect.disabled=true;prepareLeaf(dir);root.dataset.flipping=dir>0?'next':'prev';book.setAttribute('aria-busy','true');
+    // Commit new text only when the entire leaf has reached its destination.
+    const done=(e)=>{if(e&&e.target!==flap)return;if(!busy||disposed)return;clearTimeout(timer);flap.removeEventListener('animationend',done);busy=false;fontSelect.disabled=false;delete root.dataset.flipping;clearLeaf();book.removeAttribute('aria-busy');action();if(queued){const q=queued;queued=null;transition(q.action,q.dir)}};
+    flap.addEventListener('animationend',done);timer=setTimeout(done,710);
   }
   function move(dir){if(chapter<0)return;transition(()=>{page=Math.max(0,Math.min(pages.length-1,page+dir*displayCount));if(displayCount===2)page-=page%2;render()},dir)}
   root.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
