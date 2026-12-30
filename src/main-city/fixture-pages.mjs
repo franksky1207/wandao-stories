@@ -1,4 +1,6 @@
-// Read-only design previews. Never grants rights, alters resource/weekly state, or writes a save.
+// Read-only design previews, plus the isolated in-memory Batch 10 story handoff.
+// Never grants formal rights, alters player resources, or writes a game save.
+import {cityStoryStatus,queueStoryLaunch} from '../story/city-bridge.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 const button=(text,fn)=>{const b=el('button','city-btn',text);b.type='button';b.addEventListener('click',fn);return b};
 const axes=['推理','感知','操控','構造','轉化','生命','精神','時序','協調','策略'];
@@ -19,11 +21,23 @@ export async function renderCityFixture({host,kind,phase,assetURL,contest,displa
  try{
  switch(kind){
  case 'week':{
- heading(phase==='paused'?'繼續故事｜第1週・週三':'開始下一週｜週日自由活動');
- if(phase==='paused'){content.append(table(['當前故事','本日額度','本週剩餘'],[['數學故事（示意）','3／5','18／30']]),disabled('繼續原故事（正式接線待啟動）'));break}
+ const bridge=cityStoryStatus(),ss=bridge.snapshot;
+ const launch=mode=>{if(queueStoryLaunch(mode))location.hash='#story'};
+ heading(phase==='paused'?`繼續故事｜第${ss?.week??1}週・週${'一二三四五六'[(ss?.day??3)-1]??'三'}`:'開始下一週｜週日自由活動');
+ if(phase==='paused'){
+  if(bridge.active){
+   content.append(table(['狀態','本日成功','本週剩餘'],[['故事週暫停',`${ss.daySuccesses}／5`,`${30-ss.weekSuccesses}／30`]]),note('承接目前故事週，不開啟新週，不變更故事進度。'),button('繼續原故事（隔離試玩）',()=>launch('story')));
+  }else content.append(table(['當前故事','本日額度','本週剩餘'],[['數學故事（示意）','3／5','18／30']]),disabled('繼續原故事（僅狀態示意，尚未建立第10批試玩進度）'));
+  break;
+ }
  const result=el('div','city-fixture-block'),choices=el('div','city-fixture-actions');
- for(const t of ['故事週','研習週'])choices.append(button(t,()=>{result.replaceChildren(el('h3','',t),note(t==='故事週'?'繼續既有／開啟新故事，週一至週六每天5關。':'選擇學院及研習方案，六日批次結算。'),disabled('確認開始下一週（待正式接線）'))}));
- content.append(choices,result,note('選擇先預覽，不自動開週。'));choices.firstChild.click();break}
+ const available=!bridge.active||ss.remainingTotal>0;
+ for(const t of [...(available?['故事週']:[]),'研習週'])choices.append(button(t,()=>{
+  if(t==='故事週')result.replaceChildren(el('h3','',t),note('繼續既有／開啟新故事，週一至週六每天5關。只計正式成功，失敗及放棄不消耗額度。'),button('確認開始故事週（隔離試玩）',()=>launch('story')));
+  else result.replaceChildren(el('h3','',t),note('選擇學院及研習方案，六日批次結算。'),disabled('確認開始研習週（待正式接線）'));
+ }));
+ if(!available)content.append(note('隔離測試的所有故事關卡已完成，故事週不再提供。'));
+ content.append(choices,result,note('選擇先預覽，不自動開週。故事試玩進度不寫入正式存檔。'));choices.firstChild?.click();break}
  case 'craft':{
  heading('製作裝備｜配方預覽');let type='武器',tier=1;const result=el('div','city-fixture-block');
  const sync=()=>{const rows=materials.filter(x=>x[0]===type).map(x=>[x[1],200,tier*40]);result.replaceChildren(table(['材料','示意持有','示意配方消耗'],rows),note('整件結果及交易在正式接線後確認。'),disabled('製作（第5階段）'))};
@@ -51,10 +65,14 @@ export async function renderCityFixture({host,kind,phase,assetURL,contest,displa
  const {academies,scenes}=await official();if(!isCurrent())return;
  const sync=id=>{result.replaceChildren();const a=academies.find(x=>x.number===id),rows=scenes.filter(x=>x.academyNumber===id);result.append(el('h3','',a.name),note('隔離全景試看；不表示玩家已解鎖。'));for(const r of rows){if(kind==='scenes')result.append(button(r.name,()=>displayScene(r)));else{const card=el('article','city-fixture-ability'),im=el('img');im.alt=r.name;im.loading='lazy';im.src=assetURL(r.path);card.append(im,el('span','',r.name));result.append(card)}}if(kind==='scenes'&&rows[0])displayScene(rows[0])};
  const a=select('選擇學院',academies.map(x=>[x.number,x.name]),sync);content.prepend(a.wrap);sync(academies[0].number);break}
- case 'stories':case 'replay':{
- heading(kind==='stories'?'故事一覽｜120條故事':'故事回顧｜週日、已通過40關');const entries=kind==='replay'?archiveSamples.slice(0,1):archiveSamples;
- content.append(table(['學院','測試名稱（非正式正文）','狀態'],entries));
- if(kind==='replay'){const status=el('div','city-fixture-block');const start=button('從第1關預覽回顧控制',()=>{let n=1;const refresh=()=>status.replaceChildren(el('strong','','測試第'+n+'／40關'),button('跳過至下一關（測試）',()=>{n=Math.min(40,n+1);refresh()}),button('離開回顧',()=>status.replaceChildren()),link('既有隔離關卡試玩','#interaction'));refresh()});start.disabled=phase==='paused';content.append(start,status,phase==='paused'?note('故事週暫停不可回顧。'):note('不保存回顧進度、成績或收益。'))}break}
+ case 'stories':{
+ heading('故事一覽｜120條故事');
+ content.append(table(['學院','測試名稱（非正式正文）','狀態'],archiveSamples));break}
+ case 'replay':{
+ heading('故事回顧｜僅週日、已通過40關的故事');
+ const unavailable=phase==='paused'||cityStoryStatus().isStoryWeek;
+ const start=button('選擇已完成故事（隔離試玩）',()=>{if(queueStoryLaunch('review'))location.hash='#story'});start.disabled=unavailable;
+ content.append(note('從第1關開始，可正常遊玩或跳過每一關。回顧不保存進度、成績或收益。'),start,unavailable?note('故事週暫停不可回顧。'):note('開啟第10批隔離回顧介面；不讀寫正式故事或收藏存檔。'));break}
  case 'arcade':{
  heading('挑戰遊戲｜免費重玩');const rows=[['數學','推理解謎（測試）','已正式通關','解謎',1],['空間','立體操作（測試）','尚未正式通關','操作',3],['機械','節奏控制（測試）','尚未正式通關','反應',2]];const result=el('div','city-fixture-block');let status='全部',school='全部',play='全部',sort='最近遊玩';
  const sync=()=>{const filtered=rows.filter(x=>(status==='全部'||x[2]===status)&&(school==='全部'||x[0]===school)&&(play==='全部'||x[3]===play));filtered.sort((a,b)=>sort==='最近遊玩'?b[4]-a[4]:sort==='未通關優先'?Number(a[2]==='已正式通關')-Number(b[2]==='已正式通關'):rows.indexOf(a)-rows.indexOf(b));result.replaceChildren(table(['學院','測試題材','正式狀態'],filtered.map(x=>x.slice(0,3))))};

@@ -89,6 +89,7 @@ const extendedRoutes={
   contest:{id:'contest-workshop',title:'校內競賽測試',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)},
   interaction:{id:'interaction-workshop',title:'關卡玩法工作室',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
   panorama:{id:'panorama-workshop',title:'故事環景試玩',load:()=>import('./panorama-workshop.mjs').then(m=>m.createPanoramaWorkshop)},
+  story:{id:'story-workshop',title:'故事系統試玩',load:()=>import('../../src/story/workshop.mjs').then(m=>m.createStoryWorkshop)},
   city:{id:'main-city-workshop',title:'主城本體試玩',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
 };
 let extension=null,extensionRoute='',extensionToken=0;
@@ -139,6 +140,7 @@ window.WandaoDevelopmentCenter={
   getView:()=>state.view,getAudioRuntime:()=>audioManager.getStatus(),getExtensionStats:()=>extension?.getStats?.()||null,
   getContest:()=>state.view==='contest'?(extension?.getState?.()||null):null,
   getInteraction:()=>state.view==='interaction'?(extension?.getState?.()||null):null,
+  getStory:()=>state.view==='story'?(extension?.getStats?.()||null):null,
   getCity:()=>state.view==='city'?(extension?.getStats?.()||null):null,
   getPanorama:()=>state.view==='panorama'?(extension?.getStats?.()||null):null
 };

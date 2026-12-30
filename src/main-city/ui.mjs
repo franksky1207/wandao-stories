@@ -4,6 +4,7 @@ import {createSphereCanvasView} from '../panorama/sphere-view.mjs';
 import {createAppearanceStore,createDisplayImageCache,filterAppearanceRows} from './appearance.mjs';
 import {OFFICIAL_CONTESTS} from '../contest/authority.mjs';
 import {normalizeContestIndex,findBackground} from '../contest/presentation.mjs';
+import {cityStoryStatus,canEnterCityHall} from '../story/city-bridge.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 const button=(text,fn)=>{const n=el('button','city-btn',text);n.type='button';n.addEventListener('click',fn);return n};
 export const GROUPS={
@@ -40,7 +41,7 @@ export function createCityUI(container,cb={}){
  container.replaceChildren();
  const shell=el('section','city-ui'), stage=el('div','city-stage'), canvas=el('canvas','city-canvas');
  canvas.tabIndex=0;canvas.setAttribute('aria-label','主城可行走畫面，輕點尋路、按住滑動移動');
- let state={},mapOpen=false,currentFeature=null,selectedGroupItem=null,disposed=false,fixturePhase='sunday',reader=null;
+ let state={},mapOpen=false,currentFeature=null,selectedGroupItem=null,disposed=false,fixturePhase=cityStoryStatus().isStoryWeek?'paused':'sunday',reader=null;
  const ch=(key,value)=>cb.onChange?.(key,value);
  const hud=el('div','city-hud'), title=el('div','city-heading'), eyebrow=el('span','city-kicker','萬道學園 ・ 正式萬道廣場'), name=el('strong','city-map-name','主城'), badge=el('span','city-indicator','隔離測試');
  title.append(eyebrow,name);hud.append(title,badge);
@@ -55,12 +56,15 @@ export function createCityUI(container,cb={}){
  const audioUnlock=button('點一下開啟音樂',()=>{});audioUnlock.classList.add('city-audio-unlock');
  actions.append(mapBtn,statBtn,menuBtn,immerse);
  const stats=el('aside','city-flyout city-stats');stats.hidden=true;
- stats.append(el('strong','','角色資訊｜測試資料'),el('p','','目前：自由活動 ・ 第1週'),el('p','','十項研習／材料／金錢摘要由既有結果投影，主城走動不改變任何數值。'));
+ const weekStatus=el('p','','目前：自由活動 ・ 第1週');
+ stats.append(el('strong','','角色資訊｜測試資料'),weekStatus,el('p','','十項研習／材料／金錢摘要由既有結果投影，主城走動不改變任何數值。'));
  const statDetail=el('p','city-note','選擇欄位查看隔離資料。');for(const [s,txt] of [['金錢','測試金錢：未接正式存檔。'],['研習數值','十項均為唯讀示意。'],['材料清冊','11種材料均為唯讀示意。']])stats.append(button(s,()=>{statDetail.textContent=txt}));stats.append(button('設定',()=>{stats.hidden=true;shell.classList.remove('city-immersive');ch('immersive',false);controls.open=true;controls.scrollIntoView({block:'nearest'})}),statDetail);
  const quick=el('aside','city-flyout city-quick');quick.hidden=true;
  const quickHeading=el('strong','','功能入口');quick.append(quickHeading);
  const quickList=el('div','city-quick-list');quick.append(quickList);
- const hint=el('p','city-hint','輕點地面尋路 ・ 按住滑動自由移動 ・ 點建築圖示前往');
+ const idleHint='輕點地面尋路 ・ 按住滑動自由移動 ・ 點建築圖示前往';
+ const hint=el('p','city-hint',idleHint);hint.setAttribute('aria-live','polite');
+ const showHallClosed=()=>{hint.textContent='故事週暫停中，校外對戰及競賽館限週日開放。'};
  const guidance=el('div','city-bottom'); guidance.append(hint,audioUnlock,nearBtn);
  const controls=el('details','city-controls');controls.open=globalThis.matchMedia?.('(min-width:981px)').matches??false;
  controls.append(el('summary','','試玩設定、音量與診斷'));
@@ -85,9 +89,9 @@ export function createCityUI(container,cb={}){
  const isolatedTools=el('details','city-test-tools');isolatedTools.append(el('summary','','隔離開發工具（非正式入口）'));
  const phase=el('select','city-test-select');phase.setAttribute('aria-label','測試週狀態');
  for(const [v,t] of [['sunday','週日自由活動'],['paused','故事週暫停']]){const o=el('option','',t);o.value=v;phase.append(o)}
- phase.addEventListener('change',()=>{fixturePhase=phase.value;if(currentFeature==='activity')renderPage(selectedGroupItem)});
- const testLinks=el('div','city-test-links');for(const [t,href] of [['問答／挑戰關試玩','#interaction'],['劇情關試玩','#panorama'],['戰鬥測試中心','#battle'],['競賽試玩','#contest']]){const a=el('a','city-btn',t);a.href=href;testLinks.append(a)}
- isolatedTools.append(el('label','','活動總廳狀態示意'),phase,testLinks);
+ phase.addEventListener('change',()=>{if(cityStoryStatus().active)return;fixturePhase=phase.value;if(['activity','library'].includes(currentFeature))renderPage(selectedGroupItem)});
+ const testLinks=el('div','city-test-links');for(const [t,href] of [['問答／挑戰關試玩','#interaction'],['劇情關試玩','#panorama'],['第10批共用故事整合','#story'],['戰鬥測試中心','#battle'],['競賽試玩','#contest']]){const a=el('a','city-btn',t);a.href=href;testLinks.append(a)}
+ const fixturePhaseLabel=el('label','','活動總廳狀態示意');isolatedTools.append(fixturePhaseLabel,phase,testLinks);
  controlsContent.append(fields,metrics,reset,isolatedTools,el('p','city-note','主城設定已裁決收斂。保留曲目試聽與日夜、天氣測試；正式BGM曲目及週期仍待後續裁決。'));controls.append(controlsContent);
  const mapPanel=el('div','city-overlay city-map-overlay');mapPanel.hidden=true;mapPanel.setAttribute('role','dialog');mapPanel.setAttribute('aria-modal','true');mapPanel.setAttribute('aria-label','完整主城地圖');
  const mapCard=el('div','city-dialog'),mapHeader=el('header','city-dialog-header'),mapBody=el('div','city-map-body'),mapImage=el('img','city-map-image'),marker=el('span','city-map-player','●'),mapDoors=el('div','city-map-doors'),mapLegend=el('div','city-map-legend'),mapExplain=el('p','city-note');
@@ -184,7 +188,7 @@ export function createCityUI(container,cb={}){
   displayHall('assets/main-city/halls/'+currentFeature+'.webp',group().title);
  }
  function showFeature(door){
-  const id=typeof door==='string'?door:door?.id;if(!GROUPS[id])return;currentFeature=id;selectedGroupItem=null;clearScene();
+  const id=typeof door==='string'?door:door?.id;if(!GROUPS[id])return;if(!canEnterCityHall(id)){showHallClosed();return}currentFeature=id;selectedGroupItem=null;clearScene();
   feature.dataset.cityHall=id;quick.hidden=true;stats.hidden=true;if(mapOpen){mapOpen=false;mapPanel.hidden=true}
   feature.hidden=false;renderPage(null);returnBtn.focus({preventScroll:true});
  }
@@ -246,7 +250,7 @@ export function createCityUI(container,cb={}){
   tabs.replaceChildren();detail.replaceChildren();
   if(i===null){
    tabs.dataset.entryCount=String(g.items.length);
-   g.items.forEach(([label,status,description,asset],j)=>{const title=asset==='week'&&fixturePhase==='paused'?'繼續故事':label;const b=button('',()=>{renderPage(j);backHallBtn.focus({preventScroll:true})});b.classList.add('city-feature-entry');b.dataset.entryId=asset;const im=el('img','city-entry-art');im.alt='';im.decoding='async';im.src=resolveAsset('assets/main-city/ui/entry/'+asset+'.webp');b.append(im,el('span','city-entry-label',title));tabs.append(b)});
+   g.items.forEach(([label,status,description,asset],j)=>{const title=asset==='week'&&fixturePhase==='paused'?'繼續故事':label;const b=button('',()=>{renderPage(j);backHallBtn.focus({preventScroll:true})});if(asset==='replay'&&cityStoryStatus().isStoryWeek){b.disabled=true;b.title='故事回顧僅週日開放';b.setAttribute('aria-label',label+'（週日開放）')}b.classList.add('city-feature-entry');b.dataset.entryId=asset;const im=el('img','city-entry-art');im.alt='';im.decoding='async';im.src=resolveAsset('assets/main-city/ui/entry/'+asset+'.webp');b.append(im,el('span','city-entry-label',title+(b.disabled?'（週日開放）':'')));tabs.append(b)});
    if(currentFeature==='contest'){const info=el('p','city-contest-week','第'+fixtureWeek+'週 · '+fixtureContest.name+'｜'+fixtureContest.axes.join('、'));tabs.prepend(info)}
    displayScene();return;
   }
@@ -261,24 +265,29 @@ export function createCityUI(container,cb={}){
   renderCityFixture({host:detail,kind,phase:fixturePhase,assetURL:resolveAsset,contest:fixtureContest,displayScene:(row)=>{displayHall(row.path,row.name,row)},isCurrent:()=>!disposed&&appearanceGeneration===pageGeneration&&group()===g&&selectedGroupItem===i});
  }
 
+ function openReviewPage(){if(currentFeature==='library'){const i=group().items.findIndex(row=>row[3]==='replay');if(i>=0)renderPage(i)}}
  function hideFeature(){
   if(currentFeature!==null){reader?.dispose();reader=null;currentFeature=null;selectedGroupItem=null;appearanceGeneration++;clearScene();feature.hidden=true;delete feature.dataset.cityHall;delete feature.dataset.cityPage;detail.replaceChildren();tabs.replaceChildren();canvas.focus({preventScroll:true})}
  }
- const clickDoor=(id,mode)=>{quick.hidden=true;cb.onDoor?.(id,mode)};
+ const clickDoor=(id,mode)=>{if(!canEnterCityHall(id)){showHallClosed();return}hint.textContent=idleHint;quick.hidden=true;cb.onDoor?.(id,mode)};
  let renderedMap='',renderedQuick='';
  function update(next={}){
   if(disposed)return;const previousGender=state.config?.gender;state={...state,...next};const {map,position,near,metrics:m={},prefs={},config:c={}}=state;
+  const story=cityStoryStatus(),ss=story.snapshot;
+  if(story.active){fixturePhase=story.isStoryWeek?'paused':'sunday';phase.disabled=true;phase.value=fixturePhase;fixturePhaseLabel.textContent='第10批隔離故事進度（實際狀態，不可手動覆寫）';badge.textContent=story.isStoryWeek?'故事週暫停':'週日自由活動';weekStatus.textContent=story.isStoryWeek?`第${ss.week}週・週${'一二三四五六'[ss.day-1]??''} ｜本日 ${ss.daySuccesses}/5，本週 ${ss.weekSuccesses}/30`:`目前：週日自由活動 ・ 第${ss.week}週`; }
+  else{phase.disabled=false;fixturePhaseLabel.textContent='活動總廳狀態示意'}
   audioUnlock.hidden=Boolean(prefs.muted||Number(prefs.music)===0||!state.audio?.needsUnlock);
   const all={...c,...prefs};for(const [k,n] of Object.entries(refs)){if(k.endsWith('Out'))continue;let v=all[k];if(v==null)continue;if(k==='weather'&&v==='cloudy')v='cloud';if(n.type==='checkbox')n.checked=Boolean(v);else if(document.activeElement!==n&&n.value!==String(v))n.value=String(v);if(refs[k+'Out'])refs[k+'Out'].value=String(v)+'%';}
   if(map){name.textContent=map.label??map.id;const imageURL=state.mapImageURL??(cb.assetURL?cb.assetURL(map.background):map.background);const mk=map.id+'|'+imageURL;
    if(mk!==renderedMap){renderedMap=mk;mapBody.style.aspectRatio=map.width+'/'+map.height;if(imageURL&&mapOpen)mapImage.src=imageURL;else mapImage.removeAttribute('src');mapDoors.replaceChildren();mapLegend.replaceChildren();
-    for(const d of map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id);const choose=()=>{setMapOpen(false);cb.onMap?.(d.id)};const b=button(text,choose);b.className='city-map-door city-btn';b.style.left=(d.x/map.width*100)+'%';b.style.top=(d.y/map.height*100)+'%';mapDoors.append(b);mapLegend.append(button(text,choose))}
+    for(const d of map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id);const choose=()=>{if(!canEnterCityHall(d.id)){showHallClosed();return}setMapOpen(false);cb.onMap?.(d.id)};const b=button(text,choose);b.dataset.doorId=d.id;b.dataset.openLabel=text;b.className='city-map-door city-btn';b.style.left=(d.x/map.width*100)+'%';b.style.top=(d.y/map.height*100)+'%';mapDoors.append(b);const legend=button(text,choose);legend.dataset.doorId=d.id;legend.dataset.openLabel=text;mapLegend.append(legend)}
     mapExplain.textContent='點選建築標記自動尋路；不瞬間傳送。';
    }
    if(position){marker.style.left=position.x/map.width*100+'%';marker.style.top=position.y/map.height*100+'%'}
-   if(map.id!==renderedQuick){renderedQuick=map.id;menuBtn.hidden=false;quick.hidden=true;quickList.replaceChildren();quickHeading.textContent='自動尋路';for(const d of map.doors??[]){quickList.append(button((GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id)+' · 前往',()=>clickDoor(d.id,'route')))}}
+   if(map.id!==renderedQuick){renderedQuick=map.id;menuBtn.hidden=false;quick.hidden=true;quickList.replaceChildren();quickHeading.textContent='自動尋路';for(const d of map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id)+' · 前往';const b=button(text,()=>clickDoor(d.id,'route'));b.dataset.doorId=d.id;b.dataset.openLabel=text;quickList.append(b)}}
   }
-  nearBtn.hidden=!near||Boolean(currentFeature);if(near)nearBtn.textContent='進入 '+(near.label??GROUPS[near.id]?.title??near.id);
+  for(const b of [...mapDoors.querySelectorAll('button[data-door-id]'),...mapLegend.querySelectorAll('button[data-door-id]'),...quickList.querySelectorAll('button[data-door-id]')]){const allowed=canEnterCityHall(b.dataset.doorId);b.disabled=!allowed;const label=b.dataset.openLabel+(allowed?'':'（週日開放）');if(b.textContent!==label)b.textContent=label;b.title=allowed?'':'故事週暫停期間不開放'}
+  nearBtn.hidden=!near||Boolean(currentFeature);nearBtn.disabled=!!near&&!canEnterCityHall(near.id);if(near)nearBtn.textContent=nearBtn.disabled?(near.label??GROUPS[near.id]?.title??near.id)+'（週日開放）':'進入 '+(near.label??GROUPS[near.id]?.title??near.id);
   const im=Boolean(c.immersive);shell.classList.toggle('city-immersive',im);immerse.textContent=im?'退出沉浸':'沉浸試玩';if(im)controls.open=false;
   const tokens=[];const fps=m.fps??(m.p50>0?1000/m.p50:null),distance=m.distance??m.travel;if(Number.isFinite(fps))tokens.push(Math.round(fps)+' FPS');if(Number.isFinite(distance))tokens.push('移動 '+distance.toFixed(0)+' u');if(Number.isFinite(m.elapsed))tokens.push('行走 '+m.elapsed.toFixed(1)+' s');if(Number.isFinite(m.p95))tokens.push('P95 '+m.p95.toFixed(1)+' ms');if(Number.isFinite(m.tiles))tokens.push('切片 '+m.tiles);if(position)tokens.push('位置 '+Math.round(position.x)+', '+Math.round(position.y));metrics.textContent=tokens.join(' ・ ')||'等待場景載入';
   if('feature' in next){const id=typeof next.feature==='string'?next.feature:next.feature?.id;if(id&&id!==currentFeature)showFeature(next.feature);else if(!id&&currentFeature)hideFeature()}
@@ -286,5 +295,5 @@ export function createCityUI(container,cb={}){
   if(previousGender&&previousGender!==c.gender&&['shop','residence'].includes(currentFeature))renderPage(selectedGroupItem);
  }
  const keydown=e=>{if(e.key==='Escape'){if(mapOpen)setMapOpen(false);else if(!quick.hidden)quick.hidden=true;else if(!stats.hidden)stats.hidden=true;else if(currentFeature){if(selectedGroupItem!==null)renderPage(null);else cb.onReturn?.()}}};shell.addEventListener('keydown',keydown);
- return {canvas,shell,stage,update,showFeature,hideFeature,setMapOpen,getAppearanceStats(){return {...appearance.stats(),gender:gender(),images:images.stats(),hall:currentFeature,page:selectedGroupItem===null?'hall':selectedGroupItem,panorama:homeSphere?.status()??null}},dispose(){disposed=true;reader?.dispose();reader=null;releaseHomeSphere();appearanceGeneration++;sceneGeneration++;appearance.dispose();images.dispose();shell.removeEventListener('keydown',keydown);shell.remove()}};
+ return {canvas,shell,stage,update,showFeature,hideFeature,setMapOpen,openReviewPage,showHallClosed,getAppearanceStats(){return {...appearance.stats(),gender:gender(),images:images.stats(),hall:currentFeature,page:selectedGroupItem===null?'hall':selectedGroupItem,panorama:homeSphere?.status()??null}},dispose(){disposed=true;reader?.dispose();reader=null;releaseHomeSphere();appearanceGeneration++;sceneGeneration++;appearance.dispose();images.dispose();shell.removeEventListener('keydown',keydown);shell.remove()}};
 }

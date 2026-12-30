@@ -6,7 +6,7 @@
 | [world/](world/README.md) | 40院完整創作、唯一院名冊及世界共同法則；各院權威稿不合併成巨型總檔。 |
 | [stories/](stories/README.md)、[chronicles/](chronicles/README.md) | 正式故事、路線／節點及紀事責任。現有研究基礎不等同4,800正式關已量產；不生成空殼。 |
 | [assets/](assets/README.md) | 正式原圖、音訊、角色、場景、戰鬥、競賽、主城及必要衍生；[manifest](assets/manifest.json)與各配置索引共同管理，不另設副本。 |
-| [src/](src/README.md) | 正式可重用程式及已結案獨立系統；battle、contest、interaction、main-city、panorama、audio、shared等，不因尚未正式接線而退役。 |
+| [src/](src/README.md) | 正式可重用程式及已結案獨立系統；battle、contest、interaction、main-city、panorama、audio、shared等；第10批共用故事新增 `src/story/` 獨立呈現、權威轉接、狀態及測試接線責任，不因尚未正式接線而退役。 |
 | [web/](web/README.md) | [永久開發測試中心](web/development-center/README.md)，維持各正式獨立試玩；不是正式遊戲。 |
 | [tools/](tools/README.md)、[scripts/](scripts/README.md) | 建置、素材處理、離線驗證、量產及必要可重現工具；離線見證不得進玩家端。 |
 | [tests/](tests/README.md) | 有效測試及固定資料，按變更影響定點回歸。 |
