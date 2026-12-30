@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2167,
-      "fileCount": 3641,
-      "bytes": 370395855,
+      "logicalCount": 2168,
+      "fileCount": 3642,
+      "bytes": 371514067,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -32,9 +32,9 @@
       "cityEntryUiBytes": 1444612,
       "cityReaderUiFiles": 1,
       "cityReaderUiBytes": 229492,
-      "academyMapLogicalCount": 1,
-      "academyMapFileCount": 1,
-      "academyMapBytes": 1407758
+      "academyMapLogicalCount": 2,
+      "academyMapFileCount": 2,
+      "academyMapBytes": 2525970
     },
     "music": {
       "logicalCount": 16,
@@ -63,9 +63,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2306,
-      "fileCount": 3781,
-      "bytes": 414420137
+      "logicalCount": 2307,
+      "fileCount": 3782,
+      "bytes": 415538349
     }
   },
   "items": [
@@ -146365,6 +146365,29 @@
         "grade": "A",
         "decision": "adopted",
         "report": "research/academies/01-map-trial.md"
+      }
+    },
+    {
+      "id": "academy-map-02",
+      "name": "天文學院・星岩山腰・長弧街庭",
+      "path": "assets/academies/02/maps/academy-02-formal.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1118212,
+      "sha256": "07f92cc38c3b93fe8ce1062a70010250637ab9a8897dc865683905138f5ade08",
+      "type": "academy-map",
+      "academy": "02",
+      "format": "WebP",
+      "status": "formal_art_internal_review_completed",
+      "reviewStatus": "production_internal_review_completed",
+      "source": {
+        "note": "1254×1254原生重新構圖；Lanczos等比重取樣為2048×2048世界座標（原生不同時非新增原生細節）；切片自正式WebP解碼無損裁切",
+        "report": "research/academies/map-design/02.md"
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "production-adopt",
+        "report": "research/academies/map-design/02.md"
       }
     }
   ],
