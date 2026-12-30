@@ -195,28 +195,27 @@ export function createCityUI(container,cb={}){
    host.replaceChildren();
    const sex=gender(),owned=id=>appearance.owned(type,id),isShop=mode==='shop';
    const note=el('p','city-note',isShop?'持有狀態是獨立示意；本階段不購入、不扣款、不寫存檔。':'測試頁所有外觀皆可免費試換；正式遊戲僅允許已擁有內容，試換不代表取得所有權。');
-   const filter=el('div','city-appearance-filter'),find=el('input'),sort=el('select'),ownedSelect=el('select'),tierSelect=el('select'),jump=el('select');
+   const filter=el('div','city-appearance-filter'),find=el('input'),ownedSelect=el('select'),tierSelect=el('select'),jump=el('select');
    function option(select,v,label){const n=el('option','',label);n.value=v;select.append(n)}
    find.type='search';find.placeholder='搜尋名稱／學院';find.setAttribute('aria-label','搜尋外觀名稱');
-   sort.setAttribute('aria-label','外觀排序');option(sort,'index','原始排序');option(sort,'name','名稱排序');option(sort,'tier','價位階級');
    ownedSelect.setAttribute('aria-label','持有狀態篩選');option(ownedSelect,'all','全部商品');option(ownedSelect,'owned','示意已持有');option(ownedSelect,'locked','示意未持有');
    tierSelect.setAttribute('aria-label','外觀分類');option(tierSelect,'all','全部分類');if(type==='residence'){if(!isShop)option(tierSelect,'0','免費初始住宅');for(let i=1;i<=6;i++)option(tierSelect,String(i),'第'+i+'階')}else{if(!isShop)option(tierSelect,'0','初始造型');option(tierSelect,'1','一般造型');option(tierSelect,'2','高階造型')}
    jump.setAttribute('aria-label','跳至外觀');
-   filter.append(find,sort,tierSelect);if(isShop)filter.append(ownedSelect);filter.append(jump);
+   filter.append(find,tierSelect);if(isShop)filter.append(ownedSelect);filter.append(jump);
    const view=el('div','city-appearance-view'),im=el('img','city-appearance-image'),summary=el('div','city-appearance-summary'),nav=el('div','city-preview-nav'),count=el('span','city-note'),thumbs=el('div','city-appearance-thumbs');
    const prev=button('上一件',()=>{index=Math.max(0,index-1);sync()}),next=button('下一件',()=>{index=Math.min(items.length-1,index+1);sync()});
    nav.append(prev,count,next);view.append(im,summary);host.append(filter,view,nav,thumbs,note);
    const prefKey=mode+'|'+type,old=browsePrefs.get(prefKey)??{};
-   find.value=old.query??'';sort.value=old.sort??'index';tierSelect.value=old.tier??'all';ownedSelect.value=old.owned??'all';
+   find.value=old.query??'';tierSelect.value=old.tier??'all';ownedSelect.value=old.owned??'all';
    let items=[],index=0,drawToken=0,selection=old.id??(!isShop?appearance.current(type,sex)?.id:null);
    function refresh(){
-    const saved=items[index]?.id??selection;items=filterAppearanceRows(appearance.rows(type,sex,mode),{query:find.value,sort:sort.value,tier:tierSelect.value,owned:ownedSelect.value,isOwned:owned});jump.replaceChildren();
+    const saved=items[index]?.id??selection;items=filterAppearanceRows(appearance.rows(type,sex,mode),{query:find.value,tier:tierSelect.value,owned:ownedSelect.value,isOwned:owned});jump.replaceChildren();
     items.forEach((item,i)=>option(jump,item.id,(i+1)+'・'+item.name));
     index=Math.max(0,items.findIndex(x=>x.id===saved));sync();
    }
    function sync(){
     const req=++drawToken;summary.replaceChildren();thumbs.replaceChildren();const item=items[index];prev.disabled=index<=0;next.disabled=index>=items.length-1;jump.disabled=!item;
-    browsePrefs.set(prefKey,{query:find.value,sort:sort.value,tier:tierSelect.value,owned:ownedSelect.value,id:item?.id});
+    browsePrefs.set(prefKey,{query:find.value,tier:tierSelect.value,owned:ownedSelect.value,id:item?.id});
     count.textContent=items.length?((index+1)+' / '+items.length):'沒有符合的項目';
     if(!item){im.removeAttribute('src');im.hidden=true;return}
     jump.value=item.id;im.hidden=false;im.alt=item.name;const url=resolveAsset(item.path);if(im.getAttribute('src')!==url)im.src=url;
@@ -235,7 +234,7 @@ export function createCityUI(container,cb={}){
      const candidate=items[j],b=button('',()=>{index=j;sync()}),img=el('img'),label=el('span','',candidate.name);img.alt='';img.loading='lazy';img.decoding='async';img.src=resolveAsset(candidate.path);b.setAttribute('aria-label','試看 '+candidate.name);b.setAttribute('aria-pressed',String(j===index));b.append(img,label);thumbs.append(b);
     }
    }
-   find.addEventListener('input',refresh);for(const field of [sort,ownedSelect,tierSelect])field.addEventListener('change',refresh);jump.addEventListener('change',()=>{index=Math.max(0,items.findIndex(x=>x.id===jump.value));sync()});refresh();
+   find.addEventListener('input',refresh);for(const field of [ownedSelect,tierSelect])field.addEventListener('change',refresh);jump.addEventListener('change',()=>{index=Math.max(0,items.findIndex(x=>x.id===jump.value));sync()});refresh();
   }).catch(()=>{if(disposed||token!==appearanceGeneration||!host.isConnected)return;host.replaceChildren(el('p','city-note','外觀目錄暫時無法載入。尚未執行任何正式操作。'),button('重新載入外觀目錄',()=>{host.replaceChildren();renderAppearance(type,mode,host)}))});
  }
  function renderPage(i){

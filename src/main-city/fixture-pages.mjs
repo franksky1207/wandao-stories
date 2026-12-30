@@ -49,7 +49,7 @@ export async function renderCityFixture({host,kind,phase,assetURL,contest,displa
  heading(kind==='scenes'?'學院場景圖鑑｜首次正式造訪才解鎖':'學院一覽｜正式固定院序');
  const result=el('div','city-fixture-block');content.append(result);
  const {academies,scenes}=await official();if(!isCurrent())return;
- const sync=id=>{result.replaceChildren();const a=academies.find(x=>x.number===id),rows=scenes.filter(x=>x.academyNumber===id);result.append(el('h3','',a.name),note('隔離全景試看；不表示玩家已解鎖。'));for(const r of rows){if(kind==='scenes')result.append(button(r.name,()=>displayScene(r)));else{const card=el('article','city-fixture-ability'),im=el('img');im.alt=r.name;im.loading='lazy';im.src=assetURL(r.path);card.append(im,el('span','',r.name+(r.isStudyBackground?'／研習代表景':'')));result.append(card)}}if(kind==='scenes'&&rows[0])displayScene(rows[0])};
+ const sync=id=>{result.replaceChildren();const a=academies.find(x=>x.number===id),rows=scenes.filter(x=>x.academyNumber===id);result.append(el('h3','',a.name),note('隔離全景試看；不表示玩家已解鎖。'));for(const r of rows){if(kind==='scenes')result.append(button(r.name,()=>displayScene(r)));else{const card=el('article','city-fixture-ability'),im=el('img');im.alt=r.name;im.loading='lazy';im.src=assetURL(r.path);card.append(im,el('span','',r.name));result.append(card)}}if(kind==='scenes'&&rows[0])displayScene(rows[0])};
  const a=select('選擇學院',academies.map(x=>[x.number,x.name]),sync);content.prepend(a.wrap);sync(academies[0].number);break}
  case 'stories':case 'replay':{
  heading(kind==='stories'?'故事一覽｜120條故事':'故事回顧｜週日、已通過40關');const entries=kind==='replay'?archiveSamples.slice(0,1):archiveSamples;

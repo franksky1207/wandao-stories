@@ -40,3 +40,15 @@ test('display image cache only keeps a bounded set of decoded references',async(
  await cache.load('a');assert.equal(fetches,5);assert.equal(cache.stats().entries,3);
  cache.dispose();assert.equal(cache.stats().entries,0);
 });
+test('all four appearance views and filters retain literal formal index order',async()=>{
+ const store=createAppearanceStore({assetURL:x=>x,fetcher:async p=>({ok:true,json:async()=>p.includes('/residence')?residences:o})});
+ await store.load();
+ for(const mode of ['shop','private'])for(const kind of ['residence','outfit']){
+  const rows=store.rows(kind,'female',mode);
+  const expected=kind==='residence'?residences.residences.map(x=>x.id):o.outfits.filter(x=>x.view==='front'&&x.gender==='female').map(x=>x.themeId??'initial');
+  assert.deepEqual(rows.map(x=>x.id),expected.filter(x=>mode==='private'||!['initial','residence-00'].includes(x)));
+  assert.deepEqual(filterAppearanceRows(rows,{tier:'2'}).map(x=>x.id),rows.filter(x=>x.tier===2).map(x=>x.id));
+ }
+ const reversed=store.rows('residence','male','private').slice().reverse();
+ assert.deepEqual(filterAppearanceRows(reversed).map(x=>x.id),reversed.map(x=>x.id));
+});
