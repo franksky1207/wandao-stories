@@ -290,7 +290,7 @@ export function createCityUI(container,cb={}){
  function update(next={}){
   if(disposed)return;const previousGender=state.config?.gender;state={...state,...next};const {map,position,near,metrics:m={},prefs={},config:c={}}=state;
   if(state.maps&&mapSelect.options.length!==state.maps.length){mapSelect.replaceChildren();for(const candidate of state.maps){const o=el('option','',candidate.kind==='academy'?'學院地圖｜'+candidate.label:'主城');o.value=candidate.id;mapSelect.append(o)}}
-  if(map){mapSelect.value=map.id;mapSelect.disabled=Boolean(state.feature);const academy=map.kind==='academy';statBtn.hidden=academy;isolatedTools.hidden=academy;menuBtn.textContent=academy?'入口':'功能';eyebrow.textContent=academy?'萬道學園 ・ 學院探索':'萬道學園 ・ 正式萬道廣場';}
+  if(map){mapSelect.value=map.id;mapSelect.disabled=Boolean(state.feature);const academy=map.kind==='academy';statBtn.hidden=academy;isolatedTools.hidden=academy;menuBtn.hidden=academy;eyebrow.textContent=academy?'萬道學園 ・ 學院探索':'萬道學園 ・ 正式萬道廣場';}
   const story=cityStoryStatus(),ss=story.snapshot;
   if(story.active){fixturePhase=story.isStoryWeek?'paused':'sunday';phase.disabled=true;phase.value=fixturePhase;fixturePhaseLabel.textContent='第10批隔離故事進度（實際狀態，不可手動覆寫）';badge.textContent=story.isStoryWeek?'故事週暫停':'週日自由活動';weekStatus.textContent=story.isStoryWeek?`第${ss.week}週・週${'一二三四五六'[ss.day-1]??''} ｜本日 ${ss.daySuccesses}/5，本週 ${ss.weekSuccesses}/30`:`目前：週日自由活動 ・ 第${ss.week}週`; }
   else{phase.disabled=false;fixturePhaseLabel.textContent='活動總廳狀態示意'}
@@ -299,10 +299,10 @@ export function createCityUI(container,cb={}){
   if(map){name.textContent=map.label??map.id;const imageURL=state.mapImageURL??(cb.assetURL?cb.assetURL(map.background):map.background);const mk=map.id+'|'+imageURL;
    if(mk!==renderedMap){renderedMap=mk;mapBody.style.aspectRatio=map.width+'/'+map.height;mapBody.style.setProperty('--city-map-ratio',String(map.width/map.height));if(imageURL&&mapOpen)mapImage.src=imageURL;else mapImage.removeAttribute('src');mapDoors.replaceChildren();mapLegend.replaceChildren();
     for(const d of map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id);const choose=()=>{if(!doorAllowed(d.id)){showHallClosed();return}setMapOpen(false);cb.onMap?.(d.id)};const b=button(text,choose);b.dataset.doorId=d.id;b.dataset.openLabel=text;b.className='city-map-door city-btn';b.style.left=(d.x/map.width*100)+'%';b.style.top=(d.y/map.height*100)+'%';mapDoors.append(b);const legend=button(text,choose);legend.dataset.doorId=d.id;legend.dataset.openLabel=text;mapLegend.append(legend)}
-    mapExplain.textContent='點選入口標記自動尋路；不瞬間傳送。';
+    mapExplain.textContent=map.kind==='academy'?'點選入口標記或名稱，自動步行前往並進入；不瞬間傳送。':'點選入口標記自動尋路；不瞬間傳送。';
    }
    if(position){marker.style.left=position.x/map.width*100+'%';marker.style.top=position.y/map.height*100+'%'}
-   if(map.id!==renderedQuick){renderedQuick=map.id;menuBtn.hidden=false;quick.hidden=true;quickList.replaceChildren();quickHeading.textContent='自動尋路';for(const d of map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id)+' · 前往';const b=button(text,()=>clickDoor(d.id,'route'));b.dataset.doorId=d.id;b.dataset.openLabel=text;quickList.append(b)}}
+   if(map.id!==renderedQuick){renderedQuick=map.id;quick.hidden=true;menuBtn.setAttribute('aria-expanded','false');quickList.replaceChildren();quickHeading.textContent='自動尋路';for(const d of map.kind==='academy'?[]:map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id)+' · 前往';const b=button(text,()=>clickDoor(d.id,'route'));b.dataset.doorId=d.id;b.dataset.openLabel=text;quickList.append(b)}}
   }
   for(const b of [...mapDoors.querySelectorAll('button[data-door-id]'),...mapLegend.querySelectorAll('button[data-door-id]'),...quickList.querySelectorAll('button[data-door-id]')]){const allowed=doorAllowed(b.dataset.doorId);b.disabled=!allowed;const label=b.dataset.openLabel+(allowed?'':'（週日開放）');if(b.textContent!==label)b.textContent=label;b.title=allowed?'':'故事週暫停期間不開放'}
   nearBtn.hidden=!near||Boolean(currentFeature);nearBtn.disabled=!!near&&!doorAllowed(near.id);if(near)nearBtn.textContent=nearBtn.disabled?(near.label??GROUPS[near.id]?.title??near.id)+'（週日開放）':'進入 '+(near.label??GROUPS[near.id]?.title??near.id);

@@ -52,3 +52,20 @@ test('overlapping walkable polygon corridor permits crossing union seam',()=>{
  const m=new Movement({...map,walkable:[rect(10,10,200,150),rect(190,10,490,150)],obstacles:[]});
  assert.ok(m.isLegal(195,80));assert.ok(m.goDoor('activity'));run(m,4);approx(m.pos.x,420);
 });
+
+test('academy speed applies to both manual and route movement; city speed restored on switch',()=>{
+ const academy={...map,kind:'academy'},m=new Movement(academy);
+ assert.equal(m.speed,180);
+ for(const hz of [30,60]){
+  m.restore(academy.start);m.setManual(1,0);run(m,.5,1/hz);
+  approx(m.pos.x,160);approx(m.pos.y,70);
+  // Continue against the thin obstacle, then slide down its edge.
+  run(m,1,1/hz);assert.ok(m.pos.x<=192.001);assert.ok(m.isLegal(m.pos.x,m.pos.y));
+  m.setManual(1,1);for(let i=0;i<hz;i++){m.tick(1/hz);assert.ok(m.isLegal(m.pos.x,m.pos.y))}
+  assert.ok(m.pos.y>70);assert.ok(m.pos.x<=192.001);
+  m.restore(academy.start);assert.ok(m.goDoor('residence'));m.tick(1/hz);
+  approx(m.pos.y,70+180/hz);assert.ok(m.isLegal(m.pos.x,m.pos.y));
+ }
+ m.setMap(map);assert.equal(m.speed,135);m.setManual(1,0);run(m,.5);approx(m.pos.x,137.5);
+ m.setMap(academy);assert.equal(m.speed,180);assert.equal(m.manual,null);assert.equal(m.path.length,0);
+});

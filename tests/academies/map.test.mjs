@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {ACADEMY_MAPS} from '../../src/academies/maps.mjs';
 import {MAPS} from '../../src/main-city/maps.mjs';
-import {Movement} from '../../src/main-city/movement.mjs';
+import {Movement,mapMovementSpeed} from '../../src/main-city/movement.mjs';
 const json=path=>JSON.parse(readFileSync(new URL('../../'+path,import.meta.url)));
 const index=json('assets/academies/index.json');
 const manifest=json('assets/manifest.json');
@@ -52,21 +52,22 @@ for(const map of maps){
   console.log(prefix,'effective',count*4,ratio,'connected',tail*4,'vs main city',count*4/438472);
  });
  for(const hz of [30,60])test(prefix+' shared Movement: every directed entry route @'+hz+'Hz',()=>{
-  const entered=[],m=new Movement(map,{speed:135,radius:8,onEnter:d=>entered.push(d.id)});
+  const entered=[],m=new Movement(map,{radius:8,onEnter:d=>entered.push(d.id)});
+  assert.equal(m.speed,180);
   const origins=[{id:'start',...map.start},...map.doors];let n=0;const seconds=[];
   for(const x of origins)for(const d of map.doors.filter(y=>y.id!==x.id)){
    assert.ok(m.isLegal(x.x,x.y));m.cancel();m.pos={x:x.x,y:x.y};entered.length=0;
    assert.ok(m.goDoor(d.id),x.id+' → '+d.id);let steps=0;
-   while((m.path.length||m.intent)&&steps++<hz*60){const p={...m.pos};m.tick(1/hz);assert.ok(m.isLegal(m.pos.x,m.pos.y));assert.ok(Math.hypot(m.pos.x-p.x,m.pos.y-p.y)<=135/hz+.001);}
+   while((m.path.length||m.intent)&&steps++<hz*60){const p={...m.pos};m.tick(1/hz);assert.ok(m.isLegal(m.pos.x,m.pos.y));assert.ok(Math.hypot(m.pos.x-p.x,m.pos.y-p.y)<=180/hz+.001);}
    assert.deepEqual(entered,[d.id]);assert.ok(Math.hypot(m.pos.x-d.x,m.pos.y-d.y)<1);seconds.push(steps/hz);n++;
   }
   assert.equal(n,16);console.log(prefix,hz,n,'routes min/mean/max',Math.min(...seconds),seconds.reduce((s,x)=>s+x,0)/n,Math.max(...seconds));
  });
  test(prefix+' map switching validates saved coordinates and shared speed/radius',()=>{
   const m=new Movement(MAPS[0]);assert.equal(m.setMap(map,{x:-9,y:1}),false);assert.deepEqual(m.pos,map.start);
-  assert.equal(m.speed,135);assert.equal(m.radius,8);
+  assert.equal(m.speed,180);assert.equal(mapMovementSpeed(map),180);assert.equal(m.radius,8);
   assert.equal(m.goDoor(map.doors[0].id),true);m.setMap(MAPS[0]);assert.equal(m.path.length,0);assert.equal(m.intent,null);
-  assert.ok(m.isLegal(m.pos.x,m.pos.y));assert.equal(m.map.id,'radial');
+  assert.ok(m.isLegal(m.pos.x,m.pos.y));assert.equal(m.map.id,'radial');assert.equal(m.speed,135);
  });
  test(prefix+' master, dimension-derived slice records and original scene provenance',()=>{
   assert.ok(owns(row.path));assert.equal(row.path,map.background);
