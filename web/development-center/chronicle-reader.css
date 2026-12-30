@@ -6,7 +6,7 @@
 .chronicle-spread{position:absolute;inset:8% 10% 8% 13%;display:grid;grid-template-columns:minmax(0,1fr);z-index:1}
 .chronicle-page{box-sizing:border-box;min-width:0;min-height:0;color:#37291d;font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:clamp(15px,4.1vw,18px);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;text-align:left;margin:0;padding:.3em;scrollbar-color:#a58855 transparent}
 .chronicle-page.chronicle-right{display:none}
-.chronicle-reader[data-font="small"] .chronicle-page{font-size:15px}.chronicle-reader[data-font="large"] .chronicle-page{font-size:21px}
+.chronicle-reader[data-font="small"] .chronicle-page{font-size:15px}
 .chronicle-measure{position:absolute!important;left:0;top:0;visibility:hidden;pointer-events:none;display:block!important}
 .chronicle-reader[data-spread="double"] .chronicle-book{width:min(100%,860px);aspect-ratio:1.5}
 .chronicle-reader[data-spread="double"] .chronicle-art{width:100%;right:auto;left:0}

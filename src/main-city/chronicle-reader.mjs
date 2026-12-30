@@ -74,17 +74,17 @@ export function createChronicleReader({container,assetURL=p=>p}){
   function clearLeaf(){if(movingPage)movingPage.style.removeProperty('visibility');movingPage=null;front.replaceChildren();}
   const toolbar=el('div','chronicle-toolbar');
   const status=el('output','chronicle-status');status.setAttribute('aria-live','polite');
-  let disposed=false,chapter=-1, pages=[],page=0,busy=false,timer=0,queued=null,resizeTimer=0,lastSize='',font='medium';
+  let disposed=false,chapter=-1, pages=[],page=0,readingAnchor=0,busy=false,timer=0,queued=null,resizeTimer=0,lastSize='',font='standard';
   let displayCount=1;
-  const prev=button('上一頁',()=>move(-1)),next=button('下一頁',()=>move(1)),toc=button('目錄',()=>transition(()=>{chapter=-1;page=0;render();}));
+  const prev=button('上一頁',()=>move(-1)),next=button('下一頁',()=>move(1)),toc=button('目錄',()=>transition(()=>{chapter=-1;page=0;readingAnchor=0;render();}));
   const fontSelect=el('select','chronicle-control');fontSelect.setAttribute('aria-label','字級');
-  for(const [value,text] of [['small','小字'],['medium','中字'],['large','大字']]){const option=el('option','',text);option.value=value;fontSelect.append(option)}fontSelect.value=font;
+  for(const [value,text] of [['small','小字'],['standard','標準']]){const option=el('option','',text);option.value=value;fontSelect.append(option)}fontSelect.value=font;
   fontSelect.onchange=()=>{const apply=()=>{font=fontSelect.value;root.dataset.font=font;reflow(true)};if(busy){resize();return}apply()};
   toolbar.append(toc,prev,status,next,fontSelect);root.append(heading,note,book,toolbar);container.append(root);root.dataset.font=font;
   function layout(){const double=root.clientWidth>=540&&window.innerWidth>window.innerHeight;root.dataset.spread=double?'double':'single';displayCount=double?2:1;}
   function reflow(force=false){
     if(disposed)return;if(busy){resize();return}
-    const orig=pages[page]?.start??0;layout();
+    const orig=readingAnchor;layout();
     const rect=pageL.getBoundingClientRect();
     const size=[rect.width,rect.height,font,displayCount].join(':');
     if(!force&&size===lastSize)return;lastSize=size;
@@ -97,7 +97,7 @@ export function createChronicleReader({container,assetURL=p=>p}){
     }
     render();
   }
-  function choose(i){transition(()=>{chapter=i;page=0;pages=[];reflow(true);});}
+  function choose(i){transition(()=>{chapter=i;page=0;readingAnchor=0;pages=[];reflow(true);});}
   function render(){
     pageL.replaceChildren();pageR.replaceChildren();
     if(chapter<0){
@@ -121,7 +121,7 @@ export function createChronicleReader({container,assetURL=p=>p}){
     const done=(e)=>{if(e&&e.target!==flap)return;if(!busy||disposed)return;clearTimeout(timer);flap.removeEventListener('animationend',done);busy=false;fontSelect.disabled=false;delete root.dataset.flipping;clearLeaf();book.removeAttribute('aria-busy');action();if(queued){const q=queued;queued=null;transition(q.action,q.dir)}};
     flap.addEventListener('animationend',done);timer=setTimeout(done,710);
   }
-  function move(dir){if(chapter<0)return;transition(()=>{page=Math.max(0,Math.min(pages.length-1,page+dir*displayCount));if(displayCount===2)page-=page%2;render()},dir)}
+  function move(dir){if(chapter<0)return;transition(()=>{page=Math.max(0,Math.min(pages.length-1,page+dir*displayCount));if(displayCount===2)page-=page%2;const selected=pages[page];readingAnchor=selected?selected.start+Array.from(selected.text.match(/^\s*/u)?.[0]??'').length:0;render()},dir)}
   root.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
   const resize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(busy){resize();return}reflow()},80)};
   const observer=new ResizeObserver(resize);observer.observe(root);window.addEventListener('resize',resize);
