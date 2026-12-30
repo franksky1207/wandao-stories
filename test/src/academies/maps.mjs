@@ -1,3 +1,42 @@
+import map33 from './map-33.mjs';
+import map40 from './map-40.mjs';
+import map39 from './map-39.mjs';
+import map32 from './map-32.mjs';
+import map25 from './map-25.mjs';
+import map24 from './map-24.mjs';
+import map23 from './map-23.mjs';
+import map22 from './map-22.mjs';
+import map18 from './map-18.mjs';
+import map17 from './map-17.mjs';
+import map15 from './map-15.mjs';
+import map08 from './map-08.mjs';
+import map07 from './map-07.mjs';
+import map06 from './map-06.mjs';
+import map38 from './map-38.mjs';
+import map37 from './map-37.mjs';
+import map36 from './map-36.mjs';
+import map35 from './map-35.mjs';
+import map31 from './map-31.mjs';
+import map30 from './map-30.mjs';
+import map11 from './map-11.mjs';
+import map09 from './map-09.mjs';
+import map29 from './map-29.mjs';
+import map28 from './map-28.mjs';
+import map21 from './map-21.mjs';
+import map16 from './map-16.mjs';
+import map20 from './map-20.mjs';
+import map14 from './map-14.mjs';
+import map13 from './map-13.mjs';
+import map05 from './map-05.mjs';
+import map04 from './map-04.mjs';
+import map12 from './map-12.mjs';
+import map27 from './map-27.mjs';
+import map26 from './map-26.mjs';
+import map19 from './map-19.mjs';
+import map03 from './map-03.mjs';
+import map34 from './map-34.mjs';
+import map10 from './map-10.mjs';
+import map02 from './map-02.mjs';
 // Adopted academy-01 map. Trace the generated native image, then project once
 // onto the 2048-square world; movement and rendering remain shared with city.
 const width=2048,height=2048,nativeWidth=1254,nativeHeight=1254;
@@ -104,4 +143,4 @@ export const ACADEMY_MAPS=[{
   door('academy-exit','學院對外出入口','↪',[610,1206])
  ],
  environment:{water:[landmark(1182,613,30,16),landmark(797,689,32,12)],foliage:[landmark(33,452,20,14),landmark(561,302,20,13),landmark(1190,973,19,12)],lamps:[lamp(212,393,13),lamp(795,366,11),lamp(253,938,11),lamp(1047,920,11)],flags:[]}
-}];
+},map02,map10,map34,map03,map19,map26,map27,map12,map04,map05,map13,map14,map20,map16,map21,map28,map29,map09,map11,map30,map31,map35,map36,map37,map38,map06,map07,map08,map15,map17,map18,map22,map23,map24,map25,map32,map39,map40,map33].sort((a,b)=>a.academy.localeCompare(b.academy));
