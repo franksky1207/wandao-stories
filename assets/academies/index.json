@@ -41,6 +41,26 @@
       "revision": "academy-02-2048-v1",
       "effectiveWalkArea": 2523132,
       "connectedWalkArea": 2456676
+    },
+    {
+      "id": "academy-map-10",
+      "kind": "academy-map",
+      "academy": "10",
+      "name": "幻獸學院・暖砂百哨城弧街與孔岩谷道",
+      "path": "assets/academies/10/maps/academy-10-formal.webp",
+      "bytes": 1526644,
+      "sha256": "a733b8dad106463da4afcaf309518e4d57e3bc6182071f414da22f489b6a4df3",
+      "width": 2048,
+      "height": 2048,
+      "nativeWidth": 1254,
+      "nativeHeight": 1254,
+      "quality": 90,
+      "conversion": "1254×1254原生重新構圖；Lanczos等比重取樣為2048×2048世界座標（原生不同時非新增原生細節）；切片自正式WebP解碼無損裁切",
+      "grade": "A",
+      "status": "production_internal_review_completed",
+      "revision": "academy-10-2048-v1",
+      "effectiveWalkArea": 1656564,
+      "connectedWalkArea": 1594020
     }
   ],
   "derivedTiles": [
@@ -395,13 +415,189 @@
       "y": 1536,
       "w": 512,
       "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-0-0.webp",
+      "bytes": 396358,
+      "sha256": "fc5c3d7c72c6cd9ff04943ea83971b72d39de4291248c29d9e7ee9f23c54709a",
+      "width": 512,
+      "height": 512,
+      "x": 0,
+      "y": 0,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-1-0.webp",
+      "bytes": 390158,
+      "sha256": "93df5f09cdcf507df715eb61de458abed9bd226a3a3e7396253a410ab3ac9766",
+      "width": 512,
+      "height": 512,
+      "x": 512,
+      "y": 0,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-2-0.webp",
+      "bytes": 392826,
+      "sha256": "d833be77acd49f8a51a749f1df582e89b320c57f03ab5c055bf8269f567478ba",
+      "width": 512,
+      "height": 512,
+      "x": 1024,
+      "y": 0,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-3-0.webp",
+      "bytes": 380782,
+      "sha256": "98fdfe085b3f9a957306e54b9ac0f944658440b77ce74ab591361bd07c91b3ad",
+      "width": 512,
+      "height": 512,
+      "x": 1536,
+      "y": 0,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-0-1.webp",
+      "bytes": 398098,
+      "sha256": "9b3057a70496ab6ac6b7e341808e3cd7a7d12fba80f045f8bf761a42d0d39cb6",
+      "width": 512,
+      "height": 512,
+      "x": 0,
+      "y": 512,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-1-1.webp",
+      "bytes": 393826,
+      "sha256": "2860c9f7a63a7f6822a22c8fe4db105ccd6062c94590de5bce6a70f49bb1c706",
+      "width": 512,
+      "height": 512,
+      "x": 512,
+      "y": 512,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-2-1.webp",
+      "bytes": 385664,
+      "sha256": "b1ca58b542f33cf979872f6a53d432619f408fc57899b91b13762caad0ab9ced",
+      "width": 512,
+      "height": 512,
+      "x": 1024,
+      "y": 512,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-3-1.webp",
+      "bytes": 396480,
+      "sha256": "e3c23ed5e01a8c80cb6ba38bf39923c2ee0e1cd9e8fbf60197e196f5f2bdb655",
+      "width": 512,
+      "height": 512,
+      "x": 1536,
+      "y": 512,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-0-2.webp",
+      "bytes": 387598,
+      "sha256": "53959a7789c1a13943552c225a47384592e673a13a015d3794a090a6e5152adc",
+      "width": 512,
+      "height": 512,
+      "x": 0,
+      "y": 1024,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-1-2.webp",
+      "bytes": 368470,
+      "sha256": "f7280b2fbbba1944ed0d1b12ebc61229329b66fa323e6842712a5edf870f51bd",
+      "width": 512,
+      "height": 512,
+      "x": 512,
+      "y": 1024,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-2-2.webp",
+      "bytes": 395084,
+      "sha256": "75a15cd7445b6457740c415b391a4ce5090e5c084a2fac16272566db06a37eb4",
+      "width": 512,
+      "height": 512,
+      "x": 1024,
+      "y": 1024,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-3-2.webp",
+      "bytes": 394258,
+      "sha256": "541fe96dcb22589b597b1c61b8a8ae7c6e01753963746c500cee0ddd36cf4299",
+      "width": 512,
+      "height": 512,
+      "x": 1536,
+      "y": 1024,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-0-3.webp",
+      "bytes": 364656,
+      "sha256": "cf94030f32800274144759ea4a096facb7064d21860eb61a4c459cecb361a545",
+      "width": 512,
+      "height": 512,
+      "x": 0,
+      "y": 1536,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-1-3.webp",
+      "bytes": 397148,
+      "sha256": "1c6be8f565495db8336be7cd92296882458856693feb3ed5daddff9e58674ad1",
+      "width": 512,
+      "height": 512,
+      "x": 512,
+      "y": 1536,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-2-3.webp",
+      "bytes": 383832,
+      "sha256": "8d2fa51a8825d862d8e97befa191aa829c7d8c9ea1c66329019b4570b7974438",
+      "width": 512,
+      "height": 512,
+      "x": 1024,
+      "y": 1536,
+      "w": 512,
+      "h": 512
+    },
+    {
+      "path": "assets/academies/10/maps/academy-10-formal-3-3.webp",
+      "bytes": 396824,
+      "sha256": "bdea6bb250b55bda7a46f04eb7600e0a0d5478a1c7eb7338a67c8dcec864bf0b",
+      "width": 512,
+      "height": 512,
+      "x": 1536,
+      "y": 1536,
+      "w": 512,
+      "h": 512
     }
   ],
   "statistics": {
-    "logical": 2,
-    "files": 2,
-    "derivativeTiles": 32,
-    "originalBytes": 2525970,
-    "derivativeBytes": 11156910
+    "logical": 3,
+    "files": 3,
+    "derivativeTiles": 48,
+    "originalBytes": 4052614,
+    "derivativeBytes": 17378972
   }
 }

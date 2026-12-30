@@ -4,9 +4,9 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2168,
-      "fileCount": 3642,
-      "bytes": 371514067,
+      "logicalCount": 2169,
+      "fileCount": 3643,
+      "bytes": 373040711,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
@@ -32,9 +32,9 @@
       "cityEntryUiBytes": 1444612,
       "cityReaderUiFiles": 1,
       "cityReaderUiBytes": 229492,
-      "academyMapLogicalCount": 2,
-      "academyMapFileCount": 2,
-      "academyMapBytes": 2525970
+      "academyMapLogicalCount": 3,
+      "academyMapFileCount": 3,
+      "academyMapBytes": 4052614
     },
     "music": {
       "logicalCount": 16,
@@ -63,9 +63,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2307,
-      "fileCount": 3782,
-      "bytes": 415538349
+      "logicalCount": 2308,
+      "fileCount": 3783,
+      "bytes": 417064993
     }
   },
   "items": [
@@ -146388,6 +146388,29 @@
         "grade": "A",
         "decision": "production-adopt",
         "report": "research/academies/map-design/02.md"
+      }
+    },
+    {
+      "id": "academy-map-10",
+      "name": "幻獸學院・暖砂百哨城弧街與孔岩谷道",
+      "path": "assets/academies/10/maps/academy-10-formal.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1526644,
+      "sha256": "a733b8dad106463da4afcaf309518e4d57e3bc6182071f414da22f489b6a4df3",
+      "type": "academy-map",
+      "academy": "10",
+      "format": "WebP",
+      "status": "formal_art_internal_review_completed",
+      "reviewStatus": "production_internal_review_completed",
+      "source": {
+        "note": "1254×1254原生重新構圖；Lanczos等比重取樣為2048×2048世界座標（原生不同時非新增原生細節）；切片自正式WebP解碼無損裁切",
+        "report": "research/academies/map-design/10.md"
+      },
+      "artReview": {
+        "grade": "A",
+        "decision": "production-adopt",
+        "report": "research/academies/map-design/10.md"
       }
     }
   ],
