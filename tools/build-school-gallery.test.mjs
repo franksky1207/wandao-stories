@@ -18,7 +18,7 @@ assert.equal(c['item-icon'].files,40);assert.equal(c['trophy-icon'].files,4);ass
 assert.equal(c['battle-enemy'].files,40);assert.equal(c['battle-boss'].files,40);assert.equal(c['battle-background'].files,20);
 assert.equal(c['battle-effect'].logical,402);assert.equal(c['battle-effect'].files,1846);
 assert.equal(gallery.statistics.existingFiles,3075);
-assert.equal(c['city-map'].files,1);assert.equal(c['city-hall'].files,7);assert.equal(c['city-character'].logical,2);assert.equal(c['city-character'].files,32);assert.equal(c['city-entry-ui'].files,18);assert.ok(c['city-reader-ui'].files>=1);assert.equal(gallery.statistics.cityUIFiles,18+c['city-reader-ui'].files);
+assert.equal(c['academy-map'].files,1);assert.equal(c['city-map'].files,1);assert.equal(c['city-hall'].files,7);assert.equal(c['city-character'].logical,2);assert.equal(c['city-character'].files,32);assert.equal(c['city-entry-ui'].files,18);assert.ok(c['city-reader-ui'].files>=1);assert.equal(gallery.statistics.cityUIFiles,18+c['city-reader-ui'].files);
 const all=gallery.rows.flatMap(r=>r.frames.map(f=>f.path));assert.equal(new Set(all).size,all.length);
 assert.equal(gallery.rows.filter(r=>r.kind==='outfit'&&r.gender==='female').length,120);
 assert.equal(gallery.rows.filter(r=>r.kind==='outfit'&&r.gender==='male').length,120);

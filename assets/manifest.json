@@ -4,15 +4,15 @@
   "documentation": "README.md",
   "statistics": {
     "images": {
-      "logicalCount": 2166,
-      "fileCount": 3640,
-      "bytes": 368988097,
+      "logicalCount": 2167,
+      "fileCount": 3641,
+      "bytes": 369752061,
       "originalImageFileCount": 1189,
       "originalImageBytes": 232739778,
       "effectLogicalCount": 402,
       "effectFileCount": 1846,
       "effectBytes": 33075888,
-      "countNote": "原1188張圖逐張為邏輯素材；特效依402種邏輯素材與1846實體影格分計。競賽378索引檔含175獨立美術及203衍生遮罩，相互分計；logicalCount為可展示索引項，含遮罩。 新第4階段原1188獨立圖＋免費初始住宅1（原40付費不變）、主城10邏輯40實體（1地圖、7館、2角色各16影格）；地圖切片為衍生載入資源，不重複計正式獨立美術。 環景衍生為可展示索引項、非新增原景；原120景及originalImageFileCount不變。",
+      "countNote": "原1188張圖逐張為邏輯素材；特效依402種邏輯素材與1846實體影格分計。競賽378索引檔含175獨立美術及203衍生遮罩，相互分計；logicalCount為可展示索引項，含遮罩。 新第4階段原1188獨立圖＋免費初始住宅1（原40付費不變）、主城10邏輯40實體（1地圖、7館、2角色各16影格）；地圖切片為衍生載入資源，不重複計正式獨立美術。 環景衍生為可展示索引項、非新增原景；原120景及originalImageFileCount不變。 01學院地圖一張正式美術試做，九衍生切片依院圖索引分計。",
       "contestFileCount": 378,
       "contestBytes": 20806953,
       "contestIndependentArtUnits": 175,
@@ -31,7 +31,10 @@
       "cityEntryUiFiles": 18,
       "cityEntryUiBytes": 1444612,
       "cityReaderUiFiles": 1,
-      "cityReaderUiBytes": 229492
+      "cityReaderUiBytes": 229492,
+      "academyMapLogicalCount": 1,
+      "academyMapFileCount": 1,
+      "academyMapBytes": 763964
     },
     "music": {
       "logicalCount": 16,
@@ -60,9 +63,9 @@
       "bytes": 0
     },
     "total": {
-      "logicalCount": 2305,
-      "fileCount": 3780,
-      "bytes": 413012379
+      "logicalCount": 2306,
+      "fileCount": 3781,
+      "bytes": 413776343
     }
   },
   "items": [
@@ -146339,6 +146342,29 @@
         "grade": "A",
         "decision": "adopt",
         "report": "assets/main-city/README.md"
+      }
+    },
+    {
+      "id": "academy-map-01",
+      "name": "數學學院・幾何庭園",
+      "path": "assets/academies/01/maps/math-formal.webp",
+      "width": 1536,
+      "height": 1536,
+      "bytes": 763964,
+      "sha256": "6066bf1219c04ec868dfe69882030d1ce04560b14112120d52eb15d32ff70de5",
+      "type": "academy-map",
+      "academy": "01",
+      "format": "WebP",
+      "status": "formal_art_internal_review_completed",
+      "reviewStatus": "awaiting_external_review_and_user",
+      "source": {
+        "note": "1254×1254原生生成；Lanczos等比重取樣為1536×1536世界座標，非新增原生細節；切片自正式WebP解碼無損裁切",
+        "report": "research/academies/01-map-trial.md"
+      },
+      "artReview": {
+        "grade": "B",
+        "decision": "trial-adopt",
+        "report": "research/academies/01-map-trial.md"
       }
     }
   ],

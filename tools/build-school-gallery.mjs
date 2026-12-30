@@ -11,7 +11,7 @@ const kindLabels={
   'skill-icon':'技能圖示','item-icon':'學院道具圖示','trophy-icon':'競賽獎盃圖示',
   'battle-player':'背面戰鬥造型','battle-enemy':'一般怪物','battle-boss':'魔王',
   'battle-background':'校外戰鬥背景','battle-effect':'戰鬥特效',
-  'city-map':'主城地圖','city-hall':'主城館內場景','city-hall-panorama':'主城館內環景衍生','city-entry-ui':'主城功能美工','city-reader-ui':'紀事錄書本美工','city-character':'主城Q版動畫',
+  'academy-map':'學院主地圖','city-map':'主城地圖','city-hall':'主城館內場景','city-hall-panorama':'主城館內環景衍生','city-entry-ui':'主城功能美工','city-reader-ui':'紀事錄書本美工','city-character':'主城Q版動畫',
   'contest-background':'競賽背景','contest-body':'競賽衣體姿勢','contest-head':'競賽頭部',
   'contest-hair':'競賽後髮','contest-accessory':'競賽配件','contest-prop':'競賽物件',
   'contest-beast':'競賽幻獸','contest-mask':'競賽配色遮罩'
@@ -98,6 +98,8 @@ export async function buildSchoolGallery({root,manifest,trackedAssets,contest=nu
   const panoramaFiles=paths.size-oldPaths.size-contestFiles;
   let cityUIFiles=0;
   for(const a of city.uiAssets||[]){expect(['city-entry-ui','city-reader-ui'].includes(a.kind),'unknown city UI asset '+a.id);add(a,a.kind,{name:a.name,usage:a.kind==='city-entry-ui'?'八館共用入口':'書本閱讀原型'});cityUIFiles++;}
+  const academyMaps=await json('assets/academies/index.json');
+  for(const a of academyMaps.rows)add(a,'academy-map',{academy:a.academy,usage:'正式試做學院主地圖'});
   const expectedArt=manifest.items.filter(m=>publicAssetPath(m.path));
   expect(expectedArt.every(m=>paths.has(m.path)),'formal art missing from source indexes: '+expectedArt.filter(m=>!paths.has(m.path)).slice(0,12).map(x=>x.path).join(', '));
   const counts={};for(const a of rows){const c=counts[a.kind]??={logical:0,files:0,label:kindLabels[a.kind]||a.kind};c.logical++;c.files+=a.frames.length;}

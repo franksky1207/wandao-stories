@@ -29,7 +29,7 @@ async function copyTree(rel) {
 async function put(rel,value){const p=path.join(out,rel);await mkdir(path.dirname(p),{recursive:true});await writeFile(p,typeof value==='string'?value:JSON.stringify(value,null,2)+'\n')}
 // AV4 is fail-closed: publish only the actual browser entry's reachable code,
 // not every file that happens to have a browser-compatible extension.
-const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|panorama|story))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
+const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|academies|panorama|story))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
 const codeFiles=new Set();
 let interactionReleaseSummary=null;
 function dependencySpecifiers(source,ext){
@@ -307,6 +307,37 @@ if(codeFiles.has('src/main-city/prototype.mjs')){
  await put('assets/main-city/index.json',formalCityIndex);
  cityReleaseSummary={maps:MAPS.length,characters:Object.keys(CHARACTERS).length,halls:7,residences:41,entryUI:entryUI.length,readerUI:bookUI.length,images:refs.size,bytes,scope:'第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段'};
 }
+// Academy walking maps share the city runtime, but own their explicit source index.
+let academyMapReleaseSummary=null;
+if(codeFiles.has('src/academies/maps.mjs')){
+ const {ACADEMY_MAPS}=await import(new URL('../src/academies/maps.mjs',import.meta.url).href);
+ const academyIndex=JSON.parse(await readFile(path.join(ROOT,'assets/academies/index.json'),'utf8'));
+ const source=JSON.parse(await readFile(path.join(ROOT,'assets/manifest.json'),'utf8'));
+ const scenes=JSON.parse(await readFile(path.join(ROOT,'assets/backgrounds/scene-index.json'),'utf8')).scenes;
+ const track=new Set(execFileSync('git',['ls-tree','-r','--name-only',commit,'--','assets/academies'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n'));
+ const listed=new Map([...academyIndex.rows,...academyIndex.derivedTiles].map(r=>[r.path,r]));
+ const expected=new Set();let bytes=0;
+ const check=(ok,msg)=>{if(!ok)throw Error('Academy map publication rejected: '+msg)};
+ check(ACADEMY_MAPS.length===academyIndex.rows.length&&ACADEMY_MAPS.length===1&&ACADEMY_MAPS[0].academy==='01','only authorized 01 map');
+ for(const map of ACADEMY_MAPS){
+  const row=academyIndex.rows.find(a=>a.path===map.background);
+  const m=source.items.find(a=>a.path===map.background&&a.id===row?.id);
+  check(row&&m&&row.width===1536&&row.height===1536&&map.width===row.width&&map.height===row.height&&m.sha256===row.sha256&&m.bytes===row.bytes,'map master index and manifest');
+  check(map.tiles?.length===9&&new Set(map.tiles.map(t=>t.x+'|'+t.y)).size===9,'nine unique slices');
+  check(map.doors.length===4&&map.doors.filter(d=>d.kind==='exit').length===1&&map.doors.filter(d=>d.kind==='scene').length===3,'four doors');
+  check(map.doors.filter(d=>d.kind==='scene').every(d=>scenes.some(s=>s.academyNumber===map.academy&&s.path===d.scenePath&&s.name===d.label)),'scene mapping');
+  expected.add(map.background);
+  for(const tile of map.tiles){const r=listed.get(tile.path);check(r&&r.width===512&&r.height===512&&r.x===tile.x&&r.y===tile.y&&tile.w===512&&tile.h===512&&tile.x%512===0&&tile.y%512===0&&tile.x>=0&&tile.x<1536&&tile.y>=0&&tile.y<1536,'slice coordinates '+tile.path);expected.add(tile.path);}
+ }
+ check(expected.size===listed.size&&expected.size===10,'asset index count');
+ for(const rel of expected){
+  const row=listed.get(rel);check(/^assets\/academies\/01\/maps\/[A-Za-z0-9_-]+\.webp$/.test(rel)&&track.has(rel),'safe tracked path '+rel);
+  const b=await readFile(path.join(ROOT,rel));check(b.length===row.bytes&&createHash('sha256').update(b).digest('hex')===row.sha256,'asset digest '+rel);
+  const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);bytes+=b.length;
+ }
+ await put('assets/academies/index.json',academyIndex);
+ academyMapReleaseSummary={count:1,academyNumbers:['01'],images:expected.size,bytes,scope:'數學學院正式美術試做、隔離地圖入口；非正式傳送或任務'};
+}
 // Panorama assets are related derivatives, not replacements of the 120 original
 // backgrounds or independent formal gallery artwork. Pin their source bytes.
 let panoramaReleaseSummary=null;
@@ -369,7 +400,7 @@ if(codeFiles.has('web/development-center/panorama-workshop.mjs')){
  panoramaReleaseSummary={halls:hallRows.length,hallBytes,total:candidates.length+residenceCount+hallRows.length,mathScenes:3,academies:groups.size,scenes:candidates.length,bytes,residences:residenceCount,residenceBytes,cameraYaw:[-90,90],cameraPitch:[0,60],assetCoverage:{yaw:[-180,180],pitch:[-90,90]},scope:'學院120、住宅41、主城七館環景衍生；原圖完整保留；衍生和原圖皆按需以實際 main SHA 載入'};
 }
 const storyReleaseSummary=codeFiles.has('src/story/workshop.mjs')?{scope:'第10批共用故事與三類關卡隔離試玩；非正式故事或存檔',testStories:3,testLevels:10,reviewFixtureSlots:40,catalogueScenes:120,catalogueNPCs:80}:null;
-const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{}),...(storyReleaseSummary?{story:storyReleaseSummary}:{})};
+const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(academyMapReleaseSummary?{academyMaps:academyMapReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{}),...(storyReleaseSummary?{story:storyReleaseSummary}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
 await put('index.html','<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>location.replace(new URL("web/development-center/"+location.search+location.hash,location.href).href)</script><noscript><meta http-equiv="refresh" content="0; url=web/development-center/"></noscript><title>萬道學園｜開發測試中心</title><body style="background:#131820;color:#eae9dc;font-family:system-ui;padding:2rem"><h1>萬道學園｜開發測試中心</h1><p><a style="color:#88dce0" href="web/development-center/">進入開發測試中心</a></p></body></html>');
 const records=[];async function walk(rel=''){for(const e of await readdir(path.join(out,rel),{withFileTypes:true})){const r=path.posix.join(rel,e.name);if(e.isDirectory())await walk(r);else {const b=await readFile(path.join(out,r));records.push({path:r,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}}}
