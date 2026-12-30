@@ -21,8 +21,8 @@
 3. 12,000正式題庫、120條故事4,800關、正式挑戰資料及流程；再做正式存檔、養成與各隔離系統接線及整合驗收。每批遊戲級視聽／操作同步，不以最低成本優先，不重製已接受的美術。
 4. 已完成的公開測試中心不得視為正式遊戲發布。純文件更新不部署；改變公開內容才由 main 真實建置 SHA 發布 gh-pages。
 
-現行研究索引見 [research](research/README.md)。最新公開來源 `61f75acd5b1e9cd3dbd03f3b72dc18ee6a5fe8f1`、發布 `d5c230144505f0dba28969390e727fb4e71b5845`（紀事錄原書紙面幾何對齊修正公開試玩；字級A線正式結案，前版實機未通過、修正版待使用者裁決）；[公開版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)，[開發測試中心](https://franksky1207.github.io/wandao-stories/test/) HTTP 200；原完整交接與歷史研究產物見 [瘦身前版本](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618)，不在現行 main 重複保存。
+現行研究索引見 [research](research/README.md)。最新公開來源 `61f75acd5b1e9cd3dbd03f3b72dc18ee6a5fe8f1`、發布 `d5c230144505f0dba28969390e727fb4e71b5845`（紀事錄原書紙面幾何對齊最終公開試玩；2026-12-30 09:49外審A及使用者實機通過，A、B線與幾何修正正式結案）；[公開版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)，[開發測試中心](https://franksky1207.github.io/wandao-stories/test/) HTTP 200；原完整交接與歷史研究產物見 [瘦身前版本](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618)，不在現行 main 重複保存。
 
 故事流程、遊藝館與資料館規格及七館環景工程獲ChatGPT外部A、使用者正式裁決結案；原161景不變。共168景統一環景試玩及主城隔離試玩，不啟動正式第5階段。
 
-八館UI、美工（20入口、18功能圖及1張書本圖）及紀事錄隔離閱讀原型已外部複核及使用者實玩正式結案；三項修正：正式場景名、四外觀介面取消排序、雙向600ms換頁。正式功能接線與內容量產未啟動。
+八館UI、美工（20入口、18功能圖及1張書本圖）及紀事錄隔離閱讀原型已外部複核及使用者實玩正式結案；三項修正：正式場景名、四外觀介面取消排序、雙向600ms換頁。後續紀事錄小字／標準（預設）、閱讀錨點、原書輪廓非矩形WebGL曲面／Canvas 2D備援均正式驗收結案；詳[紀事錄規格](docs/08-紀事錄設計規格.md)、[技術規格](docs/12-技術架構規格.md)與[主城驗收摘要](research/main-city/README.md)。研究分支 `research/chronicle-page-curl-b-20261230` 的有效成果已承接，研究原型與圖板不進main現行樹；歷史提交保留於合併祖先，分支可由使用者自行退役。正式正文、解鎖、存檔及第5階段未啟動；不再另做翻頁動畫優化，不重新部署。
