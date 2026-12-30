@@ -22,3 +22,19 @@ for(const chapter of CHRONICLE_SAMPLE_CHAPTERS)for(const chars of [45,120,260,35
  assert.ok(pages.every(x=>Array.from(x.text).length<=chars));
  let at=0;for(const p of pages){assert.equal(p.start,at);at+=Array.from(p.text).length}
 });
+
+import {geometry} from '../../src/main-city/chronicle-page-curl.mjs';
+test('curved mesh has continuous finite vertices and correct binding in both directions',()=>{
+ for(const left of [false,true])for(const full of [false,true])for(const incoming of [false,true]){
+  const args={w:260,h:380,left,hinge:300,y:20,full,incoming};
+  for(const p of [0,.2,.5,.8,1]){
+   const nodes=geometry({...args,p});
+   assert.equal(nodes.length,37);assert.equal(nodes[0].x,args.hinge);
+   for(const n of nodes){assert.ok([n.x,n.top,n.bot,n.z,n.shade].every(Number.isFinite));assert.ok(n.bot>n.top)}
+   for(let i=1;i<nodes.length;i++)assert.ok(Math.abs(nodes[i].x-nodes[i-1].x)<9);
+  }
+  const a=geometry({...args,p:incoming?1:0}).at(-1),b=geometry({...args,p:incoming?0:1}).at(-1);
+  assert.ok(Math.abs(a.x-(args.hinge+(left?-1:1)*args.w))<.001);
+  assert.ok(Math.abs(b.x-(full?args.hinge+(left?1:-1)*args.w:args.hinge))<.001);
+ }
+});

@@ -76,3 +76,9 @@
   aspect-ratio:2.02;
  }
 }
+
+/* Shared curved mesh surface. Kept mounted and warmed while the book is open. */
+.chronicle-curl-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.chronicle-curl-shadow{position:absolute;pointer-events:none;background:radial-gradient(ellipse at center,rgba(64,38,16,.28),rgba(64,38,16,.12) 48%,transparent 72%);filter:blur(3px)}
+.chronicle-curl-surface{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.chronicle-curl-layer[hidden],.chronicle-curl-surface[hidden]{display:none!important}
