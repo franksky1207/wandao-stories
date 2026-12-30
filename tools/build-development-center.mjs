@@ -322,21 +322,22 @@ if(codeFiles.has('src/academies/maps.mjs')){
  for(const map of ACADEMY_MAPS){
   const row=academyIndex.rows.find(a=>a.path===map.background);
   const m=source.items.find(a=>a.path===map.background&&a.id===row?.id);
-  check(row&&m&&row.width===1536&&row.height===1536&&map.width===row.width&&map.height===row.height&&m.sha256===row.sha256&&m.bytes===row.bytes,'map master index and manifest');
-  check(map.tiles?.length===9&&new Set(map.tiles.map(t=>t.x+'|'+t.y)).size===9,'nine unique slices');
+  check(row&&m&&Number.isSafeInteger(map.width)&&Number.isSafeInteger(map.height)&&map.width>0&&map.height>0&&map.width%512===0&&map.height%512===0&&map.width===row.width&&map.height===row.height&&m.width===row.width&&m.height===row.height&&m.sha256===row.sha256&&m.bytes===row.bytes,'map master index and manifest');
+  const tileCount=(map.width/512)*(map.height/512);
+  check(map.tiles?.length===tileCount&&new Set(map.tiles.map(t=>t.x+'|'+t.y)).size===tileCount,'complete unique 512 slices');
   check(map.doors.length===4&&map.doors.filter(d=>d.kind==='exit').length===1&&map.doors.filter(d=>d.kind==='scene').length===3,'four doors');
   check(map.doors.filter(d=>d.kind==='scene').every(d=>scenes.some(s=>s.academyNumber===map.academy&&s.path===d.scenePath&&s.name===d.label)),'scene mapping');
   expected.add(map.background);
-  for(const tile of map.tiles){const r=listed.get(tile.path);check(r&&r.width===512&&r.height===512&&r.x===tile.x&&r.y===tile.y&&tile.w===512&&tile.h===512&&tile.x%512===0&&tile.y%512===0&&tile.x>=0&&tile.x<1536&&tile.y>=0&&tile.y<1536,'slice coordinates '+tile.path);expected.add(tile.path);}
+  for(const tile of map.tiles){const r=listed.get(tile.path);check(r&&r.width===512&&r.height===512&&r.x===tile.x&&r.y===tile.y&&tile.w===512&&tile.h===512&&tile.x%512===0&&tile.y%512===0&&tile.x>=0&&tile.x<map.width&&tile.y>=0&&tile.y<map.height,'slice coordinates '+tile.path);expected.add(tile.path);}
  }
- check(expected.size===listed.size&&expected.size===10,'asset index count');
+ check(expected.size===listed.size&&expected.size===ACADEMY_MAPS.reduce((n,m)=>n+1+(m.width/512)*(m.height/512),0),'asset index count');
  for(const rel of expected){
   const row=listed.get(rel);check(/^assets\/academies\/01\/maps\/[A-Za-z0-9_-]+\.webp$/.test(rel)&&track.has(rel),'safe tracked path '+rel);
   const b=await readFile(path.join(ROOT,rel));check(b.length===row.bytes&&createHash('sha256').update(b).digest('hex')===row.sha256,'asset digest '+rel);
   const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);bytes+=b.length;
  }
  await put('assets/academies/index.json',academyIndex);
- academyMapReleaseSummary={count:1,academyNumbers:['01'],images:expected.size,bytes,scope:'數學學院正式美術試做、隔離地圖入口；非正式傳送或任務'};
+ academyMapReleaseSummary={count:1,academyNumbers:['01'],maps:ACADEMY_MAPS.map(m=>({academy:m.academy,width:m.width,height:m.height,tiles:m.tiles.length})),images:expected.size,bytes,scope:'數學學院正式美術試做、隔離地圖入口；非正式傳送或任務'};
 }
 // Panorama assets are related derivatives, not replacements of the 120 original
 // backgrounds or independent formal gallery artwork. Pin their source bytes.

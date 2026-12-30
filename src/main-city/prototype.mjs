@@ -41,6 +41,10 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  const returning=consumeCityReturn();
  let config=normalizeConfig(current?.config||{gender:legacy?.config?.gender}), map=returning?MAPS[0]:(WORKSHOP_MAPS.find(m=>m.id===current?.mapId)||MAPS[0]);
  const positions={...(current?.positions||{})};if(current?.mapId&&current.position)positions[current.mapId]=current.position;
+ // A replaced map may retain its ID but not coordinate meaning; reset only
+ // stale academy positions, keeping the main city and other settings intact.
+ const mapRevisions={...(current?.mapRevisions||{})};
+ for(const m of WORKSHOP_MAPS)if(m.revision&&mapRevisions[m.id]!==m.revision){delete positions[m.id];mapRevisions[m.id]=m.revision;}
  config.mapId=map.id;
  const doorAllowed=id=>map.kind==='academy'?map.doors.some(d=>d.id===id):canEnterCityHall(id);
  const assetURL=path=>new URL(path.replace(/^\//,''),/^(assets\/main-city\/|assets\/academies\/)/.test(path)?repoBase:assetBase).href;
@@ -56,7 +60,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  for(const k of ['density','time','weather','autoDay','autoWeather'])env.set(k,config[k]);
  audio.setSelection(config.bgmMode);audio.setPrefs(prefs);void audio.prepare();
  const tiles=new ImageCache(assetURL,10),sprites=new SpriteBank(assetURL);
- function save(force=false){const now=performance.now();if(!force&&now-saveAt<1000)return;saveAt=now;positions[map.id]=movement.snapshot();try{localStorage.setItem(STORAGE,JSON.stringify({mapId:map.id,position:positions[map.id],positions,config:{...config,time:env.config.time,weather:env.config.weather,immersive:false}}))}catch{}}
+ function save(force=false){const now=performance.now();if(!force&&now-saveAt<1000)return;saveAt=now;positions[map.id]=movement.snapshot();try{localStorage.setItem(STORAGE,JSON.stringify({mapId:map.id,position:positions[map.id],positions,mapRevisions,config:{...config,time:env.config.time,weather:env.config.weather,immersive:false}}))}catch{}}
  async function switchGender(v){
   if(!CHARACTERS[v]||disposed)return;
   const token=++spriteToken;pendingGender=v;updateUI();
