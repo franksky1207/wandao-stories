@@ -4,12 +4,11 @@ import {createSphereCanvasView} from '../panorama/sphere-view.mjs';
 import {createAppearanceStore,createDisplayImageCache,filterAppearanceRows} from './appearance.mjs';
 import {OFFICIAL_CONTESTS} from '../contest/authority.mjs';
 import {normalizeContestIndex,findBackground} from '../contest/presentation.mjs';
-import {cityStoryStatus,canEnterCityHall} from '../story/city-bridge.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 const button=(text,fn)=>{const n=el('button','city-btn',text);n.type='button';n.addEventListener('click',fn);return n};
 export const GROUPS={
- activity:{title:'活動總廳',symbol:'✦',desc:'每週正式活動須由玩家確認；踏入總廳不會開週。',items:[
- ['開始下一週','週日自由活動','先選活動，再正式確認。','week']]},
+ activity:{title:'活動總廳',symbol:'✦',desc:'新版活動各有獨立現實時間額度；正式流程尚待接線。',items:[
+ ['活動總覽','現實時間活動','查閱隔離試玩入口。','week']]},
  workshop:{title:'工坊',symbol:'⚒',desc:'查看既有工坊與裝備資訊，不進行正式耗料或交易。',items:[
  ['製作裝備','武器／防具／飾品','依合法技能階級及所需材料。','craft'],
  ['洗煉','詞綴與鎖定','保留既有交易及待選責任。','wash'],
@@ -17,19 +16,19 @@ export const GROUPS={
  ['材料清冊','11種材料','顯示持有及產量；不在主城採集。','materials']]},
  battle:{title:'校外門',symbol:'⚔',desc:'示意玩家尚未習得具傷害能力的主動技能。',items:[
  ['校外挑戰','第1／200關｜尚未開放','須習得至少一個具傷害能力主動技能。失敗免費重試。','battle']]},
- contest:{title:'競賽館',symbol:'♜',desc:'當屆競賽、既有參賽資格及獎盃。',items:[
- ['本週競賽','第1週・尚未參加','須達正式海選門檻，每屆一次。','contest'],
+ contest:{title:'競賽館',symbol:'♜',desc:'每日各項競賽、參賽資格及獎盃。',items:[
+ ['每日競賽','每日13項','新版數值與正式接線尚待完成。','contest'],
  ['榮譽獎盃','最近獎盃／累計','只投影既有正式比賽結果。','trophy']]},
  shop:{title:'外觀商店',symbol:'♧',desc:'展示正式素材及研究定價；本階段不交易。',items:[
  ['購買住宅','40棟付費住宅','住宅無購買前置；購買不等於切換住宅。','residence'],
  ['購買造型','120款造型','一般及高階造型購入條件沿用既有規格。','outfit']]},
- library:{title:'資料館',symbol:'▤',desc:'閱讀、圖鑑及週日故事回顧；不由資料館啟動正式新故事或研習。',items:[
+ library:{title:'資料館',symbol:'▤',desc:'閱讀、圖鑑及能力總覽；正式任務與回顧待接線。',items:[
  ['個人能力','技能、道具及門檻','依正式取得狀態顯示。','abilities'],
- ['研習總覽','十項研習資訊','讀取既有養成，不影響週次。','study'],
+ ['研習總覽','十項研習資訊','讀取既有研習養成。','study'],
  ['學院一覽','40院資料','合法可見資訊，不揭露劇透。','academies'],
- ['故事一覽','120條故事','僅查閱既有解鎖與進度。','stories'],
- ['學院場景圖鑑','40院・120景','首次正式故事造訪永久解鎖；故事週暫停及週日免費環視。','scenes'],
- ['故事回顧','週日・已通關40關的故事','從第1關開始，每關可遊玩或跳過；不影響正式進度或收益。','replay'],
+ ['任務總覽','120條能力路線','480個能力取得目標；正式接線待施工。','stories'],
+ ['學院場景圖鑑','40院・120景','首次正式造訪永久解鎖；免費環視。','scenes'],
+ ['任務回顧','正式收錄規格待設計','既有紀事錄與劇情原型保留。','replay'],
  ['紀事錄','已解鎖篇章','未知內容不以提示暴露。','chronicle']]},
  arcade:{title:'遊藝館',symbol:'◇',desc:'第一次正式進入挑戰即永久解鎖；測試資料不影響正式通關。',items:[
  ['挑戰遊戲','首次正式進入的具體挑戰','自由進入、離開、重玩，不重得故事資源。','arcade']]},
@@ -41,9 +40,9 @@ export function createCityUI(container,cb={}){
  container.replaceChildren();
  const shell=el('section','city-ui'), stage=el('div','city-stage'), canvas=el('canvas','city-canvas');
  canvas.tabIndex=0;canvas.setAttribute('aria-label','主城可行走畫面，輕點尋路、按住滑動移動');
- let state={},mapOpen=false,currentFeature=null,selectedGroupItem=null,disposed=false,fixturePhase=cityStoryStatus().isStoryWeek?'paused':'sunday',reader=null;
+ let state={},mapOpen=false,currentFeature=null,selectedGroupItem=null,disposed=false,reader=null;
  const ch=(key,value)=>cb.onChange?.(key,value);
- const doorAllowed=id=>state.map?.kind==='academy'?state.map.doors.some(d=>d.id===id):canEnterCityHall(id);
+ const doorAllowed=id=>Boolean(state.map?.doors.some(d=>d.id===id));
  const picker=el('label','city-map-picker'),mapSelect=el('select','city-map-select');
  mapSelect.setAttribute('aria-label','選擇試玩地圖');mapSelect.dataset.cityControl='mapId';
  mapSelect.addEventListener('change',()=>cb.onMapSwitch?.(mapSelect.value));
@@ -61,7 +60,7 @@ export function createCityUI(container,cb={}){
  const audioUnlock=button('點一下開啟音樂',()=>{});audioUnlock.classList.add('city-audio-unlock');
  actions.append(mapBtn,statBtn,menuBtn,immerse);
  const stats=el('aside','city-flyout city-stats');stats.hidden=true;
- const weekStatus=el('p','','目前：自由活動 ・ 第1週');
+ const weekStatus=el('p','','目前：自由探索・隔離測試');
  stats.append(el('strong','','角色資訊｜測試資料'),weekStatus,el('p','','十項研習／材料／金錢摘要由既有結果投影，主城走動不改變任何數值。'));
  const statDetail=el('p','city-note','選擇欄位查看隔離資料。');for(const [s,txt] of [['金錢','測試金錢：未接正式存檔。'],['研習數值','十項均為唯讀示意。'],['材料清冊','11種材料均為唯讀示意。']])stats.append(button(s,()=>{statDetail.textContent=txt}));stats.append(button('設定',()=>{stats.hidden=true;shell.classList.remove('city-immersive');ch('immersive',false);controls.open=true;controls.scrollIntoView({block:'nearest'})}),statDetail);
  const quick=el('aside','city-flyout city-quick');quick.hidden=true;
@@ -69,7 +68,7 @@ export function createCityUI(container,cb={}){
  const quickList=el('div','city-quick-list');quick.append(quickList);
  const idleHint='輕點地面尋路 ・ 按住滑動自由移動 ・ 點建築圖示前往';
  const hint=el('p','city-hint',idleHint);hint.setAttribute('aria-live','polite');
- const showHallClosed=()=>{hint.textContent='故事週暫停中，校外對戰及競賽館限週日開放。'};
+ const showHallClosed=()=>{hint.textContent='此入口目前不可用。'};
  const guidance=el('div','city-bottom'); guidance.append(hint,audioUnlock,nearBtn);
  const controls=el('details','city-controls');controls.open=globalThis.matchMedia?.('(min-width:981px)').matches??false;
  controls.append(el('summary','','試玩設定、音量與診斷'));
@@ -92,11 +91,8 @@ export function createCityUI(container,cb={}){
  }
  const reset=button('重置測試位置',()=>cb.onReset?.());
  const isolatedTools=el('details','city-test-tools');isolatedTools.append(el('summary','','隔離開發工具（非正式入口）'));
- const phase=el('select','city-test-select');phase.setAttribute('aria-label','測試週狀態');
- for(const [v,t] of [['sunday','週日自由活動'],['paused','故事週暫停']]){const o=el('option','',t);o.value=v;phase.append(o)}
- phase.addEventListener('change',()=>{if(cityStoryStatus().active)return;fixturePhase=phase.value;if(['activity','library'].includes(currentFeature))renderPage(selectedGroupItem)});
- const testLinks=el('div','city-test-links');for(const [t,href] of [['問答／挑戰關試玩','#interaction'],['劇情關試玩','#panorama'],['第10批共用故事整合','#story'],['戰鬥測試中心','#battle'],['競賽試玩','#contest']]){const a=el('a','city-btn',t);a.href=href;testLinks.append(a)}
- const fixturePhaseLabel=el('label','','活動總廳狀態示意');isolatedTools.append(fixturePhaseLabel,phase,testLinks);
+ const testLinks=el('div','city-test-links');for(const [t,href] of [['問答／挑戰／劇情試玩','#interaction'],['研習系統試玩','#study'],['環景試玩','#panorama'],['戰鬥測試中心','#battle'],['競賽試玩','#contest']]){const a=el('a','city-btn',t);a.href=href;testLinks.append(a)}
+ isolatedTools.append(testLinks);
  controlsContent.append(fields,metrics,reset,isolatedTools,el('p','city-note','主城設定已裁決收斂。保留曲目試聽與日夜、天氣測試；正式BGM曲目及週期仍待後續裁決。'));controls.append(controlsContent);
  const mapPanel=el('div','city-overlay city-map-overlay');mapPanel.hidden=true;mapPanel.setAttribute('role','dialog');mapPanel.setAttribute('aria-modal','true');mapPanel.setAttribute('aria-label','完整地圖');
  const mapCard=el('div','city-dialog'),mapHeader=el('header','city-dialog-header'),mapBody=el('div','city-map-body'),mapImage=el('img','city-map-image'),marker=el('span','city-map-player','●'),mapDoors=el('div','city-map-doors'),mapLegend=el('div','city-map-legend'),mapExplain=el('p','city-note');
@@ -134,7 +130,7 @@ export function createCityUI(container,cb={}){
   if(homeMode==='sphere')void homeSphere.show();else homePanoStatus.textContent='正式原始場景';
  }
  const gender=()=>state.config?.gender??'male';
- const fixtureWeek=1,fixtureContest=OFFICIAL_CONTESTS[(fixtureWeek-1)%OFFICIAL_CONTESTS.length];
+ const fixtureContest=OFFICIAL_CONTESTS[0];
  const group=()=>GROUPS[currentFeature]??null;
  function setGenderButtons(){
   genderSwitch.hidden=!(currentFeature==='shop'&&selectedGroupItem===1);genderSwitch.firstChild.textContent='造型性別試看（正式變更40,000金錢）';
@@ -183,11 +179,11 @@ export function createCityUI(container,cb={}){
  function displayScene(){
   if(currentFeature==='residence'||(currentFeature==='shop'&&selectedGroupItem!==null)){displayHome();return}
   if(currentFeature==='contest'&&selectedGroupItem===0){
-   const token=++sceneGeneration;sceneLoad.hidden=false;sceneLoad.textContent='載入當週競賽場景…';
+   const token=++sceneGeneration;sceneLoad.hidden=false;sceneLoad.textContent='載入競賽示意場景…';
    contestBackground().then(bg=>{
     if(disposed||token!==sceneGeneration||currentFeature!=='contest'||selectedGroupItem!==0)return;
-    if(!bg?.path)throw Error('當週競賽背景未索引');
-    displayHall(bg.path,'第'+fixtureWeek+'週 · '+fixtureContest.name+'（競賽專屬背景）');
+    if(!bg?.path)throw Error('競賽背景未索引');
+    displayHall(bg.path,'競賽示例 · '+fixtureContest.name+'（競賽專屬背景）');
    }).catch(e=>sceneError(e,token));return;
   }
   displayHall('assets/main-city/halls/'+currentFeature+'.webp',group().title);
@@ -260,14 +256,14 @@ export function createCityUI(container,cb={}){
  function renderPage(i){
   const g=group();if(!g)return;reader?.dispose();reader=null;const pageGeneration=++appearanceGeneration;selectedGroupItem=i;feature.dataset.cityPage=i===null?'hall':String(i);
   const kind=i===null?'hall':g.items[i][3],book=kind==='chronicle',scene=i===null||['residence','outfit','contest','scenes'].includes(kind);
-  feature.dataset.layout=book?'book':scene?'scene':'content';featureTitle.textContent=i===null?g.title:kind==='week'&&fixturePhase==='paused'?'繼續故事':g.items[i][0];
+  feature.dataset.layout=book?'book':scene?'scene':'content';featureTitle.textContent=i===null?g.title:g.items[i][0];
   featureDesc.hidden=i!==null;featureDesc.textContent=g.desc;setGenderButtons();backHallBtn.hidden=i===null;tabs.hidden=i!==null;detail.hidden=i===null;
   scenePane.hidden=!scene;if(!scene)clearScene();
   tabs.replaceChildren();detail.replaceChildren();
   if(i===null){
    tabs.dataset.entryCount=String(g.items.length);
-   g.items.forEach(([label,status,description,asset],j)=>{const title=asset==='week'&&fixturePhase==='paused'?'繼續故事':label;const b=button('',()=>{renderPage(j);backHallBtn.focus({preventScroll:true})});if(asset==='replay'&&cityStoryStatus().isStoryWeek){b.disabled=true;b.title='故事回顧僅週日開放';b.setAttribute('aria-label',label+'（週日開放）')}b.classList.add('city-feature-entry');b.dataset.entryId=asset;const im=el('img','city-entry-art');im.alt='';im.decoding='async';im.src=resolveAsset('assets/main-city/ui/entry/'+asset+'.webp');b.append(im,el('span','city-entry-label',title+(b.disabled?'（週日開放）':'')));tabs.append(b)});
-   if(currentFeature==='contest'){const info=el('p','city-contest-week','第'+fixtureWeek+'週 · '+fixtureContest.name+'｜'+fixtureContest.axes.join('、'));tabs.prepend(info)}
+   g.items.forEach(([label,status,description,asset],j)=>{const title=label;const b=button('',()=>{renderPage(j);backHallBtn.focus({preventScroll:true})});b.classList.add('city-feature-entry');b.dataset.entryId=asset;const im=el('img','city-entry-art');im.alt='';im.decoding='async';im.src=resolveAsset('assets/main-city/ui/entry/'+asset+'.webp');b.append(im,el('span','city-entry-label',title));tabs.append(b)});
+   if(currentFeature==='contest'){const info=el('p','city-contest-week','競賽示例 · '+fixtureContest.name+'｜'+fixtureContest.axes.join('、'));tabs.prepend(info)}
    displayScene();return;
   }
   if(book){reader=createChronicleReader({container:detail,assetURL:resolveAsset});return}
@@ -278,7 +274,7 @@ export function createCityUI(container,cb={}){
    return;
   }
   if(scene&&kind!=='scenes')displayScene();else if(kind==='scenes')clearScene();
-  renderCityFixture({host:detail,kind,phase:fixturePhase,assetURL:resolveAsset,contest:fixtureContest,displayScene:(row)=>{displayHall(row.path,row.name,row)},isCurrent:()=>!disposed&&appearanceGeneration===pageGeneration&&group()===g&&selectedGroupItem===i});
+  renderCityFixture({host:detail,kind,assetURL:resolveAsset,contest:fixtureContest,displayScene:(row)=>{displayHall(row.path,row.name,row)},isCurrent:()=>!disposed&&appearanceGeneration===pageGeneration&&group()===g&&selectedGroupItem===i});
  }
 
  function openReviewPage(){if(currentFeature==='library'){const i=group().items.findIndex(row=>row[3]==='replay');if(i>=0)renderPage(i)}}
@@ -291,9 +287,6 @@ export function createCityUI(container,cb={}){
   if(disposed)return;const previousGender=state.config?.gender;state={...state,...next};const {map,position,near,metrics:m={},prefs={},config:c={}}=state;
   if(state.maps&&mapSelect.options.length!==state.maps.length){mapSelect.replaceChildren();for(const candidate of state.maps){const o=el('option','',candidate.kind==='academy'?'學院地圖｜'+candidate.label:'主城');o.value=candidate.id;mapSelect.append(o)}}
   if(map){mapSelect.value=map.id;mapSelect.disabled=Boolean(state.feature);const academy=map.kind==='academy';statBtn.hidden=academy;isolatedTools.hidden=academy;menuBtn.hidden=academy;eyebrow.textContent=academy?'萬道學園 ・ 學院探索':'萬道學園 ・ 正式萬道廣場';}
-  const story=cityStoryStatus(),ss=story.snapshot;
-  if(story.active){fixturePhase=story.isStoryWeek?'paused':'sunday';phase.disabled=true;phase.value=fixturePhase;fixturePhaseLabel.textContent='第10批隔離故事進度（實際狀態，不可手動覆寫）';badge.textContent=story.isStoryWeek?'故事週暫停':'週日自由活動';weekStatus.textContent=story.isStoryWeek?`第${ss.week}週・週${'一二三四五六'[ss.day-1]??''} ｜本日 ${ss.daySuccesses}/5，本週 ${ss.weekSuccesses}/30`:`目前：週日自由活動 ・ 第${ss.week}週`; }
-  else{phase.disabled=false;fixturePhaseLabel.textContent='活動總廳狀態示意'}
   audioUnlock.hidden=Boolean(prefs.muted||Number(prefs.music)===0||!state.audio?.needsUnlock);
   const all={...c,...prefs};for(const [k,n] of Object.entries(refs)){if(k.endsWith('Out'))continue;let v=all[k];if(v==null)continue;if(k==='weather'&&v==='cloudy')v='cloud';if(n.type==='checkbox')n.checked=Boolean(v);else if(document.activeElement!==n&&n.value!==String(v))n.value=String(v);if(refs[k+'Out'])refs[k+'Out'].value=String(v)+'%';}
   if(map){name.textContent=map.label??map.id;const imageURL=state.mapImageURL??(cb.assetURL?cb.assetURL(map.background):map.background);const mk=map.id+'|'+imageURL;
@@ -304,8 +297,8 @@ export function createCityUI(container,cb={}){
    if(position){marker.style.left=position.x/map.width*100+'%';marker.style.top=position.y/map.height*100+'%'}
    if(map.id!==renderedQuick){renderedQuick=map.id;quick.hidden=true;menuBtn.setAttribute('aria-expanded','false');quickList.replaceChildren();quickHeading.textContent='自動尋路';for(const d of map.kind==='academy'?[]:map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id)+' · 前往';const b=button(text,()=>clickDoor(d.id,'route'));b.dataset.doorId=d.id;b.dataset.openLabel=text;quickList.append(b)}}
   }
-  for(const b of [...mapDoors.querySelectorAll('button[data-door-id]'),...mapLegend.querySelectorAll('button[data-door-id]'),...quickList.querySelectorAll('button[data-door-id]')]){const allowed=doorAllowed(b.dataset.doorId);b.disabled=!allowed;const label=b.dataset.openLabel+(allowed?'':'（週日開放）');if(b.textContent!==label)b.textContent=label;b.title=allowed?'':'故事週暫停期間不開放'}
-  nearBtn.hidden=!near||Boolean(currentFeature);nearBtn.disabled=!!near&&!doorAllowed(near.id);if(near)nearBtn.textContent=nearBtn.disabled?(near.label??GROUPS[near.id]?.title??near.id)+'（週日開放）':'進入 '+(near.label??GROUPS[near.id]?.title??near.id);
+  for(const b of [...mapDoors.querySelectorAll('button[data-door-id]'),...mapLegend.querySelectorAll('button[data-door-id]'),...quickList.querySelectorAll('button[data-door-id]')]){const allowed=doorAllowed(b.dataset.doorId);b.disabled=!allowed;const label=b.dataset.openLabel;if(b.textContent!==label)b.textContent=label;b.title=allowed?'':'目前不可用'}
+  nearBtn.hidden=!near||Boolean(currentFeature);nearBtn.disabled=!!near&&!doorAllowed(near.id);if(near)nearBtn.textContent=nearBtn.disabled?(near.label??GROUPS[near.id]?.title??near.id)+'（目前不可用）':'進入 '+(near.label??GROUPS[near.id]?.title??near.id);
   const im=Boolean(c.immersive);shell.classList.toggle('city-immersive',im);immerse.textContent=im?'退出沉浸':'沉浸試玩';if(im)controls.open=false;
   const tokens=[];const fps=m.fps??(m.p50>0?1000/m.p50:null),distance=m.distance??m.travel;if(Number.isFinite(fps))tokens.push(Math.round(fps)+' FPS');if(Number.isFinite(distance))tokens.push('移動 '+distance.toFixed(0)+' u');if(Number.isFinite(m.elapsed))tokens.push('行走 '+m.elapsed.toFixed(1)+' s');if(Number.isFinite(m.p95))tokens.push('P95 '+m.p95.toFixed(1)+' ms');if(Number.isFinite(m.tiles))tokens.push('切片 '+m.tiles);if(position)tokens.push('位置 '+Math.round(position.x)+', '+Math.round(position.y));metrics.textContent=tokens.join(' ・ ')||'等待場景載入';
   if('feature' in next){const id=typeof next.feature==='string'?next.feature:next.feature?.id;if(id&&id!==currentFeature)showFeature(next.feature);else if(!id&&currentFeature)hideFeature()}

@@ -3,7 +3,7 @@
 const PAGE_SIZE=24;
 const genderLabel={male:'男',female:'女'};
 const byKindGroup={
-  'academy-map':'學院與住宅','city-map':'主城','city-hall':'主城','city-hall-panorama':'主城','city-entry-ui':'主城','city-reader-ui':'主城','city-character':'主城',scene:'學院與住宅','scene-panorama':'學院與住宅',npc:'學院與住宅',residence:'學院與住宅','residence-panorama':'學院與住宅',player:'玩家造型',outfit:'玩家造型',
+  'study-animation':'研習動畫','study-prop':'研習動畫','academy-map':'學院與住宅','city-map':'主城','city-hall':'主城','city-hall-panorama':'主城','city-entry-ui':'主城','city-reader-ui':'主城','city-character':'主城',scene:'學院與住宅','scene-panorama':'學院與住宅',npc:'學院與住宅',residence:'學院與住宅','residence-panorama':'學院與住宅',player:'玩家造型',outfit:'玩家造型',
   'skill-icon':'技能／道具／獎盃','item-icon':'技能／道具／獎盃','trophy-icon':'技能／道具／獎盃',
   'battle-player':'校外對戰','battle-enemy':'校外對戰','battle-boss':'校外對戰','battle-background':'校外對戰','battle-effect':'校外對戰'
 };
@@ -28,7 +28,7 @@ export async function createGallery({container,repoBase,assetBase,releaseInfo}){
   function discardImages(el){for(const image of el.querySelectorAll('img')){image.removeAttribute('src');image.onload=image.onerror=null}}
   const toolbar=node('div','gallery-toolbar');
   const category=selectField('素材分類'),academy=selectField('學院'),gender=selectField('性別'),pose=selectField('姿勢'),contest=selectField('競賽'),searchLabel=node('label','gallery-field gallery-search'),search=node('input');search.type='search';search.placeholder='名稱、編號、關鍵字';search.autocomplete='off';search.setAttribute('aria-label','搜尋素材');searchLabel.append(node('span','','搜尋'),search);
-  const groupOrder=['學院與住宅','玩家造型','技能／道具／獎盃','校外對戰','校內競賽'];
+  const groupOrder=['學院與住宅','玩家造型','技能／道具／獎盃','校外對戰','校內競賽','研習動畫'];
   const groupOf=r=>byKindGroup[r.kind]||(r.kind.startsWith('contest-')?'校內競賽':'其他');
   const groupTabs=node('div','gallery-group-tabs');groupTabs.setAttribute('aria-label','美術分類群組');
   const groupCounts=new Map();for(const r of rows)groupCounts.set(groupOf(r),(groupCounts.get(groupOf(r))||0)+1);

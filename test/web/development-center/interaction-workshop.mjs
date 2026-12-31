@@ -34,7 +34,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase,is
    const p=pref.get();audio=createAudioEngine({ownerId:'interaction-workshop',musicIndex:{tracks:[]},soundIndex,assetURL,
     settings:{musicVolume:p.music/100,sfxVolume:p.sfx/100,muted:p.muted}});
  }).catch(e=>{if(!disposed)audioStatus.textContent='音訊索引未載入；操作判定不受影響。'});
- const title=element('div','iw-title');title.append(element('h1','','關卡玩法工作室'),element('p','iw-sub',`用遊戲解題，不用猜規則｜${verified.coreCount}款挑戰、${verified.implementedVersions}個正式版本可玩`));
+ const title=element('div','iw-title');title.append(element('h1','','任務玩法工作室'),element('p','iw-sub',`用遊戲解題，不用猜規則｜${verified.coreCount}款挑戰、${verified.implementedVersions}個正式版本可玩`));
  const tabs=element('div','iw-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','關卡類型');
  const tabButtons={};
  for(const [key,value] of Object.entries(kinds)){const b=element('button','iw-tab',value.mark+' '+value.label);b.type='button';b.setAttribute('role','tab');b.dataset.kind=key;b.onclick=()=>{if(key!==kind){select(key);if(innerWidth<860&&(key==='challenge'))picker.scrollIntoView({block:'start',behavior:'instant'});}};tabs.append(b);tabButtons[key]=b;}
