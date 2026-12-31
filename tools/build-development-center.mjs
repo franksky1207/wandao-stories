@@ -180,6 +180,7 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
   const category=key.startsWith('battle-')?key.slice(7):key;
   assert(music.pools[key]?.length===count&&music.pools[key].every(id=>music.tracks.some(t=>t.id===id&&t.category===category)),'music pool category/count mismatch '+key);
  }
+ assert(JSON.stringify(music.usagePools?.study)===JSON.stringify(['bgm-contest-light-03','bgm-contest-light-02'])&&music.usagePools.study.every(id=>music.pools['contest-light'].includes(id)),'study pool must reference exactly the two approved existing contest tracks');
  assert(music.tracks.filter(t=>t.category.startsWith('contest-')).every(t=>t.playback.loop.path.startsWith('assets/music/contest/')&&manifestByPath.has(t.playback.loop.path)),'contest formal BGM missing path/manifest');
  for(const t of music.tracks){assert(t.playback?.loop?.path,'music loop missing '+t.id);for(const k of ['intro','loop'])if(t.playback[k])register(t.playback[k],'bgm');}
  assert(sfx.sounds.length===123&&new Set(sfx.sounds.map(s=>s.id)).size===123,'formal 123 sounds unique');

@@ -192,9 +192,28 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
   const isWin=['win','victory'].includes(result),isLoss=['lose','loss','defeat'].includes(result);if(!isWin&&!isLoss||settled)return Promise.resolve(false);settled=true;battleActive=false;battleSuspended=false;movementLast.clear();epoch++;currentLoader?.abort();currentLoader=null;terminateFading();clearVoices();const fade=.12;if(ctx&&nodes.length){const t=ctx.currentTime;musicGain.gain.cancelScheduledValues(t);musicGain.gain.setTargetAtTime(0,t,.022);for(const n of nodes){fading.push(n);n.onended=()=>{fading=fading.filter(x=>x!==n);try{n.disconnect()}catch{}};try{n.stop(t+fade)}catch{}}nodes=[]}
   track=null;parts=null;elapsed=0;paused=true;seen.clear();const finished=playEffect(isWin?'G04':'G05',{priority:0});emit();return finished;
  }
- function getStatus(){return {trackId:track?.id??null,playing:!paused&&!!track,paused,muted,musicVolume,sfxVolume,position:position(),duration:track?.durationSeconds??0,unlocked:!locked&&ctx?.state==='running',activeVoices:voices.size,speed,loop,lastError,audioRuntime:runtime.getStatus(),metrics:{...metrics,...lease.getStatus(),routeCache:routeResolver.getStats(),ducking:!!ctx&&ctx.currentTime<duckUntil}}}
+ function getStatus(){return {trackId:track?.id??null,playing:!paused&&!!track,paused,muted,musicVolume,sfxVolume,position:position(),duration:track?.durationSeconds??0,unlocked:!locked&&ctx?.state==='running',activeVoices:voices.size,musicSources:nodes.length,speed,loop,lastError,audioRuntime:runtime.getStatus(),metrics:{...metrics,...lease.getStatus(),routeCache:routeResolver.getStats(),ducking:!!ctx&&ctx.currentTime<duckUntil}}}
  function subscribe(cb){subscribers.add(cb);return()=>subscribers.delete(cb)}
  function clearCache(){lease.clearCache();metrics.cacheBytes=0}
- async function dispose(){if(disposed)return;stop();disposed=true;clearCache();subscribers.clear();for(const n of [musicGain,duckGain,sfxGain,settlementGain,master,limiter])try{n?.disconnect()}catch{};await lease.release();ctx=null;master=musicGain=duckGain=sfxGain=settlementGain=limiter=null;locked=true}
+ let disposeTask=null;
+ function dispose({fadeSeconds=0}={}){
+  if(disposeTask)return disposeTask;
+  if(disposed)return Promise.resolve();
+  // Existing callers keep immediate disposal. A departing study route may
+  // request a short bounded fade; the router awaits it before mounting audio peers.
+  disposed=true;
+  disposeTask=(async()=>{
+   const fade=clamp(fadeSeconds,0,.25);
+   if(fade>0&&ctx?.state==='running'&&!paused&&!muted&&nodes.length&&master){
+    epoch++;currentLoader?.abort();currentLoader=null;clearVoices();terminateFading();
+    try{
+     const t=ctx.currentTime,p=master.gain;p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(0,t+fade);
+     for(const n of nodes){n.onended=null;n.stop(t+fade)}
+     await new Promise(resolve=>setTimeout(resolve,Math.ceil(fade*1000)+20));
+    }catch{} // a closed/suspended context still proceeds to the unconditional release
+   }
+   stop();clearCache();subscribers.clear();for(const n of [musicGain,duckGain,sfxGain,settlementGain,master,limiter])try{n?.disconnect()}catch{};await lease.release();ctx=null;master=musicGain=duckGain=sfxGain=settlementGain=limiter=null;locked=true;
+  })();return disposeTask;
+ }
  return {unlock,playTrack,playEffect,beginBattle,handleEvent,handleCommittedEvent:handleEvent,handleMovement,finishBattle,pause,resume,seek,stop,setMusicVolume,setSfxVolume,setMuted,setSpeed,getStatus,subscribe,clearCache,dispose};
 }

@@ -109,7 +109,7 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   const selection={academy:current.id,gender:gender.value,count:Number(count.value),mode:mode.value,axes:[...current.axes]};void audio?.unlock();
   try{const b=await lock(()=>{if(disposed||!isCurrent())return null;const s=beginStudy(state(),selection);persistStudy(localStorage,s);return s});if(!disposed&&b?.pending)launch()}catch(e){result.textContent=e.message;}finally{beginning=false;if(!disposed)refresh()}
  }
- const visibility=()=>{stop();if(document.hidden)audio?.pause();else if(playing&&!disposed)raf=requestAnimationFrame(tick)};document.addEventListener('visibilitychange',visibility);
+ const visibility=()=>{stop();if(document.hidden)audio?.pause();else if(!disposed){if(audio){void audio.resume();void audio.unlock();}if(playing)raf=requestAnimationFrame(tick)}};document.addEventListener('visibilitychange',visibility);
  const storageChanged=e=>{if(e.key!==STUDY_TEST_KEY||disposed)return;const p=state().pending;if(!p){if(modal.open)modal.close();if(playing){stop();playing=false;batch=null;result.textContent='研習成果已於另一視窗完成結算。';draw()}}else if(!playing&&!modal.open){academy.value=p.academy;gender.value=p.gender;count.value=String(p.results.length);void loadScene();modal.showModal()}refresh()};
  window.addEventListener('storage',storageChanged);
  academy.onchange=gender.onchange=()=>{if(!state().pending)void loadScene()};count.onchange=refresh;start.onclick=begin;
@@ -117,7 +117,18 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
  resume.onclick=async()=>{resume.disabled=true;void audio?.unlock();if(!loaded)await loadScene();if(loaded&&!disposed){modal.close();launch()}else resume.disabled=false};
  const p=state().pending;if(p){academy.value=p.academy;gender.value=p.gender;count.value=String(p.results.length);modal.showModal()}
  const timer=setInterval(refresh,1000);
- void fetch(new URL('assets/sound-effects/sound-index.json',repoBase),{signal:abort.signal}).then(r=>r.ok?r.json():Promise.reject(Error('音訊索引'))).then(soundIndex=>{if(disposed)return;const cfg=prefs.get();audio=createAudioEngine({ownerId:'study-workshop',musicIndex:{tracks:[]},soundIndex,assetURL:url,settings:{musicVolume:cfg.music/100,sfxVolume:cfg.sfx/100,muted:cfg.muted}})}).catch(()=>{});
+ // The index references existing formal tracks; do not decode or duplicate
+ // both. Queue the one selection before unlock; the page's shared trusted-
+ // gesture manager starts it as soon as the browser permits.
+ const readAudioIndex=path=>fetch(new URL(path,repoBase),{signal:abort.signal}).then(r=>r.ok?r.json():Promise.reject(Error('音訊索引 '+r.status)));
+ void Promise.allSettled([readAudioIndex('assets/music/music-index.json'),readAudioIndex('assets/sound-effects/sound-index.json')]).then(([musicResult,soundResult])=>{
+  if(disposed||!isCurrent())return;
+  const musicIndex=musicResult.status==='fulfilled'?musicResult.value:{tracks:[]};
+  const soundIndex=soundResult.status==='fulfilled'?soundResult.value:{sounds:[]};
+  const cfg=prefs.get();audio=createAudioEngine({ownerId:'study-workshop',musicIndex,soundIndex,assetURL:url,settings:{musicVolume:cfg.music/100,sfxVolume:cfg.sfx/100,muted:cfg.muted}});
+  const pool=musicIndex.usagePools?.study??[];
+  if(pool.length){const id=pool[Math.floor(Math.random()*pool.length)];void audio.playTrack(id,{loop:true});if(document.hidden)audio.pause();}
+ }).catch(()=>{}); // music/index failures never gate the scene or its study results
  void loadScene();
- return {getStats:()=>({academy:current.id,gender:gender.value,loading,playing,elapsed,sceneCount,resources:loadedImages.size,state:state(),audio:audio?.getStatus()}),dispose(){disposed=true;++token;stop();clearInterval(timer);abort.abort();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('storage',storageChanged);if(modal.open)modal.close();void audio?.dispose();clear();shell.remove();document.body.classList.remove('study-batch-locked')}};
+ return {getStats:()=>({academy:current.id,gender:gender.value,loading,playing,elapsed,sceneCount,resources:loadedImages.size,state:state(),audio:audio?.getStatus()}),dispose(){disposed=true;++token;stop();clearInterval(timer);abort.abort();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('storage',storageChanged);if(modal.open)modal.close();const audioCleanup=audio?.dispose({fadeSeconds:.12});clear();shell.remove();document.body.classList.remove('study-batch-locked');return audioCleanup}};
 }

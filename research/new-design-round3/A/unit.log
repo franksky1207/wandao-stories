@@ -1,0 +1,23 @@
+PASS 296 event mappings, pools, N03 scheduling, pause/resume, rate, mute, event guards/dedup, voice limits, duck, settlement, cleanup
+✔ src/audio/audio-engine.test.mjs (91.698571ms)
+PASS: 1–4x isolated settlement rate and forced priority, terminal bus, BGM fade timing, predecode, saturated slots, dedup/late-event, pending decode invalidation, restart, mute, zero volume, stop/dispose
+✔ src/audio/settlement.test.mjs (83.014311ms)
+✔ trusted release recovery retries stuck Safari resume, only one context, ignores synthetic and wrong phase (2.939023ms)
+✔ two owners share decode; abort, stop, gain and dispose do not touch peers; next route reuses context/cache (2.812994ms)
+✔ last consumer cancellation aborts fetch without a stale replay, failed fetch can be retried; shared LRU bounded (3.703379ms)
+✔ owner disposal rejects in-flight effects, no stale source or error, reacquired owner starts normally (1.178225ms)
+✔ formal 16 logical / 17 physical BGM, selected six exactly, manifest and source digests (52.265804ms)
+✔ independent unbiased three-track draw for all existing contest categories (8.023361ms)
+✔ each valid music draw leaves authority receipts, cosmetic seeds and opponent generation untouched (13.439064ms)
+✔ 40 study scenes, fixed identities and three distinct axes (1.032427ms)
+✔ precharge, independent locked rolls, no early credit or reentry (1.568179ms)
+✔ quota capped; stopping timer at full restarts on next spend (0.262192ms)
+✔ all 28 action-to-celebration timelines stay within intended sheet (3.763087ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.659178
