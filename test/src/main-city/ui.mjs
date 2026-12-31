@@ -1,4 +1,3 @@
-import {CITY_TILE_QUALITY} from './tile-quality.mjs';
 import {createChronicleReader} from './chronicle-reader.mjs';
 import {renderCityFixture} from './fixture-pages.mjs';
 import {createSphereCanvasView} from '../panorama/sphere-view.mjs';
@@ -49,10 +48,6 @@ export function createCityUI(container,cb={}){
  mapSelect.setAttribute('aria-label','選擇試玩地圖');mapSelect.dataset.cityControl='mapId';
  mapSelect.addEventListener('change',()=>cb.onMapSwitch?.(mapSelect.value));
  picker.append(el('span','','地圖試玩'),mapSelect);
- const qualityBar=el('section','city-quality-study');qualityBar.hidden=true;qualityBar.setAttribute('aria-label','地圖畫質比較');
- const qualityButtons=el('div','city-quality-buttons'),qualityStatus=el('output','city-quality-status');qualityStatus.setAttribute('aria-live','polite');
- const qualityOptions={};for(const [id,t] of Object.entries(CITY_TILE_QUALITY)){const b=button(t.label,()=>ch('tileQuality',id));b.dataset.quality=id;qualityOptions[id]=b;qualityButtons.append(b)}
- qualityBar.append(el('strong','','地圖畫質比較（研究）'),qualityButtons,qualityStatus);
  const hud=el('div','city-hud'), title=el('div','city-heading'), eyebrow=el('span','city-kicker','萬道學園 ・ 正式萬道廣場'), name=el('strong','city-map-name','主城'), badge=el('span','city-indicator','隔離測試');
  title.append(eyebrow,name);hud.append(title,badge);
  const actions=el('div','city-actions');
@@ -118,7 +113,7 @@ export function createCityUI(container,cb={}){
  featureBack.append(backHallBtn,returnBtn);featureHeader.append(featureTitle,featureBack);
  right.append(featureDesc,genderSwitch,tabs,detail);layout.append(scenePane,right);
  featureCard.append(featureHeader,layout,el('small','city-note','正式場景 ・ 隔離功能測試；不扣資源、不建立正式進度，第5階段正式接線'));feature.append(featureCard);
- stage.append(canvas,hud,actions,stats,quick,guidance,mapPanel,feature);shell.append(picker,qualityBar,stage,controls);container.append(shell);
+ stage.append(canvas,hud,actions,stats,quick,guidance,mapPanel,feature);shell.append(picker,stage,controls);container.append(shell);
  function setMapOpen(value){mapOpen=Boolean(value);mapPanel.hidden=!mapOpen;mapBtn.setAttribute('aria-expanded',String(mapOpen));if(mapOpen){if(state.map){const url=state.mapImageURL??(cb.assetURL?cb.assetURL(state.map.background):state.map.background);if(url)mapImage.src=url;}quick.hidden=true;stats.hidden=true; mapPanel.querySelector('button')?.focus()}else mapBtn.focus()}
  const resolveAsset=p=>cb.assetURL?cb.assetURL(p):'../../'+p;
  const appearance=createAppearanceStore({assetURL:resolveAsset}),images=createDisplayImageCache({assetURL:resolveAsset,limit:6});
@@ -296,7 +291,6 @@ export function createCityUI(container,cb={}){
   if(disposed)return;const previousGender=state.config?.gender;state={...state,...next};const {map,position,near,metrics:m={},prefs={},config:c={}}=state;
   if(state.maps&&mapSelect.options.length!==state.maps.length){mapSelect.replaceChildren();for(const candidate of state.maps){const o=el('option','',candidate.kind==='academy'?'學院地圖｜'+candidate.label:'主城');o.value=candidate.id;mapSelect.append(o)}}
   if(map){mapSelect.value=map.id;mapSelect.disabled=Boolean(state.feature);const academy=map.kind==='academy';statBtn.hidden=academy;isolatedTools.hidden=academy;menuBtn.hidden=academy;eyebrow.textContent=academy?'萬道學園 ・ 學院探索':'萬道學園 ・ 正式萬道廣場';}
-  qualityBar.hidden=map?.id!=='radial'||Boolean(state.feature);const q=state.tileQuality;if(q){for(const [id,b] of Object.entries(qualityOptions))b.setAttribute('aria-pressed',String(id===q.active));const t=CITY_TILE_QUALITY[q.active];const msg=t.label+'｜6片 '+t.bytes.toLocaleString('en-US')+' bytes｜減少 '+(q.reduction*100).toFixed(2)+'%'+(q.pending?'｜載入 '+CITY_TILE_QUALITY[q.pending].label+'…':'')+(q.error?'｜'+q.error:'');if(qualityStatus.textContent!==msg)qualityStatus.textContent=msg;}
   const story=cityStoryStatus(),ss=story.snapshot;
   if(story.active){fixturePhase=story.isStoryWeek?'paused':'sunday';phase.disabled=true;phase.value=fixturePhase;fixturePhaseLabel.textContent='第10批隔離故事進度（實際狀態，不可手動覆寫）';badge.textContent=story.isStoryWeek?'故事週暫停':'週日自由活動';weekStatus.textContent=story.isStoryWeek?`第${ss.week}週・週${'一二三四五六'[ss.day-1]??''} ｜本日 ${ss.daySuccesses}/5，本週 ${ss.weekSuccesses}/30`:`目前：週日自由活動 ・ 第${ss.week}週`; }
   else{phase.disabled=false;fixturePhaseLabel.textContent='活動總廳狀態示意'}

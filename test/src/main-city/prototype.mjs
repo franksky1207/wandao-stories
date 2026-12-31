@@ -1,6 +1,5 @@
 // Isolated city prototype; no player progression or authoritative save integration.
 import {MAPS} from './maps.mjs';
-import {CITY_TILE_QUALITY} from './tile-quality.mjs';
 import {ACADEMY_MAPS} from '../academies/maps.mjs';
 const WORKSHOP_MAPS=[...MAPS,...ACADEMY_MAPS];
 import {CHARACTERS} from './characters.mjs';
@@ -24,10 +23,10 @@ function normalizeConfig(x={}){
  return out;
 }
 class ImageCache {
- constructor(assetURL,limit=24,decode=false){this.assetURL=assetURL;this.decode=decode;this.limit=limit;this.items=new Map();this.token=0;this.errors=[];this.disposed=false;}
+ constructor(assetURL,limit=24){this.assetURL=assetURL;this.limit=limit;this.items=new Map();this.token=0;this.errors=[];this.disposed=false;}
  get(path){if(!path||this.disposed)return null;let rec=this.items.get(path);if(rec){rec.last=performance.now();return rec.loaded?rec.image:null}
   const image=new Image();const token=this.token;rec={image,last:performance.now(),loaded:false,failed:false};this.items.set(path,rec);
-  image.onload=async()=>{if(this.decode&&typeof image.decode==='function'){try{await image.decode()}catch{if(!this.disposed&&token===this.token&&this.items.get(path)===rec){rec.failed=true;this.errors.push(path)}return}}if(!this.disposed&&token===this.token&&this.items.get(path)===rec){rec.loaded=true;image.onload=image.onerror=null;}};
+  image.onload=()=>{if(!this.disposed&&token===this.token&&this.items.get(path)===rec){rec.loaded=true;image.onload=image.onerror=null;}};
   image.onerror=()=>{if(!this.disposed&&token===this.token&&this.items.get(path)===rec){rec.failed=true;this.errors.push(path);image.onload=image.onerror=null;}};
   image.src=this.assetURL(path);return null;
  }
@@ -59,11 +58,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  const env=new CityEnvironment({assetBase,repoBase}),audio=new CityAudio({assetBase,repoBase});
  for(const k of ['density','time','weather','autoDay','autoWeather'])env.set(k,config[k]);
  audio.setSelection(config.bgmMode);audio.setPrefs(prefs);void audio.prepare();
- let tiles=new ImageCache(assetURL,10),quality='lossless',pendingQuality=null,qualityError='',qualitySwitchMs=null;
- const sprites=new SpriteBank(assetURL);
- const clearPendingQuality=()=>{pendingQuality?.cache.dispose();pendingQuality=null};
- function chooseQuality(id){if(map.id!=='radial'||feature||!CITY_TILE_QUALITY[id])return;clearPendingQuality();qualityError='';if(id!==quality)pendingQuality={id,cache:new ImageCache(assetURL,10,true),started:performance.now()};updateUI();render();}
- const qualityStatus=()=>({active:quality,pending:pendingQuality?.id??null,error:qualityError,switchMs:qualitySwitchMs,bytes:CITY_TILE_QUALITY[quality].bytes,reduction:1-CITY_TILE_QUALITY[quality].bytes/CITY_TILE_QUALITY.lossless.bytes});
+ const tiles=new ImageCache(assetURL,10),sprites=new SpriteBank(assetURL);
  function save(force=false){const now=performance.now();if(!force&&now-saveAt<1000)return;saveAt=now;positions[map.id]=movement.snapshot();try{localStorage.setItem(STORAGE,JSON.stringify({mapId:map.id,position:positions[map.id],positions,mapRevisions,config:{...config,time:env.config.time,weather:env.config.weather,immersive:false}}))}catch{}}
  async function switchGender(v){
   if(!CHARACTERS[v]||disposed)return;
@@ -79,12 +74,11 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  function switchMap(id){
   const next=WORKSHOP_MAPS.find(m=>m.id===id);if(!next||next===map||disposed)return false;
   if(feature)leaveFeature();pressedEnd();movement.cancel();positions[map.id]=movement.snapshot();
-  map=next;config={...config,mapId:map.id};movement.setMap(map,positions[map.id]);clearPendingQuality();quality='lossless';qualityError='';qualitySwitchMs=null;tiles.dispose();tiles=new ImageCache(assetURL,10);ready=false;
+  map=next;config={...config,mapId:map.id};movement.setMap(map,positions[map.id]);tiles.clear();ready=false;
   travel=0;travelSeconds=0;centerCamera(true);save(true);render();updateUI();startLoop();return true;
  }
  function set(k,v){if(disposed)return;
   if(k==='mapId'){switchMap(v);return;}
-  if(k==='tileQuality'){chooseQuality(v);return;}
   if(['music','sfx','muted'].includes(k)){prefs=prefsStore.set({[k]:k==='muted'?!!v:Number(v)});audio.setPrefs(prefs);updateUI();return}
   if(k==='gender'){if(v!==config.gender||pendingGender)void switchGender(v);return}
   if(!['time','weather','autoDay','autoWeather','bgmMode','immersive'].includes(k))return;
@@ -109,16 +103,9 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  }
  function centerCamera(snap=false,dt=0){const scale=WORLD_SCALE,w=viewport.width/scale,h=viewport.height/scale;const tx=map.width<w?(map.width-w)/2:clamp(movement.pos.x-w/2,0,map.width-w),ty=map.height<h?(map.height-h)/2:clamp(movement.pos.y-h/2,0,map.height-h);let blend=snap?1:1-Math.exp(-dt/0.075);camera={x:camera.x+(tx-camera.x)*blend,y:camera.y+(ty-camera.y)*blend,scale,width:w,height:h};if(Math.abs(camera.x-tx)>27)camera.x=tx+Math.sign(camera.x-tx)*27;if(Math.abs(camera.y-ty)>27)camera.y=ty+Math.sign(camera.y-ty)*27}
  function drawMap(){const pinned=new Set(),w=camera.width,h=camera.height;let visible=0,loaded=0;
-  let rects=map.id==='radial'?CITY_TILE_QUALITY[quality].tiles:(map.tiles?.length?map.tiles:[{path:map.background,x:0,y:0,w:map.width,h:map.height}]);
+  const rects=map.tiles?.length?map.tiles:[{path:map.background,x:0,y:0,w:map.width,h:map.height}];
   // Visible tiles only, plus a narrow prefetch margin, not the whole decompressed map.
   const intersect=(r,b=0)=>r.x+r.w>=camera.x-b&&r.x<=camera.x+w+b&&r.y+r.h>=camera.y-b&&r.y<=camera.y+h+b;
-  // Decode only the candidate viewport and its ordinary nearby prefetch.
-  // Commit the entire visible set in one render; never mix quality grades.
-  if(pendingQuality&&map.id==='radial'){const p=pendingQuality,rs=CITY_TILE_QUALITY[p.id].tiles,active=rs.filter(r=>intersect(r)),near=rs.filter(r=>!intersect(r)&&intersect(r,100)).slice(0,2);
-   const loaded=[...active,...near].map(r=>p.cache.get(r.path));
-   if(p.cache.errors.length){qualityError='切片載入失敗，保留目前畫質';clearPendingQuality();}
-   else if(active.length&&loaded.every(Boolean)){const old=tiles;tiles=p.cache;quality=p.id;qualitySwitchMs=performance.now()-p.started;pendingQuality=null;rects=rs;old.dispose();}
-  }
   for(const r of rects){if(!intersect(r))continue;visible++;pinned.add(r.path);const image=tiles.get(r.path);if(image){loaded++;const k=camera.scale,d=viewport.dpr,px=v=>Math.round(v*d)/d;const x=px((r.x-camera.x)*k),y=px((r.y-camera.y)*k),right=px((r.x+r.w-camera.x)*k),bottom=px((r.y+r.h-camera.y)*k);ctx.drawImage(image,x,y,right-x,bottom-y)}}
   let next=0;for(const r of rects){if(next>=2||pinned.has(r.path)||!intersect(r,100))continue;pinned.add(r.path);tiles.get(r.path);next++;}
   ready=visible>0&&visible===loaded;tiles.trim(pinned);
@@ -146,8 +133,8 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
   }
   if(!ready||!spriteReady){ctx.fillStyle='rgba(16,27,31,.82)';ctx.fillRect(12,12,146,30);ctx.fillStyle='#f4e7bf';ctx.font='13px system-ui';ctx.fillText((tiles.errors.length||sprites.errors.length)?'素材載入失敗，請重載':(!spriteReady?'載入角色完整影格…':'載入場景圖層…'),22,32)}
  }
- function stats(){const n=frames.length,sort=frames.slice().sort((a,b)=>a-b);return {position:{...movement.pos},direction:movement.direction,moving:movement.moving,path:movement.path.map(p=>({...p})),near:movement.nearDoor(),feature:feature&&{...feature},storyBridge:cityStoryStatus(),config:{...config,...env.config},mapId:map.id,resources:{tiles:tiles.stats(),sprites:sprites.stats()},frames:{samples:n,p50:n?sort[Math.floor(n*.5)]:0,p95:n?sort[Math.min(n-1,Math.floor(n*.95))]:0,long:n?frames.filter(v=>v>50).length/n:0,travel,distance:travel,elapsed:travelSeconds,fps:n?1000/(frames.reduce((a,b)=>a+b,0)/n):0,tiles:tiles.stats().loaded},audio:audio.getStatus?.(),paused:!!feature||hidden,viewport:{...viewport},camera:{...camera},doors:map.doors.map(d=>({...d})),entryCount,returnCount,appearance:ui.getAppearanceStats?.(),ready:ready&&spriteReady,spriteReady,pendingGender,spriteDraws,spriteFallbacks,speed:movement.speed,tileQuality:map.id==='radial'?qualityStatus():null}}
- function updateUI(){ui.update({maps:WORKSHOP_MAPS,map,position:{...movement.pos},direction:movement.direction,near:movement.nearDoor(),metrics:stats().frames,prefs,audio:audio.getStatus(),config:{...config,...env.config,pendingGender},tileQuality:map.id==='radial'?qualityStatus():null,feature});}
+ function stats(){const n=frames.length,sort=frames.slice().sort((a,b)=>a-b);return {position:{...movement.pos},direction:movement.direction,moving:movement.moving,path:movement.path.map(p=>({...p})),near:movement.nearDoor(),feature:feature&&{...feature},storyBridge:cityStoryStatus(),config:{...config,...env.config},mapId:map.id,resources:{tiles:tiles.stats(),sprites:sprites.stats()},frames:{samples:n,p50:n?sort[Math.floor(n*.5)]:0,p95:n?sort[Math.min(n-1,Math.floor(n*.95))]:0,long:n?frames.filter(v=>v>50).length/n:0,travel,distance:travel,elapsed:travelSeconds,fps:n?1000/(frames.reduce((a,b)=>a+b,0)/n):0,tiles:tiles.stats().loaded},audio:audio.getStatus?.(),paused:!!feature||hidden,viewport:{...viewport},camera:{...camera},doors:map.doors.map(d=>({...d})),entryCount,returnCount,appearance:ui.getAppearanceStats?.(),ready:ready&&spriteReady,spriteReady,pendingGender,spriteDraws,spriteFallbacks,speed:movement.speed}}
+ function updateUI(){ui.update({maps:WORKSHOP_MAPS,map,position:{...movement.pos},direction:movement.direction,near:movement.nearDoor(),metrics:stats().frames,prefs,audio:audio.getStatus(),config:{...config,...env.config,pendingGender},feature});}
  function tick(ts){raf=0;if(disposed||hidden||feature)return;let delta=last?ts-last:16.667;last=ts;const dt=delta>250?0:delta/1000;if(delta>0&&delta<1000){frames.push(delta);if(frames.length>600)frames.shift()}
   const p={...movement.pos};for(let remain=dt;remain>1e-6&&!feature;){const slice=Math.min(.05,remain);movement.tick(slice);remain-=slice;}const step=Math.hypot(movement.pos.x-p.x,movement.pos.y-p.y);travel+=step;if(step>.001)travelSeconds+=dt;if(feature)return;
   animationTime+=dt;env.update(dt,movement.moving);audio.setMoving(movement.moving);audio.setWeather?.(env.config.weather);audio.update?.(dt);centerCamera(false,dt);render();
@@ -182,5 +169,5 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo}){
  document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',savePage);function savePage(){save(true)}
  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
  resize();centerCamera(true);updateUI();startLoop();void switchGender(config.gender);
- return {getStats:stats,dispose(){if(disposed)return;disposed=true;save(true);stopLoop();pressedEnd();movement.cancel();env.dispose();audio.dispose();clearPendingQuality();tiles.dispose();sprites.dispose();resizeObserver.disconnect();for(const type of audioGestures)container.removeEventListener(type,unlockOnInteraction,true);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',savePage);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('lostpointercapture',cancel);container.closest('#city-view')?.classList.remove('city-immersive-view');ui.dispose();}}
+ return {getStats:stats,dispose(){if(disposed)return;disposed=true;save(true);stopLoop();pressedEnd();movement.cancel();env.dispose();audio.dispose();tiles.dispose();sprites.dispose();resizeObserver.disconnect();for(const type of audioGestures)container.removeEventListener(type,unlockOnInteraction,true);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',savePage);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('lostpointercapture',cancel);container.closest('#city-view')?.classList.remove('city-immersive-view');ui.dispose();}}
 }

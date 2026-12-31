@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "cb670b616fda625cdc559e031c74ac8ebfe7626b",
+  "sourceCommit": "0e5716d9c77a3a6d80000a7e28bc4daa3a513ffe",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/cb670b616fda625cdc559e031c74ac8ebfe7626b/",
-  "generatedAt": "2026-12-31T02:18:48.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/0e5716d9c77a3a6d80000a7e28bc4daa3a513ffe/",
+  "generatedAt": "2026-12-31T03:43:25.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -269,19 +269,12 @@
     "status": "正式代表版本；非正式關卡、題庫或全部自然適用院驗收"
   },
   "city": {
-    "qualityResearch": {
-      "lossless": {
-        "bytes": 2302256,
-        "tiles": 6
-      },
-      "q95": {
-        "bytes": 755810,
-        "tiles": 6
-      },
-      "q90": {
-        "bytes": 637388,
-        "tiles": 6
-      }
+    "tileEncoding": {
+      "source": "各正式完整地圖解碼RGB裁切512×512，獨立轉檔，不縮放不調色",
+      "format": "WebP",
+      "quality": 95,
+      "lossless": false,
+      "method": 6
     },
     "maps": 1,
     "characters": 2,
@@ -290,10 +283,17 @@
     "entryUI": 18,
     "readerUI": 1,
     "images": 72,
-    "bytes": 12732442,
+    "bytes": 11185996,
     "scope": "第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段"
   },
   "academyMaps": {
+    "tileEncoding": {
+      "source": "各正式完整地圖解碼RGB裁切512×512，獨立轉檔，不縮放不調色",
+      "format": "WebP",
+      "quality": 95,
+      "lossless": false,
+      "method": 6
+    },
     "count": 40,
     "academyNumbers": [
       "01",
@@ -580,7 +580,7 @@
       }
     ],
     "images": 680,
-    "bytes": 294955388,
+    "bytes": 123809474,
     "scope": "已登錄且完成驗收之學院主地圖（40/40）；隔離地圖入口，非正式傳送或任務"
   },
   "panorama": {
