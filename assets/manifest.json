@@ -66,6 +66,22 @@
       "logicalCount": 2345,
       "fileCount": 3820,
       "bytes": 470499287
+    },
+    "mapTileDerivatives": {
+      "count": 646,
+      "bytes": 67078376,
+      "cityCount": 6,
+      "cityBytes": 755810,
+      "academyCount": 640,
+      "academyBytes": 66322566,
+      "encoding": {
+        "source": "各正式完整地圖解碼RGB裁切512×512，獨立轉檔，不縮放不調色",
+        "format": "WebP",
+        "quality": 95,
+        "lossless": false,
+        "method": 6
+      },
+      "scope": "衍生載入資源，不重複計入正式獨立美術items及total；逐片SHA256在索引"
     }
   },
   "items": [
@@ -147280,6 +147296,8 @@
     "atlas": "assets/battle/effects/index.json#runtimeAtlas",
     "sound": "assets/sound-effects/sound-index.json",
     "retiredSources": "research/art/battle-av-rebuild/stage4-audio/retired-sounds.json",
-    "capacityScope": "主表僅正式獨立素材，派生圖集另列不重複計算。"
+    "capacityScope": "主表僅正式獨立素材，派生圖集另列不重複計算。",
+    "cityMapTiles": "assets/main-city/index.json#derivedTiles",
+    "academyMapTiles": "assets/academies/index.json#derivedTiles"
   }
 }

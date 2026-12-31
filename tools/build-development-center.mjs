@@ -305,18 +305,7 @@ if(codeFiles.has('src/main-city/prototype.mjs')){
    const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);const b=await readFile(dest);const rec=listed.get(rel);if(rec&&(rec.sha256!==createHash('sha256').update(b).digest('hex')||rec.bytes!==b.length))throw Error('Formal city image mismatch '+rel);bytes+=b.length;
  }
  await put('assets/main-city/index.json',formalCityIndex);
- const {CITY_TILE_QUALITY}=await import(new URL('../src/main-city/tile-quality.mjs',import.meta.url).href);
- const qualityResearch={};
- for(const [grade,record] of Object.entries(CITY_TILE_QUALITY)){
-  if(record.tiles.length!==6||record.tiles.reduce((n,t)=>n+t.bytes,0)!==record.bytes)throw Error('Invalid city quality study '+grade);
-  for(const t of record.tiles){const original=MAPS[0].tiles.find(o=>o.x===t.x&&o.y===t.y);
-   if(!original||t.w!==512||t.h!==512||!tracked.has(t.path)||(grade==='lossless'?t.path!==original.path:!new RegExp('^assets/main-city/maps/quality-study/'+grade+'-[0-2]-[0-1]\\.webp$').test(t.path)))throw Error('Invalid quality tile '+t.path);
-   const b=await readFile(path.join(ROOT,t.path));if(b.length!==t.bytes||createHash('sha256').update(b).digest('hex')!==t.sha256)throw Error('City study tile mismatch '+t.path);
-   if(grade!=='lossless'){const dest=path.join(out,t.path);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,t.path),dest);}
-  }
-  qualityResearch[grade]={bytes:record.bytes,tiles:record.tiles.length};
- }
- cityReleaseSummary={qualityResearch,maps:MAPS.length,characters:Object.keys(CHARACTERS).length,halls:7,residences:41,entryUI:entryUI.length,readerUI:bookUI.length,images:refs.size,bytes,scope:'第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段'};
+ cityReleaseSummary={tileEncoding:formalCityIndex.tileEncoding,maps:MAPS.length,characters:Object.keys(CHARACTERS).length,halls:7,residences:41,entryUI:entryUI.length,readerUI:bookUI.length,images:refs.size,bytes,scope:'第4階段正式素材與主城本體，隔離測試；權威接線留新第5階段'};
 }
 // Academy walking maps share the city runtime, but own their explicit source index.
 let academyMapReleaseSummary=null;
@@ -352,7 +341,7 @@ if(codeFiles.has('src/academies/maps.mjs')){
   const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);bytes+=b.length;
  }
  await put('assets/academies/index.json',academyIndex);
- academyMapReleaseSummary={count:numbers.length,academyNumbers:[...numbers].sort(),maps:ACADEMY_MAPS.map(m=>({academy:m.academy,width:m.width,height:m.height,tiles:m.tiles.length})),images:expected.size,bytes,scope:'已登錄且完成驗收之學院主地圖（'+numbers.length+'/40）；隔離地圖入口，非正式傳送或任務'};
+ academyMapReleaseSummary={tileEncoding:academyIndex.tileEncoding,count:numbers.length,academyNumbers:[...numbers].sort(),maps:ACADEMY_MAPS.map(m=>({academy:m.academy,width:m.width,height:m.height,tiles:m.tiles.length})),images:expected.size,bytes,scope:'已登錄且完成驗收之學院主地圖（'+numbers.length+'/40）；隔離地圖入口，非正式傳送或任務'};
 }
 // Panorama assets are related derivatives, not replacements of the 120 original
 // backgrounds or independent formal gallery artwork. Pin their source bytes.

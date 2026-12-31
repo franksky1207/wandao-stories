@@ -1,7 +1,7 @@
 # 主城正式美術及素材索引（新第4階段）
 
 - [index.json](index.json)：正式主城1張、館內7張、男女2組四面角色（每組16個獨立影格），10邏輯／40圖檔；另記六張地圖衍生切片。
-- maps/radial-formal.webp：原生1536×1024、WebP Q90；runtime six 512 tiles 由解碼全圖無失真裁切、RGB拼合一致。不放大舊原型。已退役的 radial.webp／mixed.webp 及12張舊切片不列現行正式索引或發布範圍，已移出 main；[固定Git歷史](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/assets/main-city/maps) 可查。
+- maps/radial-formal.webp：原生1536×1024、WebP Q90；六張512²切片由正式全圖解碼像素裁切、WebP Q95有損獨立轉檔（method6）。不放大舊原型。已退役的 radial.webp／mixed.webp 及12張舊切片不列現行正式索引或發布範圍，已移出 main；[固定Git歷史](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/assets/main-city/maps) 可查。
 - halls/：活動總廳、工坊、校外門、競賽館、外觀商店、資料館、遊藝館正式1254×1254方圖（Q90 method6，畫面無UI無NPC）。
 - characters/：原有固定男女透明四面逐格，正式獨立複核A2/2採用，不重生、不增加造型，不與住宅立繪換裝連動。
 - 私人住宅：初始免費00與原40付費住宅位於[住宅目錄](../residences/README.md)，不複製。人物完整立繪沿用原[造型目錄](../outfits/README.md)。第4階段測試頁全解鎖與正式持有／交易／存檔權威隔離。
@@ -13,5 +13,5 @@
 ## 八館功能圖與紀事錄書本（2026-12-30）
 正式入口20位置、18個獨立物件圖，住宅與造型各跨館共用；`index.json.uiAssets` 與 manifest 登記，原場景、原獎盃、角色及音訊檔完全保留。18入口圖原生四組1254²四宮格及兩張1254²單張；第二組首生因霧狀半透明背景退役，補生一次。六首生＋一補生，按實際輪廓切分等比縮小及透明補白，不放大；512² WebP Q95、method6、alpha_quality100、exact。全部18圖深淺底、實際112px及代表72px辨識與圖組一致性實看獨立A18（B0/C0/D0），1,444,612 bytes。紀事錄藍金實體厚書母材原生1536×1024 RGBA、Q95同參數，首生1、補生0，229,492 bytes，獨立美術A。總8次生圖（7首生＋1補生）、19正式實體1,674,104 bytes。不提交矩陣母圖、淘汰候選、比較板及暫存。書本美工及版型經使用者實玩接受，與八館UI一併正式結案；後續原書輪廓曲面翻頁於2026-12-30 09:49實機及外部A級正式通過，原 `book.webp` SHA blob `c01c9ae10529fabd26cd1c989a37b1e1d55f3432` 不變、零新增或替換素材。雙向600ms，不提前創作正式內容。
 
-## 地圖畫質研究（非正式素材）
-`maps/quality-study/` 僅12張萬道廣場Q95／Q90研究切片，使用正式全圖解碼像素獨立裁切轉檔。原完整圖及正式無損6片不變、預設仍無損。候選由 `src/main-city/tile-quality.mjs` 獨立白名單及SHA校驗，不納入正式index／manifest。詳[主城比較研究](../../research/main-city/README.md)。
+## 正式切片（2026-12-31）
+主城6片Q95、lossless=False、method=6，共755,810 bytes；正式全圖659,502 bytes不變。研究比較選單、12份候選和舊無損已退役，Git歷史保留。詳[裁決及驗收](../../research/main-city/README.md)。

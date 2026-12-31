@@ -580,67 +580,103 @@
       "path": "assets/main-city/maps/radial-formal-0-0.webp",
       "width": 512,
       "height": 512,
-      "bytes": 400186,
-      "sha256": "893cc04a6c2742abea5fda13966b9dd0b12e5f3063cbb2fc447c3e5661acd051",
+      "bytes": 134232,
+      "sha256": "a01e6ff79d8f287b457133e3a9fbbe10b79fd44fd5f8c7572c0675ecd0a4c3ba",
       "x": 0,
       "y": 0,
       "w": 512,
-      "h": 512
+      "h": 512,
+      "encoding": {
+        "format": "WebP",
+        "quality": 95,
+        "lossless": false,
+        "method": 6
+      }
     },
     {
       "path": "assets/main-city/maps/radial-formal-1-0.webp",
       "width": 512,
       "height": 512,
-      "bytes": 365674,
-      "sha256": "30ba17e0381da4b4cc3a709ffba72688a886b73f0c99d78e478d6d05f7f3d19e",
+      "bytes": 116324,
+      "sha256": "eccd5517e8deff7ef18db772f01864dc92bcf7191cb61ef4707442d6a6145b6f",
       "x": 512,
       "y": 0,
       "w": 512,
-      "h": 512
+      "h": 512,
+      "encoding": {
+        "format": "WebP",
+        "quality": 95,
+        "lossless": false,
+        "method": 6
+      }
     },
     {
       "path": "assets/main-city/maps/radial-formal-2-0.webp",
       "width": 512,
       "height": 512,
-      "bytes": 404632,
-      "sha256": "0f35f7ade1d7374f2387384cfc08acae5f9b3cb0f88372fa25b603f82f58bb01",
+      "bytes": 131460,
+      "sha256": "0e018b61b9f0376c39992f918b3305e4d08d60dd0f4c156a1fb16fdeb6bb4e6e",
       "x": 1024,
       "y": 0,
       "w": 512,
-      "h": 512
+      "h": 512,
+      "encoding": {
+        "format": "WebP",
+        "quality": 95,
+        "lossless": false,
+        "method": 6
+      }
     },
     {
       "path": "assets/main-city/maps/radial-formal-0-1.webp",
       "width": 512,
       "height": 512,
-      "bytes": 403872,
-      "sha256": "1379ff6c18709a8526a4c7e5aaf8bf92974b1cc8b6f296cd815c59565dfa0cae",
+      "bytes": 136264,
+      "sha256": "b3b3762dd9441aa4c84404d7464634ece71378bbea1f82d177ab6e97b7ef775f",
       "x": 0,
       "y": 512,
       "w": 512,
-      "h": 512
+      "h": 512,
+      "encoding": {
+        "format": "WebP",
+        "quality": 95,
+        "lossless": false,
+        "method": 6
+      }
     },
     {
       "path": "assets/main-city/maps/radial-formal-1-1.webp",
       "width": 512,
       "height": 512,
-      "bytes": 315616,
-      "sha256": "c8abb4483e96e101ae1cc201b4004c6700d934c547cf011627e33025e39a6e32",
+      "bytes": 97082,
+      "sha256": "dda18be506e3b261f5648670fb6101e5867ff82e75e7c4889e8ab69247096cb4",
       "x": 512,
       "y": 512,
       "w": 512,
-      "h": 512
+      "h": 512,
+      "encoding": {
+        "format": "WebP",
+        "quality": 95,
+        "lossless": false,
+        "method": 6
+      }
     },
     {
       "path": "assets/main-city/maps/radial-formal-2-1.webp",
       "width": 512,
       "height": 512,
-      "bytes": 412276,
-      "sha256": "ce95d2ccd1090d5a50b2c13aa9c08dadd2864344aa3e2c81841571051cd25d27",
+      "bytes": 140448,
+      "sha256": "befe4595090856a33fbd628cae7233ec91490000e108a2ed7baec0e56a1e05f0",
       "x": 1024,
       "y": 512,
       "w": 512,
-      "h": 512
+      "h": 512,
+      "encoding": {
+        "format": "WebP",
+        "quality": 95,
+        "lossless": false,
+        "method": 6
+      }
     }
   ],
   "statistics": {
@@ -652,7 +688,8 @@
     "entryUiFiles": 18,
     "readerUiFiles": 1,
     "entryUiBytes": 1444612,
-    "readerUiBytes": 229492
+    "readerUiBytes": 229492,
+    "derivativeBytes": 755810
   },
   "panoramaPolicy": "七館原圖及原索引不變；各館一對一panorama欄位，原生2:1，左右各90°、向上60°實際相機範圍。",
   "uiAssets": [
@@ -900,5 +937,12 @@
       "D": 0
     },
     "note": "實際生成呼叫／群組計，不按裁切份數重複。第二矩陣首版霧底退役，重生後採用。"
+  },
+  "tileEncoding": {
+    "source": "各正式完整地圖解碼RGB裁切512×512，獨立轉檔，不縮放不調色",
+    "format": "WebP",
+    "quality": 95,
+    "lossless": false,
+    "method": 6
   }
 }
