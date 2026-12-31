@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "9091419f393b71b7581117c3205c7dc06504e1bb",
+  "sourceCommit": "cb670b616fda625cdc559e031c74ac8ebfe7626b",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/9091419f393b71b7581117c3205c7dc06504e1bb/",
-  "generatedAt": "2026-12-30T21:57:51.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/cb670b616fda625cdc559e031c74ac8ebfe7626b/",
+  "generatedAt": "2026-12-31T02:18:48.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -269,6 +269,20 @@
     "status": "正式代表版本；非正式關卡、題庫或全部自然適用院驗收"
   },
   "city": {
+    "qualityResearch": {
+      "lossless": {
+        "bytes": 2302256,
+        "tiles": 6
+      },
+      "q95": {
+        "bytes": 755810,
+        "tiles": 6
+      },
+      "q90": {
+        "bytes": 637388,
+        "tiles": 6
+      }
+    },
     "maps": 1,
     "characters": 2,
     "halls": 7,
@@ -4279,6 +4293,66 @@
       "sha256": "bef94ed7a82ee437a09e059de5444ea1ca537df638831c47e1ceffc995c2b534"
     },
     {
+      "path": "assets/main-city/maps/quality-study/q90-0-0.webp",
+      "bytes": 112316,
+      "sha256": "9bc90d4813f7b61a892e96e2c444a01120c881bdb9f19796c63e2f42abaa73b0"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q90-0-1.webp",
+      "bytes": 115278,
+      "sha256": "6d87e80dc2fd4b4caeed8efd140ad42220a247607c0aa30630b27ab0feac0cce"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q90-1-0.webp",
+      "bytes": 97588,
+      "sha256": "1eaea31bd43b0178a55eddfc75c62a954e5bfbdd290e2b2c836c9c56e5c925fc"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q90-1-1.webp",
+      "bytes": 80272,
+      "sha256": "0b562163b2c407de276c98ff052457757eff372b68a33d7c747e2a298413d41e"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q90-2-0.webp",
+      "bytes": 111896,
+      "sha256": "154765979d246f9eee8a47cfdda55d7103096ae0a3dde3b4b78ccbdb9311d941"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q90-2-1.webp",
+      "bytes": 120038,
+      "sha256": "cf6a3a4d6e5708073a7bfd22dffaf414a1ab0e259051151d139b528e7089e755"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q95-0-0.webp",
+      "bytes": 134232,
+      "sha256": "a01e6ff79d8f287b457133e3a9fbbe10b79fd44fd5f8c7572c0675ecd0a4c3ba"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q95-0-1.webp",
+      "bytes": 136264,
+      "sha256": "b3b3762dd9441aa4c84404d7464634ece71378bbea1f82d177ab6e97b7ef775f"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q95-1-0.webp",
+      "bytes": 116324,
+      "sha256": "eccd5517e8deff7ef18db772f01864dc92bcf7191cb61ef4707442d6a6145b6f"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q95-1-1.webp",
+      "bytes": 97082,
+      "sha256": "dda18be506e3b261f5648670fb6101e5867ff82e75e7c4889e8ab69247096cb4"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q95-2-0.webp",
+      "bytes": 131460,
+      "sha256": "0e018b61b9f0376c39992f918b3305e4d08d60dd0f4c156a1fb16fdeb6bb4e6e"
+    },
+    {
+      "path": "assets/main-city/maps/quality-study/q95-2-1.webp",
+      "bytes": 140448,
+      "sha256": "befe4595090856a33fbd628cae7233ec91490000e108a2ed7baec0e56a1e05f0"
+    },
+    {
       "path": "assets/main-city/maps/radial-formal-0-0.webp",
       "bytes": 400186,
       "sha256": "893cc04a6c2742abea5fda13966b9dd0b12e5f3063cbb2fc447c3e5661acd051"
@@ -4430,8 +4504,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 12668,
-      "sha256": "33acd79d0423b095ba0f84ad3cd650e5c972ea2edfcbf65f3efa7f5a7ac73120"
+      "bytes": 12909,
+      "sha256": "a78ed5ecf370fa29fc70dcfcd2672db93dce0eb2a4164fba25463697da86f355"
     },
     {
       "path": "src/academies/map-02.mjs",
@@ -5185,8 +5259,8 @@
     },
     {
       "path": "src/main-city/prototype.mjs",
-      "bytes": 19849,
-      "sha256": "0d4bd8f3f2ece208f3ad7193a3f41d9b7248e8a54874119f59e595cbfe17c5d0"
+      "bytes": 21832,
+      "sha256": "b85d529253dbfed4b37fce926e83da6c9ebd312354d79751d673337a7807b21e"
     },
     {
       "path": "src/main-city/sprite-bank.mjs",
@@ -5194,9 +5268,14 @@
       "sha256": "df1a34555a7a017646324466c518ca90d74c4a264f56d928b9bbaeaf26667451"
     },
     {
+      "path": "src/main-city/tile-quality.mjs",
+      "bytes": 5123,
+      "sha256": "01de07b0a3c7272b3e09a18e3a045a0c468d8ccadbe6b8cdf0191806ff00d02e"
+    },
+    {
       "path": "src/main-city/ui.mjs",
-      "bytes": 37610,
-      "sha256": "eb495430b158714fde1f36cefb1c47bf76626c72e6e17ae637cd2cb566ff8c68"
+      "bytes": 38772,
+      "sha256": "eb4513535f495548604ff4807fe1ac5c35db579d1f36dd08ceb71f88a7e52d31"
     },
     {
       "path": "src/panorama/sphere-view.mjs",
@@ -5380,8 +5459,8 @@
     },
     {
       "path": "web/development-center/main-city.css",
-      "bytes": 26686,
-      "sha256": "bece0771e3804787f0bd800721c7cbe5c1479ebb1df72d526a427624d71fb435"
+      "bytes": 27437,
+      "sha256": "e57e9ec69fd8e8a29266572eba04e2a84d6bab47ff41f11c05f939c276615001"
     },
     {
       "path": "web/development-center/panorama-workshop.css",
@@ -5400,8 +5479,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 12668,
-      "sha256": "33acd79d0423b095ba0f84ad3cd650e5c972ea2edfcbf65f3efa7f5a7ac73120"
+      "bytes": 12909,
+      "sha256": "a78ed5ecf370fa29fc70dcfcd2672db93dce0eb2a4164fba25463697da86f355"
     },
     {
       "path": "web/development-center/residence-panorama-workshop.mjs",
