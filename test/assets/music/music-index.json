@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "status": "正式16曲配置；校外戰鬥及校內競賽隔離工作室已接入",
+  "status": "正式16曲配置；校外戰鬥、校內競賽及研習隔離工作室已接入",
   "manifest": "assets/manifest.json",
-  "scope": "全遊戲共用音樂；正式校外對戰2池及校內競賽2池。未有資產分類不登記。",
+  "scope": "全遊戲共用音樂；正式校外對戰2池及校內競賽2池；研習使用既有曲目引用池，不新增音檔。",
   "format": "AAC-LC M4A",
   "playbackPolicy": {
     "selection": "randomByEncounterCategory; contestByEditionCategory",
@@ -14,7 +14,8 @@
     "loop": "same track; intro only once on selected split track",
     "mixing": "independent music/sfx volume, global mute, important sfx ducking then restore",
     "failure": "never blocks authoritative game; media support verified on target device later",
-    "contest": "每屆依既定輕快/熱血類別等機率抽選一首（獨立音樂亂數），同屆八強、四強及決賽沿用；略過與重播不重抽、不影響權威結算。"
+    "contest": "每屆依既定輕快/熱血類別等機率抽選一首（獨立音樂亂數），同屆八強、四強及決賽沿用；略過與重播不重抽、不影響權威結算。",
+    "study": "每次進入研習介面等機率抽選一首；當次介面持續循環、切院與批次不重抽、背景暫停續播、離開淡出釋放。"
   },
   "pools": {
     "battle-general": [
@@ -40,6 +41,12 @@
       "bgm-contest-heat-01",
       "bgm-contest-heat-02",
       "bgm-contest-heat-03"
+    ]
+  },
+  "usagePools": {
+    "study": [
+      "bgm-contest-light-03",
+      "bgm-contest-light-02"
     ]
   },
   "tracks": [

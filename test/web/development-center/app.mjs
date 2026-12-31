@@ -93,9 +93,9 @@ const extendedRoutes={
   study:{id:'study-workshop',title:'研習系統試玩',load:()=>import('../../src/study/workshop.mjs').then(m=>m.createStudyWorkshop)},
   city:{id:'main-city-workshop',title:'地圖試玩',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
 };
-let extension=null,extensionRoute='',extensionToken=0;
+let extension=null,extensionRoute='',extensionToken=0,studyCleanup=Promise.resolve(),navigationToken=0;
 function stopExtension(){
-  extensionToken++;if(extension){extension.dispose();extension=null;}
+  extensionToken++;if(extension){const leavingStudy=extensionRoute==='study',cleanup=extension.dispose();extension=null;if(leavingStudy)studyCleanup=Promise.resolve(cleanup).catch(()=>{});}
   if(extensionRoute)$(extendedRoutes[extensionRoute].id).replaceChildren();
   extensionRoute='';
 }
@@ -114,6 +114,7 @@ async function loadExtension(view){
   }catch(error){if(token===extensionToken){mount.textContent=spec.title+'載入失敗：'+error.message;extensionRoute='';}console.error(error);}
 }
 async function navigate(){
+  const nav=++navigationToken;
   let route=location.hash.replace(/^#/,'');
   // The isolated pending batch cannot be bypassed by changing routes or reloading.
   if(readStudy(localStorage).pending&&route!=='study'){history.replaceState(null,'','#study');route='study';}
@@ -125,6 +126,9 @@ async function navigate(){
   if(view!=='audio')stopBgm();
   for(const id of views)$(id+'-view').hidden=id!==view;
   for(const a of document.querySelectorAll('[data-nav]')){if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+  // A departing study owner completes its short fade and releases its lease
+  // before another route mounts. Superseded navigations cannot restart it.
+  await studyCleanup;if(nav!==navigationToken)return;
   if(view==='audio')await loadBgm();
   else if(view==='battle')await loadBattleWorkshop();
   else if(extendedRoutes[view])await loadExtension(view);
