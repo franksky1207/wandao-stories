@@ -1,0 +1,1627 @@
+{
+  "scope": "Fourth-round synthetic witness, not formal content or new battle test.",
+  "source": "b7691268597d60899f5e4849196f0a898869e679",
+  "sourceDesignBlob": "9384496451cf931984c3b83e64b489878592232f",
+  "previousInputSource": "167d521139db4861448243bb28d08d2ee38a2586",
+  "sourceBlob": {
+    "ability": "9b1d4e5114d801f3c4d3b1fae2335ff1888b1bc3",
+    "milestones": "33a6dc14973ee6f5c475570b8326562c36edfabf",
+    "catalogue": "8c9a3f84cbc92400298d7fe864a172e993c8408d",
+    "scene": "784246ea7a3cc0d5196cd6190d811d3467eec608",
+    "study": "3d8114719faef4d6b8091d6ee432329b22aadb22",
+    "design": "338668f9a94b8d3434c00e59ea2064405e94f28d"
+  },
+  "results": {
+    "proposed": {
+      "profile": "proposed",
+      "totals": {
+        "Q": 1344,
+        "C": 2688,
+        "N": 1680,
+        "B": 1008
+      },
+      "targets": 480,
+      "points": 6720,
+      "runViol": 0,
+      "cross": {
+        "home": 318,
+        "one": 137,
+        "two": 25
+      },
+      "travel": 232,
+      "spaces": 160,
+      "spaceMin": 21,
+      "spaceMax": 65,
+      "modes": {
+        "NQC": 99,
+        "NQCB": 323,
+        "NCB": 26,
+        "NC": 10,
+        "NQB": 19,
+        "NQ": 3
+      },
+      "uniqueVersions": 158,
+      "uniqueCores": 70,
+      "maxVersionCount": 19,
+      "minVersionCount": 8,
+      "maxCoreCount": 69,
+      "uniqueVersionAcademyPairs": 1649,
+      "representedNodes": 389,
+      "nonrepresentedNodes": 2299,
+      "maxPairUse": 7,
+      "positives": 368,
+      "zeroB": 0,
+      "actualGameplayMissing": 0,
+      "NBtargets": 0,
+      "nonbattleNoQ": 10,
+      "nonbattleNoC": 3,
+      "byType": {
+        "S": {
+          "Q": 743,
+          "C": 1465,
+          "N": 853,
+          "B": 523,
+          "L": 3584
+        },
+        "D": {
+          "Q": 430,
+          "C": 753,
+          "N": 606,
+          "B": 451,
+          "L": 2240
+        },
+        "P": {
+          "Q": 171,
+          "C": 470,
+          "N": 221,
+          "B": 34,
+          "L": 896
+        }
+      },
+      "byStage": {
+        "1": {
+          "Q": 219,
+          "C": 413,
+          "N": 241,
+          "B": 87,
+          "L": 960
+        },
+        "2": {
+          "Q": 324,
+          "C": 536,
+          "N": 358,
+          "B": 222,
+          "L": 1440
+        },
+        "3": {
+          "Q": 354,
+          "C": 779,
+          "N": 481,
+          "B": 306,
+          "L": 1920
+        },
+        "4": {
+          "Q": 447,
+          "C": 960,
+          "N": 600,
+          "B": 393,
+          "L": 2400
+        }
+      },
+      "byHome": {
+        "10": {
+          "Q": 25,
+          "C": 81,
+          "N": 41,
+          "B": 21,
+          "L": 168
+        },
+        "11": {
+          "Q": 30,
+          "C": 75,
+          "N": 41,
+          "B": 22,
+          "L": 168
+        },
+        "12": {
+          "Q": 45,
+          "C": 59,
+          "N": 44,
+          "B": 20,
+          "L": 168
+        },
+        "13": {
+          "Q": 17,
+          "C": 83,
+          "N": 47,
+          "B": 21,
+          "L": 168
+        },
+        "14": {
+          "Q": 31,
+          "C": 68,
+          "N": 42,
+          "B": 27,
+          "L": 168
+        },
+        "15": {
+          "Q": 30,
+          "C": 66,
+          "N": 42,
+          "B": 30,
+          "L": 168
+        },
+        "16": {
+          "Q": 28,
+          "C": 71,
+          "N": 41,
+          "B": 28,
+          "L": 168
+        },
+        "17": {
+          "Q": 32,
+          "C": 67,
+          "N": 44,
+          "B": 25,
+          "L": 168
+        },
+        "18": {
+          "Q": 26,
+          "C": 71,
+          "N": 43,
+          "B": 28,
+          "L": 168
+        },
+        "19": {
+          "Q": 18,
+          "C": 80,
+          "N": 40,
+          "B": 30,
+          "L": 168
+        },
+        "20": {
+          "Q": 49,
+          "C": 51,
+          "N": 43,
+          "B": 25,
+          "L": 168
+        },
+        "21": {
+          "Q": 29,
+          "C": 69,
+          "N": 46,
+          "B": 24,
+          "L": 168
+        },
+        "22": {
+          "Q": 29,
+          "C": 72,
+          "N": 39,
+          "B": 28,
+          "L": 168
+        },
+        "23": {
+          "Q": 43,
+          "C": 61,
+          "N": 42,
+          "B": 22,
+          "L": 168
+        },
+        "24": {
+          "Q": 28,
+          "C": 65,
+          "N": 42,
+          "B": 33,
+          "L": 168
+        },
+        "25": {
+          "Q": 32,
+          "C": 66,
+          "N": 45,
+          "B": 25,
+          "L": 168
+        },
+        "26": {
+          "Q": 40,
+          "C": 58,
+          "N": 42,
+          "B": 28,
+          "L": 168
+        },
+        "27": {
+          "Q": 15,
+          "C": 89,
+          "N": 43,
+          "B": 21,
+          "L": 168
+        },
+        "28": {
+          "Q": 43,
+          "C": 53,
+          "N": 44,
+          "B": 28,
+          "L": 168
+        },
+        "29": {
+          "Q": 42,
+          "C": 58,
+          "N": 41,
+          "B": 27,
+          "L": 168
+        },
+        "30": {
+          "Q": 43,
+          "C": 55,
+          "N": 43,
+          "B": 27,
+          "L": 168
+        },
+        "31": {
+          "Q": 37,
+          "C": 65,
+          "N": 44,
+          "B": 22,
+          "L": 168
+        },
+        "32": {
+          "Q": 42,
+          "C": 57,
+          "N": 44,
+          "B": 25,
+          "L": 168
+        },
+        "33": {
+          "Q": 18,
+          "C": 85,
+          "N": 41,
+          "B": 24,
+          "L": 168
+        },
+        "34": {
+          "Q": 24,
+          "C": 78,
+          "N": 40,
+          "B": 26,
+          "L": 168
+        },
+        "35": {
+          "Q": 19,
+          "C": 85,
+          "N": 39,
+          "B": 25,
+          "L": 168
+        },
+        "36": {
+          "Q": 28,
+          "C": 74,
+          "N": 41,
+          "B": 25,
+          "L": 168
+        },
+        "37": {
+          "Q": 33,
+          "C": 60,
+          "N": 44,
+          "B": 31,
+          "L": 168
+        },
+        "38": {
+          "Q": 21,
+          "C": 75,
+          "N": 45,
+          "B": 27,
+          "L": 168
+        },
+        "39": {
+          "Q": 35,
+          "C": 74,
+          "N": 41,
+          "B": 18,
+          "L": 168
+        },
+        "40": {
+          "Q": 26,
+          "C": 76,
+          "N": 38,
+          "B": 28,
+          "L": 168
+        },
+        "01": {
+          "Q": 50,
+          "C": 48,
+          "N": 41,
+          "B": 29,
+          "L": 168
+        },
+        "02": {
+          "Q": 44,
+          "C": 64,
+          "N": 39,
+          "B": 21,
+          "L": 168
+        },
+        "03": {
+          "Q": 44,
+          "C": 55,
+          "N": 46,
+          "B": 23,
+          "L": 168
+        },
+        "04": {
+          "Q": 42,
+          "C": 61,
+          "N": 39,
+          "B": 26,
+          "L": 168
+        },
+        "05": {
+          "Q": 44,
+          "C": 65,
+          "N": 38,
+          "B": 21,
+          "L": 168
+        },
+        "06": {
+          "Q": 35,
+          "C": 68,
+          "N": 41,
+          "B": 24,
+          "L": 168
+        },
+        "07": {
+          "Q": 40,
+          "C": 62,
+          "N": 38,
+          "B": 28,
+          "L": 168
+        },
+        "08": {
+          "Q": 42,
+          "C": 63,
+          "N": 44,
+          "B": 19,
+          "L": 168
+        },
+        "09": {
+          "Q": 45,
+          "C": 55,
+          "N": 42,
+          "B": 26,
+          "L": 168
+        }
+      },
+      "byVisit": {
+        "10": {
+          "Q": 33,
+          "C": 83,
+          "N": 45,
+          "B": 23,
+          "L": 184
+        },
+        "11": {
+          "Q": 36,
+          "C": 79,
+          "N": 44,
+          "B": 26,
+          "L": 185
+        },
+        "12": {
+          "Q": 44,
+          "C": 55,
+          "N": 42,
+          "B": 18,
+          "L": 159
+        },
+        "13": {
+          "Q": 18,
+          "C": 79,
+          "N": 45,
+          "B": 21,
+          "L": 163
+        },
+        "14": {
+          "Q": 31,
+          "C": 59,
+          "N": 37,
+          "B": 24,
+          "L": 151
+        },
+        "15": {
+          "Q": 37,
+          "C": 73,
+          "N": 51,
+          "B": 35,
+          "L": 196
+        },
+        "16": {
+          "Q": 29,
+          "C": 77,
+          "N": 45,
+          "B": 28,
+          "L": 179
+        },
+        "17": {
+          "Q": 27,
+          "C": 68,
+          "N": 37,
+          "B": 20,
+          "L": 152
+        },
+        "18": {
+          "Q": 25,
+          "C": 81,
+          "N": 49,
+          "B": 30,
+          "L": 185
+        },
+        "19": {
+          "Q": 16,
+          "C": 75,
+          "N": 37,
+          "B": 27,
+          "L": 155
+        },
+        "20": {
+          "Q": 50,
+          "C": 52,
+          "N": 43,
+          "B": 26,
+          "L": 171
+        },
+        "21": {
+          "Q": 23,
+          "C": 58,
+          "N": 37,
+          "B": 19,
+          "L": 137
+        },
+        "22": {
+          "Q": 36,
+          "C": 78,
+          "N": 42,
+          "B": 29,
+          "L": 185
+        },
+        "23": {
+          "Q": 43,
+          "C": 56,
+          "N": 43,
+          "B": 23,
+          "L": 165
+        },
+        "24": {
+          "Q": 33,
+          "C": 61,
+          "N": 46,
+          "B": 33,
+          "L": 173
+        },
+        "25": {
+          "Q": 36,
+          "C": 63,
+          "N": 47,
+          "B": 25,
+          "L": 171
+        },
+        "26": {
+          "Q": 35,
+          "C": 64,
+          "N": 40,
+          "B": 26,
+          "L": 165
+        },
+        "27": {
+          "Q": 23,
+          "C": 85,
+          "N": 46,
+          "B": 19,
+          "L": 173
+        },
+        "28": {
+          "Q": 41,
+          "C": 60,
+          "N": 44,
+          "B": 30,
+          "L": 175
+        },
+        "29": {
+          "Q": 34,
+          "C": 53,
+          "N": 37,
+          "B": 25,
+          "L": 149
+        },
+        "30": {
+          "Q": 40,
+          "C": 58,
+          "N": 43,
+          "B": 28,
+          "L": 169
+        },
+        "31": {
+          "Q": 32,
+          "C": 61,
+          "N": 40,
+          "B": 20,
+          "L": 153
+        },
+        "32": {
+          "Q": 38,
+          "C": 54,
+          "N": 40,
+          "B": 21,
+          "L": 153
+        },
+        "33": {
+          "Q": 29,
+          "C": 94,
+          "N": 46,
+          "B": 30,
+          "L": 199
+        },
+        "34": {
+          "Q": 27,
+          "C": 84,
+          "N": 43,
+          "B": 29,
+          "L": 183
+        },
+        "35": {
+          "Q": 26,
+          "C": 83,
+          "N": 43,
+          "B": 27,
+          "L": 179
+        },
+        "36": {
+          "Q": 28,
+          "C": 72,
+          "N": 43,
+          "B": 23,
+          "L": 166
+        },
+        "37": {
+          "Q": 29,
+          "C": 55,
+          "N": 38,
+          "B": 28,
+          "L": 150
+        },
+        "38": {
+          "Q": 21,
+          "C": 68,
+          "N": 41,
+          "B": 24,
+          "L": 154
+        },
+        "39": {
+          "Q": 29,
+          "C": 61,
+          "N": 37,
+          "B": 16,
+          "L": 143
+        },
+        "40": {
+          "Q": 24,
+          "C": 74,
+          "N": 39,
+          "B": 30,
+          "L": 167
+        },
+        "01": {
+          "Q": 49,
+          "C": 55,
+          "N": 43,
+          "B": 28,
+          "L": 175
+        },
+        "02": {
+          "Q": 36,
+          "C": 54,
+          "N": 31,
+          "B": 20,
+          "L": 141
+        },
+        "06": {
+          "Q": 32,
+          "C": 65,
+          "N": 39,
+          "B": 22,
+          "L": 158
+        },
+        "05": {
+          "Q": 51,
+          "C": 74,
+          "N": 42,
+          "B": 20,
+          "L": 187
+        },
+        "04": {
+          "Q": 38,
+          "C": 56,
+          "N": 39,
+          "B": 26,
+          "L": 159
+        },
+        "03": {
+          "Q": 43,
+          "C": 63,
+          "N": 49,
+          "B": 28,
+          "L": 183
+        },
+        "09": {
+          "Q": 50,
+          "C": 64,
+          "N": 46,
+          "B": 32,
+          "L": 192
+        },
+        "08": {
+          "Q": 34,
+          "C": 64,
+          "N": 42,
+          "B": 21,
+          "L": 161
+        },
+        "07": {
+          "Q": 38,
+          "C": 70,
+          "N": 39,
+          "B": 28,
+          "L": 175
+        }
+      },
+      "byDifficulty": {
+        "30": 92,
+        "50": 69,
+        "60": 63,
+        "80": 106,
+        "100": 84,
+        "110": 77,
+        "130": 153,
+        "150": 105,
+        "160": 171,
+        "170": 44,
+        "180": 44
+      },
+      "bHistogram": {
+        "1": 56,
+        "2": 95,
+        "3": 121,
+        "4": 81,
+        "5": 15
+      },
+      "bHeavyCount": 15,
+      "maxRun": 3,
+      "coreDuplicateTargets": 0,
+      "purposeCounts": {
+        "完成當階戰鬥目標": 95,
+        "確認並解除直接威脅": 97,
+        "取得任務線索": 45,
+        "終結當階衝突": 97,
+        "處理首次事件": 63,
+        "排除連帶威脅": 18,
+        "應對反轉衝突": 18,
+        "打通受阻進程": 34,
+        "處理新證據揭示的衝突": 34,
+        "取得碎片相關線索": 80,
+        "完成碎片取得的戰鬥條件": 80,
+        "介入首次碎片事件": 60,
+        "收束當片事件的衝突": 80,
+        "排除通行威脅": 30,
+        "處理線索揭示的新衝突": 30,
+        "驗證行動後果": 22,
+        "處理妨礙作業事件": 5,
+        "排除最後阻礙": 9,
+        "取得任務專用物品": 45,
+        "解除作業現場障礙": 7,
+        "排除不同來源後續威脅": 4,
+        "收束生產事件": 7,
+        "處理新的阻礙": 14,
+        "回收指定任務物品": 18,
+        "排除後續守護威脅": 14,
+        "修復作業環境所需戰鬥": 2
+      },
+      "sameBattlePurposeTargets": 0,
+      "maxAdjacentB": 1,
+      "bandByTypeStage": {
+        "S2": {
+          "30": 56,
+          "50": 44,
+          "60": 37
+        },
+        "S3": {
+          "80": 73,
+          "100": 56,
+          "110": 53
+        },
+        "S4": {
+          "130": 88,
+          "150": 56,
+          "160": 60
+        },
+        "D1": {
+          "30": 36,
+          "50": 25,
+          "60": 26
+        },
+        "D2": {
+          "80": 33,
+          "100": 28,
+          "110": 24
+        },
+        "D3": {
+          "130": 52,
+          "150": 40,
+          "160": 32
+        },
+        "D4": {
+          "160": 67,
+          "170": 44,
+          "180": 44
+        },
+        "P4": {
+          "130": 13,
+          "150": 9,
+          "160": 12
+        }
+      },
+      "allLow": {
+        "S2": {
+          "targets": 15,
+          "B": 15
+        },
+        "D4": {
+          "targets": 10,
+          "B": 20
+        },
+        "D3": {
+          "targets": 10,
+          "B": 20
+        },
+        "S4": {
+          "targets": 16,
+          "B": 32
+        },
+        "D2": {
+          "targets": 10,
+          "B": 10
+        },
+        "S3": {
+          "targets": 17,
+          "B": 17
+        },
+        "D1": {
+          "targets": 10,
+          "B": 10
+        },
+        "P4": {
+          "targets": 4,
+          "B": 4
+        }
+      },
+      "repeatControl": {
+        "samePurposeAllBattlesWithinTarget": 640,
+        "targetsWithFourOrMore": 96
+      },
+      "issues": [],
+      "versionMean": 17.0126582278481,
+      "coreMean": 38.4,
+      "maxBattlePerTarget": 5,
+      "examples": [
+        {
+          "key": "01:1:1",
+          "type": "S",
+          "stage": 1,
+          "home": "01",
+          "L": 6,
+          "positive": false,
+          "counts": {
+            "Q": 2,
+            "C": 3,
+            "N": 1,
+            "B": 0
+          },
+          "mode": "NQC",
+          "hosts": [
+            "01"
+          ],
+          "points": [
+            {
+              "kind": "N",
+              "academy": "01",
+              "space": "map-01"
+            },
+            {
+              "kind": "C",
+              "academy": "01",
+              "space": "map-01",
+              "version": "C60-2",
+              "core": "C60",
+              "represented": false
+            },
+            {
+              "kind": "Q",
+              "academy": "01",
+              "space": "map-01"
+            },
+            {
+              "kind": "C",
+              "academy": "01",
+              "space": "bg-01-01",
+              "version": "C51-2",
+              "core": "C51",
+              "represented": false
+            },
+            {
+              "kind": "Q",
+              "academy": "01",
+              "space": "bg-01-01"
+            },
+            {
+              "kind": "C",
+              "academy": "01",
+              "space": "bg-01-01",
+              "version": "C35-1",
+              "core": "C35",
+              "represented": false
+            }
+          ]
+        },
+        {
+          "key": "01:1:4",
+          "type": "S",
+          "stage": 4,
+          "home": "01",
+          "L": 23,
+          "positive": true,
+          "counts": {
+            "Q": 7,
+            "C": 6,
+            "N": 6,
+            "B": 4
+          },
+          "mode": "NQCB",
+          "hosts": [
+            "01"
+          ],
+          "points": [
+            {
+              "kind": "N",
+              "academy": "01",
+              "space": "map-01"
+            },
+            {
+              "kind": "Q",
+              "academy": "01",
+              "space": "map-01"
+            },
+            {
+              "kind": "C",
+              "academy": "01",
+              "space": "map-01",
+              "version": "C53-1",
+              "core": "C53",
+              "represented": false
+            },
+            {
+              "kind": "Q",
+              "academy": "01",
+              "space": "bg-01-01"
+            },
+            {
+              "kind": "C",
+              "academy": "01",
+              "space": "bg-01-01",
+              "version": "C28-3",
+              "core": "C28",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "01",
+              "space": "bg-01-01"
+            },
+            {
+              "kind": "Q",
+              "academy": "01",
+              "space": "bg-01-02"
+            },
+            {
+              "kind": "B",
+              "academy": "01",
+              "space": "bg-01-02",
+              "equivalentBandSample": 160,
+              "causalPurposeCandidate": "處理首次事件",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "群敵與範圍清除",
+              "causalReviewRequired": true,
+              "goalLink": "建立本次衝突及玩家介入責任"
+            },
+            {
+              "kind": "C",
+              "academy": "01",
+              "space": "bg-01-02",
+              "version": "C50-1",
+              "core": "C50",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "01",
+              "space": "bg-01-03"
+            },
+            {
+              "kind": "Q",
+              "academy": "01",
+              "space": "bg-01-03"
+            },
+            {
+              "kind": "B",
+              "academy": "01",
+              "space": "bg-01-03",
+              "equivalentBandSample": 130,
+              "causalPurposeCandidate": "排除連帶威脅",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "少量強敵與單體輸出",
+              "causalReviewRequired": true,
+              "goalLink": "前一支點的結果須造成新目的，不是再打一遍"
+            },
+            {
+              "kind": "C",
+              "academy": "01",
+              "space": "map-01",
+              "version": "C65-2",
+              "core": "C65",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "01",
+              "space": "map-01"
+            },
+            {
+              "kind": "Q",
+              "academy": "01",
+              "space": "map-01"
+            },
+            {
+              "kind": "B",
+              "academy": "01",
+              "space": "bg-01-01",
+              "equivalentBandSample": 150,
+              "causalPurposeCandidate": "應對反轉衝突",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "首領候選與續航壓力",
+              "causalReviewRequired": true,
+              "goalLink": "前一支點的結果須造成新目的，不是再打一遍"
+            },
+            {
+              "kind": "C",
+              "academy": "01",
+              "space": "bg-01-01",
+              "version": "C59-2",
+              "core": "C59",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "01",
+              "space": "bg-01-01"
+            },
+            {
+              "kind": "Q",
+              "academy": "01",
+              "space": "bg-01-02"
+            },
+            {
+              "kind": "B",
+              "academy": "01",
+              "space": "bg-01-02",
+              "equivalentBandSample": 160,
+              "causalPurposeCandidate": "完成當階戰鬥目標",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "混合敵群與控制價值",
+              "causalReviewRequired": true,
+              "goalLink": "前一支點的結果須造成新目的，不是再打一遍"
+            },
+            {
+              "kind": "C",
+              "academy": "01",
+              "space": "bg-01-02",
+              "version": "C06-2",
+              "core": "C06",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "01",
+              "space": "bg-01-03"
+            },
+            {
+              "kind": "Q",
+              "academy": "01",
+              "space": "bg-01-03"
+            }
+          ]
+        },
+        {
+          "key": "02:2:1",
+          "type": "P",
+          "stage": 1,
+          "home": "02",
+          "L": 6,
+          "positive": false,
+          "counts": {
+            "Q": 2,
+            "C": 3,
+            "N": 1,
+            "B": 0
+          },
+          "mode": "NQC",
+          "hosts": [
+            "02"
+          ],
+          "points": [
+            {
+              "kind": "N",
+              "academy": "02",
+              "space": "bg-02-03"
+            },
+            {
+              "kind": "C",
+              "academy": "02",
+              "space": "bg-02-03",
+              "version": "C14-2",
+              "core": "C14",
+              "represented": false
+            },
+            {
+              "kind": "Q",
+              "academy": "02",
+              "space": "bg-02-03"
+            },
+            {
+              "kind": "C",
+              "academy": "02",
+              "space": "map-02",
+              "version": "C26-1",
+              "core": "C26",
+              "represented": false
+            },
+            {
+              "kind": "Q",
+              "academy": "02",
+              "space": "map-02"
+            },
+            {
+              "kind": "C",
+              "academy": "02",
+              "space": "map-02",
+              "version": "C11-1",
+              "core": "C11",
+              "represented": false
+            }
+          ]
+        },
+        {
+          "key": "04:3:2",
+          "type": "D",
+          "stage": 2,
+          "home": "04",
+          "L": 11,
+          "positive": true,
+          "counts": {
+            "Q": 3,
+            "C": 3,
+            "N": 3,
+            "B": 2
+          },
+          "mode": "NQCB",
+          "hosts": [
+            "04"
+          ],
+          "points": [
+            {
+              "kind": "N",
+              "academy": "04",
+              "space": "bg-04-03"
+            },
+            {
+              "kind": "C",
+              "academy": "04",
+              "space": "bg-04-03",
+              "version": "C59-2",
+              "core": "C59",
+              "represented": true
+            },
+            {
+              "kind": "Q",
+              "academy": "04",
+              "space": "bg-04-03"
+            },
+            {
+              "kind": "B",
+              "academy": "04",
+              "space": "map-04",
+              "equivalentBandSample": 80,
+              "causalPurposeCandidate": "取得碎片相關線索",
+              "completionFamilyCandidate": "任務物品取得",
+              "tacticalCandidate": "不同敵種或波次的節奏差異",
+              "causalReviewRequired": true,
+              "goalLink": "建立本次衝突及玩家介入責任"
+            },
+            {
+              "kind": "C",
+              "academy": "04",
+              "space": "map-04",
+              "version": "C40-1",
+              "core": "C40",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "04",
+              "space": "map-04"
+            },
+            {
+              "kind": "Q",
+              "academy": "04",
+              "space": "bg-04-01"
+            },
+            {
+              "kind": "B",
+              "academy": "04",
+              "space": "bg-04-01",
+              "equivalentBandSample": 100,
+              "causalPurposeCandidate": "完成碎片取得的戰鬥條件",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "群敵與範圍清除",
+              "causalReviewRequired": true,
+              "goalLink": "前一支點的結果須造成新目的，不是再打一遍"
+            },
+            {
+              "kind": "C",
+              "academy": "04",
+              "space": "bg-04-01",
+              "version": "C67-2",
+              "core": "C67",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "04",
+              "space": "bg-04-02"
+            },
+            {
+              "kind": "Q",
+              "academy": "04",
+              "space": "bg-04-02"
+            }
+          ]
+        },
+        {
+          "key": "20:2:4",
+          "type": "P",
+          "stage": 4,
+          "home": "20",
+          "L": 20,
+          "positive": true,
+          "counts": {
+            "Q": 5,
+            "C": 7,
+            "N": 5,
+            "B": 3
+          },
+          "mode": "NQCB",
+          "hosts": [
+            "20"
+          ],
+          "points": [
+            {
+              "kind": "N",
+              "academy": "20",
+              "space": "bg-20-01"
+            },
+            {
+              "kind": "C",
+              "academy": "20",
+              "space": "bg-20-01",
+              "version": "C64-1",
+              "core": "C64",
+              "represented": false
+            },
+            {
+              "kind": "C",
+              "academy": "20",
+              "space": "bg-20-01",
+              "version": "C60-1",
+              "core": "C60",
+              "represented": true
+            },
+            {
+              "kind": "Q",
+              "academy": "20",
+              "space": "bg-20-02"
+            },
+            {
+              "kind": "C",
+              "academy": "20",
+              "space": "bg-20-02",
+              "version": "C52-1",
+              "core": "C52",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "20",
+              "space": "bg-20-02"
+            },
+            {
+              "kind": "C",
+              "academy": "20",
+              "space": "bg-20-03",
+              "version": "C46-1",
+              "core": "C46",
+              "represented": false
+            },
+            {
+              "kind": "Q",
+              "academy": "20",
+              "space": "bg-20-03"
+            },
+            {
+              "kind": "B",
+              "academy": "20",
+              "space": "bg-20-03",
+              "equivalentBandSample": 160,
+              "causalPurposeCandidate": "處理妨礙作業事件",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "不同敵種或波次的節奏差異",
+              "causalReviewRequired": true,
+              "goalLink": "建立本次衝突及玩家介入責任"
+            },
+            {
+              "kind": "C",
+              "academy": "20",
+              "space": "map-20",
+              "version": "C44-2",
+              "core": "C44",
+              "represented": true
+            },
+            {
+              "kind": "N",
+              "academy": "20",
+              "space": "map-20"
+            },
+            {
+              "kind": "Q",
+              "academy": "20",
+              "space": "map-20"
+            },
+            {
+              "kind": "B",
+              "academy": "20",
+              "space": "bg-20-01",
+              "equivalentBandSample": 130,
+              "causalPurposeCandidate": "修復作業環境所需戰鬥",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "群敵與範圍清除",
+              "causalReviewRequired": true,
+              "goalLink": "前一支點的結果須造成新目的，不是再打一遍"
+            },
+            {
+              "kind": "C",
+              "academy": "20",
+              "space": "bg-20-01",
+              "version": "C48-2",
+              "core": "C48",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "20",
+              "space": "bg-20-01"
+            },
+            {
+              "kind": "Q",
+              "academy": "20",
+              "space": "bg-20-02"
+            },
+            {
+              "kind": "B",
+              "academy": "20",
+              "space": "bg-20-02",
+              "equivalentBandSample": 150,
+              "causalPurposeCandidate": "排除最後阻礙",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "少量強敵與單體輸出",
+              "causalReviewRequired": true,
+              "goalLink": "前一支點的結果須造成新目的，不是再打一遍"
+            },
+            {
+              "kind": "C",
+              "academy": "20",
+              "space": "bg-20-02",
+              "version": "C61-1",
+              "core": "C61",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "20",
+              "space": "bg-20-03"
+            },
+            {
+              "kind": "Q",
+              "academy": "20",
+              "space": "bg-20-03"
+            }
+          ]
+        },
+        {
+          "key": "38:3:4",
+          "type": "D",
+          "stage": 4,
+          "home": "38",
+          "L": 19,
+          "positive": true,
+          "counts": {
+            "Q": 3,
+            "C": 9,
+            "N": 5,
+            "B": 2
+          },
+          "mode": "NQCB",
+          "hosts": [
+            "38",
+            "35"
+          ],
+          "points": [
+            {
+              "kind": "N",
+              "academy": "38",
+              "space": "bg-38-03"
+            },
+            {
+              "kind": "C",
+              "academy": "38",
+              "space": "bg-38-03",
+              "version": "C08-3",
+              "core": "C08",
+              "represented": false
+            },
+            {
+              "kind": "C",
+              "academy": "38",
+              "space": "bg-38-03",
+              "version": "C30-3",
+              "core": "C30",
+              "represented": false
+            },
+            {
+              "kind": "C",
+              "academy": "38",
+              "space": "map-38",
+              "version": "C16-2",
+              "core": "C16",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "38",
+              "space": "map-38"
+            },
+            {
+              "kind": "C",
+              "academy": "38",
+              "space": "map-38",
+              "version": "C32-2",
+              "core": "C32",
+              "represented": false
+            },
+            {
+              "kind": "C",
+              "academy": "38",
+              "space": "bg-38-01",
+              "version": "C15-1",
+              "core": "C15",
+              "represented": false
+            },
+            {
+              "kind": "C",
+              "academy": "38",
+              "space": "bg-38-01",
+              "version": "C22-1",
+              "core": "C22",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "38",
+              "space": "bg-38-01"
+            },
+            {
+              "kind": "C",
+              "academy": "38",
+              "space": "bg-38-02",
+              "version": "C31-2",
+              "core": "C31",
+              "represented": false
+            },
+            {
+              "kind": "Q",
+              "academy": "35",
+              "space": "bg-35-03"
+            },
+            {
+              "kind": "B",
+              "academy": "35",
+              "space": "bg-35-03",
+              "equivalentBandSample": 160,
+              "causalPurposeCandidate": "介入首次碎片事件",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "不同敵種或波次的節奏差異",
+              "causalReviewRequired": true,
+              "goalLink": "建立本次衝突及玩家介入責任"
+            },
+            {
+              "kind": "C",
+              "academy": "35",
+              "space": "map-35",
+              "version": "C60-1",
+              "core": "C60",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "35",
+              "space": "map-35"
+            },
+            {
+              "kind": "Q",
+              "academy": "35",
+              "space": "map-35"
+            },
+            {
+              "kind": "B",
+              "academy": "35",
+              "space": "bg-35-01",
+              "equivalentBandSample": 160,
+              "causalPurposeCandidate": "收束當片事件的衝突",
+              "completionFamilyCandidate": "指定擊倒",
+              "tacticalCandidate": "群敵與範圍清除",
+              "causalReviewRequired": true,
+              "goalLink": "前一支點的結果須造成新目的，不是再打一遍"
+            },
+            {
+              "kind": "C",
+              "academy": "35",
+              "space": "bg-35-01",
+              "version": "C62-1",
+              "core": "C62",
+              "represented": false
+            },
+            {
+              "kind": "N",
+              "academy": "35",
+              "space": "bg-35-01"
+            },
+            {
+              "kind": "Q",
+              "academy": "35",
+              "space": "bg-35-02"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "DAG": {
+    "nodes": 480,
+    "edges": 440,
+    "roots": 120,
+    "depth": 4,
+    "acyclic": true
+  },
+  "nonBattleContrast": {
+    "changed": [
+      {
+        "key": "04:3:1",
+        "group": "D1",
+        "old": "NCCQCBCNQ",
+        "alternative": "NCCQCCCNQ",
+        "version": "C02-1",
+        "academy": "38",
+        "space": "bg-38-01",
+        "note": "Positive battle difficulty is not verified by this no-B candidate; content and rule applicability need explicit review."
+      },
+      {
+        "key": "08:3:1",
+        "group": "D1",
+        "old": "NQCNQBCNQ",
+        "alternative": "NQCNQCCNQ",
+        "version": "C04-1",
+        "academy": "15",
+        "space": "bg-15-03",
+        "note": "Positive battle difficulty is not verified by this no-B candidate; content and rule applicability need explicit review."
+      },
+      {
+        "key": "03:3:2",
+        "group": "D2",
+        "old": "NCQCNQCNQBCNQ",
+        "alternative": "NCQCNQCNQCCNQ",
+        "version": "C01-1",
+        "academy": "35",
+        "space": "bg-35-01",
+        "note": "Positive battle difficulty is not verified by this no-B candidate; content and rule applicability need explicit review."
+      },
+      {
+        "key": "07:3:2",
+        "group": "D2",
+        "old": "NCQCNCQBCNQ",
+        "alternative": "NCQCNCQCCNQ",
+        "version": "C01-1",
+        "academy": "11",
+        "space": "map-11",
+        "note": "Positive battle difficulty is not verified by this no-B candidate; content and rule applicability need explicit review."
+      },
+      {
+        "key": "08:2:4",
+        "group": "P4",
+        "old": "NCCCNCCCNCCCNCQBCNQ",
+        "alternative": "NCCCNCCCNCCCNCQCCNQ",
+        "version": "C08-1",
+        "academy": "08",
+        "space": "bg-08-03",
+        "note": "Positive battle difficulty is not verified by this no-B candidate; content and rule applicability need explicit review."
+      },
+      {
+        "key": "31:2:4",
+        "group": "P4",
+        "old": "NCCCNCQCNCQCNQCNQBCNQ",
+        "alternative": "NCCCNCQCNCQCNQCNQCCNQ",
+        "version": "C02-1",
+        "academy": "23",
+        "space": "bg-23-02",
+        "note": "Positive battle difficulty is not verified by this no-B candidate; content and rule applicability need explicit review."
+      },
+      {
+        "key": "01:1:2",
+        "group": "S2",
+        "old": "NCQCQCBCNQ",
+        "alternative": "NCQCQCCCNQ",
+        "version": "C01-1",
+        "academy": "01",
+        "space": "bg-01-02",
+        "note": "Positive battle difficulty is not verified by this no-B candidate; content and rule applicability need explicit review."
+      },
+      {
+        "key": "05:1:2",
+        "group": "S2",
+        "old": "NCQCQCQBCNQ",
+        "alternative": "NCQCQCQCCNQ",
+        "version": "C02-1",
+        "academy": "05",
+        "space": "map-05",
+        "note": "Positive battle difficulty is not verified by this no-B candidate; content and rule applicability need explicit review."
+      }
+    ],
+    "totals": {
+      "Q": 1344,
+      "C": 2696,
+      "N": 1680,
+      "B": 1000
+    },
+    "positiveTargetsWithoutB": 8,
+    "prohibitedTargetsStillNoB": 112,
+    "scope": "Local structural contrast, NOT confirmation of formal difficulty compliance."
+  },
+  "quota": {
+    "initial": 100,
+    "regenerationMinutes": 10,
+    "points": 6720,
+    "minMinutes": 66200
+  }
+}
