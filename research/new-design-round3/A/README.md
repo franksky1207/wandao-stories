@@ -18,3 +18,7 @@
 `unit.log` 為13項共用音訊、競賽音樂、研習狀態回歸，全部通過；另`tests/study/audio-pool.test.mjs`驗正式池引用及原16/17資產未變。測試入口 `tests/study/audio-browser.cjs`（CHROME_BIN指定可用Chromium；STUDY_BASE指定網址；STUDY_VERIFY_WRAP=1可增加一整首自然循環觀察）。
 
 本次不重新執行384格美術或200關校外戰鬥，正式研習仍為隔離試玩。發布及讀回詳最終總文件，待使用者實機驗收音樂補修，不自行正式結案。
+
+## 公開發布驗證
+
+A線main獨立提交及實際建置來源 `1cfbc18873f4db59e73060aa173eb7b42e4e3fe2`，gh-pages `6313950de9b5cf7df36cd9d0fee9eacf67bf14fa`。正式建置963檔test輸出，僅7個變更公開檔，均HTTP200且與建置位元一致；兩首原音檔從該來源SHA實際HTTP200且SHA256完全相符（`public-bgm.json`）。正式全校及研習資產索引數不變，未重跑384格美術驗收。公開真Chromium由首頁進入兩個隨機選擇分支，數學男大成功Loop Town 0.119→5.239秒，美食女普通Bright Eyes 0.102→5.660秒，均實際decode、music source=1、SFX played=1、額度99、0頁面錯誤（`public-browser.json`）。[公開研習試玩](https://franksky1207.github.io/wandao-stories/test/?v=1cfbc18#study)。等待使用者實機驗收，不自行正式結案。
