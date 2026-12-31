@@ -29,7 +29,7 @@ async function copyTree(rel) {
 async function put(rel,value){const p=path.join(out,rel);await mkdir(path.dirname(p),{recursive:true});await writeFile(p,typeof value==='string'?value:JSON.stringify(value,null,2)+'\n')}
 // AV4 is fail-closed: publish only the actual browser entry's reachable code,
 // not every file that happens to have a browser-compatible extension.
-const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|academies|panorama|story))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
+const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|academies|panorama|story|study))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
 const codeFiles=new Set();
 let interactionReleaseSummary=null;
 function dependencySpecifiers(source,ext){
@@ -262,6 +262,27 @@ if(['AV4','HORDE','CONTEST'].includes(stage)){
     ...fields(contest,['palettes','bodyFamilies','schema','defaults','composition','animations','categories'])
   };
   await put('assets/contest/index.json',publicContest);
+  if(codeFiles.has('src/study/workshop.mjs')){
+    const study=JSON.parse(await readFile(path.join(ROOT,'assets/study/index.json'),'utf8'));
+    const {actionCounts}=await import(new URL('../src/study/session.mjs',import.meta.url).href);
+    const {layouts}=await import(new URL('../src/study/layouts.mjs',import.meta.url).href);
+    assert(study.rows.length===30&&layouts.length===40,'study groups/layouts incomplete');
+    const actual=new Set();
+    for(const row of study.rows){
+      assert(['male','female'].includes(row.gender)&&row.frames.length===actionCounts[row.action]&&!actual.has(row.gender+row.action),'study sequence mismatch '+row.id);
+      actual.add(row.gender+row.action);
+      for(const [i,f] of row.frames.entries()){
+        assert(f.path==='assets/study/'+row.gender+'/'+row.action+'/'+String(i+1).padStart(2,'0')+'.webp'&&f.width===192&&f.height===192,'study frame dimensions/path '+f.path);
+        const b=await readFile(path.join(ROOT,f.path));assert(b.length===f.bytes&&sha(b)===f.sha256,'study byte integrity '+f.path);
+        register(f,'study-animation',f);
+      }
+    }
+    assert(study.rows.reduce((n,r)=>n+r.frames.length,0)===384,'384 study frames required');
+    await put('assets/study/index.json',study);
+    deploymentAssetSummary.study={groups:30,frames:384,scenes:40,bytes:study.rows.flatMap(r=>r.frames).reduce((n,f)=>n+f.bytes,0)};
+    const studyPinned=[...pinned.values()].filter(r=>r.role==='study-animation');
+    deploymentAssetSummary.pinnedResourceCount=pinned.size;deploymentAssetSummary.pinnedResourceBytes=sum([...pinned.values()]);deploymentAssetSummary.byRole['study-animation']={files:studyPinned.length,bytes:sum(studyPinned)};deploymentAssetSummary.pinnedDigest=sha(Buffer.from(JSON.stringify([...pinned.values()].sort((a,b)=>a.path.localeCompare(b.path)))));
+  }
   const gallery=await buildSchoolGallery({root:ROOT,manifest:formalManifest,trackedAssets,contest:publicContest});
   await put('assets/gallery-index.json',gallery);
   contestReleaseSummary={competitionCount:13,sourceArtFiles:contestBinary.length,sourceArtBytes:sum(contestBinary),

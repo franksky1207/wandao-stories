@@ -1,0 +1,40 @@
+✔ 8 halls, 20 positions, 18 unique indexed entry art paths, residence and shop share both (1.81534ms)
+✔ 文字無遺漏：sample-short／45 (3.207345ms)
+✔ 文字無遺漏：sample-short／120 (0.50697ms)
+✔ 文字無遺漏：sample-short／260 (0.467ms)
+✔ 文字無遺漏：sample-short／350 (0.489493ms)
+✔ 文字無遺漏：sample-medium／45 (2.084484ms)
+✔ 文字無遺漏：sample-medium／120 (2.118334ms)
+✔ 文字無遺漏：sample-medium／260 (0.415983ms)
+✔ 文字無遺漏：sample-medium／350 (0.267391ms)
+✔ 文字無遺漏：sample-long／45 (2.694117ms)
+✔ 文字無遺漏：sample-long／120 (1.285105ms)
+✔ 文字無遺漏：sample-long／260 (2.078635ms)
+✔ 文字無遺漏：sample-long／350 (0.647691ms)
+✔ traced page outlines, spine and endpoint UVs map exactly in three layouts (49.843117ms)
+radial 30 64 routes, seconds min/mean/max: 1.67 5.52 8.67
+radial 60 64 routes, seconds min/mean/max: 1.67 5.51 8.67
+✔ radial@30Hz: central spawn and all door pairs continuously reachable (699.955364ms)
+✔ radial@60Hz: central spawn and all door pairs continuously reachable (673.91918ms)
+✔ continuous motion and normalized speed independent of pointer radius (7.461719ms)
+✔ swept disc cannot tunnel through obstacle and can slide on wall (8.048628ms)
+✔ polygon-aware route detours and enters only once (7.49564ms)
+✔ manual takeover, ordinary clicks, and replacement cancel auto entry (5.322795ms)
+✔ pointer release stops immediately; no hidden long catch-up (0.213289ms)
+✔ same active elapsed time at 30Hz and 120Hz (0.515813ms)
+✔ invalid save returns same map safe start; legal save restores facing (0.470325ms)
+✔ unreachable disconnected island cannot silently teleport (2.592114ms)
+✔ overlapping walkable polygon corridor permits crossing union seam (0.891866ms)
+✔ academy speed applies to both manual and route movement; city speed restored on switch (11.022384ms)
+✔ 40 study scenes, fixed identities and three distinct axes (1.517153ms)
+✔ precharge, independent locked rolls, no early credit or reentry (2.880796ms)
+✔ quota capped; stopping timer at full restarts on next spend (0.363655ms)
+✔ all 28 action-to-celebration timelines stay within intended sheet (7.196222ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1489.378178

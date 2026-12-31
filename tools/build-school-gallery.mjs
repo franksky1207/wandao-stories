@@ -14,7 +14,7 @@ const kindLabels={
   'academy-map':'學院主地圖','city-map':'主城地圖','city-hall':'主城館內場景','city-hall-panorama':'主城館內環景衍生','city-entry-ui':'主城功能美工','city-reader-ui':'紀事錄書本美工','city-character':'主城Q版動畫',
   'contest-background':'競賽背景','contest-body':'競賽衣體姿勢','contest-head':'競賽頭部',
   'contest-hair':'競賽後髮','contest-accessory':'競賽配件','contest-prop':'競賽物件',
-  'contest-beast':'競賽幻獸','contest-mask':'競賽配色遮罩'
+  'contest-beast':'競賽幻獸','contest-mask':'競賽配色遮罩','study-animation':'研習動畫','study-prop':'研習小道具'
 };
 const expect=(condition,message)=>{if(!condition)throw Error('Gallery publication rejected: '+message)};
 export async function buildSchoolGallery({root,manifest,trackedAssets,contest=null}){
@@ -100,6 +100,8 @@ export async function buildSchoolGallery({root,manifest,trackedAssets,contest=nu
   for(const a of city.uiAssets||[]){expect(['city-entry-ui','city-reader-ui'].includes(a.kind),'unknown city UI asset '+a.id);add(a,a.kind,{name:a.name,usage:a.kind==='city-entry-ui'?'八館共用入口':'書本閱讀原型'});cityUIFiles++;}
   const academyMaps=await json('assets/academies/index.json');
   for(const a of academyMaps.rows)add(a,'academy-map',{academy:a.academy,usage:'正式試做學院主地圖'});
+  let study;try{study=await json('assets/study/index.json')}catch(e){if(e.code!=='ENOENT')throw e}
+  if(study){for(const row of study.rows)add(row,'study-animation',{name:row.name,gender:row.gender,usage:'研習共用動作'});for(const row of study.props||[])add(row,'study-prop',{name:row.name,usage:'研習共用小道具'});}
   const expectedArt=manifest.items.filter(m=>publicAssetPath(m.path));
   expect(expectedArt.every(m=>paths.has(m.path)),'formal art missing from source indexes: '+expectedArt.filter(m=>!paths.has(m.path)).slice(0,12).map(x=>x.path).join(', '));
   const counts={};for(const a of rows){const c=counts[a.kind]??={logical:0,files:0,label:kindLabels[a.kind]||a.kind};c.logical++;c.files+=a.frames.length;}

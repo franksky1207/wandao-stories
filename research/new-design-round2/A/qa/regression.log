@@ -1,0 +1,22 @@
+✔ 41 residences and 242 outfits are indexed once; shop excludes free starter and initial outfit (3.241106ms)
+✔ shared filters preserve free/paid categories and independent shop ownership (1.577434ms)
+✔ display image cache only keeps a bounded set of decoded references (0.483104ms)
+✔ all four appearance views and filters retain literal formal index order (0.713198ms)
+主城第3階段：日夜／天氣獨立；八次功能進出BGM同源及時鐘延續、功能內自然輪播、單曲循環、靜音及0%仍輪播、背景頁pause/resume、無腳步、唯一音訊owner和dispose通過（共享引擎＋模擬音訊時鐘）。
+首次啟動：預備索引不建立 context；未完成 resume 可由下一次手勢接管；不重播、不解除靜音。
+共享 context 全域恢復：舊 City resume 永不resolve，獨立共用手勢恢復後仍僅一次開播。
+✔ tests/main-city/environment.test.mjs (156.370007ms)
+✔ all 16 directional assets decoded before switching; old frame remains valid; both genders bounded (2.124644ms)
+✔ rapid reversal and decode failure do not publish partially prepared gender (0.866809ms)
+✔ 40 study scenes, fixed identities and three distinct axes (1.515862ms)
+✔ precharge, independent locked rolls, no early credit or reentry (1.963082ms)
+✔ quota capped; stopping timer at full restarts on next spend (0.311617ms)
+✔ all 28 action-to-celebration timelines stay within intended sheet (6.523496ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.518972

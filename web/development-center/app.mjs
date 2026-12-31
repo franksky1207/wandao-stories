@@ -1,5 +1,6 @@
 // Unified development-center routing. Each workshop owns and disposes its isolated session.
 import {profiles} from '../../src/battle/presentation/fixtures.mjs';
+import {readStudy,STUDY_TEST_KEY} from '../../src/study/session.mjs';
 import {sharedAudioManager} from '../../src/audio/shared-audio-manager.mjs';
 // Install trusted-gesture recovery before lazy route imports. The manager
 // does not create or resume an AudioContext until an eligible user gesture.
@@ -87,9 +88,9 @@ const extendedRoutes={
   effects:{id:'effect-workshop',title:'戰鬥特效工作室',load:()=>import('./effect-workshop.mjs').then(m=>m.createEffectWorkshop)},
   art:{id:'school-gallery',title:'美術資料館',load:()=>import('./gallery.mjs').then(m=>m.createGallery)},
   contest:{id:'contest-workshop',title:'校內競賽測試',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)},
-  interaction:{id:'interaction-workshop',title:'關卡玩法工作室',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
+  interaction:{id:'interaction-workshop',title:'任務玩法工作室',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
   panorama:{id:'panorama-workshop',title:'故事環景試玩',load:()=>import('./panorama-workshop.mjs').then(m=>m.createPanoramaWorkshop)},
-  story:{id:'story-workshop',title:'故事系統試玩',load:()=>import('../../src/story/workshop.mjs').then(m=>m.createStoryWorkshop)},
+  study:{id:'study-workshop',title:'研習系統試玩',load:()=>import('../../src/study/workshop.mjs').then(m=>m.createStudyWorkshop)},
   city:{id:'main-city-workshop',title:'地圖試玩',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
 };
 let extension=null,extensionRoute='',extensionToken=0;
@@ -113,7 +114,9 @@ async function loadExtension(view){
   }catch(error){if(token===extensionToken){mount.textContent=spec.title+'載入失敗：'+error.message;extensionRoute='';}console.error(error);}
 }
 async function navigate(){
-  const route=location.hash.replace(/^#/,'');
+  let route=location.hash.replace(/^#/,'');
+  // The isolated pending batch cannot be bypassed by changing routes or reloading.
+  if(readStudy(localStorage).pending&&route!=='study'){history.replaceState(null,'','#study');route='study';}
   const views=['home','audio','battle',...Object.keys(extendedRoutes)];
   const view=views.includes(route)?route:'home';
   state.view=view;document.body.dataset.view=view;
@@ -127,6 +130,7 @@ async function navigate(){
   else if(extendedRoutes[view])await loadExtension(view);
 }
 window.addEventListener('hashchange',navigate);
+window.addEventListener('storage',e=>{if(e.key===STUDY_TEST_KEY&&state.view!=='study'&&readStudy(localStorage).pending)void navigate();});
 window.addEventListener('pageshow',e=>{if(e.persisted)navigate();});
 window.addEventListener('pagehide',e=>{stopBgm();stopBattleWorkshop();stopExtension();if(!e.persisted)void audioManager.dispose();});
 getReleaseInfo();navigate();
@@ -140,7 +144,7 @@ window.WandaoDevelopmentCenter={
   getView:()=>state.view,getAudioRuntime:()=>audioManager.getStatus(),getExtensionStats:()=>extension?.getStats?.()||null,
   getContest:()=>state.view==='contest'?(extension?.getState?.()||null):null,
   getInteraction:()=>state.view==='interaction'?(extension?.getState?.()||null):null,
-  getStory:()=>state.view==='story'?(extension?.getStats?.()||null):null,
+  getStudy:()=>state.view==='study'?(extension?.getStats?.()||null):null,
   getCity:()=>state.view==='city'?(extension?.getStats?.()||null):null,
   getPanorama:()=>state.view==='panorama'?(extension?.getStats?.()||null):null
 };

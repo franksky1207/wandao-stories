@@ -19,6 +19,7 @@ assert.equal(c['battle-enemy'].files,40);assert.equal(c['battle-boss'].files,40)
 assert.equal(c['battle-effect'].logical,402);assert.equal(c['battle-effect'].files,1846);
 assert.equal(gallery.statistics.existingFiles,3075);
 const academyMaps=JSON.parse(await readFile(path.join(root,'assets/academies/index.json'),'utf8'));assert.ok(academyMaps.rows.length>=1&&academyMaps.rows.length<=40);assert.equal(c['academy-map'].files,academyMaps.rows.length);assert.equal(c['academy-map'].logical,academyMaps.rows.length);assert.deepEqual(gallery.rows.filter(r=>r.kind==='academy-map').map(r=>r.frames[0].path).sort(),academyMaps.rows.map(r=>r.path).sort());assert.equal(c['city-map'].files,1);assert.equal(c['city-hall'].files,7);assert.equal(c['city-character'].logical,2);assert.equal(c['city-character'].files,32);assert.equal(c['city-entry-ui'].files,18);assert.ok(c['city-reader-ui'].files>=1);assert.equal(gallery.statistics.cityUIFiles,18+c['city-reader-ui'].files);
+if(c['study-animation']){assert.equal(c['study-animation'].logical,30);assert.equal(c['study-animation'].files,384);}
 const all=gallery.rows.flatMap(r=>r.frames.map(f=>f.path));assert.equal(new Set(all).size,all.length);
 assert.equal(gallery.rows.filter(r=>r.kind==='outfit'&&r.gender==='female').length,120);
 assert.equal(gallery.rows.filter(r=>r.kind==='outfit'&&r.gender==='male').length,120);
