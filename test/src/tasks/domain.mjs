@@ -96,10 +96,36 @@ export function createTaskDomain(placements=[],{definitions=[],mode='formal',poi
  }return list.sort((a,b)=>(b.taskId===s.collections.trackedTask)-(a.taskId===s.collections.trackedTask));}
  function locationActions(s){const out=[];if(s.activity||s.time.sleepNotice)return out;for(const d of definitions){const t=s.tasks[d.id];if(!t?.accepted||t.completed)continue;for(const p of d.points){if(p.npcId||t.points[p.id].status==='completed'||!reqs(t,p))continue;const site=pointSite(p,npcMap,pointMap),l=s.location;if(l.mapId===site.mapId&&l.sceneId===site.sceneId&&(!site.point||Math.hypot(l.x-site.point.x,l.y-site.point.y)<=42&&new Movement(getWorldMap(l.mapId))._clear(l,site.point)))out.push({type:'task-'+p.kind,taskId:d.id,pointId:p.id,label:p.label,taskLabel:d.title});}}return out;}
  function track(s,id){scope(s,mode);ensureFree(s);if(id!==null){const d=targetOf(id);invariant(readAcquisitionStatus(s,d.targetId).available&&!s.tasks[id]?.completed,'task not trackable');}s.collections.trackedTask=id;}
+ /** Read-only guidance is a projection of the same prerequisites as the
+  * activity/action authority. Range and clue entries never carry hidden
+  * NPC, scene, fixed-point, coordinates or automatic route destinations. */
  function guidance(s){const id=s.collections.trackedTask;if(!id)return null;const d=targetOf(id),t=s.tasks[id];if(t?.completed)return null;
- if(!t)return {taskId:id,title:d.title,level:'exact',npc:npcMap.get(d.publisher)};
- const next=d.points.find(p=>t.points[p.id].status!=='completed'&&reqs(t,p));if(!next){const o=d.objects.find(o=>t.items[o.id].delivered!==o.quantity);const n=o?npcMap.get(t.items[o.id].held?o.deliveryNpc:o.pickupNpc):npcMap.get(d.reportNpc);return {taskId:id,title:d.title,level:'exact',npc:n};}
- const site=pointSite(next,npcMap,pointMap),n=site.npc??site.point??{mapId:site.mapId,name:site.sceneId,pointName:site.sceneId};return {taskId:id,title:d.title,label:next.label,level:next.guidance,...(next.guidance==='exact'?{npc:n}:next.guidance==='range'?{academy:site.mapId}:{clue:next.clue})};}
+ const title=d.title;
+ const npcAction=(n,label,kind,extra={})=>({level:'exact',kind,label,npc:n,mapId:n.mapId,...extra});
+ const destination=(p)=>{const site=pointSite(p,npcMap,pointMap),base={level:p.guidance,kind:p.kind,label:p.label,
+  ...(p.kind==='battle'&&!canEnterOwnedBattle(s)?{blockedReason:'尚未習得具傷害能力的主動技能'}:{})};
+  if(p.guidance==='clue')return {...base,clue:p.clue};
+  if(p.guidance==='range')return {...base,academy:site.mapId};
+  if(site.npc)return {...base,npc:site.npc,mapId:site.mapId};
+  if(site.point)return {...base,point:site.point,mapId:site.mapId};
+  const scene=getScene({mapId:site.mapId,sceneId:site.sceneId});return {...base,mapId:site.mapId,sceneId:scene.id,doorId:scene.doorId,sceneLabel:scene.label};
+ };
+ const actions=[];
+ if(!t){
+  if(!readAcquisitionStatus(s,d.targetId).available)return null;
+  actions.push(npcAction(npcMap.get(d.publisher),'與發布人物完成開場對話','accept'));
+ }else{
+  for(const p of d.points)if(t.points[p.id].status!=='completed'&&reqs(t,p))actions.push(destination(p));
+  for(const o of d.objects){const x=t.items[o.id];
+   if(x.acquired===0&&reqs(t,{requires:o.requires}))actions.push(npcAction(npcMap.get(o.pickupNpc),'領取'+o.label,'pickup'));
+   if(x.held===o.quantity&&!x.delivered&&reqs(t,{requires:o.deliverRequires}))actions.push(npcAction(npcMap.get(o.deliveryNpc),'交付'+o.label,'deliver'));
+  }
+  if(d.reportNpc&&!t.reported&&completePoints(t)&&objectComplete(t))actions.push(npcAction(npcMap.get(d.reportNpc),'回報：'+title,'report'));
+ }
+ // The first-action fields are kept for older consumers; all current legal
+ // choices are exposed separately, and no mutation occurs here.
+ return {taskId:id,title,targetId:d.targetId,accepted:Boolean(t?.accepted),progress:t?{done:Object.values(t.points).filter(p=>p.status==='completed').length,total:d.points.length}:null,actions,...(actions[0]??{})};
+ }
  return {accept,item,report,payload,actions,locationActions,track,guidance,finishTargets,overview:s=>taskOverview(s,definitions,mode),validate:s=>validateDState(s,{definitions,mode}),point:(id,p)=>pointOf(targetOf(id),p),definitions,npcs:placements,mode};
 }
 export async function loadTaskDomain({repoBase,assetBase,signal,fetchImpl=globalThis.fetch,definitions=[],npcs=[],mode='formal'}={}){

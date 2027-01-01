@@ -198,10 +198,16 @@ export async function mountActivityView({container,service,controller,onExit=()=
    void contestAudio.finishBattle(r.place===5?'win':'lose');
   }
   if(disposed)return;await controller.finishLocked(id);
-  line.textContent=PLACE_LABELS[r.place]??'競賽結束';
-  if(r.place>1){const trophy=mk('img','exploration-trophy');trophy.alt=PLACE_LABELS[r.place];trophy.src=asset('assets/ui/icons/trophies/'+['top8','top4','runnerup','champion'][r.place-2]+'.webp');area.append(trophy);}
-  const gains=Object.entries(r.rewards??{}).filter(([,n])=>n>0).map(([key,n])=>(key==='gold'?'金錢':key)+' '+fmt(n));
-  area.append(mk('p','exploration-result-detail',gains.length?'隔離試玩收益：'+gains.join('、'):'本次沒有競賽獎勵。'),mk('p','','本次競賽已結算。'));back();
+  line.textContent='本次競賽已結算。';
+  const summary=mk('section','exploration-contest-result');summary.dataset.contestResult='';
+  const resultHead=mk('div','exploration-contest-result-head');
+  if(r.place>1){const trophy=mk('img','exploration-trophy');trophy.alt=PLACE_LABELS[r.place];trophy.src=asset('assets/ui/icons/trophies/'+['top8','top4','runnerup','champion'][r.place-2]+'.webp');resultHead.append(trophy);}
+  const resultTitle=mk('div');resultTitle.append(mk('h3','',PLACE_LABELS[r.place]??'競賽結束'),mk('p','exploration-activity-note','已存入本次隔離試玩進度'));resultHead.append(resultTitle);summary.append(resultHead);
+  const gains=Object.entries(r.rewards??{}).filter(([,n])=>n>0);
+  if(gains.length){const rewards=mk('div','exploration-contest-rewards');for(const [key,n] of gains){const item=mk('div','exploration-contest-reward');item.append(mk('span','',key==='gold'?'金錢':key),mk('strong','','+'+fmt(n)));rewards.append(item);}summary.append(rewards);}
+  else summary.append(mk('p','','本次沒有競賽獎勵。'));
+  button('返回探索',exit,summary,false);area.insertBefore(summary,stage);
+  summary.scrollIntoView({block:'start',behavior:'smooth'});
  }
  let battleRenderer=null,battleBridge=null,battleAudio=null,battleCleanup=null;
  async function playBattle(v){

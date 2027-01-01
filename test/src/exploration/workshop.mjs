@@ -13,6 +13,7 @@ import {CDV_TASKS,CDV_NPCS} from '../tasks/sample.mjs';
 import {createCDVInitialState} from '../progression/economy.mjs';
 import {validateProgressionState} from '../progression/acquisition.mjs';
 import {mountProgressionPanel} from '../progression/panel.mjs';
+import {createTaskGuide,createTaskFilter,renderTaskOverview} from './task-guidance.mjs';
 
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const button=(text,fn,cls='explore-btn')=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b};
@@ -88,20 +89,26 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  let owner=crypto.randomUUID();
  try{const key=formalTasks?'wandao.progression.owner.v1':"wandao.exploration.owner.v1";owner=sessionStorage.getItem(key)||owner;sessionStorage.setItem(key,owner)}catch{}
  const abort=new AbortController(),indexes=new Map();
- let taskDomain=null,progressionPanel=null;
+ let taskDomain=null,progressionPanel=null,lastCompletedTarget=null,guideNotice=null,guideWalkKey=null,hasPresentedScreen=false;
  let repo=null,service=null,nav=null,controller=null,snapshot=null,mapEngine=null,sceneSurface=null,activityView=null;
  let disposed=false,initialized=false,pending=false,screen='',activityRequest=null,activityMounting=false,dialogueOpen=false,saveOpen=false,renderScheduled=false,npcGeneration=0,npcKey='',npcs=[],lastMapPose=null,recoveryError=null;
- const root=el('section','explore-world'),intro=el('header','explore-head'),headTitle=el('div','explore-title');
- headTitle.append(el('p','explore-kicker',formalTasks?'CDV 養成與任務':'探索世界'),el('h2','',formalTasks?'探索、養成與任務':'自由探索'),el('p','explore-muted',formalTasks?'獨立代表性試玩，十種研習能力初始各40點方便體驗，正式初始玩家仍為0；全校480目標尚未創作正式任務。':'此處使用隔離試玩進度；少量NPC與代表性任務僅供操作驗收；初始十種研習能力各40點是隔離測試樣本。'));
+ const root=el('section','explore-world');if(formalTasks)root.dataset.formalTasks='';const intro=el('header','explore-head'),headTitle=el('div','explore-title');
+ headTitle.append(el('p','explore-kicker',formalTasks?'CDV 養成與任務':'探索世界'),el('h2','',formalTasks?'探索、養成與任務':'自由探索'),el('p','explore-muted',formalTasks?'隔離試玩：十種研習能力各40點，正式初始值為0。480目標僅接入代表任務。':'此處使用隔離試玩進度；少量NPC與代表性任務僅供操作驗收；初始十種研習能力各40點是隔離測試樣本。'));
  const counters=el('div','explore-counters');counters.setAttribute('aria-live','polite');
  const saveBtn=button('存檔',()=>toggleSave(true));intro.append(headTitle,counters,saveBtn);
  const directTasks=el('div','explore-route-list');directTasks.hidden=true;let directSignature='';
  const message=el('p','explore-message','正在讀取試玩存檔…');message.setAttribute('role','status');
  const taskProgress=el('details','explore-task-progress');taskProgress.dataset.explorationTaskProgress='';
  const taskSummary=el('summary','','代表性任務進度'),taskItems=el('div','explore-task-items');
- let overviewAcademy='01';const tracked=el('p','explore-muted',''),academyPicker=el('select');academyPicker.setAttribute('aria-label','任務總覽學院');
+ let overviewAcademy='01';const academyPicker=el('select');academyPicker.setAttribute('aria-label','任務總覽學院');
+ let taskSignature='';
  if(formalTasks){for(let i=1;i<=40;i++){const id=String(i).padStart(2,'0'),o=el('option','',getWorldMap('academy-'+id).label);o.value=id;academyPicker.append(o);}academyPicker.addEventListener('change',()=>{overviewAcademy=academyPicker.value;taskSignature='';refreshHeader()});}
- taskProgress.append(taskSummary,...(formalTasks?[academyPicker,tracked]:[]),taskItems);taskProgress.hidden=true;let taskSignature='';
+ const taskFilter=formalTasks?createTaskFilter(academyPicker,()=>{taskSignature='';refreshHeader()}):null;
+ taskProgress.append(taskSummary,...(formalTasks?[taskFilter.root]:[]),taskItems);taskProgress.hidden=true;
+ const mapName=id=>plainName(getWorldMap(id).label);
+ const taskGuide=formalTasks?createTaskGuide({mapName,onNavigate:navigateGuide,onTrack:trackTask,onShowOverview:showTaskOverview,onReturn:returnToMap,onDismiss:()=>{lastCompletedTarget=null;refreshHeader()}}):null;
+ const quickActions=el('div','explore-quick-actions'),progressionHost=el('div','explore-progression-host');
+ if(formalTasks)quickActions.append(button('任務總覽',()=>showTaskOverview()),button('前往研習',()=>guideStudy()),button('競賽館',()=>guideCompetition()));
  const transfer=el('div','explore-transfer'),transferLabel=el('label','explore-control','探索地點'),selector=el('select');
  selector.setAttribute('aria-label','探索地點');selector.dataset.explorationMap='select';transferLabel.append(selector);
  const travelBtn=button('前往學院／主城',()=>void requestTravel(selector.value));travelBtn.dataset.explorationTravel='true';
@@ -113,9 +120,9 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  const sceneHost=el('section','explore-scene'),activityHost=el('section','explore-activity'),noticeHost=el('section','explore-notice'),dialogueHost=el('section','explore-dialogue'),saveHost=el('section','explore-save');
  dialogueHost.setAttribute('role','dialog');dialogueHost.setAttribute('aria-label','人物互動');saveHost.setAttribute('role','dialog');saveHost.setAttribute('aria-label','試玩存檔');
  for(const n of [transfer,mapShell,sceneHost,activityHost,noticeHost,dialogueHost,saveHost])n.hidden=true;
- root.append(intro,message,taskProgress,directTasks,transfer,mapShell,sceneHost,activityHost,noticeHost,dialogueHost,saveHost);container.replaceChildren(root);
+ root.append(intro,...(formalTasks?[quickActions,progressionHost]:[]),message,...(taskGuide?[taskGuide.root]:[]),taskProgress,directTasks,transfer,mapShell,sceneHost,activityHost,noticeHost,dialogueHost,saveHost);container.replaceChildren(root);
 
- function announce(text){if(!disposed)message.textContent=text??''}
+ function announce(text){if(!disposed){message.textContent=text??'';if(guideNotice!==null)guideNotice=text??'';}}
  function fail(e){if(disposed)return;announce(localizedError(e));onError(e)}
  const state=()=>snapshot?.state;
  function writable(){return Boolean(service&&snapshot?.owner===owner&&(typeof service.isWritable!=='function'||service.isWritable()))}
@@ -123,7 +130,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  function mapId(){return currentLocation()?.mapId??'radial'}
  function canInteract(){return initialized&&!disposed&&!pending&&writable()&&!state()?.time?.sleepNotice&&!state()?.activity;}
  function screenShow(type){
-  screen=type;mapShell.hidden=type!=='map';transfer.hidden=type!=='map';sceneHost.hidden=type!=='scene';activityHost.hidden=type!=='activity';noticeHost.hidden=type!=='notice';
+  screen=type;hasPresentedScreen=true;mapShell.hidden=type!=='map';transfer.hidden=type!=='map';sceneHost.hidden=type!=='scene';activityHost.hidden=type!=='activity';noticeHost.hidden=type!=='notice';
   root.dataset.explorationScreen=type;
   if(type!=='map'){dialogueHost.hidden=true;dialogueOpen=false;}
   if(type==='activity'||type==='notice'){saveHost.hidden=true;saveOpen=false;}
@@ -137,23 +144,15 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   status('故事額度',s.quotas.story.points+'／100',recovery(s.quotas.story));status('研習額度',s.quotas.study.points+'／100',recovery(s.quotas.study));status('今日校外新關',s.battle.successesToday+'／10');status('競賽可參加',13-s.contest.used.length+'／13');
   const canShowTasks=screen==='map'||screen==='scene';
   taskProgress.hidden=!canShowTasks;
-  const signature=JSON.stringify(formalTasks?[s.tasks,s.abilities,s.skills,s.fragments,s.collections.trackedTask,overviewAcademy]:s.tasks??{});
+  const allowed=canInteract()&&!dialogueOpen&&!saveOpen&&canShowTasks;
+  quickActions.hidden=!canShowTasks;progressionHost.hidden=!canShowTasks;for(const b of quickActions.querySelectorAll('button'))b.disabled=!allowed;
+  const signature=JSON.stringify(formalTasks?[s.tasks,s.abilities,s.skills,s.fragments,s.collections.trackedTask,overviewAcademy,taskFilter?.select.value,allowed]:s.tasks??{});
   if(signature!==taskSignature){
    taskSignature=signature;taskItems.replaceChildren();let accepted=0,completed=0;
    if(formalTasks&&taskDomain){
     const all=taskDomain.overview(s),chosen=all.filter(r=>r.target.academyId===overviewAcademy);completed=all.filter(r=>r.status==='completed').length;accepted=all.filter(r=>r.status==='ongoing').length;
-    taskSummary.textContent='全校任務總覽・120條路線／480目標・已完成 '+completed+'・進行中 '+accepted;
-    const hint=taskDomain.guidance(s);tracked.textContent=hint?('追蹤：'+hint.title+' · '+(hint.npc?hint.npc.name+'（'+hint.npc.pointName+'）':hint.clue??'學院搜尋範圍：'+plainName(getWorldMap(hint.academy).label))):'未追蹤任務';
-    for(const r of chosen){const row=el('div','explore-task-row');row.dataset.targetId=r.target.id;row.dataset.taskStatus=r.status;
-     row.append(el('strong','',r.target.name+' '+['','I','II','III','IV'][r.target.stage]+(r.target.kind==='fragment'?' 碎片':'階')),
-      el('span','',({locked:'未開放',available:'可承接',ongoing:'進行中',completed:'已完成'})[r.status]),
-      el('span','',r.progress?r.progress.done+'／'+r.progress.total+' 支點':r.contentConnected?'代表性內容':'內容尚未接入'));
-     if(r.target.description)row.append(el('small','',r.target.description));
-     if(r.requirements.length)row.append(el('small','',r.requirements.map(x=>x.label+' '+x.actual+'／'+x.required+(x.met?' ✓':' 未達')).join('、')));
-     if(r.publisher){const n=taskDomain.npcs.find(n=>n.id===r.publisher);if(n)row.append(el('small','',r.title+' · 發布NPC：'+n.name+' · '+n.pointName));}
-     if(r.taskId&&['available','ongoing'].includes(r.status)){const selected=s.collections.trackedTask===r.taskId;row.append(button(selected?'取消追蹤':'追蹤',()=>void run(()=>service.command('task-track',{taskId:selected?null:r.taskId},d=>taskDomain.track(d,selected?null:r.taskId)))));}
-     taskItems.append(row);
-    }
+    taskSummary.textContent='全校任務 · 120路線／480目標 · 完成'+completed+'／進行'+accepted;
+    renderTaskOverview(taskItems,chosen.map(r=>({...r,publisherLabel:r.publisher?taskDomain.npcs.find(n=>n.id===r.publisher)?.name:undefined})),{filter:taskFilter.select.value,state:s,enabled:allowed,onTrack:trackTask});
    }else {
    for(const task of FIXTURE_TASKS){
     const t=s.tasks?.[task.id],isAccepted=Boolean(t?.accepted||Object.keys(t?.points??{}).length),done=task.pointIds.filter(p=>t?.points?.[p]?.status==='completed').length;
@@ -165,6 +164,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    taskSummary.textContent='代表性任務・已承接 '+accepted+'／'+FIXTURE_TASKS.length+'、已完成 '+completed;
    }
   }
+  if(taskGuide&&taskDomain){const hint=canShowTasks?taskDomain.guidance(s):null;const completion=canShowTasks&&lastCompletedTarget?resolveCompletion(s,lastCompletedTarget):null;taskGuide.render({hint,completion,location:s.location,enabled:allowed,notice:guideNotice});}
   progressionPanel?.refresh();
   if(formalTasks&&taskDomain){const actions=canShowTasks?taskDomain.locationActions(s):[],key=JSON.stringify(actions);directTasks.hidden=!actions.length;if(directSignature!==key){directSignature=key;directTasks.replaceChildren();for(const a of actions)directTasks.append(button(a.label,()=>void launchActivity(a.type,activityContext(a))));}}
   const l=s.location;root.dataset.explorationLocation=l.mapId;root.dataset.explorationScene=l.sceneId??'';
@@ -180,7 +180,9 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(renderScheduled)return;renderScheduled=true;
   queueMicrotask(()=>{renderScheduled=false;if(!disposed&&!pending)try{renderState()}catch(e){fail(e)}});
  }
- function onChange(next){snapshot=next;refreshHeader();scheduleRender()}
+ function revealGuide(){requestAnimationFrame(()=>{if(disposed||!['map','scene'].includes(screen)||dialogueOpen||saveOpen||taskGuide?.root.hidden)return;taskGuide?.root.scrollIntoView({block:'start',behavior:'smooth'});});}
+ function onChange(next){const before=snapshot?.state;const after=next?.state;let taskChanged=false;if(formalTasks&&before&&after){const newly=Object.entries(after.tasks??{}).filter(([id,t])=>t.completed&&!before.tasks?.[id]?.completed);if(newly.length)lastCompletedTarget=(newly.find(([id])=>id===before.collections.trackedTask)??newly[0])[1].targetId;taskChanged=Boolean(newly.length||after.collections.trackedTask&&JSON.stringify(before.tasks?.[after.collections.trackedTask])!==JSON.stringify(after.tasks?.[after.collections.trackedTask]));}snapshot=next;refreshHeader();scheduleRender();if(taskChanged&&['map','scene'].includes(screen))revealGuide();}
+
  function setMapSuspended(suspended,{music=false}={}){mapEngine?.setSuspended(suspended,{music})}
  async function run(job,{success,returnFocus=false}={}){
   if(disposed||pending)return null;
@@ -200,6 +202,58 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    }
   }
   return result;
+ }
+ function showTaskOverview(academyId){
+  if(!formalTasks||!canInteract()||dialogueOpen||saveOpen||!['map','scene'].includes(screen))return false;
+  const id=academyId??(mapId().startsWith('academy-')?mapId().slice(-2):overviewAcademy);
+  if(/^\d{2}$/.test(id)&&Number(id)>=1&&Number(id)<=40){overviewAcademy=id;academyPicker.value=id;taskSignature='';}
+  taskProgress.open=true;refreshHeader();taskProgress.scrollIntoView({block:'start',behavior:'smooth'});return true;
+ }
+ async function trackTask(id){
+  if(!formalTasks||!canInteract()||dialogueOpen||saveOpen)return false;
+  guideNotice=null;const result=await run(()=>service.command('task-track',{taskId:id},d=>taskDomain.track(d,id)));
+  if(!result)return false;
+  if(id){lastCompletedTarget=null;taskProgress.open=false;refreshHeader();taskGuide?.root.scrollIntoView({block:'start',behavior:'smooth'});taskGuide?.root.focus({preventScroll:true});}
+  return true;
+ }
+ function resolveCompletion(s,id){
+  const all=taskDomain.overview(s),r=all.find(x=>x.target.id===id);
+  if(!r||r.status!=='completed')return null;
+  const next=all.find(x=>x.target.abilityId===r.target.abilityId&&x.target.stage===r.target.stage+1);
+  return {title:taskDomain.definitions.find(x=>x.targetId===id)?.title??r.target.name,target:r.target,next:next??null};
+ }
+ async function returnToMap(){
+  if(!canInteract()||dialogueOpen||saveOpen||screen!=='scene')return false;
+  return Boolean(await run(async()=>{const result=await nav.exitScene();lastMapPose=null;return result},{success:'已回到原探索位置；可繼續依任務指引前往。'}));
+ }
+ async function navigateGuide(a){
+  if(!canInteract()||dialogueOpen||saveOpen||!formalTasks)return false;
+  // Re-read live guidance; never act on a stale UI or a hidden clue site.
+  const live=taskDomain.guidance(state())?.actions.find(q=>JSON.stringify(q)===JSON.stringify(a));
+  if(!live||live.level==='clue')return false;
+  if(screen==='scene')return returnToMap();
+  const dest=live.level==='range'?live.academy:live.mapId;
+  if(dest!==mapId()){guideNotice='正在前往 '+mapName(dest)+' 的正式入口。';announce(guideNotice);refreshHeader();await requestTravel(dest);revealGuide();return true;}
+  if(live.level==='range'){announce('已在指定學院，請自由探索，不提前揭示隱藏目標。');return true;}
+  const mapStats=mapEngine?.getStats(),walkKey=live.npc?.id??live.point?.id??live.doorId;if(!mapStats?.ready||mapStats.mapId!==dest){guideNotice='地圖或人物尚在載入，請稍後再前往。';announce(guideNotice);refreshHeader();return false;}
+  if(guideWalkKey===walkKey&&(mapStats.moving||mapStats.path.length)){announce('正在前往，已沿原合法路線行走。');refreshHeader();return true;}
+  const okay=live.npc?mapEngine?.goNpc(live.npc.id):live.point?mapEngine?.goWorldPoint(live.point):mapEngine?.goDoor(live.doorId);if(okay)guideWalkKey=walkKey;
+  guideNotice=okay?'正在沿合法路線前往 '+(live.npc?.name??live.point?.name??live.sceneLabel)+'。':'尚無法前往；請等待地圖素材載入後再試，或手動靠近。';announce(guideNotice);refreshHeader();if(okay)mapShell.scrollIntoView({block:'nearest',behavior:'smooth'});return Boolean(okay);
+ }
+ async function guideStudy(academyId){
+  if(!canInteract()||dialogueOpen||saveOpen)return false;
+  if(screen==='scene'){const current=nav.getScene(currentLocation());if(current?.isStudyBackground){announce('已在專屬研習場景，請選擇「開始研習」。');sceneHost.scrollIntoView({block:'nearest'});return true;}return returnToMap();}
+  const dest=academyId?'academy-'+String(academyId).padStart(2,'0'):mapId();
+  if(dest==='radial'){announce('研習：先在「探索地點」選學院 → 按「前往學院／主城」 → 抵達後再按「前往研習」。');selector.focus();transfer.scrollIntoView({block:'nearest'});return true;}
+  if(dest!==mapId()){await requestTravel(dest);announce('已抵達學院，請再按「前往研習」步行至專屬研習場景。');return true;}
+  const m=getWorldMap(dest),door=m.doors.find(d=>d.kind==='scene'&&nav.getScene({mapId:dest,sceneId:'bg-'+d.scenePath.split('/').at(-1).replace('.webp','')})?.isStudyBackground);
+  const ok=door&&mapEngine?.goDoor(door.id);announce(ok?'正在步行前往 '+door.label+'。':'研習入口尚未就緒，請稍後再試。');return Boolean(ok);
+ }
+ async function guideCompetition(){
+  if(!canInteract()||dialogueOpen||saveOpen)return false;
+  if(screen==='scene'){if(nav.getScene(currentLocation())?.doorId==='contest'){announce('已進入競賽館，請選擇「參加校內競賽」。');sceneHost.scrollIntoView({block:'nearest'});return true;}return returnToMap();}
+  if(mapId()!=='radial'){await requestTravel('radial');announce('已抵達主城，請再按「競賽館」步行至入口。');return true;}
+  const ok=mapEngine?.goDoor('contest');announce(ok?'正在沿合法路線前往競賽館。':'競賽館入口尚未就緒，請稍後再試。');return Boolean(ok);
  }
  function onPose(pose){
   if(!nav||screen!=='map'||dialogueOpen||saveOpen||pending||!canInteract())return;
@@ -250,21 +304,21 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   await run(async()=>{const out=await nav.travel(id);lastMapPose=null;npcKey='';return out},{success:'已抵達 '+plainName(getWorldMap(id).label)+' 的正式入口。'});
  }
  async function requestDoor(door,pose){
-  if(!canInteract()||dialogueOpen||saveOpen)return;
+  guideWalkKey=null;if(!canInteract()||dialogueOpen||saveOpen)return;
   if(getWorldMap(mapId()).kind==='academy'&&door.kind==='exit'){
    transferLabel.scrollIntoView({block:'nearest'});selector.focus();announce('已抵達學院對外入口，選擇下一個探索地點。');return;
   }
   await run(()=>nav.enterScene(door.id,pose),{success:'已進入 '+door.label+'。'});
  }
  async function requestNpc(npc,pose){
-  if(!canInteract()||dialogueOpen||saveOpen)return;
+  guideWalkKey=null;if(!canInteract()||dialogueOpen||saveOpen)return;
   await run(async()=>{
-   const result=await nav.interactNpc(npc.id,pose);if(!result)return;
+   const result=await nav.interactNpc(npc.id,pose);if(!result)return;if(guideNotice!==null)guideNotice='已抵達 '+npc.name+' 身旁，可繼續互動。';
    if(result.mode==='direct'&&result.actions?.length===1&&!['task-accept','task-item','task-report'].includes(result.actions[0].type)){
     const a=result.actions[0];activityRequest={type:a.type,context:activityContext(a,result.dialogue,npc)};return;
    }
    openDialogue(result);
-  },{success:''});
+  });
  }
  function openDialogue(result){
   if(formalTasks&&result.actions?.length===1&&result.actions[0].type==='task-accept'){openTaskOpening(result.actions[0],result);return;}
@@ -274,17 +328,17 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    const b=button(a.label,()=>chooseNpcAction(a,result),'explore-btn explore-primary');
    b.dataset.explorationAction=a.pointId;dialogueHost.append(b);
   }
-  setMapSuspended(true);refreshHeader();dialogueHost.querySelector('button')?.focus({preventScroll:true});
+  setMapSuspended(true);refreshHeader();dialogueHost.querySelector('button')?.focus({preventScroll:true});dialogueHost.scrollIntoView({block:'nearest',behavior:'smooth'});
  }
  function chooseNpcAction(a,result){
   if(formalTasks&&a.type==='task-accept'){openTaskOpening(a,result);return;}
-  if(formalTasks&&['task-item','task-report'].includes(a.type)){closeDialogue(false);void run(async()=>{const receipt=await controller.taskInteraction(a);const granted=receipt?.result?.result?.acquired??[];announce(a.label+'已完成'+(granted.length?'，已取得 '+granted.map(g=>g.abilityId+' 階段 '+g.stage).join('、')+'。可查看下一階開放條件。':''));return receipt;});return;}
+  if(formalTasks&&['task-item','task-report'].includes(a.type)){closeDialogue(false);void run(async()=>{const receipt=await controller.taskInteraction(a);const granted=receipt?.result?.result?.acquired??[];announce(a.label+'已完成'+(granted.length?'，已取得 '+granted.map(g=>{const target=taskDomain.overview(state()).find(r=>r.target.id===g.targetId)?.target;return (target?.name??'對應能力')+' '+['','I','II','III','IV'][g.stage]+(g.kind==='fragment'?'碎片':'階')}).join('、')+'。可查看下一階開放條件。':''));return receipt;});return;}
   closeDialogue(false);void launchActivity(a.type,activityContext(a,result.dialogue,result.npc));
  }
  function openTaskOpening(a,result){
   dialogueOpen=true;dialogueHost.hidden=false;dialogueHost.replaceChildren();dialogueHost.append(el('h3','',result.npc.name),el('p','explore-story',a.opening),
    button('繼續',()=>{closeDialogue(false);void run(()=>controller.acceptTask({taskId:a.taskId,npcId:a.npcId}),{success:'已承接 '+a.taskLabel+'；可自由探索及進行其他任務。'});},'explore-btn explore-primary'),button('返回探索',()=>closeDialogue()));
-  setMapSuspended(true);refreshHeader();
+  setMapSuspended(true);refreshHeader();dialogueHost.scrollIntoView({block:'nearest',behavior:'smooth'});
  }
  function closeDialogue(resume=true){
   dialogueOpen=false;dialogueHost.hidden=true;dialogueHost.replaceChildren();if(resume)setMapSuspended(!writable());refreshHeader();
@@ -314,6 +368,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    else if(s.doorId==='activity'){actions.append(el('p','explore-muted','研習、競賽、校外戰鬥與任務分別使用各自的額度。前往對應院所或館舍開始活動。'));}
    else actions.append(el('p','explore-muted','此館已接入正式場景及返回流程；收藏、製作、交易及完整養成功能不在本批施工範圍。'));
   }else actions.append(el('p','explore-muted','在此可自由環視代表場景，離開時保留進入前的位置及方向。'));
+  sceneHost.scrollIntoView({block:'start',behavior:'smooth'});
  }
  async function destroyActivity(){
   const epoch=activityEpoch,v=activityView;activityView=null;activityMounting=false;
@@ -334,7 +389,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    }
   })).then(view=>{
    if(disposed||epoch!==activityEpoch){void view?.dispose?.();return}
-   activityView=view;activityMounting=false;refreshHeader();
+   activityView=view;activityMounting=false;refreshHeader();activityHost.scrollIntoView({block:'start',behavior:'smooth'});
   }).catch(e=>{
    if(disposed||epoch!==activityEpoch)return;
    activityMounting=false;activityRequest=null;fail(e);
@@ -377,7 +432,8 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   }
   if(l.sceneId){renderScene(l);refreshHeader();return;}
   if(screen!=='map'){
-   displayedScene='';dismissScene();lastMapPose=null;npcKey='';screenShow('map');
+   const returning=hasPresentedScreen;displayedScene='';dismissScene();lastMapPose=null;npcKey='';screenShow('map');
+   if(returning)requestAnimationFrame(()=>{if(disposed||screen!=='map')return;const active=taskGuide?.root&&!taskGuide.root.hidden?taskGuide.root:mapShell;active.scrollIntoView({block:'nearest',behavior:'smooth'});});
   }
   ensureMap(l);refreshHeader();
  }
@@ -423,8 +479,8 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(!isCurrent()){disposed=true;abort.abort();await service.dispose();root.remove();return {canLeave:()=>true,dispose(){},getStats:()=>({ready:false})};}
   if(!recoveryError){
    snapshot=service.getSnapshot();if(formalTasks){validateProgressionState(snapshot.state);taskDomain.validate(snapshot.state);}initialized=true;
-   if(formalTasks)progressionPanel=mountProgressionPanel({container:intro,service});
-   announce('可從任何學院地圖免費前往其他學院或主城。');renderState();
+   if(formalTasks)progressionPanel=mountProgressionPanel({container:progressionHost,service,onStudy:guideStudy,onCompetition:guideCompetition,onTasks:showTaskOverview});
+   announce(formalTasks?(snapshot.state.collections.trackedTask?'已恢復試玩進度，請依目前追蹤指引繼續。':Object.keys(snapshot.state.tasks??{}).length===0?'初次試玩：點「任務總覽」，在數學學院追蹤「失準的觀測紀錄」；也可先前往研習。':'已恢復試玩進度，可透過任務總覽選擇下一步。'):'可從任何學院地圖免費前往其他學院或主城。');renderState();
   }
  }catch(e){recoveryError=e;fail(e);showNotice('無法開啟探索試玩','目前無法讀取本機隔離存檔。請重新載入後重試，不會自動清除既有進度。',[]);}
  return {
