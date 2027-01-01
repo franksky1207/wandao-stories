@@ -13,7 +13,7 @@
 | 美術、競賽及特效 | [美術研究入口](art/README.md)、[正式素材及SOP](../assets/README.md)；已結案，正式美術／音訊不動。 |
 | 新版設計三線（正式結案） | [新版主要設計](../關卡設計再思考.md)；[A研習美術與工程](new-design-round2/A/README.md)、[A音樂補修](new-design-round3/A/README.md)、[B第四輪已採納模型研究](new-design-round4/B/README.md)、[C第四輪已採納參考配置](new-design-round4/C/README.md)。各輪研究原始數據、程式及驗收仍保留；B/C正式接線及正式內容創作未授權。 |
 | 新版AB工程 | [AB-01／02／03驗收及承接](ab-01/README.md)、[開發進度](../docs/15-開發計畫與進度.md#ab-preflight)、[新版正式設計](../關卡設計再思考.md)。AB-01～03外審A及使用者正式結案；C/D獲前置規劃授權，正式施工與量產未授權。前置原稿由固定Git歷史追溯；保留必要實證，不另維護重複施工計畫。 |
-| 後續地圖渲染／VFX／UI設計研究 | [新版設計：地圖視覺](../關卡設計再思考.md#world-visual-research)、[41圖結構化候選150項](academies/visual-render-survey.json)、[VFX原始碼研究](../關卡設計再思考.md#procedural-vfx-research)、[Taste Skill原始碼及設計方法](../關卡設計再思考.md#taste-skill-research)。24 A／107 B／19 C，未施工、無新增正式素材或第三方依賴；候選與正式裁決分離。 |
+| 後續地圖渲染／VFX／UI設計研究 | [新版設計：地圖視覺](../關卡設計再思考.md#world-visual-research)、[41圖結構化候選150項](academies/visual-render-survey.json)、[VFX原始碼研究](../關卡設計再思考.md#procedural-vfx-research)、[Taste Skill原始碼及設計方法](../關卡設計再思考.md#taste-skill-research)。24 A／107 B／19 C，僅依新授權做少量[V原型](../關卡設計再思考.md#visual-prototype)，保留[驗證資料](visual-prototype/validation.json)；無新增正式素材或第三方依賴，未量產。 |
 | 學院地圖 | [全校正式結案索引](academies/README.md)、[新版任務設計承接](../關卡設計再思考.md)；40院主地圖、180移速、Q95切片正式結案，NPC與正式任務尚未施工。 |
 | 主城 | [研究入口](main-city/README.md)、[正式規格](../docs/19-主城系統規劃.md)；第0～4階段已結案、第5未授權。 |
 | 環景及音訊 | [環景](panorama/README.md)、[音訊統一](audio-unification/README.md)；120學院＋41住宅與六大音訊功能正式結案。造型旋轉研究終止、不採用；既有證據僅歷史，不列待辦。 |
