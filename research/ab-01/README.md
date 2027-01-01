@@ -84,3 +84,10 @@ CHROMIUM=/path/to/chromium AB01_URL=http://127.0.0.1:8871/web/development-center
 ```
 
 正式接入AB-02須重用本批定位點、場景/返回契約及守門；不得重新調用舊日週或4,800故事權威，正式活動必須接真正權威結果，服務須與真機Safari及完整玩家資料驗證。需待外部複核及使用者實玩，不自行啟動後批。
+
+## 統一公開發布／讀回
+
+- main正式建置來源 `1626849f098619ae37fc8dd86b3a1aa0c5b6a4bd`；gh-pages `982764b9370c2d39b7b99fef6a9f75fc238b86bd`。由乾淨且與遠端一致的來源執行既有CONTEST建置，1,012／1,012發布檔Git blob一致，54個新增或更新檔、無舊檔誤刪；GitHub Pages build/deploy/status全部成功（run 53079326714）。
+- 公開release-info顯示正確來源及1,710／1,527；[51個公開HTTP及逐檔位元組核對](public-http.json)均200／一致，含全部40定位點資料。從完整公開建置在本地三視口實際操作新入口、扣額、回城成功。
+- 公開Cloud Chromium實際操作：01:p47原坐標抵達誤差0、切09醫學顯示43 NPC／46所有點；B隔離問答開始→完成→讀回，故事100→99、研習100不動、ab-quiz:completed，然後返回原主城正常；既有研習、任務玩法、13競賽入口實際載入。直連開發容器Chromium遇外網連線問題，已以公開Cloud Chromium直接操作確認；實體iOS/Safari仍未測。
+- [A定位點](https://franksky1207.github.io/wandao-stories/test/?v=1626849#locations)／[B底座](https://franksky1207.github.io/wandao-stories/test/?v=1626849#foundation)。本次統一發布一次；其後只更新文件及驗收證據，不重新部署。

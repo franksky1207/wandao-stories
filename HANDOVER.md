@@ -17,14 +17,14 @@
 ## 新版AB工程（AB-01完成施工及驗收）
 
 - [A探索世界設計](關卡設計再思考.md#world-locations)：40院每院至少32合法NPC定位點、全部40～50參考，固定ID及佔用狀態；[全校地圖直達](關卡設計再思考.md#world-travel)自開局自由前往、無費用或冷卻額度、不用回出口，目的院固定入口，院內行走與活動守門保留；場景進出及原探索位置返回共用。[固定NPC](關卡設計再思考.md#fixed-npcs)開局存在、永久位置、無碰撞，多任務追蹤優先；正式內容及NPC配置／美術依實際需求，不量產。
-- [B全域系統設計](關卡設計再思考.md#global-systems)：純前端本機、單一正式存檔、自動存檔與匯入匯出／重開、固定資料與變動資料分離、版本遷移及本機備份。IndexedDB優先評估而未封版；[共同時間](關卡設計再思考.md#realtime-authority)依裝置時間與單調計時核對，UTC+8 05:00、12小時生產上限與72小時休眠、異常不懲罰不重發；原子交易、活動結果鎖定／恢復及單分頁寫入與接管。
+- [B全域系統設計](關卡設計再思考.md#global-systems)：純前端本機、單一正式存檔、自動存檔與匯入匯出／重開、固定資料與變動資料分離、版本遷移及本機備份。AB-01B經真實Chromium IndexedDB實證已採用，正式活動尚未接線；[共同時間](關卡設計再思考.md#realtime-authority)依裝置時間與單調計時核對，UTC+8 05:00、12小時生產上限與72小時休眠、異常不懲罰不重發；原子交易、活動結果鎖定／恢復及單分頁寫入與接管。
 - A/B現行唯讀盤點與相依、施工批次、驗收及發布節點見[開發計畫AB前置](docs/15-開發計畫與進度.md#ab-preflight)及[盤點證據](research/new-design-ab-preflight/README.md)。[AB-01實際成果](research/ab-01/README.md)：40院1,710定位點／1,527 NPC合法點、精確實走全通過；正式本機IndexedDB、單寫入／時間及原子交易底座與隔離檢視完成，並非所有正式玩家活動已接線。AB-01底座授權不啟動舊第11批、主城5或新版C養成經濟、D任務引擎。
 
 ## 學院地圖正式成果
 
 - 主城及40院共41張完整地圖、646張512²正式WebP Q95切片，原完整圖不變；學院2048²、80px人物、180 u/s（主城135）、0.78鏡頭及半徑8碰撞，三景和共用對外入口。完整地圖自動走入，無學院重複入口選單，按需載入。正式規格見[共同規格](research/academies/map-design/README.md)。
 - 40院獨立美術A21/B19，160入口合法可達；180速度1,280/1,280路線通過。646片Q95正式轉換後容量67,078,376 bytes（−72.02%），公開646/646切片SHA一致、41/41實走跨界、13退役公開路徑404；原完整圖、幾何及其他正式圖不變。詳細逐院資料及最終驗收見[量產進度](research/academies/量產進度.md)與[橫向複核](research/academies/橫向複核.md)。排程已停止。
-- NPC美術（含32位／院名額）、NPC實際配置、正式跨院傳送、正式任務系統、正式場景接線及玩家存檔尚未施工。隔離測試的學院選擇、三景預覽及回城不視為正式傳送或探索任務完工。
+- NPC美術（含32位／院名額）、NPC實際配置、正式跨院傳送、正式任務系統、正式場景與玩家活動接線尚未施工（共用保存、時間與交易底座已完成）。隔離測試的學院選擇、三景預覽及回城不視為正式傳送或探索任務完工。
 
 ## 既有正式成果及可重用底座
 
@@ -43,4 +43,4 @@ ABC三線全部正式結案；新AB探索世界／全域系統設計已定、前
 
 ## 公開版本
 
-最新實際建置來源 `1cfbc18873f4db59e73060aa173eb7b42e4e3fe2`，gh-pages `6313950de9b5cf7df36cd9d0fee9eacf67bf14fa`；[開發測試中心](https://franksky1207.github.io/wandao-stories/test/)、[版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)。保留主城、40院、環景、紀事錄、共用劇情與其他既有試玩；舊故事週入口退役。純文件結案不重新部署，公開版不是正式玩家版。[研究權威索引](research/README.md)。
+最新實際建置來源 `1626849f098619ae37fc8dd86b3a1aa0c5b6a4bd`，gh-pages `982764b9370c2d39b7b99fef6a9f75fc238b86bd`；[開發測試中心](https://franksky1207.github.io/wandao-stories/test/)、[版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)。新增[學院定位點](https://franksky1207.github.io/wandao-stories/test/#locations)、[全域底座驗證](https://franksky1207.github.io/wandao-stories/test/#foundation)，公開實際操作及51個關鍵路徑內容一致；保留主城、40院、環景、紀事錄、共用劇情與其他既有試玩；舊故事週入口退役。純文件結案不重新部署，公開版不是正式玩家版。[研究權威索引](research/README.md)。
