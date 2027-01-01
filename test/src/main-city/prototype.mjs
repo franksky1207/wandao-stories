@@ -1,3 +1,4 @@
+import {createFormalVisualController,relevantLayer} from './visual-world.mjs';
 // Isolated city prototype; no player progression or authoritative save integration.
 import {MAPS} from './maps.mjs';
 import {ACADEMY_MAPS} from '../academies/maps.mjs';
@@ -50,6 +51,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  if(visualPrototype)config={...config,time:'day',weather:'clear',autoDay:false,autoWeather:false,density:'fixed'};
  const doorAllowed=id=>map.doors.some(d=>d.id===id);
  const assetURL=path=>new URL(path.replace(/^\//,''),/^(assets\/main-city\/|assets\/academies\/)/.test(path)?repoBase:assetBase).href;
+ const formalVisual=createFormalVisualController(),visual=visualPrototype??formalVisual;
  const prefsStore=visualPrototype?createPresentationPreferences():presentationPreferences();
  let prefs=prefsStore.get(),feature=null,disposed=false,hidden=document.hidden,raf=0,last=0,saveAt=0,uiAt=0,entryCount=0,returnCount=0,gesture=null,animationTime=0,travel=0,travelSeconds=0,returnPos=null,viewport={width:1,height:1,dpr:1},camera={x:0,y:0,scale:1,width:1,height:1},frames=[],ready=false;
  let spriteReady=false,pendingGender=null,spriteToken=0,spriteDraws=0,spriteFallbacks=0;
@@ -154,8 +156,8 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
   const {width:w,height:h,dpr}=viewport;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#172b32';ctx.fillRect(0,0,w,h);
   drawMap();
   env.draw(ctx,{width:w,height:h},{...camera,worldToScreen:worldScreen},map);
-  const visualStart=visualPrototype?performance.now():0;
-  const visualEffects=visualPrototype?.drawAmbient?.({ctx,map,camera,viewport,worldToScreen:worldScreen,elapsed:animationTime})??0;
+  const visualStart=performance.now();
+  const visualEffects=visual.drawAmbient?.({ctx,map,camera,viewport,worldToScreen:worldScreen,elapsed:animationTime,configuration:{...env.config,comparison:!!visualPrototype}})??0;
   const ch=CHARACTERS[config.gender]||CHARACTERS.male;const dir=ch.frames[movement.direction]||ch.frames.down;const list=movement.moving?dir.walk:dir.idle;
   const idx=Math.floor(animationTime*(movement.moving?9*movement.speed/112:2))%list.length;
   const path=list[idx]||list[0],img=spriteReady?sprites.get(path):null;const {x,y}=worldScreen(movement.pos.x,movement.pos.y);const size=config.size/(ch.visibleHeight||110);
@@ -172,36 +174,24 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
     ctx.drawImage(img,x-ch.footX*size,y-ch.footY*size,ch.width*size,ch.height*size);ctx.restore();spriteDraws++}
    else if(spriteReady)spriteFallbacks++;
   }
-  if(visualPrototype){
-   // Opt-in research only. Depth is a ground-plane foot coordinate, not an
-   // independent collision/3D height system. Sample actual loaded tile pixels
-   // inside each traced contour; no extra image decoding or map copies.
-   const actors=[{id:'player',x:movement.pos.x,y:movement.pos.y,draw:drawHero},...(exploration?worldNpcs.map(n=>({id:n.id,x:n.x,y:n.y,draw:()=>drawNpc(n)})):[])];
-   const ordered=actors.map(a=>({y:a.y,draw:a.draw}));let masks=0;const potential=new Set();
-   for(const layer of visualPrototype.layers?.(map.id)??[]){
+  // Ground-plane depth. Repaint only the actor's actual sprite rectangle
+  // intersected with the traced foreground; later actors remain in front.
+  const actors=[{id:'player',x:movement.pos.x,y:movement.pos.y,draw:drawHero,ch,sc:size},...(exploration?worldNpcs.map(n=>{const c=CHARACTERS[n.gender==='female'?'female':'male'];return {id:n.id,x:n.x,y:n.y,draw:()=>drawNpc(n),ch:c,sc:config.size/(c.visibleHeight||110)}}):[])];
+  let masks=0;const potential=new Set(),layers=visual.layers?.(map.id)??[];
+  for(const actor of actors.sort((a,b)=>a.y-b.y)){
+   actor.draw();const p=worldScreen(actor.x,actor.y),c=actor.ch,sc=actor.sc;
+   for(const layer of layers){
+    if(!relevantLayer(layer,actor,camera))continue;
     const [lx,ly,rx,ry]=layer.bounds;
-    if(rx<camera.x||lx>camera.x+camera.width||ry<camera.y||ly>camera.y+camera.height)continue;
-    const behind=actors.filter(a=>a.y<layer.depth&&a.x+65>=lx&&a.x-65<=rx&&a.y+12>=ly&&a.y-135<=ry);
-    if(!behind.length)continue;behind.forEach(a=>potential.add(a.id));
-    ordered.push({y:layer.depth,draw:()=>{
-     ctx.save();ctx.beginPath();layer.polygon.forEach(([wx,wy],i)=>{const p=worldScreen(wx,wy);if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.closePath();ctx.clip();
-     // The ordinary base render already requested the visible tiles. Repaint
-     // only tiles intersecting this tiny foreground region, with the same
-     // device-pixel rounding; do not run cache trimming/prefetch twice.
-     const rects=map.tiles?.length?map.tiles:[{path:map.background,x:0,y:0,w:map.width,h:map.height}];
-     const k=camera.scale,d=viewport.dpr,px=v=>Math.round(v*d)/d;
-     for(const r of rects){if(r.x+r.w<Math.max(lx,camera.x)||r.x>Math.min(rx,camera.x+camera.width)||r.y+r.h<Math.max(ly,camera.y)||r.y>Math.min(ry,camera.y+camera.height))continue;const image=tiles.get(r.path);if(!image)continue;
-      const sx=px((r.x-camera.x)*k),sy=px((r.y-camera.y)*k),right=px((r.x+r.w-camera.x)*k),bottom=px((r.y+r.h-camera.y)*k);ctx.drawImage(image,sx,sy,right-sx,bottom-sy)}
-     env.draw(ctx,{width:w,height:h},{...camera,worldToScreen:worldScreen},map);ctx.restore();masks++;
-    }});
+    ctx.save();ctx.beginPath();ctx.rect(p.x-c.footX*sc-1,p.y-c.footY*sc-1,c.width*sc+2,c.height*sc+5);ctx.clip();
+    ctx.beginPath();layer.polygon.forEach(([wx,wy],i)=>{const z=worldScreen(wx,wy);if(i)ctx.lineTo(z.x,z.y);else ctx.moveTo(z.x,z.y)});ctx.closePath();ctx.clip();
+    const rects=map.tiles?.length?map.tiles:[{path:map.background,x:0,y:0,w:map.width,h:map.height}],k=camera.scale,d=viewport.dpr,px=v=>Math.round(v*d)/d;
+    for(const r of rects){if(r.x+r.w<Math.max(lx,camera.x)||r.x>Math.min(rx,camera.x+camera.width)||r.y+r.h<Math.max(ly,camera.y)||r.y>Math.min(ry,camera.y+camera.height))continue;const image=tiles.get(r.path);if(!image)continue;
+     const sx=px((r.x-camera.x)*k),sy=px((r.y-camera.y)*k),right=px((r.x+r.w-camera.x)*k),bottom=px((r.y+r.h-camera.y)*k);ctx.drawImage(image,sx,sy,right-sx,bottom-sy)}
+    env.draw(ctx,{width:w,height:h},{...camera,worldToScreen:worldScreen},map);ctx.restore();masks++;potential.add(actor.id);
    }
-   ordered.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());
-   visualPrototype.reportFrame?.({ms:performance.now()-visualStart,masks,effects:visualEffects,potential:[...potential]});
-  }else{
-   if(exploration)for(const n of worldNpcs.filter(n=>n.y<=movement.pos.y).sort((a,b)=>a.y-b.y))drawNpc(n);
-   drawHero();
-   if(exploration)for(const n of worldNpcs.filter(n=>n.y>movement.pos.y).sort((a,b)=>a.y-b.y))drawNpc(n);
   }
+  visual.reportFrame?.({ms:performance.now()-visualStart,masks,effects:visualEffects,potential:[...potential]});
   if(exploration){
    for(const {n,p} of drawnNpcs){
     if(visualPrototype?.hideNpcLabels)continue;
@@ -237,7 +227,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
   }
   if(!ready||!spriteReady){ctx.fillStyle='rgba(16,27,31,.82)';ctx.fillRect(12,12,146,30);ctx.fillStyle='#f4e7bf';ctx.font='13px system-ui';ctx.fillText((tiles.errors.length||sprites.errors.length)?'素材載入失敗，請重載':(!spriteReady?'載入角色完整影格…':'載入場景圖層…'),22,32)}
  }
- function stats(){const n=frames.length,sort=frames.slice().sort((a,b)=>a-b);return {position:{...movement.pos},direction:movement.direction,moving:movement.moving,path:movement.path.map(p=>({...p})),near:movement.nearDoor(),feature:feature&&{...feature},config:{...config,...env.config},mapId:map.id,resources:{tiles:tiles.stats(),sprites:sprites.stats(),...(exploration?{npcs:npcImages.stats()}: {})},frames:{samples:n,p50:n?sort[Math.floor(n*.5)]:0,p95:n?sort[Math.min(n-1,Math.floor(n*.95))]:0,long:n?frames.filter(v=>v>50).length/n:0,travel,distance:travel,elapsed:travelSeconds,fps:n?1000/(frames.reduce((a,b)=>a+b,0)/n):0,tiles:tiles.stats().loaded},audio:audio.getStatus?.(),paused:!!feature||externalSuspended||hidden,viewport:{...viewport},camera:{...camera},doors:map.doors.map(d=>({...d})),entryCount,returnCount,appearance:ui.getAppearanceStats?.(),ready:ready&&spriteReady,spriteReady,pendingGender,spriteDraws,spriteFallbacks,speed:movement.speed,...(exploration?{worldNpcs:worldNpcs.map(n=>({id:n.id,x:n.x,y:n.y,direction:n.direction})),externalSuspended,externalMusic}: {})}}
+ function stats(){const n=frames.length,sort=frames.slice().sort((a,b)=>a-b);return {position:{...movement.pos},direction:movement.direction,moving:movement.moving,path:movement.path.map(p=>({...p})),near:movement.nearDoor(),feature:feature&&{...feature},config:{...config,...env.config},mapId:map.id,resources:{tiles:tiles.stats(),sprites:sprites.stats(),...(exploration?{npcs:npcImages.stats()}: {})},frames:{samples:n,p50:n?sort[Math.floor(n*.5)]:0,p95:n?sort[Math.min(n-1,Math.floor(n*.95))]:0,long:n?frames.filter(v=>v>50).length/n:0,travel,distance:travel,elapsed:travelSeconds,fps:n?1000/(frames.reduce((a,b)=>a+b,0)/n):0,tiles:tiles.stats().loaded},visual:formalVisual.stats(),audio:audio.getStatus?.(),paused:!!feature||externalSuspended||hidden,viewport:{...viewport},camera:{...camera},doors:map.doors.map(d=>({...d})),entryCount,returnCount,appearance:ui.getAppearanceStats?.(),ready:ready&&spriteReady,spriteReady,pendingGender,spriteDraws,spriteFallbacks,speed:movement.speed,...(exploration?{worldNpcs:worldNpcs.map(n=>({id:n.id,x:n.x,y:n.y,direction:n.direction})),externalSuspended,externalMusic}: {})}}
  function updateUI(){ui.update({maps:workshopMaps,map,position:{...movement.pos},direction:movement.direction,near:movement.nearDoor(),metrics:stats().frames,prefs,audio:audio.getStatus(),config:{...config,...env.config,pendingGender},feature});}
  function tick(ts){raf=0;if(disposed||hidden||feature||externalSuspended)return;let delta=last?ts-last:16.667;last=ts;const dt=delta>250?0:delta/1000;if(delta>0&&delta<1000){frames.push(delta);if(frames.length>600)frames.shift()}
   const p={...movement.pos};for(let remain=dt;remain>1e-6&&!feature&&!externalSuspended;){const slice=Math.min(.05,remain);movement.tick(slice);remain-=slice;}const step=Math.hypot(movement.pos.x-p.x,movement.pos.y-p.y);travel+=step;if(step>.001)travelSeconds+=dt;if(feature||externalSuspended)return;

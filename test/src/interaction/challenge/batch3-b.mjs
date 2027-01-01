@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** C03, C24 and C26: three independent formal finite puzzle rules. M11 not imported. */
 import {createSession} from '../shared/session.mjs';
 const clone=x=>structuredClone(x);
@@ -167,9 +168,9 @@ export function reduceCover(f,s,a){
  if(coverGoals(f,next).complete)return win(next,'成功！每個有效格恰好填滿、洞及禁區保留，所有拼片都已使用。');
  next.selected=range(f.pieces.length).find(i=>!placements[i])??selected;return next;
 }
-export function makePrototype(key){const f=fixture(key),family=key.slice(0,3);return {kind:'challenge',canPause:true,initial:()=>family==='C03'?initialMatch(f):family==='C24'?initialLines(f):initialCover(f),reduce:(s,a)=>family==='C03'?reduceMatch(f,s,a):family==='C24'?reduceLines(f,s,a):reduceCover(f,s,a)};}
-const guide=(key)=>{
- const f=fixture(key),family=key.slice(0,3);
+export function makePrototype(key,config){ const f=config??fixture(key),family=key.slice(0,3);return {kind:'challenge',canPause:true,initial:()=>family==='C03'?initialMatch(f):family==='C24'?initialLines(f):initialCover(f),reduce:(s,a)=>family==='C03'?reduceMatch(f,s,a):family==='C24'?reduceLines(f,s,a):reduceCover(f,s,a)};}
+const guide=(key,config)=>{
+ const f=config??fixture(key),family=key.slice(0,3);
  if(family==='C03'){
   const goal=f.chain?'同一次交換後連續兩拍：第一拍至少消 '+f.chain[0].quota+' 枚'+f.symbols[f.chain[0].symbol]+'，第二拍至少消 '+f.chain[1].quota+' 枚'+f.symbols[f.chain[1].symbol]+'。':'在同一拍消除至少 '+f.quota+' 枚'+f.symbols[f.target]+'，而且其中有橫、直真正交會的同符長線。';
   return {goal,controls:'點選兩個上下或左右相鄰物件交換；排成至少3個相同符號連線才算有效交換。不符合會復原。一拍是同時消除一次；掉下來再連成線，就算下一拍。',success:goal.replace(/。$/,'')+'；最多 '+f.maxMoves+' 次有效交換。',failure:'沒有匹配的交換不計額。交換額耗盡，或無任何合法交換而還沒達標，才算失敗；可免費同盤重試。',rules:[f.context,'同一拍所有相同符號的橫直三連以上一起消除；兩線共享的那格只算一次。消除後每欄向底部落下，仍有固定補件才從低處空格依序補；補件用完空格保留。',f.chain?'落定後再檢查下一拍，兩拍須來自同一次交換。各欄的固定供應就在盤面上方公開，不能隨機補件。':'橫直同色線要至少有一格實際交會；這題沒有補件，留意有效交換額。'],demo:'例：A、A、B、A 同列，若能交換其中的 B 讓三個以上 A 相連才算有效手；橫線3、直線3共享一格時共消5枚，而非6枚。',hint:f.chain?'看盤面欄頭等待補入的圖示。想想哪一欄先消掉，落下和補件後可能接成另一條線。':'盤面找橫線和直線差一枚的交會處。只看顏色不夠，符號相同才算，交會格不會重複計數。'};
@@ -218,8 +219,8 @@ function boardElement(rows,cols,zone=0){
 }
 const pill=(text,ok)=>el('span','pill'+(ok?' good':''),text);
 function reqText(rq){return rq.pair?'同一手清第'+(rq.pair[0]+1)+'橫列＋第'+(rq.pair[1]+1)+'直欄':(rq.rowsMin?'清 '+rq.rowsMin+' 橫列 ':'')+(rq.colsMin?'清 '+rq.colsMin+' 直欄':'');}
-function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=fixture(key),id=key.slice(0,3),match=id==='C03',lines=id==='C24',cover=id==='C26';
+function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{},config}){
+ const f=resolveConfig({versionId,academyId,config}),id=key.slice(0,3),match=id==='C03',lines=id==='C24',cover=id==='C26';
  const host=el('section','b3b');host.style.setProperty('--accent',palette[f.style][0]);const css=el('style');css.textContent=CSS;host.append(css,el('h3','b3b-title',f.label));
  const summary=el('div','b3b-summary'),play=el('div','b3b-play'+(match?' match':'')),boards=match||lines?[boardElement(f.rows,f.cols)]:f.regions.map((r,z)=>boardElement(r.rows,r.cols,z));
  const controls=el('div','b3b-desk'),tray=el('div','b3b-tray'),side=el('div','b3b-side');side.append(el('h4','','拼片托盤'),tray);
@@ -302,7 +303,7 @@ function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=
   note.textContent=s.paused?'已暫停，回來仍可繼續原盤。':s.feedback;note.dataset.kind=s.type;
   if(s.status==='complete'&&!announced){announced=true;onResult({success:s.result.success,gameId:id,versionId,academyId,moves:s.moves});playSound(s.result.success?'success':'failure');}
  }
- const session=createSession({prototype:makePrototype(key),context:{gameplayId:id,versionId,academyId,fixtureId:key},onChange:render});
+ const session=createSession({prototype:makePrototype(key,f),context:{gameplayId:id,versionId,academyId,fixtureId:key},onChange:render});
  function clearPreview(){boards.forEach(board=>board.cells.forEach(cell=>{cell.classList.remove('preview','preview-bad');}));}
  function preview(e){
   if(match)return;const b=e.target.closest('[data-cell]');if(!b||!host.contains(b)){clearPreview();return;}
@@ -332,9 +333,32 @@ function mountGame(key,{container,versionId,academyId,playSound=()=>{},onResult=
  });
  session.start();session.bindFocus(document,window);return {dispose(){session.leave();host.remove();},reset,getState:session.getState};
 }
-const entry=(id,name,versions)=>({id,name,versions:versions.map(([v,n,academies])=>({id:v,name:n,themes:academies.map(academyId=>({academyId,label:fixture(v+':'+academyId).label,playerGuide:guide(v+':'+academyId)}))})),mount:options=>mountGame(options.versionId+':'+options.academyId,options)});
+const entry=(id,name,versions)=>({id,name,versions:versions.map(([v,n,academies])=>({id:v,name:n,themes:academies.map(academyId=>({academyId,label:fixture(v+':'+academyId).label,playerGuide:guide(v+':'+academyId)}))})),resolveConfig,mount:options=>mountGame(options.versionId+':'+options.academyId,options)});
 export const games=[
  entry('C03','三消',[['C03-1','交叉消除',['07','21']],['C03-2','有限連鎖',['07','21']]]),
  entry('C24','拼塊消行',[['C24-1','達線即可收',['04','05']],['C24-2','跨輪指定方向',['39','04']]]),
  entry('C26','拼片覆蓋',[['C26-1','缺口/禁區',['05','33']],['C26-2','多區面積',['05','28']]])
 ];
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const templates=version.themes.map(t=>fixture(versionId+':'+t.academyId));
+ const resolved=resolveExternalConfig({config,fallback:()=>fixture(key),validate:f=>{
+  assertFixtureShape(f,templates);
+ if(versionId.startsWith('C03-')&&(f.initial.length!==f.rows*f.cols||f.queues.length!==f.cols||f.initial.some(x=>!Object.hasOwn(f.symbols,x))||!Number.isInteger(f.maxMoves)||f.maxMoves<1))throw Error('三消盤面不合法');
+ if(versionId.startsWith('C24-')&&(f.initial.some(i=>!Number.isInteger(i)||i<0||i>=f.rows*f.cols)||new Set(f.initial).size!==f.initial.length||!f.groups.length))throw Error('消行盤面不合法');
+ if(versionId.startsWith('C26-')&&(!f.regions.length||f.regions.some(r=>!Number.isInteger(r.rows)||!Number.isInteger(r.cols)||r.rows<1||r.cols<1||r.holes.some(i=>!Number.isInteger(i)||i<0||i>=r.rows*r.cols)||r.high.some(i=>!Number.isInteger(i)||i<0||i>=r.rows*r.cols))))throw Error('覆蓋區域不合法');
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in templates[0])resolved.key=key;
+ if('gameId' in templates[0])resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guide(key,f));};

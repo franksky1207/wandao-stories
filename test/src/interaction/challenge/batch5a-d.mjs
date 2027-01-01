@@ -1,5 +1,6 @@
 /** C20: R08 fixed-clock snake. All boards and food order are public; no solver in runtime. */
 import {createFixedClock} from './batch1-realtime.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 const V={U:[-1,0],R:[0,1],D:[1,0],L:[0,-1]},op={U:'D',D:'U',L:'R',R:'L'},labels={U:'↑ 上',R:'→ 右',D:'↓ 下',L:'← 左'},eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],clone=x=>JSON.parse(JSON.stringify(x));
 const fixtures={
  'C20-1:11':{academyId:'11',label:'小銀魚・紙魚試道',source:'11:11C17',rows:5,cols:5,body:[[2,2],[2,1],[2,0]],foods:[[2,3],[1,3],[1,2],[0,2]],walls:[],period:96,window:72,object:'露珠',snake:'紙魚',color:'#6ebbb3',trim:'#eaf6cf',bg:'11-03'},
@@ -7,7 +8,8 @@ const fixtures={
  'C20-2:25':{academyId:'25',label:'沿著低星岸繞回去',source:'25:25C21',rows:5,cols:5,body:[[2,2],[2,1],[2,0]],foods:[[1,2],[1,3],[2,3],[0,3]],walls:[[1,1],[3,3]],period:144,window:144,object:'光格果',snake:'光鳥長隊',color:'#e3ae76',trim:'#fff1cb',bg:'25-03'},
  'C20-2:06':{academyId:'06',label:'巨鵝巡隊越排越長・港灣狹道',source:'06:OC17',rows:4,cols:7,body:[[1,2],[1,1],[1,0]],foods:[[1,3],[1,2],[3,5],[0,6]],walls:[[1,4],[2,4]],period:144,window:144,object:'貝珠',snake:'紙鵝隊',color:'#8bc5db',trim:'#f9e8b1',bg:'06-01'}
 };
-export const getSnakeFixture=k=>clone(fixtures[k]);
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:fixtures});}
+export const getSnakeFixture=(k,config)=>config===undefined?clone(fixtures[k]):resolveConfig({versionId:k.split(':')[0],academyId:k.split(':')[1],config});
 export function createSnake(f){return {body:clone(f.body),dir:'R',pending:null,tick:0,beat:0,eaten:0,waiting:false,status:'ready',result:null,last:'先看食物順序及蛇身，再開始。',events:[],rejected:0,collision:null};}
 export function startSnake(s){if(s.status==='ready'){s.status='active';s.last='開始！選下一步的方向。';return true;}return false;}
 export function snakeInput(f,s,d){
@@ -36,8 +38,8 @@ export function snakeStep(f,s){
 const guide=f=>({goal:'控制'+f.snake+'，依序吃完圖上標示的 '+f.foods.length+' 件'+f.object+'，全程不可撞牆、障礙或自己的身體。後續食位若被蛇身蓋住，尾巴離開才會出現（不是故障）。',controls:'先看盤面再按開始。以方向鍵或下方四個箭頭操作；每 '+(f.period/120)+' 秒前進一格，每拍第一個合法方向才算，不能直接反向；沒選就沿原方向。'+(f.window<f.period?'每拍前 '+f.window/120+' 秒可選方向。':''),success:'所有食物依序確實吃完即成功；未吃完不算通關。',failure:'撞到邊界、固定障礙或未離開的蛇身就失敗；畫面指出碰撞位置及缺少件數。可免費重試相同盤。',rules:['金色實心圈是當前食物；未出現的後續位置用虛線編號表示，不可提前吃。','吃到食物尾巴不動，身體長一格；沒吃則尾巴離開，當拍撤走的尾格可通過。','下一件食格若被蛇身占據，只等蛇身離開後生成，不跳過、不因時間等待而生成。','暫停與背景切換會凍結。無額外總倒數。'],demo:['例如離尾格若本拍沒有食物，頭可進去；若吃到食物則尾巴留在原處，不能把該格當空格。'],hint:'轉彎前先看蛇身最後一格的位置和下一件食物；留出回頭空間。狹道中不要只盯當前食物。'});
 const css='.d20{display:grid;gap:7px;color:#f8eed8;min-width:0}.d20 h3,.d20 p{margin:0}.d20 h3{font-size:1rem;color:#ffe3a4}.d20 .d20-board{--d20-height:min(49vh,425px);width:min(100%, calc(var(--d20-height) * var(--d20-ratio)));height:auto;max-height:var(--d20-height);margin-inline:auto;display:block;filter:drop-shadow(0 6px 12px #0008);border:1px solid #a99766;border-radius:12px;background:#152d39;touch-action:none}.d20-hud{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.d20-hud b{border:1px solid #bca46b;background:#263f48;border-radius:7px;padding:5px 8px}.d20-nav,.d20-dir{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.d20 button{min-height:44px;min-width:48px;touch-action:manipulation;border:1px solid #bd9d68;background:#334b56;color:#fff0c9;border-radius:8px;font-weight:650}.d20 button[aria-pressed=true]{background:#c59f61;color:#172e39}.d20 button:disabled{opacity:.55}.d20-progress{width:100%;height:12px;accent-color:#79c5b8}.d20-status{font-size:.86rem;min-height:2.3em;background:#203541;padding:6px;border-radius:7px;border-left:3px solid #bb9d6b}.d20-status[data-fail=true]{border-color:#e78e84;color:#ffd3ca}.d20-legend{font-size:.8rem;color:#e6d8b8}.d20-controls{display:grid;grid-template-columns:1fr;gap:5px}@media(max-height:500px) and (orientation:landscape){.d20 .d20-board{--d20-height:42vh}.d20-controls{grid-template-columns:1fr 1fr}.d20 button{min-height:44px}}';
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function mount({container,versionId,academyId,assetURL,playSound,onReset,onResult}){
- const f=fixtures[versionId+':'+academyId];if(!f)throw Error('C20 fixture');
+function mount({container,config,versionId,academyId,assetURL,playSound,onReset,onResult}){
+ const f=resolveConfig({versionId,academyId,config});if(!f)throw Error('C20 fixture');
  const root=document.createElement('section');root.className='d20';
  root.innerHTML='<style>'+css+'</style><h3>'+esc(f.label)+'</h3><div class="d20-hud"><b data-eaten></b><b data-length></b><b data-direction></b><b data-wait></b></div><svg class="d20-board" role="img" aria-label="蛇身格盤" viewBox="0 0 '+(f.cols*64)+' '+(f.rows*64)+'"></svg><p class="d20-legend">金色實心＝現在可吃；虛線號碼＝稍後的固定食位；紅磚＝障礙。食位被蛇身占住時，尾巴離開才會出現。</p><progress class="d20-progress" max="'+f.period+'" value="0" aria-label="下一步倒數"></progress><p class="d20-status" aria-live="polite"></p><div class="d20-controls"><div class="d20-dir">'+Object.keys(V).map(d=>'<button type="button" data-d20-dir="'+d+'">'+labels[d]+'</button>').join('')+'</div><div class="d20-nav"><button type="button" data-d20-start>開始</button><button type="button" data-d20-pause disabled>暫停</button><button type="button" data-d20-reset>重新挑戰</button></div></div>';
  container.append(root);const q=x=>root.querySelector(x),board=q('svg'),meter=q('progress'),status=q('.d20-status'),ac=new AbortController(),listen=(el,t,fn)=>el.addEventListener(t,fn,{signal:ac.signal});
@@ -72,3 +74,5 @@ function mount({container,versionId,academyId,assetURL,playSound,onReset,onResul
  render();return {getState:()=>clone({...s,paused,disposed,versionId,academyId}),reset,dispose(){if(disposed)return;disposed=true;clock.reset();if(raf)cancelAnimationFrame(raf);raf=0;ac.abort();root.remove();}};
 }
 export const games=[{id:'C20',name:'貪食蛇',versions:[{id:'C20-1',name:'有限食序'},{id:'C20-2',name:'狹道與等待'}].map(v=>({...v,themes:Object.entries(fixtures).filter(([k])=>k.startsWith(v.id+':')).map(([k,f])=>({academyId:f.academyId,label:f.label,playerGuide:guide(f)}))})),mount}];
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=getSnakeFixture(key,config);return guide(f);};}

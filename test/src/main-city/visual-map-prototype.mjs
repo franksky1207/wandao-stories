@@ -2,6 +2,9 @@
 // Movement as ordinary map workshop; no new assets, world changes, or saves.
 import {createCityWorkshop} from './prototype.mjs';
 import {ACADEMY_MAPS} from '../academies/maps.mjs';
+import {MAPS} from './maps.mjs';
+import {MAP_VISUAL_DATA} from './visual-map-data.mjs';
+import {createFormalVisualController} from './visual-world.mjs';
 import {Movement} from './movement.mjs';
 
 const rect=(polygon)=>[Math.min(...polygon.map(p=>p[0])),Math.min(...polygon.map(p=>p[1])),Math.max(...polygon.map(p=>p[0])),Math.max(...polygon.map(p=>p[1]))];
@@ -22,7 +25,7 @@ export const MAP_VISUAL_CASES=Object.freeze([
  Object.freeze({id:'kiln13',mapId:'academy-13',title:'13 靈魂學院・釉棚窯火',description:'只在既有窯口微亮及煙囪向上添加極少淡薄熱煙；保持房屋、樹木、陶器與道路不動。',front:pose(980,1450,'right'),back:pose(1190,1125,'down'),npcs:Object.freeze([]),ambient:'kiln'})
 ]);
 
-const byMap=new Map(ACADEMY_MAPS.map(m=>[m.id,m]));
+const byMap=new Map([...MAPS,...ACADEMY_MAPS].map(m=>[m.id,m]));
 export function verifyVisualCases(){
  return MAP_VISUAL_CASES.map(c=>{
   const m=byMap.get(c.mapId),movement=new Movement(m,{radius:8});
@@ -83,16 +86,18 @@ function drawKiln(ctx,project,t,camera){
  ctx.restore();return n;
 }
 
+export const FORMAL_VISUAL_CASES=Object.freeze(Object.values(MAP_VISUAL_DATA).flatMap(x=>x.cases));
+const ALL_CASES=[...MAP_VISUAL_CASES,...FORMAL_VISUAL_CASES];
 function element(tag,attrs={},value=''){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(value)e.textContent=value;return e;}
 export function createVisualMapPrototype({container,repoBase,assetBase,releaseInfo}){
  if(!container)throw new Error('V-01/V-02 原型缺少容器');
  if(!verifyVisualCases().every(c=>c.valid))throw new Error('原型含非法腳點');
  const root=element('section',{class:'vm-prototype'});
  const style=element('style');style.textContent='.vm-prototype{display:grid;gap:.8rem;min-width:0}.vm-prototype h2{margin:0}.vm-prototype p{margin:.25em 0;color:var(--muted,#c7d3d5)}.vm-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.vm-controls button,.vm-controls select{max-width:100%;min-height:42px;padding:.55rem .7rem;color:#f7e6bd;background:#20323d;border:1px solid #667775;border-radius:9px;font:inherit}.vm-controls button[aria-pressed=true]{border-color:#ffe5a3;background:#344c42}.vm-controls label{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}.vm-host{min-width:0}.vm-prototype .city-controls{display:none!important}.vm-prototype .city-audio-unlock{display:none!important}.vm-status{min-height:1.3em;font-size:.92rem}.vm-prototype .city-stage{min-height:280px}@media(max-width:600px){.vm-controls label{width:100%}.vm-controls select{flex:1;min-width:0}.vm-controls button{font-size:.9rem}.vm-prototype .city-stage{min-height:260px}}';
- const title=element('h2',{},'V-01／V-02 地圖深度及環境動態原型');
- const hint=element('p',{},'固定白天／晴天；原圖、碰撞、移動與角色均沿用正式地圖。此隔離原型暫不播放音訊，只比較視覺，不影響正式進度或設定。');
+ const title=element('h2',{},'V-A／V-B 地圖改善比較');
+ const hint=element('p',{},'固定白天／晴天；原圖、碰撞、移動與角色均沿用正式地圖。保持既有原型案例並可逐一檢視正式採用候選。固定示範NPC僅供遮擋比較，並非第二位玩家。此隔離比較不播放音訊，不影響正式進度或設定。');
  const controls=element('div',{class:'vm-controls'}),label=element('label',{},'原型場景');
- const pick=element('select',{'aria-label':'原型場景','data-visual-case':''});for(const c of MAP_VISUAL_CASES)pick.append(element('option',{value:c.id},c.title));label.append(pick);
+ const pick=element('select',{'aria-label':'原型場景','data-visual-case':''});for(const c of ALL_CASES)pick.append(element('option',{value:c.id},c.title));label.append(pick);
  const o=element('button',{type:'button','data-visual-toggle':'occlusion'}),a=element('button',{type:'button','data-visual-toggle':'ambient'});
  const front=element('button',{type:'button','data-visual-pose':'front'},'前側示例'),back=element('button',{type:'button','data-visual-pose':'back'},'後側示例'),walk=element('button',{type:'button','data-visual-walk':''},'走向另一側');
  controls.append(label,o,a,front,back,walk);
@@ -101,10 +106,12 @@ export function createVisualMapPrototype({container,repoBase,assetBase,releaseIn
  let current=MAP_VISUAL_CASES[0],flags={occlusion:true,ambient:true},engine,disposed=false,lastPose='front',samples=[],lastMetrics={masks:0,effects:0,potential:[]};
  const resetMetrics=()=>{samples.length=0;lastMetrics={masks:0,effects:0,potential:[]}};
  const layerMap={gate13:'academy-13',tree17:'academy-17'};
+ const formal=createFormalVisualController({flags:()=>flags,selection:()=>current.id});
  const hook={
   hideNpcLabels:true,
-  layers:id=>flags.occlusion&&layerMap[current.id]===id?VISUAL_LAYERS[id]??[]:[],
-  drawAmbient({ctx,camera,worldToScreen:project,elapsed:t}){
+  layers:id=>current.category?formal.layers(id):flags.occlusion&&layerMap[current.id]===id?VISUAL_LAYERS[id]??[]:[],
+  drawAmbient(args){
+   const {ctx,camera,worldToScreen:project,elapsed:t}=args;if(current.category)return formal.drawAmbient(args);
    if(!flags.ambient)return 0;
    if(current.ambient==='gate')return halo(ctx,project,211,1722,28,.14+.06*Math.sin(t*2.2),camera)+halo(ctx,project,412,1749,28,.13+.06*Math.sin(t*2.6),camera);
    if(current.ambient==='leaves')return drawLeaves(ctx,project,t,camera);
@@ -115,9 +122,9 @@ export function createVisualMapPrototype({container,repoBase,assetBase,releaseIn
   reportFrame(v){lastMetrics=v;samples.push(v.ms);if(samples.length>300)samples.shift()}
  };
  const loc=k=>({mapId:current.mapId,sceneId:null,...current[k]});
- const syncButtons=()=>{o.textContent=flags.occlusion?'遮擋：開':'遮擋：原版';o.setAttribute('aria-pressed',String(flags.occlusion));a.textContent=flags.ambient?'環境：開':'環境：原版';a.setAttribute('aria-pressed',String(flags.ambient));o.disabled=!layerMap[current.id];desc.textContent=current.description;front.textContent=layerMap[current.id]?'前側示例':'取景一';back.textContent=layerMap[current.id]?'後側示例':'取景二';};
+ const syncButtons=()=>{o.textContent=flags.occlusion?'遮擋：開':'遮擋：原版';o.setAttribute('aria-pressed',String(flags.occlusion));a.textContent=flags.ambient?'環境：開':'環境：原版';a.setAttribute('aria-pressed',String(flags.ambient));o.disabled=!layerMap[current.id]&&current.category!=='occlusion';a.disabled=current.category==='occlusion';desc.textContent=current.description;front.textContent=(layerMap[current.id]||current.category==='occlusion')?'前側示例':'取景一';back.textContent=(layerMap[current.id]||current.category==='occlusion')?'後側示例':'取景二';};
  const setCase=id=>{
-  const next=MAP_VISUAL_CASES.find(c=>c.id===id);if(!next||disposed)return;current=next;pick.value=id;lastPose='front';resetMetrics();syncButtons();
+  const next=ALL_CASES.find(c=>c.id===id);if(!next||disposed)return;current=next;pick.value=id;lastPose='front';resetMetrics();syncButtons();
   if(engine){if(!engine.applyLocation(loc('front')))throw Error('原型位置無法還原');engine.setWorldNpcs(current.npcs);}
   status.textContent='可自由拖曳移動或點地面尋路。切換效果保持角色及鏡頭位置。';
  };

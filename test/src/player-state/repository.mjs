@@ -1,8 +1,10 @@
 import {assertOperation} from '../shared/ab-contract.mjs';
+import {createProgressionInitialState,createCDVInitialState} from '../progression/economy.mjs';
 import {copy, freshPlayerState, id, integer, invariant, migrateState, plain, validateJson, validateState, sameKeys, SCHEMA_VERSION} from './model.mjs';
 export const FORMAL_NAMESPACE='wandao.player.formal.v1';
 export const AB01_NAMESPACE='wandao.player.ab01b.test.v1';
 export const AB02_NAMESPACE='wandao.player.ab02.test.v1';
+export const CDV_NAMESPACE='wandao.player.cdv.test.v1';
 export const EXPORT_FORMAT='wandao-player-state';
 const STORE='snapshot',KEY='single';
 const sorted=x=>Array.isArray(x)?x.map(sorted):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])):x;
@@ -25,13 +27,13 @@ function openSeal(sealed,{migrate=false}={}){
 }
 function makeRecord(state){return {revision:0,fence:0,owner:null,current:seal(state),backup:null};}
 function checkMeta(r){invariant(sameKeys(r,['revision','fence','owner','current','backup'])&&integer(r.revision)&&integer(r.fence)&&(r.owner===null||id(r.owner)),'corrupt save metadata');}
-function snapshot(r){checkMeta(r);const v=openSeal(r.current);return {revision:r.revision,fence:r.fence,owner:r.owner,state:v.state};}
+function snapshot(r,options){checkMeta(r);const v=openSeal(r.current,options);return {revision:r.revision,fence:r.fence,owner:r.owner,state:v.state};}
 function assertWriter(r,{owner,fence,revision},checkRevision=true){checkMeta(r);invariant(id(owner)&&r.owner===owner&&fence===r.fence,'stale or non-owning writer');if(checkRevision)invariant(revision===r.revision,'revision conflict');}
 function updateRecord(r,state,receipts){const current=seal(state,receipts);return {...r,revision:r.revision+1,backup:r.current,current};}
 function createExport(current,scope){const payload=openSeal(current),body={format:EXPORT_FORMAT,version:SCHEMA_VERSION,scope,payload};return {...body,checksum:checksum(body)};}
 export function parseExport(serialized,{expectedScope}={}){
  const e=typeof serialized==='string'?JSON.parse(serialized):copy(serialized);
- invariant(sameKeys(e,['format','version','scope','payload','checksum'])&&e.format===EXPORT_FORMAT&&[0,SCHEMA_VERSION].includes(e.version)&&['formal','isolated-test'].includes(e.scope)&&(!expectedScope||e.scope===expectedScope)&&sameKeys(e.payload,['state','receipts'])&&e.payload.state.version===e.version&&e.checksum===checksum({format:e.format,version:e.version,scope:e.scope,payload:e.payload}),'invalid export, checksum or namespace scope');
+ invariant(sameKeys(e,['format','version','scope','payload','checksum'])&&e.format===EXPORT_FORMAT&&[0,1,SCHEMA_VERSION].includes(e.version)&&['formal','isolated-test'].includes(e.scope)&&(!expectedScope||e.scope===expectedScope)&&sameKeys(e.payload,['state','receipts'])&&e.payload.state.version===e.version&&e.checksum===checksum({format:e.format,version:e.version,scope:e.scope,payload:e.payload}),'invalid export, checksum or namespace scope');
  validateReceipts(e.payload.receipts);return {state:migrateState(e.payload.state),receipts:copy(e.payload.receipts)};
 }
 /** Pure atomic record transition, reusable by IDB and deterministic tests. */
@@ -57,8 +59,17 @@ export function commitRecord(r,request,mutator){
 export async function openPlayerRepository({namespace,indexedDB=globalThis.indexedDB,initialState}={}){
  invariant(id(namespace)&&(namespace===FORMAL_NAMESPACE||(namespace.startsWith('wandao.player.')&&namespace.includes('.test.'))),'explicit formal or isolated test DB namespace required');
  const scope=namespace===FORMAL_NAMESPACE?'formal':'isolated-test';
- const identity=s=>{if(namespace===AB02_NAMESPACE)invariant(s.settings.explorationFixture==='ab02-v1','not an AB-02 exploration save');return s;};
- const initial=()=>{const state=copy(initialState??freshPlayerState());if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return state;};
+ // Load the authoritative catalogue only when opening a progression save;
+ // legacy workshop routes do not need the battle catalogue on boot.
+ const progressionValidator=[FORMAL_NAMESPACE,CDV_NAMESPACE].includes(namespace)?(await import('../progression/acquisition.mjs')).validateProgressionState:null;
+ const identity=s=>{
+  if(namespace===AB02_NAMESPACE)invariant(s.settings.explorationFixture==='ab02-v1'&&!s.settings.progressionFixture,'not an AB-02 exploration save');
+  if(namespace===CDV_NAMESPACE){invariant(s.settings.progressionFixture==='cdv-v1'&&!s.settings.explorationFixture,'not a CDV progression save');progressionValidator(s);}
+  if(namespace===FORMAL_NAMESPACE){invariant(!s.settings.explorationFixture&&!s.settings.progressionFixture,'isolated fixture cannot enter formal save');progressionValidator(s);}
+  return s;
+ };
+ const defaultInitial=(now=Date.now(),location)=>namespace===FORMAL_NAMESPACE?createProgressionInitialState(now,location):namespace===CDV_NAMESPACE?createCDVInitialState(now,location?{location}:{}):freshPlayerState(now,location);
+ const initial=()=>{const state=copy(initialState??defaultInitial());if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return identity(state);};
  invariant(indexedDB&&typeof indexedDB.open==='function','IndexedDB unavailable');
  const db=await new Promise((resolve,reject)=>{
   let blocked=false;const req=indexedDB.open(namespace,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE);};
@@ -87,17 +98,17 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  await atomic('readwrite',r=>{
   if(r!==null){
    // Version migration is atomic and preserves the verified previous snapshot.
-   if(r.current?.body?.state?.version===0){
-    try{checkMeta(r);const migrated=openSeal(r.current,{migrate:true});const next={...updateRecord(r,migrated.state,migrated.receipts),fence:r.fence+1,owner:null};return {write:true,record:next,result:true};}catch{/* retain corrupted/unsupported source for explicit recovery */}
+   if([0,1].includes(r.current?.body?.state?.version)){
+    try{checkMeta(r);const migrated=openSeal(r.current,{migrate:true});const next={...updateRecord(r,identity(migrated.state),migrated.receipts),fence:r.fence+1,owner:null};return {write:true,record:next,result:true};}catch{/* retain corrupted/unsupported source for explicit recovery */}
    }
    return {write:false,result:true};
   }
   const next=makeRecord(initial());return {write:true,record:next,result:true};
  });
  }catch(e){db.close();throw e;}
- const read=()=>atomic('readonly',r=>({result:snapshot(r)}));
+ const read=()=>atomic('readonly',r=>{const v=snapshot(r);identity(v.state);return {result:v};});
  const claim=(owner,{takeover=false}={})=>atomic('readwrite',r=>{
-  invariant(id(owner),'invalid writer ID');checkMeta(r);openSeal(r.current);invariant(r.owner===null||r.owner===owner||takeover,'another writer owns the save; explicit takeover required');
+  invariant(id(owner),'invalid writer ID');checkMeta(r);identity(openSeal(r.current).state);invariant(r.owner===null||r.owner===owner||takeover,'another writer owns the save; explicit takeover required');
   const next={...r,fence:r.fence+1,owner};return {write:true,record:next,result:snapshot(next)};
  });
  const release=({owner,fence})=>atomic('readwrite',r=>{
@@ -105,7 +116,7 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  });
  const commit=async(request,mutator)=>{
   const value=await atomic('readwrite',r=>{
-   const c=commitRecord(r,request,mutator);
+   const c=commitRecord(r,request,s=>{const result=mutator(s);identity(s);return result;});
    return {write:!c.duplicate,record:c.record,result:{...snapshot(c.record),duplicate:c.duplicate,result:c.result}};
   });
   // Simulates UI response loss after the data is durable; duplicate retry returns saved receipt.
@@ -122,7 +133,7 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
   invariant(receipt.kind===request.kind&&receipt.fingerprint===checksum(request.input??null),'operation ID reused with different input');
   return {result:{...snapshot(r),duplicate:true,result:copy(receipt.result)}};
  });
- const exportSave=()=>atomic('readonly',r=>{checkMeta(r);return {result:JSON.stringify(createExport(r.current,scope),null,2)};});
+ const exportSave=()=>atomic('readonly',r=>{checkMeta(r);identity(openSeal(r.current).state);return {result:JSON.stringify(createExport(r.current,scope),null,2)};});
  const replace=(request,next)=>atomic('readwrite',r=>{
   assertWriter(r,request);openSeal(r.current);
   // Fence advances to invalidate all callbacks from the replaced state even in same tab.
@@ -130,21 +141,21 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
   return {write:true,record:updated,result:snapshot(updated)};
  });
  const importSave=(request,serialized)=>{const next=parseExport(serialized,{expectedScope:scope});identity(next.state);return replace(request,next);};
- const reset=(request,now,location,{testInitialState}={})=>{invariant(!testInitialState||namespace.includes('.test.'),'custom reset state forbidden');const state=testInitialState?validateState(copy(testInitialState)):freshPlayerState(now,location);if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return replace(request,{state,receipts:{}});};
+ const reset=(request,now,location,{testInitialState}={})=>{invariant(!testInitialState||namespace.includes('.test.'),'custom reset state forbidden');const state=testInitialState?validateState(copy(testInitialState)):defaultInitial(now,location);if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return replace(request,{state:identity(state),receipts:{}});};
  const recoverBackup=({owner,fence,revision})=>atomic('readwrite',r=>{
   assertWriter(r,{owner,fence,revision});invariant(r.backup!==null,'no backup available');
-  const backup=openSeal(r.backup,{migrate:true});
+  const backup=openSeal(r.backup,{migrate:true});identity(backup.state);
   // Keep backup verified. Do not save corrupted current as a backup.
   const updated={...r,revision:r.revision+1,fence:r.fence+1,current:seal(backup.state,backup.receipts),backup:r.backup};
   return {write:true,record:updated,result:snapshot(updated)};
  });
  const status=()=>atomic('readonly',r=>{
-  checkMeta(r);let currentOK=true,backupOK=false;try{openSeal(r.current)}catch{currentOK=false}try{if(r.backup){openSeal(r.backup,{migrate:true});backupOK=true}}catch{}
+  checkMeta(r);let currentOK=true,backupOK=false;try{identity(openSeal(r.current).state)}catch{currentOK=false}try{if(r.backup){identity(openSeal(r.backup,{migrate:true}).state);backupOK=true}}catch{}
   return {result:{owner:r.owner,fence:r.fence,revision:r.revision,currentOK,backupOK}};
  });
  // A corrupt current cannot be claimed normally. Recovery is explicit, and a valid previous snapshot is mandatory.
  const claimRecovery=owner=>atomic('readwrite',r=>{
-  invariant(id(owner),'invalid recovery owner');checkMeta(r);invariant(r.backup!==null,'no recoverable backup');openSeal(r.backup,{migrate:true});
+  invariant(id(owner),'invalid recovery owner');checkMeta(r);invariant(r.backup!==null,'no recoverable backup');identity(openSeal(r.backup,{migrate:true}).state);
   const next={...r,owner,fence:r.fence+1};return {write:true,record:next,result:{owner,fence:next.fence,revision:next.revision}};
  });
  // User-confirmed external recovery when the current save is corrupt, even if no internal backup survives.
@@ -152,9 +163,9 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  const restoreExternal=(owner,serialized)=>{
   invariant(id(owner),'invalid recovery owner');const next=parseExport(serialized,{expectedScope:scope});identity(next.state);
   return atomic('readwrite',r=>{
-   let valid=true;try{snapshot(r)}catch{valid=false}
+   let valid=true;try{identity(snapshot(r).state)}catch{valid=false}
    invariant(!valid,'current valid; use ordinary import');
-   let backup=null;try{if(r?.backup){openSeal(r.backup,{migrate:true});backup=r.backup}}catch{}
+   let backup=null;try{if(r?.backup){identity(openSeal(r.backup,{migrate:true}).state);backup=r.backup}}catch{}
    const updated={revision:integer(r?.revision)?r.revision+1:0,fence:integer(r?.fence)?r.fence+1:1,owner,current:seal(next.state,next.receipts),backup};
    return {write:true,record:updated,result:snapshot(updated)};
   });
@@ -177,7 +188,7 @@ export async function peekPlayerRepository(namespace,indexedDB=globalThis.indexe
    try{
     if(!db.objectStoreNames.contains(STORE)){db.close();resolve(null);return;}
     const tx=db.transaction(STORE,'readonly'),get=tx.objectStore(STORE).get(KEY);
-    get.onsuccess=()=>{try{resolve(get.result?snapshot(get.result):null);}catch(error){reject(error);}};
+    get.onsuccess=()=>{try{resolve(get.result?snapshot(get.result,{migrate:true}):null);}catch(error){reject(error);}};
     get.onerror=()=>reject(get.error);
     tx.oncomplete=tx.onabort=()=>db.close();
    }catch(error){db.close();reject(error);}
@@ -187,5 +198,11 @@ export async function peekPlayerRepository(namespace,indexedDB=globalThis.indexe
 
 export async function needsExplorationRecovery(indexedDB=globalThis.indexedDB){
  try{const snapshot=await peekPlayerRepository(AB02_NAMESPACE,indexedDB);return !!(snapshot?.state.activity||snapshot?.state.time.sleepNotice);}
+ catch(error){return !['SecurityError','InvalidStateError','NotSupportedError'].includes(error?.name);}
+}
+
+
+export async function needsCDVRecovery(indexedDB=globalThis.indexedDB){
+ try{const snapshot=await peekPlayerRepository(CDV_NAMESPACE,indexedDB);return !!(snapshot?.state.activity||snapshot?.state.time.sleepNotice);}
  catch(error){return !['SecurityError','InvalidStateError','NotSupportedError'].includes(error?.name);}
 }

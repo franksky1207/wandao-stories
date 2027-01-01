@@ -104,12 +104,13 @@ function presentNpc(fixed,state){
 }
 /** Navigation and persisted exact location use the single player service.
  * Fixture definitions are opt-in, in the isolated exploration workshop only. */
-export function createWorldNavigation(service,{fixtureNpcs=false,repoBase,fetchImpl,signal}={}){
+export function createWorldNavigation(service,{fixtureNpcs=false,taskDomain=null,repoBase,fetchImpl,signal}={}){
  invariant(service&&typeof service.command==='function','player service required');
  function state(){const s=service.getSnapshot()?.state;invariant(s,'player service not open');return s;}
  function getLocation(){return copy(assertWorldLocation(state().location));}
  const loaded=new Map();
  async function fixedNpcs(map){
+  if(taskDomain)return taskDomain.npcs.filter(n=>n.mapId===map.id);
   if(!fixtureNpcs)return [];
   invariant(state().settings?.explorationFixture==='ab02-v1','fixture NPCs require isolated AB02 state');
   if(!FIXTURE_NPCS.some(n=>n.mapId===map.id))return [];
@@ -155,7 +156,7 @@ export function createWorldNavigation(service,{fixtureNpcs=false,repoBase,fetchI
    assertWorldLocation(location);
    if(location.sceneId!==null)return [];
    const list=await fixedNpcs(getWorldMap(location.mapId));
-   return list.map(n=>presentNpc(n,state()));
+   return list.map(n=>taskDomain?{...n,actions:taskDomain.actions(n,state()),marker:taskDomain.actions(n,state()).some(a=>!a.hiddenMark)?'available':null}:presentNpc(n,state()));
   },
   async interactNpc(npcId,currentPose){
    const from=getLocation(),list=await fixedNpcs(getWorldMap(from.mapId));
@@ -164,7 +165,7 @@ export function createWorldNavigation(service,{fixtureNpcs=false,repoBase,fetchI
     ensureFree(s);const p=currentPose?exactOutdoorPose(s.location,currentPose):assertWorldLocation(s.location);
     invariant(p.sceneId===null&&p.mapId===npc.mapId&&near(getWorldMap(p.mapId),p,npc),'NPC interaction out of reach');
     movePlayer(s,p);
-    const view=presentNpc(npc,s);
+    const view=taskDomain?{...npc,actions:taskDomain.actions(npc,s)}:presentNpc(npc,s);
     return {npc:view,mode:view.actions.length===0?'dialogue':view.actions.length===1?'direct':'select',actions:view.actions,dialogue:view.dialogue};
    });
    invariant(result.result?.result?.status!=='blocked-by-sleep','interaction blocked by sleep');

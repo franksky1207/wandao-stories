@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** 第3批 C52/C58/C70：公開規則分類、真記錄辨變及全局圖證。
  * M11 位於 tools，玩家端不載入見證、解題器或隱藏解答提示。
  */
@@ -76,8 +77,7 @@ function scheduleAdvance(f,s,target){
  const earliestMiss=Math.min(...f.items.filter(it=>!s.records.some(r=>r.id===it.id)).map(it=>it.due+1));
  return advanceTimed(f,s,Math.min(target,earliestMiss));
 }
-export function makePrototype(key){
- const f=getFixture(key),mode=f.mode;
+export function makePrototype(key,config){ const f=config??getFixture(key),mode=f.mode;
  const initial=()=>({moves:0,rejected:0,feedback:'',error:false,result:null,...(mode==='sort'?{index:0,rule:0,switches:0,counts:[0,0],records:[]}:mode==='timed'?{started:false,now:0,switches:0,activeQueue:null,pending:null,records:[]}:mode==='diff'?{selected:[],side:false,frame:'both'}:mode==='track'?{playhead:0,playing:false,anchor:0,anchorHead:0,assign:Array(f.tracks.length).fill(null)}:{assign:Array(f.people.length).fill(null)})});
  function reduce(s,a){
   if(s.status==='complete')return s;
@@ -195,8 +195,8 @@ function trackSVG(f,s){const station=Array.from({length:f.tracks.length},(_,i)=>
 function trackView(f,s){return trackSVG(f,s)+'<div class="b3c-legend">上＝上層實線框　下＝下層虛線框　姓名僅起點可見</div><div class="b3c-track-controls">'+btn(s.playing?'暫停記錄':'播放記錄','data-b3c="'+(s.playing?'stop':'play')+'"',true)+btn('回起點','data-b3c="seek" data-head="0"')+btn('前一格','data-b3c="step" data-d="-0.08"')+btn('後一格','data-b3c="step" data-d="0.08"')+'<input type="range" min="0" max="100" step="1" value="'+Math.round(s.playhead*100)+'" data-b3c-range aria-label="記錄進度"><span data-b3c-track-time>'+Math.round(s.playhead*100)+'%</span></div>'+heading('將姓名配回終點')+assignmentView(Array.from({length:f.tracks.length},(_,i)=>'終點 '+(i+1)),f.tracks.map(x=>x.id),null,s)+'<div class="b3c-control">'+btn('確認身份','data-b3c="submit"',true)+'</div>';}
 function proofCards(f,rows,checks,label){return rows.length?heading(label)+'<div class="b3c-proofcards">'+rows.map((q,i)=>{const check=checks[i];return '<div class="b3c-proof '+(check===true?'ok':check===false?'bad':'')+'"><b>'+esc(f.people[q.role])+' '+(q.equal?'＝':'≠')+' <span class="b3c-mark">'+esc(f.marks[q.object])+'</span> '+esc(f.objects[q.object])+'</b><small>第 '+(i+1)+' 條 '+(check===null?'（尚未配對）':check?(label.startsWith('證詞')?'✓ 目前推測為真':'✓ 目前符合'):(label.startsWith('證詞')?'× 目前推測為假':'× 目前不符'))+'</small></div>';}).join('')+'</div>':'';}
 function proofView(f,s){const e=puzzleChecks(f,s.assign);return proofCards(f,f.proofs,e.proofs,'公開實物證據・全部必真')+proofCards(f,f.statements??[],e.statements,'證詞・恰有 '+f.trueCount+' 句真')+(f.mode==='testimony'?'<p class="b3c-meta">目前推測為真 <strong>'+e.trueCount+'／'+f.trueCount+'</strong> 句，未定 '+e.statements.filter(v=>v===null).length+' 句；必須配滿才能確認。</p>':'')+heading('人物與圖牌的一對一配對')+assignmentView(f.people,f.objects,f.marks,s)+'<div class="b3c-control">'+btn('確認所有圖牌','data-b3c="submit"',true)+'</div>';}
-function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
- const f=getFixture(key),el=document.createElement('section');el.className='b3c '+f.skin;el.innerHTML='<style>'+css+'</style><p class="b3c-intro">'+esc(f.intro)+'</p><div class="b3c-shell"><div class="b3c-msg" role="status" aria-live="polite"></div><div class="b3c-game"></div><p class="b3c-paused" hidden>已暫停，恢復後繼續原局。</p><div class="b3c-control"><button type="button" class="b3c-button" data-action="pause">暫停</button><button type="button" class="b3c-button" data-action="reset">免費重試</button></div></div>';container.append(el);
+function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{},config}){
+ const f=resolveConfig({versionId:key.split(':')[0],academyId:key.split(':')[1],config}),el=document.createElement('section');el.className='b3c '+f.skin;el.innerHTML='<style>'+css+'</style><p class="b3c-intro">'+esc(f.intro)+'</p><div class="b3c-shell"><div class="b3c-msg" role="status" aria-live="polite"></div><div class="b3c-game"></div><p class="b3c-paused" hidden>已暫停，恢復後繼續原局。</p><div class="b3c-control"><button type="button" class="b3c-button" data-action="pause">暫停</button><button type="button" class="b3c-button" data-action="reset">免費重試</button></div></div>';container.append(el);
  const query=q=>el.querySelector(q),root=query('.b3c-game');let disposed=false,announced=false,startAt=null,raf=0,lastTick=-1,lastSignature='',lastFeedback='';
  function signature(s){if(f.mode==='timed')return JSON.stringify([s.started,s.now,s.pending?.id,s.records,s.activeQueue,s.switches,s.status,s.paused]);if(f.mode==='track')return JSON.stringify([s.assign,s.playing,s.status,s.paused]);return JSON.stringify([s.moves,s.rejected,s.status,s.paused,s.frame,s.side,s.selected,s.assign,s.rule,s.index,s.records,s.switches,s.error]);}
  function render(s){
@@ -221,7 +221,7 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
   el.classList.toggle('b3c-success',complete&&s.result.success);
   if(complete&&!announced){announced=true;playSound(s.result.success?'success':'failure');onResult({success:s.result.success,gameId:key.split('-')[0],versionId:key.split(':')[0],academyId:key.split(':')[1],moves:s.moves});}
  }
- const session=createSession({prototype:makePrototype(key),context:{gameplayId:key.split('-')[0],versionId:key.split(':')[0],academyId:key.split(':')[1],fixtureId:key},onChange:render});
+ const session=createSession({prototype:makePrototype(key,f),context:{gameplayId:key.split('-')[0],versionId:key.split(':')[0],academyId:key.split(':')[1],fixtureId:key},onChange:render});
  function dispatch(a){const before=session.getState();if(!session.dispatch(a))return;const after=session.getState();if(after.status!=='complete'&&a.type!=='tick')playSound(after.error?'error':'interaction');}
  function reset(){onReset();announced=false;startAt=null;lastFeedback='';lastSignature='';lastTick=-1;session.reset();ensureTick();}
  function elapsed(){const t=session.getState().elapsedMs;return f.mode==='timed'?Math.max(0,t-(startAt??t)):t;}
@@ -247,9 +247,29 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
  session.start();session.bindFocus(document,window);ensureTick();
  return {dispose(){disposed=true;cancelAnimationFrame(raf);session.leave();el.remove();},reset,getState:session.getState};
 }
-function descriptor(id,name,vers){return {id,name,versions:vers.map(([v,n])=>({id:v,name:n,themes:Object.keys(fixtures).filter(k=>k.startsWith(v+':')).map(k=>({academyId:k.split(':')[1],label:fixtures[k].label,playerGuide:guide(fixtures[k])}))})),mount:o=>mount(o.versionId+':'+o.academyId,o)};}
+function descriptor(id,name,vers){return {id,name,versions:vers.map(([v,n])=>({id:v,name:n,themes:Object.keys(fixtures).filter(k=>k.startsWith(v+':')).map(k=>({academyId:k.split(':')[1],label:fixtures[k].label,playerGuide:guide(fixtures[k])}))})),resolveConfig,mount:o=>mount(o.versionId+':'+o.academyId,o)};}
 export const games=[
  descriptor('C52','轉規分類',[['C52-1','可自定步調的有限切規'],['C52-2','逐件情境雙隊列']]),
  descriptor('C58','微跡辨變',[['C58-1','前後狀態差異'],['C58-2','交會身份追蹤']]),
  descriptor('C70','印記一致',[['C70-1','圖證對照'],['C70-2','有限真假證詞']])
 ];
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const templates=version.themes.map(t=>getFixture(versionId+':'+t.academyId));
+ const resolved=resolveExternalConfig({config,fallback:()=>getFixture(key),validate:f=>{
+  assertFixtureShape(f,templates);
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in templates[0])resolved.key=key;
+ if('gameId' in templates[0])resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guide(f));};

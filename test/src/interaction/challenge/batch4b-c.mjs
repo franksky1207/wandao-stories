@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** C61 界域防守：無害幻想展架、測試球、固定路線、有限護障與耐久。
  * No combat system dependency. All state and results use true discrete visitor motion.
  */
@@ -85,7 +86,7 @@ export function stepWave(f,s){
  }
  return out;
 }
-export function makePrototype(key){const f=getFixture(key);return {kind:'challenge',canPause:true,initial:()=>initial(f),reduce(s,a){
+export function makePrototype(key,config){ const f=config??getFixture(key);return {kind:'challenge',canPause:true,initial:()=>initial(f),reduce(s,a){
  if(s.status==='complete')return s;
  if(s.phase==='prepare')return prepare(f,s,a);
  if(s.phase==='running'){
@@ -155,8 +156,8 @@ function boardView(f,s){
  const total=f.waves.reduce((n,w)=>n+w.length,0);
  return '<p class="b61-meta">第 <strong>'+(s.round+1)+'/'+f.waves.length+'</strong> 輪 ・ '+(f.mode==='charge'?'能源':'建置資源')+' <strong>'+s.budget+'/'+f.budget+'</strong> ・ 攔下 '+s.blockedTotal+'/'+total+' ・ 靶板 '+(s.breaches.length?'失守':'完整')+'</p>'+'<div class="b61-core"><div class="b61-observation">'+svg(f,s)+'</div><div>'+(s.phase==='prepare'?preparationView(f,s):activityView(f,s))+'</div></div>'+title('本輪固定路線・依甲乙丙…順序')+routeCards(f,s)+futureView(f,s)+'<div class="b61-history">'+s.history.map(h=>'<span>第'+(h.round+1)+'輪 ✓ 攔下'+h.guests.length+'</span>').join('')+'</div>'+eventView(f,s);
 }
-function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
- const f=getFixture(key),el=document.createElement('section');el.className='b61 '+f.skin;el.innerHTML='<style>'+css+'</style><p class="b61-intro">'+esc(f.intro)+'</p><div class="b61-shell"><div class="b61-status" role="status" aria-live="polite"></div><div class="b61-game"></div><p class="b61-paused" hidden>已暫停，恢復後續原狀態。</p><div class="b61-actions"><button type="button" class="b61-btn" data-action="pause">暫停</button><button type="button" class="b61-btn" data-action="reset">免費重試</button></div></div>';container.append(el);
+function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{},config}){
+ const f=resolveConfig({versionId:key.split(':')[0],academyId:key.split(':')[1],config}),el=document.createElement('section');el.className='b61 '+f.skin;el.innerHTML='<style>'+css+'</style><p class="b61-intro">'+esc(f.intro)+'</p><div class="b61-shell"><div class="b61-status" role="status" aria-live="polite"></div><div class="b61-game"></div><p class="b61-paused" hidden>已暫停，恢復後續原狀態。</p><div class="b61-actions"><button type="button" class="b61-btn" data-action="pause">暫停</button><button type="button" class="b61-btn" data-action="reset">免費重試</button></div></div>';container.append(el);
  let disposed=false,announced=false;const q=x=>el.querySelector(x),root=q('.b61-game');
  function render(s){if(disposed||s.status==='idle')return;const complete=s.status==='complete',msg=q('.b61-status');msg.textContent=s.feedback||(f.mode==='charge'?'先看本輪來球與現有耐久，再決定要不要花能源準備。':'先選護障，再點下方護位卡（上圖顯示位置）；設完才開始。');msg.classList.toggle('error',s.error);
   const active=document.activeElement&&root.contains(document.activeElement)?{...document.activeElement.dataset}:null,open=root.querySelector('details')?.open;root.innerHTML=boardView(f,s);root.querySelector('.b61-observation').append(msg);if(open&&root.querySelector('details'))root.querySelector('details').open=true;
@@ -165,7 +166,7 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
   q('.b61-paused').hidden=!s.paused;q('[data-action=pause]').disabled=complete;q('[data-action=pause]').textContent=s.paused?'繼續':'暫停';el.classList.toggle('success',complete&&s.result.success);
   if(complete&&!announced){announced=true;playSound(s.result.success?'success':'failure');onResult({success:s.result.success,gameId:'C61',versionId:key.split(':')[0],academyId:key.split(':')[1],moves:s.moves});}
  }
- const session=createSession({prototype:makePrototype(key),context:{gameplayId:'C61',versionId:key.split(':')[0],academyId:key.split(':')[1],fixtureId:key},onChange:render});
+ const session=createSession({prototype:makePrototype(key,f),context:{gameplayId:'C61',versionId:key.split(':')[0],academyId:key.split(':')[1],fixtureId:key},onChange:render});
  function reset(){onReset();announced=false;session.reset();}
  session.listen(el,'click',e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;const d=b.dataset;if(d.action==='reset'){reset();return;}if(d.action==='pause'){session.getState().paused?session.resume():session.pause();return;}
   const before=session.getState();if(session.dispatch({type:d.b61,tool:d.tool,node:d.node})){const after=session.getState();if(after.status!=='complete')playSound(after.error?'error':after.blockedTotal>before.blockedTotal?'hit':'interaction');}
@@ -174,4 +175,26 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
  return {dispose(){disposed=true;session.leave();el.remove();},reset,getState:session.getState};
 }
 const vers=[['C61-1','預置耐久'],['C61-2','回合充能']];
-export const games=[{id:'C61',name:'界域防守',versions:vers.map(([id,name])=>({id,name,themes:Object.keys(fixtures).filter(k=>k.startsWith(id+':')).map(k=>({academyId:k.split(':')[1],label:fixtures[k].label,playerGuide:guide(fixtures[k])}))})),mount:o=>mount(o.versionId+':'+o.academyId,o)}];
+export const games=[{id:'C61',name:'界域防守',versions:vers.map(([id,name])=>({id,name,themes:Object.keys(fixtures).filter(k=>k.startsWith(id+':')).map(k=>({academyId:k.split(':')[1],label:fixtures[k].label,playerGuide:guide(fixtures[k])}))})),resolveConfig,mount:o=>mount(o.versionId+':'+o.academyId,o)}];
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const templates=version.themes.map(t=>getFixture(versionId+':'+t.academyId));
+ const resolved=resolveExternalConfig({config,fallback:()=>getFixture(key),validate:f=>{
+  assertFixtureShape({...f,initial:{}},templates.map(t=>({...t,initial:{}})));
+ const ids=new Set(f.nodes.map(n=>n.id));if(ids.size!==f.nodes.length||!Number.isInteger(f.budget)||f.budget<1||!f.waves.length||f.waves.some(w=>!w.length||w.some(x=>!x.path.length||x.path.some(n=>!ids.has(n))||!f.nodes.find(n=>n.id===x.path.at(-1))?.goal))||Object.values(f.types).some(t=>!Number.isInteger(t.cost)||t.cost<1||!Number.isInteger(t.hp)||t.hp<1||t.allowed.some(n=>!ids.has(n))))throw Error('護欄路徑配置不合法');
+ if(Object.entries(f.initial).some(([id,b])=>!ids.has(id)||!f.types[b.type]?.allowed.includes(id)||!Number.isInteger(b.hp)||!Number.isInteger(b.cap)||b.hp<0||b.hp>b.cap||b.cap!==f.types[b.type].hp||!Number.isInteger(b.cost)||b.cost<0))throw Error('初始護障不合法');
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in templates[0])resolved.key=key;
+ if('gameId' in templates[0])resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guide(f));};

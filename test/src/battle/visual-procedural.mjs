@@ -1,54 +1,66 @@
-// V-03 isolated candidate: pure, bounded cosmetic observations of the existing
+// Formal bounded visual layer: pure, bounded cosmetic observations of the existing
 // renderer. No imports from the authority engine, no timers/RNG/state writes.
 const finite=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const TAU=2*Math.PI;
 export const VISUAL_CAPS=Object.freeze({trails:14,trailSegments:18,contacts:16,areas:8,contactAge:.23,areaAge:.42});
-const point=p=>({x:p.x,y:p.y});
 const palette=e=>{const c=e.profile?.palette?.[0]??e.color;return typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c)?c:'#c3edf5'};
 const alive=(e,t)=>!e.ended&&Number.isFinite(e.begin)&&Number.isFinite(e.until)&&t>=e.begin-1e-8&&t<=e.until+1e-8;
 const hash=s=>{let h=2166136261;for(const c of String(s)){h=Math.imul(h^c.charCodeAt(0),16777619)}return h>>>0;};
-export function collectVisualDecorations(effects,time,caps=VISUAL_CAPS){
-  const trails=[],contacts=[],areas=[];
+export function createVisualScratch(){return {trails:[],contacts:[],areas:[],counts:{trails:0,contacts:0,areas:0},trailPool:[],contactPool:[],areaPool:[],contactKeys:new Set(),areaKeys:new Set(),scanned:0};}
+export function visualBudget(quality,density){
+ const level=density>=700?3:density>=256?2:density>=96?1:0;
+ const n=Math.max(level,quality==='minimal'?2:quality==='standard'?1:0);
+ const [trails,contacts,areas,scanLimit]=[[8,8,4,128],[6,6,3,96],[3,3,1,64],[2,2,1,48]][n];
+ return {...VISUAL_CAPS,trails,contacts,areas,scanLimit};
+}
+export function collectVisualDecorations(effects,time,caps=VISUAL_CAPS,options={}){
+  const result=options.scratch??createVisualScratch();
+  const {trails,contacts,areas,counts,trailPool,contactPool,areaPool,contactKeys,areaKeys}=result;
+  trails.length=contacts.length=areas.length=0;contactKeys.clear();areaKeys.clear();result.scanned=0;
   const valid=Array.isArray(effects)?effects:[];
   // Iterate newest first to prefer the freshest authoritative observations in a crowded frame.
   // Dedup contacts by actor target/source root within the current visual time quantum.
-  const contactKeys=new Set(),areaKeys=new Set();
-  for(let i=valid.length-1;i>=0;i--){
+
+  for(let i=valid.length-1;i>=Math.max(0,valid.length-(caps.scanLimit??Infinity));i--){
+    result.scanned++;if(trails.length>=caps.trails&&contacts.length>=caps.contacts&&areas.length>=caps.areas)break;
     const e=valid[i];if(!e||!alive(e,time))continue;
+    const bits=options.rules?options.rules[e.effectId+"|"+(e.segmentIndex??"*")]??0:7;if(!bits||e.cueOnly||e.authorityGeometryUnavailable)continue;
     const age=Math.max(0,time-e.begin),g=e.geometry,color=palette(e);
-    if(trails.length<caps.trails&&e.type==='segment'&&e.geometryRawKind==='sweep-projectile'&&Array.isArray(e.flightSegments)){
+    if((bits&1)&&trails.length<caps.trails&&e.type==='segment'&&e.geometryRawKind==='sweep-projectile'&&Array.isArray(e.flightSegments)){
       // Only committed segment history, never predict ahead or infer a path from a target.
-      const parts=e.flightSegments.filter(p=>finite(p.start)&&finite(p.end)&&p.at<=time+1e-8&&p.until>=time-1e-8).slice(-caps.trailSegments);
-      if(parts.length>=2){
-        // Keep discontinuities separate; a fork or teleport must not be connected by a new line.
-        let chain=[];
-        for(const p of parts){const last=chain.at(-1);if(last&&Math.hypot(last.end.x-p.start.x,last.end.y-p.start.y)>1e-7)chain=[];chain.push(p);}
-        if(chain.length>=2&&chain.some(p=>Math.hypot(p.start.x-p.end.x,p.start.y-p.end.y)>1e-7)){
-          trails.push({points:[point(chain[0].start),...chain.map(p=>point(p.end))],color,
-            width:clamp(Number(chain[0].width)||.006,.002,.025),fade:clamp((e.until-time)/.16)});
-        }
+      const parts=e.flightSegments;
+      const obj=trailPool[trails.length]??(trailPool[trails.length]={points:[],pool:[]});const pts=obj.points;pts.length=0;
+      let last=null, moved=false,first=null;
+      for(let k=parts.length-1;k>=0&&pts.length<=caps.trailSegments;k--){const p=parts[k];
+        if(!finite(p.start)||!finite(p.end)||p.at>time+1e-8||p.until<time-1e-8)continue;
+        if(last&&Math.hypot(p.end.x-last.start.x,p.end.y-last.start.y)>1e-7)break;
+        if(!last){const dest=obj.pool[pts.length]??(obj.pool[pts.length]={});Object.assign(dest,p.end);pts.push(dest);}
+        const src=obj.pool[pts.length]??(obj.pool[pts.length]={});Object.assign(src,p.start);pts.push(src);
+        if(Math.hypot(p.start.x-p.end.x,p.start.y-p.end.y)>1e-7)moved=true;first=p;last=p;
       }
+      if(pts.length>=3&&moved){pts.reverse();obj.color=color;obj.width=clamp(Number(first.width)||.006,.002,.025);obj.fade=clamp((e.until-time)/.16);trails.push(obj);}
     }
-    if(contacts.length<caps.contacts&&e.type==='hit'&&finite(e.point)&&Number(e.amount)>0&&age<=caps.contactAge){
+    if((bits&2)&&(!options.rules||(e.authorityPointAvailable===true&&e.family==='P'))&&contacts.length<caps.contacts&&e.type==='hit'&&finite(e.point)&&Number(e.amount)>0&&age<=caps.contactAge){
       const key=[e.targetId,e.rootId,e.effectId,Math.floor(e.begin/.10)].join('|');
       if(!contactKeys.has(key)){
         contactKeys.add(key);
         const from=finite(e.sourcePoint)?e.sourcePoint:null;
         const theta=from&&Math.hypot(e.point.x-from.x,e.point.y-from.y)>1e-8?
           Math.atan2(e.point.y-from.y,e.point.x-from.x):hash(e.eventId??key)%628/100;
-        contacts.push({point:point(e.point),color,age:clamp(age/caps.contactAge),theta,seed:hash(e.eventId??key),major:!!(e.critical||e.major||e.targetKind==='boss')});
+        const obj=contactPool[contacts.length]??(contactPool[contacts.length]={point:{}});
+        Object.assign(obj.point,e.point);Object.assign(obj,{color,age:clamp(age/caps.contactAge),theta,seed:hash(e.eventId??key),major:!!(e.critical||e.major||e.targetKind==='boss')});contacts.push(obj);
       }
     }
-    if(areas.length<caps.areas&&e.type==='segment'&&g?.kind==='area'&&finite(g.center)&&Number.isFinite(g.radius)&&g.radius>0&&age<=caps.areaAge){
+    if((bits&4)&&(!options.rules||e.family==='P')&&areas.length<caps.areas&&e.type==='segment'&&g?.kind==='area'&&finite(g.center)&&Number.isFinite(g.radius)&&g.radius>0&&age<=caps.areaAge){
       const key=[e.effectId,Math.round(g.center.x*1000),Math.round(g.center.y*1000),Math.round(g.radius*1000)].join('|');
       if(!areaKeys.has(key)){
         areaKeys.add(key);
-        areas.push({center:point(g.center),radius:g.radius,color,age:clamp(age/caps.areaAge)});
+        const obj=areaPool[areas.length]??(areaPool[areas.length]={center:{}});Object.assign(obj.center,g.center);Object.assign(obj,{radius:g.radius,color,age:clamp(age/caps.areaAge)});areas.push(obj);
       }
     }
   }
-  return {trails,contacts,areas,counts:{trails:trails.length,contacts:contacts.length,areas:areas.length}};
+  Object.assign(counts,{trails:trails.length,contacts:contacts.length,areas:areas.length});return result;
 }
 function rgbaHex(hex,alpha){const v=parseInt(hex.slice(1),16);return 'rgba('+((v>>>16)&255)+','+((v>>>8)&255)+','+(v&255)+','+clamp(alpha)+')';}
 function path(ctx,pts,start,end,size){if(end<=start)return;ctx.beginPath();ctx.moveTo(pts[start].x*size,pts[start].y*size);for(let i=start+1;i<=end;i++)ctx.lineTo(pts[i].x*size,pts[i].y*size);ctx.stroke();}

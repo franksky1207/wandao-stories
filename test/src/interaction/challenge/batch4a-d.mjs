@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** C27鏡面反射：獨立有向射線，每個(源、格、入射方向)去重；屏吸收與真反射。 */
 const clone=x=>structuredClone(x);
 const dirs={U:[-1,0],R:[0,1],D:[1,0],L:[0,-1]},arrows={U:'↑',R:'→',D:'↓',L:'←'},dirName={U:'上',R:'右',D:'下',L:'左'};
@@ -85,8 +86,8 @@ function drawRay(f,ray){
  const arrowsSvg=ray.steps.filter(s=>s.kind==='space'&&s.out).map(s=>{const [x,y]=pt(s.r,s.c),d=dirs[s.out],cx=x+.15*d[1],cy=y+.15*d[0],p1=[cx+.09*d[1],cy+.09*d[0]],p2=[cx-.07*d[1]-.055*d[0],cy-.07*d[0]+.055*d[1]],p3=[cx-.07*d[1]+.055*d[0],cy-.07*d[0]-.055*d[1]];return '<polygon points="'+[p1,p2,p3].map(x=>x.join(',')).join(' ')+'" fill="'+c+'" stroke="#182632" stroke-width=".012"/>';}).join('');
  return '<g pointer-events="none" data-ray="'+ray.source+'"><path d="'+line+'" fill="none" stroke="'+c+'" stroke-width=".16" opacity=".16" stroke-linejoin="round"/><path d="'+line+'" fill="none" stroke="#122431" stroke-width=".075" stroke-linejoin="round"/><path d="'+line+'" fill="none" stroke="'+c+'" stroke-width=".045" stroke-linejoin="round" stroke-linecap="round"'+dash+'/>'+arrowsSvg+'</g>';
 }
-function mount({container,versionId,academyId,playSound,onReset=()=>{},onResult=()=>{}}){
- const f=fxs[versionId+':'+academyId];if(!f)throw Error('未登記鏡面題材');let s=createMirrorState(f),disposed=false;
+function mount({container,versionId,academyId,playSound,onReset=()=>{},onResult=()=>{},config}){
+ const f=resolveConfig({versionId,academyId,config});let s=createMirrorState(f),disposed=false;
  const root=mk('section','mr-shell');root.dataset.mirror='1';root.dataset.style=f.style;add(root,'style','',css);
  const top=add(root,'div','mr-head');add(top,'h3','',esc(f.label));const stat=add(top,'span');
  const board=add(root,'div','mr-board'),stage=add(board,'div','mr-stage');stage.style.aspectRatio=f.cols+'/'+f.rows;stage.innerHTML='<svg role="img" aria-label="鏡面反射光路板" viewBox="0 0 '+f.cols+' '+f.rows+'"></svg>';const svg=stage.firstChild,overlay=add(stage,'div','mr-overlay');overlay.style.gridTemplateColumns='repeat('+f.cols+',1fr)';overlay.style.gridTemplateRows='repeat('+f.rows+',1fr)';
@@ -117,4 +118,19 @@ function mount({container,versionId,academyId,playSound,onReset=()=>{},onResult=
  }
  container.append(root);render();return {getState:()=>({...clone(s),authority:clone(traceAll(f,s.faces)),disposed,finished:s.status!=='active'}),reset:resetRound,dispose:()=>{if(!disposed){disposed=true;root.remove();}}};
 }
-export const games=[{id:'C27',name:'鏡面反射',versions:[{id:'C27-1',name:'單束定向路'},{id:'C27-2',name:'雙束分流指定屏'},{id:'C27-3',name:'必照與禁照'}].map(v=>({...v,themes:Object.entries(fxs).filter(([k])=>k.startsWith(v.id+':')).map(([k,f])=>({academyId:f.academyId,label:f.label,playerGuide:guide(f,v.id)}))})),mount}];
+export const games=[{id:'C27',name:'鏡面反射',versions:[{id:'C27-1',name:'單束定向路'},{id:'C27-2',name:'雙束分流指定屏'},{id:'C27-3',name:'必照與禁照'}].map(v=>({...v,themes:Object.entries(fxs).filter(([k])=>k.startsWith(v.id+':')).map(([k,f])=>({academyId:f.academyId,label:f.label,playerGuide:guide(f,v.id)}))})),resolveConfig,mount}];
+
+export function resolveConfig({versionId,academyId,config}){
+ const fixtures=Object.entries(fxs).filter(([k])=>k.startsWith(versionId+':')).map(([,f])=>f);
+ if(!fixtures.length)throw Error('未知正式版本');
+ return resolveExternalConfig({config,fallback:()=>getMirrorFixture(versionId+':'+academyId),validate:f=>{
+  assertFixtureShape(f,fixtures);if(f.academyId!==academyId||!validateMirrorFixture(f))throw Error('外置資料不符');
+  if(!Number.isInteger(f.rows)||!Number.isInteger(f.cols)||f.rows<1||f.rows>12||f.cols<1||f.cols>12||f.mirrors.length>18)throw Error('鏡盤尺寸超限');
+ const mutable=f.mirrors.filter(m=>!m.fixed),initial=createMirrorState(f);if(traceAll(f,initial.faces).success)throw Error('初態已完成');
+ if(versionId==='C27-1'&&f.sources.length!==1||versionId==='C27-2'&&f.sources.length!==2||versionId==='C27-3'&&!f.screens.some(x=>x.forbid))throw Error('鏡面版本不符');
+ let ok=false;function visit(i,faces){if(i===mutable.length){if(traceAll(f,faces).success)ok=true;return;}for(const face of ['/',String.fromCharCode(92)]){if(ok)return;visit(i+1,{...faces,[mutable[i].id]:face});}}visit(0,initial.faces);if(!ok)throw Error('鏡盤不可解');
+ }});
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guide(f,versionId));};

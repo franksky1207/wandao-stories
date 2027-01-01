@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 // C32/C31 representative challenge fixtures, not story or progression data.
 // Rules are deterministic and DOM-independent; no puzzle solver or player save dependency.
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -212,7 +213,7 @@ const routeBoards={
  {from:"B",to:"G",id:"B-G",label:"高架長道",rule:"行程≥150、高梗、擺幅≤6",minDx:150,minHeight:1.2,maxSwing:6}
  ],cost:{feet:2,wheel:3,rock:1}}
 };
-export const routeBoard=theme=>routeBoards[theme.kind];
+export const routeBoard=theme=>theme.board??routeBoards[theme.kind];
 export const initialRoute=theme=>({location:"S",cargo:[],energy:routeBoard(theme).energy,swaps:routeBoard(theme).swaps,parts:{},lastParts:null,history:[],status:"active"});
 const partSig=p=>Object.keys(p).sort().map(k=>k+":"+p[k]).join("|");
 export function routePart(theme,state,slot,id){
@@ -257,7 +258,7 @@ export function routeMove(theme,state,edgeId){
  else if(next.energy===0)next.status="failure";
  return {ok:true,state:next,reason:next.status==="success"?"兩件展品已安全送達！":next.status==="failure"?(edge.to==="G"?"提前抵達出口，還缺 "+["A","B"].filter(k=>!cargo.includes(k)).map(k=>board.labels[k]).join("、")+" 的"+(theme.kind==="vase"?"花材":"展品")+"。下次先確認兩件都帶上。":"電量用完，停在 "+board.labels[edge.to]+"，還沒抵達出口。下次可比較路段與零件的耗電量。"):routeBoard(theme).labels[edge.to]+"已抵達。"+(cargo.length>state.cargo.length?"已取得"+(theme.kind==="vase"?"花材":"展品")+"！":"")};
 }
-export const machineStock=theme=>theme.kind==="camera"?{ring:2,circle:1,square:1,tilt:1}:{flat:1,deep:2,wood:1,brass:2,thin:1,thick:1};
+export const machineStock=theme=>theme.stock??(theme.kind==="camera"?{ring:2,circle:1,square:1,tilt:1}:{flat:1,deep:2,wood:1,brass:2,thin:1,thick:1});
 export const initialMachines=theme=>({machines:Array.from({length:3},()=>({parts:{},control:50}))});
 export function usedParts(state){const used={};for(const m of state.machines)for(const id of Object.values(m.parts))used[id]=(used[id]??0)+1;return used;}
 export function machinePart(theme,state,machine,slot,id){
@@ -279,7 +280,7 @@ export function machineControl(theme,state,machine,value){
 export const machineLabels=theme=>theme.kind==="camera"?["甲・左影","乙・中央影","丙・單側影"]:["靜室","入場","門鈴"];
 export const machineRequirements=theme=>theme.kind==="camera"?["1、2暗；5、6亮；中間不限","2～5暗；1、6亮","1～3全暗或4～6全暗；其餘亮"]:["開幅至少60、聲音強度最多2","開幅至少80、聲音強度至少5","開幅至少45、聲音強度至少5、回響至少6"];
 export function machineChecks(theme,state,i){
- const m=state.machines[i],p=probeAssembly(theme,m.parts,m.control),checks=[];
+ const m=state.machines[i],p=probeAssembly(theme,m.parts,m.control),checks=[];i=theme.machineOrder?.[i]??i;
  const add=(ok,text)=>checks.push({ok:!!ok,text});
  if(theme.kind==="camera"){
    add(m.parts.hood,"安裝遮光罩");
@@ -313,12 +314,12 @@ export function challengeStageStep(theme,previous,commands){
    const [type,a,b]=id.split(":"),actor=Number(a),other=1-track;
    if(theme.kind==="parade"){
      if(type==="take"){s.holder=actor;record(type,actor);notes.push(paradeActors[actor]+"接冠。");continue;}
-     const windows={2:[0,1],4:[1,2],6:[0,2]};
+     const windows=theme.schedule?.parade??{2:[0,1],4:[1,2],6:[0,2]};
      const problems=[];
      if(s.holder!==actor)problems.push("還沒拿到冠章（目前"+(s.holder===null?"沒有人持有":paradeActors[s.holder]+"持有")+"）");
      if(!windows[beat]?.includes(actor))problems.push("這一拍不是牠的表演時間");
      if(s.performers.includes(actor))problems.push("已表演過一次");
-     if(type==="confetti"&&beat===2)problems.push("第一場只可以鞠躬");
+     if(type==="confetti"&&beat===(theme.schedule?.firstBow??2))problems.push("第一場只可以鞠躬");
      if(type==="confetti"&&s.paper===0)problems.push("唯一一包紙花已用完");
      if(problems.length){reject(paradeActors[actor]+"不能演出："+problems.join("；")+"。");continue;}
      if(type==="confetti"){s.paper--;s.confetti++;}
@@ -330,11 +331,11 @@ export function challengeStageStep(theme,previous,commands){
      }else if(type==="take"){
        if(actor===0){reject("接力棒只交給紙鶴或燈偶。");continue;}s.holder=actor;record(type,actor);notes.push(puppets[actor]+"接棒。");
      }else{
-       const side=s.cover?"side":"center",window=side==="side"?beat>=3&&beat<=5:beat===2||beat===6;
+       const side=s.cover?"side":"center",window=(theme.schedule?.puppet?.[side]??(side==="side"?[3,4,5]:[2,6])).includes(beat);
        const problems=[];
        if(actor===0)problems.push("方框不參加穿幕");
        if(s.holder!==actor)problems.push("還沒拿到接力棒（目前"+(s.holder===null?"無人持棒":puppets[s.holder]+"持棒")+"）");
-       if(!window)problems.push((side==="side"?"側路本拍尚未開放（第3～5拍才開）":"中央本拍尚未開放（第2、6拍才開）"));
+       if(!window)problems.push((side==="side"?"側路本拍尚未開放":"中央本拍尚未開放"));
        if(s.events.some(e=>e.type==="hide"&&e.actor===actor))problems.push("已穿過一次幕");
        if(problems.length){reject(puppets[actor]+"不能穿幕："+problems.join("；")+"。");continue;}
        s.pose[actor]=side==="side"?-1:2;record(type,actor,{side});notes.push(puppets[actor]+(side==="side"?"由側邊穿幕。":"穿過中央幕。"));
@@ -345,11 +346,11 @@ export function challengeStageStep(theme,previous,commands){
      else if(type==="tea"){if(s.cup!==null){reject(role+"拿不到杯："+theme.tracks[s.cup]+"已有唯一的茶杯，須由持杯者遞出。");continue;}s.cup=track;}
      else if(type==="offer"){if(s.cup!==track){reject(role+"手上沒有茶杯，無法遞出。");continue;}s.cup=other;}
      else if(type==="drink"){
-       const win=s.drinks.length===0?[2,3].includes(beat):s.drinks.length===1&&beat===5;
+       const win=s.drinks.length===0?(theme.schedule?.tea?.first??[2,3]).includes(beat):s.drinks.length===1&&(theme.schedule?.tea?.second??[5]).includes(beat);
        const problems=[];
        if(s.cup!==track)problems.push("手上沒有茶杯");
        if(s.seat!==track)problems.push("還沒坐在椅子上");
-       if(!win)problems.push(s.drinks.length===0?"第一杯須在第2或3拍喝":"第二杯須在第5拍喝");
+       if(!win)problems.push(s.drinks.length===0?"本拍非首杯時段":"本拍非第二杯時段");
        if(s.drinks.includes(track))problems.push("已喝過一次");
        if(problems.length){reject(role+"喝茶失敗："+problems.join("；")+"。");continue;}
        s.sips++;s.drinks.push(track);
@@ -430,7 +431,7 @@ function challengeSetup({container,theme,playSound,assetURL,onResult,onReset}){
  add(root,"p",{class:"ia-goal"},esc(theme.playerGuide.goal));
  const rules=add(root,"details",{class:"ia-rules"});rules.open=false;add(rules,"summary",{},"玩法、成功條件和重試");
  add(rules,"div",{class:"ia-rule-text"},`<b>目標：</b>${esc(theme.playerGuide.goal)}<br><b>玩法：</b>${esc(theme.playerGuide.controls)}<br><b>成功：</b>${esc(theme.playerGuide.success)}<br><b>未完成：</b>${esc(theme.playerGuide.failure)}<br><b>卡住時可想想：</b>${esc(theme.playerGuide.hint)}`);
- const stage=add(root,"div",{class:"ia-stage"}),scene=sceneBySource[theme.source];
+ const stage=add(root,"div",{class:"ia-stage"}),scene=theme.scene??sceneBySource[theme.source];
  const path="assets/backgrounds/"+scene.slice(0,2)+"/"+scene+".webp";
  stage.style.backgroundImage="linear-gradient(90deg,#1a294d70,#24365338,#1a294d70),url("+JSON.stringify(assetURL?assetURL(path):new URL("../../../"+path,import.meta.url).href)+")";
  const status=add(root,"div",{class:"ia-status"}),goals=add(root,"div",{class:"irc-goals","aria-label":"目前目標"}),live=add(root,"p",{class:"ia-feedback","role":"status","aria-live":"polite"}),board=add(root,"div",{class:"ia-controls"}),foot=add(root,"div",{class:"ia-foot"});
@@ -566,7 +567,7 @@ function mountMachines(params,theme){
     bt.innerHTML=`<b>${esc(machineLabels(theme)[i])}</b><small>${results.goals[i]?"✓ 已達標":"○ "+results.checks[i].filter(c=>c.ok).length+"/"+results.checks[i].length+" 條"}</small>`;
     machineList.append(bt);
   }
-  const q=probeAssembly(theme,m.parts,m.control),i=selected;
+  const q=probeAssembly(theme,m.parts,m.control),i=theme.machineOrder?.[selected]??selected;
   comparison.innerHTML=theme.kind==="camera"?`<div data-goal-rays><b>目標</b>${rays(cameraGoals[i],"目標射線")}${i===2?`<b>或</b>${rays([...cameraGoals[i]].reverse(),"另一種合法目標射線")}`:""}</div><div data-current-rays><b>目前</b>${rays(q.blocked,q.blocked.map(x=>x?"暗":"亮").join("、"))}</div><small>${m.parts.hood?"✓ 已裝遮光罩":"○ 尚未裝遮光罩"} ・ ${results.goals[i]?"✓ 已達標":"○ 尚未達標"}</small>`:`<div data-door-comparison><b>目前／目標</b><div>開幅 ${q.angle}／至少 ${soundGoals[i][0]} ・ 聲音 ${q.amplitude}／${soundGoals[i][1]}</div><div>回響 ${q.decay}／${soundGoals[i][2]??"不限"} ・ ${m.parts.hinge?"✓鉸鏈":"○鉸鏈"} ${m.parts.strike?"✓碰片":"○碰片"}</div><small>${results.goals[i]?"✓ 已達標":"○ 尚未達標"}</small></div>`;
   const used=usedParts(state),stock=machineStock(theme),names=Object.fromEntries(theme.slots.flatMap(x=>x.parts.map(p=>[p.id,p.label])));
   stockEl.innerHTML="<strong>共享庫存</strong>"+Object.entries(stock).map(([id,n])=>`<span>${esc(names[id])} <b>${n-(used[id]??0)}/${n}</b></span>`).join("");
@@ -595,7 +596,7 @@ function mountPerformance(params,theme){
    if(theme.kind==="tea")return "已喝 "+state.drinks.length+"/2・椅子 "+(state.seat===null?"空":theme.tracks[state.seat]);
    return "四客遮護 "+state.coverage.join("・")+" 拍；改向 "+state.turns+"/5";
  };
- const hints=theme.kind==="parade"?["","兔／鵲鞠躬","","鵲／熊","","兔／熊"]:theme.kind==="puppet"?["","中央","側","側","側","中央"]:theme.kind==="tea"?["","首位","首位","","第二位",""]:Array.from({length:6},(_,i)=>rainAt(i+1));
+ const hints=Array.from({length:theme.beats},(_,i)=>{const beat=i+1;if(theme.kind==="parade"){const w=theme.schedule?.parade??{2:[0,1],4:[1,2],6:[0,2]};return (w[beat]??[]).map(i=>paradeActors[i]).join("／");}if(theme.kind==="puppet"){const w=theme.schedule?.puppet??{side:[3,4,5],center:[2,6]};return [w.center.includes(beat)?"中央":"",w.side.includes(beat)?"側":""].filter(Boolean).join("／");}if(theme.kind==="tea"){const w=theme.schedule?.tea??{first:[2,3],second:[5]};return [w.first.includes(beat)?"首位":"",w.second.includes(beat)?"第二位":""].filter(Boolean).join("／");}return rainAt(beat);});
  const render=()=>{
    const planned=evaluateStage(theme,plan);
    const snapshots=[];let future=challengeStageInitial(theme);for(const commands of plan){future=challengeStageStep(theme,future,commands);snapshots.push(future);}
@@ -657,9 +658,30 @@ function mountPerformance(params,theme){
  render();ui.notify("先點下方一個拍槽，再選角色動作。排好後按「下一拍」觀看，或「檢查演出」一次檢查。");
  return {getState:()=>({state:clone(state),plan:clone(plan),selection:{...selection},playing:timer!==null,finished:!!ui.result?.success,result:ui.result,disposed:ui.disposed}),reset,dispose:()=>{stop();document.removeEventListener("visibilitychange",vis);ui.dispose();}};
 }
-function known(params,group){const t=group[params.versionId+":"+params.academyId];if(!t)throw Error("未登記的挑戰題材");return t;}
+function known(params,group){return resolveConfig(params);}
 const version=(id,name,group,academies)=>({id,name,themes:academies.map(academyId=>{const t=group[id+":"+academyId];return {academyId,label:t.label,playerGuide:t.playerGuide};})});
 export const games=[
- {id:"C31",name:"時序排演",versions:[version("C31-1","單軌因果",stageThemes,["01","20"]),version("C31-2","多軌競用",stageThemes,["03","40"])],mount:p=>mountPerformance(p,known(p,stageThemes))},
- {id:"C32",name:"裝置解謎",versions:[version("C32-1","多段機能",assemblyThemes,["01","20"]),version("C32-2","相容轉接",assemblyThemes,["40","32"])],mount:p=>{const t=known(p,assemblyThemes);return ["dragon","vase"].includes(t.kind)?mountRoute(p,t):mountMachines(p,t);}}
+ {id:"C31",name:"時序排演",versions:[version("C31-1","單軌因果",stageThemes,["01","20"]),version("C31-2","多軌競用",stageThemes,["03","40"])],resolveConfig,mount:p=>mountPerformance(p,known(p,stageThemes))},
+ {id:"C32",name:"裝置解謎",versions:[version("C32-1","多段機能",assemblyThemes,["01","20"]),version("C32-2","相容轉接",assemblyThemes,["40","32"])],resolveConfig,mount:p=>{const t=known(p,assemblyThemes);return ["dragon","vase"].includes(t.kind)?mountRoute(p,t):mountMachines(p,t);}}
 ];
+
+export function resolveConfig({versionId,academyId,config}){
+ const defs=versionId.startsWith('C31-')?stageThemes:assemblyThemes,templates=Object.entries(defs).filter(([k])=>k.startsWith(versionId+':')).map(([,v])=>v);
+ if(!templates.length)throw Error('未知具名版本');
+ return resolveExternalConfig({config,fallback:()=>clone(defs[versionId+':'+academyId]),validate:f=>{
+  const {board,stock,machineOrder,schedule,scene,...base}=f;assertFixtureShape(base,templates);
+  const model=templates.find(t=>t.kind===f.kind);if(!model||typeof scene!=='string'||!new RegExp('^'+academyId+'-0[1-3]$').test(scene))throw Error('題材素材或版本不符');
+  if(versionId.startsWith('C32-')){
+   if(JSON.stringify(f.slots.map(s=>[s.id,s.parts.map(x=>x.id)]))!==JSON.stringify(model.slots.map(s=>[s.id,s.parts.map(x=>x.id)])))throw Error('裝置核心零件ID不可改寫');
+   if(versionId==='C32-1'){
+    if(!board||!['energy','swaps'].every(k=>Number.isInteger(board[k])&&board[k]>0)||!Array.isArray(board.edges)||board.edges.some(e=>!['S','A','B','G'].includes(e.from)||!['S','A','B','G'].includes(e.to))||!['S','A','B','G'].every(k=>Array.isArray(board.positions[k])&&board.positions[k].length===2&&board.positions[k].every(Number.isFinite)&&typeof board.labels[k]==='string'))throw Error('路段配置不完整');
+    assertFixtureShape(board,[routeBoards[f.kind]]);
+   }else{
+    if(!stock||!machineOrder||machineOrder.length!==3||new Set(machineOrder).size!==3||machineOrder.some(i=>![0,1,2].includes(i))||Object.keys(stock).some(k=>!model.slots.some(s=>s.parts.some(x=>x.id===k)))||Object.values(stock).some(x=>!Number.isInteger(x)||x<0||x>6))throw Error('裝置庫存或目標排列不合法');
+   }
+  }else{
+   if(f.beats!==6||JSON.stringify(f.actions.map(a=>a.id))!==JSON.stringify(model.actions.map(a=>a.id))||f.tracks.length!==model.tracks.length)throw Error('時序動作契約不符');
+   if(!schedule||f.kind==='parade'&&!schedule.parade||f.kind==='puppet'&&!schedule.puppet||f.kind==='tea'&&!schedule.tea)throw Error('時序表不完整');
+  }
+ }});
+}

@@ -1,0 +1,125 @@
+import {ACQUISITION_TARGETS,getAcquisitionTarget,readAcquisitionStatus,acquireFromCompletion,canEnterOwnedBattle} from '../progression/acquisition.mjs';
+import {copy,integer,invariant,plain} from '../player-state/model.mjs';
+import {ensureFree} from '../player-state/activities.mjs';
+import {createQuizPrototype} from '../interaction/shared/prototypes.mjs';
+import {clonePlainConfig} from '../interaction/shared/external-config.mjs';
+import {resolveChallengeConfig} from '../interaction/registry.mjs';
+import {enemy} from '../battle/engine/catalog.mjs';
+import {formalEnemyStats,formalParams} from '../battle/engine/formal-stages.mjs';
+import {Movement} from '../main-city/movement.mjs';
+import {getWorldMap,getScene,bindFixedNpcs,assertWorldLocation} from '../exploration/world.mjs';
+import {loadAcademyPoints} from '../academies/points.mjs';
+
+const statuses=['available','entered','completed'];
+const reqs=(t,p)=>p.requires.every(id=>t.points[id]?.status==='completed');
+const completePoints=t=>Object.values(t.points).every(p=>p.status==='completed');
+const objectComplete=t=>Object.values(t.items).every(x=>x.delivered===x.quantity);
+const scope=(state,mode)=>invariant(mode==='cdv'?state.settings?.progressionFixture==='cdv-v1':!state.settings?.progressionFixture&&!state.settings?.explorationFixture,'task dataset namespace mismatch');
+const pointOf=(task,id)=>{const p=task.points.find(p=>p.id===id);invariant(p,'unknown task point');return p;};
+const targetResolver=definitions=>{const byId=new Map(definitions.map(t=>[t.id,t]));return id=>{const t=byId.get(id);invariant(t,'task content not connected');return t;};};
+export function validateTaskQuizBank(raw,academyId,{isolated=false}={}){
+ const bank=clonePlainConfig(raw);
+ invariant(bank.academyId===academyId&&typeof bank.id==='string'&&bank.id.length>0&&integer(bank.revision,1)&&Array.isArray(bank.questions),'invalid bank identity or academy');
+ invariant(bank.isolated===true?isolated&&bank.questions.length>=10:bank.questions.length===300,'bank must contain 300 official questions (sample exception only isolated)');
+ const seen=new Set();for(const q of bank.questions){
+  invariant(typeof q.prompt==='string','question missing');if(bank.isolated!==true)invariant(q.source?.kind==='self-contained'&&typeof q.source.note==='string'&&q.source.note.trim()||q.source?.kind==='reference'&&typeof q.source.url==='string'&&/^https?:\/\//.test(q.source.url)&&/^\d{4}-\d{2}-\d{2}$/.test(q.source.checkedAt),'formal question needs reference or self-contained derivation provenance');const key=q.prompt.trim().replace(/\s+/g,'')+'|'+[...(q.options??[])].sort().join('|');invariant(!seen.has(key),'duplicate question');seen.add(key);
+  if(q.diagram){const d=q.diagram;invariant(plain(d)&&['rect','triangle','orbit','moon'].includes(d.type),'unsupported diagram');const expected=d.type==='rect'?['type','w','h']:d.type==='triangle'?['type','a','b']:['type'];invariant(Object.keys(d).length===expected.length&&expected.every(x=>Object.hasOwn(d,x))&&expected.slice(1).every(x=>typeof d[x]==='number'&&Number.isFinite(d[x])&&d[x]>0),'invalid diagram fields');}
+ }
+ createQuizPrototype(bank.questions);return bank;
+}
+export function narrativeFromData(raw){const d=clonePlainConfig(raw);invariant(/^bg-\d{2}-\d{2}$/.test(d.sceneId)&&Array.isArray(d.npcNames)&&Array.isArray(d.npcIds)&&d.npcIds.length===d.npcNames.length&&Array.isArray(d.paragraphs)&&d.paragraphs.length>0,'invalid narrative');
+ for(const p of d.paragraphs){invariant(typeof p.text==='string'&&p.text.trim()&&Array.isArray(p.visibleNpcIndices)&&p.visibleNpcIndices.length<=2&&new Set(p.visibleNpcIndices).size===p.visibleNpcIndices.length&&p.visibleNpcIndices.every(i=>integer(i,0,d.npcNames.length-1))&&(p.speakerIndex===null||p.visibleNpcIndices.includes(p.speakerIndex)),'invalid narrative step');}
+ return {kind:'narrative',initial:()=>({...copy(d),index:0,result:null}),reduce:(s,a)=>a.type!=='next'?s:s.index+1>=s.paragraphs.length?{...s,status:'complete',result:{success:true}}:{...s,index:s.index+1}};
+}
+function bounds(target){const n=target.stage;return target.kind==='fragment'?[[30,60],[80,110],[130,160],[160,180]][n-1]:target.skillType==='production'?(n===4?[130,160]:null):[null,[30,60],[80,110],[130,160]][n-1];}
+export function compileTaskEncounter(raw,targetId){const d=clonePlainConfig(raw),b=bounds(getAcquisitionTarget(targetId));
+ invariant(b&&integer(d.stageBenchmark,b[0],b[1]),'battle benchmark outside authorized range');
+ invariant(typeof d.sceneId==='string'&&typeof d.background==='string'&&/^assets\/backgrounds\/\d{2}\/\d{2}-\d{2}\.webp$/.test(d.background)&&integer(d.target,1)&&Number.isFinite(d.timeout)&&d.timeout>0&&['regular','boss'].includes(d.kind)&&Array.isArray(d.waves)&&d.waves.length>0,'illegal encounter');
+ const waves=d.waves.map((w,i)=>{invariant(Number.isFinite(w.at)&&w.at>=0&&w.at<d.timeout&&(i===0||w.at>=d.waves[i-1].at)&&Array.isArray(w.actors)&&w.actors.length>0,'illegal wave');const occupied=new Set();return {at:w.at,early:false,actors:w.actors.map((a,j)=>{invariant(Object.keys(a).every(k=>['enemyId','x','y'].includes(k))&&typeof a.enemyId==='string'&&Number.isFinite(a.x)&&Number.isFinite(a.y)&&a.x>=.1&&a.x<=.9&&a.y>=.1&&a.y<=formalParams.playerY-.1&&!occupied.has(a.x+','+a.y),'illegal actor');occupied.add(a.x+','+a.y);enemy(a.enemyId);return {id:'task-'+i+'-'+j,enemyId:a.enemyId,x:a.x,y:a.y,...formalEnemyStats(d.stageBenchmark,a.enemyId)};})};});
+ const roster=waves.flatMap(w=>w.actors);invariant(roster.filter(a=>a.enemyId===d.enemyId).length>=d.target,'insufficient designated enemies');invariant(roster.filter(a=>enemy(a.enemyId).kind==='boss').length===(d.kind==='boss'?1:0),'wrong boss count');
+ return {encounter:{kind:d.kind,timeout:d.timeout,waves},sceneId:d.sceneId,enemyId:d.enemyId,target:d.target,background:d.background,stageBenchmark:d.stageBenchmark};
+}
+function pointSite(p,npcMap,pointMap){
+ if(p.npcId){const n=npcMap.get(p.npcId);invariant(n&&!p.trigger,'invalid NPC trigger');return {mapId:n.mapId,sceneId:null,npc:n};}
+ const t=p.trigger;invariant(t&&typeof t.mapId==='string','point needs a fixed trigger');const map=getWorldMap(t.mapId);
+ if(t.sceneId){invariant(!t.pointId&&getScene({mapId:t.mapId,sceneId:t.sceneId}),'invalid scene trigger');return {mapId:t.mapId,sceneId:t.sceneId};}
+ const point=pointMap.get(t.pointId);invariant(point&&point.mapId===map.id&&point.uses.some(u=>['investigate','item','narrative','battle','guidance'].includes(u)),'invalid fixed point trigger');return {mapId:t.mapId,sceneId:null,point};
+}
+export function validateTaskDefinitions(definitions=[],placements=[],{mode='formal',pointMap=new Map(),roster=null,storyCatalog=null}={}){
+ invariant(['cdv','formal'].includes(mode)&&Array.isArray(definitions),'invalid task dataset');
+ const npcMap=new Map(placements.map(n=>[n.id,n])),byTarget=new Set(definitions.map(t=>t.targetId)),byId=new Set(definitions.map(t=>t.id));
+ const safeId=x=>typeof x==='string'&&x.trim().length>0&&x.length<=150&&!/[\u0000-\u001f]/.test(x)&&!['__proto__','constructor','prototype'].includes(x);
+ invariant(placements.every(n=>safeId(n.id)&&typeof n.name==='string'&&n.name.trim()&&typeof n.dialogue==='string'&&typeof n.pointId==='string'),'invalid NPC identity');
+ invariant(npcMap.size===placements.length&&byTarget.size===definitions.length&&byId.size===definitions.length,'duplicate definition');
+ for(const t of definitions){const target=getAcquisitionTarget(t.targetId);invariant(safeId(t.id)&&npcMap.has(t.publisher)&&(!t.reportNpc||npcMap.has(t.reportNpc))&&integer(t.revision,1)&&Array.isArray(t.points)&&Array.isArray(t.objects)&&t.points.some(p=>p.kind!=='narrative'),'invalid task definition');const ids=new Set(t.points.map(p=>p.id));invariant(ids.size===t.points.length&&t.points.every(p=>safeId(p.id)&&Array.isArray(p.requires)),'duplicate points');
+  const done=new Set();let moved=true;while(moved){moved=false;for(const p of t.points)if(!done.has(p.id)&&p.requires.every(x=>done.has(x))){done.add(p.id);moved=true;}}invariant(done.size===ids.size,'cyclic or missing point dependencies');
+  for(const p of t.points){const site=pointSite(p,npcMap,pointMap),academyId=getWorldMap(site.mapId).academy;invariant(['quiz','challenge','narrative','battle'].includes(p.kind)&&['exact','range','clue'].includes(p.guidance),'invalid point');
+   if(p.guidance==='clue')invariant(typeof p.clue==='string'&&p.clue.trim(),'clue-guided point requires authored clue');
+   if(p.kind==='quiz')validateTaskQuizBank(p.config,academyId,{isolated:mode==='cdv'});
+   if(p.kind==='challenge'){invariant(p.config.academyId===academyId,'challenge academy mismatch');invariant(roster,'challenge catalogue required');resolveChallengeConfig({...p.config,roster});}
+   if(p.kind==='narrative'){narrativeFromData(p.config);invariant(p.config.sceneId.startsWith('bg-'+academyId+'-'),'narrative academy mismatch');invariant(storyCatalog,'narrative catalogue required');{invariant(storyCatalog.scenes.has(p.config.sceneId)&&Array.isArray(p.config.npcIds)&&p.config.npcIds.length===p.config.npcNames.length&&p.config.npcIds.every(id=>storyCatalog.characters.has(id)),'narrative catalogue reference missing');}}
+   if(p.kind==='battle'){compileTaskEncounter(p.config,t.targetId);invariant(p.config.sceneId===(site.sceneId??site.mapId+':outdoor'),'battle scene trigger mismatch');invariant(p.config.background.startsWith('assets/backgrounds/'+academyId+'/'),'battle background academy mismatch');if(site.sceneId)invariant(getScene({mapId:site.mapId,sceneId:site.sceneId}).scenePath===p.config.background,'indoor battle background/scene mismatch');invariant(storyCatalog&&[...storyCatalog.scenes.values()].some(x=>x.path===p.config.background),'battle background missing');}
+  }
+  invariant(new Set(t.objects.map(o=>o.id)).size===t.objects.length,'duplicate task objects');
+  for(const o of t.objects)invariant(safeId(o.id)&&integer(o.quantity,1)&&npcMap.has(o.pickupNpc)&&npcMap.has(o.deliveryNpc)&&Array.isArray(o.requires)&&Array.isArray(o.deliverRequires)&&o.requires.every(x=>ids.has(x))&&o.deliverRequires.every(x=>ids.has(x)),'invalid task object');
+ }
+ return true;
+}
+export function taskOverview(s,definitions=[],mode='formal'){scope(s,mode);const byTarget=new Map(definitions.map(t=>[t.targetId,t]));return ACQUISITION_TARGETS.map(target=>{const a=readAcquisitionStatus(s,target.id),def=byTarget.get(target.id),p=def?s.tasks[def.id]:null;return {...a,taskId:def?.id??null,contentConnected:!!def,status:a.completed?'completed':p?.accepted?'ongoing':a.status, ...(a.available&&def?{title:def.title,publisher:def.publisher}:{}),progress:p?{done:Object.values(p.points).filter(x=>x.status==='completed').length,total:Object.keys(p.points).length}:null};});}
+export function createTaskDomain(placements=[],{definitions=[],mode='formal',pointMap=new Map(),roster=null,storyCatalog=null}={}){
+ validateTaskDefinitions(definitions,placements,{mode,pointMap,roster,storyCatalog});definitions=copy(definitions);const targetOf=targetResolver(definitions);
+ const npcMap=new Map(placements.map(n=>[n.id,n]));
+ function at(s,npcId){ensureFree(s);const n=npcMap.get(npcId),l=assertWorldLocation(s.location);invariant(n&&l.mapId===n.mapId&&l.sceneId===null&&Math.hypot(l.x-n.x,l.y-n.y)<=42+1e-6&&new Movement(getWorldMap(n.mapId))._clear(l,n),'not at required NPC');return n;}
+ function accept(s,taskId,npcId){scope(s,mode);const d=targetOf(taskId);at(s,npcId);invariant(d.publisher===npcId&&readAcquisitionStatus(s,d.targetId).available&&!s.tasks[taskId],'task locked or already accepted');
+ const points=Object.fromEntries(d.points.map(p=>[p.id,{kind:p.kind,status:'available',...(p.kind==='battle'?{sceneId:p.config.sceneId,enemyId:p.config.enemyId,target:p.config.target,kills:0}:{})}]));
+ const items=Object.fromEntries(d.objects.map(o=>[o.id,{quantity:o.quantity,acquired:0,held:0,delivered:0}]));
+ s.tasks[taskId]={targetId:d.targetId,definitionRevision:d.revision,accepted:true,points,items,completed:false,reported:false};return {taskId};}
+ function finishTargets(s,ids){const acquired=[];for(const id of new Set(ids)){const d=targetOf(id),t=s.tasks[id];if(!t||t.completed||!completePoints(t)||!objectComplete(t)||(d.reportNpc&&!t.reported))continue;
+ const completionReceipt={taskId:id,targetId:d.targetId,completedPointIds:Object.keys(t.points)};
+ acquired.push(acquireFromCompletion(s,d.targetId,{completionReceipt}));t.completed=true;t.completionReceipt=completionReceipt;if(s.collections.trackedTask===id)s.collections.trackedTask=null;}return acquired;}
+ function item(s,{taskId,npcId,objectId,action}){scope(s,mode);at(s,npcId);const d=targetOf(taskId),t=s.tasks[taskId],o=d.objects.find(x=>x.id===objectId);invariant(t?.accepted&&!t.completed&&o,'unknown task object');
+ const x=t.items[objectId];if(action==='pickup'){invariant(o.pickupNpc===npcId&&reqs(t,{requires:o.requires})&&x.acquired===0,'object unavailable');x.acquired=o.quantity;x.held=o.quantity;}
+ else{invariant(action==='deliver'&&o.deliveryNpc===npcId&&reqs(t,{requires:o.deliverRequires})&&x.held===o.quantity&&x.delivered===0,'object not deliverable');x.held=0;x.delivered=o.quantity;}
+ return {taskId,acquired:finishTargets(s,[taskId])};}
+ function report(s,{taskId,npcId}){scope(s,mode);at(s,npcId);const d=targetOf(taskId),t=s.tasks[taskId];invariant(t?.accepted&&!t.completed&&d.reportNpc===npcId&&!t.reported&&completePoints(t)&&objectComplete(t),'report prerequisites missing');t.reported=true;return {taskId,acquired:finishTargets(s,[taskId])};}
+ function payload(s,kind,request){scope(s,mode);const d=targetOf(request.taskId),p=pointOf(d,request.pointId??request.taskPointId),t=s.tasks[d.id];const site=pointSite(p,npcMap,pointMap);
+ if(site.npc)at(s,p.npcId);else{ensureFree(s);const l=assertWorldLocation(s.location);invariant(l.mapId===site.mapId&&l.sceneId===site.sceneId&&(!site.point||Math.hypot(l.x-site.point.x,l.y-site.point.y)<=42&&new Movement(getWorldMap(l.mapId))._clear(l,site.point)),'not at required task site');}
+ invariant(t?.accepted&&!t.completed&&t.points[p.id].status!=='completed'&&reqs(t,p)&&kind==='task-'+p.kind,'point unavailable');
+ if(p.kind==='battle')invariant(canEnterOwnedBattle(s),'學會任一具傷害能力的主動技能後才可戰鬥');
+ return {taskId:d.id,taskPointId:p.id,academyId:getWorldMap(site.mapId).academy,definitionRevision:d.revision,...(p.kind==='battle'?{sceneId:p.config.sceneId,enemyId:p.config.enemyId}:{})};}
+ function actions(npc,s){scope(s,mode);const list=[];for(const d of definitions){const r=readAcquisitionStatus(s,d.targetId),t=s.tasks[d.id];
+ if(!t&&r.available&&d.publisher===npc.id)list.push({type:'task-accept',taskId:d.id,taskLabel:d.title,opening:d.opening,label:d.title,npcId:npc.id});
+ if(!t?.accepted||t.completed)continue;
+ for(const p of d.points)if(p.npcId===npc.id&&t.points[p.id].status!=='completed'&&reqs(t,p))list.push({type:'task-'+p.kind,taskId:d.id,pointId:p.id,taskLabel:d.title,label:p.label,npcId:npc.id,hiddenMark:p.guidance!=='exact'});
+ for(const o of d.objects){const x=t.items[o.id];if(o.pickupNpc===npc.id&&x.acquired===0&&reqs(t,{requires:o.requires}))list.push({type:'task-item',action:'pickup',taskId:d.id,npcId:npc.id,objectId:o.id,label:'領取'+o.label});if(o.deliveryNpc===npc.id&&x.held===o.quantity&&!x.delivered&&reqs(t,{requires:o.deliverRequires}))list.push({type:'task-item',action:'deliver',taskId:d.id,npcId:npc.id,objectId:o.id,label:'交付'+o.label});}
+ if(d.reportNpc===npc.id&&!t.reported&&completePoints(t)&&objectComplete(t))list.push({type:'task-report',taskId:d.id,npcId:npc.id,label:'回報：'+d.title});
+ }return list.sort((a,b)=>(b.taskId===s.collections.trackedTask)-(a.taskId===s.collections.trackedTask));}
+ function locationActions(s){const out=[];if(s.activity||s.time.sleepNotice)return out;for(const d of definitions){const t=s.tasks[d.id];if(!t?.accepted||t.completed)continue;for(const p of d.points){if(p.npcId||t.points[p.id].status==='completed'||!reqs(t,p))continue;const site=pointSite(p,npcMap,pointMap),l=s.location;if(l.mapId===site.mapId&&l.sceneId===site.sceneId&&(!site.point||Math.hypot(l.x-site.point.x,l.y-site.point.y)<=42&&new Movement(getWorldMap(l.mapId))._clear(l,site.point)))out.push({type:'task-'+p.kind,taskId:d.id,pointId:p.id,label:p.label,taskLabel:d.title});}}return out;}
+ function track(s,id){scope(s,mode);ensureFree(s);if(id!==null){const d=targetOf(id);invariant(readAcquisitionStatus(s,d.targetId).available&&!s.tasks[id]?.completed,'task not trackable');}s.collections.trackedTask=id;}
+ function guidance(s){const id=s.collections.trackedTask;if(!id)return null;const d=targetOf(id),t=s.tasks[id];if(t?.completed)return null;
+ if(!t)return {taskId:id,title:d.title,level:'exact',npc:npcMap.get(d.publisher)};
+ const next=d.points.find(p=>t.points[p.id].status!=='completed'&&reqs(t,p));if(!next){const o=d.objects.find(o=>t.items[o.id].delivered!==o.quantity);const n=o?npcMap.get(t.items[o.id].held?o.deliveryNpc:o.pickupNpc):npcMap.get(d.reportNpc);return {taskId:id,title:d.title,level:'exact',npc:n};}
+ const site=pointSite(next,npcMap,pointMap),n=site.npc??site.point??{mapId:site.mapId,name:site.sceneId,pointName:site.sceneId};return {taskId:id,title:d.title,label:next.label,level:next.guidance,...(next.guidance==='exact'?{npc:n}:next.guidance==='range'?{academy:site.mapId}:{clue:next.clue})};}
+ return {accept,item,report,payload,actions,locationActions,track,guidance,finishTargets,overview:s=>taskOverview(s,definitions,mode),validate:s=>validateDState(s,{definitions,mode}),point:(id,p)=>pointOf(targetOf(id),p),definitions,npcs:placements,mode};
+}
+export async function loadTaskDomain({repoBase,assetBase,signal,fetchImpl=globalThis.fetch,definitions=[],npcs=[],mode='formal'}={}){
+ const base=repoBase??new URL('../../',import.meta.url),json=async path=>{const r=await fetchImpl(new URL(path,base),{signal});invariant(r.ok,'missing catalogue '+path);return r.json();};
+ const [roster,sceneData,npcData]=await Promise.all([json('src/interaction/catalogue.json'),json('assets/backgrounds/scene-index.json'),json('assets/characters/npc-index.json')]);
+ const storyCatalog={scenes:new Map(sceneData.scenes.map(x=>[x.id,x])),characters:new Map(npcData.characters.map(x=>[x.id,x]))};
+ const placements=[],pointMap=new Map(),mapIds=new Set([...npcs.map(n=>n.mapId),...definitions.flatMap(t=>t.points.flatMap(p=>p.trigger?.pointId?[p.trigger.mapId]:[]))]);
+ for(const mapId of mapIds){const map=getWorldMap(mapId),r=await loadAcademyPoints(map,{repoBase,signal,fetchImpl});placements.push(...bindFixedNpcs(map,r,npcs.filter(n=>n.mapId===mapId)));for(const p of r.points)pointMap.set(p.id,p);}
+ return createTaskDomain(placements,{definitions,mode,pointMap,roster,storyCatalog});}
+export function validateDState(s,{definitions=[],mode='formal'}={}){scope(s,mode);const targetOf=targetResolver(definitions),byTarget=new Map(definitions.map(t=>[t.targetId,t]));
+ for(const [id,t] of Object.entries(s.tasks)){const d=targetOf(id);invariant(t.targetId===d.targetId&&t.definitionRevision===d.revision&&t.accepted===true&&typeof t.completed==='boolean'&&typeof t.reported==='boolean'&&plain(t.points)&&plain(t.items)&&Object.keys(t.points).length===d.points.length&&Object.keys(t.items).length===d.objects.length,'invalid task state');
+ for(const p of d.points){const x=t.points[p.id];invariant(x&&x.kind===p.kind&&statuses.includes(x.status)&&(x.status==='available'||reqs(t,p)),'invalid point state');if(p.kind==='battle')invariant(x.sceneId===p.config.sceneId&&x.enemyId===p.config.enemyId&&x.target===p.config.target&&integer(x.kills,0,x.target)&&(x.kills===x.target)===(x.status==='completed'),'invalid persisted kill objective');}
+ for(const o of d.objects){const x=t.items[o.id];invariant(x&&x.quantity===o.quantity&&[x.acquired,x.held,x.delivered].every(n=>integer(n,0,o.quantity))&&x.acquired===x.held+x.delivered&&(x.acquired===0||reqs(t,{requires:o.requires}))&&(x.delivered===0||reqs(t,{requires:o.deliverRequires})),'invalid task item');}
+ invariant(!t.reported||d.reportNpc&&completePoints(t)&&objectComplete(t),'invalid report');
+ const all=completePoints(t)&&objectComplete(t)&&(!d.reportNpc||t.reported);invariant(t.completed===all,'inconsistent task completion');
+ if(t.completed){invariant(t.completionReceipt?.taskId===id&&t.completionReceipt.targetId===d.targetId&&Array.isArray(t.completionReceipt.completedPointIds)&&JSON.stringify([...t.completionReceipt.completedPointIds].sort())===JSON.stringify(Object.keys(t.points).sort())&&readAcquisitionStatus(s,d.targetId).completed,'invalid task acquisition receipt');}
+ }
+ for(const [key,rank] of Object.entries(s.skills))for(let i=1;i<=rank;i++)invariant(s.tasks[byTarget.get(key+'-'+i)?.id]?.completed,'learned skill has no CDV task receipt');
+ for(const [key,count] of Object.entries(s.fragments))for(let i=1;i<=count;i++)invariant(s.tasks[byTarget.get(key+'-'+i)?.id]?.completed,'fragment has no CDV task receipt');
+ if(s.collections.trackedTask!=null)targetOf(s.collections.trackedTask);
+ if(s.activity?.type.startsWith('task-')){const p=s.activity.payload,t=s.tasks[p.taskId],d=targetOf(p.taskId),point=pointOf(d,p.taskPointId);invariant(t?.accepted&&!t.completed&&t.points[point.id].status==='entered'&&s.activity.type==='task-'+point.kind&&p.definitionRevision===d.revision,'invalid active task');}
+ return s;
+}

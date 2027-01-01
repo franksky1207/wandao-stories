@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** R08 representative C08/C17 runtime. Fixed 120 Hz active time, no score/puzzle solver in browser. */
 export const STEP=1/120;
 const W=480,H=390,TAU=Math.PI*2,EPS=1e-7;
@@ -344,7 +345,7 @@ function drawBrick(ctx,s,fx,nowTick,lastMiss){
 function createMount(type,options){
  const {container,versionId,academyId,onResult=()=>{},onReset=()=>{},playSound=()=>{}}=options;
  const fixtures=type==='lane'?{...LANE_FIXTURES,...SURVIVAL_FIXTURES}:BRICK_FIXTURES;
- const config=fixtures[versionId+':'+academyId]??fixtures[versionId];
+ const config=resolveConfig({versionId,academyId,config:options.config});
  if(!config||academyId&&String(academyId)!==config.academyId)throw Error('尚未實證此版本／學院組合');
  const root=el('section','ig-realtime igr-'+type);root.dataset.version=versionId;root.dataset.academy=config.academyId;
  const banner=el('div','igr-banner');banner.append(el('span','igr-badge',type==='lane'?'閃避挑戰':'打磚挑戰'),el('h3','igr-title',config.name));
@@ -484,9 +485,39 @@ export const games=[
   {id:'C08-1',name:'鄰線過渡',themes:[{academyId:'15',label:'記憶學院｜塔腳冰車・凳腳試道'}]},
   {id:'C08-2',name:'自由切線與收集',themes:[{academyId:'05',label:'大地學院｜石幕缺口・岩片試道'}]},
   {id:'C08-3',name:'任線純存活',themes:[{academyId:'05',label:'大地學院｜老闆的爛球又來了',playerGuide:survivalGuide('滾球','岩片')},{academyId:'28',label:'歷史學院｜屋頂曬衣不要撞到',playerGuide:survivalGuide('小車','曬衣架')}]}
- ],mount(options){return createMount('lane',options);}},
+ ],resolveConfig,mount(options){return createMount('lane',options);}},
  {id:'C17',name:'彈牆打磚',versions:[
   {id:'C17-1',name:'側縫背面連撞',themes:[{academyId:'17',label:'心靈學院｜浪珠拆掉假碼頭'}]},
   {id:'C17-2',name:'分區轉場回球',themes:[{academyId:'12',label:'植物學院｜蝴蝶結市場水平球桌'}]}
- ],mount(options){return createMount('brick',options);}}
+ ],resolveConfig,mount(options){return createMount('brick',options);}}
 ];
+
+export function resolveConfig({versionId,academyId,config}){
+ const fs=versionId.startsWith('C08-')?{...LANE_FIXTURES,...SURVIVAL_FIXTURES}:BRICK_FIXTURES, templates=Object.entries(fs).filter(([k])=>k===versionId||k.startsWith(versionId+':')).map(([,f])=>f);
+ if(!templates.length)throw Error('未知正式版本');
+ return resolveExternalConfig({config,fallback:()=>fs[versionId+':'+academyId]??fs[versionId],validate:f=>{
+  assertFixtureShape(f,templates);if(f.academyId!==academyId)throw Error('資料院別不符');
+  if(versionId.startsWith('C08-')){
+   if(f.adjacent!==(versionId==='C08-1')||Boolean(f.quota)!==(versionId==='C08-2')||!Number.isInteger(f.period)||f.period<90||f.period>720||f.obstacles.length<4||f.obstacles.length>24||!f.obstacles.every(a=>Array.isArray(a)&&a.length>0&&a.length<3&&new Set(a).size===a.length&&a.every(i=>[0,1,2].includes(i)))||(!f.quota&&f.tokens.length))throw Error('路障或版本不符');
+   if(f.quota&&(!['◇','△'].every(k=>Number.isInteger(f.quota[k])&&f.quota[k]>0)||f.tokens.length!==f.obstacles.length||f.tokens.some(r=>Object.entries(r).some(([k,v])=>!['0','1','2'].includes(k)||!['◇','△'].includes(v)))))throw Error('收集資料不合法');
+   let a=[{lane:1,m:0,t:0}];for(let i=0;i<f.obstacles.length;i++){
+    let next=[];for(const q of a)for(let lane=0;lane<3;lane++){if(f.obstacles[i].includes(lane)||f.adjacent&&Math.abs(lane-q.lane)>1)continue;
+     const token=f.tokens[i]?.[lane],n={lane,m:q.m+Number(token==='◇'),t:q.t+Number(token==='△')};if(!next.some(x=>x.lane===n.lane&&x.m===n.m&&x.t===n.t))next.push(n);} a=next;
+   }
+   if(!a.some(q=>!f.quota||q.m>=f.quota['◇']&&q.t>=f.quota['△']))throw Error('試道路障與收集不可解');
+  }else{
+   if(!Number.isInteger(f.balls)||f.balls<1||f.balls>8||!f.bricks.length||f.bricks.length>24||new Set(f.bricks.map(b=>b.id)).size!==f.bricks.length||f.bricks.some(b=>![b.x,b.y,b.w,b.h].every(Number.isFinite)||b.w<12||b.h<12||b.x<0||b.y<25||b.x+b.w>W||b.y+b.h>BREAKER.paddleY-30))throw Error('磚盤不合法');
+   if(f.bricks.some((b,i)=>f.bricks.slice(i+1).some(c=>b.x<c.x+c.w&&c.x<b.x+b.w&&b.y<c.y+c.h&&c.y<b.y+b.h)))throw Error('磚盤重疊');
+   if(f.theme!==(versionId==='C17-1'?'harbor':'market')||versionId==='C17-2'&&(!f.bricks.some(b=>b.zone==='left')||!f.bricks.some(b=>b.zone==='right')))throw Error('磚區與版本不符');
+  }
+ }});
+}
+// Derive the public numerical rules from the same fixture used by the clock and collider.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{
+ const f=resolveConfig({versionId,academyId,config});if(f.playerGuide)return f.playerGuide;
+ if(versionId.startsWith('C08-')){
+  const extra=f.quota?'，並收齊'+Object.entries(f.quota).map(([kind,n])=>kind+' '+n+' 枚').join('、'):'';
+  return {goal:'安全通過 '+f.obstacles.length+' 輪路障'+extra+'。',controls:'看當輪封道標記後選線；'+(f.adjacent?'只能移至相鄰線':'可選左、中、右任一線')+'，每輪首次合法選線有效。',success:'全部 '+f.obstacles.length+' 輪安全通過'+extra+'。',failure:'碰到障礙即失敗'+(f.quota?'；未收齊指定物件也失敗':'')+'。免費重試同一試道。',hint:'看當輪封道標記，再觀察下一輪預告；移動需要時間。'};
+ }
+ return {goal:'用 '+f.balls+' 球的機會清掉 '+f.bricks.length+' 塊磚。',controls:'拖動底板或用方向鍵；調整發球水平位置並按發球，接住回落的球。',success:'剩餘磚塊為零。',failure:'漏接一球扣一球；'+f.balls+' 球用完仍有磚即失敗。免費重試。',hint:versionId==='C17-1'?'用底板左右側改變反彈方向，留意木磚側縫。':'利用不同接球位置調整反彈角度，留意兩個磚區。'};
+};

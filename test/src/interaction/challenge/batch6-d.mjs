@@ -1,11 +1,13 @@
 /** C44-2 quasi-static load test. Piecewise-linear path, exact combined center of mass. */
 import {createFixedClock} from './batch1-realtime.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 const fixtures={
  '05':{academyId:'05',label:'承脈岩・縮尺石槽載荷試驗',plate:'石臺板',cargo:'試驗石塊',counter:'石配重',mass:3,positions:[-1,0,1],route:[0,2],base:[-1,1],margin:.1,color:'#bda27b',skin:'stone'},
  '20':{academyId:'20',label:'百幕機城・往返機件支架試驗',plate:'機件臺板',cargo:'滑車機件',counter:'銅配重',mass:4,positions:[-1,-.5,0,.5,1],route:[0,2,-1.5,0],base:[-1,1],margin:.1,color:'#80b2b9',skin:'metal'}
 };
 const clone=x=>JSON.parse(JSON.stringify(x)),EPS=1e-9,PLATE_MASS=2,COUNTER_MASS=2,HALF=2.6,CARGO_HALF=.2,TICKS=120;
-export const getLoadFixture=id=>clone(fixtures[id]);
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:fixtures,singleVersion:'C44-2'});}
+export const getLoadFixture=(id,config)=>config===undefined?clone(fixtures[id]):resolveConfig({versionId:'C44-2',academyId:id,config});
 export function loadPose(f,c,x){const mass=PLATE_MASS+COUNTER_MASS+f.mass,moment=COUNTER_MASS*c+f.mass*x,com=moment/mass,lo=f.base[0]+f.margin,hi=f.base[1]-f.margin,cargoSupported=x-CARGO_HALF>=-HALF-EPS&&x+CARGO_HALF<=HALF+EPS,stable=cargoSupported&&com>=lo-EPS&&com<=hi+EPS;return {mass,moment,com,x,c,lo,hi,cargoSupported,stable};}
 export function createLoad(f){return {status:'ready',counter:null,x:f.route[0],tick:0,seg:0,segTick:0,checked:0,pose:null,min:null,max:null,result:null,last:'請先選擇一個配重位置，再開始試驗。',failure:null,records:[]};}
 export function selectCounter(f,s,c){if(s.status!=='ready'||!f.positions.includes(c)){if(s.status==='ready')s.last='配重只能放在盤面公開的固定槽位。';return false;}s.counter=c;s.pose=loadPose(f,c,s.x);s.last='已固定配重在 '+(c>0?'+'+c:String(c))+'。初態'+(s.pose.stable?'站穩':'不穩')+'，仍須走完全程才知道結果。';return true;}
@@ -21,8 +23,8 @@ export function loadStep(f,s){if(s.status!=='active')return false;const a=f.rout
 const guide=f=>({goal:'把必須使用的一顆'+f.counter+'固定在任一標示槽位，使'+f.cargo+'沿完整試驗路徑移動時，臺板一直站穩。',controls:'點任一標示槽位選配重；再按「開始載荷試驗」。配重試驗中不能移動。移動路徑 '+f.route.map(x=>x>0?'+'+x:x).join(' → ')+'；看重心箭頭和綠色安全區，不只是起點或終點。',success:'完整試驗路徑全部受測姿態的總重心必須留在綠色安全區，且載荷留在臺板；缺配重或只走半程不算成功。',failure:'任何中途姿態重心越出安全線或貨物失去支承，立即失衡並標出出界點。免費同一盤重試，沒有設計時間限制。',rules:['臺板重量2、配重重量2、貨物重量'+f.mass+'。臺板和配重固定，貨物真的移動，總重心也隨之移動。','底座左右各1格，安全區再向內留0.1格。總重心紅箭頭落在綠區內才能站穩。','從頭到尾每一個移動位置都須合格，沒有只判終點。'],demo:['放置配重後，初始紅箭頭在安全區只代表起點穩定；貨物移到較遠的位置時總重心仍可能偏移。'],hint:'看貨物將走到哪一側比較遠；配重可抵消偏向一側的重量，但仍要顧整段路線。'});
 const CSS='.d44m{display:grid;gap:7px;color:#f5e7ca;min-width:0}.d44m h3,.d44m p{margin:0}.d44m h3{font-size:1rem;color:#ffe0a0}.d44m-hud{display:flex;flex-wrap:wrap;gap:5px}.d44m-hud b{border:1px solid #bca772;border-radius:7px;background:#253e48;padding:5px 7px;font-size:.86rem}.d44m-board{--dh:min(48vh,370px);display:block;width:min(100%,calc(var(--dh)*1.8));height:auto;max-height:var(--dh);margin:auto;background:#172f3a;border:1px solid #c7aa70;border-radius:12px;touch-action:none}.d44m-options{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.d44m button{min-height:44px;min-width:64px;touch-action:manipulation;background:#334b54;border:1px solid #b99b6b;border-radius:8px;color:#ffefc5;font-weight:650}.d44m button[aria-pressed=true]{background:#c9a96e;color:#142b35}.d44m button:disabled{opacity:.55}.d44m-status{background:#203542;border-left:3px solid #c5aa77;padding:7px;border-radius:6px;min-height:2.2em;font-size:.87rem}.d44m-status[data-fail=true]{border-color:#f39386;color:#ffd2c8}.d44m small{color:#e4d2ac}.d44m-progress{width:100%;accent-color:#84bb98}@media(max-height:500px) and (orientation:landscape){.d44m-board{--dh:42vh}}';
 const X=x=>315+100*x,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function mount({container,versionId,academyId,playSound,onResult,onReset}){
- const f=fixtures[academyId];if(!f||versionId!=='C44-2')throw Error('C44-2 fixture');
+function mount({container,config,versionId,academyId,playSound,onResult,onReset}){
+ const f=resolveConfig({versionId,academyId,config});if(!f||versionId!=='C44-2')throw Error('C44-2 fixture');
  const root=document.createElement('section');root.className='d44m';root.innerHTML='<style>'+CSS+'</style><h3>'+esc(f.label)+'</h3><div class="d44m-hud"><b data-route></b><b data-com></b><b data-mass></b><b data-segment></b></div><svg class="d44m-board" viewBox="0 0 630 350" role="img" aria-label="載荷臺和重心安全區"></svg><small>綠線＝安全支承區；紅箭頭＝總重心；金色路線＝貨物完整試驗路徑。</small><progress class="d44m-progress" max="100" value="0"></progress><p class="d44m-status" aria-live="polite"></p><div class="d44m-options">'+f.positions.map(x=>'<button type="button" data-d44m-counter="'+x+'">'+(x===0?'中央 0':x<0?'左 '+x:'右 +'+x)+'</button>').join('')+'</div><div class="d44m-options"><button type="button" data-d44m-start>開始載荷試驗</button><button type="button" data-d44m-pause>暫停</button><button type="button" data-d44m-reset>重新挑戰</button></div>';
  container.append(root);const q=x=>root.querySelector(x),svg=q('svg'),ac=new AbortController(),on=(el,t,fn)=>el.addEventListener(t,fn,{signal:ac.signal});
  let s=createLoad(f),paused=false,disposed=false,retired=false,raf=0;
@@ -52,3 +54,5 @@ function mount({container,versionId,academyId,playSound,onResult,onReset}){
  render();return {getState:()=>clone({...s,paused,disposed,versionId,academyId}),reset,dispose(){if(disposed)return;disposed=true;clock.reset();if(raf)cancelAnimationFrame(raf);raf=0;ac.abort();root.remove();}};
 }
 export const games=[{id:'C44',name:'重心疊塔',versions:[{id:'C44-2',name:'移動載荷試驗',themes:Object.entries(fixtures).map(([academyId,f])=>({academyId,label:f.label,playerGuide:guide(f)}))}],mount}];
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=getLoadFixture(academyId,config);return guide(f);};}

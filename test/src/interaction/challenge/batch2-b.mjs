@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** C16/E17 and C21/E22: independent finite grid contracts. No offline witness in runtime. */
 import {createSession} from '../shared/session.mjs';
 const clone=x=>structuredClone(x);
@@ -103,8 +104,7 @@ export function reduceMerge(f,s,a){
  if(!canMergeMove(board))return {...next,status:'complete',result:{success:false},feedback:'失敗：16格都滿了，各方向沒有空格可滑動，也沒有相鄰同份量的盒子可合併。查看目前盤面，再免費重試。',feedbackType:'error'};
  return next;
 }
-export function makePrototype(key){
- const f=fixture(key),slide=key.startsWith('C16');
+export function makePrototype(key,config){ const f=config??fixture(key),slide=key.startsWith('C16');
  return {kind:'challenge',canPause:true,initial:()=>slide?slideInitial(f):mergeInitial(f),reduce:(s,a)=>slide?reduceSlide(f,s,a):reduceMerge(f,s,a)};
 }
 const palette={mechanic:['#86d9e8','#b8f7f5'],house:['#e6be80','#f7dca2'],prism:['#92ddff','#efb5ff'],spool:['#ff999a','#8eafff'],star:['#e6d18a','#a7dbf9'],relic:['#d6c28d','#98dbd0'],alchemy:['#9fe6ca','#dbb4f2'],food:['#ffc186','#ffe7ab'],data:['#82e5f1','#86a0fa'],shell:['#9de2d5','#fff0bb']};
@@ -124,8 +124,8 @@ function tileIcon(style){
  const art={alchemy:'<path d="m14 4 9 10-9 10L5 14Z M14 4v20M5 14h18"/>',food:'<rect x="4" y="9" width="20" height="14" rx="3"/><path d="M3 9h22M14 9v14M14 9C3 5 8 1 14 9m0 0C25 5 20 1 14 9"/>',data:'<rect x="4" y="6" width="20" height="16" rx="3"/><path d="M4 12h20M10 14v4m4-4v4m4-4v4"/>',shell:'<path d="M4 23c-2-8 4-17 10-18 6 1 12 10 10 18Z M14 5v18M8 9l3 14m9-14-3 14"/>'}[style];
  return '<svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">'+art+'</svg>';
 }
-function guide(key){
- const f=fixture(key),slide=key.startsWith('C16'),two=slide&&f.start.length>1,stamps=slide&&f.quota>0;
+function guide(key,config){
+ const f=config??fixture(key),slide=key.startsWith('C16'),two=slide&&f.start.length>1,stamps=slide&&f.quota>0;
  if(slide){
   const goal=two?'把'+f.players.join('、')+'各自停在對應的目標座。':'讓'+f.players[0]+(stamps?'經過'+(f.quota===f.marks.length?'全部':'任')+f.quota+'個'+f.mark+'，最後':'')+'停在'+f.dest+'。';
   return {goal,controls:(two?'先點要移動的滑件，再':'')+'按上下左右方向。滑件一直滑到邊框、'+f.block+(two?'或另一個滑件':'')+'前才停；不能中途煞車。',success:two?'滑件 A 與 B 要分別停在 A座、B座。':(stamps?'取得'+f.quota+'個'+f.mark+'，並':'')+'實際停住在金框目標；路過不算停靠。',failure:'沒有倒數或步數限制；方向被擋時原地不動。未達成全部條件時可以繼續調整，也可免費重試同一盤。',rules:[f.context,'滑件不能穿過障礙物或離開盤面。'+(two?'另一個滑件也會擋住路線，可先移它，再讓目前的滑件停靠。':''),stamps?'印記只要滑過就會留下記錄；重複滑過同一印記不增加數量。':'每次停靠後可以再往任意方向滑動。'],demo:'舉例：方向上連續兩格空地、第三格是柱子，滑件會直接停在第二格。',hint:two?'想想另一個滑件能不能先當臨時擋塊；不必讓兩件同時從一開始就靠近各自目標。':stamps?'留意哪些路線會經過印記，也想想回到落點之前需要哪個阻擋讓你停下。':'先觀察各方向最後的停點，再找哪個停點的直線能通到目標。'};
@@ -149,8 +149,8 @@ const CSS=`
 `;
 const tileColor=v=>({2:'#9cbbd9',4:'#8bd1be',8:'#dacb85',16:'#eabb67',32:'#e88a79',64:'#b3a1ec'}[v]??'#e6c591');
 function element(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
-function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=fixture(key),slide=key.startsWith('C16'),cols=slide?f.cols:4,n=slide?f.cols*f.rows:16;
+function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{},config}){
+ const f=resolveConfig({versionId,academyId,config}),slide=key.startsWith('C16'),cols=slide?f.cols:4,n=slide?f.cols*f.rows:16;
  const el=element('section','b2b');el.style.setProperty('--accent',palette[f.style][0]);el.style.setProperty('--accent2',palette[f.style][1]);
  const style=element('style');style.textContent=CSS;el.append(style,element('h3','b2b-theme',f.label));
  const summary=element('div','b2b-summary'),play=element('div','b2b-play'),board=element('div','b2b-board');
@@ -212,7 +212,7 @@ function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>
   arrows.querySelectorAll('button').forEach(b=>{b.disabled=s.paused||s.status==='complete';});
   if(s.status==='complete'&&!announced){announced=true;onResult({success:s.result.success,gameId:key.slice(0,3),versionId,academyId,moves:s.moves});playSound(s.result.success?'success':'failure');}
  }
- const session=createSession({prototype:makePrototype(key),context:{gameplayId:key.slice(0,3),versionId,academyId,fixtureId:key},onChange:render});
+ const session=createSession({prototype:makePrototype(key,f),context:{gameplayId:key.slice(0,3),versionId,academyId,fixtureId:key},onChange:render});
  function reset(){onReset();announced=false;lastAnimatedMove=0;session.reset();}
  function action(a){
   const before=session.getState();if(!session.dispatch(a))return;
@@ -229,8 +229,32 @@ function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>
  session.start();session.bindFocus(document,window);
  return {dispose(){session.leave();el.remove();},reset,getState:session.getState};
 }
-const entries=(id,name,versions)=>({id,name,versions:versions.map(([versionId,versionName,academies])=>({id:versionId,name:versionName,themes:academies.map(academyId=>({academyId,label:fixture(versionId+':'+academyId).label,playerGuide:guide(versionId+':'+academyId)}))})),mount:options=>mount(options.versionId+':'+options.academyId,options)});
+const entries=(id,name,versions)=>({id,name,versions:versions.map(([versionId,versionName,academies])=>({id:versionId,name:versionName,themes:academies.map(academyId=>({academyId,label:fixture(versionId+':'+academyId).label,playerGuide:guide(versionId+':'+academyId)}))})),resolveConfig,mount:options=>mount(options.versionId+':'+options.academyId,options)});
 export const games=[
  entries('C16','直滑停靠',[['C16-1','固定阻擋',['20','05']],['C16-2','可動借位',['08','27']],['C16-3','沿途穿印及終點',['02','39']]]),
  entries('C21','2048',[['C21-1','單值目標',['21','36']],['C21-2','位置/雙目標',['25','40']]])
 ];
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const templates=version.themes.map(t=>fixture(versionId+':'+t.academyId));
+ const resolved=resolveExternalConfig({config,fallback:()=>fixture(key),validate:f=>{
+  assertFixtureShape(f,templates);
+ if(versionId.startsWith('C16-')){const len=f.cols*f.rows,ok=x=>Number.isInteger(x)&&x>=0&&x<len;
+ if(![f.blocks,f.start,f.targets,f.marks].every(a=>a.every(ok))||new Set(f.start).size!==f.start.length||f.start.some(x=>f.blocks.includes(x))||f.targets.some(x=>f.blocks.includes(x))||f.start.length!==f.targets.length||!Number.isInteger(f.quota)||f.quota<0||f.quota>f.marks.length)throw Error('滑件位置或印記額度不合法');
+ }else{const power=v=>v===0||Number.isSafeInteger(v)&&v>0&&(v&(v-1))===0;
+ if(f.initial.length!==16||!f.initial.every(power)||!f.supply.every(v=>v>0&&power(v))||!f.goals.length||f.goals.some(g=>!power(g.value)||g.value<=0||g.index!==undefined&&(!Number.isInteger(g.index)||g.index<0||g.index>15)))throw Error('合併題盤不合法');}
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in templates[0])resolved.key=key;
+ if('gameId' in templates[0])resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guide(key,f));};

@@ -1,6 +1,7 @@
 /** C45 friction and equal-mass stone contact; C48 fictional tabletop curve/drift.
  * Only game units, no real vehicle or driving model. All authority runs at 120 Hz. */
 import {STEP,createFixedClock} from './batch1-realtime.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 const E=1e-8,clone=x=>structuredClone(x),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),inside=(x,[a,b])=>x>=a-E&&x<=b+E;
 const stones={
  'C45-1:05':{label:'大地學院｜滾石棚・單石停圈',theme:'earth',a:1,start:[0],r:.1,targets:[[3.8,4.2]],choices:[2.4,2.6,2.8,2.9,3,3.5],end:5.5},
@@ -17,7 +18,8 @@ const drifts={
  'C48-2:07':{label:'氣象學院｜紙車側風回正',theme:'wind',start:.2,drift:-1.5,force:1,longitudinal:1.2,time:3,half:1.2,target:[-1.05,-.55]}
 };
 export const fixtureKeys=Object.freeze([...Object.keys(stones),...Object.keys(curves),...Object.keys(drifts)]);
-export function fixture(key){const f=stones[key]??curves[key]??drifts[key];if(!f)throw Error('未知題材');return clone({...f,key});}
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:{...stones,...curves,...drifts}});}
+export function fixture(key,config){if(config!==undefined){const data=resolveConfig({versionId:key.split(':')[0],academyId:key.split(':')[1],config});return {...data,key};}const f=stones[key]??curves[key]??drifts[key];if(!f)throw Error('未知題材');return clone({...f,key});}
 const conclude=(s,ok,text)=>{s.outcome=ok?'success':'failure';s.phase='complete';s.feedback=text;};
 export function initialStone(f){return {tick:0,x:[...f.start],v:f.start.map(()=>0),phase:'ready',outcome:null,chosen:f.choices[0],surface:f.surfaces?.[0].id??null,safetyCross:null,contacts:[],events:[],feedback:'選擇初速，再放手推石。摩擦會令石頭逐漸停止。'};}
 export function choosePower(f,s,p){if(s.phase!=='ready'||!f.choices.includes(p)){s.feedback='正在滑行或已結算，不能再次發射／改力；可免費重試。';return false;}s.chosen=p;s.feedback='已選初速 '+p+'，按放手推石開始。';return true;}
@@ -155,8 +157,8 @@ function drawDrift(ctx,f,s){const px=x=>54+x/(f.time*f.longitudinal)*(W-108),mid
  text(ctx,'上界 '+fmt(-f.half),87,39,'#f2d7b6',11);text(ctx,'下界 '+fmt(f.half),87,H-20,'#f2d7b6',11);
 }
 const css=`.b5bb{background:linear-gradient(145deg,#233945,#14242d);color:#f5ead3;padding:10px;border:1px solid #ab9b70;border-radius:13px;display:grid;gap:7px}.b5bb h3,.b5bb p{margin:0}.b5bb h3{font-size:1.12rem;color:#ffe1a0}.b5bb .board{display:block;width:100%;aspect-ratio:640/244;border:1px solid #b9a578;border-radius:10px;box-sizing:border-box;touch-action:none}.b5bb .hud{font-weight:bold;font-size:.94rem;line-height:1.5}.b5bb .controls{display:grid;gap:5px}.b5bb .row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.b5bb button{font:inherit;font-weight:bold;color:#f5ebd1;background:#314b59;border:1px solid #aa9d76;min-height:42px;border-radius:8px;flex:1;cursor:pointer;touch-action:manipulation}.b5bb button.selected{background:#dac38f;color:#222a2d;box-shadow:0 0 0 1px #fff0ba}.b5bb button:disabled{opacity:.48;cursor:default}.b5bb .legend{font-size:.82rem;line-height:1.4}.b5bb .feedback{font-size:.94rem;line-height:1.4;min-height:2.5em}.b5bb .nav{display:flex;gap:5px}.b5bb .shade{position:relative}.b5bb .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#10202b8c;font-size:1.2rem;font-weight:bold;border-radius:10px;pointer-events:none}.b5bb [hidden]{display:none!important}@media(orientation:landscape) and (max-height:550px){.b5bb{grid-template-columns:1fr minmax(235px,.75fr);align-items:start}.b5bb h3,.b5bb .hud{grid-column:1/-1}.b5bb .shade{grid-column:1;grid-row:3/7}.b5bb .nav,.b5bb .controls,.b5bb .feedback{grid-column:2}.b5bb .legend{grid-column:1}.b5bb .feedback{min-height:0}}`;
-function mount(key,{container,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=fixture(key),type=f.a?'stone':f.r?'curve':'drift',initial=()=>type==='stone'?initialStone(f):type==='curve'?initialCurve(f):initialDrift(f);
+function mount(key,{container,config,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
+ const f=fixture(key,config),type=f.a?'stone':f.r?'curve':'drift',initial=()=>type==='stone'?initialStone(f):type==='curve'?initialCurve(f):initialDrift(f);
  let s=initial(),paused=false,disposed=false,raf=0,retired=false,contactCount=0;const ac=new AbortController(),signal=ac.signal;
  const root=el('section','b5bb'),style=el('style','',css),hud=el('p','hud'),canvas=el('canvas','board'),shade=el('div','shade'),overlay=el('div','overlay'),controls=el('div','controls'),legend=el('p','legend'),feedback=el('p','feedback'),nav=el('div','nav');
  root.dataset.version=key.split(':')[0];root.dataset.academy=key.split(':')[1];canvas.setAttribute('aria-label','遊戲盤面');feedback.setAttribute('aria-live','polite');
@@ -198,3 +200,5 @@ function mount(key,{container,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
 }
 const game=(id,name,versions)=>({id,name,versions:versions.map(([vid,n,academies])=>({id:vid,name:n,themes:academies.map(academyId=>{const f=fixture(vid+':'+academyId);return {academyId,label:f.label,playerGuide:guide(f)};})})),mount:opts=>mount(opts.versionId+':'+opts.academyId,opts)});
 export const games=[game('C45','勁滑停圈',[['C45-1','精準單石',['05','20']],['C45-2','多石互撞',['05','20']]]),game('C48','曲道競逐',[['C48-1','抓地過彎',['20','37']],['C48-2','側滑回正',['06','07']]])];
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=fixture(key,config);return guide(f);};}

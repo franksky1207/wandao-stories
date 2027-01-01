@@ -3,7 +3,7 @@
 import {BattlePresentation} from './presentation/renderer.mjs';
 import {profiles} from './presentation/fixtures.mjs';
 import {buildStudioFixture} from './presentation/studio-fixture.mjs';
-import {collectVisualDecorations,drawVisualGround,drawVisualOverlay,VISUAL_CAPS} from './visual-procedural.mjs';
+import {VISUAL_CAPS} from './visual-procedural.mjs';
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const button=(text,action)=>{const b=el('button','vb-btn',text);b.type='button';b.onclick=action;return b};
 export const VISUAL_SCENARIOS=Object.freeze([
@@ -15,12 +15,12 @@ const SEED=314159;
 function digest(s){let h=2166136261;for(const c of JSON.stringify(s)){h=Math.imul(h^c.charCodeAt(0),16777619)}return(h>>>0).toString(16).padStart(8,'0')}
 function summary(events){const byType={};for(const e of events)byType[e.type]=(byType[e.type]??0)+1;return{count:events.length,byType,eventDigest:digest(events),hitDigest:digest(events.filter(e=>['hit','heal','control','death'].includes(e.type)))}}
 export class VisualCandidatePresentation extends BattlePresentation{
- constructor(canvas,options){super(canvas,{...options,autoStart:false});this.candidate=false;this.visualDecorations=null;this.visualPeaks={trails:0,contacts:0,areas:0};this.visualCpuMs=0}
- setCandidate(on){this.candidate=!!on;this.render();return this}
- render(){this.visualDecorations=null;this.visualCpuMs=0;super.render()}
- _actors(){if(this.candidate){const start=performance.now();this.visualDecorations=collectVisualDecorations(this.effects,this.time);this.visualCpuMs+=performance.now()-start;for(const k of Object.keys(this.visualPeaks))this.visualPeaks[k]=Math.max(this.visualPeaks[k],this.visualDecorations.counts[k]);}super._actors()}
- _numbers(){if(this.candidate&&this.visualDecorations){const start=performance.now();drawVisualGround(this.ctx,this.S,this.visualDecorations.areas);drawVisualOverlay(this.ctx,this.S,this.visualDecorations);this.visualCpuMs+=performance.now()-start;}super._numbers()}
- getStats(){return {...super.getStats(),candidate:this.candidate,visualCounts:this.visualDecorations?.counts??{trails:0,contacts:0,areas:0},visualPeaks:{...this.visualPeaks},visualCpuMs:this.visualCpuMs}}
+ constructor(canvas,options){super(canvas,{...options,autoStart:false,proceduralVisuals:false});}
+ setCandidate(on){return this.setProceduralVisuals(on)}
+ get visualCpuMs(){return this.proceduralCpuMs}
+ get visualPeaks(){return this.proceduralPeaks}
+ set visualPeaks(v){this.proceduralPeaks=v}
+ getStats(){const base=super.getStats();return {...base,candidate:this.proceduralEnabled,visualCounts:base.procedural.counts,visualPeaks:base.procedural.peaks,visualCpuMs:base.procedural.cpuMs}}
 }
 function decorateFixture(f,battleIndex){
  const groups={};for(const a of battleIndex.assets)(groups[a.type]??=[]).push(a);
@@ -38,7 +38,7 @@ export async function createVisualBattlePrototype({container,repoBase,assetBase=
  let disposed=false,ready=false,raf=0,last=null,playing=false,scenario=VISUAL_SCENARIOS[0],fixture=null,evidence=null,generation=0,mode='baseline',frameSamples={baseline:[],candidate:[]},renderSamples={baseline:[],candidate:[]},extraSamples=[];
  const root=el('section','vb-workshop'),style=el('style');
  style.textContent='.vb-workshop{display:grid;gap:12px;min-width:0;color:#eef1f4}.vb-workshop *{box-sizing:border-box}.vb-workshop [hidden]{display:none!important}.vb-header{padding:14px;border:1px solid #4c6072;border-radius:14px;background:#182c3a}.vb-header h3{margin:0 0 6px;color:#f6e6b8}.vb-header p{margin:5px 0;color:#c6d4df;line-height:1.5;font-size:.9rem}.vb-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.vb-btn,.vb-controls select{font:inherit;border:1px solid #a69165;border-radius:8px;color:#f6ecd0;background:#24384b;min-height:44px;padding:8px 12px}.vb-btn[aria-pressed=true]{background:#8a6d40;border-color:#f3d786;color:white}.vb-btn:disabled{opacity:.5}.vb-field{position:relative;width:min(100%,600px,70dvh);aspect-ratio:1;margin:auto;background:#0c111b;overflow:hidden;border-radius:12px;border:1px solid #6b644e}.vb-field canvas{width:100%;height:100%;display:block}.vb-clock{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,600px,70dvh);margin:auto}.vb-clock progress{flex:1;min-width:40px;accent-color:#d8c18c}.vb-note,.vb-stats{padding:8px 12px;border-radius:8px;background:#132330;border:1px solid #394c5b;line-height:1.5;font-size:.82rem;color:#d2dce5;overflow-wrap:anywhere}.vb-workshop p{margin:0}@media(max-width:600px){.vb-field,.vb-clock{width:100%}.vb-controls select{width:100%}.vb-btn{flex:1 1 auto}}@media(orientation:landscape) and (max-height:560px){.vb-field,.vb-clock{width:min(100%,67dvh)}}';
- root.append(style);const head=el('header','vb-header');head.append(el('h3','', 'V-03 戰鬥程序化特效比較'),el('p','','同一組正式素材及合法技能觀察，固定1倍速；只切換候選描繪，不改變任何命中、傷害或結算。隔離預覽，不是正式裝備或戰鬥成果。'));root.append(head);
+ root.append(style);const head=el('header','vb-header');head.append(el('h3','', '戰鬥程序化特效：原版／改善版'),el('p','','同一組正式素材及合法技能觀察，固定1倍速；只切換候選描繪，不改變任何命中、傷害或結算。隔離預覽，不是正式裝備或戰鬥成果。'));root.append(head);
  const ctl=el('div','vb-controls'),sel=el('select');sel.setAttribute('aria-label','特效情境');for(const s of VISUAL_SCENARIOS){const o=el('option','',s.label);o.value=s.id;sel.append(o)}ctl.append(sel);
  const baseline=button('原版',()=>switchMode('baseline')),candidate=button('程序化候選',()=>switchMode('candidate')),pause=button('暫停',()=>toggle()),replay=button('重新播放',()=>restart());ctl.append(baseline,candidate,pause,replay);root.append(ctl);
  const desc=el('p','vb-note',scenario.description),stage=el('div','vb-field'),canvas=el('canvas');canvas.width=canvas.height=560;canvas.setAttribute('aria-label','正式戰鬥素材原版與候選特效比較');stage.append(canvas);root.append(desc,stage);

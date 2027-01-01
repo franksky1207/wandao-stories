@@ -1,5 +1,6 @@
 /** C30/C39: bounded shared-anchor geometry, spring sag, stateful trough and partition geometry. */
 import {createSession} from '../shared/session.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 const clone=structuredClone,EPS=1e-8,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const rect=(x,y,w,h)=>({x,y,w,h});
 const hole=(label,look,top,bottom,left,right)=>({label,look,top,bottom,left,right,w:10,h:6,min:3,max:7,maxDiff:3});
@@ -25,7 +26,8 @@ const fixtures={
 'C39-3:08':frame('掛影工坊・雙遮門空框','light','ge',[4,3],{a:1,b:1,fx:1,fy:0},[[5,2],[3,3]],[[2,2],[5,1]],[4,2],null)
 };
 export const listFixtures=()=>Object.keys(fixtures);
-export function getFixture(key){if(!fixtures[key])throw Error('未知題材');return clone({...fixtures[key],key,gameId:key.split('-')[0],mode:Number(key.split('-')[1][0])});}
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:fixtures});}
+export function getFixture(key,config){if(config!==undefined){const data=resolveConfig({versionId:key.split(':')[0],academyId:key.split(':')[1],config});return {...data,key,gameId:key.split('-')[0],mode:Number(key.split('-')[1][0])};}if(!fixtures[key])throw Error('未知題材');return clone({...fixtures[key],key,gameId:key.split('-')[0],mode:Number(key.split('-')[1][0])});}
 const event=(s,accepted,text)=>({...s,last:{accepted,text}});
 const finish=(s,success,reason)=>({...s,status:'complete',result:{success,reason}});
 const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
@@ -179,8 +181,8 @@ function controls(f,s){
  if(f.gameId==='C39'&&f.mode===3)return adjustable('a','直界',s.a,1)+adjustable('b','橫界',s.b,1)+adjustable('fx','框左右',s.fx,1)+adjustable('fy','框上下',s.fy,1)+btn('submit','送驗','','class="primary"');
  return adjustable('top','上錨',s.top)+adjustable('bottom','下錨',s.bottom)+btn('submit',f.gameId==='C30'?'試通過':'送驗','','class="primary"');
 }
-function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=getFixture(versionId+':'+academyId),el=document.createElement('section'),isFrame=f.gameId==='C39'&&f.mode===3;
+function mountGame(gameId,{container,config,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
+ const f=getFixture(versionId+':'+academyId,config),el=document.createElement('section'),isFrame=f.gameId==='C39'&&f.mode===3;
  el.className='b7a'+(isFrame?' b7a-frame':'');const dims=isFrame?[f.w*48+40,f.h*48+40]:[510,f.gameId==='C30'&&f.mode===3?315:300];
  el.innerHTML='<style>'+css+'</style><header><strong>'+f.label+'</strong><span>真實幾何</span></header><div class="b7a-layout"><svg class="b7a-board" viewBox="0 0 '+dims.join(' ')+'" role="img" aria-label="實際幾何狀態"></svg><div class="b7a-panel"><div class="b7a-state"></div><p class="b7a-status" role="status" aria-live="polite"></p><div class="b7a-panel b7a-dynamic"></div><div class="b7a-controls">'+btn('reset','免費重試')+btn('pause','暫停')+btn('resume','繼續','','hidden')+'</div></div></div>';
  container.append(el);const board=el.querySelector('.b7a-board'),state=el.querySelector('.b7a-state'),status=el.querySelector('.b7a-status'),dynamic=el.querySelector('.b7a-dynamic');let announced=false;
@@ -209,3 +211,5 @@ function guide(f){
 }
 const defs=[['C30','柔形機關',[['C30-1','孔形過門',['04','27']],['C30-2','柔面承托',['23','10']],['C30-3','壓槽回彈',['27','21']]]],['C39','分界移控',[['C39-1','局部區界',['08','21']],['C39-2','相容接域',['06','12']],['C39-3','多界空框',['33','08']]]]];
 export const games=defs.map(([id,name,vs])=>({id,name,versions:vs.map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:guide(f)};})})),mount:o=>mountGame(id,o)}));
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=getFixture(key,config);return guide(f);};}
