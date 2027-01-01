@@ -10,7 +10,9 @@ export function contestEligibility(s,contestId){
 }
 export function lockContestResult(s,contestId,rng=Math.random){
  const contest=OFFICIAL_CONTESTS.find(x=>String(x.id)===String(contestId)),{stats,threshold,M,P,qualified}=contestEligibility(s,contestId),rounds=[];
- let place=qualified?2:1,calibratedQ=threshold;
+ invariant(qualified,'contest ability requirements not met');
+ invariant(!contestEligibility(s,contestId).used,'contest already used');
+ let place=2,calibratedQ=threshold;
  if(qualified){
   calibratedQ=Math.max(threshold,Math.min(M,Math.max(P/1.03,P-30))-5);
   const d=Math.min(.03*threshold,30),w=Math.min(.005*threshold,10);

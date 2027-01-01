@@ -84,3 +84,13 @@
 .p4-legacy-interaction .iw-choice-label{min-width:0;white-space:nowrap;padding-top:8px}
 .p4-legacy-interaction .iw-choice-buttons{min-width:0}
 @media(max-width:650px){.p4-legacy-interaction .iw-choice-row{grid-template-columns:3.3rem minmax(0,1fr);gap:5px}}
+
+/* S2: setup belongs to a dedicated selection screen, not the active play area. */
+.p4-legacy-interaction .iw-launch{display:block;min-height:44px;margin:12px 0;width:min(100%,18rem)}
+.p4-legacy-interaction .iw-layout-single:not([hidden]){display:block}
+.p4-legacy-interaction .iw-frame{margin-top:0}
+.p4-legacy-interaction .iw-back-types{min-height:40px}
+/* Keep the active scroll viewport entirely below the shared controls.
+   Scroll-to-question, game or selection must never slide buttons underneath
+   the test/audio/fullscreen row. */
+.p4-legacy-stage[data-legacy-scenario=interaction]{position:absolute;inset:calc(var(--safe-top) + 49px) 0 0;height:auto;padding:4px var(--safe-right) var(--safe-bottom) var(--safe-left);scroll-padding-top:4px}

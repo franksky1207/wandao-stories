@@ -16,3 +16,5 @@
 .quota-meter[data-quota-variant=a] .quota-values{min-height:35px;justify-content:center}
 @media(max-width:760px),(orientation:landscape) and (max-height:570px){.quota-meter[data-quota-variant=a] .quota-values{min-height:32px}}
 .quota-meter[data-quota-variant=a] .quota-number{min-inline-size:7ch;text-align:center}
+.quota-block-reason{font-size:13px;line-height:1.4;color:#ffdeb0;font-variant-numeric:tabular-nums;overflow-wrap:break-word;margin:4px 0}
+.quota-block-reason[hidden]{display:none!important}

@@ -1,7 +1,7 @@
 import {ACTIVITY_TYPES, DIRECTIONS, stableId, locationRef} from '../shared/ab-contract.mjs';
 export {ACTIVITY_TYPES};
 /** AB-01B: isolated-capable, versioned on-device player state. No gameplay adapter is wired here. */
-export const SCHEMA_VERSION=2;
+export const SCHEMA_VERSION=3;
 export const QUOTA_MAX=100;
 export const QUOTA_MS=600000;
 export const AXES=['推理','感知','操控','構造','轉化','生命','精神','時序','協調','策略'];
@@ -45,13 +45,52 @@ export function freshPlayerState(now=Date.now(),location=makeLocation()){
  return {version:SCHEMA_VERSION,location:copy(location),abilities:record(AXES,0),skills:{},fragments:{},items:[],
  resources:record(RESOURCE_KEYS,0),production:{rates:record(RESOURCE_KEYS,0),remainder:record(RESOURCE_KEYS,0)},
  gear:{inventory:{},equipped:{weapon:null,armor:null,accessory:null}},appearance:{residences:['residence-00'],outfits:['initial'],residenceId:'residence-00',outfitId:'initial'},
- collections:{},tasks:{},contest:{q:record(CONTEST_KEYS,24),used:[],trophies:{}},battle:{cleared:0,successesToday:0},
+ collections:{actions:{version:1,ordered:[],selected:null},trackedTask:null,studyPlan:null,studySummary:null},tasks:{},contest:{q:record(CONTEST_KEYS,24),used:[],trophies:{}},battle:{cleared:0,successesToday:0},
  quotas:{story:{points:100,remainingMs:QUOTA_MS},study:{points:100,remainingMs:QUOTA_MS}},
  time:{wallMs:now,day:dayKey(now),lastResetDay:dayKey(now),covered:[],untrusted:[],dayLedger:[[dayKey(now),dayKey(now)+1]],sleepNotice:null,anomaly:null},activity:null,activityIds:{},settings:{}};
 }
 export function validateActivity(a){
  invariant(sameKeys(a,['id','type','startDay','payload','returnPoint'])&&id(a.id)&&ACTIVITY_TYPES.includes(a.type)&&integer(a.startDay),'invalid activity');
  invariant(plain(a.payload),'invalid activity payload');validateJson(a.payload);validateLocation(a.returnPoint);
+}
+const validRef=x=>sameKeys(x,['kind','id'])&&['task','study'].includes(x.kind)&&id(x.id);
+const validAxes=x=>sameKeys(x,AXES)&&Object.values(x).every(v=>integer(v));
+const validTargets=x=>Array.isArray(x)&&x.every(id)&&new Set(x).size===x.length;
+export function validateActionCollections(s){
+ const c=s.collections,a=c.actions,p=c.studyPlan,m=c.studySummary;
+ invariant(sameKeys(a,['version','ordered','selected'])&&a.version===1&&Array.isArray(a.ordered)&&a.ordered.every(validRef),'invalid action collection');
+ const keys=a.ordered.map(x=>x.kind+':'+x.id);
+ invariant(new Set(keys).size===keys.length,'duplicated action');
+ invariant(a.selected===null||((sameKeys(a.selected,['kind','id'])||sameKeys(a.selected,['kind','id','actionKey']))&&['task','study'].includes(a.selected.kind)&&id(a.selected.id)&&keys.includes(a.selected.kind+':'+a.selected.id)&&(!Object.hasOwn(a.selected,'actionKey')||(a.selected.kind==='task'&&typeof a.selected.actionKey==='string'&&a.selected.actionKey.length>0&&a.selected.actionKey.length<=2048))),'invalid selected action');
+ invariant(c.trackedTask===null||c.trackedTask===undefined||id(c.trackedTask),'invalid tracked task');
+ const studies=a.ordered.filter(x=>x.kind==='study');
+ invariant((p===null&&studies.length===0)||(plain(p)&&studies.length===1&&studies[0].id===p.id),'study action does not match plan');
+ if(p!==null){
+  invariant(sameKeys(p,['id','segments','done','activeBatchId','cancelAfterBatch','status','beforeAbilities','greatCount','gains','newTargets'])&&id(p.id)&&Array.isArray(p.segments)&&p.segments.length>0&&p.segments.length<=QUOTA_MAX&&p.segments.every(x=>sameKeys(x,['academyId','count'])&&/^(0[1-9]|[1-3][0-9]|40)$/.test(x.academyId)&&integer(x.count,1,QUOTA_MAX)),'invalid study plan');
+  const total=p.segments.reduce((n,x)=>n+x.count,0);
+  invariant(integer(total,1,QUOTA_MAX)&&integer(p.done,0,total-1)&&integer(p.greatCount,0,p.done)&&validAxes(p.beforeAbilities)&&validAxes(p.gains)&&validTargets(p.newTargets)&&typeof p.cancelAfterBatch==='boolean'&&['running','paused'].includes(p.status),'invalid study plan progress');
+  invariant(p.activeBatchId===null||id(p.activeBatchId),'invalid plan batch');
+  if(p.activeBatchId!==null)invariant(s.activity?.type==='study'&&s.activity.id===p.activeBatchId&&s.activity.payload.studyPlanId===p.id,'plan batch missing');
+  else invariant(!p.cancelAfterBatch,'invalid plan cancellation');
+ }
+ if(s.activity?.type==='study'&&s.activity.payload.studyPlanId)invariant(p?.id===s.activity.payload.studyPlanId&&p.activeBatchId===s.activity.id,'orphaned plan batch');
+ if(m!==null)invariant(sameKeys(m,['id','status','done','total','gains','greatCount','newTargets'])&&id(m.id)&&['completed','cancelled'].includes(m.status)&&integer(m.total,1,QUOTA_MAX)&&integer(m.done,0,m.total)&&(m.status!=='completed'||m.done===m.total)&&integer(m.greatCount,0,m.done)&&validAxes(m.gains)&&validTargets(m.newTargets),'invalid study summary');
+ return s;
+}
+function migrateActions(s){
+ invariant(plain(s.collections)&&plain(s.tasks),'invalid legacy collections/tasks');
+ const prior=s.collections.trackedTask??null;invariant(prior===null||id(prior),'invalid legacy tracked task');
+ const ordered=[];
+ // AB02 isolated predecessor does not contain the formal progression domain.
+ if(!s.settings?.explorationFixture){
+  for(const [taskId,t] of Object.entries(s.tasks))if(t?.accepted===true&&t.completed!==true)ordered.push({kind:'task',id:taskId});
+  if(prior&&!s.tasks[prior]?.completed&&!ordered.some(x=>x.id===prior))ordered.push({kind:'task',id:prior});
+ }
+ const selected=ordered.some(x=>x.id===prior)?{kind:'task',id:prior}:null;
+ s.collections.actions={version:1,ordered,selected};
+ s.collections.trackedTask=selected?.id??null;
+ s.collections.studyPlan=null;s.collections.studySummary=null;
+ return s;
 }
 export function validateState(s){
  validateJson(s);
@@ -78,7 +117,7 @@ export function validateState(s){
  }
  invariant(plain(s.activityIds)&&Object.values(s.activityIds).every(v=>v===true),'invalid activity ID ledger');
  if(s.activity!==null){validateActivity(s.activity);invariant(Object.hasOwn(s.activityIds,s.activity.id),'active ID not reserved');}
- 
+ validateActionCollections(s);
  return s;
 }
 export function spendQuota(q,n,{saturate=false}={}){
@@ -89,6 +128,7 @@ export function spendQuota(q,n,{saturate=false}={}){
 export function migrateState(raw){
  invariant(plain(raw),'invalid save');
  if(raw.version===SCHEMA_VERSION)return validateState(copy(raw));
+ if(raw.version===2){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateActions(migrated));}
  // Explicit synthetic predecessor contract for migration testing, not an import of any legacy workshop.
  // v0 lacked elapsed coverage/day ledger and activity-ID history; preserve all existing fields,
  // resume from its committed time anchor, and conservatively mark the old processed day range.
@@ -111,7 +151,7 @@ export function migrateState(raw){
    migrated.resources[key]=Number(ticks)/Number(scale);
    migrated.production.remainder[key]=Number(n%3600000n);
   }
-  return validateState(migrated);
+  return validateState(migrateActions(migrated));
  }
  throw new Error('unsupported save version');
 }

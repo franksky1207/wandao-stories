@@ -102,7 +102,7 @@ export function renderTaskOverview(host,rows,{filter='all',state,enabled,onTrack
    // A locked task must never reveal title or publisher.
    if(r.publisher&&r.status!=='locked')row.append(el('small','',r.title+' · 發布人物：'+r.publisherLabel));
    if(r.taskId&&['available','ongoing'].includes(r.status)){
-    const active=state.collections.trackedTask===r.taskId,b=button(active?'取消追蹤':immersive&&r.status==='available'?'追蹤並前往發布人物':'追蹤',()=>onTrack(active?null:r.taskId));b.disabled=!enabled;row.append(b);
+    const active=state.collections.trackedTask===r.taskId,b=button(r.status==='available'?'前往發布人物':'繼續任務',()=>onTrack(r.taskId));b.disabled=!enabled;row.append(b);
    }
    route.append(row);
   }

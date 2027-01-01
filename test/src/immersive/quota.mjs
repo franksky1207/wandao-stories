@@ -34,3 +34,27 @@ export function createQuotaMeter({label,kind,variant='a',onDue,now=()=>performan
  function project(s){if(disposed)return;const next=s?.quotas?.[kind];if(!next){q=null;sync();return;}const sleep=Boolean(s?.time?.sleepNotice);const nextKey=JSON.stringify([s?.time?.wallMs,next.points,next.remainingMs,sleep]);if(key!==nextKey){key=nextKey;q={...next};anchor=now();paused=sleep;due=false;seenVisibility=visibilityEpoch;}sync()}
  const unsubscribe=subscribe(sync);sync();return {root,value,project,setVariant(v){if(!['a','b','c'].includes(v))throw Error('未知額度呈現');root.dataset.quotaVariant=v;expanded=false;bar.setAttribute('aria-expanded','false');sync()},dispose(){if(!disposed){disposed=true;unsubscribe();root.remove()}}};
 }
+
+// Put this reason next to a disabled action. It uses the same authoritative
+// snapshot and shared display ticker as the HUD, not a second quota clock.
+export function createQuotaBlockReason({kind,required=1,onDue,now=()=>performance.now()}={}){
+ if(!['story','study'].includes(kind))throw Error('不支援的額度種類');
+ const root=element('p','quota-block-reason');
+ root.hidden=true;root.setAttribute('role','status');
+ let state=null,anchor=now(),key=null,seen=visibilityEpoch,due=false,disposed=false;
+ function sync(){
+  if(disposed)return;
+  const q=state?.quotas?.[kind];
+  const isBlocked=Boolean(q&&q.points<required);
+  root.hidden=!isBlocked;
+  if(!isBlocked)return;
+  const paused=Boolean(state?.time?.sleepNotice)||seen!==visibilityEpoch;
+  const next=quotaDisplayState(q,now()-anchor,{paused});
+  const label=kind==='story'?'故事':'研習';
+  const text=`${label}額度不足（${q.points}/${required}），下一點 ${next.text} 後恢復。`;
+  if(root.textContent!==text)root.textContent=text;
+  if(!paused&&!document.hidden&&next.remainingMs===0&&!due){due=true;onDue?.(kind);}
+ }
+ const unsubscribe=subscribe(sync);
+ return {root,project(next){if(disposed)return;const q=next?.quotas?.[kind],nextKey=JSON.stringify([next?.time?.wallMs,q?.points,q?.remainingMs,Boolean(next?.time?.sleepNotice)]);if(key!==nextKey){anchor=now();key=nextKey;due=false;seen=visibilityEpoch;}state=next;sync()},setRequired(n){required=n;sync()},dispose(){disposed=true;unsubscribe();root.remove()}};
+}

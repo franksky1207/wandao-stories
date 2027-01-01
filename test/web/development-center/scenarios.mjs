@@ -16,7 +16,7 @@ const list=[
  {id:'progression',group:'progression',title:'任務追蹤與取得',hint:'從天文學院開始，已達第一階門檻；追蹤「失準的觀測紀錄」，跨院前往發布NPC。',kind:'authority',icon:'◆'},
  {id:'interaction',group:'progression',title:'問答、挑戰與劇情',hint:'直接試玩問答、158種挑戰版本與劇情演出。使用示範內容。',kind:'legacy',icon:'✧',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
  {id:'chronicle',group:'progression',title:'紀事錄閱讀',hint:'試閱短、中、長篇文章與翻頁效果。',kind:'legacy',icon:'▤',load:()=>import('../../src/main-city/chronicle-reader.mjs').then(m=>options=>m.createChronicleReader({...options,assetURL:p=>new URL(p,options.repoBase).href}))},
- {id:'study',group:'activity',title:'學院研習',hint:'從數學學院開始研習，初始額度20點；可更換學院與研習次數。',kind:'authority',icon:'✺'},
+ {id:'study',group:'activity',title:'學院研習',hint:'直接進入研習規劃，初始額度20點；可安排多院及次數，確認後自動完成行程。',kind:'authority',icon:'✺'},
  {id:'contest',group:'activity',title:'校內競賽',hint:'直接進入競賽館，參加13種競賽，查看結果與獎勵。',kind:'authority',icon:'♜'},
  {id:'contest-visual',group:'presentation',title:'競賽演出與對手造型',hint:'觀察13種競賽的演出、對手配色與配件；不計勝負及獎勵。',kind:'legacy',icon:'♜',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)},
  {id:'battle',group:'activity',title:'戰鬥關卡與戰力配置',hint:'選擇200關與戰力配置，正常挑戰或觀察戰鬥演出。',kind:'legacy',icon:'◎',load:()=>import('./battle-workshop.mjs').then(m=>m.createBattleWorkshop)},

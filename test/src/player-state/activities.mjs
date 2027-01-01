@@ -1,3 +1,5 @@
+import {contestEligibility} from '../contest/live-authority.mjs';
+import {settleStudyPlanBatch,recoverStudyPlan,nextStudyBatch} from '../progression/study-itinerary.mjs';
 import {canExplore, activityRef, storyDebit, OFF_CAMPUS_SPEED, QUIZ_RULES} from '../shared/ab-contract.mjs';
 import {ACTIVITY_TYPES, AXES, CONTEST_KEYS, QUOTA_MAX, copy, invariant, integer, id, plain, validateJson, spendQuota, validateLocation} from './model.mjs';
 export const OFF_CAMPUS_SPEEDS=Object.freeze([OFF_CAMPUS_SPEED]);
@@ -20,9 +22,12 @@ export function beginActivity(s,{id:activityId,type,payload={},returnPoint=s.loc
  if(type==='study'){
   const {count,axes,results}=payload;
   invariant(integer(count,1,10)&&Array.isArray(axes)&&axes.length===3&&new Set(axes).size===3&&axes.every(x=>AXES.includes(x))&&Array.isArray(results)&&results.length===count&&results.every(v=>typeof v==='boolean'),'invalid locked study outcome');
+  if(s.collections.studyPlan){const next=nextStudyBatch(s);invariant(next&&payload.studyPlanId===next.id&&payload.academyId===next.academyId&&count===next.count,'finish or cancel confirmed study itinerary first');}
+  else invariant(!payload.studyPlanId,'unknown study itinerary');
   spendQuota(s.quotas.study,count);
  }else if(type==='contest'){
   invariant(CONTEST_KEYS.includes(payload.contestId)&&!s.contest.used.includes(payload.contestId)&&plain(payload.result),'contest unavailable or no locked outcome');
+  invariant(contestEligibility(s,payload.contestId).qualified,'contest ability requirements not met');
   payload={...payload,qAtStart:s.contest.q[payload.contestId]};
   s.contest.used.push(payload.contestId);
  }else if(type==='off-campus'){
@@ -53,6 +58,7 @@ export function finishActivity(s,activityId,outcome={}){
  const a=s.activity,p=a.payload;const result={id:a.id,type:a.type,status:'settled'};
  if(a.type==='study'){
   p.results.forEach(great=>p.axes.forEach((axis,i)=>{s.abilities[axis]+=(i===0?3:1)*(great?2:1)}));
+  const summary=settleStudyPlanBatch(s,a);if(summary)result.studySummary=summary;
  }else if(a.type==='contest'){
   // Locked outcome and rewards are adapter inputs; formal contest model not connected.
   const r=p.result;
@@ -103,6 +109,7 @@ export function applyKill(s,{sceneId,enemyId,count=1}={}){
 
 /** Only a page reload / owner takeover invokes this, never ordinary backgrounding of off-campus battle. */
 export function recoverAfterReload(s){
+ recoverStudyPlan(s);
  if(!s.activity)return {status:'idle'};
  return interruptActivity(s,s.activity.id,{reloading:true});
 }

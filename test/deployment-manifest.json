@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "5c6967bc3fcf2e97416beea17fea3df265505197",
+  "sourceCommit": "fde5b9f75b921c9b9ec91f7cbbd8a9fad5f773b9",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/5c6967bc3fcf2e97416beea17fea3df265505197/",
-  "generatedAt": "2027-01-01T13:26:50.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/fde5b9f75b921c9b9ec91f7cbbd8a9fad5f773b9/",
+  "generatedAt": "2027-01-01T15:44:17.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -4848,7 +4848,7 @@
     {
       "path": "release-info.json",
       "bytes": 21183,
-      "sha256": "772e18354bd72aad7b60b4b8335f5556cfc61c05b78a1f6ed76f25d3752a3cec"
+      "sha256": "b77abfc91de514d6cc8be8a71e29a92519e24010504a44b794bb6c956d6f149e"
     },
     {
       "path": "src/academies/entrance-poses.mjs",
@@ -5492,8 +5492,8 @@
     },
     {
       "path": "src/contest/live-authority.mjs",
-      "bytes": 2025,
-      "sha256": "196c131ee63d075ad5ca1adcf8dc38ae973bf03692962850f223bb324d057ea4"
+      "bytes": 2149,
+      "sha256": "fe0b9831e91b3c223f1bc33964365353241da865a4a0efe71261d51f23b2c20e"
     },
     {
       "path": "src/contest/music.mjs",
@@ -5527,8 +5527,8 @@
     },
     {
       "path": "src/exploration/activity-view.mjs",
-      "bytes": 33403,
-      "sha256": "a86461f5b86d3f7da98fb2830ebe951067508b9ebe17c5c5678953b2f9c7908a"
+      "bytes": 38356,
+      "sha256": "01afe3fdc56fcf09afca9b6d386904a41cae44f36f875a1f26adee5445734262"
     },
     {
       "path": "src/exploration/fixtures.mjs",
@@ -5536,9 +5536,19 @@
       "sha256": "c783ccdbb9ab81c82557711737d12b4d6618ca2ba9ddef64a3485775e2043bfa"
     },
     {
+      "path": "src/exploration/scene-surface.css",
+      "bytes": 3574,
+      "sha256": "9bc980f5964080f5d1b3084b3e20983fa2159bd933a6a9db42bb7c27aabf4ea0"
+    },
+    {
+      "path": "src/exploration/scene-surface.mjs",
+      "bytes": 6160,
+      "sha256": "b838ad11df926062534779598ff4df0c5c0b9563cad61d297f708eedcf0c9d47"
+    },
+    {
       "path": "src/exploration/task-guidance.mjs",
-      "bytes": 15766,
-      "sha256": "b582523d34f8dfc93c1f40f8740336e1a624515c76952194a113774bebe0799c"
+      "bytes": 15718,
+      "sha256": "a7bf82251a0ed4c313ffd4a48e5c689dd680795d7946330cb261c066b7f19a19"
     },
     {
       "path": "src/exploration/workshop.css",
@@ -5547,8 +5557,13 @@
     },
     {
       "path": "src/exploration/workshop.mjs",
-      "bytes": 59017,
-      "sha256": "cb42bb962cafd8d11b5330cd8291adfe443c1569399c56a791be7e44a9578259"
+      "bytes": 71509,
+      "sha256": "833d73e7196dce96fb9d4a7feb6dddb25203fcf24f5a12a7cf8888d4ea6ce366"
+    },
+    {
+      "path": "src/exploration/world-selector.mjs",
+      "bytes": 1205,
+      "sha256": "9d460d9f309b360d5d41780acd7579a51e6d674ed2e5f5d2d3be26a9dd30efb6"
     },
     {
       "path": "src/exploration/world.mjs",
@@ -5557,8 +5572,8 @@
     },
     {
       "path": "src/immersive/activity.css",
-      "bytes": 13441,
-      "sha256": "2a97c9e18acd5b1e0854eb1bb965761589afeb376258fc1645cef618d5b0b4de"
+      "bytes": 14769,
+      "sha256": "4e6b47d60834c89ab3324c055f4a57c0afcaa99b38d0de70a29f6e9c8679a4ed"
     },
     {
       "path": "src/immersive/formal-save-panel.mjs",
@@ -5567,13 +5582,13 @@
     },
     {
       "path": "src/immersive/frame.css",
-      "bytes": 14346,
-      "sha256": "790b154a94b592438c0bcb7d222eaf7288e247f3e4c3b76237574f014c51dfaf"
+      "bytes": 16743,
+      "sha256": "0f878a44e0fc66d173ed82ec96459d9b71237f65a329e163f7acfbe9544e242f"
     },
     {
       "path": "src/immersive/frame.mjs",
-      "bytes": 13277,
-      "sha256": "a849842cd58e2a1db1ba6f5f10b275807a01f4ede5734b7f21edfaefbe5016f0"
+      "bytes": 14070,
+      "sha256": "031ba8797265fbcb551bf3e48038fe9b8e2da0cf4f4e24e2919a8f19a4673d96"
     },
     {
       "path": "src/immersive/player-copy.mjs",
@@ -5582,18 +5597,18 @@
     },
     {
       "path": "src/immersive/quota.css",
-      "bytes": 1974,
-      "sha256": "d51a58f5fbbb046f34bdcc25cfc3ff4ec46634d615cd672aee5606124db7800c"
+      "bytes": 2164,
+      "sha256": "0350cbf6cb353801dd2269930ca257c39c68afa9d27bfa5053a9cd00426d868e"
     },
     {
       "path": "src/immersive/quota.mjs",
-      "bytes": 4754,
-      "sha256": "1f796a1aa3456c2a4f632035cc908289f903dcfb7945e17022674099dfc9844c"
+      "bytes": 6262,
+      "sha256": "5a82a7c4e82e18dae17f6978b2d2341899190b6b492f1be51ad6332b95c3e139"
     },
     {
       "path": "src/immersive/test-session.mjs",
-      "bytes": 11173,
-      "sha256": "a5532c119d62e5f7b29bb811ba8e194f4940235b391cee2d6a7a86ac59b02c96"
+      "bytes": 11175,
+      "sha256": "785b881097f8a6a67c822f6d4605b44b972b0539bccaa62ca57d8fd0f7f343a0"
     },
     {
       "path": "src/interaction/catalogue.json",
@@ -5922,8 +5937,8 @@
     },
     {
       "path": "src/main-city/prototype.mjs",
-      "bytes": 33998,
-      "sha256": "802c4cd6ce6cac4cb8953002f7927a549b5e649cbe71cc53423406773b0935af"
+      "bytes": 34547,
+      "sha256": "40bb38303415fc94c598ad5ae6ac359ae3946141cb27011f2cebbdf94bdd3984"
     },
     {
       "path": "src/main-city/sprite-bank.mjs",
@@ -5957,13 +5972,13 @@
     },
     {
       "path": "src/panorama/sphere-view.mjs",
-      "bytes": 3220,
-      "sha256": "e531e91ab43417a4e652321bf81454e47950780e771e17b2a4c597b0d6849d7a"
+      "bytes": 4130,
+      "sha256": "bc18459a7e83e8dfa74a217511d133a10637cbb0fea0eea1bedadb361c15098e"
     },
     {
       "path": "src/panorama/sphere.mjs",
-      "bytes": 4122,
-      "sha256": "9a0608e9703c0c348f1609fb309136ff8c05d143ba3e2ce8aced1bce9f928645"
+      "bytes": 4758,
+      "sha256": "6f6ca27ce59787a28e7f51ffe010b40af88acbbc22e62f2d0fc741d8ed575750"
     },
     {
       "path": "src/panorama/story-preview.mjs",
@@ -5977,18 +5992,18 @@
     },
     {
       "path": "src/player-state/activities.mjs",
-      "bytes": 8086,
-      "sha256": "8df2c4a45f41c31a46eac8c5bb902ca45c2c66806af05fef8ef95f5591c12142"
+      "bytes": 8745,
+      "sha256": "0720cf4fc56fd97176d68870f1ff7df47ee5dd3f2531e3653c0087d49956fce1"
     },
     {
       "path": "src/player-state/model.mjs",
-      "bytes": 10416,
-      "sha256": "35dc412934335702968b1257e718c4fd438f4a831715c1f747289a79813bf528"
+      "bytes": 14484,
+      "sha256": "c80d5ca267a7c8130b2c02a5584a67a49bb15ee48690c0a2904f91d2dedde0fe"
     },
     {
       "path": "src/player-state/repository.mjs",
-      "bytes": 17253,
-      "sha256": "27ba06ca60e99d308b7675c3496017dd32129bdf776cebf92c24aa43826e3144"
+      "bytes": 17257,
+      "sha256": "e39cdf99f78efca0231804eaa6ad4e8e494538a38fdf32e023a5fbdfd07e2a28"
     },
     {
       "path": "src/player-state/service.mjs",
@@ -6012,13 +6027,13 @@
     },
     {
       "path": "src/progression/immersive-role.css",
-      "bytes": 4068,
-      "sha256": "031f528c1f5c6b902f3f77b77ff1f4288bf3fce2a3fea82c202e9b996929305d"
+      "bytes": 4352,
+      "sha256": "2387ded8e58581ca1b52a550c42d14d4b92fc59db74376d0facb7fcec3429d4e"
     },
     {
       "path": "src/progression/immersive-role.mjs",
-      "bytes": 10088,
-      "sha256": "f2f94e6b66adc258d5a01aada5421efb39f3dfd8843bc0a6cf627da794e14bd2"
+      "bytes": 11327,
+      "sha256": "f432f0f01e18e0eb9adb425a643c0ff64c9c9a70052859cd636da503a4b116bc"
     },
     {
       "path": "src/progression/panel.mjs",
@@ -6029,6 +6044,31 @@
       "path": "src/progression/study-authority.mjs",
       "bytes": 879,
       "sha256": "0223f8a1d63681834e1dafba06f8db7340b9e88dec623daa2a7554aa5d175705"
+    },
+    {
+      "path": "src/progression/study-itinerary.mjs",
+      "bytes": 5020,
+      "sha256": "e50a9c2cc787fc2e3b77482d8b1ec70324027ea57fb76965ecb18c6bf633d2b2"
+    },
+    {
+      "path": "src/progression/study-planner-worker.mjs",
+      "bytes": 262,
+      "sha256": "c5738c5a90809fd96c80a30a4799fde6585254fe572ba8ed4cd8eb59e57e00e2"
+    },
+    {
+      "path": "src/progression/study-planner.css",
+      "bytes": 4621,
+      "sha256": "e0a05e25dfa83fc5564b2ab83dccd21eb900e488d1e6d10d1ab7b4bac87cdc9c"
+    },
+    {
+      "path": "src/progression/study-planner.mjs",
+      "bytes": 11556,
+      "sha256": "f5b25ce85c044264a2c071d1c7e32e112a511314db553fe47414308cb4e7dab0"
+    },
+    {
+      "path": "src/progression/study-solver.mjs",
+      "bytes": 6184,
+      "sha256": "ea8545766a014c9c0040dff72eca23861e62d08785784504b9865ca740ff8b6a"
     },
     {
       "path": "src/shared/ab-contract.mjs",
@@ -6042,8 +6082,8 @@
     },
     {
       "path": "src/story/scene-view.mjs",
-      "bytes": 20405,
-      "sha256": "3f389f411f26dc64fccf417d477247eaebdeffc3ca4794b0f78150727c30dd5c"
+      "bytes": 21150,
+      "sha256": "6b9c1de9fc0a482a43db2f639557a9e2f094b2467c169007b146a02c3ab92101"
     },
     {
       "path": "src/study/layouts.mjs",
@@ -6057,13 +6097,13 @@
     },
     {
       "path": "src/study/workshop.mjs",
-      "bytes": 17636,
-      "sha256": "662fb6531d9311f04878e7b1543a2eddb5c9448b2d364c47c0581f11a6015704"
+      "bytes": 19045,
+      "sha256": "83f20e38eb1db954faf4fac9c88ac4cc4907cd4fbd0b2f903ce3c2e2449cdd2e"
     },
     {
       "path": "src/tasks/domain.mjs",
-      "bytes": 24027,
-      "sha256": "813f587be80b2476abea46b5145e06ae4562eb2d5ef658c6643dc03f88177c2e"
+      "bytes": 26267,
+      "sha256": "bbb92b0fdddf3606ec70d28ea8d9dc2a4799d79eb09cb00c5b8c667a452a20ff"
     },
     {
       "path": "src/tasks/sample.mjs",
@@ -6202,8 +6242,8 @@
     },
     {
       "path": "web/development-center/interaction-workshop.mjs",
-      "bytes": 22829,
-      "sha256": "8c37dd93d454d0e0bd32425ff91d60a8b6401874743ff28dea485cab01b264e9"
+      "bytes": 23945,
+      "sha256": "73df9d176774a458ff672dc7fd0f1a9787eb58ce36d05bb9ba050b1d9c597fc0"
     },
     {
       "path": "web/development-center/main-city.css",
@@ -6228,7 +6268,7 @@
     {
       "path": "web/development-center/release-info.json",
       "bytes": 21183,
-      "sha256": "772e18354bd72aad7b60b4b8335f5556cfc61c05b78a1f6ed76f25d3752a3cec"
+      "sha256": "b77abfc91de514d6cc8be8a71e29a92519e24010504a44b794bb6c956d6f149e"
     },
     {
       "path": "web/development-center/residence-panorama-workshop.mjs",
@@ -6237,8 +6277,8 @@
     },
     {
       "path": "web/development-center/scenarios.mjs",
-      "bytes": 11272,
-      "sha256": "6acd126a30575700e3afcaf1258707e978bc5c642fc2c3dcffee3e8fffb67994"
+      "bytes": 11293,
+      "sha256": "78d224652e67a3854a8d9b223e420b4b3183d780267df62a49c5e8097240b621"
     },
     {
       "path": "web/development-center/story-view.css",
@@ -6257,8 +6297,8 @@
     },
     {
       "path": "web/development-center/test-center.css",
-      "bytes": 6436,
-      "sha256": "3e2ab14efc7bfcd6b14d83632dabc58aa64fbce597c4baf2c2aa2f55774d07a0"
+      "bytes": 7188,
+      "sha256": "f84883279a9c30b7dad468d955e5db5778c499dd3e73e3dd0a269ad8cc4b36b4"
     },
     {
       "path": "web/development-center/visual-prototype.css",

@@ -21,6 +21,14 @@ export function normalizeSphereScene(raw){
   if(!Number.isFinite(centerYaw)||Math.abs(centerYaw)>180||!Number.isFinite(centerPitch)||Math.abs(centerPitch)>90)throw Error('原始前向方位無效：'+raw.id);
   return {...raw,width,height,coverage:FULL_COVERAGE,viewFov,yawRange:REQUIRED_YAW,pitchRange:REQUIRED_PITCH,centerYaw,centerPitch};
 }
+// Formal full-viewport camera: equal focal length on both axes, independent
+// of the catalog's square reference image. The 145° long-axis ceiling avoids
+// extreme perspective at short/wide (or tall/narrow) device ratios.
+export function sphereViewport(scene,width,height,{longAxisLimit=145}={}){
+  const aspect=Math.max(1,width)/Math.max(1,height),base=Math.tan(scene.viewFov.horizontal*RAD/2);
+  const ratio=Math.max(aspect,1/aspect),short=Math.min(base,Math.tan(longAxisLimit*RAD/2)/ratio);
+  return {...scene,viewFov:{horizontal:2*Math.atan(short*Math.max(aspect,1))*DEG,vertical:2*Math.atan(short*Math.max(1/aspect,1))*DEG}};
+}
 export function boundSpherePose(scene,pose={}){const yaw=Number(pose.yaw)||0,pitch=Number(pose.pitch)||0;return {yaw:clamp(yaw,...scene.yawRange),pitch:clamp(pitch,...scene.pitchRange)}}
 export function moveSpherePose(scene,pose,dx,dy,w,h=w){return boundSpherePose(scene,{yaw:pose.yaw-dx/Math.max(w,1)*scene.viewFov.horizontal,pitch:pose.pitch+dy/Math.max(h,1)*scene.viewFov.vertical})}
 function rotate(x,y,z,yaw,pitch){
