@@ -1,0 +1,3002 @@
+{
+  "browser": "151.0.7922.34",
+  "baseline": "fde5b9f75b921c9b9ec91f7cbbd8a9fad5f773b9",
+  "method": "serial fresh contexts, same academy-02 entrance/world, 1.4s settle then 4s rAF idle and same long route moving 4s; same legal running quotas; movement via actual map door selection; local source baseline and final share exact assets",
+  "cases": [
+    {
+      "name": "desktop1280",
+      "variant": "final",
+      "viewport": [
+        1280,
+        900
+      ],
+      "errors": [],
+      "bootMs": 5586,
+      "idle": {
+        "samples": 170,
+        "p50": 16.699999999999818,
+        "p95": 50,
+        "longFrames": 5,
+        "positionBefore": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "positionAfter": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "pathBefore": 0,
+        "pathAfter": 0,
+        "canvas": [
+          1280,
+          900
+        ],
+        "css": [
+          1280,
+          900
+        ],
+        "cameraScale": 0.78,
+        "mapResources": {
+          "tiles": {
+            "total": 12,
+            "loaded": 12,
+            "pending": 0,
+            "decodedBytes": 12582912,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 1,
+            "loaded": 1,
+            "pending": 0,
+            "decodedBytes": 65536,
+            "errors": []
+          }
+        },
+        "audio": {
+          "state": "not-created",
+          "contextCreates": 0,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 0,
+          "cacheEntries": 0,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "meterBefore": [
+          86,
+          8,
+          274.34375,
+          49
+        ],
+        "meterAfter": [
+          86,
+          8,
+          274.34375,
+          49
+        ],
+        "track": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actionRail": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "temporary": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "temporaryVisible": false,
+        "actionRows": 0,
+        "mutations": {
+          "attribute": 16,
+          "childList": 8,
+          "characterData": 0
+        },
+        "canvasVisible": 1,
+        "overflow": [
+          0,
+          0
+        ],
+        "formalQuotas": {
+          "story": {
+            "points": 88,
+            "remainingMs": 296354
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 296354
+          }
+        },
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 255,
+          "LayoutObjects": 91,
+          "Nodes": 2926,
+          "JSHeapUsedSize": 37785568,
+          "JSHeapTotalSize": 60874752
+        }
+      },
+      "initialNetwork": {
+        "resources": [
+          {
+            "path": "/final/web/development-center/studio.css",
+            "transfer": 14721,
+            "body": 14421
+          },
+          {
+            "path": "/final/web/development-center/main-city.css",
+            "transfer": 26986,
+            "body": 26686
+          },
+          {
+            "path": "/final/web/development-center/study.css",
+            "transfer": 3642,
+            "body": 3342
+          },
+          {
+            "path": "/final/web/development-center/panorama-workshop.css",
+            "transfer": 6827,
+            "body": 6527
+          },
+          {
+            "path": "/final/src/exploration/workshop.css",
+            "transfer": 14056,
+            "body": 13756
+          },
+          {
+            "path": "/final/src/exploration/activity-view.css",
+            "transfer": 4834,
+            "body": 4534
+          },
+          {
+            "path": "/final/src/exploration/workshop.mjs",
+            "transfer": 76275,
+            "body": 75975
+          },
+          {
+            "path": "/final/src/player-state/service.mjs",
+            "transfer": 11227,
+            "body": 10927
+          },
+          {
+            "path": "/final/src/player-state/repository.mjs",
+            "transfer": 17557,
+            "body": 17257
+          },
+          {
+            "path": "/final/src/progression/economy.mjs",
+            "transfer": 2329,
+            "body": 2029
+          },
+          {
+            "path": "/final/src/exploration/world.mjs",
+            "transfer": 9418,
+            "body": 9118
+          },
+          {
+            "path": "/final/src/audio/shared-audio-manager.mjs",
+            "transfer": 8219,
+            "body": 7919
+          },
+          {
+            "path": "/final/web/development-center/chronicle-reader.css",
+            "transfer": 5006,
+            "body": 4706
+          },
+          {
+            "path": "/final/src/player-state/model.mjs",
+            "transfer": 14784,
+            "body": 14484
+          },
+          {
+            "path": "/final/src/immersive/player-copy.mjs",
+            "transfer": 1744,
+            "body": 1444
+          },
+          {
+            "path": "/final/src/immersive/frame.mjs",
+            "transfer": 13974,
+            "body": 13674
+          },
+          {
+            "path": "/final/src/immersive/quota.mjs",
+            "transfer": 6562,
+            "body": 6262
+          },
+          {
+            "path": "/final/src/immersive/formal-save-panel.mjs",
+            "transfer": 3530,
+            "body": 3230
+          },
+          {
+            "path": "/final/src/main-city/prototype.mjs",
+            "transfer": 35151,
+            "body": 34851
+          },
+          {
+            "path": "/final/src/exploration/world-selector.mjs",
+            "transfer": 1505,
+            "body": 1205
+          },
+          {
+            "path": "/final/src/exploration/scene-surface.mjs",
+            "transfer": 6460,
+            "body": 6160
+          },
+          {
+            "path": "/final/src/progression/study-planner.mjs",
+            "transfer": 12113,
+            "body": 11813
+          },
+          {
+            "path": "/final/src/progression/study-itinerary.mjs",
+            "transfer": 5320,
+            "body": 5020
+          },
+          {
+            "path": "/final/src/exploration/activity-view.mjs",
+            "transfer": 40132,
+            "body": 39832
+          },
+          {
+            "path": "/final/src/exploration/activities.mjs",
+            "transfer": 19136,
+            "body": 18836
+          },
+          {
+            "path": "/final/src/exploration/fixtures.mjs",
+            "transfer": 2192,
+            "body": 1892
+          },
+          {
+            "path": "/final/src/tasks/domain.mjs",
+            "transfer": 26567,
+            "body": 26267
+          },
+          {
+            "path": "/final/src/tasks/sample.mjs",
+            "transfer": 4350,
+            "body": 4050
+          },
+          {
+            "path": "/final/src/progression/acquisition.mjs",
+            "transfer": 7686,
+            "body": 7386
+          },
+          {
+            "path": "/final/src/contest/authority.mjs",
+            "transfer": 9750,
+            "body": 9450
+          },
+          {
+            "path": "/final/src/contest/live-authority.mjs",
+            "transfer": 2449,
+            "body": 2149
+          },
+          {
+            "path": "/final/src/progression/panel.mjs",
+            "transfer": 15695,
+            "body": 15395
+          },
+          {
+            "path": "/final/src/progression/immersive-role.mjs",
+            "transfer": 11627,
+            "body": 11327
+          },
+          {
+            "path": "/final/src/exploration/task-guidance.mjs",
+            "transfer": 16018,
+            "body": 15718
+          },
+          {
+            "path": "/final/src/main-city/maps.mjs",
+            "transfer": 3675,
+            "body": 3375
+          },
+          {
+            "path": "/final/src/main-city/movement.mjs",
+            "transfer": 12247,
+            "body": 11947
+          },
+          {
+            "path": "/final/src/academies/maps.mjs",
+            "transfer": 14348,
+            "body": 14048
+          },
+          {
+            "path": "/final/src/academies/points.mjs",
+            "transfer": 4209,
+            "body": 3909
+          },
+          {
+            "path": "/final/src/study/layouts.mjs",
+            "transfer": 18419,
+            "body": 18119
+          },
+          {
+            "path": "/final/src/player-state/activities.mjs",
+            "transfer": 9045,
+            "body": 8745
+          },
+          {
+            "path": "/final/src/shared/ab-contract.mjs",
+            "transfer": 3385,
+            "body": 3085
+          },
+          {
+            "path": "/final/src/player-state/time.mjs",
+            "transfer": 7277,
+            "body": 6977
+          },
+          {
+            "path": "/final/src/immersive/fullscreen.mjs",
+            "transfer": 2826,
+            "body": 2526
+          },
+          {
+            "path": "/final/src/audio/preferences.mjs",
+            "transfer": 2225,
+            "body": 1925
+          },
+          {
+            "path": "/final/src/main-city/visual-world.mjs",
+            "transfer": 6565,
+            "body": 6265
+          },
+          {
+            "path": "/final/src/main-city/characters.mjs",
+            "transfer": 3666,
+            "body": 3366
+          },
+          {
+            "path": "/final/src/main-city/sprite-bank.mjs",
+            "transfer": 2617,
+            "body": 2317
+          },
+          {
+            "path": "/final/src/main-city/environment.mjs",
+            "transfer": 20070,
+            "body": 19770
+          },
+          {
+            "path": "/final/src/main-city/ui.mjs",
+            "transfer": 39391,
+            "body": 39091
+          },
+          {
+            "path": "/final/src/progression/study-solver.mjs",
+            "transfer": 6484,
+            "body": 6184
+          },
+          {
+            "path": "/final/src/panorama/sphere-view.mjs",
+            "transfer": 4430,
+            "body": 4130
+          },
+          {
+            "path": "/final/src/progression/study-authority.mjs",
+            "transfer": 1179,
+            "body": 879
+          },
+          {
+            "path": "/final/src/contest/presentation.mjs",
+            "transfer": 10912,
+            "body": 10612
+          },
+          {
+            "path": "/final/src/study/workshop.mjs",
+            "transfer": 19663,
+            "body": 19363
+          },
+          {
+            "path": "/final/src/contest/scene.mjs",
+            "transfer": 31980,
+            "body": 31680
+          },
+          {
+            "path": "/final/src/contest/music.mjs",
+            "transfer": 1449,
+            "body": 1149
+          },
+          {
+            "path": "/final/src/contest/race.mjs",
+            "transfer": 4256,
+            "body": 3956
+          },
+          {
+            "path": "/final/src/interaction/quiz/batch1-quiz.mjs",
+            "transfer": 7697,
+            "body": 7397
+          },
+          {
+            "path": "/final/src/battle/presentation/renderer.mjs",
+            "transfer": 65828,
+            "body": 65528
+          },
+          {
+            "path": "/final/src/story/scene-view.mjs",
+            "transfer": 24005,
+            "body": 23705
+          },
+          {
+            "path": "/final/src/audio/audio-engine.mjs",
+            "transfer": 21196,
+            "body": 20896
+          },
+          {
+            "path": "/final/src/battle/presentation/fixtures.mjs",
+            "transfer": 405,
+            "body": 105
+          },
+          {
+            "path": "/final/src/battle/runtime/presentation-bridge.mjs",
+            "transfer": 18981,
+            "body": 18681
+          },
+          {
+            "path": "/final/src/main-city/chronicle-reader.mjs",
+            "transfer": 9593,
+            "body": 9293
+          },
+          {
+            "path": "/final/src/story/level-adapter.mjs",
+            "transfer": 13699,
+            "body": 13399
+          },
+          {
+            "path": "/final/src/interaction/shared/prototypes.mjs",
+            "transfer": 6789,
+            "body": 6489
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch1-grid.mjs",
+            "transfer": 38464,
+            "body": 38164
+          },
+          {
+            "path": "/final/src/interaction/shared/session.mjs",
+            "transfer": 8416,
+            "body": 8116
+          },
+          {
+            "path": "/final/src/battle/engine/official-battle.mjs",
+            "transfer": 1062,
+            "body": 762
+          },
+          {
+            "path": "/final/src/battle/engine/formal-stages.mjs",
+            "transfer": 8288,
+            "body": 7988
+          },
+          {
+            "path": "/final/src/battle/engine/model.mjs",
+            "transfer": 41786,
+            "body": 41486
+          },
+          {
+            "path": "/final/src/interaction/shared/external-config.mjs",
+            "transfer": 2584,
+            "body": 2284
+          },
+          {
+            "path": "/final/src/interaction/registry.mjs",
+            "transfer": 12073,
+            "body": 11773
+          },
+          {
+            "path": "/final/src/battle/engine/catalog.mjs",
+            "transfer": 19653,
+            "body": 19353
+          },
+          {
+            "path": "/final/src/academies/entrance-poses.mjs",
+            "transfer": 3237,
+            "body": 2937
+          },
+          {
+            "path": "/final/src/academies/map-33.mjs",
+            "transfer": 55183,
+            "body": 54883
+          },
+          {
+            "path": "/final/src/academies/map-32.mjs",
+            "transfer": 30877,
+            "body": 30577
+          },
+          {
+            "path": "/final/src/academies/map-39.mjs",
+            "transfer": 35847,
+            "body": 35547
+          },
+          {
+            "path": "/final/src/academies/map-40.mjs",
+            "transfer": 42133,
+            "body": 41833
+          },
+          {
+            "path": "/final/src/academies/map-25.mjs",
+            "transfer": 42807,
+            "body": 42507
+          },
+          {
+            "path": "/final/src/academies/map-24.mjs",
+            "transfer": 49761,
+            "body": 49461
+          },
+          {
+            "path": "/final/src/academies/map-23.mjs",
+            "transfer": 51866,
+            "body": 51566
+          },
+          {
+            "path": "/final/src/academies/map-22.mjs",
+            "transfer": 51052,
+            "body": 50752
+          },
+          {
+            "path": "/final/src/academies/map-17.mjs",
+            "transfer": 33829,
+            "body": 33529
+          },
+          {
+            "path": "/final/src/academies/map-18.mjs",
+            "transfer": 50834,
+            "body": 50534
+          },
+          {
+            "path": "/final/src/academies/map-15.mjs",
+            "transfer": 34239,
+            "body": 33939
+          },
+          {
+            "path": "/final/src/academies/map-08.mjs",
+            "transfer": 32023,
+            "body": 31723
+          },
+          {
+            "path": "/final/src/academies/map-07.mjs",
+            "transfer": 35596,
+            "body": 35296
+          },
+          {
+            "path": "/final/src/academies/map-06.mjs",
+            "transfer": 43959,
+            "body": 43659
+          },
+          {
+            "path": "/final/src/academies/map-37.mjs",
+            "transfer": 45180,
+            "body": 44880
+          },
+          {
+            "path": "/final/src/academies/map-38.mjs",
+            "transfer": 39587,
+            "body": 39287
+          },
+          {
+            "path": "/final/src/academies/map-36.mjs",
+            "transfer": 43914,
+            "body": 43614
+          },
+          {
+            "path": "/final/src/academies/map-35.mjs",
+            "transfer": 39235,
+            "body": 38935
+          },
+          {
+            "path": "/final/src/academies/map-31.mjs",
+            "transfer": 31348,
+            "body": 31048
+          },
+          {
+            "path": "/final/src/academies/map-30.mjs",
+            "transfer": 27550,
+            "body": 27250
+          },
+          {
+            "path": "/final/src/academies/map-11.mjs",
+            "transfer": 38067,
+            "body": 37767
+          },
+          {
+            "path": "/final/src/academies/map-09.mjs",
+            "transfer": 54902,
+            "body": 54602
+          },
+          {
+            "path": "/final/src/academies/map-29.mjs",
+            "transfer": 30181,
+            "body": 29881
+          },
+          {
+            "path": "/final/src/academies/map-28.mjs",
+            "transfer": 46248,
+            "body": 45948
+          },
+          {
+            "path": "/final/src/academies/map-21.mjs",
+            "transfer": 31421,
+            "body": 31121
+          },
+          {
+            "path": "/final/src/academies/map-16.mjs",
+            "transfer": 29271,
+            "body": 28971
+          },
+          {
+            "path": "/final/src/academies/map-20.mjs",
+            "transfer": 40682,
+            "body": 40382
+          },
+          {
+            "path": "/final/src/academies/map-14.mjs",
+            "transfer": 32095,
+            "body": 31795
+          },
+          {
+            "path": "/final/src/academies/map-13.mjs",
+            "transfer": 28762,
+            "body": 28462
+          },
+          {
+            "path": "/final/src/academies/map-05.mjs",
+            "transfer": 30190,
+            "body": 29890
+          },
+          {
+            "path": "/final/src/academies/map-04.mjs",
+            "transfer": 29041,
+            "body": 28741
+          },
+          {
+            "path": "/final/src/academies/map-27.mjs",
+            "transfer": 24624,
+            "body": 24324
+          },
+          {
+            "path": "/final/src/academies/map-12.mjs",
+            "transfer": 23806,
+            "body": 23506
+          },
+          {
+            "path": "/final/src/academies/map-26.mjs",
+            "transfer": 22143,
+            "body": 21843
+          },
+          {
+            "path": "/final/src/academies/map-19.mjs",
+            "transfer": 35603,
+            "body": 35303
+          },
+          {
+            "path": "/final/src/academies/map-03.mjs",
+            "transfer": 34436,
+            "body": 34136
+          },
+          {
+            "path": "/final/src/academies/map-34.mjs",
+            "transfer": 54300,
+            "body": 54000
+          },
+          {
+            "path": "/final/src/academies/map-10.mjs",
+            "transfer": 59752,
+            "body": 59452
+          },
+          {
+            "path": "/final/src/academies/map-02.mjs",
+            "transfer": 34506,
+            "body": 34206
+          },
+          {
+            "path": "/final/src/main-city/visual-map-data.mjs",
+            "transfer": 91855,
+            "body": 91555
+          },
+          {
+            "path": "/final/src/main-city/fixture-pages.mjs",
+            "transfer": 6383,
+            "body": 6083
+          },
+          {
+            "path": "/final/src/main-city/appearance.mjs",
+            "transfer": 5334,
+            "body": 5034
+          },
+          {
+            "path": "/final/src/panorama/sphere.mjs",
+            "transfer": 5058,
+            "body": 4758
+          },
+          {
+            "path": "/final/src/panorama/warp-renderer.mjs",
+            "transfer": 7276,
+            "body": 6976
+          },
+          {
+            "path": "/final/src/study/session.mjs",
+            "transfer": 3753,
+            "body": 3453
+          },
+          {
+            "path": "/final/src/battle/presentation/motifs.mjs",
+            "transfer": 14538,
+            "body": 14238
+          },
+          {
+            "path": "/final/src/battle/presentation/actor-motion.mjs",
+            "transfer": 3523,
+            "body": 3223
+          },
+          {
+            "path": "/final/src/battle/presentation/atlas-runtime.mjs",
+            "transfer": 13350,
+            "body": 13050
+          },
+          {
+            "path": "/final/src/battle/presentation/impact-feedback.mjs",
+            "transfer": 6747,
+            "body": 6447
+          },
+          {
+            "path": "/final/src/battle/presentation/sprite-renderer.mjs",
+            "transfer": 15006,
+            "body": 14706
+          },
+          {
+            "path": "/final/src/battle/visual-procedural.mjs",
+            "transfer": 8427,
+            "body": 8127
+          },
+          {
+            "path": "/final/src/battle/visual-policy.generated.mjs",
+            "transfer": 4361,
+            "body": 4061
+          },
+          {
+            "path": "/final/src/battle/presentation/formal-mappings.generated.mjs",
+            "transfer": 319776,
+            "body": 319476
+          },
+          {
+            "path": "/final/src/battle/presentation/compiler.mjs",
+            "transfer": 16871,
+            "body": 16571
+          },
+          {
+            "path": "/final/src/audio/formal-event-audio.mjs",
+            "transfer": 9627,
+            "body": 9327
+          },
+          {
+            "path": "/final/src/interaction/shared/player-guides.mjs",
+            "transfer": 5393,
+            "body": 5093
+          },
+          {
+            "path": "/final/src/main-city/chronicle-page-curl.mjs",
+            "transfer": 19170,
+            "body": 18870
+          },
+          {
+            "path": "/final/src/interaction/shared/view.mjs",
+            "transfer": 2309,
+            "body": 2009
+          },
+          {
+            "path": "/final/src/battle/engine/battle-gate.mjs",
+            "transfer": 16610,
+            "body": 16310
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch1-realtime.mjs",
+            "transfer": 39721,
+            "body": 39421
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch1-flow.mjs",
+            "transfer": 52317,
+            "body": 52017
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch1-assembly.mjs",
+            "transfer": 83896,
+            "body": 83596
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch1-spatial.mjs",
+            "transfer": 60317,
+            "body": 60017
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch1r-stealth.mjs",
+            "transfer": 15778,
+            "body": 15478
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch1r-probe.mjs",
+            "transfer": 21127,
+            "body": 20827
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch2-b.mjs",
+            "transfer": 33227,
+            "body": 32927
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch1r-stack.mjs",
+            "transfer": 25377,
+            "body": 25077
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch2-a.mjs",
+            "transfer": 39014,
+            "body": 38714
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch3-a.mjs",
+            "transfer": 43128,
+            "body": 42828
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch2-c.mjs",
+            "transfer": 35357,
+            "body": 35057
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch3-d.mjs",
+            "transfer": 39707,
+            "body": 39407
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch4a-a.mjs",
+            "transfer": 37211,
+            "body": 36911
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch4a-b.mjs",
+            "transfer": 31551,
+            "body": 31251
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch3-c.mjs",
+            "transfer": 51340,
+            "body": 51040
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch3-b.mjs",
+            "transfer": 53404,
+            "body": 53104
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch4a-d.mjs",
+            "transfer": 23631,
+            "body": 23331
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch4a-c.mjs",
+            "transfer": 48732,
+            "body": 48432
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch4b-c.mjs",
+            "transfer": 31325,
+            "body": 31025
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch4b-d.mjs",
+            "transfer": 24853,
+            "body": 24553
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch4b-a.mjs",
+            "transfer": 27632,
+            "body": 27332
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch4b-b.mjs",
+            "transfer": 40599,
+            "body": 40299
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch5a-a.mjs",
+            "transfer": 18660,
+            "body": 18360
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch5a-d.mjs",
+            "transfer": 15627,
+            "body": 15327
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch5a-c.mjs",
+            "transfer": 21291,
+            "body": 20991
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch5a-b.mjs",
+            "transfer": 17667,
+            "body": 17367
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch5b-d.mjs",
+            "transfer": 17618,
+            "body": 17318
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch5b-c.mjs",
+            "transfer": 20868,
+            "body": 20568
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch5b-a.mjs",
+            "transfer": 35017,
+            "body": 34717
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch5b-b.mjs",
+            "transfer": 32199,
+            "body": 31899
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch6-d.mjs",
+            "transfer": 15027,
+            "body": 14727
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch6-c.mjs",
+            "transfer": 31897,
+            "body": 31597
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch6-a.mjs",
+            "transfer": 30129,
+            "body": 29829
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch7-b.mjs",
+            "transfer": 31571,
+            "body": 31271
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch7-d.mjs",
+            "transfer": 18120,
+            "body": 17820
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch6-b.mjs",
+            "transfer": 31663,
+            "body": 31363
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch7-a.mjs",
+            "transfer": 41156,
+            "body": 40856
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch7-c.mjs",
+            "transfer": 36264,
+            "body": 35964
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch8-a.mjs",
+            "transfer": 30140,
+            "body": 29840
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch8-b.mjs",
+            "transfer": 16186,
+            "body": 15886
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch8-d.mjs",
+            "transfer": 19258,
+            "body": 18958
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch8-c.mjs",
+            "transfer": 23907,
+            "body": 23607
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch9-d.mjs",
+            "transfer": 17167,
+            "body": 16867
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch9-c.mjs",
+            "transfer": 32716,
+            "body": 32416
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch9-b.mjs",
+            "transfer": 34906,
+            "body": 34606
+          },
+          {
+            "path": "/final/src/interaction/challenge/batch9-a.mjs",
+            "transfer": 33786,
+            "body": 33486
+          },
+          {
+            "path": "/final/src/battle/engine/geometry.mjs",
+            "transfer": 18747,
+            "body": 18447
+          },
+          {
+            "path": "/final/src/battle/engine/formal-stages.generated.mjs",
+            "transfer": 1442128,
+            "body": 1441828
+          },
+          {
+            "path": "/final/src/battle/engine/skills.mjs",
+            "transfer": 36618,
+            "body": 36318
+          },
+          {
+            "path": "/final/src/battle/engine/sha256.mjs",
+            "transfer": 3698,
+            "body": 3398
+          },
+          {
+            "path": "/final/src/battle/engine/enemy-debug-config.mjs",
+            "transfer": 2389,
+            "body": 2089
+          },
+          {
+            "path": "/final/src/battle/engine/items.mjs",
+            "transfer": 25617,
+            "body": 25317
+          },
+          {
+            "path": "/final/src/battle/engine/model-id.generated.mjs",
+            "transfer": 1644,
+            "body": 1344
+          },
+          {
+            "path": "/final/src/battle/engine/catalog.generated.mjs",
+            "transfer": 1057668,
+            "body": 1057368
+          },
+          {
+            "path": "/final/src/battle/presentation/candidate-geometry.mjs",
+            "transfer": 10956,
+            "body": 10656
+          },
+          {
+            "path": "/final/src/battle/presentation/design-01-20.mjs",
+            "transfer": 149426,
+            "body": 149126
+          },
+          {
+            "path": "/final/src/battle/presentation/all-profile-source.mjs",
+            "transfer": 684282,
+            "body": 683982
+          },
+          {
+            "path": "/final/src/battle/presentation/profiles.mjs",
+            "transfer": 15670,
+            "body": 15370
+          },
+          {
+            "path": "/final/src/battle/presentation/design-21-40.mjs",
+            "transfer": 156978,
+            "body": 156678
+          },
+          {
+            "path": "/final/src/audio/formal-audio-map.generated.mjs",
+            "transfer": 189076,
+            "body": 188776
+          },
+          {
+            "path": "/final/src/interaction/shared/quality-view.mjs",
+            "transfer": 2152,
+            "body": 1852
+          },
+          {
+            "path": "/final/src/interaction/challenge/external-config-late.mjs",
+            "transfer": 15807,
+            "body": 15507
+          },
+          {
+            "path": "/final/src/battle/engine/skills-21-40.mjs",
+            "transfer": 16857,
+            "body": 16557
+          },
+          {
+            "path": "/final/src/battle/presentation/profile-data.mjs",
+            "transfer": 49759,
+            "body": 49459
+          },
+          {
+            "path": "/final/src/battle/engine/roster-codec.mjs",
+            "transfer": 1738,
+            "body": 1438
+          },
+          {
+            "path": "/final/src/immersive/frame.css",
+            "transfer": 23505,
+            "body": 23205
+          },
+          {
+            "path": "/final/src/immersive/quota.css",
+            "transfer": 2464,
+            "body": 2164
+          },
+          {
+            "path": "/final/src/interaction/catalogue.json",
+            "transfer": 534710,
+            "body": 534410
+          },
+          {
+            "path": "/final/assets/backgrounds/scene-index.json",
+            "transfer": 136426,
+            "body": 136126
+          },
+          {
+            "path": "/final/assets/characters/npc-index.json",
+            "transfer": 53649,
+            "body": 53349
+          },
+          {
+            "path": "/final/src/exploration/scene-surface.css",
+            "transfer": 3874,
+            "body": 3574
+          },
+          {
+            "path": "/final/src/contest/immersive.css",
+            "transfer": 6349,
+            "body": 6049
+          },
+          {
+            "path": "/final/src/study/immersive.css",
+            "transfer": 5080,
+            "body": 4780
+          },
+          {
+            "path": "/final/src/academies/points/01.json",
+            "transfer": 37521,
+            "body": 37221
+          },
+          {
+            "path": "/final/src/academies/points/02.json",
+            "transfer": 37879,
+            "body": 37579
+          },
+          {
+            "path": "/final/src/progression/immersive-role.css",
+            "transfer": 4652,
+            "body": 4352
+          },
+          {
+            "path": "/final/assets/music/music-index.json",
+            "transfer": 15025,
+            "body": 14725
+          },
+          {
+            "path": "/final/src/main-city/task-markers.css",
+            "transfer": 3166,
+            "body": 2866
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-0-1.webp",
+            "transfer": 89384,
+            "body": 89084
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-1-1.webp",
+            "transfer": 89052,
+            "body": 88752
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-2-1.webp",
+            "transfer": 63932,
+            "body": 63632
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-3-1.webp",
+            "transfer": 89028,
+            "body": 88728
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-0-2.webp",
+            "transfer": 81440,
+            "body": 81140
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-1-2.webp",
+            "transfer": 69668,
+            "body": 69368
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-2-2.webp",
+            "transfer": 59254,
+            "body": 58954
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-3-2.webp",
+            "transfer": 82348,
+            "body": 82048
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-0-3.webp",
+            "transfer": 94220,
+            "body": 93920
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-1-3.webp",
+            "transfer": 89502,
+            "body": 89202
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-2-3.webp",
+            "transfer": 78040,
+            "body": 77740
+          },
+          {
+            "path": "/final/assets/academies/02/maps/academy-02-formal-3-3.webp",
+            "transfer": 69678,
+            "body": 69378
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-down-0.webp",
+            "transfer": 5794,
+            "body": 5494
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-down-1.webp",
+            "transfer": 5692,
+            "body": 5392
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-down-2.webp",
+            "transfer": 5424,
+            "body": 5124
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-down-3.webp",
+            "transfer": 5688,
+            "body": 5388
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-up-0.webp",
+            "transfer": 5564,
+            "body": 5264
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-up-1.webp",
+            "transfer": 5588,
+            "body": 5288
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-up-2.webp",
+            "transfer": 5044,
+            "body": 4744
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-up-3.webp",
+            "transfer": 5372,
+            "body": 5072
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-left-0.webp",
+            "transfer": 4908,
+            "body": 4608
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-left-1.webp",
+            "transfer": 6658,
+            "body": 6358
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-left-2.webp",
+            "transfer": 5088,
+            "body": 4788
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-left-3.webp",
+            "transfer": 6576,
+            "body": 6276
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-right-0.webp",
+            "transfer": 5042,
+            "body": 4742
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-right-1.webp",
+            "transfer": 6530,
+            "body": 6230
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-right-2.webp",
+            "transfer": 4892,
+            "body": 4592
+          },
+          {
+            "path": "/final/assets/main-city/characters/male-right-3.webp",
+            "transfer": 6526,
+            "body": 6226
+          },
+          {
+            "path": "/final/assets/main-city/characters/female-down-0.webp",
+            "transfer": 6140,
+            "body": 5840
+          }
+        ],
+        "requests": 241,
+        "transferBytes": 10343799,
+        "bodyBytes": 10271499,
+        "pano": [],
+        "studyFrames": 0,
+        "workers": 0,
+        "images": 29
+      },
+      "moving": {
+        "samples": 122,
+        "p50": 33.29999999999927,
+        "p95": 83.30000000000109,
+        "longFrames": 12,
+        "positionBefore": {
+          "x": 1584.701042983928,
+          "y": 1819.6419954457833
+        },
+        "positionAfter": {
+          "x": 1258.557826464199,
+          "y": 1218.4453923165204
+        },
+        "pathBefore": 4,
+        "pathAfter": 4,
+        "canvas": [
+          1280,
+          900
+        ],
+        "css": [
+          1280,
+          900
+        ],
+        "cameraScale": 0.78,
+        "mapResources": {
+          "tiles": {
+            "total": 12,
+            "loaded": 12,
+            "pending": 0,
+            "decodedBytes": 12582912,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 1,
+            "loaded": 1,
+            "pending": 0,
+            "decodedBytes": 65536,
+            "errors": []
+          }
+        },
+        "audio": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "meterBefore": [
+          86,
+          8,
+          274.34375,
+          49
+        ],
+        "meterAfter": [
+          86,
+          8,
+          274.34375,
+          49
+        ],
+        "track": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actionRail": [
+          1124,
+          61,
+          148,
+          50
+        ],
+        "temporary": [
+          1124,
+          61,
+          148,
+          50
+        ],
+        "temporaryVisible": true,
+        "actionRows": 1,
+        "mutations": {
+          "attribute": 22,
+          "childList": 10,
+          "characterData": 0
+        },
+        "canvasVisible": 1,
+        "overflow": [
+          0,
+          0
+        ],
+        "formalQuotas": {
+          "story": {
+            "points": 88,
+            "remainingMs": 284993
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 284993
+          }
+        },
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 291,
+          "LayoutObjects": 195,
+          "Nodes": 3083,
+          "JSHeapUsedSize": 43323644,
+          "JSHeapTotalSize": 65388544
+        }
+      },
+      "disposed": {
+        "audio": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 0,
+          "owners": [],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "frames": 0,
+        "canvas": 0,
+        "dbs": 0,
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 328,
+          "LayoutObjects": 196,
+          "Nodes": 3229,
+          "JSHeapUsedSize": 30745792,
+          "JSHeapTotalSize": 65388544
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "desktop1280",
+      "variant": "base",
+      "viewport": [
+        1280,
+        900
+      ],
+      "errors": [],
+      "bootMs": 2952,
+      "idle": {
+        "samples": 122,
+        "p50": 33.29999999999927,
+        "p95": 50.100000000000364,
+        "longFrames": 7,
+        "positionBefore": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "positionAfter": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "pathBefore": 0,
+        "pathAfter": 0,
+        "canvas": [
+          1280,
+          900
+        ],
+        "css": [
+          1280,
+          900
+        ],
+        "cameraScale": 0.78,
+        "mapResources": {
+          "tiles": {
+            "total": 12,
+            "loaded": 12,
+            "pending": 0,
+            "decodedBytes": 12582912,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 1,
+            "loaded": 1,
+            "pending": 0,
+            "decodedBytes": 65536,
+            "errors": []
+          }
+        },
+        "audio": {
+          "state": "not-created",
+          "contextCreates": 0,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 0,
+          "cacheEntries": 0,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "meterBefore": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "meterAfter": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "track": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actionRail": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "temporary": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "temporaryVisible": false,
+        "actionRows": 0,
+        "mutations": {
+          "attribute": 16,
+          "childList": 8,
+          "characterData": 0
+        },
+        "canvasVisible": 1,
+        "overflow": [
+          0,
+          0
+        ],
+        "formalQuotas": {
+          "story": {
+            "points": 88,
+            "remainingMs": 298386
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 298386
+          }
+        },
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 255,
+          "LayoutObjects": 89,
+          "Nodes": 2920,
+          "JSHeapUsedSize": 36825448,
+          "JSHeapTotalSize": 59564032
+        }
+      },
+      "initialNetwork": {
+        "resources": [
+          {
+            "path": "/base/web/development-center/studio.css",
+            "transfer": 14721,
+            "body": 14421
+          },
+          {
+            "path": "/base/web/development-center/main-city.css",
+            "transfer": 26986,
+            "body": 26686
+          },
+          {
+            "path": "/base/web/development-center/study.css",
+            "transfer": 3642,
+            "body": 3342
+          },
+          {
+            "path": "/base/web/development-center/panorama-workshop.css",
+            "transfer": 6827,
+            "body": 6527
+          },
+          {
+            "path": "/base/src/exploration/workshop.css",
+            "transfer": 11151,
+            "body": 10851
+          },
+          {
+            "path": "/base/src/exploration/activity-view.css",
+            "transfer": 4834,
+            "body": 4534
+          },
+          {
+            "path": "/base/src/exploration/workshop.mjs",
+            "transfer": 71809,
+            "body": 71509
+          },
+          {
+            "path": "/base/src/player-state/service.mjs",
+            "transfer": 11227,
+            "body": 10927
+          },
+          {
+            "path": "/base/src/progression/economy.mjs",
+            "transfer": 2329,
+            "body": 2029
+          },
+          {
+            "path": "/base/src/player-state/repository.mjs",
+            "transfer": 17557,
+            "body": 17257
+          },
+          {
+            "path": "/base/src/exploration/world.mjs",
+            "transfer": 9418,
+            "body": 9118
+          },
+          {
+            "path": "/base/src/audio/shared-audio-manager.mjs",
+            "transfer": 8219,
+            "body": 7919
+          },
+          {
+            "path": "/base/web/development-center/chronicle-reader.css",
+            "transfer": 5006,
+            "body": 4706
+          },
+          {
+            "path": "/base/src/player-state/model.mjs",
+            "transfer": 14784,
+            "body": 14484
+          },
+          {
+            "path": "/base/src/player-state/time.mjs",
+            "transfer": 7277,
+            "body": 6977
+          },
+          {
+            "path": "/base/src/player-state/activities.mjs",
+            "transfer": 9045,
+            "body": 8745
+          },
+          {
+            "path": "/base/src/shared/ab-contract.mjs",
+            "transfer": 3385,
+            "body": 3085
+          },
+          {
+            "path": "/base/src/main-city/maps.mjs",
+            "transfer": 3675,
+            "body": 3375
+          },
+          {
+            "path": "/base/src/main-city/movement.mjs",
+            "transfer": 12247,
+            "body": 11947
+          },
+          {
+            "path": "/base/src/academies/points.mjs",
+            "transfer": 4209,
+            "body": 3909
+          },
+          {
+            "path": "/base/src/academies/maps.mjs",
+            "transfer": 14348,
+            "body": 14048
+          },
+          {
+            "path": "/base/src/study/layouts.mjs",
+            "transfer": 18419,
+            "body": 18119
+          },
+          {
+            "path": "/base/src/exploration/fixtures.mjs",
+            "transfer": 2192,
+            "body": 1892
+          },
+          {
+            "path": "/base/src/immersive/player-copy.mjs",
+            "transfer": 1744,
+            "body": 1444
+          },
+          {
+            "path": "/base/src/immersive/frame.mjs",
+            "transfer": 14370,
+            "body": 14070
+          },
+          {
+            "path": "/base/src/immersive/formal-save-panel.mjs",
+            "transfer": 3530,
+            "body": 3230
+          },
+          {
+            "path": "/base/src/main-city/prototype.mjs",
+            "transfer": 34847,
+            "body": 34547
+          },
+          {
+            "path": "/base/src/immersive/quota.mjs",
+            "transfer": 6562,
+            "body": 6262
+          },
+          {
+            "path": "/base/src/exploration/world-selector.mjs",
+            "transfer": 1505,
+            "body": 1205
+          },
+          {
+            "path": "/base/src/exploration/scene-surface.mjs",
+            "transfer": 6460,
+            "body": 6160
+          },
+          {
+            "path": "/base/src/progression/study-planner.mjs",
+            "transfer": 11856,
+            "body": 11556
+          },
+          {
+            "path": "/base/src/exploration/activities.mjs",
+            "transfer": 19136,
+            "body": 18836
+          },
+          {
+            "path": "/base/src/progression/study-itinerary.mjs",
+            "transfer": 5320,
+            "body": 5020
+          },
+          {
+            "path": "/base/src/tasks/domain.mjs",
+            "transfer": 26567,
+            "body": 26267
+          },
+          {
+            "path": "/base/src/exploration/activity-view.mjs",
+            "transfer": 38656,
+            "body": 38356
+          },
+          {
+            "path": "/base/src/progression/acquisition.mjs",
+            "transfer": 7686,
+            "body": 7386
+          },
+          {
+            "path": "/base/src/contest/authority.mjs",
+            "transfer": 9750,
+            "body": 9450
+          },
+          {
+            "path": "/base/src/tasks/sample.mjs",
+            "transfer": 4350,
+            "body": 4050
+          },
+          {
+            "path": "/base/src/contest/live-authority.mjs",
+            "transfer": 2449,
+            "body": 2149
+          },
+          {
+            "path": "/base/src/progression/panel.mjs",
+            "transfer": 15695,
+            "body": 15395
+          },
+          {
+            "path": "/base/src/exploration/task-guidance.mjs",
+            "transfer": 16018,
+            "body": 15718
+          },
+          {
+            "path": "/base/src/progression/immersive-role.mjs",
+            "transfer": 11627,
+            "body": 11327
+          },
+          {
+            "path": "/base/src/academies/entrance-poses.mjs",
+            "transfer": 3237,
+            "body": 2937
+          },
+          {
+            "path": "/base/src/academies/map-33.mjs",
+            "transfer": 55183,
+            "body": 54883
+          },
+          {
+            "path": "/base/src/academies/map-40.mjs",
+            "transfer": 42133,
+            "body": 41833
+          },
+          {
+            "path": "/base/src/academies/map-39.mjs",
+            "transfer": 35847,
+            "body": 35547
+          },
+          {
+            "path": "/base/src/academies/map-32.mjs",
+            "transfer": 30877,
+            "body": 30577
+          },
+          {
+            "path": "/base/src/academies/map-25.mjs",
+            "transfer": 42807,
+            "body": 42507
+          },
+          {
+            "path": "/base/src/academies/map-24.mjs",
+            "transfer": 49761,
+            "body": 49461
+          },
+          {
+            "path": "/base/src/academies/map-23.mjs",
+            "transfer": 51866,
+            "body": 51566
+          },
+          {
+            "path": "/base/src/academies/map-22.mjs",
+            "transfer": 51052,
+            "body": 50752
+          },
+          {
+            "path": "/base/src/academies/map-18.mjs",
+            "transfer": 50834,
+            "body": 50534
+          },
+          {
+            "path": "/base/src/academies/map-17.mjs",
+            "transfer": 33829,
+            "body": 33529
+          },
+          {
+            "path": "/base/src/academies/map-15.mjs",
+            "transfer": 34239,
+            "body": 33939
+          },
+          {
+            "path": "/base/src/academies/map-08.mjs",
+            "transfer": 32023,
+            "body": 31723
+          },
+          {
+            "path": "/base/src/academies/map-07.mjs",
+            "transfer": 35596,
+            "body": 35296
+          },
+          {
+            "path": "/base/src/academies/map-06.mjs",
+            "transfer": 43959,
+            "body": 43659
+          },
+          {
+            "path": "/base/src/academies/map-37.mjs",
+            "transfer": 45180,
+            "body": 44880
+          },
+          {
+            "path": "/base/src/academies/map-38.mjs",
+            "transfer": 39587,
+            "body": 39287
+          },
+          {
+            "path": "/base/src/academies/map-35.mjs",
+            "transfer": 39235,
+            "body": 38935
+          },
+          {
+            "path": "/base/src/academies/map-36.mjs",
+            "transfer": 43914,
+            "body": 43614
+          },
+          {
+            "path": "/base/src/academies/map-31.mjs",
+            "transfer": 31348,
+            "body": 31048
+          },
+          {
+            "path": "/base/src/academies/map-30.mjs",
+            "transfer": 27550,
+            "body": 27250
+          },
+          {
+            "path": "/base/src/academies/map-11.mjs",
+            "transfer": 38067,
+            "body": 37767
+          },
+          {
+            "path": "/base/src/academies/map-09.mjs",
+            "transfer": 54902,
+            "body": 54602
+          },
+          {
+            "path": "/base/src/academies/map-29.mjs",
+            "transfer": 30181,
+            "body": 29881
+          },
+          {
+            "path": "/base/src/academies/map-28.mjs",
+            "transfer": 46248,
+            "body": 45948
+          },
+          {
+            "path": "/base/src/academies/map-21.mjs",
+            "transfer": 31421,
+            "body": 31121
+          },
+          {
+            "path": "/base/src/academies/map-16.mjs",
+            "transfer": 29271,
+            "body": 28971
+          },
+          {
+            "path": "/base/src/academies/map-14.mjs",
+            "transfer": 32095,
+            "body": 31795
+          },
+          {
+            "path": "/base/src/academies/map-13.mjs",
+            "transfer": 28762,
+            "body": 28462
+          },
+          {
+            "path": "/base/src/academies/map-20.mjs",
+            "transfer": 40682,
+            "body": 40382
+          },
+          {
+            "path": "/base/src/academies/map-05.mjs",
+            "transfer": 30190,
+            "body": 29890
+          },
+          {
+            "path": "/base/src/academies/map-04.mjs",
+            "transfer": 29041,
+            "body": 28741
+          },
+          {
+            "path": "/base/src/academies/map-27.mjs",
+            "transfer": 24624,
+            "body": 24324
+          },
+          {
+            "path": "/base/src/academies/map-12.mjs",
+            "transfer": 23806,
+            "body": 23506
+          },
+          {
+            "path": "/base/src/academies/map-26.mjs",
+            "transfer": 22143,
+            "body": 21843
+          },
+          {
+            "path": "/base/src/academies/map-03.mjs",
+            "transfer": 34436,
+            "body": 34136
+          },
+          {
+            "path": "/base/src/academies/map-19.mjs",
+            "transfer": 35603,
+            "body": 35303
+          },
+          {
+            "path": "/base/src/academies/map-34.mjs",
+            "transfer": 54300,
+            "body": 54000
+          },
+          {
+            "path": "/base/src/academies/map-02.mjs",
+            "transfer": 34506,
+            "body": 34206
+          },
+          {
+            "path": "/base/src/academies/map-10.mjs",
+            "transfer": 59752,
+            "body": 59452
+          },
+          {
+            "path": "/base/src/audio/preferences.mjs",
+            "transfer": 2225,
+            "body": 1925
+          },
+          {
+            "path": "/base/src/panorama/sphere-view.mjs",
+            "transfer": 4430,
+            "body": 4130
+          },
+          {
+            "path": "/base/src/main-city/environment.mjs",
+            "transfer": 20070,
+            "body": 19770
+          },
+          {
+            "path": "/base/src/main-city/sprite-bank.mjs",
+            "transfer": 2617,
+            "body": 2317
+          },
+          {
+            "path": "/base/src/main-city/visual-world.mjs",
+            "transfer": 6565,
+            "body": 6265
+          },
+          {
+            "path": "/base/src/main-city/characters.mjs",
+            "transfer": 3666,
+            "body": 3366
+          },
+          {
+            "path": "/base/src/main-city/ui.mjs",
+            "transfer": 39391,
+            "body": 39091
+          },
+          {
+            "path": "/base/src/interaction/quiz/batch1-quiz.mjs",
+            "transfer": 7697,
+            "body": 7397
+          },
+          {
+            "path": "/base/src/interaction/shared/prototypes.mjs",
+            "transfer": 6789,
+            "body": 6489
+          },
+          {
+            "path": "/base/src/interaction/shared/session.mjs",
+            "transfer": 8416,
+            "body": 8116
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch1-grid.mjs",
+            "transfer": 38464,
+            "body": 38164
+          },
+          {
+            "path": "/base/src/battle/engine/official-battle.mjs",
+            "transfer": 1062,
+            "body": 762
+          },
+          {
+            "path": "/base/src/battle/engine/formal-stages.mjs",
+            "transfer": 8288,
+            "body": 7988
+          },
+          {
+            "path": "/base/src/battle/engine/model.mjs",
+            "transfer": 41786,
+            "body": 41486
+          },
+          {
+            "path": "/base/src/progression/study-authority.mjs",
+            "transfer": 1179,
+            "body": 879
+          },
+          {
+            "path": "/base/src/progression/study-solver.mjs",
+            "transfer": 6484,
+            "body": 6184
+          },
+          {
+            "path": "/base/src/interaction/shared/external-config.mjs",
+            "transfer": 2584,
+            "body": 2284
+          },
+          {
+            "path": "/base/src/battle/engine/catalog.mjs",
+            "transfer": 19653,
+            "body": 19353
+          },
+          {
+            "path": "/base/src/interaction/registry.mjs",
+            "transfer": 12073,
+            "body": 11773
+          },
+          {
+            "path": "/base/src/contest/scene.mjs",
+            "transfer": 31980,
+            "body": 31680
+          },
+          {
+            "path": "/base/src/contest/presentation.mjs",
+            "transfer": 10912,
+            "body": 10612
+          },
+          {
+            "path": "/base/src/study/workshop.mjs",
+            "transfer": 19345,
+            "body": 19045
+          },
+          {
+            "path": "/base/src/contest/race.mjs",
+            "transfer": 4256,
+            "body": 3956
+          },
+          {
+            "path": "/base/src/audio/audio-engine.mjs",
+            "transfer": 21196,
+            "body": 20896
+          },
+          {
+            "path": "/base/src/contest/music.mjs",
+            "transfer": 1449,
+            "body": 1149
+          },
+          {
+            "path": "/base/src/story/level-adapter.mjs",
+            "transfer": 13699,
+            "body": 13399
+          },
+          {
+            "path": "/base/src/main-city/chronicle-reader.mjs",
+            "transfer": 9593,
+            "body": 9293
+          },
+          {
+            "path": "/base/src/story/scene-view.mjs",
+            "transfer": 21450,
+            "body": 21150
+          },
+          {
+            "path": "/base/src/battle/presentation/renderer.mjs",
+            "transfer": 65828,
+            "body": 65528
+          },
+          {
+            "path": "/base/src/battle/presentation/fixtures.mjs",
+            "transfer": 405,
+            "body": 105
+          },
+          {
+            "path": "/base/src/battle/runtime/presentation-bridge.mjs",
+            "transfer": 18981,
+            "body": 18681
+          },
+          {
+            "path": "/base/src/panorama/sphere.mjs",
+            "transfer": 5058,
+            "body": 4758
+          },
+          {
+            "path": "/base/src/panorama/warp-renderer.mjs",
+            "transfer": 7276,
+            "body": 6976
+          },
+          {
+            "path": "/base/src/main-city/visual-map-data.mjs",
+            "transfer": 91855,
+            "body": 91555
+          },
+          {
+            "path": "/base/src/main-city/fixture-pages.mjs",
+            "transfer": 6383,
+            "body": 6083
+          },
+          {
+            "path": "/base/src/main-city/appearance.mjs",
+            "transfer": 5334,
+            "body": 5034
+          },
+          {
+            "path": "/base/src/battle/engine/formal-stages.generated.mjs",
+            "transfer": 1442128,
+            "body": 1441828
+          },
+          {
+            "path": "/base/src/battle/engine/geometry.mjs",
+            "transfer": 18747,
+            "body": 18447
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch1-realtime.mjs",
+            "transfer": 39721,
+            "body": 39421
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch1-flow.mjs",
+            "transfer": 52317,
+            "body": 52017
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch1-assembly.mjs",
+            "transfer": 83896,
+            "body": 83596
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch1-spatial.mjs",
+            "transfer": 60317,
+            "body": 60017
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch1r-stealth.mjs",
+            "transfer": 15778,
+            "body": 15478
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch1r-stack.mjs",
+            "transfer": 25377,
+            "body": 25077
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch1r-probe.mjs",
+            "transfer": 21127,
+            "body": 20827
+          },
+          {
+            "path": "/base/src/interaction/shared/player-guides.mjs",
+            "transfer": 5393,
+            "body": 5093
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch2-b.mjs",
+            "transfer": 33227,
+            "body": 32927
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch2-c.mjs",
+            "transfer": 35357,
+            "body": 35057
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch2-a.mjs",
+            "transfer": 39014,
+            "body": 38714
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch3-d.mjs",
+            "transfer": 39707,
+            "body": 39407
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch3-a.mjs",
+            "transfer": 43128,
+            "body": 42828
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch3-c.mjs",
+            "transfer": 51340,
+            "body": 51040
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch3-b.mjs",
+            "transfer": 53404,
+            "body": 53104
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch4a-b.mjs",
+            "transfer": 31551,
+            "body": 31251
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch4a-c.mjs",
+            "transfer": 48732,
+            "body": 48432
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch4b-c.mjs",
+            "transfer": 31325,
+            "body": 31025
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch4a-a.mjs",
+            "transfer": 37211,
+            "body": 36911
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch4a-d.mjs",
+            "transfer": 23631,
+            "body": 23331
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch4b-a.mjs",
+            "transfer": 27632,
+            "body": 27332
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch4b-d.mjs",
+            "transfer": 24853,
+            "body": 24553
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch5a-a.mjs",
+            "transfer": 18660,
+            "body": 18360
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch4b-b.mjs",
+            "transfer": 40599,
+            "body": 40299
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch5a-c.mjs",
+            "transfer": 21291,
+            "body": 20991
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch5a-d.mjs",
+            "transfer": 15627,
+            "body": 15327
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch5a-b.mjs",
+            "transfer": 17667,
+            "body": 17367
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch5b-d.mjs",
+            "transfer": 17618,
+            "body": 17318
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch5b-c.mjs",
+            "transfer": 20868,
+            "body": 20568
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch5b-a.mjs",
+            "transfer": 35017,
+            "body": 34717
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch5b-b.mjs",
+            "transfer": 32199,
+            "body": 31899
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch6-d.mjs",
+            "transfer": 15027,
+            "body": 14727
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch6-a.mjs",
+            "transfer": 30129,
+            "body": 29829
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch6-b.mjs",
+            "transfer": 31663,
+            "body": 31363
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch6-c.mjs",
+            "transfer": 31897,
+            "body": 31597
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch7-d.mjs",
+            "transfer": 18120,
+            "body": 17820
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch7-c.mjs",
+            "transfer": 36264,
+            "body": 35964
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch7-a.mjs",
+            "transfer": 41156,
+            "body": 40856
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch7-b.mjs",
+            "transfer": 31571,
+            "body": 31271
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch8-b.mjs",
+            "transfer": 16186,
+            "body": 15886
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch8-a.mjs",
+            "transfer": 30140,
+            "body": 29840
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch8-d.mjs",
+            "transfer": 19258,
+            "body": 18958
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch8-c.mjs",
+            "transfer": 23907,
+            "body": 23607
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch9-d.mjs",
+            "transfer": 17167,
+            "body": 16867
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch9-a.mjs",
+            "transfer": 33786,
+            "body": 33486
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch9-c.mjs",
+            "transfer": 32716,
+            "body": 32416
+          },
+          {
+            "path": "/base/src/interaction/challenge/batch9-b.mjs",
+            "transfer": 34906,
+            "body": 34606
+          },
+          {
+            "path": "/base/src/study/session.mjs",
+            "transfer": 3753,
+            "body": 3453
+          },
+          {
+            "path": "/base/src/battle/engine/sha256.mjs",
+            "transfer": 3698,
+            "body": 3398
+          },
+          {
+            "path": "/base/src/battle/engine/battle-gate.mjs",
+            "transfer": 16610,
+            "body": 16310
+          },
+          {
+            "path": "/base/src/battle/engine/skills.mjs",
+            "transfer": 36618,
+            "body": 36318
+          },
+          {
+            "path": "/base/src/battle/engine/items.mjs",
+            "transfer": 25617,
+            "body": 25317
+          },
+          {
+            "path": "/base/src/battle/engine/enemy-debug-config.mjs",
+            "transfer": 2389,
+            "body": 2089
+          },
+          {
+            "path": "/base/src/audio/formal-event-audio.mjs",
+            "transfer": 9627,
+            "body": 9327
+          },
+          {
+            "path": "/base/src/battle/engine/model-id.generated.mjs",
+            "transfer": 1644,
+            "body": 1344
+          },
+          {
+            "path": "/base/src/battle/engine/catalog.generated.mjs",
+            "transfer": 1057668,
+            "body": 1057368
+          },
+          {
+            "path": "/base/src/interaction/shared/view.mjs",
+            "transfer": 2309,
+            "body": 2009
+          },
+          {
+            "path": "/base/src/main-city/chronicle-page-curl.mjs",
+            "transfer": 19170,
+            "body": 18870
+          },
+          {
+            "path": "/base/src/battle/presentation/motifs.mjs",
+            "transfer": 14538,
+            "body": 14238
+          },
+          {
+            "path": "/base/src/battle/presentation/actor-motion.mjs",
+            "transfer": 3523,
+            "body": 3223
+          },
+          {
+            "path": "/base/src/battle/presentation/impact-feedback.mjs",
+            "transfer": 6747,
+            "body": 6447
+          },
+          {
+            "path": "/base/src/battle/presentation/sprite-renderer.mjs",
+            "transfer": 15006,
+            "body": 14706
+          },
+          {
+            "path": "/base/src/battle/presentation/atlas-runtime.mjs",
+            "transfer": 13350,
+            "body": 13050
+          },
+          {
+            "path": "/base/src/battle/visual-procedural.mjs",
+            "transfer": 8427,
+            "body": 8127
+          },
+          {
+            "path": "/base/src/battle/visual-policy.generated.mjs",
+            "transfer": 4361,
+            "body": 4061
+          },
+          {
+            "path": "/base/src/battle/presentation/formal-mappings.generated.mjs",
+            "transfer": 319776,
+            "body": 319476
+          },
+          {
+            "path": "/base/src/battle/presentation/compiler.mjs",
+            "transfer": 16871,
+            "body": 16571
+          },
+          {
+            "path": "/base/src/interaction/shared/quality-view.mjs",
+            "transfer": 2152,
+            "body": 1852
+          },
+          {
+            "path": "/base/src/interaction/challenge/external-config-late.mjs",
+            "transfer": 15807,
+            "body": 15507
+          },
+          {
+            "path": "/base/src/battle/engine/skills-21-40.mjs",
+            "transfer": 16857,
+            "body": 16557
+          },
+          {
+            "path": "/base/src/audio/formal-audio-map.generated.mjs",
+            "transfer": 189076,
+            "body": 188776
+          },
+          {
+            "path": "/base/src/battle/presentation/candidate-geometry.mjs",
+            "transfer": 10956,
+            "body": 10656
+          },
+          {
+            "path": "/base/src/battle/presentation/all-profile-source.mjs",
+            "transfer": 684282,
+            "body": 683982
+          },
+          {
+            "path": "/base/src/battle/presentation/design-01-20.mjs",
+            "transfer": 149426,
+            "body": 149126
+          },
+          {
+            "path": "/base/src/battle/presentation/design-21-40.mjs",
+            "transfer": 156978,
+            "body": 156678
+          },
+          {
+            "path": "/base/src/battle/presentation/profiles.mjs",
+            "transfer": 15670,
+            "body": 15370
+          },
+          {
+            "path": "/base/src/battle/engine/roster-codec.mjs",
+            "transfer": 1738,
+            "body": 1438
+          },
+          {
+            "path": "/base/src/battle/presentation/profile-data.mjs",
+            "transfer": 49759,
+            "body": 49459
+          },
+          {
+            "path": "/base/src/immersive/frame.css",
+            "transfer": 17043,
+            "body": 16743
+          },
+          {
+            "path": "/base/src/immersive/quota.css",
+            "transfer": 2464,
+            "body": 2164
+          },
+          {
+            "path": "/base/src/interaction/catalogue.json",
+            "transfer": 131794,
+            "body": 131494
+          },
+          {
+            "path": "/base/assets/backgrounds/scene-index.json",
+            "transfer": 136426,
+            "body": 136126
+          },
+          {
+            "path": "/base/assets/characters/npc-index.json",
+            "transfer": 53649,
+            "body": 53349
+          },
+          {
+            "path": "/base/src/exploration/scene-surface.css",
+            "transfer": 3874,
+            "body": 3574
+          },
+          {
+            "path": "/base/src/academies/points/01.json",
+            "transfer": 37521,
+            "body": 37221
+          },
+          {
+            "path": "/base/src/academies/points/02.json",
+            "transfer": 37879,
+            "body": 37579
+          },
+          {
+            "path": "/base/src/progression/immersive-role.css",
+            "transfer": 4652,
+            "body": 4352
+          },
+          {
+            "path": "/base/assets/music/music-index.json",
+            "transfer": 15025,
+            "body": 14725
+          },
+          {
+            "path": "/base/src/main-city/task-markers.css",
+            "transfer": 3166,
+            "body": 2866
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-0-1.webp",
+            "transfer": 89384,
+            "body": 89084
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-1-1.webp",
+            "transfer": 89052,
+            "body": 88752
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-2-1.webp",
+            "transfer": 63932,
+            "body": 63632
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-3-1.webp",
+            "transfer": 89028,
+            "body": 88728
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-0-2.webp",
+            "transfer": 81440,
+            "body": 81140
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-1-2.webp",
+            "transfer": 69668,
+            "body": 69368
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-2-2.webp",
+            "transfer": 59254,
+            "body": 58954
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-3-2.webp",
+            "transfer": 82348,
+            "body": 82048
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-0-3.webp",
+            "transfer": 94220,
+            "body": 93920
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-1-3.webp",
+            "transfer": 89502,
+            "body": 89202
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-2-3.webp",
+            "transfer": 78040,
+            "body": 77740
+          },
+          {
+            "path": "/base/assets/academies/02/maps/academy-02-formal-3-3.webp",
+            "transfer": 69678,
+            "body": 69378
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-down-0.webp",
+            "transfer": 5794,
+            "body": 5494
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-down-1.webp",
+            "transfer": 5692,
+            "body": 5392
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-down-2.webp",
+            "transfer": 5424,
+            "body": 5124
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-down-3.webp",
+            "transfer": 5688,
+            "body": 5388
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-up-0.webp",
+            "transfer": 5564,
+            "body": 5264
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-up-1.webp",
+            "transfer": 5588,
+            "body": 5288
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-up-2.webp",
+            "transfer": 5044,
+            "body": 4744
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-up-3.webp",
+            "transfer": 5372,
+            "body": 5072
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-left-0.webp",
+            "transfer": 4908,
+            "body": 4608
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-left-1.webp",
+            "transfer": 6658,
+            "body": 6358
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-left-2.webp",
+            "transfer": 5088,
+            "body": 4788
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-left-3.webp",
+            "transfer": 6576,
+            "body": 6276
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-right-0.webp",
+            "transfer": 5042,
+            "body": 4742
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-right-1.webp",
+            "transfer": 6530,
+            "body": 6230
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-right-2.webp",
+            "transfer": 4892,
+            "body": 4592
+          },
+          {
+            "path": "/base/assets/main-city/characters/male-right-3.webp",
+            "transfer": 6526,
+            "body": 6226
+          },
+          {
+            "path": "/base/assets/main-city/characters/female-down-0.webp",
+            "transfer": 6140,
+            "body": 5840
+          }
+        ],
+        "requests": 238,
+        "transferBytes": 9908281,
+        "bodyBytes": 9836881,
+        "pano": [],
+        "studyFrames": 0,
+        "workers": 0,
+        "images": 29
+      },
+      "moving": {
+        "samples": 198,
+        "p50": 16.700000000000728,
+        "p95": 33.399999999999636,
+        "longFrames": 3,
+        "positionBefore": {
+          "x": 1564.6723921895586,
+          "y": 1782.7221509942315
+        },
+        "positionAfter": {
+          "x": 1217.0712557451163,
+          "y": 1141.971057949103
+        },
+        "pathBefore": 4,
+        "pathAfter": 4,
+        "canvas": [
+          1280,
+          900
+        ],
+        "css": [
+          1280,
+          900
+        ],
+        "cameraScale": 0.78,
+        "mapResources": {
+          "tiles": {
+            "total": 14,
+            "loaded": 14,
+            "pending": 0,
+            "decodedBytes": 14680064,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 1,
+            "loaded": 1,
+            "pending": 0,
+            "decodedBytes": 65536,
+            "errors": []
+          }
+        },
+        "audio": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "meterBefore": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "meterAfter": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "track": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actionRail": [
+          972,
+          82,
+          300,
+          54
+        ],
+        "temporary": [
+          972,
+          82,
+          300,
+          54
+        ],
+        "temporaryVisible": true,
+        "actionRows": 1,
+        "mutations": {
+          "attribute": 20,
+          "childList": 11,
+          "characterData": 0
+        },
+        "canvasVisible": 1,
+        "overflow": [
+          0,
+          0
+        ],
+        "formalQuotas": {
+          "story": {
+            "points": 88,
+            "remainingMs": 289409
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 289409
+          }
+        },
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 290,
+          "LayoutObjects": 183,
+          "Nodes": 3077,
+          "JSHeapUsedSize": 41050280,
+          "JSHeapTotalSize": 65650688
+        }
+      },
+      "disposed": {
+        "audio": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 0,
+          "owners": [],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "frames": 0,
+        "canvas": 0,
+        "dbs": 0,
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 327,
+          "LayoutObjects": 185,
+          "Nodes": 3234,
+          "JSHeapUsedSize": 42039616,
+          "JSHeapTotalSize": 65650688
+        }
+      },
+      "pass": true
+    }
+  ]
+}

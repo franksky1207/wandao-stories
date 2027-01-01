@@ -6,6 +6,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'../..'),directory=process.env.P4_EVIDENCE||'/tmp/p4-routes-evidence';fs.mkdirSync(directory,{recursive:true});
 const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.m4a':'audio/mp4','.wav':'audio/wav','.ogg':'audio/ogg','.svg':'image/svg+xml'};
 (async()=>{
+ const {categories,catalogueGroups,scenarios}=await import('../../web/development-center/scenarios.mjs');
  let server;let url=process.env.P5_PUBLIC_URL;
  const buildRoot=process.env.P5_BUILD_ROOT;
  if(!url){
@@ -35,12 +36,12 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
   const goto=async id=>{await page.evaluate(id=>location.hash=id,id);await page.waitForFunction(id=>window.WandaoDevelopmentCenter?.getView()===id,id,{timeout:30000})};
   const geometry=()=>page.evaluate(()=>{const f=document.querySelector('.immersive-frame')?.getBoundingClientRect(),d=document.documentElement;return {frames:document.querySelectorAll('.immersive-frame').length,viewport:[innerWidth,innerHeight],doc:[d.scrollWidth,d.scrollHeight],scroll:[scrollX,scrollY],frame:f&&[f.x,f.y,f.width,f.height]}});
   try{
-   await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.p4-card').first().waitFor();assert.equal(await page.locator('.p4-card').count(),19);assert.equal(await page.locator('.p4-category').count(),5);await page.screenshot({path:path.join(directory,view+'-home.png')});
+   await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.p4-card').first().waitFor();assert.equal(await page.locator('.p4-card').count(),scenarios.length);assert.equal(await page.locator('.p4-category').count(),categories.length);assert.equal(await page.locator('.p4-feature').count(),catalogueGroups.length);assert.deepEqual((await page.locator('.p4-card').evaluateAll(xs=>xs.map(x=>x.dataset.nav))).sort(),scenarios.map(x=>x.id).sort());await page.screenshot({path:path.join(directory,view+'-home.png')});
    if(process.env.P5_EXPECT_SHA){const actual=await page.evaluate(async()=>{const r=await fetch('release-info.json');return r.ok?await r.json():null});assert.equal(actual?.sourceCommit,process.env.P5_EXPECT_SHA,JSON.stringify(actual));}
    const routes=view==='desktop'?all:all.filter(([id])=>['city','interaction','contest','battle','chronicle','art','study','save-recovery'].includes(id));
    for(const [id,selector] of routes){
     if(process.env.P4_ROUTE&&!process.env.P4_ROUTE.split(',').includes(id))continue;
-    await goto(id);let pageScope=page.locator('#'+id+'-view');
+    if(process.env.P4_HOME_LINKS==='1'){await goto('home');await page.locator('#home-view [data-nav='+id+']').click();await page.waitForFunction(id=>window.WandaoDevelopmentCenter?.getView()===id,id,{timeout:30000});}else await goto(id);let pageScope=page.locator('#'+id+'-view');
     await pageScope.locator(selector).first().waitFor({state:'visible',timeout:60000});
     if(!['art','audio'].includes(id)){await page.locator('.imm-transition').waitFor({state:'hidden',timeout:60000});const g=await geometry();assert.equal(g.frames,1,JSON.stringify(g));assert.deepEqual(g.frame,[0,0,width,height]);assert(g.doc[0]<=width+1&&g.doc[1]<=height+1&&g.scroll[0]===0&&g.scroll[1]===0,JSON.stringify(g));}
     else assert.equal((await geometry()).frames,0);
@@ -62,6 +63,32 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
     }
     if(id==='battle'){assert.equal(await pageScope.locator('#battle-speed').inputValue(),'1');assert(!await pageScope.locator('#battle-enemy-debug').isVisible());assert(!await pageScope.locator('#battle-precision').isVisible());assert(!await pageScope.locator('#battle-debug').isVisible());
       await pageScope.locator('#battle-stage-quick-5').click();await page.locator('[data-test-tools]').click();await page.locator('[data-test-reset]').click();await page.waitForFunction(()=>document.querySelector('#battle-stage')?.value==='5');
+    }
+    // Catalogue audit: retain a utility only when its distinctive existing
+    // operation is still usable. No formal results or new fixture are created.
+    if(process.env.P4_AUDIT_TOOLS==='1'){
+      if(id==='locations'){
+       const point=pageScope.getByLabel('選擇定位點');await page.waitForFunction(()=>document.querySelector('[aria-label="選擇定位點"]')?.options.length>1);const id=await point.locator('option').nth(1).getAttribute('value');await point.selectOption(id);
+       const walk=pageScope.getByRole('button',{name:'走到此點',exact:true});await walk.click();await page.waitForFunction(()=>/原始座標抵達成功/.test(window.WandaoDevelopmentCenter.getExtensionStats()?.pointInspection?.status??''),null,{timeout:45000});
+      }
+      if(id==='panorama'){
+       await pageScope.getByRole('button',{name:'住宅環景・41間',exact:true}).click();await pageScope.getByRole('button',{name:'女生',exact:true}).click();await page.waitForFunction(()=>window.WandaoDevelopmentCenter.getPanorama()?.category==='residence');
+       await pageScope.getByRole('button',{name:'主城七館環景',exact:true}).click();await pageScope.getByLabel('選擇館別').selectOption('1');await page.waitForFunction(()=>window.WandaoDevelopmentCenter.getPanorama()?.category==='hall');
+      }
+      if(id==='contest-visual'){
+       await pageScope.getByLabel('競賽項目').selectOption({index:1});await pageScope.getByLabel('玩家性別').selectOption('F');await page.waitForFunction(()=>window.WandaoDevelopmentCenter.getContest()?.appearance?.player?.sex==='F',null,{timeout:30000});
+      }
+      if(id==='effects'){
+       const old=await page.evaluate(()=>window.WandaoDevelopmentCenter.getEffectStudioState()?.active);await pageScope.locator('#fx-next-effect').click();await page.waitForFunction(old=>window.WandaoDevelopmentCenter.getEffectStudioState()?.active!==old,old);
+       await pageScope.locator('#fx-play').click();await page.waitForFunction(()=>!!window.WandaoDevelopmentCenter.getFixture(),null,{timeout:30000});
+      }
+      if(id==='visual-prototype'){
+       const toggle=pageScope.locator('[data-visual-toggle=occlusion]'),old=await toggle.getAttribute('aria-pressed');await toggle.click();assert.notEqual(await toggle.getAttribute('aria-pressed'),old);
+       await pageScope.locator('[data-visual-tab=battle]').click();await page.waitForFunction(()=>{const s=window.WandaoDevelopmentCenter.getVisualPrototype();return s?.tab==='battle'&&s.loaded},null,{timeout:30000});
+      }
+      if(id==='art'){
+       await pageScope.getByRole('button',{name:/研習動畫/}).click();await pageScope.locator('.gallery-card').first().click();await pageScope.locator('.gallery-dialog[open]').waitFor();await pageScope.getByRole('button',{name:'關閉 ×'}).click();assert(!await pageScope.locator('.gallery-dialog').isVisible());
+      }
     }
     if(id==='audio'){
       assert.equal(await pageScope.getByRole('button',{name:/自動.*驗收|自動.*檢測|瀏覽器.*驗收/}).count(),0);

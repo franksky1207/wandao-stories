@@ -19,6 +19,7 @@ const prefix='wandao.player.cdv.test.v1.session.',persist=prefix+'00000000-0000-
 const views=[['desktop1280',1280,900,false],['desktop1440',1440,900,false],['portrait',390,844,true],['landscape',844,390,true],['narrow',320,720,true],['short',1024,360,false]];
 const summary={browser:null,cases:[]},save=()=>fs.writeFileSync(path.join(directory,'results.json'),JSON.stringify(summary,null,2));
 (async()=>{
+ const {categories,catalogueGroups,scenarios}=await import('../../web/development-center/scenarios.mjs');
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const url='http://127.0.0.1:'+server.address().port+'/web/development-center/index.html';
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});summary.browser=browser.version();
@@ -51,9 +52,9 @@ const summary={browser:null,cases:[]},save=()=>fs.writeFileSync(path.join(direct
     await shot('before-home');note('matched old homepage baseline',baseline);
    }
    await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.p4-card').first().waitFor();
-   assert.equal(await page.locator('.p4-category').count(),5);assert.equal(await page.locator('.p4-card').count(),19);
+   assert.equal(await page.locator('.p4-category').count(),categories.length);assert.equal(await page.locator('.p4-feature').count(),catalogueGroups.length);assert.equal(await page.locator('.p4-card').count(),scenarios.length);
    assert((await page.locator('.p4-card').allTextContents()).every(x=>!/整合遊戲試玩|進階開局|AB-0/.test(x)));
-   assert.equal((await geom()).doc[0],width);await shot('home');note('catalogue home',{cards:19,groups:5,...await page.evaluate(()=>({docHeight:document.documentElement.scrollHeight,firstTop:document.querySelector('.p4-card').getBoundingClientRect().top,visibleCards:[...document.querySelectorAll('.p4-card')].filter(e=>e.getBoundingClientRect().bottom<=innerHeight).length}))});
+   assert.equal((await geom()).doc[0],width);await shot('home');note('catalogue home',{directRoutes:scenarios.length,sections:categories.length,featureGroups:catalogueGroups.length,...await page.evaluate(()=>({docHeight:document.documentElement.scrollHeight,firstTop:document.querySelector('.p4-card').getBoundingClientRect().top,visibleCards:[...document.querySelectorAll('.p4-card')].filter(e=>e.getBoundingClientRect().bottom<=innerHeight).length}))});
    await page.locator('a[href="#study"]').click();await until(plannerReady,'legitimate study planner');
    const initial=await scratch();assert(initial);assert(!(await names()).includes('wandao.player.formal.v1'));
    const init=await state(initial);assert.equal(init.location.sceneId,'bg-01-02');assert.equal(init.quotas.study.points,20);await geometry('study shared frame');await shot('study');

@@ -72,7 +72,6 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  const mapName=id=>id==='radial'?'萬道廣場':plainName(getWorldMap(id).label);
  const taskGuide=formalTasks?createTaskGuide({mapName,onNavigate:navigateGuide,onTrack:trackTask,onShowOverview:showTaskOverview,onReturn:returnToMap,onDismiss:()=>{lastCompletedTarget=null;refreshHeader()}}):null;
  const actionListHost=el('div','explore-action-list');let actionSignature='';
- const actionStyle=el('style');actionStyle.textContent='.explore-action-list {display:grid;gap:.35rem;min-width:0;overflow:auto;max-height:100%}.explore-action-row{padding:.4rem;border:1px solid #74827d;border-radius:6px;background:#142a32e8;color:#f8eddb}.explore-action-row button{display:block;width:100%;text-align:left;white-space:normal;font-size:.85rem;min-height:44px}.explore-action-row strong{display:block;font-size:.9rem}.explore-action-row small{display:block}.explore-action-row[data-active=true]{border-color:#e3bb6c}';actionListHost.append(actionStyle);
  const quickActions=el('div','explore-quick-actions'),progressionHost=el('div','explore-progression-host');
  if(formalTasks)quickActions.append(button('任務總覽',()=>showTaskOverview()),button('前往研習',()=>guideStudy()),button('競賽館',()=>guideCompetition()));
  const transfer=el('div','explore-transfer'),transferLabel=el('label','explore-control','探索地點'),selector=el('select');
@@ -133,7 +132,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
 
 
  function announce(text){if(!disposed){message.textContent=text??'';if(frame)frame.notify(text);}}
- function announceGuide(text){guideNotice=text??null;if(!frame||frame.getState().hudHidden)announce(text);else{message.textContent=text??'';frame.notify('');}refreshHeader()}
+ function announceGuide(text){guideNotice=text??null;if(!frame||frame.getState().hudHidden)announce(text);else{message.textContent=text??'';frame.notify(text&&!text.startsWith('正在')?text:'');}refreshHeader()}
  function fail(e){if(disposed)return;announce(localizedError(e));onError(e)}
  const state=()=>snapshot?.state;
  function writable(){return Boolean(service&&snapshot?.owner===owner&&(typeof service.isWritable!=='function'||service.isWritable()))}
@@ -143,7 +142,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  function screenShow(type){
   screen=type;hasPresentedScreen=true;mapShell.hidden=type!=='map';transfer.hidden=type!=='map';sceneHost.hidden=type!=='scene';activityHost.hidden=type!=='activity';noticeHost.hidden=type!=='notice';
   root.dataset.explorationScreen=type;frame?.setScreen(type);
-  if(type!=='map'){dialogueHost.hidden=true;dialogueOpen=false;}
+  if(type!=='map'){stopDialoguePlacement();dialogueHost.hidden=true;dialogueOpen=false;}
   if(type==='activity'||type==='notice'){saveHost.hidden=true;saveOpen=false;}
   refreshHeader();
  }
@@ -242,21 +241,49 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   refreshHeader();flushDeferredStudyPause();
  }
  function currentGuideActions(s=state()){return (s?.collections?.actions?.ordered??[]).flatMap(row=>row.kind==='task'?(taskDomain.guidance(s,row.id)?.actions??[]):[]);}
+ // Compact rows are native, whole-row controls. An ambiguous task row opens
+ // the existing full action view; it never picks a branch on the player's behalf.
+ function actionRowControl(title,status,subtitle,fn,{className='',ariaLabel=null,detail=null}={}){
+  const b=button('',fn,'explore-action-control '+className),top=el('span','explore-action-top');
+  top.append(el('strong','explore-action-title',title),el('span','explore-action-status',status));b.append(top);
+  if(subtitle)b.append(el('span','explore-action-subtitle',subtitle));
+  if(detail)b.append(el('span','explore-action-detail',detail));
+  if(ariaLabel)b.setAttribute('aria-label',ariaLabel);
+  b.title=[title,status,subtitle,detail].filter(Boolean).join(' · ');return b;
+ }
+ function openActionChoices(id){
+  if(!frame||!canInteract())return false;const opened=frame.setTrackExpanded?.(true);
+  if(opened)requestAnimationFrame(()=>{const row=[...actionListHost.querySelectorAll('[data-action-id]')].find(n=>n.dataset.actionId===id);row?.scrollIntoView({block:'nearest'});});
+  return opened;
+ }
  function renderActions(s,enabled){
   const ordered=s.collections.actions?.ordered??[],selected=s.collections.actions?.selected,rows=ordered.map((row,index)=>({row,index,hint:row.kind==='task'?taskDomain.guidance(s,row.id):null})).filter(x=>x.row.kind==='study'||x.hint);
   rows.sort((a,b)=>Number(b.row.kind===selected?.kind&&b.row.id===selected?.id)-Number(a.row.kind===selected?.kind&&a.row.id===selected?.id)||Number(b.hint?.actions.some(x=>x.kind==='report'))-Number(a.hint?.actions.some(x=>x.kind==='report'))||a.index-b.index);
   const signature=JSON.stringify([rows.map(x=>[x.row,x.hint]),s.collections.studyPlan,tempIntent,selected,runtimeIntent,guideNotice,enabled,screen]);if(signature===actionSignature)return;actionSignature=signature;
-  const scroll=actionListHost.scrollTop;actionListHost.replaceChildren(actionStyle);
+  const scrollHost=actionListHost.parentElement,scroll=scrollHost?.scrollTop??0,expandedBody=frame?.getState().trackExpanded?actionListHost.closest('.imm-dialog-body'):null,expandedScroll=expandedBody?.scrollTop??0;actionListHost.replaceChildren();
   for(const {row,hint} of rows){const card=el('section','explore-action-row'),active=selected?.kind===row.kind&&selected?.id===row.id;card.dataset.active=String(active);card.dataset.actionId=row.id;card.dataset.actionKind=row.kind;
-   if(row.kind==='study'){const p=s.collections.studyPlan;if(!p)continue;card.append(el('strong','','研習行程 '+p.done+'／'+totalStudyPlan(p)),el('small','',studyRunning?'進行中':'等待繼續'));if(active&&guideNotice)card.append(el('small','',guideNotice));const b=button('繼續研習行程',()=>void continueStudy(p.id));b.disabled=!enabled;card.append(b);}
-   else{card.append(el('strong','',hint.title),el('small','',hint.accepted?(hint.progress.done+'／'+hint.progress.total+' 步驟'):'尚未承接'));
-    if(active&&guideNotice)card.append(el('small','',guideNotice));
-    for(const a of hint.actions){const detail=a.level==='clue'?a.clue:a.level==='range'?mapName(a.academy):mapName(a.mapId)+' · '+(a.npc?.name??a.point?.name??a.sceneLabel??'');const b=button(a.label+' · '+detail,()=>void navigateGuide(a));b.dataset.actionKey=a.actionKey;b.disabled=!enabled||Boolean(a.blockedReason)||a.level==='clue';card.append(b);if(a.blockedReason)card.append(el('small','',a.blockedReason));}
+   if(row.kind==='study'){
+    const p=s.collections.studyPlan;if(!p)continue;
+    const b=actionRowControl('研習 '+p.done+'/'+totalStudyPlan(p),studyRunning?'進行中':'待繼續','',()=>void continueStudy(p.id),{className:'explore-action-main',ariaLabel:'繼續研習行程',detail:active?guideNotice:null});b.disabled=!enabled;card.append(b);
+   }else{
+    const status=runtimeIntent?.kind==='task'&&runtimeIntent.id===row.id?'前往中':hint.accepted?hint.progress.done+'/'+hint.progress.total:'未承接';
+    const choices=hint.actions,only=choices.length===1?choices[0]:null,direct=only&&only.level!=='clue'&&!only.blockedReason;
+    const describe=a=>a.level==='clue'?a.clue:a.level==='range'?mapName(a.academy):mapName(a.mapId)+' · '+(a.npc?.name??a.point?.name??a.sceneLabel??'');
+    if(direct){const detail=describe(only),b=actionRowControl(hint.title,status,only.label,()=>void navigateGuide(only),{className:'explore-action-main',ariaLabel:only.label+' · '+detail,detail:[detail,active?guideNotice:null].filter(Boolean).join(' · ')});b.dataset.actionKey=only.actionKey;b.disabled=!enabled;card.append(b);}
+    else{
+     const subtitle=choices.length>1?choices.length+' 個目標 · 選擇':only?.blockedReason?'條件不足 · 查看':only?.level==='clue'?'依線索探索 · 查看':'查看任務';
+     const compact=actionRowControl(hint.title,status,subtitle,()=>openActionChoices(row.id),{className:'explore-action-compact-multiple'});compact.disabled=!enabled;card.append(compact);
+     const full=el('div','explore-action-expanded'),heading=el('div','explore-action-top');heading.append(el('strong','explore-action-title',hint.title),el('span','explore-action-status',status));full.append(heading);
+     if(active&&guideNotice)full.append(el('small','explore-action-detail',guideNotice));
+     for(const a of choices){const detail=describe(a),b=actionRowControl(a.label,a.level==='clue'?'線索':'',detail,()=>void navigateGuide(a),{className:'explore-action-branch',ariaLabel:a.label+' · '+detail,detail:a.blockedReason??null});b.dataset.actionKey=a.actionKey;b.disabled=!enabled||Boolean(a.blockedReason)||a.level==='clue';full.append(b);}
+     if(!choices.length)full.append(el('small','explore-action-detail','目前沒有可進行的目標。'));
+     card.append(full);
+    }
    }
    actionListHost.append(card);
   }
-  if(frame?.temporaryContent){frame.temporaryContent.replaceChildren();if(tempIntent){const card=el('section','explore-action-row');const b=button('前往 '+tempIntent.label+' · '+(runtimeIntent?.kind==='temporary'?'前往中':'等待繼續'),()=>void continueTemporary()),x=button('×',()=>pauseAction({clearTemp:true}));x.setAttribute('aria-label','取消前往 '+tempIntent.label);b.disabled=!enabled;card.append(b,x);frame.temporaryContent.append(card);}}
-  actionListHost.scrollTop=scroll;
+  if(frame?.temporaryContent){frame.temporaryContent.replaceChildren();if(tempIntent){const card=el('section','explore-action-row'),status=runtimeIntent?.kind==='temporary'?'前往中':'等待繼續';const b=actionRowControl('前往 '+tempIntent.label,status,'',()=>void continueTemporary(),{className:'explore-action-main',ariaLabel:'前往 '+tempIntent.label+' · '+status}),x=button('×',()=>pauseAction({clearTemp:true}),'explore-action-cancel');x.setAttribute('aria-label','取消前往 '+tempIntent.label);b.disabled=!enabled;card.append(b,x);frame.temporaryContent.append(card);}}
+  if(scrollHost)scrollHost.scrollTop=scroll;if(expandedBody)expandedBody.scrollTop=expandedScroll;
  }
  async function trackTask(id){
   if(!id||!formalTasks||!canInteract()||dialogueOpen||saveOpen)return false;
@@ -437,6 +464,37 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    openDialogue(result);
   });
  }
+ // A fixed conversation may open beside a camera-clamped entrance. Choose
+ // the unobstructed edge using the actual map camera and speaker position;
+ // never move the player, camera, or fixed NPC to make room for dialogue.
+ let dialogueNpc=null,dialogueResizeObserver=null,dialoguePlacementFrame=0;
+ function stopDialoguePlacement(){
+  dialogueResizeObserver?.disconnect();dialogueResizeObserver=null;dialogueNpc=null;
+  if(dialoguePlacementFrame)cancelAnimationFrame(dialoguePlacementFrame);dialoguePlacementFrame=0;
+  delete dialogueHost.dataset.placement;
+ }
+ function placeDialogue(){
+  if(disposed||!frame||!dialogueOpen||dialogueHost.hidden||!dialogueNpc)return;
+  const m=mapEngine?.getStats(),canvas=mapHost.querySelector('.city-canvas');
+  if(!m?.camera||!canvas||!Number.isFinite(dialogueNpc.x)||!Number.isFinite(dialogueNpc.y))return;
+  const b=canvas.getBoundingClientRect(),c=m.camera,size=Number(m.config?.size)||80;
+  const px=b.left+(dialogueNpc.x-c.x)*c.scale,py=b.top+(dialogueNpc.y-c.y)*c.scale;
+  const speaker={left:px-size/2,right:px+size/2,top:py-size-28,bottom:py+4};
+  const overlap=r=>Math.max(0,Math.min(r.right,speaker.right)-Math.max(r.left,speaker.left))*Math.max(0,Math.min(r.bottom,speaker.bottom)-Math.max(r.top,speaker.top));
+  // Both candidate rectangles are measured synchronously before paint. This
+  // respects actual safe area, translated content height and current viewport.
+  dialogueHost.dataset.placement='bottom';const bottom=overlap(dialogueHost.getBoundingClientRect());
+  if(bottom<=0)return;
+  dialogueHost.dataset.placement='top';const top=overlap(dialogueHost.getBoundingClientRect());
+  if(top>=bottom)dialogueHost.dataset.placement='bottom';
+ }
+ function startDialoguePlacement(npc){
+  stopDialoguePlacement();if(!frame||!npc)return;dialogueNpc=npc;placeDialogue();
+  if(typeof ResizeObserver!=='undefined'){
+   dialogueResizeObserver=new ResizeObserver(()=>{if(!dialoguePlacementFrame)dialoguePlacementFrame=requestAnimationFrame(()=>{dialoguePlacementFrame=0;placeDialogue()})});
+   dialogueResizeObserver.observe(root);dialogueResizeObserver.observe(dialogueHost);
+  }
+ }
  function openDialogue(result){
   if(formalTasks&&result.actions?.length===1&&result.actions[0].type==='task-accept'){openTaskOpening(result.actions[0],result);return;}
   dialogueOpen=true;dialogueHost.hidden=false;dialogueHost.replaceChildren();
@@ -445,7 +503,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    const b=button(a.label,()=>chooseNpcAction(a,result),'explore-btn explore-primary');
    b.dataset.explorationAction=a.pointId;dialogueHost.append(b);
   }
-  setMapSuspended(true);refreshHeader();dialogueHost.querySelector('button')?.focus({preventScroll:true});dialogueHost.scrollIntoView({block:'nearest',behavior:'smooth'});
+  setMapSuspended(true);refreshHeader();startDialoguePlacement(result.npc);dialogueHost.querySelector('button')?.focus({preventScroll:true});dialogueHost.scrollIntoView({block:'nearest',behavior:'smooth'});
  }
  function chooseNpcAction(a,result){
   if(formalTasks&&a.type==='task-accept'){openTaskOpening(a,result);return;}
@@ -455,10 +513,10 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  function openTaskOpening(a,result){
   dialogueOpen=true;dialogueHost.hidden=false;dialogueHost.replaceChildren();dialogueHost.append(el('h3','',result.npc.name),el('p','explore-story',a.opening),
    button('繼續',()=>{closeDialogue(false);void run(()=>controller.acceptTask({taskId:a.taskId,npcId:a.npcId}),{success:'已承接：'+a.taskLabel+'。'});},'explore-btn explore-primary'),button('返回探索',()=>closeDialogue()));
-  setMapSuspended(true);refreshHeader();dialogueHost.scrollIntoView({block:'nearest',behavior:'smooth'});
+  setMapSuspended(true);refreshHeader();startDialoguePlacement(result.npc);dialogueHost.scrollIntoView({block:'nearest',behavior:'smooth'});
  }
  function closeDialogue(resume=true){
-  dialogueOpen=false;dialogueHost.hidden=true;dialogueHost.replaceChildren();if(resume)setMapSuspended(!writable());refreshHeader();
+  stopDialoguePlacement();dialogueOpen=false;dialogueHost.hidden=true;dialogueHost.replaceChildren();if(resume)setMapSuspended(!writable());refreshHeader();
  }
  function activityContext(extra={},dialogue='',npc=null){
   const academyId=mapId().startsWith('academy-')?mapId().slice(-2):'01';
@@ -643,7 +701,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   canLeave(){return !pending&&!activityMounting&&activityView?.canLeave?.()!==false&&!state()?.activity&&!state()?.time?.sleepNotice},
   onLeaveBlocked(){announce('請依當前活動規則完成、關閉或確認後才能離開探索。')},
   getStats(){return {frame:frame?.getState()??null,pausedNavigation:mapEngine?.getPausedNavigation?.()??null,ready:initialized&&!recoveryError&&(screen!=='map'||Boolean(mapEngine?.getStats()?.ready)),screen,location:state()?.location??null,writer:writable(),activity:state()?.activity?.type??null,scene:sceneSurface?.getStats()??null,activityView:activityView?.getStats?.()??null,map:mapEngine?.getStats()??null,npcCount:npcs.length,saveIsolated:repo?.scope!=='formal',pending}},
-  async dispose(){if(disposed)return;document.removeEventListener('visibilitychange',onRouteVisibility);guideGeneration++;activityEpoch++;if(mapEngine&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;session?.signal?.removeEventListener('abort',abortSession);abort.abort();npcGeneration++;formalSaveView?.dispose();dismissScene();await destroyActivity();studyPlanner?.view?.dispose?.();progressionPanel?.dispose();controller?.dispose();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}await session?.dispose?.();frame?.dispose();root.remove()}
+  async dispose(){if(disposed)return;stopDialoguePlacement();document.removeEventListener('visibilitychange',onRouteVisibility);guideGeneration++;activityEpoch++;if(mapEngine&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;session?.signal?.removeEventListener('abort',abortSession);abort.abort();npcGeneration++;formalSaveView?.dispose();dismissScene();await destroyActivity();studyPlanner?.view?.dispose?.();progressionPanel?.dispose();controller?.dispose();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}await session?.dispose?.();frame?.dispose();root.remove()}
  };
  if(session?.onReady&&!disposed)await session.onReady({frame,service,repository:repo,controller,taskDomain,handle});
  if(initialized&&!disposed&&!state()?.activity&&!state()?.time.sleepNotice){

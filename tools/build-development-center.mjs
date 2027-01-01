@@ -20,7 +20,7 @@ if((await readdir(overlay)).length)throw Error('Output must be empty; do not ove
 await mkdir(out);
 await writeFile(path.join(overlay,'.nojekyll'),'');
 const base='https://raw.githubusercontent.com/franksky1207/wandao-stories/'+commit+'/';
-const extensions=new Set(['.html','.mjs','.js','.css','.json','.svg','.webp','.png','.m4a','.ogg','.wav','.woff2']);
+const extensions=new Set(['.html','.mjs','.js','.css','.json','.webmanifest','.svg','.webp','.png','.m4a','.ogg','.wav','.woff2']);
 const skip=(name)=>name.startsWith('.') || /\.(?:test|spec|bench|audit)\.[^.]+$/i.test(name) || ['tests','evidence','private','raw'].includes(name)||name==='node_modules'||name==='originals';
 async function copyTree(rel) {
  let entries;try {entries=await readdir(path.join(ROOT,rel),{withFileTypes:true})} catch(e){if(e.code==='ENOENT')return;throw e}
@@ -30,9 +30,12 @@ async function put(rel,value){const p=path.join(out,rel);await mkdir(path.dirnam
 // AV4 is fail-closed: publish only the actual browser entry's reachable code,
 // not every file that happens to have a browser-compatible extension.
 const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|academies|panorama|story|study|exploration|player-state|progression|tasks|immersive))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
+// These two install-metadata files are explicitly whitelisted. The
+// manifest itself cannot recursively include general JSON, artwork or code.
+const installFiles=new Set(['web/development-center/manifest.webmanifest','web/development-center/pwa-icon-192.png']);
 const codeFiles=new Set();
 let interactionReleaseSummary=null;
-function dependencySpecifiers(source,ext){
+function dependencySpecifiers(source,ext,rel){
  const found=new Set();
  const collect=re=>{for(const match of source.matchAll(re))found.add(match[1])};
  if(ext==='.mjs'||ext==='.js'){
@@ -42,16 +45,16 @@ function dependencySpecifiers(source,ext){
  }else if(ext==='.css'){
   collect(/(?:url\(\s*|@import\s*)['"]?(\.{1,2}\/[^'"\s)]+)['"]?/g);
  }
- return [...found].filter(x=>/\.(?:mjs|js|css|html|svg|woff2)(?:[?#].*)?$/.test(x));
+ return [...found].filter(x=>/\.(?:mjs|js|css|html|svg|woff2)(?:[?#].*)?$/.test(x)||rel==='web/development-center/index.html'&&installFiles.has(path.posix.normalize(path.posix.join(path.posix.dirname(rel),x))));
 }
 async function copyRuntime(rel){
  if(codeFiles.has(rel))return;
- if(!allowedCode.test(rel)||rel.split('/').some(skip))throw Error('Non-whitelisted browser dependency: '+rel);
+ if((!allowedCode.test(rel)&&!installFiles.has(rel))||rel.split('/').some(skip))throw Error('Non-whitelisted browser dependency: '+rel);
  const ext=path.extname(rel);
  codeFiles.add(rel);
- if(ext==='.woff2'){const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);return;}
+ if(ext==='.woff2'||installFiles.has(rel)&&ext==='.png'){const dest=path.join(out,rel);await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(ROOT,rel),dest);return;}
  const source=await readFile(path.join(ROOT,rel),'utf8');await put(rel,source);
- for(const spec of dependencySpecifiers(source,ext)){
+ for(const spec of dependencySpecifiers(source,ext,rel)){
   const dep=path.posix.normalize(path.posix.join(path.posix.dirname(rel),spec.split(/[?#]/)[0]));
   await copyRuntime(dep);
  }
@@ -458,15 +461,30 @@ const storyReleaseSummary=codeFiles.has('src/story/workshop.mjs')?{scope:'第10�
 // formal entry and all engineering fixtures must stay off the test release.
 let immersiveRelease=null;
 if(codeFiles.has('web/development-center/scenarios.mjs')){
- const {categories,scenarios,existingRouteIds,initialRoute}=await import(new URL('../web/development-center/scenarios.mjs',import.meta.url).href);
- const ids=scenarios.map(s=>s.id),legacy=existingRouteIds.filter(id=>id!=='home');
- if(categories.length!==5||ids.length!==19||new Set(ids).size!==19||legacy.length!==13||legacy.some(id=>initialRoute('#'+id)!==id)||scenarios.filter(s=>s.persistent).map(s=>s.id).join()!=='save-recovery')throw Error('Immersive catalogue mismatch');
+ const {categories,catalogueGroups,scenarios,existingRouteIds,initialRoute}=await import(new URL('../web/development-center/scenarios.mjs',import.meta.url).href);
+ const ids=scenarios.map(s=>s.id),categoryIds=categories.map(c=>c.id),groupIds=catalogueGroups.map(g=>g.id),legacy=existingRouteIds.filter(id=>id!=='home');
+ const unique=xs=>xs.length===new Set(xs).size;
+ const routes=new Map(scenarios.map(s=>[s.id,s]));
+ const links=catalogueGroups.flatMap(g=>g.links.map(([id,title,hint])=>({id,title,hint,group:g.group,feature:g.id})));
+ if(!ids.length||!categoryIds.length||!groupIds.length||!unique(ids)||!unique(categoryIds)||!unique(groupIds)||!unique(legacy)||!unique(links.map(x=>x.id))||links.length!==ids.length||links.some(l=>!routes.has(l.id)||routes.get(l.id).group!==l.group||!l.title)||catalogueGroups.some(g=>!categoryIds.includes(g.group)||!g.links.length)||categories.some(c=>!catalogueGroups.some(g=>g.group===c.id))||ids.some(id=>initialRoute('#'+id)!==id)||legacy.some(id=>!routes.has(id)||initialRoute('#'+id)!==id)||scenarios.filter(s=>s.persistent).map(s=>s.id).join()!=='save-recovery')throw Error('Immersive catalogue mismatch');
  if([...codeFiles].some(rel=>rel.startsWith('web/game/')||rel==='src/immersive/formal-entry.mjs'||/p[1-5]-fixture|p234-integration|fault-inject/.test(rel)))throw Error('Formal entry or engineering fixture in public test overlay');
- immersiveRelease={categories:categories.map(c=>({id:c.id,title:c.title,count:scenarios.filter(s=>s.group===c.id).length})),routes:scenarios.map(s=>({id:s.id,title:s.title,group:s.group,kind:s.kind,persistent:!!s.persistent})),legacy,persistence:'一般情境僅保留初始參數，保存與恢復專用情境獨立持久化',formalEntryPublished:false};
+ immersiveRelease={categories:categories.map(c=>({id:c.id,title:c.title,count:links.filter(l=>l.group===c.id).length,featureCount:catalogueGroups.filter(g=>g.group===c.id).length})),catalogueGroups:catalogueGroups.map(g=>({id:g.id,group:g.group,title:g.title,links:links.filter(l=>l.feature===g.id).map(l=>({id:l.id,title:l.title,hint:l.hint}))})),routes:scenarios.map(s=>({id:s.id,title:s.title,group:s.group,kind:s.kind,persistent:!!s.persistent})),legacy,persistence:'一般情境僅保留初始參數，保存與恢復專用情境獨立持久化',formalEntryPublished:false,...(codeFiles.has('web/development-center/manifest.webmanifest')?{webApp:{manifest:'web/development-center/manifest.webmanifest',display:'standalone',scope:'test-center only',offline:false,storageSharing:'not guaranteed'}}:{})};
 }
 const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(academyMapReleaseSummary?{academyMaps:academyMapReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{}),...(storyReleaseSummary?{story:storyReleaseSummary}:{}),...(ab01?{ab01}:{}),...(ab02?{ab02}:{}),...(visualPrototype?{visualPrototype}:{}),...(cdv?{cdv}:{}),...(immersiveRelease?{immersive:immersiveRelease}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
 await put('index.html','<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>location.replace(new URL("web/development-center/"+location.search+location.hash,location.href).href)</script><noscript><meta http-equiv="refresh" content="0; url=web/development-center/"></noscript><title>萬道學園｜開發測試中心</title><body style="background:#131820;color:#eae9dc;font-family:system-ui;padding:2rem"><h1>萬道學園｜開發測試中心</h1><p><a style="color:#88dce0" href="web/development-center/">進入開發測試中心</a></p></body></html>');
+// PWA is the optional, online-only test-center shortcut, never a formal
+// game entry or a claim to port IndexedDB progress between browser contexts.
+if(codeFiles.has('web/development-center/manifest.webmanifest')){
+ const rel='web/development-center/manifest.webmanifest';
+ const m=JSON.parse(await readFile(path.join(out,rel),'utf8'));
+ if(m.id!=='/wandao-stories/test/'||m.start_url!=='./'||m.scope!=='./'||m.display!=='standalone'||m.icons.length!==2)throw Error('Unexpected test-center manifest scope/display');
+ for(const icon of m.icons){
+  const iconPath=path.posix.normalize(path.posix.join(path.posix.dirname(rel),icon.src));
+  if(!['web/development-center/pwa-icon-192.png','assets/main-city/ui/entry/academies.webp'].includes(iconPath))throw Error('Unexpected application icon '+iconPath);
+  await stat(path.join(out,iconPath));
+ }
+}
 const records=[];async function walk(rel=''){for(const e of await readdir(path.join(out,rel),{withFileTypes:true})){const r=path.posix.join(rel,e.name);if(e.isDirectory())await walk(r);else {const b=await readFile(path.join(out,r));records.push({path:r,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}}}
 await walk();records.sort((a,b)=>a.path.localeCompare(b.path));
 await put('deployment-manifest.json',{...info,files:records, ...(deploymentAssetSummary?{assetSummary:deploymentAssetSummary}: {})});

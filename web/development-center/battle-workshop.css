@@ -266,3 +266,8 @@
 .battle-setup-prefs[hidden]{display:none}
 .battle-setup-prefs .battle-presentation-controls{border:0;padding-top:0;flex:1 1 230px}
 .battle-setup-prefs .battle-presentation-controls[open]{flex-basis:100%}
+/* Non-shared legacy lab only. The native fullscreen element contains its
+   real controls AND result, so the user can still choose exit. Public
+   #battle uses the shared frame and never applies this class. */
+.battle-standalone-fullscreen:fullscreen{width:100%;height:100vh;height:100dvh;overflow:auto;background:#102432;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-sizing:border-box}
+.battle-standalone-fullscreen:fullscreen .battle-authority-frame:not(:fullscreen){width:min(100%,max(160px,calc(100dvh - 155px)))}

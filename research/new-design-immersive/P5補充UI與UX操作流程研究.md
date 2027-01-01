@@ -580,3 +580,113 @@ B追加手機390×844實測：合法指定普能力39→角色技能I不足→�
 5. [校外戰鬥日常](https://franksky1207.github.io/wandao-stories/test/?v=fde5b9f#off-campus)（桌機）：預設十種I階技能合法初態，開始第一關；勝利結果「挑戰下一關」不重走館舍。失敗者可免費重試，既有戰鬥規則維持。可略過，工程端已做真1倍通關及代表性失敗驗收。
 
 一般測試重新整理回合法情境起點，只有[保存、離線與恢復](https://franksky1207.github.io/wandao-stories/test/?v=fde5b9f#save-recovery)獨立保存；不要求使用者重複工程大批測試。
+
+<a id="p5-visual-repair"></a>
+## P5補強｜視覺空間、全螢幕及測試中心整合（2027-01-02）
+
+基準main `8c38e2d`，先前公開來源 `fde5b9f`。使用者iPhone Safari實玩發現常駐行動占幅過大、AVG小型正方形構圖、競賽主畫面太小及留白；六線授權僅視覺、既有玩法布局、Fullscreen/PWA與入口整併，不重新平衡、生成美術或提前U等後續批次。**美術是主體，UI配合美術及玩法**。手機直向優先，橫向與桌機各自構圖；實際主圖、人物、盤面、有效視口而非容器尺寸是證據。共用正式規則見[第十三章](../../關卡設計再思考.md#immersive-ui)。
+
+### A～D 實際視覺比較及修正
+
+各線依實際現行程式及同情境Chromium原始圖作前後對照（1280×900、1440×900、390×844、320×720、844×390、1024×360；A另390×680近似較短Safari有效視口，均非實體手機）。研究圖以原尺寸不縮放前後並排，標頭在畫面外，無生成新美術。以下尺寸輔助判斷，並非僵化占幅標準。
+
+| 線別／主要修正 | 真實畫面與操作結果 |
+|---|---|
+| A 戶外 | 收斂常駐卡與單獨執行按鈕為可點整列；單項維持原完整展開但相鄰控制，不新增模式。多合法分支使用既有完整選擇，禁止自動選錯支點；全域HUD隱藏、五項常駐資源、排序、精確尋路及獨立臨時目的地保留。390×844單研習常駐247×150→164×50（寬63%→42%、高17.8%→5.9%）；390×680高22.1%→7.4%。3項、10項及120項對照，390×844十／大量清單247×228→164×205，完整可視2→4列，120全保留且內捲至最後；短橫、桌機皆測實際清單。HUD頂部位置、資源、捷徑結束y157→105（390）、y117→57（844），桌機y74→57。實際點單一研習鎖4次扣100→96、合法Q選擇一次確認尚未扣、多合法分支選N直接開始、120項選最後合法目標（隔離合成、非正式任務量產）、暫時目的地續行替換取消；通知移至不遮蓋清單，獨立臨時目的地全名及狀態清楚。33組匹配前後幾何與操作0頁面外溢／JS。 [幾何](P5-visual-evidence/A-geometry.json)、[真操作](P5-visual-evidence/A-operations.json)、[直向常駐](P5-visual-evidence/A-action-390x844.webp)、[短手機](P5-visual-evidence/A-action-390x680.webp)、[120項](P5-visual-evidence/A-many120-390x844.webp)、[通知](P5-visual-evidence/A-notice-final.webp)。 |
+| B AVG／一般NPC | 真正重新構圖而非放大合成方圖：既有球面投影填滿有效視口，依透明邊界保完整人物等比例（實際角色長寬比誤差≤2%）；必要資訊浮層、說話者及對話精簡且可讀，原劇情、音訊、勝任結算不變。390×844舊279×279（畫面約24%）→真實環景填幅，人物盒高162→558，對話盒264→149，實拍可見背景與全身、非單指容器面積。1024×360舊主圖約96²，改為滿幅球面與人物、底部對話。NPC隔離角色若無正式圖不任意指派；一般NPC對話依實際角色畫面位置避開重要人物，必要時置頂暫隱戶外HUD、離開恢復，六視口目標重疊0。修正暫停地圖旋轉時Canvas被重設變黑（只重繪，不恢復模擬/尋路），獨立複核發現快速退出防重，恢復原run守門並加本地按鈕pending，雙擊一次、故障可重試實測。實際單／雙人18圖、真實敘事完成原子結算及測試無JS錯誤；正式靜態備援、角色比例及資源生命週期仍有效。 [AVG直向](P5-visual-evidence/B-avg-390x844.webp)、[橫向](P5-visual-evidence/B-avg-844x390.webp)、[NPC直向](P5-visual-evidence/B-npc-390x844.webp)、[六視口避遮](P5-visual-evidence/B-npc-adaptive.json)、[退出防重](P5-visual-evidence/B-exit-guard.json)。 |
+| C 競賽與研習 | 保留正式1:1源圖及雙方人物，不增加第二Canvas或美術請求；移除錯誤3:2框與重複大容器，標題、輪次、能力及結果鄰近畫面、橫向並排，方形長寬限制導致外側合理留白不強裁。競賽主圖390由241→374（面積約+141%），桌機610→834，短橫248→294；研習390維持374已接近寬度上限，桌機711.5→834，短橫208→294，必要三軸及進度緊鄰，全部十軸保留規劃與成果。最終六視口兩者主圖邊長834／834／374／324／304／294（依1280、1440、390、844、320、1024順序），實拍場景與角色完整。規劃十軸緊湊、推薦/能力選院及行程區內捲，底部實際確認全露出，末項有操作空間；成果通知改緊湊覆蓋實際返回場景，十軸/達門檻/確認不省略。真實競賽冠軍結算金25,600及兩材各800、Q72.6699、同館確認；3次連續研習真15秒與追加1次成果驗證，實際扣額/成果/原音訊不變。 [競賽直向](P5-visual-evidence/C-contest-playing-390x844.webp)、[研習直向](P5-visual-evidence/C-study-playing-390x844.webp)、[規劃](P5-visual-evidence/C-study-draft-390x844.webp)、[成果](P5-visual-evidence/C-study-result-390x844.webp)、[競賽結果](P5-visual-evidence/C-after-contest.json)、[研習驗收](P5-visual-evidence/C-after-study.json)、[規劃旋轉](P5-visual-evidence/C-planner-final.json)、[成果六視口](P5-visual-evidence/C-result-final.json)。 |
+| D 玩法橫向 | 問答題目及選項清晰放大，正／誤顏色恢復，下一題與答案區鄰接；不更改抽題/時間/成功條件。代表三種實際挑戰燈陣、泡泡、雙流，不改盤面及正確判定；短橫規則獨立內捲、盤面及必要控件優先，移暫時離開到頂部，844×390與1024×360燈陣主及目標各4×4皆完整可見，實際盤面220²/190²；泡泡原14:15比例主圖及角度／發射皆可立即操作，手機試過更大垂直排但遮發射，明確退回可同時操作的並排配置。雙流維持原700:398及主控制、次要規則合法內捲。三種實際操作（燈格→操作1、泡泡角1°→實際發射/供球2→1、雙流放出一拍），非假回呼。方形戰鬥畫面保留原幅不拉伸，校外1440由655→754.5、390由362→366、844由278→317、1024由248→287，必要HP/目標/成果鄰接。代表任務戰鬥真結算，實際校外第1關演出及六視口、館舍滿幅環景皆正常；館舍/住宅/學院環景沿S3共用投影，F真切換住宅與館舍；不改已正確畫面。角色、任務及共用資訊視窗維持可讀內捲，既有合理內容寬度及窗型保留。未重驗全部158/200。 [問答](P5-visual-evidence/D-quiz-review-390x844.webp)、[短橫燈陣](P5-visual-evidence/D-challenge-lamp-1024x360.webp)、[泡泡](P5-visual-evidence/D-challenge-bubble-320x720.webp)、[雙流](P5-visual-evidence/D-challenge-flow-390x844.webp)、[校外](P5-visual-evidence/D-battle-844x390.webp)、[任務戰鬥](P5-visual-evidence/D-task-battle-390x844.webp)、[館舍](P5-visual-evidence/D-hall-390x844.webp)、[真泡泡操作](P5-visual-evidence/D-bubble-operation.webp)、[最後盤面資料](P5-visual-evidence/D-challenge-final.json)、[戰鬥資料](P5-visual-evidence/D-battle-final.json)。 |
+
+共用框架保留原真實權威、畫面切換及唯一音訊所有權，以類型專屬布局處理不同構圖。未重製原圖、增減任何正式技能數值、戰鬥數值、任務/額度/經濟、人物比例設定、景點或素材索引。技術安裝圖示僅由既有512入口圖縮圖，見E。獨立程式複核發現B快速退出缺口；獨立視覺工作者直接檢視原始前後圖，發現短橫/窄屏挑戰主要操作遮擋及HUD提示重疊；皆定點修正、再以真操作與實圖複核。方形來源的合理留白不是未完成，不用任意拉伸或裁人物取得表面滿版。
+
+### E｜全螢幕與測試中心獨立視窗
+
+查閱日期：2027-01-02（臺灣）；工程基準 main 8c38e2d；Chromium 151.0.7922.34 實際本機隔離瀏覽器。未登入、安裝、接入正式遊戲、未建立 Service Worker。以下區分官方能力、工程檢查與裝置實測。
+
+## 平台與必要取捨
+- [WHATWG Fullscreen API](https://fullscreen.spec.whatwg.org/) 定義 fullscreenEnabled、fullscreenElement、requestFullscreen、exitFullscreen 與 transient user activation；Permissions Policy 可能禁止整個頁面／iframe，所以瀏覽器品牌支援不保證當前頁可用。採實際 document.fullscreenEnabled===true、目標可連結、標準 enter/exit 方法、當前 fullscreen element ownership；直接同步點擊呼叫後驗證狀態，不用 viewport 尺寸或 UA 假裝全螢幕。若請求拒絕，該會話隱藏失效入口一次說明（正常沉浸框架仍可用）；絕不退出其他元素的全螢幕。
+- [Apple Safari 16.4 官方 release notes](https://developer.apple.com/documentation/safari-release-notes/safari-16_4-release-notes) 明示不帶前綴的 Fullscreen API 是 macOS 和 iPadOS；非 iPhone 任意 DOM 全螢幕承諾。[WebKit 官方問題 #206854](https://www2.webkit.org/show_bug.cgi?id=206854) 截至查閱仍 NEW（2026-10-24 iPhone 27.0 報告 #328773 被併為重複）；[Safari 26.4 官方技術更新](https://webkit.org/blog/17862/webkit-features-for-safari-26-4/) 仍有硬體鍵盤接脫時 fullscreen 的修正，故不把「iPhone」硬編為永遠 false，也不將此修正推論為任意 iPhone 元素全面支援。iPhone Safari 影片全螢幕不可套到 Canvas 或遊戲框架；iPadOS/Safari、mac Chrome、Windows Chrome/Edge、Android Chromium 經標準能力判斷可選擇真正全螢幕，仍需使用者點擊及允許；未使用已退役前綴或試圖繞過 iPhone 限制。iPhone 的「加入主畫面／Open as Web App」是不同的 standalone 視窗模式，不等於系統層任意 DOM fullscreen，狀態列或 Home indicator 仍可能可見。[Apple iOS 26 官方操作方式](https://support.apple.com/en-az/guide/iphone/iphea86e5236/26/ios/26) 由 Safari 分享功能手動加入，網站不代裝。
+- [WebKit iOS/iPadOS 16.4 Home Screen](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)：manifest standalone 可在加入主畫面時提供 app-like 模式；[WebKit 17.0](https://webkit.org/blog/14445/)：macOS Safari 網站可加入 Dock；[Microsoft Edge 官方最佳實務](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/best-practices) 描述 standalone 視窗與瀏覽器安裝機制；[Chrome Developers Android 2023](https://developer.chrome.com/blog/whats-new-in-web-on-android-io2023) 安裝不再一律需 SW fetch handler，不能據此承諾所有 Chrome 版本一定主動推廣安裝、離線或同資料。使用者仍可依各瀏覽器的實際選單決定。沒有自行 prompt、常駐廣告、下載自動部署程式、預快取或 app store 流程。
+- [WebKit 17.2 儲存行為](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/) 清楚指出建立 Home Screen 或 Dock web app 可複製 cookies，但其他本機儲存不複製，建立後資料也不共享。因此不得聲稱同 origin 即可讓 Safari 分頁與 iPhone/iPad Home Screen/mac Dock 共用 IndexedDB，甚至同平台不同 app profile／私密、清除站點、OS回收亦不是通用跨環境保證。僅測試中心可選加入；既有 ordinary test 每次初態契約維持；save-recovery 專用資料在不同容器可能有各自的獨立進度，若須移轉只能由玩家明確匯出/匯入且驗證（並非本次執行）；正式玩家入口未加 manifest，正式 namespace 不在公開試玩；不增加登入、同步、遷移或自動共享。
+- [W3C Web App Manifest](https://www.w3.org/TR/appmanifest/) id 依 start_url origin 解析，scope/start 為 URL。既有公開入口 /wandao-stories/test/ 會轉到 /wandao-stories/test/web/development-center/；manifest 使用穩定 id /wandao-stories/test/，start_url ./、scope ./（只 canonical nested test-center），display standalone，預設回首頁；無版本 hash。192店內圖是既有512學院入口圖的 LANCZOS 技術縮圖（無新美工），512直接引用既有發布圖，兩者只作安裝識別、沒有複製正式資產的另份遊戲資料。Builder僅明確白名單兩個 install metadata 檔，檢查 manifests/installs icon 路徑存在；source正式game入口不發布。
+- [WebKit Safari 15.4 新 viewport 單位](https://webkit.org/blog/12445/new-webkit-features-in-safari-15-4/) 與 [WebKit iPhone X safe area](https://webkit.org/blog/7929/designing-websites-for-iphone-x/)：100dvh 隨 browser chrome 可用範圍變動，viewport-fit=cover 需留 env(safe-area-inset-*)，內容以安全區保護。沿用既有 frame 100vh fallback 後覆 100dvh，兩 HTML 均 viewport-fit=cover；不以 JS innerHeight 每幀重寫 viewport、固定螢幕方向或為偽全螢幕隱藏網址列。瀏覽器旋轉/viewport 變更依現有 Canvas 尺寸調整，不重建玩家權威。真正 iOS notch、網址列動態、手勢區、Safari/WebKit 版本 bug、實體裝置 app install 待實機，不以模擬 viewport 冒認。
+
+## 定點實證
+node --test tests/immersive/fullscreen.test.mjs 4/4（支持/所有權/遮斷、進出/清理、拒絕及假 resolve 均隱藏）。
+tests/immersive/fullscreen.browser.cjs：真 Chromium 使用者 click 原生 requestFullscreen 取得 fullscreenElement=immersive-frame，退出變 null；原有隔離玩家位置/面向不變，音樂偏好調成27%後跨6個 viewport 逐次真正 touch 音量面板皆27%，未重啟資料。1280×900、1440×900、390×844、844×390、320×720、1024×360 六段 viewport 逐次實際調整，frame/canvas 實際 CSS 幅滿，canvas pixels 跟隨，doc 無外部捲動，位置一致。安全區模擬 env 值皆0，因此只證實基本8px安全邊距而非 iPhone notch。
+實際 HTTP Permissions-Policy: fullscreen=() 導致 fullscreenEnabled false，控制隱藏，正常畫面/音量仍可用。另真瀏覽器隔離注入「請求被拒」測錯誤路徑（非真 Safari拒絕），一則短提示、入口隱藏、fullscreenElement null，不宣稱進入全螢幕。
+本機以公開同型前綴路徑提供 HTML/manifest/兩圖，HTTP 200，CDP Page.getAppManifest 無 parser errors，Page.getInstallabilityErrors 無 errors（Chrome 151本機；不等同實際安裝或所有平台可主動提示）。192/512 bitmap 解碼尺寸正確、MIME 正確、SW registrations=0。未安裝 App 也未跨 app copy IndexedDB。
+實證：[六視口、原生進出、權限、manifest](P5-visual-evidence/E-fullscreen-manifest.json)。頁面錯誤0，所有 browser contexts 關閉。建置實際 GitHub Pages 路徑/回應由主線驗證，未從本地成功冒稱公開發布完成。
+
+## 共用與舊戰鬥實驗室追加檢查
+公開 #battle 的歷史內層放大鈕已有 sharedControls 隱藏；舊獨立掛載先前仍直接對任意 fullscreenElement 退出，可能誤退出非本遊戲元素，且只把戰場 square 全螢幕會把退出鈕留在外側。修正使用相同 controller，非 sharedControls 才掛，真正容器包含戰鬥、結果及退出控制，退回設定時釋放、卸載／等待中的請求皆清理；公開 #battle 保持唯一共用frame，不出現第二個控制。
+tests/immersive/legacy-fullscreen.browser.cjs 真 Chromium 844×390 三模式全過：公開共用原生 enter/exit 且內層 hidden，歷史單獨戰鬥開始實際第1關至可見戰場後 native enter/exit，Permissions Policy 禁止時舊鈕 hidden。沒有重跑200關。實證：[舊戰鬥三模式](P5-visual-evidence/E-legacy-battle.json)。全部 context 關閉、0 page errors。
+
+
+### F｜測試中心功能精簡及實際能力
+
+基準 8c38e2d。只改測試首頁呈現、目錄與檢查斷言；沒有另建世界、正式情境、玩家權威、素材或測試入口。所有路由逐一有明確用途；保留不是為湊19，三個目的式區段十二個功能群，19個現存直接連結，18普通、1專門持久化；後續數量依實際價值調整。
+
+| 原hash | 方案 | 現有程式／獨立價值及不合併機制原因 |
+|---|---|---|
+| exploration | 保留，遊戲流程／探索 | 正式 authority，萬道廣場至40院、120場景、NPC與合法跨院；不能代替專用配置檢視工具。 |
+| role | 併入角色與任務群，原hash保留 | 正式 authority，已習得合法代表技能的五類角色視窗；起點不同於任務追蹤，不要求玩家重新造角。 |
+| progression | 同群原hash | 正式 authority，指定前置達標、跨院任務追蹤/承接/取得；不另設完整整合開局。 |
+| study | 學院活動群 | 正式 authority，研習場景／兩種規劃／多院行程，與原展示無重複。 |
+| contest | 同群 | 正式每日資格與合法結果、資源獎勵；不是歷史演出模型。 |
+| off-campus | 戰鬥流程群 | 正式次關、每日10關／失敗不扣，既有合法預置單一或多技能；不能代替任選200關工具。 |
+| task-battle | 同群 | 正式任務支點、故事額度及技能/碎片；具與校外獨立流程驗收價值。 |
+| save-recovery | 保留獨立指定情境 | 唯一持久隔離命名空間；不用一般試玩存檔假裝正式進度。 |
+| interaction | 玩法與演出／任務玩法 | 既有Q/C/N直接選項、70核心158版本及既有代表內容，正式任務未有量產正文；不把檢視途徑刪掉。 |
+| chronicle | 同區／閱讀演出 | 短中長篇、曲面翻頁，正式收錄尚未施工。 |
+| battle | 同區／關卡及戰力 | 任選200正式關與詳細合法戰力配置，不死觀察；保留一個現有工作室而非重建第二引擎，正式下一關另測。 |
+| city | 降為美術與檢視工具／場景外觀 | 八館／住宅／男女造型展示；C3正式購買、收錄未接，不冒充商品取得。 |
+| panorama | 同群原hash | 學院120、住宅41、館舍7直接選擇及原圖比較、住宅造型；唯一可直接觀賞全景，與正式入場不同。 |
+| locations | 同群原hash，清楚標作定位點工具 | 選40院、顯示語意/用途、精確座標走到；非正常玩家任務導引，對NPC/後續內容有驗收價值。 |
+| contest-visual | 檢視工具／競賽演出 | 13賽、男女對手與造型配件；舊演出模型/測資不算每日競賽權威及獎勵，保留直達工具。 |
+| effects | 檢視工具／特效及改善比較 | 正式技能特效（單一、連播、跨院組合）及系統演出；可重播/逐項檢查，與戰鬥引擎真實觸發不同。 |
+| visual-prototype | 同群低頻觀察工具 | V原版／改善版遮擋、動態及代表性戰鬥VFX，仍有U線原版與現行同情境比較價值；非正式遊戲模式，未再加入特效。 |
+| art | 檢視工具／素材資料館 | 正式索引的分類/搜尋/放大/逐幀，純素材查閱留普通頁。 |
+| audio | 同群 | 16正式音樂、123個音效實際試聽；正常共用音量，純聽覺頁。 |
+
+所有舊13hash（與6新hash）保留原目的，已退役 #foundation/#story 不復活。舊5個大分類/19巨大首頁卡不當契約。沒有新首頁中間選單、重複正式存檔、任意全遊戲進度或工程注入入口。
+
+## 瀏覽器
+Chromium 151.0.7922.34，前後同來源地圖、相同 viewport，手機模擬非真機。六視口 homepage 真實截圖、文件高度與整個連結位於首屏的計數（不是 viewport 以下不可抵達）：
+| 視口 | 原→新文件高px | 首屏連結原→新 |
+|---|---:|---:|
+| 320×720 | 2467→983 | 4→11 |
+| 390×844 | 2288→958 | 5→15 |
+| 844×390 | 1651→710 | 2→8 |
+| 1024×360 | 1580→714 | 2→6 |
+| 1280×900 | 1541→900 | 10→19 |
+| 1440×900 | 1541→900 | 10→19 |
+所有最終連結高≥52px，無橫向文檔溢出、JS錯誤。桌機三欄全可見，手機二欄高度均衡，320去除非必要圖示避免窄字；沒有進入遊戲的第二次點擊。頁面仍可合法上下捲動。
+原19route桌機實際開啟，19/19、零JS/HTTP；新版從首頁逐一點19個實際link，19/19、零JS/HTTP、普通/正式DB無污染；legacy/authority單一框架與頁面資源正確。既有互動選版本→盤面／重置、戰鬥第5關配置→重置保留、紀事錄長篇翻頁、音訊實際播放/停止通過。其餘各活動完整真實流程沿用S3實證，本批不重跑158、200或大量遊玩數學。
+實證：[首頁原版](P5-visual-evidence/F-before-home.json)、[新版](P5-visual-evidence/F-after-home.json)、[實際直達19項](P5-visual-evidence/F-direct-routes.json)，[手機直向比較](P5-visual-evidence/F-home-390x844.webp)、[手機橫向比較](P5-visual-evidence/F-home-844x390.webp)、[桌機比較](P5-visual-evidence/F-home-1280x900.webp)，另三視口同目錄。保留具用途低頻工具而非硬清一個名稱相似路由。測試 p4-session 4/4，以真實目錄id動態覆蓋及唯一持久化約束；p4-routes/p4 browser 的固定5/19改成導出目錄驗證，以後能力經裁決可改。
+
+七個低頻工具追加定點實際操作（不是只掛載），7/7、0 JS/HTTP錯：
+1. #city 由完整地圖實際尋路至活動總廳，進館，按對應展示項目，研習/競賽/校外/任務四直達仍在；返回主城。
+2. #locations 選第一合法點，真走到原定位點；未吸附、原始座標抵達成功。
+3. #panorama 由學院切住宅、選女性造型，切七館與指定第二館，類別/選項有效。
+4. #contest-visual 選第二競賽、女性玩家造型，讀回角色性別F，未產生正式競賽進度。
+5. #effects 點下一效果、播放，取得實際播放fixture。
+6. #visual-prototype 切換遮擋，確認aria-pressed反轉，切戰鬥比對並等待真實renderer載入。
+7. #art 選研習動畫分類，點素材卡開放大檢閱，關閉對話。
+證據：[七項低頻工具定點](P5-visual-evidence/F-tool-audit.json)；完整驗收指令 P4_AUDIT_TOOLS=1 / P4_HOME_LINKS=1 / P5_CITY_HALL=1 搭配 tests/immersive/p4-routes.browser.cjs。兩輪額外低頻驗證只重用既有工作室，不重跑數學、200關及158版本。
+
+### 最後整合、獨立複核與效能（發布前）
+
+- 真實320×720燈陣最終修正格子等比例（原共用按鈕min-height拉高盤面）：主盤159×159，主／目標16格皆完整、實際點一格操作計数1。[窄屏實證](P5-visual-evidence/D-lamp-narrow-final.json)。獨立視覺複核確認A常駐、B人物、C方圖及D短橫盤面、F首頁；發現的提示重疊、NPC遮擋、泡泡發射遮擋、短橫燈陣及B雙擊離開守門皆完成修正及實圖／操作複驗。B真實退出雙擊只呼叫一次，拒絕可重試；E實際瀏覽器Fullscreen與安裝metadata獨立驗證。沒有新設計裁決衝突或未處理阻擋性問題；非ChatGPT外部複核。
+- 效能由主協調者等六線結束、關閉其餘瀏覽器後單獨執行同實際學院地圖/移動、4秒idle+4秒moving、fresh contexts；使用S3已發布原程式及相同正式素材，測試fixture/權威相同。Chromium軟體GPU，非iPhone/Safari或長期耗電驗收。
+
+| 視口／輪次 | idle p50／p95 ms 原→新 | moving p50／p95 ms 原→新 | >50ms長格（idle／moving）原→新 |
+|---|---|---|---|
+| 390×844 | 16.7/33.4→16.7/33.3 | 16.7/33.3→16.7/16.8 | 6/2→4/5 |
+| 844×390 | 16.7/16.8→16.7/33.3 | 16.7/33.3→16.7/33.3 | 1/4→3/3 |
+| 844×390反序 | 16.7/33.4→16.7/16.8 | 16.7/33.3→16.7/16.8 | 3/4→2/2 |
+| 1280×900 | 16.7/50→33.3/66.6 | 33.3/66.7→16.7/50.1 | 5/11→7/8 |
+| 1280×900反序 | 33.3/50.1→16.7/50 | 16.7/33.4→33.3/83.3 | 7/3→5/12 |
+
+反序變化方向不一致，無法證稱真機或穩定FPS提升；尤其桌機軟GPU移動有明顯單次波動，需要真機再測，沒有為數字而改地圖、粒子或美術。各輪單一可見Canvas，切換/離場後frame、Canvas及測試DB均0，audio owner均0、共用音訊cache28,224,000 bytes／1條，無pending decode；地圖圖塊及sprites解碼量相同。未提前下載環景、研習影格或啟動求解器Worker。首載原始傳輸bytes增加435,518；詳細資源逐檔核對其中402,916是舊公開精簡 `src/interaction/catalogue.json`（131,494）與本機新來源的原完整檔（534,410）比較差異，不是本輪遊戲配置增量，剩約32.6KB含共用呈現程式／CSS／HTTP overhead；公開製品以乾淨建置檔案實測為準，不拿此差異當發布增量。完整[直向](P5-visual-evidence/perf-portrait.json)、[橫向](P5-visual-evidence/perf-landscape.json)、[桌機](P5-visual-evidence/perf-desktop1280.json)、[橫向反序與逐檔](P5-visual-evidence/perf-reverse-landscape.json)、[桌機反序與逐檔](P5-visual-evidence/perf-reverse-desktop1280.json)。禁止重跑已結案長程45次、1,898求解、158挑戰、200關；本輪合法短流程、必要定點測試及原始規格不變。
+- 受影響核心定點回歸見[測試紀錄](P5-visual-evidence/core.log)。正式assets、world及正式遊戲數值、終局、存檔、時間權威未修改，公開建置排除工程測試及研究證據；正式遊戲入口仍不發布。P5待外部複核及使用者實玩，不啟動後續。

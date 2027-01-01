@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 import {createTestInitialState,authoritativeScenarios,PERSISTENT_TEST_NAMESPACE} from '../../src/immersive/test-session.mjs';
 import {isCDVNamespace,FORMAL_NAMESPACE,CDV_NAMESPACE} from '../../src/player-state/repository.mjs';
 import {getScene,assertWorldLocation} from '../../src/exploration/world.mjs';
-import {categories,scenarios,existingRouteIds,initialRoute} from '../../web/development-center/scenarios.mjs';
+import {categories,catalogueGroups,scenarios,existingRouteIds,initialRoute} from '../../web/development-center/scenarios.mjs';
 test('all old test links retain their purpose and no general integrated trial',()=>{
- assert.equal(categories.length,5);assert.equal(new Set(scenarios.map(x=>x.id)).size,scenarios.length);
+ const routeIds=scenarios.map(x=>x.id),visibleIds=catalogueGroups.flatMap(x=>x.links.map(([id])=>id));
+ assert.equal(new Set(routeIds).size,routeIds.length);assert.equal(new Set(visibleIds).size,visibleIds.length);assert.deepEqual([...visibleIds].sort(),[...routeIds].sort());
+ assert.equal(new Set(categories.map(x=>x.id)).size,categories.length);assert.equal(new Set(catalogueGroups.map(x=>x.id)).size,catalogueGroups.length);
+ for(const group of catalogueGroups){assert(categories.some(x=>x.id===group.group));assert(group.links.length>0);for(const [id] of group.links)assert.equal(scenarios.find(x=>x.id===id).group,group.group);}
  for(const id of existingRouteIds)assert.equal(initialRoute('#'+id),id);
  assert.equal(initialRoute('#foundation'),'home');assert.equal(initialRoute('#story'),'home');
  assert.equal(scenarios.filter(x=>x.persistent).length,1);assert.equal(scenarios.filter(x=>x.kind==='page').length,2);

@@ -61,3 +61,97 @@
  .study-planner-segment{padding:.2rem 0}
  .study-planner .study-plan-confirm{min-height:36px}
 }
+/* Dense, readable planning workspace. Keep the currently selected purpose,
+   recommendations, draft and confirmation in one view, with scrolling only
+   inside the two variable-length lists. */
+.study-planner{height:100%;min-height:0;display:flex;flex-direction:column;gap:clamp(.35rem,.7vw,.7rem)}
+.study-planner-current{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;flex:none}
+.study-planner-current>.study-axis-stat{display:grid;align-content:start;justify-items:start;gap:1px;padding:5px 7px;background:#183540;line-height:1.25}
+.study-axis-name{font-size:12px;color:#cbd9d9;white-space:nowrap}
+.study-axis-value{font-size:15px;color:#f3deb0;line-height:1.25;overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums}
+.study-axis-gain{font-size:12px;color:#afdfba;line-height:1.25;overflow-wrap:anywhere}
+.study-plan-balance{flex:none;font-size:13px}
+.study-planner-workspace{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-rows:minmax(0,1fr);gap:12px;align-items:stretch}
+.study-options-pane,.study-draft-pane{min-height:0;display:flex;flex-direction:column;gap:6px}
+.study-options-pane>.study-planner-tabs,.study-options-pane>.study-axis-grid,.study-draft-pane>h3,.study-draft-pane>.study-planned-goals,.study-draft-pane>.study-plan-confirm,.study-draft-pane>.study-empty{flex:none}
+.study-planner-options,.study-planner-draft{min-height:0;flex:1 1 auto;max-height:none;overflow:auto;scrollbar-gutter:stable}
+.study-planner-options{align-content:start}
+.study-planner-option{grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:2px 8px;padding:7px 9px}
+.study-planner-option>strong,.study-planner-option>p{grid-column:1;min-width:0}
+.study-planner-option button{grid-column:2;grid-row:1/span 3;align-self:center;justify-self:end;max-width:132px;white-space:normal;overflow-wrap:break-word;min-height:44px}
+.study-planner-option p{line-height:1.35;font-size:13px}
+.study-draft-pane{padding:10px}
+.study-draft-pane[data-empty=true]{align-content:start;justify-content:start}
+.study-draft-pane[data-empty=true] .study-planner-draft,.study-draft-pane[data-empty=true] .study-plan-confirm{display:none}
+.study-planner .study-plan-confirm{min-height:44px}
+.study-planner-tabs button,.study-options-pane .study-axis-grid button{min-height:44px}
+.study-options-pane .study-axis-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.study-options-pane .study-axis-grid button{padding:4px 6px}
+.study-planner-segment{padding:5px 0;gap:4px;grid-template-columns:minmax(0,1fr) 60px repeat(3,auto)}
+.study-planner-segment input,.study-planner-segment button{min-height:40px}
+.study-planner-segment span{font-size:14px;overflow-wrap:break-word;word-break:normal}
+.imm-dialog[data-panel=study-result] .imm-dialog-body{display:grid;align-content:safe center}
+.imm-dialog[data-panel=study-result] .imm-dialog-body>div{width:100%;max-width:680px;margin:auto;display:grid;gap:12px;align-content:start}
+.imm-dialog[data-panel=study-result] .imm-dialog-body h3,.imm-dialog[data-panel=study-result] .imm-dialog-body h4,.imm-dialog[data-panel=study-result] .imm-dialog-body p{margin:0}
+.imm-dialog[data-panel=study-result] .study-axis-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.imm-dialog[data-panel=study-result] .study-axis-grid>span{font-size:13px;line-height:1.4;text-align:center;padding:9px 5px}
+.imm-dialog[data-panel=study-result] .imm-dialog-body button{width:100%;min-height:44px}
+@media(max-width:680px){
+ .study-planner-current{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .study-planner-current>.study-axis-stat{padding:4px 5px;gap:0}
+ .study-axis-name,.study-axis-gain{font-size:11px}
+ .study-axis-value{font-size:14px}
+ .study-planner-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px}
+ .study-options-pane{grid-row:1}
+ .study-draft-pane{grid-row:2;max-height:min(36dvh,280px);padding:7px;gap:4px}
+ .study-draft-pane[data-empty=true]{max-height:none}
+ .study-draft-pane[data-empty=true] h3{font-size:15px}
+ .study-draft-pane .study-empty{font-size:12px}
+ .study-planner-draft{flex:0 1 auto;max-height:min(22dvh,180px)}
+ .study-planner-option{padding:6px 7px}
+ .study-planner-option button{max-width:105px;font-size:13px}
+ .study-planner-segment{grid-template-columns:minmax(0,1fr) 52px repeat(3,auto)}
+ .study-planner-segment button{font-size:12px;padding:3px 5px}
+ .study-planner-segment span{font-size:13px}
+ .study-options-pane .study-axis-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .study-options-pane .study-axis-grid button{font-size:13px}
+ .imm-dialog[data-panel=study-result] .imm-dialog-body>div{gap:10px}
+ .imm-dialog[data-panel=study-result] .study-axis-grid>span{padding:7px 3px;font-size:12px}
+}
+@media(max-width:380px){
+ .study-planner-segment{grid-template-columns:minmax(48px,1fr) repeat(3,auto)}
+ .study-planner-segment span{grid-column:1/-1}
+ .study-planner-option button{font-size:12px;max-width:91px}
+ .study-planner-option p{font-size:12px}
+}
+@media(max-height:440px) and (orientation:landscape){
+ .study-planner{gap:4px}
+ .study-planner-current{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+ .study-planner-current>.study-axis-stat{padding:3px 4px;gap:0}
+ .study-axis-name,.study-axis-gain{font-size:10px}
+ .study-axis-value{font-size:12px}
+ .study-plan-balance{font-size:12px}
+ .study-planner-workspace{gap:8px}
+ .study-options-pane,.study-draft-pane{gap:4px}
+ .study-draft-pane{padding:7px}
+ .study-planner-tabs button,.study-options-pane .study-axis-grid button{min-height:36px;padding:3px 7px}
+ .study-planner-option{padding:5px 7px}
+ .study-planner-option button{min-height:40px}
+ .study-planner-option p{font-size:12px}
+ .study-planner .study-plan-confirm{min-height:40px}
+ .study-planner-segment input,.study-planner-segment button{min-height:36px}
+ .imm-dialog[data-panel=study-result] .imm-dialog-body>div{gap:7px}
+ .imm-dialog[data-panel=study-result] .study-axis-grid>span{padding:5px;line-height:1.2}
+}
+/* The registered panel content is a separate flex item in the dialog body.
+   Constrain that wrapper too; otherwise percentage height resolves to auto
+   and the confirmation button falls below the visible phone viewport. */
+.imm-dialog[data-panel=study-plan] .imm-dialog-body{display:flex;flex-direction:column;overflow:clip;scrollbar-gutter:auto}
+.imm-dialog[data-panel=study-plan] .imm-dialog-body>div:not([hidden]){display:flex;flex:1 1 0;flex-direction:column;min-height:0;width:100%}
+.imm-dialog[data-panel=study-plan] .study-planner{height:auto;flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.imm-dialog[data-panel=study-plan] .study-planner:has(.study-planner-workspace){overflow:clip}
+/* A settlement notice is not the main function window: keep the actual
+   returned study scene visible around this compact, accessible confirmation. */
+.imm-dialog[data-panel=study-result]{width:min(620px,calc(100% - 24px));height:auto;max-height:85dvh;border-radius:12px}
+.imm-dialog[data-panel=study-result] .imm-dialog-body{flex:0 1 auto;min-height:0;overflow:auto;align-content:start;scrollbar-gutter:auto}
+.imm-dialog[data-panel=study-result] .imm-dialog-body>div{margin:0 auto}

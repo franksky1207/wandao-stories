@@ -1,6 +1,7 @@
 // P1 presentation only. The owner of the game service retains every activity,
 // transaction and position decision; the frame never writes player state.
 import {createQuotaMeter} from './quota.mjs';
+import {createFullscreenController} from './fullscreen.mjs';
 import {presentationPreferences} from '../audio/preferences.mjs';
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const button=(label,act,cls='imm-btn')=>{const b=node('button',cls,label);b.type='button';b.onclick=act;return b};
@@ -23,7 +24,7 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  const shortcuts=node('nav','imm-shortcuts');shortcuts.setAttribute('aria-label','探索快捷');
  const panelButtons=new Map();
  const controls=node('div','imm-controls'),toggle=button('隱藏介面',()=>setHudHidden(!hudHidden),'imm-btn imm-hud-toggle');
- const audioButton=button('音量',()=>openPanel('audio')),fsButton=button('全螢幕',()=>void fullscreen());
+ const audioButton=button('音量',()=>openPanel('audio')),fsButton=button('全螢幕',()=>void fullscreenControl?.toggle());fsButton.hidden=true;
  controls.append(toggle,audioButton,fsButton);hud.append(identity,meters,shortcuts,navigationRail);
  const overlay=node('div','imm-overlay'),dialog=node('section','imm-dialog'),heading=node('header','imm-dialog-head'),title=node('h2','', ''),closeBtn=button('關閉',()=>closePanel({reason:'user'})),body=node('div','imm-dialog-body');
  const switcher=node('nav','imm-panel-switcher');switcher.setAttribute('aria-label','切換功能視窗');overlay.hidden=true;dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');title.id='imm-dialog-title-'+crypto.randomUUID();dialog.setAttribute('aria-labelledby',title.id);heading.append(title,closeBtn);dialog.append(heading,switcher,body);overlay.append(dialog);
@@ -32,13 +33,13 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  root.append(stage,hud,controls,notice,transition,overlay);container.replaceChildren(root);
  const previousOverflow={html:document.documentElement.style.overflow,body:document.body.style.overflow};document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
  document.body.classList.add('imm-active');
- let disposed=false,active=null,screen='map',hudHidden=false,serial=0,job=null,timer=null,noticeTimer=null,restoreFocus=null;
+ let disposed=false,active=null,screen='map',hudHidden=false,serial=0,job=null,timer=null,noticeTimer=null,restoreFocus=null,fullscreenControl=null;
  const switchButtons=new Map(),panels=new Map(),prefs=presentationPreferences(),focusable='button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])';
  function setHudHidden(value){hudHidden=!!value;hud.hidden=hudHidden||screen!=='map';toggle.textContent=hudHidden?'顯示介面':'隱藏介面';toggle.setAttribute('aria-pressed',String(hudHidden));}
  function setTrackExpanded(v){return v?openPanel('actions'):active==='actions'?closePanel():false;}
  function syncInert(){
   const blocked=Boolean(active||job);stage.inert=blocked;hud.inert=blocked;controls.inert=Boolean(active);
-  for(const b of [toggle,fsButton,audioButton])b.disabled=Boolean(active||job);
+  for(const b of [toggle,audioButton])b.disabled=Boolean(active||job);fullscreenControl?.sync();
   // Audio and fullscreen do not affect activity state. Main windows are gated
   // by the owning service; audio remains available independently.
  }
@@ -81,11 +82,9 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
   confirmText.textContent=message;confirmYes.textContent=confirmLabel;panels.get('confirm').label=label;
   return new Promise(resolve=>{confirmResolver=resolve;if(!openPanel('confirm')){confirmResolver=null;resolve(false)}});
  }
- function supported(){return Boolean(document.fullscreenEnabled&&root.requestFullscreen&&document.exitFullscreen);}
- function updateFullscreen(){fsButton.hidden=!supported();fsButton.textContent=document.fullscreenElement===root?'退出全螢幕':'全螢幕'}
- async function fullscreen(){if(!supported())return;try{if(document.fullscreenElement===root)await document.exitFullscreen();else if(!document.fullscreenElement)await root.requestFullscreen();}catch(e){notify('目前裝置無法切換全螢幕；仍可正常操作。');onError(e)}updateFullscreen()}
+ fullscreenControl=createFullscreenController({root,button:fsButton,isBlocked:()=>Boolean(active||job),onUnavailable:e=>{notify('目前無法切換全螢幕，仍可正常遊玩。');onError(e)}});
  function enterStage(fast=false){stage.classList.remove('imm-enter');if(!fast){void stage.offsetWidth;stage.classList.add('imm-enter');}}
- function setScreen(next,{fast=false}={}){if(!['map','scene','activity','notice'].includes(next))throw Error('未知畫面');if(screen!==next){closePanel({restore:false,resume:false});screen=next;root.dataset.screen=next;stage.dataset.screen=next;setHudHidden(hudHidden);toggle.hidden=screen!=='map';enterStage(fast);}updateFullscreen();}
+ function setScreen(next,{fast=false}={}){if(!['map','scene','activity','notice'].includes(next))throw Error('未知畫面');if(screen!==next){closePanel({restore:false,resume:false});screen=next;root.dataset.screen=next;stage.dataset.screen=next;setHudHidden(hudHidden);toggle.hidden=screen!=='map';enterStage(fast);}fullscreenControl?.sync();}
  function project({locationName,state,tracked=false,temporary=false}={}){
   if(locationName!=null&&location.textContent!==locationName)location.textContent=locationName;
   if(state){const {quotas,resources,contest,battle}=state;for(const q of Object.values(quotaMeters))q.project(state);const next={gold:fmt.format(resources.gold),contest:(13-contest.used.length)+'/13',battle:(10-battle.successesToday)+'/10'};for(const [k,v] of Object.entries(next))if(values[k].textContent!==v)values[k].textContent=v;}
@@ -109,11 +108,11 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
   if(e.key==='Tab'&&active){const nodes=[...dialog.querySelectorAll(focusable)].filter(n=>!n.closest('[hidden]')&&n.getClientRects().length);if(!nodes.length){e.preventDefault();return;}const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
  }
  // Background is deliberately inert, and clicking backdrop never closes the panel.
- document.addEventListener('keydown',key,true);document.addEventListener('fullscreenchange',updateFullscreen);
- updateFullscreen();setHudHidden(false);
+ document.addEventListener('keydown',key,true);
+ fullscreenControl.sync();setHudHidden(false);
  return {root,stage,trackContent,temporaryContent,registerPanel,addShortcut,openPanel,closePanel,setScreen,project,setHudHidden,setTrackExpanded,notify,beginTransition,cancelTransition,back,confirm:confirmAction,
   setQuotaVariant(v){for(const q of Object.values(quotaMeters))q.setVariant(v)},
   getState:()=>({screen,panel:active,hudHidden,trackExpanded:active==='actions',transition:Boolean(job),generation:serial}),
-  dispose(){if(disposed)return;disposed=true;for(const q of Object.values(quotaMeters))q.dispose();clearTimeout(noticeTimer);cancelTransition();closePanel({restore:false,resume:false});document.removeEventListener('keydown',key,true);document.removeEventListener('fullscreenchange',updateFullscreen);if(document.fullscreenElement===root)void document.exitFullscreen().catch(()=>{});root.remove();document.documentElement.style.overflow=previousOverflow.html;document.body.style.overflow=previousOverflow.body;document.body.classList.remove('imm-active');}
+  dispose(){if(disposed)return;disposed=true;for(const q of Object.values(quotaMeters))q.dispose();clearTimeout(noticeTimer);cancelTransition();closePanel({restore:false,resume:false});document.removeEventListener('keydown',key,true);fullscreenControl.dispose();root.remove();document.documentElement.style.overflow=previousOverflow.html;document.body.style.overflow=previousOverflow.body;document.body.classList.remove('imm-active');}
  };
 }

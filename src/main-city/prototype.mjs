@@ -25,10 +25,10 @@ function normalizeConfig(x={}){
  return out;
 }
 class ImageCache {
- constructor(assetURL,limit=24){this.assetURL=assetURL;this.limit=limit;this.items=new Map();this.token=0;this.errors=[];this.disposed=false;}
+ constructor(assetURL,limit=24,onReady=null){this.assetURL=assetURL;this.limit=limit;this.onReady=onReady;this.items=new Map();this.token=0;this.errors=[];this.disposed=false;}
  get(path){if(!path||this.disposed)return null;let rec=this.items.get(path);if(rec){rec.last=performance.now();return rec.loaded?rec.image:null}
   const image=new Image();const token=this.token;rec={image,last:performance.now(),loaded:false,failed:false};this.items.set(path,rec);
-  image.onload=()=>{if(!this.disposed&&token===this.token&&this.items.get(path)===rec){rec.loaded=true;image.onload=image.onerror=null;}};
+  image.onload=()=>{if(!this.disposed&&token===this.token&&this.items.get(path)===rec){rec.loaded=true;image.onload=image.onerror=null;this.onReady?.();}};
   image.onerror=()=>{if(!this.disposed&&token===this.token&&this.items.get(path)===rec){rec.failed=true;this.errors.push(path);image.onload=image.onerror=null;}};
   image.src=this.assetURL(path);return null;
  }
@@ -63,7 +63,8 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  const env=new CityEnvironment({assetBase,repoBase}),audio=visualPrototype?{setSelection(){},setPrefs(){},prepare(){},needsUnlock(){return false},setMoving(){},setWeather(){},update(){},pause(){},resume(){},setCityVisible(){},setExternalMusicActive(){},getStatus(){return {mode:'visual-only',needsUnlock:false,muted:true,metrics:{trackStarts:0}}},dispose(){}}:new CityAudio({assetBase,repoBase});
  for(const k of ['density','time','weather','autoDay','autoWeather'])env.set(k,config[k]);
  audio.setSelection(config.bgmMode);audio.setPrefs(prefs);void audio.prepare();
- const tiles=new ImageCache(assetURL,10),sprites=new SpriteBank(assetURL),npcImages=new ImageCache(assetURL,6);
+ const redrawSuspended=()=>{if(externalSuspended&&!hidden&&!feature&&!disposed)render(true);};
+ const tiles=new ImageCache(assetURL,10,redrawSuspended),sprites=new SpriteBank(assetURL),npcImages=new ImageCache(assetURL,6,redrawSuspended);
  function save(force=false){if(inspection||isolatedPresentation)return;const now=performance.now();if(!force&&now-saveAt<1000)return;saveAt=now;if(exploration){
   if(externalSuspended||disposed)return;const pose={mapId:map.id,...movement.snapshot()};const key=JSON.stringify(pose);if(key!==lastExplPose){lastExplPose=key;exploration.onPose?.(pose)}return;
  }positions[map.id]=movement.snapshot();try{localStorage.setItem(STORAGE,JSON.stringify({mapId:map.id,position:positions[map.id],positions,mapRevisions,config:{...config,time:env.config.time,weather:env.config.weather,immersive:false}}))}catch{}}
@@ -150,7 +151,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  canvas.classList.add('city-canvas');canvas.style.touchAction='none';canvas.tabIndex=0;
  function resize(){const w=Math.max(1,Math.round(canvas.clientWidth)),h=Math.max(1,Math.round(canvas.clientHeight)),dpr=Math.min(2,window.devicePixelRatio||1);
   if(w===viewport.width&&h===viewport.height&&dpr===viewport.dpr)return;
-  viewport={width:w,height:h,dpr};canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);centerCamera(true);render();
+  viewport={width:w,height:h,dpr};canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);centerCamera(true);render(externalSuspended);
  }
  function centerCamera(snap=false,dt=0){const scale=WORLD_SCALE,w=viewport.width/scale,h=viewport.height/scale;const tx=map.width<w?(map.width-w)/2:clamp(movement.pos.x-w/2,0,map.width-w),ty=map.height<h?(map.height-h)/2:clamp(movement.pos.y-h/2,0,map.height-h);let blend=snap?1:1-Math.exp(-dt/0.075);camera={x:camera.x+(tx-camera.x)*blend,y:camera.y+(ty-camera.y)*blend,scale,width:w,height:h};if(Math.abs(camera.x-tx)>27)camera.x=tx+Math.sign(camera.x-tx)*27;if(Math.abs(camera.y-ty)>27)camera.y=ty+Math.sign(camera.y-ty)*27}
  function drawMap(){const pinned=new Set(),w=camera.width,h=camera.height;let visible=0,loaded=0;
@@ -163,7 +164,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  }
  function worldScreen(x,y){return {x:(x-camera.x)*camera.scale,y:(y-camera.y)*camera.scale}}
  function markerScreen(door,near=movement.nearDoor()){const p=worldScreen(door.x,door.y),hero=worldScreen(movement.pos.x,movement.pos.y);const overlap=Math.abs(p.x-hero.x)<36&&Math.abs((p.y-23)-(hero.y-config.size/2))<config.size/2+20;return {x:p.x,y:p.y-((near?.id===door.id||overlap)?config.size+27:23)}}
- function render(){if(!ctx||disposed||feature||externalSuspended||hidden||viewport.width<=1)return;
+ function render(allowSuspended=false){if(!ctx||disposed||feature||(externalSuspended&&!allowSuspended)||hidden||viewport.width<=1)return;
   const {width:w,height:h,dpr}=viewport;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#172b32';ctx.fillRect(0,0,w,h);
   drawMap();
   env.draw(ctx,{width:w,height:h},{...camera,worldToScreen:worldScreen},map);
@@ -264,7 +265,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  const npc=exploration?worldNpcs.map(n=>({n,p:worldScreen(n.x,n.y)})).find(({p:q})=>Math.abs(p.x-q.x)<=24&&p.y>=q.y-config.size-28&&p.y<=q.y+14)?.n:null;
  if(npc){if(!exploration?.onNamedNavigate?.({mapId:map.id,npcId:npc.id,label:npc.name}))goNpc(npc.id);return;}const site=taskSiteMarkers.find(r=>{if(!r.point)return false;const q=worldScreen(r.x,r.y);return Math.hypot(p.x-q.x,p.y-(q.y-14))<22});if(site){if(!exploration?.onNamedNavigate?.({mapId:map.id,point:site.point,label:site.label??site.point.name}))goWorldPoint(site.point);return;}const n=movement.nearDoor();const door=map.doors.find(d=>{const m=markerScreen(d,n),foot=worldScreen(d.x,d.y);return Math.hypot(p.x-m.x,p.y-m.y)<=24||Math.hypot(p.x-foot.x,p.y-foot.y)<=22});if(door){if(!exploration?.onNamedNavigate?.({mapId:map.id,doorId:door.id,label:door.label}))goDoor(door.id);}else movement.goTo(x,y);}save(true);updateUI();}
  function cancel(e){if(gesture&&e.pointerId===gesture.id){pressedEnd();movement.cancel();save(true)}}
- function visibility(){hidden=document.hidden;if(hidden){pressedEnd();movement.cancel();npcApproach=null;pointApproach=null;save(true);stopLoop();env.pause();audio.pause()}else {audio.resume();if(!feature&&!externalSuspended){env.resume();centerCamera(true);startLoop()}}}
+ function visibility(){hidden=document.hidden;if(hidden){pressedEnd();movement.cancel();npcApproach=null;pointApproach=null;save(true);stopLoop();env.pause();audio.pause()}else {audio.resume();if(!feature&&!externalSuspended){env.resume();centerCamera(true);startLoop()}else if(!feature&&externalSuspended){centerCamera(true);render(true);}}}
  // Touch pointerdown is NOT a user-activation event on iOS. Capture the
  // trusted release/click even when the canvas suppresses the following click.
  // Mouse pointerdown and keyboard activation are still supported.

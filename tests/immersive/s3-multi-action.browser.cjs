@@ -19,10 +19,9 @@ await accept('01','01A-1','01A',m);
 await accept('01','01D-1','01D',b);
 assert.deepEqual((await state()).collections.actions.ordered.map(x=>x.id),[a,m,b]);
 assert.deepEqual(await rows(),[b,a,m]);
-const clue=p.locator('[data-action-id="'+a+'"]');assert.match(await clue.innerText(),/調查聯絡員知道/);assert.doesNotMatch(await clue.innerText(),/p46|\(\d+,\d+\)/);
-await p.locator('.imm-track-toggle').click();await p.locator('.imm-track-expanded').waitFor();assert.deepEqual(await rows(),[b,a,m]);await p.screenshot({path:dir+'/s3-multiple-actions.png'});await p.locator('.imm-dialog-head button').click();
+const clue=p.locator('[data-action-id="'+a+'"]');await p.locator('.imm-track-toggle').click();await p.locator('.imm-track-expanded').waitFor();assert.match(await clue.innerText(),/調查聯絡員知道/);assert.doesNotMatch(await clue.innerText(),/p46|\(\d+,\d+\)/);assert.deepEqual(await rows(),[b,a,m]);await p.screenshot({path:dir+'/s3-multiple-actions.png'});await p.locator('.imm-dialog-head button').click();
 const row=p.locator('[data-action-id="'+m+'"]');assert.equal(await row.locator('[data-action-key]').count(),2);
-await row.locator('[data-action-key]').filter({hasText:'核對數量'}).click();await until(async()=> (await stats())?.screen==='activity','Q entry');await btn('開始問答').waitFor();assert.equal((await state()).activity,null);await btn('開始問答').click();await until(async()=> (await state()).activity?.payload.taskPointId==='q','Q selected');
+await row.locator('.explore-action-compact-multiple').click();await row.locator('[data-action-key]').filter({hasText:'核對數量'}).click();await until(async()=> (await stats())?.screen==='activity','Q entry');await btn('開始問答').waitFor();assert.equal((await state()).activity,null);await btn('開始問答').click();await until(async()=> (await state()).activity?.payload.taskPointId==='q','Q selected');
 const bank=(await import(path.join(root,'src/interaction/quiz/batch1-quiz.mjs'))).getQuizTheme('01').bank;
 for(let i=0;i<10;i++){const prompt=await p.locator('.exploration-quiz-prompt').innerText();const q=bank.find(q=>q.prompt===prompt);assert(q,prompt);await p.locator('.exploration-quiz-options button').filter({hasText:q.options[q.correctIndex]}).first().click();await btn(i===9?'查看結果':'下一題').click()}
 await p.getByRole('heading',{name:'完成！'}).waitFor();assert.equal((await state()).quotas.story.points,87);assert.equal((await state()).tasks[m].points.q.status,'completed');assert.equal((await state()).tasks[m].points.n.status,'available');
