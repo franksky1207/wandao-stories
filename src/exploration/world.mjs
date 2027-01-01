@@ -28,20 +28,14 @@ function entrance(map){
  if(map.kind==='academy'){
   const door=map.doors.find(d=>d.kind==='exit');
   invariant(door&&m.isLegal(door.x,door.y),'invalid academy gateway');
-  const inward=Math.atan2(y-door.y,x-door.x);
-  const angles=[0,...Array.from({length:11},(_,i)=>[i+1,-i-1]).flat(),12];
-  let anchor;
-  outer:for(const radius of [54,60,72,84,96,120,144]){
-   for(const offset of angles){
-    const a=inward+offset*Math.PI/12;
-    const p={x:Math.round(door.x+radius*Math.cos(a)),y:Math.round(door.y+radius*Math.sin(a))};
-    if(m.isLegal(p.x,p.y)&&m._clear(door,p)&&map.doors.every(d=>dist(p,d)>42)){
-      anchor=p;break outer;
-    }
-   }
-  }
-  invariant(anchor,'no safe gateway arrival '+map.id);
-  ({x,y}=anchor);direction=Math.abs(x-door.x)>Math.abs(y-door.y)?(x>door.x?'right':'left'):(y>door.y?'down':'up');
+  // A legal point alone does not make a natural entrance. Each academy
+  // has an art-reviewed exact arrival and inward heading, bound to this
+  // same map authority rather than inferred from the old spawn vector.
+  const anchor=map.arrival;
+  invariant(anchor&&m.isLegal(anchor.x,anchor.y)&&dist(anchor,door)<=160&&
+    m._clear(door,anchor)&&map.doors.every(d=>dist(anchor,d)>42),
+    'invalid reviewed gateway arrival '+map.id);
+  ({x,y,direction}=anchor);
  }
  invariant(m.isLegal(x,y),'illegal world arrival '+map.id);
  const location=Object.freeze(makeLocation(map.id,x,y,direction));

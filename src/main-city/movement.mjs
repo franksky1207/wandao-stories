@@ -12,6 +12,15 @@ function pointOnSq(p,a,b){
   const ex=p.x-a.x-t*dx,ey=p.y-a.y-t*dy;return ex*ex+ey*ey;
 }
 const pointOn=(p,a,b)=>Math.sqrt(pointOnSq(p,a,b));
+// A long smoothed route can graze an obstacle vertex between the normal
+// collision samples. Check continuous foot-disc clearance when planning.
+const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+function segmentTooClose(a,b,c,d,r2){
+  if(cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0)return true;
+  return pointOnSq(a,c,d)<r2||pointOnSq(b,c,d)<r2||
+    pointOnSq(c,a,b)<r2||pointOnSq(d,a,b)<r2;
+}
+
 function inside(p,poly){
   let yes=false;
   for(let i=0,j=poly.length-1;i<poly.length;j=i++){
@@ -35,12 +44,16 @@ export class Movement {
   setMap(map,position){
     this.map=map;this.speed=this.speedOverride??mapMovementSpeed(map);this.walkable=(map.walkable||[]).filter(polygon);this.obstacles=(map.obstacles||[]).filter(polygon);
     this.mapEdges=[...this.walkable,...this.obstacles].flatMap(poly=>poly.map((a,i)=>[a,poly[(i+1)%poly.length]]));
+    this.obstacleEdges=this.obstacles.flatMap(poly=>poly.map((a,i)=>{
+      const b=poly[(i+1)%poly.length];return {a,b,minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minY:Math.min(a.y,b.y),maxY:Math.max(a.y,b.y)};
+    }));
+
     this.grid=null;this.cancel();
     const saved=finite(position)&&this.isLegal(position.x,position.y)?position:null;
     const safe=finite(map.start)&&this.isLegal(map.start.x,map.start.y)?map.start:this._nearestLegal(map.start||{x:map.width/2,y:map.height/2},Infinity);
     this.pos={...(saved||safe||{x:map.width/2,y:map.height/2})};
     if(saved&&DIRECTIONS.includes(position.direction))this.direction=position.direction;
-    else this.direction='down';
+    else this.direction=DIRECTIONS.includes(map.startDirection)?map.startDirection:'down';
     return Boolean(saved);
   }
   isLegal(x,y){
@@ -67,6 +80,15 @@ export class Movement {
   _clear(a,b){
     const d=dist(a,b),n=Math.max(1,Math.ceil(d/Math.max(2,this.radius/2)));
     for(let i=1;i<=n;i++){const t=i/n;if(!this.isLegal(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t))return false;}
+    return true;
+  }
+  _routeClear(a,b){
+    if(!this._clear(a,b))return false;
+    const r=this.radius-EPS,r2=r*r,minX=Math.min(a.x,b.x)-r,maxX=Math.max(a.x,b.x)+r,minY=Math.min(a.y,b.y)-r,maxY=Math.max(a.y,b.y)+r;
+    for(const e of this.obstacleEdges){
+      if(e.maxX<minX||e.minX>maxX||e.maxY<minY||e.minY>maxY)continue;
+      if(segmentTooClose(a,b,e.a,e.b,r2))return false;
+    }
     return true;
   }
   _nearestLegal(point,range=36){
@@ -96,13 +118,13 @@ export class Movement {
     const cx=Math.floor(p.x/g.step),cy=Math.floor(p.y/g.step),options=[];
     for(let y=Math.max(0,cy-3);y<=Math.min(g.rows-1,cy+3);y++)for(let x=Math.max(0,cx-3);x<=Math.min(g.cols-1,cx+3);x++){
       const i=y*g.cols+x;if(!g.ok[i])continue;const q=g.point(i),d=dist(p,q);
-      if(this._clear(p,q))options.push({i,d});
+      if(this._routeClear(p,q))options.push({i,d});
     }
     return options.sort((a,b)=>a.d-b.d).slice(0,limit);
   }
   _route(a,b){
     if(!this.isLegal(b.x,b.y))return null;
-    if(this._clear(a,b))return[{...b}];
+    if(this._routeClear(a,b))return[{...b}];
     const g=this._getGrid(),starts=this._connections(a,g),ends=this._connections(b,g);
     if(!starts.length||!ends.length)return null;
     const endSet=new Map(ends.map(x=>[x.i,x.d])),open=new Heap(), costs=new Float64Array(g.ok.length), parent=new Int32Array(g.ok.length);
@@ -116,14 +138,14 @@ export class Movement {
       for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){
         if(!ox&&!oy)continue;const nx=x+ox,ny=y+oy;if(nx<0||ny<0||nx>=g.cols||ny>=g.rows)continue;
         const j=ny*g.cols+nx;if(!g.ok[j])continue;const q=g.point(j),ng=node.g+dist(p,q);
-        if(ng>=costs[j]||!this._clear(p,q))continue;
+        if(ng>=costs[j]||!this._routeClear(p,q))continue;
         costs[j]=ng;parent[j]=i;open.push({i:j,g:ng,f:ng+dist(q,b)});
       }
     }
     if(end<0)return null;
     const raw=[{...b}];for(let i=end;i>=0;i=parent[i])raw.push(g.point(i));raw.push({...a});raw.reverse();
     const smooth=[];let at=0;
-    while(at<raw.length-1){let next=raw.length-1;while(next>at+1&&!this._clear(raw[at],raw[next]))next--;smooth.push(raw[next]);at=next;}
+    while(at<raw.length-1){let next=raw.length-1;while(next>at+1&&!this._routeClear(raw[at],raw[next]))next--;smooth.push(raw[next]);at=next;}
     return smooth;
   }
   cancel(){this.generation++;this.path=[];this.intent=null;this.manual=null;this.moving=false;}
