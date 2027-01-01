@@ -2,26 +2,25 @@
 .p4-test-center{min-width:0}
 .p4-test-center .appbar{height:auto;min-height:60px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
 .p4-home-link{padding:10px 12px;min-height:44px;display:flex;align-items:center;color:#eed6a5}
-.p4-test-center #home-view{max-width:1160px;padding:18px 20px 32px}
-.p4-intro{border-bottom:1px solid #35443d;padding:0 0 10px;margin:0 0 15px}
-.p4-intro h1{font-size:clamp(22px,3vw,30px);margin:0 0 4px;letter-spacing:.025em;color:#f0dbb6}
-.p4-intro p,.p4-category-head p,.p4-page-hint{font-size:13px;line-height:1.5;color:#b4c5c1;margin:0}
-.p4-categories{display:grid;gap:16px}
-.p4-category-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.p4-category-head h2{font-size:19px;color:#e7cd9a;margin:0;line-height:1.25}
-.p4-category-head p{font-size:12px}
-.p4-cards{columns:3;column-gap:7px}
-.p4-feature{display:block;break-inside:avoid;margin-bottom:7px;min-width:0;border:1px solid #465848;border-radius:8px;background:#172624;overflow:hidden}
-.p4-feature-title{font-size:12px;line-height:1.3;font-weight:650;color:#b9c8be;margin:0;padding:5px 10px;background:#202f2c;border-bottom:1px solid #3a4b41}
-.p4-feature-links{display:grid;min-width:0}
-.p4-card{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;min-height:52px;padding:7px 9px;background:#1b2b2b;border-bottom:1px solid #35453e}
-.p4-card:last-child{border-bottom:0}
-.p4-card:hover,.p4-card:focus-visible{background:#294039;color:#f1dfb8;outline:2px solid #c5a870;outline-offset:-2px}
-.p4-icon{font-size:19px;color:#e7cc91;line-height:1;text-align:center}
-.p4-card-detail{display:grid;gap:2px;min-width:0}
-.p4-card-detail strong{font-size:14px;color:#f5e2bb;line-height:1.25;overflow-wrap:anywhere}
-.p4-card-detail small{font-size:11px;color:#c4d1ce;line-height:1.3;overflow-wrap:anywhere}
-.p4-card-action{font-size:20px;line-height:1;color:#e9ca92}
+/* A catalogue entry is one complete route, not a compressed list of child links.
+   Keep the established design's breathing room and readable, touchable cards. */
+.p4-test-center #home-view{max-width:1100px;padding:24px 24px 42px}
+.p4-intro{border-bottom:1px solid #35443d;padding:0 0 17px;margin:0 0 23px}
+.p4-intro h1{font-size:clamp(24px,4vw,36px);margin:0 0 6px;letter-spacing:.025em;color:#f0dbb6}
+.p4-intro p,.p4-category-head p,.p4-page-hint{font-size:14px;line-height:1.65;color:#b4c5c1;margin:0}
+.p4-categories{display:grid;gap:27px}
+.p4-category-head{display:flex;align-items:baseline;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.p4-category-head h2{font-size:22px;color:#e7cd9a;margin:0;line-height:1.25}
+.p4-category-head p{font-size:13px}
+.p4-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.p4-card{display:grid;grid-template-columns:35px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;min-height:84px;border:1px solid #465848;border-radius:9px;padding:14px;background:#1b2b2b}
+.p4-card:hover,.p4-card:focus-visible{background:#294039;border-color:#c5a870}
+.p4-card:focus-visible{outline:2px solid #c5a870;outline-offset:2px}
+.p4-icon{font-size:25px;color:#e7cc91;line-height:1;min-width:0;text-align:center}
+.p4-card-detail{display:grid;gap:5px;min-width:0}
+.p4-card-detail strong,.p4-card h3{font-size:16px;color:#f5e2bb;margin:0;line-height:1.35;overflow-wrap:anywhere}
+.p4-card-detail small,.p4-card p{font-size:13px;color:#c4d1ce;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.p4-card-action{font-size:20px;color:#f1d29a;line-height:1;white-space:nowrap}
 .p4-route{max-width:1280px;margin:0 auto}
 .p4-route[data-kind=page] h1{font-size:27px;color:#e8cf9d;margin:0 0 8px}
 .p4-route[data-kind=page] .p4-route-mount{margin-top:16px}
@@ -56,31 +55,15 @@
    this viewport's inner scroll. Avoid double audio controls where an adapter
    supplies a real shared-audio callback, not an inactive fake control. */
 .p4-legacy-battle .battle-setup-prefs,.p4-legacy-battle #battle-speed,.p4-legacy-battle #battle-debug,.p4-legacy-effects .fx-volume,.p4-legacy-interaction .iw-volume{display:none!important}
-@media(max-width:760px){
- .p4-test-center #home-view{padding:12px 10px 22px}
- .p4-cards{columns:2;column-gap:6px}
- .p4-feature{margin-bottom:6px}
- .p4-card{padding:5px 7px;gap:5px;grid-template-columns:18px minmax(0,1fr) auto;min-height:52px}
- .p4-card-detail strong{font-size:13px}
- .p4-card-detail small{font-size:10.5px}
- .p4-card-action{font-size:17px}
- .p4-icon{font-size:16px}
- .p4-categories{gap:13px}.p4-category-head{gap:3px 7px}
- .p4-category-head h2{font-size:17px}
- .p4-category-head p{font-size:11px}
+@media(max-width:680px){
+ .p4-test-center #home-view{padding:18px 12px 24px}
+ .p4-cards{grid-template-columns:minmax(0,1fr);gap:9px}
+ .p4-card{padding:12px 10px;gap:10px;grid-template-columns:30px minmax(0,1fr) auto;min-height:76px}
+ .p4-card-detail small,.p4-card p{font-size:13px}
+ .p4-categories{gap:24px}.p4-category-head{gap:4px 8px}
+ .p4-category-head h2{font-size:20px}
  .p4-fields{gap:8px}
  .p4-test-toggle{padding:5px 10px!important}
-}
-@media(max-width:359px){
- .p4-card{grid-template-columns:minmax(0,1fr) auto;padding:6px 7px}
- .p4-icon{display:none}
-}
-@media(orientation:landscape) and (max-height:570px){
- .p4-test-center #home-view{padding:9px 14px 18px}
- .p4-intro{margin-bottom:9px;padding-bottom:6px}
- .p4-intro h1{font-size:20px}
- .p4-categories{gap:10px}
- .p4-category-head h2{font-size:17px}
 }
 @media(orientation:landscape) and (max-height:570px){
  .p4-legacy-stage{padding-top:calc(var(--safe-top) + 44px)}
@@ -117,4 +100,3 @@
 .p4-legacy-stage[data-legacy-scenario=interaction]{position:absolute;inset:calc(var(--safe-top) + 49px) 0 0;height:auto;padding:4px var(--safe-right) var(--safe-bottom) var(--safe-left);scroll-padding-top:4px}
 
 .p4-test-center[data-view=home] .p4-home-link{display:none}
-.p4-test-center[data-view=home] .appbar{min-height:52px;padding-top:6px;padding-bottom:6px}

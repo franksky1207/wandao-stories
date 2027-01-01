@@ -4,7 +4,7 @@ import {VISUAL_RULES} from './visual-policy.generated.mjs';
 import {visualBudget,createVisualScratch} from './visual-procedural.mjs';
 import assert from 'node:assert/strict';
 import {collectVisualDecorations,drawVisualGround,drawVisualOverlay,VISUAL_CAPS} from './visual-procedural.mjs';
-import {VisualCandidatePresentation,VISUAL_SCENARIOS} from './visual-workshop.mjs';
+import {BattlePresentation} from './presentation/renderer.mjs';
 import {buildStudioFixture} from './presentation/studio-fixture.mjs';
 import {profiles} from './presentation/fixtures.mjs';
 const mock=()=>{const calls=[],gradient={addColorStop(){}};const ctx=new Proxy({}, {get(t,k){if(k in t)return t[k];if(k==='createLinearGradient'||k==='createRadialGradient')return ()=>gradient;return (...a)=>{calls.push([k,...a]);}},set(t,k,v){t[k]=v;return true}});return{ctx,calls,canvas:{width:400,height:400,getBoundingClientRect(){return{width:400,height:400}},getContext(){return ctx}}}};
@@ -28,12 +28,15 @@ test('dense cosmetic work obeys caps, and clipped circular marks use observed bo
  const radii=calls.filter(c=>c[0]==='arc'&&c[1]===200&&c[2]===240).map(c=>c[3]);assert.ok(radii.every(r=>r<=40));assert.equal(calls.filter(c=>c[0]==='save').length,calls.filter(c=>c[0]==='restore').length);
 });
 test('three existing authority-kernel observation fixtures: candidate draw toggling never changes time, HP, actors, or consumed events',async()=>{
- for(const s of VISUAL_SCENARIOS){
+ // These fixed observation fixtures exercise the formal renderer directly; the
+ // retired V comparison viewer is not required for authority regression.
+ const cases=[{id:'trail',ids:['17B-IV']},{id:'ground',ids:['07B-IV']},{id:'dense',ids:['17B-IV','20A-IV','13A-IV','07B-IV','05A-IV','24B-IV','21A-IV','12A-IV']}];
+ for(const s of cases){
    const f=buildStudioFixture(s.ids,{mode:'simultaneous',seed:314159}),before=JSON.stringify(f.events),{canvas}=mock();
-   const r=new VisualCandidatePresentation(canvas,{quality:'full',speed:1,damageMode:'off',shakeStrength:'off',spriteBackend:'canvas2d'});r.setProfiles(profiles);r.setVisualManifest(JSON.parse(fs.readFileSync(new URL('../../assets/battle/effects/index.json',import.meta.url))));await r.setScene(f.scene);r.play(f.events,{duration:f.duration});
+   const r=new BattlePresentation(canvas,{autoStart:false,proceduralVisuals:false,quality:'full',speed:1,damageMode:'off',shakeStrength:'off',spriteBackend:'canvas2d'});r.setProfiles(profiles);r.setVisualManifest(JSON.parse(fs.readFileSync(new URL('../../assets/battle/effects/index.json',import.meta.url))));await r.setScene(f.scene);r.play(f.events,{duration:f.duration});
    let total=0,max=0;for(let i=0;i<Math.ceil(f.duration*60);i++){r.update(1/60);r.render();const time=r.time,actors=JSON.stringify([...r.actors.values()].map(a=>[a.id,a.x,a.y,a.hp,a._deadAt])),n=r.eventsRendered;
-    r.setCandidate(true);total+=r.getStats().visualCounts.trails+r.getStats().visualCounts.contacts+r.getStats().visualCounts.areas;max=Math.max(max,r.getStats().visualCounts.contacts);
-    assert.equal(r.time,time);assert.equal(r.eventsRendered,n);assert.equal(JSON.stringify([...r.actors.values()].map(a=>[a.id,a.x,a.y,a.hp,a._deadAt])),actors);r.setCandidate(false);
+    r.setProceduralVisuals(true);const counts=r.getStats().procedural.counts;total+=counts.trails+counts.contacts+counts.areas;max=Math.max(max,counts.contacts);
+    assert.equal(r.time,time);assert.equal(r.eventsRendered,n);assert.equal(JSON.stringify([...r.actors.values()].map(a=>[a.id,a.x,a.y,a.hp,a._deadAt])),actors);r.setProceduralVisuals(false);
    }
    assert.equal(JSON.stringify(f.events),before);assert.equal(r.cursor,f.events.length);assert.ok(total>0,s.id+' candidate must appear');assert.ok(max<=VISUAL_CAPS.contacts);r.destroy();
  }

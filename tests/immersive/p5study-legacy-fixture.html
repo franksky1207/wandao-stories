@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated study storage replay</title>
+<link rel="stylesheet" href="../../web/development-center/studio.css"><link rel="stylesheet" href="../../web/development-center/study.css"><div id="study"></div>
+<script type="module">
+import {createStudyWorkshop} from '../../src/study/workshop.mjs';
+import {STUDY_TEST_KEY,freshState,beginStudy,persistStudy} from '../../src/study/session.mjs';
+import {layouts} from '../../src/study/layouts.mjs';
+const base=new URL('../../',location.href);
+if(new URLSearchParams(location.search).has('seed')&&!localStorage.getItem(STUDY_TEST_KEY)){
+ const layout=layouts.find(x=>x.id==='01');
+ // Isolated workroom supports a normal-only test result. Seed one locked
+ // pending roll, then let the second actual workroom finish the animation.
+ persistStudy(localStorage,beginStudy(freshState(),{academy:'01',gender:'male',count:1,mode:'normal',axes:layout.axes}));
+}
+window.study=await createStudyWorkshop({container:document.querySelector('#study'),repoBase:base,assetBase:base});await window.study.ready;
+</script>

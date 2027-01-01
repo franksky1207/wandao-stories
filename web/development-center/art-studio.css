@@ -1,0 +1,14 @@
+/* One compact navigation surface above the actual active visual renderer.
+   No hidden cached workshop, independent scroll page, or second game shell. */
+.art-studio{display:grid;gap:12px;min-width:0;max-width:100%;width:100%;color:#f6eed8}
+.art-studio-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:4px;min-width:0;background:#102633;border:1px solid #ac946865;border-radius:9px}
+.art-studio-tab{min-width:0;min-height:44px;padding:6px 4px;border:1px solid #72808a80;border-radius:6px;background:#223946;color:#e8e3d4;font:600 13px/1.2 system-ui,-apple-system,"Noto Sans TC",sans-serif;cursor:pointer;touch-action:manipulation;white-space:normal;overflow-wrap:break-word}
+.art-studio-tab[aria-selected=true]{border-color:#e7cd88;background:#8a7043;color:#fff9ea}
+.art-studio-tab:focus-visible{outline:2px solid #fee6b2;outline-offset:2px}
+.art-studio-host,.art-studio-child{min-width:0;max-width:100%;width:100%}
+.art-studio-host:focus-visible{outline:2px solid #e9d79b;outline-offset:2px}
+.art-studio-child>.art-studio-message{padding:10px;color:#e4d6b5}
+.art-studio-child[data-art-child=gallery] .gallery-shell{margin:0;width:100%;max-width:none;min-width:0}
+@media(max-width:650px) and (orientation:portrait){.art-studio{gap:7px}.art-studio-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px}.art-studio-tab{font-size:12px}}
+@media(orientation:landscape) and (max-height:570px){.art-studio{gap:5px}.art-studio-tabs{padding:2px;gap:3px}.art-studio-tab{min-height:38px;font-size:12px;padding:3px}}
+@media(pointer:coarse){.art-studio-tab{min-height:44px}}

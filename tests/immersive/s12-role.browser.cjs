@@ -10,7 +10,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
  const role=p.locator('[data-immersive-role]');const detail=role.locator('details[data-ability-id="01A"]');const tier=detail.locator('[data-target-id="01A-2"]');
  async function openTier(){await role.waitFor({state:'visible'});await role.locator('[data-role-tab="skills"]').click();if(!await detail.evaluate(e=>e.open))await detail.locator('summary').click();await tier.waitFor({state:'visible'});}
  try{
-  await p.goto('http://127.0.0.1:'+server.address().port+'/web/development-center/index.html#role',{waitUntil:'domcontentloaded'});await role.waitFor({state:'visible'});
+  await p.goto('http://127.0.0.1:'+server.address().port+'/web/development-center/index.html#role?scenario=role',{waitUntil:'domcontentloaded'});await role.waitFor({state:'visible'});
   await p.getByRole('button',{name:'關閉',exact:true}).click();await p.getByLabel('測試工具',{exact:true}).click();await p.getByLabel('十項初始能力',{exact:true}).fill('40');await p.locator('[data-test-apply]').click();
   await openTier();assert.match(await tier.innerText(),/未達條件/);assert.match(await tier.innerText(),/120/);await p.screenshot({path:path.join(dir,'role-tier-portrait.png')});
   await tier.getByRole('button',{name:'查看此階任務',exact:true}).click();

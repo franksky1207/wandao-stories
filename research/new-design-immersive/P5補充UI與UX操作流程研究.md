@@ -623,7 +623,9 @@ tests/immersive/fullscreen.browser.cjs：真 Chromium 使用者 click 原生 req
 tests/immersive/legacy-fullscreen.browser.cjs 真 Chromium 844×390 三模式全過：公開共用原生 enter/exit 且內層 hidden，歷史單獨戰鬥開始實際第1關至可見戰場後 native enter/exit，Permissions Policy 禁止時舊鈕 hidden。沒有重跑200關。實證：[舊戰鬥三模式](P5-visual-evidence/E-legacy-battle.json)。全部 context 關閉、0 page errors。
 
 
-### F｜測試中心功能精簡及實際能力
+### F｜歷史分群版（使用者拒絕，不是現行設計）
+
+**2027-01-02 01:15使用者判定F不通過：19直達僅分群和壓縮，首頁更難看。** 下列當時的瀏覽器與工具數據只供三版本比較及能力保留的歷史依據；現行設計與真正11入口見[最終實玩修正](#p5-final-playtest-repair)。
 
 基準 8c38e2d。只改測試首頁呈現、目錄與檢查斷言；沒有另建世界、正式情境、玩家權威、素材或測試入口。所有路由逐一有明確用途；保留不是為湊19，三個目的式區段十二個功能群，19個現存直接連結，18普通、1專門持久化；後續數量依實際價值調整。
 
@@ -707,3 +709,67 @@ Chromium 151.0.7922.34，前後同來源地圖、相同 viewport，手機模擬�
 3. [校內競賽](https://franksky1207.github.io/wandao-stories/test/?v=ed6b424#contest)：初始已合格選「學術辯論大賽」／「參加競賽」，看完整場景與人物，結果「確認結果」回選賽。 [學院研習](https://franksky1207.github.io/wandao-stories/test/?v=ed6b424#study) 直接「依能力研習」→數學院「加入1次」→「確認並開始研習（1次）」，看滿幅原比例研習畫面、緊湊成果。
 4. [問答、挑戰與劇情](https://franksky1207.github.io/wandao-stories/test/?v=ed6b424#interaction) 可選實際玩法及示範版本，橫向看盤面與操作，次要規則內捲；不必重驗所有158個。比較首頁[新測試中心](https://franksky1207.github.io/wandao-stories/test/?v=ed6b424)三用途區及直接連結。
 5. iPhone Safari若無標準全螢幕按鈕是正常，若想更大可開[新版測試中心](https://franksky1207.github.io/wandao-stories/test/?v=ed6b424)後用Safari分享→「加入主畫面」→依系統版本選「開啟為網頁App」。仍需連線、不等於真正DOM fullscreen；普通情境重整即回起點，專門持久保存與原Safari分頁可能是不同資料容器，不能保證共享。此步是可選，不是遊玩必須。
+
+<a id="p5-final-playtest-repair"></a>
+## P5最終實玩指定修正（2027-01-02 01:15）
+
+基準main `9a31ef3`，前公開來源 `ed6b424`。使用者實玩接受前次其餘成果，手機全螢幕及PWA維持現狀；**前次F線首頁19直達分群及視覺判定不通過**，上述F的工程數據保留作歷史證據，不作現行驗收結論。本次A片真正逐次研習回饋與AVG共同構圖，B線真正整併、恢復原版卡片、必要定點及獨立複核；不擴大至正式下一期。
+
+### A｜逐次行程回饋及AVG
+
+#### A1/A2｜研習實證
+底層仍是原子批次、預鎖定真實隨機結果及原有恢復程序，沒有第二份權威。UI每滿5秒擷取真正播完的locked roll前綴、與已正式結算行程gains合併為唯讀投影，尚未播完的roll不顯示，未到交易結算不提前寫入能力。重載回已正式結算前綴，原鎖批依原契約從頭重播，保留同一ID、隨機內容及預扣額度。相鄰同院規劃合併為一段連續顯示，非連續回訪另起該院序號而全程累計保持。只顯正增量、變動軸簡短回饋，不另顯逐次／大成功統計；原最終成果確認只列正增量，不另顯大成功次數，既有取消／門檻通知保留。直向初次累計展開後修正場景錨點，不因行程成果變多重置相機或場景。大成功演出、音訊及正式機率仍原樣。
+
+- **真實23次完整行程**（數學14、天文8、回訪數學1，167.293秒含移動、未加速）：真實4次鎖定交易10＋4＋8＋1。首個5秒之前零預覽，第一完成後第2／14且推理+3、感知+1、時序+1，正式能力未提前登記。第10／14時前9次+27/+9/+9、已正式批次done0；第11／14顯+30/+10/+10、done10、同場景sceneCount=1與同BGM，未暴露10＋4。換天文第1／8仍+42/+14/+14；非連續回數學第1／1累計仍保留；最終23次正式增量推理45、感知39、操控8、時序23（此輪均普通結果），無重複成果。每次完成前綴1～22及第23次統一成果皆實際觀察，0 JS/HTTP錯。[全程數據](P5-final-evidence/study-plan.json)、[10／14](P5-final-evidence/study-plan-math-tenth.jpg)、[11／14](P5-final-evidence/study-plan-math-batch-seam.jpg)、[跨院](P5-final-evidence/study-plan-cross-academy.jpg)、[回訪](P5-final-evidence/study-plan-revisit.jpg)、[成果](P5-final-evidence/study-plan-summary.jpg)。
+- 1/10和相鄰、非相鄰同院、14與23等投影定點單元3/3（含1與10的精確邊界、已完成前綴大成功實值），實際行程亦涵蓋10次第一鎖與單次回訪。不重跑先前45次長程或1,898模型。另真實2次研習中斷、重載、同一鎖、無額度重扣、預覽回0、重播完整，正式成果+9/+3/+3；[原始](P5-final-evidence/study-recovery.json)。大成功真實反映增量、不另計數。
+- **跨批次中斷定點**：專用合法隔離fixture以真實領域交易建立前10次已正式成果（不冒稱前10段現場動畫），啟動第二鎖4次，實際播完一個後第12／14、+33/+11/+11但持久能力未增加；實際重載後恢復第11／14、已持久+30/+10/+10、同ID與精確預鎖結果；真實後4次重播23.574秒≥20、額度85不變、完整14次正增量推理45／感知15／時序15。初次驗收合法恢復時鐘+1（非程式重發），遠離恢復邊界合法fixture定點複測通過，保留原時鐘規則。六視口實拍及直向穩定錨點，[重載](P5-final-evidence/study-cross-recovery-reloaded-prefix.jpg)、[重播](P5-final-evidence/study-cross-recovery-replayed-first.jpg)、[原始](P5-final-evidence/study-cross-recovery.json)、[最終手機390](P5-final-evidence/study-final-390x844.jpg)、[手機橫向](P5-final-evidence/study-final-844x390.jpg)、[桌機](P5-final-evidence/study-final-1280x900.jpg)。
+- 獨立程式複核另發現舊隔離試玩跨分頁完成時等待恢復modal未清投影，修正待鎖消失後一律清理；實際兩分頁5秒合法結算及另一頁恢復驗證：[結果](P5-final-evidence/study-legacy.json)。原持久原子結算、研習公式、5秒、10%大成功、額度與睡眠規則全不修改。
+
+#### A3｜AVG單雙共同構圖
+
+根因：原雙人每人分別限制42%畫面寬、78%高，較寬衣服及配件先觸寬上限，造成相同類型角色可見高度不一致。先以正式數學任務「失準的觀測紀錄」原單／雙切換重現，讀透明實際bbox而非整張留白圖。80張既有正式立繪可見長寬比範圍0.26759～1.71689，80/80逐張讀alpha；寬端實際目視可區分直立部件寬大的角色（最寬約1.043）與五個真正橫向特殊非人形（1.299起），1.18分界取實際間隔，不以單一寬窄門檻把正常配件誤作矮角色。雙人共享組合尺度、共同寬度及可用高度限制；直立參考同高，真橫向特殊體型參考同長軸保持本形，群組一起等比縮放、合理安全間隔及自然腳底對位，無單人獨立寬帽縮小、無拉伸。畫面更新共同commit，兩人已載入才確定群組，保留原背景、說話者狀態、對話及合法退出；不增加固定等待。
+
+實際正式數學AVG六視口單雙切換：390×844原雙人可見高357.4／296.7px→336.6／336.6px，單人555.4px；1280×900單人608.8→雙人均544.1，844×390單人207→雙人均185px。真實玩家逐段切換12張對照，無改規則；群組縮放純幾何另以80全部非排序雙人排列、6視口、3種對話高度，56,880組雙人及1,440單人通過無裁切、拉伸或遮疊（此為幾何而非窮舉實際遊戲）。[80 alpha實證](P5-final-evidence/avg-alpha80.json)、[幾何](P5-final-evidence/avg-group-audit.json)、[390雙人前後](P5-final-evidence/avg-two-390x844.webp)、[390單人前後](P5-final-evidence/avg-one-390x844.webp)、[橫向](P5-final-evidence/avg-two-844x390.webp)、[桌機](P5-final-evidence/avg-two-1280x900.webp)，全部實圖同目錄。實際四組代表性立繪（寬配件直立、圓形直立、窄與橫特殊、兩橫向）各三視口12/12實圖，保持比例及正確單雙切換／說話者，非以幾何代替目視。[代表組合原始](P5-final-evidence/avg-representative-pairs.json)、[寬配件手機](P5-final-evidence/avg-accessory-upright-390x844.webp)、[橫向特殊手機](P5-final-evidence/avg-horizontal-accessory-creature-390x844.webp)。獨立目視複核通過。
+
+### B｜從19個獨立入口真正整併
+
+
+首頁僅 11 個直接連結；角色三起點及美術六工具是同入口內部選擇，不再是一張卡片下面多個獨立入口。原本 19 個的路由對照：
+
+|舊入口|新入口及實際處理|用途依據|
+|---|---|---|
+|exploration|原樣保留 #exploration|獨立自由傳送、學院路徑/地圖/NPC/場景操作|
+|role|#role 的角色資訊起點|與任務和任務戰鬥使用同一正式領域、同一探索工作室，差異僅初始化；預先習得合法示範技能|
+|progression|#role?scenario=progression|跨院追蹤與能力取得初態，原 hash 直接轉入此起點|
+|task-battle|#role?scenario=task-battle|已習得示範技能的任務戰鬥初態，原 hash 直接轉入|
+|study|原樣保留 #study|直接研習規劃、連續行程及結算|
+|contest|原樣保留 #contest|真實參賽資格、結算、每日限制，非美術觀察|
+|off-campus|原樣保留 #off-campus|真實下一關及每日突破、合法交易和返回|
+|battle|原樣保留 #battle|任選200關、配置、重複觀察及非正式戰力比較；與真實每日進度分開才不混淆權威|
+|interaction|原樣保留 #interaction|獨立 Q/C/N 直接試玩，內容驗收不必先解鎖/探索|
+|chronicle|原樣保留 #chronicle|長短篇、翻頁閱讀驗收|
+|save-recovery|原樣保留 #save-recovery|獨立持久存檔；唯一跨次試玩保留，非一般臨時測試|
+|art|#art 美術工作室 gallery 子頁|統一一個框架，實際素材目錄|
+|city|#art?view=city|館舍及外觀預覽仍有獨立視覺價值，非 C3 正式消費|
+|panorama|#art?view=panorama|168 場景、住宅、七館實際視角檢查|
+|locations|#art?view=locations|低頻固定定位點工程檢視與原始座標走到驗證；降為美術工作室內工具，不再佔首頁|
+|contest-visual|#art?view=contest-visual|競賽各造型及演出，不錯誤消耗參賽機會|
+|effects|#art?view=effects|特效組合觀察，不需要正式戰鬥資源|
+|visual-prototype|舊 URL 誠實轉 #art?view=effects，獨立公開比較退役|已結案的 V 靜態3組戰鬥/已選地圖前後比較，並無新作者輸入、配置、可重用資料功能；研究證據留 Git，公開不再載入其專用模組|
+|audio|原樣保留 #audio|共用音樂、音效試聽及音量偏好，不綁任一玩法|
+
+## 角色多起點同一權威
+`#role` 是單一頁面起點選擇，不掛載任何玩家資料、框架或 IndexedDB；3個選項只是合法測試初始化，不是新增整合遊戲開局。選定才依既有 createIsolatedScenario(role|progression|task-battle) 建立 UUID 臨時資料庫，以及 createFormalTaskWorkshop 單一掛載。切換起點從同一測試工具回到選擇器，先清除舊 frame、repository、異步和 scratch DB；每種起點的合法初始化選項分開保留在 sessionStorage，未保留玩法成果。舊 #progression/#task-battle 使用 canonical hash 直接到相應起點。
+
+
+首頁直接11項，非19個連結藏在卡片內；以原S3完整清楚卡片、自然閱讀及層次為基礎，恢復單欄手機及雙欄桌機，允許正常捲動，內文字級13px，無資訊壓縮競賽。三版本相同視口實圖（原版S3／使用者拒絕F／新版）保留：[390×844](P5-final-evidence/home-390x844.webp)、[844×390](P5-final-evidence/home-844x390.webp)、[1280×900](P5-final-evidence/home-1280x900.webp)；[手機全頁](P5-final-evidence/home-390x844-full.webp)及[桌機全頁](P5-final-evidence/home-1280x900-full.webp)。另三視口及量測表同目錄。使用者裁決重視卡片、層次及操作，不以首頁高度或首屏項數作通過依據。
+
+角色共同入口的實際Chromium三視口、三起點共9/9：選擇器本身無正式/隔離DB、三起點各同一正式工作室與一份UUID隔離DB、合法重置保留起點設定並不污染其他起點（角色能力141、任務起點仍40），返回同一選擇器及首頁清除臨時DB。舊progression hash轉canonical，0頁面錯。 [角色選擇器](P5-final-evidence/role-picker-390x844.webp)、[實際結果](P5-final-evidence/role-picker-results.json)。
+
+**美術工作室真正整合**：單一共享沉浸frame、同一工作室導覽bar及獨立子介面host，一次僅一個active子介面、同一audio/退場/重置，切分頁不重新掛不同頂層route；快速切換採序列清理及generation避免過期資源。6個類型：素材資料、館舍外觀、場景住宅、競賽演出、戰鬥特效及開發定位點。原定位點有真實NPC量產價值，清楚標示開發工具，不列主首頁。實際操作：研習影格次序、原館舍尋路到住宅並切預覽、住宅/七館環景、13競賽及女角造型、實際跨院組合特效播放、學院定位點走到原始座標（非吸附）；快速切換特效→環景→美術仍同一frame、單一子介面，桌機及390×680無外溢／JS錯誤。獨立程式檢出audio同步失敗可能錯誤顯示但底層仍活躍，改非致命同步失敗處理。 [工作室操作數據](P5-final-evidence/art-results.json)、[手機美術](P5-final-evidence/art-mobile-gallery.webp)、[手機動態特效](P5-final-evidence/art-mobile-effects.webp)、[定位點](P5-final-evidence/art-location-exact.webp)。
+
+**退役與重複程式清理**：V比較只選預寫案例、原版/改善固定切換、無作者新增資料或可重用配置，V已正式接受，故不保留第七個分頁。刪除僅舊比較入口用的4專用模組（web/development-center/visual-prototype.mjs/.css、src/main-city/visual-map-prototype.mjs、src/battle/visual-workshop.mjs），移除index CSS link與主城舊專用visualPrototype死注入（空音訊替身、固定假環境、比較點位等）。保留正式createFormalVisualController、正常音訊、探索/NPC、原暫停重繪、戰鬥renderer及所有資產；2個已退役比較專用測試移除由Git追溯，真正正式地圖測試留存、戰鬥程序化測試由比較wrapper改呼叫正式BattlePresentation，驗證同既有事件及數值不變。臨時初始化/角色/任務/任務戰鬥共用既有權威及同一正式工作室，不新增第二套遊戲。Builder fail-closed，主入口≤12、一入口一張首頁卡、8別名不成canonical、唯一保存DB、角色及art內選項必須與實際路由吻合，4退役模組禁止公開建置，沒有正式入口、工程fixtures、研究檔或SW。PWA及FullScreen現況不改。
+
+**獨立整合**：舊19網址逐一對應目的實際操作19/19，新11 canonical從首頁直接點、8舊hash解析至對應共用子情境；舊V顯退役提示轉入正式特效，沒有獨立歷史頁。0 JS/HTTP錯誤，僅專門保存固定測試DB留存。手機390×844存檔/重置定點9/9，研習鎖定預扣後重置清除舊DB，合法初態、恢復、重載只保留指定初態，音量保留；持久保存真實行走後重載位置相同。死注入清理後真實主城→活動總廳合法走路、canonical四連結及返回通過。 [舊網址與獨特能力實證](P5-final-evidence/B-routes.json)、[存檔](P5-final-evidence/B-persistence.json)、[主城清理後](P5-final-evidence/B-city-cleanup.json)。受影響核心定點37/37（含研習、故事、入口、儲存及正式V）[紀錄](P5-final-evidence/core.log)，無大型數學、158版或200關重跑。
+
+獨立視覺者實際目視原單雙人物、80輪廓代表組合、手機直／橫向及桌機、六視口研習累計及實際行程；主協調者實際目視新舊三首頁、代表AVG及研習。發現第一增量出現時原垂直置中會跳動32px，修正直向穩定錨點並以新六視口實拍；跨批及回訪組合不再露底層分批。獨立程式複核兩項防護已修正並再確認，未見阻擋發布問題。正式美術、PWA/Fullscreen、數學、領域及正式存檔契約皆未變。手機皆Chromium模擬視口，非真機，等待使用者iPhone再次實玩及ChatGPT外審。

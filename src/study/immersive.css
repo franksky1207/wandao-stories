@@ -34,3 +34,20 @@
  .immersive-frame .study-shell[data-study-presentation] .study-result{font-size:13px;padding:5px 7px}
  .immersive-frame .study-shell[data-study-presentation] .study-axes{font-size:12px}
 }
+/* Visible study results are increments, not prematurely mutated abilities. */
+.immersive-frame .study-shell[data-study-presentation] .study-panel .study-gains{grid-column:1/-1}
+.immersive-frame .study-shell[data-study-presentation] .study-gains{display:grid;gap:5px;padding-top:6px;border-top:1px solid #bda77555;min-width:0}
+.immersive-frame .study-shell[data-study-presentation] .study-gains-title{font-size:clamp(13px,1.4vw,16px);line-height:1.35;color:#eaddba;margin:0;overflow-wrap:break-word}
+.immersive-frame .study-shell[data-study-presentation] .study-gains-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0}
+.immersive-frame .study-shell[data-study-presentation] .study-gain{border:1px solid #91b8a460;background:#243d38a6;padding:4px 6px;border-radius:5px;color:#d7efc6;text-align:center;font-size:clamp(12px,1.2vw,15px);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.immersive-frame .study-shell[data-study-presentation] .study-gains[hidden],.immersive-frame .study-shell[data-study-presentation] .study-axes[hidden]{display:none!important}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame .study-shell[data-study-presentation] .study-gains-title{font-size:12px}
+ .immersive-frame .study-shell[data-study-presentation] .study-gain{padding:3px 5px;font-size:12px}
+}
+.study-gain-updated{animation:study-gain-update .42s ease-out both}
+@keyframes study-gain-update{from{background:#527951;color:#fff3b7}to{background:#243d38a6;color:#d7efc6}}
+@media(prefers-reduced-motion:reduce){.study-gain-updated{animation:none}}
+
+/* The canvas keeps its portrait anchor when the positive-only gain grid first appears. */
+@media(max-width:760px) and (orientation:portrait){.immersive-frame .study-shell[data-study-presentation] .study-grid{align-content:start;padding-top:clamp(0px,calc((100dvh - 700px)/2),90px)}}

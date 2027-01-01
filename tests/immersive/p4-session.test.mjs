@@ -3,15 +3,23 @@ import assert from 'node:assert/strict';
 import {createTestInitialState,authoritativeScenarios,PERSISTENT_TEST_NAMESPACE} from '../../src/immersive/test-session.mjs';
 import {isCDVNamespace,FORMAL_NAMESPACE,CDV_NAMESPACE} from '../../src/player-state/repository.mjs';
 import {getScene,assertWorldLocation} from '../../src/exploration/world.mjs';
-import {categories,catalogueGroups,scenarios,existingRouteIds,initialRoute} from '../../web/development-center/scenarios.mjs';
+import {categories,catalogueGroups,scenarios,existingRouteIds,routeAliases,roleVariants,artTabs,parseRoute,initialRoute} from '../../web/development-center/scenarios.mjs';
+import {artStudioTabs} from '../../web/development-center/art-studio.mjs';
 test('all old test links retain their purpose and no general integrated trial',()=>{
  const routeIds=scenarios.map(x=>x.id),visibleIds=catalogueGroups.flatMap(x=>x.links.map(([id])=>id));
- assert.equal(new Set(routeIds).size,routeIds.length);assert.equal(new Set(visibleIds).size,visibleIds.length);assert.deepEqual([...visibleIds].sort(),[...routeIds].sort());
+ assert(routeIds.length<=12);assert.equal(new Set(routeIds).size,routeIds.length);assert.equal(new Set(visibleIds).size,visibleIds.length);assert.deepEqual([...visibleIds].sort(),[...routeIds].sort());
  assert.equal(new Set(categories.map(x=>x.id)).size,categories.length);assert.equal(new Set(catalogueGroups.map(x=>x.id)).size,catalogueGroups.length);
- for(const group of catalogueGroups){assert(categories.some(x=>x.id===group.group));assert(group.links.length>0);for(const [id] of group.links)assert.equal(scenarios.find(x=>x.id===id).group,group.group);}
- for(const id of existingRouteIds)assert.equal(initialRoute('#'+id),id);
+ for(const group of catalogueGroups){assert(categories.some(x=>x.id===group.group));assert.equal(group.links.length,1);for(const [id] of group.links)assert.equal(scenarios.find(x=>x.id===id).group,group.group);}
+ for(const id of existingRouteIds)assert(['home',...routeIds].includes(initialRoute('#'+id)),id);
+ for(const [alias,target] of Object.entries(routeAliases)){assert(!routeIds.includes(alias),alias);assert(routeIds.includes(target.id),alias);assert.equal(parseRoute('#'+alias).id,target.id);assert.equal(parseRoute('#'+alias).variant,target.variant);}
+ for(const route of routeIds)assert.equal(initialRoute('#'+route),route);
+ assert.equal(initialRoute('#unrecognized-route'),'home');
+ assert.equal(initialRoute('#role?scenario=unrecognized'),'role');
+ assert.deepEqual([...artTabs].sort(),artStudioTabs.map(x=>x.id).sort());
+ assert.deepEqual(roleVariants.map(x=>x.id),['role','progression','task-battle']);
+ assert.equal(parseRoute('#visual-prototype').variant,'effects');assert(!artTabs.includes('visual-prototype'));
  assert.equal(initialRoute('#foundation'),'home');assert.equal(initialRoute('#story'),'home');
- assert.equal(scenarios.filter(x=>x.persistent).length,1);assert.equal(scenarios.filter(x=>x.kind==='page').length,2);
+ assert.equal(scenarios.filter(x=>x.persistent).length,1);assert.deepEqual(scenarios.filter(x=>x.kind==='page').map(x=>x.id),['audio']);
 });
 test('test snapshot legal world and data; full fresh session each time',()=>{
  for(const id of authoritativeScenarios){const a=createTestInitialState(id,{},1000000000),b=createTestInitialState(id,{},1000000000);assert.deepEqual(a,b);assert.notEqual(a,b);assert.equal(a.activity,null);assertWorldLocation(a.location);assert.equal(a.settings.progressionFixture,'cdv-v1');assert.equal(Object.keys(a.activityIds).length,0);assert.equal(PERSISTENT_TEST_NAMESPACE===FORMAL_NAMESPACE,false);}

@@ -52,7 +52,7 @@ const summary={browser:null,cases:[]},save=()=>fs.writeFileSync(path.join(direct
     await shot('before-home');note('matched old homepage baseline',baseline);
    }
    await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.p4-card').first().waitFor();
-   assert.equal(await page.locator('.p4-category').count(),categories.length);assert.equal(await page.locator('.p4-feature').count(),catalogueGroups.length);assert.equal(await page.locator('.p4-card').count(),scenarios.length);
+   assert.equal(await page.locator('.p4-category').count(),categories.length);assert.equal(catalogueGroups.length,scenarios.length);assert.equal(await page.locator('.p4-card').count(),scenarios.length);
    assert((await page.locator('.p4-card').allTextContents()).every(x=>!/整合遊戲試玩|進階開局|AB-0/.test(x)));
    assert.equal((await geom()).doc[0],width);await shot('home');note('catalogue home',{directRoutes:scenarios.length,sections:categories.length,featureGroups:catalogueGroups.length,...await page.evaluate(()=>({docHeight:document.documentElement.scrollHeight,firstTop:document.querySelector('.p4-card').getBoundingClientRect().top,visibleCards:[...document.querySelectorAll('.p4-card')].filter(e=>e.getBoundingClientRect().bottom<=innerHeight).length}))});
    await page.locator('a[href="#study"]').click();await until(plannerReady,'legitimate study planner');

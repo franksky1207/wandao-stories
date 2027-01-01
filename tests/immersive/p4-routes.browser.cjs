@@ -6,7 +6,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'../..'),directory=process.env.P4_EVIDENCE||'/tmp/p4-routes-evidence';fs.mkdirSync(directory,{recursive:true});
 const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.m4a':'audio/mp4','.wav':'audio/wav','.ogg':'audio/ogg','.svg':'image/svg+xml'};
 (async()=>{
- const {categories,catalogueGroups,scenarios}=await import('../../web/development-center/scenarios.mjs');
+ const {categories,catalogueGroups,scenarios,parseRoute}=await import('../../web/development-center/scenarios.mjs');
  let server;let url=process.env.P5_PUBLIC_URL;
  const buildRoot=process.env.P5_BUILD_ROOT;
  if(!url){
@@ -26,24 +26,26 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
  const all=[
   ['exploration','.city-canvas'],['progression','.imm-dialog[data-panel=tasks]'],['role','.imm-dialog[data-panel=role]'],['task-battle','.imm-dialog[data-panel=tasks]'],
   ['city','.city-canvas'],['locations','select[aria-label="定位點學院"]'],['panorama','.pano-stage,canvas'],['interaction','.iw-launch'],
-  ['contest','.explore-activity'],['off-campus','.explore-activity'],['contest-visual','.contest-workshop'],['battle','#battle-begin'],['effects','.fx-workshop'],['visual-prototype','.visual-prototype'],['chronicle','.chronicle-reader'],
+  ['contest','.explore-activity'],['off-campus','.explore-activity'],['contest-visual','.contest-workshop'],['battle','#battle-begin'],['effects','.fx-workshop'],['visual-prototype','.fx-workshop'],['chronicle','.chronicle-reader'],
   ['art','.gallery-grid img'],['audio','#audio-controls'],['study','.study-planner'],['save-recovery','.city-canvas']
  ];
  try{for(const [view,width,height,touch] of config){
   if(process.env.P4_ROUTE_VIEW&&!process.env.P4_ROUTE_VIEW.split(',').includes(view))continue;
   const context=await browser.newContext({viewport:{width,height},isMobile:touch,hasTouch:touch,deviceScaleFactor:1}),page=await context.newPage(),r={view,routes:[],errors:[],http:[]};summary.cases.push(r);
   page.on('pageerror',e=>r.errors.push(e.message));page.on('response',v=>{if(v.status()>=400&&!/release-info\.json|favicon.ico/.test(v.url()))r.http.push([v.status(),v.url()])});
-  const goto=async id=>{await page.evaluate(id=>location.hash=id,id);await page.waitForFunction(id=>window.WandaoDevelopmentCenter?.getView()===id,id,{timeout:30000})};
+  const waitRoute=async route=>page.waitForFunction(route=>{const actual=window.WandaoDevelopmentCenter?.getRoute?.();return actual?.id===route.id&&(actual.variant??null)===(route.variant??null)},route,{timeout:30000});
+  const goto=async id=>{await page.evaluate(id=>location.hash=id,id);await waitRoute(parseRoute('#'+id))};
   const geometry=()=>page.evaluate(()=>{const f=document.querySelector('.immersive-frame')?.getBoundingClientRect(),d=document.documentElement;return {frames:document.querySelectorAll('.immersive-frame').length,viewport:[innerWidth,innerHeight],doc:[d.scrollWidth,d.scrollHeight],scroll:[scrollX,scrollY],frame:f&&[f.x,f.y,f.width,f.height]}});
   try{
-   await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.p4-card').first().waitFor();assert.equal(await page.locator('.p4-card').count(),scenarios.length);assert.equal(await page.locator('.p4-category').count(),categories.length);assert.equal(await page.locator('.p4-feature').count(),catalogueGroups.length);assert.deepEqual((await page.locator('.p4-card').evaluateAll(xs=>xs.map(x=>x.dataset.nav))).sort(),scenarios.map(x=>x.id).sort());await page.screenshot({path:path.join(directory,view+'-home.png')});
+   await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.p4-card').first().waitFor();assert.equal(await page.locator('.p4-card').count(),scenarios.length);assert.equal(await page.locator('.p4-category').count(),categories.length);assert.equal(catalogueGroups.length,scenarios.length);assert.deepEqual((await page.locator('.p4-card').evaluateAll(xs=>xs.map(x=>x.dataset.nav))).sort(),scenarios.map(x=>x.id).sort());await page.screenshot({path:path.join(directory,view+'-home.png')});
    if(process.env.P5_EXPECT_SHA){const actual=await page.evaluate(async()=>{const r=await fetch('release-info.json');return r.ok?await r.json():null});assert.equal(actual?.sourceCommit,process.env.P5_EXPECT_SHA,JSON.stringify(actual));}
    const routes=view==='desktop'?all:all.filter(([id])=>['city','interaction','contest','battle','chronicle','art','study','save-recovery'].includes(id));
    for(const [id,selector] of routes){
     if(process.env.P4_ROUTE&&!process.env.P4_ROUTE.split(',').includes(id))continue;
-    if(process.env.P4_HOME_LINKS==='1'){await goto('home');await page.locator('#home-view [data-nav='+id+']').click();await page.waitForFunction(id=>window.WandaoDevelopmentCenter?.getView()===id,id,{timeout:30000});}else await goto(id);let pageScope=page.locator('#'+id+'-view');
+    const directId=id==='role'?'role?scenario=role':id,route=parseRoute('#'+directId);
+    if(process.env.P4_HOME_LINKS==='1'&&scenarios.some(s=>s.id===id)){await goto('home');await page.locator('#home-view [data-nav='+id+']').click();await waitRoute(parseRoute('#'+id));if(id==='role'){await page.locator('[data-scenario-variant=role]').click();await waitRoute(route);}}else await goto(directId);let pageScope=page.locator('#'+route.id+'-view');
     await pageScope.locator(selector).first().waitFor({state:'visible',timeout:60000});
-    if(!['art','audio'].includes(id)){await page.locator('.imm-transition').waitFor({state:'hidden',timeout:60000});const g=await geometry();assert.equal(g.frames,1,JSON.stringify(g));assert.deepEqual(g.frame,[0,0,width,height]);assert(g.doc[0]<=width+1&&g.doc[1]<=height+1&&g.scroll[0]===0&&g.scroll[1]===0,JSON.stringify(g));}
+    if(id!=='audio'){await page.locator('.imm-transition').waitFor({state:'hidden',timeout:60000});const g=await geometry();assert.equal(g.frames,1,JSON.stringify(g));assert.deepEqual(g.frame,[0,0,width,height]);assert(g.doc[0]<=width+1&&g.doc[1]<=height+1&&g.scroll[0]===0&&g.scroll[1]===0,JSON.stringify(g));}
     else assert.equal((await geometry()).frames,0);
     if(id==='city'){assert(await pageScope.locator('.city-actions').isVisible());assert(await pageScope.locator('.city-hud').isVisible());
       if(process.env.P5_CITY_HALL==='1'&&view==='desktop'){
@@ -51,7 +53,7 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
        await page.waitForFunction(()=>{const s=window.WandaoDevelopmentCenter?.getCity();return s?.near?.id==='activity'&&!s.moving&&s.path?.length===0},undefined,{timeout:40000});await pageScope.locator('.city-near').click();
        const feature=pageScope.locator('.city-feature-overlay[data-city-hall=activity]');await feature.waitFor({state:'visible',timeout:60000});
        await feature.locator('[data-entry-id=week]').click();
-       assert(await feature.locator('a[href="#study"]').isVisible());assert(await feature.locator('a[href="#contest"]').isVisible());assert(await feature.locator('a[href="#off-campus"]').isVisible());assert(await feature.locator('a[href="#progression"]').isVisible());
+       assert(await feature.locator('a[href="#study"]').isVisible());assert(await feature.locator('a[href="#contest"]').isVisible());assert(await feature.locator('a[href="#off-campus"]').isVisible());assert(await feature.locator('a[href="#role?scenario=progression"]').isVisible());
        await page.screenshot({path:path.join(directory,view+'-city-activity-hall.png')});await feature.getByRole('button',{name:'返回主城'}).click();
       }
     }
@@ -81,10 +83,6 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
       if(id==='effects'){
        const old=await page.evaluate(()=>window.WandaoDevelopmentCenter.getEffectStudioState()?.active);await pageScope.locator('#fx-next-effect').click();await page.waitForFunction(old=>window.WandaoDevelopmentCenter.getEffectStudioState()?.active!==old,old);
        await pageScope.locator('#fx-play').click();await page.waitForFunction(()=>!!window.WandaoDevelopmentCenter.getFixture(),null,{timeout:30000});
-      }
-      if(id==='visual-prototype'){
-       const toggle=pageScope.locator('[data-visual-toggle=occlusion]'),old=await toggle.getAttribute('aria-pressed');await toggle.click();assert.notEqual(await toggle.getAttribute('aria-pressed'),old);
-       await pageScope.locator('[data-visual-tab=battle]').click();await page.waitForFunction(()=>{const s=window.WandaoDevelopmentCenter.getVisualPrototype();return s?.tab==='battle'&&s.loaded},null,{timeout:30000});
       }
       if(id==='art'){
        await pageScope.getByRole('button',{name:/研習動畫/}).click();await pageScope.locator('.gallery-card').first().click();await pageScope.locator('.gallery-dialog[open]').waitFor();await pageScope.getByRole('button',{name:'關閉 ×'}).click();assert(!await pageScope.locator('.gallery-dialog').isVisible());
