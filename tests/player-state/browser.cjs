@@ -1,4 +1,4 @@
-/* Real Chromium/IndexedDB integration + actual AB01B viewer entry. Run: node tests/player-state/browser.cjs */
+/* Real Chromium/IndexedDB integration + local-only AB01B engineering harness. Run: node tests/player-state/browser.cjs */
 const {createServer}=require('node:http');
 const {readFile}=require('node:fs/promises');
 const path=require('node:path');
@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'../..');
 const server=createServer(async(req,res)=>{
  try{
   const u=new URL(req.url,'http://localhost');
-  if(u.pathname==='/'){res.setHeader('Content-Type','text/html;charset=utf-8');return res.end('<!doctype html><html lang="zh-Hant"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main id="mount"></main><script type="module">import {mountAb01B} from "/web/development-center/ab01-b.mjs";window.ab01=mountAb01B(document.querySelector("#mount"));</script></body></html>');}
+  if(u.pathname==='/'){res.setHeader('Content-Type','text/html;charset=utf-8');return res.end('<!doctype html><html lang="zh-Hant"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main id="mount"></main><script type="module">import {mountAb01B} from "/tests/ab01/foundation.mjs";window.ab01=mountAb01B(document.querySelector("#mount"));</script></body></html>');}
   const file=path.resolve(root,'.'+u.pathname);if(!file.startsWith(root+path.sep))throw Error('bad path');res.setHeader('Content-Type',file.endsWith('.mjs')?'text/javascript;charset=utf-8':'text/plain;charset=utf-8');res.end(await readFile(file));
  }catch{res.writeHead(404);res.end();}
 });
@@ -24,6 +24,18 @@ const server=createServer(async(req,res)=>{
   await page.getByRole('button',{name:'研習兩次（固定結果）'}).click();await page.getByText(/研習 98\/100/).waitFor();
   await page.getByRole('button',{name:'中斷／恢復判定'}).click();await page.getByRole('status').filter({hasText:'recover-locked'}).waitFor();
   await page.getByRole('button',{name:'完成活動（問答6正解）'}).click();await page.getByText(/推理 9/).waitFor();
+  // Carry forward the formerly public integration fixture in this local-only harness.
+  await page.getByRole('button',{name:'開始問答測試',exact:true}).click();
+  await page.getByText(/活動：task-quiz/).waitFor();
+  await page.getByRole('button',{name:'完成活動（問答6正解）',exact:true}).click();
+  await page.getByText(/ab-quiz:completed/).waitFor();
+  assert.match(await page.locator('[data-ab01b] pre').textContent(),/故事 99\/100/);
+  // The virtual time controls remain executable, but are no longer deployed.
+  await page.getByLabel('前進分鐘，可輸入負數').fill('10');
+  await page.getByLabel('時間模式').selectOption('offline');
+  await page.getByRole('button',{name:'套用時間',exact:true}).click();
+  await page.getByText(/故事 100\/100/).waitFor();
+  await page.getByText(/研習 99\/100/).waitFor();
   await page.getByRole('button',{name:'匯出 JSON',exact:true}).click();await page.getByRole('status').filter({hasText:'已匯出'}).waitFor();
   assert.equal(JSON.parse(await page.getByRole('textbox',{name:'隔離存檔 JSON'}).inputValue()).payload.state.abilities['推理'],9);
   for(const viewport of [{width:844,height:390},{width:1280,height:800}]){
@@ -39,6 +51,7 @@ const server=createServer(async(req,res)=>{
    const {freshPlayerState,makeLocation}=await import('/src/player-state/model.mjs');
    const {createPlayerService}=await import('/src/player-state/service.mjs');
    const {beginActivity}=await import('/src/player-state/activities.mjs');
+   const {advanceTime}=await import('/src/player-state/time.mjs');
    const expect=(v,m)=>{if(!v)throw Error(m)};const rejects=async(fn)=>{try{await fn();throw Error('expected failure')}catch(e){if(e.message==='expected failure')throw e;}};
    const prefix='wandao.player.ab01b.test.'+crypto.randomUUID(),repo=await openPlayerRepository({namespace:prefix});
    let snap=await repo.claim('writer-A');const request=(operationId,kind='test')=>({owner:'writer-A',fence:snap.fence,revision:snap.revision,operationId,kind,input:{n:1}});
@@ -79,6 +92,39 @@ const server=createServer(async(req,res)=>{
    doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,30));expect(service.getSnapshot().state.activity===null,'background quiz not discarded');
    wall+=600000;mono+=600000;doc.hidden=false;doc.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,30));expect(service.getSnapshot().state.quotas.study.points===2,'background recovery failed');
    await service.dispose();
+   // A known rejected forward-time interval survives actual DB reopen and is not reissued on offline replay.
+   const h=3600000,anchor=Date.parse('2027-01-01T04:00:00+08:00'),clockNamespace=prefix+'.clock-anomaly';
+   const clockState=freshPlayerState(anchor);clockState.production.rates.gold=100;clockState.quotas.story.points=20;
+   clockState.quotas.study.points=30;clockState.contest.used=['0'];clockState.battle.successesToday=8;
+   let clockRepo=await openPlayerRepository({namespace:clockNamespace,initialState:clockState}),cv=await clockRepo.claim('clock');
+   const clockReq=(operationId,input)=>({owner:'clock',fence:cv.fence,revision:cv.revision,operationId,kind:'clock',input});
+   const clockTick=async(operationId,input)=>{cv=await clockRepo.commit(clockReq(operationId,input),s=>advanceTime(s,input));return cv.result;};
+   const jump={now:anchor+2*h,mode:'active',monotonicElapsedMs:0};
+   clockRepo.setFaultHook((phase,tx)=>{if(phase==='after-put-before-complete')tx.abort()});
+   await rejects(()=>clockTick('aborted-forward',jump));clockRepo.setFaultHook(null);
+   cv=await clockRepo.read();expect(cv.state.time.wallMs===anchor&&cv.state.time.untrusted.length===0,'aborted clock update not atomic');
+   expect((await clockTick('forward',jump)).kind==='anomaly','clock jump not detected');
+   await clockTick('backward',{now:anchor,mode:'active',monotonicElapsedMs:0});
+   await clockRepo.release({owner:'clock',fence:cv.fence});clockRepo.close();
+   clockRepo=await openPlayerRepository({namespace:clockNamespace});cv=await clockRepo.claim('clock');
+   expect(cv.state.time.untrusted.length===1,'quarantine lost after DB reopen');
+   const replay={now:anchor+2*h,mode:'offline',monotonicElapsedMs:null},replayRequest=clockReq('offline-replay',replay);
+   cv=await clockRepo.commit(replayRequest,s=>advanceTime(s,replay));
+   expect(cv.result.creditedMs===0&&cv.result.productionMs===0&&cv.result.resets===0,'known abnormal wall range replay granted');
+   expect(cv.state.quotas.story.points===20&&cv.state.quotas.study.points===30&&cv.state.resources.gold===0&&cv.state.contest.q['0']===24&&cv.state.contest.used[0]==='0'&&cv.state.battle.successesToday===8,'clock replay mutated rewards or flags');
+   const replayDuplicate=await clockRepo.commit(replayRequest,s=>{throw Error('duplicate clock operation was executed')});
+   expect(replayDuplicate.duplicate,'clock operation receipt lost');
+   await clockTick('correct',{now:anchor,mode:'active',monotonicElapsedMs:0});
+   await clockTick('trusted-live',{now:anchor+1000,mode:'active',monotonicElapsedMs:1000});
+   expect(cv.state.time.untrusted.length===0,'recovery still held a future quarantine');
+   await clockTick('legit-offline',{now:anchor+2*h,mode:'offline',monotonicElapsedMs:null});
+   expect(cv.state.resources.gold===200&&cv.state.contest.q['0']===29&&cv.state.quotas.story.points===32&&cv.state.quotas.study.points===42,'normal rewards did not recover');
+   // Standalone rollback from a recovered ordinary state also protects earlier unvisited dates.
+   await clockTick('standalone-backward',{now:anchor-26*h,mode:'active',monotonicElapsedMs:0});
+   await clockTick('standalone-backward-replay',{now:anchor-h,mode:'offline',monotonicElapsedMs:null});
+   expect(cv.result.creditedMs===0&&cv.result.productionMs===0&&cv.result.resets===0,'standalone rollback replay granted');
+   expect(cv.state.resources.gold===200&&cv.state.contest.q['0']===29,'standalone rollback replay mutated rewards');
+   clockRepo.close();
    // Representative synthetic save size/latency; not a claim about final production data.
    const perfRepo=await openPlayerRepository({namespace:prefix+'.perf'});let p=await perfRepo.claim('perf');
    const t0=performance.now();p=await perfRepo.commit({owner:'perf',revision:p.revision,fence:p.fence,operationId:'populate',kind:'synthetic'},s=>{
@@ -90,8 +136,8 @@ const server=createServer(async(req,res)=>{
     let t=performance.now();p=await perfRepo.read();readings.push(performance.now()-t);t=performance.now();p=await perfRepo.commit({owner:'perf',revision:p.revision,fence:p.fence,operationId:'perf'+i,kind:'test'},s=>{s.resources.gold++;return true});writes.push(performance.now()-t);
    }
    perfRepo.close();expect(!(await indexedDB.databases()).some(d=>d.name===FORMAL_NAMESPACE),'formal namespace unexpectedly written');
-   return {faults:3,revisionRace:1,staleFence:3,exportImport:1,backup:1,externalRecovery:1,migration:1,serviceLifecycle:1,bytes,populatedMs,readings,writes};
+   return {faults:3,revisionRace:1,staleFence:3,exportImport:1,backup:1,externalRecovery:1,migration:1,serviceLifecycle:1,clockAnomalyAtomicReopen:1,bytes,populatedMs,readings,writes};
   });
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({browser:browser.version(),viewports:['390x844','844x390','1280x800'],timezone:'America/Los_Angeles',realIDB:evidence},null,2));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({browser:browser.version(),viewports:['390x844','844x390','1280x800'],timezone:'America/Los_Angeles',localHarness:{quizAtomicSuccess:true,virtualQuotaRecovery:true},realIDB:evidence},null,2));
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});

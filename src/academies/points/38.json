@@ -310,10 +310,10 @@
     {
       "id": "academy-38:p18",
       "mapId": "academy-38",
-      "x": 1520,
-      "y": 480,
-      "name": "搭手半步入口街・街南商屋",
-      "description": "周圍可辨認東北高拱門、紅石商屋與石街；定位在街南商屋的可步行地面。",
+      "x": 1564,
+      "y": 474,
+      "name": "北東窯屋南側路肩",
+      "description": "北東紅窯屋南面石街側沿，近紅磚屋及花木。",
       "uses": [
         "npc",
         "item",
@@ -322,7 +322,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "固定NPC朝向以鄰近通道為主，腳點留在可步行地面；不擋門、路及固定互動物件。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -544,10 +544,10 @@
     {
       "id": "academy-38:p31",
       "mapId": "academy-38",
-      "x": 752,
-      "y": 1704,
-      "name": "金扇岸街・河岸長椅前",
-      "description": "周圍可辨認河面金色石扇、石欄與臨岸小屋；定位在河岸長椅前的可步行地面。",
+      "x": 728,
+      "y": 1716,
+      "name": "河岸長凳前空地",
+      "description": "河岸長凳前的空石面，望向沿江低欄與水面。",
       "uses": [
         "npc",
         "item",
@@ -556,7 +556,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "固定NPC朝向以鄰近通道為主，腳點留在可步行地面；不擋門、路及固定互動物件。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -719,6 +719,312 @@
       ],
       "occupancy": "unoccupied",
       "notes": "事件共用定位，避免設置永久NPC。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p41",
+      "mapId": "academy-38",
+      "x": 208,
+      "y": 274,
+      "name": "北西崖邊長橋內側",
+      "description": "高崖欄路向東延伸的石面，勿擋欄柱。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p42",
+      "mapId": "academy-38",
+      "x": 176,
+      "y": 816,
+      "name": "西北方練武庭西路",
+      "description": "西側庭院外的弧道空石地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p43",
+      "mapId": "academy-38",
+      "x": 304,
+      "y": 912,
+      "name": "西北方練武庭南西路",
+      "description": "方庭外南面外路，避開屋舍與庭牆。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p44",
+      "mapId": "academy-38",
+      "x": 464,
+      "y": 656,
+      "name": "西北方練武庭北面",
+      "description": "小方庭北側空沙坪，離北門與柱腳。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p45",
+      "mapId": "academy-38",
+      "x": 656,
+      "y": 656,
+      "name": "西北方練武庭北東",
+      "description": "方庭北東端空沙坪，與西北站位分離。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p46",
+      "mapId": "academy-38",
+      "x": 976,
+      "y": 624,
+      "name": "小方庭東北側外道",
+      "description": "小方庭東北屋舍間的石道空地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p47",
+      "mapId": "academy-38",
+      "x": 1384,
+      "y": 816,
+      "name": "紅窯屋南巷東段",
+      "description": "中央窯式小屋群南側的石街。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p48",
+      "mapId": "academy-38",
+      "x": 1680,
+      "y": 816,
+      "name": "北東窯屋南路肩",
+      "description": "北東窯屋群南面的石路，避開花樹。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p49",
+      "mapId": "academy-38",
+      "x": 1104,
+      "y": 1072,
+      "name": "大方庭北西路",
+      "description": "大型方庭北西側街巷轉角，保留住屋通路。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p50",
+      "mapId": "academy-38",
+      "x": 208,
+      "y": 1168,
+      "name": "西岸紅屋南空坪",
+      "description": "西南河岸屋舍南側空石地，避免靠欄太近。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p51",
+      "mapId": "academy-38",
+      "x": 432,
+      "y": 1312,
+      "name": "西岸石長凳東路口",
+      "description": "西南石長凳以東石道空地，通往窯屋。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p52",
+      "mapId": "academy-38",
+      "x": 1008,
+      "y": 1424,
+      "name": "中央大方庭西下彎道",
+      "description": "大方形庭西南側路口的寬石道外沿。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p53",
+      "mapId": "academy-38",
+      "x": 1460,
+      "y": 1210,
+      "name": "大方庭北中側",
+      "description": "大方練武庭上方中段空沙地，避開門中央。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p54",
+      "mapId": "academy-38",
+      "x": 1616,
+      "y": 1232,
+      "name": "大方庭北東內側",
+      "description": "大方庭北東內緣平地，避開庭柱。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p55",
+      "mapId": "academy-38",
+      "x": 1424,
+      "y": 1424,
+      "name": "大方庭南中側",
+      "description": "大方庭南端石牆以內空地，留中心練武紋。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p56",
+      "mapId": "academy-38",
+      "x": 1488,
+      "y": 1648,
+      "name": "大方庭東南街口",
+      "description": "大方庭南面寬路西側石坪，勿擋庭院通路。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-38:p57",
+      "mapId": "academy-38",
+      "x": 1840,
+      "y": 1904,
+      "name": "東南長門內側",
+      "description": "東南對外石道右側空地，留中線通行。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
       "reachability": "entrance"
     }
   ]

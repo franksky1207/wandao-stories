@@ -316,8 +316,8 @@
     {
       "id": "academy-01:p18",
       "mapId": "academy-01",
-      "x": 1108,
-      "y": 800,
+      "x": 1172,
+      "y": 814,
       "name": "雙圓庭北交會花壇外彎",
       "description": "雙圓庭北交會花壇外彎，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -329,7 +329,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原點與p15示意48×80人物框重疊；移往同一弧形石道東側淨空。",
       "reachability": "entrance"
     },
     {
@@ -871,6 +871,204 @@
       ],
       "occupancy": "unoccupied",
       "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p48",
+      "mapId": "academy-01",
+      "x": 1394,
+      "y": 176,
+      "name": "北首星紋廣場南緣",
+      "description": "北首大型星紋露台下緣石面",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p49",
+      "mapId": "academy-01",
+      "x": 384,
+      "y": 1154,
+      "name": "西南小亭連接徑",
+      "description": "小亭前與圓紋廣場間的開闊步道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p50",
+      "mapId": "academy-01",
+      "x": 940,
+      "y": 1714,
+      "name": "中央主道西側",
+      "description": "入口至中央廣場的寬闊透視主道西側",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p51",
+      "mapId": "academy-01",
+      "x": 1942,
+      "y": 1126,
+      "name": "東側結繩地標南步道",
+      "description": "結繩地標外圍的石道向東延伸處",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p52",
+      "mapId": "academy-01",
+      "x": 1144,
+      "y": 1638,
+      "name": "東南曲徑轉角",
+      "description": "東南圓頂樓前彎道與中央主道銜接處",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p53",
+      "mapId": "academy-01",
+      "x": 290,
+      "y": 898,
+      "name": "西圓庭西側外環",
+      "description": "西圓形星紋地標外側的寬敞環道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p54",
+      "mapId": "academy-01",
+      "x": 1480,
+      "y": 1280,
+      "name": "東南星閣北側彎道",
+      "description": "東南星閣後方花園外側石道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p55",
+      "mapId": "academy-01",
+      "x": 448,
+      "y": 1740,
+      "name": "西南廊道中段",
+      "description": "西南建築南側石路避開花樹",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p56",
+      "mapId": "academy-01",
+      "x": 1604,
+      "y": 732,
+      "name": "東側幾何草圃西北步道",
+      "description": "東側幾何草圃外方石鋪道路西北沿",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p57",
+      "mapId": "academy-01",
+      "x": 1768,
+      "y": 1722,
+      "name": "東南廊道石路南沿",
+      "description": "東南建物南方石路，避開內側綠圃",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-01:p58",
+      "mapId": "academy-01",
+      "x": 1650,
+      "y": 136,
+      "name": "北首星紋廣場東側",
+      "description": "北首大型露天星紋廣場東側石面，避開遠方塔形地標",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
       "reachability": "entrance"
     }
   ]

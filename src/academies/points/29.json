@@ -436,7 +436,7 @@
       "id": "academy-29:p25",
       "mapId": "academy-29",
       "x": 292,
-      "y": 598,
+      "y": 584,
       "name": "膜曬架南側石路",
       "description": "渡話原的膜曬架、翻牌街屋與白鹽郵岸中的膜曬架南側石路，以現有圖面可見地標及相鄰道路辨認。",
       "uses": [
@@ -447,7 +447,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。；全校補修視覺複核微調至同一地標的平坦地面，保留永久ID。",
       "reachability": "entrance"
     },
     {
@@ -738,6 +738,114 @@
       ],
       "occupancy": "unoccupied",
       "notes": "作為調查、物件及引導觸發點，不占NPC名額；保持門口、轉折路及景觀視線清楚。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-29:p42",
+      "mapId": "academy-29",
+      "x": 1140,
+      "y": 1340,
+      "name": "南中長屋南邊鋪道",
+      "description": "中央南側紅白長屋南方鋪石寬街，避開屋簷。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-29:p43",
+      "mapId": "academy-29",
+      "x": 1480,
+      "y": 760,
+      "name": "東北長屋南側鋪面",
+      "description": "東北小屋前方與斜街銜接的鋪面，避開招牌。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-29:p44",
+      "mapId": "academy-29",
+      "x": 1240,
+      "y": 660,
+      "name": "中北紅棚東側轉街",
+      "description": "中北紅色棚屋東方路口，沿街側鋪面。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-29:p45",
+      "mapId": "academy-29",
+      "x": 520,
+      "y": 1480,
+      "name": "西南小屋南方街邊",
+      "description": "西南小屋前方街道與白鹽岸之間的鋪地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-29:p46",
+      "mapId": "academy-29",
+      "x": 360,
+      "y": 1560,
+      "name": "白鹽岸曬架北東石坪",
+      "description": "白鹽岸曬架北方的開闊過渡石地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-29:p47",
+      "mapId": "academy-29",
+      "x": 940,
+      "y": 440,
+      "name": "北街屋前斜鋪面",
+      "description": "北街屋門前斜向街地，避開招牌和建物。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
       "reachability": "entrance"
     }
   ]

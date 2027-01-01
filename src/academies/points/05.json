@@ -296,8 +296,8 @@
     {
       "id": "academy-05:p17",
       "mapId": "academy-05",
-      "x": 600,
-      "y": 930,
+      "x": 644,
+      "y": 950,
       "name": "西部紅岩圓紋石坪",
       "description": "西部紅岩圓紋石坪，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -309,7 +309,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原點與p11示意人物框重疊；沿紅岩石坪微移。",
       "reachability": "entrance"
     },
     {
@@ -692,7 +692,7 @@
     {
       "id": "academy-05:p38",
       "mapId": "academy-05",
-      "x": 1216,
+      "x": 1250,
       "y": 1600,
       "name": "岩洞外南端石坪",
       "description": "岩洞外南端石坪，位於學院內具明確地景的可步行位置。",
@@ -705,7 +705,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：示意NPC上身過近岩洞入口；移至同一紅石庭較遠位置。",
       "reachability": "entrance"
     },
     {
@@ -877,6 +877,240 @@
       ],
       "occupancy": "unoccupied",
       "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p48",
+      "mapId": "academy-05",
+      "x": 1050,
+      "y": 640,
+      "name": "峽谷廊街北側庭",
+      "description": "中央石亭南側植栽外方紅石庭",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p49",
+      "mapId": "academy-05",
+      "x": 1894,
+      "y": 536,
+      "name": "雙岩碑外庭東南緣",
+      "description": "雙岩碑前方東側紅石院地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p50",
+      "mapId": "academy-05",
+      "x": 508,
+      "y": 772,
+      "name": "西側木店前青棚外",
+      "description": "西面木店遮陽棚之外的紅石鋪面",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p51",
+      "mapId": "academy-05",
+      "x": 874,
+      "y": 1298,
+      "name": "中央峽谷石路東側",
+      "description": "狹長中央鋪路與東側紅石庭的交界",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p52",
+      "mapId": "academy-05",
+      "x": 1434,
+      "y": 1776,
+      "name": "南部岩洞廣場東緣",
+      "description": "岩洞前庭向南延伸的紅岩鋪地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p53",
+      "mapId": "academy-05",
+      "x": 1386,
+      "y": 532,
+      "name": "北碑院西側道",
+      "description": "北部石碑庭西側石面",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p54",
+      "mapId": "academy-05",
+      "x": 1654,
+      "y": 556,
+      "name": "北碑院東側道",
+      "description": "石碑庭東側步道，保留入口中心",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p55",
+      "mapId": "academy-05",
+      "x": 1694,
+      "y": 742,
+      "name": "東邊岩坡北端石面",
+      "description": "東側岩坡花圃外的紅石庭地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p56",
+      "mapId": "academy-05",
+      "x": 260,
+      "y": 882,
+      "name": "西木屋階外小道",
+      "description": "西側木屋前紅石小道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p57",
+      "mapId": "academy-05",
+      "x": 540,
+      "y": 1024,
+      "name": "西部紅石廣場外緣",
+      "description": "西石屋南側紅石庭地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p58",
+      "mapId": "academy-05",
+      "x": 832,
+      "y": 1060,
+      "name": "主石徑西部紅石邊",
+      "description": "斜向石路西方石舗邊",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p59",
+      "mapId": "academy-05",
+      "x": 1308,
+      "y": 1682,
+      "name": "岩洞南部紅石庭",
+      "description": "東南岩洞南面開闊的紅石地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-05:p60",
+      "mapId": "academy-05",
+      "x": 776,
+      "y": 1940,
+      "name": "南部石路東方轉角",
+      "description": "南段出入口之外的紅石步道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
       "reachability": "entrance"
     }
   ]

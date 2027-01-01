@@ -185,7 +185,7 @@
       "id": "academy-14:p11",
       "mapId": "academy-14",
       "x": 1168,
-      "y": 580,
+      "y": 600,
       "name": "北殿南彎東肩",
       "description": "北殿南面長路轉折處",
       "uses": [
@@ -346,8 +346,8 @@
     {
       "id": "academy-14:p20",
       "mapId": "academy-14",
-      "x": 1412,
-      "y": 686,
+      "x": 1367,
+      "y": 719,
       "name": "東戲埕木欄西側",
       "description": "戲臺西南側白石坪",
       "uses": [
@@ -364,8 +364,8 @@
     {
       "id": "academy-14:p21",
       "mapId": "academy-14",
-      "x": 1466,
-      "y": 734,
+      "x": 1464,
+      "y": 768,
       "name": "東戲埕階前南側",
       "description": "木階與花臺外白石路",
       "uses": [
@@ -617,7 +617,7 @@
       "id": "academy-14:p35",
       "mapId": "academy-14",
       "x": 1066,
-      "y": 1264,
+      "y": 1289,
       "name": "東小棚南路",
       "description": "西側暖草與花壇外白石帶",
       "uses": [
@@ -634,8 +634,8 @@
     {
       "id": "academy-14:p36",
       "mapId": "academy-14",
-      "x": 1158,
-      "y": 1230,
+      "x": 1160,
+      "y": 1255,
       "name": "東小棚下彎",
       "description": "草坡旁白石弧線",
       "uses": [
@@ -773,6 +773,78 @@
       ],
       "occupancy": "unoccupied",
       "notes": "保留探索或劇情觸發，不列入固定NPC名額；戰鬥進入獨立介面。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-14:p44",
+      "mapId": "academy-14",
+      "x": 1438,
+      "y": 600,
+      "name": "戲台西前方石坪",
+      "description": "木臺及座椅外的寬石地面",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留主道及出入口通行，不配置大型佔位物；未來NPC擺放時核對實際人物輪廓。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-14:p45",
+      "mapId": "academy-14",
+      "x": 562,
+      "y": 1213,
+      "name": "左殿前方平坪",
+      "description": "廟前階下石坪、遠離門口",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留主道及出入口通行，不配置大型佔位物；未來NPC擺放時核對實際人物輪廓。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-14:p46",
+      "mapId": "academy-14",
+      "x": 1571,
+      "y": 1589,
+      "name": "渡口西段臺面",
+      "description": "靠水平台內側平坦鋪石",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留主道及出入口通行，不配置大型佔位物；未來NPC擺放時核對實際人物輪廓。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-14:p47",
+      "mapId": "academy-14",
+      "x": 266,
+      "y": 1808,
+      "name": "南門外西道肩",
+      "description": "南門石道下段的西側路緣",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留主道及出入口通行，不配置大型佔位物；未來NPC擺放時核對實際人物輪廓。",
       "reachability": "entrance"
     }
   ]

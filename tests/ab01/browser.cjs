@@ -1,10 +1,10 @@
 // Targeted integration smoke, no battle simulation or old formal progress mutation.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.AB01_URL||'http://127.0.0.1:8871/web/development-center/';
 const profiles=[['desktop',1280,900],['portrait',390,844],['landscape',844,390]];
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
  const all=[];
  for(const [name,width,height] of profiles){
   const page=await browser.newPage({viewport:{width,height}});const errors=[],requests=[];
@@ -22,20 +22,24 @@ const profiles=[['desktop',1280,900],['portrait',390,844],['landscape',844,390]]
   await page.getByLabel('顯示定位點',{exact:true}).uncheck();
   assert.equal((await page.evaluate(()=>window.WandaoDevelopmentCenter.getExtensionStats().pointInspection)).show,false);
   await page.getByLabel('顯示定位點',{exact:true}).check();
+  // B is intentionally retired from the public site, even for an old saved hash.
+  const publicRoutes=['home','effects','audio','battle','art','contest','interaction','panorama','study','city','locations'];
+  assert.deepEqual(await page.locator('.module-nav [data-nav]').evaluateAll(nodes=>nodes.map(x=>x.dataset.nav)),publicRoutes);
+  assert.equal(await page.locator('.home-grid .module-card').count(),10);
+  assert.equal(await page.locator('[href="#foundation"], #foundation-view, [data-ab01b]').count(),0);
   await page.evaluate(()=>{location.hash='foundation'});
-  await page.getByRole('heading',{name:'AB-01B｜存檔與現實時間隔離檢視'}).waitFor();
-  await page.waitForFunction(()=>document.querySelector('[data-ab01b] pre')?.textContent.includes('故事'));
-  await page.getByRole('button',{name:'開始問答測試',exact:true}).click();
-  await page.waitForFunction(()=>document.querySelector('[data-ab01b] pre')?.textContent.includes('活動：task-quiz'));
-  await page.getByRole('button',{name:'完成活動（問答6正解）',exact:true}).click();
-  await page.waitForFunction(()=>document.querySelector('[data-ab01b] pre')?.textContent.includes('ab-quiz:completed'));
-  assert.ok((await page.locator('[data-ab01b] pre').textContent()).includes('故事 99/100'));
+  await page.waitForFunction(()=>window.WandaoDevelopmentCenter?.getView()==='home');
+  assert.equal(await page.locator('#home-view').isVisible(),true);
+  assert.equal(await page.locator('[data-ab01b]').count(),0);
+  // This is checked via the request context, not counted as a failed page resource.
+  const retiredAsset=await page.request.get(new URL('ab01-b.mjs',base).href);
+  assert.equal(retiredAsset.status(),404,'retired workshop could still be loaded');
   await page.evaluate(()=>location.hash='city');
   await page.waitForFunction(()=>window.WandaoDevelopmentCenter?.getCity()?.ready);
   const city=await page.evaluate(()=>window.WandaoDevelopmentCenter.getCity());
   assert.equal(city.mapId,'radial');assert.equal(city.speed,135);
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-  all.push({name,width,height,academy09:data.npc,points:data.total,quizAtomicSuccess:true,cityMap:city.mapId,citySpeed:city.speed,errors,requests});
+  all.push({name,width,height,academy09:data.npc,points:data.total,foundationRetired:true,retiredAssetStatus:retiredAsset.status(),cityMap:city.mapId,citySpeed:city.speed,errors,requests});
   await page.close();
  }
  await browser.close();console.log(JSON.stringify(all,null,2));

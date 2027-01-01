@@ -17,8 +17,8 @@ function produce(s,ms){
   s.resources[k]=Number(value);s.production.remainder[k]=Number(n%3600000n);
  }
 }
-/** Record half-open [from,to) ranges and return only gaps not previously recorded. */
-function coverage(list,from,to){
+/** Return gaps within a half-open [from,to) range without mutating the ledger. */
+function uncovered(list,from,to){
  if(to<=from)return [];
  let cursor=from;const gaps=[];
  for(const [a,b] of list){
@@ -27,14 +27,31 @@ function coverage(list,from,to){
   cursor=Math.max(cursor,b);if(cursor>=to)break;
  }
  if(cursor<to)gaps.push([cursor,to]);
+ return gaps;
+}
+/** Record half-open [from,to) ranges and return only gaps not previously recorded. */
+function coverage(list,from,to){
+ if(to<=from)return [];
+ const gaps=uncovered(list,from,to);
  const merged=[];for(const r of [...list,[from,to]].sort((a,b)=>a[0]-b[0])){
   const last=merged.at(-1);if(last&&r[0]<=last[1])last[1]=Math.max(last[1],r[1]);else merged.push([...r]);
  }
  list.splice(0,list.length,...merged);return gaps;
 }
 const duration=ranges=>ranges.reduce((sum,[a,b])=>sum+b-a,0);
-function validReset(s,fromDay,toDay){
- const fresh=coverage(s.time.dayLedger,fromDay+1,toDay+1),count=duration(fresh);
+// Crossed calendar-day boundaries are (from,to], including an anomalous jump endpoint.
+function trustedDays(s,from,to){
+ const excluded=[];
+ for(const [a,b] of s.time.untrusted)coverage(excluded,dayKey(a)+1,dayKey(b)+1);
+ return uncovered(excluded,dayKey(from)+1,dayKey(to)+1);
+}
+function trustedWall(s,from,to){return uncovered(s.time.untrusted,from,to);}
+function recordSkipped(s,from,to){
+ for(const [a,b] of trustedWall(s,from,to))coverage(s.time.covered,a,b);
+ for(const [a,b] of trustedDays(s,from,to))coverage(s.time.dayLedger,a,b);
+}
+function validReset(s,from,to){
+ const fresh=trustedDays(s,from,to).flatMap(([a,b])=>coverage(s.time.dayLedger,a,b)),count=duration(fresh);
  if(count){for(const k of CONTEST_KEYS)s.contest.q[k]+=5*count;s.contest.used=[];s.battle.successesToday=0;s.time.day=fresh.at(-1)[1]-1;s.time.lastResetDay=Math.max(s.time.lastResetDay,s.time.day);}
  return count;
 }
@@ -43,27 +60,46 @@ export function advanceTime(s,{now,mode='offline',monotonicElapsedMs=null}={}){
  invariant(integer(now)&&['offline','active'].includes(mode),'invalid clock observation');
  invariant((mode==='offline'&&monotonicElapsedMs===null)||(Number.isFinite(monotonicElapsedMs)&&monotonicElapsedMs>=0),'invalid monotonic interval');
  const before=s.time.wallMs,elapsed=now-before;
+ // A skipped clock jump is not a genuinely elapsed interval. Quarantine it separately instead of
+ // permanently poisoning the credit/day ledgers (a bad far-future clock must not freeze play).
+ // Older v1 snapshots have no quarantine; recover the currently recorded anomaly if available.
+ const oldAnomaly=s.time.anomaly;
+ s.time.untrusted??=(oldAnomaly&&oldAnomaly.to!==oldAnomaly.from?[[Math.min(oldAnomaly.from,oldAnomaly.to),Math.max(oldAnomaly.from,oldAnomaly.to)]]:[]);
+ const drift=mode==='active'&&monotonicElapsedMs!==null&&Math.abs(elapsed-monotonicElapsedMs)>CLOCK_DRIFT_MS;
+ if(elapsed<0||drift){
+  // A standalone rollback also exposes previously unvisited time to fake offline replay.
+  if(elapsed!==0)coverage(s.time.untrusted,Math.min(before,now),Math.max(before,now));
+  s.time.wallMs=now;s.time.anomaly={from:before,to:now,reason:elapsed<0?'backward':'clock-drift'};
+  if(s.time.sleepNotice!==null){
+   s.time.day=dayKey(now);s.time.lastResetDay=Math.max(s.time.lastResetDay,s.time.day);
+   return {kind:'sleep-awaiting-confirmation',creditedMs:0,productionMs:0,resets:0};
+  }
+  return {kind:'anomaly',creditedMs:0,productionMs:0,resets:0};
+ }
+ // A positive live observation agreeing with monotonic time establishes a coherent new baseline.
+ // Release a skipped range only after a coherent observation starts within or before it (i.e. has
+ // returned from the suspect future). A normal checkpoint beyond its endpoint merely demonstrates
+ // local elapsed time at that future clock, not a correction. Purely local clocks cannot verify
+ // absolute dates or distinguish every offline observation from manipulated time.
+ if(mode==='active'&&elapsed>0&&monotonicElapsedMs>0)
+  s.time.untrusted=s.time.untrusted.filter(([,end])=>before>=end);
  if(s.time.sleepNotice!==null){
   // Recovery has not been acknowledged: re-anchor without credit, including any subsequent elapsed time.
-  if(elapsed>0){coverage(s.time.covered,before,now);coverage(s.time.dayLedger,dayKey(before)+1,dayKey(now)+1);}
+  if(elapsed>0)recordSkipped(s,before,now);
   s.time.wallMs=now;s.time.day=dayKey(now);s.time.lastResetDay=Math.max(s.time.lastResetDay,s.time.day);
   return {kind:'sleep-awaiting-confirmation',creditedMs:0,productionMs:0,resets:0};
  }
- if(elapsed<0||(mode==='active'&&monotonicElapsedMs!==null&&Math.abs(elapsed-monotonicElapsedMs)>CLOCK_DRIFT_MS)){
-  s.time.wallMs=now;s.time.anomaly={from:before,to:now,reason:elapsed<0?'backward':'clock-drift'};
-  return {kind:'anomaly',creditedMs:0,productionMs:0,resets:0};
- }
  if(mode==='offline'&&elapsed>=SLEEP_MS){
-  s.time.wallMs=now;coverage(s.time.covered,before,now);coverage(s.time.dayLedger,dayKey(before)+1,dayKey(now)+1);s.time.lastResetDay=Math.max(s.time.lastResetDay,dayKey(now));s.time.day=dayKey(now);
+  s.time.wallMs=now;recordSkipped(s,before,now);s.time.lastResetDay=Math.max(s.time.lastResetDay,dayKey(now));s.time.day=dayKey(now);
   // Retain the oldest outstanding notice, but carry the latest skipped interval.
   s.time.sleepNotice={from:before,to:now};s.time.anomaly=null;
   return {kind:'sleep',creditedMs:0,productionMs:0,resets:0};
  }
  // Offline wall intervals are never granted twice after a clock rollback.
  // Verified live monotonic observations represent actual new active play even during a corrected wall-clock overlap.
- const gaps=coverage(s.time.covered,before,now);
+ const gaps=trustedWall(s,before,now).flatMap(([a,b])=>coverage(s.time.covered,a,b));
  const creditedMs=mode==='offline'?duration(gaps):elapsed;
- const resets=validReset(s,dayKey(before),dayKey(now));
+ const resets=validReset(s,before,now);
  recover(s.quotas.story,creditedMs);recover(s.quotas.study,creditedMs);
  const productionMs=mode==='offline'?Math.min(creditedMs,OFFLINE_PRODUCTION_MS):creditedMs;
  produce(s,productionMs);s.time.wallMs=now;s.time.anomaly=null;

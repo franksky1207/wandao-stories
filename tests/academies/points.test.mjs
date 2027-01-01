@@ -39,7 +39,15 @@ for(const map of maps)test(map.academy+' legal radius8 and actual arrival from a
  const registry=validatePointRegistry(read(map),map),m=new Movement(map,{radius:8}),entrance=map.doors.find(d=>d.kind==='exit');
  assert.ok(entrance&&m.isLegal(entrance.x,entrance.y),'exterior entrance must be legal');
  assert.deepEqual(checkPointGeometry(registry,map,m),[],'point overlap, doorway standing space, original coordinate');
- const npc=registry.points.filter(p=>p.uses.includes('npc')).length;
+ const npcPoints=registry.points.filter(p=>p.uses.includes('npc'));
+ const npc=npcPoints.length;
+ // Supplementary horizontal review: conservative foot-anchored 48×80 Q-version
+ // body envelope. The eventual NPC art may have a different silhouette, so
+ // this is a registry regression proxy, not the future avatar art authority.
+ for(let i=0;i<npc;i++){
+  const a=npcPoints[i];assert.ok(a.x>=24&&a.x<=map.width-24&&a.y>=80&&a.y<=map.height,a.id+' illustrative NPC frame clips map edge');
+  for(let j=i+1;j<npc;j++){const b=npcPoints[j];assert.ok(Math.abs(a.x-b.x)>=48||Math.abs(a.y-b.y)>=80,a.id+' and '+b.id+' illustrative NPC body frames overlap');}
+ }
  const timings=[];
  // Reuse engine grid per academy, reset only position for each test.
  for(const point of registry.points){

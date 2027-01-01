@@ -40,7 +40,7 @@ export function freshPlayerState(now=Date.now(),location=makeLocation()){
  gear:{inventory:{},equipped:{weapon:null,armor:null,accessory:null}},appearance:{residences:['residence-00'],outfits:['initial'],residenceId:'residence-00',outfitId:'initial'},
  collections:{},tasks:{},contest:{q:record(CONTEST_KEYS,24),used:[],trophies:{}},battle:{cleared:0,successesToday:0},
  quotas:{story:{points:100,remainingMs:QUOTA_MS},study:{points:100,remainingMs:QUOTA_MS}},
- time:{wallMs:now,day:dayKey(now),lastResetDay:dayKey(now),covered:[],dayLedger:[[dayKey(now),dayKey(now)+1]],sleepNotice:null,anomaly:null},activity:null,activityIds:{},settings:{}};
+ time:{wallMs:now,day:dayKey(now),lastResetDay:dayKey(now),covered:[],untrusted:[],dayLedger:[[dayKey(now),dayKey(now)+1]],sleepNotice:null,anomaly:null},activity:null,activityIds:{},settings:{}};
 }
 export function validateActivity(a){
  invariant(sameKeys(a,['id','type','startDay','payload','returnPoint'])&&id(a.id)&&ACTIVITY_TYPES.includes(a.type)&&integer(a.startDay),'invalid activity');
@@ -62,10 +62,11 @@ export function validateState(s){
  invariant(sameKeys(s.contest,['q','used','trophies'])&&sameKeys(s.contest.q,CONTEST_KEYS)&&Object.values(s.contest.q).every(v=>Number.isFinite(v)&&v>=24)&&Array.isArray(s.contest.used)&&s.contest.used.every(k=>CONTEST_KEYS.includes(k))&&new Set(s.contest.used).size===s.contest.used.length&&plain(s.contest.trophies),'invalid contest progress');
  invariant(sameKeys(s.battle,['cleared','successesToday'])&&integer(s.battle.cleared,0,200)&&integer(s.battle.successesToday,0,10),'invalid battle progress');
  invariant(sameKeys(s.quotas,['story','study']),'invalid quota pools');validateQuota(s.quotas.story);validateQuota(s.quotas.study);
- invariant(sameKeys(s.time,['wallMs','day','lastResetDay','covered','dayLedger','sleepNotice','anomaly'])&&integer(s.time.wallMs)&&integer(s.time.day)&&integer(s.time.lastResetDay)&&s.time.day<=s.time.lastResetDay,'invalid time cursor');
+ invariant((sameKeys(s.time,['wallMs','day','lastResetDay','covered','dayLedger','sleepNotice','anomaly'])||sameKeys(s.time,['wallMs','day','lastResetDay','covered','dayLedger','sleepNotice','anomaly','untrusted']))&&integer(s.time.wallMs)&&integer(s.time.day)&&integer(s.time.lastResetDay)&&s.time.day<=s.time.lastResetDay,'invalid time cursor');
  invariant(s.time.sleepNotice===null||(sameKeys(s.time.sleepNotice,['from','to'])&&integer(s.time.sleepNotice.from)&&integer(s.time.sleepNotice.to)&&s.time.sleepNotice.to-s.time.sleepNotice.from>=259200000),'invalid sleep notice');
  invariant(s.time.anomaly===null||(sameKeys(s.time.anomaly,['from','to','reason'])&&integer(s.time.anomaly.from)&&integer(s.time.anomaly.to)&&['backward','clock-drift'].includes(s.time.anomaly.reason)),'invalid clock anomaly');
- for(const list of [s.time.covered,s.time.dayLedger]){
+ // Earlier v1 snapshots remain readable; advanceTime initializes the optional quarantine on next write.
+ for(const list of [s.time.covered,s.time.dayLedger,...(Object.hasOwn(s.time,'untrusted')?[s.time.untrusted]:[])]){
   invariant(Array.isArray(list)&&list.every((r,i)=>Array.isArray(r)&&r.length===2&&integer(r[0])&&integer(r[1])&&r[0]<r[1]&&(!i||list[i-1][1]<r[0])),'invalid elapsed interval ledger');
  }
  invariant(plain(s.activityIds)&&Object.values(s.activityIds).every(v=>v===true),'invalid activity ID ledger');
