@@ -1,0 +1,44 @@
+✔ official map ID and initial state; two independent capped quota clocks (37.884504ms)
+✔ Taiwan 05:00 boundary + fixed UTC+8 irrespective timezone (2.675439ms)
+✔ 12h production cap vs 72h inclusive sleep (9.385643ms)
+✔ exact partial production, repeated observations, backward, jump, corrected monotonic (142.09608ms)
+✔ calendar corrections do not reset twice or permanently block earlier valid dates (1.01803ms)
+✔ study lock, idempotent finish and reload guards (2.157531ms)
+✔ contest locked once, cross-day natural growth retained (0.622476ms)
+✔ off-campus victory only consumes, cross-day attribution, speed 1, unfinished discard (5.208476ms)
+✔ quiz reset, 6/10 success, 0 quota prevents begin (8.095554ms)
+✔ same-scene synchronized kills across entered points and other foe types, saturates quota (4.025969ms)
+✔ detected forward jump, rollback and unverified offline replay cannot fill skipped quota/resource/day gaps (4.755746ms)
+✔ a quarantined span excludes only its overlap, including exact 05:00 endpoint (0.508314ms)
+✔ far-future anomaly and 72h sleep cannot permanently poison corrected calendar or offline coverage (4.035634ms)
+✔ old v1 snapshots remain readable and a recorded clock anomaly initializes quarantine lazily (8.705001ms)
+✔ standalone backward clock jump cannot replay an earlier unvisited interval or day (8.696807ms)
+✔ standalone backward jump overlapping a partly covered interval preserves real receipts (0.530938ms)
+✔ v2 migration preserves exact quarter balances, progress and legacy tracking in stable insertion order (126.201908ms)
+✔ v3 rejects duplicate entries, dangling selection and orphaned study state (17.975469ms)
+✔ derived target catalogue covers 480 unique IDs, 320 skill tiers and 160 item fragments (52.707708ms)
+✔ dual study requirements, previous tier and exact grant; incomplete or foreign completion rejected (32.765773ms)
+✔ fragment order I-III free of study gates, IV requires both actual III including N, permanent effect once (4.087973ms)
+✔ zero state real study authority reaches a threshold, no rank before a completed D goal, actual damage only (55.696618ms)
+✔ production derives all twelve rates; old rate first and exact quarter remainder survives learning (11.135622ms)
+✔ legacy whole balances and uncredited fraction migrate to exact quarters; no loss or cross-scope change (11.70024ms)
+✔ independent story/study quotas, 12h production and exact 72h sleep, with progression state (1.205381ms)
+✔ C competition formula, all 13 actual tickets/material classes, final reward once and cross-day growth (61.057062ms)
+✔ same authoritative kill can simultaneously finish two acquired targets at one point, no negative story charge (8.576036ms)
+C2 distribution 12000 main lines: {"bins":[2963,2935,3105,1737,1121,139],"meanRatio":1.001206557879018}
+✔ 28 bases, 19 affixes and all legal main/sub line counts, skill types and unchanged engine envelopes (204.943754ms)
+✔ only learned tiers/workshop, exact quarter discounts and refunds from pre-discount original cost (6.660508ms)
+✔ double craft one debit, candidate choice indivisible; activity, equip, lock, wash and salvage are blocked (5.525122ms)
+✔ wash original/A/B whole item; all four legal lock counts, full-lock refusal, IDs and collection lock preserved (10.272806ms)
+✔ batch salvage atomic eligibility, no duplicate IDs or locked/worn removal; forged save candidates rejected (10.984355ms)
+✔ quality unchanged truncated normal distribution and exact baseline (1351.603989ms)
+✔ v3 migration retains v3 collections/resources/gear identity, no pending candidate; v4 clone stable (6.367237ms)
+✔ rapid equivalent invocation shares same in-flight service command for one purchase (1.78371ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3442.052596

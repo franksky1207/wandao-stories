@@ -15,6 +15,7 @@
 | 新版AB工程 | [AB-01／02／03驗收及承接](ab-01/README.md)、[開發進度](../docs/15-開發計畫與進度.md#ab-preflight)、[新版正式設計](../關卡設計再思考.md)。AB-01～03外審A及使用者正式結案；C/D獲前置規劃授權，正式施工與量產未授權。前置原稿由固定Git歷史追溯；保留必要實證，不另維護重複施工計畫。 |
 | 後續地圖渲染／VFX／UI設計研究 | [新版設計：地圖視覺](../關卡設計再思考.md#world-visual-research)、[41圖結構化候選150項](academies/visual-render-survey.json)、[VFX原始碼研究](../關卡設計再思考.md#procedural-vfx-research)、[Taste Skill原始碼及設計方法](../關卡設計再思考.md#taste-skill-research)。24 A／107 B／19 C，僅依新授權做少量[V原型](../關卡設計再思考.md#visual-prototype)，保留[驗證資料](visual-prototype/validation.json)；無新增正式素材或第三方依賴，未量產。 |
 | 學院地圖 | [全校正式結案索引](academies/README.md)、[新版任務設計承接](../關卡設計再思考.md)；40院主地圖、180移速、Q95切片正式結案，NPC與正式任務尚未施工。 |
+| CD剩餘工程第一階段 | [正式契約及驗收](../關卡設計再思考.md#cd-stage1)、[A/B/C實證](cd-remainder-phase1/)、[專精溯源](cd-remainder-phase1/spec/README.md)；內部完成待外審，候選交易已定案，專精待正式裁決，第二階段及正式內容未授權。 |
 | 沉浸介面P0～P5（正式結案） | [正式設計、工程接口及最終驗收](../關卡設計再思考.md#immersive-closed)、[現行11入口與隔離契約](../web/development-center/README.md)、[原始驗收資料](new-design-immersive/)；外審A及使用者最終實玩接受。兩份中間總稿退役，[固定Git歷史](https://github.com/franksky1207/wandao-stories/tree/cab136e91e3d6d7d63f9235462aa74b2210f65c4/research/new-design-immersive)可回查。原始數據、視覺對照及可重現測試仍保留。 |
 | 主城 | [研究入口](main-city/README.md)、[正式規格](../docs/19-主城系統規劃.md)；第0～4階段已結案、第5未授權。 |
 | 環景及音訊 | [環景](panorama/README.md)、[音訊統一](audio-unification/README.md)；120學院＋41住宅與六大音訊功能正式結案。造型旋轉研究終止、不採用；既有證據僅歷史，不列待辦。 |

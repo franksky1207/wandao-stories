@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>D03 作者資料驗證（隔離，不公開）</title>
+<link rel="stylesheet" href="../../web/development-center/studio.css">
+<link rel="stylesheet" href="../../web/development-center/main-city.css">
+<link rel="stylesheet" href="../../web/development-center/study.css">
+<link rel="stylesheet" href="../../web/development-center/panorama-workshop.css">
+<link rel="stylesheet" href="../../src/exploration/workshop.css">
+<link rel="stylesheet" href="../../src/exploration/activity-view.css">
+</head><body><div id="progression-workshop"></div><script type="module">
+import {createFormalTaskWorkshop} from '../../src/exploration/workshop.mjs';
+import {createPlayerService} from '../../src/player-state/service.mjs';
+import {openPlayerRepository,CDV_NAMESPACE} from '../../src/player-state/repository.mjs';
+import {createCDVInitialState} from '../../src/progression/economy.mjs';
+import {travelDestinations} from '../../src/exploration/world.mjs';
+import {loadTaskDomain} from '../../src/tasks/domain.mjs';
+const base=new URL('../../',location.href);
+const r=await fetch(new URL('d03-author-bundle.json',base));if(!r.ok)throw Error('Author loader fixture bundle unavailable');
+const bundle=await r.json(),domain=await loadTaskDomain({repoBase:base,definitions:bundle.tasks,npcs:bundle.npcs,mode:'cdv'});
+// Bound to a single, disposable test browser context on reload; never formal.
+const key='d03.author.fixture.ns',namespace=sessionStorage.getItem(key)||CDV_NAMESPACE+'.session.'+crypto.randomUUID();
+sessionStorage.setItem(key,namespace);
+const initial=()=>createCDVInitialState(Date.now(),{location:travelDestinations().find(x=>x.mapId==='academy-02').entrance});
+let service=null;
+const handle=await createFormalTaskWorkshop({container:document.getElementById('progression-workshop'),repoBase:base,assetBase:base,immersive:true,
+ session:{loadTaskDomain:async()=>domain,openRepository:opts=>openPlayerRepository({...opts,namespace,initialState:initial()}),
+ createService:opts=>service=createPlayerService(opts),startPanel:'tasks',overviewAcademy:'01'}});
+window.d03={stats:()=>handle.getStats(),snapshot:()=>service.getSnapshot(),namespace,dispose:()=>handle.dispose()};
+</script></body></html>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>C2 工坊與角色裝備定點驗收（非公開）</title>
+<link rel="stylesheet" href="../../web/development-center/studio.css"><link rel="stylesheet" href="../../web/development-center/main-city.css"><link rel="stylesheet" href="../../src/exploration/workshop.css"><link rel="stylesheet" href="../../src/exploration/activity-view.css">
+<body><div id="host"></div><script type="module">
+import {createFormalTaskWorkshop} from '../../src/exploration/workshop.mjs';
+import {openPlayerRepository,CDV_NAMESPACE} from '../../src/player-state/repository.mjs';
+import {createPlayerService} from '../../src/player-state/service.mjs';
+import {createCDVInitialState} from '../../src/progression/economy.mjs';
+import {AXES,copy} from '../../src/player-state/model.mjs';
+import {acquireFromCompletion,getAcquisitionTarget,validateProgressionState} from '../../src/progression/acquisition.mjs';
+import {loadTaskDomain,validateDState} from '../../src/tasks/domain.mjs';
+import {CDV_TASKS,CDV_NPCS} from '../../src/tasks/sample.mjs';
+import {travelDestinations} from '../../src/exploration/world.mjs';
+const repoBase=new URL('../../',location.href);
+const start=travelDestinations().find(x=>x.mapId==='radial').entrance;
+const scope=CDV_NAMESPACE+'.session.'+crypto.randomUUID();
+const variant=new URLSearchParams(location.search).get('variant')??'advanced';
+let repo,service,workshop,frame;
+// Isolated initial state only: pre-existing ownership with complete receipts.
+// All gameplay operations after mounting use the genuine service, workshop,
+// equipment transactions, and frame guard. No formal contents are authored.
+const levels=['advanced','max'].includes(variant)?[['20A',3],['20N',variant==='max'?4:3],['21A',3],['21N',variant==='max'?4:3],['20D',4],['21D',4],['03A',3],['03N',3],['03D',4],...(variant==='max'?[['23N',1],['27N',1]]:[])]:['single','low-materials'].includes(variant)?[['20N',1],['21N',1]]:[];
+const s=createCDVInitialState(Date.now(),{representative:false,location:start});
+for(const axis of AXES)s.abilities[axis]=1080;
+for(const k of Object.keys(s.resources))s.resources[k]=['empty','low-materials'].includes(variant)?50:5000;
+const point=CDV_TASKS[0].points.find(p=>p.kind==='challenge');
+const definitions=[];
+for(const [id,n] of levels)for(let stage=1;stage<=n;stage++){
+ const targetId=id+'-'+stage,t=getAcquisitionTarget(targetId),d={id:'cd-equipment-owned-'+targetId,targetId,revision:1,title:'驗收初始持有：'+t.name,publisher:point.npcId,opening:'隔離工具提供已完成之初始資料。',points:[{...copy(point),requires:[]}],objects:[]};
+ definitions.push(d);const points=Object.fromEntries(d.points.map(p=>[p.id,{kind:p.kind,status:'completed'}]));
+ const task={targetId,definitionRevision:d.revision,accepted:true,completed:false,reported:false,points,items:{}};
+ s.tasks[d.id]=task;const receipt={taskId:d.id,targetId,completedPointIds:Object.keys(points)};
+ acquireFromCompletion(s,targetId,{completionReceipt:receipt});task.completed=true;task.completionReceipt=receipt;
+}
+validateProgressionState(s);validateDState(s,{definitions,mode:'cdv'});
+// Persistent isolation just for recovery test. Store selected namespace in
+// sessionStorage, never use a formal or public test namespace.
+const key='cd-equip-test:'+variant;
+const remembered=sessionStorage.getItem(key),namespace=remembered??scope;sessionStorage.setItem(key,namespace);
+const initialState=s;
+workshop=await createFormalTaskWorkshop({container:document.getElementById('host'),repoBase,assetBase:repoBase,immersive:true,session:{
+ loadTaskDomain:options=>loadTaskDomain({...options,definitions,npcs:CDV_NPCS,mode:'cdv'}),
+ openRepository:opts=>openPlayerRepository({...opts,namespace,initialState}).then(r=>repo=r),
+ createService:opts=>service=createPlayerService(opts),
+ owner:'cd-equip-owner-'+variant,
+ onReady:({frame:f})=>frame=f
+}});
+window.cdEquip={state:()=>service.getSnapshot()?.state,stats:()=>workshop.getStats(),namespace:()=>namespace,read:()=>repo.read(),cleanup:async()=>{await workshop.dispose();sessionStorage.removeItem(key);await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase(namespace);r.onsuccess=resolve;r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('test database blocked'));});}};
+</script></body></html>

@@ -127,6 +127,7 @@ export function createExplorationActivities({service,taskDomain=null,rng=Math.ra
   if(!a||['study','contest'].includes(a.type))return;
   clear();
   if(['off-campus','task-battle'].includes(a.type)){
+   invariant(taskDomain?.mode!=='formal','正式戰鬥接入與傷害類型規則尚未完成');
    const battle=cdv?createBattleSession({player:buildBattlePlayer(state()),encounter:a.type==='task-battle'?compileTaskEncounter(taskDomain.point(a.payload.taskId,a.payload.taskPointId).config,state().tasks[a.payload.taskId].targetId).encounter:buildFormalEncounter(a.payload.stage),params:formalParams,seed:a.payload.seed}):createDebugBattle({profileId:'direct',stage:a.payload.stage??1,seed:a.payload.seed});local={id:a.id,battle,killIds:new Set(),pendingKills:[]};battleBatch={snapshot:local.battle.snapshot(),events:[],result:null};
   }else{
    if(cdv&&a.type==='task-challenge'){local={id:a.id};return;}
@@ -143,7 +144,10 @@ export function createExplorationActivities({service,taskDomain=null,rng=Math.ra
  }
  function start(kind,request={}){
   return run(async()=>{
-   invariant(Object.hasOwn(ACTIVITY_LABELS,kind),'unknown activity');const activityId=crypto.randomUUID();
+   invariant(Object.hasOwn(ACTIVITY_LABELS,kind),'unknown activity');
+   // Until phase 2 resolves formal specialization and encounter ownership,
+   // the already-verified isolated adapter must not be reused as formal authority.
+   invariant(taskDomain?.mode!=='formal'||!['off-campus','task-battle'].includes(kind),'正式戰鬥接入與傷害類型規則尚未完成');const activityId=crypto.randomUUID();
    const snapshot=await service.command('activity-start',{id:activityId,kind,request},s=>{
     let payload={};
     const academyId=request.academyId??'01';

@@ -1,0 +1,7889 @@
+{
+  "scope": "D-03 pre-content read-only planning audit; Round 4 is SYNTHETIC, no formal quest/NPC/quiz generation",
+  "acquisition": {
+    "routes": 120,
+    "targets": 480,
+    "routeKinds": {
+      "combat": 64,
+      "production": 16,
+      "fragment": 40
+    },
+    "dependencyEdges": 440,
+    "acyclic": true,
+    "topologicalLayers": [
+      120,
+      120,
+      120,
+      120
+    ],
+    "forbidden": 112,
+    "positive": 368,
+    "exactBoundaryOpen": 480,
+    "individualMissingDenied": 884
+  },
+  "sourceBackgrounds": {
+    "academies": 40,
+    "routes": 120,
+    "recognizedNames": 120,
+    "storyStructure": {
+      "independent": 0,
+      "continuous": 0,
+      "mixed": 0,
+      "unresolved": 120
+    },
+    "note": "原稿只提供能力起源/人物/素材/舊路線；120條正式四階敘事型態不先預設或量產，E前須就實際提案檢視連續/獨立/混合及跨院理由"
+  },
+  "r4Reference": {
+    "targets": 480,
+    "total": 6720,
+    "counts": {
+      "Q": 1344,
+      "C": 2688,
+      "N": 1680,
+      "B": 1008
+    },
+    "foreign": 1107,
+    "home": 5613,
+    "hostedMin": 137,
+    "hostedMax": 199,
+    "mean": 168,
+    "stageLengthIncreasing": 120,
+    "forbidden": 112,
+    "positive": 368,
+    "fourFiveBattles": 96,
+    "challengeVersions": 158,
+    "challengeAcademyPairs": 1649,
+    "sceneIdsUsed": 120
+  },
+  "world": {
+    "academies": 40,
+    "scenes": 120,
+    "coreNpcs": 80,
+    "npcCandidates": 1936,
+    "points": 2121,
+    "npcCapPerAcademy": 32,
+    "npcAssignmentsAuthored": 0,
+    "formalTaskDefinitionsAuthored": 0
+  },
+  "academies": [
+    {
+      "academyId": "01",
+      "abilityRoutes": [
+        {
+          "abilityId": "01A",
+          "name": "折線截擊",
+          "kind": "combat",
+          "researchRoute": "01:1",
+          "sourcePath": "world/academies/01-數學學院/完整創作稿.md",
+          "sourceLine": 105,
+          "sourceAnchor": "**折線截擊：** 古老砲彈飛行數百年，研究者觀察軌跡，發展出預先安排攻擊路線的排演技藝。穿線彈可依正式階段發展直行、穿透、固定折點轉向、折返再穿；非空間操控或自動追蹤。",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "01",
+            "11"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": [
+            "01A-4"
+          ]
+        },
+        {
+          "abilityId": "01B",
+          "name": "遞推落印",
+          "kind": "combat",
+          "researchRoute": "01:2",
+          "sourcePath": "world/academies/01-數學學院/完整創作稿.md",
+          "sourceLine": 107,
+          "sourceAnchor": "**遞推落印：** 木偶劇團第一個木偶開始後，安排好的動作依序發生；木偶倒下時後續動作可能由另一個承接。排演與累進研究發展為依序落下的重印、高階合法目標承接及同次施術前段傷害累積終擊。非生命複製或時間",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "01",
+            "02",
+            "29",
+            "37"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 18,
+          "multiBattleReviewTargets": [
+            "01B-3",
+            "01B-4"
+          ]
+        },
+        {
+          "abilityId": "01D",
+          "name": "聚證圓規",
+          "kind": "fragment",
+          "researchRoute": "01:3",
+          "sourcePath": "world/academies/01-數學學院/完整創作稿.md",
+          "sourceLine": 109,
+          "sourceAnchor": "**聚證圓規：** 白腹群山的透明規晶越細分越顯精密刻度。銅扣、透明規身與細密刻度的圓規辨識合格多靶直接傷害批次，將有限額外力量集中於符合條件的敵人。獨立道具，不綁定數學技能；規晶非新增正式材料。道具",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "01",
+            "16",
+            "17"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": [
+            "01D-3"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-01-01",
+          "name": "空王廣場",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-01-02",
+          "name": "立證萬物館",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-01-03",
+          "name": "白結草海",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-01-01",
+          "name": "洛芙（Loff）"
+        },
+        {
+          "id": "npc-01-02",
+          "name": "百面先生"
+        }
+      ],
+      "positions": {
+        "total": 58,
+        "npcCandidates": 55,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 55,
+          "item": 58,
+          "investigate": 58,
+          "narrative": 55,
+          "battle": 32,
+          "guidance": 58,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 49,
+        "C": 55,
+        "N": 43,
+        "B": 28
+      },
+      "outbound": {
+        "Q": 10,
+        "C": 6,
+        "N": 9,
+        "B": 7
+      },
+      "inbound": {
+        "Q": 9,
+        "C": 13,
+        "N": 11,
+        "B": 6
+      },
+      "hostedHome": 136,
+      "foreignOriginAcademies": [
+        "02",
+        "24",
+        "25",
+        "29",
+        "37",
+        "38"
+      ],
+      "foreignDestinationAcademies": [
+        "02",
+        "11",
+        "16",
+        "17",
+        "29",
+        "37"
+      ],
+      "referenceSpaces": {
+        "map-01": {
+          "Q": 14,
+          "C": 16,
+          "N": 15,
+          "B": 7
+        },
+        "bg-01-01": {
+          "Q": 15,
+          "C": 14,
+          "N": 8,
+          "B": 6
+        },
+        "bg-01-02": {
+          "Q": 11,
+          "C": 16,
+          "N": 10,
+          "B": 8
+        },
+        "bg-01-03": {
+          "Q": 9,
+          "C": 9,
+          "N": 10,
+          "B": 7
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 175,
+      "inboundTotal": 39,
+      "outboundTotal": 32,
+      "sharedForeignHosts": {
+        "01A / 01B": [],
+        "01A / 01D": [],
+        "01B / 01D": []
+      }
+    },
+    {
+      "academyId": "02",
+      "abilityRoutes": [
+        {
+          "abilityId": "02A",
+          "name": "近星巡軌",
+          "kind": "combat",
+          "researchRoute": "02:1",
+          "sourcePath": "world/academies/02-天文學院/完整創作稿.md",
+          "sourceLine": 173,
+          "sourceAnchor": "### 近星巡軌（02A；步長3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "01",
+            "02",
+            "35"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "02D",
+          "name": "墜星盤",
+          "kind": "fragment",
+          "researchRoute": "02:3",
+          "sourcePath": "world/academies/02-天文學院/完整創作稿.md",
+          "sourceLine": 199,
+          "sourceAnchor": "### 墜星盤（02D；步長11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "02",
+            "04",
+            "19"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 13,
+          "multiBattleReviewTargets": [
+            "02D-4"
+          ]
+        },
+        {
+          "abilityId": "02N",
+          "name": "隕晶砂生產",
+          "kind": "production",
+          "researchRoute": "02:2",
+          "sourcePath": "world/academies/02-天文學院/完整創作稿.md",
+          "sourceLine": 186,
+          "sourceAnchor": "### 隕晶砂生產（02N；步長7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "02",
+            "05",
+            "06",
+            "36"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 16,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-02-01",
+          "name": "白環之下",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-02-02",
+          "name": "早餐兩次街",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-02-03",
+          "name": "倒星垂崖",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-02-01",
+          "name": "米拉・赫恩"
+        },
+        {
+          "id": "npc-02-02",
+          "name": "羅小石"
+        }
+      ],
+      "positions": {
+        "total": 58,
+        "npcCandidates": 58,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 58,
+          "item": 58,
+          "investigate": 58,
+          "narrative": 58,
+          "battle": 38,
+          "guidance": 58,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 36,
+        "C": 54,
+        "N": 31,
+        "B": 20
+      },
+      "outbound": {
+        "Q": 11,
+        "C": 15,
+        "N": 11,
+        "B": 6
+      },
+      "inbound": {
+        "Q": 3,
+        "C": 5,
+        "N": 3,
+        "B": 5
+      },
+      "hostedHome": 125,
+      "foreignOriginAcademies": [
+        "01",
+        "26",
+        "36",
+        "39"
+      ],
+      "foreignDestinationAcademies": [
+        "01",
+        "04",
+        "05",
+        "06",
+        "19",
+        "35",
+        "36"
+      ],
+      "referenceSpaces": {
+        "bg-02-03": {
+          "Q": 10,
+          "C": 15,
+          "N": 12,
+          "B": 3
+        },
+        "map-02": {
+          "Q": 10,
+          "C": 20,
+          "N": 11,
+          "B": 5
+        },
+        "bg-02-01": {
+          "Q": 11,
+          "C": 10,
+          "N": 2,
+          "B": 7
+        },
+        "bg-02-02": {
+          "Q": 5,
+          "C": 9,
+          "N": 6,
+          "B": 5
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "R4 hosting skew: examine narrative/travel reasons, not mandatory redistribution",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 141,
+      "inboundTotal": 16,
+      "outboundTotal": 43,
+      "sharedForeignHosts": {
+        "02A / 02D": [],
+        "02A / 02N": [],
+        "02D / 02N": []
+      }
+    },
+    {
+      "academyId": "03",
+      "abilityRoutes": [
+        {
+          "abilityId": "03A",
+          "name": "遲到之刃",
+          "kind": "combat",
+          "researchRoute": "03:1",
+          "sourcePath": "world/academies/03-時間學院/完整創作稿.md",
+          "sourceLine": 176,
+          "sourceAnchor": "### 03A｜遲到之刃（主動戰鬥技，步長 3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "03"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 0,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "03D",
+          "name": "緩刻懷錶",
+          "kind": "fragment",
+          "researchRoute": "03:3",
+          "sourcePath": "world/academies/03-時間學院/完整創作稿.md",
+          "sourceLine": 202,
+          "sourceAnchor": "### 03D｜緩刻懷錶（專屬道具，步長 11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "03",
+            "35"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": [
+            "03D-3",
+            "03D-4"
+          ]
+        },
+        {
+          "abilityId": "03N",
+          "name": "定相砂生產",
+          "kind": "production",
+          "researchRoute": "03:2",
+          "sourcePath": "world/academies/03-時間學院/完整創作稿.md",
+          "sourceLine": 189,
+          "sourceAnchor": "### 03N｜定相砂生產（非戰鬥技，步長 7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "03",
+            "09"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-03-01",
+          "name": "懸雨崖",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-03-02",
+          "name": "三拍子巷",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-03-03",
+          "name": "未定砂岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-03-01",
+          "name": "阿川"
+        },
+        {
+          "id": "npc-03-02",
+          "name": "諾塔"
+        }
+      ],
+      "positions": {
+        "total": 64,
+        "npcCandidates": 63,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 63,
+          "item": 64,
+          "investigate": 64,
+          "narrative": 63,
+          "battle": 45,
+          "guidance": 64,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 43,
+        "C": 63,
+        "N": 49,
+        "B": 28
+      },
+      "outbound": {
+        "Q": 6,
+        "C": 1,
+        "N": 3,
+        "B": 1
+      },
+      "inbound": {
+        "Q": 5,
+        "C": 9,
+        "N": 6,
+        "B": 6
+      },
+      "hostedHome": 157,
+      "foreignOriginAcademies": [
+        "13",
+        "19",
+        "23",
+        "26",
+        "39"
+      ],
+      "foreignDestinationAcademies": [
+        "09",
+        "35"
+      ],
+      "referenceSpaces": {
+        "bg-03-01": {
+          "Q": 10,
+          "C": 16,
+          "N": 12,
+          "B": 7
+        },
+        "bg-03-02": {
+          "Q": 11,
+          "C": 19,
+          "N": 15,
+          "B": 11
+        },
+        "bg-03-03": {
+          "Q": 14,
+          "C": 20,
+          "N": 10,
+          "B": 5
+        },
+        "map-03": {
+          "Q": 8,
+          "C": 8,
+          "N": 12,
+          "B": 5
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 183,
+      "inboundTotal": 26,
+      "outboundTotal": 11,
+      "sharedForeignHosts": {
+        "03A / 03D": [],
+        "03A / 03N": [],
+        "03D / 03N": []
+      }
+    },
+    {
+      "academyId": "04",
+      "abilityRoutes": [
+        {
+          "abilityId": "04A",
+          "name": "異口換軌",
+          "kind": "combat",
+          "researchRoute": "04:1",
+          "sourcePath": "world/academies/04-空間學院/完整創作稿.md",
+          "sourceLine": 261,
+          "sourceAnchor": "### 04A 異口換軌｜故事《明明不是從那邊出去的》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "04",
+            "16",
+            "17",
+            "22"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 19,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "04B",
+          "name": "對門重排",
+          "kind": "combat",
+          "researchRoute": "04:2",
+          "sourcePath": "world/academies/04-空間學院/完整創作稿.md",
+          "sourceLine": 276,
+          "sourceAnchor": "### 04B 對門重排｜故事《請不要把椅子一直往那邊搬》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "04",
+            "20"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 10,
+          "multiBattleReviewTargets": [
+            "04B-3"
+          ]
+        },
+        {
+          "abilityId": "04D",
+          "name": "折路門楔",
+          "kind": "fragment",
+          "researchRoute": "04:3",
+          "sourcePath": "world/academies/04-空間學院/完整創作稿.md",
+          "sourceLine": 291,
+          "sourceAnchor": "### 04D 折路門楔｜故事《四塊金屬，一頂大帽子》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "04",
+            "38"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 4,
+          "multiBattleReviewTargets": [
+            "04D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-04-01",
+          "name": "天裙觀坡臺",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-04-02",
+          "name": "展城大東西廣場",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-04-03",
+          "name": "一扇荒原",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-04-01",
+          "name": "蕾卡"
+        },
+        {
+          "id": "npc-04-02",
+          "name": "白肚"
+        }
+      ],
+      "positions": {
+        "total": 56,
+        "npcCandidates": 53,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 53,
+          "item": 56,
+          "investigate": 56,
+          "narrative": 53,
+          "battle": 29,
+          "guidance": 56,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 38,
+        "C": 56,
+        "N": 39,
+        "B": 26
+      },
+      "outbound": {
+        "Q": 9,
+        "C": 10,
+        "N": 8,
+        "B": 6
+      },
+      "inbound": {
+        "Q": 5,
+        "C": 5,
+        "N": 8,
+        "B": 6
+      },
+      "hostedHome": 135,
+      "foreignOriginAcademies": [
+        "02",
+        "08",
+        "22",
+        "30"
+      ],
+      "foreignDestinationAcademies": [
+        "16",
+        "17",
+        "20",
+        "22",
+        "38"
+      ],
+      "referenceSpaces": {
+        "bg-04-02": {
+          "Q": 9,
+          "C": 13,
+          "N": 13,
+          "B": 4
+        },
+        "bg-04-03": {
+          "Q": 14,
+          "C": 17,
+          "N": 11,
+          "B": 4
+        },
+        "map-04": {
+          "Q": 7,
+          "C": 14,
+          "N": 8,
+          "B": 9
+        },
+        "bg-04-01": {
+          "Q": 8,
+          "C": 12,
+          "N": 7,
+          "B": 9
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 159,
+      "inboundTotal": 24,
+      "outboundTotal": 33,
+      "sharedForeignHosts": {
+        "04A / 04B": [],
+        "04A / 04D": [],
+        "04B / 04D": []
+      }
+    },
+    {
+      "academyId": "05",
+      "abilityRoutes": [
+        {
+          "abilityId": "05A",
+          "name": "岩脈破土",
+          "kind": "combat",
+          "researchRoute": "05:1",
+          "sourcePath": "world/academies/05-大地學院/完整創作稿.md",
+          "sourceLine": 266,
+          "sourceAnchor": "### 05A｜岩脈破土（步長3）｜故事《山比我先到了》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "05"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 0,
+          "multiBattleReviewTargets": [
+            "05A-3",
+            "05A-4"
+          ]
+        },
+        {
+          "abilityId": "05D",
+          "name": "踏痕石",
+          "kind": "fragment",
+          "researchRoute": "05:3",
+          "sourcePath": "world/academies/05-大地學院/完整創作稿.md",
+          "sourceLine": 296,
+          "sourceAnchor": "### 05D｜踏痕石（步長11）｜故事《踩過的地方》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "05",
+            "20",
+            "21",
+            "30"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "05N",
+          "name": "岩芯鋼生產",
+          "kind": "production",
+          "researchRoute": "05:2",
+          "sourcePath": "world/academies/05-大地學院/完整創作稿.md",
+          "sourceLine": 281,
+          "sourceAnchor": "### 岩芯鋼生產（步長7）｜故事《那道亮亮的東西》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "05",
+            "34"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-05-01",
+          "name": "山擔底下",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-05-02",
+          "name": "兩碑等山",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-05-03",
+          "name": "斗笠底下",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-05-01",
+          "name": "春福叔"
+        },
+        {
+          "id": "npc-05-02",
+          "name": "伊蓓"
+        }
+      ],
+      "positions": {
+        "total": 60,
+        "npcCandidates": 57,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 57,
+          "item": 60,
+          "investigate": 60,
+          "narrative": 57,
+          "battle": 38,
+          "guidance": 60,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 51,
+        "C": 74,
+        "N": 42,
+        "B": 20
+      },
+      "outbound": {
+        "Q": 4,
+        "C": 7,
+        "N": 5,
+        "B": 4
+      },
+      "inbound": {
+        "Q": 11,
+        "C": 16,
+        "N": 9,
+        "B": 3
+      },
+      "hostedHome": 148,
+      "foreignOriginAcademies": [
+        "02",
+        "08",
+        "16",
+        "17",
+        "18",
+        "24",
+        "29"
+      ],
+      "foreignDestinationAcademies": [
+        "20",
+        "21",
+        "30",
+        "34"
+      ],
+      "referenceSpaces": {
+        "bg-05-02": {
+          "Q": 13,
+          "C": 31,
+          "N": 17,
+          "B": 4
+        },
+        "bg-05-03": {
+          "Q": 19,
+          "C": 25,
+          "N": 12,
+          "B": 8
+        },
+        "map-05": {
+          "Q": 11,
+          "C": 13,
+          "N": 7,
+          "B": 3
+        },
+        "bg-05-01": {
+          "Q": 8,
+          "C": 5,
+          "N": 6,
+          "B": 5
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 187,
+      "inboundTotal": 39,
+      "outboundTotal": 20,
+      "sharedForeignHosts": {
+        "05A / 05D": [],
+        "05A / 05N": [],
+        "05D / 05N": []
+      }
+    },
+    {
+      "academyId": "06",
+      "abilityRoutes": [
+        {
+          "abilityId": "06A",
+          "name": "回潮牽引",
+          "kind": "combat",
+          "researchRoute": "06:1",
+          "sourcePath": "world/academies/06-海洋學院/完整創作稿.md",
+          "sourceLine": 237,
+          "sourceAnchor": "### 回潮牽引（06A，主動戰鬥技）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "06",
+            "08",
+            "29"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": [
+            "06A-3",
+            "06A-4"
+          ]
+        },
+        {
+          "abilityId": "06D",
+          "name": "撞潮浮標",
+          "kind": "fragment",
+          "researchRoute": "06:3",
+          "sourcePath": "world/academies/06-海洋學院/完整創作稿.md",
+          "sourceLine": 263,
+          "sourceAnchor": "### 撞潮浮標（06D，專屬道具、雙用途）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "06",
+            "20",
+            "33"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": [
+            "06D-4"
+          ]
+        },
+        {
+          "abilityId": "06N",
+          "name": "耐蝕鹽生產",
+          "kind": "production",
+          "researchRoute": "06:2",
+          "sourcePath": "world/academies/06-海洋學院/完整創作稿.md",
+          "sourceLine": 250,
+          "sourceAnchor": "### 耐蝕鹽生產（06N，非戰鬥技）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "06",
+            "16",
+            "22",
+            "34"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-06-01",
+          "name": "白砂雙門",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-06-02",
+          "name": "翻山的海",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-06-03",
+          "name": "深潭螺窗",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-06-01",
+          "name": "添伯"
+        },
+        {
+          "id": "npc-06-02",
+          "name": "烏岬"
+        }
+      ],
+      "positions": {
+        "total": 55,
+        "npcCandidates": 52,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 52,
+          "item": 55,
+          "investigate": 55,
+          "narrative": 52,
+          "battle": 34,
+          "guidance": 55,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 32,
+        "C": 65,
+        "N": 39,
+        "B": 22
+      },
+      "outbound": {
+        "Q": 9,
+        "C": 11,
+        "N": 7,
+        "B": 4
+      },
+      "inbound": {
+        "Q": 6,
+        "C": 8,
+        "N": 5,
+        "B": 2
+      },
+      "hostedHome": 137,
+      "foreignOriginAcademies": [
+        "02",
+        "08",
+        "17",
+        "24"
+      ],
+      "foreignDestinationAcademies": [
+        "08",
+        "16",
+        "20",
+        "22",
+        "29",
+        "33",
+        "34"
+      ],
+      "referenceSpaces": {
+        "bg-06-01": {
+          "Q": 5,
+          "C": 19,
+          "N": 9,
+          "B": 5
+        },
+        "bg-06-02": {
+          "Q": 10,
+          "C": 16,
+          "N": 10,
+          "B": 7
+        },
+        "bg-06-03": {
+          "Q": 10,
+          "C": 17,
+          "N": 12,
+          "B": 6
+        },
+        "map-06": {
+          "Q": 7,
+          "C": 13,
+          "N": 8,
+          "B": 4
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 158,
+      "inboundTotal": 21,
+      "outboundTotal": 31,
+      "sharedForeignHosts": {
+        "06A / 06D": [],
+        "06A / 06N": [],
+        "06D / 06N": []
+      }
+    },
+    {
+      "academyId": "07",
+      "abilityRoutes": [
+        {
+          "abilityId": "07A",
+          "name": "風雷接枝",
+          "kind": "combat",
+          "researchRoute": "07:1",
+          "sourcePath": "world/academies/07-氣象學院/完整創作稿.md",
+          "sourceLine": 279,
+          "sourceAnchor": "### 07A｜風雷接枝（推理單需求；步長3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "07"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 0,
+          "multiBattleReviewTargets": [
+            "07A-3"
+          ]
+        },
+        {
+          "abilityId": "07B",
+          "name": "寒雲凝霜",
+          "kind": "combat",
+          "researchRoute": "07:2",
+          "sourcePath": "world/academies/07-氣象學院/完整創作稿.md",
+          "sourceLine": 292,
+          "sourceAnchor": "### 07B｜寒雲凝霜（轉化、感知雙需求；步長7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "07",
+            "40"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": [
+            "07B-4"
+          ]
+        },
+        {
+          "abilityId": "07D",
+          "name": "電痕布袋",
+          "kind": "fragment",
+          "researchRoute": "07:3",
+          "sourcePath": "world/academies/07-氣象學院/完整創作稿.md",
+          "sourceLine": 305,
+          "sourceAnchor": "### 07D｜電痕布袋（強化型／07A與07B，純戰鬥；步長11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "07",
+            "11",
+            "18"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": [
+            "07D-3",
+            "07D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-07-01",
+          "name": "晴處等雨",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-07-02",
+          "name": "帆廊天井",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-07-03",
+          "name": "雷篩石窗",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-07-01",
+          "name": "夏無晴"
+        },
+        {
+          "id": "npc-07-02",
+          "name": "斐洛安"
+        }
+      ],
+      "positions": {
+        "total": 49,
+        "npcCandidates": 44,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 44,
+          "item": 49,
+          "investigate": 49,
+          "narrative": 44,
+          "battle": 27,
+          "guidance": 49,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 38,
+        "C": 70,
+        "N": 39,
+        "B": 28
+      },
+      "outbound": {
+        "Q": 5,
+        "C": 2,
+        "N": 4,
+        "B": 3
+      },
+      "inbound": {
+        "Q": 3,
+        "C": 10,
+        "N": 5,
+        "B": 3
+      },
+      "hostedHome": 154,
+      "foreignOriginAcademies": [
+        "21",
+        "22",
+        "33",
+        "38"
+      ],
+      "foreignDestinationAcademies": [
+        "11",
+        "18",
+        "40"
+      ],
+      "referenceSpaces": {
+        "bg-07-01": {
+          "Q": 6,
+          "C": 19,
+          "N": 16,
+          "B": 5
+        },
+        "bg-07-02": {
+          "Q": 9,
+          "C": 22,
+          "N": 11,
+          "B": 11
+        },
+        "bg-07-03": {
+          "Q": 13,
+          "C": 17,
+          "N": 5,
+          "B": 9
+        },
+        "map-07": {
+          "Q": 10,
+          "C": 12,
+          "N": 7,
+          "B": 3
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 175,
+      "inboundTotal": 21,
+      "outboundTotal": 14,
+      "sharedForeignHosts": {
+        "07A / 07B": [],
+        "07A / 07D": [],
+        "07B / 07D": []
+      }
+    },
+    {
+      "academyId": "08",
+      "abilityRoutes": [
+        {
+          "abilityId": "08A",
+          "name": "折鏡流光",
+          "kind": "combat",
+          "researchRoute": "08:1",
+          "sourcePath": "world/academies/08-光影學院/完整創作稿.md",
+          "sourceLine": 196,
+          "sourceAnchor": "### 08A｜折鏡流光",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "08",
+            "10",
+            "35"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 13,
+          "multiBattleReviewTargets": [
+            "08A-4"
+          ]
+        },
+        {
+          "abilityId": "08D",
+          "name": "照隙鏡",
+          "kind": "fragment",
+          "researchRoute": "08:3",
+          "sourcePath": "world/academies/08-光影學院/完整創作稿.md",
+          "sourceLine": 230,
+          "sourceAnchor": "### 08D｜照隙鏡",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "04",
+            "08",
+            "15"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": [
+            "08D-4"
+          ]
+        },
+        {
+          "abilityId": "08N",
+          "name": "偏光片生產",
+          "kind": "production",
+          "researchRoute": "08:2",
+          "sourcePath": "world/academies/08-光影學院/完整創作稿.md",
+          "sourceLine": 213,
+          "sourceAnchor": "### 08N｜偏光片生產",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "05",
+            "06",
+            "08",
+            "28"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 17,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-08-01",
+          "name": "日光之翼",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-08-02",
+          "name": "掛影騎樓",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-08-03",
+          "name": "古海洞・白螺回廊",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-08-01",
+          "name": "碗根"
+        },
+        {
+          "id": "npc-08-02",
+          "name": "蜜娜"
+        }
+      ],
+      "positions": {
+        "total": 63,
+        "npcCandidates": 62,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 62,
+          "item": 63,
+          "investigate": 63,
+          "narrative": 62,
+          "battle": 45,
+          "guidance": 63,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 34,
+        "C": 64,
+        "N": 42,
+        "B": 21
+      },
+      "outbound": {
+        "Q": 14,
+        "C": 11,
+        "N": 9,
+        "B": 4
+      },
+      "inbound": {
+        "Q": 6,
+        "C": 12,
+        "N": 7,
+        "B": 6
+      },
+      "hostedHome": 130,
+      "foreignOriginAcademies": [
+        "06",
+        "14",
+        "23",
+        "26",
+        "39"
+      ],
+      "foreignDestinationAcademies": [
+        "04",
+        "05",
+        "06",
+        "10",
+        "15",
+        "28",
+        "35"
+      ],
+      "referenceSpaces": {
+        "bg-08-01": {
+          "Q": 7,
+          "C": 11,
+          "N": 10,
+          "B": 5
+        },
+        "bg-08-02": {
+          "Q": 10,
+          "C": 22,
+          "N": 18,
+          "B": 4
+        },
+        "bg-08-03": {
+          "Q": 10,
+          "C": 17,
+          "N": 9,
+          "B": 8
+        },
+        "map-08": {
+          "Q": 7,
+          "C": 14,
+          "N": 5,
+          "B": 4
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 161,
+      "inboundTotal": 31,
+      "outboundTotal": 38,
+      "sharedForeignHosts": {
+        "08A / 08D": [],
+        "08A / 08N": [],
+        "08D / 08N": []
+      }
+    },
+    {
+      "academyId": "09",
+      "abilityRoutes": [
+        {
+          "abilityId": "09A",
+          "name": "戰地急救",
+          "kind": "combat",
+          "researchRoute": "09:1",
+          "sourcePath": "world/academies/09-醫學學院/完整創作稿.md",
+          "sourceLine": 248,
+          "sourceAnchor": "### 09A｜戰地急救",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "09",
+            "31"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "09B",
+          "name": "外科光刀",
+          "kind": "combat",
+          "researchRoute": "09:2",
+          "sourcePath": "world/academies/09-醫學學院/完整創作稿.md",
+          "sourceLine": 265,
+          "sourceAnchor": "### 09B｜外科光刀",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "09",
+            "11"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 4,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "09D",
+          "name": "紅藍急救牌",
+          "kind": "fragment",
+          "researchRoute": "09:3",
+          "sourcePath": "world/academies/09-醫學學院/完整創作稿.md",
+          "sourceLine": 282,
+          "sourceAnchor": "### 09D｜紅藍急救牌",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "09",
+            "29"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": [
+            "09D-3"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-09-01",
+          "name": "遠山的哈欠",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-09-02",
+          "name": "空衣三層席",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-09-03",
+          "name": "白殼赭溪",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-09-01",
+          "name": "安莉"
+        },
+        {
+          "id": "npc-09-02",
+          "name": "提諾斯"
+        }
+      ],
+      "positions": {
+        "total": 50,
+        "npcCandidates": 45,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 45,
+          "item": 50,
+          "investigate": 50,
+          "narrative": 45,
+          "battle": 16,
+          "guidance": 50,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 50,
+        "C": 64,
+        "N": 46,
+        "B": 32
+      },
+      "outbound": {
+        "Q": 3,
+        "C": 4,
+        "N": 5,
+        "B": 3
+      },
+      "inbound": {
+        "Q": 8,
+        "C": 13,
+        "N": 9,
+        "B": 9
+      },
+      "hostedHome": 153,
+      "foreignOriginAcademies": [
+        "03",
+        "18",
+        "21",
+        "25",
+        "38"
+      ],
+      "foreignDestinationAcademies": [
+        "11",
+        "29",
+        "31"
+      ],
+      "referenceSpaces": {
+        "map-09": {
+          "Q": 15,
+          "C": 22,
+          "N": 7,
+          "B": 10
+        },
+        "bg-09-01": {
+          "Q": 12,
+          "C": 19,
+          "N": 16,
+          "B": 9
+        },
+        "bg-09-02": {
+          "Q": 14,
+          "C": 8,
+          "N": 7,
+          "B": 7
+        },
+        "bg-09-03": {
+          "Q": 9,
+          "C": 15,
+          "N": 16,
+          "B": 6
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 192,
+      "inboundTotal": 39,
+      "outboundTotal": 15,
+      "sharedForeignHosts": {
+        "09A / 09B": [],
+        "09A / 09D": [],
+        "09B / 09D": []
+      }
+    },
+    {
+      "academyId": "10",
+      "abilityRoutes": [
+        {
+          "abilityId": "10A",
+          "name": "巡獵伴獸",
+          "kind": "combat",
+          "researchRoute": "10:1",
+          "sourcePath": "world/academies/10-幻獸學院/完整創作稿.md",
+          "sourceLine": 150,
+          "sourceAnchor": "### 10A｜巡獵伴獸（主動戰鬥技，步長 3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "10",
+            "18",
+            "25"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 12,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "10D",
+          "name": "追獵哨",
+          "kind": "fragment",
+          "researchRoute": "10:3",
+          "sourcePath": "world/academies/10-幻獸學院/完整創作稿.md",
+          "sourceLine": 176,
+          "sourceAnchor": "### 10D｜追獵哨（專屬道具，步長 11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "10",
+            "34"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 4,
+          "multiBattleReviewTargets": [
+            "10D-3",
+            "10D-4"
+          ]
+        },
+        {
+          "abilityId": "10N",
+          "name": "幻獸鱗生產",
+          "kind": "production",
+          "researchRoute": "10:2",
+          "sourcePath": "world/academies/10-幻獸學院/完整創作稿.md",
+          "sourceLine": 163,
+          "sourceAnchor": "### 10N｜幻獸鱗生產（非戰鬥技，步長 7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "10",
+            "29"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 3,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-10-01",
+          "name": "原野在呼吸",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-10-02",
+          "name": "磨背街坊",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-10-03",
+          "name": "落鱗谷・銀金河磨背崖",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-10-01",
+          "name": "宋柏宏"
+        },
+        {
+          "id": "npc-10-02",
+          "name": "阿茸"
+        }
+      ],
+      "positions": {
+        "total": 52,
+        "npcCandidates": 44,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 44,
+          "item": 52,
+          "investigate": 52,
+          "narrative": 44,
+          "battle": 26,
+          "guidance": 52,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 33,
+        "C": 83,
+        "N": 45,
+        "B": 23
+      },
+      "outbound": {
+        "Q": 3,
+        "C": 8,
+        "N": 5,
+        "B": 3
+      },
+      "inbound": {
+        "Q": 11,
+        "C": 10,
+        "N": 9,
+        "B": 5
+      },
+      "hostedHome": 149,
+      "foreignOriginAcademies": [
+        "08",
+        "11",
+        "31",
+        "38",
+        "40"
+      ],
+      "foreignDestinationAcademies": [
+        "18",
+        "25",
+        "29",
+        "34"
+      ],
+      "referenceSpaces": {
+        "bg-10-02": {
+          "Q": 8,
+          "C": 12,
+          "N": 8,
+          "B": 3
+        },
+        "bg-10-03": {
+          "Q": 6,
+          "C": 23,
+          "N": 14,
+          "B": 5
+        },
+        "map-10": {
+          "Q": 8,
+          "C": 27,
+          "N": 13,
+          "B": 11
+        },
+        "bg-10-01": {
+          "Q": 11,
+          "C": 21,
+          "N": 10,
+          "B": 4
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 184,
+      "inboundTotal": 35,
+      "outboundTotal": 19,
+      "sharedForeignHosts": {
+        "10A / 10D": [],
+        "10A / 10N": [],
+        "10D / 10N": []
+      }
+    },
+    {
+      "academyId": "11",
+      "abilityRoutes": [
+        {
+          "abilityId": "11A",
+          "name": "寄生孢潮",
+          "kind": "combat",
+          "researchRoute": "11:1",
+          "sourcePath": "world/academies/11-生態學院/完整創作稿.md",
+          "sourceLine": 284,
+          "sourceAnchor": "### 11A｜寄生孢潮（正式主動戰鬥技）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "11",
+            "26",
+            "39"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 16,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "11D",
+          "name": "護巢蜂牌",
+          "kind": "fragment",
+          "researchRoute": "11:3",
+          "sourcePath": "world/academies/11-生態學院/完整創作稿.md",
+          "sourceLine": 316,
+          "sourceAnchor": "### 11D｜護巢蜂牌（專屬道具）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "11",
+            "28"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": [
+            "11D-4"
+          ]
+        },
+        {
+          "abilityId": "11N",
+          "name": "護苔絮生產",
+          "kind": "production",
+          "researchRoute": "11:2",
+          "sourcePath": "world/academies/11-生態學院/完整創作稿.md",
+          "sourceLine": 300,
+          "sourceAnchor": "### 護苔絮生產｜非戰鬥技（研習研究列標11N，非新增正式技能ID）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "10",
+            "11"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-11-01",
+          "name": "漏日活席",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-11-02",
+          "name": "兩分巷",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-11-03",
+          "name": "晚霞水席・紫階石灘",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-11-01",
+          "name": "半梳"
+        },
+        {
+          "id": "npc-11-02",
+          "name": "奧里波"
+        }
+      ],
+      "positions": {
+        "total": 54,
+        "npcCandidates": 48,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 48,
+          "item": 54,
+          "investigate": 54,
+          "narrative": 54,
+          "battle": 6,
+          "guidance": 54,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 36,
+        "C": 79,
+        "N": 44,
+        "B": 26
+      },
+      "outbound": {
+        "Q": 6,
+        "C": 10,
+        "N": 6,
+        "B": 4
+      },
+      "inbound": {
+        "Q": 12,
+        "C": 14,
+        "N": 9,
+        "B": 8
+      },
+      "hostedHome": 142,
+      "foreignOriginAcademies": [
+        "01",
+        "07",
+        "09",
+        "14",
+        "26",
+        "27",
+        "35",
+        "39"
+      ],
+      "foreignDestinationAcademies": [
+        "10",
+        "26",
+        "28",
+        "39"
+      ],
+      "referenceSpaces": {
+        "map-11": {
+          "Q": 6,
+          "C": 19,
+          "N": 7,
+          "B": 7
+        },
+        "bg-11-01": {
+          "Q": 11,
+          "C": 20,
+          "N": 10,
+          "B": 6
+        },
+        "bg-11-02": {
+          "Q": 11,
+          "C": 21,
+          "N": 16,
+          "B": 9
+        },
+        "bg-11-03": {
+          "Q": 8,
+          "C": 19,
+          "N": 11,
+          "B": 4
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 185,
+      "inboundTotal": 43,
+      "outboundTotal": 26,
+      "sharedForeignHosts": {
+        "11A / 11D": [],
+        "11A / 11N": [],
+        "11D / 11N": []
+      }
+    },
+    {
+      "academyId": "12",
+      "abilityRoutes": [
+        {
+          "abilityId": "12A",
+          "name": "蔓根束地",
+          "kind": "combat",
+          "researchRoute": "12:1",
+          "sourcePath": "world/academies/12-植物學院/完整創作稿.md",
+          "sourceLine": 195,
+          "sourceAnchor": "### 蔓根束地（12A；主動戰鬥技，步長 3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "12",
+            "33"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "12D",
+          "name": "蔓毒種莢",
+          "kind": "fragment",
+          "researchRoute": "12:3",
+          "sourcePath": "world/academies/12-植物學院/完整創作稿.md",
+          "sourceLine": 221,
+          "sourceAnchor": "### 蔓毒種莢（12D；專屬道具，步長 11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "12",
+            "24",
+            "25"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": [
+            "12D-3"
+          ]
+        },
+        {
+          "abilityId": "12N",
+          "name": "韌藤絲生產",
+          "kind": "production",
+          "researchRoute": "12:2",
+          "sourcePath": "world/academies/12-植物學院/完整創作稿.md",
+          "sourceLine": 208,
+          "sourceAnchor": "### 韌藤絲生產（12N；非戰鬥技，步長 7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "12"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 0,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-12-01",
+          "name": "蝴蝶結市場",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-12-02",
+          "name": "倒掛森林下",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-12-03",
+          "name": "倒栽原・爆莢坡",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-12-01",
+          "name": "雀姨"
+        },
+        {
+          "id": "npc-12-02",
+          "name": "季蓬"
+        }
+      ],
+      "positions": {
+        "total": 53,
+        "npcCandidates": 49,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 49,
+          "item": 53,
+          "investigate": 53,
+          "narrative": 53,
+          "battle": 4,
+          "guidance": 53,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 44,
+        "C": 55,
+        "N": 42,
+        "B": 18
+      },
+      "outbound": {
+        "Q": 5,
+        "C": 6,
+        "N": 5,
+        "B": 3
+      },
+      "inbound": {
+        "Q": 4,
+        "C": 2,
+        "N": 3,
+        "B": 1
+      },
+      "hostedHome": 149,
+      "foreignOriginAcademies": [
+        "16",
+        "20"
+      ],
+      "foreignDestinationAcademies": [
+        "24",
+        "25",
+        "33"
+      ],
+      "referenceSpaces": {
+        "map-12": {
+          "Q": 10,
+          "C": 18,
+          "N": 11,
+          "B": 6
+        },
+        "bg-12-01": {
+          "Q": 16,
+          "C": 18,
+          "N": 14,
+          "B": 4
+        },
+        "bg-12-02": {
+          "Q": 10,
+          "C": 12,
+          "N": 10,
+          "B": 5
+        },
+        "bg-12-03": {
+          "Q": 8,
+          "C": 7,
+          "N": 7,
+          "B": 3
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 159,
+      "inboundTotal": 10,
+      "outboundTotal": 19,
+      "sharedForeignHosts": {
+        "12A / 12D": [],
+        "12A / 12N": [],
+        "12D / 12N": []
+      }
+    },
+    {
+      "academyId": "13",
+      "abilityRoutes": [
+        {
+          "abilityId": "13A",
+          "name": "靈舟返航",
+          "kind": "combat",
+          "researchRoute": "13:1",
+          "sourcePath": "world/academies/13-靈魂學院/完整創作稿.md",
+          "sourceLine": 244,
+          "sourceAnchor": "### 13A 靈舟返航｜《那艘船沒離開過圖紙嗎？》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "13",
+            "16",
+            "22",
+            "34"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 20,
+          "multiBattleReviewTargets": [
+            "13A-4"
+          ]
+        },
+        {
+          "abilityId": "13D",
+          "name": "養魂鈴",
+          "kind": "fragment",
+          "researchRoute": "13:3",
+          "sourcePath": "world/academies/13-靈魂學院/完整創作稿.md",
+          "sourceLine": 270,
+          "sourceAnchor": "### 13D 養魂鈴｜《那只鈴到底是誰的？》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "03",
+            "13",
+            "40"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": [
+            "13D-3",
+            "13D-4"
+          ]
+        },
+        {
+          "abilityId": "13N",
+          "name": "映靈露生產",
+          "kind": "production",
+          "researchRoute": "13:2",
+          "sourcePath": "world/academies/13-靈魂學院/完整創作稿.md",
+          "sourceLine": 257,
+          "sourceAnchor": "### 映靈露生產（13N為研究列標）｜《一瓶看起來很貴的水》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "13",
+            "20",
+            "33"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-13-01",
+          "name": "見身湖岸",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-13-02",
+          "name": "三把手街",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-13-03",
+          "name": "醜鴨釉棚",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-13-01",
+          "name": "圓姨"
+        },
+        {
+          "id": "npc-13-02",
+          "name": "未末"
+        }
+      ],
+      "positions": {
+        "total": 47,
+        "npcCandidates": 42,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 42,
+          "item": 47,
+          "investigate": 47,
+          "narrative": 47,
+          "battle": 5,
+          "guidance": 47,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 18,
+        "C": 79,
+        "N": 45,
+        "B": 21
+      },
+      "outbound": {
+        "Q": 5,
+        "C": 16,
+        "N": 9,
+        "B": 7
+      },
+      "inbound": {
+        "Q": 6,
+        "C": 12,
+        "N": 7,
+        "B": 7
+      },
+      "hostedHome": 131,
+      "foreignOriginAcademies": [
+        "16",
+        "21",
+        "29",
+        "33",
+        "37"
+      ],
+      "foreignDestinationAcademies": [
+        "03",
+        "16",
+        "20",
+        "22",
+        "33",
+        "34",
+        "40"
+      ],
+      "referenceSpaces": {
+        "bg-13-02": {
+          "Q": 5,
+          "C": 25,
+          "N": 11,
+          "B": 4
+        },
+        "bg-13-03": {
+          "Q": 3,
+          "C": 21,
+          "N": 13,
+          "B": 4
+        },
+        "map-13": {
+          "Q": 7,
+          "C": 15,
+          "N": 9,
+          "B": 7
+        },
+        "bg-13-01": {
+          "Q": 3,
+          "C": 18,
+          "N": 12,
+          "B": 6
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 163,
+      "inboundTotal": 32,
+      "outboundTotal": 37,
+      "sharedForeignHosts": {
+        "13A / 13D": [],
+        "13A / 13N": [],
+        "13D / 13N": []
+      }
+    },
+    {
+      "academyId": "14",
+      "abilityRoutes": [
+        {
+          "abilityId": "14A",
+          "name": "浮夢之床",
+          "kind": "combat",
+          "researchRoute": "14:1",
+          "sourcePath": "world/academies/14-夢境學院/完整創作稿.md",
+          "sourceLine": 273,
+          "sourceAnchor": "### 14A｜浮夢之床（精神、時序）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "11",
+            "14",
+            "18",
+            "24"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 19,
+          "multiBattleReviewTargets": [
+            "14A-3"
+          ]
+        },
+        {
+          "abilityId": "14B",
+          "name": "夢醒巨偶",
+          "kind": "combat",
+          "researchRoute": "14:2",
+          "sourcePath": "world/academies/14-夢境學院/完整創作稿.md",
+          "sourceLine": 288,
+          "sourceAnchor": "### 14B｜夢醒巨偶（精神）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "08",
+            "14"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": [
+            "14B-4"
+          ]
+        },
+        {
+          "abilityId": "14D",
+          "name": "夢痕枕扣",
+          "kind": "fragment",
+          "researchRoute": "14:3",
+          "sourcePath": "world/academies/14-夢境學院/完整創作稿.md",
+          "sourceLine": 303,
+          "sourceAnchor": "### 14D｜夢痕枕扣",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "14",
+            "16",
+            "17",
+            "22"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 15,
+          "multiBattleReviewTargets": [
+            "14D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-14-01",
+          "name": "夢折白崖",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-14-02",
+          "name": "織簷戲埕",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-14-03",
+          "name": "空帆渡口",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-14-01",
+          "name": "陸秋眉"
+        },
+        {
+          "id": "npc-14-02",
+          "name": "喬比"
+        }
+      ],
+      "positions": {
+        "total": 47,
+        "npcCandidates": 41,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 41,
+          "item": 47,
+          "investigate": 47,
+          "narrative": 47,
+          "battle": 6,
+          "guidance": 47,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 31,
+        "C": 59,
+        "N": 37,
+        "B": 24
+      },
+      "outbound": {
+        "Q": 7,
+        "C": 16,
+        "N": 11,
+        "B": 8
+      },
+      "inbound": {
+        "Q": 7,
+        "C": 7,
+        "N": 6,
+        "B": 5
+      },
+      "hostedHome": 126,
+      "foreignOriginAcademies": [
+        "18",
+        "29",
+        "40"
+      ],
+      "foreignDestinationAcademies": [
+        "08",
+        "11",
+        "16",
+        "17",
+        "18",
+        "22",
+        "24"
+      ],
+      "referenceSpaces": {
+        "bg-14-03": {
+          "Q": 11,
+          "C": 15,
+          "N": 11,
+          "B": 4
+        },
+        "map-14": {
+          "Q": 7,
+          "C": 20,
+          "N": 11,
+          "B": 10
+        },
+        "bg-14-01": {
+          "Q": 8,
+          "C": 14,
+          "N": 10,
+          "B": 5
+        },
+        "bg-14-02": {
+          "Q": 5,
+          "C": 10,
+          "N": 5,
+          "B": 5
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 151,
+      "inboundTotal": 25,
+      "outboundTotal": 42,
+      "sharedForeignHosts": {
+        "14A / 14B": [],
+        "14A / 14D": [],
+        "14B / 14D": []
+      }
+    },
+    {
+      "academyId": "15",
+      "abilityRoutes": [
+        {
+          "abilityId": "15A",
+          "name": "留影環掃",
+          "kind": "combat",
+          "researchRoute": "15:1",
+          "sourcePath": "world/academies/15-記憶學院/完整創作稿.md",
+          "sourceLine": 204,
+          "sourceAnchor": "### 15A｜留影環掃",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "15",
+            "16",
+            "34"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 11,
+          "multiBattleReviewTargets": [
+            "15A-3"
+          ]
+        },
+        {
+          "abilityId": "15B",
+          "name": "青掌穿列",
+          "kind": "combat",
+          "researchRoute": "15:2",
+          "sourcePath": "world/academies/15-記憶學院/完整創作稿.md",
+          "sourceLine": 219,
+          "sourceAnchor": "### 15B｜青掌穿列",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "15",
+            "33"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "15D",
+          "name": "追憶相匣",
+          "kind": "fragment",
+          "researchRoute": "15:3",
+          "sourcePath": "world/academies/15-記憶學院/完整創作稿.md",
+          "sourceLine": 234,
+          "sourceAnchor": "### 15D｜追憶相匣",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "15",
+            "40"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 4,
+          "multiBattleReviewTargets": [
+            "15D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-15-01",
+          "name": "兔耳峽棚",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-15-02",
+          "name": "六十窗塔下",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-15-03",
+          "name": "瓷弧溪畔",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-15-01",
+          "name": "娜碧"
+        },
+        {
+          "id": "npc-15-02",
+          "name": "巴爾多"
+        }
+      ],
+      "positions": {
+        "total": 49,
+        "npcCandidates": 45,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 45,
+          "item": 49,
+          "investigate": 49,
+          "narrative": 49,
+          "battle": 4,
+          "guidance": 49,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 37,
+        "C": 73,
+        "N": 51,
+        "B": 35
+      },
+      "outbound": {
+        "Q": 6,
+        "C": 4,
+        "N": 5,
+        "B": 5
+      },
+      "inbound": {
+        "Q": 13,
+        "C": 11,
+        "N": 14,
+        "B": 10
+      },
+      "hostedHome": 148,
+      "foreignOriginAcademies": [
+        "08",
+        "17",
+        "20",
+        "21",
+        "22",
+        "29",
+        "34",
+        "37"
+      ],
+      "foreignDestinationAcademies": [
+        "16",
+        "33",
+        "34",
+        "40"
+      ],
+      "referenceSpaces": {
+        "bg-15-03": {
+          "Q": 13,
+          "C": 16,
+          "N": 13,
+          "B": 11
+        },
+        "map-15": {
+          "Q": 13,
+          "C": 19,
+          "N": 19,
+          "B": 4
+        },
+        "bg-15-01": {
+          "Q": 4,
+          "C": 21,
+          "N": 11,
+          "B": 10
+        },
+        "bg-15-02": {
+          "Q": 7,
+          "C": 17,
+          "N": 8,
+          "B": 10
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "R4 hosting skew: examine narrative/travel reasons, not mandatory redistribution",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 196,
+      "inboundTotal": 48,
+      "outboundTotal": 20,
+      "sharedForeignHosts": {
+        "15A / 15B": [],
+        "15A / 15D": [],
+        "15B / 15D": []
+      }
+    },
+    {
+      "academyId": "16",
+      "abilityRoutes": [
+        {
+          "abilityId": "16A",
+          "name": "因果岔箭",
+          "kind": "combat",
+          "researchRoute": "16:1",
+          "sourcePath": "world/academies/16-命運學院/完整創作稿.md",
+          "sourceLine": 178,
+          "sourceAnchor": "### 16A 因果岔箭｜《請把箭送到兩個方向》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "05",
+            "16",
+            "28"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 12,
+          "multiBattleReviewTargets": [
+            "16A-3",
+            "16A-4"
+          ]
+        },
+        {
+          "abilityId": "16B",
+          "name": "錯身落槌",
+          "kind": "combat",
+          "researchRoute": "16:2",
+          "sourcePath": "world/academies/16-命運學院/完整創作稿.md",
+          "sourceLine": 191,
+          "sourceAnchor": "### 16B 錯身落槌｜《那把槌不必再砸了》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "13",
+            "16"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": [
+            "16B-4"
+          ]
+        },
+        {
+          "abilityId": "16D",
+          "name": "未選書籤",
+          "kind": "fragment",
+          "researchRoute": "16:3",
+          "sourcePath": "world/academies/16-命運學院/完整創作稿.md",
+          "sourceLine": 204,
+          "sourceAnchor": "### 16D 未選書籤｜《把沒去成的那頁夾起來》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "12",
+            "16",
+            "27"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-16-01",
+          "name": "山嘴之間",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-16-02",
+          "name": "雙門花冠巷",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-16-03",
+          "name": "滿袖江・舊扇岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-16-01",
+          "name": "艾莎．梭"
+        },
+        {
+          "id": "npc-16-02",
+          "name": "魯加"
+        }
+      ],
+      "positions": {
+        "total": 57,
+        "npcCandidates": 48,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 48,
+          "item": 57,
+          "investigate": 57,
+          "narrative": 57,
+          "battle": 9,
+          "guidance": 57,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 29,
+        "C": 77,
+        "N": 45,
+        "B": 28
+      },
+      "outbound": {
+        "Q": 6,
+        "C": 8,
+        "N": 7,
+        "B": 6
+      },
+      "inbound": {
+        "Q": 7,
+        "C": 14,
+        "N": 11,
+        "B": 6
+      },
+      "hostedHome": 141,
+      "foreignOriginAcademies": [
+        "01",
+        "04",
+        "06",
+        "13",
+        "14",
+        "15",
+        "19"
+      ],
+      "foreignDestinationAcademies": [
+        "05",
+        "12",
+        "13",
+        "27",
+        "28"
+      ],
+      "referenceSpaces": {
+        "bg-16-02": {
+          "Q": 10,
+          "C": 16,
+          "N": 10,
+          "B": 2
+        },
+        "bg-16-03": {
+          "Q": 1,
+          "C": 10,
+          "N": 8,
+          "B": 8
+        },
+        "map-16": {
+          "Q": 11,
+          "C": 28,
+          "N": 16,
+          "B": 6
+        },
+        "bg-16-01": {
+          "Q": 7,
+          "C": 23,
+          "N": 11,
+          "B": 12
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 179,
+      "inboundTotal": 38,
+      "outboundTotal": 27,
+      "sharedForeignHosts": {
+        "16A / 16B": [],
+        "16A / 16D": [],
+        "16B / 16D": []
+      }
+    },
+    {
+      "academyId": "17",
+      "abilityRoutes": [
+        {
+          "abilityId": "17A",
+          "name": "念壓",
+          "kind": "combat",
+          "researchRoute": "17:1",
+          "sourcePath": "world/academies/17-心靈學院/完整創作稿.md",
+          "sourceLine": 199,
+          "sourceAnchor": "### 念壓（17A）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "05",
+            "06",
+            "17",
+            "36"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "17B",
+          "name": "逐拍念刺",
+          "kind": "combat",
+          "researchRoute": "17:2",
+          "sourcePath": "world/academies/17-心靈學院/完整創作稿.md",
+          "sourceLine": 212,
+          "sourceAnchor": "### 逐拍念刺（17B）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "15",
+            "17"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 7,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "17D",
+          "name": "聚念浮鏡",
+          "kind": "fragment",
+          "researchRoute": "17:3",
+          "sourcePath": "world/academies/17-心靈學院/完整創作稿.md",
+          "sourceLine": 225,
+          "sourceAnchor": "### 聚念浮鏡（17D）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "17",
+            "27",
+            "32"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 13,
+          "multiBattleReviewTargets": [
+            "17D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-17-01",
+          "name": "懸浪港",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-17-02",
+          "name": "半心露臺劇場",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-17-03",
+          "name": "寂聲森林・聽花庭",
+          "isStudyBackground": true
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-17-01",
+          "name": "瑪塔船長"
+        },
+        {
+          "id": "npc-17-02",
+          "name": "阿辭"
+        }
+      ],
+      "positions": {
+        "total": 60,
+        "npcCandidates": 56,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 56,
+          "item": 60,
+          "investigate": 60,
+          "narrative": 60,
+          "battle": 4,
+          "guidance": 60,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 27,
+        "C": 68,
+        "N": 37,
+        "B": 20
+      },
+      "outbound": {
+        "Q": 8,
+        "C": 9,
+        "N": 10,
+        "B": 7
+      },
+      "inbound": {
+        "Q": 3,
+        "C": 10,
+        "N": 3,
+        "B": 2
+      },
+      "hostedHome": 134,
+      "foreignOriginAcademies": [
+        "01",
+        "04",
+        "14",
+        "35"
+      ],
+      "foreignDestinationAcademies": [
+        "05",
+        "06",
+        "15",
+        "27",
+        "32",
+        "36"
+      ],
+      "referenceSpaces": {
+        "map-17": {
+          "Q": 5,
+          "C": 23,
+          "N": 15,
+          "B": 7
+        },
+        "bg-17-01": {
+          "Q": 10,
+          "C": 20,
+          "N": 9,
+          "B": 5
+        },
+        "bg-17-02": {
+          "Q": 7,
+          "C": 13,
+          "N": 5,
+          "B": 5
+        },
+        "bg-17-03": {
+          "Q": 5,
+          "C": 12,
+          "N": 8,
+          "B": 3
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 152,
+      "inboundTotal": 18,
+      "outboundTotal": 34,
+      "sharedForeignHosts": {
+        "17A / 17B": [],
+        "17A / 17D": [],
+        "17B / 17D": []
+      }
+    },
+    {
+      "academyId": "18",
+      "abilityRoutes": [
+        {
+          "abilityId": "18A",
+          "name": "地鳴圖騰",
+          "kind": "combat",
+          "researchRoute": "18:1",
+          "sourcePath": "world/academies/18-神話學院/完整創作稿.md",
+          "sourceLine": 213,
+          "sourceAnchor": "### 地鳴圖騰（18A）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "09",
+            "18"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "18B",
+          "name": "英雄幻斬",
+          "kind": "combat",
+          "researchRoute": "18:2",
+          "sourcePath": "world/academies/18-神話學院/完整創作稿.md",
+          "sourceLine": 230,
+          "sourceAnchor": "### 英雄幻斬（18B）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "14",
+            "18"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 10,
+          "multiBattleReviewTargets": [
+            "18B-4"
+          ]
+        },
+        {
+          "abilityId": "18D",
+          "name": "兩面焰幣",
+          "kind": "fragment",
+          "researchRoute": "18:3",
+          "sourcePath": "world/academies/18-神話學院/完整創作稿.md",
+          "sourceLine": 247,
+          "sourceAnchor": "### 兩面焰幣（18D）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "05",
+            "18"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 4,
+          "multiBattleReviewTargets": [
+            "18D-3",
+            "18D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-18-01",
+          "name": "白冠草海",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-18-02",
+          "name": "腳掌湖・最後一步茶岸",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-18-03",
+          "name": "神喝剩的那條街",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-18-01",
+          "name": "鍾燕歸"
+        },
+        {
+          "id": "npc-18-02",
+          "name": "扣扣"
+        }
+      ],
+      "positions": {
+        "total": 50,
+        "npcCandidates": 45,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 45,
+          "item": 50,
+          "investigate": 50,
+          "narrative": 50,
+          "battle": 5,
+          "guidance": 50,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 25,
+        "C": 81,
+        "N": 49,
+        "B": 30
+      },
+      "outbound": {
+        "Q": 6,
+        "C": 5,
+        "N": 4,
+        "B": 4
+      },
+      "inbound": {
+        "Q": 5,
+        "C": 15,
+        "N": 10,
+        "B": 6
+      },
+      "hostedHome": 149,
+      "foreignOriginAcademies": [
+        "07",
+        "10",
+        "14",
+        "23",
+        "32",
+        "39"
+      ],
+      "foreignDestinationAcademies": [
+        "05",
+        "09",
+        "14"
+      ],
+      "referenceSpaces": {
+        "bg-18-03": {
+          "Q": 3,
+          "C": 15,
+          "N": 10,
+          "B": 8
+        },
+        "map-18": {
+          "Q": 11,
+          "C": 25,
+          "N": 16,
+          "B": 4
+        },
+        "bg-18-02": {
+          "Q": 8,
+          "C": 19,
+          "N": 8,
+          "B": 7
+        },
+        "bg-18-01": {
+          "Q": 3,
+          "C": 22,
+          "N": 15,
+          "B": 11
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 185,
+      "inboundTotal": 36,
+      "outboundTotal": 19,
+      "sharedForeignHosts": {
+        "18A / 18B": [],
+        "18A / 18D": [],
+        "18B / 18D": []
+      }
+    },
+    {
+      "academyId": "19",
+      "abilityRoutes": [
+        {
+          "abilityId": "19A",
+          "name": "黑印倒數",
+          "kind": "combat",
+          "researchRoute": "19:1",
+          "sourcePath": "world/academies/19-怪談學院/完整創作稿.md",
+          "sourceLine": 175,
+          "sourceAnchor": "### 19A 黑印倒數（主動戰鬥技，雙需轉化、推理）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "16",
+            "19",
+            "22"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": [
+            "19A-3",
+            "19A-4"
+          ]
+        },
+        {
+          "abilityId": "19B",
+          "name": "空椅怪聲",
+          "kind": "combat",
+          "researchRoute": "19:2",
+          "sourcePath": "world/academies/19-怪談學院/完整創作稿.md",
+          "sourceLine": 188,
+          "sourceAnchor": "### 19B 空椅怪聲（主動戰鬥技，單需精神）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "19",
+            "33"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 7,
+          "multiBattleReviewTargets": [
+            "19B-3",
+            "19B-4"
+          ]
+        },
+        {
+          "abilityId": "19D",
+          "name": "門籤餘霧",
+          "kind": "fragment",
+          "researchRoute": "19:3",
+          "sourcePath": "world/academies/19-怪談學院/完整創作稿.md",
+          "sourceLine": 201,
+          "sourceAnchor": "### 19D 門籤餘霧（專屬道具，獨立被動）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "03",
+            "19",
+            "38"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": [
+            "19D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-19-01",
+          "name": "七十二扇沒開的門",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-19-02",
+          "name": "萬戶城・空椅長街",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-19-03",
+          "name": "紫幕溪橋",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-19-01",
+          "name": "游晚晴"
+        },
+        {
+          "id": "npc-19-02",
+          "name": "寇伯"
+        }
+      ],
+      "positions": {
+        "total": 56,
+        "npcCandidates": 52,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 52,
+          "item": 56,
+          "investigate": 56,
+          "narrative": 56,
+          "battle": 4,
+          "guidance": 56,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 16,
+        "C": 75,
+        "N": 37,
+        "B": 27
+      },
+      "outbound": {
+        "Q": 6,
+        "C": 9,
+        "N": 7,
+        "B": 7
+      },
+      "inbound": {
+        "Q": 4,
+        "C": 4,
+        "N": 4,
+        "B": 4
+      },
+      "hostedHome": 139,
+      "foreignOriginAcademies": [
+        "02",
+        "21",
+        "29"
+      ],
+      "foreignDestinationAcademies": [
+        "03",
+        "16",
+        "22",
+        "33",
+        "38"
+      ],
+      "referenceSpaces": {
+        "map-19": {
+          "Q": 2,
+          "C": 23,
+          "N": 11,
+          "B": 12
+        },
+        "bg-19-01": {
+          "Q": 8,
+          "C": 18,
+          "N": 7,
+          "B": 7
+        },
+        "bg-19-02": {
+          "Q": 3,
+          "C": 13,
+          "N": 6,
+          "B": 6
+        },
+        "bg-19-03": {
+          "Q": 3,
+          "C": 21,
+          "N": 13,
+          "B": 2
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 155,
+      "inboundTotal": 16,
+      "outboundTotal": 29,
+      "sharedForeignHosts": {
+        "19A / 19B": [],
+        "19A / 19D": [],
+        "19B / 19D": []
+      }
+    },
+    {
+      "academyId": "20",
+      "abilityRoutes": [
+        {
+          "abilityId": "20A",
+          "name": "自動砲座",
+          "kind": "combat",
+          "researchRoute": "20:1",
+          "sourcePath": "world/academies/20-機械學院/完整創作稿.md",
+          "sourceLine": 187,
+          "sourceAnchor": "### 20A 自動砲座（主動戰鬥技）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "15",
+            "20"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 4,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "20D",
+          "name": "校射扳輪",
+          "kind": "fragment",
+          "researchRoute": "20:3",
+          "sourcePath": "world/academies/20-機械學院/完整創作稿.md",
+          "sourceLine": 209,
+          "sourceAnchor": "### 20D 校射扳輪（專屬道具）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "20",
+            "23",
+            "39"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": [
+            "20D-4"
+          ]
+        },
+        {
+          "abilityId": "20N",
+          "name": "武器製作",
+          "kind": "production",
+          "researchRoute": "20:2",
+          "sourcePath": "world/academies/20-機械學院/完整創作稿.md",
+          "sourceLine": 199,
+          "sourceAnchor": "### 20N 武器製作（非戰鬥技）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "12",
+            "20"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-20-01",
+          "name": "巨人捧著一座湖",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-20-02",
+          "name": "倒城劇場",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-20-03",
+          "name": "走物巷",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-20-01",
+          "name": "枝婆"
+        },
+        {
+          "id": "npc-20-02",
+          "name": "冬格"
+        }
+      ],
+      "positions": {
+        "total": 51,
+        "npcCandidates": 46,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 46,
+          "item": 51,
+          "investigate": 51,
+          "narrative": 51,
+          "battle": 5,
+          "guidance": 51,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 50,
+        "C": 52,
+        "N": 43,
+        "B": 26
+      },
+      "outbound": {
+        "Q": 7,
+        "C": 6,
+        "N": 7,
+        "B": 4
+      },
+      "inbound": {
+        "Q": 8,
+        "C": 7,
+        "N": 7,
+        "B": 5
+      },
+      "hostedHome": 144,
+      "foreignOriginAcademies": [
+        "04",
+        "05",
+        "06",
+        "13",
+        "36"
+      ],
+      "foreignDestinationAcademies": [
+        "12",
+        "15",
+        "23",
+        "39"
+      ],
+      "referenceSpaces": {
+        "bg-20-01": {
+          "Q": 12,
+          "C": 20,
+          "N": 15,
+          "B": 7
+        },
+        "bg-20-02": {
+          "Q": 14,
+          "C": 14,
+          "N": 9,
+          "B": 10
+        },
+        "bg-20-03": {
+          "Q": 14,
+          "C": 7,
+          "N": 8,
+          "B": 4
+        },
+        "map-20": {
+          "Q": 10,
+          "C": 11,
+          "N": 11,
+          "B": 5
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 171,
+      "inboundTotal": 27,
+      "outboundTotal": 24,
+      "sharedForeignHosts": {
+        "20A / 20D": [],
+        "20A / 20N": [],
+        "20D / 20N": []
+      }
+    },
+    {
+      "academyId": "21",
+      "abilityRoutes": [
+        {
+          "abilityId": "21A",
+          "name": "裂瓶飛滴",
+          "kind": "combat",
+          "researchRoute": "21:1",
+          "sourcePath": "world/academies/21-鍊金學院/完整創作稿.md",
+          "sourceLine": 271,
+          "sourceAnchor": "### 21A｜裂瓶飛滴　故事候選《本日漂亮的意外》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "13",
+            "15",
+            "19",
+            "21"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": [
+            "21A-3"
+          ]
+        },
+        {
+          "abilityId": "21D",
+          "name": "滯灼瓶蓋",
+          "kind": "fragment",
+          "researchRoute": "21:3",
+          "sourcePath": "world/academies/21-鍊金學院/完整創作稿.md",
+          "sourceLine": 308,
+          "sourceAnchor": "### 21D｜滯灼瓶蓋　故事候選《蓋子不是整個瓶子》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "09",
+            "21",
+            "23"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 19,
+          "multiBattleReviewTargets": [
+            "21D-3",
+            "21D-4"
+          ]
+        },
+        {
+          "abilityId": "21N",
+          "name": "通用洗煉",
+          "kind": "production",
+          "researchRoute": "21:2",
+          "sourcePath": "world/academies/21-鍊金學院/完整創作稿.md",
+          "sourceLine": 293,
+          "sourceAnchor": "### 21N｜通用洗煉　故事候選《這個地方不要改》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "07",
+            "21"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-21-01",
+          "name": "破壺礦材環廊",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-21-02",
+          "name": "百質簷下",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-21-03",
+          "name": "泡石灘・白孔斜岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-21-01",
+          "name": "璃央"
+        },
+        {
+          "id": "npc-21-02",
+          "name": "菲歐"
+        }
+      ],
+      "positions": {
+        "total": 51,
+        "npcCandidates": 48,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 48,
+          "item": 51,
+          "investigate": 51,
+          "narrative": 51,
+          "battle": 9,
+          "guidance": 51,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 23,
+        "C": 58,
+        "N": 37,
+        "B": 19
+      },
+      "outbound": {
+        "Q": 8,
+        "C": 13,
+        "N": 11,
+        "B": 7
+      },
+      "inbound": {
+        "Q": 2,
+        "C": 2,
+        "N": 2,
+        "B": 2
+      },
+      "hostedHome": 129,
+      "foreignOriginAcademies": [
+        "05",
+        "28"
+      ],
+      "foreignDestinationAcademies": [
+        "07",
+        "09",
+        "13",
+        "15",
+        "19",
+        "23"
+      ],
+      "referenceSpaces": {
+        "map-21": {
+          "Q": 5,
+          "C": 10,
+          "N": 5,
+          "B": 2
+        },
+        "bg-21-01": {
+          "Q": 8,
+          "C": 14,
+          "N": 14,
+          "B": 5
+        },
+        "bg-21-02": {
+          "Q": 6,
+          "C": 19,
+          "N": 8,
+          "B": 8
+        },
+        "bg-21-03": {
+          "Q": 4,
+          "C": 15,
+          "N": 10,
+          "B": 4
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "R4 hosting skew: examine narrative/travel reasons, not mandatory redistribution",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 137,
+      "inboundTotal": 8,
+      "outboundTotal": 39,
+      "sharedForeignHosts": {
+        "21A / 21D": [],
+        "21A / 21N": [],
+        "21D / 21N": []
+      }
+    },
+    {
+      "academyId": "22",
+      "abilityRoutes": [
+        {
+          "abilityId": "22A",
+          "name": "刻石跳折",
+          "kind": "combat",
+          "researchRoute": "22:1",
+          "sourcePath": "world/academies/22-魔法學院/完整創作稿.md",
+          "sourceLine": 181,
+          "sourceAnchor": "### 22A｜刻石跳折（步長3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "22",
+            "28"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": [
+            "22A-4"
+          ]
+        },
+        {
+          "abilityId": "22B",
+          "name": "四面收符",
+          "kind": "combat",
+          "researchRoute": "22:2",
+          "sourcePath": "world/academies/22-魔法學院/完整創作稿.md",
+          "sourceLine": 196,
+          "sourceAnchor": "### 22B｜四面收符（步長7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "04",
+            "15",
+            "22"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "22D",
+          "name": "收勢光扣",
+          "kind": "fragment",
+          "researchRoute": "22:3",
+          "sourcePath": "world/academies/22-魔法學院/完整創作稿.md",
+          "sourceLine": 211,
+          "sourceAnchor": "### 22D｜收勢光扣（步長11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "07",
+            "22"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": [
+            "22D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-22-01",
+          "name": "兩掌間的風",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-22-02",
+          "name": "銅盒底下",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-22-03",
+          "name": "吹花湖・白口柳岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-22-01",
+          "name": "黛珊"
+        },
+        {
+          "id": "npc-22-02",
+          "name": "圓咕"
+        }
+      ],
+      "positions": {
+        "total": 52,
+        "npcCandidates": 50,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 50,
+          "item": 52,
+          "investigate": 52,
+          "narrative": 52,
+          "battle": 5,
+          "guidance": 52,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 36,
+        "C": 78,
+        "N": 42,
+        "B": 29
+      },
+      "outbound": {
+        "Q": 5,
+        "C": 6,
+        "N": 8,
+        "B": 6
+      },
+      "inbound": {
+        "Q": 12,
+        "C": 12,
+        "N": 11,
+        "B": 7
+      },
+      "hostedHome": 143,
+      "foreignOriginAcademies": [
+        "04",
+        "06",
+        "13",
+        "14",
+        "19",
+        "28",
+        "36"
+      ],
+      "foreignDestinationAcademies": [
+        "04",
+        "07",
+        "15",
+        "28"
+      ],
+      "referenceSpaces": {
+        "bg-22-02": {
+          "Q": 12,
+          "C": 23,
+          "N": 9,
+          "B": 7
+        },
+        "bg-22-03": {
+          "Q": 10,
+          "C": 12,
+          "N": 9,
+          "B": 8
+        },
+        "map-22": {
+          "Q": 7,
+          "C": 26,
+          "N": 16,
+          "B": 4
+        },
+        "bg-22-01": {
+          "Q": 7,
+          "C": 17,
+          "N": 8,
+          "B": 10
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 185,
+      "inboundTotal": 42,
+      "outboundTotal": 25,
+      "sharedForeignHosts": {
+        "22A / 22B": [],
+        "22A / 22D": [],
+        "22B / 22D": []
+      }
+    },
+    {
+      "academyId": "23",
+      "abilityRoutes": [
+        {
+          "abilityId": "23A",
+          "name": "落拱崩擊",
+          "kind": "combat",
+          "researchRoute": "23:1",
+          "sourcePath": "world/academies/23-建築學院/完整創作稿.md",
+          "sourceLine": 306,
+          "sourceAnchor": "### 23A 落拱崩擊｜《一座不必住人的屋》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "03",
+            "23",
+            "38"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": [
+            "23A-3",
+            "23A-4"
+          ]
+        },
+        {
+          "abilityId": "23D",
+          "name": "承重斜樑",
+          "kind": "fragment",
+          "researchRoute": "23:3",
+          "sourcePath": "world/academies/23-建築學院/完整創作稿.md",
+          "sourceLine": 336,
+          "sourceAnchor": "### 23D 承重斜樑｜《兩頭都塗成黃色》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "08",
+            "23",
+            "37"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "23N",
+          "name": "防具製作",
+          "kind": "production",
+          "researchRoute": "23:2",
+          "sourcePath": "world/academies/23-建築學院/完整創作稿.md",
+          "sourceLine": 321,
+          "sourceAnchor": "### 23N 防具製作｜《出門只帶一間小屋》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "18",
+            "23",
+            "24",
+            "25"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 18,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-23-01",
+          "name": "曬房間的地方",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-23-02",
+          "name": "百院借簷",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-23-03",
+          "name": "蓮池在屋頂",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-23-01",
+          "name": "坦戈"
+        },
+        {
+          "id": "npc-23-02",
+          "name": "澄葉"
+        }
+      ],
+      "positions": {
+        "total": 43,
+        "npcCandidates": 40,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 40,
+          "item": 43,
+          "investigate": 43,
+          "narrative": 43,
+          "battle": 6,
+          "guidance": 43,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 43,
+        "C": 56,
+        "N": 43,
+        "B": 23
+      },
+      "outbound": {
+        "Q": 11,
+        "C": 14,
+        "N": 10,
+        "B": 6
+      },
+      "inbound": {
+        "Q": 11,
+        "C": 9,
+        "N": 11,
+        "B": 7
+      },
+      "hostedHome": 127,
+      "foreignOriginAcademies": [
+        "20",
+        "21",
+        "30",
+        "31",
+        "33"
+      ],
+      "foreignDestinationAcademies": [
+        "03",
+        "08",
+        "18",
+        "24",
+        "25",
+        "37",
+        "38"
+      ],
+      "referenceSpaces": {
+        "map-23": {
+          "Q": 12,
+          "C": 14,
+          "N": 10,
+          "B": 7
+        },
+        "bg-23-01": {
+          "Q": 15,
+          "C": 16,
+          "N": 14,
+          "B": 2
+        },
+        "bg-23-02": {
+          "Q": 8,
+          "C": 14,
+          "N": 8,
+          "B": 8
+        },
+        "bg-23-03": {
+          "Q": 8,
+          "C": 12,
+          "N": 11,
+          "B": 6
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 165,
+      "inboundTotal": 38,
+      "outboundTotal": 41,
+      "sharedForeignHosts": {
+        "23A / 23D": [],
+        "23A / 23N": [],
+        "23D / 23N": []
+      }
+    },
+    {
+      "academyId": "24",
+      "abilityRoutes": [
+        {
+          "abilityId": "24A",
+          "name": "界口交刃",
+          "kind": "combat",
+          "researchRoute": "24:1",
+          "sourcePath": "world/academies/24-異界學院/完整創作稿.md",
+          "sourceLine": 187,
+          "sourceAnchor": "### 24A 界口交刃｜《兩邊都得有一個出口》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "24",
+            "26"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": [
+            "24A-3",
+            "24A-4"
+          ]
+        },
+        {
+          "abilityId": "24B",
+          "name": "異質尋矢",
+          "kind": "combat",
+          "researchRoute": "24:2",
+          "sourcePath": "world/academies/24-異界學院/完整創作稿.md",
+          "sourceLine": 200,
+          "sourceAnchor": "### 24B 異質尋矢｜《誰去追哪一邊》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "01",
+            "24"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": [
+            "24B-3",
+            "24B-4"
+          ]
+        },
+        {
+          "abilityId": "24D",
+          "name": "反傷界石",
+          "kind": "fragment",
+          "researchRoute": "24:3",
+          "sourcePath": "world/academies/24-異界學院/完整創作稿.md",
+          "sourceLine": 213,
+          "sourceAnchor": "### 24D 反傷界石｜《有兩張臉的石頭》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "05",
+            "06",
+            "24"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": [
+            "24D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-24-01",
+          "name": "白鰭盆谷",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-24-02",
+          "name": "銅匙半餐街",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-24-03",
+          "name": "大地拉鍊",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-24-01",
+          "name": "田珊"
+        },
+        {
+          "id": "npc-24-02",
+          "name": "芮翁"
+        }
+      ],
+      "positions": {
+        "total": 46,
+        "npcCandidates": 43,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 43,
+          "item": 46,
+          "investigate": 46,
+          "narrative": 46,
+          "battle": 15,
+          "guidance": 46,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 33,
+        "C": 61,
+        "N": 46,
+        "B": 33
+      },
+      "outbound": {
+        "Q": 2,
+        "C": 11,
+        "N": 3,
+        "B": 3
+      },
+      "inbound": {
+        "Q": 7,
+        "C": 7,
+        "N": 7,
+        "B": 3
+      },
+      "hostedHome": 149,
+      "foreignOriginAcademies": [
+        "12",
+        "14",
+        "23",
+        "27"
+      ],
+      "foreignDestinationAcademies": [
+        "01",
+        "05",
+        "06",
+        "26"
+      ],
+      "referenceSpaces": {
+        "bg-24-03": {
+          "Q": 8,
+          "C": 20,
+          "N": 11,
+          "B": 8
+        },
+        "map-24": {
+          "Q": 12,
+          "C": 9,
+          "N": 11,
+          "B": 12
+        },
+        "bg-24-01": {
+          "Q": 12,
+          "C": 20,
+          "N": 16,
+          "B": 3
+        },
+        "bg-24-02": {
+          "Q": 1,
+          "C": 12,
+          "N": 8,
+          "B": 10
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 173,
+      "inboundTotal": 24,
+      "outboundTotal": 19,
+      "sharedForeignHosts": {
+        "24A / 24B": [],
+        "24A / 24D": [],
+        "24B / 24D": []
+      }
+    },
+    {
+      "academyId": "25",
+      "abilityRoutes": [
+        {
+          "abilityId": "25A",
+          "name": "掃描脈衝",
+          "kind": "combat",
+          "researchRoute": "25:1",
+          "sourcePath": "world/academies/25-資訊學院/完整創作稿.md",
+          "sourceLine": 240,
+          "sourceAnchor": "### 25A 掃描脈衝｜故事方向：《外面還有一圈》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "09",
+            "25"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 10,
+          "multiBattleReviewTargets": [
+            "25A-3"
+          ]
+        },
+        {
+          "abilityId": "25B",
+          "name": "分段封包",
+          "kind": "combat",
+          "researchRoute": "25:2",
+          "sourcePath": "world/academies/25-資訊學院/完整創作稿.md",
+          "sourceLine": 255,
+          "sourceAnchor": "### 25B 分段封包｜故事方向：《那隻鳥跟錯了隊》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "01",
+            "25"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 7,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "25D",
+          "name": "封包轉送章",
+          "kind": "fragment",
+          "researchRoute": "25:3",
+          "sourcePath": "world/academies/25-資訊學院/完整創作稿.md",
+          "sourceLine": 270,
+          "sourceAnchor": "### 25D 封包轉送章｜故事方向：《多留一面給我》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "25",
+            "28"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 3,
+          "multiBattleReviewTargets": [
+            "25D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-25-01",
+          "name": "倒匣天原",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-25-02",
+          "name": "百萬屜街區",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-25-03",
+          "name": "草間低星",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-25-01",
+          "name": "秋亞"
+        },
+        {
+          "id": "npc-25-02",
+          "name": "米洛"
+        }
+      ],
+      "positions": {
+        "total": 46,
+        "npcCandidates": 45,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 45,
+          "item": 46,
+          "investigate": 46,
+          "narrative": 46,
+          "battle": 4,
+          "guidance": 46,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 36,
+        "C": 63,
+        "N": 47,
+        "B": 25
+      },
+      "outbound": {
+        "Q": 2,
+        "C": 9,
+        "N": 4,
+        "B": 5
+      },
+      "inbound": {
+        "Q": 6,
+        "C": 6,
+        "N": 6,
+        "B": 5
+      },
+      "hostedHome": 148,
+      "foreignOriginAcademies": [
+        "10",
+        "12",
+        "23",
+        "32"
+      ],
+      "foreignDestinationAcademies": [
+        "01",
+        "09",
+        "28"
+      ],
+      "referenceSpaces": {
+        "bg-25-02": {
+          "Q": 9,
+          "C": 10,
+          "N": 6,
+          "B": 6
+        },
+        "bg-25-03": {
+          "Q": 9,
+          "C": 17,
+          "N": 18,
+          "B": 6
+        },
+        "map-25": {
+          "Q": 8,
+          "C": 20,
+          "N": 15,
+          "B": 7
+        },
+        "bg-25-01": {
+          "Q": 10,
+          "C": 16,
+          "N": 8,
+          "B": 6
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 171,
+      "inboundTotal": 23,
+      "outboundTotal": 20,
+      "sharedForeignHosts": {
+        "25A / 25B": [],
+        "25A / 25D": [],
+        "25B / 25D": []
+      }
+    },
+    {
+      "academyId": "26",
+      "abilityRoutes": [
+        {
+          "abilityId": "26A",
+          "name": "紙偶接棒",
+          "kind": "combat",
+          "researchRoute": "26:1",
+          "sourcePath": "world/academies/26-教育學院/完整創作稿.md",
+          "sourceLine": 182,
+          "sourceAnchor": "### 26A 紙偶接棒｜那顆球還沒有扔出去",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "03",
+            "26",
+            "38"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 13,
+          "multiBattleReviewTargets": [
+            "26A-4"
+          ]
+        },
+        {
+          "abilityId": "26B",
+          "name": "重寫板書",
+          "kind": "combat",
+          "researchRoute": "26:2",
+          "sourcePath": "world/academies/26-教育學院/完整創作稿.md",
+          "sourceLine": 195,
+          "sourceAnchor": "### 26B 重寫板書｜這一筆明天還有得寫",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "11",
+            "26"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": [
+            "26B-3"
+          ]
+        },
+        {
+          "abilityId": "26D",
+          "name": "小老師的板擦扣",
+          "kind": "fragment",
+          "researchRoute": "26:3",
+          "sourcePath": "world/academies/26-教育學院/完整創作稿.md",
+          "sourceLine": 208,
+          "sourceAnchor": "### 26D 小老師的板擦扣｜扣柄裡的四片空位",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "02",
+            "08",
+            "26"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": [
+            "26D-3",
+            "26D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-26-01",
+          "name": "萬階鯨岸",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-26-02",
+          "name": "八腳手套坊",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-26-03",
+          "name": "半窟坡・七十二碟雨岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-26-01",
+          "name": "冬栗"
+        },
+        {
+          "id": "npc-26-02",
+          "name": "達默"
+        }
+      ],
+      "positions": {
+        "total": 46,
+        "npcCandidates": 44,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 44,
+          "item": 46,
+          "investigate": 46,
+          "narrative": 46,
+          "battle": 3,
+          "guidance": 46,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 35,
+        "C": 64,
+        "N": 40,
+        "B": 26
+      },
+      "outbound": {
+        "Q": 7,
+        "C": 8,
+        "N": 6,
+        "B": 6
+      },
+      "inbound": {
+        "Q": 2,
+        "C": 14,
+        "N": 4,
+        "B": 4
+      },
+      "hostedHome": 141,
+      "foreignOriginAcademies": [
+        "11",
+        "24",
+        "40"
+      ],
+      "foreignDestinationAcademies": [
+        "02",
+        "03",
+        "08",
+        "11",
+        "38"
+      ],
+      "referenceSpaces": {
+        "map-26": {
+          "Q": 10,
+          "C": 25,
+          "N": 11,
+          "B": 11
+        },
+        "bg-26-01": {
+          "Q": 13,
+          "C": 14,
+          "N": 10,
+          "B": 10
+        },
+        "bg-26-02": {
+          "Q": 10,
+          "C": 11,
+          "N": 9,
+          "B": 1
+        },
+        "bg-26-03": {
+          "Q": 2,
+          "C": 14,
+          "N": 10,
+          "B": 4
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 165,
+      "inboundTotal": 24,
+      "outboundTotal": 27,
+      "sharedForeignHosts": {
+        "26A / 26B": [],
+        "26A / 26D": [],
+        "26B / 26D": []
+      }
+    },
+    {
+      "academyId": "27",
+      "abilityRoutes": [
+        {
+          "abilityId": "27A",
+          "name": "咬合卡榫",
+          "kind": "combat",
+          "researchRoute": "27:1",
+          "sourcePath": "world/academies/27-工藝學院/完整創作稿.md",
+          "sourceLine": 337,
+          "sourceAnchor": "### 27A 咬合卡榫｜短榫的另一面（故事素材方向，非正式故事名）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "27",
+            "30"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": [
+            "27A-4"
+          ]
+        },
+        {
+          "abilityId": "27D",
+          "name": "飛屑榫墊",
+          "kind": "fragment",
+          "researchRoute": "27:3",
+          "sourcePath": "world/academies/27-工藝學院/完整創作稿.md",
+          "sourceLine": 365,
+          "sourceAnchor": "### 27D 飛屑榫墊｜金線邊上的兩種好物（故事素材方向，非正式故事名）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "11",
+            "24",
+            "27"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 7,
+          "multiBattleReviewTargets": [
+            "27D-3"
+          ]
+        },
+        {
+          "abilityId": "27N",
+          "name": "飾品製作",
+          "kind": "production",
+          "researchRoute": "27:2",
+          "sourcePath": "world/academies/27-工藝學院/完整創作稿.md",
+          "sourceLine": 352,
+          "sourceAnchor": "### 27N 飾品製作｜看著很遠，其實就在耳邊（故事素材方向，非正式故事名）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "27",
+            "40"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-27-01",
+          "name": "大衣底下・百孔庭",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-27-02",
+          "name": "花穴織街",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-27-03",
+          "name": "方河馬在發呆",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-27-01",
+          "name": "春緒"
+        },
+        {
+          "id": "npc-27-02",
+          "name": "塔倫"
+        }
+      ],
+      "positions": {
+        "total": 47,
+        "npcCandidates": 45,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 45,
+          "item": 47,
+          "investigate": 47,
+          "narrative": 47,
+          "battle": 7,
+          "guidance": 47,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 23,
+        "C": 85,
+        "N": 46,
+        "B": 19
+      },
+      "outbound": {
+        "Q": 0,
+        "C": 11,
+        "N": 5,
+        "B": 6
+      },
+      "inbound": {
+        "Q": 8,
+        "C": 7,
+        "N": 8,
+        "B": 4
+      },
+      "hostedHome": 146,
+      "foreignOriginAcademies": [
+        "16",
+        "17",
+        "38",
+        "40"
+      ],
+      "foreignDestinationAcademies": [
+        "11",
+        "24",
+        "30",
+        "40"
+      ],
+      "referenceSpaces": {
+        "bg-27-02": {
+          "Q": 4,
+          "C": 30,
+          "N": 18,
+          "B": 5
+        },
+        "bg-27-03": {
+          "Q": 8,
+          "C": 23,
+          "N": 12,
+          "B": 7
+        },
+        "map-27": {
+          "Q": 5,
+          "C": 17,
+          "N": 12,
+          "B": 3
+        },
+        "bg-27-01": {
+          "Q": 6,
+          "C": 15,
+          "N": 4,
+          "B": 4
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 173,
+      "inboundTotal": 27,
+      "outboundTotal": 22,
+      "sharedForeignHosts": {
+        "27A / 27D": [],
+        "27A / 27N": [],
+        "27D / 27N": []
+      }
+    },
+    {
+      "academyId": "28",
+      "abilityRoutes": [
+        {
+          "abilityId": "28A",
+          "name": "回鋒軍影",
+          "kind": "combat",
+          "researchRoute": "28:1",
+          "sourcePath": "world/academies/28-歷史學院/完整創作稿.md",
+          "sourceLine": 213,
+          "sourceAnchor": "### 28A 回鋒軍影｜《送錯地方的那一桶》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "28",
+            "29"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "28B",
+          "name": "斷代碑震",
+          "kind": "combat",
+          "researchRoute": "28:2",
+          "sourcePath": "world/academies/28-歷史學院/完整創作稿.md",
+          "sourceLine": 228,
+          "sourceAnchor": "### 28B 斷代碑震｜《這塊石頭有自己的順序》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "22",
+            "28"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": [
+            "28B-3",
+            "28B-4"
+          ]
+        },
+        {
+          "abilityId": "28D",
+          "name": "互證刻碑",
+          "kind": "fragment",
+          "researchRoute": "28:3",
+          "sourcePath": "world/academies/28-歷史學院/完整創作稿.md",
+          "sourceLine": 243,
+          "sourceAnchor": "### 28D 互證刻碑｜《兩張印錯的餐墊》",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "21",
+            "28",
+            "33"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 12,
+          "multiBattleReviewTargets": [
+            "28D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-28-01",
+          "name": "倒街底下",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-28-02",
+          "name": "千層街・失業門廊",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-28-03",
+          "name": "赭紅河原・石花海岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-28-01",
+          "name": "維妲"
+        },
+        {
+          "id": "npc-28-02",
+          "name": "扳凳"
+        }
+      ],
+      "positions": {
+        "total": 50,
+        "npcCandidates": 49,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 49,
+          "item": 50,
+          "investigate": 50,
+          "narrative": 50,
+          "battle": 0,
+          "guidance": 50,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 41,
+        "C": 60,
+        "N": 44,
+        "B": 30
+      },
+      "outbound": {
+        "Q": 7,
+        "C": 4,
+        "N": 7,
+        "B": 5
+      },
+      "inbound": {
+        "Q": 5,
+        "C": 11,
+        "N": 7,
+        "B": 7
+      },
+      "hostedHome": 145,
+      "foreignOriginAcademies": [
+        "08",
+        "11",
+        "16",
+        "22",
+        "25",
+        "37"
+      ],
+      "foreignDestinationAcademies": [
+        "21",
+        "22",
+        "29",
+        "33"
+      ],
+      "referenceSpaces": {
+        "map-28": {
+          "Q": 8,
+          "C": 17,
+          "N": 10,
+          "B": 7
+        },
+        "bg-28-01": {
+          "Q": 11,
+          "C": 15,
+          "N": 8,
+          "B": 10
+        },
+        "bg-28-02": {
+          "Q": 9,
+          "C": 11,
+          "N": 13,
+          "B": 5
+        },
+        "bg-28-03": {
+          "Q": 13,
+          "C": 17,
+          "N": 13,
+          "B": 8
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 175,
+      "inboundTotal": 30,
+      "outboundTotal": 23,
+      "sharedForeignHosts": {
+        "28A / 28B": [],
+        "28A / 28D": [],
+        "28B / 28D": []
+      }
+    },
+    {
+      "academyId": "29",
+      "abilityRoutes": [
+        {
+          "abilityId": "29A",
+          "name": "重頓號",
+          "kind": "combat",
+          "researchRoute": "29:1",
+          "sourcePath": "world/academies/29-語言學院/完整創作稿.md",
+          "sourceLine": 247,
+          "sourceAnchor": "### 29A｜重頓號",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "01",
+            "14",
+            "29",
+            "35"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 21,
+          "multiBattleReviewTargets": [
+            "29A-3"
+          ]
+        },
+        {
+          "abilityId": "29B",
+          "name": "語彈三變",
+          "kind": "combat",
+          "researchRoute": "29:2",
+          "sourcePath": "world/academies/29-語言學院/完整創作稿.md",
+          "sourceLine": 268,
+          "sourceAnchor": "### 29B｜語彈三變",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "05",
+            "29"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": [
+            "29B-4"
+          ]
+        },
+        {
+          "abilityId": "29D",
+          "name": "爆字翻牌",
+          "kind": "fragment",
+          "researchRoute": "29:3",
+          "sourcePath": "world/academies/29-語言學院/完整創作稿.md",
+          "sourceLine": 289,
+          "sourceAnchor": "### 29D｜爆字翻牌",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "13",
+            "15",
+            "19",
+            "29"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": [
+            "29D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-29-01",
+          "name": "百舌曬場",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-29-02",
+          "name": "翻牌街市",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-29-03",
+          "name": "白鹽郵岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-29-01",
+          "name": "阿瑪莉"
+        },
+        {
+          "id": "npc-29-02",
+          "name": "列文"
+        }
+      ],
+      "positions": {
+        "total": 47,
+        "npcCandidates": 45,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 45,
+          "item": 47,
+          "investigate": 47,
+          "narrative": 47,
+          "battle": 3,
+          "guidance": 47,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 34,
+        "C": 53,
+        "N": 37,
+        "B": 25
+      },
+      "outbound": {
+        "Q": 14,
+        "C": 11,
+        "N": 12,
+        "B": 7
+      },
+      "inbound": {
+        "Q": 6,
+        "C": 6,
+        "N": 8,
+        "B": 5
+      },
+      "hostedHome": 124,
+      "foreignOriginAcademies": [
+        "01",
+        "06",
+        "09",
+        "10",
+        "28"
+      ],
+      "foreignDestinationAcademies": [
+        "01",
+        "05",
+        "13",
+        "14",
+        "15",
+        "19",
+        "35"
+      ],
+      "referenceSpaces": {
+        "bg-29-02": {
+          "Q": 9,
+          "C": 11,
+          "N": 11,
+          "B": 6
+        },
+        "bg-29-03": {
+          "Q": 6,
+          "C": 9,
+          "N": 4,
+          "B": 3
+        },
+        "map-29": {
+          "Q": 8,
+          "C": 13,
+          "N": 13,
+          "B": 7
+        },
+        "bg-29-01": {
+          "Q": 11,
+          "C": 20,
+          "N": 9,
+          "B": 9
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 149,
+      "inboundTotal": 25,
+      "outboundTotal": 44,
+      "sharedForeignHosts": {
+        "29A / 29B": [],
+        "29A / 29D": [],
+        "29B / 29D": []
+      }
+    },
+    {
+      "academyId": "30",
+      "abilityRoutes": [
+        {
+          "abilityId": "30A",
+          "name": "界線判槌",
+          "kind": "combat",
+          "researchRoute": "30:1",
+          "sourcePath": "world/academies/30-法律學院/完整創作稿.md",
+          "sourceLine": 223,
+          "sourceAnchor": "### 30A｜界線判槌（主動戰鬥技，步長 3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "04",
+            "30"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 7,
+          "multiBattleReviewTargets": [
+            "30A-4"
+          ]
+        },
+        {
+          "abilityId": "30B",
+          "name": "封箱開庭",
+          "kind": "combat",
+          "researchRoute": "30:2",
+          "sourcePath": "world/academies/30-法律學院/完整創作稿.md",
+          "sourceLine": 237,
+          "sourceAnchor": "### 30B｜封箱開庭（主動戰鬥技，步長 7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "30"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 0,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "30D",
+          "name": "裁決沙漏",
+          "kind": "fragment",
+          "researchRoute": "30:3",
+          "sourcePath": "world/academies/30-法律學院/完整創作稿.md",
+          "sourceLine": 251,
+          "sourceAnchor": "### 30D｜裁決沙漏（專屬道具，步長 11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "23",
+            "30"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-30-01",
+          "name": "畫線原・半乾河岸",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-30-02",
+          "name": "一線市場",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-30-03",
+          "name": "彈人谷",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-30-01",
+          "name": "滿姐"
+        },
+        {
+          "id": "npc-30-02",
+          "name": "喀噠"
+        }
+      ],
+      "positions": {
+        "total": 49,
+        "npcCandidates": 47,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 47,
+          "item": 49,
+          "investigate": 49,
+          "narrative": 49,
+          "battle": 3,
+          "guidance": 49,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 40,
+        "C": 58,
+        "N": 43,
+        "B": 28
+      },
+      "outbound": {
+        "Q": 4,
+        "C": 3,
+        "N": 4,
+        "B": 4
+      },
+      "inbound": {
+        "Q": 1,
+        "C": 6,
+        "N": 4,
+        "B": 5
+      },
+      "hostedHome": 153,
+      "foreignOriginAcademies": [
+        "05",
+        "27",
+        "36"
+      ],
+      "foreignDestinationAcademies": [
+        "04",
+        "23"
+      ],
+      "referenceSpaces": {
+        "map-30": {
+          "Q": 10,
+          "C": 19,
+          "N": 17,
+          "B": 6
+        },
+        "bg-30-01": {
+          "Q": 11,
+          "C": 23,
+          "N": 8,
+          "B": 13
+        },
+        "bg-30-02": {
+          "Q": 14,
+          "C": 11,
+          "N": 11,
+          "B": 5
+        },
+        "bg-30-03": {
+          "Q": 5,
+          "C": 5,
+          "N": 7,
+          "B": 4
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 169,
+      "inboundTotal": 16,
+      "outboundTotal": 15,
+      "sharedForeignHosts": {
+        "30A / 30B": [],
+        "30A / 30D": [],
+        "30B / 30D": []
+      }
+    },
+    {
+      "academyId": "31",
+      "abilityRoutes": [
+        {
+          "abilityId": "31A",
+          "name": "累息砝碼",
+          "kind": "combat",
+          "researchRoute": "31:1",
+          "sourcePath": "world/academies/31-經濟學院/完整創作稿.md",
+          "sourceLine": 147,
+          "sourceAnchor": "### 31A｜累息砝碼（主動戰鬥技，步長 3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "31"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 0,
+          "multiBattleReviewTargets": [
+            "31A-4"
+          ]
+        },
+        {
+          "abilityId": "31D",
+          "name": "餘值秤砣",
+          "kind": "fragment",
+          "researchRoute": "31:3",
+          "sourcePath": "world/academies/31-經濟學院/完整創作稿.md",
+          "sourceLine": 173,
+          "sourceAnchor": "### 31D｜餘值秤砣（專屬道具，步長 11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "10",
+            "31"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 11,
+          "multiBattleReviewTargets": [
+            "31D-3",
+            "31D-4"
+          ]
+        },
+        {
+          "abilityId": "31N",
+          "name": "放置收入",
+          "kind": "production",
+          "researchRoute": "31:2",
+          "sourcePath": "world/academies/31-經濟學院/完整創作稿.md",
+          "sourceLine": 160,
+          "sourceAnchor": "### 31N｜放置收入（非戰鬥技，步長 7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "23",
+            "31"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 10,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-31-01",
+          "name": "浮秤坪",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-31-02",
+          "name": "千流滑軌市",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-31-03",
+          "name": "過氣泥沼",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-31-01",
+          "name": "秤姨"
+        },
+        {
+          "id": "npc-31-02",
+          "name": "索餘"
+        }
+      ],
+      "positions": {
+        "total": 56,
+        "npcCandidates": 48,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 48,
+          "item": 56,
+          "investigate": 56,
+          "narrative": 56,
+          "battle": 8,
+          "guidance": 56,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 32,
+        "C": 61,
+        "N": 40,
+        "B": 20
+      },
+      "outbound": {
+        "Q": 6,
+        "C": 6,
+        "N": 6,
+        "B": 3
+      },
+      "inbound": {
+        "Q": 1,
+        "C": 2,
+        "N": 2,
+        "B": 1
+      },
+      "hostedHome": 147,
+      "foreignOriginAcademies": [
+        "09"
+      ],
+      "foreignDestinationAcademies": [
+        "10",
+        "23"
+      ],
+      "referenceSpaces": {
+        "bg-31-02": {
+          "Q": 8,
+          "C": 19,
+          "N": 11,
+          "B": 7
+        },
+        "bg-31-03": {
+          "Q": 11,
+          "C": 13,
+          "N": 8,
+          "B": 5
+        },
+        "bg-31-01": {
+          "Q": 8,
+          "C": 16,
+          "N": 11,
+          "B": 3
+        },
+        "map-31": {
+          "Q": 5,
+          "C": 13,
+          "N": 10,
+          "B": 5
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 153,
+      "inboundTotal": 6,
+      "outboundTotal": 21,
+      "sharedForeignHosts": {
+        "31A / 31D": [],
+        "31A / 31N": [],
+        "31D / 31N": []
+      }
+    },
+    {
+      "academyId": "32",
+      "abilityRoutes": [
+        {
+          "abilityId": "32A",
+          "name": "重拍共鳴",
+          "kind": "combat",
+          "researchRoute": "32:1",
+          "sourcePath": "world/academies/32-音樂學院/完整創作稿.md",
+          "sourceLine": 222,
+          "sourceAnchor": "### 32A 重拍共鳴｜一首越來越大的曲子",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "32",
+            "33"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 10,
+          "multiBattleReviewTargets": [
+            "32A-3"
+          ]
+        },
+        {
+          "abilityId": "32B",
+          "name": "長音震弦",
+          "kind": "combat",
+          "researchRoute": "32:2",
+          "sourcePath": "world/academies/32-音樂學院/完整創作稿.md",
+          "sourceLine": 247,
+          "sourceAnchor": "### 32B 長音震弦｜天空那根沒有斷的弦",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "32",
+            "38"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 10,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "32D",
+          "name": "終奏譜夾",
+          "kind": "fragment",
+          "researchRoute": "32:3",
+          "sourcePath": "world/academies/32-音樂學院/完整創作稿.md",
+          "sourceLine": 268,
+          "sourceAnchor": "### 32D 終奏譜夾｜演完了才開始",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "18",
+            "25",
+            "32"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 11,
+          "multiBattleReviewTargets": [
+            "32D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-32-01",
+          "name": "天空長弦・鳴雪原",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-32-02",
+          "name": "高原聲廊",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-32-03",
+          "name": "藍瓦街・醜聲展館",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-32-01",
+          "name": "伊列"
+        },
+        {
+          "id": "npc-32-02",
+          "name": "白塔"
+        }
+      ],
+      "positions": {
+        "total": 55,
+        "npcCandidates": 47,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 47,
+          "item": 55,
+          "investigate": 55,
+          "narrative": 55,
+          "battle": 8,
+          "guidance": 55,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 38,
+        "C": 54,
+        "N": 40,
+        "B": 21
+      },
+      "outbound": {
+        "Q": 8,
+        "C": 7,
+        "N": 9,
+        "B": 7
+      },
+      "inbound": {
+        "Q": 4,
+        "C": 4,
+        "N": 5,
+        "B": 3
+      },
+      "hostedHome": 137,
+      "foreignOriginAcademies": [
+        "17",
+        "34",
+        "38"
+      ],
+      "foreignDestinationAcademies": [
+        "18",
+        "25",
+        "33",
+        "38"
+      ],
+      "referenceSpaces": {
+        "bg-32-02": {
+          "Q": 8,
+          "C": 18,
+          "N": 8,
+          "B": 7
+        },
+        "bg-32-03": {
+          "Q": 11,
+          "C": 9,
+          "N": 9,
+          "B": 6
+        },
+        "bg-32-01": {
+          "Q": 11,
+          "C": 19,
+          "N": 17,
+          "B": 3
+        },
+        "map-32": {
+          "Q": 8,
+          "C": 8,
+          "N": 6,
+          "B": 5
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 153,
+      "inboundTotal": 16,
+      "outboundTotal": 31,
+      "sharedForeignHosts": {
+        "32A / 32B": [],
+        "32A / 32D": [],
+        "32B / 32D": []
+      }
+    },
+    {
+      "academyId": "33",
+      "abilityRoutes": [
+        {
+          "abilityId": "33A",
+          "name": "留白刮刀",
+          "kind": "combat",
+          "researchRoute": "33:1",
+          "sourcePath": "world/academies/33-美術學院/完整創作稿.md",
+          "sourceLine": 173,
+          "sourceAnchor": "### 33A｜留白刮刀（主動戰鬥技，步長 3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "13",
+            "33"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": [
+            "33A-3"
+          ]
+        },
+        {
+          "abilityId": "33D",
+          "name": "溼墨刮片",
+          "kind": "fragment",
+          "researchRoute": "33:3",
+          "sourcePath": "world/academies/33-美術學院/完整創作稿.md",
+          "sourceLine": 199,
+          "sourceAnchor": "### 33D｜溼墨刮片（專屬道具，步長 11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "23",
+            "33",
+            "39"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 7,
+          "multiBattleReviewTargets": [
+            "33D-4"
+          ]
+        },
+        {
+          "abilityId": "33N",
+          "name": "定彩粉生產",
+          "kind": "production",
+          "researchRoute": "33:2",
+          "sourcePath": "world/academies/33-美術學院/完整創作稿.md",
+          "sourceLine": 186,
+          "sourceAnchor": "### 33N｜定彩粉生產（非戰鬥技，步長 7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "07",
+            "33"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 6,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-33-01",
+          "name": "三秒純白",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-33-02",
+          "name": "正面漂亮街",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-33-03",
+          "name": "厚塗岩階・黑玻璃墨灘",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-33-01",
+          "name": "謝大白"
+        },
+        {
+          "id": "npc-33-02",
+          "name": "珀釉"
+        }
+      ],
+      "positions": {
+        "total": 54,
+        "npcCandidates": 46,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 46,
+          "item": 54,
+          "investigate": 54,
+          "narrative": 54,
+          "battle": 8,
+          "guidance": 54,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 29,
+        "C": 94,
+        "N": 46,
+        "B": 30
+      },
+      "outbound": {
+        "Q": 2,
+        "C": 9,
+        "N": 5,
+        "B": 5
+      },
+      "inbound": {
+        "Q": 13,
+        "C": 18,
+        "N": 10,
+        "B": 11
+      },
+      "hostedHome": 147,
+      "foreignOriginAcademies": [
+        "06",
+        "12",
+        "13",
+        "15",
+        "19",
+        "28",
+        "32",
+        "36"
+      ],
+      "foreignDestinationAcademies": [
+        "07",
+        "13",
+        "23",
+        "39"
+      ],
+      "referenceSpaces": {
+        "map-33": {
+          "Q": 9,
+          "C": 24,
+          "N": 9,
+          "B": 4
+        },
+        "bg-33-01": {
+          "Q": 3,
+          "C": 17,
+          "N": 10,
+          "B": 5
+        },
+        "bg-33-02": {
+          "Q": 8,
+          "C": 30,
+          "N": 14,
+          "B": 9
+        },
+        "bg-33-03": {
+          "Q": 9,
+          "C": 23,
+          "N": 13,
+          "B": 12
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "R4 hosting skew: examine narrative/travel reasons, not mandatory redistribution",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 199,
+      "inboundTotal": 52,
+      "outboundTotal": 21,
+      "sharedForeignHosts": {
+        "33A / 33D": [],
+        "33A / 33N": [],
+        "33D / 33N": []
+      }
+    },
+    {
+      "academyId": "34",
+      "abilityRoutes": [
+        {
+          "abilityId": "34A",
+          "name": "伏筆應驗",
+          "kind": "combat",
+          "researchRoute": "34:1",
+          "sourcePath": "world/academies/34-文學學院/完整創作稿.md",
+          "sourceLine": 217,
+          "sourceAnchor": "### 34A｜伏筆應驗（步長3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "34",
+            "36"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": [
+            "34A-3",
+            "34A-4"
+          ]
+        },
+        {
+          "abilityId": "34B",
+          "name": "斷行之刃",
+          "kind": "combat",
+          "researchRoute": "34:2",
+          "sourcePath": "world/academies/34-文學學院/完整創作稿.md",
+          "sourceLine": 232,
+          "sourceAnchor": "### 34B｜斷行之刃（步長7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "15",
+            "34"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "34D",
+          "name": "句號環",
+          "kind": "fragment",
+          "researchRoute": "34:3",
+          "sourcePath": "world/academies/34-文學學院/完整創作稿.md",
+          "sourceLine": 247,
+          "sourceAnchor": "### 34D｜句號環（步長11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "32",
+            "34"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-34-01",
+          "name": "等山魚",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-34-02",
+          "name": "長篇城・爛尾館長巷",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-34-03",
+          "name": "古河床・沒拼完的船尾岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-34-01",
+          "name": "羅莎・雨頁"
+        },
+        {
+          "id": "npc-34-02",
+          "name": "奧布"
+        }
+      ],
+      "positions": {
+        "total": 55,
+        "npcCandidates": 47,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 47,
+          "item": 55,
+          "investigate": 55,
+          "narrative": 55,
+          "battle": 8,
+          "guidance": 55,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 27,
+        "C": 84,
+        "N": 43,
+        "B": 29
+      },
+      "outbound": {
+        "Q": 4,
+        "C": 5,
+        "N": 6,
+        "B": 4
+      },
+      "inbound": {
+        "Q": 7,
+        "C": 11,
+        "N": 9,
+        "B": 7
+      },
+      "hostedHome": 149,
+      "foreignOriginAcademies": [
+        "05",
+        "06",
+        "10",
+        "13",
+        "15",
+        "35"
+      ],
+      "foreignDestinationAcademies": [
+        "15",
+        "32",
+        "36"
+      ],
+      "referenceSpaces": {
+        "bg-34-01": {
+          "Q": 5,
+          "C": 28,
+          "N": 14,
+          "B": 7
+        },
+        "bg-34-02": {
+          "Q": 7,
+          "C": 18,
+          "N": 11,
+          "B": 11
+        },
+        "bg-34-03": {
+          "Q": 10,
+          "C": 21,
+          "N": 11,
+          "B": 5
+        },
+        "map-34": {
+          "Q": 5,
+          "C": 17,
+          "N": 7,
+          "B": 6
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 183,
+      "inboundTotal": 34,
+      "outboundTotal": 19,
+      "sharedForeignHosts": {
+        "34A / 34B": [],
+        "34A / 34D": [],
+        "34B / 34D": []
+      }
+    },
+    {
+      "academyId": "35",
+      "abilityRoutes": [
+        {
+          "abilityId": "35A",
+          "name": "替身調度",
+          "kind": "combat",
+          "researchRoute": "35:1",
+          "sourcePath": "world/academies/35-表演學院/完整創作稿.md",
+          "sourceLine": 295,
+          "sourceAnchor": "### 35A 替身調度",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "11",
+            "35"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": [
+            "35A-4"
+          ]
+        },
+        {
+          "abilityId": "35B",
+          "name": "布景滑台",
+          "kind": "combat",
+          "researchRoute": "35:2",
+          "sourcePath": "world/academies/35-表演學院/完整創作稿.md",
+          "sourceLine": 308,
+          "sourceAnchor": "### 35B 布景滑台",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "35",
+            "37"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 7,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "35D",
+          "name": "落幕票根",
+          "kind": "fragment",
+          "researchRoute": "35:3",
+          "sourcePath": "world/academies/35-表演學院/完整創作稿.md",
+          "sourceLine": 321,
+          "sourceAnchor": "### 35D 落幕票根",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "17",
+            "34",
+            "35"
+          ],
+          "round4Lengths": [
+            8,
+            14,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 12,
+          "multiBattleReviewTargets": [
+            "35D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-35-01",
+          "name": "山在鼓掌",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-35-02",
+          "name": "下場城後台",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-35-03",
+          "name": "黑溪洗手灘",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-35-01",
+          "name": "芒果"
+        },
+        {
+          "id": "npc-35-02",
+          "name": "布洛（六口）"
+        }
+      ],
+      "positions": {
+        "total": 53,
+        "npcCandidates": 45,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 45,
+          "item": 53,
+          "investigate": 53,
+          "narrative": 53,
+          "battle": 8,
+          "guidance": 53,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 26,
+        "C": 83,
+        "N": 43,
+        "B": 27
+      },
+      "outbound": {
+        "Q": 4,
+        "C": 10,
+        "N": 5,
+        "B": 5
+      },
+      "inbound": {
+        "Q": 11,
+        "C": 8,
+        "N": 9,
+        "B": 7
+      },
+      "hostedHome": 144,
+      "foreignOriginAcademies": [
+        "02",
+        "03",
+        "08",
+        "29",
+        "38"
+      ],
+      "foreignDestinationAcademies": [
+        "11",
+        "17",
+        "34",
+        "37"
+      ],
+      "referenceSpaces": {
+        "bg-35-03": {
+          "Q": 4,
+          "C": 20,
+          "N": 11,
+          "B": 5
+        },
+        "map-35": {
+          "Q": 8,
+          "C": 24,
+          "N": 12,
+          "B": 8
+        },
+        "bg-35-01": {
+          "Q": 7,
+          "C": 24,
+          "N": 16,
+          "B": 9
+        },
+        "bg-35-02": {
+          "Q": 7,
+          "C": 15,
+          "N": 4,
+          "B": 5
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 179,
+      "inboundTotal": 35,
+      "outboundTotal": 24,
+      "sharedForeignHosts": {
+        "35A / 35B": [],
+        "35A / 35D": [],
+        "35B / 35D": []
+      }
+    },
+    {
+      "academyId": "36",
+      "abilityRoutes": [
+        {
+          "abilityId": "36A",
+          "name": "熱湯上桌",
+          "kind": "combat",
+          "researchRoute": "36:1",
+          "sourcePath": "world/academies/36-美食學院/完整創作稿.md",
+          "sourceLine": 174,
+          "sourceAnchor": "### 36A 熱湯上桌（主動戰鬥技）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "02",
+            "36"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 3,
+          "multiBattleReviewTargets": [
+            "36A-3"
+          ]
+        },
+        {
+          "abilityId": "36B",
+          "name": "滾鍋翻面",
+          "kind": "combat",
+          "researchRoute": "36:2",
+          "sourcePath": "world/academies/36-美食學院/完整創作稿.md",
+          "sourceLine": 183,
+          "sourceAnchor": "### 36B 滾鍋翻面（主動戰鬥技）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "22",
+            "36"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 5,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "36D",
+          "name": "蒸浪熱巾",
+          "kind": "fragment",
+          "researchRoute": "36:3",
+          "sourcePath": "world/academies/36-美食學院/完整創作稿.md",
+          "sourceLine": 192,
+          "sourceAnchor": "### 36D 蒸浪熱巾（專屬道具）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "20",
+            "30",
+            "33",
+            "36"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 16,
+          "multiBattleReviewTargets": [
+            "36D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-36-01",
+          "name": "開席谷・千味石臺",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-36-02",
+          "name": "多添一張椅子",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-36-03",
+          "name": "荒宴原・走香白崖",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-36-01",
+          "name": "里昂"
+        },
+        {
+          "id": "npc-36-02",
+          "name": "石小滿"
+        }
+      ],
+      "positions": {
+        "total": 56,
+        "npcCandidates": 48,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 48,
+          "item": 56,
+          "investigate": 56,
+          "narrative": 56,
+          "battle": 8,
+          "guidance": 56,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 28,
+        "C": 72,
+        "N": 43,
+        "B": 23
+      },
+      "outbound": {
+        "Q": 5,
+        "C": 6,
+        "N": 6,
+        "B": 7
+      },
+      "inbound": {
+        "Q": 5,
+        "C": 4,
+        "N": 8,
+        "B": 5
+      },
+      "hostedHome": 144,
+      "foreignOriginAcademies": [
+        "02",
+        "17",
+        "34",
+        "37"
+      ],
+      "foreignDestinationAcademies": [
+        "02",
+        "20",
+        "22",
+        "30",
+        "33"
+      ],
+      "referenceSpaces": {
+        "bg-36-01": {
+          "Q": 10,
+          "C": 15,
+          "N": 11,
+          "B": 5
+        },
+        "bg-36-02": {
+          "Q": 4,
+          "C": 11,
+          "N": 6,
+          "B": 5
+        },
+        "bg-36-03": {
+          "Q": 4,
+          "C": 24,
+          "N": 14,
+          "B": 5
+        },
+        "map-36": {
+          "Q": 10,
+          "C": 22,
+          "N": 12,
+          "B": 8
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 166,
+      "inboundTotal": 22,
+      "outboundTotal": 24,
+      "sharedForeignHosts": {
+        "36A / 36B": [],
+        "36A / 36D": [],
+        "36B / 36D": []
+      }
+    },
+    {
+      "academyId": "37",
+      "abilityRoutes": [
+        {
+          "abilityId": "37A",
+          "name": "跑道撞線",
+          "kind": "combat",
+          "researchRoute": "37:1",
+          "sourcePath": "world/academies/37-競技學院/完整創作稿.md",
+          "sourceLine": 218,
+          "sourceAnchor": "### 37A｜跑道撞線（步長3；主動戰鬥技；操控單需求）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "01",
+            "37"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 9,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "37B",
+          "name": "雙響飛片",
+          "kind": "combat",
+          "researchRoute": "37:2",
+          "sourcePath": "world/academies/37-競技學院/完整創作稿.md",
+          "sourceLine": 231,
+          "sourceAnchor": "### 37B｜雙響飛片（步長7；主動戰鬥技；時序＋協調雙需求）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "28",
+            "36",
+            "37"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 12,
+          "multiBattleReviewTargets": [
+            "37B-3",
+            "37B-4"
+          ]
+        },
+        {
+          "abilityId": "37D",
+          "name": "交棒標旗",
+          "kind": "fragment",
+          "researchRoute": "37:3",
+          "sourcePath": "world/academies/37-競技學院/完整創作稿.md",
+          "sourceLine": 244,
+          "sourceAnchor": "### 37D｜交棒標旗（步長11；專屬道具，獨立被動）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "13",
+            "15",
+            "37"
+          ],
+          "round4Lengths": [
+            7,
+            11,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 16,
+          "multiBattleReviewTargets": [
+            "37D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-37-01",
+          "name": "兩環之間",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-37-02",
+          "name": "牽水街",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-37-03",
+          "name": "白鞋湖邊",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-37-01",
+          "name": "咪芮"
+        },
+        {
+          "id": "npc-37-02",
+          "name": "艾莫斯"
+        }
+      ],
+      "positions": {
+        "total": 57,
+        "npcCandidates": 49,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 49,
+          "item": 57,
+          "investigate": 57,
+          "narrative": 57,
+          "battle": 8,
+          "guidance": 57,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 29,
+        "C": 55,
+        "N": 38,
+        "B": 28
+      },
+      "outbound": {
+        "Q": 8,
+        "C": 10,
+        "N": 12,
+        "B": 7
+      },
+      "inbound": {
+        "Q": 4,
+        "C": 5,
+        "N": 6,
+        "B": 4
+      },
+      "hostedHome": 131,
+      "foreignOriginAcademies": [
+        "01",
+        "23",
+        "35",
+        "39"
+      ],
+      "foreignDestinationAcademies": [
+        "01",
+        "13",
+        "15",
+        "28",
+        "36"
+      ],
+      "referenceSpaces": {
+        "map-37": {
+          "Q": 5,
+          "C": 13,
+          "N": 11,
+          "B": 9
+        },
+        "bg-37-01": {
+          "Q": 6,
+          "C": 11,
+          "N": 8,
+          "B": 7
+        },
+        "bg-37-02": {
+          "Q": 8,
+          "C": 17,
+          "N": 14,
+          "B": 5
+        },
+        "bg-37-03": {
+          "Q": 10,
+          "C": 14,
+          "N": 5,
+          "B": 7
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 150,
+      "inboundTotal": 19,
+      "outboundTotal": 37,
+      "sharedForeignHosts": {
+        "37A / 37B": [],
+        "37A / 37D": [],
+        "37B / 37D": []
+      }
+    },
+    {
+      "academyId": "38",
+      "abilityRoutes": [
+        {
+          "abilityId": "38A",
+          "name": "借身落掌",
+          "kind": "combat",
+          "researchRoute": "38:1",
+          "sourcePath": "world/academies/38-武術學院/完整創作稿.md",
+          "sourceLine": 230,
+          "sourceAnchor": "### 38A｜借身落掌（步長3）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "07",
+            "27",
+            "32",
+            "38"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 16,
+          "multiBattleReviewTargets": [
+            "38A-3",
+            "38A-4"
+          ]
+        },
+        {
+          "abilityId": "38B",
+          "name": "四式重手",
+          "kind": "combat",
+          "researchRoute": "38:2",
+          "sourcePath": "world/academies/38-武術學院/完整創作稿.md",
+          "sourceLine": 243,
+          "sourceAnchor": "### 38B｜四式重手（步長7）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "09",
+            "38"
+          ],
+          "round4Lengths": [
+            6,
+            10,
+            17,
+            23
+          ],
+          "round4ForeignPoints": 11,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "38D",
+          "name": "回勢結帶",
+          "kind": "fragment",
+          "researchRoute": "38:3",
+          "sourcePath": "world/academies/38-武術學院/完整創作稿.md",
+          "sourceLine": 256,
+          "sourceAnchor": "### 38D｜回勢結帶（步長11）",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "01",
+            "10",
+            "35",
+            "38"
+          ],
+          "round4Lengths": [
+            9,
+            13,
+            15,
+            19
+          ],
+          "round4ForeignPoints": 19,
+          "multiBattleReviewTargets": [
+            "38D-3"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-38-01",
+          "name": "伸臂赤峽",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-38-02",
+          "name": "搭手半步",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-38-03",
+          "name": "金扇岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-38-01",
+          "name": "麥秋澄"
+        },
+        {
+          "id": "npc-38-02",
+          "name": "尤茵卡"
+        }
+      ],
+      "positions": {
+        "total": 57,
+        "npcCandidates": 49,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 49,
+          "item": 57,
+          "investigate": 57,
+          "narrative": 57,
+          "battle": 8,
+          "guidance": 57,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 21,
+        "C": 68,
+        "N": 41,
+        "B": 24
+      },
+      "outbound": {
+        "Q": 10,
+        "C": 14,
+        "N": 12,
+        "B": 10
+      },
+      "inbound": {
+        "Q": 10,
+        "C": 7,
+        "N": 8,
+        "B": 7
+      },
+      "hostedHome": 122,
+      "foreignOriginAcademies": [
+        "04",
+        "19",
+        "23",
+        "26",
+        "32"
+      ],
+      "foreignDestinationAcademies": [
+        "01",
+        "07",
+        "09",
+        "10",
+        "27",
+        "32",
+        "35"
+      ],
+      "referenceSpaces": {
+        "bg-38-01": {
+          "Q": 7,
+          "C": 14,
+          "N": 11,
+          "B": 3
+        },
+        "bg-38-02": {
+          "Q": 3,
+          "C": 10,
+          "N": 4,
+          "B": 4
+        },
+        "map-38": {
+          "Q": 6,
+          "C": 19,
+          "N": 12,
+          "B": 10
+        },
+        "bg-38-03": {
+          "Q": 5,
+          "C": 25,
+          "N": 14,
+          "B": 7
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 154,
+      "inboundTotal": 32,
+      "outboundTotal": 46,
+      "sharedForeignHosts": {
+        "38A / 38B": [],
+        "38A / 38D": [],
+        "38B / 38D": []
+      }
+    },
+    {
+      "academyId": "39",
+      "abilityRoutes": [
+        {
+          "abilityId": "39A",
+          "name": "承印重器",
+          "kind": "combat",
+          "researchRoute": "39:1",
+          "sourcePath": "world/academies/39-遺物學院/完整創作稿.md",
+          "sourceLine": 161,
+          "sourceAnchor": "### 39A 承印重器｜雙面還能用的器",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "03",
+            "39",
+            "40"
+          ],
+          "round4Lengths": [
+            10,
+            14,
+            15,
+            17
+          ],
+          "round4ForeignPoints": 13,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "39D",
+          "name": "交接磨石",
+          "kind": "fragment",
+          "researchRoute": "39:3",
+          "sourcePath": "world/academies/39-遺物學院/完整創作稿.md",
+          "sourceLine": 187,
+          "sourceAnchor": "### 39D 交接磨石｜摸得順手，不等於一定要留下",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "02",
+            "08",
+            "37",
+            "39"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 16,
+          "multiBattleReviewTargets": [
+            "39D-4"
+          ]
+        },
+        {
+          "abilityId": "39N",
+          "name": "承紋坯生產",
+          "kind": "production",
+          "researchRoute": "39:2",
+          "sourcePath": "world/academies/39-遺物學院/完整創作稿.md",
+          "sourceLine": 174,
+          "sourceAnchor": "### 39N 承紋坯生產｜不用賠上一件老器",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "11",
+            "18",
+            "39"
+          ],
+          "round4Lengths": [
+            8,
+            10,
+            17,
+            21
+          ],
+          "round4ForeignPoints": 15,
+          "multiBattleReviewTargets": []
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-39-01",
+          "name": "空碟坪",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-39-02",
+          "name": "鳥喙騎樓",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-39-03",
+          "name": "湖畔退休大鐘・三階石岸",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-39-01",
+          "name": "陳芋靛"
+        },
+        {
+          "id": "npc-39-02",
+          "name": "葛蒙特"
+        }
+      ],
+      "positions": {
+        "total": 51,
+        "npcCandidates": 43,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 43,
+          "item": 51,
+          "investigate": 51,
+          "narrative": 51,
+          "battle": 8,
+          "guidance": 51,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 29,
+        "C": 61,
+        "N": 37,
+        "B": 16
+      },
+      "outbound": {
+        "Q": 10,
+        "C": 18,
+        "N": 10,
+        "B": 6
+      },
+      "inbound": {
+        "Q": 4,
+        "C": 5,
+        "N": 6,
+        "B": 4
+      },
+      "hostedHome": 124,
+      "foreignOriginAcademies": [
+        "11",
+        "20",
+        "33"
+      ],
+      "foreignDestinationAcademies": [
+        "02",
+        "03",
+        "08",
+        "11",
+        "18",
+        "37",
+        "40"
+      ],
+      "referenceSpaces": {
+        "bg-39-03": {
+          "Q": 8,
+          "C": 16,
+          "N": 7,
+          "B": 0
+        },
+        "map-39": {
+          "Q": 6,
+          "C": 19,
+          "N": 12,
+          "B": 5
+        },
+        "bg-39-01": {
+          "Q": 8,
+          "C": 14,
+          "N": 7,
+          "B": 8
+        },
+        "bg-39-02": {
+          "Q": 7,
+          "C": 12,
+          "N": 11,
+          "B": 3
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 143,
+      "inboundTotal": 19,
+      "outboundTotal": 44,
+      "sharedForeignHosts": {
+        "39A / 39D": [],
+        "39A / 39N": [],
+        "39D / 39N": []
+      }
+    },
+    {
+      "academyId": "40",
+      "abilityRoutes": [
+        {
+          "abilityId": "40A",
+          "name": "合牆方域",
+          "kind": "combat",
+          "researchRoute": "40:1",
+          "sourcePath": "world/academies/40-創世學院/完整創作稿.md",
+          "sourceLine": 212,
+          "sourceAnchor": "### 40A 合牆方域｜背景方向：一個長了邊的地方",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "27",
+            "40"
+          ],
+          "round4Lengths": [
+            7,
+            13,
+            17,
+            19
+          ],
+          "round4ForeignPoints": 8,
+          "multiBattleReviewTargets": [
+            "40A-4"
+          ]
+        },
+        {
+          "abilityId": "40B",
+          "name": "造形巨掌",
+          "kind": "combat",
+          "researchRoute": "40:2",
+          "sourcePath": "world/academies/40-創世學院/完整創作稿.md",
+          "sourceLine": 225,
+          "sourceAnchor": "### 40B 造形巨掌｜背景方向：巨大的東西最後怎麼放下",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "26",
+            "40"
+          ],
+          "round4Lengths": [
+            9,
+            11,
+            15,
+            21
+          ],
+          "round4ForeignPoints": 10,
+          "multiBattleReviewTargets": []
+        },
+        {
+          "abilityId": "40D",
+          "name": "塑界稜盒",
+          "kind": "fragment",
+          "researchRoute": "40:3",
+          "sourcePath": "world/academies/40-創世學院/完整創作稿.md",
+          "sourceLine": 238,
+          "sourceAnchor": "### 40D 塑界稜盒｜背景方向：收起來之後還剩什麼",
+          "sourceStatus": "worldbuilding seed, NOT authored quest",
+          "review": "設計獨立動機與收束；四階型態、人物關係、跨院理由待正文設計",
+          "round4Hosts": [
+            "10",
+            "14",
+            "40"
+          ],
+          "round4Lengths": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "round4ForeignPoints": 14,
+          "multiBattleReviewTargets": [
+            "40D-3",
+            "40D-4"
+          ]
+        }
+      ],
+      "targets": 12,
+      "scenes": [
+        {
+          "id": "bg-40-01",
+          "name": "七盞瀑庭",
+          "isStudyBackground": true
+        },
+        {
+          "id": "bg-40-02",
+          "name": "扁魚樓下",
+          "isStudyBackground": false
+        },
+        {
+          "id": "bg-40-03",
+          "name": "爛瓜河・歪瓜淺洲",
+          "isStudyBackground": false
+        }
+      ],
+      "coreNpcs": [
+        {
+          "id": "npc-40-01",
+          "name": "泰西"
+        },
+        {
+          "id": "npc-40-02",
+          "name": "里瑟"
+        }
+      ],
+      "positions": {
+        "total": 61,
+        "npcCandidates": 53,
+        "allowedPerAcademy": 32,
+        "byUse": {
+          "npc": 53,
+          "item": 61,
+          "investigate": 61,
+          "narrative": 61,
+          "battle": 8,
+          "guidance": 61,
+          "entrance": 0
+        }
+      },
+      "hosted": {
+        "Q": 24,
+        "C": 74,
+        "N": 39,
+        "B": 30
+      },
+      "outbound": {
+        "Q": 8,
+        "C": 11,
+        "N": 8,
+        "B": 5
+      },
+      "inbound": {
+        "Q": 6,
+        "C": 9,
+        "N": 9,
+        "B": 7
+      },
+      "hostedHome": 136,
+      "foreignOriginAcademies": [
+        "07",
+        "13",
+        "15",
+        "27",
+        "39"
+      ],
+      "foreignDestinationAcademies": [
+        "10",
+        "14",
+        "26",
+        "27"
+      ],
+      "referenceSpaces": {
+        "bg-40-01": {
+          "Q": 8,
+          "C": 21,
+          "N": 10,
+          "B": 8
+        },
+        "bg-40-02": {
+          "Q": 8,
+          "C": 18,
+          "N": 6,
+          "B": 11
+        },
+        "bg-40-03": {
+          "Q": 4,
+          "C": 16,
+          "N": 15,
+          "B": 5
+        },
+        "map-40": {
+          "Q": 4,
+          "C": 19,
+          "N": 8,
+          "B": 6
+        }
+      },
+      "attention": [
+        "同一院三路如有重疊參訪，只能以各自獨立動機、可辨識角色關係與不同實質支點合理化；不把重疊當固定前置，也不為數字避免共享世界",
+        "NPC actual assignments and story cross-links not yet authored; choose registered candidate points only after narrative purpose is clear",
+        "舊40關/步長/週制/權限文字只供背景，不承接為正式規則"
+      ],
+      "historicalRouteTextPresent": true,
+      "sameSchoolRelationship": "共用本院世界觀、2核心NPC、3代表場景與核准定位點；兩技升階各自獨立；只第4碎片有本院兩技能III階依存；不引入任一路線任意結局前置",
+      "hostedTotal": 167,
+      "inboundTotal": 31,
+      "outboundTotal": 32,
+      "sharedForeignHosts": {
+        "40A / 40B": [],
+        "40A / 40D": [],
+        "40B / 40D": []
+      }
+    }
+  ],
+  "remaining": [
+    "四階敘事結構、跨院人物動機及具體支點/盤面/題庫品質需待E前整體內容審核；本次只盤點來源、法定前置及結構參考。",
+    "現有正難度標籤不證明實戰難度或全局養成可達性；C3/D-03階段二再驗代表真戰力與遭遇，不重平衡正式數值。"
+  ]
+}

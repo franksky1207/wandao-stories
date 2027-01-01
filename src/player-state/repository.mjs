@@ -8,6 +8,16 @@ export const CDV_NAMESPACE='wandao.player.cdv.test.v1';
 // P1/P4 isolated session names use exactly the same CDV validation and
 // activity authority as the original persistent CDV fixture. Never formal.
 export const isCDVNamespace=namespace=>namespace===CDV_NAMESPACE||typeof namespace==='string'&&namespace.startsWith(CDV_NAMESPACE+'.session.')&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(namespace.slice(CDV_NAMESPACE.length+9));
+// A newly claimed writer must never render old paid-selection UI. Finalize
+// in the same atomic record as claim/recovery/import; no unload handler.
+export function finalizeInterruptedEquipment(state){
+ const p=state.gear.pending;if(p===null)return false;
+ if(p.kind==='craft'){
+  const first=p.candidates[0];invariant(first&&id(first.id)&&!Object.hasOwn(state.gear.inventory,first.id),'invalid interrupted craft candidate');
+  state.gear.inventory[first.id]=copy(first);
+ }else invariant(p.kind==='wash','invalid interrupted equipment selection');
+ state.gear.pending=null;return true;
+}
 export const EXPORT_FORMAT='wandao-player-state';
 const STORE='snapshot',KEY='single';
 const sorted=x=>Array.isArray(x)?x.map(sorted):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])):x;
@@ -36,7 +46,7 @@ function updateRecord(r,state,receipts){const current=seal(state,receipts);retur
 function createExport(current,scope){const payload=openSeal(current),body={format:EXPORT_FORMAT,version:SCHEMA_VERSION,scope,payload};return {...body,checksum:checksum(body)};}
 export function parseExport(serialized,{expectedScope}={}){
  const e=typeof serialized==='string'?JSON.parse(serialized):copy(serialized);
- invariant(sameKeys(e,['format','version','scope','payload','checksum'])&&e.format===EXPORT_FORMAT&&[0,1,2,SCHEMA_VERSION].includes(e.version)&&['formal','isolated-test'].includes(e.scope)&&(!expectedScope||e.scope===expectedScope)&&sameKeys(e.payload,['state','receipts'])&&e.payload.state.version===e.version&&e.checksum===checksum({format:e.format,version:e.version,scope:e.scope,payload:e.payload}),'invalid export, checksum or namespace scope');
+ invariant(sameKeys(e,['format','version','scope','payload','checksum'])&&e.format===EXPORT_FORMAT&&[0,1,2,3,SCHEMA_VERSION].includes(e.version)&&['formal','isolated-test'].includes(e.scope)&&(!expectedScope||e.scope===expectedScope)&&sameKeys(e.payload,['state','receipts'])&&e.payload.state.version===e.version&&e.checksum===checksum({format:e.format,version:e.version,scope:e.scope,payload:e.payload}),'invalid export, checksum or namespace scope');
  validateReceipts(e.payload.receipts);return {state:migrateState(e.payload.state),receipts:copy(e.payload.receipts)};
 }
 /** Pure atomic record transition, reusable by IDB and deterministic tests. */
@@ -50,6 +60,8 @@ export function commitRecord(r,request,mutator){
   return {record:r,result:copy(previous.result),duplicate:true};
  }
  assertWriter(r,{owner,fence,revision});
+ // A paid selection blocks ordinary gameplay even if a caller bypasses UI.
+ invariant(!state.gear.pending||['equipment-choice','clock','sleep-ack'].includes(kind),'請先完成裝備選擇');
  invariant(recordReceipt||['clock','location'].includes(kind),'durable receipt required for this operation');
  const result=mutator(state);
  invariant(!(result&&typeof result.then==='function'),'async mutator prohibited');validateJson(result??null);validateState(state);
@@ -65,16 +77,19 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  // Load the authoritative catalogue only when opening a progression save;
  // legacy workshop routes do not need the battle catalogue on boot.
  const progressionValidator=(namespace===FORMAL_NAMESPACE||isCDVNamespace(namespace))?(await import('../progression/acquisition.mjs')).validateProgressionState:null;
+ const equipmentModule=progressionValidator?await import('../progression/equipment.mjs'):null;
+ const appearanceValidator=progressionValidator?(await import('../main-city/appearance-authority.mjs')).validateAppearanceState:null;
+ const verifyProgression=s=>{progressionValidator(s);equipmentModule.validateEquipmentState(s);appearanceValidator(s);};
  const identity=s=>{
   if(namespace===AB02_NAMESPACE)invariant(s.settings.explorationFixture==='ab02-v1'&&!s.settings.progressionFixture,'not an AB-02 exploration save');
-  if(isCDVNamespace(namespace)){invariant(s.settings.progressionFixture==='cdv-v1'&&!s.settings.explorationFixture,'not a CDV progression save');progressionValidator(s);}
-  if(namespace===FORMAL_NAMESPACE){invariant(!s.settings.explorationFixture&&!s.settings.progressionFixture,'isolated fixture cannot enter formal save');progressionValidator(s);}
+  if(isCDVNamespace(namespace)){invariant(s.settings.progressionFixture==='cdv-v1'&&!s.settings.explorationFixture,'not a CDV progression save');verifyProgression(s);}
+  if(namespace===FORMAL_NAMESPACE){invariant(!s.settings.explorationFixture&&!s.settings.progressionFixture,'isolated fixture cannot enter formal save');verifyProgression(s);}
   return s;
  };
  invariant(initialExport===undefined||namespace===FORMAL_NAMESPACE,'initial export only permitted for formal entry');
- const imported=initialExport===undefined?null:parseExport(initialExport,{expectedScope:'formal'});if(imported)identity(imported.state);
+ const imported=initialExport===undefined?null:parseExport(initialExport,{expectedScope:'formal'});if(imported){identity(imported.state);finalizeInterruptedEquipment(imported.state);identity(imported.state);}
  const defaultInitial=(now=Date.now(),location)=>namespace===FORMAL_NAMESPACE?createProgressionInitialState(now,location):isCDVNamespace(namespace)?createCDVInitialState(now,location?{location}:{}):freshPlayerState(now,location);
- const initial=()=>{const state=copy(initialState??defaultInitial());if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return identity(state);};
+ const initial=()=>{const state=copy(initialState??defaultInitial());if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';identity(state);finalizeInterruptedEquipment(state);return identity(state);};
  invariant(indexedDB&&typeof indexedDB.open==='function','IndexedDB unavailable');
  const db=await new Promise((resolve,reject)=>{
   let blocked=false;const req=indexedDB.open(namespace,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE);};
@@ -104,7 +119,7 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
   if(r!==null){
    invariant(!imported&&!requireMissing,'existing formal save; initial creation cannot overwrite it');
    // Version migration is atomic and preserves the verified previous snapshot.
-   if([0,1,2].includes(r.current?.body?.state?.version)){
+   if([0,1,2,3].includes(r.current?.body?.state?.version)){
     try{checkMeta(r);const migrated=openSeal(r.current,{migrate:true});const next={...updateRecord(r,identity(migrated.state),migrated.receipts),fence:r.fence+1,owner:null};return {write:true,record:next,result:true};}catch{/* retain corrupted/unsupported source for explicit recovery */}
    }
    return {write:false,result:true};
@@ -114,8 +129,9 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  }catch(e){db.close();throw e;}
  const read=()=>atomic('readonly',r=>{const v=snapshot(r);identity(v.state);return {result:v};});
  const claim=(owner,{takeover=false}={})=>atomic('readwrite',r=>{
-  invariant(id(owner),'invalid writer ID');checkMeta(r);identity(openSeal(r.current).state);invariant(r.owner===null||r.owner===owner||takeover,'another writer owns the save; explicit takeover required');
-  const next={...r,fence:r.fence+1,owner};return {write:true,record:next,result:snapshot(next)};
+  invariant(id(owner),'invalid writer ID');checkMeta(r);const {state,receipts}=openSeal(r.current);identity(state);invariant(r.owner===null||r.owner===owner||takeover,'another writer owns the save; explicit takeover required');
+  const recovered=finalizeInterruptedEquipment(state);
+  const next={...(recovered?updateRecord(r,identity(state),receipts):r),fence:r.fence+1,owner};return {write:true,record:next,result:snapshot(next)};
  });
  const release=({owner,fence})=>atomic('readwrite',r=>{
   assertWriter(r,{owner,fence},false);const next={...r,owner:null};return {write:true,record:next,result:true};
@@ -141,16 +157,16 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  });
  const exportSave=()=>atomic('readonly',r=>{checkMeta(r);identity(openSeal(r.current).state);return {result:JSON.stringify(createExport(r.current,scope),null,2)};});
  const replace=(request,next)=>atomic('readwrite',r=>{
-  assertWriter(r,request);openSeal(r.current);
+  assertWriter(r,request);invariant(!openSeal(r.current).state.gear.pending,'請先完成裝備選擇');
   // Fence advances to invalidate all callbacks from the replaced state even in same tab.
   const updated={...updateRecord(r,next.state,next.receipts),fence:r.fence+1};
   return {write:true,record:updated,result:snapshot(updated)};
  });
- const importSave=(request,serialized)=>{const next=parseExport(serialized,{expectedScope:scope});identity(next.state);return replace(request,next);};
+ const importSave=(request,serialized)=>{const next=parseExport(serialized,{expectedScope:scope});identity(next.state);finalizeInterruptedEquipment(next.state);identity(next.state);return replace(request,next);};
  const reset=(request,now,location,{testInitialState,formalGender}={})=>{invariant(formalGender===undefined||namespace===FORMAL_NAMESPACE&&['male','female'].includes(formalGender),'invalid formal character selection');invariant(!testInitialState||namespace.includes('.test.'),'custom reset state forbidden');const state=testInitialState?validateState(copy(testInitialState)):defaultInitial(now,location);if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';if(formalGender!==undefined)state.settings.exploreGender=formalGender;return replace(request,{state:identity(state),receipts:{}});};
  const recoverBackup=({owner,fence,revision},{validate=()=>{}}={})=>atomic('readwrite',r=>{
   assertWriter(r,{owner,fence,revision});invariant(r.backup!==null,'no backup available');
-  const backup=openSeal(r.backup,{migrate:true});identity(backup.state);validate(backup.state);
+  const backup=openSeal(r.backup,{migrate:true});identity(backup.state);finalizeInterruptedEquipment(backup.state);identity(backup.state);validate(backup.state);
   // Keep backup verified. Do not save corrupted current as a backup.
   const updated={...r,revision:r.revision+1,fence:r.fence+1,current:seal(backup.state,backup.receipts),backup:r.backup};
   return {write:true,record:updated,result:snapshot(updated)};
@@ -167,7 +183,7 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  // User-confirmed external recovery when the current save is corrupt, even if no internal backup survives.
  // Validate the export before opening a write transaction; never auto-reset or silently destroy a readable save.
  const restoreExternal=(owner,serialized,{validate=()=>{}}={})=>{
-  invariant(id(owner),'invalid recovery owner');const next=parseExport(serialized,{expectedScope:scope});identity(next.state);validate(next.state);
+  invariant(id(owner),'invalid recovery owner');const next=parseExport(serialized,{expectedScope:scope});identity(next.state);finalizeInterruptedEquipment(next.state);identity(next.state);validate(next.state);
   return atomic('readwrite',r=>{
    let valid=true;try{validate(identity(snapshot(r).state))}catch{valid=false}
    invariant(!valid,'current valid; use ordinary import');

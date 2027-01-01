@@ -17,6 +17,12 @@ export function selectTaskAction(s,id,actionKey){const a=actionList(s);if(id!==n
 export function removeTaskAction(s,id){const a=actionList(s);a.ordered=a.ordered.filter(x=>x.kind!=='task'||x.id!==id);if(a.selected?.kind==='task'&&a.selected.id===id)a.selected=null;if(s.collections.trackedTask===id)s.collections.trackedTask=null;}
 export const taskActionKey=(a)=>JSON.stringify([a.taskId,a.pointId?'point':a.type==='task-item'?'item':a.kind??a.type?.replace(/^task-/,''),a.pointId??a.objectId??null,a.action??null]);
 const statuses=['available','entered','completed'];
+const safeId=x=>typeof x==='string'&&x.trim().length>0&&x.length<=150&&!/[\u0000-\u001f]/.test(x)&&!['__proto__','constructor','prototype'].includes(x);
+const nonblank=x=>typeof x==='string'&&x.trim().length>0;
+const deepFreeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(deepFreeze);Object.freeze(x);}return x;};
+const fields=(x,required,optional=[])=>plain(x)&&required.every(k=>Object.hasOwn(x,k))&&Object.keys(x).every(k=>required.includes(k)||optional.includes(k));
+const uniqueIds=xs=>Array.isArray(xs)&&xs.every(safeId)&&new Set(xs).size===xs.length;
+function checked(label,fn){try{return fn();}catch(e){throw new Error(label+': '+e.message,{cause:e});}}
 const reqs=(t,p)=>p.requires.every(id=>t.points[id]?.status==='completed');
 const completePoints=t=>Object.values(t.points).every(p=>p.status==='completed');
 const objectComplete=t=>Object.values(t.items).every(x=>x.delivered===x.quantity);
@@ -25,55 +31,63 @@ const pointOf=(task,id)=>{const p=task.points.find(p=>p.id===id);invariant(p,'un
 const targetResolver=definitions=>{const byId=new Map(definitions.map(t=>[t.id,t]));return id=>{const t=byId.get(id);invariant(t,'task content not connected');return t;};};
 export function validateTaskQuizBank(raw,academyId,{isolated=false}={}){
  const bank=clonePlainConfig(raw);
- invariant(bank.academyId===academyId&&typeof bank.id==='string'&&bank.id.length>0&&integer(bank.revision,1)&&Array.isArray(bank.questions),'invalid bank identity or academy');
+ invariant(fields(bank,['id','revision','academyId','questions'],['isolated'])&&bank.academyId===academyId&&safeId(bank.id)&&integer(bank.revision,1)&&Array.isArray(bank.questions)&&(!Object.hasOwn(bank,'isolated')||typeof bank.isolated==='boolean'),'invalid bank identity or academy');
  invariant(bank.isolated===true?isolated&&bank.questions.length>=10:bank.questions.length===300,'bank must contain 300 official questions (sample exception only isolated)');
  const seen=new Set();for(const q of bank.questions){
-  invariant(typeof q.prompt==='string','question missing');if(bank.isolated!==true)invariant(q.source?.kind==='self-contained'&&typeof q.source.note==='string'&&q.source.note.trim()||q.source?.kind==='reference'&&typeof q.source.url==='string'&&/^https?:\/\//.test(q.source.url)&&/^\d{4}-\d{2}-\d{2}$/.test(q.source.checkedAt),'formal question needs reference or self-contained derivation provenance');const key=q.prompt.trim().replace(/\s+/g,'')+'|'+[...(q.options??[])].sort().join('|');invariant(!seen.has(key),'duplicate question');seen.add(key);
+  invariant(nonblank(q.prompt)&&safeId(q.id)&&Array.isArray(q.options),'question missing');if(bank.isolated!==true)invariant(q.source?.kind==='self-contained'&&typeof q.source.note==='string'&&q.source.note.trim()||q.source?.kind==='reference'&&typeof q.source.url==='string'&&/^https?:\/\//.test(q.source.url)&&/^\d{4}-\d{2}-\d{2}$/.test(q.source.checkedAt),'formal question needs reference or self-contained derivation provenance');const text=x=>String(x).normalize('NFKC').trim().replace(/\s+/g,'');const key=JSON.stringify([text(q.prompt),q.options.map(text).sort(),q.diagram??null]);invariant(!seen.has(key),'duplicate question');seen.add(key);
   if(q.diagram){const d=q.diagram;invariant(plain(d)&&['rect','triangle','orbit','moon'].includes(d.type),'unsupported diagram');const expected=d.type==='rect'?['type','w','h']:d.type==='triangle'?['type','a','b']:['type'];invariant(Object.keys(d).length===expected.length&&expected.every(x=>Object.hasOwn(d,x))&&expected.slice(1).every(x=>typeof d[x]==='number'&&Number.isFinite(d[x])&&d[x]>0),'invalid diagram fields');}
  }
  createQuizPrototype(bank.questions);return bank;
 }
-export function narrativeFromData(raw){const d=clonePlainConfig(raw);invariant(/^bg-\d{2}-\d{2}$/.test(d.sceneId)&&Array.isArray(d.npcNames)&&Array.isArray(d.npcIds)&&d.npcIds.length===d.npcNames.length&&Array.isArray(d.paragraphs)&&d.paragraphs.length>0,'invalid narrative');
- for(const p of d.paragraphs){invariant(typeof p.text==='string'&&p.text.trim()&&Array.isArray(p.visibleNpcIndices)&&p.visibleNpcIndices.length<=2&&new Set(p.visibleNpcIndices).size===p.visibleNpcIndices.length&&p.visibleNpcIndices.every(i=>integer(i,0,d.npcNames.length-1))&&(p.speakerIndex===null||p.visibleNpcIndices.includes(p.speakerIndex)),'invalid narrative step');}
+export function narrativeFromData(raw){const d=clonePlainConfig(raw);invariant(fields(d,['sceneId','npcNames','npcIds','paragraphs'])&&/^bg-\d{2}-\d{2}$/.test(d.sceneId)&&Array.isArray(d.npcNames)&&d.npcNames.every(nonblank)&&uniqueIds(d.npcIds)&&d.npcIds.length===d.npcNames.length&&Array.isArray(d.paragraphs)&&d.paragraphs.length>0,'invalid narrative');
+ for(const p of d.paragraphs){invariant(fields(p,['speaker','text','visibleNpcIndices','speakerIndex'])&&nonblank(p.speaker)&&nonblank(p.text)&&Array.isArray(p.visibleNpcIndices)&&p.visibleNpcIndices.length<=2&&new Set(p.visibleNpcIndices).size===p.visibleNpcIndices.length&&p.visibleNpcIndices.every(i=>integer(i,0,d.npcNames.length-1))&&(p.speakerIndex===null||p.visibleNpcIndices.includes(p.speakerIndex)),'invalid narrative step');}
  return {kind:'narrative',initial:()=>({...copy(d),index:0,result:null}),reduce:(s,a)=>a.type!=='next'?s:s.index+1>=s.paragraphs.length?{...s,status:'complete',result:{success:true}}:{...s,index:s.index+1}};
 }
-function bounds(target){const n=target.stage;return target.kind==='fragment'?[[30,60],[80,110],[130,160],[160,180]][n-1]:target.skillType==='production'?(n===4?[130,160]:null):[null,[30,60],[80,110],[130,160]][n-1];}
-export function compileTaskEncounter(raw,targetId){const d=clonePlainConfig(raw),b=bounds(getAcquisitionTarget(targetId));
+export function taskBattleBounds(target){const n=target.stage;return target.kind==='fragment'?[[30,60],[80,110],[130,160],[160,180]][n-1]:target.skillType==='production'?(n===4?[130,160]:null):[null,[30,60],[80,110],[130,160]][n-1];}
+export function compileTaskEncounter(raw,targetId){const d=clonePlainConfig(raw),b=taskBattleBounds(getAcquisitionTarget(targetId));
  invariant(b&&integer(d.stageBenchmark,b[0],b[1]),'battle benchmark outside authorized range');
- invariant(typeof d.sceneId==='string'&&typeof d.background==='string'&&/^assets\/backgrounds\/\d{2}\/\d{2}-\d{2}\.webp$/.test(d.background)&&integer(d.target,1)&&Number.isFinite(d.timeout)&&d.timeout>0&&['regular','boss'].includes(d.kind)&&Array.isArray(d.waves)&&d.waves.length>0,'illegal encounter');
- const waves=d.waves.map((w,i)=>{invariant(Number.isFinite(w.at)&&w.at>=0&&w.at<d.timeout&&(i===0||w.at>=d.waves[i-1].at)&&Array.isArray(w.actors)&&w.actors.length>0,'illegal wave');const occupied=new Set();return {at:w.at,early:false,actors:w.actors.map((a,j)=>{invariant(Object.keys(a).every(k=>['enemyId','x','y'].includes(k))&&typeof a.enemyId==='string'&&Number.isFinite(a.x)&&Number.isFinite(a.y)&&a.x>=.1&&a.x<=.9&&a.y>=.1&&a.y<=formalParams.playerY-.1&&!occupied.has(a.x+','+a.y),'illegal actor');occupied.add(a.x+','+a.y);enemy(a.enemyId);return {id:'task-'+i+'-'+j,enemyId:a.enemyId,x:a.x,y:a.y,...formalEnemyStats(d.stageBenchmark,a.enemyId)};})};});
+ invariant(fields(d,['sceneId','background','stageBenchmark','enemyId','target','timeout','kind','waves'])&&safeId(d.sceneId)&&safeId(d.enemyId)&&typeof d.background==='string'&&/^assets\/backgrounds\/\d{2}\/\d{2}-\d{2}\.webp$/.test(d.background)&&integer(d.target,1)&&Number.isFinite(d.timeout)&&d.timeout>0&&['regular','boss'].includes(d.kind)&&Array.isArray(d.waves)&&d.waves.length>0,'illegal encounter');
+ const waves=d.waves.map((w,i)=>{invariant(fields(w,['at','actors'])&&Number.isFinite(w.at)&&w.at>=0&&w.at<d.timeout&&(i===0||w.at>=d.waves[i-1].at)&&Array.isArray(w.actors)&&w.actors.length>0,'illegal wave');const occupied=new Set();return {at:w.at,early:false,actors:w.actors.map((a,j)=>{invariant(fields(a,['enemyId','x','y'])&&safeId(a.enemyId)&&Number.isFinite(a.x)&&Number.isFinite(a.y)&&a.x>=.1&&a.x<=.9&&a.y>=.1&&a.y<=formalParams.playerY-.1&&!occupied.has(a.x+','+a.y),'illegal actor');occupied.add(a.x+','+a.y);enemy(a.enemyId);return {id:'task-'+i+'-'+j,enemyId:a.enemyId,x:a.x,y:a.y,...formalEnemyStats(d.stageBenchmark,a.enemyId)};})};});
  const roster=waves.flatMap(w=>w.actors);invariant(roster.filter(a=>a.enemyId===d.enemyId).length>=d.target,'insufficient designated enemies');invariant(roster.filter(a=>enemy(a.enemyId).kind==='boss').length===(d.kind==='boss'?1:0),'wrong boss count');
  return {encounter:{kind:d.kind,timeout:d.timeout,waves},sceneId:d.sceneId,enemyId:d.enemyId,target:d.target,background:d.background,stageBenchmark:d.stageBenchmark};
 }
 function pointSite(p,npcMap,pointMap){
- if(p.npcId){const n=npcMap.get(p.npcId);invariant(n&&!p.trigger,'invalid NPC trigger');return {mapId:n.mapId,sceneId:null,npc:n};}
- const t=p.trigger;invariant(t&&typeof t.mapId==='string','point needs a fixed trigger');const map=getWorldMap(t.mapId);
+ if(Object.hasOwn(p,'npcId')){const n=npcMap.get(p.npcId);invariant(safeId(p.npcId)&&n&&!Object.hasOwn(p,'trigger'),'invalid NPC trigger');return {mapId:n.mapId,sceneId:null,npc:n};}
+ const t=p.trigger;invariant((fields(t,['mapId','sceneId'])&&safeId(t.sceneId)||fields(t,['mapId','pointId'])&&safeId(t.pointId))&&safeId(t.mapId),'point needs a fixed trigger');const map=getWorldMap(t.mapId);invariant(map.kind==='academy','task trigger requires academy map');
  if(t.sceneId){invariant(!t.pointId&&getScene({mapId:t.mapId,sceneId:t.sceneId}),'invalid scene trigger');return {mapId:t.mapId,sceneId:t.sceneId};}
- const point=pointMap.get(t.pointId);invariant(point&&point.mapId===map.id&&point.uses.some(u=>['investigate','item','narrative','battle','guidance'].includes(u)),'invalid fixed point trigger');return {mapId:t.mapId,sceneId:null,point};
+ const point=pointMap.get(t.pointId),legalUses=p.kind==='battle'?['battle']:p.kind==='narrative'?['narrative','investigate','guidance']:['investigate','item','guidance'];
+ invariant(point&&point.mapId===map.id&&point.uses.some(u=>legalUses.includes(u))&&new Movement(map).isLegal(point.x,point.y),'invalid fixed point trigger');return {mapId:t.mapId,sceneId:null,point};
 }
 export function validateTaskDefinitions(definitions=[],placements=[],{mode='formal',pointMap=new Map(),roster=null,storyCatalog=null}={}){
  invariant(['cdv','formal'].includes(mode)&&Array.isArray(definitions),'invalid task dataset');
- const npcMap=new Map(placements.map(n=>[n.id,n])),byTarget=new Set(definitions.map(t=>t.targetId)),byId=new Set(definitions.map(t=>t.id));
- const safeId=x=>typeof x==='string'&&x.trim().length>0&&x.length<=150&&!/[\u0000-\u001f]/.test(x)&&!['__proto__','constructor','prototype'].includes(x);
- invariant(placements.every(n=>safeId(n.id)&&typeof n.name==='string'&&n.name.trim()&&typeof n.dialogue==='string'&&typeof n.pointId==='string'),'invalid NPC identity');
+ const npcMap=new Map(placements.map(n=>[n.id,n])),byTarget=new Map(definitions.map(t=>[t.targetId,t])),byId=new Set(definitions.map(t=>t.id));
+ const locations=new Set();for(const n of placements)checked('NPC '+n.id,()=>{
+  invariant(safeId(n.id)&&nonblank(n.name)&&nonblank(n.dialogue)&&safeId(n.pointId)&&['male','female'].includes(n.gender)&&['up','down','left','right'].includes(n.direction)&&Array.isArray(n.actions)&&n.actions.length===0,'invalid NPC identity');
+  invariant(getWorldMap(n.mapId).kind==='academy'&&n.pointId.startsWith(n.mapId+':')&&!locations.has(n.pointId),'invalid or occupied NPC location');
+  const p=pointMap.get(n.pointId);invariant(p?.uses.includes('npc')&&p.mapId===n.mapId&&p.x===n.x&&p.y===n.y&&new Movement(getWorldMap(n.mapId)).isLegal(n.x,n.y),'NPC must use verified permanent point');locations.add(n.pointId);
+ });
  invariant(npcMap.size===placements.length&&byTarget.size===definitions.length&&byId.size===definitions.length,'duplicate definition');
- for(const t of definitions){const target=getAcquisitionTarget(t.targetId);invariant(safeId(t.id)&&npcMap.has(t.publisher)&&(!t.reportNpc||npcMap.has(t.reportNpc))&&integer(t.revision,1)&&Array.isArray(t.points)&&Array.isArray(t.objects)&&t.points.some(p=>p.kind!=='narrative'),'invalid task definition');const ids=new Set(t.points.map(p=>p.id));invariant(ids.size===t.points.length&&t.points.every(p=>safeId(p.id)&&Array.isArray(p.requires)),'duplicate points');
+ for(const t of definitions)checked('task '+t.id,()=>{const target=getAcquisitionTarget(t.targetId);invariant(fields(t,['id','targetId','revision','title','publisher','opening','points','objects'],['reportNpc'])&&safeId(t.id)&&nonblank(t.title)&&nonblank(t.opening)&&npcMap.has(t.publisher)&&(!Object.hasOwn(t,'reportNpc')||t.reportNpc===null||npcMap.has(t.reportNpc))&&integer(t.revision,1)&&Array.isArray(t.points)&&Array.isArray(t.objects)&&t.points.some(p=>p.kind!=='narrative'),'invalid task definition');const ids=new Set(t.points.map(p=>p.id));invariant(ids.size===t.points.length&&t.points.every(p=>safeId(p.id)&&uniqueIds(p.requires)),'duplicate points or dependencies');
+  if(mode==='formal'){
+   invariant(!taskBattleBounds(target)||t.points.some(p=>p.kind==='battle'),'positive target without battle requires explicit formal difficulty decision');
+   const prior=byTarget.get(target.abilityId+'-'+(target.stage-1));invariant(!prior||prior.points.length<t.points.length,'formal stages must strictly increase in length');
+  }
   const done=new Set();let moved=true;while(moved){moved=false;for(const p of t.points)if(!done.has(p.id)&&p.requires.every(x=>done.has(x))){done.add(p.id);moved=true;}}invariant(done.size===ids.size,'cyclic or missing point dependencies');
-  for(const p of t.points){const site=pointSite(p,npcMap,pointMap),academyId=getWorldMap(site.mapId).academy;invariant(['quiz','challenge','narrative','battle'].includes(p.kind)&&['exact','range','clue'].includes(p.guidance),'invalid point');
+  for(const p of t.points)checked('point '+p.id,()=>{invariant(fields(p,['id','kind','label','config','requires','guidance'],['npcId','trigger','clue'])&&nonblank(p.label)&&['quiz','challenge','narrative','battle'].includes(p.kind)&&['exact','range','clue'].includes(p.guidance),'invalid point');const site=pointSite(p,npcMap,pointMap),academyId=getWorldMap(site.mapId).academy;
    if(p.guidance==='clue')invariant(typeof p.clue==='string'&&p.clue.trim(),'clue-guided point requires authored clue');
    if(p.kind==='quiz')validateTaskQuizBank(p.config,academyId,{isolated:mode==='cdv'});
-   if(p.kind==='challenge'){invariant(p.config.academyId===academyId,'challenge academy mismatch');invariant(roster,'challenge catalogue required');resolveChallengeConfig({...p.config,roster});}
-   if(p.kind==='narrative'){narrativeFromData(p.config);invariant(p.config.sceneId.startsWith('bg-'+academyId+'-'),'narrative academy mismatch');invariant(storyCatalog,'narrative catalogue required');{invariant(storyCatalog.scenes.has(p.config.sceneId)&&Array.isArray(p.config.npcIds)&&p.config.npcIds.length===p.config.npcNames.length&&p.config.npcIds.every(id=>storyCatalog.characters.has(id)),'narrative catalogue reference missing');}}
+   if(p.kind==='challenge'){invariant(fields(p.config,['versionId','academyId','configId','revision','config'],['kind'])&&(!Object.hasOwn(p.config,'kind')||p.config.kind==='challenge')&&p.config.academyId===academyId,'challenge academy mismatch or invalid configuration wrapper');invariant(roster,'challenge catalogue required');resolveChallengeConfig({...p.config,roster});}
+   if(p.kind==='narrative'){narrativeFromData(p.config);invariant(p.config.sceneId.startsWith('bg-'+academyId+'-'),'narrative academy mismatch');invariant(storyCatalog,'narrative catalogue required');{invariant(storyCatalog.scenes.has(p.config.sceneId)&&(!site.sceneId||p.config.sceneId===site.sceneId)&&Array.isArray(p.config.npcIds)&&p.config.npcIds.length===p.config.npcNames.length&&p.config.npcIds.every(id=>storyCatalog.characters.has(id)),'narrative catalogue reference missing or scene mismatch');}}
    if(p.kind==='battle'){compileTaskEncounter(p.config,t.targetId);invariant(p.config.sceneId===(site.sceneId??site.mapId+':outdoor'),'battle scene trigger mismatch');invariant(p.config.background.startsWith('assets/backgrounds/'+academyId+'/'),'battle background academy mismatch');if(site.sceneId)invariant(getScene({mapId:site.mapId,sceneId:site.sceneId}).scenePath===p.config.background,'indoor battle background/scene mismatch');invariant(storyCatalog&&[...storyCatalog.scenes.values()].some(x=>x.path===p.config.background),'battle background missing');}
-  }
+  });
   invariant(new Set(t.objects.map(o=>o.id)).size===t.objects.length,'duplicate task objects');
-  for(const o of t.objects)invariant(safeId(o.id)&&integer(o.quantity,1)&&npcMap.has(o.pickupNpc)&&npcMap.has(o.deliveryNpc)&&Array.isArray(o.requires)&&Array.isArray(o.deliverRequires)&&o.requires.every(x=>ids.has(x))&&o.deliverRequires.every(x=>ids.has(x)),'invalid task object');
- }
+  for(const o of t.objects)checked('object '+o.id,()=>invariant(fields(o,['id','label','quantity','pickupNpc','deliveryNpc','requires','deliverRequires'])&&safeId(o.id)&&nonblank(o.label)&&integer(o.quantity,1)&&npcMap.has(o.pickupNpc)&&npcMap.has(o.deliveryNpc)&&uniqueIds(o.requires)&&uniqueIds(o.deliverRequires)&&o.requires.every(x=>ids.has(x))&&o.deliverRequires.every(x=>ids.has(x)),'invalid task object'));
+ });
  return true;
 }
 export function taskOverview(s,definitions=[],mode='formal'){scope(s,mode);const byTarget=new Map(definitions.map(t=>[t.targetId,t]));return ACQUISITION_TARGETS.map(target=>{const a=readAcquisitionStatus(s,target.id),def=byTarget.get(target.id),p=def?s.tasks[def.id]:null;return {...a,taskId:def?.id??null,contentConnected:!!def,status:a.completed?'completed':p?.accepted?'ongoing':a.status, ...(a.available&&def?{title:def.title,publisher:def.publisher}:{}),progress:p?{done:Object.values(p.points).filter(x=>x.status==='completed').length,total:Object.keys(p.points).length}:null};});}
 export function createTaskDomain(placements=[],{definitions=[],mode='formal',pointMap=new Map(),roster=null,storyCatalog=null}={}){
- validateTaskDefinitions(definitions,placements,{mode,pointMap,roster,storyCatalog});definitions=copy(definitions);const targetOf=targetResolver(definitions);
+ validateTaskDefinitions(definitions,placements,{mode,pointMap,roster,storyCatalog});definitions=deepFreeze(copy(definitions));placements=deepFreeze(copy(placements));const targetOf=targetResolver(definitions);
  const npcMap=new Map(placements.map(n=>[n.id,n]));
  function at(s,npcId){ensureFree(s);const n=npcMap.get(npcId),l=assertWorldLocation(s.location);invariant(n&&l.mapId===n.mapId&&l.sceneId===null&&Math.hypot(l.x-n.x,l.y-n.y)<=42+1e-6&&new Movement(getWorldMap(n.mapId))._clear(l,n),'not at required NPC');return n;}
  function accept(s,taskId,npcId){scope(s,mode);const d=targetOf(taskId);at(s,npcId);invariant(d.publisher===npcId&&readAcquisitionStatus(s,d.targetId).available&&!s.tasks[taskId],'task locked or already accepted');
@@ -147,8 +161,10 @@ export function createTaskDomain(placements=[],{definitions=[],mode='formal',poi
 }
 export async function loadTaskDomain({repoBase,assetBase,signal,fetchImpl=globalThis.fetch,definitions=[],npcs=[],mode='formal'}={}){
  const base=repoBase??new URL('../../',import.meta.url),json=async path=>{const r=await fetchImpl(new URL(path,base),{signal});invariant(r.ok,'missing catalogue '+path);return r.json();};
+ invariant(Array.isArray(npcs)&&npcs.every(n=>fields(n,['id','mapId','pointId','name','gender','direction','dialogue','actions'])),'NPC must cite permanent point ID only');
  const [roster,sceneData,npcData]=await Promise.all([json('src/interaction/catalogue.json'),json('assets/backgrounds/scene-index.json'),json('assets/characters/npc-index.json')]);
  const storyCatalog={scenes:new Map(sceneData.scenes.map(x=>[x.id,x])),characters:new Map(npcData.characters.map(x=>[x.id,x]))};
+ for(const n of npcs){const canonical=storyCatalog.characters.get(n.id);if(canonical)invariant(n.mapId==='academy-'+canonical.academyNumber&&n.name===canonical.name,'core NPC identity is inconsistent with catalogue');}
  const placements=[],pointMap=new Map(),mapIds=new Set([...npcs.map(n=>n.mapId),...definitions.flatMap(t=>t.points.flatMap(p=>p.trigger?.pointId?[p.trigger.mapId]:[]))]);
  for(const mapId of mapIds){const map=getWorldMap(mapId),r=await loadAcademyPoints(map,{repoBase,signal,fetchImpl});placements.push(...bindFixedNpcs(map,r,npcs.filter(n=>n.mapId===mapId)));for(const p of r.points)pointMap.set(p.id,p);}
  return createTaskDomain(placements,{definitions,mode,pointMap,roster,storyCatalog});}

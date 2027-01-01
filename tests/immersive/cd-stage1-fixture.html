@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CD第一階段隔離工程驗收</title>
+<link rel="stylesheet" href="../../web/development-center/studio.css">
+<link rel="stylesheet" href="../../web/development-center/main-city.css">
+<link rel="stylesheet" href="../../web/development-center/study.css">
+<link rel="stylesheet" href="../../web/development-center/panorama-workshop.css">
+<link rel="stylesheet" href="../../src/exploration/workshop.css">
+<link rel="stylesheet" href="../../src/exploration/activity-view.css">
+</head><body><div id="app"></div><script type="module">
+import {createFormalTaskWorkshop} from '../../src/exploration/workshop.mjs';
+import {createCDVInitialState} from '../../src/progression/economy.mjs';
+import {acquireFromCompletion,getAcquisitionTarget} from '../../src/progression/acquisition.mjs';
+import {openPlayerRepository,CDV_NAMESPACE} from '../../src/player-state/repository.mjs';
+import {getWorldMap,travelDestinations,assertWorldLocation} from '../../src/exploration/world.mjs';
+import {makeLocation,AXES,RESOURCE_KEYS,copy} from '../../src/player-state/model.mjs';
+import {CDV_TASKS,CDV_NPCS} from '../../src/tasks/sample.mjs';
+import {loadTaskDomain} from '../../src/tasks/domain.mjs';
+// Legitimate synthetic *pre-existing* ownership receipts for two I-stage
+// production skills. This is not formal author content or a live forced result.
+const point=CDV_TASKS[0].points.find(p=>p.kind==='challenge');
+const extras=['20N-1','21N-1'].map(targetId=>({id:'cd-stage1-owned-'+targetId,targetId,revision:1,title:getAcquisitionTarget(targetId).name+'（隔離既得）',publisher:point.npcId,opening:'隔離測試初始持有。',points:[{...copy(point),requires:[]}],objects:[]}));
+const definitions=[...CDV_TASKS,...extras],params=new URLSearchParams(location.search);
+const city=getWorldMap('radial'),door=params.get('door'),gate=city.doors.find(d=>d.id===door);
+const start=gate?makeLocation('radial',gate.x,gate.y,'down','city-hall-'+door):travelDestinations().find(x=>x.mapId==='radial').entrance;assertWorldLocation(start);
+const state=createCDVInitialState(Date.now(),{representative:false,location:start});
+for(const a of AXES)state.abilities[a]=40;
+for(const d of extras){const points=Object.fromEntries(d.points.map(p=>[p.id,{kind:p.kind,status:'completed'}]));state.tasks[d.id]={targetId:d.targetId,definitionRevision:d.revision,accepted:true,completed:false,reported:false,points,items:{}};const receipt={taskId:d.id,targetId:d.targetId,completedPointIds:Object.keys(points)};acquireFromCompletion(state,d.targetId,{completionReceipt:receipt});state.tasks[d.id].completed=true;state.tasks[d.id].completionReceipt=receipt;}
+for(const k of RESOURCE_KEYS)state.resources[k]=k==='gold'?250000:4000;
+let service,frame,handle,repository;
+const namespace=CDV_NAMESPACE+'.session.'+crypto.randomUUID(),base=new URL('../../',location.href);
+handle=await createFormalTaskWorkshop({container:document.querySelector('#app'),repoBase:base,assetBase:base,immersive:true,session:{initialState:state,loadTaskDomain:options=>loadTaskDomain({...options,definitions,npcs:CDV_NPCS,mode:'cdv'}),openRepository:opts=>openPlayerRepository({...opts,namespace,initialState:state}),onReady:ctx=>({service,frame,repository}=ctx),dispose:()=>new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase(namespace);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('CD fixture repository remained open'));})}});
+window.cdStage={state:()=>service.getSnapshot().state,stats:()=>handle.getStats(),frameState:()=>frame.getState(),normalClose:()=>frame.closePanel({reason:'user'}),trySwitch:()=>frame.openPanel('audio'),canLeave:()=>handle.canLeave(),dispose:()=>handle.dispose()};
+</script></body></html>

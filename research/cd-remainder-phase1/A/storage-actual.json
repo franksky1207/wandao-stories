@@ -1,0 +1,194 @@
+{
+  "browser": "151.0.7922.34",
+  "scope": "Chromium isolated CDV IndexedDB real separate pages, no public deployment or user save",
+  "errors": [],
+  "http": [],
+  "cases": [
+    {
+      "case": "commit-abort/lost-response/replay/guard",
+      "failureBeforeAndAfterPut": true,
+      "lostReceipt": true,
+      "duplicate": true,
+      "pendingId": "ff00e7fd-f130-4d43-87cd-6bfa41a1c64b",
+      "first": {
+        "id": "c6ee616a-a2b0-4c64-a544-6845bedb05cf",
+        "baseId": "weapon-dmg-1",
+        "kind": "weapon",
+        "tier": 1,
+        "main": "dmg",
+        "lines": [
+          {
+            "lineId": "38308e07-0ffc-44f5-b409-c2755a9a6edb",
+            "id": "dmg",
+            "main": true,
+            "value": 0.09292617926406867
+          },
+          {
+            "lineId": "17a08915-66c7-4347-8561-9dfc1d78e9ed",
+            "id": "critd",
+            "main": false,
+            "value": 0.07605468593856489
+          }
+        ],
+        "locked": false,
+        "createdAt": 1800000000000,
+        "revision": 0
+      },
+      "cost": {
+        "岩芯鋼": 300,
+        "韌藤絲": 400,
+        "隕晶砂": 400
+      },
+      "balances": {
+        "gold": 10000,
+        "岩芯鋼": 9700,
+        "韌藤絲": 9600,
+        "隕晶砂": 9600,
+        "幻獸鱗": 10000,
+        "護苔絮": 10000,
+        "耐蝕鹽": 10000,
+        "偏光片": 10000,
+        "定彩粉": 10000,
+        "承紋坯": 10000,
+        "定相砂": 10000,
+        "映靈露": 10000
+      }
+    },
+    {
+      "case": "actual close/reopen same-owner craft default + paid wash",
+      "inventory": [
+        "c6ee616a-a2b0-4c64-a544-6845bedb05cf"
+      ],
+      "pendingNeverRenderedOnBoot": true,
+      "balances": {
+        "gold": 10000,
+        "岩芯鋼": 9700,
+        "韌藤絲": 9600,
+        "隕晶砂": 9600,
+        "幻獸鱗": 10000,
+        "護苔絮": 10000,
+        "耐蝕鹽": 10000,
+        "偏光片": 10000,
+        "定彩粉": 10000,
+        "承紋坯": 10000,
+        "定相砂": 9985,
+        "映靈露": 9980
+      },
+      "original": {
+        "id": "c6ee616a-a2b0-4c64-a544-6845bedb05cf",
+        "baseId": "weapon-dmg-1",
+        "kind": "weapon",
+        "tier": 1,
+        "main": "dmg",
+        "lines": [
+          {
+            "lineId": "38308e07-0ffc-44f5-b409-c2755a9a6edb",
+            "id": "dmg",
+            "main": true,
+            "value": 0.09292617926406867
+          },
+          {
+            "lineId": "17a08915-66c7-4347-8561-9dfc1d78e9ed",
+            "id": "critd",
+            "main": false,
+            "value": 0.07605468593856489
+          }
+        ],
+        "locked": false,
+        "createdAt": 1800000000000,
+        "revision": 0
+      },
+      "washId": "aa9e65cd-450d-4412-8470-ce63f386ce55"
+    },
+    {
+      "case": "actual second-tab takeover",
+      "fence": 3,
+      "originalPreserved": true,
+      "washChargedOnce": true,
+      "balances": {
+        "gold": 10000,
+        "岩芯鋼": 9700,
+        "韌藤絲": 9600,
+        "隕晶砂": 9600,
+        "幻獸鱗": 10000,
+        "護苔絮": 10000,
+        "耐蝕鹽": 10000,
+        "偏光片": 10000,
+        "定彩粉": 10000,
+        "承紋坯": 10000,
+        "定相砂": 9985,
+        "映靈露": 9980
+      }
+    },
+    {
+      "case": "stale first-tab candidate rejected",
+      "passed": true
+    },
+    {
+      "case": "rapid click/location race/failed and lost selections/wash B/batch salvage",
+      "raced": true,
+      "zeroLocationDrift": true,
+      "craftChosen": "9051a716-b5c3-44e4-b813-96b5a45f77e2",
+      "washedRevision": 1,
+      "original": {
+        "id": "c6ee616a-a2b0-4c64-a544-6845bedb05cf",
+        "baseId": "weapon-dmg-1",
+        "kind": "weapon",
+        "tier": 1,
+        "main": "dmg",
+        "lines": [
+          {
+            "lineId": "38308e07-0ffc-44f5-b409-c2755a9a6edb",
+            "id": "dmg",
+            "main": true,
+            "value": 0.10032183059000083
+          },
+          {
+            "lineId": "17a08915-66c7-4347-8561-9dfc1d78e9ed",
+            "id": "critd",
+            "main": false,
+            "value": 0.07839020805880365
+          }
+        ],
+        "locked": false,
+        "createdAt": 1800000000000,
+        "revision": 1
+      },
+      "remaining": {
+        "gold": 10000,
+        "岩芯鋼": 9560,
+        "韌藤絲": 9360,
+        "隕晶砂": 9360,
+        "幻獸鱗": 10000,
+        "護苔絮": 10000,
+        "耐蝕鹽": 10000,
+        "偏光片": 10000,
+        "定彩粉": 10000,
+        "承紋坯": 10000,
+        "定相砂": 9977.5,
+        "映靈露": 9970
+      }
+    },
+    {
+      "case": "actual page-close wash fallback",
+      "originalPreserved": true,
+      "paidResourcesPreserved": true
+    },
+    {
+      "case": "pending export/import fallback",
+      "preservedIdentity": true,
+      "receiptPreserved": true,
+      "paidResourcesPreserved": true
+    },
+    {
+      "case": "short-background retention / 72h forced interrupted craft and wash",
+      "method": "injected clock and synthetic visibility in real Chromium IDB",
+      "shortStillPending": true,
+      "shortProduction": 160,
+      "longProduction": 0,
+      "craftFallbackFirst": true,
+      "washFallbackOriginal": true,
+      "postAcknowledgeUnblocked": true
+    }
+  ]
+}

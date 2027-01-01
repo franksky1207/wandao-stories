@@ -1,0 +1,689 @@
+{
+  "phase": "D03 author input-only fixture, no formal content or publication",
+  "checks": [
+    {
+      "label": "01-author-start",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1599,
+        "y": 1846,
+        "direction": "up"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {}
+    },
+    {
+      "label": "02-before-autoaccept",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {}
+    },
+    {
+      "label": "03-accepted",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "available"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      }
+    },
+    {
+      "label": "04-quiz-failed-free",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "entered"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      }
+    },
+    {
+      "label": "05-narrative-author",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 98,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      }
+    },
+    {
+      "label": "06-new-external-board-success",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1696,
+        "y": 1856,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 1,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      }
+    },
+    {
+      "label": "07-legal-skill-acquisition",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 1,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 0,
+              "delivered": 1
+            }
+          },
+          "completed": true,
+          "reported": true,
+          "completionReceipt": {
+            "taskId": "cdv-task-01A-1",
+            "targetId": "01A-1",
+            "completedPointIds": [
+              "q",
+              "n",
+              "c"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "08-persisted",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 1,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 0,
+              "delivered": 1
+            }
+          },
+          "completed": true,
+          "reported": true,
+          "completionReceipt": {
+            "taskId": "cdv-task-01A-1",
+            "targetId": "01A-1",
+            "completedPointIds": [
+              "q",
+              "n",
+              "c"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "09-after-reload-844x390",
+      "geom": {
+        "viewport": [
+          844,
+          390
+        ],
+        "doc": [
+          844,
+          390
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 1,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 0,
+              "delivered": 1
+            }
+          },
+          "completed": true,
+          "reported": true,
+          "completionReceipt": {
+            "taskId": "cdv-task-01A-1",
+            "targetId": "01A-1",
+            "completedPointIds": [
+              "q",
+              "n",
+              "c"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "09-after-reload-1280x900",
+      "geom": {
+        "viewport": [
+          1280,
+          900
+        ],
+        "doc": [
+          1280,
+          900
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 1,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 0,
+              "delivered": 1
+            }
+          },
+          "completed": true,
+          "reported": true,
+          "completionReceipt": {
+            "taskId": "cdv-task-01A-1",
+            "targetId": "01A-1",
+            "completedPointIds": [
+              "q",
+              "n",
+              "c"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "authorDryRun": {
+    "mode": "cdv",
+    "bundleSha256": "496fe0365203c63c1caeaf0b50f680689ad790dc782edfdbce4f5a72b7d18416",
+    "domainStructure": "valid",
+    "definedTargets": 3,
+    "fixedNpcs": 3,
+    "exactAuthorSites": 3,
+    "quizBanks": 1,
+    "challengeConfigs": 1,
+    "challengeVersions": 1,
+    "acquisition": {
+      "routes": 120,
+      "targets": 480,
+      "routeKinds": {
+        "combat": 64,
+        "production": 16,
+        "fragment": 40
+      },
+      "dependencyEdges": 440,
+      "acyclic": true,
+      "topologicalLayers": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "forbidden": 112,
+      "positive": 368,
+      "exactBoundaryOpen": 480,
+      "individualMissingDenied": 884
+    },
+    "connectedProjection": 3,
+    "summary": [
+      {
+        "taskId": "cdv-task-01A-1",
+        "targetId": "01A-1",
+        "revision": 1,
+        "points": 3,
+        "kinds": {
+          "challenge": 1,
+          "narrative": 1,
+          "quiz": 1
+        },
+        "hosts": [
+          "academy-01",
+          "academy-02"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-astro-guide",
+          "cdv-npc-math-guide"
+        ],
+        "ownershipRequirements": []
+      },
+      {
+        "taskId": "cdv-task-01D-1",
+        "targetId": "01D-1",
+        "revision": 1,
+        "points": 1,
+        "kinds": {
+          "battle": 1
+        },
+        "hosts": [
+          "academy-01"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-math-contact"
+        ],
+        "ownershipRequirements": []
+      },
+      {
+        "taskId": "cdv-task-02D-1",
+        "targetId": "02D-1",
+        "revision": 1,
+        "points": 1,
+        "kinds": {
+          "battle": 1
+        },
+        "hosts": [
+          "academy-01",
+          "academy-02"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-astro-guide",
+          "cdv-npc-math-contact"
+        ],
+        "ownershipRequirements": []
+      }
+    ],
+    "warnings": [
+      {
+        "task": "cdv-task-01A-1",
+        "kind": "reference-length-review",
+        "actual": 3,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-01D-1",
+        "kind": "reference-length-review",
+        "actual": 1,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-01D-1",
+        "kind": "narrative-motivation-review",
+        "reason": "免費開場／回報可含劇情；不能只憑N數量判斷"
+      },
+      {
+        "task": "cdv-task-02D-1",
+        "kind": "reference-length-review",
+        "actual": 1,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-02D-1",
+        "kind": "narrative-motivation-review",
+        "reason": "免費開場／回報可含劇情；不能只憑N數量判斷"
+      }
+    ],
+    "blockers": [],
+    "delta": null,
+    "structureOnly": true,
+    "gameplayWitness": "required independently; no claim of solved, equivalent difficulty, factually reviewed, or publication-ready content",
+    "authorCandidate": false,
+    "publicationAuthorized": false
+  },
+  "browser": "151.0.7922.34",
+  "namespace": "wandao.player.cdv.test.v1.session.85592e40-66ec-4917-8acc-9acb413ca7d5",
+  "success": true
+}
