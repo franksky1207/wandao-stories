@@ -1,0 +1,402 @@
+{
+  "source": "6adb20b516a11bae20dd6d296743b827e4399fd7",
+  "publicRoot": "https://franksky1207.github.io/wandao-stories/test/",
+  "keys": [
+    {
+      "path": "release-info.json",
+      "status": 200,
+      "sha256": "ffbbea985bf4536d9b7942f561ccfa93434b15dd112977a60ad0aa91a938e142",
+      "expectedSha256": "ffbbea985bf4536d9b7942f561ccfa93434b15dd112977a60ad0aa91a938e142",
+      "pass": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256": "580d9c7d57a5a7440de84e1dbef745d14a369dc96a7dbc0926fd127616e7a8a0",
+      "expectedSha256": "580d9c7d57a5a7440de84e1dbef745d14a369dc96a7dbc0926fd127616e7a8a0",
+      "pass": true
+    },
+    {
+      "path": "web/development-center/index.html",
+      "status": 200,
+      "sha256": "9e4d8570de6849ec743d218eb5cb0cb3f358ebb62291a57c52cd26b64cfa19f3",
+      "expectedSha256": "9e4d8570de6849ec743d218eb5cb0cb3f358ebb62291a57c52cd26b64cfa19f3",
+      "pass": true
+    },
+    {
+      "path": "web/development-center/app.mjs",
+      "status": 200,
+      "sha256": "5d50241122ac182b9ec544c70d12de219075e2bb8acdcb210735848eda991457",
+      "expectedSha256": "5d50241122ac182b9ec544c70d12de219075e2bb8acdcb210735848eda991457",
+      "pass": true
+    },
+    {
+      "path": "web/development-center/ab01-a.mjs",
+      "status": 200,
+      "sha256": "f4430af7e996d702d0cf15693ebebe158ebd9da47b54c4a9f512bd5fa3b97e4e",
+      "expectedSha256": "f4430af7e996d702d0cf15693ebebe158ebd9da47b54c4a9f512bd5fa3b97e4e",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points.mjs",
+      "status": 200,
+      "sha256": "9b510d4aaedb78e6ebd6a714fc88cb3b8370b288ae7e2f53c9c154082267f097",
+      "expectedSha256": "9b510d4aaedb78e6ebd6a714fc88cb3b8370b288ae7e2f53c9c154082267f097",
+      "pass": true
+    },
+    {
+      "path": "src/academies/maps.mjs",
+      "status": 200,
+      "sha256": "22b922072b90b0eaf10d46065f3b3e26ed178c16fe0f2fa6cee6cd41b88eacc6",
+      "expectedSha256": "22b922072b90b0eaf10d46065f3b3e26ed178c16fe0f2fa6cee6cd41b88eacc6",
+      "pass": true
+    },
+    {
+      "path": "src/main-city/prototype.mjs",
+      "status": 200,
+      "sha256": "303b03d7115a86d18c57f4a99cda47203990960b20884deaf522231085346ed2",
+      "expectedSha256": "303b03d7115a86d18c57f4a99cda47203990960b20884deaf522231085346ed2",
+      "pass": true
+    },
+    {
+      "path": "src/main-city/movement.mjs",
+      "status": 200,
+      "sha256": "a1bf64f091025db8de5672b32b8333b35c35257d184dfa1b02b08aa77b9c7332",
+      "expectedSha256": "a1bf64f091025db8de5672b32b8333b35c35257d184dfa1b02b08aa77b9c7332",
+      "pass": true
+    },
+    {
+      "path": "src/shared/ab-contract.mjs",
+      "status": 200,
+      "sha256": "82ff97f7c8abc4d214d884aa14375de584e0b4b61d28352e384fa0f520d19e9a",
+      "expectedSha256": "82ff97f7c8abc4d214d884aa14375de584e0b4b61d28352e384fa0f520d19e9a",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/01.json",
+      "status": 200,
+      "sha256": "0dafc445cc1d47f283f0ff6eacb009c2c238d9950e853b8e3359e14e1c8700f8",
+      "expectedSha256": "0dafc445cc1d47f283f0ff6eacb009c2c238d9950e853b8e3359e14e1c8700f8",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/02.json",
+      "status": 200,
+      "sha256": "ec7bef0c3a282cd4d289984d812104d7258a4c4fb950f10698b7a692e21647e0",
+      "expectedSha256": "ec7bef0c3a282cd4d289984d812104d7258a4c4fb950f10698b7a692e21647e0",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/03.json",
+      "status": 200,
+      "sha256": "2316cfa7fba7592ab9f6e49060348f20499ee12a1f951e998bba8fcb806d1b13",
+      "expectedSha256": "2316cfa7fba7592ab9f6e49060348f20499ee12a1f951e998bba8fcb806d1b13",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/04.json",
+      "status": 200,
+      "sha256": "074e6dbc5b9295872f9f807f50b3a48e78e4414074b1c40879db11e5539e2f5d",
+      "expectedSha256": "074e6dbc5b9295872f9f807f50b3a48e78e4414074b1c40879db11e5539e2f5d",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/05.json",
+      "status": 200,
+      "sha256": "b4530f8c3aff6f5b1decc564cbb9e97f15c0ffb81c867c75acfbc7be685ddfef",
+      "expectedSha256": "b4530f8c3aff6f5b1decc564cbb9e97f15c0ffb81c867c75acfbc7be685ddfef",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/06.json",
+      "status": 200,
+      "sha256": "c4280c33e942ea0d792bff6ad368b7828c7bca254e3881b6441cc22c6395564f",
+      "expectedSha256": "c4280c33e942ea0d792bff6ad368b7828c7bca254e3881b6441cc22c6395564f",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/07.json",
+      "status": 200,
+      "sha256": "29530006ccbd675979aadeeee937145b57a73faf1d474151ac0802bb76b75398",
+      "expectedSha256": "29530006ccbd675979aadeeee937145b57a73faf1d474151ac0802bb76b75398",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/08.json",
+      "status": 200,
+      "sha256": "5458f28bfeb059d88289801c81bebe2f478dc32c61001e2358680897937aaff3",
+      "expectedSha256": "5458f28bfeb059d88289801c81bebe2f478dc32c61001e2358680897937aaff3",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/09.json",
+      "status": 200,
+      "sha256": "c03f676b8bac6dbdce8a0ef9e7e9a35b19ab53662096a02467771fce46e13627",
+      "expectedSha256": "c03f676b8bac6dbdce8a0ef9e7e9a35b19ab53662096a02467771fce46e13627",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/10.json",
+      "status": 200,
+      "sha256": "f33f5b0a8525df30f5f501b4442beda60ce292cac620028835dfcbcf1577d883",
+      "expectedSha256": "f33f5b0a8525df30f5f501b4442beda60ce292cac620028835dfcbcf1577d883",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/11.json",
+      "status": 200,
+      "sha256": "52503a35d050950b608ae7604884bef71438df7af53834659da1d60875f7c797",
+      "expectedSha256": "52503a35d050950b608ae7604884bef71438df7af53834659da1d60875f7c797",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/12.json",
+      "status": 200,
+      "sha256": "79f2dbc7164c147990d3fb4c9ce8b256be69a3da1a725a83c97b0c884722167f",
+      "expectedSha256": "79f2dbc7164c147990d3fb4c9ce8b256be69a3da1a725a83c97b0c884722167f",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/13.json",
+      "status": 200,
+      "sha256": "d6b593bd5367f0b0e38ab8e4a307a21f190b585da646373d66a76d52f760916f",
+      "expectedSha256": "d6b593bd5367f0b0e38ab8e4a307a21f190b585da646373d66a76d52f760916f",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/14.json",
+      "status": 200,
+      "sha256": "c52b06ef34054cf37e88791b0ce8c39ad91bbb136324eca27ff4c48cd5fbd5fa",
+      "expectedSha256": "c52b06ef34054cf37e88791b0ce8c39ad91bbb136324eca27ff4c48cd5fbd5fa",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/15.json",
+      "status": 200,
+      "sha256": "642ac881a1e824424cadc351964b4aa2fd34bb6b2c8ded0d9eb45f80feef1a84",
+      "expectedSha256": "642ac881a1e824424cadc351964b4aa2fd34bb6b2c8ded0d9eb45f80feef1a84",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/16.json",
+      "status": 200,
+      "sha256": "b601407e95cf1887063c2baac457dbbf98d7cd0cada81ad1d94969416d73cc45",
+      "expectedSha256": "b601407e95cf1887063c2baac457dbbf98d7cd0cada81ad1d94969416d73cc45",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/17.json",
+      "status": 200,
+      "sha256": "657b59620c83cf855f2a773b70b402d3ff3f51402683a1293ffde8a297e0910c",
+      "expectedSha256": "657b59620c83cf855f2a773b70b402d3ff3f51402683a1293ffde8a297e0910c",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/18.json",
+      "status": 200,
+      "sha256": "8f62a7607e5162feeb522f489e5743e4593f578e662feaf81ab7855ff558aa81",
+      "expectedSha256": "8f62a7607e5162feeb522f489e5743e4593f578e662feaf81ab7855ff558aa81",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/19.json",
+      "status": 200,
+      "sha256": "5f0546d2c3d4991f110d6e3e87e6e767832533e63db105faa52c93511f0d1f82",
+      "expectedSha256": "5f0546d2c3d4991f110d6e3e87e6e767832533e63db105faa52c93511f0d1f82",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/20.json",
+      "status": 200,
+      "sha256": "8bb5163def84f31e8bd9bd7b9b94933ab4cf2ea09c7a0e6ba715b2b377f81d43",
+      "expectedSha256": "8bb5163def84f31e8bd9bd7b9b94933ab4cf2ea09c7a0e6ba715b2b377f81d43",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/21.json",
+      "status": 200,
+      "sha256": "7c1145e4dd42f14ead8a3ce5ec308a793776dbd0dfc2459509722f57a43e5959",
+      "expectedSha256": "7c1145e4dd42f14ead8a3ce5ec308a793776dbd0dfc2459509722f57a43e5959",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/22.json",
+      "status": 200,
+      "sha256": "3c868aefc60a050486ebc333ac63f08a43ff76c18aaffee0016564b87b1e4d17",
+      "expectedSha256": "3c868aefc60a050486ebc333ac63f08a43ff76c18aaffee0016564b87b1e4d17",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/23.json",
+      "status": 200,
+      "sha256": "2f5ac8bc9e540c88e3000295d4f3e8a786c7f9fd4d130b9d02be133c962c356f",
+      "expectedSha256": "2f5ac8bc9e540c88e3000295d4f3e8a786c7f9fd4d130b9d02be133c962c356f",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/24.json",
+      "status": 200,
+      "sha256": "2455469070b42517f6b0f78901ed4dad511bfd593f4bbe54f95eef6327dcf604",
+      "expectedSha256": "2455469070b42517f6b0f78901ed4dad511bfd593f4bbe54f95eef6327dcf604",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/25.json",
+      "status": 200,
+      "sha256": "1035f855ed468ba62c046081101a571774e99047db4fd303af7df59851acd433",
+      "expectedSha256": "1035f855ed468ba62c046081101a571774e99047db4fd303af7df59851acd433",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/26.json",
+      "status": 200,
+      "sha256": "e12149f85911c79580ea7696fd56d68d537640226802492eca4faf79d6b0def2",
+      "expectedSha256": "e12149f85911c79580ea7696fd56d68d537640226802492eca4faf79d6b0def2",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/27.json",
+      "status": 200,
+      "sha256": "64dfdccd363e2080c7bbfdb6da7d8b912dbb78fa1da2831d131540db555d61e9",
+      "expectedSha256": "64dfdccd363e2080c7bbfdb6da7d8b912dbb78fa1da2831d131540db555d61e9",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/28.json",
+      "status": 200,
+      "sha256": "bb458144f2e8b6a526925ce537c7e34703b3ded5f454cc83498da49b65e79bba",
+      "expectedSha256": "bb458144f2e8b6a526925ce537c7e34703b3ded5f454cc83498da49b65e79bba",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/29.json",
+      "status": 200,
+      "sha256": "389740e3e76202e6ade8e4105632bb98fb3e5b6d952dedc538092c99d18d86b8",
+      "expectedSha256": "389740e3e76202e6ade8e4105632bb98fb3e5b6d952dedc538092c99d18d86b8",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/30.json",
+      "status": 200,
+      "sha256": "8d347a77b2116aa8eda732adf1cb6fa9357ba30cebbe6840d872d4474ba715b5",
+      "expectedSha256": "8d347a77b2116aa8eda732adf1cb6fa9357ba30cebbe6840d872d4474ba715b5",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/31.json",
+      "status": 200,
+      "sha256": "7f068bdda2803136b668157984ee0d6d52cf5f742175df4322db23988967140a",
+      "expectedSha256": "7f068bdda2803136b668157984ee0d6d52cf5f742175df4322db23988967140a",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/32.json",
+      "status": 200,
+      "sha256": "adc226e30a7a4d8234201f5f901fdd92fa94116a06e42c8f9c0977904c081c64",
+      "expectedSha256": "adc226e30a7a4d8234201f5f901fdd92fa94116a06e42c8f9c0977904c081c64",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/33.json",
+      "status": 200,
+      "sha256": "3997f98769809b2c36168c2fb2eacff803bc74770069eda4f061a600408d1979",
+      "expectedSha256": "3997f98769809b2c36168c2fb2eacff803bc74770069eda4f061a600408d1979",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/34.json",
+      "status": 200,
+      "sha256": "945c1352a0b2fc59724d7ca868c811e521966205e2c7548d1a86acff3d7d2f0b",
+      "expectedSha256": "945c1352a0b2fc59724d7ca868c811e521966205e2c7548d1a86acff3d7d2f0b",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/35.json",
+      "status": 200,
+      "sha256": "f4c0f603fe3a58b378a0c926aa510e8fee17f85df751b892674a31705dd9f6c0",
+      "expectedSha256": "f4c0f603fe3a58b378a0c926aa510e8fee17f85df751b892674a31705dd9f6c0",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/36.json",
+      "status": 200,
+      "sha256": "04f59c248541a9d47148fe5f21c76f19df64ff84e57abffc7c0ac76b64d05175",
+      "expectedSha256": "04f59c248541a9d47148fe5f21c76f19df64ff84e57abffc7c0ac76b64d05175",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/37.json",
+      "status": 200,
+      "sha256": "b80647e841069372aacd8318dbb8e649b0ac3908db0ed8f5b1ac78792b7034ee",
+      "expectedSha256": "b80647e841069372aacd8318dbb8e649b0ac3908db0ed8f5b1ac78792b7034ee",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/38.json",
+      "status": 200,
+      "sha256": "269f0ab0e8e5c977e604fcdf6b38e8701c3b7976f8d067f69153f3dc4dbacb15",
+      "expectedSha256": "269f0ab0e8e5c977e604fcdf6b38e8701c3b7976f8d067f69153f3dc4dbacb15",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/39.json",
+      "status": 200,
+      "sha256": "e780f9f217acb948dad5d2c29e070fcc686c480d4878d2edbf878dff3b4fbfb1",
+      "expectedSha256": "e780f9f217acb948dad5d2c29e070fcc686c480d4878d2edbf878dff3b4fbfb1",
+      "pass": true
+    },
+    {
+      "path": "src/academies/points/40.json",
+      "status": 200,
+      "sha256": "a7471aa85e016254549dea67da960b6c8ec2fc6ab7c8d592bd0b098b697af6b7",
+      "expectedSha256": "a7471aa85e016254549dea67da960b6c8ec2fc6ab7c8d592bd0b098b697af6b7",
+      "pass": true
+    },
+    {
+      "path": "web/development-center/ab01-b.mjs",
+      "status": 404,
+      "retired": true,
+      "pass": true
+    },
+    {
+      "path": "src/player-state/activities.mjs",
+      "status": 404,
+      "retired": true,
+      "pass": true
+    },
+    {
+      "path": "src/player-state/model.mjs",
+      "status": 404,
+      "retired": true,
+      "pass": true
+    },
+    {
+      "path": "src/player-state/repository.mjs",
+      "status": 404,
+      "retired": true,
+      "pass": true
+    },
+    {
+      "path": "src/player-state/time.mjs",
+      "status": 404,
+      "retired": true,
+      "pass": true
+    },
+    {
+      "path": "src/player-state/service.mjs",
+      "status": 404,
+      "retired": true,
+      "pass": true
+    },
+    {
+      "path": "tests/ab01/foundation.mjs",
+      "status": 404,
+      "retired": true,
+      "pass": true
+    }
+  ],
+  "matched": 50,
+  "retired404": 7,
+  "expectedKeys": 50,
+  "expectedRetired": 7
+}

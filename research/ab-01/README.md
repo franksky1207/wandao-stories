@@ -113,3 +113,10 @@ CHROMIUM=/path/to/chromium AB01_URL=http://127.0.0.1:8871/web/development-center
 - 公開release-info顯示正確來源及1,710／1,527；[51個公開HTTP及逐檔位元組核對](public-http.json)均200／一致，含全部40定位點資料。從完整公開建置在本地三視口實際操作新入口、扣額、回城成功。
 - 初版公開Cloud Chromium實際操作：01:p47原坐標抵達誤差0、切09醫學顯示43 NPC／46所有點；B隔離問答開始→完成→讀回，故事100→99、研習100不動、ab-quiz:completed，然後返回原主城正常；既有研習、任務玩法、13競賽入口實際載入。直連開發容器Chromium遇外網連線問題，已以公開Cloud Chromium直接操作確認；實體iOS/Safari仍未測。
 - 初版A與B同時發布；B公開入口其後依使用者裁決退役，歷史讀回資料保留。
+
+## 補修統一公開發布與實際讀回
+
+- 乾淨遠端main來源 `6adb20b516a11bae20dd6d296743b827e4399fd7`，gh-pages `74a99065d788889346bf2adc35cfbc2071fda2eb`；既有CONTEST建置流程。遠端發布Git樹與正式建置1007/1007 blob完全一致（45個新增／更新、5個退役檔案刪除）。Pages run 53083712479：build、deploy、report-build-status全部success；本次僅統一部署一次，後續本文件與讀回證據純文件提交不重新部署。
+- 公開HTTP 50/50關鍵檔（含全部40院點位）均200且內容與建置逐位元組一致；7/7退役或本機專用路徑均404（舊發布實際刪除4個未接正式的player-state模組及舊B介面，另核對本機harness與service未發布）。詳[本次公開讀回](public-http-recheck.json)。正式核心仍全留main。
+- 公開實際Cloud Chromium：確認版本6adb20b、31院48/56，新增p56原座標（1084,976）實走0.4s、誤差0；40院53/61；舊#foundation回首頁且10卡片、B元素0，返回原主城萬道廣場、再進A正常。三視口完整正式建置本機定點回歸皆通過（[整合證據](integration-recheck.json)）。
+- [A定位點公開檢視](https://franksky1207.github.io/wandao-stories/test/?v=6adb20b#locations)。待ChatGPT最終外部複核及使用者正式結案；不得啟動AB-02／AB-03、C/D或正式NPC及任務工程。

@@ -18,7 +18,7 @@
 
 - [A探索世界設計](關卡設計再思考.md#world-locations)：40院每院至少32合法NPC定位點、全部40～50參考，固定ID及佔用狀態；[全校地圖直達](關卡設計再思考.md#world-travel)自開局自由前往、無費用或冷卻額度、不用回出口，目的院固定入口，院內行走與活動守門保留；場景進出及原探索位置返回共用。[固定NPC](關卡設計再思考.md#fixed-npcs)開局存在、永久位置、無碰撞，多任務追蹤優先；正式內容及NPC配置／美術依實際需求，不量產。
 - [B全域系統設計](關卡設計再思考.md#global-systems)：純前端本機、單一正式存檔、自動存檔與匯入匯出／重開、固定資料與變動資料分離、版本遷移及本機備份。AB-01B經真實Chromium IndexedDB實證已採用，正式活動尚未接線；[共同時間](關卡設計再思考.md#realtime-authority)依裝置時間與單調計時核對，UTC+8 05:00、12小時生產上限與72小時休眠、異常不懲罰不重發；原子交易、活動結果鎖定／恢復及單分頁寫入與接管。
-- A/B現行唯讀盤點與相依、施工批次、驗收及發布節點見[開發計畫AB前置](docs/15-開發計畫與進度.md#ab-preflight)及[盤點證據](research/new-design-ab-preflight/README.md)。[AB-01實際成果](research/ab-01/README.md)：40院2,121定位點／1,936 NPC合法點、精確實走全通過；正式本機IndexedDB、單寫入／時間及原子交易底座與隔離檢視完成，並非所有正式玩家活動已接線。AB-01底座授權不啟動舊第11批、主城5或新版C養成經濟、D任務引擎。
+- A/B現行唯讀盤點與相依、施工批次、驗收及發布節點見[開發計畫AB前置](docs/15-開發計畫與進度.md#ab-preflight)及[盤點證據](research/new-design-ab-preflight/README.md)。[AB-01實際成果](research/ab-01/README.md)：40院2,121定位點／1,936 NPC合法點、精確實走全通過；正式本機IndexedDB、單寫入／時間及原子交易底座與本機隔離驗證完成（B公開入口退役），並非所有正式玩家活動已接線。AB-01底座授權不啟動舊第11批、主城5或新版C養成經濟、D任務引擎。
 
 ## 學院地圖正式成果
 
@@ -43,4 +43,4 @@ ABC三線全部正式結案；新AB探索世界／全域系統設計已定、前
 
 ## 公開版本
 
-最新實際建置來源 `1626849f098619ae37fc8dd86b3a1aa0c5b6a4bd`，gh-pages `982764b9370c2d39b7b99fef6a9f75fc238b86bd`；[開發測試中心](https://franksky1207.github.io/wandao-stories/test/)、[版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)。保留[學院定位點](https://franksky1207.github.io/wandao-stories/test/#locations)；B線公開入口退役，純底層工程保留本機隔離、故障注入及自動化驗證，待正式接線後實玩；保留主城、40院、環景、紀事錄、共用劇情與其他既有試玩；舊故事週入口退役。純文件結案不重新部署，公開版不是正式玩家版。[研究權威索引](research/README.md)。
+最新實際建置來源 `6adb20b516a11bae20dd6d296743b827e4399fd7`，gh-pages `74a99065d788889346bf2adc35cfbc2071fda2eb`；[開發測試中心](https://franksky1207.github.io/wandao-stories/test/)、[版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)。保留[學院定位點](https://franksky1207.github.io/wandao-stories/test/#locations)；B線公開入口退役，純底層工程保留本機隔離、故障注入及自動化驗證，待正式接線後實玩；Pages成功，公開50/50關鍵檔案一致、7/7退役／本機路徑404，31院新增點實走及40院新數量確認；保留主城、40院、環景、紀事錄、共用劇情與其他既有試玩；舊故事週入口退役。純文件結案不重新部署，公開版不是正式玩家版。[研究權威索引](research/README.md)。
