@@ -39,14 +39,15 @@ export const GROUPS={
 export function createCityUI(container,cb={}){
  container.replaceChildren();
  const shell=el('section','city-ui'), stage=el('div','city-stage'), canvas=el('canvas','city-canvas');
- canvas.tabIndex=0;canvas.setAttribute('aria-label','主城可行走畫面，輕點尋路、按住滑動移動');
+ canvas.tabIndex=0;canvas.setAttribute('aria-label',cb.exploration?'探索地圖，輕點尋路、按住滑動移動、選擇NPC或入口':'主城可行走畫面，輕點尋路、按住滑動移動');
  let state={},mapOpen=false,currentFeature=null,selectedGroupItem=null,disposed=false,reader=null;
+ if(cb.exploration)shell.classList.add('city-exploration-host');
  const ch=(key,value)=>cb.onChange?.(key,value);
  const doorAllowed=id=>Boolean(state.map?.doors.some(d=>d.id===id));
  const picker=el('label','city-map-picker'),mapSelect=el('select','city-map-select');
  mapSelect.setAttribute('aria-label','選擇試玩地圖');mapSelect.dataset.cityControl='mapId';
  mapSelect.addEventListener('change',()=>cb.onMapSwitch?.(mapSelect.value));
- picker.append(el('span','','地圖試玩'),mapSelect);
+ picker.append(el('span','','地圖試玩'),mapSelect);if(cb.exploration)picker.hidden=true;
  const hud=el('div','city-hud'), title=el('div','city-heading'), eyebrow=el('span','city-kicker','萬道學園 ・ 正式萬道廣場'), name=el('strong','city-map-name','主城'), badge=el('span','city-indicator','隔離測試');
  title.append(eyebrow,name);hud.append(title,badge);
  const actions=el('div','city-actions');
@@ -58,7 +59,7 @@ export function createCityUI(container,cb={}){
  // The trusted click is handled by the shared capture listener, even if the
  // earlier touch gesture could not unlock audio. Never override mute.
  const audioUnlock=button('點一下開啟音樂',()=>{});audioUnlock.classList.add('city-audio-unlock');
- actions.append(mapBtn,statBtn,menuBtn,immerse);
+ actions.append(mapBtn,statBtn,menuBtn,immerse);if(cb.exploration){statBtn.hidden=true;immerse.hidden=true;}
  const stats=el('aside','city-flyout city-stats');stats.hidden=true;
  const weekStatus=el('p','','目前：自由探索・隔離測試');
  stats.append(el('strong','','角色資訊｜測試資料'),weekStatus,el('p','','十項研習／材料／金錢摘要由既有結果投影，主城走動不改變任何數值。'));
@@ -71,7 +72,7 @@ export function createCityUI(container,cb={}){
  const showHallClosed=()=>{hint.textContent='此入口目前不可用。'};
  const guidance=el('div','city-bottom'); guidance.append(hint,audioUnlock,nearBtn);
  const controls=el('details','city-controls');controls.open=globalThis.matchMedia?.('(min-width:981px)').matches??false;
- controls.append(el('summary','','試玩設定、音量與診斷'));
+ controls.append(el('summary','',cb.exploration?'人物、環境與音量設定':'試玩設定、音量與診斷'));
  const controlsContent=el('div','city-controls-content'),fields=el('div','city-fields'),metrics=el('output','city-metrics');
  const refs={}; const num=(k,v)=>['music','sfx'].includes(k)?Number(v):v;
  function select(key,label,options){
@@ -93,7 +94,7 @@ export function createCityUI(container,cb={}){
  const isolatedTools=el('details','city-test-tools');isolatedTools.append(el('summary','','隔離開發工具（非正式入口）'));
  const testLinks=el('div','city-test-links');for(const [t,href] of [['問答／挑戰／劇情試玩','#interaction'],['研習系統試玩','#study'],['環景試玩','#panorama'],['戰鬥測試中心','#battle'],['競賽試玩','#contest']]){const a=el('a','city-btn',t);a.href=href;testLinks.append(a)}
  isolatedTools.append(testLinks);
- controlsContent.append(fields,metrics,reset,isolatedTools,el('p','city-note','主城設定已裁決收斂。保留曲目試聽與日夜、天氣測試；正式BGM曲目及週期仍待後續裁決。'));controls.append(controlsContent);
+ controlsContent.append(fields,metrics,reset,isolatedTools,el('p','city-note',cb.exploration?'人物外觀與音量為隔離試玩設定，不涉及正式購買及資源。':'主城設定已裁決收斂。保留曲目試聽與日夜、天氣測試；正式BGM曲目及週期仍待後續裁決。'));if(cb.exploration){reset.hidden=true;isolatedTools.hidden=true;metrics.hidden=true;}controls.append(controlsContent);
  const mapPanel=el('div','city-overlay city-map-overlay');mapPanel.hidden=true;mapPanel.setAttribute('role','dialog');mapPanel.setAttribute('aria-modal','true');mapPanel.setAttribute('aria-label','完整地圖');
  const mapCard=el('div','city-dialog'),mapHeader=el('header','city-dialog-header'),mapBody=el('div','city-map-body'),mapImage=el('img','city-map-image'),marker=el('span','city-map-player','●'),mapDoors=el('div','city-map-doors'),mapLegend=el('div','city-map-legend'),mapExplain=el('p','city-note');
  mapImage.alt='完整地圖背景';mapBody.append(mapImage,mapDoors,marker);mapHeader.append(el('strong','','完整地圖'),button('關閉地圖',()=>setMapOpen(false)));mapCard.append(mapHeader,mapBody,mapExplain,mapLegend);mapPanel.append(mapCard);
@@ -286,10 +287,10 @@ export function createCityUI(container,cb={}){
  function update(next={}){
   if(disposed)return;const previousGender=state.config?.gender;state={...state,...next};const {map,position,near,metrics:m={},prefs={},config:c={}}=state;
   if(state.maps&&mapSelect.options.length!==state.maps.length){mapSelect.replaceChildren();for(const candidate of state.maps){const o=el('option','',candidate.kind==='academy'?'學院地圖｜'+candidate.label:'主城');o.value=candidate.id;mapSelect.append(o)}}
-  if(map){mapSelect.value=map.id;mapSelect.disabled=Boolean(state.feature);const academy=map.kind==='academy';statBtn.hidden=academy;isolatedTools.hidden=academy;menuBtn.hidden=academy;eyebrow.textContent=academy?'萬道學園 ・ 學院探索':'萬道學園 ・ 正式萬道廣場';}
+  if(map){mapSelect.value=map.id;mapSelect.disabled=Boolean(state.feature);const academy=map.kind==='academy';statBtn.hidden=academy||cb.exploration;isolatedTools.hidden=academy||cb.exploration;menuBtn.hidden=academy;eyebrow.textContent=academy?'萬道學園 ・ 學院探索':'萬道學園 ・ 正式萬道廣場';}
   audioUnlock.hidden=Boolean(prefs.muted||Number(prefs.music)===0||!state.audio?.needsUnlock);
   const all={...c,...prefs};for(const [k,n] of Object.entries(refs)){if(k.endsWith('Out'))continue;let v=all[k];if(v==null)continue;if(k==='weather'&&v==='cloudy')v='cloud';if(n.type==='checkbox')n.checked=Boolean(v);else if(document.activeElement!==n&&n.value!==String(v))n.value=String(v);if(refs[k+'Out'])refs[k+'Out'].value=String(v)+'%';}
-  if(map){name.textContent=map.label??map.id;const imageURL=state.mapImageURL??(cb.assetURL?cb.assetURL(map.background):map.background);const mk=map.id+'|'+imageURL;
+  if(map){name.textContent=cb.exploration?(map.label??map.id).replace(/^\d{2}\s+/, ''):map.label??map.id;const imageURL=state.mapImageURL??(cb.assetURL?cb.assetURL(map.background):map.background);const mk=map.id+'|'+imageURL;
    if(mk!==renderedMap){renderedMap=mk;mapBody.style.aspectRatio=map.width+'/'+map.height;mapBody.style.setProperty('--city-map-ratio',String(map.width/map.height));if(imageURL&&mapOpen)mapImage.src=imageURL;else mapImage.removeAttribute('src');mapDoors.replaceChildren();mapLegend.replaceChildren();
     for(const d of map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id);const choose=()=>{if(!doorAllowed(d.id)){showHallClosed();return}setMapOpen(false);cb.onMap?.(d.id)};const b=button(text,choose);b.dataset.doorId=d.id;b.dataset.openLabel=text;b.className='city-map-door city-btn';b.style.left=(d.x/map.width*100)+'%';b.style.top=(d.y/map.height*100)+'%';mapDoors.append(b);const legend=button(text,choose);legend.dataset.doorId=d.id;legend.dataset.openLabel=text;mapLegend.append(legend)}
     mapExplain.textContent=map.kind==='academy'?'點選入口標記或名稱，自動步行前往並進入；不瞬間傳送。':'點選入口標記自動尋路；不瞬間傳送。';

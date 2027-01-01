@@ -27,6 +27,7 @@ function getReleaseInfo(){
       for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent=label;
       for(const x of document.querySelectorAll('[data-release-title]'))x.textContent='目前階段：'+label;
       if(releaseInfo.ab01){for(const x of document.querySelectorAll('[data-release-title]'))x.textContent='目前階段：AB-01學院定位點';}
+      if(releaseInfo.ab02){for(const x of document.querySelectorAll('[data-release-title]'))x.textContent='目前階段：AB-02探索世界試玩';}
       if(contest)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='全校正式素材、校外對戰和競賽測試入口集中管理。競賽隔離演出已正式結案，六首正式競賽BGM已選定；正式玩家存檔及實機限制均不變。';
       if(horde)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='新版正式200關、同版合法代表養成及第1關不足養成體驗均已接入。正式玩家存檔仍隔離，等待使用者遊玩驗收；手機真機及Safari相容性不冒稱已通過。';
     }
@@ -92,12 +93,13 @@ const extendedRoutes={
   interaction:{id:'interaction-workshop',title:'任務玩法工作室',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
   panorama:{id:'panorama-workshop',title:'故事環景試玩',load:()=>import('./panorama-workshop.mjs').then(m=>m.createPanoramaWorkshop)},
   study:{id:'study-workshop',title:'研習系統試玩',load:()=>import('../../src/study/workshop.mjs').then(m=>m.createStudyWorkshop)},
+  exploration:{id:'exploration-workshop',title:'探索世界試玩',load:()=>import('../../src/exploration/workshop.mjs').then(m=>m.createExplorationWorkshop)},
   locations:{id:'ab01-location-workshop',title:'學院定位點檢視',load:()=>import('./ab01-a.mjs').then(m=>m.createAb01A)},
   city:{id:'main-city-workshop',title:'地圖試玩',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
 };
 let extension=null,extensionRoute='',extensionToken=0,studyCleanup=Promise.resolve(),navigationToken=0;
 function stopExtension(){
-  extensionToken++;if(extension){const leavingStudy=extensionRoute==='study',cleanup=extension.dispose();extension=null;if(leavingStudy)studyCleanup=Promise.resolve(cleanup).catch(()=>{});}
+  extensionToken++;if(extension){const needsCleanup=extensionRoute==='study'||extensionRoute==='exploration',cleanup=extension.dispose();extension=null;if(needsCleanup)studyCleanup=Promise.resolve(cleanup).catch(e=>console.error(e));}
   if(extensionRoute)$(extendedRoutes[extensionRoute].id).replaceChildren();
   extensionRoute='';
 }
@@ -118,8 +120,20 @@ async function loadExtension(view){
 async function navigate(){
   const nav=++navigationToken;
   let route=location.hash.replace(/^#/,'');
+  if(extensionRoute==='exploration'&&route!=='exploration'&&extension?.canLeave?.()===false){extension?.onLeaveBlocked?.();history.replaceState(null,'','#exploration');return;}
   // The isolated pending batch cannot be bypassed by changing routes or reloading.
-  if(readStudy(localStorage).pending&&route!=='study'){history.replaceState(null,'','#study');route='study';}
+  const legacyStudyPending=!!readStudy(localStorage).pending;
+  if(legacyStudyPending&&route!=='study'){history.replaceState(null,'','#study');route='study';}
+  // A recovered AB-02 isolated activity uses the same committed state authority.
+  // Reading for the route guard never creates a formal save or starts an activity.
+  if(!legacyStudyPending&&route!=='exploration'&&extensionRoute!=='exploration'){
+    try{
+      const {needsExplorationRecovery}=await import('../../src/player-state/repository.mjs');
+      const recover=await needsExplorationRecovery();
+      if(nav!==navigationToken)return;
+      if(recover){history.replaceState(null,'','#exploration');route='exploration';}
+    }catch(error){console.warn('探索試玩存檔檢查無法完成',error);if(nav!==navigationToken)return;}
+  }
   const views=['home','audio','battle',...Object.keys(extendedRoutes)];
   const view=views.includes(route)?route:'home';
   state.view=view;document.body.dataset.view=view;
@@ -151,6 +165,7 @@ window.WandaoDevelopmentCenter={
   getContest:()=>state.view==='contest'?(extension?.getState?.()||null):null,
   getInteraction:()=>state.view==='interaction'?(extension?.getState?.()||null):null,
   getStudy:()=>state.view==='study'?(extension?.getStats?.()||null):null,
+  getExploration:()=>state.view==='exploration'?(extension?.getStats?.()||null):null,
   getCity:()=>state.view==='city'?(extension?.getStats?.()||null):null,
   getPanorama:()=>state.view==='panorama'?(extension?.getStats?.()||null):null
 };

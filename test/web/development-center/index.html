@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="./interaction-probe.css">
   <link rel="stylesheet" href="./main-city.css">
   <link rel="stylesheet" href="./panorama-workshop.css">
+  <link rel="stylesheet" href="../../src/exploration/workshop.css">
+  <link rel="stylesheet" href="../../src/exploration/activity-view.css">
 </head>
 <body>
   <header class="appbar">
@@ -52,6 +54,7 @@
         <a href="#panorama" data-nav="panorama"><span class="nav-icon" aria-hidden="true">◉</span>環景試玩 <span class="nav-tag">學院</span></a>
         <a href="#study" data-nav="study"><span class="nav-icon" aria-hidden="true">✺</span>研習系統試玩 <span class="nav-tag">40院</span></a>
         <a href="#city" data-nav="city"><span class="nav-icon" aria-hidden="true">🏰</span>地圖試玩 <span class="nav-tag">試玩</span></a>
+        <a href="#exploration" data-nav="exploration"><span class="nav-icon" aria-hidden="true">🧭</span>探索世界試玩 <span class="nav-tag">AB-02</span></a>
         <a href="#locations" data-nav="locations"><span class="nav-icon" aria-hidden="true">⌖</span>學院定位點 <span class="nav-tag">40院</span></a>
       </nav>
       <footer class="sidebar-foot"><span class="status-dot"></span> 獨立開發環境 · 不讀寫玩家存檔</footer>
@@ -110,6 +113,7 @@
             <h3>任務玩法工作室</h3><p>操作已驗證的代表性挑戰及問答，切換已實作版本與學院題材；檢閱70種挑戰、158個挑戰版本及獨立問答核心。</p>
             <span class="card-bottom"><span>隔離測試・未接玩家存檔</span><span>進入 ↗</span></span>
           </a>
+          <a class="module-card available" href="#exploration"><span class="card-icon">🧭</span><span class="card-status"><i></i> AB-02</span><h3>探索世界試玩</h3><p>主城、40院自由移動與傳送、場景進出、固定NPC及代表性活動，體驗自動存檔與正常恢復。</p><span class="card-bottom"><span>隔離試玩存檔・未接正式內容</span><span>試玩 ↗</span></span></a>
           <a class="module-card available" href="#locations"><span class="card-icon">⌖</span><span class="card-status"><i></i> AB-01A</span><h3>學院定位點檢視</h3><p>逐院查看實際語意定位點、用途及精確座標，使用共用行走引擎驗證抵達。</p><span class="card-bottom"><span>固定世界資料・未配置NPC</span><span>檢視 ↗</span></span></a>
         </div>
         <div class="release-note"><span class="release-icon">i</span><div><strong data-release-title>目前階段：全校資源及競賽開發測試</strong><p data-release-note>正式視聽素材已接入，測試中心仍是獨立開發環境。正式玩家存檔及真機驗收不因測試發布而視為結案。</p></div></div>
@@ -147,6 +151,7 @@
       <section id="panorama-view" class="view panorama-view" hidden><div id="panorama-workshop"><p class="subnote">載入環景試玩…</p></div></section>
       <section id="study-view" class="view study-workshop-view" hidden><div id="study-workshop"><p class="subnote">載入研習系統…</p></div></section>
       <section id="city-view" class="view city-view" hidden><div id="main-city-workshop"><p class="subnote">載入地圖試玩…</p></div></section>
+      <section id="exploration-view" class="view city-view" hidden><div id="exploration-workshop"><p class="subnote">載入探索世界…</p></div></section>
       <section id="locations-view" class="view city-view" hidden><div id="ab01-location-workshop"><p class="subnote">載入定位點檢視…</p></div></section>
     </main>
   </div>
