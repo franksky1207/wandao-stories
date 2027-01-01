@@ -5,10 +5,10 @@ import {openPlayerRepository,CDV_NAMESPACE,isCDVNamespace} from '../player-state
 import {createPlayerService} from '../player-state/service.mjs';
 import {AXES,RESOURCE_KEYS,CONTEST_KEYS,integer,copy,validateState,makeLocation,invariant} from '../player-state/model.mjs';
 import {createCDVInitialState} from '../progression/economy.mjs';
-import {validateProgressionState,acquireFromCompletion} from '../progression/acquisition.mjs';
+import {validateProgressionState,acquireFromCompletion,getAcquisitionTarget,buildBattlePlayer} from '../progression/acquisition.mjs';
 import {getWorldMap,travelDestinations,getScene,assertWorldLocation} from '../exploration/world.mjs';
-import {CDV_TASKS} from '../tasks/sample.mjs';
-import {validateDState} from '../tasks/domain.mjs';
+import {CDV_TASKS,CDV_NPCS} from '../tasks/sample.mjs';
+import {validateDState,loadTaskDomain} from '../tasks/domain.mjs';
 import {layouts} from '../study/layouts.mjs';
 
 export const PERSISTENT_TEST_NAMESPACE=CDV_NAMESPACE+'.session.00000000-0000-4000-8000-000000000001';
@@ -18,7 +18,7 @@ const routeDefaults={
  role:{mapId:'radial',ability:120,startPanel:'role',earnedDemo:true},
  study:{mapId:'academy-01',ability:0,scene:'study',study:20,studySeconds:37,startActivity:'study'},
  contest:{mapId:'radial',ability:80,scene:'contest',startActivity:'contest',contestQ:24},
- 'off-campus':{mapId:'radial',ability:40,scene:'battle',startActivity:'off-campus',earnedDemo:true,battleCleared:0,battleToday:0},
+ 'off-campus':{mapId:'radial',ability:40,scene:'battle',startActivity:'off-campus',earnedDemo:true,battleLoadout:'multi',battleCleared:0,battleToday:0},
  'task-battle':{mapId:'academy-01',ability:40,earnedDemo:true,startPanel:'tasks',overviewAcademy:'01'},
  'save-recovery':{mapId:'academy-01',ability:40,persistent:true,story:60,study:60}
 };
@@ -45,6 +45,14 @@ function seedLearnedExample(s){
  const receipt={taskId:d.id,targetId:d.targetId,completedPointIds:Object.keys(points)};
  acquireFromCompletion(s,d.targetId,{completionReceipt:receipt});t.completed=true;t.completionReceipt=receipt;
 }
+// Off-campus-only test initialization. The nine extra initial ownership
+// receipts reuse an already validated challenge configuration. They are
+// permanently completed before the session opens, not newly authored tasks
+// or forced live battle results; no other route or formal domain imports them.
+const multiSkills=['01B','03A','05A','07A','13A','21A','24A','30A','38A'];
+function multiBattleDefinitions(){const point=CDV_TASKS[0].points.find(p=>p.kind==='challenge');return multiSkills.map(skill=>{const targetId=skill+'-1',target=getAcquisitionTarget(targetId);return {id:'cdv-off-campus-owned-'+targetId,targetId,revision:1,title:target.name+'（已習得）',publisher:point.npcId,opening:'本次試玩已習得此技能。',points:[{...copy(point),requires:[]}],objects:[]};});}
+function scenarioDefinitions(id,settings){return id==='off-campus'&&settings.battleLoadout==='multi'?[...CDV_TASKS,...multiBattleDefinitions()]:CDV_TASKS;}
+function seedBattleLoadout(s,definitions){for(const d of definitions.filter(t=>t.id.startsWith('cdv-off-campus-owned-'))){const points=Object.fromEntries(d.points.map(p=>[p.id,{kind:p.kind,status:'completed'}]));const t={targetId:d.targetId,definitionRevision:d.revision,accepted:true,completed:false,reported:false,points,items:{}};s.tasks[d.id]=t;const receipt={taskId:d.id,targetId:d.targetId,completedPointIds:Object.keys(points)};acquireFromCompletion(s,d.targetId,{completionReceipt:receipt});t.completed=true;t.completionReceipt=receipt;}}
 export function createTestInitialState(id,changes={},now=Date.now()){
  const p={...routeDefaults[id],...changes};invariant(Object.hasOwn(routeDefaults,id),'unknown test scenario');
  invariant(arrivals.has(p.mapId),'invalid scenario map');
@@ -53,6 +61,7 @@ export function createTestInitialState(id,changes={},now=Date.now()){
  invariant(integer(p.ability,0,100000),'能力須為合法非負整數');
  for(const axis of AXES)s.abilities[axis]=p.ability;
  if(p.earnedDemo){invariant(p.ability>=40,'指定已習得技能需要符合實際能力門檻');seedLearnedExample(s);}
+ const definitions=scenarioDefinitions(id,p);if(id==='off-campus'){invariant(['beginner','multi'].includes(p.battleLoadout),'未知校外試玩戰力');if(p.battleLoadout==='multi')seedBattleLoadout(s,definitions);buildBattlePlayer(s);}
  for(const k of ['story','study']){
   const points=p[k]??100;invariant(integer(points,0,100),'額度必須為0至100');
   const sec=points===100?600:p[k+'Seconds']??600;invariant(integer(sec,1,600),'下次恢復須在1至600秒之內');
@@ -63,7 +72,7 @@ export function createTestInitialState(id,changes={},now=Date.now()){
  if(id==='off-campus'){invariant(integer(p.battleCleared,0,200)&&integer(p.battleToday,0,Math.min(10,p.battleCleared)),'校外通關與今日成功數不符合正式進度限制');s.battle.cleared=p.battleCleared;s.battle.successesToday=p.battleToday;}
  if(p.contestQ!=null){invariant(Number.isFinite(p.contestQ)&&p.contestQ>=24,'競賽Q不可低於24');for(const k of CONTEST_KEYS)s.contest.q[k]=p.contestQ;}
  if(p.gender!=null){invariant(['male','female'].includes(p.gender),'invalid gender');s.settings.exploreGender=p.gender;}
- assertWorldLocation(s.location);validateState(s);validateProgressionState(s);validateDState(s,{definitions:CDV_TASKS,mode:'cdv'});
+ assertWorldLocation(s.location);validateState(s);validateProgressionState(s);validateDState(s,{definitions,mode:'cdv'});
  return s;
 }
 const deleteDatabase=(name,indexedDB)=>new Promise((resolve,reject)=>{
@@ -107,7 +116,7 @@ export async function createIsolatedScenario(id,changes={},opts={}){
  if(!persistent){await cleanupAbandoned(indexedDB);registryWrite([...registryRead(),namespace]);}
  let repository=null,service=null,live=true,disposing=null;
  const session={
-  owner,testMode:persistent?'persistent':'ordinary',initialState,resetState:now=>createTestInitialState(id,settings,now),
+  owner,testMode:persistent?'persistent':'ordinary',initialState,...(id==='off-campus'&&settings.battleLoadout==='multi'?{loadTaskDomain:options=>loadTaskDomain({...options,definitions:scenarioDefinitions(id,settings),npcs:CDV_NPCS,mode:'cdv'})}:{}),resetState:now=>createTestInitialState(id,settings,now),
   startPanel:settings.startPanel??null,overviewAcademy:settings.overviewAcademy??null,
   startActivity:settings.startActivity?{type:settings.startActivity,context:settings.scene==='study'?{academyId:settings.mapId.slice(-2),gender:settings.gender??'male'}:{}}:null,
   async openRepository(options){invariant(live,'已停止測試會話');const r=await openPlayerRepository({...options,namespace,indexedDB,initialState});if(!live){r.close();throw Error('測試會話已更換');}repository=r;return r;},

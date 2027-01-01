@@ -1,0 +1,13 @@
+{
+  "browser": "151.0.7922.34",
+  "cases": [
+    {
+      "name": "desktop",
+      "checks": [],
+      "errors": [
+        "canEnterCityHall is not defined"
+      ],
+      "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#city-view').locator('.city-feature-overlay') to be visible\u001b[22m\n\u001b[2m    38 × locator resolved to hidden <div hidden=\"\" role=\"dialog\" aria-modal=\"true\" aria-label=\"館內場景\" class=\"city-overlay city-feature-overlay\">…</div>\u001b[22m\n\n    at enter (/tmp/wandao-p5/tests/immersive/p5-city-preview.browser.cjs:14:401)\n    at async /tmp/wandao-p5/tests/immersive/p5-city-preview.browser.cjs:18:4"
+    }
+  ]
+}

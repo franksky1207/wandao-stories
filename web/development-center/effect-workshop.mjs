@@ -60,7 +60,7 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
         <div class="fx-timeline"><span id="fx-time">0.0 秒</span><progress id="fx-progress" max="1" value="0" aria-label="效果播放進度"></progress><span id="fx-sequence"></span></div>
         <div class="fx-transport" id="fx-transport"></div>
         <div class="fx-volume"><label>音效 <input id="fx-sfx" type="range" min="0" max="100" aria-label="音效音量"><output id="fx-sfx-value"></output></label><button class="fx-btn" id="fx-mute" type="button">靜音</button></div>
-        <p id="fx-message" class="fx-message" role="status">隔離演出 · 不計算實際勝負或玩家進度</p>
+        <p id="fx-message" class="fx-message" role="status">效果預覽・不計勝負</p>
       </section>
       <section class="fx-control" aria-label="效果選擇區">
         <div class="fx-mode" aria-label="檢閱模式"></div>
@@ -250,7 +250,7 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
     unlock();state.scope=scope;if(scope==='combo'&&state.style==='random')state.seed++;
     const queue=effectQueue(profiles,{scope,effectId:state.active,ids:state.combo,mode:state.style});
     if(!queue.length)return;
-    msg('隔離展演 · 不計算實際勝負或玩家進度');
+    msg('效果預覽・不計勝負');
     void transport.start(queue,{loop:state.loop});
   }
   const transport=createPlaybackTransport({

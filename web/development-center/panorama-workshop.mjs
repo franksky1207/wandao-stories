@@ -78,7 +78,7 @@ async function createAcademyPanoramaWorkshop({container,repoBase,assetBase,share
   controls.append(modes,nav,coords);
   dialog.append(dialogSpeaker,dialogText,actions);
   const storyTools=el('div','pano-story-tools');storyTools.append(storyBtn,freeBtn);
-  diag.append(el('summary','','資源與投影診斷'),diagnosticText);
+  diag.append(el('summary','','資源與投影診斷'),diagnosticText);if(sharedControls)diag.hidden=true;
   rail.append(storyTools,dialog,status,diag);
   body.append(visual,rail);root.append(head,controls,body);container.replaceChildren(root);
   let sceneControls={};

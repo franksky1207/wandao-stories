@@ -36,6 +36,7 @@ function legalInitialOptions(route,chosen){
  if(scenarioById.get(route)?.kind!=='authority'||scenarioById.get(route)?.persistent)return {};
  const copy={};const numeric=['ability','gold','materials','story','study','storySeconds','studySeconds',...(route==='contest'?['contestQ']:[]),...(route==='off-campus'?['battleCleared','battleToday']:[])];
  for(const key of numeric)if(typeof chosen?.[key]==='number'&&Number.isFinite(chosen[key]))copy[key]=chosen[key];
+ if(route==='off-campus'&&['beginner','multi'].includes(chosen?.battleLoadout))copy.battleLoadout=chosen.battleLoadout;
  if(route==='study'&&/^academy-(?:0[1-9]|[1-3]\d|40)$/.test(chosen?.mapId??''))copy.mapId=chosen.mapId;
  if(['exploration','study','role'].includes(route)&&['male','female'].includes(chosen?.gender))copy.gender=chosen.gender;
  return copy;
@@ -62,7 +63,7 @@ async function openScenario(spec,host,token,controller,chosen){
  const isCurrent=()=>generation===token&&!controller.signal.aborted&&selected===spec.id;
  if(spec.kind==='page'){
   const factory=await spec.load();if(!isCurrent())return null;
-  const child=await factory({container:host,repoBase,assetBase,releaseInfo,stage:'4C',isCurrent});
+  const child=await factory({container:host,repoBase,assetBase,releaseInfo,stage:'4C',isCurrent,publicScenario:true});
   return child;
  }
  const goHome=()=>{location.hash='home'};

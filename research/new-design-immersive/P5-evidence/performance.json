@@ -1,0 +1,3409 @@
+{
+  "browser": "151.0.7922.34",
+  "baseline": "3466195a0ac990492572d4b542056c7f34c4f144",
+  "method": "serial fresh browser contexts, same academy-02 entrance, camera, viewport, asset source and real quota snapshot; 1.4s settle then 4s rAF",
+  "cases": [
+    {
+      "name": "desktop1280",
+      "mode": "base",
+      "quota": "running",
+      "run": 1,
+      "bootMs": 3523,
+      "samples": 122,
+      "p50": 33.29999999999927,
+      "p95": 66.60000000000036,
+      "longFrames": 11,
+      "canvas": [
+        1280,
+        900
+      ],
+      "css": [
+        1280,
+        900
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 12,
+          "loaded": 12,
+          "pending": 0,
+          "decodedBytes": 12582912,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 231,
+      "transferBytes": 10243306,
+      "decodedBodyBytes": 10174006,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297944
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297944
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297944
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297944
+        }
+      },
+      "rectBefore": [
+        311.75,
+        66
+      ],
+      "rectAfter": [
+        311.75,
+        66
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "desktop1280",
+      "mode": "final",
+      "quota": "running",
+      "run": 1,
+      "bootMs": 5806,
+      "samples": 153,
+      "p50": 16.700000000000728,
+      "p95": 50,
+      "longFrames": 2,
+      "canvas": [
+        1280,
+        900
+      ],
+      "css": [
+        1280,
+        900
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 12,
+          "loaded": 12,
+          "pending": 0,
+          "decodedBytes": 12582912,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 232,
+      "transferBytes": 10240546,
+      "decodedBodyBytes": 10170946,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297387
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297387
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297387
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297387
+        }
+      },
+      "rectBefore": [
+        311.75,
+        66
+      ],
+      "rectAfter": [
+        311.75,
+        66
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "desktop1280",
+      "mode": "final",
+      "quota": "running",
+      "run": 2,
+      "bootMs": 2734,
+      "samples": 180,
+      "p50": 16.699999999999818,
+      "p95": 33.400000000000546,
+      "longFrames": 2,
+      "canvas": [
+        1280,
+        900
+      ],
+      "css": [
+        1280,
+        900
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 12,
+          "loaded": 12,
+          "pending": 0,
+          "decodedBytes": 12582912,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 232,
+      "transferBytes": 10240546,
+      "decodedBodyBytes": 10170946,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297842
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297842
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297842
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297842
+        }
+      },
+      "rectBefore": [
+        311.75,
+        66
+      ],
+      "rectAfter": [
+        311.75,
+        66
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "desktop1280",
+      "mode": "base",
+      "quota": "running",
+      "run": 2,
+      "bootMs": 2682,
+      "samples": 166,
+      "p50": 16.699999999999818,
+      "p95": 33.400000000000546,
+      "longFrames": 3,
+      "canvas": [
+        1280,
+        900
+      ],
+      "css": [
+        1280,
+        900
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 12,
+          "loaded": 12,
+          "pending": 0,
+          "decodedBytes": 12582912,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 231,
+      "transferBytes": 10243306,
+      "decodedBodyBytes": 10174006,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297737
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297737
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297737
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297737
+        }
+      },
+      "rectBefore": [
+        311.75,
+        66
+      ],
+      "rectAfter": [
+        311.75,
+        66
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "portrait",
+      "mode": "base",
+      "quota": "running",
+      "run": 1,
+      "bootMs": 2051,
+      "samples": 189,
+      "p50": 16.699999999999818,
+      "p95": 49.899999999999636,
+      "longFrames": 5,
+      "canvas": [
+        390,
+        844
+      ],
+      "css": [
+        390,
+        844
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 6,
+          "loaded": 6,
+          "pending": 0,
+          "decodedBytes": 6291456,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 225,
+      "transferBytes": 9730040,
+      "decodedBodyBytes": 9662540,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298426
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298426
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298426
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298426
+        }
+      },
+      "rectBefore": [
+        374,
+        63
+      ],
+      "rectAfter": [
+        374,
+        63
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "portrait",
+      "mode": "final",
+      "quota": "running",
+      "run": 1,
+      "bootMs": 4021,
+      "samples": 209,
+      "p50": 16.699999999999818,
+      "p95": 33.399999999999636,
+      "longFrames": 5,
+      "canvas": [
+        390,
+        844
+      ],
+      "css": [
+        390,
+        844
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 6,
+          "loaded": 6,
+          "pending": 0,
+          "decodedBytes": 6291456,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 226,
+      "transferBytes": 9727280,
+      "decodedBodyBytes": 9659480,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298414
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298414
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298414
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298414
+        }
+      },
+      "rectBefore": [
+        374,
+        63
+      ],
+      "rectAfter": [
+        374,
+        63
+      ],
+      "mutations": {
+        "attribute": 20,
+        "childList": 10,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "portrait",
+      "mode": "final",
+      "quota": "running",
+      "run": 2,
+      "bootMs": 3665,
+      "samples": 226,
+      "p50": 16.699999999999818,
+      "p95": 16.800000000000182,
+      "longFrames": 2,
+      "canvas": [
+        390,
+        844
+      ],
+      "css": [
+        390,
+        844
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 6,
+          "loaded": 6,
+          "pending": 0,
+          "decodedBytes": 6291456,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 226,
+      "transferBytes": 9727280,
+      "decodedBodyBytes": 9659480,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298206
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298206
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298206
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298206
+        }
+      },
+      "rectBefore": [
+        374,
+        63
+      ],
+      "rectAfter": [
+        374,
+        63
+      ],
+      "mutations": {
+        "attribute": 20,
+        "childList": 10,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "portrait",
+      "mode": "base",
+      "quota": "running",
+      "run": 2,
+      "bootMs": 5123,
+      "samples": 214,
+      "p50": 16.699999999999818,
+      "p95": 33.30000000000018,
+      "longFrames": 2,
+      "canvas": [
+        390,
+        844
+      ],
+      "css": [
+        390,
+        844
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 6,
+          "loaded": 6,
+          "pending": 0,
+          "decodedBytes": 6291456,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 225,
+      "transferBytes": 9730040,
+      "decodedBodyBytes": 9662540,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297537
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297537
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297537
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297537
+        }
+      },
+      "rectBefore": [
+        374,
+        63
+      ],
+      "rectAfter": [
+        374,
+        63
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "landscape",
+      "mode": "base",
+      "quota": "running",
+      "run": 1,
+      "bootMs": 2685,
+      "samples": 193,
+      "p50": 16.699999999999818,
+      "p95": 33.399999999999636,
+      "longFrames": 4,
+      "canvas": [
+        844,
+        390
+      ],
+      "css": [
+        844,
+        390
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 5,
+          "loaded": 5,
+          "pending": 0,
+          "decodedBytes": 5242880,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 224,
+      "transferBytes": 9653902,
+      "decodedBodyBytes": 9586702,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298105
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298105
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298105
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298105
+        }
+      },
+      "rectBefore": [
+        254.9375,
+        61
+      ],
+      "rectAfter": [
+        254.9375,
+        61
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "landscape",
+      "mode": "final",
+      "quota": "running",
+      "run": 1,
+      "bootMs": 4337,
+      "samples": 228,
+      "p50": 16.699999999999818,
+      "p95": 16.800000000000182,
+      "longFrames": 2,
+      "canvas": [
+        844,
+        390
+      ],
+      "css": [
+        844,
+        390
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 5,
+          "loaded": 5,
+          "pending": 0,
+          "decodedBytes": 5242880,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 225,
+      "transferBytes": 9651142,
+      "decodedBodyBytes": 9583642,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297498
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297498
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 297498
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 297498
+        }
+      },
+      "rectBefore": [
+        254.9375,
+        61
+      ],
+      "rectAfter": [
+        254.9375,
+        61
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "landscape",
+      "mode": "final",
+      "quota": "running",
+      "run": 2,
+      "bootMs": 2667,
+      "samples": 225,
+      "p50": 16.699999999999818,
+      "p95": 33.29999999999927,
+      "longFrames": 2,
+      "canvas": [
+        844,
+        390
+      ],
+      "css": [
+        844,
+        390
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 5,
+          "loaded": 5,
+          "pending": 0,
+          "decodedBytes": 5242880,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 225,
+      "transferBytes": 9651142,
+      "decodedBodyBytes": 9583642,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298201
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298201
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298201
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298201
+        }
+      },
+      "rectBefore": [
+        254.9375,
+        61
+      ],
+      "rectAfter": [
+        254.9375,
+        61
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "landscape",
+      "mode": "base",
+      "quota": "running",
+      "run": 2,
+      "bootMs": 2420,
+      "samples": 188,
+      "p50": 16.699999999999818,
+      "p95": 33.399999999999636,
+      "longFrames": 5,
+      "canvas": [
+        844,
+        390
+      ],
+      "css": [
+        844,
+        390
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 5,
+          "loaded": 5,
+          "pending": 0,
+          "decodedBytes": 5242880,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 224,
+      "transferBytes": 9653902,
+      "decodedBodyBytes": 9586702,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298228
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298228
+        }
+      },
+      "after": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298228
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298228
+        }
+      },
+      "rectBefore": [
+        254.9375,
+        61
+      ],
+      "rectAfter": [
+        254.9375,
+        61
+      ],
+      "mutations": {
+        "attribute": 16,
+        "childList": 8,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "desktop1280",
+      "mode": "final",
+      "quota": "full",
+      "run": 1,
+      "bootMs": 3282,
+      "samples": 162,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000000546,
+      "longFrames": 3,
+      "canvas": [
+        1280,
+        900
+      ],
+      "css": [
+        1280,
+        900
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 12,
+          "loaded": 12,
+          "pending": 0,
+          "decodedBytes": 12582912,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 232,
+      "transferBytes": 10240546,
+      "decodedBodyBytes": 10170946,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 100,
+          "remainingMs": 600000
+        },
+        "study": {
+          "points": 100,
+          "remainingMs": 600000
+        }
+      },
+      "after": {
+        "story": {
+          "points": 100,
+          "remainingMs": 600000
+        },
+        "study": {
+          "points": 100,
+          "remainingMs": 600000
+        }
+      },
+      "rectBefore": [
+        311.75,
+        66
+      ],
+      "rectAfter": [
+        311.75,
+        66
+      ],
+      "mutations": {
+        "attribute": 0,
+        "childList": 0,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    },
+    {
+      "name": "portrait",
+      "mode": "final",
+      "quota": "full",
+      "run": 1,
+      "bootMs": 1935,
+      "samples": 221,
+      "p50": 16.699999999999818,
+      "p95": 33.30000000000018,
+      "longFrames": 4,
+      "canvas": [
+        390,
+        844
+      ],
+      "css": [
+        390,
+        844
+      ],
+      "cameraScale": 0.78,
+      "mapResources": {
+        "tiles": {
+          "total": 6,
+          "loaded": 6,
+          "pending": 0,
+          "decodedBytes": 6291456,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 1,
+          "loaded": 1,
+          "pending": 0,
+          "decodedBytes": 65536,
+          "errors": []
+        }
+      },
+      "requests": 226,
+      "transferBytes": 9727280,
+      "decodedBodyBytes": 9659480,
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "before": {
+        "story": {
+          "points": 100,
+          "remainingMs": 600000
+        },
+        "study": {
+          "points": 100,
+          "remainingMs": 600000
+        }
+      },
+      "after": {
+        "story": {
+          "points": 100,
+          "remainingMs": 600000
+        },
+        "study": {
+          "points": 100,
+          "remainingMs": 600000
+        }
+      },
+      "rectBefore": [
+        374,
+        63
+      ],
+      "rectAfter": [
+        374,
+        63
+      ],
+      "mutations": {
+        "attribute": 0,
+        "childList": 0,
+        "characterData": 0
+      },
+      "canvasCount": 1,
+      "errors": []
+    }
+  ],
+  "lifecycle": [
+    {
+      "label": "initial",
+      "stats": {
+        "frame": {
+          "screen": "map",
+          "panel": null,
+          "hudHidden": false,
+          "trackCollapsed": false,
+          "transition": false,
+          "generation": 0
+        },
+        "pausedNavigation": null,
+        "ready": true,
+        "screen": "map",
+        "location": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "writer": true,
+        "activity": null,
+        "scene": null,
+        "activityView": null,
+        "map": {
+          "position": {
+            "mapId": "academy-02",
+            "sceneId": null,
+            "x": 1599,
+            "y": 1846,
+            "direction": "up"
+          },
+          "direction": "up",
+          "moving": false,
+          "path": [],
+          "near": null,
+          "feature": null,
+          "config": {
+            "mapId": "academy-02",
+            "gender": "male",
+            "size": 80,
+            "density": "rich",
+            "time": "day",
+            "weather": "clear",
+            "autoDay": true,
+            "autoWeather": true,
+            "bgmMode": "auto",
+            "audio": "ambient",
+            "shortcut": "route",
+            "mapMode": "route",
+            "returnMode": "door",
+            "immersive": false
+          },
+          "mapId": "academy-02",
+          "resources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 1,
+              "loaded": 1,
+              "pending": 0,
+              "decodedBytes": 65536,
+              "errors": []
+            }
+          },
+          "frames": {
+            "samples": 80,
+            "p50": 16.699999999999818,
+            "p95": 50,
+            "long": 0.025,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 46.60464753196351,
+            "tiles": 6
+          },
+          "visual": {
+            "ms": 0.39999999990686774,
+            "masks": 0,
+            "effects": 0,
+            "potential": [],
+            "samples": 84,
+            "p50": 0.10000000009313226,
+            "p95": 0.6000000000931323
+          },
+          "audio": {
+            "selection": "auto",
+            "cityVisible": true,
+            "externalMusicActive": false,
+            "muted": false,
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": false,
+            "contextState": "not-created",
+            "needsUnlock": true,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": null,
+              "playing": false,
+              "paused": true,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0,
+              "position": 0,
+              "duration": 0,
+              "unlocked": false,
+              "activeVoices": 0,
+              "musicSources": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "audioRuntime": {
+                "state": "not-created",
+                "contextCreates": 0,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 0,
+                "cacheEntries": 0,
+                "pendingDecodes": 0,
+                "lastError": null
+              },
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 0,
+                "errors": 0,
+                "musicCache": 0,
+                "sfxCache": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 0,
+              "trackStarts": 0,
+              "rotations": 0,
+              "engineCreates": 1
+            }
+          },
+          "paused": false,
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "dpr": 1
+          },
+          "camera": {
+            "x": 1349,
+            "y": 965.948717948718,
+            "scale": 0.78,
+            "width": 500,
+            "height": 1082.051282051282
+          },
+          "doors": [
+            {
+              "id": "academy-02-01",
+              "label": "白環之下",
+              "icon": "◯",
+              "x": 438.28,
+              "y": 507.9,
+              "scenePath": "assets/backgrounds/02/02-01.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-02",
+              "label": "早餐兩次街",
+              "icon": "⌂",
+              "x": 1646.6,
+              "y": 501.76,
+              "scenePath": "assets/backgrounds/02/02-02.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-03",
+              "label": "倒星垂崖",
+              "icon": "◆",
+              "x": 428.04,
+              "y": 1722.36,
+              "scenePath": "assets/backgrounds/02/02-03.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-exit",
+              "label": "學院對外出入口",
+              "icon": "↪",
+              "x": 1632.26,
+              "y": 1888.26,
+              "kind": "exit"
+            }
+          ],
+          "entryCount": 0,
+          "returnCount": 0,
+          "appearance": {
+            "loaded": false,
+            "residences": 0,
+            "paidResidences": 0,
+            "outfits": {
+              "male": 0,
+              "female": 0
+            },
+            "active": {
+              "residence": "residence-00",
+              "outfit": "initial"
+            },
+            "gender": "male",
+            "images": {
+              "entries": 0,
+              "pending": 0,
+              "decodedBytes": 0,
+              "errors": 0
+            },
+            "hall": null,
+            "page": "hall",
+            "panorama": null
+          },
+          "ready": true,
+          "spriteReady": true,
+          "pendingGender": null,
+          "spriteDraws": 79,
+          "spriteFallbacks": 0,
+          "speed": 180,
+          "worldNpcs": [
+            {
+              "id": "cdv-npc-astro-guide",
+              "x": 1728,
+              "y": 1856,
+              "direction": "down",
+              "marker": "available"
+            }
+          ],
+          "taskMarkers": [],
+          "externalSuspended": false,
+          "externalMusic": false
+        },
+        "npcCount": 1,
+        "saveIsolated": true,
+        "pending": false
+      },
+      "audio": {
+        "state": "not-created",
+        "contextCreates": 0,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 0,
+        "cacheEntries": 0,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "dbs": [],
+      "canvases": [
+        {
+          "className": "city-canvas",
+          "visible": true
+        }
+      ],
+      "quota": {
+        "story": {
+          "points": 88,
+          "remainingMs": 298217
+        },
+        "study": {
+          "points": 99,
+          "remainingMs": 298217
+        }
+      }
+    },
+    {
+      "label": "study-settled-1",
+      "stats": {
+        "frame": {
+          "screen": "activity",
+          "panel": null,
+          "hudHidden": false,
+          "trackCollapsed": false,
+          "transition": false,
+          "generation": 2
+        },
+        "pausedNavigation": null,
+        "ready": true,
+        "screen": "activity",
+        "location": {
+          "mapId": "academy-02",
+          "sceneId": "bg-02-01",
+          "x": 438.28,
+          "y": 507.9,
+          "direction": "left"
+        },
+        "writer": true,
+        "activity": null,
+        "scene": null,
+        "activityView": {
+          "academy": "02",
+          "gender": "male",
+          "loading": false,
+          "playing": false,
+          "elapsed": 5016.4000000000015,
+          "sceneCount": 1,
+          "resources": 26,
+          "state": {
+            "quota": 98,
+            "nextAt": 1798810230708,
+            "values": {
+              "推理": 40,
+              "感知": 43,
+              "操控": 41,
+              "構造": 40,
+              "轉化": 40,
+              "生命": 40,
+              "精神": 40,
+              "時序": 41,
+              "協調": 40,
+              "策略": 40
+            },
+            "authorityState": {
+              "version": 2,
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": "bg-02-01",
+                "x": 438.28,
+                "y": 507.9,
+                "direction": "left"
+              },
+              "abilities": {
+                "推理": 40,
+                "感知": 43,
+                "操控": 41,
+                "構造": 40,
+                "轉化": 40,
+                "生命": 40,
+                "精神": 40,
+                "時序": 41,
+                "協調": 40,
+                "策略": 40
+              },
+              "skills": {},
+              "fragments": {},
+              "items": [],
+              "resources": {
+                "gold": 0,
+                "岩芯鋼": 0,
+                "韌藤絲": 0,
+                "隕晶砂": 0,
+                "幻獸鱗": 0,
+                "護苔絮": 0,
+                "耐蝕鹽": 0,
+                "偏光片": 0,
+                "定彩粉": 0,
+                "承紋坯": 0,
+                "定相砂": 0,
+                "映靈露": 0
+              },
+              "production": {
+                "rates": {
+                  "gold": 100,
+                  "岩芯鋼": 5,
+                  "韌藤絲": 5,
+                  "隕晶砂": 5,
+                  "幻獸鱗": 5,
+                  "護苔絮": 5,
+                  "耐蝕鹽": 5,
+                  "偏光片": 5,
+                  "定彩粉": 5,
+                  "承紋坯": 5,
+                  "定相砂": 5,
+                  "映靈露": 5
+                },
+                "remainder": {
+                  "gold": 2038400,
+                  "岩芯鋼": 407680,
+                  "韌藤絲": 407680,
+                  "隕晶砂": 407680,
+                  "幻獸鱗": 407680,
+                  "護苔絮": 407680,
+                  "耐蝕鹽": 407680,
+                  "偏光片": 407680,
+                  "定彩粉": 407680,
+                  "承紋坯": 407680,
+                  "定相砂": 407680,
+                  "映靈露": 407680
+                }
+              },
+              "gear": {
+                "inventory": {},
+                "equipped": {
+                  "weapon": null,
+                  "armor": null,
+                  "accessory": null
+                }
+              },
+              "appearance": {
+                "residences": [
+                  "residence-00"
+                ],
+                "outfits": [
+                  "initial"
+                ],
+                "residenceId": "residence-00",
+                "outfitId": "initial"
+              },
+              "collections": {},
+              "tasks": {},
+              "contest": {
+                "q": {
+                  "0": 24,
+                  "1": 24,
+                  "2": 24,
+                  "3": 24,
+                  "4": 24,
+                  "5": 24,
+                  "6": 24,
+                  "7": 24,
+                  "8": 24,
+                  "9": 24,
+                  "10": 24,
+                  "11": 24,
+                  "12": 24
+                },
+                "used": [],
+                "trophies": {}
+              },
+              "battle": {
+                "cleared": 0,
+                "successesToday": 0
+              },
+              "quotas": {
+                "story": {
+                  "points": 88,
+                  "remainingMs": 279616
+                },
+                "study": {
+                  "points": 98,
+                  "remainingMs": 279616
+                }
+              },
+              "time": {
+                "wallMs": 1798809951092,
+                "day": 20819,
+                "lastResetDay": 20819,
+                "covered": [
+                  [
+                    1798809930708,
+                    1798809951092
+                  ]
+                ],
+                "untrusted": [],
+                "dayLedger": [
+                  [
+                    20819,
+                    20820
+                  ]
+                ],
+                "sleepNotice": null,
+                "anomaly": null
+              },
+              "activity": null,
+              "activityIds": {
+                "1be461ee-09c5-4d17-895d-69017edee9ab": true
+              },
+              "settings": {
+                "progressionFixture": "cdv-v1"
+              }
+            },
+            "pending": null
+          },
+          "audio": {
+            "trackId": "bgm-contest-light-03",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 3.6977777777777785,
+            "duration": 118.469002,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 1,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "study-workshop"
+              ],
+              "cacheBytes": 41828432,
+              "cacheEntries": 2,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 1,
+              "played": 0,
+              "merged": 0,
+              "dropped": 1,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 41828432,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 1,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        "map": {
+          "position": {
+            "x": 438.28,
+            "y": 507.9
+          },
+          "direction": "left",
+          "moving": false,
+          "path": [],
+          "near": {
+            "id": "academy-02-01",
+            "label": "白環之下",
+            "icon": "◯",
+            "x": 438.28,
+            "y": 507.9,
+            "scenePath": "assets/backgrounds/02/02-01.webp",
+            "kind": "scene"
+          },
+          "feature": null,
+          "config": {
+            "mapId": "academy-02",
+            "gender": "male",
+            "size": 80,
+            "density": "rich",
+            "time": "day",
+            "weather": "clear",
+            "autoDay": true,
+            "autoWeather": true,
+            "bgmMode": "auto",
+            "audio": "ambient",
+            "shortcut": "route",
+            "mapMode": "route",
+            "returnMode": "door",
+            "immersive": false
+          },
+          "mapId": "academy-02",
+          "resources": {
+            "tiles": {
+              "total": 10,
+              "loaded": 10,
+              "pending": 0,
+              "decodedBytes": 10485760,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 1,
+              "loaded": 1,
+              "pending": 0,
+              "decodedBytes": 65536,
+              "errors": []
+            }
+          },
+          "frames": {
+            "samples": 600,
+            "p50": 16.699999999999818,
+            "p95": 33.399999999999636,
+            "long": 0.021666666666666667,
+            "travel": 1853.498583004427,
+            "distance": 1853.498583004427,
+            "elapsed": 10.299619,
+            "fps": 50.77809389021895,
+            "tiles": 10
+          },
+          "visual": {
+            "ms": 0.10000000009313226,
+            "masks": 0,
+            "effects": 0,
+            "potential": [],
+            "samples": 300,
+            "p50": 0.10000000009313226,
+            "p95": 1.1999999999534339
+          },
+          "audio": {
+            "selection": "auto",
+            "cityVisible": false,
+            "externalMusicActive": true,
+            "muted": false,
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "contextState": "running",
+            "needsUnlock": false,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": false,
+              "paused": true,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0,
+              "position": 10.21968253968254,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "musicSources": 0,
+              "speed": 1,
+              "loop": false,
+              "lastError": null,
+              "audioRuntime": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 3,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm",
+                  "study-workshop"
+                ],
+                "cacheBytes": 41828432,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              },
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 0,
+                "errors": 0,
+                "musicCache": 0,
+                "sfxCache": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 3,
+              "trackStarts": 1,
+              "rotations": 0,
+              "engineCreates": 1
+            }
+          },
+          "paused": true,
+          "viewport": {
+            "width": 1,
+            "height": 1,
+            "dpr": 1
+          },
+          "camera": {
+            "x": 437.63897435897434,
+            "y": 507.25897435897434,
+            "scale": 0.78,
+            "width": 1.282051282051282,
+            "height": 1.282051282051282
+          },
+          "doors": [
+            {
+              "id": "academy-02-01",
+              "label": "白環之下",
+              "icon": "◯",
+              "x": 438.28,
+              "y": 507.9,
+              "scenePath": "assets/backgrounds/02/02-01.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-02",
+              "label": "早餐兩次街",
+              "icon": "⌂",
+              "x": 1646.6,
+              "y": 501.76,
+              "scenePath": "assets/backgrounds/02/02-02.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-03",
+              "label": "倒星垂崖",
+              "icon": "◆",
+              "x": 428.04,
+              "y": 1722.36,
+              "scenePath": "assets/backgrounds/02/02-03.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-exit",
+              "label": "學院對外出入口",
+              "icon": "↪",
+              "x": 1632.26,
+              "y": 1888.26,
+              "kind": "exit"
+            }
+          ],
+          "entryCount": 0,
+          "returnCount": 0,
+          "appearance": {
+            "loaded": false,
+            "residences": 0,
+            "paidResidences": 0,
+            "outfits": {
+              "male": 0,
+              "female": 0
+            },
+            "active": {
+              "residence": "residence-00",
+              "outfit": "initial"
+            },
+            "gender": "male",
+            "images": {
+              "entries": 0,
+              "pending": 0,
+              "decodedBytes": 0,
+              "errors": 0
+            },
+            "hall": null,
+            "page": "hall",
+            "panorama": null
+          },
+          "ready": true,
+          "spriteReady": true,
+          "pendingGender": null,
+          "spriteDraws": 607,
+          "spriteFallbacks": 0,
+          "speed": 180,
+          "worldNpcs": [
+            {
+              "id": "cdv-npc-astro-guide",
+              "x": 1728,
+              "y": 1856,
+              "direction": "down",
+              "marker": "available"
+            }
+          ],
+          "taskMarkers": [],
+          "externalSuspended": true,
+          "externalMusic": true
+        },
+        "npcCount": 1,
+        "saveIsolated": true,
+        "pending": false
+      },
+      "audio": {
+        "state": "running",
+        "contextCreates": 1,
+        "unlockAttempts": 0,
+        "activeOwners": 3,
+        "owners": [
+          "city-ambience",
+          "city-bgm",
+          "study-workshop"
+        ],
+        "cacheBytes": 41828432,
+        "cacheEntries": 2,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "dbs": [],
+      "canvases": [
+        {
+          "className": "city-canvas",
+          "visible": false
+        },
+        {
+          "className": "study-stage",
+          "visible": true
+        }
+      ],
+      "quota": {
+        "story": {
+          "points": 88,
+          "remainingMs": 279616
+        },
+        "study": {
+          "points": 98,
+          "remainingMs": 279616
+        }
+      }
+    },
+    {
+      "label": "returned-1",
+      "stats": {
+        "frame": {
+          "screen": "map",
+          "panel": null,
+          "hudHidden": false,
+          "trackCollapsed": false,
+          "transition": false,
+          "generation": 3
+        },
+        "pausedNavigation": null,
+        "ready": true,
+        "screen": "map",
+        "location": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 438.28,
+          "y": 507.9,
+          "direction": "left"
+        },
+        "writer": true,
+        "activity": null,
+        "scene": null,
+        "activityView": null,
+        "map": {
+          "position": {
+            "mapId": "academy-02",
+            "sceneId": null,
+            "x": 438.28,
+            "y": 507.9,
+            "direction": "left"
+          },
+          "direction": "left",
+          "moving": false,
+          "path": [],
+          "near": {
+            "id": "academy-02-01",
+            "label": "白環之下",
+            "icon": "◯",
+            "x": 438.28,
+            "y": 507.9,
+            "scenePath": "assets/backgrounds/02/02-01.webp",
+            "kind": "scene"
+          },
+          "feature": null,
+          "config": {
+            "mapId": "academy-02",
+            "gender": "male",
+            "size": 80,
+            "density": "rich",
+            "time": "day",
+            "weather": "clear",
+            "autoDay": true,
+            "autoWeather": true,
+            "bgmMode": "auto",
+            "audio": "ambient",
+            "shortcut": "route",
+            "mapMode": "route",
+            "returnMode": "door",
+            "immersive": false
+          },
+          "mapId": "academy-02",
+          "resources": {
+            "tiles": {
+              "total": 10,
+              "loaded": 10,
+              "pending": 0,
+              "decodedBytes": 10485760,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 1,
+              "loaded": 1,
+              "pending": 0,
+              "decodedBytes": 65536,
+              "errors": []
+            }
+          },
+          "frames": {
+            "samples": 600,
+            "p50": 16.699999999999818,
+            "p95": 33.399999999999636,
+            "long": 0.021666666666666667,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 50.84937956129529,
+            "tiles": 10
+          },
+          "visual": {
+            "ms": 0.09999999986030161,
+            "masks": 0,
+            "effects": 0,
+            "potential": [],
+            "samples": 300,
+            "p50": 0.10000000009313226,
+            "p95": 1
+          },
+          "audio": {
+            "selection": "auto",
+            "cityVisible": true,
+            "externalMusicActive": false,
+            "muted": false,
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "contextState": "running",
+            "needsUnlock": false,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0,
+              "position": 11.488072562358278,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "musicSources": 1,
+              "speed": 1,
+              "loop": false,
+              "lastError": null,
+              "audioRuntime": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 41828432,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              },
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 0,
+                "errors": 0,
+                "musicCache": 0,
+                "sfxCache": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 4,
+              "trackStarts": 1,
+              "rotations": 0,
+              "engineCreates": 1
+            }
+          },
+          "paused": false,
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "dpr": 1
+          },
+          "camera": {
+            "x": 188.27999999999997,
+            "y": 0,
+            "scale": 0.78,
+            "width": 500,
+            "height": 1082.051282051282
+          },
+          "doors": [
+            {
+              "id": "academy-02-01",
+              "label": "白環之下",
+              "icon": "◯",
+              "x": 438.28,
+              "y": 507.9,
+              "scenePath": "assets/backgrounds/02/02-01.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-02",
+              "label": "早餐兩次街",
+              "icon": "⌂",
+              "x": 1646.6,
+              "y": 501.76,
+              "scenePath": "assets/backgrounds/02/02-02.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-03",
+              "label": "倒星垂崖",
+              "icon": "◆",
+              "x": 428.04,
+              "y": 1722.36,
+              "scenePath": "assets/backgrounds/02/02-03.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-exit",
+              "label": "學院對外出入口",
+              "icon": "↪",
+              "x": 1632.26,
+              "y": 1888.26,
+              "kind": "exit"
+            }
+          ],
+          "entryCount": 0,
+          "returnCount": 0,
+          "appearance": {
+            "loaded": false,
+            "residences": 0,
+            "paidResidences": 0,
+            "outfits": {
+              "male": 0,
+              "female": 0
+            },
+            "active": {
+              "residence": "residence-00",
+              "outfit": "initial"
+            },
+            "gender": "male",
+            "images": {
+              "entries": 0,
+              "pending": 0,
+              "decodedBytes": 0,
+              "errors": 0
+            },
+            "hall": null,
+            "page": "hall",
+            "panorama": null
+          },
+          "ready": true,
+          "spriteReady": true,
+          "pendingGender": null,
+          "spriteDraws": 649,
+          "spriteFallbacks": 0,
+          "speed": 180,
+          "worldNpcs": [
+            {
+              "id": "cdv-npc-astro-guide",
+              "x": 1728,
+              "y": 1856,
+              "direction": "down",
+              "marker": "available"
+            }
+          ],
+          "taskMarkers": [],
+          "externalSuspended": false,
+          "externalMusic": false
+        },
+        "npcCount": 1,
+        "saveIsolated": true,
+        "pending": false
+      },
+      "audio": {
+        "state": "running",
+        "contextCreates": 1,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 41828432,
+        "cacheEntries": 2,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "dbs": [],
+      "canvases": [
+        {
+          "className": "city-canvas",
+          "visible": true
+        }
+      ],
+      "quota": {
+        "story": {
+          "points": 88,
+          "remainingMs": 278776
+        },
+        "study": {
+          "points": 98,
+          "remainingMs": 278776
+        }
+      }
+    },
+    {
+      "label": "study-settled-2",
+      "stats": {
+        "frame": {
+          "screen": "activity",
+          "panel": null,
+          "hudHidden": false,
+          "trackCollapsed": false,
+          "transition": false,
+          "generation": 5
+        },
+        "pausedNavigation": null,
+        "ready": true,
+        "screen": "activity",
+        "location": {
+          "mapId": "academy-02",
+          "sceneId": "bg-02-01",
+          "x": 438.28,
+          "y": 507.9,
+          "direction": "left"
+        },
+        "writer": true,
+        "activity": null,
+        "scene": null,
+        "activityView": {
+          "academy": "02",
+          "gender": "male",
+          "loading": false,
+          "playing": false,
+          "elapsed": 5016.368000000002,
+          "sceneCount": 1,
+          "resources": 26,
+          "state": {
+            "quota": 97,
+            "nextAt": 1798810230708,
+            "values": {
+              "推理": 40,
+              "感知": 46,
+              "操控": 42,
+              "構造": 40,
+              "轉化": 40,
+              "生命": 40,
+              "精神": 40,
+              "時序": 42,
+              "協調": 40,
+              "策略": 40
+            },
+            "authorityState": {
+              "version": 2,
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": "bg-02-01",
+                "x": 438.28,
+                "y": 507.9,
+                "direction": "left"
+              },
+              "abilities": {
+                "推理": 40,
+                "感知": 46,
+                "操控": 42,
+                "構造": 40,
+                "轉化": 40,
+                "生命": 40,
+                "精神": 40,
+                "時序": 42,
+                "協調": 40,
+                "策略": 40
+              },
+              "skills": {},
+              "fragments": {},
+              "items": [],
+              "resources": {
+                "gold": 0,
+                "岩芯鋼": 0,
+                "韌藤絲": 0,
+                "隕晶砂": 0,
+                "幻獸鱗": 0,
+                "護苔絮": 0,
+                "耐蝕鹽": 0,
+                "偏光片": 0,
+                "定彩粉": 0,
+                "承紋坯": 0,
+                "定相砂": 0,
+                "映靈露": 0
+              },
+              "production": {
+                "rates": {
+                  "gold": 100,
+                  "岩芯鋼": 5,
+                  "韌藤絲": 5,
+                  "隕晶砂": 5,
+                  "幻獸鱗": 5,
+                  "護苔絮": 5,
+                  "耐蝕鹽": 5,
+                  "偏光片": 5,
+                  "定彩粉": 5,
+                  "承紋坯": 5,
+                  "定相砂": 5,
+                  "映靈露": 5
+                },
+                "remainder": {
+                  "gold": 2818700,
+                  "岩芯鋼": 563740,
+                  "韌藤絲": 563740,
+                  "隕晶砂": 563740,
+                  "幻獸鱗": 563740,
+                  "護苔絮": 563740,
+                  "耐蝕鹽": 563740,
+                  "偏光片": 563740,
+                  "定彩粉": 563740,
+                  "承紋坯": 563740,
+                  "定相砂": 563740,
+                  "映靈露": 563740
+                }
+              },
+              "gear": {
+                "inventory": {},
+                "equipped": {
+                  "weapon": null,
+                  "armor": null,
+                  "accessory": null
+                }
+              },
+              "appearance": {
+                "residences": [
+                  "residence-00"
+                ],
+                "outfits": [
+                  "initial"
+                ],
+                "residenceId": "residence-00",
+                "outfitId": "initial"
+              },
+              "collections": {},
+              "tasks": {},
+              "contest": {
+                "q": {
+                  "0": 24,
+                  "1": 24,
+                  "2": 24,
+                  "3": 24,
+                  "4": 24,
+                  "5": 24,
+                  "6": 24,
+                  "7": 24,
+                  "8": 24,
+                  "9": 24,
+                  "10": 24,
+                  "11": 24,
+                  "12": 24
+                },
+                "used": [],
+                "trophies": {}
+              },
+              "battle": {
+                "cleared": 0,
+                "successesToday": 0
+              },
+              "quotas": {
+                "story": {
+                  "points": 88,
+                  "remainingMs": 271813
+                },
+                "study": {
+                  "points": 97,
+                  "remainingMs": 271813
+                }
+              },
+              "time": {
+                "wallMs": 1798809958895,
+                "day": 20819,
+                "lastResetDay": 20819,
+                "covered": [
+                  [
+                    1798809930708,
+                    1798809958895
+                  ]
+                ],
+                "untrusted": [],
+                "dayLedger": [
+                  [
+                    20819,
+                    20820
+                  ]
+                ],
+                "sleepNotice": null,
+                "anomaly": null
+              },
+              "activity": null,
+              "activityIds": {
+                "1be461ee-09c5-4d17-895d-69017edee9ab": true,
+                "26bdb46b-9e7d-41f3-847b-0bf3ea86e6e7": true
+              },
+              "settings": {
+                "progressionFixture": "cdv-v1"
+              }
+            },
+            "pending": null
+          },
+          "audio": {
+            "trackId": "bgm-contest-light-03",
+            "playing": true,
+            "paused": false,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 4.919727891156462,
+            "duration": 118.469002,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 1,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "study-workshop"
+              ],
+              "cacheBytes": 41828432,
+              "cacheEntries": 2,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 1,
+              "played": 1,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 1,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0.1836281179138322,
+              "scheduledGainSquaredSeconds": 0.00032608306371148516,
+              "cacheBytes": 41828432,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 1,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        "map": {
+          "position": {
+            "mapId": "academy-02",
+            "sceneId": null,
+            "x": 438.28,
+            "y": 507.9,
+            "direction": "left"
+          },
+          "direction": "left",
+          "moving": false,
+          "path": [],
+          "near": {
+            "id": "academy-02-01",
+            "label": "白環之下",
+            "icon": "◯",
+            "x": 438.28,
+            "y": 507.9,
+            "scenePath": "assets/backgrounds/02/02-01.webp",
+            "kind": "scene"
+          },
+          "feature": null,
+          "config": {
+            "mapId": "academy-02",
+            "gender": "male",
+            "size": 80,
+            "density": "rich",
+            "time": "day",
+            "weather": "clear",
+            "autoDay": true,
+            "autoWeather": true,
+            "bgmMode": "auto",
+            "audio": "ambient",
+            "shortcut": "route",
+            "mapMode": "route",
+            "returnMode": "door",
+            "immersive": false
+          },
+          "mapId": "academy-02",
+          "resources": {
+            "tiles": {
+              "total": 10,
+              "loaded": 10,
+              "pending": 0,
+              "decodedBytes": 10485760,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 1,
+              "loaded": 1,
+              "pending": 0,
+              "decodedBytes": 65536,
+              "errors": []
+            }
+          },
+          "frames": {
+            "samples": 600,
+            "p50": 16.699999999999818,
+            "p95": 33.399999999999636,
+            "long": 0.021666666666666667,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 50.56412285025579,
+            "tiles": 10
+          },
+          "visual": {
+            "ms": 0,
+            "masks": 0,
+            "effects": 0,
+            "potential": [],
+            "samples": 300,
+            "p50": 0.10000000009313226,
+            "p95": 1
+          },
+          "audio": {
+            "selection": "auto",
+            "cityVisible": false,
+            "externalMusicActive": true,
+            "muted": false,
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "contextState": "running",
+            "needsUnlock": false,
+            "error": "",
+            "ambient": false,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": false,
+              "paused": true,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0,
+              "position": 12.248526077097507,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "musicSources": 0,
+              "speed": 1,
+              "loop": false,
+              "lastError": null,
+              "audioRuntime": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 3,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm",
+                  "study-workshop"
+                ],
+                "cacheBytes": 41828432,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              },
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 0,
+                "errors": 0,
+                "musicCache": 0,
+                "sfxCache": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 6,
+              "trackStarts": 1,
+              "rotations": 0,
+              "engineCreates": 1
+            }
+          },
+          "paused": true,
+          "viewport": {
+            "width": 1,
+            "height": 1,
+            "dpr": 1
+          },
+          "camera": {
+            "x": 437.63897435897434,
+            "y": 507.25897435897434,
+            "scale": 0.78,
+            "width": 1.282051282051282,
+            "height": 1.282051282051282
+          },
+          "doors": [
+            {
+              "id": "academy-02-01",
+              "label": "白環之下",
+              "icon": "◯",
+              "x": 438.28,
+              "y": 507.9,
+              "scenePath": "assets/backgrounds/02/02-01.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-02",
+              "label": "早餐兩次街",
+              "icon": "⌂",
+              "x": 1646.6,
+              "y": 501.76,
+              "scenePath": "assets/backgrounds/02/02-02.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-03",
+              "label": "倒星垂崖",
+              "icon": "◆",
+              "x": 428.04,
+              "y": 1722.36,
+              "scenePath": "assets/backgrounds/02/02-03.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-exit",
+              "label": "學院對外出入口",
+              "icon": "↪",
+              "x": 1632.26,
+              "y": 1888.26,
+              "kind": "exit"
+            }
+          ],
+          "entryCount": 0,
+          "returnCount": 0,
+          "appearance": {
+            "loaded": false,
+            "residences": 0,
+            "paidResidences": 0,
+            "outfits": {
+              "male": 0,
+              "female": 0
+            },
+            "active": {
+              "residence": "residence-00",
+              "outfit": "initial"
+            },
+            "gender": "male",
+            "images": {
+              "entries": 0,
+              "pending": 0,
+              "decodedBytes": 0,
+              "errors": 0
+            },
+            "hall": null,
+            "page": "hall",
+            "panorama": null
+          },
+          "ready": true,
+          "spriteReady": true,
+          "pendingGender": null,
+          "spriteDraws": 662,
+          "spriteFallbacks": 0,
+          "speed": 180,
+          "worldNpcs": [
+            {
+              "id": "cdv-npc-astro-guide",
+              "x": 1728,
+              "y": 1856,
+              "direction": "down",
+              "marker": "available"
+            }
+          ],
+          "taskMarkers": [],
+          "externalSuspended": true,
+          "externalMusic": true
+        },
+        "npcCount": 1,
+        "saveIsolated": true,
+        "pending": false
+      },
+      "audio": {
+        "state": "running",
+        "contextCreates": 1,
+        "unlockAttempts": 0,
+        "activeOwners": 3,
+        "owners": [
+          "city-ambience",
+          "city-bgm",
+          "study-workshop"
+        ],
+        "cacheBytes": 41828432,
+        "cacheEntries": 2,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "dbs": [],
+      "canvases": [
+        {
+          "className": "city-canvas",
+          "visible": false
+        },
+        {
+          "className": "study-stage",
+          "visible": true
+        }
+      ],
+      "quota": {
+        "story": {
+          "points": 88,
+          "remainingMs": 271813
+        },
+        "study": {
+          "points": 97,
+          "remainingMs": 271813
+        }
+      }
+    },
+    {
+      "label": "returned-2",
+      "stats": {
+        "frame": {
+          "screen": "map",
+          "panel": null,
+          "hudHidden": false,
+          "trackCollapsed": false,
+          "transition": false,
+          "generation": 6
+        },
+        "pausedNavigation": null,
+        "ready": true,
+        "screen": "map",
+        "location": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 438.28,
+          "y": 507.9,
+          "direction": "left"
+        },
+        "writer": true,
+        "activity": null,
+        "scene": null,
+        "activityView": null,
+        "map": {
+          "position": {
+            "mapId": "academy-02",
+            "sceneId": null,
+            "x": 438.28,
+            "y": 507.9,
+            "direction": "left"
+          },
+          "direction": "left",
+          "moving": false,
+          "path": [],
+          "near": {
+            "id": "academy-02-01",
+            "label": "白環之下",
+            "icon": "◯",
+            "x": 438.28,
+            "y": 507.9,
+            "scenePath": "assets/backgrounds/02/02-01.webp",
+            "kind": "scene"
+          },
+          "feature": null,
+          "config": {
+            "mapId": "academy-02",
+            "gender": "male",
+            "size": 80,
+            "density": "rich",
+            "time": "day",
+            "weather": "clear",
+            "autoDay": true,
+            "autoWeather": true,
+            "bgmMode": "auto",
+            "audio": "ambient",
+            "shortcut": "route",
+            "mapMode": "route",
+            "returnMode": "door",
+            "immersive": false
+          },
+          "mapId": "academy-02",
+          "resources": {
+            "tiles": {
+              "total": 10,
+              "loaded": 10,
+              "pending": 0,
+              "decodedBytes": 10485760,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 1,
+              "loaded": 1,
+              "pending": 0,
+              "decodedBytes": 65536,
+              "errors": []
+            }
+          },
+          "frames": {
+            "samples": 600,
+            "p50": 16.69999999999891,
+            "p95": 33.399999999999636,
+            "long": 0.018333333333333333,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 51.43090639172163,
+            "tiles": 10
+          },
+          "visual": {
+            "ms": 0,
+            "masks": 0,
+            "effects": 0,
+            "potential": [],
+            "samples": 300,
+            "p50": 0.10000000009313226,
+            "p95": 0.9000000001396984
+          },
+          "audio": {
+            "selection": "auto",
+            "cityVisible": true,
+            "externalMusicActive": false,
+            "muted": false,
+            "mode": "ambient",
+            "paused": false,
+            "disposed": false,
+            "unlocked": true,
+            "contextState": "running",
+            "needsUnlock": false,
+            "error": "",
+            "ambient": true,
+            "track": {
+              "trackId": "bgm-contest-light-01",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.45499999999999996,
+              "sfxVolume": 0,
+              "position": 13.34857142857143,
+              "duration": 80,
+              "unlocked": true,
+              "activeVoices": 0,
+              "musicSources": 1,
+              "speed": 1,
+              "loop": false,
+              "lastError": null,
+              "audioRuntime": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 41828432,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              },
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 0,
+                "errors": 0,
+                "musicCache": 0,
+                "sfxCache": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "ducking": false
+              }
+            },
+            "metrics": {
+              "steps": 0,
+              "noiseStarts": 7,
+              "trackStarts": 1,
+              "rotations": 0,
+              "engineCreates": 1
+            }
+          },
+          "paused": false,
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "dpr": 1
+          },
+          "camera": {
+            "x": 188.27999999999997,
+            "y": 0,
+            "scale": 0.78,
+            "width": 500,
+            "height": 1082.051282051282
+          },
+          "doors": [
+            {
+              "id": "academy-02-01",
+              "label": "白環之下",
+              "icon": "◯",
+              "x": 438.28,
+              "y": 507.9,
+              "scenePath": "assets/backgrounds/02/02-01.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-02",
+              "label": "早餐兩次街",
+              "icon": "⌂",
+              "x": 1646.6,
+              "y": 501.76,
+              "scenePath": "assets/backgrounds/02/02-02.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-02-03",
+              "label": "倒星垂崖",
+              "icon": "◆",
+              "x": 428.04,
+              "y": 1722.36,
+              "scenePath": "assets/backgrounds/02/02-03.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-exit",
+              "label": "學院對外出入口",
+              "icon": "↪",
+              "x": 1632.26,
+              "y": 1888.26,
+              "kind": "exit"
+            }
+          ],
+          "entryCount": 0,
+          "returnCount": 0,
+          "appearance": {
+            "loaded": false,
+            "residences": 0,
+            "paidResidences": 0,
+            "outfits": {
+              "male": 0,
+              "female": 0
+            },
+            "active": {
+              "residence": "residence-00",
+              "outfit": "initial"
+            },
+            "gender": "male",
+            "images": {
+              "entries": 0,
+              "pending": 0,
+              "decodedBytes": 0,
+              "errors": 0
+            },
+            "hall": null,
+            "page": "hall",
+            "panorama": null
+          },
+          "ready": true,
+          "spriteReady": true,
+          "pendingGender": null,
+          "spriteDraws": 703,
+          "spriteFallbacks": 0,
+          "speed": 180,
+          "worldNpcs": [
+            {
+              "id": "cdv-npc-astro-guide",
+              "x": 1728,
+              "y": 1856,
+              "direction": "down",
+              "marker": "available"
+            }
+          ],
+          "taskMarkers": [],
+          "externalSuspended": false,
+          "externalMusic": false
+        },
+        "npcCount": 1,
+        "saveIsolated": true,
+        "pending": false
+      },
+      "audio": {
+        "state": "running",
+        "contextCreates": 1,
+        "unlockAttempts": 0,
+        "activeOwners": 2,
+        "owners": [
+          "city-ambience",
+          "city-bgm"
+        ],
+        "cacheBytes": 41828432,
+        "cacheEntries": 2,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "dbs": [],
+      "canvases": [
+        {
+          "className": "city-canvas",
+          "visible": true
+        }
+      ],
+      "quota": {
+        "story": {
+          "points": 88,
+          "remainingMs": 271130
+        },
+        "study": {
+          "points": 97,
+          "remainingMs": 271130
+        }
+      }
+    },
+    {
+      "label": "disposed",
+      "audio": {
+        "state": "running",
+        "contextCreates": 1,
+        "unlockAttempts": 0,
+        "activeOwners": 0,
+        "owners": [],
+        "cacheBytes": 41828432,
+        "cacheEntries": 2,
+        "pendingDecodes": 0,
+        "lastError": null
+      },
+      "dbs": [],
+      "frames": 0,
+      "canvases": 0
+    }
+  ]
+}

@@ -30,20 +30,20 @@ export function createTaskGuide({mapName,onNavigate,onTrack,onShowOverview,onRet
   root.hidden=!hint&&!completion;if(root.hidden)return;
   const header=el('div','explore-guide-header'),title=el('div','explore-guide-title');
   if(hint){
-   title.append(el('span','explore-guide-badge',hint.accepted?'正在追蹤的任務':'尚未承接・正在追蹤'),el('h3','',hint.title));
-   if(hint.progress)title.append(el('p','explore-muted','已完成 '+hint.progress.done+'／'+hint.progress.total+' 個支點'));
+   title.append(el('span','explore-guide-badge',hint.accepted?'追蹤中':'尚未承接'),el('h3','',hint.title));
+   if(hint.progress)title.append(el('p','explore-muted','進度 '+hint.progress.done+'／'+hint.progress.total));
    const overview=button('任務總覽',()=>onShowOverview());overview.dataset.guideOverview='';header.append(title,overview,button('取消追蹤',()=>onTrack(null)));root.append(header);
    if(notice){const p=el('p','explore-guide-badge',notice);p.setAttribute('role','status');root.append(p);}
    const actions=el('div','explore-guide-actions');
-   if(!hint.actions.length)actions.append(el('p','explore-muted','目前沒有可推進的支點。請確認已有進度與前置條件。'));
+   if(!hint.actions.length)actions.append(el('p','explore-muted','目前無可繼續的任務步驟，請先查看任務條件。'));
    for(const a of hint.actions){
     const card=el('div','explore-guide-action');card.dataset.guideLevel=a.level;card.append(el('span','explore-guide-badge',levelText[a.level]),el('strong','',a.label));
     let actionLabel=null;
     if(a.level==='clue'){
-     card.append(el('small','',a.clue.replace(/[。！？]$/,'')+'。請依線索自行探索；不標示隱藏位置。'));
+     card.append(el('small','',a.clue.replace(/[。！？]$/,'')+'。依線索自行尋找。'));
      if(location?.sceneId)actionLabel='返回探索地圖';
     }else if(a.level==='range'){
-     card.append(el('small','',mapName(a.academy)+'｜在指定學院自行尋找目標，不標示人物或確切位置。'));
+     card.append(el('small','',mapName(a.academy)+'｜請在院內尋找目標。'));
      if(location?.sceneId)actionLabel='返回探索地圖';
      else if(location?.mapId!==a.academy)actionLabel='前往 '+mapName(a.academy);
     }else{
@@ -52,7 +52,7 @@ export function createTaskGuide({mapName,onNavigate,onTrack,onShowOverview,onRet
      card.append(el('small','',mapName(a.mapId)+'｜'+name+(detail?' · '+detail:'')));
      if(location?.sceneId&&(location.mapId!==a.mapId||location.sceneId!==a.sceneId))actionLabel='返回探索地圖';
      else if(location?.mapId!==a.mapId)actionLabel='前往 '+mapName(a.mapId);
-     else if(a.sceneId&&location?.sceneId===a.sceneId)card.append(el('small','','已抵達任務場景，使用場景內的任務操作繼續。'));
+     else if(a.sceneId&&location?.sceneId===a.sceneId)card.append(el('small','','已抵達，請在場景內繼續任務。'));
      else actionLabel=a.npc?'步行前往 '+a.npc.name:a.point?'步行前往 '+a.point.name:'步行前往 '+a.sceneLabel;
     }
     if(a.blockedReason)card.append(el('small','',a.blockedReason+'；仍可自由探索。'));
@@ -66,7 +66,7 @@ export function createTaskGuide({mapName,onNavigate,onTrack,onShowOverview,onRet
    if(completion.next){const r=completion.next,card=el('div','explore-guide-action');card.append(el('strong','','下一階：'+r.target.name+' '+stageText(r.target)+' · '+statuses[r.status]));
     if(r.requirements?.length)card.append(el('small','',r.requirements.map(q=>q.label+' '+q.actual+'／'+q.required+(q.met?' ✓':' 未達')).join('、')));
     if(r.status==='available'&&r.taskId){const b=button('追蹤下一階',()=>onTrack(r.taskId));b.disabled=!enabled;card.append(b);}
-    else if(r.status==='available'&&!r.contentConnected)card.append(el('small','','條件已達成，正式任務內容尚未接入。'));
+    else if(r.status==='available'&&!r.contentConnected)card.append(el('small','','條件已達成，下一階任務尚未推出。'));
     root.append(card);
    }else root.append(el('p','explore-muted','此能力路線的最高階段已完成。'));
    root.append(button('查看任務總覽',()=>onShowOverview(completion.target.academyId)));
@@ -84,7 +84,7 @@ export function createTaskFilter(academyPicker,onChange,{immersive=false}={}){
 const openRouteMemory=new WeakMap();
 export function renderTaskOverview(host,rows,{filter='all',state,enabled,onTrack,immersive=false}={}){
  let remembered=openRouteMemory.get(host);if(!remembered){remembered={prior:new Set(),seen:new Set()};openRouteMemory.set(host,remembered)}const {prior,seen}=remembered;for(const n of host.querySelectorAll('details[data-route-id]')){seen.add(n.dataset.routeId);if(n.open)prior.add(n.dataset.routeId);else prior.delete(n.dataset.routeId)}host.replaceChildren();const filtered=rows.filter(r=>filter==='all'||r.status===filter);
- if(!filtered.length){host.append(el('p','explore-muted','此學院目前沒有符合篩選條件的取得目標。'));return;}
+ if(!filtered.length){host.append(el('p','explore-muted','沒有符合篩選條件的任務。'));return;}
  const groups=new Map();for(const r of filtered){const id=r.target.abilityId;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(r);}
  for(const list of groups.values()){
   const route=el(immersive?'details':'section','explore-task-route'),first=list[0].target,head=el(immersive?'summary':'h4','explore-route-heading');
@@ -97,8 +97,8 @@ export function renderTaskOverview(host,rows,{filter='all',state,enabled,onTrack
    row.append(el('strong','',stageText(r.target)),el('span','explore-task-status',statuses[r.status]));
    if(r.target.description)row.append(el('small','',r.target.description));
    if(r.requirements.length){const requirements=el('div','explore-task-detail explore-requirements');for(const q of r.requirements){const req=el('span',q.met?'explore-condition-met':'explore-condition-missing',q.label+' '+q.actual+'／'+q.required+(q.met?' ✓':' 未達'));requirements.append(req)}row.append(requirements)}
-   if(r.progress)row.append(el('small','','已完成 '+r.progress.done+'／'+r.progress.total+' 支點'));
-   else if(r.status!=='locked')row.append(el('small','',r.contentConnected?'代表性內容已接入':'內容尚未接入'));
+   if(r.progress)row.append(el('small','','已完成 '+r.progress.done+'／'+r.progress.total+' 步驟'));
+   else if(r.status==='available'&&!r.contentConnected)row.append(el('small','','條件已達成，任務尚未推出。'));
    // A locked task must never reveal title or publisher.
    if(r.publisher&&r.status!=='locked')row.append(el('small','',r.title+' · 發布人物：'+r.publisherLabel));
    if(r.taskId&&['available','ongoing'].includes(r.status)){

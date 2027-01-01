@@ -35,8 +35,8 @@ export function paginateChronicle(text,fits){
 }
 export function createChronicleReader({container,assetURL=p=>p}){
   const root=el('section','chronicle-reader');
-  const heading=el('div','chronicle-heading','紀事錄・閱讀原型');
-  const note=el('p','chronicle-note','以下皆為合成版面測試文章，非正式紀事或解鎖內容。');
+  const heading=el('div','chronicle-heading','紀事錄');
+  const note=el('p','chronicle-note','以下篇章僅供閱讀與翻頁試看。');
   const book=el('div','chronicle-book');
   const art=el('img','chronicle-art');art.alt='精裝厚書封皮與紙頁';art.src=assetURL('assets/main-city/ui/chronicle/book.webp');book.append(art);
   const spread=el('div','chronicle-spread');

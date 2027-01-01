@@ -95,7 +95,7 @@ export function createVisualMapPrototype({container,repoBase,assetBase,releaseIn
  const root=element('section',{class:'vm-prototype'});
  const style=element('style');style.textContent='.vm-prototype{display:grid;gap:.8rem;min-width:0}.vm-prototype h2{margin:0}.vm-prototype p{margin:.25em 0;color:var(--muted,#c7d3d5)}.vm-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.vm-controls button,.vm-controls select{max-width:100%;min-height:42px;padding:.55rem .7rem;color:#f7e6bd;background:#20323d;border:1px solid #667775;border-radius:9px;font:inherit}.vm-controls button[aria-pressed=true]{border-color:#ffe5a3;background:#344c42}.vm-controls label{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}.vm-host{min-width:0}.vm-prototype .city-controls{display:none!important}.vm-prototype .city-audio-unlock{display:none!important}.vm-status{min-height:1.3em;font-size:.92rem}.vm-prototype .city-stage{min-height:280px}@media(max-width:600px){.vm-controls label{width:100%}.vm-controls select{flex:1;min-width:0}.vm-controls button{font-size:.9rem}.vm-prototype .city-stage{min-height:260px}}';
  const title=element('h2',{},'V-A／V-B 地圖改善比較');
- const hint=element('p',{},'固定白天／晴天；原圖、碰撞、移動與角色均沿用正式地圖。保持既有原型案例並可逐一檢視正式採用候選。固定示範NPC僅供遮擋比較，並非第二位玩家。此隔離比較不播放音訊，不影響正式進度或設定。');
+ const hint=element('p',{},'切換原版與改善版，觀察人物遮擋與環境動態。示範NPC固定站在原地，僅玩家可移動。');
  const controls=element('div',{class:'vm-controls'}),label=element('label',{},'原型場景');
  const pick=element('select',{'aria-label':'原型場景','data-visual-case':''});for(const c of ALL_CASES)pick.append(element('option',{value:c.id},c.title));label.append(pick);
  const o=element('button',{type:'button','data-visual-toggle':'occlusion'}),a=element('button',{type:'button','data-visual-toggle':'ambient'});

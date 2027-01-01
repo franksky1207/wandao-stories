@@ -62,7 +62,7 @@ const summary={browser:null,cases:[]},save=()=>fs.writeFileSync(path.join(direct
    await until(async()=>{const n=await scratch(),s=await stats();return n&&n!==initial&&s?.ready&&s.screen==='activity'&&!s.frame.transition&&!s.activityView?.loading},'full reset during actual locked batch');
    const next=await scratch(),fresh=await state(next);assert.equal(fresh.quotas.study.points,20);assert.equal(fresh.abilities['推理'],0);assert.equal(fresh.activity,null);assert(!(await names()).includes(initial));assert.equal(JSON.parse(await page.evaluate(()=>localStorage.getItem('wandao.development-center.audio.v1'))).music,27);
    await geometry('reset state and one frame');note('locked batch reset',{old:initial,new:next,discarded:locked.activity.id,remaining:fresh.quotas.study.points});
-   await openTools();await shot('tools');await page.getByLabel('研習初始額度').fill('5');await page.getByLabel('研習下一點恢復秒數').fill('1');await page.getByLabel('十軸初始能力').fill('120');
+   await openTools();await shot('tools');await page.getByLabel('研習初始額度').fill('5');await page.getByLabel('研習下一點恢復秒數').fill('1');await page.getByLabel('十項初始能力').fill('120');
    await page.locator('[data-test-apply]').click();
    await until(async()=>{const n=await scratch(),s=await stats();return n&&n!==next&&s?.ready&&s.screen==='activity'&&!s.frame.transition},'settings applied');
    const configured=await scratch(),configuredState=await state(configured);assert.equal(configuredState.abilities['推理'],120);assert(configuredState.quotas.study.points>=5&&configuredState.quotas.study.points<=6);

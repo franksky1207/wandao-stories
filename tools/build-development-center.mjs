@@ -447,14 +447,24 @@ if(codeFiles.has('web/development-center/ab01-a.mjs')){
  }
  ab01={academies,total,npc,scope:'固定語意定位點；玩家時間／存檔／交易底座保留本機工程驗證，未接正式玩家活動'};
 }
-const ab02=codeFiles.has('src/exploration/workshop.mjs')?{maps:41,academyScenes:120,scope:'單一探索世界試玩；正式共用保存與時間／活動底座、隔離代表性內容；不建立正式玩家進度'}:null;
+const ab02=codeFiles.has('src/exploration/workshop.mjs')?{maps:41,academyScenes:120,scope:'功能分類隔離試玩；正式共用保存與時間／活動底座、隔離代表性內容；不建立正式玩家進度'}:null;
 if(ab02){
  for(const rel of codeFiles)if(/(?:^|\/)(?:tests?|evidence|private|raw)(?:\/|$)/.test(rel)||/ab01-b\.mjs|foundation\.mjs/.test(rel))throw Error('Engineering harness leaked '+rel);
 }
 const cdv=codeFiles.has('src/tasks/domain.mjs')&&codeFiles.has('src/progression/acquisition.mjs')?{scope:'C0/C1、D-01/D-02正式底座與隔離代表性任務，非正式任務量產／正式玩家存檔',route:'#progression'}:null;
 const visualPrototype=codeFiles.has('web/development-center/visual-prototype.mjs')?{scope:'全41圖正式局部遮擋／環境動態與程序化戰鬥補強；比較原始與改善後，保留正式素材、存檔、規則與碰撞',route:'#visual-prototype'}:null;
 const storyReleaseSummary=codeFiles.has('src/story/workshop.mjs')?{scope:'第10批共用故事與三類關卡隔離試玩；非正式故事或存檔',testStories:3,testLevels:10,reviewFixtureSlots:40,catalogueScenes:120,catalogueNPCs:80}:null;
-const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(academyMapReleaseSummary?{academyMaps:academyMapReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{}),...(storyReleaseSummary?{story:storyReleaseSummary}:{}),...(ab01?{ab01}:{}),...(ab02?{ab02}:{}),...(visualPrototype?{visualPrototype}:{}),...(cdv?{cdv}:{})};
+// P5: derive the public catalogue from the actual route authority. The
+// formal entry and all engineering fixtures must stay off the test release.
+let immersiveRelease=null;
+if(codeFiles.has('web/development-center/scenarios.mjs')){
+ const {categories,scenarios,existingRouteIds,initialRoute}=await import(new URL('../web/development-center/scenarios.mjs',import.meta.url).href);
+ const ids=scenarios.map(s=>s.id),legacy=existingRouteIds.filter(id=>id!=='home');
+ if(categories.length!==5||ids.length!==19||new Set(ids).size!==19||legacy.length!==13||legacy.some(id=>initialRoute('#'+id)!==id)||scenarios.filter(s=>s.persistent).map(s=>s.id).join()!=='save-recovery')throw Error('Immersive catalogue mismatch');
+ if([...codeFiles].some(rel=>rel.startsWith('web/game/')||rel==='src/immersive/formal-entry.mjs'||/p[1-5]-fixture|p234-integration|fault-inject/.test(rel)))throw Error('Formal entry or engineering fixture in public test overlay');
+ immersiveRelease={categories:categories.map(c=>({id:c.id,title:c.title,count:scenarios.filter(s=>s.group===c.id).length})),routes:scenarios.map(s=>({id:s.id,title:s.title,group:s.group,kind:s.kind,persistent:!!s.persistent})),legacy,persistence:'一般情境僅保留初始參數，保存與恢復專用情境獨立持久化',formalEntryPublished:false};
+}
+const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(academyMapReleaseSummary?{academyMaps:academyMapReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{}),...(storyReleaseSummary?{story:storyReleaseSummary}:{}),...(ab01?{ab01}:{}),...(ab02?{ab02}:{}),...(visualPrototype?{visualPrototype}:{}),...(cdv?{cdv}:{}),...(immersiveRelease?{immersive:immersiveRelease}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
 await put('index.html','<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>location.replace(new URL("web/development-center/"+location.search+location.hash,location.href).href)</script><noscript><meta http-equiv="refresh" content="0; url=web/development-center/"></noscript><title>萬道學園｜開發測試中心</title><body style="background:#131820;color:#eae9dc;font-family:system-ui;padding:2rem"><h1>萬道學園｜開發測試中心</h1><p><a style="color:#88dce0" href="web/development-center/">進入開發測試中心</a></p></body></html>');
 const records=[];async function walk(rel=''){for(const e of await readdir(path.join(out,rel),{withFileTypes:true})){const r=path.posix.join(rel,e.name);if(e.isDirectory())await walk(r);else {const b=await readFile(path.join(out,r));records.push({path:r,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}}}

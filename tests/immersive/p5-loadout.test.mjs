@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createTestInitialState} from '../../src/immersive/test-session.mjs';
+import {buildBattlePlayer,validateProgressionState} from '../../src/progression/acquisition.mjs';
+import {CDV_TASKS} from '../../src/tasks/sample.mjs';
+const ids=['01A','01B','03A','05A','07A','13A','21A','24A','30A','38A'];
+test('off-campus multi preset is strictly isolated, legal pre-existing I-tier ownership',()=>{const s=createTestInitialState('off-campus',{},1700000000000);assert.equal(s.settings.progressionFixture,'cdv-v1');assert.deepEqual(Object.keys(s.skills).sort(),ids.sort());assert(Object.values(s.skills).every(x=>x===1));assert.equal(Object.keys(s.tasks).length,10);assert(Object.values(s.tasks).every(t=>t.completed&&t.completionReceipt));assert.equal(s.battle.cleared,0);assert.equal(s.battle.successesToday,0);assert.equal(s.activity,null);assert.equal(validateProgressionState(s),s);assert.equal(Object.keys(buildBattlePlayer(s).skills).length,10);assert.equal(CDV_TASKS.length,3);assert.doesNotThrow(()=>createTestInitialState('off-campus',{battleLoadout:'multi',battleCleared:10,battleToday:10}));assert.throws(()=>createTestInitialState('off-campus',{battleLoadout:'illegal'}));assert.throws(()=>createTestInitialState('off-campus',{battleLoadout:'multi',ability:39}));});
+test('ordinary beginner, role, and task-battle scenarios retain existing single example only',()=>{for(const [id,opts] of [['off-campus',{battleLoadout:'beginner'}],['role',{}],['task-battle',{}]]){const s=createTestInitialState(id,opts);assert.deepEqual(s.skills,{'01A':1});assert.deepEqual(Object.keys(s.tasks),['cdv-task-01A-1']);}});

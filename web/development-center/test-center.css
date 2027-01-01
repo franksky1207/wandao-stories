@@ -72,3 +72,15 @@
 .immersive-frame[data-test-mode] .imm-controls{z-index:11}
 .p4-legacy-mount.p4-legacy-chronicle{height:100%;min-height:0}
 .p4-legacy-frame .chronicle-reader .chronicle-book{max-height:none}
+
+/* P5: avoid duplicate audio/rules panels and inactive controls in test
+   presentation. Actual gameplay logic and existing keyboard/touch rules
+   are unchanged. */
+.iw-layout.iw-layout-single{grid-template-columns:minmax(0,1fr)}
+.p4-legacy-battle .battle-live-transport :is(#battle-pause,#battle-resume):disabled{display:none!important}
+/* The shared-frame workshop must not squeeze Chinese selection captions into
+   a one-character column when the large challenge catalogue wraps. */
+.p4-legacy-interaction .iw-choice-row{display:grid;grid-template-columns:4rem minmax(0,1fr);align-items:start;gap:8px}
+.p4-legacy-interaction .iw-choice-label{min-width:0;white-space:nowrap;padding-top:8px}
+.p4-legacy-interaction .iw-choice-buttons{min-width:0}
+@media(max-width:650px){.p4-legacy-interaction .iw-choice-row{grid-template-columns:3.3rem minmax(0,1fr);gap:5px}}

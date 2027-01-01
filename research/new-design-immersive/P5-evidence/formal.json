@@ -1,0 +1,127 @@
+{
+  "browser": "151.0.7922.34",
+  "reports": [
+    {
+      "view": [
+        1280,
+        900,
+        false
+      ],
+      "checks": [
+        {
+          "label": "female actually rendered in official map",
+          "gender": "female",
+          "draws": {
+            "male": 0,
+            "female": 13
+          }
+        },
+        {
+          "label": "actual native formal backup",
+          "scope": "formal",
+          "gender": "female"
+        },
+        {
+          "label": "confirmed reset preserves visible sprite and valid zero state",
+          "gender": "female",
+          "draws": {
+            "male": 0,
+            "female": 94
+          },
+          "location": {
+            "mapId": "radial",
+            "sceneId": null,
+            "x": 768,
+            "y": 490,
+            "direction": "down"
+          }
+        },
+        {
+          "label": "reload bypasses title and restores actual female draws",
+          "draws": {
+            "male": 0,
+            "female": 31
+          }
+        },
+        {
+          "label": "import different valid gender reapplies actual sprite",
+          "draws": {
+            "male": 33,
+            "female": 195
+          },
+          "gender": "male"
+        }
+      ],
+      "geometry": {
+        "viewport": [
+          1280,
+          900
+        ],
+        "doc": [
+          1280,
+          900
+        ],
+        "frame": 1
+      },
+      "js": [],
+      "http": []
+    },
+    {
+      "view": [
+        390,
+        844,
+        true
+      ],
+      "checks": [
+        {
+          "label": "female actually rendered in official map",
+          "gender": "female",
+          "draws": {
+            "male": 0,
+            "female": 5
+          }
+        },
+        {
+          "label": "actual native formal backup",
+          "scope": "formal",
+          "gender": "female"
+        },
+        {
+          "label": "confirmed reset preserves visible sprite and valid zero state",
+          "gender": "female",
+          "draws": {
+            "male": 0,
+            "female": 59
+          },
+          "location": {
+            "mapId": "radial",
+            "sceneId": null,
+            "x": 768,
+            "y": 490,
+            "direction": "down"
+          }
+        },
+        {
+          "label": "reload bypasses title and restores actual female draws",
+          "draws": {
+            "male": 0,
+            "female": 23
+          }
+        }
+      ],
+      "geometry": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "js": [],
+      "http": []
+    }
+  ]
+}

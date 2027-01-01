@@ -56,12 +56,12 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
  let disposed=false,active=null,viewState=null,testState=null,timeline=null,visualReady=false,loading=false,appearanceUsed=[],actorPlayer=null,actorOpponent=null,lastToken=null,activeSequence=0;
  let cosmeticSeed=1021,editionTrack=null;
  const root=mk('div','contest-workshop');
- const title=mk('section','contest-intro');title.append(mk('p','',publicScenario?'競賽演出及對手造型觀察樣本。正式每日資格、勝負及獎勵請使用「校內競賽」情境；此處不授予任何資源。':'短演出只揭曉既定勝負。沿用已結案的歷史競賽演出模型測資（舊週次僅為模型輸入，不代表新版活動制度）。不改正式玩家存檔、不產生額外資源。'));
+ const title=mk('section','contest-intro');title.append(mk('p','',publicScenario?'選擇競賽與演出樣式，觀察人物、配件與場景。此處不計勝負或獎勵。':'短演出只揭曉既定勝負。沿用已結案的歷史競賽演出模型測資（舊週次僅為模型輸入，不代表新版活動制度）。不改正式玩家存檔、不產生額外資源。'));
  const selector=mk('select','');selector.setAttribute('aria-label','競賽項目');for(const ev of OFFICIAL_CONTESTS)selector.append(option(ev.artId,ev.artId+' · '+ev.name));
  const sex=mk('select','');sex.setAttribute('aria-label','玩家性別');sex.append(option('M','男玩家'),option('F','女玩家'));
  const fixture=mk('select','');fixture.setAttribute('aria-label','測試情境');for(const k of ['champion','runnerup','top4','top8','qualification','custom'])fixture.append(option(k,TEST_NAMES[k]));
  const setup=mk('div','contest-selectors');setup.append(label('競賽項目',selector),label('玩家',sex),label('測試情境',fixture));
- const note=mk('p','contest-note','情境僅挑選合法數值及亂數輸入來驗證流程，從不指定或竄改正式勝負。');
+ const note=mk('p','contest-note','此處的結果只用於演出預覽。');
  const advanced=mk('details','contest-advanced');advanced.append(mk('summary','','歷史模型進階輸入（週次、門檻、研習及測試種子）'));
  const advGrid=mk('div','contest-selectors');const week=numberInput(1,1),threshold=numberInput(12,12),seed=numberInput(1234,0);
  week.step=seed.step='1';week.setAttribute('aria-label','測試週次');threshold.setAttribute('aria-label','測試海選門檻');seed.setAttribute('aria-label','權威測試種子');
@@ -219,7 +219,7 @@ export async function createContestWorkshop({container,repoBase=new URL('../../'
    if(grade){const trophy=mk('img','contest-trophy');trophy.loading='lazy';trophy.alt=PLACE_LABELS[v.place]+'獎盃';trophy.src=assetURL('assets/ui/icons/trophies/'+TROPHY[grade-1]+'.webp');heading.append(trophy);}
    heading.append(mk('h3','',PLACE_LABELS[v.place]));
    const line=mk('p','',grade&&rec?('金錢 '+f(rec.cash)+' · '+rec.materialNames.join('、')+' 各 '+f(rec.perMaterial)): '無獎勵；不扣研習或養成資源。');
-   result.replaceChildren(heading,line,mk('p','contest-note','下一屆門檻：'+f(v.nextThreshold)+'。本隔離樣本只產生一次結算。'));
+   result.replaceChildren(heading,line);if(!publicScenario)result.append(mk('p','contest-note','下一屆門檻：'+f(v.nextThreshold)+'。本隔離樣本只產生一次結算。'));
   }else result.replaceChildren();
   if(st==='entry'||ready)setProgress(0);
   musicStatus.textContent=editionTrack?'本屆配樂：'+(musicIndex?.tracks?.find(t=>t.id===editionTrack)?.title??editionTrack):'每屆海選通過後依賽事類型，在三首正式曲目中抽選一首。';

@@ -21,7 +21,7 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  const track=node('div','imm-track'),trackOpen=button('收合追蹤',()=>setTrackCollapsed(!trackCollapsed),'imm-btn imm-track-toggle'),trackContent=node('div','imm-track-content');track.append(trackOpen,trackContent);track.hidden=true;
  const shortcuts=node('nav','imm-shortcuts');shortcuts.setAttribute('aria-label','探索快捷');
  const panelButtons=new Map();
- const controls=node('div','imm-controls'),toggle=button('隱藏HUD',()=>setHudHidden(!hudHidden),'imm-btn imm-hud-toggle');
+ const controls=node('div','imm-controls'),toggle=button('隱藏介面',()=>setHudHidden(!hudHidden),'imm-btn imm-hud-toggle');
  const audioButton=button('音量',()=>openPanel('audio')),fsButton=button('全螢幕',()=>void fullscreen());
  controls.append(toggle,audioButton,fsButton);hud.append(identity,meters,shortcuts,track);
  const overlay=node('div','imm-overlay'),dialog=node('section','imm-dialog'),heading=node('header','imm-dialog-head'),title=node('h2','', ''),closeBtn=button('關閉',()=>closePanel()),body=node('div','imm-dialog-body');
@@ -33,7 +33,7 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  document.body.classList.add('imm-active');
  let disposed=false,active=null,screen='map',hudHidden=false,trackCollapsed=false,serial=0,job=null,timer=null,noticeTimer=null,restoreFocus=null;
  const switchButtons=new Map(),panels=new Map(),prefs=presentationPreferences(),focusable='button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])';
- function setHudHidden(value){hudHidden=!!value;hud.hidden=hudHidden||screen!=='map';toggle.textContent=hudHidden?'顯示HUD':'隱藏HUD';toggle.setAttribute('aria-pressed',String(hudHidden));}
+ function setHudHidden(value){hudHidden=!!value;hud.hidden=hudHidden||screen!=='map';toggle.textContent=hudHidden?'顯示介面':'隱藏介面';toggle.setAttribute('aria-pressed',String(hudHidden));}
  function setTrackCollapsed(v){trackCollapsed=!!v;trackContent.hidden=trackCollapsed;trackOpen.textContent=trackCollapsed?'◆ 追蹤任務':'收合追蹤'}
  function syncInert(){
   const blocked=Boolean(active||job);stage.inert=blocked;hud.inert=blocked;controls.inert=Boolean(active);

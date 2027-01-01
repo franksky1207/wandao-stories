@@ -20,6 +20,7 @@ import {createQuotaMeter} from '../immersive/quota.mjs';
 import {getAcquisitionTarget,canEnterOwnedBattle} from '../progression/acquisition.mjs';
 import {getWorldMap} from './world.mjs';
 import {createChronicleReader} from '../main-city/chronicle-reader.mjs';
+import {playerMessage} from '../immersive/player-copy.mjs';
 
 const mk=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const styleURL=new URL('../immersive/activity.css',import.meta.url).href;
@@ -48,8 +49,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const disposeStudy=()=>{if(disposed&&child==null)return;disposed=true;abort.abort();signal?.removeEventListener('abort',externalAbort);const old=child;child=null;return old?.dispose();};retire=disposeStudy;if(disposed||signal?.aborted){await disposeStudy();throw new DOMException('已取消活動載入','AbortError');}
   return {ready:child.ready,applyAudio:()=>child.applyAudio?.(),canLeave:()=>child.canLeave?.()!==false,getStats:()=>child?.getStats(),projectState:s=>child?.projectState?.(s),dispose:disposeStudy};
  }
- const root=mk('section','exploration-activity');root.dataset.activity=type;root.dataset.immersiveActivity=String(sharedControls);
- const head=mk('header','exploration-activity-head');head.append(mk('div','exploration-activity-kicker','萬道學園・探索世界'),mk('h2','',names[type]??(type==='chronicle'?'紀事錄':type)),mk('p','exploration-activity-note',formalScope?'依正式遊戲規則開始與結算。':'隔離試玩・正式玩法與代表性資料'));
+ const root=mk('section','exploration-activity');root.dataset.activity=type;root.dataset.immersiveActivity=String(sharedControls);root.dataset.phase='active';
+ const head=mk('header','exploration-activity-head');head.append(mk('div','exploration-activity-kicker','萬道學園・探索世界'),mk('h2','',names[type]??(type==='chronicle'?'紀事錄':type)),mk('p','exploration-activity-note',formalScope?'': '試玩'));
  const area=mk('div','exploration-activity-main'),foot=mk('div','exploration-activity-actions'),message=mk('output','exploration-activity-message');message.setAttribute('aria-live','polite');
  root.append(head,area,message,foot);container.replaceChildren(root);
  const quotaMeter=sharedControls&&type.startsWith('task-')?createQuotaMeter({kind:'story',label:'故事額度'}):null;if(quotaMeter){quotaMeter.root.classList.add('p3-activity-quota');head.append(quotaMeter.root);quotaMeter.project(snap());}
@@ -58,10 +59,10 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const b=mk('button',primary?'primary-button':'secondary-button',label);b.type='button';
   b.addEventListener('click',()=>{if(disposed||busy)return;void run(fn);});target.append(b);return b;
  }
- async function run(fn){if(disposed||busy)return;busy=true;announce('');try{await fn();}catch(e){const message=e?.message??String(e);announce(/contest unavailable or no locked outcome/.test(message)?'今日此項競賽已參加，請選擇其他競賽或等待每日重置。':message);}finally{busy=false;if(!disposed){quotaMeter?.project(snap());refreshEntry?.();}}}
+ async function run(fn){if(disposed||busy)return;busy=true;announce('');try{await fn();}catch(e){const detail=e?.message??String(e);announce(/contest unavailable or no locked outcome/.test(detail)?'今日此項競賽已參加，請選其他競賽或等待明日開放。':playerMessage(e));}finally{busy=false;if(!disposed){quotaMeter?.project(snap());refreshEntry?.();}}}
  const back=()=>button('返回探索',exit,foot,false);
- if(type==='chronicle'){let reader=null;if(formalScope)area.append(mk('p','','尚無已收錄的正式篇章。正式任務完成後將依紀事錄規格開放。'));else reader=createChronicleReader({container:area,assetURL:asset});back();const dispose=()=>{if(disposed)return;disposed=true;signal?.removeEventListener('abort',externalAbort);abort.abort();reader?.dispose();root.remove();};retire=dispose;return {canLeave:()=>true,getStats:()=>({type,reader:reader?.getStats()}),dispose};}
- function reset(){refreshEntry=null;area.replaceChildren();foot.replaceChildren();announce('');}
+ if(type==='chronicle'){let reader=null;if(formalScope)area.append(mk('p','','尚無可回顧的篇章。'));else reader=createChronicleReader({container:area,assetURL:asset});back();const dispose=()=>{if(disposed)return;disposed=true;signal?.removeEventListener('abort',externalAbort);abort.abort();reader?.dispose();root.remove();};retire=dispose;return {canLeave:()=>true,getStats:()=>({type,reader:reader?.getStats()}),dispose};}
+ function reset(){root.dataset.phase='active';refreshEntry=null;area.replaceChildren();foot.replaceChildren();announce('');}
  function start(params=ctx){return controller.start(type,params);}
  async function cancel(){await controller.interrupt();exit();}
  function result(v){return v?.lastResult??localResult;}
@@ -87,20 +88,20 @@ export async function mountActivityView({container,service,controller,onExit=()=
   }else node.textContent='戰鬥 '+fmt(battle.time)+' 秒・擊倒 '+(battle.counts?.killed??battle.killed??0)+'／'+(battle.counts?.planned??'—')+'・HP '+fmt(battle.playerHp);
  }
  function showResult(v){
-  reset();const r=result(v);const success=r?.success??r?.result?.success;
+  reset();root.dataset.phase='result';const r=result(v);const success=r?.success??r?.result?.success;
   const title=success===true?'完成！':success===false?'本次未通過':'本次活動已中止';
   area.append(mk('h3','',title));
   const battle=v?.battleBatch?.snapshot;
   if(battle){const detail=mk('p','exploration-result-detail');if(type==='task-battle')currentBattleDetail(detail,battle,r?.activity?.payload);else detail.textContent=`戰鬥時間 ${fmt(battle.time)} 秒・擊倒 ${battle.counts?.killed??0} 名敵人・剩餘 HP ${fmt(battle.playerHp)}`;area.append(detail);}
-  if(r?.acquired?.length||r?.applied?.acquired?.length){const grants=r.acquired??r.applied.acquired;area.append(mk('p','exploration-result-detail',(formalScope?'已取得能力：':'本次隔離能力取得：')+grants.map(g=>{let name=g.abilityId;try{name=getAcquisitionTarget(g.targetId).name}catch{}return name+' '+['','I','II','III','IV'][g.stage]+(g.kind==='fragment'?'碎片':'階')}).join('、')));}
+  if(r?.acquired?.length||r?.applied?.acquired?.length){const grants=r.acquired??r.applied.acquired;area.append(mk('p','exploration-result-detail','已取得能力：'+grants.map(g=>{let name=g.abilityId;try{name=getAcquisitionTarget(g.targetId).name}catch{}return name+' '+['','I','II','III','IV'][g.stage]+(g.kind==='fragment'?'碎片':'階')}).join('、')));}
   if(r?.correct!=null||r?.result?.correct!=null){const q=r.result??r;area.append(mk('p','',`答對 ${q.correct}／${q.total??10} 題`));}
   if(v?.kind==='offcampus'||type==='offcampus'||type==='off-campus'){
    area.append(mk('p','',success?'本關成果已結算。':'本次挑戰未扣除校外突破次數。'));
    if(success&&snap()?.battle?.successesToday<10&&snap()?.battle?.cleared<200)button('挑戰下一關',()=>startAndDraw());
-  }else area.append(mk('p','',success?(formalScope?'本次成果已結算。':'本次成果已在探索試玩中結算。'):'本次失敗不扣額度，可重新挑戰。'));
+  }else area.append(mk('p','',success?'本次成果已保存。':'本次失敗不扣額度，可重新挑戰。'));
   if(type.startsWith('task-')&&ctx.taskId&&ctx.taskLabel){
    const points=Object.values(snap()?.tasks?.[ctx.taskId]?.points??{}),done=points.filter(p=>p.status==='completed').length;
-   area.append(mk('p','exploration-result-detail',ctx.taskLabel+'：'+done+'／'+points.length+(points.length&&done===points.length?(formalScope?'・所有支點已完成':'・代表性支點已完成'):'・返回探索後可繼續其他支點')));
+   area.append(mk('p','exploration-result-detail',ctx.taskLabel+'：'+done+'／'+points.length+(points.length&&done===points.length?'・所有支點已完成':'・返回探索後可繼續其他支點')));
   }
   if(success!==true)button('重新挑戰',()=>startAndDraw());
   back();
@@ -138,7 +139,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   }
   const s=v?.presentation;if(!v?.activity||!s){if(seenActive){seenActive=false;showResult(v);}else if(!area.childElementCount)entry();return;}
   seenActive=true;reset();
-  area.append(mk('h3','','燈陣翻轉'),mk('p','','點選任一燈格，翻轉自己及上下左右相鄰燈格；全部符合目標圖樣即完成。'),mk('p','exploration-activity-note','遺物學院既有代表性題材（隔離跨院試玩）。'));
+  area.append(mk('h3','','燈陣翻轉'),mk('p','','點選任一燈格，翻轉自己及上下左右相鄰燈格；全部符合目標圖樣即完成。'),mk('p','exploration-activity-note','遺物學院・燈陣翻轉'));
   const boards=mk('div','exploration-boards');
   const board=(values,title,action)=>{const block=mk('div','');block.append(mk('h4','',title));const grid=mk('div','exploration-board');values.forEach((on,i)=>{const el=action?button('',async()=>{await controller.challengeAction({type:'toggle',index:i});await renderChallenge(controller.getView());},grid,false):mk('span','');if(!action){grid.append(el);el.dataset.target=i;el.setAttribute('aria-label',`目標方格 ${i+1}：${on?'亮':'暗'}`);el.setAttribute('data-lit',String(on));}el.classList.add('exploration-cell');if(on)el.classList.add('lit');if(action){el.dataset.cell=i;el.setAttribute('aria-label',`方格 ${i+1}`);el.setAttribute('aria-pressed',String(on));}});block.append(grid);return block;};
   boards.append(board(s.target,'目標圖樣',false),board(s.cells,'你的圖樣',true));area.append(boards);
@@ -152,14 +153,14 @@ export async function mountActivityView({container,service,controller,onExit=()=
    reset();storyHost=mk('div','exploration-story');area.append(storyHost);
    catalog=await loadStoryCatalog({repoBase,assetBase,signal:abort.signal});
    if(disposed)return;
-   const nextView=await createStorySceneView({container:storyHost,repoBase,assetBase,catalog,signal:abort.signal,onAdvance:()=>run(async()=>{const current=controller.getView()?.presentation;if(!current)return;await controller.narrativeNext(current.index);await renderNarrative(controller.getView());}),onError:e=>announce(e.message)});
+   const nextView=await createStorySceneView({container:storyHost,repoBase,assetBase,catalog,signal:abort.signal,onAdvance:()=>run(async()=>{const current=controller.getView()?.presentation;if(!current)return;await controller.narrativeNext(current.index);await renderNarrative(controller.getView());}),onError:e=>announce(playerMessage(e))});
    if(disposed){nextView.dispose();return;}storyView=nextView;
    button('暫時離開',cancel,foot,false);
   }
   if(disposed)return;
   const p=s.paragraphs[s.index],npcs=(p.visibleNpcIndices??[]).map(i=>s.npcIds?.[i]??[...catalog.characters.values()].find(x=>x.name===s.npcNames[i])?.id).filter(Boolean);
   const speakerId=p.speakerIndex==null?null:s.npcIds?.[p.speakerIndex]??[...catalog.characters.values()].find(x=>x.name===s.npcNames[p.speakerIndex])?.id??null;
-  await storyView.show({sceneId:s.sceneId,npcIds:npcs,speakerId,text:p.text},{storyName:ctx.taskLabel??(formalScope?'任務劇情':'代表性劇情'),levelType:'N',phase:'narrative',nextLabel:s.index===s.paragraphs.length-1?'完成劇情':'繼續'});
+  await storyView.show({sceneId:s.sceneId,npcIds:npcs,speakerId,text:p.text},{storyName:ctx.taskLabel??'任務劇情',levelType:'N',phase:'narrative',nextLabel:s.index===s.paragraphs.length-1?'完成劇情':'繼續'});
  }
  let contestScene=null,contestAudio=null,contestPrefsUnsub=null;
  async function sound(ownerId){
@@ -209,11 +210,11 @@ export async function mountActivityView({container,service,controller,onExit=()=
    void contestAudio.finishBattle(r.place===5?'win':'lose');
   }
   if(disposed)return;await controller.finishLocked(id);
-  line.textContent='本次競賽已結算。';
+  root.dataset.phase='result';line.textContent='本次競賽已結算。';
   const summary=mk('section','exploration-contest-result');summary.dataset.contestResult='';
   const resultHead=mk('div','exploration-contest-result-head');
   if(r.place>1){const trophy=mk('img','exploration-trophy');trophy.alt=PLACE_LABELS[r.place];trophy.src=asset('assets/ui/icons/trophies/'+['top8','top4','runnerup','champion'][r.place-2]+'.webp');resultHead.append(trophy);}
-  const resultTitle=mk('div');resultTitle.append(mk('h3','',PLACE_LABELS[r.place]??'競賽結束'),mk('p','exploration-activity-note',formalScope?'競賽成果已保存':'已存入本次隔離試玩進度'));resultHead.append(resultTitle);summary.append(resultHead);
+  const resultTitle=mk('div');resultTitle.append(mk('h3','',PLACE_LABELS[r.place]??'競賽結束'),mk('p','exploration-activity-note','競賽成果已保存'));resultHead.append(resultTitle);summary.append(resultHead);
   const gains=Object.entries(r.rewards??{}).filter(([,n])=>n>0);
   if(gains.length){const rewards=mk('div','exploration-contest-rewards');for(const [key,n] of gains){const item=mk('div','exploration-contest-reward');item.append(mk('span','',key==='gold'?'金錢':key),mk('strong','','+'+fmt(n)));rewards.append(item);}summary.append(rewards);}
   else summary.append(mk('p','','本次沒有競賽獎勵。'));
@@ -224,7 +225,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
  async function playBattle(v){
   seenActive=true;reset();
   const payload=v.activity.payload;
-  const goal=mk('p','',type==='task-battle'?'任務目標：擊倒 '+(taskPoint(payload)?.target??'指定數量')+' 名指定敵人・固定1倍速；使用隔離的代表性養成配置。':`校外第 ${payload.stage} 關・固定1倍速`+(formalScope?'':'；使用隔離的代表性養成配置。'));
+  const goal=mk('p','',type==='task-battle'?'任務目標：擊倒 '+(taskPoint(payload)?.target??'指定數量')+' 名指定敵人':`校外第 ${payload.stage} 關`);
   area.append(goal);
   taskBattlePeers=[];taskEnemyName='指定敵人';
   if(type==='task-battle')for(const [taskId,task] of Object.entries(snap()?.tasks??{}))for(const [pointId,p] of Object.entries(task.points??{})){
@@ -237,11 +238,11 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const au=await sound('exploration-battle');if(disposed){await au.dispose();return;}
   battleAudio=au.audio;battleCleanup=au.dispose;
   const byId=new Map(index.assets.map(a=>[a.id,a]));
-  if(type==='task-battle'){taskEnemyName=byId.get(payload.enemyId)?.name??'指定敵人';const point=taskPoint(payload);goal.textContent='任務目標：擊倒 '+(point?.target??'指定數量')+' 名 '+taskEnemyName+(formalScope?'・固定1倍速':'・固定1倍速；使用隔離的代表性養成配置。');}
+  if(type==='task-battle'){taskEnemyName=byId.get(payload.enemyId)?.name??'指定敵人';const point=taskPoint(payload);goal.textContent='任務目標：擊倒 '+(point?.target??'指定數量')+' 名 '+taskEnemyName;}
   const visual=a=>{let row=a.kind==='player'?byId.get('battle-player-00-'+ctx.gender):byId.get(a.enemyId);if(!row&&a.enemyId){const n=String(a.enemyId).match(/(\d{1,2})$/);if(n)row=byId.get('battle-'+(a.kind==='boss'?'boss':'enemy')+'-'+n[1].padStart(2,'0'));}if(!row)return {};const out={image:row.path,name:row.name,shadow:row.shadow,locomotion:row.locomotion,floatingOffset:row.floating_offset,mirrorAllowed:row.mirror_allowed};if(row.anchor&&row.width&&row.height)out.anchor={x:row.anchor.x/row.width,y:row.anchor.y/row.height};if(row.visible_bbox&&row.width&&row.height){const [x1,y1,x2,y2]=row.visible_bbox;out.visibleBounds={x:x1/row.width,y:y1/row.height,width:(x2-x1)/row.width,height:(y2-y1)/row.height};}return out;};
   battleRenderer=new BattlePresentation(stage,{speed:1,quality:'standard',autoStart:false,assetResolver:asset,shakeStrength:presentationPreferences().get().shake});
   battleRenderer.setProfiles(presentationProfiles);battleRenderer.setVisualManifest(effectIndex);
-  battleBridge=createPresentationBridge({renderer:battleRenderer,audio:battleAudio,actorVisualResolver:visual,onError:e=>announce(e.message)});
+  battleBridge=createPresentationBridge({renderer:battleRenderer,audio:battleAudio,actorVisualResolver:visual,onError:e=>announce(playerMessage(e))});
   await battleAudio.unlock();if(disposed)return;const initialSnap=v.presentation;
   const background=v.battleBackground??v.background??'assets/battle/backgrounds/01.webp';
   const required=[background,byId.get('battle-player-00-'+ctx.gender)?.path,...(initialSnap?.actors??[]).map(a=>visual(a).image)].filter(Boolean);
@@ -252,7 +253,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   let last=null,stopped=false,epoch=visibilitySerial;
   if(type==='task-battle')button('暫時離開任務戰鬥',async()=>{stopped=true;cancelAnimationFrame(raf);await controller.interrupt();exit();},foot,false);
   const loop=async t=>{if(disposed||stopped)return;if(epoch!==visibilitySerial){last=null;epoch=visibilitySerial;}if(document.hidden){last=null;raf=requestAnimationFrame(loop);return;}if(last===null){last=t;raf=requestAnimationFrame(loop);return;}const dt=Math.min(100,t-last);last=t;
-   try{const next=await controller.tickBattle(dt);if(disposed||stopped)return;const live=next?.activity??controller.getView()?.activity;draw(next??controller.getView(),dt);if(!live){localResult=result(next);await waitVisible(600);battleBridge?.dispose();const release=battleCleanup;battleBridge=null;battleCleanup=null;battleAudio=null;await release?.();if(!disposed)showResult(next);return;}}catch(e){announce(e.message);return;}raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);
+   try{const next=await controller.tickBattle(dt);if(disposed||stopped)return;const live=next?.activity??controller.getView()?.activity;draw(next??controller.getView(),dt);if(!live){localResult=result(next);await waitVisible(600);battleBridge?.dispose();const release=battleCleanup;battleBridge=null;battleCleanup=null;battleAudio=null;await release?.();if(!disposed)showResult(next);return;}}catch(e){announce(playerMessage(e));return;}raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);
  }
  async function draw(v=controller.getView()){
   if(type==='task-quiz')return renderQuiz(v);
@@ -264,13 +265,13 @@ export async function mountActivityView({container,service,controller,onExit=()=
  }
  async function startAndDraw(params=ctx){localResult=null;seenActive=false;qKey='';await start(params);await draw();}
  function entry(){
-  reset();let params=ctx;
+  reset();root.dataset.phase='entry';let params=ctx;
   // In the public exploration fixture, completing the publishing dialogue
   // accepts the task automatically. This is not a second acceptance prompt.
   // Engineering-only activity mounts lacking a taskId keep their direct path.
   const task=ctx.taskId?snap()?.tasks?.[ctx.taskId]:null;
   if(ctx.taskId&&ctx.opening&&!task?.accepted&&!Object.keys(task?.points??{}).length){
-   const d=mk('div','exploration-opening');if(ctx.npcName)d.append(mk('strong','',ctx.npcName));d.append(mk('h3','',ctx.taskLabel??'代表性任務'),mk('p','',ctx.opening));area.append(d);
+   const d=mk('div','exploration-opening');if(ctx.npcName)d.append(mk('strong','',ctx.npcName));d.append(mk('h3','',ctx.taskLabel??'任務'),mk('p','',ctx.opening));area.append(d);
    button('繼續',async()=>{await controller.acceptFixtureTask({taskId:ctx.taskId});entry();});
    back();return;
   }
@@ -288,19 +289,19 @@ export async function mountActivityView({container,service,controller,onExit=()=
     const axes=event.axes.map((axis,i)=>axis+' '+fmt(q.stats[i])).join('・');
     eligibility.textContent=(q.used?'今日已參賽':q.qualified?'符合海選門檻':'目前未達海選門檻')+'｜共同門檻 '+fmt(q.threshold)+'｜'+axes;
    };
-   area.append(mk('p','','依目前研習能力及今日參賽資格挑戰，結果於入場後鎖定。'),select,eligibility);select.addEventListener('change',describe);describe();
-   const participate=button('參加競賽',()=>startAndDraw({...params,contestId:select.value}));refreshEntry=()=>{describe();const q=contestEligibility(snap(),select.value);participate.disabled=q.used;};select.addEventListener('change',refreshEntry);refreshEntry();
+   area.append(mk('p','','每日每種競賽可參加一次。四項能力達到門檻即可通過海選。'),select,eligibility);select.addEventListener('change',describe);describe();
+   const participate=button('參加競賽',()=>startAndDraw({...params,contestId:select.value}));refreshEntry=()=>{describe();const q=contestEligibility(snap(),select.value);participate.hidden=q.used;};select.addEventListener('change',refreshEntry);refreshEntry();
   }else{
-   const desc={'task-quiz':'十題四選一，每題10秒，至少答對六題通過。中止或離開分頁後將重新抽題。','task-challenge':ctx.taskId?'依法開放的挑戰內容進行，成功後才扣故事額度。失敗可免費重試。':'翻轉燈格以復原指定圖樣，成功後才扣故事額度。','task-narrative':'體驗現有共用劇情演出。完成整段才保存成果。',offcampus:'隔離代表性參戰配置，以既有正式戰鬥引擎驗證每日突破及生命週期。','off-campus':'隔離代表性參戰配置，以既有正式戰鬥引擎驗證每日突破及生命週期。',taskBattle:'依實際戰鬥結果驗證任務支點及同步結算。','task-battle':'依實際戰鬥結果驗證任務支點及同步結算。'};
-   area.append(mk('p','',formalScope&&type==='off-campus'?'挑戰下一個尚未通過的關卡，固定1倍速；每日成功突破上限10關，失敗可以免費重試。':desc[type]??'準備開始'));
-   const launch=button('開始'+names[type],()=>startAndDraw(params));if(type==='off-campus'){const hint=mk('p','exploration-activity-note');area.append(hint);refreshEntry=()=>{const s=snap(),remaining=10-s.battle.successesToday;const owned=!(formalScope||s.settings?.progressionFixture)||canEnterOwnedBattle(s);launch.disabled=!owned||remaining<=0||s.battle.cleared>=200;hint.textContent=!owned?'習得任一有傷害能力的主動技能後，才可挑戰校外戰鬥。':s.battle.cleared>=200?'已完成全部200關。':'下一關：'+(s.battle.cleared+1)+'・今日剩餘 '+remaining+' 次成功突破';};refreshEntry();}
+   const desc={'task-quiz':'十題四選一，每題10秒，至少答對六題通過。中止或離開分頁後將重新抽題。','task-challenge':ctx.taskId?'完成挑戰即可推進任務，失敗可免費重試。':'翻轉燈格以復原指定圖樣，成功後才扣故事額度。','task-narrative':'閱讀劇情至最後，即可推進任務。',offcampus:'挑戰尚未通過的下一關。失敗可免費重試。','off-campus':'挑戰尚未通過的下一關。失敗可免費重試。',taskBattle:'擊倒指定敵人，即可推進任務。','task-battle':'擊倒指定敵人，即可推進任務。'};
+   area.append(mk('p','',desc[type]??'準備開始'));
+   const launch=button('開始'+names[type],()=>startAndDraw(params));if(type==='off-campus'){const hint=mk('p','exploration-activity-note');area.append(hint);refreshEntry=()=>{const s=snap(),remaining=10-s.battle.successesToday;const owned=!(formalScope||s.settings?.progressionFixture)||canEnterOwnedBattle(s);launch.hidden=!owned||remaining<=0||s.battle.cleared>=200;hint.textContent=!owned?'先習得任一具有傷害能力的主動技能，才能挑戰。':s.battle.cleared>=200?'已完成全部200關。':remaining<=0?'今日已突破10關，明日05:00開放下一關。':'下一關：'+(s.battle.cleared+1)+'・今日剩餘 '+remaining+' 關';};refreshEntry();}
   }
   back();
  }
  const visibility=()=>{visibilitySerial++;for(const audio of [contestAudio,battleAudio]){if(!audio)continue;if(document.hidden)void audio.pause();else void audio.resume();}};
  document.addEventListener('visibilitychange',visibility);
  cleanup=async()=>{formalChallengeView?.dispose();const challengeRelease=formalChallengeAudio?.dispose();formalChallengeAudio=null;document.removeEventListener('visibilitychange',visibility);for(const finish of [...visibilityWaiters])finish(false);storyView?.dispose();contestScene?.dispose();battleBridge?.dispose();await Promise.allSettled([contestPrefsUnsub?.(),battleCleanup?.(),challengeRelease]);};
- if(type==='task-quiz')poll=setInterval(()=>{if(!disposed&&!busy&&seenActive)void renderQuiz(controller.getView()).catch(e=>announce(e.message));},150);
+ if(type==='task-quiz')poll=setInterval(()=>{if(!disposed&&!busy&&seenActive)void renderQuiz(controller.getView()).catch(e=>announce(playerMessage(e)));},150);
  if(initial?.activity){void run(()=>draw(initial));}else entry();
  const disposeView=()=>{if(disposed)return;disposed=true;signal?.removeEventListener('abort',externalAbort);abort.abort();clearInterval(poll);cancelAnimationFrame(raf);quotaMeter?.dispose();const released=cleanup();root.remove();return released;};retire=disposeView;if(signal?.aborted){await disposeView();throw new DOMException('已取消活動載入','AbortError');}
  return {projectState:s=>{quotaMeter?.project(s);refreshEntry?.()},applyAudio(){const p=presentationPreferences().get();for(const a of [contestAudio,battleAudio]){a?.setMusicVolume(p.music/100);a?.setSfxVolume(p.sfx/100);a?.setMuted(p.muted)}},canLeave:()=>!busy,getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose:disposeView};
