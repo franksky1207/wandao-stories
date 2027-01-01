@@ -4,6 +4,7 @@ import {createSphereCanvasView} from '../panorama/sphere-view.mjs';
 import {createAppearanceStore,createDisplayImageCache,filterAppearanceRows} from './appearance.mjs';
 import {OFFICIAL_CONTESTS} from '../contest/authority.mjs';
 import {normalizeContestIndex,findBackground} from '../contest/presentation.mjs';
+import {TASK_MARKERS} from '../exploration/task-guidance.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 const button=(text,fn)=>{const n=el('button','city-btn',text);n.type='button';n.addEventListener('click',fn);return n};
 export const GROUPS={
@@ -59,7 +60,7 @@ export function createCityUI(container,cb={}){
  // The trusted click is handled by the shared capture listener, even if the
  // earlier touch gesture could not unlock audio. Never override mute.
  const audioUnlock=button('點一下開啟音樂',()=>{});audioUnlock.classList.add('city-audio-unlock');
- actions.append(mapBtn,statBtn,menuBtn,immerse);if(cb.exploration){statBtn.hidden=true;immerse.hidden=true;}
+ actions.append(mapBtn,statBtn,menuBtn,immerse);if(cb.exploration){statBtn.hidden=true;immerse.hidden=true;}if(cb.externalFrame)immerse.hidden=true;
  const stats=el('aside','city-flyout city-stats');stats.hidden=true;
  const weekStatus=el('p','','目前：自由探索・隔離測試');
  stats.append(el('strong','','角色資訊｜測試資料'),weekStatus,el('p','','十項研習／材料／金錢摘要由既有結果投影，主城走動不改變任何數值。'));
@@ -86,18 +87,24 @@ export function createCityUI(container,cb={}){
  const bgmChoices=(cb.bgmChoices??[]).map(v=>Array.isArray(v)?v:[v.id,v.label]).filter(v=>v[0]&&v[0]!=='auto');
  select('bgmMode','BGM 試聽',[['auto','自動輪播'],...bgmChoices]);
  function check(key,label){const w=el('label','city-check'),i=el('input');i.type='checkbox';i.dataset.cityControl=key;i.addEventListener('change',()=>ch(key,i.checked));w.append(i,el('span','',label));fields.append(w);refs[key]=i}
- check('autoDay','自動日夜');check('autoWeather','自動天氣');check('muted','全域靜音');
+ check('autoDay','自動日夜');check('autoWeather','自動天氣');check('muted','全域靜音');if(cb.externalFrame)refs.muted.closest('label').hidden=true;
  for(const [k,t] of [['music','音樂音量'],['sfx','音效音量']]){
-  const w=el('label','city-control'),i=el('input'),o=el('output');i.type='range';i.dataset.cityControl=k;i.min=0;i.max=100;i.step=1;i.addEventListener('input',()=>{o.value=i.value+'%';ch(k,Number(i.value))});w.append(el('span','',t),i,o);fields.append(w);refs[k]=i;refs[k+'Out']=o;
+  const w=el('label','city-control'),i=el('input'),o=el('output');i.type='range';i.dataset.cityControl=k;i.min=0;i.max=100;i.step=1;i.addEventListener('input',()=>{o.value=i.value+'%';ch(k,Number(i.value))});w.append(el('span','',t),i,o);if(cb.externalFrame)w.hidden=true;fields.append(w);refs[k]=i;refs[k+'Out']=o;
  }
  const reset=button('重置測試位置',()=>cb.onReset?.());
  const isolatedTools=el('details','city-test-tools');isolatedTools.append(el('summary','','隔離開發工具（非正式入口）'));
  const testLinks=el('div','city-test-links');for(const [t,href] of [['問答／挑戰／劇情試玩','#interaction'],['研習系統試玩','#study'],['環景試玩','#panorama'],['戰鬥測試中心','#battle'],['競賽試玩','#contest']]){const a=el('a','city-btn',t);a.href=href;testLinks.append(a)}
  isolatedTools.append(testLinks);
- controlsContent.append(fields,metrics,reset,isolatedTools,el('p','city-note',cb.exploration?'人物外觀與音量為隔離試玩設定，不涉及正式購買及資源。':'主城設定已裁決收斂。保留曲目試聽與日夜、天氣測試；正式BGM曲目及週期仍待後續裁決。'));if(cb.exploration){reset.hidden=true;isolatedTools.hidden=true;metrics.hidden=true;}controls.append(controlsContent);
+ if(cb.externalFrame)isolatedTools.hidden=true;controlsContent.append(fields,metrics,reset,isolatedTools,el('p','city-note',cb.exploration?'人物外觀與音量為隔離試玩設定，不涉及正式購買及資源。':'主城設定已裁決收斂。保留曲目試聽與日夜、天氣測試；正式BGM曲目及週期仍待後續裁決。'));if(cb.exploration){reset.hidden=true;isolatedTools.hidden=true;metrics.hidden=true;}controls.append(controlsContent);
  const mapPanel=el('div','city-overlay city-map-overlay');mapPanel.hidden=true;mapPanel.setAttribute('role','dialog');mapPanel.setAttribute('aria-modal','true');mapPanel.setAttribute('aria-label','完整地圖');
  const mapCard=el('div','city-dialog'),mapHeader=el('header','city-dialog-header'),mapBody=el('div','city-map-body'),mapImage=el('img','city-map-image'),marker=el('span','city-map-player','●'),mapDoors=el('div','city-map-doors'),mapLegend=el('div','city-map-legend'),mapExplain=el('p','city-note');
- mapImage.alt='完整地圖背景';mapBody.append(mapImage,mapDoors,marker);mapHeader.append(el('strong','','完整地圖'),button('關閉地圖',()=>setMapOpen(false)));mapCard.append(mapHeader,mapBody,mapExplain,mapLegend);mapPanel.append(mapCard);
+ const taskLayer=el('div','city-task-markers'),taskLegend=el('div','city-task-markers-legend'),taskFilter=el('select'),taskFilterLabel=el('label','city-task-filter','任務標記'),taskCaption=el('p','city-task-caption');let taskMapRows=[],taskMapKey='';
+ if(cb.exploration&&cb.sharedControls){if(!document.querySelector('link[data-city-task-marker-style]')){const link=el('link');link.rel='stylesheet';link.href=new URL('./task-markers.css',import.meta.url).href;link.dataset.cityTaskMarkerStyle='';document.head.append(link)}taskFilter.setAttribute('aria-label','所在地圖任務篩選');for(const [v,label] of [['all','全部任務標記'],...Object.entries(TASK_MARKERS).map(([v,m])=>[v,m.glyph+' '+m.label])]){const o=el('option','',label);o.value=v;taskFilter.append(o)}taskFilterLabel.append(taskFilter);taskFilter.addEventListener('change',()=>renderTaskMarkers(true));}
+ function renderTaskMarkers(force=false){if(!cb.exploration||!cb.sharedControls||!state.map)return;const map=state.map,signature=map.id+'|'+taskFilter.value+'|'+JSON.stringify(taskMapRows);if(!force&&signature===taskMapKey)return;taskMapKey=signature;taskLayer.replaceChildren();taskLegend.replaceChildren();const rows=taskMapRows.filter(r=>r.mapId===map.id&&TASK_MARKERS[r.marker]);const visible=rows.filter(r=>taskFilter.value==='all'||r.marker===taskFilter.value);taskCaption.textContent=visible.length?visible.length+' 個目前合法位置；只標示可公開的確切位置。':'目前沒有符合條件的任務標記。';
+  for(const r of visible){const m=TASK_MARKERS[r.marker],label=m.label+'：'+r.label,choose=()=>{setMapOpen(false);cb.onTaskMapMarker?.(r)};const b=button(m.glyph,choose);b.className='city-task-marker';b.dataset.taskMarker=r.marker;b.dataset.taskMarkerId=r.id;b.setAttribute('aria-label',label);b.title=label;b.style.setProperty('--task-color',m.color);b.style.left=r.x/map.width*100+'%';b.style.top=r.y/map.height*100+'%';taskLayer.append(b);const l=button('',choose);l.dataset.taskMarkerLegend=r.id;l.style.setProperty('--task-color',m.color);l.append(el('span','',m.glyph),document.createTextNode(r.label+'｜'+m.label));taskLegend.append(l)}
+ }
+ function setTaskMarkers(rows){taskMapRows=rows??[];renderTaskMarkers()}
+ mapImage.alt='完整地圖背景';mapBody.append(mapImage,mapDoors,marker,...(cb.exploration&&cb.sharedControls?[taskLayer]:[]));mapHeader.append(el('strong','','完整地圖'),button('關閉地圖',()=>setMapOpen(false)));mapCard.append(mapHeader,...(cb.exploration&&cb.sharedControls?[taskFilterLabel]:[]),mapBody,mapExplain,mapLegend,...(cb.exploration&&cb.sharedControls?[taskCaption,taskLegend]:[]));mapPanel.append(mapCard);
  const feature=el('div','city-overlay city-feature-overlay');feature.hidden=true;feature.setAttribute('role','dialog');feature.setAttribute('aria-modal','true');feature.setAttribute('aria-label','館內場景');
  const featureCard=el('div','city-dialog city-feature-card'),featureHeader=el('header','city-dialog-header'),featureTitle=el('strong'),featureBack=el('div','city-feature-back'),backHallBtn=button('返回館內',()=>renderPage(null)),returnBtn=button('返回主城',()=>cb.onReturn?.()),featureDesc=el('p','city-note');
  const layout=el('div','city-feature-layout'),scenePane=el('div','city-feature-scene'),sceneImageBox=el('div','city-scene-imagebox'),sceneCaption=el('p','city-scene-caption'),sceneLoad=el('p','city-scene-loading');
@@ -294,7 +301,7 @@ export function createCityUI(container,cb={}){
   if(map){name.textContent=cb.exploration?(map.label??map.id).replace(/^\d{2}\s+/, ''):map.label??map.id;const imageURL=state.mapImageURL??(cb.assetURL?cb.assetURL(map.background):map.background);const mk=map.id+'|'+imageURL;
    if(mk!==renderedMap){renderedMap=mk;mapBody.style.aspectRatio=map.width+'/'+map.height;mapBody.style.setProperty('--city-map-ratio',String(map.width/map.height));if(imageURL&&mapOpen)mapImage.src=imageURL;else mapImage.removeAttribute('src');mapDoors.replaceChildren();mapLegend.replaceChildren();
     for(const d of map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id);const choose=()=>{if(!doorAllowed(d.id)){showHallClosed();return}setMapOpen(false);cb.onMap?.(d.id)};const b=button(text,choose);b.dataset.doorId=d.id;b.dataset.openLabel=text;b.className='city-map-door city-btn';b.style.left=(d.x/map.width*100)+'%';b.style.top=(d.y/map.height*100)+'%';mapDoors.append(b);const legend=button(text,choose);legend.dataset.doorId=d.id;legend.dataset.openLabel=text;mapLegend.append(legend)}
-    mapExplain.textContent=map.kind==='academy'?'點選入口標記或名稱，自動步行前往並進入；不瞬間傳送。':'點選入口標記自動尋路；不瞬間傳送。';
+    renderTaskMarkers(true);mapExplain.textContent=map.kind==='academy'?'點選入口標記或名稱，自動步行前往並進入；不瞬間傳送。':'點選入口標記自動尋路；不瞬間傳送。';
    }
    if(position){marker.style.left=position.x/map.width*100+'%';marker.style.top=position.y/map.height*100+'%'}
    if(map.id!==renderedQuick){renderedQuick=map.id;quick.hidden=true;menuBtn.setAttribute('aria-expanded','false');quickList.replaceChildren();quickHeading.textContent='自動尋路';for(const d of map.kind==='academy'?[]:map.doors??[]){const text=(GROUPS[d.id]?.symbol??'◇')+' '+(d.label??GROUPS[d.id]?.title??d.id)+' · 前往';const b=button(text,()=>clickDoor(d.id,'route'));b.dataset.doorId=d.id;b.dataset.openLabel=text;quickList.append(b)}}
@@ -308,5 +315,5 @@ export function createCityUI(container,cb={}){
   if(previousGender&&previousGender!==c.gender&&['shop','residence'].includes(currentFeature))renderPage(selectedGroupItem);
  }
  const keydown=e=>{if(e.key==='Escape'){if(mapOpen)setMapOpen(false);else if(!quick.hidden)quick.hidden=true;else if(!stats.hidden)stats.hidden=true;else if(currentFeature){if(selectedGroupItem!==null)renderPage(null);else cb.onReturn?.()}}};shell.addEventListener('keydown',keydown);
- return {canvas,shell,stage,update,showFeature,hideFeature,setMapOpen,mountMapPanel,openReviewPage,showHallClosed,getAppearanceStats(){return {...appearance.stats(),gender:gender(),images:images.stats(),hall:currentFeature,page:selectedGroupItem===null?'hall':selectedGroupItem,panorama:homeSphere?.status()??null}},dispose(){disposed=true;reader?.dispose();reader=null;releaseHomeSphere();appearanceGeneration++;sceneGeneration++;appearance.dispose();images.dispose();shell.removeEventListener('keydown',keydown);mapPanel.remove();shell.remove()}};
+ return {canvas,shell,stage,update,showFeature,hideFeature,setMapOpen,mountMapPanel,setTaskMarkers,openReviewPage,showHallClosed,getAppearanceStats(){return {...appearance.stats(),gender:gender(),images:images.stats(),hall:currentFeature,page:selectedGroupItem===null?'hall':selectedGroupItem,panorama:homeSphere?.status()??null}},dispose(){disposed=true;reader?.dispose();reader=null;releaseHomeSphere();appearanceGeneration++;sceneGeneration++;appearance.dispose();images.dispose();shell.removeEventListener('keydown',keydown);mapPanel.remove();shell.remove()}};
 }

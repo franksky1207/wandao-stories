@@ -126,7 +126,18 @@ export function createTaskDomain(placements=[],{definitions=[],mode='formal',poi
  // choices are exposed separately, and no mutation occurs here.
  return {taskId:id,title,targetId:d.targetId,accepted:Boolean(t?.accepted),progress:t?{done:Object.values(t.points).filter(p=>p.status==='completed').length,total:d.points.length}:null,actions,...(actions[0]??{})};
  }
- return {accept,item,report,payload,actions,locationActions,track,guidance,finishTargets,overview:s=>taskOverview(s,definitions,mode),validate:s=>validateDState(s,{definitions,mode}),point:(id,p)=>pointOf(targetOf(id),p),definitions,npcs:placements,mode};
+ // Exact, currently legal non-NPC sites only. Range and clue locations never
+ // leave the domain in this map projection, tracked or otherwise. Multiple
+ // parallel points at one site use one strongest marker; locationActions still
+ // exposes all legal choices on arrival without auto-launching an activity.
+ function mapMarkers(s,mapId){scope(s,mode);const map=getWorldMap(mapId),result=new Map();for(const d of definitions){const t=s.tasks[d.id];if(!t?.accepted||t.completed)continue;
+  for(const p of d.points){if(p.npcId||p.guidance!=='exact'||t.points[p.id]?.status==='completed'||!reqs(t,p))continue;const site=pointSite(p,npcMap,pointMap);if(site.mapId!==map.id)continue;
+   const marker=d.id===s.collections.trackedTask?'tracked':'continue',scene=site.sceneId?getScene({mapId:map.id,sceneId:site.sceneId}):null,door=scene&&map.doors.find(x=>x.id===scene.doorId),dest=site.point??door;if(!dest)continue;
+   const id=site.point?'point:'+site.point.id:'door:'+door.id,existing=result.get(id);if(existing?.marker==='tracked'||existing?.marker===marker)continue;
+   result.set(id,{id,mapId:map.id,x:dest.x,y:dest.y,marker,label:site.point?site.point.name:scene.label,...(site.point?{point:site.point}:{doorId:door.id})});
+  }
+ }return [...result.values()];}
+ return {accept,item,report,payload,actions,locationActions,track,guidance,mapMarkers,finishTargets,overview:s=>taskOverview(s,definitions,mode),validate:s=>validateDState(s,{definitions,mode}),point:(id,p)=>pointOf(targetOf(id),p),definitions,npcs:placements,mode};
 }
 export async function loadTaskDomain({repoBase,assetBase,signal,fetchImpl=globalThis.fetch,definitions=[],npcs=[],mode='formal'}={}){
  const base=repoBase??new URL('../../',import.meta.url),json=async path=>{const r=await fetchImpl(new URL(path,base),{signal});invariant(r.ok,'missing catalogue '+path);return r.json();};

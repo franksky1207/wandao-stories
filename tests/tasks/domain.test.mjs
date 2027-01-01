@@ -73,7 +73,9 @@ test('exact guidance distinguishes a scene entrance from an authored permanent p
  const domain=await loadTaskDomain({repoBase:new URL('../../',import.meta.url),fetchImpl,definitions:[def],npcs:CDV_NPCS,mode:'cdv'}),s=createCDVInitialState(1);
  npc(s,ids.g);domain.accept(s,ids.main,ids.g);domain.track(s,ids.main);
  const actions=domain.guidance(s).actions,scene=actions.find(x=>x.kind==='quiz'),point=actions.find(x=>x.kind==='narrative');
+ const marks=domain.mapMarkers(s,'academy-01');assert.equal(marks.length,2);assert(marks.every(m=>m.marker==='tracked'&&m.mapId==='academy-01'&&Number.isFinite(m.x)&&Number.isFinite(m.y)));assert.deepEqual(domain.mapMarkers(s,'academy-02'),[]);domain.track(s,null);assert(domain.mapMarkers(s,'academy-01').every(m=>m.marker==='continue'));domain.track(s,ids.main);
  assert.equal(scene.sceneId,'bg-01-01');assert.equal(scene.doorId,getWorldMap('academy-01').doors.find(d=>d.scenePath.endsWith('/01-01.webp')).id);assert(!scene.npc&&!scene.point);
  assert.equal(point.point.id,'academy-01:p02');assert(Number.isFinite(point.point.x)&&Number.isFinite(point.point.y));assert(!point.npc&&!point.sceneId&&!point.doorId);
  assert.deepEqual(domain.locationActions(s),[],'must be present at exact authorized site to launch');
+ assert.equal(domain.mapMarkers(s,'academy-02').length,0,'non-exact academy never marks coordinates');
 });

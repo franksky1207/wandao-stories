@@ -1,0 +1,26 @@
+.city-task-markers{position:absolute;inset:0;pointer-events:none;z-index:3}
+.city-task-marker{position:absolute;transform:translate(-50%,-80%);pointer-events:auto;border-radius:50%;min-height:32px;min-width:32px;border:1px solid currentColor;background:#102732ed;color:var(--task-color,#ffdb78);font:700 20px/1 system-ui;display:grid;place-items:center;box-shadow:0 1px 5px #101822a8;padding:0;cursor:pointer}
+.city-task-marker:focus-visible{outline:2px solid white;outline-offset:2px;z-index:4}
+.city-task-markers-legend{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0;align-items:center}
+.city-task-markers-legend button{min-height:38px;border:1px solid #a3926e;background:#182e39;color:#f5e7c4;border-radius:7px;padding:5px 8px;cursor:pointer;white-space:normal;word-break:normal;font:inherit;font-size:13px}
+.city-task-markers-legend button span{color:var(--task-color,#ffdb78);font-size:17px;font-weight:700;margin-right:5px}
+.city-task-filter{display:flex;align-items:center;gap:8px;color:#e5d8b9;margin:7px 0;flex-wrap:wrap}
+.city-task-filter select{min-height:40px;max-width:100%;font:inherit;color:#f5e7c4;border:1px solid #b6a075;border-radius:7px;background:#20333f;padding:6px 8px}
+.city-task-caption{margin:0;font-size:12px;color:#d7d3bf}
+/* In the shared map window, the existing image and new marker controls sit
+   side by side on desktop/short landscape. The exact marker ratio stays tied
+   to the actual map image. No extra scrolling page or map canvas. */
+@media(min-width:980px),(orientation:landscape) and (max-height:570px){
+ .imm-dialog-body .city-map-overlay .city-dialog:has(.city-task-markers){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto;align-items:start;gap:8px}
+ .imm-dialog-body .city-map-overlay .city-dialog:has(.city-task-markers) .city-map-body{grid-column:1;grid-row:1/6;justify-self:center;width:min(100%,calc(max(155px,100dvh - 275px)*var(--city-map-ratio,1)));max-width:100%}
+ .imm-dialog-body .city-map-overlay .city-task-filter{grid-column:2;grid-row:1;margin:0}
+ .imm-dialog-body .city-map-overlay .city-note{grid-column:2;grid-row:2;margin:0}
+ .imm-dialog-body .city-map-overlay .city-map-legend{grid-column:2;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .imm-dialog-body .city-map-overlay .city-task-caption{grid-column:2;grid-row:4}
+ .imm-dialog-body .city-map-overlay .city-task-markers-legend{grid-column:2;grid-row:5;padding:0}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .imm-dialog-body .city-map-overlay .city-dialog:has(.city-task-markers) .city-map-body{width:min(100%,calc(max(155px,100dvh - 175px)*var(--city-map-ratio,1)))}
+ .imm-dialog-body .city-map-overlay .city-dialog:has(.city-task-markers){gap:5px}
+ .imm-dialog-body .city-map-overlay .city-map-legend .city-btn{min-height:34px;padding:5px;font-size:11px}
+}

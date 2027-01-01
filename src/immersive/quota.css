@@ -1,0 +1,18 @@
+.quota-meter{min-width:0;position:relative;text-align:center}
+.quota-values{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.quota-meter .quota-countdown{font:500 11px/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#e5d8a9;white-space:nowrap;letter-spacing:.015em}
+.quota-meter [hidden]{display:none!important}
+.quota-meter[data-quota-full=true] .quota-values{gap:0}
+.quota-meter[data-quota-variant=c] .quota-values{flex-direction:row;gap:5px;justify-content:center}
+.quota-bar{border:0;padding:0;background:#88774788;border-radius:8px;display:block;position:relative;width:100%;min-width:28px;height:12px;cursor:pointer;touch-action:manipulation;box-sizing:border-box}
+.quota-bar::before{content:'';position:absolute;inset:0;border:1px solid #decda1;border-radius:8px;opacity:.38}
+.quota-meter .quota-fill{display:block;position:absolute;left:0;top:4px;height:4px;border-radius:8px;background:#efd899;pointer-events:none;will-change:auto}
+.quota-bar:focus-visible{outline:2px solid #fff0b4;outline-offset:2px}
+.quota-meter[data-quota-variant=b] .quota-countdown:not([hidden]){position:absolute;z-index:3;top:100%;background:#2a2721;color:#fff0bc;border:1px solid #c5a76b;padding:5px;border-radius:5px;box-shadow:0 2px 8px #0008}
+@media(max-width:760px){.quota-meter .quota-countdown{font-size:10px}.quota-meter[data-quota-variant=c] .quota-values{gap:2px}}
+@media(orientation:landscape) and (max-height:570px){.quota-meter .quota-countdown{font-size:10px}}
+/* No whole-HUD jump when the last missing point recovers. The time row is
+   reserved, but there is no countdown string or progress animation at full. */
+.quota-meter[data-quota-variant=a] .quota-values{min-height:35px;justify-content:center}
+@media(max-width:760px),(orientation:landscape) and (max-height:570px){.quota-meter[data-quota-variant=a] .quota-values{min-height:32px}}
+.quota-meter[data-quota-variant=a] .quota-number{min-inline-size:7ch;text-align:center}
