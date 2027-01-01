@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102330"><title>萬道學園</title>
+<link rel="stylesheet" href="../development-center/studio.css">
+<link rel="stylesheet" href="../development-center/main-city.css">
+<link rel="stylesheet" href="../development-center/study.css">
+<link rel="stylesheet" href="../development-center/story-view.css">
+<link rel="stylesheet" href="../development-center/panorama-workshop.css">
+<link rel="stylesheet" href="../development-center/interaction-workshop.css">
+<link rel="stylesheet" href="../development-center/interaction-grid.css">
+<link rel="stylesheet" href="../development-center/interaction-realtime.css">
+<link rel="stylesheet" href="../development-center/interaction-assembly.css">
+<link rel="stylesheet" href="../development-center/interaction-spatial.css">
+<link rel="stylesheet" href="../development-center/interaction-flow.css">
+<link rel="stylesheet" href="../development-center/interaction-stealth.css">
+<link rel="stylesheet" href="../development-center/interaction-stack.css">
+<link rel="stylesheet" href="../development-center/interaction-probe.css">
+<link rel="stylesheet" href="../../src/exploration/workshop.css">
+<link rel="stylesheet" href="../../src/exploration/activity-view.css"></head>
+<body><div id="game" aria-label="萬道學園"></div><script type="module">
+import {mountFormalEntry} from '../../src/immersive/formal-entry.mjs';
+const base=new URL('../../',location.href);
+await mountFormalEntry({container:document.querySelector('#game'),repoBase:base,assetBase:base});
+</script></body></html>

@@ -3,6 +3,7 @@ import {AXES,actionCounts,STUDY_TEST_KEY,STUDY_MS,readStudy,persistStudy,beginSt
 import {CHARACTERS} from '../main-city/characters.mjs';
 import {createAudioEngine} from '../audio/audio-engine.mjs';
 import {presentationPreferences} from '../audio/preferences.mjs';
+import {createQuotaMeter,formatQuotaRemaining} from '../immersive/quota.mjs';
 const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!=null)el.textContent=txt;return el};
 const choice=(label,options)=>{const w=make('label','study-field'),s=make('select');s.setAttribute('aria-label',label);for(const [v,t] of options){const o=make('option','',t);o.value=v;s.append(o)}w.append(make('span','',label),s);return [w,s]};
 const lock=async fn=>globalThis.navigator?.locks?.request?navigator.locks.request(STUDY_TEST_KEY,fn):fn();
@@ -13,15 +14,15 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
  const url=p=>new URL(p,assetBase||repoBase).href;
  const abort=new AbortController();
  const shell=make('section','study-shell');container.replaceChildren(shell);
- const header=make('header','study-heading');header.append(make('div','study-kicker','萬道學園・研習演出'),make('h1','',integration?'學院研習':'研習系統試玩'),make('p','study-note',integration?'沿用正式研習演出與共用生命週期，成果僅寫入本次探索試玩存檔。':'40院正式研習場景・隔離演出，不讀寫正式玩家存檔。'));
+ const header=make('header','study-heading');header.append(make('div','study-kicker','萬道學園・研習演出'),make('h1','',integration?'學院研習':'研習系統試玩'),make('p','study-note',integration?(integration.formalScope?'研習成果正式保存，請完成整批演出。':'研習成果僅寫入本次探索試玩存檔。'):'40院正式研習場景・隔離演出，不讀寫正式玩家存檔。'));
  const grid=make('div','study-grid'),visual=make('div','study-visual'),stage=make('canvas','study-stage');stage.width=720;stage.height=720;stage.setAttribute('aria-label','當前研習動畫');
  const caption=make('div','study-caption'),result=make('output','study-result',integration?'選擇研習次數，開始研習。':'請選擇研習學院。');result.setAttribute('aria-live','polite');visual.append(stage,caption,result);
  const panel=make('aside','study-panel'),[academyField,academy]=choice('研習學院',layouts.map(x=>[x.id,x.id+' '+x.academy])),
  [genderField,gender]=choice('人物',[['male','男主角'],['female','女主角']]),
  [countField,count]=choice('研習次數',Array.from({length:10},(_,i)=>[String(i+1),String(i+1)+'次'])),
  [modeField,mode]=choice('隔離結果',[['random','正常隨機（10%大成功）'],['normal','普通成功'],['great','大成功']]);
- const controls=[academy,gender,count,mode],quota=make('p','study-quota'),axes=make('div','study-axes'),start=make('button','primary-button','開始研習'),reset=make('button','secondary-button','重置隔離試玩資料'),loadInfo=make('p','study-note','載入研習素材…');
- start.type=reset.type='button';
+ const controls=[academy,gender,count,mode],quotaMeter=integration?.sharedControls?createQuotaMeter({kind:'study',label:'研習額度'}):null,quota=quotaMeter?.root??make('p','study-quota'),axes=make('div','study-axes'),start=make('button','primary-button','開始研習'),reset=make('button','secondary-button','重置隔離試玩資料'),loadInfo=make('p','study-note','載入研習素材…');
+ quota.classList.add('study-quota');start.type=reset.type='button';
  const back=make(integration?'button':'a','secondary-button',integration?'返回探索':'返回測試中心');if(integration){back.type='button';back.onclick=()=>{if(!beginning&&!playing&&!ending&&!state().pending)integration.exit();};}else back.href='#home';
  const prefs=presentationPreferences(),settings=make('details','study-settings');settings.append(make('summary','','共用音量'));
  let audio;const sliders={};for(const [k,label] of [['music','音樂音量'],['sfx','音效音量']]){
@@ -51,8 +52,9 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
  }
  function framePath(g,a,i){return 'assets/study/'+g+'/'+a+'/'+String(i).padStart(2,'0')+'.webp'}
  function refresh(){
-  const s=state(),pending=s.pending;quota.textContent='研習額度 '+s.quota+'／100'+(s.nextAt&&s.quota<100?'・下次恢復 '+Math.ceil(Math.max(0,s.nextAt-Date.now())/60000)+' 分鐘內':'・已滿');
-  axes.replaceChildren(...AXES.map(k=>make('span',current.axes.includes(k)?'study-axis selected':'study-axis',k+' '+s.values[k])));
+  const s=state(),pending=s.pending;if(quotaMeter)quotaMeter.project(s.authorityState);else {const countdown=formatQuotaRemaining(Math.max(0,(s.nextAt??Date.now())-Date.now()));const next='研習額度 '+s.quota+'／100'+(s.nextAt&&s.quota<100?'・下次恢復 '+countdown:'・已滿');if(quota.textContent!==next)quota.textContent=next;}
+
+  const axisKey=JSON.stringify([current.id,s.values]);if(axes.dataset.values!==axisKey){axes.dataset.values=axisKey;axes.replaceChildren(...AXES.map(k=>make('span',current.axes.includes(k)?'study-axis selected':'study-axis',k+' '+s.values[k])));}
   const busy=Boolean(pending||playing||loading||ending||beginning);for(const c of controls)c.disabled=busy;
   start.disabled=busy||s.quota<Number(count.value)||!loaded;reset.disabled=busy;back.hidden=Boolean(pending||playing||ending||beginning);
   shell.dataset.busy=String(Boolean(pending||playing));if(!integration)document.body.classList.toggle('study-batch-locked',Boolean(pending));
@@ -144,5 +146,5 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   if(pool.length){const id=pool[Math.floor(Math.random()*pool.length)];void audio.playTrack(id,{loop:true});if(document.hidden)audio.pause();}
  }).catch(()=>{}); // music/index failures never gate the scene or its study results
  const ready=loadScene();
- return {ready,applyAudio,canLeave:()=>!beginning&&!playing&&!ending&&!state().pending,getStats:()=>({academy:current.id,gender:gender.value,loading,playing,elapsed,sceneCount,resources:loadedImages.size,state:state(),audio:audio?.getStatus()}),dispose(){if(disposed)return;disposed=true;++token;stop();clearInterval(timer);abort.abort();document.removeEventListener('visibilitychange',visibility);if(!integration)window.removeEventListener('storage',storageChanged);if(modal.open)modal.close();const audioCleanup=audio?.dispose({fadeSeconds:.12});clear();shell.remove();if(!integration)document.body.classList.remove('study-batch-locked');return audioCleanup}};
+ return {ready,applyAudio,projectState:s=>quotaMeter?.project(s),canLeave:()=>!beginning&&!playing&&!ending&&!state().pending,getStats:()=>({academy:current.id,gender:gender.value,loading,playing,elapsed,sceneCount,resources:loadedImages.size,state:state(),audio:audio?.getStatus()}),dispose(){if(disposed)return;disposed=true;++token;stop();clearInterval(timer);quotaMeter?.dispose();abort.abort();document.removeEventListener('visibilitychange',visibility);if(!integration)window.removeEventListener('storage',storageChanged);if(modal.open)modal.close();const audioCleanup=audio?.dispose({fadeSeconds:.12});clear();shell.remove();if(!integration)document.body.classList.remove('study-batch-locked');return audioCleanup}};
 }
