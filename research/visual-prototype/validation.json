@@ -6669,5 +6669,91 @@
     "battleDensePercent": 5.936,
     "battleTrailFirstActivePercent": 0.007,
     "note": "Same pose/frame pixel-diff validation; per-case comparison is not aesthetic score. Single early trail frame is subtle; real continuous viewing necessary."
+  },
+  "publicRelease": {
+    "source": "c94f83c93f2f3c574fe5f3c58ea079d0e853dd36",
+    "ghPages": "bca06fe003c0b40e5c3924f6c02a3a954541236c",
+    "workflow": 53098551807,
+    "treeExactFiles": 1027,
+    "httpChecks": [
+      {
+        "path": "test/deployment-manifest.json",
+        "status": 200,
+        "sha": "5cc35de0793f1ca64be0a794c71176d0a19cf928",
+        "match": true
+      },
+      {
+        "path": "test/release-info.json",
+        "status": 200,
+        "sha": "7b8a2e4c4e4787fb05c014dd8ca57ba836216080",
+        "match": true
+      },
+      {
+        "path": "test/src/main-city/visual-map-prototype.mjs",
+        "status": 200,
+        "sha": "d205d8061533e9fd0efecd62cac3576f6dbcb961",
+        "match": true
+      },
+      {
+        "path": "test/src/main-city/prototype.mjs",
+        "status": 200,
+        "sha": "aacc9df0dcb6c2d9dab5ed044377a5bce4ea82d8",
+        "match": true
+      },
+      {
+        "path": "test/src/battle/visual-procedural.mjs",
+        "status": 200,
+        "sha": "fd09d05c60d4644df49f545b369b3b63889ec623",
+        "match": true
+      },
+      {
+        "path": "test/src/battle/visual-workshop.mjs",
+        "status": 200,
+        "sha": "864c39bf99b96864a4b58ae1bf12ad426d435f25",
+        "match": true
+      },
+      {
+        "path": "test/web/development-center/release-info.json",
+        "status": 200,
+        "sha": "7b8a2e4c4e4787fb05c014dd8ca57ba836216080",
+        "match": true
+      },
+      {
+        "path": "test/web/development-center/visual-prototype.mjs",
+        "status": 200,
+        "sha": "1893dcba16fe9413a13a0d8e0a1b86805e505472",
+        "match": true
+      },
+      {
+        "path": "test/web/development-center/app.mjs",
+        "status": 200,
+        "sha": "f3ece2ce1792ba2c2b87aab0108a4412f7fbd06e",
+        "match": true
+      },
+      {
+        "path": "test/web/development-center/visual-prototype.css",
+        "status": 200,
+        "sha": "aa1892a3e0f95cfc04607aeafc1614a4abe2fa96",
+        "match": true
+      },
+      {
+        "path": "test/web/development-center/index.html",
+        "status": 200,
+        "sha": "eecbfebd5292c2c0d4221ffdeb4ed54994ebda18",
+        "match": true
+      }
+    ],
+    "visualRoute": "#visual-prototype",
+    "workflowConclusion": "success",
+    "liveCloudChrome": {
+      "versionBadge": "c94f83c",
+      "url": "https://franksky1207.github.io/wandao-stories/test/?v=c94f83c#visual-prototype",
+      "observations": [
+        "13 gate same back pose baseline actors incorrectly overlap arch; toggled candidate correct foreground occlusion, no pose change",
+        "06 ocean map changed; all visible tiles loaded after wait; ambient switched original/off",
+        "battle tab loaded 402 formal effect index; dense 8 skills, paused 0.6/5.8s with 182 events; candidate same0.6/182, 9 trails/8 contacts/4 areas visible"
+      ],
+      "headlessIndependentPublicAttempt": "DNS EAI_AGAIN before page entry in isolated CLI Chromium; did not retry or claim browser success; verified through actual cloud Chrome UI instead"
+    }
   }
 }

@@ -40,7 +40,7 @@
 ## CD前置承接（待外審及正式施工裁決）
 
 - [C前置](關卡設計再思考.md#c-preflight)、[D前置](關卡設計再思考.md#d-preflight)及共用契約集中同一文件。先確立單一能力取得及原子交易接口，再平行C/D；只研究不改正式領域，保留12,000題未啟動、正式NPC及480目標未量產。
-- [通用知識庫](https://github.com/franksky1207/game-dev-knowledge)已存原始碼、授權與可重用原理，具自主組織權限但不會自行改遊戲或啟動排程。
+- [通用知識庫](https://github.com/franksky1207/game-dev-knowledge)已存原始碼、授權與可重用原理，具自主組織、外部知識網路、問題導向及統整管理權限，不自行改遊戲；每日台灣03:00自主研修已依獨立正式授權啟用，正式工程／其他研修正在運作則略過。
 
 ## 當前施工及後續（依授權）
 
@@ -48,4 +48,4 @@ AB全批已正式結案。C養成經濟及D正式任務僅前置規劃，正式�
 
 ## 公開版本
 
-最新實際建置來源 ac74a22c7ab928b158ff1a125dca295e70acfab7，gh-pages 8cc381cf9345d2a4a88e31960918b99b705701d5；[開發測試中心](https://franksky1207.github.io/wandao-stories/test/)、[探索世界](https://franksky1207.github.io/wandao-stories/test/#exploration)、[版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)。AB-03統一發布成功（Pages run 53095910480）；公開實玩跨院、第二條任務承接、指定敵5／5、額度100→99、返回及重載保留；保留[學院定位點](https://franksky1207.github.io/wandao-stories/test/#locations)與其他既有入口。B底層入口及舊故事週已退役。純文件不重新部署，公開版不是正式玩家版。[研究索引](research/README.md)。
+最新實際建置來源 c94f83c93f2f3c574fe5f3c58ea079d0e853dd36，gh-pages bca06fe003c0b40e5c3924f6c02a3a954541236c；[開發測試中心](https://franksky1207.github.io/wandao-stories/test/)、[探索世界](https://franksky1207.github.io/wandao-stories/test/#exploration)、[版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)。AB-03原公開驗證仍有效（來源ac74a22）；新[V比較原型](https://franksky1207.github.io/wandao-stories/test/?v=c94f83c#visual-prototype)統一發布成功（Pages run 53098551807，遠端1,027檔逐一對照、公開變更11/11 HTTP200與Git SHA相同，雲端Chrome實際門樓原/候、瀑布及暫停密集戰鬥切換）；保留[學院定位點](https://franksky1207.github.io/wandao-stories/test/#locations)與其他既有入口。B底層入口及舊故事週已退役。純文件不重新部署，公開版不是正式玩家版。[研究索引](research/README.md)。
