@@ -1,5 +1,9 @@
 # 遊戲底層及可測讀取邏輯
 
+## AB-01共用底座
+
+`src/shared/ab-contract.mjs`統一穩定識別、場景／返回位置、活動狀態守門、交易識別及已定三項額度契約。固定世界登錄與玩家變動資料分離，AB-01不接完整活動、正式任務或養成。
+
 ## 用途、內容與管理
 4A/4B [共用Canvas2D呈現](battle/presentation/CONTRACT.md) 與4C [共用音訊](audio/README.md) 已完成；第7批 [唯一權威戰鬥核心](battle/engine/ENGINE-MIGRATION.md)、[正式關卡／資格／原子存檔介面](battle/engine/GATE.md)、[事件橋接](battle/runtime/presentation-bridge.mjs) 已接入開發測試中心。以正式C來源為唯一權威；全遊戲養成與持久化底座未建立，不宣稱已正式發布遊戲。
 
