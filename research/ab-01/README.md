@@ -134,3 +134,10 @@ CHROMIUM=/path/to/chromium AB01_URL=http://127.0.0.1:8871/web/development-center
 - **獨立實玩複核：** 桌機11/11、手機直向6/6、橫向6/6，0 JS／HTTP錯誤；實際NPC任務、原位置返回、校外第1關1倍速正式引擎通關且僅扣1次、競賽鎖定跨重載三輪奪冠（金錢25,600及定相砂／映靈露各800）、匯出33,722 bytes，損壞匯入不覆寫、有效匯入還原原姿態。合法研習鎖定時切首頁與重載皆強制返回原活動，無額外預扣。競賽及戰鬥實測單一有效音樂源，離開後原地圖曲目續播。
 - **自檢修正：** 獨立橫向複核發現NPC及存檔視窗橫向錨點錯誤，修正置中後三視窗可實際點擊；位置保存於開啟存檔前先佇列精確姿態；音訊釋放等待完成，避免跨工作室重疊；強制恢復使用同一寫入權威且正常路由不建立AB-02存檔。
 - **可重現：** `tests/exploration/world.test.mjs`、`activities.test.mjs`、`service-browser.cjs`、`activity-view-browser.cjs`、`map-browser.cjs`、`integration.cjs`、`legacy-browser.cjs`；本批精簡實證見[AB02-validation.json](AB02-validation.json)。未重跑全校定位點尋路、美術或200關／長期競賽模擬。Chromium實際瀏覽器＋模擬手機畫面與背景事件，不宣稱真機Safari、長期玩家資料或實際手機效能已驗收。
+
+### AB-02公開讀回（2027-01-01）
+
+- 正式來源main `5092a19e5f2b05287d3395a231c567f6e8f96ffc`；gh-pages `f160ac88a229850511c3602a40fb84ead3b3f24c`；GitHub Pages run 53090582190成功。1021檔完整遠端Git樹與建置逐檔SHA一致（149,259,607 bytes，包含發布manifest；非首次下載容量）。公開17個核心檔實際HTTP 200且Git blob SHA完全匹配，5條工程專用路徑HTTP 404。
+- 公開Chrome實際操作：主城→數學院→步行立證萬物館→研習一次，99/100及推理43、感知41、時序41正式隔離結算；返回原場景／原探索位置，走向固定測試導覽員→實際問答→免費中止（故事仍100），重新整理保留數學院、研習99、原探索進度。新入口只有一個，舊路由保留，B工程入口未復活。
+- 公開Chrome本次環境不支援球面投影，探索及同環境既有獨立環景工作室均如實保留原圖；本機Chromium實際球面投影、原圖切換及返回測試通過，公開真機WebGL/Safari留使用者驗收。另一獨立headless環境直接連外遇ERR_EMPTY_RESPONSE，改用正常公開Chrome完成讀回，並未視為程式通過證據。
+- 此節及讀回JSON為發布後純文件紀錄，不必重新發布。等待ChatGPT外部複核及使用者實玩。

@@ -5136,5 +5136,59 @@
         "http": []
       }
     ]
+  },
+  "public": {
+    "main": "5092a19e5f2b05287d3395a231c567f6e8f96ffc",
+    "ghPages": "f160ac88a229850511c3602a40fb84ead3b3f24c",
+    "workflow": {
+      "id": 53090582190,
+      "conclusion": "success"
+    },
+    "remoteTreeExact": 1021,
+    "bytes": 149259607,
+    "httpReadback": {
+      "source": "5092a19e5f2b05287d3395a231c567f6e8f96ffc",
+      "hashMatched": 17,
+      "paths": [
+        "test/src/player-state/activities.mjs",
+        "test/src/player-state/time.mjs",
+        "test/src/player-state/service.mjs",
+        "test/src/player-state/model.mjs",
+        "test/src/player-state/repository.mjs",
+        "test/src/exploration/activity-view.mjs",
+        "test/src/exploration/activities.mjs",
+        "test/src/exploration/fixtures.mjs",
+        "test/src/exploration/world.mjs",
+        "test/src/exploration/workshop.mjs",
+        "test/src/exploration/activity-view.css",
+        "test/src/exploration/workshop.css",
+        "test/index.html",
+        "test/release-info.json",
+        "test/deployment-manifest.json",
+        "test/web/development-center/index.html",
+        "test/web/development-center/app.mjs"
+      ],
+      "retired404": [
+        "test/src/player-state/foundation.mjs",
+        "test/tests/ab01/foundation.mjs",
+        "test/src/exploration/integration.cjs",
+        "test/research/ab-01/AB02-validation.json",
+        "test/web/development-center/foundation.mjs"
+      ]
+    },
+    "cloudChrome": {
+      "observedVersion": "5092a19",
+      "flow": [
+        "radial travel to academy01",
+        "real walk to 立證萬物館",
+        "one study: quota 99, axes 43/41/41",
+        "return scene and outdoor",
+        "walk to fixed NPC and start ten-question quiz, interrupt (story quota 100)",
+        "reload kept academy01 and study quota 99",
+        "old panorama route available, same WebGL unsupported fallback to original",
+        "return exploration"
+      ],
+      "limitation": "Cloud Chrome same original-image fallback in old and new panorama modes; local real Chromium projection passed. Separate headless external network ERR_EMPTY_RESPONSE."
+    }
   }
 }
