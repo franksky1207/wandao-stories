@@ -113,7 +113,7 @@ export async function createGallery({container,repoBase,assetBase,releaseInfo}){
   }
   category.select.onchange=()=>{resetSecondary();refreshSecondary();applyFilters()};for(const f of [academy,gender,pose,contest])f.select.onchange=applyFilters;
   search.oninput=applyFilters;
-  const summary=node('p','gallery-summary','全校共 '+data.statistics.logical+' 種可檢閱素材、'+data.statistics.files+' 張獨立圖像（含序列影格'+(rows.some(r=>r.derived)?'及派生遮罩':'')+'）。影格不等於邏輯素材；既有素材維持原正式裁決，本次競賽接入素材仍待使用者驗收。');
+  const summary=node('p','gallery-summary','全校共 '+data.statistics.logical+' 種可檢閱素材、'+data.statistics.files+' 張獨立圖像（含序列影格'+(rows.some(r=>r.derived)?'及派生遮罩':'')+'）。多格動畫可逐格查看。');
   root.replaceChildren(summary,groupTabs,toolbar,status,grid,pager,dialog);refreshGroup();
   return {dispose(){disposed=true;controller.abort();closeModal();discardImages(root);root.replaceChildren();},getStats(){return {total:rows.length,files:data.statistics.files,filtered:filtered.length,page,rendered:grid.querySelectorAll('img').length}}};
 }

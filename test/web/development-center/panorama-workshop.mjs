@@ -5,7 +5,7 @@ import {STORY_STEPS,advanceStory} from '../../src/panorama/story-preview.mjs';
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const btn=(text,cb)=>{const b=el('button','pano-btn',text);b.type='button';b.addEventListener('click',cb);return b};
 const fmt=n=>Math.round(n*10)/10;
-async function createAcademyPanoramaWorkshop({container,repoBase,assetBase}={}){
+async function createAcademyPanoramaWorkshop({container,repoBase,assetBase,sharedControls=false}={}){
   const base=assetBase??repoBase??new URL('../../',import.meta.url).href;
   const url=p=>new URL(p,String(base).endsWith('/')?String(base):String(base)+'/').href;
   const local=p=>new URL(p,repoBase??new URL('../../',import.meta.url)).href;
@@ -60,7 +60,7 @@ async function createAcademyPanoramaWorkshop({container,repoBase,assetBase}={}){
   function setImmersive(open){
     root.classList.toggle('pano-immersive',open);immersiveBtn.textContent=open?'離開沉浸':'沉浸試看';immersiveBtn.setAttribute('aria-pressed',String(open));requestPaint();
   }
-  immersiveBtn.setAttribute('aria-pressed','false');head.append(title,sceneButtons,immersiveBtn);
+  immersiveBtn.setAttribute('aria-pressed','false');immersiveBtn.hidden=sharedControls;head.append(title,sceneButtons,immersiveBtn);
 
   canvas.tabIndex=0;canvas.setAttribute('aria-label','環景畫面。拖曳或方向鍵觀景，Home重置。');canvas.setAttribute('role','img');
   stage.append(canvas,npcLayer,stageStatus);stageStatus.setAttribute('aria-live','polite');
@@ -78,7 +78,7 @@ async function createAcademyPanoramaWorkshop({container,repoBase,assetBase}={}){
   controls.append(modes,nav,coords);
   dialog.append(dialogSpeaker,dialogText,actions);
   const storyTools=el('div','pano-story-tools');storyTools.append(storyBtn,freeBtn);
-  diag.append(el('summary','','資源與投影診斷'),diagnosticText);
+  diag.append(el('summary','','資源與投影診斷'),diagnosticText);if(sharedControls)diag.hidden=true;
   rail.append(storyTools,dialog,status,diag);
   body.append(visual,rail);root.append(head,controls,body);container.replaceChildren(root);
   let sceneControls={};

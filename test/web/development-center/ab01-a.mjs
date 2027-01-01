@@ -9,9 +9,9 @@ function option(value,text){const node=el('option',text);node.value=value;return
 
 /** AB-01A isolated inspection: use the existing full academy renderer, camera,
  * sprite, movement and map cache. No formal quest or NPC entities are created. */
-export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=()=>true}){
+export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=()=>true,isolatedPresentation=false}){
  container.replaceChildren();
- const intro=el('p','隔離定位點檢視：綠色圓點可配置NPC，金色菱點為其他用途。選擇定位點後可使用正式地圖移動引擎，核對人物實際抵達原座標。此處不建立正式玩家、NPC或任務進度。');
+ const intro=el('p','綠色圓點可配置NPC，金色菱點為其他用途。選擇位置後按「走到此點」，確認是否可抵達。');
  const form=el('div');form.style.cssText='display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:.5rem 0';
  const academyLabel=el('label','學院 '),academySelect=el('select');academySelect.setAttribute('aria-label','定位點學院');
  for(const map of ACADEMY_MAPS)academySelect.append(option(map.id,map.label));
@@ -25,7 +25,7 @@ export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=
  const walk=button('走到此點',()=>startWalk());walk.disabled=true;pointRow.append(pointLabel,walk);
  const detail=el('section');detail.style.cssText='min-height:6rem;padding:.65rem;border:1px solid rgba(145,172,166,.55);border-radius:.65rem;overflow-wrap:anywhere';
  const title=el('strong','尚未選取定位點'),info=el('p',''),description=el('p',''),notes=el('p','');detail.append(title,info,description,notes);
- const status=el('p','載入地圖與固定資料中…');status.setAttribute('role','status');status.style.margin='.5rem 0';
+ const status=el('p','載入地圖…');status.setAttribute('role','status');status.style.margin='.5rem 0';
  const overview=el('details');overview.style.margin='.75rem 0';overview.append(el('summary','全圖定位點對照（可點選）'));
  const overviewBox=el('div');overviewBox.style.cssText='position:relative;width:min(100%,680px);aspect-ratio:1;margin:.5rem auto;background:#243137;overflow:hidden';
  const overviewImg=el('img');overviewImg.alt='正式學院完整地圖';overviewImg.style.cssText='width:100%;height:100%;display:block;object-fit:contain';
@@ -34,7 +34,7 @@ export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=
  overviewBox.append(overviewImg,overviewMarks,playerMark);overview.append(overviewBox);
  const mapMount=el('div');container.append(intro,form,pointRow,status,mapMount,detail,overview);
  let disposed=false,loading=null,generation=0,map=ACADEMY_MAPS[0],registry=null,selection=null,walking=null;
- const city=createCityWorkshop({container:mapMount,repoBase,assetBase,releaseInfo,inspection:{
+ const city=createCityWorkshop({container:mapMount,repoBase,assetBase,releaseInfo,isolatedPresentation,inspection:{
   mapId:map.id,onMap(id){void changeMap(id)},onPoint(id){selectPoint(id)}
  }});
  // The registry selector owns this route; avoid exposing a duplicate selector.
@@ -81,13 +81,13 @@ export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=
    if(disposed||!isCurrent()||token!==generation)return;
    registry=data;const n=data.points.filter(p=>p.uses.includes('npc')).length;
    count.textContent=n+' 個NPC合法點／'+data.points.length+' 個語意點';
-   syncList();status.textContent='已載入正式定位資料。選擇定位點可查看配置說明。';
+   syncList();status.textContent='選擇定位點，可查看配置說明。';
   }catch(e){if(!disposed&&token===generation&&e.name!=='AbortError')status.textContent='定位資料載入失敗：'+e.message}
  }
  function startWalk(){
   if(!selection)return;
   if(!city.goInspectionPoint(selection.id)){status.textContent='目前無法開始尋路。請等待地圖與人物載入，或從場景返回。';return;}
-  walking=selection;status.textContent='使用既有路徑與半徑8碰撞規則前往 '+selection.name+'…';
+  walking=selection;status.textContent='正在前往 '+selection.name+'…';
  }
  academySelect.addEventListener('change',()=>city.switchMap(academySelect.value));
  toggle.addEventListener('change',updateMarks);
@@ -111,6 +111,6 @@ export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=
   }
  },160);
  void changeMap(map.id);
- return {getStats:()=>({...city.getStats(),pointInspection:{mapId:map.id,npc:registry?.points.filter(p=>p.uses.includes('npc')).length??0,total:registry?.points.length??0,selected:selection?.id??null,show:toggle.checked,status:status.textContent}}),
-  dispose(){if(disposed)return;disposed=true;generation++;loading?.abort();clearInterval(interval);city.dispose();overviewImg.removeAttribute('src');container.replaceChildren()}};
+ return {applyAudio:p=>city.applyAudio?.(p),getStats:()=>({...city.getStats(),pointInspection:{mapId:map.id,npc:registry?.points.filter(p=>p.uses.includes('npc')).length??0,total:registry?.points.length??0,selected:selection?.id??null,show:toggle.checked,status:status.textContent}}),
+  async dispose(){if(disposed)return;disposed=true;generation++;loading?.abort();clearInterval(interval);await city.dispose();overviewImg.removeAttribute('src');container.replaceChildren()}};
 }

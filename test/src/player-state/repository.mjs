@@ -5,6 +5,9 @@ export const FORMAL_NAMESPACE='wandao.player.formal.v1';
 export const AB01_NAMESPACE='wandao.player.ab01b.test.v1';
 export const AB02_NAMESPACE='wandao.player.ab02.test.v1';
 export const CDV_NAMESPACE='wandao.player.cdv.test.v1';
+// P1/P4 isolated session names use exactly the same CDV validation and
+// activity authority as the original persistent CDV fixture. Never formal.
+export const isCDVNamespace=namespace=>namespace===CDV_NAMESPACE||typeof namespace==='string'&&namespace.startsWith(CDV_NAMESPACE+'.session.')&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(namespace.slice(CDV_NAMESPACE.length+9));
 export const EXPORT_FORMAT='wandao-player-state';
 const STORE='snapshot',KEY='single';
 const sorted=x=>Array.isArray(x)?x.map(sorted):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])):x;
@@ -25,7 +28,7 @@ function openSeal(sealed,{migrate=false}={}){
  const state=migrate?migrateState(sealed.body.state):validateState(copy(sealed.body.state));
  return {state,receipts:copy(sealed.body.receipts)};
 }
-function makeRecord(state){return {revision:0,fence:0,owner:null,current:seal(state),backup:null};}
+function makeRecord(state,receipts={}){return {revision:0,fence:0,owner:null,current:seal(state,receipts),backup:null};}
 function checkMeta(r){invariant(sameKeys(r,['revision','fence','owner','current','backup'])&&integer(r.revision)&&integer(r.fence)&&(r.owner===null||id(r.owner)),'corrupt save metadata');}
 function snapshot(r,options){checkMeta(r);const v=openSeal(r.current,options);return {revision:r.revision,fence:r.fence,owner:r.owner,state:v.state};}
 function assertWriter(r,{owner,fence,revision},checkRevision=true){checkMeta(r);invariant(id(owner)&&r.owner===owner&&fence===r.fence,'stale or non-owning writer');if(checkRevision)invariant(revision===r.revision,'revision conflict');}
@@ -56,19 +59,21 @@ export function commitRecord(r,request,mutator){
 /** Real browser IndexedDB implementation. A read/write transaction serializes all writes including writer takeover.
  * No fake localStorage fallback. DB names MUST be explicit; the AB01 tool calls the isolated test name.
  */
-export async function openPlayerRepository({namespace,indexedDB=globalThis.indexedDB,initialState}={}){
+export async function openPlayerRepository({namespace,indexedDB=globalThis.indexedDB,initialState,initialExport,requireMissing=false}={}){
  invariant(id(namespace)&&(namespace===FORMAL_NAMESPACE||(namespace.startsWith('wandao.player.')&&namespace.includes('.test.'))),'explicit formal or isolated test DB namespace required');
  const scope=namespace===FORMAL_NAMESPACE?'formal':'isolated-test';
  // Load the authoritative catalogue only when opening a progression save;
  // legacy workshop routes do not need the battle catalogue on boot.
- const progressionValidator=[FORMAL_NAMESPACE,CDV_NAMESPACE].includes(namespace)?(await import('../progression/acquisition.mjs')).validateProgressionState:null;
+ const progressionValidator=(namespace===FORMAL_NAMESPACE||isCDVNamespace(namespace))?(await import('../progression/acquisition.mjs')).validateProgressionState:null;
  const identity=s=>{
   if(namespace===AB02_NAMESPACE)invariant(s.settings.explorationFixture==='ab02-v1'&&!s.settings.progressionFixture,'not an AB-02 exploration save');
-  if(namespace===CDV_NAMESPACE){invariant(s.settings.progressionFixture==='cdv-v1'&&!s.settings.explorationFixture,'not a CDV progression save');progressionValidator(s);}
+  if(isCDVNamespace(namespace)){invariant(s.settings.progressionFixture==='cdv-v1'&&!s.settings.explorationFixture,'not a CDV progression save');progressionValidator(s);}
   if(namespace===FORMAL_NAMESPACE){invariant(!s.settings.explorationFixture&&!s.settings.progressionFixture,'isolated fixture cannot enter formal save');progressionValidator(s);}
   return s;
  };
- const defaultInitial=(now=Date.now(),location)=>namespace===FORMAL_NAMESPACE?createProgressionInitialState(now,location):namespace===CDV_NAMESPACE?createCDVInitialState(now,location?{location}:{}):freshPlayerState(now,location);
+ invariant(initialExport===undefined||namespace===FORMAL_NAMESPACE,'initial export only permitted for formal entry');
+ const imported=initialExport===undefined?null:parseExport(initialExport,{expectedScope:'formal'});if(imported)identity(imported.state);
+ const defaultInitial=(now=Date.now(),location)=>namespace===FORMAL_NAMESPACE?createProgressionInitialState(now,location):isCDVNamespace(namespace)?createCDVInitialState(now,location?{location}:{}):freshPlayerState(now,location);
  const initial=()=>{const state=copy(initialState??defaultInitial());if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return identity(state);};
  invariant(indexedDB&&typeof indexedDB.open==='function','IndexedDB unavailable');
  const db=await new Promise((resolve,reject)=>{
@@ -97,13 +102,14 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  try{
  await atomic('readwrite',r=>{
   if(r!==null){
+   invariant(!imported&&!requireMissing,'existing formal save; initial creation cannot overwrite it');
    // Version migration is atomic and preserves the verified previous snapshot.
    if([0,1].includes(r.current?.body?.state?.version)){
     try{checkMeta(r);const migrated=openSeal(r.current,{migrate:true});const next={...updateRecord(r,identity(migrated.state),migrated.receipts),fence:r.fence+1,owner:null};return {write:true,record:next,result:true};}catch{/* retain corrupted/unsupported source for explicit recovery */}
    }
    return {write:false,result:true};
   }
-  const next=makeRecord(initial());return {write:true,record:next,result:true};
+  const next=imported?makeRecord(imported.state,imported.receipts):makeRecord(initial());return {write:true,record:next,result:true};
  });
  }catch(e){db.close();throw e;}
  const read=()=>atomic('readonly',r=>{const v=snapshot(r);identity(v.state);return {result:v};});
@@ -141,10 +147,10 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
   return {write:true,record:updated,result:snapshot(updated)};
  });
  const importSave=(request,serialized)=>{const next=parseExport(serialized,{expectedScope:scope});identity(next.state);return replace(request,next);};
- const reset=(request,now,location,{testInitialState}={})=>{invariant(!testInitialState||namespace.includes('.test.'),'custom reset state forbidden');const state=testInitialState?validateState(copy(testInitialState)):defaultInitial(now,location);if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return replace(request,{state:identity(state),receipts:{}});};
- const recoverBackup=({owner,fence,revision})=>atomic('readwrite',r=>{
+ const reset=(request,now,location,{testInitialState,formalGender}={})=>{invariant(formalGender===undefined||namespace===FORMAL_NAMESPACE&&['male','female'].includes(formalGender),'invalid formal character selection');invariant(!testInitialState||namespace.includes('.test.'),'custom reset state forbidden');const state=testInitialState?validateState(copy(testInitialState)):defaultInitial(now,location);if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';if(formalGender!==undefined)state.settings.exploreGender=formalGender;return replace(request,{state:identity(state),receipts:{}});};
+ const recoverBackup=({owner,fence,revision},{validate=()=>{}}={})=>atomic('readwrite',r=>{
   assertWriter(r,{owner,fence,revision});invariant(r.backup!==null,'no backup available');
-  const backup=openSeal(r.backup,{migrate:true});identity(backup.state);
+  const backup=openSeal(r.backup,{migrate:true});identity(backup.state);validate(backup.state);
   // Keep backup verified. Do not save corrupted current as a backup.
   const updated={...r,revision:r.revision+1,fence:r.fence+1,current:seal(backup.state,backup.receipts),backup:r.backup};
   return {write:true,record:updated,result:snapshot(updated)};
@@ -160,10 +166,10 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  });
  // User-confirmed external recovery when the current save is corrupt, even if no internal backup survives.
  // Validate the export before opening a write transaction; never auto-reset or silently destroy a readable save.
- const restoreExternal=(owner,serialized)=>{
-  invariant(id(owner),'invalid recovery owner');const next=parseExport(serialized,{expectedScope:scope});identity(next.state);
+ const restoreExternal=(owner,serialized,{validate=()=>{}}={})=>{
+  invariant(id(owner),'invalid recovery owner');const next=parseExport(serialized,{expectedScope:scope});identity(next.state);validate(next.state);
   return atomic('readwrite',r=>{
-   let valid=true;try{identity(snapshot(r).state)}catch{valid=false}
+   let valid=true;try{validate(identity(snapshot(r).state))}catch{valid=false}
    invariant(!valid,'current valid; use ordinary import');
    let backup=null;try{if(r?.backup){identity(openSeal(r.backup,{migrate:true}).state);backup=r.backup}}catch{}
    const updated={revision:integer(r?.revision)?r.revision+1:0,fence:integer(r?.fence)?r.fence+1:1,owner,current:seal(next.state,next.receipts),backup};

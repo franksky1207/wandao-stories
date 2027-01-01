@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "babb21726b48a40bef9cf1a0a2d20977112810fe",
+  "sourceCommit": "5c6967bc3fcf2e97416beea17fea3df265505197",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/babb21726b48a40bef9cf1a0a2d20977112810fe/",
-  "generatedAt": "2027-01-01T07:23:13.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/5c6967bc3fcf2e97416beea17fea3df265505197/",
+  "generatedAt": "2027-01-01T13:26:50.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -828,7 +828,7 @@
   "ab02": {
     "maps": 41,
     "academyScenes": 120,
-    "scope": "單一探索世界試玩；正式共用保存與時間／活動底座、隔離代表性內容；不建立正式玩家進度"
+    "scope": "功能分類隔離試玩；正式共用保存與時間／活動底座、隔離代表性內容；不建立正式玩家進度"
   },
   "visualPrototype": {
     "scope": "全41圖正式局部遮擋／環境動態與程序化戰鬥補強；比較原始與改善後，保留正式素材、存檔、規則與碰撞",
@@ -837,6 +837,187 @@
   "cdv": {
     "scope": "C0/C1、D-01/D-02正式底座與隔離代表性任務，非正式任務量產／正式玩家存檔",
     "route": "#progression"
+  },
+  "immersive": {
+    "categories": [
+      {
+        "id": "world",
+        "title": "探索與場景",
+        "count": 4
+      },
+      {
+        "id": "progression",
+        "title": "角色與任務",
+        "count": 4
+      },
+      {
+        "id": "activity",
+        "title": "研習、競賽與戰鬥",
+        "count": 5
+      },
+      {
+        "id": "persistence",
+        "title": "存檔與恢復",
+        "count": 1
+      },
+      {
+        "id": "presentation",
+        "title": "視聽與素材",
+        "count": 5
+      }
+    ],
+    "routes": [
+      {
+        "id": "exploration",
+        "title": "自由探索與傳送",
+        "group": "world",
+        "kind": "authority",
+        "persistent": false
+      },
+      {
+        "id": "city",
+        "title": "館舍與外觀展示",
+        "group": "world",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "locations",
+        "title": "學院定位點檢視",
+        "group": "world",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "panorama",
+        "title": "環景與住宅",
+        "group": "world",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "role",
+        "title": "角色視窗",
+        "group": "progression",
+        "kind": "authority",
+        "persistent": false
+      },
+      {
+        "id": "progression",
+        "title": "任務追蹤與取得",
+        "group": "progression",
+        "kind": "authority",
+        "persistent": false
+      },
+      {
+        "id": "interaction",
+        "title": "問答、挑戰與劇情",
+        "group": "progression",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "chronicle",
+        "title": "紀事錄閱讀",
+        "group": "progression",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "study",
+        "title": "學院研習",
+        "group": "activity",
+        "kind": "authority",
+        "persistent": false
+      },
+      {
+        "id": "contest",
+        "title": "校內競賽",
+        "group": "activity",
+        "kind": "authority",
+        "persistent": false
+      },
+      {
+        "id": "contest-visual",
+        "title": "競賽演出與對手造型",
+        "group": "presentation",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "battle",
+        "title": "戰鬥關卡與戰力配置",
+        "group": "activity",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "off-campus",
+        "title": "校外戰鬥日常流程",
+        "group": "activity",
+        "kind": "authority",
+        "persistent": false
+      },
+      {
+        "id": "task-battle",
+        "title": "任務戰鬥",
+        "group": "activity",
+        "kind": "authority",
+        "persistent": false
+      },
+      {
+        "id": "save-recovery",
+        "title": "保存、離線與恢復",
+        "group": "persistence",
+        "kind": "authority",
+        "persistent": true
+      },
+      {
+        "id": "effects",
+        "title": "戰鬥特效圖鑑",
+        "group": "presentation",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "visual-prototype",
+        "title": "視覺改善比較",
+        "group": "presentation",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "art",
+        "title": "美術資料館",
+        "group": "presentation",
+        "kind": "page",
+        "persistent": false
+      },
+      {
+        "id": "audio",
+        "title": "音樂與音效試聽",
+        "group": "presentation",
+        "kind": "page",
+        "persistent": false
+      }
+    ],
+    "legacy": [
+      "city",
+      "exploration",
+      "progression",
+      "locations",
+      "panorama",
+      "study",
+      "contest",
+      "battle",
+      "interaction",
+      "effects",
+      "visual-prototype",
+      "art",
+      "audio"
+    ],
+    "persistence": "一般情境僅保留初始參數，保存與恢復專用情境獨立持久化",
+    "formalEntryPublished": false
   },
   "files": [
     {
@@ -4666,8 +4847,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 17010,
-      "sha256": "33620cbea4b594586d6a80d66d691f11d4f8a826f08c10d086535cb9923c3a1b"
+      "bytes": 21183,
+      "sha256": "772e18354bd72aad7b60b4b8335f5556cfc61c05b78a1f6ed76f25d3752a3cec"
     },
     {
       "path": "src/academies/entrance-poses.mjs",
@@ -5085,11 +5266,6 @@
       "sha256": "948f1d71ffe8290088145eb6bc68c0a8d13a743b7515b943f27a3990a3b9d84f"
     },
     {
-      "path": "src/audio/browser-audit.mjs",
-      "bytes": 5730,
-      "sha256": "a5fa89edc6455e8fe336e8e6d961283e62ef92698757726f09e79e6f3780f1d2"
-    },
-    {
       "path": "src/audio/formal-audio-map.generated.mjs",
       "bytes": 188776,
       "sha256": "2295873924d0e245c44d161f8d442c5dc349a37e971bff82835c5725b9ee4df8"
@@ -5306,8 +5482,8 @@
     },
     {
       "path": "src/battle/visual-workshop.mjs",
-      "bytes": 11754,
-      "sha256": "a7522a94714c3b3d428957ef5e9413b2c3f14d1330468ad2d2216912ef0fd9ba"
+      "bytes": 11618,
+      "sha256": "e9ea012e9912938f8fff0c4c352e3885319db022b14cd8293bcf68c786ac9e8f"
     },
     {
       "path": "src/contest/authority.mjs",
@@ -5341,8 +5517,8 @@
     },
     {
       "path": "src/exploration/activities.mjs",
-      "bytes": 18795,
-      "sha256": "9210b0cf278cfec4dece69c55956aeabbdd731e2fb14576f9104b4e79e4ebf6b"
+      "bytes": 18836,
+      "sha256": "97424940466445ddad1f7e14cd4d4501499af918a0831d9fab9593b87116933b"
     },
     {
       "path": "src/exploration/activity-view.css",
@@ -5351,8 +5527,8 @@
     },
     {
       "path": "src/exploration/activity-view.mjs",
-      "bytes": 29951,
-      "sha256": "533c6e0c6c458cc8138ff785ec572331cdfd628810e939793a0f647b71655e2b"
+      "bytes": 33403,
+      "sha256": "a86461f5b86d3f7da98fb2830ebe951067508b9ebe17c5c5678953b2f9c7908a"
     },
     {
       "path": "src/exploration/fixtures.mjs",
@@ -5361,8 +5537,8 @@
     },
     {
       "path": "src/exploration/task-guidance.mjs",
-      "bytes": 10328,
-      "sha256": "bca3e287bac8c34a9b9550bc6da60546554ae7145bbfa224211e81432d609412"
+      "bytes": 15766,
+      "sha256": "b582523d34f8dfc93c1f40f8740336e1a624515c76952194a113774bebe0799c"
     },
     {
       "path": "src/exploration/workshop.css",
@@ -5371,13 +5547,53 @@
     },
     {
       "path": "src/exploration/workshop.mjs",
-      "bytes": 43927,
-      "sha256": "fd6d6f403f1ed9f536fea2ca0ea5e8842c16074f67c45cd397ef36bbce465f9f"
+      "bytes": 59017,
+      "sha256": "cb42bb962cafd8d11b5330cd8291adfe443c1569399c56a791be7e44a9578259"
     },
     {
       "path": "src/exploration/world.mjs",
       "bytes": 9118,
       "sha256": "c4f62960d283b4b6a9e14bde01792984d7be74602c62b3bbadcb304e47528e87"
+    },
+    {
+      "path": "src/immersive/activity.css",
+      "bytes": 13441,
+      "sha256": "2a97c9e18acd5b1e0854eb1bb965761589afeb376258fc1645cef618d5b0b4de"
+    },
+    {
+      "path": "src/immersive/formal-save-panel.mjs",
+      "bytes": 3230,
+      "sha256": "ea0c787fca1fc166b28269f783da7f1380056bfa7b0ab047f91d6470d2cffa54"
+    },
+    {
+      "path": "src/immersive/frame.css",
+      "bytes": 14346,
+      "sha256": "790b154a94b592438c0bcb7d222eaf7288e247f3e4c3b76237574f014c51dfaf"
+    },
+    {
+      "path": "src/immersive/frame.mjs",
+      "bytes": 13277,
+      "sha256": "a849842cd58e2a1db1ba6f5f10b275807a01f4ede5734b7f21edfaefbe5016f0"
+    },
+    {
+      "path": "src/immersive/player-copy.mjs",
+      "bytes": 1444,
+      "sha256": "83a9e1328baa6b5d2b0e49cd7211205d2e6cb018e2b66ddf524ea213410b1e86"
+    },
+    {
+      "path": "src/immersive/quota.css",
+      "bytes": 1974,
+      "sha256": "d51a58f5fbbb046f34bdcc25cfc3ff4ec46634d615cd672aee5606124db7800c"
+    },
+    {
+      "path": "src/immersive/quota.mjs",
+      "bytes": 4754,
+      "sha256": "1f796a1aa3456c2a4f632035cc908289f903dcfb7945e17022674099dfc9844c"
+    },
+    {
+      "path": "src/immersive/test-session.mjs",
+      "bytes": 11173,
+      "sha256": "a5532c119d62e5f7b29bb811ba8e194f4940235b391cee2d6a7a86ac59b02c96"
     },
     {
       "path": "src/interaction/catalogue.json",
@@ -5661,8 +5877,8 @@
     },
     {
       "path": "src/interaction/shared/view.mjs",
-      "bytes": 1988,
-      "sha256": "cebaba312475ec5bd41bd8b5a9608b8a6b8097ce39008d4c26b0015a0e79da7e"
+      "bytes": 2009,
+      "sha256": "5e49b34d3ecdbec7641faf519e8f6764cc08044967ce587aff01a84d8a648a3b"
     },
     {
       "path": "src/main-city/appearance.mjs",
@@ -5681,8 +5897,8 @@
     },
     {
       "path": "src/main-city/chronicle-reader.mjs",
-      "bytes": 9338,
-      "sha256": "03d5bdc99e9337cca9db108a866e97e77d87c73052ee963fbb647726c252c6d3"
+      "bytes": 9293,
+      "sha256": "cd0f10a2aa3c123715508a711100feacacea8f9d9f74a760092e45d47d02481c"
     },
     {
       "path": "src/main-city/environment.mjs",
@@ -5691,8 +5907,8 @@
     },
     {
       "path": "src/main-city/fixture-pages.mjs",
-      "bytes": 9911,
-      "sha256": "aeac3228699bfdf9bb7f94244e6adc5ed0e30cfec368c689879d43da5541ca6d"
+      "bytes": 6083,
+      "sha256": "4d10ad9b162c574dfeb7c3c4f3beb7889560075958ec839442caa98cec73fa54"
     },
     {
       "path": "src/main-city/maps.mjs",
@@ -5706,8 +5922,8 @@
     },
     {
       "path": "src/main-city/prototype.mjs",
-      "bytes": 30410,
-      "sha256": "c297b9c06272367f3693dae7565a0dd46921c47dd9bcc200024d61f6fec73356"
+      "bytes": 33998,
+      "sha256": "802c4cd6ce6cac4cb8953002f7927a549b5e649cbe71cc53423406773b0935af"
     },
     {
       "path": "src/main-city/sprite-bank.mjs",
@@ -5715,9 +5931,14 @@
       "sha256": "df1a34555a7a017646324466c518ca90d74c4a264f56d928b9bbaeaf26667451"
     },
     {
+      "path": "src/main-city/task-markers.css",
+      "bytes": 2866,
+      "sha256": "6bba5f10d8b858c199ed7839f7fc6af65e20480592adfbc7f822f99b16842ba8"
+    },
+    {
       "path": "src/main-city/ui.mjs",
-      "bytes": 36269,
-      "sha256": "08636a106284f0b710f598be0418c12cdc43da6d5e05fb5cc27026b0bc8aa866"
+      "bytes": 39091,
+      "sha256": "89b2dcbfab34b0ef6407e853ac65bd3ce29c586f55455d1b52a5a269be08b383"
     },
     {
       "path": "src/main-city/visual-map-data.mjs",
@@ -5726,8 +5947,8 @@
     },
     {
       "path": "src/main-city/visual-map-prototype.mjs",
-      "bytes": 13854,
-      "sha256": "24c7db575d4cea554b78321a6a1a6312c310097339e9c8ceecfede7f85f54585"
+      "bytes": 13698,
+      "sha256": "6ef8228d1c327eb374a2d02ff9565b1592293166d4a58fb3e0c8c072a558d283"
     },
     {
       "path": "src/main-city/visual-world.mjs",
@@ -5766,13 +5987,13 @@
     },
     {
       "path": "src/player-state/repository.mjs",
-      "bytes": 16051,
-      "sha256": "22ada98f42a6543a316914775752e7e3589f58ef09f88de6c9a4be54e4148915"
+      "bytes": 17253,
+      "sha256": "27ba06ca60e99d308b7675c3496017dd32129bdf776cebf92c24aa43826e3144"
     },
     {
       "path": "src/player-state/service.mjs",
-      "bytes": 10865,
-      "sha256": "6c08af084596306f968b8e5bc44fc6c75f4a3442169eebd99df6a37b38e7da7a"
+      "bytes": 10927,
+      "sha256": "5c4028967078e30fe0a6d9e0420986e01b359a8187397249d2596379ee7cff2f"
     },
     {
       "path": "src/player-state/time.mjs",
@@ -5788,6 +6009,16 @@
       "path": "src/progression/economy.mjs",
       "bytes": 2029,
       "sha256": "5795cb77ddf8e055c59763921bc847975102db712e33ab110cc477e6aaa890d3"
+    },
+    {
+      "path": "src/progression/immersive-role.css",
+      "bytes": 4068,
+      "sha256": "031f528c1f5c6b902f3f77b77ff1f4288bf3fce2a3fea82c202e9b996929305d"
+    },
+    {
+      "path": "src/progression/immersive-role.mjs",
+      "bytes": 10088,
+      "sha256": "f2f94e6b66adc258d5a01aada5421efb39f3dfd8843bc0a6cf627da794e14bd2"
     },
     {
       "path": "src/progression/panel.mjs",
@@ -5826,13 +6057,13 @@
     },
     {
       "path": "src/study/workshop.mjs",
-      "bytes": 16344,
-      "sha256": "9961c5c10b07f086bd3cb9b687873998e9ad9101af35adcc2e1e1d1131387744"
+      "bytes": 17636,
+      "sha256": "662fb6531d9311f04878e7b1543a2eddb5c9448b2d364c47c0581f11a6015704"
     },
     {
       "path": "src/tasks/domain.mjs",
-      "bytes": 22752,
-      "sha256": "dffa9d173721f2711fd3fc6b27ad31a4354b9a6fa6321f2cc6b8b2726b5c7bc4"
+      "bytes": 24027,
+      "sha256": "813f587be80b2476abea46b5145e06ae4562eb2d5ef658c6643dc03f88177c2e"
     },
     {
       "path": "src/tasks/sample.mjs",
@@ -5841,13 +6072,13 @@
     },
     {
       "path": "web/development-center/ab01-a.mjs",
-      "bytes": 9662,
-      "sha256": "f4430af7e996d702d0cf15693ebebe158ebd9da47b54c4a9f512bd5fa3b97e4e"
+      "bytes": 9576,
+      "sha256": "ee8eb514d6086a8eea8c669738f6de23c9b7d8e714f2b5dd56f2303efe655109"
     },
     {
       "path": "web/development-center/app.mjs",
-      "bytes": 13547,
-      "sha256": "ab2cbcfef70e5e3e24565e472c90ac283de2c2ccbffbc5c96db5d14e68956a04"
+      "bytes": 10449,
+      "sha256": "b79fdad5a2637776ea477b04a1ddfa2cb9726cdc0b14c1a86050d1b62ef836ee"
     },
     {
       "path": "web/development-center/audio-workshop.css",
@@ -5856,8 +6087,8 @@
     },
     {
       "path": "web/development-center/audio-workshop.mjs",
-      "bytes": 29396,
-      "sha256": "4862d4580483b9057222821b4d57789d316211560b414ee6da1bf38a69ba5df1"
+      "bytes": 26660,
+      "sha256": "c46b985c6e499ee7d4f29746d3752794867cf49a407394b0d9ab18ff133653f8"
     },
     {
       "path": "web/development-center/battle-workshop.css",
@@ -5866,8 +6097,8 @@
     },
     {
       "path": "web/development-center/battle-workshop.mjs",
-      "bytes": 87802,
-      "sha256": "7d9329bd92c32acd1d40efa9d545bcb66ee1402023bb30a4fa3d67035054721b"
+      "bytes": 87424,
+      "sha256": "7fc8faa0ee8633d7c20e9aa4e22ed3bbefbb7373921755c42f1000e40bf159ee"
     },
     {
       "path": "web/development-center/chronicle-reader.css",
@@ -5881,8 +6112,8 @@
     },
     {
       "path": "web/development-center/contest-workshop.mjs",
-      "bytes": 29225,
-      "sha256": "224d178c06041f95e5b126bcd0d899ba4633af46643c8496d99f7b554ab816f1"
+      "bytes": 29461,
+      "sha256": "2fc741bffaa833e3db0923c87517e961671f969ddc0e7bada09827c472491722"
     },
     {
       "path": "web/development-center/effect-playback.mjs",
@@ -5896,8 +6127,8 @@
     },
     {
       "path": "web/development-center/effect-workshop.mjs",
-      "bytes": 24220,
-      "sha256": "a62a5cf6dfd870294590e7e25cbd1d5f82c1a18f432fa90c630ad69015cae3b0"
+      "bytes": 24295,
+      "sha256": "9e45d17e33e1919de4e569ec1fe904a7c383b872b69000267698e49582f55043"
     },
     {
       "path": "web/development-center/gallery.css",
@@ -5906,8 +6137,8 @@
     },
     {
       "path": "web/development-center/gallery.mjs",
-      "bytes": 13366,
-      "sha256": "63d321b6c1aeff9745a5f677def820917c8967c3927803f556f6ec598b3510c3"
+      "bytes": 13282,
+      "sha256": "bfe6f47cac5a0044940ebf036823b69c05c404eebc2506c7ddab62541920243a"
     },
     {
       "path": "web/development-center/hall-panorama-workshop.mjs",
@@ -5921,8 +6152,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 15904,
-      "sha256": "dcd35e759e830b554a9df9f59c70d2066e4ff67626a1810d69b0c3e980cfd2ad"
+      "bytes": 2515,
+      "sha256": "07ef398a983ae942d211cce9a5ed764c52706c65c6be49064c410395c2f60c96"
     },
     {
       "path": "web/development-center/interaction-assembly.css",
@@ -5971,8 +6202,8 @@
     },
     {
       "path": "web/development-center/interaction-workshop.mjs",
-      "bytes": 22441,
-      "sha256": "056d48e856b59c6e900c91449a530c55947d7d8001f574760990c4db7121f9fc"
+      "bytes": 22829,
+      "sha256": "8c37dd93d454d0e0bd32425ff91d60a8b6401874743ff28dea485cab01b264e9"
     },
     {
       "path": "web/development-center/main-city.css",
@@ -5986,8 +6217,8 @@
     },
     {
       "path": "web/development-center/panorama-workshop.mjs",
-      "bytes": 21424,
-      "sha256": "68db51026f1feaea10d1ce1e634f2599258ee5a60827e8a5e732f2bf6151e91a"
+      "bytes": 21515,
+      "sha256": "1943a74e37ecc353910332e581105eff49c29eba31829a5516637fc25d94aec7"
     },
     {
       "path": "web/development-center/prototype.mjs",
@@ -5996,13 +6227,18 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 17010,
-      "sha256": "33620cbea4b594586d6a80d66d691f11d4f8a826f08c10d086535cb9923c3a1b"
+      "bytes": 21183,
+      "sha256": "772e18354bd72aad7b60b4b8335f5556cfc61c05b78a1f6ed76f25d3752a3cec"
     },
     {
       "path": "web/development-center/residence-panorama-workshop.mjs",
       "bytes": 6892,
       "sha256": "e19ea3f50367678554b1ee5276376d768515f29300abc226088561a31a1fdbff"
+    },
+    {
+      "path": "web/development-center/scenarios.mjs",
+      "bytes": 11272,
+      "sha256": "6acd126a30575700e3afcaf1258707e978bc5c642fc2c3dcffee3e8fffb67994"
     },
     {
       "path": "web/development-center/story-view.css",
@@ -6018,6 +6254,11 @@
       "path": "web/development-center/study.css",
       "bytes": 3342,
       "sha256": "c400dc5491ef749a1dc781612c70c5d5507a9378598a03bb6b2fe7b249261aa0"
+    },
+    {
+      "path": "web/development-center/test-center.css",
+      "bytes": 6436,
+      "sha256": "3e2ab14efc7bfcd6b14d83632dabc58aa64fbce597c4baf2c2aa2f55774d07a0"
     },
     {
       "path": "web/development-center/visual-prototype.css",

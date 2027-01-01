@@ -1,6 +1,6 @@
 // AB-02 shared lifecycle integration. Gameplay examples are explicitly isolated
 // from formal task/ownership/economy authorities, not shortcut result buttons.
-import {AB02_NAMESPACE,CDV_NAMESPACE,FORMAL_NAMESPACE} from '../player-state/repository.mjs';
+import {AB02_NAMESPACE,isCDVNamespace,FORMAL_NAMESPACE} from '../player-state/repository.mjs';
 import {FIXTURE_TASKS} from './fixtures.mjs';
 export {needsExplorationRecovery} from '../player-state/repository.mjs';
 import {invariant,integer,copy,freshPlayerState} from '../player-state/model.mjs';
@@ -108,7 +108,7 @@ export function validateExplorationSave(state,validateWorldLocation=()=>{}){
  }
 }
 export function createExplorationActivities({service,taskDomain=null,rng=Math.random,now=()=>performance.now(),documentRef=globalThis.document,onChange=()=>{}}={}){
- const cdv=!!taskDomain;invariant(service&&service.namespace===(cdv?(taskDomain.mode==='cdv'?CDV_NAMESPACE:FORMAL_NAMESPACE):AB02_NAMESPACE),'activity repository namespace mismatch');
+ const cdv=!!taskDomain;invariant(service&&(cdv?(taskDomain.mode==='cdv'?isCDVNamespace(service.namespace):service.namespace===FORMAL_NAMESPACE):service.namespace===AB02_NAMESPACE),'activity repository namespace mismatch');
  let local=null,lastResult=null,serial=Promise.resolve(),battleBatch=null,disposed=false;
  const run=fn=>{const p=serial.then(()=>{if(disposed)return getView();return fn();});serial=p.catch(()=>{});return p;};
  const state=()=>service.getSnapshot()?.state;

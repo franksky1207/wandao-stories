@@ -1,0 +1,86 @@
+/* Function-first test catalogue. Keep the game stage primary on all interactive routes. */
+.p4-test-center{min-width:0}
+.p4-test-center .appbar{height:auto;min-height:60px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+.p4-home-link{padding:10px 12px;min-height:44px;display:flex;align-items:center;color:#eed6a5}
+.p4-test-center #home-view{max-width:1100px;padding:24px 24px 42px}
+.p4-intro{border-bottom:1px solid #35443d;padding:0 0 17px;margin:0 0 23px}
+.p4-intro h1{font-size:clamp(24px,4vw,36px);margin:0 0 6px;letter-spacing:.025em;color:#f0dbb6}
+.p4-intro p,.p4-category-head p,.p4-page-hint{font-size:14px;line-height:1.65;color:#b4c5c1;margin:0}
+.p4-categories{display:grid;gap:27px}
+.p4-category-head{display:flex;align-items:baseline;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.p4-category-head h2{font-size:22px;color:#e7cd9a;margin:0;line-height:1.25}
+.p4-category-head p{font-size:13px}
+.p4-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.p4-card{display:grid;grid-template-columns:35px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;border:1px solid #465848;border-radius:9px;padding:14px;background:#1b2b2b}
+.p4-card:hover,.p4-card:focus-visible{background:#294039;border-color:#c5a870}
+.p4-icon{font-size:25px;color:#e7cc91;line-height:1;min-width:0;text-align:center}
+.p4-card h3{font-size:16px;color:#f5e2bb;margin:0 0 5px;line-height:1.35}
+.p4-card p{font-size:13px;color:#c4d1ce;line-height:1.5;margin:0}
+.p4-card-action{font-size:13px;color:#f1d29a;white-space:nowrap}
+.p4-route{max-width:1280px;margin:0 auto}
+.p4-route[data-kind=page] h1{font-size:27px;color:#e8cf9d;margin:0 0 8px}
+.p4-route[data-kind=page] .p4-route-mount{margin-top:16px}
+.p4-route[data-kind=authority],.p4-route[data-kind=legacy]{padding:0;margin:0;width:100%;max-width:none}
+.p4-route-mount .p4-loading{padding:18px;color:#ead4ad}
+.p4-test-center.imm-active .appbar{display:none}
+.p4-test-panel{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.p4-test-panel>p{margin:0;line-height:1.45}
+.p4-test-note{font-size:13px;color:#d4c8ab}
+.p4-test-actions{display:flex;flex-wrap:wrap;gap:8px}
+.p4-test-actions .imm-btn{flex:1 1 auto}
+.p4-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.p4-field{display:grid;gap:3px;color:#eadab5;min-width:0;font-size:13px}
+.p4-field :is(input,select){width:100%;min-height:44px;padding:7px 8px;border:1px solid #a58a53;border-radius:6px;background:#102432;color:#fff0d1;min-width:0}
+.p4-test-toggle{border-color:#879d99!important;background:#29423eee!important;min-height:44px}
+.p4-legacy-stage{height:100%;width:100%;overflow:auto;overscroll-behavior:contain;padding:calc(var(--safe-top) + 49px) var(--safe-right) var(--safe-bottom) var(--safe-left);background:#102432}
+.p4-legacy-mount{min-width:0;max-width:1180px;margin:auto}
+.p4-legacy-mount>h1,.p4-legacy-mount h1{font-size:clamp(18px,2.8vw,25px)}
+.p4-legacy-frame .imm-controls .imm-btn{min-height:40px}
+.immersive-frame.p4-legacy-frame .city-ui{display:grid!important;position:relative!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.immersive-frame.p4-legacy-frame .city-stage{position:relative!important;inset:auto!important;height:clamp(300px,68dvh,750px)!important;max-height:none!important}
+.immersive-frame.p4-legacy-frame :is(.city-controls,.city-picker,.city-hint,.city-quick,.city-stats):not([hidden]){display:block!important}
+.immersive-frame.p4-legacy-frame :is(.city-hud,.city-actions):not([hidden]){display:flex!important}
+.immersive-frame.p4-legacy-frame .vm-prototype .city-controls{display:none!important}
+.immersive-frame.p4-legacy-frame .vm-prototype .city-ui{grid-template-columns:minmax(0,1fr)}
+.immersive-frame.p4-legacy-frame .city-bottom{bottom:8px}
+.immersive-frame.p4-legacy-frame .p4-legacy-city .city-stage{height:clamp(350px,70dvh,800px)!important}
+.immersive-frame.p4-legacy-frame [hidden]{display:none!important}
+.p4-legacy-frame .chronicle-reader{max-width:1000px;margin:0 auto}
+.p4-legacy-frame .chronicle-reader .chronicle-book{max-height:min(70dvh,680px)}
+/* Legacy modules' already verified internal content remains accessible in
+   this viewport's inner scroll. Avoid double audio controls where an adapter
+   supplies a real shared-audio callback, not an inactive fake control. */
+.p4-legacy-battle .battle-setup-prefs,.p4-legacy-battle #battle-speed,.p4-legacy-battle #battle-debug,.p4-legacy-effects .fx-volume,.p4-legacy-interaction .iw-volume{display:none!important}
+@media(max-width:680px){
+ .p4-test-center #home-view{padding:18px 12px 24px}
+ .p4-cards{grid-template-columns:minmax(0,1fr)}
+ .p4-card{padding:12px 10px;gap:8px;grid-template-columns:30px minmax(0,1fr) auto;min-height:74px}
+ .p4-card p{font-size:12px}
+ .p4-categories{gap:24px}.p4-category-head{gap:4px}
+ .p4-category-head h2{font-size:20px}
+ .p4-fields{gap:8px}
+ .p4-test-toggle{padding:5px 10px!important}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .p4-legacy-stage{padding-top:calc(var(--safe-top) + 44px)}
+ .p4-test-panel{gap:5px}
+ .p4-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .p4-legacy-frame .city-stage,.immersive-frame.p4-legacy-frame .p4-legacy-city .city-stage{height:65dvh!important}
+ .p4-legacy-frame .chronicle-reader .chronicle-book{max-height:60dvh}
+}
+
+.immersive-frame[data-test-mode] .imm-controls{z-index:11}
+.p4-legacy-mount.p4-legacy-chronicle{height:100%;min-height:0}
+.p4-legacy-frame .chronicle-reader .chronicle-book{max-height:none}
+
+/* P5: avoid duplicate audio/rules panels and inactive controls in test
+   presentation. Actual gameplay logic and existing keyboard/touch rules
+   are unchanged. */
+.iw-layout.iw-layout-single{grid-template-columns:minmax(0,1fr)}
+.p4-legacy-battle .battle-live-transport :is(#battle-pause,#battle-resume):disabled{display:none!important}
+/* The shared-frame workshop must not squeeze Chinese selection captions into
+   a one-character column when the large challenge catalogue wraps. */
+.p4-legacy-interaction .iw-choice-row{display:grid;grid-template-columns:4rem minmax(0,1fr);align-items:start;gap:8px}
+.p4-legacy-interaction .iw-choice-label{min-width:0;white-space:nowrap;padding-top:8px}
+.p4-legacy-interaction .iw-choice-buttons{min-width:0}
+@media(max-width:650px){.p4-legacy-interaction .iw-choice-row{grid-template-columns:3.3rem minmax(0,1fr);gap:5px}}

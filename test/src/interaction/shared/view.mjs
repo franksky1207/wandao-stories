@@ -12,7 +12,7 @@ export function stageFrame({title,category,academy,story,progress,rules}){
  const frame=element('article','iw-frame');
  const bar=element('header','iw-frame-head');
  const tags=element('div','iw-tags');tags.append(element('span','iw-chip',academy),element('span','iw-chip',category),element('span','iw-chip',progress));
- bar.append(tags,element('h2','',title),element('p','iw-story',story));
+ bar.append(tags,element('h2','',title));if(story)bar.append(element('p','iw-story',story));
  const details=element('details','iw-rules');details.open=true;
  details.append(element('summary','','玩法說明'),element('p','',rules));
  const area=element('div','iw-play-area');
