@@ -109,7 +109,7 @@ function stageDescription(stage){
   return [stage.kind==='boss'||stage.bossId?'魔王關':'一般關',stage.bossName||'',stage.plannedEnemies!=null?'預定敵人 '+stage.plannedEnemies+' 位':'',stage.waveCount!=null?stage.waveCount+' 波':'',stage.timeout?stage.timeout+' 秒上限':''].filter(Boolean).join(' · ');
 }
 
-export async function createBattleWorkshop({container,repoBase,assetBase,releaseInfo={},isCurrent=()=>true}={}){
+export async function createBattleWorkshop({container,repoBase,assetBase,releaseInfo={},isCurrent=()=>true,publicScenario=false,sharedControls=false}={}){
   if(!container||!repoBase)throw TypeError('battle workshop needs container and repository URL');
   if(['HORDE','CONTEST'].includes(releaseInfo.stage)&&releaseInfo.formalBattle?.formalVersion!==formalStageConfig.version)throw Error('公開發布資訊與正式關卡版本不一致；中止測試以避免誤用舊資料。');
   const base=assetBase||repoBase.href;
@@ -144,16 +144,16 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const seedField=input('battle-seed','number',{min:'0',max:'4294967295',step:'1',value:'',placeholder:'自動獨立種子'});
   const fixedSeed=createCheck('battle-fixed-seed','重試使用指定種子',false);
   topControls.append(lbl('選擇關卡（1–200）',stageSel),lbl('測試戰力',profileSel),lbl('角色造型',outfitSel));
-  const taskMode=select('battle-test-mode',[['observe','快速視聽觀察（玩家不死亡）'],['quick-authority','快速正常挑戰（使用代表養成）'],['insufficient','第1關｜養成不足挑戰'],['authority','進階自訂（正常規則）']]);taskMode.value='observe';
+  const taskMode=select('battle-test-mode',[['observe','快速視聽觀察（玩家不死亡）'],['quick-authority','快速正常挑戰（使用代表養成）'],['insufficient','第1關｜養成不足挑戰'],['authority','進階自訂（正常規則）']]);taskMode.value=publicScenario?'quick-authority':'observe';
   const quickBanner=el('div','battle-quick-banner');const quickModeLabel=el('strong','','快速視聽觀察');const quickModeDescription=el('p','battle-note','選一關直接開始，使用同版本合法養成及研究種子。玩家生命最低1，僅供觀察，不是正式通關。');
   quickBanner.append(lbl('測試模式',taskMode),quickModeLabel,quickModeDescription);
   const quickStages=el('div','battle-quick-stages');quickStages.id='battle-quick-stages';quickStages.setAttribute('aria-label','快速跳至代表關卡');
   quickStages.append(el('span','battle-quick-label','快速關卡'));
   for(const n of QUICK_OBSERVATION_STAGES){const b=btn('battle-stage-quick-'+n,String(n));b.dataset.stage=String(n);b.onclick=()=>{if(state.running||state.lockedConfig)return;stageSel.value=String(n);if(taskMode.value==='insufficient')taskMode.value='quick-authority';updateMode();};quickStages.append(b);}
-  const advanced=el('details','battle-custom battle-advanced');advanced.id='battle-advanced';advanced.append(el('summary','','進階設定與除錯（選用）'));
+  const advanced=el('details','battle-custom battle-advanced');advanced.id='battle-advanced';advanced.append(el('summary','',publicScenario?'關卡與養成配置':'進階設定與除錯（選用）'));
   const advancedBasics=el('div','battle-config-grid battle-advanced-grid');
   advancedBasics.append(lbl('種子（留白則獨立抽選）',seedField));
-  const advancedNotice=el('p','battle-note','展開可選額外戰力範本、自訂技能／道具／裝備／敵人、固定種子及時間精度。全部仍由正式共用守門驗證。');
+  const advancedNotice=el('p','battle-note',publicScenario?'選擇關卡、技能、道具與裝備，使用同一正式引擎驗證。':'展開可選額外戰力範本、自訂技能／道具／裝備／敵人、固定種子及時間精度。全部仍由正式共用守門驗證。');
   function syncProfileOptions(){for(const o of profileSel.options)o.hidden=!advanced.open&&!quickProfileIds.includes(o.value)&&o.value!==profileSel.value;}
   advanced.ontoggle=syncProfileOptions;syncProfileOptions();
   const shortageButton=btn('battle-quick-insufficient','體驗養成不足｜第1關');
@@ -164,7 +164,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const buildInfo=el('p','battle-note','');buildInfo.id='battle-profile-info';
   setupMeta.append(stageInfo,buildInfo);const advancedState=el('p','battle-note battle-advanced-state','');advancedState.id='battle-advanced-state';advancedState.hidden=true;setupMeta.append(advancedState);
   const configure=el('details','battle-custom');configure.id='battle-custom';
-  const customSummary=el('summary','','自訂技能、道具及裝備（開發除錯）');configure.append(customSummary);
+  const customSummary=el('summary','',publicScenario?'自訂技能、道具及裝備':'自訂技能、道具及裝備（開發除錯）');configure.append(customSummary);
   const customBody=el('div','battle-custom-body');
   const customToggle=createCheck('battle-use-custom','使用自訂測試配置（不主張真實玩家養成證據）',false);
   customBody.append(el('p','battle-note','所有配置仍由共用參戰守門及正式技能／裝備規格驗證。測試配置不讀寫正式玩家存檔，不保留未取得的養成見證，也不接受自填HP／ATK或指定勝負。'),customToggle.l);
@@ -208,7 +208,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const enemyValidation=el('p','battle-note enemy-config-message','未啟用時使用正式關卡數值、波次及80組敵方能力配置。');enemyValidation.id='battle-enemy-config-validation';
   enemyConfigArea.append(el('p','battle-note','覆寫只存在本次隔離場次，使用相同正式引擎；不得更動正式配置或正式玩家進度。選擇既有敵人或能力後，由權威gate驗證敵方技能數、階級、道具依存與真實波次合法性。'),replaceGrid,lbl('覆寫能力的對象（本場實際存在）',overrideTarget),enemySkillOverride.l,enemyItemOverride.l,abilityGrid,enemyValidation);
   enemyDebug.append(el('p','battle-note','預設完全承接正式配置。只有明確勾選才允許測試覆寫。'),enemyEnable.l,enemyConfigArea);
-  advanced.append(advancedNotice,topControls,advancedBasics,fixedSeed.l,lbl('時間精度（僅測試工具，正式研究候選不可擅改）',precision),rosterDetails,configure,enemyDebug);setupBody.append(quickBanner,quickStages,setupMeta,advanced);setup.append(setupBody);
+  advanced.append(advancedNotice,topControls,advancedBasics,fixedSeed.l,lbl('時間精度（僅測試工具，正式研究候選不可擅改）',precision),rosterDetails,configure,enemyDebug);if(publicScenario){advancedBasics.hidden=true;fixedSeed.l.hidden=true;precision.parentElement.hidden=true;enemyDebug.hidden=true;rawDetails.hidden=true;}setupBody.append(quickBanner,quickStages,setupMeta,advanced);setup.append(setupBody);
   const eligibility=el('div','battle-eligibility');eligibility.id='battle-eligibility';eligibility.setAttribute('role','status');eligibility.setAttribute('aria-live','polite');
   const setupActions=el('div','battle-start-row');const begin=btn('battle-begin','▶ 開始測試',true), retry=btn('battle-retry','↻ 重試同關'), abandon=btn('battle-abandon','返回設定');
   retry.disabled=true;abandon.disabled=true;setupActions.append(begin,retry,abandon);
@@ -218,14 +218,14 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const sceneCol=el('section','battle-scene-col');sceneCol.id='live-battle-scene';
   const stageBar=el('div','battle-live-header');const stageTitle=el('strong','','尚未進入場次');stageTitle.id='battle-live-stage';const liveTime=el('span','battle-clock','0:00');liveTime.id='battle-live-time';liveTime.title='遊戲時間';
   const wallTime=el('span','battle-wall-clock','實際 0:00');wallTime.id='battle-live-real-time';wallTime.title='實際遊玩時間（暫停不計）';
-  const fullscreen=btn('battle-fullscreen','⛶ 放大');stageBar.append(stageTitle,liveTime,wallTime,fullscreen);
+  const fullscreen=btn('battle-fullscreen','⛶ 放大');stageBar.append(stageTitle,liveTime,wallTime,fullscreen);fullscreen.hidden=sharedControls;
   const bossBar=el('div','battle-boss-bar');bossBar.id='battle-boss-bar';bossBar.hidden=true;const bossHead=el('div','battle-hp-head');const bossName=el('strong','','魔王');bossName.id='battle-boss-name';const bossValue=el('span','','—');bossValue.id='battle-boss-value';bossHead.append(bossName,bossValue);const bossProgress=el('progress','battle-hp boss-progress');bossProgress.id='battle-boss-hp';bossProgress.max=1;bossProgress.value=0;bossProgress.setAttribute('aria-label','魔王生命值');bossBar.append(bossHead,bossProgress);
   const square=el('div','battle-authority-frame');square.id='battle-authority-frame';const canvas=el('canvas');canvas.id='battle-authority-canvas';canvas.width=720;canvas.height=720;canvas.setAttribute('aria-label','正式引擎權威事件的正方形戰場');
   const placeholder=el('div','battle-placeholder');placeholder.id='battle-placeholder';placeholder.append(el('div','placeholder-symbol','◎'),el('strong','','準備校外對戰'),el('span','','選擇合法測試配置後開始；畫面直接讀取正式引擎的即時事件。'));
   const bossToast=el('div','battle-boss-toast');bossToast.id='battle-boss-toast';bossToast.hidden=true;bossToast.setAttribute('role','status');square.append(canvas,placeholder,bossToast);
   const transport=el('div','battle-live-transport');const speed=select('battle-speed',[['1','1×'],['2','2×（開發驗證）'],['3','3×（開發驗證）'],['4','4×（尚未開放）']]);speed.querySelector('option[value="4"]').disabled=true;
   const pause=btn('battle-pause','Ⅱ 暫停'),resume=btn('battle-resume','▶ 繼續'),liveExit=btn('battle-live-exit','返回設定');pause.disabled=true;resume.disabled=true;liveExit.disabled=true;
-  transport.append(lbl('戰鬥倍速',speed),pause,resume,liveExit);
+  transport.append(lbl('戰鬥倍速',speed),pause,resume,liveExit);if(publicScenario){speed.value='1';speed.disabled=true;speed.parentElement.hidden=true;}
   sceneCol.append(stageBar,bossBar,square,transport);
   const side=el('aside','battle-info-side');side.id='battle-information';const hpPanel=el('div','battle-panel');hpPanel.append(el('h3','','玩家生命'));
   const playerHead=el('div','battle-hp-head');const playerName=el('strong','','玩家');const playerValue=el('span','','— / —');playerValue.id='battle-player-value';playerHead.append(playerName,playerValue);
@@ -251,10 +251,10 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const audioDetails=el('details','battle-presentation-controls');audioDetails.id='battle-audio-settings';
   const audioSummary=el('summary','','音量／震動');audioSummary.id='battle-audio-summary';
   const audioGrid=el('div','battle-audio-grid');const restorePresentation=btn('battle-audio-defaults','恢復預設');
-  audioGrid.append(musicLabel,sfxLabel,lbl('畫面震動',shake),restorePresentation);audioDetails.append(audioSummary,audioGrid);
+  const shakeLabel=lbl('畫面震動',shake);audioGrid.append(musicLabel,sfxLabel,shakeLabel,restorePresentation);audioDetails.append(audioSummary,audioGrid);
   const setupPreferenceRow=el('div','battle-setup-prefs');setupPreferenceRow.append(mute.l,audioDetails);container.append(setupPreferenceRow);
   const settingsGrid=el('div','battle-settings-grid');settingsGrid.append(lbl('特效品質',quality),lbl('特效補強',cosmetic),lbl('傷害數字',numbers));
-  settings.append(settingsGrid,el('p','battle-note','正式遊戲固定1倍速；隔離開發工具的測試倍速不代表正式解鎖。改善版僅增加合法事件的視覺回饋，不影響傷害與通關。'));
+  if(sharedControls){mute.l.hidden=true;audioDetails.hidden=true;settingsGrid.append(shakeLabel)}settings.append(settingsGrid,el('p','battle-note','改善版僅增加合法事件的視覺回饋，不影響傷害與通關。正式遊戲固定1倍速。'));
   side.append(hpPanel,skillPanel,settings);
   layout.append(sceneCol,side);container.append(layout);
   const endPanel=el('section','battle-result');endPanel.id='battle-result';endPanel.hidden=true;endPanel.tabIndex=-1;endPanel.setAttribute('aria-label','戰鬥結算');container.append(endPanel);
@@ -728,11 +728,16 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   fullscreen.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await square.requestFullscreen();}catch(e){battleStatus.textContent='全螢幕不支援或無法切換：'+e.message;}};
   document.addEventListener('visibilitychange',onVisibility);
   function rememberWorkshopSettings(){
-    saveSimplePreferences();lastWorkshopSettings={stage:stageSel.value,mode:taskMode.value,profile:profileSel.value,outfit:outfitSel.value,visualMode,seed:seedField.value,fixedSeed:fixedSeed.i.checked,precision:precision.value,custom:state.custom,draft:state.custom?clone(state.draft):null,enemyEnabled:enemyEnable.i.checked,enemyMob:enemyMobSelector.value,enemyBoss:enemyBossSelector.value,overrideTarget:overrideTarget.value,enemySkillOverride:enemySkillOverride.i.checked,enemyItemOverride:enemyItemOverride.i.checked,skills:skillRows.map(r=>r.value),items:itemRows.map(r=>r.value),speed:speed.value,quality:quality.value,numbers:numbers.value};
+    saveSimplePreferences();if(publicScenario)return;lastWorkshopSettings={stage:stageSel.value,mode:taskMode.value,profile:profileSel.value,outfit:outfitSel.value,visualMode,seed:seedField.value,fixedSeed:fixedSeed.i.checked,precision:precision.value,custom:state.custom,draft:state.custom?clone(state.draft):null,enemyEnabled:enemyEnable.i.checked,enemyMob:enemyMobSelector.value,enemyBoss:enemyBossSelector.value,overrideTarget:overrideTarget.value,enemySkillOverride:enemySkillOverride.i.checked,enemyItemOverride:enemyItemOverride.i.checked,skills:skillRows.map(r=>r.value),items:itemRows.map(r=>r.value),speed:speed.value,quality:quality.value,numbers:numbers.value};
   }
-  function saveSimplePreferences(){try{sessionStorage.setItem(testPreferenceKey,JSON.stringify({stage:stageSel.value,mode:taskMode.value,profile:quickProfileIds.includes(profileSel.value)?profileSel.value:'starter',outfit:outfitSel.value}));}catch{/* unavailable private/storage mode: defaults still work */}}
+  const publicInitialKey='wandao.p4.battle.initial-options.v1';
+  function saveSimplePreferences(){try{
+    // Only selected initial inputs, no result, seed, combat state or enemy override.
+    const initial={stage:stageSel.value,mode:taskMode.value,profile:publicScenario?profileSel.value:quickProfileIds.includes(profileSel.value)?profileSel.value:'starter',outfit:outfitSel.value,...(publicScenario&&state.custom?{custom:true,draft:clone(state.draft)}:{})};
+    sessionStorage.setItem(publicScenario?publicInitialKey:testPreferenceKey,JSON.stringify(initial));
+  }catch{/* unavailable private/storage mode: defaults still work */}}
   setupBody.addEventListener('change',saveSimplePreferences);
-  const memory=lastWorkshopSettings;
+  const memory=publicScenario?null:lastWorkshopSettings;
   if(memory){
     if([...taskMode.options].some(o=>o.value===memory.mode))taskMode.value=memory.mode;
     stageSel.value=memory.stage;state.stage=Number(stageSel.value);profileSel.value=memory.profile;state.profileId=profileSel.value;syncProfileOptions();outfitSel.value=memory.outfit;seedField.value=memory.seed;fixedSeed.i.checked=memory.fixedSeed;precision.value=memory.precision;
@@ -743,11 +748,18 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     if([...overrideTarget.options].some(o=>o.value===memory.overrideTarget)){overrideTarget.value=memory.overrideTarget;syncEnemyAbilityControls({reset:true});enemySkillOverride.i.checked=memory.enemySkillOverride;enemyItemOverride.i.checked=memory.enemyItemOverride;skillRows.forEach((r,i)=>r.value=memory.skills[i]||'');itemRows.forEach((r,i)=>r.value=memory.items[i]||'');syncEnemyAbilityControls();}
     speed.value=memory.speed;state.speed=[1,2,3].includes(Number(memory.speed))?Number(memory.speed):1;speed.value=String(state.speed);quality.value=memory.quality;numbers.value=memory.numbers;
   }else{
-    try{const p=JSON.parse(sessionStorage.getItem(testPreferenceKey)||'null');if(p&&[...stageSel.options].some(o=>o.value===p.stage))stageSel.value=p.stage;if(p&&[...taskMode.options].some(o=>o.value===p.mode))taskMode.value=p.mode;if(p&&quickProfileIds.includes(p.profile))profileSel.value=p.profile;if(p&&[...outfitSel.options].some(o=>o.value===p.outfit))outfitSel.value=p.outfit;}catch{/* invalid/stale test preference: default values */}
+    try{
+     const p=JSON.parse(sessionStorage.getItem(publicScenario?publicInitialKey:testPreferenceKey)||'null');
+     if(p&&[...stageSel.options].some(o=>o.value===p.stage))stageSel.value=p.stage;
+     if(p&&[...taskMode.options].some(o=>o.value===p.mode))taskMode.value=p.mode;
+     if(p&&(publicScenario?[...profileSel.options].some(o=>o.value===p.profile):quickProfileIds.includes(p.profile)))profileSel.value=p.profile;
+     if(p&&[...outfitSel.options].some(o=>o.value===p.outfit))outfitSel.value=p.outfit;
+     if(publicScenario&&p?.custom===true&&p.draft&&taskMode.value==='authority'){state.custom=true;customToggle.i.checked=true;customControls.hidden=false;state.draft=clone(p.draft);renderDraft();}
+    }catch{/* invalid/stale test preference: default values */}
     state.stage=Number(stageSel.value);state.profileId=profileSel.value;syncProfileOptions();syncEnemyTargets(true);
   }
   applyPresentationPrefs(prefs.get());
   updateMode();
-  const api={getProgress:()=>({running:state.running,done:state.done,paused:state.paused,pausing:state.pausing,time:state.lastSnapshot?.time??0,actualWallSeconds:(state.actualWallMs+(state.runStartWall==null?0:Math.max(0,performance.now()-state.runStartWall)))/1000,counts:state.lastSnapshot?.counts??null,bossAlive:Boolean(state.lastSnapshot?.actors?.some(a=>a.kind==='boss'&&a.alive!==false&&a.hp>0))}),getStatus:()=>({running:state.running,paused:state.paused,pausing:state.pausing,quickObservation:state.quickObservation,quickPreset:state.quickPreset,quickInsufficient:state.quickInsufficient,activeQuickMode:state.activeQuickMode,formalVersion:formalStageConfig.version,activeObservation:state.activeObservation,backend:state.backend,visualMode,done:state.done,stage:state.stage,seed:state.seed,target:state.target,actualWallSeconds:(state.actualWallMs+(state.runStartWall==null?0:Math.max(0,performance.now()-state.runStartWall)))/1000,snapshot:state.lastSnapshot,result:state.lastResult,error:state.lastError,stats:state.renderer?.getStats?.(),uiFrame:frameDiagnostic(),frameCosts:frameCostSummary(),audio:audio?.getStatus?.()}),getStageList:()=>stages,getQuickObservationProfiles:()=>clone(QUICK_OBSERVATION_PROFILES),getInsufficientProfile:()=>clone(insufficientProfile),getProfiles:()=>profiles.map(({id,name,description})=>({id,name,description})),getBuildValidation:()=>state.checked,getEnemyValidation:()=>state.enemyChecked,getEnemyConfig:debugEnemyConfig,dispose(){if(state.disposed)return;rememberWorkshopSettings();state.disposed=true;document.removeEventListener('visibilitychange',onVisibility);state.serial++;resetController();try{state.session?.dispose();}catch{}try{state.bridge?.dispose?.();}catch{}try{state.renderer?.destroy?.();}catch{}try{void Promise.resolve(audio?.dispose()).catch(()=>{});}catch{}if(window.WandaoBattleWorkshop===api)delete window.WandaoBattleWorkshop;}};
+  const api={applyAudio:applyPresentationPrefs,getProgress:()=>({running:state.running,done:state.done,paused:state.paused,pausing:state.pausing,time:state.lastSnapshot?.time??0,actualWallSeconds:(state.actualWallMs+(state.runStartWall==null?0:Math.max(0,performance.now()-state.runStartWall)))/1000,counts:state.lastSnapshot?.counts??null,bossAlive:Boolean(state.lastSnapshot?.actors?.some(a=>a.kind==='boss'&&a.alive!==false&&a.hp>0))}),getStatus:()=>({running:state.running,paused:state.paused,pausing:state.pausing,quickObservation:state.quickObservation,quickPreset:state.quickPreset,quickInsufficient:state.quickInsufficient,activeQuickMode:state.activeQuickMode,formalVersion:formalStageConfig.version,activeObservation:state.activeObservation,backend:state.backend,visualMode,done:state.done,stage:state.stage,seed:state.seed,target:state.target,actualWallSeconds:(state.actualWallMs+(state.runStartWall==null?0:Math.max(0,performance.now()-state.runStartWall)))/1000,snapshot:state.lastSnapshot,result:state.lastResult,error:state.lastError,stats:state.renderer?.getStats?.(),uiFrame:frameDiagnostic(),frameCosts:frameCostSummary(),audio:audio?.getStatus?.()}),getStageList:()=>stages,getQuickObservationProfiles:()=>clone(QUICK_OBSERVATION_PROFILES),getInsufficientProfile:()=>clone(insufficientProfile),getProfiles:()=>profiles.map(({id,name,description})=>({id,name,description})),getBuildValidation:()=>state.checked,getEnemyValidation:()=>state.enemyChecked,getEnemyConfig:debugEnemyConfig,async dispose(){if(state.disposed)return;rememberWorkshopSettings();state.disposed=true;document.removeEventListener('visibilitychange',onVisibility);state.serial++;resetController();try{state.session?.dispose();}catch{}try{state.bridge?.dispose?.();}catch{}try{state.renderer?.destroy?.();}catch{}try{await Promise.resolve(audio?.dispose()).catch(()=>{});}catch{}if(window.WandaoBattleWorkshop===api)delete window.WandaoBattleWorkshop;}};
   window.WandaoBattleWorkshop=api;return api;
 }

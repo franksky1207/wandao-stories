@@ -28,7 +28,7 @@ function rememberedRandomCount(){
 }
 function rememberRandomCount(n){try{globalThis.localStorage?.setItem(randomCountKey,String(n));}catch{}}
 
-export async function createEffectWorkshop({container,repoBase,assetBase=repoBase.href,isCurrent=()=>true}={}){
+export async function createEffectWorkshop({container,repoBase,assetBase=repoBase.href,isCurrent=()=>true,publicScenario=false,sharedControls=false}={}){
   const getJson=async p=>{const r=await fetch(new URL(p,repoBase));if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json();};
   const assetURL=p=>typeof p==='string'&&!/^(https?:|blob:|data:)/i.test(p)?new URL(p.replace(/^\/+/,''),assetBase.endsWith('/')?assetBase:assetBase+'/').href:p;
   const [manifest,academyIndex,iconIndex,battleIndex,soundIndex,musicIndex]=await Promise.all([
@@ -47,7 +47,7 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
   const defaultPlayer=assetGroups.player.find(a=>a.id==='battle-player-00-male')||assetGroups.player[0];
   const enemies=assetGroups.enemy;
   const background=assetGroups.background[0];
-  const state={mode:'single',active:formal[0].id,school:academies[0].number,variant:'default',combo:[],randomCount:rememberedRandomCount(),style:'simultaneous',scope:'single',loop:false,fixture:null,disposed:false,ready:false,audioCursor:0,audioEvents:[],clipToken:null,seed:314159,played:[],raf:null};
+  const state={mode:'single',active:formal[0].id,school:academies[0].number,variant:'default',combo:[],randomCount:publicScenario?combinationLimit:rememberedRandomCount(),style:'simultaneous',scope:'single',loop:false,fixture:null,disposed:false,ready:false,audioCursor:0,audioEvents:[],clipToken:null,seed:314159,played:[],raf:null};
 
   container.replaceChildren();
   const root=el('section','fx-workshop');root.setAttribute('aria-label','動態技能圖鑑');
@@ -211,7 +211,7 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
   $('fx-combo-actions').append(add,clear);
   for(let n=2;n<=combinationLimit;n++){
     const button=btn(String(n),()=>{
-      state.randomCount=n;rememberRandomCount(n);
+      state.randomCount=n;if(!publicScenario)rememberRandomCount(n);
       for(const b of $('fx-random-count').children)pressed(b,Number(b.dataset.randomCount)===n);
     },'fx-btn fx-count-button','隨機組合 '+n+' 項');
     button.dataset.randomCount=String(n);pressed(button,n===state.randomCount);$('fx-random-count').append(button);
@@ -311,7 +311,7 @@ export async function createEffectWorkshop({container,repoBase,assetBase=repoBas
   // The initial visual preview may autoplay; browser audio starts after a user gesture.
   void transport.start(effectQueue(profiles,{effectId:state.active,scope:'single'}),{loop:false});
   return {
-    dispose(){if(state.disposed)return;state.disposed=true;cancelAnimationFrame(state.raf);document.removeEventListener('visibilitychange',onVisibility);transport.stop();renderer.destroy();void audio.dispose();},
+    applyAudio:updateVolumes,async dispose(){if(state.disposed)return;state.disposed=true;cancelAnimationFrame(state.raf);document.removeEventListener('visibilitychange',onVisibility);transport.stop();renderer.destroy();await audio.dispose();},
     getStats:()=>renderer.getStats(),getFixture:()=>state.fixture,getCoverage:()=>[...coverage.values()],
     getState:()=>({mode:state.mode,active:state.active,school:state.school,variant:state.variant,combo:[...state.combo],randomCount:state.randomCount,style:state.style,scope:state.scope,transport:transport.getState(),played:[...state.played],audio:audio.getStatus(),clipReady:state.ready})
   };

@@ -17,7 +17,7 @@ const scenePath='assets/backgrounds/01/01-01.webp';
 const npcPaths=['assets/characters/01/01-01.webp','assets/characters/01/01-02.webp'];
 const image=(path,alt,cls,assetURL)=>{const e=element('img',cls);e.alt=alt;e.decoding='async';e.src=assetURL(path);return e;};
 
-export async function createInteractionWorkshop({container,repoBase,assetBase,isCurrent=()=>true}){
+export async function createInteractionWorkshop({container,repoBase,assetBase,isCurrent=()=>true,publicScenario=false}){
  const base=new URL(repoBase),assetURL=p=>new URL(p,assetBase||base).href;
  const [roster,schoolIndex]=await Promise.all([fetchJSON(new URL('src/interaction/catalogue.json',base)),fetchJSON(new URL('world/academies/academy-index.json',base))]);
  if(!isCurrent())return null;
@@ -117,9 +117,11 @@ export async function createInteractionWorkshop({container,repoBase,assetBase,is
   for(const item of items){const b=action(item.label,()=>choose(item.id));b.classList.add('iw-choice');b.dataset[kindName]=item.id;b.setAttribute('aria-pressed',String(item.id===current));buttons.append(b);}
   row.append(buttons);return row;
  }
+ const initialKey='wandao.p4.interaction.initial-options.v1';
+ function rememberInitial(){if(publicScenario)try{sessionStorage.setItem(initialKey,JSON.stringify({kind,gameId,versionId,academyId,quizAcademy}));}catch{}}
  function chooseGame(id,vid=null,aid=null,jump=false){
   const g=gameById.get(id);if(!g)return;const v=g.versions.find(x=>x.id===vid)??g.versions[0];const t=v.themes.find(x=>x.academyId===aid)??v.themes[0];
-  clearSession();gameId=id;versionId=v.id;academyId=t.academyId;lastChallenge={id,versionId,academyId};renderPicker();
+  clearSession();gameId=id;versionId=v.id;academyId=t.academyId;lastChallenge={id,versionId,academyId};rememberInitial();renderPicker();
   ui=stageFrame({title:g.name+'・'+v.name,category:g.id+' '+g.name+'・'+v.name,academy:themeLabel(t),story:'正式代表版本（隔離測試）',progress:'遊玩中',rules:'下方為本版本實際玩法規則及完成條件，測試不寫玩家存檔。'});
   ui.details.open=false;ui.frame.classList.add('iw-game-frame');stage.replaceChildren(ui.frame);
   const status=ui.tags.children[2];status.classList.add('iw-round-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
@@ -154,7 +156,7 @@ export async function createInteractionWorkshop({container,repoBase,assetBase,is
   for(const [k,b] of Object.entries(tabButtons)){b.setAttribute('aria-selected',String(k===key));}
   renderRoster();gameId=null;versionId=null;academyId=null;
   if(key==='challenge'){const first=categoryGames()[0];if(first){const prior=lastChallenge;chooseGame(prior?.id??first.id,prior?.versionId,prior?.academyId);return;}stage.replaceChildren(element('p','','尚無可操作的挑戰版本。'));return;}
-  renderPicker();
+  renderPicker();rememberInitial();
   const spec=kinds[key];
   ui=stageFrame({title:spec.title,category:spec.label,academy:key==='quiz'?getQuizTheme(quizAcademy).label:'數學學院',story:key==='quiz'?'第1R批・隔離問答測資（非正式題庫）':'第0批・隔離測試故事（非正式內容）',progress:'測試關卡 1／1',rules:spec.rules});
   stage.replaceChildren(ui.frame);
@@ -222,7 +224,12 @@ export async function createInteractionWorkshop({container,repoBase,assetBase,is
    const dialogue=element('div','iw-dialogue');dialogue.append(element('span','iw-chip','第 '+(s.index+1)+'／'+s.paragraphs.length+' 段'),element('strong','',p.speaker),element('p','',p.text));
    const next=action(s.index===s.paragraphs.length-1?'結束這段劇情':'下一段',()=>dispatch('next',{expectedIndex:s.index}),{primary:true,id:'next'});dialogue.append(next);grid.append(scene,dialogue);ui.area.append(grid);
  }
- select('quiz');
- return {dispose(){disposed=true;signal.abort();clearSession();void audio?.dispose();audio=null;container.replaceChildren();},
+ let firstKind='quiz';
+ if(publicScenario){try{const initial=JSON.parse(sessionStorage.getItem(initialKey)||'null');if(initial&&kinds[initial.kind]){
+  firstKind=initial.kind;if(quizThemes.some(t=>t.academyId===initial.quizAcademy))quizAcademy=initial.quizAcademy;
+  if(gameById.has(initial.gameId))lastChallenge={id:initial.gameId,versionId:initial.versionId,academyId:initial.academyId};
+ }}catch{}}
+ select(firstKind);
+ return {applyAudio:apply,async dispose(){disposed=true;signal.abort();clearSession();await audio?.dispose();audio=null;container.replaceChildren();},
  getState:()=>({kind,gameId,versionId,academyId,quizAcademy,game:gameSession?.getState()??null,session:session?.getState()??null,rosterCount:roster.playgrounds.length,versionCount:158,implemented:verified,preferences:pref.get(),audio:audio?.getStatus()??null})};
 }

@@ -256,7 +256,7 @@ export async function createAudioWorkshop({container,repoBase,assetBase,stage='4
     getStatus:activeStatus,
     getTracks:()=>tracks.map(t=>({id:t.id,title:t.title,category:t.category})),
     getSounds:()=>sounds.map(s=>({id:s.id,name:s.name,family:s.family,variant:s.variant,priority:s.priority})),
-    dispose(){if(disposed)return;disposed=true;auditController?.abort();clearStress();clearInterval(interval);if(typeof unsubscribe==='function')unsubscribe();try{Promise.resolve(engine.dispose()).catch(e=>console.warn('audio workshop dispose:',e.message));}catch(e){console.warn('audio workshop dispose:',e.message);}if(window.WandaoAudioWorkshop===api)delete window.WandaoAudioWorkshop;}
+    async dispose(){if(disposed)return;disposed=true;auditController?.abort();clearStress();clearInterval(interval);if(typeof unsubscribe==='function')unsubscribe();try{await engine.dispose();}catch(e){console.warn('audio workshop dispose:',e.message);}if(window.WandaoAudioWorkshop===api)delete window.WandaoAudioWorkshop;}
   };
   window.WandaoAudioWorkshop=api;
   return api;

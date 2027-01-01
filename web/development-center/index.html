@@ -29,140 +29,19 @@
   <link rel="stylesheet" href="../../src/exploration/workshop.css">
   <link rel="stylesheet" href="../../src/exploration/activity-view.css">
   <link rel="stylesheet" href="./visual-prototype.css">
+  <link rel="stylesheet" href="./test-center.css">
+  <link rel="stylesheet" href="./chronicle-reader.css">
 </head>
-<body>
+<body class="p4-test-center">
   <header class="appbar">
     <a class="brand" href="#home" aria-label="返回開發測試中心首頁">
       <span class="brand-sigil" aria-hidden="true">萬</span>
       <span><strong>萬道學園</strong><small>開發測試中心</small></span>
     </a>
-    <div class="appbar-end">
-      <span class="stage-pill"><i></i> <span data-stage-label>全校資源・開發測試</span></span>
-      <span class="version-label" id="version-label">開發測試版</span>
-    </div>
+    <div class="appbar-end"><a href="#home" class="p4-home-link" data-nav="home">測試中心</a><span class="version-label" id="version-label">開發測試版</span></div>
   </header>
-  <div class="app-layout">
-    <aside class="sidebar" aria-label="測試模組與效果導覽">
-      <div class="nav-header"><span>開發模組</span><span>WORKSPACE</span></div>
-      <nav class="module-nav">
-        <a href="#home" data-nav="home" aria-current="page"><span class="nav-icon" aria-hidden="true">◇</span>首頁</a>
-        <a href="#effects" data-nav="effects"><span class="nav-icon" aria-hidden="true">✦</span>戰鬥特效工作室 <span class="nav-tag" id="effects-nav-count">296</span></a>
-        <a href="#audio" data-nav="audio"><span class="nav-icon" aria-hidden="true">♫</span>音訊工作室 <span class="nav-tag">試聽</span></a>
-        <a href="#battle" data-nav="battle"><span class="nav-icon" aria-hidden="true">◎</span>戰鬥測試中心 <span class="nav-tag">實戰</span></a>
-        <a href="#art" data-nav="art"><span class="nav-icon" aria-hidden="true">▧</span>美術資料館 <span class="nav-tag">檢閱</span></a>
-        <a href="#contest" data-nav="contest"><span class="nav-icon" aria-hidden="true">♜</span>校內競賽測試 <span class="nav-tag">13項</span></a>
-        <a href="#interaction" data-nav="interaction"><span class="nav-icon" aria-hidden="true">✧</span>任務玩法工作室 <span class="nav-tag">玩法</span></a>
-        <a href="#panorama" data-nav="panorama"><span class="nav-icon" aria-hidden="true">◉</span>環景試玩 <span class="nav-tag">學院</span></a>
-        <a href="#study" data-nav="study"><span class="nav-icon" aria-hidden="true">✺</span>研習系統試玩 <span class="nav-tag">40院</span></a>
-        <a href="#city" data-nav="city"><span class="nav-icon" aria-hidden="true">🏰</span>地圖試玩 <span class="nav-tag">試玩</span></a>
-        <a href="#exploration" data-nav="exploration"><span class="nav-icon" aria-hidden="true">🧭</span>探索世界試玩 <span class="nav-tag">AB</span></a>
-        <a href="#progression" data-nav="progression"><span class="nav-icon" aria-hidden="true">✦</span>養成與任務整合試玩 <span class="nav-tag">CD</span></a>
-        <a href="#visual-prototype" data-nav="visual-prototype"><span class="nav-icon" aria-hidden="true">◈</span>視覺改善比較 <span class="nav-tag">比較</span></a>
-        <a href="#locations" data-nav="locations"><span class="nav-icon" aria-hidden="true">⌖</span>學院定位點 <span class="nav-tag">40院</span></a>
-      </nav>
-      <footer class="sidebar-foot"><span class="status-dot"></span> 獨立開發環境 · 不讀寫玩家存檔</footer>
-    </aside>
-
-    <main id="main-content">
-      <section id="home-view" class="view home-view">
-        <div class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="small-line"></span> WANDAO DEVELOPMENT LAB</div>
-            <h1>萬道學園<br><em>全校美術與演出</em></h1>
-            <p class="hero-description">集中檢閱正式美術、觀察13項競賽及校外對戰、選聽音樂和音效。競賽隔離演出已正式結案；測試與玩家存檔完全隔離。</p>
-            <a href="#art" class="primary-button hero-button">檢閱美術資料館 <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-emblem" aria-hidden="true">
-            <div class="orbital ring-one"></div><div class="orbital ring-two"></div><div class="orbital ring-three"></div>
-            <div class="emblem-core"><span>萬</span></div>
-            <span class="orbit-text ot-top">PRESENTATION</span><span class="orbit-text ot-bottom">CAMPUS · LAB</span>
-            <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i>
-          </div>
-        </div>
-        <div class="section-heading"><div><span class="eyebrow">開放模組</span><h2>測試工具</h2></div><span class="subnote">分階段發布 · 資源按需載入</span></div>
-        <div class="home-grid">
-          <a class="module-card available" href="#art">
-            <span class="card-icon">▧</span><span class="card-status"><i></i> 已開放</span>
-            <h3>美術資料館</h3><p>依正式素材索引檢閱學院、住宅、收藏造型、圖示、怪物、特效與競賽模組。依類型分頁，原圖按需放大。</p>
-            <span class="card-bottom"><span>不複製素材・按需載入</span><span>進入 ↗</span></span>
-          </a>
-          <a class="module-card available" href="#contest">
-            <span class="card-icon">♜</span><span class="card-status"><i></i> 開發測試</span>
-            <h3>校內競賽測試</h3><p>13項競賽的共用結果演出、玩家與隨機對手配色、姿勢及各輪隔離測試。</p>
-            <span class="card-bottom"><span>隔離演出正式結案</span><span>進入 ↗</span></span>
-          </a>
-
-          <a class="module-card available" href="#effects">
-            <span class="card-icon">✦</span><span class="card-status"><i></i> 已開放</span>
-            <h3>戰鬥特效工作室</h3>
-            <p>直接點選正式圖示，單一播放、跨院組合及連播296種正式效果。</p>
-            <span class="card-bottom"><span id="home-profile-count">載入正式效果配置</span><span>進入 ↗</span></span>
-          </a>
-          <a class="module-card available" href="#audio">
-            <span class="card-icon">♫</span><span class="card-status"><i></i> 已開放</span>
-            <h3>音訊工作室</h3><p>試聽16首正式音樂（戰鬥10首、競賽6首）、123個正式音效，勝敗提示可單獨播放。</p>
-            <span class="card-bottom"><span>共用音訊模組</span><span>進入 ↗</span></span>
-          </a>
-          <a class="module-card available" href="#battle">
-            <span class="card-icon">◎</span><span class="card-status"><i></i> 已開放</span>
-            <h3>戰鬥測試中心</h3><p>使用唯一正式引擎執行正式200關、合法及隔離自訂養成、權威事件與結果檢查；無正式存檔寫入。</p>
-            <span class="card-bottom"><span>正式引擎・隔離測試</span><span>進入 ↗</span></span>
-          </a>
-          <a class="module-card available" href="#panorama"><span class="card-icon">◉</span><span class="card-status"><i></i> 環景</span><h3>環景試玩</h3><p>依已完成學院選擇三景，由原圖衍生球面，自由環視並操作獨立 NPC、對話與選項。</p><span class="card-bottom"><span>故事呈現原型・不寫存檔</span><span>試玩 ↗</span></span></a>
-          <a class="module-card available" href="#study"><span class="card-icon">✺</span><span class="card-status"><i></i> 開發測試</span><h3>研習系統試玩</h3><p>40院研習場景、男女Q版共用動作及大成功演出；可連續研習與中斷恢復。</p><span class="card-bottom"><span>隔離試玩・不接正式養成</span><span>試玩 ↗</span></span></a>
-          <a class="module-card available" href="#city"><span class="card-icon">🏰</span><span class="card-status"><i></i> 第4階段</span><h3>地圖試玩</h3><p>主城及40所學院自由探索，保留八館、男女Q版、住宅與外觀試玩。</p><span class="card-bottom"><span>隔離試玩・正式功能接線待新5</span><span>試玩 ↗</span></span></a>
-          <a class="module-card available" href="#interaction">
-            <span class="card-icon">✧</span><span class="card-status"><i></i> 第1批原型</span>
-            <h3>任務玩法工作室</h3><p>操作已驗證的代表性挑戰及問答，切換已實作版本與學院題材；檢閱70種挑戰、158個挑戰版本及獨立問答核心。</p>
-            <span class="card-bottom"><span>隔離測試・未接玩家存檔</span><span>進入 ↗</span></span>
-          </a>
-          <a class="module-card available" href="#exploration"><span class="card-icon">🧭</span><span class="card-status"><i></i> AB已結案</span><h3>探索世界試玩</h3><p>主城、40院自由移動與傳送、場景進出、固定NPC及代表性活動，體驗自動存檔與正常恢復。</p><span class="card-bottom"><span>隔離試玩存檔・未接正式內容</span><span>試玩 ↗</span></span></a>
-          <a class="module-card available" href="#progression"><span class="card-icon">✦</span><span class="card-status"><i></i> 代表性接入</span><h3>養成與任務整合試玩</h3><p>從研習提升能力，追蹤任務後按指引步行或跨院前往，完成代表性任務並習得技能。亦可參加競賽、查看資源。</p><span class="card-bottom"><span>隔離試玩・全校目標可查閱</span><span>試玩 ↗</span></span></a>
-          <a class="module-card available" href="#visual-prototype"><span class="card-icon">◈</span><span class="card-status"><i></i> 正式改善</span><h3>視覺改善比較</h3><p>實際比較學院前景遮擋、局部環境動態及程序化戰鬥演出的改善前後。</p><span class="card-bottom"><span>全校125採用項・不寫存檔</span><span>試玩 ↗</span></span></a>
-          <a class="module-card available" href="#locations"><span class="card-icon">⌖</span><span class="card-status"><i></i> AB-01A</span><h3>學院定位點檢視</h3><p>逐院查看實際語意定位點、用途及精確座標，使用共用行走引擎驗證抵達。</p><span class="card-bottom"><span>固定世界資料・未配置NPC</span><span>檢視 ↗</span></span></a>
-        </div>
-        <div class="release-note"><span class="release-icon">i</span><div><strong data-release-title>目前階段：全校資源及競賽開發測試</strong><p data-release-note>正式視聽素材已接入，測試中心仍是獨立開發環境。正式玩家存檔及真機驗收不因測試發布而視為結案。</p></div></div>
-      </section>
-
-      <section id="effects-view" class="view effects-view" hidden>
-        <div id="effect-workshop"><p class="subnote">載入正式動態技能圖鑑…</p></div>
-      </section>
-
-      <section id="audio-view" class="view pending-view" hidden>
-        <div class="eyebrow">06 / AUDIO WORKSPACE</div><h1>音訊工作室</h1>
-        <div class="release-note audio-intro"><span class="release-icon">♫</span><div><strong>選音樂或音效，直接試聽</strong><p>16首正式音樂（一般／魔王戰鬥、輕快／熱血競賽）與123個正式音效。勝敗提示可單獨試聽；混音與診斷留在進階設定。</p></div></div>
-        <div id="bgm-library" class="bgm-library"><p class="subnote">進入此頁後才載入正式音訊索引；不自動播放。</p></div>
-        <a href="#home" class="secondary-button return-link">← 回首頁</a>
-      </section>
-      <section id="battle-view" class="view pending-view battle-workshop-view" hidden>
-        <div class="eyebrow">07 / AUTHORITATIVE COMBAT</div><h1>戰鬥測試中心</h1>
-        <div class="release-note"><span class="release-icon">◎</span><div><strong>選代表關卡，直接觀察</strong><p>11個代表關卡自動帶入同版本合法養成；可選不死觀察、快速正常挑戰，也可進階自訂200關。全部獨立於正式玩家存檔，1倍完整演出優先。</p></div></div>
-        <div id="live-battle-workshop" class="battle-live-workshop"><p class="subnote">本頁按需讀取正式引擎與素材配置，不會在首頁執行戰鬥。</p></div>
-        <a href="#home" class="secondary-button return-link">← 回首頁</a>
-      </section>
-      <section id="art-view" class="view pending-view" hidden>
-        <div class="eyebrow">ART / SCHOOL COLLECTION</div><h1>美術資料館</h1>
-        <div id="school-gallery" aria-live="polite"><p class="subnote">進入此頁後讀取公開索引，不會一次載入全校素材。</p></div>
-        <a href="#home" class="secondary-button return-link">← 回首頁</a>
-      </section>
-      <section id="contest-view" class="view pending-view" hidden>
-        <div class="eyebrow">CAMPUS / COMPETITION TEST</div><h1>校內競賽測試</h1>
-        <div id="contest-workshop"><p class="subnote">實際競賽結果與呈現隔離；整合演出待使用者驗收。</p></div>
-        <a href="#home" class="secondary-button return-link">← 回首頁</a>
-      </section>
-      <section id="interaction-view" class="view interaction-view" hidden>
-        <div id="interaction-workshop"><p class="subnote">載入任務玩法工作室…</p></div>
-      </section>
-      <section id="panorama-view" class="view panorama-view" hidden><div id="panorama-workshop"><p class="subnote">載入環景試玩…</p></div></section>
-      <section id="study-view" class="view study-workshop-view" hidden><div id="study-workshop"><p class="subnote">載入研習系統…</p></div></section>
-      <section id="city-view" class="view city-view" hidden><div id="main-city-workshop"><p class="subnote">載入地圖試玩…</p></div></section>
-      <section id="exploration-view" class="view city-view" hidden><div id="exploration-workshop"><p class="subnote">載入探索世界…</p></div></section>
-      <section id="progression-view" class="view city-view" hidden><div id="progression-workshop"><p class="subnote">載入養成與任務整合…</p></div></section>
-      <section id="visual-prototype-view" class="view city-view" hidden><div id="visual-prototype-workshop"><p class="subnote">載入視覺比較…</p></div></section>
-      <section id="locations-view" class="view city-view" hidden><div id="ab01-location-workshop"><p class="subnote">載入定位點檢視…</p></div></section>
-    </main>
-  </div>
-  <noscript>此測試中心需要 JavaScript 才能操作美術資料館及呈現工具。</noscript>
+  <main id="main-content"><section id="home-view" class="view home-view"></section></main>
+  <noscript>此測試中心需要 JavaScript 才能操作。</noscript>
   <script type="module" src="./app.mjs"></script>
 </body>
 </html>

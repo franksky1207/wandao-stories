@@ -9,7 +9,7 @@ function option(value,text){const node=el('option',text);node.value=value;return
 
 /** AB-01A isolated inspection: use the existing full academy renderer, camera,
  * sprite, movement and map cache. No formal quest or NPC entities are created. */
-export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=()=>true}){
+export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=()=>true,isolatedPresentation=false}){
  container.replaceChildren();
  const intro=el('p','隔離定位點檢視：綠色圓點可配置NPC，金色菱點為其他用途。選擇定位點後可使用正式地圖移動引擎，核對人物實際抵達原座標。此處不建立正式玩家、NPC或任務進度。');
  const form=el('div');form.style.cssText='display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:.5rem 0';
@@ -34,7 +34,7 @@ export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=
  overviewBox.append(overviewImg,overviewMarks,playerMark);overview.append(overviewBox);
  const mapMount=el('div');container.append(intro,form,pointRow,status,mapMount,detail,overview);
  let disposed=false,loading=null,generation=0,map=ACADEMY_MAPS[0],registry=null,selection=null,walking=null;
- const city=createCityWorkshop({container:mapMount,repoBase,assetBase,releaseInfo,inspection:{
+ const city=createCityWorkshop({container:mapMount,repoBase,assetBase,releaseInfo,isolatedPresentation,inspection:{
   mapId:map.id,onMap(id){void changeMap(id)},onPoint(id){selectPoint(id)}
  }});
  // The registry selector owns this route; avoid exposing a duplicate selector.
@@ -111,6 +111,6 @@ export function createAb01A({container,repoBase,assetBase,releaseInfo,isCurrent=
   }
  },160);
  void changeMap(map.id);
- return {getStats:()=>({...city.getStats(),pointInspection:{mapId:map.id,npc:registry?.points.filter(p=>p.uses.includes('npc')).length??0,total:registry?.points.length??0,selected:selection?.id??null,show:toggle.checked,status:status.textContent}}),
-  dispose(){if(disposed)return;disposed=true;generation++;loading?.abort();clearInterval(interval);city.dispose();overviewImg.removeAttribute('src');container.replaceChildren()}};
+ return {applyAudio:p=>city.applyAudio?.(p),getStats:()=>({...city.getStats(),pointInspection:{mapId:map.id,npc:registry?.points.filter(p=>p.uses.includes('npc')).length??0,total:registry?.points.length??0,selected:selection?.id??null,show:toggle.checked,status:status.textContent}}),
+  async dispose(){if(disposed)return;disposed=true;generation++;loading?.abort();clearInterval(interval);await city.dispose();overviewImg.removeAttribute('src');container.replaceChildren()}};
 }
