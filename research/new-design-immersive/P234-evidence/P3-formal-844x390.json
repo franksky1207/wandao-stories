@@ -1,0 +1,151 @@
+{
+  "browser": "151.0.7922.34",
+  "width": 844,
+  "height": 390,
+  "result": [
+    {
+      "label": "missing save does not create formal player",
+      "elapsedMs": 8498,
+      "absent": true,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "iw": 844,
+        "ih": 390,
+        "frame": 1
+      }
+    },
+    {
+      "label": "character selection uses actual female sprite / zero formal profile",
+      "elapsedMs": 4887,
+      "gender": "female",
+      "abilities": {
+        "推理": 0,
+        "感知": 0,
+        "操控": 0,
+        "構造": 0,
+        "轉化": 0,
+        "生命": 0,
+        "精神": 0,
+        "時序": 0,
+        "協調": 0,
+        "策略": 0
+      },
+      "location": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 768,
+        "y": 490,
+        "direction": "down"
+      },
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "iw": 844,
+        "ih": 390,
+        "frame": 1
+      }
+    },
+    {
+      "label": "read valid save directly on reload",
+      "elapsedMs": 3719,
+      "restored": true,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "iw": 844,
+        "ih": 390,
+        "frame": 1
+      }
+    },
+    {
+      "label": "formal save menu / export actual JSON",
+      "elapsedMs": 1313,
+      "scope": "formal",
+      "checksum": "6615fa61",
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "iw": 844,
+        "ih": 390,
+        "frame": 1
+      }
+    },
+    {
+      "label": "invalid import rejected without destructive replacement",
+      "elapsedMs": 708,
+      "identityPreserved": true,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "iw": 844,
+        "ih": 390,
+        "frame": 1
+      }
+    },
+    {
+      "label": "reset requires both confirmations / cancel preserves save",
+      "elapsedMs": 1525,
+      "cancelPreserved": true,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "iw": 844,
+        "ih": 390,
+        "frame": 1
+      }
+    },
+    {
+      "label": "actual formal import from exported JSON",
+      "elapsedMs": 1259,
+      "restored": true,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "iw": 844,
+        "ih": 390,
+        "frame": 1
+      }
+    },
+    {
+      "label": "corrupt current does not route to character creation; backup recovery",
+      "elapsedMs": 4575,
+      "recovered": true,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "iw": 844,
+        "ih": 390,
+        "frame": 1
+      }
+    },
+    {
+      "label": "confirmed reset creates a genuine zero start, never a title loop",
+      "elapsedMs": 1728,
+      "actualReset": true,
+      "gender": "female",
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "iw": 844,
+        "ih": 390,
+        "frame": 1
+      }
+    },
+    {
+      "label": "initial import in separate missing browser context",
+      "imported": true
+    },
+    {
+      "label": "unavailable IndexedDB is not missing",
+      "blocked": true
+    },
+    {
+      "label": "real locked study recovery defers offline summary until successful settlement",
+      "lockedId": "e4700c3b-2bb2-484c-9f70-10bb357cee64",
+      "summary": "離線摘要\n\n故事額度 +3\n研習額度 +3\n金錢 +50\n材料 岩芯鋼 +2.5、韌藤絲 +2.5、隕晶砂 +2.5、幻獸鱗 +2.5、護苔絮 +2.5、耐蝕鹽 +2.5、偏光片 +2.5、定彩粉 +2.5、承紋坯 +2.5、定相砂 +2.5、映靈露 +2.5\n\n繼續探索"
+    }
+  ],
+  "errors": [],
+  "httpErrors": []
+}

@@ -1,0 +1,2129 @@
+{
+  "browser": "151.0.7922.34",
+  "cases": [
+    {
+      "name": "desktop1280",
+      "w": 1280,
+      "h": 900,
+      "touch": false,
+      "errors": [],
+      "http": [],
+      "checks": [
+        {
+          "label": "map-ready",
+          "geom": {
+            "doc": [
+              1280,
+              900
+            ],
+            "viewport": [
+              1280,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1280,
+              900
+            ]
+          }
+        },
+        {
+          "label": "quota-real-recovery",
+          "geom": {
+            "doc": [
+              1280,
+              900
+            ],
+            "viewport": [
+              1280,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1280,
+              900
+            ]
+          }
+        },
+        {
+          "label": "role-five-tabs",
+          "geom": {
+            "doc": [
+              1280,
+              900
+            ],
+            "viewport": [
+              1280,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1280,
+              900
+            ]
+          }
+        },
+        {
+          "label": "track-auto-arrive-accept",
+          "geom": {
+            "doc": [
+              1280,
+              900
+            ],
+            "viewport": [
+              1280,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1280,
+              900
+            ]
+          }
+        },
+        {
+          "label": "marker-collapse-cancel",
+          "geom": {
+            "doc": [
+              1280,
+              900
+            ],
+            "viewport": [
+              1280,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1280,
+              900
+            ]
+          }
+        }
+      ],
+      "quotaVariants": [
+        {
+          "meterRect": [
+            106,
+            8,
+            291.3,
+            66
+          ],
+          "hudRect": [
+            8,
+            8,
+            1264,
+            66
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "a",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:04",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                110,
+                12,
+                64.8,
+                58
+              ],
+              "valueBox": [
+                119,
+                33.2,
+                45.8,
+                19
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "a",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:11",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                174.8,
+                12,
+                64.8,
+                58
+              ],
+              "valueBox": [
+                183.8,
+                33.2,
+                45.8,
+                19
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            106,
+            8,
+            291.3,
+            63
+          ],
+          "hudRect": [
+            8,
+            8,
+            1264,
+            63
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "b",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:03",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                110,
+                12,
+                64.8,
+                55
+              ],
+              "valueBox": [
+                119,
+                32,
+                45.8,
+                19
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "b",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:10",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                174.8,
+                12,
+                64.8,
+                55
+              ],
+              "valueBox": [
+                183.8,
+                32,
+                45.8,
+                19
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            106,
+            8,
+            359.2,
+            50
+          ],
+          "hudRect": [
+            8,
+            8,
+            1264,
+            57
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "c",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "02:55",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                110,
+                12,
+                98.8,
+                42
+              ],
+              "valueBox": [
+                119,
+                32,
+                45.8,
+                19
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "c",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:02",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                208.8,
+                12,
+                98.8,
+                42
+              ],
+              "valueBox": [
+                217.8,
+                32,
+                45.8,
+                19
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        }
+      ],
+      "recovery": {
+        "initial": {
+          "story": {
+            "points": 88,
+            "remainingMs": 174528
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 1528
+          }
+        },
+        "after": {
+          "story": {
+            "points": 88,
+            "remainingMs": 172558
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "visibleStory": "02:53"
+      },
+      "final": {
+        "tasks": [
+          "cdv-task-01A-1"
+        ],
+        "map": {
+          "x": 1064,
+          "y": 1880
+        },
+        "metrics": {
+          "samples": 266,
+          "p50": 50,
+          "p95": 216.60000000000036,
+          "long": 0.41729323308270677,
+          "travel": 80.49844718999242,
+          "distance": 80.49844718999242,
+          "elapsed": 0.4666999999999971,
+          "fps": 14.074667593125488,
+          "tiles": 12
+        }
+      },
+      "success": true
+    },
+    {
+      "name": "desktop1440",
+      "w": 1440,
+      "h": 900,
+      "touch": false,
+      "errors": [],
+      "http": [],
+      "checks": [
+        {
+          "label": "map-ready",
+          "geom": {
+            "doc": [
+              1440,
+              900
+            ],
+            "viewport": [
+              1440,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1440,
+              900
+            ]
+          }
+        },
+        {
+          "label": "quota-real-recovery",
+          "geom": {
+            "doc": [
+              1440,
+              900
+            ],
+            "viewport": [
+              1440,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1440,
+              900
+            ]
+          }
+        },
+        {
+          "label": "role-five-tabs",
+          "geom": {
+            "doc": [
+              1440,
+              900
+            ],
+            "viewport": [
+              1440,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1440,
+              900
+            ]
+          }
+        },
+        {
+          "label": "track-auto-arrive-accept",
+          "geom": {
+            "doc": [
+              1440,
+              900
+            ],
+            "viewport": [
+              1440,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1440,
+              900
+            ]
+          }
+        },
+        {
+          "label": "marker-collapse-cancel",
+          "geom": {
+            "doc": [
+              1440,
+              900
+            ],
+            "viewport": [
+              1440,
+              900
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1440,
+              900
+            ]
+          }
+        }
+      ],
+      "quotaVariants": [
+        {
+          "meterRect": [
+            106,
+            8,
+            291.3,
+            66
+          ],
+          "hudRect": [
+            8,
+            8,
+            1424,
+            66
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "a",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:05",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                110,
+                12,
+                64.8,
+                58
+              ],
+              "valueBox": [
+                119,
+                33.2,
+                45.8,
+                19
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "a",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:12",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                174.8,
+                12,
+                64.8,
+                58
+              ],
+              "valueBox": [
+                183.8,
+                33.2,
+                45.8,
+                19
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            106,
+            8,
+            291.3,
+            63
+          ],
+          "hudRect": [
+            8,
+            8,
+            1424,
+            63
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "b",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:04",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                110,
+                12,
+                64.8,
+                55
+              ],
+              "valueBox": [
+                119,
+                32,
+                45.8,
+                19
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "b",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:11",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                174.8,
+                12,
+                64.8,
+                55
+              ],
+              "valueBox": [
+                183.8,
+                32,
+                45.8,
+                19
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            106,
+            8,
+            359.2,
+            50
+          ],
+          "hudRect": [
+            8,
+            8,
+            1424,
+            57
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "c",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "02:57",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                110,
+                12,
+                98.8,
+                42
+              ],
+              "valueBox": [
+                119,
+                32,
+                45.8,
+                19
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "c",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:04",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                208.8,
+                12,
+                98.8,
+                42
+              ],
+              "valueBox": [
+                217.8,
+                32,
+                45.8,
+                19
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        }
+      ],
+      "recovery": {
+        "initial": {
+          "story": {
+            "points": 88,
+            "remainingMs": 183443
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 10443
+          }
+        },
+        "after": {
+          "story": {
+            "points": 88,
+            "remainingMs": 172700
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "visibleStory": "02:53"
+      },
+      "final": {
+        "tasks": [
+          "cdv-task-01A-1"
+        ],
+        "map": {
+          "x": 1064,
+          "y": 1880
+        },
+        "metrics": {
+          "samples": 289,
+          "p50": 49.899999999999636,
+          "p95": 200,
+          "long": 0.3944636678200692,
+          "travel": 80.49844718999242,
+          "distance": 80.49844718999242,
+          "elapsed": 0.5166999999999972,
+          "fps": 15.224504815078895,
+          "tiles": 12
+        }
+      },
+      "success": true
+    },
+    {
+      "name": "portrait",
+      "w": 390,
+      "h": 844,
+      "touch": true,
+      "errors": [],
+      "http": [],
+      "checks": [
+        {
+          "label": "map-ready",
+          "geom": {
+            "doc": [
+              390,
+              844
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              390,
+              844
+            ]
+          }
+        },
+        {
+          "label": "quota-real-recovery",
+          "geom": {
+            "doc": [
+              390,
+              844
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              390,
+              844
+            ]
+          }
+        },
+        {
+          "label": "role-five-tabs",
+          "geom": {
+            "doc": [
+              390,
+              844
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              390,
+              844
+            ]
+          }
+        },
+        {
+          "label": "track-auto-arrive-accept",
+          "geom": {
+            "doc": [
+              390,
+              844
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              390,
+              844
+            ]
+          }
+        },
+        {
+          "label": "marker-collapse-cancel",
+          "geom": {
+            "doc": [
+              390,
+              844
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              390,
+              844
+            ]
+          }
+        }
+      ],
+      "quotaVariants": [
+        {
+          "meterRect": [
+            8,
+            45,
+            374,
+            63
+          ],
+          "hudRect": [
+            8,
+            8,
+            374,
+            149
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "a",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:04",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                12,
+                49,
+                73.4,
+                55
+              ],
+              "valueBox": [
+                28.5,
+                70.3,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "a",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:11",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                85.4,
+                49,
+                73.4,
+                55
+              ],
+              "valueBox": [
+                102,
+                70.3,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            8,
+            45,
+            374,
+            61
+          ],
+          "hudRect": [
+            8,
+            8,
+            374,
+            147
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "b",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:03",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                12,
+                49,
+                73.4,
+                53
+              ],
+              "valueBox": [
+                28.5,
+                69,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "b",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:10",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                85.4,
+                49,
+                73.4,
+                53
+              ],
+              "valueBox": [
+                102,
+                69,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            8,
+            45,
+            374,
+            48
+          ],
+          "hudRect": [
+            8,
+            8,
+            374,
+            134
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "c",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "02:59",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                12,
+                49,
+                73.4,
+                40
+              ],
+              "valueBox": [
+                14.4,
+                69,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "c",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:06",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                85.4,
+                49,
+                73.4,
+                40
+              ],
+              "valueBox": [
+                87.8,
+                69,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        }
+      ],
+      "recovery": {
+        "initial": {
+          "story": {
+            "points": 88,
+            "remainingMs": 182258
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 9258
+          }
+        },
+        "after": {
+          "story": {
+            "points": 88,
+            "remainingMs": 172643
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "visibleStory": "02:53"
+      },
+      "final": {
+        "tasks": [
+          "cdv-task-01A-1"
+        ],
+        "map": {
+          "x": 1064,
+          "y": 1880
+        },
+        "metrics": {
+          "samples": 434,
+          "p50": 16.700000000000728,
+          "p95": 100,
+          "long": 0.14516129032258066,
+          "travel": 80.49844718999243,
+          "distance": 80.49844718999243,
+          "elapsed": 0.4667000000000008,
+          "fps": 28.616550032246373,
+          "tiles": 6
+        }
+      },
+      "success": true
+    },
+    {
+      "name": "landscape",
+      "w": 844,
+      "h": 390,
+      "touch": true,
+      "errors": [],
+      "http": [],
+      "checks": [
+        {
+          "label": "map-ready",
+          "geom": {
+            "doc": [
+              844,
+              390
+            ],
+            "viewport": [
+              844,
+              390
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              844,
+              390
+            ]
+          }
+        },
+        {
+          "label": "quota-real-recovery",
+          "geom": {
+            "doc": [
+              844,
+              390
+            ],
+            "viewport": [
+              844,
+              390
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              844,
+              390
+            ]
+          }
+        },
+        {
+          "label": "role-five-tabs",
+          "geom": {
+            "doc": [
+              844,
+              390
+            ],
+            "viewport": [
+              844,
+              390
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              844,
+              390
+            ]
+          }
+        },
+        {
+          "label": "track-auto-arrive-accept",
+          "geom": {
+            "doc": [
+              844,
+              390
+            ],
+            "viewport": [
+              844,
+              390
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              844,
+              390
+            ]
+          }
+        },
+        {
+          "label": "marker-collapse-cancel",
+          "geom": {
+            "doc": [
+              844,
+              390
+            ],
+            "viewport": [
+              844,
+              390
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              844,
+              390
+            ]
+          }
+        }
+      ],
+      "quotaVariants": [
+        {
+          "meterRect": [
+            598.6,
+            8,
+            237.4,
+            61
+          ],
+          "hudRect": [
+            8,
+            8,
+            828,
+            101
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "a",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:04",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                602.6,
+                12,
+                52.3,
+                53
+              ],
+              "valueBox": [
+                608.6,
+                32.3,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "a",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:11",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                654.9,
+                12,
+                52.3,
+                53
+              ],
+              "valueBox": [
+                660.9,
+                32.3,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            598.6,
+            8,
+            237.4,
+            59
+          ],
+          "hudRect": [
+            8,
+            8,
+            828,
+            99
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "b",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:03",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                602.6,
+                12,
+                52.3,
+                51
+              ],
+              "valueBox": [
+                608.6,
+                31,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "b",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:10",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                654.9,
+                12,
+                52.3,
+                51
+              ],
+              "valueBox": [
+                660.9,
+                31,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            536,
+            8,
+            300,
+            46
+          ],
+          "hudRect": [
+            8,
+            8,
+            828,
+            86
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "c",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:00",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                540,
+                12,
+                83.6,
+                38
+              ],
+              "valueBox": [
+                546,
+                31,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "c",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:07",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                623.6,
+                12,
+                83.6,
+                38
+              ],
+              "valueBox": [
+                629.6,
+                31,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        }
+      ],
+      "recovery": {
+        "initial": {
+          "story": {
+            "points": 88,
+            "remainingMs": 182754
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 9754
+          }
+        },
+        "after": {
+          "story": {
+            "points": 88,
+            "remainingMs": 172907
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "visibleStory": "02:53"
+      },
+      "final": {
+        "tasks": [
+          "cdv-task-01A-1"
+        ],
+        "map": {
+          "x": 1064,
+          "y": 1880
+        },
+        "metrics": {
+          "samples": 383,
+          "p50": 33.19999999999982,
+          "p95": 100,
+          "long": 0.13054830287206268,
+          "travel": 80.49844718999243,
+          "distance": 80.49844718999243,
+          "elapsed": 0.6,
+          "fps": 27.72105095353541,
+          "tiles": 6
+        }
+      },
+      "success": true
+    },
+    {
+      "name": "narrow",
+      "w": 320,
+      "h": 720,
+      "touch": true,
+      "errors": [],
+      "http": [],
+      "checks": [
+        {
+          "label": "map-ready",
+          "geom": {
+            "doc": [
+              320,
+              720
+            ],
+            "viewport": [
+              320,
+              720
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              320,
+              720
+            ]
+          }
+        },
+        {
+          "label": "quota-real-recovery",
+          "geom": {
+            "doc": [
+              320,
+              720
+            ],
+            "viewport": [
+              320,
+              720
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              320,
+              720
+            ]
+          }
+        },
+        {
+          "label": "role-five-tabs",
+          "geom": {
+            "doc": [
+              320,
+              720
+            ],
+            "viewport": [
+              320,
+              720
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              320,
+              720
+            ]
+          }
+        },
+        {
+          "label": "track-auto-arrive-accept",
+          "geom": {
+            "doc": [
+              320,
+              720
+            ],
+            "viewport": [
+              320,
+              720
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              320,
+              720
+            ]
+          }
+        },
+        {
+          "label": "marker-collapse-cancel",
+          "geom": {
+            "doc": [
+              320,
+              720
+            ],
+            "viewport": [
+              320,
+              720
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              320,
+              720
+            ]
+          }
+        }
+      ],
+      "quotaVariants": [
+        {
+          "meterRect": [
+            8,
+            45,
+            304,
+            63
+          ],
+          "hudRect": [
+            8,
+            8,
+            304,
+            149
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "a",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:02",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                12,
+                49,
+                59.4,
+                55
+              ],
+              "valueBox": [
+                21.5,
+                70.3,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "a",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:09",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                71.4,
+                49,
+                59.4,
+                55
+              ],
+              "valueBox": [
+                81,
+                70.3,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            8,
+            45,
+            304,
+            61
+          ],
+          "hudRect": [
+            8,
+            8,
+            304,
+            147
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "b",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:01",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                12,
+                49,
+                59.4,
+                53
+              ],
+              "valueBox": [
+                21.5,
+                69,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "b",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:08",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                71.4,
+                49,
+                59.4,
+                53
+              ],
+              "valueBox": [
+                81,
+                69,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            8,
+            45,
+            304,
+            48
+          ],
+          "hudRect": [
+            8,
+            8,
+            304,
+            134
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "c",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "02:58",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                12,
+                49,
+                59.4,
+                40
+              ],
+              "valueBox": [
+                14,
+                69,
+                31.4,
+                17
+              ],
+              "overflow": true
+            },
+            {
+              "kind": "study",
+              "variant": "c",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:05",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                71.4,
+                49,
+                59.4,
+                40
+              ],
+              "valueBox": [
+                73.4,
+                69,
+                31.4,
+                17
+              ],
+              "overflow": true
+            }
+          ],
+          "overflow": false
+        }
+      ],
+      "recovery": {
+        "initial": {
+          "story": {
+            "points": 88,
+            "remainingMs": 180973
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 7973
+          }
+        },
+        "after": {
+          "story": {
+            "points": 88,
+            "remainingMs": 172430
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "visibleStory": "02:53"
+      },
+      "final": {
+        "tasks": [
+          "cdv-task-01A-1"
+        ],
+        "map": {
+          "x": 1064,
+          "y": 1880
+        },
+        "metrics": {
+          "samples": 351,
+          "p50": 16.700000000000728,
+          "p95": 116.70000000000073,
+          "long": 0.15954415954415954,
+          "travel": 80.49844718999246,
+          "distance": 80.49844718999246,
+          "elapsed": 0.4667999999999992,
+          "fps": 25.559209656808267,
+          "tiles": 4
+        }
+      },
+      "success": true
+    },
+    {
+      "name": "short",
+      "w": 1024,
+      "h": 360,
+      "touch": false,
+      "errors": [],
+      "http": [],
+      "checks": [
+        {
+          "label": "map-ready",
+          "geom": {
+            "doc": [
+              1024,
+              360
+            ],
+            "viewport": [
+              1024,
+              360
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1024,
+              360
+            ]
+          }
+        },
+        {
+          "label": "quota-real-recovery",
+          "geom": {
+            "doc": [
+              1024,
+              360
+            ],
+            "viewport": [
+              1024,
+              360
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1024,
+              360
+            ]
+          }
+        },
+        {
+          "label": "role-five-tabs",
+          "geom": {
+            "doc": [
+              1024,
+              360
+            ],
+            "viewport": [
+              1024,
+              360
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1024,
+              360
+            ]
+          }
+        },
+        {
+          "label": "track-auto-arrive-accept",
+          "geom": {
+            "doc": [
+              1024,
+              360
+            ],
+            "viewport": [
+              1024,
+              360
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1024,
+              360
+            ]
+          }
+        },
+        {
+          "label": "marker-collapse-cancel",
+          "geom": {
+            "doc": [
+              1024,
+              360
+            ],
+            "viewport": [
+              1024,
+              360
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              1024,
+              360
+            ]
+          }
+        }
+      ],
+      "quotaVariants": [
+        {
+          "meterRect": [
+            778.6,
+            8,
+            237.4,
+            61
+          ],
+          "hudRect": [
+            8,
+            8,
+            1008,
+            101
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "a",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:03",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                782.6,
+                12,
+                52.3,
+                53
+              ],
+              "valueBox": [
+                788.6,
+                32.3,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "a",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:10",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                834.9,
+                12,
+                52.3,
+                53
+              ],
+              "valueBox": [
+                840.9,
+                32.3,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            778.6,
+            8,
+            237.4,
+            59
+          ],
+          "hudRect": [
+            8,
+            8,
+            1008,
+            99
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "b",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "03:02",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                782.6,
+                12,
+                52.3,
+                51
+              ],
+              "valueBox": [
+                788.6,
+                31,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "b",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:09",
+              "countdownVisible": false,
+              "barVisible": true,
+              "box": [
+                834.9,
+                12,
+                52.3,
+                51
+              ],
+              "valueBox": [
+                840.9,
+                31,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "meterRect": [
+            716,
+            8,
+            300,
+            46
+          ],
+          "hudRect": [
+            8,
+            8,
+            1008,
+            86
+          ],
+          "quota": [
+            {
+              "kind": "story",
+              "variant": "c",
+              "full": "false",
+              "value": "88/100",
+              "remaining": "02:58",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                720,
+                12,
+                83.6,
+                38
+              ],
+              "valueBox": [
+                726,
+                31,
+                39.3,
+                17
+              ],
+              "overflow": false
+            },
+            {
+              "kind": "study",
+              "variant": "c",
+              "full": "false",
+              "value": "99/100",
+              "remaining": "00:05",
+              "countdownVisible": true,
+              "barVisible": false,
+              "box": [
+                803.6,
+                12,
+                83.6,
+                38
+              ],
+              "valueBox": [
+                809.6,
+                31,
+                39.3,
+                17
+              ],
+              "overflow": false
+            }
+          ],
+          "overflow": false
+        }
+      ],
+      "recovery": {
+        "initial": {
+          "story": {
+            "points": 88,
+            "remainingMs": 181512
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 8512
+          }
+        },
+        "after": {
+          "story": {
+            "points": 88,
+            "remainingMs": 172555
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "visibleStory": "02:53"
+      },
+      "final": {
+        "tasks": [
+          "cdv-task-01A-1"
+        ],
+        "map": {
+          "x": 1064,
+          "y": 1880
+        },
+        "metrics": {
+          "samples": 339,
+          "p50": 33.29999999999927,
+          "p95": 133.30000000000018,
+          "long": 0.1976401179941003,
+          "travel": 80.49844718999242,
+          "distance": 80.49844718999242,
+          "elapsed": 0.44989999999999786,
+          "fps": 23.114764259065097,
+          "tiles": 6
+        }
+      },
+      "success": true
+    }
+  ]
+}

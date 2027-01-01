@@ -1,0 +1,125 @@
+{
+  "browser": "151.0.7922.34",
+  "width": 1280,
+  "height": 900,
+  "result": [
+    {
+      "label": "missing save does not create formal player",
+      "elapsedMs": 3278,
+      "absent": true,
+      "viewport": {
+        "w": 1280,
+        "h": 900,
+        "iw": 1280,
+        "ih": 900,
+        "frame": 1
+      }
+    },
+    {
+      "label": "character selection uses actual female sprite / zero formal profile",
+      "elapsedMs": 3280,
+      "gender": "female",
+      "abilities": {
+        "推理": 0,
+        "感知": 0,
+        "操控": 0,
+        "構造": 0,
+        "轉化": 0,
+        "生命": 0,
+        "精神": 0,
+        "時序": 0,
+        "協調": 0,
+        "策略": 0
+      },
+      "location": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 768,
+        "y": 490,
+        "direction": "down"
+      },
+      "viewport": {
+        "w": 1280,
+        "h": 900,
+        "iw": 1280,
+        "ih": 900,
+        "frame": 1
+      }
+    },
+    {
+      "label": "read valid save directly on reload",
+      "elapsedMs": 4063,
+      "restored": true,
+      "viewport": {
+        "w": 1280,
+        "h": 900,
+        "iw": 1280,
+        "ih": 900,
+        "frame": 1
+      }
+    },
+    {
+      "label": "formal save menu / export actual JSON",
+      "elapsedMs": 2203,
+      "scope": "formal",
+      "checksum": "ac19870e",
+      "viewport": {
+        "w": 1280,
+        "h": 900,
+        "iw": 1280,
+        "ih": 900,
+        "frame": 1
+      }
+    },
+    {
+      "label": "invalid import rejected without destructive replacement",
+      "elapsedMs": 465,
+      "identityPreserved": true,
+      "viewport": {
+        "w": 1280,
+        "h": 900,
+        "iw": 1280,
+        "ih": 900,
+        "frame": 1
+      }
+    },
+    {
+      "label": "reset requires both confirmations / cancel preserves save",
+      "elapsedMs": 911,
+      "cancelPreserved": true,
+      "viewport": {
+        "w": 1280,
+        "h": 900,
+        "iw": 1280,
+        "ih": 900,
+        "frame": 1
+      }
+    },
+    {
+      "label": "actual formal import from exported JSON",
+      "elapsedMs": 1056,
+      "restored": true,
+      "viewport": {
+        "w": 1280,
+        "h": 900,
+        "iw": 1280,
+        "ih": 900,
+        "frame": 1
+      }
+    },
+    {
+      "label": "corrupt current does not route to character creation; backup recovery",
+      "elapsedMs": 6046,
+      "recovered": true,
+      "viewport": {
+        "w": 1280,
+        "h": 900,
+        "iw": 1280,
+        "ih": 900,
+        "frame": 1
+      }
+    }
+  ],
+  "errors": [],
+  "httpErrors": []
+}

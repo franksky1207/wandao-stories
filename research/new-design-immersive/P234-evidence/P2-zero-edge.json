@@ -1,0 +1,168 @@
+{
+  "browser": "151.0.7922.34",
+  "cases": [
+    {
+      "name": "portrait",
+      "w": 390,
+      "h": 844,
+      "touch": true,
+      "errors": [],
+      "http": [],
+      "checks": [
+        {
+          "label": "map-ready",
+          "geom": {
+            "doc": [
+              390,
+              844
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              390,
+              844
+            ]
+          }
+        },
+        {
+          "label": "edge-real-recovery",
+          "geom": {
+            "doc": [
+              390,
+              844
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": [
+              0,
+              0,
+              390,
+              844
+            ]
+          }
+        }
+      ],
+      "quotaVariants": [],
+      "liveDisplay": {
+        "changes": [
+          {
+            "type": "childList",
+            "target": "quota-values",
+            "attribute": null
+          },
+          {
+            "type": "attributes",
+            "target": "quota-values",
+            "attribute": "title"
+          },
+          {
+            "type": "attributes",
+            "target": "imm-meter quota-meter",
+            "attribute": "title"
+          },
+          {
+            "type": "attributes",
+            "target": "imm-hud",
+            "attribute": "hidden"
+          },
+          {
+            "type": "attributes",
+            "target": "imm-hud",
+            "attribute": "hidden"
+          },
+          {
+            "type": "childList",
+            "target": "quota-values",
+            "attribute": null
+          },
+          {
+            "type": "attributes",
+            "target": "quota-values",
+            "attribute": "title"
+          },
+          {
+            "type": "attributes",
+            "target": "imm-meter quota-meter",
+            "attribute": "title"
+          },
+          {
+            "type": "childList",
+            "target": "quota-values",
+            "attribute": null
+          },
+          {
+            "type": "attributes",
+            "target": "quota-values",
+            "attribute": "title"
+          },
+          {
+            "type": "attributes",
+            "target": "imm-meter quota-meter",
+            "attribute": "title"
+          }
+        ],
+        "rects": [
+          [
+            374,
+            63
+          ]
+        ],
+        "texts": [
+          "00:11",
+          "00:10",
+          "00:09",
+          "00:08"
+        ],
+        "frames": 95,
+        "p50": 16.699999999999818,
+        "p95": 66.60000000000036,
+        "long": 5
+      },
+      "edge": {
+        "before": {
+          "story": {
+            "points": 0,
+            "remainingMs": 10767
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "after": {
+          "story": {
+            "points": 1,
+            "remainingMs": 599786
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "prior": [
+          374,
+          63
+        ],
+        "next": [
+          374,
+          63
+        ]
+      },
+      "success": true
+    }
+  ]
+}
