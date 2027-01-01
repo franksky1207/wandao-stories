@@ -773,3 +773,11 @@ Chromium 151.0.7922.34，前後同來源地圖、相同 viewport，手機模擬�
 **獨立整合**：舊19網址逐一對應目的實際操作19/19，新11 canonical從首頁直接點、8舊hash解析至對應共用子情境；舊V顯退役提示轉入正式特效，沒有獨立歷史頁。0 JS/HTTP錯誤，僅專門保存固定測試DB留存。手機390×844存檔/重置定點9/9，研習鎖定預扣後重置清除舊DB，合法初態、恢復、重載只保留指定初態，音量保留；持久保存真實行走後重載位置相同。死注入清理後真實主城→活動總廳合法走路、canonical四連結及返回通過。 [舊網址與獨特能力實證](P5-final-evidence/B-routes.json)、[存檔](P5-final-evidence/B-persistence.json)、[主城清理後](P5-final-evidence/B-city-cleanup.json)。受影響核心定點37/37（含研習、故事、入口、儲存及正式V）[紀錄](P5-final-evidence/core.log)，無大型數學、158版或200關重跑。
 
 獨立視覺者實際目視原單雙人物、80輪廓代表組合、手機直／橫向及桌機、六視口研習累計及實際行程；主協調者實際目視新舊三首頁、代表AVG及研習。發現第一增量出現時原垂直置中會跳動32px，修正直向穩定錨點並以新六視口實拍；跨批及回訪組合不再露底層分批。獨立程式複核兩項防護已修正並再確認，未見阻擋發布問題。正式美術、PWA/Fullscreen、數學、領域及正式存檔契約皆未變。手機皆Chromium模擬視口，非真機，等待使用者iPhone再次實玩及ChatGPT外審。
+
+### 統一發布與公開讀回
+
+經乾淨遠端 main 原始碼 `46db67a5fdf50c4b682e0838f3294738ff130463` 建置新版測試中心，gh-pages `da5fab64e6d9bd93eb9f8471ed4c83bc407767f4`；[Pages 53173552867](https://github.com/franksky1207/wandao-stories/actions/runs/53173552867) 已完成且成功。遠端發布樹與建置結果逐路徑/Blob一致1066/1066（/test/ 1065）；1047未變、19變動（4新增、4退役），總容量149,954,138→149,942,385 bytes（減少11,753 bytes）。正式資產、世界資料、玩家狀態及PWA/Fullscreen不變，未發布正式遊戲。公開22/22抽取檔案HTTP與雜湊相符，4/4退役專用模組HTTP404。
+
+乾淨建置及實際公開網址分別操作19/19歷史測試用途及首頁11個真正入口，無JS或HTTP錯誤。公開任務流程由舊progression轉共用角色入口，合法NPC承接、單人至雙人AVG（同組比例及等可見高）、旋轉保持進度，正式結算故事100→99。公開研習兩次實際5秒播放，首個5秒前零增量，首輪大成功後即見+6/+2/+2、第2／2，正式能力未提前入帳，最終額度20→18且成果無零值或大成功次數，正常結算。所有測試context已關閉。證據：[建置](P5-final-evidence/build.log)、[建置入口](P5-final-evidence/build-routes.json)、[公開入口](P5-final-evidence/public-routes.json)、[公開雜湊](P5-final-evidence/public-hashes.json)、[公開操作](P5-final-evidence/public-flow.json)、[公開首頁](P5-final-evidence/public-home.webp)、[公開AVG](P5-final-evidence/public-progression-avg-double-portrait.webp)、[研習首輪前](P5-final-evidence/public-study-before-first.webp)、[首輪後](P5-final-evidence/public-study-after-first.webp)、[研習結算](P5-final-evidence/public-study-result.webp)。
+
+[新版測試中心](https://franksky1207.github.io/wandao-stories/test/?v=46db67a)；[研習](https://franksky1207.github.io/wandao-stories/test/?v=46db67a#study)、[角色／任務共用選擇器](https://franksky1207.github.io/wandao-stories/test/?v=46db67a#role)、[美術工作室](https://franksky1207.github.io/wandao-stories/test/?v=46db67a#art)。使用者可安排同院14次觀察第10→11次、逐次累計及跨院保留；任務起點尋路NPC並聽取調查緣由，觀察單雙人轉換；由首頁確認11入口及兩個真正共用工具。此段與公開證據為發布後純文件補錄，不重部署。P5仍待外審及使用者最終實玩，不自行開啟下一工程。

@@ -1,6 +1,6 @@
 # 萬道學園｜開發測試中心
 
-[永久公開入口](https://franksky1207.github.io/wandao-stories/test/)。P5六線補強版曾發布（來源 `ed6b424`／gh-pages `2e299ba`），本輪再次合併重複測試入口；整體沉浸改版仍待外部複核及使用者再次實玩。實際發布來源以 /test/release-info.json 為準。iPhone Safari若不支援元素全螢幕，仍可透過分享→加入主畫面選擇獨立視窗開啟測試中心；需連線，沒有Service Worker或全量預快取。Safari分頁與主畫面App的保存測試進度可能不共享，不當成正式存檔遷移。
+[永久公開入口](https://franksky1207.github.io/wandao-stories/test/)。P5六線補強版曾發布（來源 `46db67a`／gh-pages `da5fab6`），本輪再次合併重複測試入口；整體沉浸改版仍待外部複核及使用者再次實玩。實際發布來源以 /test/release-info.json 為準。iPhone Safari若不支援元素全螢幕，仍可透過分享→加入主畫面選擇獨立視窗開啟測試中心；需連線，沒有Service Worker或全量預快取。Safari分頁與主畫面App的保存測試進度可能不共享，不當成正式存檔遷移。
 
 ## 現行P5公開入口
 
