@@ -1,0 +1,2381 @@
+[
+  {
+    "module": "batch3-c",
+    "versionId": "C52-1",
+    "academyId": "25",
+    "key": "C52-1:25",
+    "config": {
+      "mode": "sort",
+      "label": "百萬屜・改線落件",
+      "skin": "data",
+      "object": "落件",
+      "a": [
+        "小容量",
+        "大容量"
+      ],
+      "b": [
+        "順路",
+        "逆路"
+      ],
+      "items": [
+        {
+          "id": "A",
+          "a": 0,
+          "b": 1,
+          "star": false
+        },
+        {
+          "id": "F",
+          "a": 1,
+          "b": 0,
+          "star": false
+        },
+        {
+          "id": "C",
+          "a": 0,
+          "b": 1,
+          "star": true
+        },
+        {
+          "id": "D",
+          "a": 1,
+          "b": 1,
+          "star": false
+        },
+        {
+          "id": "E",
+          "a": 0,
+          "b": 0,
+          "star": false
+        },
+        {
+          "id": "B",
+          "a": 1,
+          "b": 0,
+          "star": false
+        }
+      ],
+      "caps": [
+        3,
+        3
+      ],
+      "switchLimit": 1,
+      "intro": "已交付落件只用外觀容量、方向標籤分流，不能讀取未交付訊息。"
+    },
+    "actions": [
+      {
+        "type": "sort",
+        "side": 0
+      },
+      {
+        "type": "sort",
+        "side": 1
+      },
+      {
+        "type": "switch"
+      },
+      {
+        "type": "sort",
+        "side": 1
+      },
+      {
+        "type": "sort",
+        "side": 1
+      },
+      {
+        "type": "sort",
+        "side": 0
+      },
+      {
+        "type": "sort",
+        "side": 0
+      }
+    ],
+    "change": {
+      "field": "items",
+      "old": [
+        {
+          "id": "A",
+          "a": 0,
+          "b": 1,
+          "star": false
+        },
+        {
+          "id": "B",
+          "a": 1,
+          "b": 0,
+          "star": false
+        },
+        {
+          "id": "C",
+          "a": 0,
+          "b": 1,
+          "star": true
+        },
+        {
+          "id": "D",
+          "a": 1,
+          "b": 1,
+          "star": false
+        },
+        {
+          "id": "E",
+          "a": 0,
+          "b": 0,
+          "star": false
+        },
+        {
+          "id": "F",
+          "a": 1,
+          "b": 0,
+          "star": false
+        }
+      ],
+      "val": [
+        {
+          "id": "A",
+          "a": 0,
+          "b": 1,
+          "star": false
+        },
+        {
+          "id": "F",
+          "a": 1,
+          "b": 0,
+          "star": false
+        },
+        {
+          "id": "C",
+          "a": 0,
+          "b": 1,
+          "star": true
+        },
+        {
+          "id": "D",
+          "a": 1,
+          "b": 1,
+          "star": false
+        },
+        {
+          "id": "E",
+          "a": 0,
+          "b": 0,
+          "star": false
+        },
+        {
+          "id": "B",
+          "a": 1,
+          "b": 0,
+          "star": false
+        }
+      ]
+    },
+    "guide": {
+      "goal": "將全部落件投入左右通道，各恰 3 件，★件一定要到右通道。",
+      "controls": "先看目前規則，把隊首物件送左／右；先依初始規則送第一件；之後只有一張改判卡，可在兩件之間決定改用第二種規則。",
+      "success": "每件都符合投入時規則，左右通道剛好各滿，且★件在右。",
+      "failure": "不限時間。已投入不能移回；錯規則會拒絕，★送錯或無合法空位會失敗，免費原盤重試。",
+      "rules": [
+        "已交付落件只用外觀容量、方向標籤分流，不能讀取未交付訊息。",
+        "初規則：小容量 → 左；大容量 → 右。改判後：順路 → 左；逆路 → 右。改判永久生效，不可切回。"
+      ],
+      "demo": "假設第一規則看物件形狀，第二規則看表面，同一件物件切規前後可能要送相反方向。",
+      "hint": "先看全部物件與★件，想想這幾件依兩種規則各要去哪、左右剩多少位置；規則切換時機比按得快重要。"
+    }
+  },
+  {
+    "module": "batch3-c",
+    "key": "C52-2:06",
+    "versionId": "C52-2",
+    "academyId": "06",
+    "config": {
+      "mode": "timed",
+      "label": "港乾濕・雙隊小貨件",
+      "skin": "sea",
+      "object": "貨件",
+      "a": [
+        "輕貨",
+        "重貨"
+      ],
+      "b": [
+        "乾船",
+        "濕船"
+      ],
+      "items": [
+        {
+          "id": "A1",
+          "a": 0,
+          "b": 1,
+          "star": false,
+          "queue": 0,
+          "arrival": 0,
+          "due": 13500
+        },
+        {
+          "id": "B1",
+          "a": 0,
+          "b": 1,
+          "star": false,
+          "queue": 1,
+          "arrival": 0,
+          "due": 7500
+        },
+        {
+          "id": "A2",
+          "a": 1,
+          "b": 0,
+          "star": false,
+          "queue": 0,
+          "arrival": 4000,
+          "due": 20500
+        }
+      ],
+      "slotMs": 5000,
+      "switchLimit": 1,
+      "queueNames": [
+        "重量隊",
+        "船型隊"
+      ],
+      "intro": "港口模型共用一個驗貨台，兩隊依各自的外標規則選擇左右通道。"
+    },
+    "actions": [
+      {
+        "type": "start"
+      },
+      {
+        "type": "dispatch",
+        "queue": 1,
+        "side": 1
+      },
+      {
+        "type": "dispatch",
+        "queue": 0,
+        "side": 0
+      },
+      {
+        "type": "dispatch",
+        "queue": 0,
+        "side": 1
+      }
+    ],
+    "change": "arrival windows and tighter deadlines"
+  },
+  {
+    "module": "batch3-c",
+    "key": "C58-1:08",
+    "versionId": "C58-1",
+    "academyId": "08",
+    "config": {
+      "mode": "diff",
+      "label": "古海床晶岩・先後光跡",
+      "skin": "light",
+      "cols": 3,
+      "rows": 2,
+      "intro": "只比對已可見的光影試架前後記錄；移開記錄視角的遮板即可看到實物，不把短時留紋當永久真相。",
+      "before": [
+        {
+          "id": "A",
+          "name": "晶柱",
+          "pos": 2,
+          "facing": "U",
+          "material": "晶"
+        },
+        {
+          "id": "B",
+          "name": "光窗",
+          "pos": 1,
+          "facing": "L",
+          "material": "銅"
+        },
+        {
+          "id": "C",
+          "name": "反照石",
+          "pos": 0,
+          "facing": "D",
+          "material": "晶"
+        },
+        {
+          "id": "D",
+          "name": "留紋板",
+          "pos": 5,
+          "facing": "R",
+          "material": "木"
+        },
+        {
+          "id": "E",
+          "name": "試片",
+          "pos": 3,
+          "facing": "U",
+          "material": "銅"
+        }
+      ],
+      "after": [
+        {
+          "id": "A",
+          "name": "晶柱",
+          "pos": 2,
+          "facing": "L",
+          "material": "晶"
+        },
+        {
+          "id": "B",
+          "name": "光窗",
+          "pos": 1,
+          "facing": "L",
+          "material": "銅"
+        },
+        {
+          "id": "C",
+          "name": "反照石",
+          "pos": 4,
+          "facing": "D",
+          "material": "晶"
+        },
+        {
+          "id": "D",
+          "name": "留紋板",
+          "pos": 5,
+          "facing": "R",
+          "material": "木"
+        },
+        {
+          "id": "E",
+          "name": "試片",
+          "pos": 3,
+          "facing": "U",
+          "material": "銅"
+        }
+      ],
+      "occluded": [
+        "B"
+      ]
+    },
+    "actions": [
+      {
+        "type": "mark",
+        "id": "A",
+        "attr": "facing"
+      },
+      {
+        "type": "mark",
+        "id": "C",
+        "attr": "pos"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "change": "mirrored observable positions and directions"
+  },
+  {
+    "module": "batch3-c",
+    "key": "C58-2:19",
+    "versionId": "C58-2",
+    "academyId": "19",
+    "config": {
+      "mode": "track",
+      "label": "空窗崖・相擦怪椅",
+      "skin": "ghost",
+      "object": "怪椅",
+      "duration": 4700,
+      "intro": "只追蹤已曝光的兩張怪椅在展場有限錯位移動，沒有把傳聞當歷史真相。",
+      "tracks": [
+        {
+          "id": "甲",
+          "layer": 1,
+          "end": 0,
+          "path": [
+            [
+              45,
+              198
+            ],
+            [
+              122,
+              167
+            ],
+            [
+              198,
+              134
+            ],
+            [
+              270,
+              97
+            ],
+            [
+              355,
+              65
+            ]
+          ]
+        },
+        {
+          "id": "乙",
+          "layer": 0,
+          "end": 1,
+          "path": [
+            [
+              45,
+              65
+            ],
+            [
+              122,
+              99
+            ],
+            [
+              198,
+              134
+            ],
+            [
+              270,
+              170
+            ],
+            [
+              355,
+              198
+            ]
+          ]
+        }
+      ]
+    },
+    "actions": [
+      {
+        "type": "seek",
+        "head": 1
+      },
+      {
+        "type": "assign",
+        "role": 0,
+        "object": 0
+      },
+      {
+        "type": "assign",
+        "role": 1,
+        "object": 1
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "change": "mirrored paths and reversed terminal positions"
+  },
+  {
+    "module": "batch3-c",
+    "key": "C70-1:28",
+    "versionId": "C70-1",
+    "academyId": "28",
+    "config": {
+      "mode": "proof",
+      "label": "百代岸・席案足樣互證",
+      "skin": "stone",
+      "intro": "只比對已曝光的足樣與案上印牌，不宣稱還原完整過往史實。",
+      "people": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "objects": [
+        "浪印",
+        "土印",
+        "帆印"
+      ],
+      "marks": [
+        "≋",
+        "◈",
+        "✤"
+      ],
+      "proofs": [
+        {
+          "role": 0,
+          "object": 1,
+          "equal": false
+        },
+        {
+          "role": 1,
+          "object": 2,
+          "equal": true
+        },
+        {
+          "role": 2,
+          "object": 0,
+          "equal": false
+        }
+      ]
+    },
+    "actions": [
+      {
+        "type": "assign",
+        "role": 0,
+        "object": 0
+      },
+      {
+        "type": "assign",
+        "role": 1,
+        "object": 2
+      },
+      {
+        "type": "assign",
+        "role": 2,
+        "object": 1
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "change": "different proof object bindings"
+  },
+  {
+    "module": "batch3-c",
+    "key": "C70-2:15",
+    "versionId": "C70-2",
+    "academyId": "15",
+    "config": {
+      "mode": "testimony",
+      "label": "六十窗塔・三句留認",
+      "skin": "memory",
+      "intro": "對照劇場內三位留認者的具體圖牌；不將認知記錄當成真實完整歷史。",
+      "people": [
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "objects": [
+        "鐘印",
+        "葉印",
+        "星印"
+      ],
+      "marks": [
+        "♧",
+        "❧",
+        "✦"
+      ],
+      "proofs": [],
+      "statements": [
+        {
+          "role": 0,
+          "object": 0,
+          "equal": true
+        },
+        {
+          "role": 1,
+          "object": 0,
+          "equal": false
+        },
+        {
+          "role": 2,
+          "object": 1,
+          "equal": true
+        }
+      ],
+      "trueCount": 2
+    },
+    "actions": [
+      {
+        "type": "assign",
+        "role": 0,
+        "object": 0
+      },
+      {
+        "type": "assign",
+        "role": 1,
+        "object": 1
+      },
+      {
+        "type": "assign",
+        "role": 2,
+        "object": 2
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "change": "different proof object bindings"
+  },
+  {
+    "module": "batch4a-a",
+    "key": "C04-1:37",
+    "versionId": "C04-1",
+    "academyId": "37",
+    "config": {
+      "label": "兩間店之間的長廊",
+      "look": "sport",
+      "nodes": [
+        {
+          "id": "A",
+          "x": 10,
+          "y": 23,
+          "label": "A"
+        },
+        {
+          "id": "B",
+          "x": 31,
+          "y": 43,
+          "label": "B"
+        },
+        {
+          "id": "C",
+          "x": 10,
+          "y": 70,
+          "label": "C"
+        },
+        {
+          "id": "D",
+          "x": 43,
+          "y": 30,
+          "label": "D"
+        },
+        {
+          "id": "E",
+          "x": 56,
+          "y": 55,
+          "label": "E"
+        },
+        {
+          "id": "G",
+          "x": 68,
+          "y": 43,
+          "label": "G"
+        },
+        {
+          "id": "H",
+          "x": 90,
+          "y": 23,
+          "label": "H"
+        },
+        {
+          "id": "I",
+          "x": 90,
+          "y": 70,
+          "label": "I"
+        }
+      ],
+      "edges": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "curve": null,
+          "label": "AB",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "curve": null,
+          "label": "BC",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "CA",
+          "a": "C",
+          "b": "A",
+          "curve": null,
+          "label": "CA",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "curve": null,
+          "label": "BD",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "DE",
+          "a": "D",
+          "b": "E",
+          "curve": null,
+          "label": "DE",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "EG",
+          "a": "E",
+          "b": "G",
+          "curve": null,
+          "label": "EG",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "GH",
+          "a": "G",
+          "b": "H",
+          "curve": null,
+          "label": "GH",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "HI",
+          "a": "H",
+          "b": "I",
+          "curve": null,
+          "label": "HI",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "IG",
+          "a": "I",
+          "b": "G",
+          "curve": null,
+          "label": "IG",
+          "at": null,
+          "bridge": false
+        }
+      ],
+      "start": "G",
+      "end": "B",
+      "caption": "巡過商店兩圈及其間長廊。每條小路只准走一次。",
+      "key": "C04-1:37",
+      "gameId": "C04"
+    },
+    "actions": [
+      {
+        "type": "edge",
+        "id": "GH"
+      },
+      {
+        "type": "edge",
+        "id": "HI"
+      },
+      {
+        "type": "edge",
+        "id": "IG"
+      },
+      {
+        "type": "edge",
+        "id": "EG"
+      },
+      {
+        "type": "edge",
+        "id": "DE"
+      },
+      {
+        "type": "edge",
+        "id": "BD"
+      },
+      {
+        "type": "edge",
+        "id": "AB"
+      },
+      {
+        "type": "edge",
+        "id": "CA"
+      },
+      {
+        "type": "edge",
+        "id": "BC"
+      }
+    ],
+    "change": "reversed actual required traversal terminals"
+  },
+  {
+    "module": "batch4a-a",
+    "key": "C04-2:15",
+    "versionId": "C04-2",
+    "academyId": "15",
+    "config": {
+      "label": "六個窗角一條手",
+      "look": "memory",
+      "nodes": [
+        {
+          "id": "A",
+          "x": 10,
+          "y": 43,
+          "label": "A"
+        },
+        {
+          "id": "B",
+          "x": 36,
+          "y": 14,
+          "label": "B"
+        },
+        {
+          "id": "C",
+          "x": 36,
+          "y": 72,
+          "label": "C"
+        },
+        {
+          "id": "D",
+          "x": 64,
+          "y": 14,
+          "label": "D"
+        },
+        {
+          "id": "E",
+          "x": 64,
+          "y": 72,
+          "label": "E"
+        },
+        {
+          "id": "F",
+          "x": 90,
+          "y": 43,
+          "label": "F"
+        }
+      ],
+      "edges": [
+        {
+          "id": "AB",
+          "a": "A",
+          "b": "B",
+          "curve": null,
+          "label": "AB",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "BC",
+          "a": "B",
+          "b": "C",
+          "curve": null,
+          "label": "BC",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "CA",
+          "a": "C",
+          "b": "A",
+          "curve": null,
+          "label": "CA",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "DE",
+          "a": "D",
+          "b": "E",
+          "curve": null,
+          "label": "DE",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "EF",
+          "a": "E",
+          "b": "F",
+          "curve": null,
+          "label": "EF",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "FD",
+          "a": "F",
+          "b": "D",
+          "curve": null,
+          "label": "FD",
+          "at": null,
+          "bridge": false
+        },
+        {
+          "id": "CD",
+          "a": "C",
+          "b": "D",
+          "curve": null,
+          "label": "CD",
+          "at": [
+            42,
+            56
+          ],
+          "bridge": true
+        },
+        {
+          "id": "BE",
+          "a": "B",
+          "b": "E",
+          "curve": null,
+          "label": "BE",
+          "at": [
+            42,
+            29
+          ],
+          "bridge": false
+        },
+        {
+          "id": "BD",
+          "a": "B",
+          "b": "D",
+          "curve": null,
+          "label": "BD",
+          "at": null,
+          "bridge": false
+        }
+      ],
+      "start": "E",
+      "end": "C",
+      "caption": "從窗框C出發至E，兩道斜線相交處沒有停靠點，不能在那裡轉向。",
+      "key": "C04-2:15",
+      "gameId": "C04"
+    },
+    "actions": [
+      {
+        "type": "edge",
+        "id": "DE"
+      },
+      {
+        "type": "edge",
+        "id": "FD"
+      },
+      {
+        "type": "edge",
+        "id": "EF"
+      },
+      {
+        "type": "edge",
+        "id": "BE"
+      },
+      {
+        "type": "edge",
+        "id": "AB"
+      },
+      {
+        "type": "edge",
+        "id": "CA"
+      },
+      {
+        "type": "edge",
+        "id": "BC"
+      },
+      {
+        "type": "edge",
+        "id": "BD"
+      },
+      {
+        "type": "edge",
+        "id": "CD"
+      }
+    ],
+    "change": "reversed actual required traversal terminals"
+  },
+  {
+    "module": "batch4a-a",
+    "key": "C11-1:14",
+    "versionId": "C11-1",
+    "academyId": "14",
+    "config": {
+      "rows": 5,
+      "cols": 5,
+      "label": "三道夢色繞滿空帆",
+      "look": "dream",
+      "bridges": [],
+      "pairs": [
+        {
+          "id": "A",
+          "a": 4,
+          "b": 7,
+          "name": "晨光"
+        },
+        {
+          "id": "B",
+          "a": 8,
+          "b": 10,
+          "name": "幻羽"
+        },
+        {
+          "id": "C",
+          "a": 15,
+          "b": 20,
+          "name": "星帆"
+        }
+      ],
+      "walls": [],
+      "key": "C11-1:14",
+      "gameId": "C11"
+    },
+    "actions": [
+      {
+        "type": "cell",
+        "index": 4,
+        "select": true
+      },
+      {
+        "type": "cell",
+        "index": 3
+      },
+      {
+        "type": "cell",
+        "index": 2
+      },
+      {
+        "type": "cell",
+        "index": 1
+      },
+      {
+        "type": "cell",
+        "index": 0
+      },
+      {
+        "type": "cell",
+        "index": 5
+      },
+      {
+        "type": "cell",
+        "index": 6
+      },
+      {
+        "type": "cell",
+        "index": 7
+      },
+      {
+        "type": "cell",
+        "index": 8,
+        "select": true
+      },
+      {
+        "type": "cell",
+        "index": 9
+      },
+      {
+        "type": "cell",
+        "index": 14
+      },
+      {
+        "type": "cell",
+        "index": 13
+      },
+      {
+        "type": "cell",
+        "index": 12
+      },
+      {
+        "type": "cell",
+        "index": 11
+      },
+      {
+        "type": "cell",
+        "index": 10
+      },
+      {
+        "type": "cell",
+        "index": 15,
+        "select": true
+      },
+      {
+        "type": "cell",
+        "index": 16
+      },
+      {
+        "type": "cell",
+        "index": 17
+      },
+      {
+        "type": "cell",
+        "index": 18
+      },
+      {
+        "type": "cell",
+        "index": 19
+      },
+      {
+        "type": "cell",
+        "index": 24
+      },
+      {
+        "type": "cell",
+        "index": 23
+      },
+      {
+        "type": "cell",
+        "index": 22
+      },
+      {
+        "type": "cell",
+        "index": 21
+      },
+      {
+        "type": "cell",
+        "index": 20
+      }
+    ],
+    "change": "mirrored pair endpoints and crossing locations"
+  },
+  {
+    "module": "batch4a-a",
+    "key": "C11-2:31",
+    "versionId": "C11-2",
+    "academyId": "31",
+    "config": {
+      "rows": 5,
+      "cols": 5,
+      "label": "先支後補橋的貨運路",
+      "look": "market",
+      "bridges": [
+        12
+      ],
+      "pairs": [
+        {
+          "id": "A",
+          "a": 13,
+          "b": 10,
+          "name": "木箱"
+        },
+        {
+          "id": "B",
+          "a": 2,
+          "b": 22,
+          "name": "布卷"
+        },
+        {
+          "id": "C",
+          "a": 8,
+          "b": 24,
+          "name": "藥材"
+        },
+        {
+          "id": "D",
+          "a": 1,
+          "b": 6,
+          "name": "石片"
+        },
+        {
+          "id": "E",
+          "a": 16,
+          "b": 21,
+          "name": "茶葉"
+        }
+      ],
+      "walls": [],
+      "key": "C11-2:31",
+      "gameId": "C11"
+    },
+    "actions": [
+      {
+        "type": "cell",
+        "index": 13,
+        "select": true
+      },
+      {
+        "type": "cell",
+        "index": 12
+      },
+      {
+        "type": "cell",
+        "index": 11
+      },
+      {
+        "type": "cell",
+        "index": 10
+      },
+      {
+        "type": "cell",
+        "index": 2,
+        "select": true
+      },
+      {
+        "type": "cell",
+        "index": 7
+      },
+      {
+        "type": "cell",
+        "index": 12
+      },
+      {
+        "type": "cell",
+        "index": 17
+      },
+      {
+        "type": "cell",
+        "index": 22
+      },
+      {
+        "type": "cell",
+        "index": 8,
+        "select": true
+      },
+      {
+        "type": "cell",
+        "index": 3
+      },
+      {
+        "type": "cell",
+        "index": 4
+      },
+      {
+        "type": "cell",
+        "index": 9
+      },
+      {
+        "type": "cell",
+        "index": 14
+      },
+      {
+        "type": "cell",
+        "index": 19
+      },
+      {
+        "type": "cell",
+        "index": 18
+      },
+      {
+        "type": "cell",
+        "index": 23
+      },
+      {
+        "type": "cell",
+        "index": 24
+      },
+      {
+        "type": "cell",
+        "index": 1,
+        "select": true
+      },
+      {
+        "type": "cell",
+        "index": 0
+      },
+      {
+        "type": "cell",
+        "index": 5
+      },
+      {
+        "type": "cell",
+        "index": 6
+      },
+      {
+        "type": "cell",
+        "index": 16,
+        "select": true
+      },
+      {
+        "type": "cell",
+        "index": 15
+      },
+      {
+        "type": "cell",
+        "index": 20
+      },
+      {
+        "type": "cell",
+        "index": 21
+      }
+    ],
+    "change": "mirrored pair endpoints and crossing locations"
+  },
+  {
+    "module": "batch4a-c",
+    "key": "C22-1:37",
+    "versionId": "C22-1",
+    "academyId": "37",
+    "config": {
+      "mode": "rounds",
+      "label": "雙入口的整聯茶杯",
+      "skin": "sport",
+      "object": "托盤",
+      "lanes": [
+        "乾入口",
+        "濕入口"
+      ],
+      "intro": "競技茶杯運送：整聯托盤不可拆，乾濕入口分別有指定相容件。每輪依公開需求分配，不改正式競賽。",
+      "rounds": [
+        {
+          "cap": [
+            1,
+            3
+          ],
+          "items": [
+            {
+              "id": "梁",
+              "size": 2,
+              "accept": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": "乾小",
+              "size": 1,
+              "accept": [
+                0
+              ]
+            },
+            {
+              "id": "濕小",
+              "size": 1,
+              "accept": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cap": [
+            3,
+            1
+          ],
+          "items": [
+            {
+              "id": "梁",
+              "size": 2,
+              "accept": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": "乾小",
+              "size": 1,
+              "accept": [
+                0
+              ]
+            },
+            {
+              "id": "濕小",
+              "size": 1,
+              "accept": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cap": [
+            6,
+            6
+          ],
+          "items": [
+            {
+              "id": "乾梁",
+              "size": 2,
+              "accept": [
+                0
+              ]
+            },
+            {
+              "id": "濕梁",
+              "size": 2,
+              "accept": [
+                1
+              ]
+            },
+            {
+              "id": "四聯",
+              "size": 4,
+              "accept": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": "三聯",
+              "size": 3,
+              "accept": [
+                0,
+                1
+              ]
+            },
+            {
+              "id": "單甲",
+              "size": 1,
+              "accept": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "actions": [
+      {
+        "type": "select",
+        "id": "梁"
+      },
+      {
+        "type": "allocate",
+        "side": 1
+      },
+      {
+        "type": "select",
+        "id": "乾小"
+      },
+      {
+        "type": "allocate",
+        "side": 0
+      },
+      {
+        "type": "select",
+        "id": "濕小"
+      },
+      {
+        "type": "allocate",
+        "side": 1
+      },
+      {
+        "type": "next"
+      },
+      {
+        "type": "select",
+        "id": "梁"
+      },
+      {
+        "type": "allocate",
+        "side": 0
+      },
+      {
+        "type": "select",
+        "id": "乾小"
+      },
+      {
+        "type": "allocate",
+        "side": 0
+      },
+      {
+        "type": "select",
+        "id": "濕小"
+      },
+      {
+        "type": "allocate",
+        "side": 1
+      },
+      {
+        "type": "next"
+      },
+      {
+        "type": "select",
+        "id": "乾梁"
+      },
+      {
+        "type": "allocate",
+        "side": 0
+      },
+      {
+        "type": "select",
+        "id": "濕梁"
+      },
+      {
+        "type": "allocate",
+        "side": 1
+      },
+      {
+        "type": "select",
+        "id": "四聯"
+      },
+      {
+        "type": "allocate",
+        "side": 0
+      },
+      {
+        "type": "select",
+        "id": "三聯"
+      },
+      {
+        "type": "allocate",
+        "side": 1
+      },
+      {
+        "type": "select",
+        "id": "單甲"
+      },
+      {
+        "type": "allocate",
+        "side": 1
+      }
+    ],
+    "change": "round-specific capacity/item requirements reorder"
+  },
+  {
+    "module": "batch4a-c",
+    "key": "C22-3:05",
+    "versionId": "C22-3",
+    "academyId": "05",
+    "config": {
+      "mode": "flow",
+      "label": "紅砂淺槽・三路分流",
+      "skin": "sand",
+      "object": "砂粒",
+      "intro": "上游紅砂只有12粒。兩層可轉分流板及共享槽讓砂粒逐拍前進，滿盤時砂留在原槽，不操控真地脈。",
+      "source": [
+        {
+          "id": "砂1",
+          "type": "紅"
+        },
+        {
+          "id": "砂2",
+          "type": "紅"
+        },
+        {
+          "id": "砂3",
+          "type": "紅"
+        },
+        {
+          "id": "砂4",
+          "type": "紅"
+        },
+        {
+          "id": "砂5",
+          "type": "紅"
+        },
+        {
+          "id": "砂6",
+          "type": "紅"
+        },
+        {
+          "id": "砂7",
+          "type": "紅"
+        },
+        {
+          "id": "砂8",
+          "type": "紅"
+        },
+        {
+          "id": "砂9",
+          "type": "紅"
+        },
+        {
+          "id": "砂10",
+          "type": "紅"
+        },
+        {
+          "id": "砂11",
+          "type": "紅"
+        },
+        {
+          "id": "砂12",
+          "type": "紅"
+        }
+      ],
+      "bufferCap": [
+        1,
+        3
+      ],
+      "sinks": [
+        {
+          "name": "左砂盤",
+          "capacity": 3,
+          "accept": [
+            "紅"
+          ]
+        },
+        {
+          "name": "中砂盤",
+          "capacity": 4,
+          "accept": [
+            "紅"
+          ]
+        },
+        {
+          "name": "右砂盤",
+          "capacity": 4,
+          "accept": [
+            "紅"
+          ]
+        }
+      ],
+      "remain": 1
+    },
+    "actions": [
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "feed"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "gate",
+        "gate": "A",
+        "value": "B"
+      },
+      {
+        "type": "gate",
+        "gate": "B",
+        "value": "Y"
+      },
+      {
+        "type": "feed"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "feed"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "gate",
+        "gate": "B",
+        "value": "Z"
+      },
+      {
+        "type": "feed"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "feed"
+      },
+      {
+        "type": "pulse"
+      },
+      {
+        "type": "pulse"
+      }
+    ],
+    "change": "different actual buffer constraints"
+  },
+  {
+    "module": "batch4b-a",
+    "key": "C53-2:27",
+    "versionId": "C53-2",
+    "academyId": "27",
+    "config": {
+      "label": "有縫城・榫件交換",
+      "items": {
+        "r": "紅榫",
+        "b": "藍線",
+        "g": "金扣",
+        "s": "星飾"
+      },
+      "cash": 0,
+      "bag": {
+        "r": 2,
+        "b": 1
+      },
+      "goal": {
+        "s": 1,
+        "r": 1,
+        "g": 2
+      },
+      "minCash": 0,
+      "offers": [
+        {
+          "id": "A",
+          "name": "金工桌",
+          "give": {
+            "g": 3
+          },
+          "take": {
+            "r": 1
+          },
+          "prices": []
+        },
+        {
+          "id": "B",
+          "name": "星飾工坊",
+          "give": {
+            "s": 1
+          },
+          "take": {
+            "g": 1,
+            "b": 1
+          },
+          "prices": []
+        },
+        {
+          "id": "C",
+          "name": "舊物匠",
+          "give": {
+            "s": 1
+          },
+          "take": {
+            "r": 2
+          },
+          "prices": []
+        }
+      ],
+      "key": "C53-2:27",
+      "gameId": "C53"
+    },
+    "actions": [
+      {
+        "type": "trade",
+        "id": "A"
+      },
+      {
+        "type": "trade",
+        "id": "B"
+      }
+    ],
+    "change": "different exchange quantity and required reserve"
+  },
+  {
+    "module": "batch4b-a",
+    "key": "C62-1:30",
+    "versionId": "C62-1",
+    "academyId": "30",
+    "config": {
+      "label": "萬線城・公共用地會議",
+      "cards": [
+        {
+          "id": "L",
+          "name": "安全界線",
+          "cost": 1
+        },
+        {
+          "id": "B",
+          "name": "通行橋",
+          "cost": 1
+        },
+        {
+          "id": "D",
+          "name": "市集攤位",
+          "cost": 1
+        },
+        {
+          "id": "G",
+          "name": "隔音綠帶",
+          "cost": 1
+        },
+        {
+          "id": "W",
+          "name": "夜間照明",
+          "cost": 1
+        }
+      ],
+      "budget": 3,
+      "maxExtra": 2,
+      "rounds": [
+        {
+          "required": "L",
+          "threshold": 6,
+          "people": [
+            {
+              "weight": 3,
+              "name": "通行代表",
+              "text": "安全界線＋通行橋",
+              "all": [
+                "L",
+                "B"
+              ],
+              "any": [],
+              "not": [],
+              "veto": []
+            },
+            {
+              "weight": 3,
+              "name": "市集代表",
+              "text": "安全界線＋市集攤位＋夜間照明；不要通行橋",
+              "all": [
+                "L",
+                "D",
+                "W"
+              ],
+              "any": [],
+              "not": [
+                "B"
+              ],
+              "veto": []
+            },
+            {
+              "weight": 2,
+              "name": "安寧代表",
+              "text": "安全界線＋隔音綠帶；不要市集攤位",
+              "all": [
+                "L",
+                "G"
+              ],
+              "any": [],
+              "not": [
+                "D"
+              ],
+              "veto": []
+            },
+            {
+              "weight": 1,
+              "name": "街坊代表",
+              "text": "安全界線＋通行橋或夜間照明",
+              "all": [
+                "L"
+              ],
+              "any": [
+                "B",
+                "W"
+              ],
+              "not": [],
+              "veto": []
+            },
+            {
+              "weight": 2,
+              "name": "守夜代表",
+              "text": "安全界線＋隔音綠帶；夜間照明若無綠帶則不支持",
+              "all": [
+                "L",
+                "G"
+              ],
+              "any": [],
+              "not": [],
+              "veto": []
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        [
+          "B",
+          "D"
+        ]
+      ],
+      "key": "C62-1:30",
+      "gameId": "C62"
+    },
+    "actions": [
+      {
+        "type": "toggle",
+        "id": "L"
+      },
+      {
+        "type": "toggle",
+        "id": "B"
+      },
+      {
+        "type": "toggle",
+        "id": "G"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "change": "changed voter weight and required majority"
+  },
+  {
+    "module": "batch4b-a",
+    "key": "C62-2:35",
+    "versionId": "C62-2",
+    "academyId": "35",
+    "config": {
+      "label": "下場城・劇團兩輪會議",
+      "cards": [
+        {
+          "id": "L",
+          "name": "修舞台",
+          "cost": 1
+        },
+        {
+          "id": "P",
+          "name": "排演出場",
+          "cost": 1
+        },
+        {
+          "id": "O",
+          "name": "亮燈",
+          "cost": 1
+        },
+        {
+          "id": "B",
+          "name": "隔音帷幕",
+          "cost": 1
+        }
+      ],
+      "budget": 4,
+      "maxExtra": 2,
+      "rounds": [
+        {
+          "required": "L",
+          "threshold": 4,
+          "people": [
+            {
+              "weight": 3,
+              "name": "舞台代表",
+              "text": "修舞台＋亮燈或隔音帷幕",
+              "all": [
+                "L"
+              ],
+              "any": [
+                "O",
+                "B"
+              ],
+              "not": [],
+              "veto": []
+            },
+            {
+              "weight": 1,
+              "name": "場務代表",
+              "text": "修舞台",
+              "all": [
+                "L"
+              ],
+              "any": [],
+              "not": [],
+              "veto": []
+            },
+            {
+              "weight": 1,
+              "name": "排演代表",
+              "text": "排演出場；不要亮燈",
+              "all": [
+                "P"
+              ],
+              "any": [],
+              "not": [
+                "O"
+              ],
+              "veto": []
+            }
+          ]
+        },
+        {
+          "required": "P",
+          "threshold": 3,
+          "people": [
+            {
+              "weight": 2,
+              "name": "舞台代表",
+              "text": "排演出場＋隔音帷幕",
+              "all": [
+                "P",
+                "B"
+              ],
+              "any": [],
+              "not": [],
+              "veto": []
+            },
+            {
+              "weight": 1,
+              "name": "場務代表",
+              "text": "排演出場＋已修舞台",
+              "all": [
+                "P",
+                "L"
+              ],
+              "any": [],
+              "not": [],
+              "veto": []
+            },
+            {
+              "weight": 1,
+              "name": "排演代表",
+              "text": "排演出場；不要亮燈",
+              "all": [
+                "P"
+              ],
+              "any": [],
+              "not": [
+                "O"
+              ],
+              "veto": []
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        [
+          "O",
+          "B"
+        ]
+      ],
+      "key": "C62-2:35",
+      "gameId": "C62"
+    },
+    "actions": [
+      {
+        "type": "toggle",
+        "id": "L"
+      },
+      {
+        "type": "toggle",
+        "id": "B"
+      },
+      {
+        "type": "submit"
+      },
+      {
+        "type": "toggle",
+        "id": "P"
+      },
+      {
+        "type": "submit"
+      }
+    ],
+    "change": "changed voter weight and required majority"
+  },
+  {
+    "module": "batch4b-b",
+    "key": "C55-1:01",
+    "versionId": "C55-1",
+    "academyId": "01",
+    "config": {
+      "own": [
+        "R4",
+        "R1",
+        "B2"
+      ],
+      "enemy": [
+        "R2",
+        "B3",
+        "B1"
+      ],
+      "trump": null,
+      "goal": 3,
+      "label": "數學學院｜三墩公開牌",
+      "context": "棋桌上的三墩小牌局，牌全公開、不下注。按照跟色及下一墩先手規則拿下全部3墩。",
+      "style": "math"
+    },
+    "actions": [
+      {
+        "type": "card",
+        "card": "R4"
+      },
+      {
+        "type": "card",
+        "card": "B2"
+      },
+      {
+        "type": "card",
+        "card": "R1"
+      }
+    ],
+    "change": "different actual dealt card and trick rank"
+  },
+  {
+    "module": "batch4b-b",
+    "key": "C55-2:01",
+    "versionId": "C55-2",
+    "academyId": "01",
+    "config": {
+      "own": [
+        "R4",
+        "R2",
+        "G1"
+      ],
+      "enemy": [
+        "B1",
+        "R3",
+        "B3"
+      ],
+      "trump": "G",
+      "goal": 2,
+      "label": "數學學院｜金牌先手",
+      "context": "金色是公開王牌；仍須優先跟花色。想想無法跟色時怎麼爭回下一墩先手。",
+      "style": "math"
+    },
+    "actions": [
+      {
+        "type": "card",
+        "card": "R4"
+      },
+      {
+        "type": "card",
+        "card": "G1"
+      },
+      {
+        "type": "card",
+        "card": "R2"
+      }
+    ],
+    "change": "different actual dealt card and trick rank"
+  },
+  {
+    "module": "batch4b-c",
+    "key": "C61-1:23",
+    "versionId": "C61-1",
+    "academyId": "23",
+    "config": {
+      "mode": "preset",
+      "label": "真城牆工位・交錯護欄試驗",
+      "skin": "stone",
+      "object": "測試球",
+      "intro": "小型城牆模型用測試球檢查護欄；薄屋白不是承撞材料，兩個靶板受四條交錯路線測試；普通及加厚護欄只可安在公開護位。",
+      "nodes": [
+        {
+          "id": "A",
+          "label": "甲入口",
+          "x": 72,
+          "y": 45,
+          "goal": false
+        },
+        {
+          "id": "B",
+          "label": "乙入口",
+          "x": 72,
+          "y": 115,
+          "goal": false
+        },
+        {
+          "id": "C",
+          "label": "丙入口",
+          "x": 72,
+          "y": 185,
+          "goal": false
+        },
+        {
+          "id": "D",
+          "label": "丁入口",
+          "x": 72,
+          "y": 255,
+          "goal": false
+        },
+        {
+          "id": "X",
+          "label": "交會槽",
+          "x": 225,
+          "y": 115,
+          "goal": false
+        },
+        {
+          "id": "Y",
+          "label": "下層護位",
+          "x": 225,
+          "y": 255,
+          "goal": false
+        },
+        {
+          "id": "G",
+          "label": "共用護位",
+          "x": 387,
+          "y": 115,
+          "goal": false
+        },
+        {
+          "id": "H",
+          "label": "後側護位",
+          "x": 387,
+          "y": 255,
+          "goal": false
+        },
+        {
+          "id": "T",
+          "label": "展品靶",
+          "x": 535,
+          "y": 85,
+          "goal": true
+        },
+        {
+          "id": "U",
+          "label": "側展品靶",
+          "x": 535,
+          "y": 255,
+          "goal": true
+        }
+      ],
+      "waves": [
+        [
+          {
+            "id": "甲",
+            "path": [
+              "A",
+              "X",
+              "G",
+              "U"
+            ]
+          },
+          {
+            "id": "乙",
+            "path": [
+              "B",
+              "X",
+              "G",
+              "T"
+            ]
+          },
+          {
+            "id": "丙",
+            "path": [
+              "C",
+              "X",
+              "H",
+              "U"
+            ]
+          },
+          {
+            "id": "丁",
+            "path": [
+              "D",
+              "Y",
+              "G",
+              "U"
+            ]
+          }
+        ]
+      ],
+      "budget": 4,
+      "types": {
+        "normal": {
+          "name": "普通護欄",
+          "cost": 1,
+          "hp": 1,
+          "allowed": [
+            "X",
+            "Y",
+            "G",
+            "H"
+          ]
+        },
+        "strong": {
+          "name": "加厚護欄",
+          "cost": 2,
+          "hp": 2,
+          "allowed": [
+            "X",
+            "G"
+          ]
+        }
+      },
+      "initial": {}
+    },
+    "actions": [
+      {
+        "type": "tool",
+        "tool": "strong"
+      },
+      {
+        "type": "place",
+        "node": "X"
+      },
+      {
+        "type": "tool",
+        "tool": "normal"
+      },
+      {
+        "type": "place",
+        "node": "H"
+      },
+      {
+        "type": "place",
+        "node": "Y"
+      },
+      {
+        "type": "launch"
+      },
+      {
+        "type": "resolve"
+      }
+    ],
+    "change": "different actual wave target"
+  },
+  {
+    "module": "batch4b-c",
+    "key": "C61-2:22",
+    "versionId": "C61-2",
+    "academyId": "22",
+    "config": {
+      "mode": "charge",
+      "label": "刻邊苞石・屏蔽模型",
+      "skin": "magic",
+      "object": "試光球",
+      "intro": "魔法學院的普通屏蔽模型用兩枚預置試光球；器座只允許有限動力，留有主尾空位，沒有實際攻擊或改動正式戰鬥。",
+      "nodes": [
+        {
+          "id": "X",
+          "label": "前護位",
+          "x": 155,
+          "y": 135,
+          "goal": false
+        },
+        {
+          "id": "G",
+          "label": "後護位",
+          "x": 340,
+          "y": 135,
+          "goal": false
+        },
+        {
+          "id": "T",
+          "label": "展品靶",
+          "x": 535,
+          "y": 135,
+          "goal": true
+        }
+      ],
+      "waves": [
+        [
+          {
+            "id": "甲",
+            "path": [
+              "X",
+              "G",
+              "T"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "乙",
+            "path": [
+              "X",
+              "G",
+              "T"
+            ]
+          }
+        ]
+      ],
+      "budget": 1,
+      "types": {
+        "normal": {
+          "name": "屏障",
+          "cost": 1,
+          "hp": 1,
+          "allowed": [
+            "X",
+            "G"
+          ]
+        }
+      },
+      "initial": {
+        "G": {
+          "type": "normal",
+          "hp": 1,
+          "cap": 1,
+          "cost": 0
+        }
+      }
+    },
+    "actions": [
+      {
+        "type": "skip"
+      },
+      {
+        "type": "launch"
+      },
+      {
+        "type": "resolve"
+      },
+      {
+        "type": "tool",
+        "tool": "charge"
+      },
+      {
+        "type": "place",
+        "node": "G"
+      },
+      {
+        "type": "launch"
+      },
+      {
+        "type": "resolve"
+      }
+    ],
+    "change": "initial shield moved to legal rear station"
+  }
+]

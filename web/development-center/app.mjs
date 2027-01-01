@@ -95,13 +95,14 @@ const extendedRoutes={
   panorama:{id:'panorama-workshop',title:'故事環景試玩',load:()=>import('./panorama-workshop.mjs').then(m=>m.createPanoramaWorkshop)},
   study:{id:'study-workshop',title:'研習系統試玩',load:()=>import('../../src/study/workshop.mjs').then(m=>m.createStudyWorkshop)},
   exploration:{id:'exploration-workshop',title:'探索世界試玩',load:()=>import('../../src/exploration/workshop.mjs').then(m=>m.createExplorationWorkshop)},
-  'visual-prototype':{id:'visual-prototype-workshop',title:'視覺原型試玩',load:()=>import('./visual-prototype.mjs').then(m=>m.createVisualPrototype)},
+  progression:{id:'progression-workshop',title:'養成與任務整合試玩',load:()=>import('../../src/exploration/workshop.mjs').then(m=>m.createFormalTaskWorkshop)},
+  'visual-prototype':{id:'visual-prototype-workshop',title:'視覺改善比較',load:()=>import('./visual-prototype.mjs').then(m=>m.createVisualPrototype)},
   locations:{id:'ab01-location-workshop',title:'學院定位點檢視',load:()=>import('./ab01-a.mjs').then(m=>m.createAb01A)},
   city:{id:'main-city-workshop',title:'地圖試玩',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
 };
 let extension=null,extensionRoute='',extensionToken=0,studyCleanup=Promise.resolve(),navigationToken=0;
 function stopExtension(){
-  extensionToken++;if(extension){const needsCleanup=extensionRoute==='study'||extensionRoute==='exploration'||extensionRoute==='visual-prototype',cleanup=extension.dispose();extension=null;if(needsCleanup)studyCleanup=Promise.resolve(cleanup).catch(e=>console.error(e));}
+  extensionToken++;if(extension){const needsCleanup=extensionRoute==='study'||extensionRoute==='exploration'||extensionRoute==='progression'||extensionRoute==='visual-prototype',cleanup=extension.dispose();extension=null;if(needsCleanup)studyCleanup=Promise.resolve(cleanup).catch(e=>console.error(e));}
   if(extensionRoute)$(extendedRoutes[extensionRoute].id).replaceChildren();
   extensionRoute='';
 }
@@ -122,18 +123,19 @@ async function loadExtension(view){
 async function navigate(){
   const nav=++navigationToken;
   let route=location.hash.replace(/^#/,'');
-  if(extensionRoute==='exploration'&&route!=='exploration'&&extension?.canLeave?.()===false){extension?.onLeaveBlocked?.();history.replaceState(null,'','#exploration');return;}
+  if(['exploration','progression'].includes(extensionRoute)&&route!==extensionRoute&&extension?.canLeave?.()===false){extension?.onLeaveBlocked?.();history.replaceState(null,'','#'+extensionRoute);return;}
   // The isolated pending batch cannot be bypassed by changing routes or reloading.
   const legacyStudyPending=!!readStudy(localStorage).pending;
   if(legacyStudyPending&&route!=='study'){history.replaceState(null,'','#study');route='study';}
   // A recovered AB-02 isolated activity uses the same committed state authority.
   // Reading for the route guard never creates a formal save or starts an activity.
-  if(!legacyStudyPending&&route!=='exploration'&&extensionRoute!=='exploration'){
+  if(!legacyStudyPending&&(!['exploration','progression'].includes(extensionRoute)||route!==extensionRoute)){
     try{
-      const {needsExplorationRecovery}=await import('../../src/player-state/repository.mjs');
-      const recover=await needsExplorationRecovery();
+      const {needsExplorationRecovery,needsCDVRecovery}=await import('../../src/player-state/repository.mjs');
+      const [ab,cdv]=await Promise.all([needsExplorationRecovery(),needsCDVRecovery()]);
+      const recover=route==='progression'&&cdv?'progression':route==='exploration'&&ab?'exploration':ab?'exploration':cdv?'progression':null;
       if(nav!==navigationToken)return;
-      if(recover){history.replaceState(null,'','#exploration');route='exploration';}
+      if(recover&&route!==recover){history.replaceState(null,'','#'+recover);route=recover;}
     }catch(error){console.warn('探索試玩存檔檢查無法完成',error);if(nav!==navigationToken)return;}
   }
   const views=['home','audio','battle',...Object.keys(extendedRoutes)];
@@ -168,6 +170,7 @@ window.WandaoDevelopmentCenter={
   getInteraction:()=>state.view==='interaction'?(extension?.getState?.()||null):null,
   getStudy:()=>state.view==='study'?(extension?.getStats?.()||null):null,
   getExploration:()=>state.view==='exploration'?(extension?.getStats?.()||null):null,
+  getProgression:()=>state.view==='progression'?(extension?.getStats?.()||null):null,
   getVisualPrototype:()=>state.view==='visual-prototype'?(extension?.getStats?.()||null):null,
   getCity:()=>state.view==='city'?(extension?.getStats?.()||null):null,
   getPanorama:()=>state.view==='panorama'?(extension?.getStats?.()||null):null

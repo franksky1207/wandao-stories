@@ -1,0 +1,386 @@
+{
+  "C30-1:04": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C30-2:23": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C30-3:27": [
+    {
+      "type": "press",
+      "id": "0"
+    }
+  ],
+  "C39-1:08": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C39-2:06": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C39-3:33": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C41-1:02": [
+    {
+      "type": "select",
+      "id": "Y",
+      "i": null
+    },
+    {
+      "type": "add",
+      "i": null
+    },
+    {
+      "type": "select",
+      "id": "X",
+      "i": null
+    },
+    {
+      "type": "add",
+      "i": null
+    },
+    {
+      "type": "select",
+      "id": "Z",
+      "i": null
+    },
+    {
+      "type": "add",
+      "i": null
+    },
+    {
+      "type": "check",
+      "i": null
+    }
+  ],
+  "C41-2:21": [
+    {
+      "type": "check",
+      "i": null
+    }
+  ],
+  "C41-3:05": [
+    {
+      "type": "anchor",
+      "id": 1,
+      "i": 1
+    },
+    {
+      "type": "apply",
+      "i": null
+    }
+  ],
+  "C64-1:12": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C64-2:27": [
+    {
+      "type": "point",
+      "point": "E"
+    },
+    {
+      "type": "submit"
+    }
+  ],
+  "C65-1:36": [
+    {
+      "type": "edge",
+      "edge": "0,0|0,1"
+    },
+    {
+      "type": "edge",
+      "edge": "1,0|1,1"
+    },
+    {
+      "type": "submit"
+    }
+  ],
+  "C65-2:36": [
+    {
+      "type": "cut",
+      "axis": "v",
+      "at": 1
+    },
+    {
+      "type": "submit"
+    }
+  ],
+  "C67-1:01": [],
+  "C67-2:23": [],
+  "C29-1:12": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C29-2:12": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C29-3:12": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C31-3:02": {
+    "A": 1,
+    "B": 2,
+    "C": 2
+  },
+  "C60-1:20": [
+    {
+      "type": "add",
+      "command": "move"
+    },
+    {
+      "type": "add",
+      "command": "move"
+    },
+    {
+      "type": "add",
+      "command": "take"
+    },
+    {
+      "type": "start"
+    },
+    {
+      "type": "all"
+    }
+  ],
+  "C60-2:22": [
+    {
+      "type": "add",
+      "command": "open"
+    },
+    {
+      "type": "add",
+      "command": "move"
+    },
+    {
+      "type": "start"
+    },
+    {
+      "type": "all"
+    }
+  ],
+  "C31-4:10": {
+    "p": 2,
+    "r": 4,
+    "reverse": true,
+    "success": false,
+    "reason": "第4拍交錯物件：配香臺 需要 薄荷樣瓶，實際領到 氣泡陶壺。不能用另一件代替。",
+    "boundary": {
+      "beat": 4,
+      "slot": "bubble-pot",
+      "producedAt": 2,
+      "owner": "slot"
+    },
+    "deliveries": [],
+    "items": {
+      "bubble-pot": {
+        "id": "bubble-pot",
+        "producedAt": 2,
+        "owner": "receiver",
+        "producedRound": 1
+      }
+    }
+  },
+  "C33-1:06": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C33-2:06": [
+    {
+      "type": "gate",
+      "id": "lower"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    },
+    {
+      "type": "step"
+    }
+  ],
+  "C68-1:04": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C68-2:08": [
+    {
+      "type": "submit"
+    }
+  ],
+  "C36-1:32": [
+    [
+      "node",
+      "J"
+    ],
+    [
+      "node",
+      "K"
+    ],
+    [
+      "node",
+      "A"
+    ],
+    [
+      "node",
+      "E"
+    ],
+    [
+      "go"
+    ]
+  ],
+  "C36-2:02": [
+    [
+      "dir",
+      0
+    ],
+    [
+      "go"
+    ],
+    [
+      "dir",
+      0
+    ],
+    [
+      "go"
+    ]
+  ],
+  "C47-1:20": [
+    [
+      "q",
+      0
+    ],
+    [
+      "go"
+    ]
+  ],
+  "C47-2:36": [
+    [
+      "q",
+      0.4
+    ],
+    [
+      "go"
+    ]
+  ],
+  "C37-3:06": [
+    {
+      "type": "release"
+    }
+  ],
+  "C50-1:05": [
+    {
+      "type": "direction",
+      "direction": -1
+    },
+    {
+      "type": "run",
+      "ticks": 120
+    },
+    {
+      "type": "run",
+      "ticks": 120
+    },
+    {
+      "type": "run",
+      "ticks": 120
+    }
+  ],
+  "C50-2:27": [
+    {
+      "type": "direction",
+      "direction": -1
+    },
+    {
+      "type": "run",
+      "ticks": 120
+    },
+    {
+      "type": "run",
+      "ticks": 120
+    },
+    {
+      "type": "run",
+      "ticks": 120
+    }
+  ],
+  "C66-2:35": {
+    "delay": 0
+  }
+}

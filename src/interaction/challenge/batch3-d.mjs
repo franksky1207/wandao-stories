@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** C01 七巧板、C57-1/2 主動探碼。真實幾何與有限觀測權威；M11僅離線。 */
 const clone=x=>structuredClone(x);
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -110,8 +111,8 @@ const append=(p,t,c='',h='')=>{let q=el(t,c,h);p.append(q);return q;};
 function button(p,label,attr,fn){const b=append(p,'button','d3-button');b.type='button';b.textContent=label;for(const [k,v] of Object.entries(attr))b.setAttribute(k,v);b.onclick=fn;return b;}
 const themeCSS=`
 .d3-shell{display:grid;gap:10px;min-width:0;color:#f4eee2;--gold:#e3bd75}.d3-shell h3,.d3-shell h4,.d3-shell p{margin:0}.d3-shell h3{font-size:1.04rem;color:#ffdc9b}.d3-shell .d3-board,.d3-shell .d3-card{border:1px solid #8d7350;border-radius:12px;padding:10px;background:radial-gradient(ellipse at 35% 0,#233f48,#122631 68%)}.d3-titlebar{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.d3-titlebar span{font-size:.85rem;color:#edc47e}.d3-tangram-stage{width:100%;max-height:360px;display:block;aspect-ratio:5/4;touch-action:none;border-radius:10px;background:#101d28;box-shadow:inset 0 0 36px #050d1b}.d3-tangram-stage polygon[data-tangram-piece]{cursor:grab}.d3-shell[data-theme=food] .d3-board{background:radial-gradient(ellipse at 25% 0,#784f3a,#292434 75%)}.d3-shell[data-theme=space] .d3-board{background:radial-gradient(ellipse at 25% 0,#335d7c,#132636 75%)}.d3-shell .d3-tray,.d3-shell .d3-controls,.d3-shell .d3-options{display:flex;flex-wrap:wrap;gap:6px}.d3-shell .d3-button{border:1px solid #ac9970;border-radius:7px;background:#263841;color:#fff3d6;min-height:42px;padding:7px 10px;cursor:pointer;font:inherit}.d3-shell .d3-button[aria-pressed=true]{outline:2px solid #ffdf81;background:#635131;color:#fff}.d3-shell .d3-button:disabled{opacity:.55;cursor:default}.d3-shell .d3-piece{flex:1 0 64px;min-width:0;display:grid;justify-items:center;gap:2px;padding:4px;font-size:.76rem;line-height:1.1;min-height:65px}.d3-shell .d3-piece svg{width:40px;height:31px}.d3-shell .d3-piece[data-onboard=true]{opacity:.74}.d3-shell .d3-status{padding:9px;border-radius:7px;background:#254253;min-height:38px;line-height:1.4;overflow-wrap:anywhere}.d3-shell .d3-status[data-error=true]{background:#57343b;color:#ffdbcc;border-left:4px solid #f49b75}.d3-shell .d3-status[data-terminal=true]{background:#315b44}.d3-shell .d3-probe-controls{display:grid;gap:7px}.d3-list{display:flex;gap:5px;flex-wrap:wrap}.d3-shell .d3-code{min-height:49px;min-width:54px;font-size:1.15rem;font-weight:650}.d3-shell .d3-codeword{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}.d3-token{display:inline-grid;place-items:center;min-width:29px;padding:5px;border-radius:7px;border:1px solid #f1d694;background:linear-gradient(135deg,#775c33,#3c3931);color:#fff4d8;font-size:1rem;font-weight:800}.d3-shell .d3-probe-board{display:grid;gap:8px}.d3-shell .d3-record{padding:7px;background:#162936;border:1px solid #627384;border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.d3-shell .d3-record[data-conflict=true]{border-color:#ed967d;background:#603839}.d3-shell .d3-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.d3-shell .d3-pan{min-height:73px;border-radius:14px 14px 50px 50px;border-bottom:3px solid #d6ae61;padding:8px;text-align:center;background:#192d38}.d3-shell .d3-pan span{font-size:.86rem;color:#f2d89e}.d3-shell .d3-beam{display:block;width:100%;height:60px;max-height:60px;overflow:visible}.d3-shell .d3-bead{flex:1 0 60px;display:grid;gap:2px;justify-items:center;font-weight:700}.d3-shell .d3-bead[data-pan="L"]{background:#214f60;border-color:#89deed}.d3-shell .d3-bead[data-pan="R"]{background:#5a4231;border-color:#e6be83}.d3-shell .d3-bead small{font-size:.72rem;color:#fff3d6}.d3-shell .d3-hinttext{color:#f0cb8f;font-size:.9rem;line-height:1.4}.d3-shell .d3-bead b{font-size:1.05rem}.d3-shell .d3-board .d3-controls{margin-top:4px}.d3-selected-preview{display:flex;align-items:center;gap:8px;padding:5px 7px;margin-top:5px;border:1px dashed #c9b16d;border-radius:8px;color:#ffefc2;font-size:.85rem;line-height:1.3}.d3-selected-preview svg{width:52px;height:44px;flex:none}.d3-selected-preview strong{color:#ffe58d}.d3-selected-preview[data-empty=true]{display:none}.d3-shell .d3-board h4{font-size:.95rem;color:#f9d29a}.d3-shell[data-theme=light] .d3-card{background:radial-gradient(ellipse at 25% 0,#574761,#192c38 70%)}@media(max-width:500px){.d3-shell{gap:7px}.d3-shell .d3-board,.d3-shell .d3-card{padding:7px}.d3-tangram-stage{max-height:280px}.d3-shell .d3-button{padding:6px 8px;min-height:44px}.d3-shell .d3-piece{flex-basis:55px;min-height:66px}.d3-shell .d3-token{min-width:27px;padding:4px}.d3-shell .d3-record{font-size:.86rem}.d3-shell .d3-bead{flex-basis:53px}.d3-shell .d3-panels{gap:5px}}@media(max-height:480px) and (orientation:landscape){.d3-tangram-stage{max-height:260px}}`;
-function mountTangram({container,versionId,academyId,playSound,onReset=()=>{},onResult=()=>{}}){
- const f=tg[versionId+':'+academyId];if(!f)throw Error('未登記的七巧板題材');
+function mountTangram({container,versionId,academyId,playSound,onReset=()=>{},onResult=()=>{},config}){
+ const f=resolveConfig({versionId,academyId,config});
  let s=createTangramState(f),disposed=false,drag=null;
  const root=el('section','d3-shell');root.dataset.theme=f.style;root.dataset.tangram='1';append(root,'style','',themeCSS);
  const header=append(root,'div','d3-titlebar');append(header,'h3','',esc(f.label));const count=append(header,'span');
@@ -198,13 +199,13 @@ const candidates=f=>f.kind==='code'?f.codes:Array.from({length:9},(_,i)=>i);
 function matching(f,records){return candidates(f).filter(t=>records.every(r=>eq(observed(f,r.input,t),r.output)));}
 export function getProbeFixture(key){const f=pb[key];if(!f)return null;const {secret,...pub}=f;return clone(pub);}
 export const listProbeFixtures=()=>Object.keys(pb);
-export function createProbeStateD(key,truth=null){
- const f=pb[key];if(!f)throw Error('無探碼題材');const initial=f.kind==='code'?f.sample:Array(9).fill('-');
+export function createProbeStateD(key,truth=null,config){
+ const f=config??pb[key];if(!f)throw Error('無探碼題材');const initial=f.kind==='code'?f.sample:Array(9).fill('-');
  return {status:'active',draft:[...initial],records:f.kind==='code'?[{kind:'sample',input:[...initial],output:observed(f,initial,truth??f.secret)}]:[],selected:null,used:0,last:f.kind==='code'?'先看免費的起始紀錄，再選你想送出的三格符號。':'點物件依序選左盤、右盤或不放，再送秤。',error:false,result:null};
 }
-export function probeProgressD(key,s){const f=pb[key];return {enough:matching(f,s.records).length===1,used:s.used,limit:f.limit,repeated:s.records.some(r=>eq(r.input,s.draft)),chosen:s.selected!==null};}
-export function probeReduceD(key,s,a,truth=null){
- const f=pb[key],real=truth??f.secret,valid=v=>f.kind==='code'?codeValid(f,v):scaleValid(v);
+export function probeProgressD(key,s,config){const f=config??pb[key];return {enough:matching(f,s.records).length===1,used:s.used,limit:f.limit,repeated:s.records.some(r=>eq(r.input,s.draft)),chosen:s.selected!==null};}
+export function probeReduceD(key,s,a,truth=null,config){
+ const f=config??pb[key],real=truth??f.secret,valid=v=>f.kind==='code'?codeValid(f,v):scaleValid(v);
  if(s.status!=='active'||!a)return s;
  if(a.type==='edit'){
   if(s.used>=f.limit)return reject(s,'探測次數已用完，可依已有紀錄選答案。');
@@ -253,9 +254,9 @@ const codeText=(f,a)=>a.map(i=>f.symbols[i]).join('、');
 const codeHtml=(f,a)=>'<span class="d3-codeword">'+a.map(i=>'<span class="d3-token">'+esc(f.symbols[i])+'</span>').join('')+'</span>';
 const outText=r=>r==='='?'平衡':r==='L'?'左盤重':'右盤重';
 const oneSide=(a,side)=>a.map((v,i)=>v===side?labels[i]:null).filter(Boolean).join('、')||'空盤';
-function mountProbeD({container,versionId,academyId,playSound,onResult=()=>{},onReset=()=>{}}){
- const key=versionId+':'+academyId,f=pb[key];if(!f)throw Error('未登記的探碼題材');
- let s=createProbeStateD(key),disposed=false;
+function mountProbeD({container,versionId,academyId,playSound,onResult=()=>{},onReset=()=>{},config}){
+ const key=versionId+':'+academyId,f=resolveConfig({versionId,academyId,config});
+ let s=createProbeStateD(key,null,f),disposed=false;
  const root=el('section','d3-shell');root.dataset.theme=f.style;root.dataset.probed='1';append(root,'style','',themeCSS);
  const head=append(root,'div','d3-titlebar');append(head,'h3','',esc(f.label));const budget=append(head,'span');
  const lab=append(root,'div','d3-card d3-probe-board');append(lab,'h4','',f.kind==='code'?'準備送出三格符號':'點物件，選左盤／右盤／不放');
@@ -275,10 +276,10 @@ function mountProbeD({container,versionId,academyId,playSound,onResult=()=>{},on
  for(const v of candidates(f)){const b=button(list,f.kind==='code'?codeText(f,v):labels[v]+f.matter+'偏'+(f.heavier?'重':'輕'),{'data-d3-choice':f.kind==='code'?v.join(''):String(v)},()=>doA({type:'select',value:v}));if(f.kind==='code')b.innerHTML=codeHtml(f,v);btns.push([v,b]);}
  const footer=append(answers,'div','d3-controls');const submit=button(footer,'確認答案',{'data-d3-submit':'1'},()=>doA({type:'submit'}));
  const reset=button(footer,'重新挑戰',{'data-d3-reset':'1'},resetRound);
- function doA(a){if(disposed)return;const old=s;s=probeReduceD(key,s,a);if(s!==old){playSound?.(s.result?s.result.success?'success':'failure':s.error?'error':'interaction');render();if(s.result&&!old.result)onResult(s.result);}}
- function resetRound(){if(disposed)return;onReset();s=createProbeStateD(key);render();}
+ function doA(a){if(disposed)return;const old=s;s=probeReduceD(key,s,a,null,f);if(s!==old){playSound?.(s.result?s.result.success?'success':'failure':s.error?'error':'interaction');render();if(s.result&&!old.result)onResult(s.result);}}
+ function resetRound(){if(disposed)return;onReset();s=createProbeStateD(key,null,f);render();}
  function render(){
-  const pr=probeProgressD(key,s),done=s.status!=='active';root.dataset.state=s.status;budget.textContent='探測剩 '+(f.limit-s.used)+'／'+f.limit+' 次';
+  const pr=probeProgressD(key,s,f),done=s.status!=='active';root.dataset.state=s.status;budget.textContent='探測剩 '+(f.limit-s.used)+'／'+f.limit+' 次';
   for(let i=0;i<edits.length;i++){const b=edits[i],v=s.draft[i];
    if(f.kind==='code'){b.innerHTML='<small>第 '+(i+1)+' 格</small><br>'+esc(f.symbols[v]);b.setAttribute('aria-label','第 '+(i+1)+' 格 '+f.symbols[v]+'，點此換符號');}
    else{b.dataset.pan=v;b.innerHTML='<b>'+labels[i]+' '+f.matter+'</b><small>'+({'-':'未放','L':'左盤','R':'右盤'})[v]+'・點切換</small>';b.setAttribute('aria-label',labels[i]+f.matter+' '+({'-':'未放','L':'左盤','R':'右盤'})[v]+'，點切換');}
@@ -304,8 +305,28 @@ function mountProbeD({container,versionId,academyId,playSound,onResult=()=>{},on
  container.append(root);render();
  return {getState:()=>({...clone(s),finished:s.status!=='active',disposed}),reset:resetRound,dispose:()=>{if(!disposed){disposed=true;root.remove();}}};
 }
-const descriptor=(id,name,versionDefs,fixtures,guide,mount)=>({id,name,versions:versionDefs.map(([v,n])=>({id:v,name:n,themes:Object.entries(fixtures).filter(([k])=>k.startsWith(v+':')).map(([k,f])=>({academyId:f.academyId,label:f.label,playerGuide:guide(f)}))})),mount});
+const descriptor=(id,name,versionDefs,fixtures,guide,mount)=>({id,name,versions:versionDefs.map(([v,n])=>({id:v,name:n,themes:Object.entries(fixtures).filter(([k])=>k.startsWith(v+':')).map(([k,f])=>({academyId:f.academyId,label:f.label,playerGuide:guide(f)}))})),resolveConfig,mount});
 export const games=[
  descriptor('C01','七巧板',[['C01-1','完整凹凸剪影'],['C01-2','錨片與鏡向剩塊']],tg,tGuide,mountTangram),
  descriptor('C57','主動探碼',[['C57-1','位置與符號探碼'],['C57-2','天秤辨異']],pb,pGuide,mountProbeD)
 ];
+
+export function resolveConfig({versionId,academyId,config}){
+ const table=versionId.startsWith('C01-')?tg:pb,templates=Object.entries(table).filter(([k])=>k.startsWith(versionId+':')).map(([,f])=>f);
+ if(!templates.length)throw Error('未知具名版本');
+ return resolveExternalConfig({config,fallback:()=>clone(table[versionId+':'+academyId]),validate:f=>{
+  assertFixtureShape(f,templates);if(f.academyId!==academyId)throw Error('資料院別不符');
+  if(versionId.startsWith('C01-')){
+   if(![f.width,f.height].every(n=>Number.isInteger(n)&&n>=3&&n<=10)||f.mask.length!==32||new Set(f.mask.map(x=>x.join(','))).size!==32||f.mask.some(p=>p.length!==3||p.some(x=>!Number.isInteger(x)||x<0)||p[0]>=f.width||p[1]>=f.height||p[2]>3)||f.anchors.length!==(versionId==='C01-1'?0:3)||new Set(f.anchors.map(x=>x.id)).size!==f.anchors.length||f.anchors.some(x=>!ids.includes(x.id)||!Number.isInteger(x.rot)||x.rot<0||x.rot>7))throw Error('拼片與版本不合法');
+   createTangramState(f);
+  }else if(versionId==='C57-1'){
+   if(f.kind!=='code'||!Number.isInteger(f.limit)||f.limit<1||f.limit>3||f.symbols.length<2||f.symbols.length>4||!f.codes.every(a=>codeValid(f,a))||!codeValid(f,f.sample)||!f.codes.some(a=>eq(a,f.secret))||new Set(f.codes.map(JSON.stringify)).size!==f.codes.length)throw Error('探碼配置不合法');
+   const inputs=[];for(let x=0;x<f.symbols.length;x++)for(let y=0;y<f.symbols.length;y++)for(let z=0;z<f.symbols.length;z++)inputs.push([x,y,z]);
+   const tree=(c,k)=>c.length===1||k>0&&inputs.some(a=>{let groups=new Map;for(const r of c){const o=JSON.stringify(codeEvidence(a,r));groups.set(o,[...groups.get(o)??[],r]);}return groups.size>1&&[...groups.values()].every(q=>tree(q,k-1));});
+   if(!f.codes.every(c=>tree(f.codes.filter(r=>eq(codeEvidence(f.sample,r),codeEvidence(f.sample,c))),f.limit)))throw Error('探碼超過公開額度才可解');
+  }else if(f.kind!=='scale'||f.limit!==2||!Number.isInteger(f.secret)||f.secret<0||f.secret>8||typeof f.heavier!=='boolean')throw Error('天秤配置不合法');
+ }});
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(versionId.startsWith('C01-')?tGuide(f):pGuide(f));};

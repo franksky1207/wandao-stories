@@ -1,5 +1,6 @@
 /** C33 actual member positions and capacity paths; C68 physical movement and public evidence only. */
 import {createSession} from '../shared/session.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 const clone=structuredClone,key=p=>p.join(','),xy=k=>k.split(',').map(Number),eq=(a,b)=>key(a)===key(b),add=(a,b)=>[a[0]+b[0],a[1]+b[1]],dirs={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]},DIR={left:'左',right:'右',up:'上',down:'下'},dist=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]),inside=(f,p)=>p[0]>=0&&p[0]<f.w&&p[1]>=0&&p[1]<f.h;
 const allowed=(f,p)=>inside(f,p)&&!f.walls.some(q=>eq(p,q));
 const formation=(label,look,w,h,axis,leader,walls,goal)=>({label,look,w,h,axis,leader,walls,goal});
@@ -17,7 +18,8 @@ const fixtures={
 };
 const hiddenIndex={'C68-1:04':1,'C68-1:05':0,'C68-2:08':1,'C68-2:20':0};
 export const listFixtures=()=>Object.keys(fixtures);
-export function getFixture(k){if(!fixtures[k])throw Error('未知題材');return clone({...fixtures[k],key:k,gameId:k.split('-')[0],mode:Number(k.split('-')[1][0])});}
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:fixtures,hiddenWorlds:hiddenIndex});}
+export function getFixture(k,config){if(config!==undefined){const data=resolveConfig({versionId:k.split(':')[0],academyId:k.split(':')[1],config});return {...data,key:k,gameId:k.split('-')[0],mode:Number(k.split('-')[1][0])};}if(!fixtures[k])throw Error('未知題材');return clone({...fixtures[k],key:k,gameId:k.split('-')[0],mode:Number(k.split('-')[1][0])});}
 const event=(s,accepted,text)=>({...s,last:{accepted,text}});
 const finish=(s,success,reason)=>({...s,status:'complete',result:{success,reason}});
 const transform=(f,p)=>f.axis==='right'?p:[p[1],-p[0]];
@@ -72,7 +74,7 @@ function queueReduce(f,s,a){
 }
 export function inArea(st,p){return p[st.area.axis]===st.area.v;}
 export function compatibleWorlds(f,logs){return f.worlds.filter(w=>logs.every(l=>l.kind==='distance'?dist(l.p,f.candidates[w[0]])===l.value:w.filter(id=>inArea(f.stations.find(st=>st.id===l.station),f.candidates[id])).length===l.value));}
-function searchReduce(f,s,a,worldIndex=hiddenIndex[f.key]){
+function searchReduce(f,s,a,worldIndex=f.hiddenWorldIndex??hiddenIndex[f.key]){
  const world=f.worlds[worldIndex];if(!world)throw Error('無效藏點世界');
  if(a.type==='move'&&typeof a.id==='string'){
   const p=xy(a.id);if(!allowed(f,p)||dist(p,s.p)!==1)return event(s,false,'只能走上下左右相鄰可通行格，不能穿牆或跳格。');
@@ -146,8 +148,8 @@ function dynamic(f,s){
  if(f.gameId==='C33')return '<div class="b9a-buttons">'+btn('gate','上路','upper','class="'+(s.gate==='upper'?'chosen':'')+'"')+btn('gate','下路','lower','class="'+(s.gate==='lower'?'chosen':'')+'"')+btn('gate','停路口','hold','class="'+(!s.gate?'chosen':'')+'"')+'</div>'+btn('step','推進一步（全員）','','class="primary"');
  return '<div class="b9a-buttons">'+btn('probe',f.mode===1?'在此測距':'在此扇掃','','class="primary"')+btn('collect','在此回收','','class="primary"')+'</div>'+btn('submit','結束本次查找');
 }
-function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=getFixture(versionId+':'+academyId),el=document.createElement('section');el.className='b9a'+(gameId==='C68'?' b9a-search':'');
+function mountGame(gameId,{container,config,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
+ const f=getFixture(versionId+':'+academyId,config),el=document.createElement('section');el.className='b9a'+(gameId==='C68'?' b9a-search':'');
  el.innerHTML='<style>'+css+'</style><header><strong>'+f.label+'</strong><span>'+ (gameId==='C33'?'個體真占位':'只公開探測證據')+'</span></header><div class="b9a-layout"><div class="b9a-grid"></div><div class="b9a-panel"><div class="b9a-state"></div><p class="b9a-status" role="status" aria-live="polite"></p><div class="b9a-panel b9a-dynamic"></div><p class="b9a-note">'+(gameId==='C33'?(f.mode===1?'金框領隊、甲乙皆有自己位置；綠色為接收區，換隊每位成員實際走動。':'路口由你分配；每步個體走到空的相鄰通路格，擁塞者等待。藍上路、橙下路。'):'點可通行的上下左右相鄰格；藏點不會因經過自動揭曉。必須自己根據紀錄辨認後在當地回收。')+'</p><div class="b9a-buttons">'+btn('reset','免費重試')+btn('pause','暫停')+btn('resume','繼續','','hidden')+'</div></div></div>';
  container.append(el);const board=el.querySelector('.b9a-grid'),state=el.querySelector('.b9a-state'),status=el.querySelector('.b9a-status'),dyn=el.querySelector('.b9a-dynamic');board.style.gridTemplateColumns='repeat('+f.w+',minmax(0,1fr))';board.style.setProperty('--board-desk',Math.round(530*f.w/f.h)+'px');board.style.setProperty('--board-phone',Math.round(365*f.w/f.h)+'px');board.style.setProperty('--board-land',Math.round(285*f.w/f.h)+'px');let announced=false;
  function render(s){if(s.status==='idle')return;const done=s.status==='complete',blocked=done||s.paused,focus=document.activeElement,prior=focus?.closest('.b9a')===el?{action:focus.dataset.action,id:focus.dataset.id}:null;
@@ -171,3 +173,5 @@ function guide(f){
 }
 const defs=[['C33','群形導引',[['C33-1','群形過障',['06','10']],['C33-2','群體容量',['06','11']]]],['C68','回聲尋徑',[['C68-1','走訪測距',['04','05']],['C68-2','定點扇掃與雙印回收（B14的區域計數結合移動）',['08','20']]]]];
 export const games=defs.map(([id,name,vs])=>({id,name,versions:vs.map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:guide(f)};})})),mount:o=>mountGame(id,o)}));
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=getFixture(key,config);return guide(f);};}

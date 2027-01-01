@@ -1,3 +1,4 @@
+import {resolveExternalConfig} from '../shared/external-config.mjs';
 // C66-1: fictional, local rehearsal models; no real-world security procedures.
 // All timing is atomic player-issued turns. Geometry and view indicators use the exact same ray function.
 const clone=x=>structuredClone(x);
@@ -20,8 +21,8 @@ export function visibleCells(b,phase){
  for(let i=1;i<=r;i++){const q=[p[0]+d[0]*i,p[1]+d[1]*i];if(blocked(b,q))break;out.push(q);}
  return out;
 }
-export function newStealth(academyId){
- const b=boards[academyId];if(!b)throw Error('未驗證院別');
+export function newStealth(academyId,b=boards[academyId]){
+ if(!b)throw Error('未驗證院別');
  return{kind:'challenge',id:'C66',versionId:'C66-1',academyId,pos:[...b.start],phase:0,turn:0,collected:[],status:'active',result:null,feedback:'先看虛線標出的下一拍燈光和燈眼位置。點旁邊的格子走一步，或原地等一拍。'};
 }
 export function transition(s,action,b=boards[s.academyId]){
@@ -43,12 +44,27 @@ export function transition(s,action,b=boards[s.academyId]){
  return n;
 }
 export const stealthReduce=transition;
+export function resolveConfig({versionId,academyId,config}){
+ if(versionId!=='C66-1')throw Error('未實作巡探版本');
+ return resolveExternalConfig({config,fallback:()=>boardFor(academyId),validate:b=>{
+  if(![b.w,b.h].every(n=>Number.isInteger(n)&&n>=3&&n<=9)||!Array.isArray(b.walls)||!Array.isArray(b.marks)||!Array.isArray(b.route)||b.route.length<2||b.route.length>12||b.marks.length<1||b.marks.length>5)throw Error('巡探盤面尺寸、印記或巡相不合法');
+  const coord=p=>Array.isArray(p)&&p.length===2&&inside(b,p);
+  if(![b.start,b.exit,...b.walls,...b.marks].every(coord)||new Set(b.walls.map(key)).size!==b.walls.length||new Set([b.start,b.exit,...b.marks].map(key)).size!==b.marks.length+2||[b.start,b.exit,...b.marks].some(p=>blocked(b,p)))throw Error('巡探座標、印記或牆重疊');
+  if(!b.route.every((g,i)=>coord(g.p)&&!blocked(b,g.p)&&Array.isArray(g.d)&&g.d.length===2&&g.d.every(Number.isInteger)&&Math.abs(g.d[0])+Math.abs(g.d[1])===1&&Number.isInteger(g.r)&&g.r>=1&&g.r<=9&&Math.abs(g.p[0]-b.route[(i+1)%b.route.length].p[0])+Math.abs(g.p[1]-b.route[(i+1)%b.route.length].p[1])<=1))throw Error('巡相非法位置、方向或移動');
+  if(eq(b.start,b.route[0].p)||visibleCells(b,0).some(p=>eq(p,b.start)))throw Error('初態被捕捉');
+  if(!['title','label','tag','markName','exitName'].every(k=>typeof b[k]==='string'&&b[k])||!['canopy','stage'].includes(b.motif)||typeof b.scene!=='string'||!/^\d{2}\/\d{2}-0[1-3]\.webp$/.test(b.scene)||!b.scene.startsWith(academyId+'/'+academyId+'-'))throw Error('巡探素材或標示不合法');
+  const queue=[newStealth(academyId,b)],seen=new Set();let ok=false;
+  for(let i=0;i<queue.length&&!ok;i++){const s=queue[i],k=[...s.pos,s.phase,[...s.collected].sort()].join(',');if(seen.has(k))continue;seen.add(k);if(seen.size>100000)throw Error('巡探超出可驗解界限');
+    for(const [x,y] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const n=transition(s,x||y?{type:'move',pos:[s.pos[0]+x,s.pos[1]+y]}:{type:'wait'},b);if(n===s)continue;if(n.result?.success){ok=true;break;}if(n.status==='active')queue.push(n);}}
+  if(!ok)throw Error('巡探不可解');
+ }});
+}
+
 const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const arrow=([x,y])=>x===1?'→':x===-1?'←':y===1?'↓':'↑';
 const icon=(name)=>({player:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l8 14-8 7-8-7z" fill="#efc783"/><path d="M15 22l9 6 9-6 8 18-17 5-17-5z" fill="#80d9db" stroke="#eafaff" stroke-width="1.6"/><path d="M21 11h6" stroke="#172d39" stroke-width="3"/></svg>',guard:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24Q24 2 40 24Q24 46 8 24z" fill="#f7c16e" stroke="#ffebac" stroke-width="1.8"/><circle cx="24" cy="24" r="10" fill="#4f3545"/><circle cx="24" cy="24" r="4" fill="#fff5d8"/><path d="M24 2v8M24 38v8" stroke="#d3a566" stroke-width="2.5"/></svg>',mark:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l14 10v20L24 44 10 34V14z" fill="#c6a75d" stroke="#fff0b7" stroke-width="2"/><path d="m24 11 8 13-8 13-8-13z" fill="#fff3d9"/></svg>',exit:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 43V15Q24-2 39 15V43z" fill="#24474b" stroke="#98dfc9" stroke-width="3"/><path d="M16 25l8 8 10-14" fill="none" stroke="#e0ffe4" stroke-width="3"/></svg>'}[name]||'');
-function mount({container,versionId,academyId,assetURL=p=>p,onResult,onReset=()=>{},playSound=()=>{}}){
- if(versionId!=='C66-1'||!boards[academyId])throw Error('未實作巡探版本／院別');
- const b=boards[academyId];let s=newStealth(academyId),disposed=false,reported=false,lightView='both';
+function mount({container,versionId,academyId,assetURL=p=>p,onResult,onReset=()=>{},playSound=()=>{},config}){
+ const b=resolveConfig({versionId,academyId,config});let s=newStealth(academyId,b),disposed=false,reported=false,lightView='both';
  const root=document.createElement('section');root.className='ig-stealth '+b.motif;root.tabIndex=0;root.style.setProperty('--stealth-bg','url("'+assetURL('assets/backgrounds/'+b.scene)+'")');
  root.innerHTML='<header><div><span class="st-kicker">'+b.tag+'</span><h3>'+b.title+'</h3><p>收集印記、躲開燈光、抵達出口</p></div><button data-act="reset">重新排練 ↻</button></header><div class="st-layout"><div class="st-board-area"><div class="st-board" role="group" aria-label="巡影盤面"></div><div class="st-light-toggle" role="group" aria-label="光區顯示"><button data-act="light-view" data-view="both" aria-pressed="true">兩拍</button><button data-act="light-view" data-view="now" aria-pressed="false">現在</button><button data-act="light-view" data-view="next" aria-pressed="false">下一拍</button></div><div class="st-legend"><span>◆ 實紋：現在的燈光</span><span>▧ 虛紋：下一拍的燈光</span><span>◉ 眼睛：現在的燈眼</span><span>◎ 虛線眼睛：下一拍燈眼</span><span>◈ 印記</span></div></div><aside><div class="st-summary"></div><div class="st-route" aria-label="公開巡影四拍路線"></div><div class="st-buttons"><button data-act="dir" data-d="0,-1" aria-label="上一步">↑</button><button data-act="dir" data-d="-1,0" aria-label="左一步">←</button><button data-act="wait">等一拍</button><button data-act="dir" data-d="1,0" aria-label="右一步">→</button><button data-act="dir" data-d="0,1" aria-label="下一步">↓</button></div><p class="st-feedback" role="status" aria-live="polite"></p></aside></div>';
  const style=document.createElement('style');style.textContent='.ig-stealth .st-light-toggle{display:flex;justify-content:center;gap:5px;margin:.35rem 0}.ig-stealth .st-light-toggle button{min-height:36px;padding:3px 8px;font:inherit;color:#f7e8bf;background:#243e4b;border:1px solid #b5ae83;border-radius:5px}.ig-stealth .st-light-toggle button[aria-pressed=true]{background:#577970;outline:2px solid #f2db96}';root.prepend(style);
@@ -68,14 +84,14 @@ function mount({container,versionId,academyId,assetURL=p=>p,onResult,onReset=()=
   root.querySelectorAll('.st-buttons button').forEach(btn=>{let d=btn.dataset.d?.split(',').map(Number);btn.disabled=!active||(d&&blocked(b,[s.pos[0]+d[0],s.pos[1]+d[1]]));});
  }
  function dispatch(action){
-  if(disposed)return;let n=transition(s,action);if(n===s){if(s.status==='active'){feedback.textContent='不能走到那裡：請選旁邊未被牆擋住的一格，或按等一拍。不會消耗這一步。';}return;}s=n;draw();
+  if(disposed)return;let n=transition(s,action,b);if(n===s){if(s.status==='active'){feedback.textContent='不能走到那裡：請選旁邊未被牆擋住的一格，或按等一拍。不會消耗這一步。';}return;}s=n;draw();
   if(s.status==='complete'&&!reported){reported=true;playSound(s.result.success?'success':'failure');onResult?.({success:s.result.success,status:'complete',kind:'challenge',id:'C66',versionId,academyId,reason:s.feedback,feedback:s.feedback});}
   else playSound('interaction');
  }
- function reset(){if(disposed)return;onReset();reported=false;s=newStealth(academyId);draw();}
+ function reset(){if(disposed)return;onReset();reported=false;s=newStealth(academyId,b);draw();}
  function click(e){const d=e.target.closest('[data-act]')?.dataset;if(!d)return;if(d.act==='light-view'){lightView=d.view;draw();return;}if(d.act==='reset')reset();if(d.act==='tile'){dispatch({type:'move',pos:d.pos.split(',').map(Number)});root.focus({preventScroll:true});}if(d.act==='wait')dispatch({type:'wait'});if(d.act==='dir'){const [x,y]=d.d.split(',').map(Number);dispatch({type:'move',pos:[s.pos[0]+x,s.pos[1]+y]});}}
  function keyboard(e){const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};if(e.repeat)return;if(dirs[e.key]){e.preventDefault();const d=dirs[e.key];dispatch({type:'move',pos:[s.pos[0]+d[0],s.pos[1]+d[1]]});}else if(e.key===' '&&e.target===root){e.preventDefault();dispatch({type:'wait'});}}
  root.addEventListener('click',click);root.addEventListener('keydown',keyboard);draw();
  return{reset,getState:()=>clone(s),dispose(){if(disposed)return;disposed=true;root.removeEventListener('click',click);root.removeEventListener('keydown',keyboard);root.remove();}};
 }
-export const games=[{id:'C66',name:'影櫃巡探',versions:[{id:'C66-1',name:'同步巡影',themes:Object.values(stealthThemes)}],mount}];
+export const games=[{id:'C66',name:'影櫃巡探',versions:[{id:'C66-1',name:'同步巡影',themes:Object.values(stealthThemes)}],resolveConfig,mount}];

@@ -1,12 +1,14 @@
 /** C66-2: fantasy moving lamp-eye tabletop. No real-world security or evasion. */
 import {createFixedClock} from './batch1-realtime.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 const fixtures={
  '08':{academyId:'08',label:'背光城・晶岩燈影模型',start:[.45,2.4],exit:[6,2.4],period:480,on:240,guardY:.65,walls:[[1.4,1.6,2,1.95],[4.9,3,5.6,3.6]],limit:60,color:'#c1ace6',skin:'crystal'},
  '35':{academyId:'35',label:'下場城・暗幕換景模型',start:[.55,3.1],exit:[5.9,3.1],period:600,on:288,guardY:.7,walls:[[2.5,1.6,3,2.6],[4.9,1.0,5.5,1.8]],limit:78,color:'#e2b78a',skin:'curtain'}
 };
 const W=6.4,H=4,V=2,STEP=1/120,R=.15,GR=.24,DEG=Math.PI/180,FOV=33*DEG,RANGE=3.6,EPS=1e-9;
 const clone=x=>JSON.parse(JSON.stringify(x)),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-export const getShadowFixture=id=>clone(fixtures[id]);
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:fixtures,singleVersion:'C66-2'});}
+export const getShadowFixture=(id,config)=>config===undefined?clone(fixtures[id]):resolveConfig({versionId:'C66-2',academyId:id,config});
 export function lampAt(f,tick){let phase=((tick%f.period)+f.period)%f.period;return {p:[3.2+.25*Math.sin(phase*2*Math.PI/f.period),f.guardY],angle:phase<f.on?Math.PI/2:-Math.PI/2,down:phase<f.on,phase};}
 // Segment slab clipping. Null = no intersection; otherwise earliest parameter in [0,1].
 export function rectHit(a,b,r){let lo=0,hi=1;for(let k=0;k<2;k++){let d=b[k]-a[k],min=r[k],max=r[k+2];if(Math.abs(d)<EPS){if(a[k]<min||a[k]>max)return null;continue;}let t1=(min-a[k])/d,t2=(max-a[k])/d;if(t1>t2)[t1,t2]=[t2,t1];lo=Math.max(lo,t1);hi=Math.min(hi,t2);if(lo>hi)return null;}return lo;}
@@ -38,8 +40,8 @@ const CSS='.d662{display:grid;gap:6px;color:#f5e6c6;min-width:0}.d662 h3,.d662 p
 function rayEnd(f,l,a){const end=[l.p[0]+Math.cos(a)*RANGE,l.p[1]+Math.sin(a)*RANGE];let t=1,u=wallHit(f,l.p,end);if(u!==null)t=Math.min(t,u);for(let k=0;k<2;k++){let d=end[k]-l.p[k],max=k?H:W;if(d>0)t=Math.min(t,(max-l.p[k])/d);if(d<0)t=Math.min(t,-l.p[k]/d);}return mix(l.p,end,clamp(t,0,1));}
 function beam(f,l){let angles=[];for(let i=0;i<=44;i++)angles.push(l.angle-FOV+i*FOV*2/44);for(const w of f.walls)for(const x of [w[0],w[2]])for(const y of [w[1],w[3]]){let a=Math.atan2(y-l.p[1],x-l.p[0]),d=Math.atan2(Math.sin(a-l.angle),Math.cos(a-l.angle));if(Math.abs(d)<FOV)angles.push(l.angle+d-1e-5,l.angle+d+1e-5);}angles.sort((a,b)=>a-b);return [l.p,...angles.map(a=>rayEnd(f,l,a))].map(p=>p.map(v=>v*100).join(',')).join(' ');}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function mount({container,versionId,academyId,playSound,onResult,onReset}){
- const f=fixtures[academyId];if(!f||versionId!=='C66-2')throw Error('C66-2 fixture');const root=document.createElement('section');root.className='d662';
+function mount({container,config,versionId,academyId,playSound,onResult,onReset}){
+ const f=resolveConfig({versionId,academyId,config});if(!f||versionId!=='C66-2')throw Error('C66-2 fixture');const root=document.createElement('section');root.className='d662';
  root.innerHTML='<style>'+CSS+'</style><h3>'+esc(f.label)+'</h3><div class="d662-hud"><b data-time></b><b data-phase></b><b data-exposure></b><b data-light></b></div><progress max="'+f.limit+'" value="0" aria-label="警戒累計"></progress><svg class="d662-board" viewBox="0 0 640 400" aria-label="幻想舞臺燈眼、實際光區與模型"></svg><small>金色＝當前光區；藍色虛線＝0.125、0.25秒後光區（兩個取樣，非安全路徑）。實物牆會擋光也擋路。出口以綠色門標示，藍色小模型為玩家。</small><p class="d662-status" aria-live="polite"></p><div class="d662-actions"><button type="button" data-d662-dir="0,-1">↑ 上</button><button type="button" data-d662-dir="-1,0">← 左</button><button type="button" data-d662-stop>停止移動</button><button type="button" data-d662-dir="1,0">→ 右</button><button type="button" data-d662-dir="0,1">↓ 下</button></div><div class="d662-actions"><button type="button" data-d662-start>開始</button><button type="button" data-d662-pause>暫停</button><button type="button" data-d662-reset>重新挑戰</button></div>';container.append(root);
  const q=x=>root.querySelector(x),svg=q('svg'),ac=new AbortController(),on=(el,t,fn)=>el.addEventListener(t,fn,{signal:ac.signal});let s=createShadow(f),paused=false,disposed=false,retired=false,raf=0,pid=null,keyDir=null;
  const clock=createFixedClock(()=>{shadowStep(f,s);if(s.result&&!retired){retired=true;clock.pause();playSound?.(s.result.success?'success':'failure');onResult(s.result);}},render);
@@ -71,3 +73,5 @@ function mount({container,versionId,academyId,playSound,onResult,onReset}){
  render();return {getState:()=>clone({...s,paused,disposed,versionId,academyId}),reset,dispose(){if(disposed)return;disposed=true;clock.reset();if(raf)cancelAnimationFrame(raf);raf=0;clearPointer();ac.abort();root.remove();}};
 }
 export const games=[{id:'C66',name:'影櫃巡探',versions:[{id:'C66-2',name:'連續影窗',themes:Object.entries(fixtures).map(([academyId,f])=>({academyId,label:f.label,playerGuide:guide(f)}))}],mount}];
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=getShadowFixture(academyId,config);return guide(f);};}

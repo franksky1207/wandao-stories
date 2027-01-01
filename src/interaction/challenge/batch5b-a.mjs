@@ -1,6 +1,7 @@
 /** C43 analytic descending top contact and C69 growing grid-edge swept contact.
  * Fixed active 20ms tick, no offline route or solver. */
 import {createSession} from '../shared/session.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 export const DT=.02,STEP_MS=20;
 const clone=structuredClone,EPS=1e-8,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const plat=(id,x,y,half,move=null)=>({id,x,y,half,move});
@@ -18,7 +19,8 @@ const fixtures={
 'C69-2:20':pen('百幕機城・清掃區分室','machine',6,5,[spirit(1,2.5,'x',.28,.5,4.5),spirit(3,2,'y',.8,.5,4.5),spirit(4.8,1,'y',.65,.5,4.5)],{rooms:3,minArea:10},10)
 };
 export const listFixtures=()=>Object.keys(fixtures);
-export function getFixture(key){if(!fixtures[key])throw Error('題材不存在');return clone({...fixtures[key],key,gameId:key.split('-')[0]});}
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:fixtures});}
+export function getFixture(key,config){if(config!==undefined){const data=resolveConfig({versionId:key.split(':')[0],academyId:key.split(':')[1],config});return {...data,key,gameId:key.split('-')[0]};}if(!fixtures[key])throw Error('題材不存在');return clone({...fixtures[key],key,gameId:key.split('-')[0]});}
 const event=(s,accepted,text,kind='action')=>({...s,eventId:s.eventId+1,last:{accepted,text,kind}});
 const done=(s,success,reason)=>({...s,status:'complete',result:{success,reason}});
 const pt=(x,y)=>[x,y],eq=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1],pkey=p=>p.join(',');
@@ -225,8 +227,8 @@ function penSvg(f,s){
  }
  return out;
 }
-function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=getFixture(versionId+':'+academyId),isJump=gameId==='C43',el=document.createElement('section');el.className='b5b '+(isJump?'b5b-jump':'b5b-pen');el.tabIndex=0;
+function mountGame(gameId,{container,config,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
+ const f=getFixture(versionId+':'+academyId,config),isJump=gameId==='C43',el=document.createElement('section');el.className='b5b '+(isJump?'b5b-jump':'b5b-pen');el.tabIndex=0;
  const w=isJump?(f.platforms.length===2?440:650):f.w*G+2*off,h=isJump?310:f.h*G+2*off;
  el.innerHTML='<style>'+css+'</style><header><strong>'+f.label+'</strong><span data-stat="time">0.0 秒</span></header><div class="b5b-layout"><svg class="b5b-board" viewBox="0 0 '+w+' '+h+'" tabindex="0" aria-label="'+(isJump?'接力平台與角色':'格邊封界、游靈及安全起點')+'"></svg><div class="b5b-panel"><p class="b5b-info"></p><p class="b5b-status" role="status" aria-live="polite"></p>'+(isJump?'<div class="b5b-speed">'+f.speeds.map(v=>btn('speed',v.toFixed(2),String(v))).join('')+'</div><div class="b5b-buttons">'+btn('start','開始觀察')+btn('jump','起跳','','class="primary"')+'</div><p class="b5b-tiny">速度為水平距離／秒；起跳向上速度 '+f.vy+'、重力 '+f.g+'。金線為有效落足區；綠線表示已踏足。</p>':'<div class="b5b-direction">'+btn('direction','↑ 上','up')+btn('direction','← 左','left')+btn('direction','↓ 下','down')+btn('direction','右 →','right')+'</div><p class="b5b-tiny">點金色牆上的格點，再選方向。每格0.5秒，畫線途中可預約下一格點轉向；'+(f.ink!==null?'淡黃箭頭＝游靈目前方向（畫線時會沿牆反射）；':'')+'虛線未閉、金線已封。</p>')+'<div class="b5b-controls">'+btn('pause','暫停')+btn('resume','繼續','','hidden')+btn('reset','免費重試')+'</div></div></div>';
  container.append(el);const board=el.querySelector('.b5b-board'),status=el.querySelector('.b5b-status'),info=el.querySelector('.b5b-info'),act=id=>el.querySelector('[data-action='+id+']');
@@ -282,3 +284,5 @@ function guide(f){
 }
 const defs=[['C43','躍臺接力',[['C43-1','固定平台跨越',['04','37']],['C43-2','移動支撐接力',['20','06']]]],['C69','筆路圍景',[['C69-1','清野封圖',['33','08']],['C69-2','留域分室',['27','20']]]]];
 export const games=defs.map(([id,name,vs])=>({id,name,versions:vs.map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:guide(f)};})})),mount:o=>mountGame(id,o)}));
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=getFixture(key,config);return guide(f);};}

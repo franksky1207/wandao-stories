@@ -1,0 +1,723 @@
+{
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "version": "C09-1",
+      "academy": "01",
+      "config": {
+        "start": [
+          "B",
+          ".",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          ".",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "W",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "W",
+          "B",
+          "W",
+          "B",
+          "B",
+          "B",
+          "B",
+          ".",
+          "W",
+          "B",
+          "B",
+          "W",
+          "W",
+          "B",
+          "B",
+          "B",
+          "W",
+          "B",
+          "B",
+          "W",
+          "W",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          ".",
+          "B",
+          ".",
+          "B",
+          "B",
+          "B",
+          ".",
+          "B",
+          "."
+        ],
+        "player": "W",
+        "label": "數學學院｜桌上決鬥的角落",
+        "context": "標準黑白棋短終盤，角與邊上的棋子往往比較穩。最後看真實棋子數，不比當下一手翻多少。",
+        "style": "math"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 1,
+      "negativeStatus": "active",
+      "negativeFeedback": "第1列第1格已經有棋子；需要選空格。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C09-2",
+      "academy": "01",
+      "config": {
+        "start": [
+          ".",
+          ".",
+          "B",
+          "W",
+          "W",
+          "B",
+          ".",
+          "B",
+          "W",
+          ".",
+          "B",
+          "B",
+          "W",
+          "W",
+          "B",
+          "B",
+          "W",
+          ".",
+          "B",
+          "B",
+          "W",
+          "B",
+          "B",
+          ".",
+          "W",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "W",
+          "W",
+          "B",
+          "B",
+          "B",
+          "W",
+          "B",
+          "B",
+          "W",
+          "W",
+          "W",
+          "B",
+          "B",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "B",
+          "W",
+          "W",
+          "W",
+          "B",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W",
+          "B",
+          "B",
+          "B"
+        ],
+        "player": "B",
+        "label": "數學學院｜螃蟹守最後一角",
+        "context": "這次不是比當下一手翻幾枚：多翻可能讓對手立刻接上新位置。比較落點與後續可走的棋。",
+        "style": "math"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 1,
+      "negativeStatus": "active",
+      "negativeFeedback": "第1列第3格已經有棋子；需要選空格。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C15-1",
+      "academy": "17",
+      "config": {
+        "start": [
+          "O",
+          "X",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          "O",
+          "O",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          "O",
+          "X",
+          ".",
+          "X",
+          ".",
+          "O",
+          "X",
+          "X",
+          "O",
+          "O",
+          "O",
+          "X",
+          "X",
+          "O",
+          "O",
+          "O",
+          "X",
+          "X",
+          "O",
+          "X",
+          "X",
+          "X",
+          "O",
+          "X",
+          "O",
+          "X",
+          "X",
+          "O"
+        ],
+        "player": "X",
+        "label": "心靈學院｜念偶只想下棋",
+        "context": "念偶今天不演戲，只玩一局四子棋。對方已有馬上連四個的機會，先看哪一欄可以擋住。",
+        "style": "mind"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 1,
+      "negativeStatus": "active",
+      "negativeFeedback": "第1欄已經填滿，這一手無效。請選仍有空格的欄。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C15-2",
+      "academy": "17",
+      "config": {
+        "start": [
+          ".",
+          ".",
+          "O",
+          ".",
+          ".",
+          ".",
+          "X",
+          ".",
+          "X",
+          "O",
+          ".",
+          "X",
+          ".",
+          "X",
+          "O",
+          "O",
+          "X",
+          "O",
+          "O",
+          "O",
+          "X",
+          "X",
+          "X",
+          "O",
+          "X",
+          "X",
+          "X",
+          "O",
+          "O",
+          "X",
+          "O",
+          "X",
+          "O",
+          "O",
+          "O",
+          "O",
+          "X",
+          "X",
+          "X",
+          "O",
+          "O",
+          "X"
+        ],
+        "player": "X",
+        "label": "心靈學院｜最後一盞誰要點",
+        "context": "兩條可能連線若能同時準備好，對手一手也許擋不完。選擇落子順序。",
+        "style": "mind"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 1,
+      "negativeStatus": "active",
+      "negativeFeedback": "第3欄已經填滿，這一手無效。請選仍有空格的欄。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C15-3",
+      "academy": "17",
+      "config": {
+        "start": [
+          "O",
+          ".",
+          ".",
+          ".",
+          "O",
+          "O",
+          ".",
+          "X",
+          "X",
+          ".",
+          ".",
+          "X",
+          "O",
+          ".",
+          "X",
+          "X",
+          ".",
+          "O",
+          "O",
+          "X",
+          ".",
+          "X",
+          "O",
+          "X",
+          "X",
+          "O",
+          "X",
+          ".",
+          "O",
+          "X",
+          "X",
+          "O",
+          "O",
+          "X",
+          "X",
+          "O",
+          "X",
+          "O",
+          "O",
+          "X",
+          "O",
+          "O"
+        ],
+        "player": "X",
+        "label": "心靈學院｜海上四盞引路燈",
+        "context": "兩人玩港邊的雙色棋架。斜線高位要有棋堆墊住，先安排低位再思考斜線。",
+        "style": "mind"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 1,
+      "negativeStatus": "active",
+      "negativeFeedback": "第1欄已經填滿，這一手無效。請選仍有空格的欄。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C22-2",
+      "academy": "09",
+      "config": {
+        "mode": "prefix",
+        "prefix": "consume",
+        "label": "戲服櫃的兩層不能差太多",
+        "skin": "cloth",
+        "object": "衣件",
+        "lanes": [
+          "左櫃",
+          "右櫃"
+        ],
+        "capacity": [
+          6,
+          6
+        ],
+        "batches": [
+          3,
+          2,
+          2,
+          3,
+          2
+        ],
+        "consume": [
+          1,
+          1
+        ],
+        "maxDiff": 2,
+        "finalMin": [
+          1,
+          1
+        ],
+        "intro": "展示間每批戲服不能拆，放入後兩櫃各取出至多1件等候展示，每輪都要守住差距。"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 2,
+      "negativeStatus": "complete",
+      "negativeFeedback": "第 2 輪消耗後左櫃 3、右櫃 0，相差 3，超過每輪上限 2；往後補平也不能挽回本輪。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C22-4",
+      "academy": "16",
+      "config": {
+        "mode": "demand",
+        "label": "水鳥到底要哪張椅子",
+        "skin": "bird",
+        "object": "座位",
+        "intro": "魚骨桶與遮陰只能各放一處。水鳥依公開路線走往第一個相容且有空位的座，沒有合適座就自由離開，不操控命運。",
+        "services": [
+          {
+            "id": "fish",
+            "name": "魚骨桶",
+            "icon": "魚"
+          },
+          {
+            "id": "shade",
+            "name": "遮陰",
+            "icon": "傘"
+          }
+        ],
+        "slots": [
+          {
+            "name": "河岸近座",
+            "capacity": 2
+          },
+          {
+            "name": "中島長座",
+            "capacity": 2
+          },
+          {
+            "name": "橋邊小座",
+            "capacity": 1
+          }
+        ],
+        "priority": "route",
+        "visitors": [
+          {
+            "id": "乙",
+            "needs": [
+              "fish"
+            ],
+            "route": [
+              1,
+              0,
+              2
+            ],
+            "required": true
+          },
+          {
+            "id": "甲",
+            "needs": [
+              "fish",
+              "shade"
+            ],
+            "route": [
+              0,
+              1,
+              2
+            ],
+            "required": false
+          },
+          {
+            "id": "丙",
+            "needs": [
+              "fish"
+            ],
+            "route": [
+              2,
+              1,
+              0
+            ],
+            "required": true
+          },
+          {
+            "id": "丁",
+            "needs": [
+              "shade"
+            ],
+            "route": [
+              0,
+              2,
+              1
+            ],
+            "required": true
+          }
+        ]
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 1,
+      "negativeStatus": "active",
+      "negativeFeedback": "先放置至少一件公開服務展品。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C53-1",
+      "academy": "31",
+      "config": {
+        "label": "千流城・集貨契約",
+        "items": {
+          "w": "木材",
+          "c": "銅件",
+          "t": "布卷"
+        },
+        "cash": 7,
+        "bag": {},
+        "goal": {
+          "w": 1,
+          "c": 1,
+          "t": 1
+        },
+        "minCash": 0,
+        "offers": [
+          {
+            "id": "A",
+            "name": "河岸木攤",
+            "give": {
+              "w": 2
+            },
+            "take": {},
+            "prices": [
+              2,
+              5
+            ]
+          },
+          {
+            "id": "B",
+            "name": "西街木攤",
+            "give": {
+              "w": 1
+            },
+            "take": {},
+            "prices": [
+              3
+            ]
+          },
+          {
+            "id": "C",
+            "name": "銅匠",
+            "give": {
+              "c": 1
+            },
+            "take": {
+              "w": 1
+            },
+            "prices": []
+          },
+          {
+            "id": "D",
+            "name": "布商",
+            "give": {
+              "t": 1
+            },
+            "take": {},
+            "prices": [
+              2
+            ]
+          }
+        ],
+        "key": "C53-1:31",
+        "gameId": "C53"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 1,
+      "negativeStatus": "active",
+      "negativeFeedback": "物件不足：需要 木材×1。這筆交易沒有發生。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C56-1",
+      "academy": "01",
+      "config": {
+        "counts": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "names": [
+          "A",
+          "B",
+          "C",
+          "收集槽"
+        ],
+        "slot": 3,
+        "allowed": [
+          0,
+          1,
+          2
+        ],
+        "goal": 2,
+        "budget": 2,
+        "capture": false,
+        "label": "數學學院｜環槽收珠",
+        "context": "每手拿起一坑全部籌珠，沿固定方向每坑撒一顆。限2手收2珠。",
+        "style": "math"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 1,
+      "negativeStatus": "active",
+      "negativeFeedback": "這是收集槽。籌珠只能收進槽，不能再次從槽取出。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C56-2",
+      "academy": "01",
+      "config": {
+        "counts": [
+          1,
+          2,
+          2,
+          0,
+          1,
+          2,
+          1
+        ],
+        "names": [
+          "A",
+          "B",
+          "C",
+          "收集槽",
+          "D",
+          "E",
+          "F"
+        ],
+        "slot": 3,
+        "allowed": [
+          0,
+          1,
+          2
+        ],
+        "goal": 5,
+        "budget": 3,
+        "capture": true,
+        "pairs": {
+          "0": 6,
+          "1": 5,
+          "2": 4
+        },
+        "label": "數學學院｜空坑取籌",
+        "context": "單人有限播種盤，另一側的籌珠固定，並沒有對手回合。末珠落進空己坑時，捕取相對坑的籌。",
+        "style": "math"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 1,
+      "negativeStatus": "active",
+      "negativeFeedback": "這是收集槽。籌珠只能收進槽，不能再次從槽取出。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C63-1",
+      "academy": "01",
+      "config": {
+        "piles": [
+          8
+        ],
+        "max": 2,
+        "label": "數學學院｜八珠奪尾",
+        "context": "八枚籌珠，兩人輪流只能取1或2，最後拿走珠子的人勝。",
+        "style": "math"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 3,
+      "negativeStatus": "complete",
+      "negativeFeedback": "你從第 1 堆取 1 珠。 對手從第 1 堆取 2 珠。 失敗：對手拿走了最後的珠子。可以免費重試同一盤。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    },
+    {
+      "version": "C63-2",
+      "academy": "01",
+      "config": {
+        "piles": [
+          2,
+          2,
+          3,
+          1
+        ],
+        "max": null,
+        "label": "數學學院｜四堆籌珠",
+        "context": "四堆珠，每次只選一堆，可拿掉該堆任意正數。不可同時動別堆。",
+        "style": "math"
+      },
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeActions": 3,
+      "negativeStatus": "active",
+      "negativeFeedback": "這堆沒有可拿的珠，請選有珠的堆。",
+      "reset": true,
+      "disposed": true,
+      "invalidRejected": true,
+      "actualStateDifferent": true
+    }
+  ],
+  "errors": [],
+  "http": []
+}

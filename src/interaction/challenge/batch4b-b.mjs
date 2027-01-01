@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** C55/C56/C63: public trick-taking, finite sow/capture puzzles and optimal opposite take-away.
  * No bets, no hidden cards, no random opponent, no M11 imports or player solution.
  */
@@ -118,9 +119,9 @@ export function reduceTake(f,s,a){
  if(!end[next.selected])next.selected=end.findIndex(v=>v>0);
  return {...next,feedback:next.feedback+' 還有 '+sum(end)+' 珠，輪到你。'};
 }
-export function makePrototype(key){const f=fixture(key),id=key.slice(0,3);return {kind:'challenge',canPause:true,initial:()=>id==='C55'?initialCards(f):id==='C56'?initialSow(f):initialTake(f),reduce:(s,a)=>id==='C55'?reduceCards(f,s,a):id==='C56'?reduceSow(f,s,a):reduceTake(f,s,a)};}
-function guide(key){
- const f=fixture(key),id=key.slice(0,3);
+export function makePrototype(key,config){ const f=config??fixture(key),id=key.slice(0,3);return {kind:'challenge',canPause:true,initial:()=>id==='C55'?initialCards(f):id==='C56'?initialSow(f):initialTake(f),reduce:(s,a)=>id==='C55'?reduceCards(f,s,a):id==='C56'?reduceSow(f,s,a):reduceTake(f,s,a)};}
+function guide(key,config){
+ const f=config??fixture(key),id=key.slice(0,3);
  if(id==='C55')return{
   goal:'全 '+f.own.length+' 墩結束時，至少贏 '+f.goal+' 墩。兩方手牌全部公開，不下注。',
   controls:'選自己的牌出。對手先出時，你若有同花色牌就必須跟；沒有同色才可任選。兩方各出一張就是一墩。同色點數大者贏，異色先出牌的花色贏。'+(f.trump?'金色是王牌，勝非金牌（兩金比點數）；仍要優先跟色。':'')+'贏家先出下一墩。',
@@ -175,8 +176,8 @@ function cardNode(card,{buttonCard=false,legal=true,selected=false}={}){
 }
 function beads(n){const holder=E('span','beads');range(Math.min(n,18)).forEach(()=>holder.append(E('span','bead')));if(n>18)holder.append(E('span','','…'));holder.setAttribute('aria-hidden','true');return holder;}
 const pill=(text,ok=false,extra='')=>E('span','pill'+(ok?' ok':'')+(extra?' '+extra:''),text);
-function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=fixture(key),id=key.slice(0,3),cards=id==='C55',sows=id==='C56';
+function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{},config}){
+ const f=resolveConfig({versionId,academyId,config}),id=key.slice(0,3),cards=id==='C55',sows=id==='C56';
  const host=E('section','b4bb');host.style.setProperty('--accent',palette[f.style][0]);host.style.setProperty('--tone',palette[f.style][1]);const css=E('style');css.textContent=CSS;
  host.append(css,E('h3','title',f.label));const summary=E('div','summary'),play=E('div','play'),feedback=E('div','feedback'),recent=E('div','recent'),note=E('div','smallnote'),resetBtn=B('免費重試',{action:'reset'});resetBtn.className='reset';
  feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');host.append(summary,play,feedback,note,recent,resetBtn);container.append(host);
@@ -234,7 +235,7 @@ function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>
   feedback.textContent=s.paused?'已暫停，回到遊戲仍可續玩原盤。':s.feedback;feedback.dataset.kind=s.type;
   if(s.status==='complete'&&!announced){announced=true;onResult({success:s.result.success,gameId:id,versionId,academyId,moves:s.moves});playSound(s.result.success?'success':'failure');}
  }
- const session=createSession({prototype:makePrototype(key),context:{gameplayId:id,versionId,academyId,fixtureId:key},onChange:render});
+ const session=createSession({prototype:makePrototype(key,f),context:{gameplayId:id,versionId,academyId,fixtureId:key},onChange:render});
  function action(a){const before=session.getState();if(!session.dispatch(a))return;const after=session.getState();if(after.status==='complete')return;playSound(after.type==='error'?'error':after.moves!==before.moves?'interaction':'click');}
  session.listen(host,'click',e=>{const b=e.target.closest('button');if(!b||!host.contains(b))return;
   if(b.dataset.action==='reset')return reset();if(b.dataset.card)return action({type:'card',card:b.dataset.card});
@@ -244,9 +245,32 @@ function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>
  });
  session.start();session.bindFocus(document,window);return {dispose(){session.leave();host.remove();},reset,getState:session.getState};
 }
-const entry=(id,name,versions)=>({id,name,versions:versions.map(([v,n,academies])=>({id:v,name:n,themes:academies.map(academyId=>({academyId,label:fixture(v+':'+academyId).label,playerGuide:guide(v+':'+academyId)}))})),mount:options=>mount(options.versionId+':'+options.academyId,options)});
+const entry=(id,name,versions)=>({id,name,versions:versions.map(([v,n,academies])=>({id:v,name:n,themes:academies.map(academyId=>({academyId,label:fixture(v+':'+academyId).label,playerGuide:guide(v+':'+academyId)}))})),resolveConfig,mount:options=>mount(options.versionId+':'+options.academyId,options)});
 export const games=[
  entry('C55','公開牌局',[['C55-1','跟色奪墩',['01','37']],['C55-2','公開王牌',['01','37']]]),
  entry('C56','播種取籌',[['C56-1','環槽末珠',['01','12']],['C56-2','空坑捕籌',['01','12']]]),
  entry('C63','奪尾棋',[['C63-1','單堆有限取量',['01','37']],['C63-2','多堆策略',['01','37']]])
 ];
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const templates=version.themes.map(t=>fixture(versionId+':'+t.academyId));
+ const resolved=resolveExternalConfig({config,fallback:()=>fixture(key),validate:f=>{
+  assertFixtureShape(f,templates);
+ if(versionId.startsWith('C55-')){if(![3,4].includes(f.own.length)||f.enemy.length!==f.own.length||new Set([...f.own,...f.enemy]).size!==f.own.length+f.enemy.length||[...f.own,...f.enemy].some(x=>typeof x!=='string'||!/^([RBG])[1-5]$/.test(x))||!Number.isInteger(f.goal)||f.goal<1||f.goal>f.own.length)throw Error('公開牌面不合法');}
+ else if(versionId.startsWith('C56-')){if(f.counts.some(n=>!Number.isInteger(n)||n<0)||!Number.isInteger(f.slot)||f.slot<0||f.slot>=f.counts.length||f.allowed.some(i=>!Number.isInteger(i)||i<0||i>=f.counts.length)||!Number.isInteger(f.goal)||f.goal<1||!Number.isInteger(f.budget)||f.budget<1)throw Error('播籌盤不合法');}
+ else if(!f.piles.length||f.piles.some(n=>!Number.isInteger(n)||n<1)||f.max!==null&&(!Number.isInteger(f.max)||f.max<1))throw Error('奪尾棋堆不合法');
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in templates[0])resolved.key=key;
+ if('gameId' in templates[0])resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guide(key,f));};

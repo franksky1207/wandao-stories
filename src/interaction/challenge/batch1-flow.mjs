@@ -1,3 +1,4 @@
+import {clonePlainConfig} from '../shared/external-config.mjs';
 // 1R-A: finite local models. No solution paths or M11 witness in player runtime.
 const W=7,H=5,DIRS=Object.freeze([{x:1,y:0,name:'右',arrow:'→'},{x:0,y:1,name:'下',arrow:'↓'},{x:-1,y:0,name:'左',arrow:'←'},{x:0,y:-1,name:'上',arrow:'↑'}]);
 const point=(x,y)=>({x,y}), key=p=>p.x+','+p.y, copy=x=>JSON.parse(JSON.stringify(x)), same=(a,b)=>a.x===b.x&&a.y===b.y, inside=p=>p.x>=0&&p.x<W&&p.y>=0&&p.y<H;
@@ -30,11 +31,33 @@ const sockets={
  '22':[[cfg(2,0,1),cfg(3,0,1),cfg(3,4,0),cfg(2,3,0),cfg(4,0,1)],[cfg(0,2,0),cfg(0,3,0),cfg(0,4,0)]],
  '07':[[point(1,2),point(2,2),point(2,1)],[point(5,2),point(4,2),point(4,1)]].map(p=>p.flatMap(q=>DIRS.map((_,d)=>cfg(q.x,q.y,d))))
 };
-export function newFlow(academyId){
- const t=flowThemes[academyId];if(!t)throw Error('未實作流場題材');
- const particles=t.mode==='wind'?[[1,1],[2,2],[4,2],[5,1],[3,2]].map(([x,y],id)=>({id,x,y,held:false,combined:false,trace:[]})):t.mode==='water'?[{id:0,x:2,y:2,held:false,trace:[]}]:[];
- const c=start[academyId];
- return {id:'C37',versionId:t.version,academyId,mode:t.mode,status:'active',result:null,tick:0,maxTicks:t.mode==='wind'?4:6,selected:0,dirs:c.map(x=>x.dir),anchors:c.map(x=>point(x.x,x.y)),previous:copy(c),remaining:Array(2).fill(t.mode==='wind'?4:6),budget:t.mode==='wind'?4:t.mode==='water'?5:null,particles,deposits:{},heldCount:0,visitedGate:false,feedback:'先選甲或乙，就能調整位置與方向。看目前目標和本拍預覽，再按放出一拍。',junction:null};
+// Board configuration externalises player-controlled initial positions and
+// legal sockets/particles. Geometry and mode success rules remain unchanged.
+function exactKeys(o,keys){return o&&Object.keys(o).every(k=>keys.includes(k))&&keys.every(k=>Object.hasOwn(o,k))}
+function validPoint(p){return exactKeys(p,['x','y'])&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&inside(p)}
+function validSource(p){return exactKeys(p,['x','y','dir'])&&validPoint({x:p.x,y:p.y})&&Number.isInteger(p.dir)&&p.dir>=0&&p.dir<4}
+function configTemplate(versionId,academyId,config,dict){
+ const from=config?.templateAcademyId??academyId,t=dict[from];
+ if(!t||t.version!==versionId)throw Error('非法外部題型模板');
+ return from;
+}
+export function flowExternalConfig({versionId,academyId,config}){
+ const v=clonePlainConfig(config),template=configTemplate(versionId,academyId,v,flowThemes),mode=flowThemes[template].mode;
+ const allowedKeys=mode==='deposit'?['templateAcademyId','sources']:['templateAcademyId','sources','sockets','particles'];
+ if(!Object.keys(v).every(k=>allowedKeys.includes(k))||!Array.isArray(v.sources)||v.sources.length!==2||!v.sources.every(validSource))throw Error('流場起點不合法');
+ if(mode!=='deposit'){
+  if(!Array.isArray(v.sockets)||v.sockets.length!==2||!v.sockets.every((list,i)=>Array.isArray(list)&&list.length>0&&list.length<=28&&list.every(validSource)&&new Set(list.map(q=>q.x+','+q.y+','+q.dir)).size===list.length&&list.some(q=>equalCfg(q,v.sources[i]))))throw Error('流場插口不合法');
+  if(mode==='wind'&&v.sockets.some(list=>list.some(p=>DIRS.some((_,d)=>!list.some(q=>same(p,q)&&q.dir===d)))))throw Error('風圈每個插口須有四個方向');
+  if(!Array.isArray(v.particles)||v.particles.length!==(mode==='wind'?5:1)||!v.particles.every(validPoint)||new Set(v.particles.map(key)).size!==v.particles.length||v.particles.some(p=>mode==='wind'?tray(p)!==null:['3,3','4,2','5,4'].includes(key(p))))throw Error('流場載體起點不合法');
+ }
+ return {...v,templateAcademyId:template};
+}
+export function newFlow(academyId,config){
+ const template=config?.templateAcademyId??academyId,t=flowThemes[template];if(!t)throw Error('未實作流場題材');
+ const v=config===undefined?null:flowExternalConfig({versionId:t.version,academyId,config});
+ const particles=v?.particles?v.particles.map((p,id)=>({id,...p,held:false,combined:false,trace:[]})):t.mode==='wind'?[[1,1],[2,2],[4,2],[5,1],[3,2]].map(([x,y],id)=>({id,x,y,held:false,combined:false,trace:[]})):t.mode==='water'?[{id:0,x:2,y:2,held:false,trace:[]}]:[];
+ const c=v?.sources??start[template];
+ return {id:'C37',versionId:t.version,academyId,templateAcademyId:template,boardSockets:copy(v?.sockets??sockets[template]??[]),mode:t.mode,status:'active',result:null,tick:0,maxTicks:t.mode==='wind'?4:6,selected:0,dirs:c.map(x=>x.dir),anchors:c.map(x=>point(x.x,x.y)),previous:copy(c),remaining:Array(2).fill(t.mode==='wind'?4:6),budget:t.mode==='wind'?4:t.mode==='water'?5:null,particles,deposits:{},heldCount:0,visitedGate:false,feedback:'先選甲或乙，就能調整位置與方向。看目前目標和本拍預覽，再按放出一拍。',junction:null};
 }
 function current(s,i){return cfg(s.anchors[i].x,s.anchors[i].y,s.dirs[i])}
 export function ray(anchor,dir,range=6){
@@ -59,7 +82,7 @@ function allowed(s,i,c){
   const p=s.previous[i],m=Math.abs(p.x-c.x)+Math.abs(p.y-c.y),d=Math.min(Math.abs(p.dir-c.dir),4-Math.abs(p.dir-c.dir));
   return m+d<=1;
  }
- return sockets[s.academyId][i].some(q=>equalCfg(q,c));
+ return s.boardSockets[i].some(q=>equalCfg(q,c));
 }
 const outcome=(s,success,message)=>({...s,status:'complete',result:{success,reason:message},feedback:message});
 const targetThickness={'2,2':2,'3,3':2,'3,2':1,'2,3':1};
@@ -142,9 +165,18 @@ export function flowReduce(state,action){
  if(s.tick>=s.maxTicks)return outcome(s,false,'第 '+s.tick+' 拍後材料已用完。還缺：'+flowChecks(s).filter(c=>!c.ok).map(c=>c.text).join('；')+'。下次先觀察每拍作用，再消耗材料。免費重試。');
  return s;
 }
-export function newLink(academyId){
- const t=linkThemes[academyId];if(!t)throw Error('未實作牽引題材');
- return {id:'C38',versionId:t.version,academyId,mode:t.mode,status:'active',result:null,left:0,right:0,lock:false,hooks:[false,false],values:[1,1,1,1],limits:t.mode==='finger'?[1,2,1,2]:[2,2,2,2],moves:0,feedback:'看目前目標，再按下方的收回或伸出按鈕，觀察哪兩處會一起移動。'};
+export function linkExternalConfig({versionId,academyId,config}){
+ const v=clonePlainConfig(config),template=configTemplate(versionId,academyId,v,linkThemes),mode=linkThemes[template].mode;
+ const allowedKeys=mode==='ears'?['templateAcademyId','lengths']:['templateAcademyId','values'];
+ if(!Object.keys(v).every(k=>allowedKeys.includes(k)))throw Error('牽引外部配置未知欄位');
+ if(mode==='ears'){if(!Array.isArray(v.lengths)||v.lengths.length!==2||!v.lengths.every(x=>Number.isInteger(x)&&x>=0&&x<=3)||v.lengths[0]+v.lengths[1]>3)throw Error('外部耳繩長度不合法');}
+ else {const lim=mode==='finger'?[1,2,1,2]:[2,2,2,2];if(!Array.isArray(v.values)||v.values.length!==4||!v.values.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=lim[i])||v.values.every((x,i)=>x===(mode==='finger'?(i%2?2:0):(i%2?0:2))))throw Error('外部連桿初態不合法');}
+ return {...v,templateAcademyId:template};
+}
+export function newLink(academyId,config){
+ const template=config?.templateAcademyId??academyId,t=linkThemes[template];if(!t)throw Error('未實作牽引題材');
+ const v=config===undefined?null:linkExternalConfig({versionId:t.version,academyId,config});
+ return {id:'C38',versionId:t.version,academyId,templateAcademyId:template,mode:t.mode,status:'active',result:null,left:v?.lengths?.[0]??0,right:v?.lengths?.[1]??0,lock:false,hooks:[false,false],values:copy(v?.values??[1,1,1,1]),limits:t.mode==='finger'?[1,2,1,2]:[2,2,2,2],moves:0,feedback:'看目前目標，再按下方的收回或伸出按鈕，觀察哪兩處會一起移動。'};
 }
 export function linkPose(s){return {pivot:s.lock?0:(s.right-s.left)*9,leftAngle:-46+s.left*22,rightAngle:46-s.right*22,remaining:3-s.left-s.right};}
 function earTip(s,i){const p=linkPose(s),side=i?1:-1,a=(i?p.rightAngle:p.leftAngle)*Math.PI/180;return point(350+p.pivot+side*41+Math.sin(a)*94,164-Math.cos(a)*94);}
@@ -218,7 +250,7 @@ function carrier(s,p,n){
  return `<g transform="translate(${x+(p.id%3-1)*7} ${y+(Math.floor(p.id/3)%3-1)*7}) rotate(${p.id*43})" filter="url(#fshadow-${n})"><path d="M-6-4Q-3-8 1-6L7-2 5 5-2 7-7 2Z" fill="#f3ce8a" stroke="#9a583a" stroke-width="1.4"/><path d="M-3-2L2-3 3 1" stroke="#fff3c7" stroke-width="1.3" opacity=".8"/><text transform="rotate(${-p.id*43})" x="0" y="-13" text-anchor="middle" fill="#fff1c4" stroke="#142633" paint-order="stroke" stroke-width="3" font-size="18">${p.id+1}</text></g>`;
 }
 function flowSvg(s,n){
- const theme=flowThemes[s.academyId],[a,b]=theme.colors;
+ const theme=flowThemes[s.templateAcademyId??s.academyId],[a,b]=theme.colors;
  let h=svgDefs(n,theme.colors)+skinFrame(n);
  // Exact discrete tile layout, subtle enamel marks.
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)h+=`<rect x="${X(x)-36}" y="${Y(y)-29}" width="72" height="58" rx="11" fill="#071827" fill-opacity=".32" stroke="#afc5c7" stroke-opacity=".14"/><path d="M${X(x)-27} ${Y(y)}H${X(x)+27}" stroke="#adc0ad" opacity=".055"/>`;
@@ -262,7 +294,7 @@ function flowSvg(s,n){
  s.particles.forEach(p=>{if(p.trace.length){const pts=[...p.trace,point(p.x,p.y)].map(q=>X(q.x)+','+Y(q.y)).join(' ');
  h+=`<polyline points="${pts}" fill="none" stroke="#def4d5" stroke-width="2.2" opacity=".43" stroke-dasharray="4 6" stroke-linecap="round"/>`; }h+=carrier(s,p,n);});
  if(s.mode!=='deposit'){
- const available=sockets[s.academyId][s.selected];
+ const available=s.boardSockets[s.selected];
  const visible=s.mode==='wind'?available.filter(q=>q.dir===s.dirs[s.selected]):available;
  visible.forEach(q=>{const idx=available.indexOf(q),x=X(q.x),y=Y(q.y);
  h+=`<g data-socket="${idx}" role="button" aria-label="選擇插座 ${q.x+1},${q.y+1}" class="ig-flow-socket"><circle cx="${x+24}" cy="${y-20}" r="13" fill="#1d393c" stroke="#e0bd76" stroke-width="2"/><text x="${x+24}" y="${y-15}" text-anchor="middle" fill="#fff1c4" font-size="13">${DIRS[q.dir].arrow}</text></g>`;});
@@ -335,10 +367,10 @@ function linkedModel(s,n){
  return h;
 }
 function linkSvg(s,n){return s.mode==='ears'?svgDefs(n,['#a6d8a2','#dbbd8f'])+skinFrame(n)+earModel(s,n):linkedModel(s,n);}
-function mountGame({container,versionId,academyId,onResult,playSound,onReset=()=>{}},id){
- const links=id==='C38',dict=links?linkThemes:flowThemes,t=dict[academyId];
+function mountGame({container,versionId,academyId,config,onResult,playSound,onReset=()=>{}},id){
+ const links=id==='C38',dict=links?linkThemes:flowThemes,resolved=config===undefined?undefined:(links?linkExternalConfig:flowExternalConfig)({versionId,academyId,config}),t=dict[resolved?.templateAcademyId??academyId];
  if(!t||t.version!==versionId)throw Error('尚未施工的正式版本／院別選項');
- const create=()=>links?newLink(academyId):newFlow(academyId),reduce=links?linkReduce:flowReduce;
+ const create=()=>links?newLink(academyId,resolved):newFlow(academyId,resolved),reduce=links?linkReduce:flowReduce;
  let state=create(),disposed=false,resultSent=false;
  const n='flow'+(++sceneSequence),root=document.createElement('section'),g=t.playerGuide;
  root.className='ig-flow '+(links?'ig-flow-link':'ig-flow-field');
@@ -368,10 +400,10 @@ function mountGame({container,versionId,academyId,onResult,playSound,onReset=()=
    if(state.mode==='deposit'){
     choices=`<label>移動已選滴管</label><div class="ig-flow-quad">${DIRS.map((d,j)=>btn('move',d.arrow,`data-dir="${j}" aria-label="移槽向${d.name}"`,!active||!allowed(state,i,cfg(c.x+d.x,c.y+d.y,c.dir)))).join('')}</div><div class="ig-flow-dual">${btn('turn','逆時針 ↺','data-delta="-1"',!active)}${btn('turn','順時針 ↻','data-delta="1"',!active)}</div>`;
    }else if(state.mode==='water'){
-    choices=`<label>選位置和水流方向</label><div class="ig-flow-sockets">${sockets[academyId][i].map((q,j)=>btn('config',cfgName(q),`data-index="${j}" aria-pressed="${equalCfg(c,q)}"`,!active)).join('')}</div>`;
+    choices=`<label>選位置和水流方向</label><div class="ig-flow-sockets">${state.boardSockets[i].map((q,j)=>btn('config',cfgName(q),`data-index="${j}" aria-pressed="${equalCfg(c,q)}"`,!active)).join('')}</div>`;
    }else{
-    const places=sockets[academyId][i].filter(q=>q.dir===c.dir);
-    choices=`<label>選風圈位置</label><div class="ig-flow-sockets">${places.map(q=>btn('config',`${q.y+1}列 ${q.x+1}欄`,`data-index="${sockets[academyId][i].indexOf(q)}" aria-pressed="${same(q,c)}"`,!active)).join('')}</div><label>風的方向</label><div class="ig-flow-quad">${DIRS.map((d,j)=>btn('turn',d.arrow,`data-dir="${j}" aria-label="改風向${d.name}" aria-pressed="${c.dir===j}"`,!active)).join('')}</div>`;
+    const places=state.boardSockets[i].filter(q=>q.dir===c.dir);
+    choices=`<label>選風圈位置</label><div class="ig-flow-sockets">${places.map(q=>btn('config',`${q.y+1}列 ${q.x+1}欄`,`data-index="${state.boardSockets[i].indexOf(q)}" aria-pressed="${same(q,c)}"`,!active)).join('')}</div><label>風的方向</label><div class="ig-flow-quad">${DIRS.map((d,j)=>btn('turn',d.arrow,`data-dir="${j}" aria-label="改風向${d.name}" aria-pressed="${c.dir===j}"`,!active)).join('')}</div>`;
    }
    controls.innerHTML=`<h4>先選要調整哪一個</h4><div class="ig-flow-dual">${[0,1].map(j=>btn('select',j?'乙 ◇':'甲 ◈',`data-source="${j}" aria-pressed="${i===j}"`,!active)).join('')}</div><label>已選${i?'乙':'甲'}：${cfgName(c)}</label>${choices}${btn('undo','還原這個設定', '',!active||equalCfg(c,state.previous[i]))}${btn('step','放出一拍 ▶','class="ig-flow-finish"',!active)}<p>${state.mode==='deposit'?'每拍每支只能不動、移一格或轉90°，三選一。':`剩餘換位 ${state.budget} 次，本拍計畫使用 ${pending} 次。`}</p>`;
    if(active){const items=forecast(state);controls.insertAdjacentHTML('beforeend',`<div class="irc-flow-forecast"><strong>本拍預覽（還沒耗料）</strong><ul>${items.map(t=>'<li>'+t+'</li>').join('')}</ul></div>`);}
@@ -389,7 +421,7 @@ function mountGame({container,versionId,academyId,onResult,playSound,onReset=()=
  const click=e=>{
   if(disposed)return;
   const b=e.target.closest('button'),a=b?.dataset;
-  if(!a){const socket=e.target.closest('[data-socket]');if(socket&&!links){dispatch({type:'configure',config:sockets[academyId][state.selected][Number(socket.dataset.socket)]});return;}const source=e.target.closest('[data-source]');if(source&&!links)dispatch({type:'select',source:Number(source.dataset.source)});return;}
+  if(!a){const socket=e.target.closest('[data-socket]');if(socket&&!links){dispatch({type:'configure',config:state.boardSockets[state.selected][Number(socket.dataset.socket)]});return;}const source=e.target.closest('[data-source]');if(source&&!links)dispatch({type:'select',source:Number(source.dataset.source)});return;}
   if(a.act==='reset'){reset();return;}
   if(state.status!=='active')return;
   const c=links?null:current(state,state.selected);
@@ -400,7 +432,7 @@ function mountGame({container,versionId,academyId,onResult,playSound,onReset=()=
   if(a.act==='undo')dispatch({type:'configure',config:state.previous[state.selected]});
   if(a.act==='move'){const d=DIRS[Number(a.dir)];dispatch({type:'anchor',x:c.x+d.x,y:c.y+d.y});}
   if(a.act==='turn')dispatch({type:'turn',dir:a.dir!==undefined?Number(a.dir):(c.dir+Number(a.delta)+4)%4});
-  if(a.act==='config')dispatch({type:'configure',config:sockets[academyId][state.selected][Number(a.index)]});
+  if(a.act==='config')dispatch({type:'configure',config:state.boardSockets[state.selected][Number(a.index)]});
   if(a.act==='step')dispatch({type:'step'});
  };
  root.addEventListener('click',click);
@@ -409,6 +441,6 @@ function mountGame({container,versionId,academyId,onResult,playSound,onReset=()=
 }
 const version=(id,name,dict)=>({id,name,themes:Object.entries(dict).filter(([,t])=>t.version===id).map(([academyId,t])=>({academyId,label:t.label,playerGuide:t.playerGuide}))});
 export const games=[
- {id:'C37',name:'雙流機關',versions:[version('C37-1','交界成形',flowThemes),version('C37-2','合流帶航',flowThemes)],mount:opts=>mountGame(opts,'C37')},
- {id:'C38',name:'牽引機關',versions:[version('C38-1','繩量競用',linkThemes),version('C38-2','連桿耦合',linkThemes)],mount:opts=>mountGame(opts,'C38')}
+ {id:'C37',name:'雙流機關',versions:[version('C37-1','交界成形',flowThemes),version('C37-2','合流帶航',flowThemes)],resolveConfig:flowExternalConfig,mount:opts=>mountGame(opts,'C37')},
+ {id:'C38',name:'牽引機關',versions:[version('C38-1','繩量競用',linkThemes),version('C38-2','連桿耦合',linkThemes)],resolveConfig:linkExternalConfig,mount:opts=>mountGame(opts,'C38')}
 ];

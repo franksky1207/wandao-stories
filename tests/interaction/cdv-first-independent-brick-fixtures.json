@@ -1,0 +1,200 @@
+[
+  {
+    "module": "batch1-realtime",
+    "versionId": "C17-1",
+    "academyId": "17",
+    "config": {
+      "id": "17:HC19",
+      "academyId": "17",
+      "name": "浪珠拆掉假碼頭",
+      "theme": "harbor",
+      "balls": 4,
+      "goal": "用4球的機會清掉8塊假碼頭木磚；接住球，別讓球掉出底線。",
+      "bricks": [
+        {
+          "id": 0,
+          "x": 66,
+          "y": 82,
+          "w": 84,
+          "h": 35,
+          "zone": "dock"
+        },
+        {
+          "id": 1,
+          "x": 154,
+          "y": 82,
+          "w": 84,
+          "h": 35,
+          "zone": "dock"
+        },
+        {
+          "id": 2,
+          "x": 242,
+          "y": 82,
+          "w": 84,
+          "h": 35,
+          "zone": "dock"
+        },
+        {
+          "id": 3,
+          "x": 330,
+          "y": 82,
+          "w": 84,
+          "h": 35,
+          "zone": "dock"
+        },
+        {
+          "id": 4,
+          "x": 66,
+          "y": 123,
+          "w": 84,
+          "h": 35,
+          "zone": "dock"
+        },
+        {
+          "id": 5,
+          "x": 154,
+          "y": 123,
+          "w": 84,
+          "h": 35,
+          "zone": "dock"
+        },
+        {
+          "id": 6,
+          "x": 242,
+          "y": 123,
+          "w": 84,
+          "h": 35,
+          "zone": "dock"
+        },
+        {
+          "id": 7,
+          "x": 330,
+          "y": 123,
+          "w": 84,
+          "h": 35,
+          "zone": "dock"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "tick": 0,
+        "type": "target",
+        "x": 97
+      },
+      {
+        "tick": 60,
+        "type": "serve"
+      },
+      {
+        "tick": 60,
+        "type": "target",
+        "x": 115.94376898672232
+      },
+      {
+        "tick": 885,
+        "type": "target",
+        "x": 115.94376898672232
+      }
+    ],
+    "change": "changed actual brick locations and legal 120Hz paddle inputs",
+    "ticks": 1091
+  },
+  {
+    "module": "batch1-realtime",
+    "versionId": "C17-2",
+    "academyId": "12",
+    "config": {
+      "id": "12:蝴蝶結市場水平球桌",
+      "academyId": "12",
+      "name": "蝴蝶結市場・雙島彈板桌",
+      "theme": "market",
+      "balls": 4,
+      "goal": "用4球的機會清掉左、右兩座紙磚島，一共6塊。",
+      "bricks": [
+        {
+          "id": 0,
+          "x": 21,
+          "y": 73,
+          "w": 94,
+          "h": 36,
+          "zone": "left"
+        },
+        {
+          "id": 1,
+          "x": 117,
+          "y": 73,
+          "w": 94,
+          "h": 36,
+          "zone": "left"
+        },
+        {
+          "id": 2,
+          "x": 21,
+          "y": 113,
+          "w": 94,
+          "h": 36,
+          "zone": "left"
+        },
+        {
+          "id": 3,
+          "x": 269,
+          "y": 73,
+          "w": 94,
+          "h": 36,
+          "zone": "right"
+        },
+        {
+          "id": 4,
+          "x": 365,
+          "y": 73,
+          "w": 94,
+          "h": 36,
+          "zone": "right"
+        },
+        {
+          "id": 5,
+          "x": 365,
+          "y": 113,
+          "w": 94,
+          "h": 36,
+          "zone": "right"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "tick": 0,
+        "type": "target",
+        "x": 331
+      },
+      {
+        "tick": 60,
+        "type": "serve"
+      },
+      {
+        "tick": 60,
+        "type": "target",
+        "x": 61.49364029657649
+      },
+      {
+        "tick": 653,
+        "type": "target",
+        "x": 58
+      },
+      {
+        "tick": 1135,
+        "type": "target",
+        "x": 195.83519742124236
+      },
+      {
+        "tick": 1313,
+        "type": "target",
+        "x": 195.83519742124236
+      }
+    ],
+    "change": "changed actual brick locations and legal 120Hz paddle inputs",
+    "ticks": 1484
+  }
+]

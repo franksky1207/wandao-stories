@@ -1,0 +1,5917 @@
+{
+  "environment": "Chromium headless Linux；桌機1280×900、手機直向390×844、橫向844×390模擬視窗，非真機；本機來源頁面，非部署讀回。",
+  "scope": {
+    "fullComparison": 125,
+    "distinctMaps": 41,
+    "positiveMaskOrEffect": 125,
+    "representativePairs": 15,
+    "samePosePairs": 15,
+    "normalRouteChecks": 2,
+    "targetedNodeTestsPassed": 16
+  },
+  "timing": {
+    "measurement": "視覺繪製區段包含人物基本繪製，非單純增量；短樣本，並行軟體環境、不代表硬體FPS",
+    "desktopCandidateP95MedianMs": 0.39999999990686774,
+    "desktopCandidateP95MaxMs": 19.399999999906868,
+    "representativeP95MaxMs": 6.600000000093132,
+    "maxLoadedTiles": 10
+  },
+  "allCandidateBrowser": [
+    {
+      "device": "desktop",
+      "id": "B-01-01",
+      "map": "academy-01",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 645,
+        "y": 277,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.19999999972060323,
+        "p95": 2.1999999997206032,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 24,
+        "p50": 16.699999999999818,
+        "p95": 83.30000000000018,
+        "long": 0.125,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 23.226533217329706,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-01-02",
+      "map": "academy-01",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 128,
+        "y": 1712,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.2999999998137355,
+        "p95": 0.5,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 38,
+        "p50": 16.699999999999818,
+        "p95": 83.30000000000018,
+        "long": 0.07894736842105263,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 29.23074674557942,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-01-03",
+      "map": "academy-01",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1344,
+        "y": 960,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.5,
+        "masks": 0,
+        "effects": 8,
+        "potential": []
+      },
+      "frames": {
+        "samples": 55,
+        "p50": 16.699999999999818,
+        "p95": 83.29999999999973,
+        "long": 0.07272727272727272,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.67389492431834,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-01-04",
+      "map": "academy-01",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1856,
+        "y": 832,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 12,
+        "p50": 0.19999999972060323,
+        "p95": 0.40000000037252903,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 76,
+        "p50": 16.699999999999818,
+        "p95": 66.69999999999982,
+        "long": 0.05263157894736842,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 37.379481910544015,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-02-01",
+      "map": "academy-02",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 312,
+        "y": 308,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 93,
+        "p50": 16.699999999999818,
+        "p95": 50,
+        "long": 0.043010752688172046,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 39.29686499752177,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-02-02",
+      "map": "academy-02",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 944,
+        "y": 610,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 13,
+        "p50": 0.19999999972060323,
+        "p95": 1.1000000000931323,
+        "masks": 0,
+        "effects": 2,
+        "potential": []
+      },
+      "frames": {
+        "samples": 117,
+        "p50": 16.699999999999818,
+        "p95": 50,
+        "long": 0.03418803418803419,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 41.052617174520286,
+        "tiles": 9
+      },
+      "tileCount": {
+        "total": 9,
+        "loaded": 9,
+        "pending": 0,
+        "decodedBytes": 9437184,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-03-01",
+      "map": "academy-03",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-03",
+        "sceneId": null,
+        "x": 1750,
+        "y": 164,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.20000000018626451,
+        "p95": 2,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 139,
+        "p50": 16.699999999999818,
+        "p95": 83.30000000000018,
+        "long": 0.06474820143884892,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 35.64193039772035,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-03-02",
+      "map": "academy-03",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-03",
+        "sceneId": null,
+        "x": 1766,
+        "y": 1300,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.09999999962747097,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 1,
+        "potential": []
+      },
+      "frames": {
+        "samples": 157,
+        "p50": 16.699999999999818,
+        "p95": 83.29999999999973,
+        "long": 0.06369426751592357,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 35.6826210407916,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-04-01",
+      "map": "academy-04",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-04",
+        "sceneId": null,
+        "x": 1643,
+        "y": 1701,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.19999999972060323,
+        "p95": 3.1000000000931323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 178,
+        "p50": 16.699999999999818,
+        "p95": 83.30000000000018,
+        "long": 0.07303370786516854,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 33.37582813773567,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-04-02",
+      "map": "academy-04",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-04",
+        "sceneId": null,
+        "x": 1088,
+        "y": 1472,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.20000000018626451,
+        "p95": 6.5,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 202,
+        "p50": 16.700000000000273,
+        "p95": 100,
+        "long": 0.1188118811881188,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 29.41861391433445,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-05-01",
+      "map": "academy-05",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-05",
+        "sceneId": null,
+        "x": 587,
+        "y": 1412,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 1.099999999627471,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 232,
+        "p50": 16.700000000000273,
+        "p95": 100,
+        "long": 0.11637931034482758,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.130648831054206,
+        "tiles": 9
+      },
+      "tileCount": {
+        "total": 9,
+        "loaded": 9,
+        "pending": 0,
+        "decodedBytes": 9437184,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-05-02",
+      "map": "academy-05",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-05",
+        "sceneId": null,
+        "x": 1494,
+        "y": 1506,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.20000000018626451,
+        "p95": 3.2000000001862645,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 254,
+        "p50": 16.700000000000273,
+        "p95": 100,
+        "long": 0.1141732283464567,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.119406846900088,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-06-01",
+      "map": "academy-06",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-06",
+        "sceneId": null,
+        "x": 479,
+        "y": 264,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.19999999972060323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 275,
+        "p50": 16.700000000000273,
+        "p95": 100,
+        "long": 0.10909090909090909,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.78472732735617,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-06-03",
+      "map": "academy-06",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-06",
+        "sceneId": null,
+        "x": 1580,
+        "y": 492,
+        "direction": "right"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.19999999972060323,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 18,
+        "potential": []
+      },
+      "frames": {
+        "samples": 295,
+        "p50": 16.700000000000273,
+        "p95": 100,
+        "long": 0.11186440677966102,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.783676220006658,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      },
+      "off": {
+        "samples": 16,
+        "p50": 0,
+        "p95": 0.19999999972060323,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "desktop",
+      "id": "B-06-04",
+      "map": "academy-06",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-06",
+        "sceneId": null,
+        "x": 1626,
+        "y": 1782,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.20000000018626451,
+        "p95": 1,
+        "masks": 0,
+        "effects": 8,
+        "potential": []
+      },
+      "frames": {
+        "samples": 414,
+        "p50": 16.700000000000728,
+        "p95": 99.89999999999964,
+        "long": 0.10144927536231885,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.556893367759756,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-07-01",
+      "map": "academy-07",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-07",
+        "sceneId": null,
+        "x": 304,
+        "y": 618,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 1,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 429,
+        "p50": 16.700000000000728,
+        "p95": 83.39999999999964,
+        "long": 0.10023310023310024,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.8328027404446,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-07-02",
+      "map": "academy-07",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-07",
+        "sceneId": null,
+        "x": 1856,
+        "y": 448,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.09999999962747097,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 2,
+        "potential": []
+      },
+      "frames": {
+        "samples": 445,
+        "p50": 16.700000000000728,
+        "p95": 83.39999999999964,
+        "long": 0.09887640449438202,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 33.12786365256211,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-07-03",
+      "map": "academy-07",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-07",
+        "sceneId": null,
+        "x": 1472,
+        "y": 192,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 1.1000000000931323,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 462,
+        "p50": 16.700000000000728,
+        "p95": 83.39999999999964,
+        "long": 0.09740259740259741,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 33.35860259514043,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-08-01",
+      "map": "academy-08",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-08",
+        "sceneId": null,
+        "x": 472,
+        "y": 1397,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.19999999972060323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 485,
+        "p50": 16.700000000000728,
+        "p95": 83.39999999999964,
+        "long": 0.10103092783505155,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 33.18258405576151,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-08-02",
+      "map": "academy-08",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-08",
+        "sceneId": null,
+        "x": 1281,
+        "y": 1334,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 500,
+        "p50": 16.700000000000728,
+        "p95": 83.39999999999964,
+        "long": 0.1,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 33.483560676665256,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-08-03",
+      "map": "academy-08",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-08",
+        "sceneId": null,
+        "x": 796,
+        "y": 1114,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.19999999972060323,
+        "p95": 2.7999999998137355,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 523,
+        "p50": 16.700000000000728,
+        "p95": 83.30000000000291,
+        "long": 0.10133843212237094,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 33.56285922446949,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-09-01",
+      "map": "academy-09",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-09",
+        "sceneId": null,
+        "x": 1256,
+        "y": 1660,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.19999999972060323,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 10,
+        "potential": []
+      },
+      "frames": {
+        "samples": 543,
+        "p50": 16.700000000000728,
+        "p95": 99.89999999999964,
+        "long": 0.10865561694290976,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.97684132995418,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-10-01",
+      "map": "academy-10",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-10",
+        "sceneId": null,
+        "x": 1768,
+        "y": 737,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.19999999972060323,
+        "p95": 0.7000000001862645,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 561,
+        "p50": 16.700000000000728,
+        "p95": 99.90000000000055,
+        "long": 0.11051693404634581,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.49160011052936,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-10-02",
+      "map": "academy-10",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-10",
+        "sceneId": null,
+        "x": 1605,
+        "y": 1773,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 581,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.11187607573149742,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.36894851782807,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-10-03",
+      "map": "academy-10",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-10",
+        "sceneId": null,
+        "x": 1688,
+        "y": 344,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.19999999972060323,
+        "p95": 0.5,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 596,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.11073825503355705,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.56955006095588,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-11-01",
+      "map": "academy-11",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-11",
+        "sceneId": null,
+        "x": 283,
+        "y": 1619,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.8999999999068677,
+        "p95": 1.5,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.11,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.788139437027645,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-11-02",
+      "map": "academy-11",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-11",
+        "sceneId": null,
+        "x": 1529,
+        "y": 324,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.11666666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.43383497664764,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-11-03",
+      "map": "academy-11",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-11",
+        "sceneId": null,
+        "x": 1790,
+        "y": 1458,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.39999999990686774,
+        "p95": 0.599999999627471,
+        "masks": 0,
+        "effects": 16,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.12166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.197192252697256,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-12-01",
+      "map": "academy-12",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-12",
+        "sceneId": null,
+        "x": 416,
+        "y": 292,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.20000000018626451,
+        "p95": 14.200000000186265,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.13,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.177139810688747,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-12-02",
+      "map": "academy-12",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-12",
+        "sceneId": null,
+        "x": 263,
+        "y": 1611,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 2.5,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.135,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 29.582006251663987,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-12-03",
+      "map": "academy-12",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-12",
+        "sceneId": null,
+        "x": 1782,
+        "y": 1526,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.19999999972060323,
+        "p95": 3.8999999999068677,
+        "masks": 0,
+        "effects": 9,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.145,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.70937025996335,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-12-04",
+      "map": "academy-12",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-12",
+        "sceneId": null,
+        "x": 1406,
+        "y": 304,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.20000000018626451,
+        "p95": 7.7999999998137355,
+        "masks": 0,
+        "effects": 4,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100.09999999999854,
+        "long": 0.14666666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.303088338655886,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-13-01",
+      "map": "academy-13",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 352,
+        "y": 1555,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100.09999999999854,
+        "long": 0.14666666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.32526849994099,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      },
+      "off": {
+        "samples": 20,
+        "p50": 0,
+        "p95": 76,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "desktop",
+      "id": "B-13-02",
+      "map": "academy-13",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 1675,
+        "y": 453,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.20000000018626451,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.12666666666666668,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.69179301454791,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-13-03",
+      "map": "academy-13",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 1190,
+        "y": 1125,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.39999999990686774,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.125,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.718034045821067,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      },
+      "off": {
+        "samples": 20,
+        "p50": 0.09999999962747097,
+        "p95": 1.7000000001862645,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "desktop",
+      "id": "B-14-01",
+      "map": "academy-14",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-14",
+        "sceneId": null,
+        "x": 619,
+        "y": 1558,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.11833333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.718034045821067,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-14-02",
+      "map": "academy-14",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-14",
+        "sceneId": null,
+        "x": 536,
+        "y": 702,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.20000000018626451,
+        "p95": 0.7999999998137355,
+        "masks": 2,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.12,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.50966393605174,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-14-03",
+      "map": "academy-14",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-14",
+        "sceneId": null,
+        "x": 1444,
+        "y": 1592,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.19999999972060323,
+        "p95": 2.8999999999068677,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.11833333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.509663936051744,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-15-01",
+      "map": "academy-15",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-15",
+        "sceneId": null,
+        "x": 389,
+        "y": 1577,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.5,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.11833333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.50966393605174,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-15-02",
+      "map": "academy-15",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-15",
+        "sceneId": null,
+        "x": 200,
+        "y": 1912,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.11166666666666666,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.062492557944495,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-15-03",
+      "map": "academy-15",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-15",
+        "sceneId": null,
+        "x": 276,
+        "y": 319,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.8999999999068677,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 100,
+        "long": 0.11333333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.876109610189115,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-15-04",
+      "map": "academy-15",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-15",
+        "sceneId": null,
+        "x": 1488,
+        "y": 1762,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0.19999999972060323,
+        "p95": 1.3999999999068677,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 99.90000000000146,
+        "long": 0.11,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.14310777072444,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-16-02",
+      "map": "academy-16",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-16",
+        "sceneId": null,
+        "x": 1458,
+        "y": 1154,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 99.90000000000146,
+        "long": 0.105,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.524857350020486,
+        "tiles": 9
+      },
+      "tileCount": {
+        "total": 9,
+        "loaded": 9,
+        "pending": 0,
+        "decodedBytes": 9437184,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-17-01",
+      "map": "academy-17",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-17",
+        "sceneId": null,
+        "x": 1696,
+        "y": 1570,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.10000000009313226,
+        "p95": 0.39999999990686774,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 99.90000000000146,
+        "long": 0.105,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.27850905773491,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-17-02",
+      "map": "academy-17",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-17",
+        "sceneId": null,
+        "x": 1793,
+        "y": 376,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 19.399999999906868,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 83.40000000000146,
+        "long": 0.10333333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.77545346220045,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-17-03",
+      "map": "academy-17",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-17",
+        "sceneId": null,
+        "x": 350,
+        "y": 240,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.19999999972060323,
+        "p95": 2.1000000000931323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 83.40000000000146,
+        "long": 0.105,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.497220370302315,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      },
+      "off": {
+        "samples": 18,
+        "p50": 0.10000000009313226,
+        "p95": 0.10000000009313226,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "desktop",
+      "id": "B-17-04",
+      "map": "academy-17",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-17",
+        "sceneId": null,
+        "x": 1556,
+        "y": 540,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.19999999972060323,
+        "p95": 0.3000000002793968,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 66.70000000000437,
+        "long": 0.08333333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 35.5391285805672,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-18-01",
+      "map": "academy-18",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-18",
+        "sceneId": null,
+        "x": 1586,
+        "y": 528,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 66.70000000000073,
+        "long": 0.07666666666666666,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 36.624223261264994,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-18-02",
+      "map": "academy-18",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-18",
+        "sceneId": null,
+        "x": 1512,
+        "y": 600,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.6000000000931323,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 66.60000000000218,
+        "long": 0.06666666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 38.38084028452995,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-19-01",
+      "map": "academy-19",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-19",
+        "sceneId": null,
+        "x": 1829,
+        "y": 1071,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 4,
+        "p50": 0.10000000009313226,
+        "p95": 0.2999999998137355,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 66.60000000000218,
+        "long": 0.06666666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 38.5039915804605,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-19-02",
+      "map": "academy-19",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-19",
+        "sceneId": null,
+        "x": 667,
+        "y": 1014,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000000728,
+        "p95": 66.60000000000218,
+        "long": 0.065,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 38.962556982739585,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-19-03",
+      "map": "academy-19",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-19",
+        "sceneId": null,
+        "x": 1667,
+        "y": 1225,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.20000000018626451,
+        "p95": 0.3000000002793968,
+        "masks": 0,
+        "effects": 18,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000218,
+        "long": 0.065,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 39.00485610458502,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-20-01",
+      "map": "academy-20",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-20",
+        "sceneId": null,
+        "x": 1062,
+        "y": 1819,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000218,
+        "long": 0.06833333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 38.794775636880885,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-20-02",
+      "map": "academy-20",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-20",
+        "sceneId": null,
+        "x": 1825,
+        "y": 609,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 4,
+        "p50": 0.19999999972060323,
+        "p95": 0.2999999998137355,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.59999999999854,
+        "long": 0.065,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 39.3455523131906,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-20-03",
+      "map": "academy-20",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-20",
+        "sceneId": null,
+        "x": 1036,
+        "y": 518,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.19999999972060323,
+        "p95": 0.5,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.59999999999854,
+        "long": 0.06,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.40567295648309,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "B-20-04",
+      "map": "academy-20",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-20",
+        "sceneId": null,
+        "x": 1020,
+        "y": 1054,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.10000000009313226,
+        "masks": 0,
+        "effects": 2,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.59999999999854,
+        "long": 0.06,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.270077989717706,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-21-B01",
+      "map": "academy-21",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-21",
+        "sceneId": null,
+        "x": 224,
+        "y": 1494,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.19999999972060323,
+        "p95": 0.3000000002793968,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.59999999999854,
+        "long": 0.06333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.13539004909895,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-21-B02",
+      "map": "academy-21",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-21",
+        "sceneId": null,
+        "x": 808,
+        "y": 644,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 10,
+        "p50": 0.20000000018626451,
+        "p95": 1.3999999999068677,
+        "masks": 0,
+        "effects": 12,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 39.82477100756671,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-22-B01",
+      "map": "academy-22",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-22",
+        "sceneId": null,
+        "x": 1473,
+        "y": 128,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.10000000009313226,
+        "p95": 0.10000000009313226,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 39.780675873683094,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-22-B02",
+      "map": "academy-22",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-22",
+        "sceneId": null,
+        "x": 1484,
+        "y": 264,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.7000000001862645,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 39.86896400497032,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-23-B01",
+      "map": "academy-23",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-23",
+        "sceneId": null,
+        "x": 1033,
+        "y": 1600,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 4,
+        "p50": 0.20000000018626451,
+        "p95": 0.2999999998137355,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.09087264466123,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-23-B02",
+      "map": "academy-23",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-23",
+        "sceneId": null,
+        "x": 1431,
+        "y": 505,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.6000000000931323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.679620865933536,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-23-B03",
+      "map": "academy-23",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-23",
+        "sceneId": null,
+        "x": 331,
+        "y": 1425,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.19999999972060323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.59999999999854,
+        "long": 0.058333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.864418669590734,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-23-B04",
+      "map": "academy-23",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-23",
+        "sceneId": null,
+        "x": 570,
+        "y": 1320,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.59999999999854,
+        "long": 0.058333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.95730883176102,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-24-B01",
+      "map": "academy-24",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-24",
+        "sceneId": null,
+        "x": 323,
+        "y": 1580,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0,
+        "p95": 0.6000000000931323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.59999999999854,
+        "long": 0.058333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 41.76498841021572,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-24-B02",
+      "map": "academy-24",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-24",
+        "sceneId": null,
+        "x": 1854,
+        "y": 710,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.10000000009313226,
+        "p95": 0.10000000009313226,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.59999999999854,
+        "long": 0.06,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 41.91085561011727,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-24-B03",
+      "map": "academy-24",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-24",
+        "sceneId": null,
+        "x": 495,
+        "y": 380,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 41.71707479871512,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-24-B04",
+      "map": "academy-24",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-24",
+        "sceneId": null,
+        "x": 474,
+        "y": 564,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "masks": 0,
+        "effects": 15,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 41.81330359942856,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-24-B05",
+      "map": "academy-24",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-24",
+        "sceneId": null,
+        "x": 1236,
+        "y": 1556,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.20000000018626451,
+        "p95": 0.2999999998137355,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 42.05774528427529,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-25-B01",
+      "map": "academy-25",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-25",
+        "sceneId": null,
+        "x": 628,
+        "y": 1710,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 42.2553065622491,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-25-B02",
+      "map": "academy-25",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-25",
+        "sceneId": null,
+        "x": 985,
+        "y": 1351,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0.10000000009313226,
+        "p95": 1.6999999997206032,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 41.81359499351888,
+        "tiles": 9
+      },
+      "tileCount": {
+        "total": 9,
+        "loaded": 9,
+        "pending": 0,
+        "decodedBytes": 9437184,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-25-B03",
+      "map": "academy-25",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-25",
+        "sceneId": null,
+        "x": 1756,
+        "y": 1439,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.7000000001862645,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.69999999999709,
+        "long": 0.06333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 41.47627902475443,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-25-B04",
+      "map": "academy-25",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-25",
+        "sceneId": null,
+        "x": 1797,
+        "y": 1785,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 10,
+        "p50": 0.10000000009313226,
+        "p95": 0.39999999990686774,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.69999999999709,
+        "long": 0.06333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 41.33370074400661,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-26-B01",
+      "map": "academy-26",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-26",
+        "sceneId": null,
+        "x": 1747,
+        "y": 1618,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 2.2999999998137355,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 41.38102266300674,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-26-B03",
+      "map": "academy-26",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-26",
+        "sceneId": null,
+        "x": 353,
+        "y": 201,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.10000000009313226,
+        "p95": 0.10000000009313226,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.59999999999854,
+        "long": 0.06333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.95702925014506,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-26-B04",
+      "map": "academy-26",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-26",
+        "sceneId": null,
+        "x": 584,
+        "y": 1512,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.20000000018626451,
+        "p95": 1.5,
+        "masks": 0,
+        "effects": 35,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06666666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.31526537523432,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-27-B01",
+      "map": "academy-27",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-27",
+        "sceneId": null,
+        "x": 229,
+        "y": 1692,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 10.300000000279397,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.60000000000582,
+        "long": 0.06833333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 39.60552893183888,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-27-B02",
+      "map": "academy-27",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-27",
+        "sceneId": null,
+        "x": 1523,
+        "y": 961,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.2999999998137355,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.69999999999709,
+        "long": 0.07666666666666666,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 38.299502106472616,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-27-B03",
+      "map": "academy-27",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-27",
+        "sceneId": null,
+        "x": 1348,
+        "y": 1656,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.19999999972060323,
+        "p95": 0.19999999972060323,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.69999999999709,
+        "long": 0.08,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 37.93602721277686,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-28-B01",
+      "map": "academy-28",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-28",
+        "sceneId": null,
+        "x": 1609,
+        "y": 1669,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.19999999972060323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.69999999999709,
+        "p95": 66.69999999999709,
+        "long": 0.08166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 37.000493339911195,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-28-B02",
+      "map": "academy-28",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-28",
+        "sceneId": null,
+        "x": 785,
+        "y": 629,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 4,
+        "p50": 0.10000000009313226,
+        "p95": 0.10000000009313226,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 66.70000000000437,
+        "long": 0.08666666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 36.32818885814448,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-28-B03",
+      "map": "academy-28",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-28",
+        "sceneId": null,
+        "x": 228,
+        "y": 1300,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.20000000018626451,
+        "p95": 1.6000000000931323,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 83.19999999999709,
+        "long": 0.09833333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 34.58352786567758,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-29-B01",
+      "map": "academy-29",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-29",
+        "sceneId": null,
+        "x": 1737,
+        "y": 1660,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.19999999972060323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 83.29999999999563,
+        "long": 0.105,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.96830097860908,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-29-B02",
+      "map": "academy-29",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-29",
+        "sceneId": null,
+        "x": 1580,
+        "y": 302,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.2999999998137355,
+        "masks": 2,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 83.30000000000291,
+        "long": 0.11166666666666666,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.230512626303316,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-29-B03",
+      "map": "academy-29",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-29",
+        "sceneId": null,
+        "x": 211,
+        "y": 1650,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 10,
+        "p50": 0.10000000009313226,
+        "p95": 1.3999999999068677,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 83.30000000000291,
+        "long": 0.11,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.02972358348546,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-30-B01",
+      "map": "academy-30",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-30",
+        "sceneId": null,
+        "x": 1123,
+        "y": 1741,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.10000000009313226,
+        "p95": 0.19999999972060323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 83.30000000000291,
+        "long": 0.11,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.02972358348548,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-30-B03",
+      "map": "academy-30",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-30",
+        "sceneId": null,
+        "x": 424,
+        "y": 408,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.19999999972060323,
+        "p95": 1.2000000001862645,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 83.30000000000291,
+        "long": 0.11166666666666666,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.85964763229719,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-31-B01",
+      "map": "academy-31",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-31",
+        "sceneId": null,
+        "x": 1573,
+        "y": 1494,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.09999999962747097,
+        "p95": 0.19999999972060323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 83.30000000000291,
+        "long": 0.11,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.74720756853429,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-31-B03",
+      "map": "academy-31",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-31",
+        "sceneId": null,
+        "x": 1320,
+        "y": 376,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 2.599999999627471,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 83.40000000000146,
+        "long": 0.11166666666666666,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.11629716063788,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-32-B01",
+      "map": "academy-32",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-32",
+        "sceneId": null,
+        "x": 1757,
+        "y": 1590,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 10,
+        "p50": 0.09999999962747097,
+        "p95": 0.3000000002793968,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 83.40000000000146,
+        "long": 0.12166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.58758755696939,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-32-B02",
+      "map": "academy-32",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-32",
+        "sceneId": null,
+        "x": 1878,
+        "y": 479,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.13666666666666666,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 29.010172900630486,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-33-B01",
+      "map": "academy-33",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-33",
+        "sceneId": null,
+        "x": 188,
+        "y": 1725,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 15,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 99.90000000000146,
+        "long": 0.135,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 29.198216962217508,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-33-B02",
+      "map": "academy-33",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-33",
+        "sceneId": null,
+        "x": 1606,
+        "y": 804,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 99.90000000000146,
+        "long": 0.13833333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.94006993850235,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-33-B03",
+      "map": "academy-33",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-33",
+        "sceneId": null,
+        "x": 1456,
+        "y": 624,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 4,
+        "p50": 0.20000000018626451,
+        "p95": 0.40000000037252903,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 99.90000000000146,
+        "long": 0.135,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 29.03347559736377,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-33-B04",
+      "map": "academy-33",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-33",
+        "sceneId": null,
+        "x": 232,
+        "y": 199,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.14,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.549812284984235,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-34-B01",
+      "map": "academy-34",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-34",
+        "sceneId": null,
+        "x": 1749,
+        "y": 425,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.5,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.14,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.504646257339953,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-34-B02",
+      "map": "academy-34",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-34",
+        "sceneId": null,
+        "x": 1496,
+        "y": 1257,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.13833333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.61803508571101,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-34-B03",
+      "map": "academy-34",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-34",
+        "sceneId": null,
+        "x": 348,
+        "y": 208,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.09999999962747097,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.13666666666666666,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.75518791515303,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-34-B04",
+      "map": "academy-34",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-34",
+        "sceneId": null,
+        "x": 464,
+        "y": 1872,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 4,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "masks": 0,
+        "effects": 12,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.13833333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.663561447509846,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-35-B01",
+      "map": "academy-35",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-35",
+        "sceneId": null,
+        "x": 775,
+        "y": 1357,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 2,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.14,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.214448619137865,
+        "tiles": 9
+      },
+      "tileCount": {
+        "total": 9,
+        "loaded": 9,
+        "pending": 0,
+        "decodedBytes": 9437184,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-35-B02",
+      "map": "academy-35",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-35",
+        "sceneId": null,
+        "x": 1392,
+        "y": 1536,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 12,
+        "p50": 0.10000000009313226,
+        "p95": 2.8999999999068677,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.14,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.126230522585363,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-36-B02",
+      "map": "academy-36",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-36",
+        "sceneId": null,
+        "x": 703,
+        "y": 1308,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.70000000001164,
+        "p95": 100,
+        "long": 0.14333333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 27.929710229256372,
+        "tiles": 9
+      },
+      "tileCount": {
+        "total": 9,
+        "loaded": 9,
+        "pending": 0,
+        "decodedBytes": 9437184,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-36-B03",
+      "map": "academy-36",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-36",
+        "sceneId": null,
+        "x": 1676,
+        "y": 1606,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 10,
+        "p50": 0.10000000009313226,
+        "p95": 0.7000000001862645,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.14,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.437097141123836,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-37-B01",
+      "map": "academy-37",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-37",
+        "sceneId": null,
+        "x": 464,
+        "y": 261,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.135,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.847402051050278,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-37-B02",
+      "map": "academy-37",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-37",
+        "sceneId": null,
+        "x": 763,
+        "y": 1218,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.13,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 29.080334423845866,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-37-B03",
+      "map": "academy-37",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-37",
+        "sceneId": null,
+        "x": 1520,
+        "y": 496,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.20000000018626451,
+        "p95": 6.099999999627471,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.13833333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.347617382758983,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-37-B04",
+      "map": "academy-37",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-37",
+        "sceneId": null,
+        "x": 562,
+        "y": 1648,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0.19999999972060323,
+        "p95": 1.8999999999068677,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.13,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.459757902326107,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-38-B01",
+      "map": "academy-38",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-38",
+        "sceneId": null,
+        "x": 1808,
+        "y": 224,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.12833333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.437097141123836,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-38-B02",
+      "map": "academy-38",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-38",
+        "sceneId": null,
+        "x": 1924,
+        "y": 1882,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0,
+        "p95": 0.10000000009313226,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100,
+        "long": 0.12666666666666668,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.847402051050278,
+        "tiles": 8
+      },
+      "tileCount": {
+        "total": 8,
+        "loaded": 8,
+        "pending": 0,
+        "decodedBytes": 8388608,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-38-B03",
+      "map": "academy-38",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-38",
+        "sceneId": null,
+        "x": 325,
+        "y": 791,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.19999999972060323,
+        "p95": 0.7999999998137355,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.700000000004366,
+        "p95": 100.10000000000582,
+        "long": 0.12833333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.459622909996433,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-38-B04",
+      "map": "academy-38",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-38",
+        "sceneId": null,
+        "x": 728,
+        "y": 1716,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.09999999962747097,
+        "p95": 0.6999999997206032,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.70000000001164,
+        "p95": 116.59999999999127,
+        "long": 0.135,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 27.693415428924848,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-39-B01",
+      "map": "academy-39",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-39",
+        "sceneId": null,
+        "x": 1271,
+        "y": 132,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 10,
+        "p50": 0.10000000009313226,
+        "p95": 1.6000000000931323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.70000000001164,
+        "p95": 116.69999999999709,
+        "long": 0.13833333333333334,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 27.481964960494672,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-39-B02",
+      "map": "academy-39",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-39",
+        "sceneId": null,
+        "x": 331,
+        "y": 1563,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 6,
+        "p50": 0.10000000009313226,
+        "p95": 0.10000000009313226,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.70000000001164,
+        "p95": 116.60000000000582,
+        "long": 0.14,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 27.481964960494683,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-39-B03",
+      "map": "academy-39",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-39",
+        "sceneId": null,
+        "x": 730,
+        "y": 1050,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.20000000018626451,
+        "p95": 6.7999999998137355,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.70000000001164,
+        "p95": 116.60000000000582,
+        "long": 0.145,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 27.08913680465572,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-39-B04",
+      "map": "academy-39",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-39",
+        "sceneId": null,
+        "x": 1200,
+        "y": 240,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.70000000001164,
+        "p95": 116.69999999999709,
+        "long": 0.15833333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 26.37478570486615,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-39-B05",
+      "map": "academy-39",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-39",
+        "sceneId": null,
+        "x": 1584,
+        "y": 1712,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 10,
+        "p50": 0.10000000009313226,
+        "p95": 0.39999999990686774,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.70000000001164,
+        "p95": 116.69999999999709,
+        "long": 0.16333333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 25.99383079749073,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-40-B01",
+      "map": "academy-40",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-40",
+        "sceneId": null,
+        "x": 933,
+        "y": 752,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 10,
+        "p50": 0.10000000009313226,
+        "p95": 0.5,
+        "masks": 2,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.70000000001164,
+        "p95": 116.69999999999709,
+        "long": 0.165,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 26.069161485420818,
+        "tiles": 9
+      },
+      "tileCount": {
+        "total": 9,
+        "loaded": 9,
+        "pending": 0,
+        "decodedBytes": 9437184,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-40-B02",
+      "map": "academy-40",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-40",
+        "sceneId": null,
+        "x": 599,
+        "y": 1255,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 14,
+        "p50": 0.10000000009313226,
+        "p95": 3.7000000001862645,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.70000000001164,
+        "p95": 116.69999999999709,
+        "long": 0.15666666666666668,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 26.432766056804024,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-40-B03",
+      "map": "academy-40",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-40",
+        "sceneId": null,
+        "x": 496,
+        "y": 632,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.19999999972060323,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 16.79999999998836,
+        "p95": 116.69999999999709,
+        "long": 0.16166666666666665,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 26.316828295853792,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "academy-40-B04",
+      "map": "academy-40",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-40",
+        "sceneId": null,
+        "x": 1693,
+        "y": 1413,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.5,
+        "masks": 0,
+        "effects": 7,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 33.19999999999709,
+        "p95": 116.69999999999709,
+        "long": 0.17166666666666666,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 25.53289274908402,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "radial-B01",
+      "map": "radial",
+      "ready": true,
+      "pose": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 491,
+        "y": 838,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0.10000000009313226,
+        "p95": 3.1000000000931323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 33.19999999999709,
+        "p95": 116.69999999999709,
+        "long": 0.175,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 25.335377053748996,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "radial-B03",
+      "map": "radial",
+      "ready": true,
+      "pose": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 212,
+        "y": 573,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 5,
+        "p50": 0.10000000009313226,
+        "p95": 2.2000000001862645,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 33.20000000001164,
+        "p95": 133.29999999998836,
+        "long": 0.18166666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 24.210827889259672,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      },
+      "off": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 6.800000000279397,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "desktop",
+      "id": "radial-B04",
+      "map": "radial",
+      "ready": true,
+      "pose": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 1305,
+        "y": 596,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 4,
+        "p50": 1.1000000000931323,
+        "p95": 3.099999999627471,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 33.30000000000291,
+        "p95": 133.40000000000873,
+        "long": 0.2733333333333333,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 19.190481521165502,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "radial-B05",
+      "map": "radial",
+      "ready": true,
+      "pose": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 1256,
+        "y": 831,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.19999999972060323,
+        "p95": 0.3000000002793968,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 33.30000000000291,
+        "p95": 133.40000000000873,
+        "long": 0.275,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 19.09891327183484,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "radial-B06",
+      "map": "radial",
+      "ready": true,
+      "pose": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 248,
+        "y": 579,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 1,
+        "masks": 0,
+        "effects": 1,
+        "potential": []
+      },
+      "frames": {
+        "samples": 600,
+        "p50": 33.30000000000291,
+        "p95": 133.40000000000873,
+        "long": 0.285,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 18.770354102730145,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      }
+    }
+  ],
+  "representativeBeforeAfter": [
+    {
+      "device": "desktop",
+      "id": "B-13-01",
+      "map": "academy-13",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 352,
+        "y": 1555,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 14,
+        "p50": 0.10000000009313226,
+        "p95": 1.6000000000931323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 33,
+        "p50": 16.699999999999818,
+        "p95": 133.4000000000001,
+        "long": 0.09090909090909091,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.285027363621175,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      },
+      "off": {
+        "samples": 12,
+        "p50": 0.10000000009313226,
+        "p95": 1,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "desktop",
+      "id": "B-17-03",
+      "map": "academy-17",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-17",
+        "sceneId": null,
+        "x": 350,
+        "y": 240,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0.20000000018626451,
+        "p95": 1.8999999999068677,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 144,
+        "p50": 16.699999999999818,
+        "p95": 83.30000000000018,
+        "long": 0.10416666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 32.12066663766884,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      },
+      "off": {
+        "samples": 18,
+        "p50": 0.09999999962747097,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "desktop",
+      "id": "B-06-03",
+      "map": "academy-06",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-06",
+        "sceneId": null,
+        "x": 1580,
+        "y": 492,
+        "direction": "right"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0.20000000018626451,
+        "p95": 6.600000000093132,
+        "masks": 0,
+        "effects": 18,
+        "potential": []
+      },
+      "frames": {
+        "samples": 290,
+        "p50": 16.700000000000728,
+        "p95": 83.40000000000009,
+        "long": 0.15172413793103448,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 28.293800877010266,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      },
+      "off": {
+        "samples": 16,
+        "p50": 0,
+        "p95": 0.10000000009313226,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "desktop",
+      "id": "B-13-03",
+      "map": "academy-13",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 1190,
+        "y": 1125,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 13,
+        "p50": 0.10000000009313226,
+        "p95": 0.40000000037252903,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 405,
+        "p50": 16.700000000000728,
+        "p95": 83.30000000000018,
+        "long": 0.1259259259259259,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 30.03828212177075,
+        "tiles": 9
+      },
+      "tileCount": {
+        "total": 9,
+        "loaded": 9,
+        "pending": 0,
+        "decodedBytes": 9437184,
+        "errors": []
+      },
+      "off": {
+        "samples": 18,
+        "p50": 0.10000000009313226,
+        "p95": 0.7000000001862645,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "desktop",
+      "id": "radial-B03",
+      "map": "radial",
+      "ready": true,
+      "pose": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 212,
+        "y": 573,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.39999999990686774,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 496,
+        "p50": 16.700000000000728,
+        "p95": 83.19999999999891,
+        "long": 0.11693548387096774,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 31.59357414728402,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      },
+      "off": {
+        "samples": 20,
+        "p50": 0.09999999962747097,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "phone",
+      "id": "B-13-01",
+      "map": "academy-13",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 352,
+        "y": 1555,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 7,
+        "p50": 0.10000000009313226,
+        "p95": 0.20000000018626451,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 20,
+        "p50": 16.700000000000045,
+        "p95": 33.399999999999864,
+        "long": 0,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 54.54510744022538,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      },
+      "off": {
+        "samples": 17,
+        "p50": 0.10000000009313226,
+        "p95": 10,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "phone",
+      "id": "B-17-03",
+      "map": "academy-17",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-17",
+        "sceneId": null,
+        "x": 350,
+        "y": 240,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0.10000000009313226,
+        "p95": 0.39999999990686774,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 93,
+        "p50": 16.699999999999818,
+        "p95": 33.30000000000018,
+        "long": 0.010752688172043012,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 54.177839632429574,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      },
+      "off": {
+        "samples": 18,
+        "p50": 0.10000000009313226,
+        "p95": 2.5,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "phone",
+      "id": "B-06-03",
+      "map": "academy-06",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-06",
+        "sceneId": null,
+        "x": 1580,
+        "y": 492,
+        "direction": "right"
+      },
+      "metrics": {
+        "samples": 11,
+        "p50": 0.20000000018626451,
+        "p95": 3.3999999999068677,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 181,
+        "p50": 16.699999999999818,
+        "p95": 33.30000000000018,
+        "long": 0.011049723756906077,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 53.500135523823964,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      },
+      "off": {
+        "samples": 19,
+        "p50": 0.10000000009313226,
+        "p95": 0.5,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "phone",
+      "id": "B-13-03",
+      "map": "academy-13",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 1190,
+        "y": 1125,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 266,
+        "p50": 16.699999999999818,
+        "p95": 33.30000000000018,
+        "long": 0.015037593984962405,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 52.50204827069897,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      },
+      "off": {
+        "samples": 18,
+        "p50": 0,
+        "p95": 0.20000000018626451,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "phone",
+      "id": "radial-B03",
+      "map": "radial",
+      "ready": true,
+      "pose": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 212,
+        "y": 573,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 14,
+        "p50": 0.20000000018626451,
+        "p95": 1.1999999997206032,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 361,
+        "p50": 16.699999999999818,
+        "p95": 33.40000000000009,
+        "long": 0.024930747922437674,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 51.08705758218966,
+        "tiles": 4
+      },
+      "tileCount": {
+        "total": 4,
+        "loaded": 4,
+        "pending": 0,
+        "decodedBytes": 4194304,
+        "errors": []
+      },
+      "off": {
+        "samples": 19,
+        "p50": 0,
+        "p95": 0.2999999998137355,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "landscape",
+      "id": "B-13-01",
+      "map": "academy-13",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 352,
+        "y": 1555,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 15,
+        "p50": 0.10000000009313226,
+        "p95": 5.5,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 34,
+        "p50": 16.699999999999818,
+        "p95": 83.39999999999964,
+        "long": 0.08823529411764706,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 40.80148517406034,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      },
+      "off": {
+        "samples": 14,
+        "p50": 0.10000000009313226,
+        "p95": 0.7000000001862645,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "landscape",
+      "id": "B-17-03",
+      "map": "academy-17",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-17",
+        "sceneId": null,
+        "x": 350,
+        "y": 240,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 9,
+        "p50": 0.10000000009313226,
+        "p95": 0.6000000000931323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ]
+      },
+      "frames": {
+        "samples": 144,
+        "p50": 16.699999999999818,
+        "p95": 83.29999999999927,
+        "long": 0.10416666666666667,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 34.839808255244186,
+        "tiles": 5
+      },
+      "tileCount": {
+        "total": 5,
+        "loaded": 5,
+        "pending": 0,
+        "decodedBytes": 5242880,
+        "errors": []
+      },
+      "off": {
+        "samples": 21,
+        "p50": 0,
+        "p95": 0.2999999998137355,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "landscape",
+      "id": "B-06-03",
+      "map": "academy-06",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-06",
+        "sceneId": null,
+        "x": 1580,
+        "y": 492,
+        "direction": "right"
+      },
+      "metrics": {
+        "samples": 13,
+        "p50": 0.19999999972060323,
+        "p95": 0.8000000002793968,
+        "masks": 0,
+        "effects": 18,
+        "potential": []
+      },
+      "frames": {
+        "samples": 239,
+        "p50": 16.699999999999818,
+        "p95": 83.30000000000018,
+        "long": 0.09205020920502092,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 37.34548306382343,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      },
+      "off": {
+        "samples": 19,
+        "p50": 0,
+        "p95": 0.7999999998137355,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "landscape",
+      "id": "B-13-03",
+      "map": "academy-13",
+      "ready": true,
+      "pose": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 1190,
+        "y": 1125,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 12,
+        "p50": 0.10000000009313226,
+        "p95": 1.6999999997206032,
+        "masks": 0,
+        "effects": 5,
+        "potential": []
+      },
+      "frames": {
+        "samples": 342,
+        "p50": 16.699999999999818,
+        "p95": 66.69999999999891,
+        "long": 0.07894736842105263,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 39.84619369234753,
+        "tiles": 10
+      },
+      "tileCount": {
+        "total": 10,
+        "loaded": 10,
+        "pending": 0,
+        "decodedBytes": 10485760,
+        "errors": []
+      },
+      "off": {
+        "samples": 15,
+        "p50": 0.10000000009313226,
+        "p95": 9.399999999906868,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    },
+    {
+      "device": "landscape",
+      "id": "radial-B03",
+      "map": "radial",
+      "ready": true,
+      "pose": {
+        "mapId": "radial",
+        "sceneId": null,
+        "x": 212,
+        "y": 573,
+        "direction": "down"
+      },
+      "metrics": {
+        "samples": 8,
+        "p50": 0.10000000009313226,
+        "p95": 0.39999999990686774,
+        "masks": 0,
+        "effects": 6,
+        "potential": []
+      },
+      "frames": {
+        "samples": 450,
+        "p50": 16.699999999999818,
+        "p95": 66.69999999999891,
+        "long": 0.07777777777777778,
+        "travel": 0,
+        "distance": 0,
+        "elapsed": 0,
+        "fps": 39.303016034844475,
+        "tiles": 6
+      },
+      "tileCount": {
+        "total": 6,
+        "loaded": 6,
+        "pending": 0,
+        "decodedBytes": 6291456,
+        "errors": []
+      },
+      "off": {
+        "samples": 19,
+        "p50": 0,
+        "p95": 0.10000000009313226,
+        "masks": 0,
+        "effects": 0,
+        "potential": []
+      },
+      "samePose": true
+    }
+  ],
+  "normalRoutes": [
+    {
+      "route": "city",
+      "map": "radial",
+      "before": {
+        "x": 768,
+        "y": 490
+      },
+      "after": {
+        "x": 768,
+        "y": 395.5
+      },
+      "visual": {
+        "ms": 0.5,
+        "masks": 0,
+        "effects": 0,
+        "potential": [],
+        "samples": 62,
+        "p50": 0.10000000009313226,
+        "p95": 0.5
+      },
+      "speed": 135,
+      "errors": [],
+      "resources": {
+        "tiles": {
+          "total": 6,
+          "loaded": 6,
+          "pending": 0,
+          "decodedBytes": 6291456,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "route": "exploration",
+      "map": "academy-13",
+      "before": {
+        "mapId": "academy-13",
+        "sceneId": null,
+        "x": 325,
+        "y": 1722,
+        "direction": "up"
+      },
+      "after": {
+        "x": 325,
+        "y": 1547.9940000000022
+      },
+      "visual": {
+        "ms": 0.19999999972060323,
+        "masks": 1,
+        "effects": 0,
+        "potential": [
+          "player"
+        ],
+        "samples": 107,
+        "p50": 0.10000000009313226,
+        "p95": 1.3000000002793968
+      },
+      "speed": 180,
+      "errors": [],
+      "resources": {
+        "tiles": {
+          "total": 6,
+          "loaded": 6,
+          "pending": 0,
+          "decodedBytes": 6291456,
+          "errors": []
+        },
+        "sprites": {
+          "total": 16,
+          "loaded": 16,
+          "pending": 0,
+          "decodedBytes": 1048576,
+          "errors": [],
+          "active": "male",
+          "fallbacks": 0
+        },
+        "npcs": {
+          "total": 0,
+          "loaded": 0,
+          "pending": 0,
+          "decodedBytes": 0,
+          "errors": []
+        }
+      }
+    }
+  ]
+}

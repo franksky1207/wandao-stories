@@ -1,3 +1,4 @@
+import {clonePlainConfig} from '../shared/external-config.mjs';
 // C44-1: quasi-static 2D stack, not slot matching and not arbitrary 3D rigid-body physics.
 // A contact carries the entire substack above it. M11 witnesses are not present in player code.
 const EPSILON=.1,MIN_X=-2.5,MAX_X=2.5,DX=.25,TOL=1e-9;
@@ -28,17 +29,28 @@ const themes={
 };
 export const stackThemes=Object.freeze(themes);
 const getTheme=id=>{if(!themes[id])throw Error('未施工的重心疊塔題材');return themes[id]};
-function spec(s,id){return getTheme(s.academyId).items.find(x=>x.id===id);}
-export function createStack(academyId){
- const t=getTheme(academyId);
- return {id:'C44',versionId:'C44-1',academyId,status:'active',result:null,stack:[],selected:t.items[0].id,previewX:0,checks:[],moves:0,feedback:'先觀察材料上的重量中心與底座的寬度，再選第一件放上去。'};
+// External material configurations are numeric only: authored display names,
+// silhouette classes and goal model stay tied to the same objective variant.
+export function stackExternalConfig({versionId,academyId,config}){
+ if(versionId!=='C44-1')throw Error('錯誤堆塔版本');
+ const v=clonePlainConfig(config),template=v.templateAcademyId??academyId,t=getTheme(template);
+ if(!Object.keys(v).every(k=>['templateAcademyId','base','items'].includes(k))||!Array.isArray(v.base)||v.base.length!==2||!v.base.every(x=>Number.isFinite(x)&&x>=MIN_X&&x<=MAX_X)||v.base[1]-v.base[0]<2*EPSILON)throw Error('外部堆塔底座不合法');
+ if(!Array.isArray(v.items)||v.items.length!==t.items.length||!v.items.every((p,i)=>p?.id===t.items[i].id&&Object.keys(p).length===4&&Object.keys(p).every(k=>['id','half','mass','offset'].includes(k))&&Number.isFinite(p.half)&&p.half>=.1&&p.half<=2&&Number.isFinite(p.mass)&&p.mass>0&&p.mass<=20&&Number.isFinite(p.offset)&&Math.abs(p.offset)<=p.half))throw Error('外部堆塔材料不合法');
+ return {...v,templateAcademyId:template};
+}
+function stateTheme(s){const t=getTheme(s.templateAcademyId??s.academyId);return s.board?{...t,base:s.board.base,items:t.items.map((p,i)=>({...p,...s.board.items[i]}))}:t}
+const modelId=s=>s.templateAcademyId??s.academyId;
+function spec(s,id){return stateTheme(s).items.find(x=>x.id===id);}
+export function createStack(academyId,config){
+ const v=config===undefined?null:stackExternalConfig({versionId:'C44-1',academyId,config}),template=v?.templateAcademyId??academyId,t=getTheme(template);
+ return {id:'C44',versionId:'C44-1',academyId,templateAcademyId:template,board:v,status:'active',result:null,stack:[],selected:t.items[0].id,previewX:0,checks:[],moves:0,feedback:'先觀察材料上的重量中心與底座的寬度，再選第一件放上去。'};
 }
 function widthInterval(x,half){return [x-half,x+half];}
 function centerOfPart(p,x){return x+p.offset;}
 function interval(a,b){return [Math.max(a[0],b[0]),Math.min(a[1],b[1])];}
 function meets(x,lo,hi){return x>=lo-TOL&&x<=hi+TOL;}
 export function stability(s,stack=s.stack){
- const t=getTheme(s.academyId),results=[];
+ const t=stateTheme(s),results=[];
  for(let i=0;i<stack.length;i++){
   const q=stack[i],p=spec(s,q.id),support=i===0?t.base:widthInterval(stack[i-1].x,spec(s,stack[i-1].id).half);
   const contact=interval(support,widthInterval(q.x,p.half));
@@ -51,10 +63,10 @@ export function stability(s,stack=s.stack){
  return results;
 }
 export function goal(s,stack=s.stack){
- const t=getTheme(s.academyId),all=stack.length===t.items.length&&new Set(stack.map(q=>q.id)).size===t.items.length;
+ const t=stateTheme(s),all=stack.length===t.items.length&&new Set(stack.map(q=>q.id)).size===t.items.length;
  if(!all)return {all:false,placed:stack.length,top:false,window:false,clear:false,success:false};
  const z=stack.at(-1),upper=widthInterval(z.x,spec(s,z.id).half);
- if(s.academyId==='27'){
+ if(modelId(s)==='27'){
   const top=z.id==='gem',frame=meets(z.x,1.5,1.75);
   return {all:true,placed:stack.length,top,frame,success:top&&frame};
  }
@@ -63,7 +75,7 @@ export function goal(s,stack=s.stack){
 }
 export function stackProgress(s){
  const g=goal(s),checks=[['材料全部放好（'+s.stack.length+'／3）',g.all],['目前各層站穩',s.stack.length>0&&s.checks.every(q=>q.stable)]];
- if(s.academyId==='27')checks.push(['最後一件是寶石冠',g.all&&g.top],['寶石冠中心在右側金框',g.all&&g.top&&g.frame]);
+ if(modelId(s)==='27')checks.push(['最後一件是寶石冠',g.all&&g.top],['寶石冠中心在右側金框',g.all&&g.top&&g.frame]);
  else checks.push(['最後一件是廊頂',g.all&&g.top],['屋頂遮住兩扇窗',g.all&&g.top&&g.window],['下方材料沒有堵住綠色通道',s.stack.length>0&&s.stack.slice(0,2).every(q=>q.x-spec(s,q.id).half>=-1.25-TOL)]);
  return checks;
 }
@@ -72,17 +84,17 @@ function explain(s){
  const g=goal(s),checks=s.checks;
  if(checks.some(x=>!x.stable)){let fail=checks.find(x=>!x.stable),p=spec(s,s.stack[fail.layer-1].id),name=`從下往上第${fail.layer}層（${p.label}）`;return fail.overlap<=0?`${name}沒有碰到下方支撐，塔倒了！下次先確保材料真的接觸到下面。`:fail.overlap<2*EPSILON-TOL?`${name}與下方的接觸面太窄，塔倒了！可調整位置或材料次序，讓接觸面更寬。`:`${name}承受上方全部重量，向${fail.com<fail.valid[0]?'左':'右'}偏出安全支撐，塔倒了！下次可用材料的重量差及擺放位置調整平衡。`;}
  if(!g.all)return `已放好 ${s.stack.length}／3 件。各層目前都站穩。`;
- if(!g.top)return s.academyId==='27'?'寶石冠必須在最高處，可以收回最後一件調整。':'廊頂必須在最高處，可以拆回上一層。';
- if(s.academyId==='27'&&!g.frame)return '寶石冠沒有落進右側展框；可收回最上面材料，再調整位置。';
- if(s.academyId==='23'&&!g.window)return '廊頂還沒同時遮住兩道金窗位置，可收回上面的材料，重新調整屋頂位置。';
- if(s.academyId==='23'&&!g.clear)return '下方材料伸進了綠色通道；請收回上面的材料，再調整下層位置。';
+ if(!g.top)return modelId(s)==='27'?'寶石冠必須在最高處，可以收回最後一件調整。':'廊頂必須在最高處，可以拆回上一層。';
+ if(modelId(s)==='27'&&!g.frame)return '寶石冠沒有落進右側展框；可收回最上面材料，再調整位置。';
+ if(modelId(s)==='23'&&!g.window)return '廊頂還沒同時遮住兩道金窗位置，可收回上面的材料，重新調整屋頂位置。';
+ if(modelId(s)==='23'&&!g.clear)return '下方材料伸進了綠色通道；請收回上面的材料，再調整下層位置。';
  return '各層支承穩定，作品完成！';
 }
 function snap(x){return Math.max(MIN_X,Math.min(MAX_X,Math.round(x/DX)*DX))}
 export function reduceStack(state,action){
  if(state.status!=='active')return state;
  if(!action||typeof action!=='object')return state;
- const s=clone(state),t=getTheme(s.academyId),unplaced=t.items.filter(p=>!s.stack.some(q=>q.id===p.id));
+ const s=clone(state),t=stateTheme(s),unplaced=t.items.filter(p=>!s.stack.some(q=>q.id===p.id));
  if(action.type==='select'){
   if(unplaced.some(p=>p.id===action.id)){s.selected=action.id;s.feedback='已選'+spec(s,action.id).label+'；調整虛線預覽的位置，再按「放上去」。';}
   return s;
@@ -157,7 +169,7 @@ function checkMark(q,preview=false){
  </g>`;
 }
 function stage(s,n){
- const t=getTheme(s.academyId),g=goal(s),bad=s.checks.find(q=>!q.stable),active=s.status==='active';
+ const t=stateTheme(s),g=goal(s),bad=s.checks.find(q=>!q.stable),active=s.status==='active';
  let h=defs(n)+`<rect x="3" y="3" width="694" height="414" rx="24" fill="url(#sb-${n})" stroke="#9e8760" stroke-width="2"/>
  <rect x="12" y="12" width="676" height="396" rx="18" fill="url(#sp-${n})" stroke="#d0bb8c" stroke-opacity=".38"/>
  <path d="M32 90V32H98M602 32H668V90M32 330V388H98M602 388H668V330" fill="none" stroke="url(#sg-${n})" stroke-width="3"/>
@@ -166,7 +178,7 @@ function stage(s,n){
  <text x="350" y="393" text-anchor="middle" fill="#f5deb2" font-size="17">底座・可接觸範圍</text>`;
  for(let i=0;i<3;i++)h+=`<path d="M55 ${Y(i+1)}H645" stroke="#d1c9a1" stroke-opacity=".17" stroke-dasharray="4 8"/>`;
  h+=`<path d="M${X(-2.5)} 365H${X(2.5)}" stroke="#ceb58c" stroke-width="1.5"/> ${Array.from({length:21},(_,k)=>{let x=-2.5+k/4;return `<path d="M${X(x)} 365v${k%4===2?8:4}" stroke="#ceb58c" opacity=".8"/>`;}).join('')}`;
- if(s.academyId==='27'){
+ if(modelId(s)==='27'){
   h+=`<rect x="${X(1.5)-22}" y="${Y(3)+3}" width="${X(1.75)-X(1.5)+44}" height="66" rx="9" fill="#218076" fill-opacity=".18" stroke="#f2d18a" stroke-width="2.2" stroke-dasharray="5 4"/><path d="M${X(1.5)} ${Y(3)-4}V${Y(2)+2}M${X(1.75)} ${Y(3)-4}V${Y(2)+2}" stroke="#d7e5a7" stroke-width="1.7"/>
  <text x="${X(1.625)}" y="94" text-anchor="middle" font-size="17" fill="#f7db9b">寶石冠中心</text>`;
  }else{
@@ -187,9 +199,9 @@ function stage(s,n){
  return h;
 }
 const button=(action,label,extra='',disabled=false)=>`<button type="button" data-stack-act="${action}" ${extra} ${disabled?'disabled':''}>${label}</button>`;
-function mount({container,versionId,academyId,onResult,onReset=()=>{},playSound}){
- if(versionId!=='C44-1')throw Error('未實作版本');const t=getTheme(academyId),scene=++seq,n='stack'+scene,g=t.playerGuide;
- let s=createStack(academyId),disposed=false,reported=false,drag=null;
+function mount({container,versionId,academyId,config,onResult,onReset=()=>{},playSound}){
+ if(versionId!=='C44-1')throw Error('未實作版本');const resolved=config===undefined?undefined:stackExternalConfig({versionId,academyId,config});
+ let s=createStack(academyId,resolved),disposed=false,reported=false,drag=null;const t=stateTheme(s),scene=++seq,n='stack'+scene,g=t.playerGuide;
  const root=document.createElement('section');root.className='ig-stack';
  root.innerHTML=`<header class="stack-head"><div><small>${t.badge}</small><h3>${t.headline}</h3><p>${g.goal}</p></div>${button('reset','重新挑戰')}</header>
  <div class="stack-layout"><figure><svg viewBox="0 0 700 420" class="stack-board" aria-label="重心與接面模型"></svg><figcaption>橫線＝接觸範圍；向下箭頭＝這層以上所有材料的重量中心。<br>箭頭落在安全橫線內才能站穩（✓ 站穩、! 失衡）。</figcaption><div class="stack-contacts" data-contacts></div><div class="stack-contacts" data-stack-goals aria-label="通關條件"></div></figure>
@@ -210,7 +222,7 @@ function mount({container,versionId,academyId,onResult,onReset=()=>{},playSound}
  }
  function dispatch(a,quiet=false){if(disposed||s.status!=='active')return;s=reduceStack(s,a);redraw();if(s.status==='complete'&&!reported){reported=true;release();sound(s.result.success?'success':'failure');onResult?.({success:s.result.success,status:'complete',kind:'challenge',id:'C44',versionId,academyId,reason:s.feedback,feedback:s.feedback});}else if(!quiet)sound('interaction');}
  function release(){if(drag!==null){const id=drag;drag=null;try{if(board.hasPointerCapture(id))board.releasePointerCapture(id);}catch{}}}
- function reset(){if(disposed)return;release();onReset();reported=false;s=createStack(academyId);redraw();}
+ function reset(){if(disposed)return;release();onReset();reported=false;s=createStack(academyId,resolved);redraw();}
  const click=e=>{const b=e.target.closest('button[data-stack-act]');if(!b)return;const a=b.dataset;if(a.stackAct==='reset'){reset();return;}if(a.stackAct==='select')dispatch({type:'select',id:a.id});if(a.stackAct==='move')dispatch({type:'position',x:s.previewX+Number(a.dir)*DX});if(a.stackAct==='place')dispatch({type:'place'});if(a.stackAct==='retrieve')dispatch({type:'retrieve'});};
  function convert(e){const b=board.getBoundingClientRect(),scale=Math.min(b.width/700,b.height/420),pad=(b.width-700*scale)/2;return ((e.clientX-b.left-pad)/scale-350)/99;}
  function down(e){if(s.status!=='active'||!s.selected||e.button>0||drag!==null)return;drag=e.pointerId;e.preventDefault();try{board.setPointerCapture(drag);}catch{}dispatch({type:'position',x:convert(e)},true);}
@@ -221,4 +233,4 @@ function mount({container,versionId,academyId,onResult,onReset=()=>{},playSound}
  redraw();
  return {getState:()=>clone(s),reset,dispose(){if(disposed)return;disposed=true;release();root.removeEventListener('click',click);board.removeEventListener('pointerdown',down);board.removeEventListener('pointermove',move);board.removeEventListener('pointerup',up);board.removeEventListener('pointercancel',up);board.removeEventListener('lostpointercapture',up);document.removeEventListener('visibilitychange',hidden);root.remove();}};
 }
-export const games=[{id:'C44',name:'重心疊塔',versions:[{id:'C44-1',name:'固定載重堆塔',themes:Object.entries(themes).map(([academyId,t])=>({academyId,label:t.label,playerGuide:t.playerGuide}))}],mount}];
+export const games=[{id:'C44',name:'重心疊塔',versions:[{id:'C44-1',name:'固定載重堆塔',themes:Object.entries(themes).map(([academyId,t])=>({academyId,label:t.label,playerGuide:t.playerGuide}))}],resolveConfig:stackExternalConfig,mount}];

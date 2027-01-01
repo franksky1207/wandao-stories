@@ -1,0 +1,29 @@
+const fs=require('fs'),http=require('http'),path=require('path'),assert=require('assert/strict'),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const root=path.resolve(__dirname,'../..'),rows=JSON.parse(fs.readFileSync(path.join(__dirname,'cdv-front-special-fixtures.json'))),result=[];
+const server=http.createServer((r,w)=>{if(r.url==='/'){w.setHeader('content-type','text/html');return w.end('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><main id="game"></main>');}const p=path.resolve(root,'.'+new URL(r.url,'http://localhost').pathname);if(!p.startsWith(root+path.sep)){w.statusCode=403;return w.end()}try{w.setHeader('content-type',p.endsWith('.mjs')?'text/javascript':p.endsWith('.webp')?'image/webp':'application/octet-stream');w.end(fs.readFileSync(p));}catch{w.statusCode=404;w.end()}});
+(async()=>{await new Promise(ok=>server.listen(0,'127.0.0.1',ok));let b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});const page=await b.newPage({viewport:{width:1366,height:950}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+const st=()=>page.evaluate(()=>window.handle.getState());const click=async sel=>page.evaluate(sel=>{const e=document.querySelector('#game '+sel);if(!e||e.disabled)throw Error('unavailable '+sel);if(e.click)e.click();else e.dispatchEvent(new MouseEvent('click',{bubbles:true}));},sel);
+const reset=()=>page.evaluate(()=>window.handle.reset());const resultCount=()=>page.evaluate(()=>window.results.slice());
+const boardTap=async(x,y)=>{const q=page.locator('.d3-tangram-stage');await q.scrollIntoViewIfNeeded();const p=await q.evaluate((s,[x,y])=>{let p=s.createSVGPoint();p.x=x;p.y=y;const o=p.matrixTransform(s.getScreenCTM());return [o.x,o.y]},[x,y]);await page.mouse.click(...p)};
+const stable=s=>JSON.stringify(s);try{for(const row of rows){if(process.env.ONLY&&!process.env.ONLY.split(',').includes(row.versionId))continue;
+try{const initial=await page.evaluate(async row=>{
+ const m=await import('/src/interaction/challenge/'+row.file+'.mjs'),g=m.games.find(x=>x.id===row.versionId.split('-')[0]);const arg={container:document.querySelector('#game'),versionId:row.versionId,academyId:row.academyId,assetURL:p=>'/'+p,onResult:r=>window.results.push(r),onReset:()=>{window.resets++}};
+ window.results=[];window.resets=0;window.handle?.dispose();window.handle=g.mount({...arg,config:row.config,configId:'special-'+row.versionId,revision:1});if(!document.querySelector('#game').innerText.includes(row.config.label))throw Error('external label missing');return window.handle.getState();
+},row);
+const code=row.versionId.split('-')[0];let negative=null,moves=0,callbacks;
+if(code==='C27'){
+ await click('[data-mirror-id="'+row.neg[0]+'"]');const s=await st();assert.equal(s.moves,1);assert(!s.result&&!s.authority.success);negative={actualUnmet:true,goals:s.authority.goals,forbidden:s.authority.forbidden,error:s.error};
+}else if(code==='C54'){for(const id of row.neg)await click('.d54-card[data-card="'+id+'"]');const s=await st();assert.equal(s.result?.success,false);negative={result:s.result,records:s.records};
+}else if(code==='C01'){await click('[data-tangram-pick="S1"]');await boardTap(...row.neg);const s=await st();assert(s.error&&!s.result);assert.equal(stable(s.placed),stable(initial.placed));negative={rejection:s.last,unchangedPlacement:true};
+}else if(code==='C57'){const answer=Array.isArray(row.answer)?row.answer.join(''):String(row.answer);await click('[data-d3-choice="'+answer+'"]');await click('[data-d3-submit]');const s=await st();assert(s.error&&!s.result);negative={rejection:s.last,used:s.used};}
+assert(!(await resultCount()).some(x=>x.success));
+await reset();assert.equal(stable(await st()),stable(initial),'reset same external config');callbacks=(await resultCount()).length;
+if(code==='C27'){for(const id of row.win){await click('[data-mirror-id="'+id+'"]');moves++;}}
+if(code==='C54'){for(const id of row.win){await click('.d54-card[data-card="'+id+'"]');moves++;}}
+if(code==='C01'){for(const [id,x,y,rot,flip] of row.win){await click('[data-tangram-pick="'+id+'"]');const current=await st(),d=current.draft[id];for(let i=0;i<(rot-d.rot+8)%8;i++)await click('[data-tangram-rotate]');if((await st()).draft[id].flip!==flip)await click('[data-tangram-flip]');await boardTap(x,y);const s=await st();assert.equal(stable(s.placed[id]),stable({id,x,y,rot,flip}),'actual geometry placement '+id);moves++;}}
+if(code==='C57'){for(const q of row.win){for(let i=0;i<q.length;i++)for(let n=0;(await st()).draft[i]!==q[i]&&n<4;n++)await click('[data-d3-edit="'+i+'"]');assert.deepEqual((await st()).draft,q);await click('[data-d3-probe]');moves++;}await click('[data-d3-choice="'+(Array.isArray(row.answer)?row.answer.join(''):String(row.answer))+'"]');await click('[data-d3-submit]');}
+const done=await st();assert.equal(done.result?.success,true);assert.equal((await resultCount()).filter(x=>x.success).length,1);assert.equal((await resultCount()).length,callbacks+1);
+await reset();assert.equal(stable(await st()),stable(initial));await page.evaluate(()=>window.handle.dispose());assert.equal(await page.locator('#game').evaluate(e=>e.children.length),0);result.push({key:row.key,changed:row.changed,actualNegative:true,actualSuccess:true,retry:true,disposed:true,moves,negative,success:done.result});console.log(row.key,'PASS');
+}catch(e){result.push({key:row.key,error:String(e.stack)});console.log(row.key,'FAIL',e.message);await page.evaluate(()=>{window.handle?.dispose();});}}
+}finally{if(errors.length||result.some(r=>r.error))process.exitCode=1;fs.writeFileSync(process.env.OUT_JSON||'/tmp/cdv-special-browser.json',JSON.stringify({browser:b.version(),results:result,errors},null,2));await b.close();server.close()}
+})()

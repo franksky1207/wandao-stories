@@ -240,6 +240,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const allSkills=el('details','battle-monitor');const allSummary=el('summary','','展開全部已習得技能與冷卻');allSkills.append(allSummary);const fullList=el('div','battle-monitor-list');fullList.id='battle-full-monitor';allSkills.append(fullList);
   skillPanel.append(recentHeading,recentList,allSkills);
   const settings=el('details','battle-panel battle-settings');settings.append(el('summary','','呈現與音訊設定（不影響權威）'));const quality=select('battle-quality',[['full','完整'],['standard','標準'],['minimal','精簡']]);quality.value='standard';
+  const cosmetic=select('battle-cosmetic-mode',[['on','改善版'],['off','原版']]);cosmetic.value='on';
   const numbers=select('battle-damage-mode',[['full','完整'],['merged','合併'],['minimal','精簡'],['off','關閉']]);numbers.value='merged';
   const prefs=presentationPreferences();
   const shake=select('battle-shake',[['off','關閉'],['light','輕微（預設）'],['strong','較明顯']]);
@@ -252,8 +253,8 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const audioGrid=el('div','battle-audio-grid');const restorePresentation=btn('battle-audio-defaults','恢復預設');
   audioGrid.append(musicLabel,sfxLabel,lbl('畫面震動',shake),restorePresentation);audioDetails.append(audioSummary,audioGrid);
   const setupPreferenceRow=el('div','battle-setup-prefs');setupPreferenceRow.append(mute.l,audioDetails);container.append(setupPreferenceRow);
-  const settingsGrid=el('div','battle-settings-grid');settingsGrid.append(lbl('特效品質',quality),lbl('傷害數字',numbers));
-  settings.append(settingsGrid,el('p','battle-note','1–3倍僅在開發隔離工具驗證；正式遊戲依故事通關數解鎖，4倍須效能與一致性證據通過後才開放。'));
+  const settingsGrid=el('div','battle-settings-grid');settingsGrid.append(lbl('特效品質',quality),lbl('特效補強',cosmetic),lbl('傷害數字',numbers));
+  settings.append(settingsGrid,el('p','battle-note','正式遊戲固定1倍速；隔離開發工具的測試倍速不代表正式解鎖。改善版僅增加合法事件的視覺回饋，不影響傷害與通關。'));
   side.append(hpPanel,skillPanel,settings);
   layout.append(sceneCol,side);container.append(layout);
   const endPanel=el('section','battle-result');endPanel.id='battle-result';endPanel.hidden=true;endPanel.tabIndex=-1;endPanel.setAttribute('aria-label','戰鬥結算');container.append(endPanel);
@@ -453,7 +454,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
       if(state.disposed||token!==state.serial){session.dispose();return;}
       state.session=session;state.activeObservation=observing;state.activeQuickMode=state.quickPreset?taskMode.value:null;state.backend=session.backend;state.stage=Number(stage.stage);state.activeStageMeta=stage;state.activePrecision=inputData.params?.step??(precision.value||BATTLE_PRECISION_STEP);state.activeRanks=clone(checked.normalized?.ranks||rawRanks(playerInput()));state.sframe=0;
       const snapshot=session.initial.snapshot;
-      if(!state.renderer){state.renderer=new BattlePresentation(canvas,{showBossWorldBar:false,quality:quality.value,speed:state.speed,damageMode:numbers.value,shake:shake.value!=='off',shakeStrength:shake.value,autoStart:false,assetResolver:assetURL});state.renderer.setShakeStrength?.(shake.value);state.renderer.setProfiles(presentationProfiles);state.renderer.setVisualManifest?.(visualPrototype);}
+      if(!state.renderer){state.renderer=new BattlePresentation(canvas,{showBossWorldBar:false,quality:quality.value,speed:state.speed,damageMode:numbers.value,shake:shake.value!=='off',shakeStrength:shake.value,autoStart:false,assetResolver:assetURL,proceduralVisuals:cosmetic.value==='on'});state.renderer.setShakeStrength?.(shake.value);state.renderer.setProfiles(presentationProfiles);state.renderer.setVisualManifest?.(visualPrototype);}
       state.renderer.setVisualMode?.(visualMode);
       const preload=new Set(Object.entries(state.activeRanks||{}).filter(([,rank])=>Number(rank)>0).map(([id,rank])=>id+'-'+tierName(rank)));
       const addItems=entries=>{for(const v of (Array.isArray(entries)?entries:[])){const id=typeof v==='string'?v:v?.id;if(id)preload.add(id);}};
@@ -707,7 +708,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   }
   begin.onclick=()=>beginRun(false);retry.onclick=()=>beginRun(true);abandon.onclick=returnToSetup;liveExit.onclick=returnToSetup;pause.onclick=()=>doPause('manual');resume.onclick=doResume;
   speed.onchange=()=>{const v=Number(speed.value);if(v===4){speed.value=String(state.speed);return;}state.speed=[1,2,3].includes(v)?v:1;state.bridge?.setSpeed(state.speed);};
-  quality.onchange=()=>state.renderer?.setQuality(quality.value);numbers.onchange=()=>state.renderer?.setDamageMode(numbers.value);
+  cosmetic.onchange=()=>state.renderer?.setProceduralVisuals(cosmetic.value==='on');quality.onchange=()=>state.renderer?.setQuality(quality.value);numbers.onchange=()=>state.renderer?.setDamageMode(numbers.value);
   let appliedPrefs=null;
   function applyPresentationPrefs(p){
     musicVolume.value=String(p.music);sfxVolume.value=String(p.sfx);mute.i.checked=p.muted;shake.value=p.shake;

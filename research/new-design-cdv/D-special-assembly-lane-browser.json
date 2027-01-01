@@ -1,0 +1,168 @@
+{
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "versionId": "C08-1",
+      "academyId": "15",
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeOutcome": "failure",
+      "negativeCallbacks": [
+        {
+          "success": false,
+          "outcome": "failure",
+          "tick": 240,
+          "reason": "第 1 輪撞到左線的障礙！車選到被封住的路。 下次先看這輪和下一輪的路障、提早選線。"
+        }
+      ],
+      "successOutcome": "success",
+      "reset": true,
+      "disposed": true
+    },
+    {
+      "versionId": "C08-2",
+      "academyId": "05",
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeOutcome": "failure",
+      "negativeCallbacks": [
+        {
+          "success": false,
+          "outcome": "failure",
+          "tick": 240,
+          "reason": "第 1 輪撞到左線的障礙！車選到被封住的路。 下次先看這輪和下一輪的路障、提早選線。"
+        }
+      ],
+      "successOutcome": "success",
+      "reset": true,
+      "disposed": true
+    },
+    {
+      "versionId": "C08-3",
+      "academyId": "05",
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeOutcome": "failure",
+      "negativeCallbacks": [
+        {
+          "success": false,
+          "outcome": "failure",
+          "tick": 216,
+          "reason": "第 1 輪撞到右線的障礙！車選到被封住的路。 下次先看這輪和下一輪的路障、提早選線。"
+        }
+      ],
+      "successOutcome": "success",
+      "reset": true,
+      "disposed": true
+    },
+    {
+      "versionId": "C32-1",
+      "academyId": "01",
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeCallbacks": [],
+      "successOutcome": {
+        "success": true,
+        "reason": "兩件展品已安全送達！",
+        "cargo": 2,
+        "energy": 2
+      },
+      "reset": true,
+      "disposed": true
+    },
+    {
+      "versionId": "C32-2",
+      "academyId": "40",
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeOutcome": {
+        "success": false,
+        "reason": "還沒達標：甲・左影：安裝遮光罩、第2～5道暗（目前 亮・亮・亮・亮）；乙・中央影：安裝遮光罩、第1、2道暗（目前 亮・亮）；丙・單側影：安裝遮光罩、恰好三道暗（目前 0）、三道暗連在左側或右側（目前 亮・亮・亮・亮・亮・亮）。可逐一調整，再檢查。",
+        "goals": [
+          false,
+          false,
+          false
+        ]
+      },
+      "negativeCallbacks": [
+        {
+          "success": false,
+          "status": "failure",
+          "outcome": "failure",
+          "reason": "還沒達標：甲・左影：安裝遮光罩、第2～5道暗（目前 亮・亮・亮・亮）；乙・中央影：安裝遮光罩、第1、2道暗（目前 亮・亮）；丙・單側影：安裝遮光罩、恰好三道暗（目前 0）、三道暗連在左側或右側（目前 亮・亮・亮・亮・亮・亮）。可逐一調整，再檢查。",
+          "goals": [
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "successOutcome": {
+        "success": true,
+        "reason": "三部相機都符合所有要求！",
+        "goals": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": true,
+      "disposed": true
+    },
+    {
+      "versionId": "C31-1",
+      "academyId": "01",
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeOutcome": {
+        "success": false,
+        "reason": "還沒達成：兔子合法演出一次；鵲鳥合法演出一次；小熊合法演出一次；拋出唯一一包紙花（剩 1 包）。可編輯原排表再試。",
+        "errors": 0
+      },
+      "negativeCallbacks": [
+        {
+          "success": false,
+          "status": "failure",
+          "outcome": "failure",
+          "reason": "還沒達成：兔子合法演出一次；鵲鳥合法演出一次；小熊合法演出一次；拋出唯一一包紙花（剩 1 包）。可編輯原排表再試。",
+          "errors": 0
+        }
+      ],
+      "successOutcome": {
+        "success": true,
+        "reason": "排演達成全部目標！",
+        "errors": 0
+      },
+      "reset": true,
+      "disposed": true
+    },
+    {
+      "versionId": "C31-2",
+      "academyId": "03",
+      "actualPlayerSuccess": true,
+      "actualNegative": true,
+      "negativeOutcome": {
+        "success": false,
+        "reason": "還沒達成：影子坐著喝到茶；本尊坐著喝到茶。可編輯原排表再試。",
+        "errors": 0
+      },
+      "negativeCallbacks": [
+        {
+          "success": false,
+          "status": "failure",
+          "outcome": "failure",
+          "reason": "還沒達成：影子坐著喝到茶；本尊坐著喝到茶。可編輯原排表再試。",
+          "errors": 0
+        }
+      ],
+      "successOutcome": {
+        "success": true,
+        "reason": "排演達成全部目標！",
+        "errors": 0
+      },
+      "reset": true,
+      "disposed": true
+    }
+  ],
+  "errors": []
+}

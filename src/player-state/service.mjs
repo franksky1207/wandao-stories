@@ -1,5 +1,5 @@
 import {advanceTime,acknowledgeSleep} from './time.mjs';
-import {parseExport,AB02_NAMESPACE} from './repository.mjs';
+import {parseExport,AB02_NAMESPACE,CDV_NAMESPACE} from './repository.mjs';
 import {movePlayer,recoverAfterReload,interruptActivity} from './activities.mjs';
 import {copy, invariant,validateLocation,id} from './model.mjs';
 const randomId=()=>globalThis.crypto.randomUUID();
@@ -13,7 +13,7 @@ export function createPlayerService({repo,owner=randomId(),wallNow=()=>Date.now(
  invariant(repo&&id(owner),'invalid player service');
  let started=false,view=null,lastMono=null,hidden=!!documentRef?.hidden,queue=Promise.resolve(),timer=null,locationTimer=null,position=null,closed=false,recoveryStatus=null,writerFence=null;
  const publish=next=>{view=next;onChange(copy(next));return next;};
- const checkImport=doc=>{const parsed=parseExport(doc,{expectedScope:repo.scope});if(repo.namespace===AB02_NAMESPACE)invariant(parsed.state.settings.explorationFixture==='ab02-v1','not an AB-02 exploration save');validateSave(parsed.state);};
+ const checkImport=doc=>{const parsed=parseExport(doc,{expectedScope:repo.scope});if(repo.namespace===AB02_NAMESPACE)invariant(parsed.state.settings.explorationFixture==='ab02-v1','not an AB-02 exploration save');if(repo.namespace===CDV_NAMESPACE)invariant(parsed.state.settings.progressionFixture==='cdv-v1','not a CDV progression save');validateSave(parsed.state);};
  const recover=s=>{const result=recoverAfterReload(s);recoverState?.(s);return result;};
  const claimAndRecover=async(takeover)=>{const claimed=await repo.claim(owner,{takeover});writerFence=claimed.fence;publish(claimed);lastMono=monoNow();return transact('boot-recovery',null,recover,{mode:'offline'});};
  const serialize=fn=>{const p=queue.then(fn);queue=p.catch(()=>{});return p;};

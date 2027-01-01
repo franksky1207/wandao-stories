@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** C09 / C15: genuine local adversarial board games, exact optimal fixed opponent.
  * Opponent evaluation is runtime authority, not a player guide or M11 solver.
  * No offline histories or player optimal witness imported.
@@ -143,9 +144,9 @@ export function reduceConnect(f,s,a){
  if(!connectLegal(next.board).length)return endConnect(next,null);
  return {...next,feedback:'你投第'+(a.col+1)+'欄，落在'+at(p.i,7)+'。對手投第'+(col+1)+'欄，落在'+at(op.i,7)+'。輪到你。',type:'info'};
 }
-export function makePrototype(key){const f=fixture(key),o=key.startsWith('C09');return {kind:'challenge',canPause:true,initial:()=>o?initialOthello(f):initialConnect(f),reduce:(s,a)=>o?reduceOthello(f,s,a):reduceConnect(f,s,a)};}
-function guide(key){
- const f=fixture(key),o=key.startsWith('C09'),v=key.split(':')[0];
+export function makePrototype(key,config){ const f=config??fixture(key),o=key.startsWith('C09');return {kind:'challenge',canPause:true,initial:()=>o?initialOthello(f):initialConnect(f),reduce:(s,a)=>o?reduceOthello(f,s,a):reduceConnect(f,s,a)};}
+function guide(key,config){
+ const f=config??fixture(key),o=key.startsWith('C09'),v=key.split(':')[0];
  if(o)return {
   goal:'你執'+labelO(f.player)+'，在標準8×8黑白棋結束時，棋子數要比對手多。',
   controls:'點一個帶圓點的空格。新棋要和原本同色棋子夾住中間連續的對手棋，橫、直、斜八個方向都算；被夾的棋會一起翻成你的顏色。',
@@ -183,8 +184,8 @@ const CSS=`
 `;
 const disc=(v,o)=>element('span','disc '+v,o?'':v);
 const countPill=(name,v,o,n)=>{const p=element('span','pill');p.append(disc(v,o),document.createTextNode(name+' '+n+' 枚'));return p;};
-function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=fixture(key),o=key.startsWith('C09'),id=o?'C09':'C15',own=f.player,enemy=o?otherO(own):otherC(own),n=o?8:7,rows=o?8:6;
+function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{},config}){
+ const f=resolveConfig({versionId,academyId,config}),o=key.startsWith('C09'),id=o?'C09':'C15',own=f.player,enemy=o?otherO(own):otherC(own),n=o?8:7,rows=o?8:6;
  const host=element('section','b4ab');host.style.setProperty('--accent',pal[f.style][0]);host.style.setProperty('--tone',pal[f.style][1]);const css=element('style');css.textContent=CSS;host.append(css,element('h3','title',f.label));
  const summary=element('div','summary'),arena=element('div','arena'),frame=element('div','frame '+(o?'othello-frame':'connect-frame')),board=element('div','board '+(o?'othello':'connect'));
  board.style.setProperty('--cols',n);board.setAttribute('role','group');board.setAttribute('aria-label',o?'8乘8黑白棋盤':'6列7欄四子棋架');
@@ -217,14 +218,36 @@ function mount(key,{container,versionId,academyId,playSound=()=>{},onResult=()=>
    const name=e.side===own?'你':'對手',txt=e.type==='pass'?name+'｜沒有合法落點，略過':o?name+'｜'+at(e.i,8)+'，翻 '+e.flips.length+' 枚':name+'｜第'+(e.col+1)+'欄，落到第'+(Math.floor(e.i/7)+1)+'列';list.append(element('li','',txt));}recent.append(list);}
   if(s.status==='complete'&&!announced){announced=true;onResult({success:s.result.success,gameId:id,versionId,academyId,moves:s.moves,draw:s.result.draw});playSound(s.result.success?'success':'failure');}
  }
- const session=createSession({prototype:makePrototype(key),context:{gameplayId:id,versionId,academyId,fixtureId:key},onChange:render});
+ const session=createSession({prototype:makePrototype(key,f),context:{gameplayId:id,versionId,academyId,fixtureId:key},onChange:render});
  function reset(){onReset();announced=false;lastEventCount=0;session.reset();}
  function action(a){const before=session.getState();if(!session.dispatch(a))return;const after=session.getState();if(after.status==='complete')return;playSound(after.type==='error'?'error':after.history.length>before.history.length?'interaction':'click');}
  session.listen(host,'click',e=>{const b=e.target.closest('button');if(!b||!host.contains(b))return;if(b.dataset.action==='reset')return reset();if(b.dataset.action==='pass')return action({type:'pass'});if(b.dataset.col!==undefined)return action({type:'drop',col:Number(b.dataset.col)});if(b.dataset.cell!==undefined)return action(o?{type:'place',i:Number(b.dataset.cell)}:{type:'drop',col:Number(b.dataset.cell)%7});});
  session.start();session.bindFocus(document,window);return {dispose(){session.leave();host.remove();},reset,getState:session.getState};
 }
-const entry=(id,name,versions)=>({id,name,versions:versions.map(([v,n,academies])=>({id:v,name:n,themes:academies.map(academyId=>({academyId,label:fixture(v+':'+academyId).label,playerGuide:guide(v+':'+academyId)}))})),mount:options=>mount(options.versionId+':'+options.academyId,options)});
+const entry=(id,name,versions)=>({id,name,versions:versions.map(([v,n,academies])=>({id:v,name:n,themes:academies.map(academyId=>({academyId,label:fixture(v+':'+academyId).label,playerGuide:guide(v+':'+academyId)}))})),resolveConfig,mount:options=>mount(options.versionId+':'+options.academyId,options)});
 export const games=[
  entry('C09','黑白棋',[['C09-1','角邊爭奪',['01','20']],['C09-2','少翻與行動控制',['01','25']]]),
  entry('C15','四子棋',[['C15-1','必要封堵',['17','20']],['C15-2','雙威脅與欄序',['17','26']],['C15-3','斜線支撐',['17','22']]])
 ];
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const templates=version.themes.map(t=>fixture(versionId+':'+t.academyId));
+ const resolved=resolveExternalConfig({config,fallback:()=>fixture(key),validate:f=>{
+  assertFixtureShape(f,templates);
+ const isO=versionId.startsWith('C09-'),size=isO?64:42;if(f.start.length!==size||!f.start.every(v=>(isO?['.','W','B']:['.','X','O']).includes(v))||!(isO?['W','B']:['X','O']).includes(f.player))throw Error('棋盤不合法');
+ if(!isO&&f.start.some((v,i)=>v!=='.'&&i<35&&f.start[i+7]==='.'))throw Error('四子棋不可浮空');
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in templates[0])resolved.key=key;
+ if('gameId' in templates[0])resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guide(key,f));};

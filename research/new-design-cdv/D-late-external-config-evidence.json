@@ -1,0 +1,3259 @@
+{
+  "scope": "D-02 batch5–9 / 65 versions, independent external config; UI uses real DOM click/input and ordinary renderer clocks (browser virtual clock for repeatable timing); core proof is actual reducer/authority, synthetic fixtures are not new production content",
+  "browser": "151.0.7922.34",
+  "versions": 65,
+  "coreSuccess": 65,
+  "coreCounterexample": 65,
+  "actualBrowserSuccess": 65,
+  "actualBrowserCounterexample": 65,
+  "resetDispose": 65,
+  "hiddenStateLeak": 0,
+  "legacyTests": {
+    "passed": 321,
+    "failed": 0
+  },
+  "pageErrors": [],
+  "details": [
+    {
+      "key": "C07-1:01",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "下一塊在頂端出生位置被已堆積的方塊擋住；尚差 4 行，可免費重試。"
+        },
+        "status": "complete",
+        "last": {
+          "accepted": true,
+          "text": "方塊已落定，累計 0/4 行。",
+          "type": "lock"
+        },
+        "keys": [
+          "status",
+          "started",
+          "board",
+          "piece",
+          "placed",
+          "lines",
+          "tick",
+          "nextFall",
+          "eventId",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功消除 4 行，使用 4/4 塊。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "下一塊在頂端出生位置被已堆積的方塊擋住；尚差 4 行，可免費重試。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "01",
+        "actualAcademyId": "04",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C07-2:27",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "下一塊在頂端出生位置被已堆積的方塊擋住；尚差 4 行，可免費重試。"
+        },
+        "status": "complete",
+        "last": {
+          "accepted": true,
+          "text": "方塊已落定，累計 0/4 行。",
+          "type": "lock"
+        },
+        "keys": [
+          "status",
+          "started",
+          "board",
+          "piece",
+          "placed",
+          "lines",
+          "tick",
+          "nextFall",
+          "eventId",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功消除 4 行，使用 6/6 塊。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "下一塊在頂端出生位置被已堆積的方塊擋住；尚差 4 行，可免費重試。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "27",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C18-1:37",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "feedback": "未通過：命中還差 6 拍；第 4、7 拍必須命中。下方譜面保留各拍結果，可免費重試。",
+        "keys": [
+          "key",
+          "tick",
+          "hits",
+          "errors",
+          "perKey",
+          "marks",
+          "events",
+          "outcome",
+          "feedback"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "callbacks": 1,
+        "last": null,
+        "type": null,
+        "feedback": "未通過：命中還差 6 拍；第 4、7 拍必須命中。下方譜面保留各拍結果，可免費重試。"
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "37",
+        "actualAcademyId": "03",
+        "claimedAcademyId": "03",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C18-2:28",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "feedback": "未通過：命中還差 7 拍；L 鍵還差 2 拍、M 鍵還差 2 拍、R 鍵還差 2 拍。下方譜面保留各拍結果，可免費重試。",
+        "keys": [
+          "key",
+          "tick",
+          "hits",
+          "errors",
+          "perKey",
+          "marks",
+          "events",
+          "outcome",
+          "feedback"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "callbacks": 1,
+        "last": null,
+        "type": null,
+        "feedback": "未通過：命中還差 7 拍；L 鍵還差 2 拍、M 鍵還差 2 拍、R 鍵還差 2 拍。下方譜面保留各拍結果，可免費重試。"
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "28",
+        "actualAcademyId": "03",
+        "claimedAcademyId": "03",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C19-1:06",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 9 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。",
+        "error": true,
+        "keys": [
+          "board",
+          "angle",
+          "shot",
+          "flight",
+          "history",
+          "effects",
+          "moves",
+          "rejected",
+          "feedback",
+          "error",
+          "result",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "06",
+        "actualAcademyId": "02",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C19-2:06",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 2 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。",
+        "error": true,
+        "keys": [
+          "board",
+          "angle",
+          "shot",
+          "flight",
+          "history",
+          "effects",
+          "moves",
+          "rejected",
+          "feedback",
+          "error",
+          "result",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "06",
+        "actualAcademyId": "02",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C19-3:06",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "0 次反彈；相連同色消除 0 個；失去頂部支撐掉落 0 個。 尚有 2 個金框目標；供球剩 0 個。 未通過：供球已用完或泡泡無法黏住，請免費重試。",
+        "error": true,
+        "keys": [
+          "board",
+          "angle",
+          "shot",
+          "flight",
+          "history",
+          "effects",
+          "moves",
+          "rejected",
+          "feedback",
+          "error",
+          "result",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "06",
+        "actualAcademyId": "02",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C20-1:11",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "撞到盤面外框！第 3 步，還差 3 件食物。請免費重試同一盤。"
+        },
+        "status": "failure",
+        "last": "撞到盤面外框！第 3 步，還差 3 件食物。請免費重試同一盤。",
+        "keys": [
+          "body",
+          "dir",
+          "pending",
+          "tick",
+          "beat",
+          "eaten",
+          "waiting",
+          "status",
+          "result",
+          "last",
+          "events",
+          "rejected",
+          "collision"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功！依序吃完全部 4 件食物，蛇身沒有碰撞。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "撞到盤面外框！第 3 步，還差 3 件食物。請免費重試同一盤。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "11",
+        "actualAcademyId": "06",
+        "claimedAcademyId": "06",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C20-2:25",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "撞到盤面外框！第 3 步，還差 4 件食物。請免費重試同一盤。"
+        },
+        "status": "failure",
+        "last": "撞到盤面外框！第 3 步，還差 4 件食物。請免費重試同一盤。",
+        "keys": [
+          "body",
+          "dir",
+          "pending",
+          "tick",
+          "beat",
+          "eaten",
+          "waiting",
+          "status",
+          "result",
+          "last",
+          "events",
+          "rejected",
+          "collision"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功！依序吃完全部 4 件食物，蛇身沒有碰撞。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "撞到盤面外框！第 3 步，還差 4 件食物。請免費重試同一盤。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "25",
+        "actualAcademyId": "11",
+        "claimedAcademyId": "11",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C43-1:04",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": null,
+        "status": "active",
+        "last": {
+          "accepted": false,
+          "text": "還在空中，必須真正落足才能再跳。",
+          "kind": "refuse"
+        },
+        "keys": [
+          "status",
+          "started",
+          "tick",
+          "x",
+          "y",
+          "support",
+          "offset",
+          "stableUntil",
+          "landed",
+          "speed",
+          "flight",
+          "eventId",
+          "last",
+          "result",
+          "landings"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "依序落足所有必要平台，並在終臺站穩。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "跳躍落空，沒有踩到下一個必要平台。請比較水平速度、平台高度與移動位置，再免費重試。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "04",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C43-2:20",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": null,
+        "status": "active",
+        "last": {
+          "accepted": false,
+          "text": "還在空中，必須真正落足才能再跳。",
+          "kind": "refuse"
+        },
+        "keys": [
+          "status",
+          "started",
+          "tick",
+          "x",
+          "y",
+          "support",
+          "offset",
+          "stableUntil",
+          "landed",
+          "speed",
+          "flight",
+          "eventId",
+          "last",
+          "result",
+          "landings"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "依序落足所有必要平台，並在終臺站穩。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "跳躍落空，沒有踩到下一個必要平台。請比較水平速度、平台高度與移動位置，再免費重試。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "20",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C69-1:33",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": null,
+        "status": "active",
+        "last": {
+          "accepted": false,
+          "text": "請點外框或已完成牆的格點。",
+          "kind": "refuse"
+        },
+        "keys": [
+          "status",
+          "started",
+          "tick",
+          "drawTick",
+          "walls",
+          "covered",
+          "spirits",
+          "at",
+          "drawing",
+          "trail",
+          "path",
+          "inkUsed",
+          "eventId",
+          "last",
+          "result",
+          "closures"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "已合法覆蓋 8/8 格，游靈未碰到未閉墨線。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "第 1 號游靈碰到未閉墨線；碰觸優先於封線，這筆未成立。可免費重試。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "33",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C69-2:27",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": null,
+        "status": "active",
+        "last": {
+          "accepted": false,
+          "text": "請點外框或已完成牆的格點。",
+          "kind": "refuse"
+        },
+        "keys": [
+          "status",
+          "started",
+          "tick",
+          "drawTick",
+          "walls",
+          "covered",
+          "spirits",
+          "at",
+          "drawing",
+          "trail",
+          "path",
+          "inkUsed",
+          "eventId",
+          "last",
+          "result",
+          "closures"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "已形成 2 個房區，每房一靈且面積符合要求。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "第 1 號游靈碰到未閉墨線；碰觸優先於封線，這筆未成立。可免費重試。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "27",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C45-1:05",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "phase": "complete",
+        "feedback": "失敗：A 石停在 2.88，圈在 3.8099999999999996～4.19。可免費重試、調整初速。",
+        "keys": [
+          "tick",
+          "x",
+          "v",
+          "phase",
+          "outcome",
+          "chosen",
+          "surface",
+          "safetyCross",
+          "contacts",
+          "events",
+          "feedback"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "callbacks": 1,
+        "last": null,
+        "type": null,
+        "feedback": "失敗：A 石停在 2.88，圈在 3.81～4.19。可免費重試、調整初速。"
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "05",
+        "actualAcademyId": "01",
+        "claimedAcademyId": "01",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C45-2:05",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "phase": "complete",
+        "feedback": "失敗：B 石停在 2.20，圈在 3.71～4.29。可免費重試、調整初速。",
+        "keys": [
+          "tick",
+          "x",
+          "v",
+          "phase",
+          "outcome",
+          "chosen",
+          "surface",
+          "safetyCross",
+          "contacts",
+          "events",
+          "feedback"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "callbacks": 1,
+        "last": null,
+        "type": null,
+        "feedback": "失敗：B 石停在 2.20，圈在 3.71～4.29。可免費重試、調整初速。"
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "05",
+        "actualAcademyId": "01",
+        "claimedAcademyId": "01",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C48-1:20",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "phase": "complete",
+        "last": {
+          "rad": 2.245484478612949,
+          "angle": 0.6470758563127021,
+          "yaw": 0.6666666666666666,
+          "gripNeed": 4.5
+        },
+        "feedback": "失敗：玩具車離開曲道邊界。當前速度太高，抓地力不足以跟上彎道。可免費重試。",
+        "keys": [
+          "tick",
+          "x",
+          "y",
+          "v",
+          "target",
+          "heading",
+          "steer",
+          "phase",
+          "outcome",
+          "gates",
+          "trace",
+          "events",
+          "feedback",
+          "last"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "callbacks": 1,
+        "last": {
+          "rad": 2.245484478612949,
+          "angle": 0.6470758563127021,
+          "yaw": 0.6666666666666666,
+          "gripNeed": 4.5
+        },
+        "type": null,
+        "feedback": "失敗：玩具車離開曲道邊界。當前速度太高，抓地力不足以跟上彎道。可免費重試。"
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "20",
+        "actualAcademyId": "04",
+        "claimedAcademyId": "04",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C48-2:06",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "phase": "complete",
+        "feedback": "失敗：側滑超過曲道有效邊界，已實際越界。可免費重試。",
+        "keys": [
+          "tick",
+          "x",
+          "y",
+          "w",
+          "heading",
+          "force",
+          "duration",
+          "endSegment",
+          "phase",
+          "outcome",
+          "events",
+          "trace",
+          "feedback"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "callbacks": 1,
+        "last": null,
+        "type": null,
+        "feedback": "失敗：側滑超過曲道有效邊界，已實際越界。可免費重試。"
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "06",
+        "actualAcademyId": "04",
+        "claimedAcademyId": "04",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C46-1:01",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：落在盤口左側，位置 1.5，盤口 3.61～4.39；向下速度 2 未超過上限 4.5。 可免費重試相同模型。",
+        "error": true,
+        "keys": [
+          "phase",
+          "vx",
+          "vy",
+          "theta",
+          "omega",
+          "swingTick",
+          "used",
+          "moves",
+          "flightTick",
+          "flightMax",
+          "origin",
+          "terminal",
+          "feedback",
+          "error",
+          "result",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "01",
+        "actualAcademyId": "02",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C46-2:20",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：落在盤口左側，位置 -1.72，盤口 1.06～2.94；向下速度 2.83 也超過上限 2.7。 可免費重試相同模型。",
+        "error": true,
+        "keys": [
+          "phase",
+          "vx",
+          "vy",
+          "theta",
+          "omega",
+          "swingTick",
+          "used",
+          "moves",
+          "flightTick",
+          "flightMax",
+          "origin",
+          "terminal",
+          "feedback",
+          "error",
+          "result",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "20",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C49-1:20",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "木製工藝樣本未受到保護：護環還沒轉到來物方向。第 1／2 件來物碰到模型。可免費重試同一波。"
+        },
+        "status": "failure",
+        "last": "木製工藝樣本未受到保護：護環還沒轉到來物方向。第 1／2 件來物碰到模型。可免費重試同一波。",
+        "keys": [
+          "status",
+          "tick",
+          "angle",
+          "targetAngle",
+          "center",
+          "targetCenter",
+          "switchUntil",
+          "charge",
+          "rechargeAt",
+          "integrity",
+          "next",
+          "records",
+          "result",
+          "last"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功！全部 2 件來物均已擋下，所有模型保持完整。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "木製工藝樣本未受到保護：護環還沒轉到來物方向。第 1／2 件來物碰到模型。可免費重試同一波。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "20",
+        "actualAcademyId": "05",
+        "claimedAcademyId": "05",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C49-2:06",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "A 船貨模型未受到保護：護環還沒轉到來物方向。第 1／3 件來物碰到模型。可免費重試同一波。"
+        },
+        "status": "failure",
+        "last": "A 船貨模型未受到保護：護環還沒轉到來物方向。第 1／3 件來物碰到模型。可免費重試同一波。",
+        "keys": [
+          "status",
+          "tick",
+          "angle",
+          "targetAngle",
+          "center",
+          "targetCenter",
+          "switchUntil",
+          "charge",
+          "rechargeAt",
+          "integrity",
+          "next",
+          "records",
+          "result",
+          "last"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功！全部 3 件來物均已擋下，所有模型保持完整。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "A 船貨模型未受到保護：護環還沒轉到來物方向。第 1／3 件來物碰到模型。可免費重試同一波。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "06",
+        "actualAcademyId": "05",
+        "claimedAcademyId": "05",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C28-1:21",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": null,
+        "status": "active",
+        "last": {
+          "accepted": false,
+          "text": "承托臺 已有性質，不能直接覆蓋；先將其移到相容空槽。"
+        },
+        "keys": [
+          "status",
+          "held",
+          "selected",
+          "moves",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "全部必要功能成立，暫存位置已空，性質總數守恆。"
+      },
+      "negativeResult": null,
+      "negativeRejection": {
+        "passed": true,
+        "callbacks": 0,
+        "last": {
+          "accepted": false,
+          "text": "承托臺 已有性質，不能直接覆蓋；先將其移到相容空槽。"
+        },
+        "type": null,
+        "feedback": {
+          "accepted": false,
+          "text": "承托臺 已有性質，不能直接覆蓋；先將其移到相容空槽。"
+        }
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "21",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C28-2:21",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "四份已混合完成，但兩種性質比例不符、韌不足、必要原料餘量不足。可免費重試。"
+        },
+        "status": "complete",
+        "last": {
+          "accepted": true,
+          "text": "投入 透明膜 一份，性質與餘量已更新，不能取回。"
+        },
+        "keys": [
+          "status",
+          "stock",
+          "added",
+          "values",
+          "count",
+          "history",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "配方份數、比例、第三性質與必要餘料皆符合。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "四份已混合完成，但兩種性質比例不符、韌不足、必要原料餘量不足。可免費重試。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "21",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C28-3:20",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "送驗未通過，還缺 已有孔、已磨平、已封膜、必要中介狀態：熱軟、已有孔。保留加工狀態，可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "state",
+          "resources",
+          "history",
+          "midSeen",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "符合指定最終功能與必要中介狀態，送驗通過。"
+      },
+      "negativeResult": null,
+      "negativeRejection": {
+        "passed": true,
+        "callbacks": 0,
+        "last": {
+          "accepted": false,
+          "text": "熱態打孔 的前提尚未成立：需要 熱軟、未打孔。沒有扣料。"
+        },
+        "type": null,
+        "feedback": {
+          "accepted": false,
+          "text": "熱態打孔 的前提尚未成立：需要 熱軟、未打孔。沒有扣料。"
+        }
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "20",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C32-3:39",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "失敗：B 承重 3 超過容量 2。保留這次未通過的支承配置供查看，免費重試。",
+        "type": "error",
+        "keys": [
+          "assign",
+          "beamRoot",
+          "selected",
+          "status",
+          "moves",
+          "feedback",
+          "type",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "39",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C34-1:01",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "status": "active",
+        "feedback": "尚有機能未成立，可繼續調整或重試。",
+        "type": "error",
+        "keys": [
+          "mode",
+          "shield",
+          "active",
+          "tools",
+          "selected",
+          "status",
+          "moves",
+          "history",
+          "feedback",
+          "type"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": null,
+      "negativeRejection": {
+        "passed": true,
+        "callbacks": 0,
+        "last": null,
+        "type": "error",
+        "feedback": "尚有機能未成立，可繼續調整或重試。"
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "01",
+        "actualAcademyId": "02",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C34-2:21",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "X 粗化接觸 接觸 D、C；隔片遮住 無，真正改變 D、C。 失敗：C 留下目標不允許的不可逆痕跡，免費重試。",
+        "type": "error",
+        "keys": [
+          "marks",
+          "tools",
+          "selected",
+          "orientation",
+          "anchor",
+          "status",
+          "moves",
+          "history",
+          "feedback",
+          "result",
+          "type"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "21",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C35-1:25",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：已用完 3 跳，訊息還停在甲轉接，未抵必要目標。 可免費原盤重試。",
+        "error": true,
+        "keys": [
+          "phase",
+          "config",
+          "packet",
+          "at",
+          "hops",
+          "path",
+          "history",
+          "closed",
+          "events",
+          "moves",
+          "rejected",
+          "feedback",
+          "error",
+          "result",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "25",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C51-1:01",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：倒片停止，仍有 終點鈴 未碰到。可調整片距離或朝向。 可免費原盤重試。",
+        "error": true,
+        "keys": [
+          "phase",
+          "pieces",
+          "tool",
+          "selected",
+          "stock",
+          "tick",
+          "events",
+          "hitGoals",
+          "hitForbidden",
+          "moves",
+          "rejected",
+          "error",
+          "feedback",
+          "result",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "01",
+        "actualAcademyId": "03",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C51-2:20",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：實際倒下的片碰到了紅色禁物。 可免費原盤重試。",
+        "error": true,
+        "keys": [
+          "phase",
+          "pieces",
+          "tool",
+          "selected",
+          "stock",
+          "tick",
+          "events",
+          "hitGoals",
+          "hitForbidden",
+          "moves",
+          "rejected",
+          "error",
+          "feedback",
+          "result",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "20",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C44-2:20",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "第 2 段移動尚未結束：總重心 -0.913 偏出左側安全線（-0.9），臺板失衡。請重新調整配重。"
+        },
+        "status": "failure",
+        "last": "第 2 段移動尚未結束：總重心 -0.913 偏出左側安全線（-0.9），臺板失衡。請重新調整配重。",
+        "keys": [
+          "status",
+          "counter",
+          "x",
+          "tick",
+          "seg",
+          "segTick",
+          "checked",
+          "pose",
+          "min",
+          "max",
+          "result",
+          "last",
+          "failure",
+          "records"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功！完整走完 3 段試驗路徑，每一姿態的重心均在安全區。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "第 2 段移動尚未結束：總重心 -0.913 偏出左側安全線（-0.9），臺板失衡。請重新調整配重。"
+      },
+      "negativeRejection": null,
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "20",
+        "actualAcademyId": "01",
+        "claimedAcademyId": "01",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C30-1:04",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "展件尚不能完全通過左孔；右側保留孔被擠壓。可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "top",
+          "bottom",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "完整展件四角皆在左孔，右側保留孔也完整無阻。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "展件尚不能完全通過左孔；右側保留孔被擠壓。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "展件尚不能完全通過左孔；右側保留孔被擠壓。可免費重試。"
+        },
+        "feedback": null,
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "04",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C30-2:23",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "尚未放上試件；雙腳接觸高度差或最低高度不符。可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "pins",
+          "loaded",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "負載雙腳接觸穩定、最低高度與入口限位均符合。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "尚未放上試件；雙腳接觸高度差或最低高度不符。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "尚未放上試件；雙腳接觸高度差或最低高度不符。可免費重試。"
+        },
+        "feedback": null,
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "23",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C30-3:27",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "物件滑落外端，失去承托。可免費重試。"
+        },
+        "status": "complete",
+        "last": {
+          "accepted": false,
+          "text": "珠子滑到無承托的外端。"
+        },
+        "keys": [
+          "status",
+          "pressed",
+          "at",
+          "path",
+          "history",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "卸力後物件仍由凹袋承托，位置達標。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "物件滑落外端，失去承托。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "物件滑落外端，失去承托。可免費重試。"
+        },
+        "feedback": {
+          "accepted": false,
+          "text": "珠子滑到無承托的外端。"
+        },
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "27",
+        "actualAcademyId": "05",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C39-1:08",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "亮面樣板作用比例 86% 不在要求範圍；過渡片作用比例 0% 不在要求範圍。可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "top",
+          "bottom",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "所有部位的實際區域作用比例及功能都符合。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "亮面樣板作用比例 86% 不在要求範圍；過渡片作用比例 0% 不在要求範圍。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "亮面樣板作用比例 86% 不在要求範圍；過渡片作用比例 0% 不在要求範圍。可免費重試。"
+        },
+        "feedback": null,
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "08",
+        "actualAcademyId": "03",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C39-2:06",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "青浮標尚未停在目標帶；黃浮標尚未停在目標帶。可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "bound",
+          "objects",
+          "shifts",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "所有物件均停在相容域及指定目標帶，界線位置符合。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "青浮標尚未停在目標帶；黃浮標尚未停在目標帶。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "青浮標尚未停在目標帶；黃浮標尚未停在目標帶。可免費重試。"
+        },
+        "feedback": null,
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "06",
+        "actualAcademyId": "03",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C39-3:33",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "作用格數不符；必要作用點未生效；保護點不在未作用框沿。可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "a",
+          "b",
+          "fx",
+          "fy",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "必要作用格、空孔安全、保護框沿及指定格數皆符合。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "作用格數不符；必要作用點未生效；保護點不在未作用框沿。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "作用格數不符；必要作用點未生效；保護點不在未作用框沿。可免費重試。"
+        },
+        "feedback": null,
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "33",
+        "actualAcademyId": "03",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C41-1:02",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "status": "active",
+        "feedback": "尚未達成：A 區。可調整透片、順序或翻面，再檢查。",
+        "type": "error",
+        "keys": [
+          "stack",
+          "flipped",
+          "selected",
+          "status",
+          "moves",
+          "feedback",
+          "type"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": null,
+      "negativeRejection": {
+        "passed": true,
+        "result": null,
+        "feedback": "尚未達成：A 區。可調整透片、順序或翻面，再檢查。",
+        "callbacks": 0
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "02",
+        "actualAcademyId": "03",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C41-2:21",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "status": "active",
+        "feedback": "未達成：base→M 缺少 A、C 接觸；頂面尚未放窗片；B 原紋透過率不足。可以重新剝離及成層。",
+        "type": "error",
+        "keys": [
+          "stack",
+          "selected",
+          "status",
+          "moves",
+          "feedback",
+          "type"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": null,
+      "negativeRejection": {
+        "passed": true,
+        "result": null,
+        "feedback": "未達成：base→M 缺少 A、C 接觸；頂面尚未放窗片；B 原紋透過率不足。可以重新剝離及成層。",
+        "callbacks": 0
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "21",
+        "actualAcademyId": "02",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C41-3:05",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "失敗：D 保護原紋被壓頭實際覆寫／刮除，免費重試。",
+        "type": "error",
+        "keys": [
+          "marks",
+          "remaining",
+          "selected",
+          "depth",
+          "rotated",
+          "anchor",
+          "status",
+          "moves",
+          "history",
+          "feedback",
+          "type",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "失敗：D 保護原紋被壓頭實際覆寫／刮除，免費重試。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "05",
+        "actualAcademyId": "07",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C64-1:12",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "未通過：尚有 1 個交點及 0 條暫存繩。 可免費重試原局。",
+        "error": true,
+        "keys": [
+          "assign",
+          "selected",
+          "moves",
+          "rejected",
+          "result",
+          "error",
+          "feedback",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "未通過：尚有 1 個交點及 0 條暫存繩。 可免費重試原局。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "12",
+        "actualAcademyId": "04",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C64-2:27",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "未通過：終扣已接但繞向仍不符合要求。 可免費重試原局。",
+        "error": true,
+        "keys": [
+          "path",
+          "moves",
+          "rejected",
+          "result",
+          "error",
+          "feedback",
+          "status",
+          "values"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "未通過：終扣已接但繞向仍不符合要求。 可免費重試原局。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "27",
+        "actualAcademyId": "04",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C65-1:36",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "未通過：實際分成 1 份；未配合任何剩餘需求：第1份 6格／重16／✦2。尚缺 3格／重8／✦1、3格／重8／✦1。 可免費重試原局。",
+        "error": true,
+        "keys": [
+          "edges",
+          "leaves",
+          "selected",
+          "tree",
+          "undo",
+          "moves",
+          "rejected",
+          "result",
+          "error",
+          "feedback",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "未通過：實際分成 1 份；未配合任何剩餘需求：第1份 6格／重16／✦2。尚缺 3格／重8／✦1、3格／重8／✦1。 可免費重試原局。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "36",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C65-2:36",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "feedback": "未通過：實際分成 2 份；未配合任何剩餘需求：第1份 2格／重6／✦1、第2份 4格／重10／✦1。尚缺 1格／重4／✦1、2格／重4／✦0、3格／重8／✦1。 可免費重試原局。",
+        "error": true,
+        "keys": [
+          "edges",
+          "leaves",
+          "selected",
+          "tree",
+          "undo",
+          "moves",
+          "rejected",
+          "result",
+          "error",
+          "feedback",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "未通過：實際分成 2 份；未配合任何剩餘需求：第1份 2格／重6／✦1、第2份 4格／重10／✦1。尚缺 1格／重4／✦1、2格／重4／✦0、3格／重8／✦1。 可免費重試原局。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "36",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C67-1:01",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "未達成：方塊數 0／4；有 10 個展板格子和目標不同。可免費重試相同線索。"
+        },
+        "status": "failure",
+        "last": "未達成：方塊數 0／4；有 10 個展板格子和目標不同。可免費重試相同線索。",
+        "error": false,
+        "keys": [
+          "voxels",
+          "layer",
+          "rotation",
+          "status",
+          "result",
+          "last",
+          "error",
+          "moves"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功！三個展板、方塊數全部正確。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "未達成：方塊數 0／4；有 10 個展板格子和目標不同。可免費重試相同線索。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "未達成：方塊數 0／4；有 10 個展板格子和目標不同。可免費重試相同線索。"
+        },
+        "feedback": "未達成：方塊數 0／4；有 10 個展板格子和目標不同。可免費重試相同線索。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "01",
+        "actualAcademyId": "05",
+        "claimedAcademyId": "05",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C67-2:23",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "未達成：方塊數 0／4；有 9 個展板格子和目標不同；有 1 個指定柱的最上方層數不同。可免費重試相同線索。"
+        },
+        "status": "failure",
+        "last": "未達成：方塊數 0／4；有 9 個展板格子和目標不同；有 1 個指定柱的最上方層數不同。可免費重試相同線索。",
+        "error": false,
+        "keys": [
+          "voxels",
+          "layer",
+          "rotation",
+          "status",
+          "result",
+          "last",
+          "error",
+          "moves"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功！三個展板、方塊數、指定柱頂層數及支承全部正確。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "未達成：方塊數 0／4；有 9 個展板格子和目標不同；有 1 個指定柱的最上方層數不同。可免費重試相同線索。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "未達成：方塊數 0／4；有 9 個展板格子和目標不同；有 1 個指定柱的最上方層數不同。可免費重試相同線索。"
+        },
+        "feedback": "未達成：方塊數 0／4；有 9 個展板格子和目標不同；有 1 個指定柱的最上方層數不同。可免費重試相同線索。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "23",
+        "actualAcademyId": "01",
+        "claimedAcademyId": "01",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C29-1:12",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "尚有接點未長到。可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "parents",
+          "selected",
+          "supply",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "枝幹連通兩指定接點，根口、保留枝料與保護格皆符合。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "尚有接點未長到。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "尚有接點未長到。可免費重試。"
+        },
+        "feedback": null,
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "12",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C29-2:12",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "指定接點尚未全部生長。可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "grown",
+          "feed",
+          "isolate",
+          "supply",
+          "steps",
+          "last",
+          "result",
+          "history"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "指定接點全部接力生長，保護格與供料餘量均符合。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "指定接點尚未全部生長。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "指定接點尚未全部生長。可免費重試。"
+        },
+        "feedback": null,
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "12",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C29-3:12",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "A 階段不符；B 階段不符。可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "stages",
+          "supply",
+          "rolls",
+          "history",
+          "last",
+          "result"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "兩樣品均達指定用途，且剩餘養料符合。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "A 階段不符；B 階段不符。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "A 階段不符；B 階段不符。可免費重試。"
+        },
+        "feedback": null,
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "12",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C31-3:02",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "success": false,
+        "keys": [
+          "timeline",
+          "windows",
+          "conflicts",
+          "success"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": null,
+      "negativeRejection": {
+        "passed": true,
+        "result": null,
+        "feedback": "尚未通過：B/C共用場衝突於第 2、14、26 拍。可繼續修改起動拍，再試演全週期。",
+        "callbacks": 0
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "02",
+        "actualAcademyId": "03",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C60-1:20",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：長房間 卡片已執行完，但尚未到星點。可免費重試同一組公開初態。",
+        "error": true,
+        "keys": [
+          "phase",
+          "program",
+          "loop",
+          "scenario",
+          "current",
+          "history",
+          "moves",
+          "rejected",
+          "result",
+          "error",
+          "feedback",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "未通過：長房間 卡片已執行完，但尚未到星點。可免費重試同一組公開初態。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "20",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C60-2:22",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：短器座通道 卡片已執行完，但尚未到星點。可免費重試同一組公開初態。",
+        "error": true,
+        "keys": [
+          "phase",
+          "program",
+          "loop",
+          "scenario",
+          "current",
+          "history",
+          "moves",
+          "rejected",
+          "result",
+          "error",
+          "feedback",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "未通過：短器座通道 卡片已執行完，但尚未到星點。可免費重試同一組公開初態。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "22",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C31-4:10",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "success": false,
+        "reason": "第4拍交錯物件：配香臺 需要 薄荷樣瓶，實際領到 氣泡陶壺。不能用另一件代替。",
+        "keys": [
+          "p",
+          "r",
+          "reverse",
+          "success",
+          "reason",
+          "boundary",
+          "deliveries",
+          "items"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功！兩件指定原件都依序交到正確位置，第一件確實跨輪留存，留存槽已清空。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "第4拍交錯物件：配香臺 需要 薄荷樣瓶，實際領到 氣泡陶壺。不能用另一件代替。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "第4拍交錯物件：配香臺 需要 薄荷樣瓶，實際領到 氣泡陶壺。不能用另一件代替。"
+        },
+        "feedback": "第4拍交錯物件：配香臺 需要 薄荷樣瓶，實際領到 氣泡陶壺。不能用另一件代替。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "10",
+        "actualAcademyId": "03",
+        "claimedAcademyId": "03",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C33-1:06",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "尚有成員未進接收區，或仍未展回扇形；可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "leader",
+          "members",
+          "shape",
+          "moves",
+          "last",
+          "result",
+          "trace"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "三位成員皆通過窄道，並在接收區展回扇形。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "尚有成員未進接收區，或仍未展回扇形；可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "尚有成員未進接收區，或仍未展回扇形；可免費重試。"
+        },
+        "feedback": null,
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "06",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C33-2:06",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "尚有個體未抵接收區；可免費重試。"
+        },
+        "status": "complete",
+        "last": null,
+        "keys": [
+          "status",
+          "agents",
+          "gate",
+          "steps",
+          "last",
+          "result",
+          "trace"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "所有個體依相容通路，逐格抵達未超容量的接收槽。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "B 抵達不相容的下接收區，無法收件。 本步未移動任何成員，可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "B 抵達不相容的下接收區，無法收件。 本步未移動任何成員，可免費重試。"
+        },
+        "feedback": {
+          "accepted": false,
+          "text": "B 抵達不相容的下接收區，無法收件。"
+        },
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "06",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C68-1:04",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "未能以唯一證據實際到達並取回所有印記。可免費重試。"
+        },
+        "status": "complete",
+        "last": {
+          "accepted": false,
+          "text": "仍有印記未回收。"
+        },
+        "keys": [
+          "status",
+          "p",
+          "steps",
+          "probes",
+          "logs",
+          "collected",
+          "unique",
+          "last",
+          "result",
+          "moves"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "未能以唯一證據實際到達並取回所有印記。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "未能以唯一證據實際到達並取回所有印記。可免費重試。"
+        },
+        "feedback": {
+          "accepted": false,
+          "text": "仍有印記未回收。"
+        },
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "04",
+        "actualAcademyId": "02",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C68-2:08",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "未能以唯一證據實際到達並取回所有印記。可免費重試。"
+        },
+        "status": "complete",
+        "last": {
+          "accepted": false,
+          "text": "仍有印記未回收。"
+        },
+        "keys": [
+          "status",
+          "p",
+          "steps",
+          "probes",
+          "logs",
+          "collected",
+          "unique",
+          "last",
+          "result",
+          "moves"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "證據唯一辨識藏點，且所有印記皆經實際移動回收。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "未能以唯一證據實際到達並取回所有印記。可免費重試。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "未能以唯一證據實際到達並取回所有印記。可免費重試。"
+        },
+        "feedback": {
+          "accepted": false,
+          "text": "仍有印記未回收。"
+        },
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "08",
+        "actualAcademyId": "02",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C36-1:32",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "phase": "complete",
+        "feedback": "失敗：已抵出口但缺少必要印記，免費重試。",
+        "keys": [
+          "phase",
+          "outcome",
+          "plan",
+          "tick",
+          "x",
+          "y",
+          "heading",
+          "index",
+          "along",
+          "travel",
+          "marks",
+          "events",
+          "feedback"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "result": "failure",
+        "feedback": "失敗：已抵出口但缺少必要印記，免費重試。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "32",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C36-2:02",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "phase": "complete",
+        "feedback": "失敗：方礫 A 在第 2 拍落到 1，木盤已載 D，未接住必要物。免費重試。",
+        "keys": [
+          "phase",
+          "outcome",
+          "tick",
+          "x",
+          "from",
+          "to",
+          "dir",
+          "endSegment",
+          "carried",
+          "objects",
+          "delivered",
+          "events",
+          "feedback"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "result": "failure",
+        "feedback": "失敗：方礫 A 在第 2 拍落到 1，木盤已載 D，未接住必要物。免費重試。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "02",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C47-1:20",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "phase": "complete",
+        "feedback": "失敗：A 木箱 相對位置 -1.502 超過槽緣 ±1.49，已實際滑出。免費重試。",
+        "keys": [
+          "phase",
+          "outcome",
+          "tick",
+          "segment",
+          "segTick",
+          "x",
+          "v",
+          "q",
+          "goods",
+          "events",
+          "feedback"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "result": "failure",
+        "feedback": "失敗：A 木箱 相對位置 -1.502 超過槽緣 ±1.49，已實際滑出。免費重試。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "20",
+        "actualAcademyId": "05",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C47-2:36",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "outcome": "failure",
+        "phase": "complete",
+        "feedback": "失敗：A 滑盤 相對位置 -0.990 超過槽緣 ±0.99，已實際滑出。免費重試。",
+        "keys": [
+          "phase",
+          "outcome",
+          "tick",
+          "segment",
+          "segTick",
+          "x",
+          "v",
+          "q",
+          "goods",
+          "events",
+          "feedback"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": "success",
+      "negativeResult": "failure",
+      "negativeRejection": {
+        "passed": true,
+        "result": "failure",
+        "feedback": "失敗：A 滑盤 相對位置 -0.990 超過槽緣 ±0.99，已實際滑出。免費重試。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "36",
+        "actualAcademyId": "05",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C37-3:06",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：本拍實際相連群是 A／B，需要 A＋B。 可免費原盤重試。",
+        "error": true,
+        "keys": [
+          "phase",
+          "round",
+          "config",
+          "remaining",
+          "history",
+          "moves",
+          "rejected",
+          "result",
+          "error",
+          "feedback",
+          "status",
+          "pending"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "未通過：本拍實際相連群是 A／B，需要 A＋B。 可免費原盤重試。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "06",
+        "actualAcademyId": "05",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C50-1:05",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：紅珠落入 紅禁洞。 可免費原盤重試。",
+        "error": true,
+        "keys": [
+          "phase",
+          "direction",
+          "beads",
+          "ticks",
+          "pending",
+          "events",
+          "moves",
+          "rejected",
+          "result",
+          "error",
+          "feedback",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "未通過：紅珠落入 紅禁洞。 可免費原盤重試。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "05",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C50-2:27",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false
+        },
+        "status": "complete",
+        "phase": "finished",
+        "feedback": "未通過：紅珠落入 大孔。 可免費原盤重試。",
+        "error": true,
+        "keys": [
+          "phase",
+          "direction",
+          "beads",
+          "ticks",
+          "pending",
+          "events",
+          "moves",
+          "rejected",
+          "result",
+          "error",
+          "feedback",
+          "status"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true
+      },
+      "negativeResult": {
+        "success": false
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false
+        },
+        "feedback": "未通過：紅珠落入 大孔。 可免費原盤重試。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "27",
+        "actualAcademyId": "01",
+        "claimedAcademyId": null,
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    },
+    {
+      "key": "C66-2:35",
+      "coreSuccess": true,
+      "coreCounterexample": {
+        "result": {
+          "success": false,
+          "reason": "警戒已累滿 0.64 秒：被光照到的時間超過上限。下次先看光線並在安全處等待。"
+        },
+        "status": "failure",
+        "last": "警戒已累滿 0.64 秒：被光照到的時間超過上限。下次先看光線並在安全處等待。",
+        "keys": [
+          "p",
+          "tick",
+          "exposure",
+          "lit",
+          "target",
+          "direction",
+          "status",
+          "result",
+          "last",
+          "travel",
+          "wallStops",
+          "collision"
+        ]
+      },
+      "actualBrowserSuccess": true,
+      "actualBrowserCounterexample": true,
+      "positiveResult": {
+        "success": true,
+        "reason": "成功！實際抵達出口，累積照光 0.000 秒，未碰撞燈眼。"
+      },
+      "negativeResult": {
+        "success": false,
+        "reason": "警戒已累滿 0.64 秒：被光照到的時間超過上限。下次先看光線並在安全處等待。"
+      },
+      "negativeRejection": {
+        "passed": true,
+        "result": {
+          "success": false,
+          "reason": "警戒已累滿 0.64 秒：被光照到的時間超過上限。下次先看光線並在安全處等待。"
+        },
+        "feedback": "警戒已累滿 0.64 秒：被光照到的時間超過上限。下次先看光線並在安全處等待。",
+        "callbacks": 1
+      },
+      "reset": true,
+      "dispose": true,
+      "hiddenStateLeak": false,
+      "crossAcademy": {
+        "templateAcademyId": "35",
+        "actualAcademyId": "04",
+        "claimedAcademyId": "04",
+        "guide": true,
+        "externalLabel": true,
+        "disposed": true
+      }
+    }
+  ],
+  "legacyThemeExplicitConfig": {
+    "passed": 130,
+    "failed": 0
+  },
+  "reproduction": [
+    "node tests/interaction/d02-late-config.test.mjs",
+    "CHROME_BIN=<Chromium executable> node tests/interaction/d02-late-play.browser.cjs",
+    "NEGATIVE=1 CHROME_BIN=<Chromium executable> node tests/interaction/d02-late-play.browser.cjs",
+    "CHROME_BIN=<Chromium executable> node tests/interaction/d02-late-negative-play-b.browser.cjs",
+    "CHROME_BIN=<Chromium executable> node tests/interaction/d02-late-cross-academy.browser.cjs"
+  ],
+  "limits": [
+    "Representative external configurations retain a validated version-specific structural schema, selected for any roster-approved academy without copying board contents or substituting academy identity. No claim of arbitrary new board dimensions, item counts or unbounded topology support.",
+    "UI test uses actual Chromium DOM input and deterministic browser clock; not physical-device evidence.",
+    "Configurations and witness scripts are isolated test data, not final story/task content."
+  ],
+  "crossAcademy": {
+    "resolvedSameAcademy": 65,
+    "resolvedNonRepresentativeAcademy": 65,
+    "actualFormalLevelMount": 65,
+    "errors": []
+  }
+}

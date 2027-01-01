@@ -1,3 +1,4 @@
+import {clonePlainConfig} from '../shared/external-config.mjs';
 // C40/C42: fixed optical world, objective paired photographs and articulated finite geometry.
 // Runtime contains rules and public criteria only; M11 successful paths are in tools/interaction.
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -31,8 +32,30 @@ const world={
  mountain:{objects:[{id:'mountain',x:0,z:1,y:0},{id:'beacon1',x:-2,z:2,y:0,r:.15},{id:'beacon2',x:0,z:2,y:0,r:.15},{id:'beacon3',x:2,z:2,y:0,r:.15}],step:1,max:2,travel:2,frames:{narrow:[1.4,.9],wide:[3.25,1.05]}}
 };
 const frameDefault=k=>k==='glass'||k==='mountain'?'wide':'narrow';
-export function initialView(versionId,academyId){const kind=theme(versionId,academyId).kind;return{versionId,academyId,kind,station:0,spent:0,frame:frameDefault(kind),mask:false,maskStation:0,snapshots:[null,null],completed:false,last:'先看取景，再決定要拍哪張。'};}
-const cfg=s=>world[s.kind],c=s=>s.station*cfg(s).step;
+const bounded=(x,lo,hi)=>Number.isFinite(x)&&x>=lo&&x<=hi;
+function exactKeys(o,ks){return o&&Object.keys(o).length===ks.length&&ks.every(k=>Object.hasOwn(o,k))}
+function numericPair(v,lo,hi){return Array.isArray(v)&&v.length===2&&v.every(x=>bounded(x,lo,hi))}
+export function spatialExternalConfig({versionId,academyId,config}){
+ const v=clonePlainConfig(config),template=v.templateAcademyId??academyId,t=theme(versionId,template);
+ // Board geometry may vary but object identities, mode rules, angle and
+ // thickness contracts remain tied to the chosen version.
+ if(versionId.startsWith('C40-')){
+  const b=world[t.kind],w=v.world;
+  if(!Object.keys(v).every(k=>['templateAcademyId','world'].includes(k))||!exactKeys(w,['objects','step','max','travel','frames'])||!bounded(w.step,.15,1.5)||!bounded(w.max,w.step,3)||!bounded(w.travel,w.step,4)||!Array.isArray(w.objects)||w.objects.length!==b.objects.length)throw Error('外部取景資料不合法');
+  if(!w.objects.every((o,i)=>{const q=b.objects[i];return exactKeys(o,Object.keys(q))&&o.id===q.id&&bounded(o.x,-4,4)&&bounded(o.z,.7,4)&&o.y===q.y&&(!Object.hasOwn(q,'r')||o.r===q.r)&&(!Object.hasOwn(q,'reflect')||o.reflect===q.reflect)}))throw Error('外部取景物體不合法');
+  if(!exactKeys(w.frames,Object.keys(b.frames))||!Object.values(w.frames).every(fr=>numericPair(fr,.35,4)))throw Error('外部取景鏡頭不合法');
+ }else{
+  const b=panelSpecs[t.kind],d=v.panels;
+  if(!Object.keys(v).every(k=>['templateAcademyId','panels'].includes(k))||!exactKeys(d,Object.keys(b))||!bounded(d.h,45,150)||!Array.isArray(d.widths)||d.widths.length!==b.widths.length||!d.widths.every((row,i)=>Array.isArray(row)&&row.length===b.widths[i].length&&row.every(w=>bounded(w,40,150))))throw Error('外部折面板件不合法');
+  if(b.depth&&(!bounded(d.depth,16,45)||!numericPair(d.deep,40,160)||!numericPair(d.thin,4,160)||d.thin[1]>=d.deep[1]))throw Error('外部折面容器不合法');
+ }
+ return {...v,templateAcademyId:template};
+}
+export function initialView(versionId,academyId,config){
+ const v=config===undefined?null:spatialExternalConfig({versionId,academyId,config}),template=v?.templateAcademyId??academyId,kind=theme(versionId,template).kind;
+ return{versionId,academyId,templateAcademyId:template,board:v?.world??null,kind,station:0,spent:0,frame:frameDefault(kind),mask:false,maskStation:0,snapshots:[null,null],completed:false,last:'先看取景，再決定要拍哪張。'};
+}
+const cfg=s=>s.board??world[s.kind],c=s=>s.station*cfg(s).step;
 export function fixedWorld(s){return clone(cfg(s).objects);}
 function proj(o,s){return{...o,x:(o.x-(o.reflect?-1:1)*c(s))/o.z};}
 const ellipse=(x,y,rx,ry)=>({x,y,rx,ry});
@@ -119,12 +142,13 @@ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
 const panelSpecs={paper:{widths:[[100,110,67]],h:100},dog:{widths:[[87,92,77,55]],h:100},
  facade:{widths:[[105,112,66],[117,99,65]],h:122,depth:29,deep:[115,125],thin:[128,14]},
  brace:{widths:[[108,103,76],[124,95,72]],h:62,depth:35,deep:[115,115],thin:[136,14]}};
-export function foldDefinition(v,a){const {kind}=theme(v,a),d=panelSpecs[kind];return{...d,kind,angles:A,thickness:T,attachment:d.depth?{panel:1,width:30,height:Math.min(d.h-10,38),depth:d.depth}:null};}
-export function initialFold(versionId,academyId){const d=foldDefinition(versionId,academyId);
- return{versionId,academyId,kind:d.kind,racks:d.widths.map(w=>({angles:w.map(()=>0),attached:!!d.attachment,stored:null})),selected:0,tray:null,slot:null,completed:false,blocked:false,message:'先看展架與要保留的空間，再開始折。'};}
+export function foldDefinition(v,a,config){const ext=config===undefined?null:spatialExternalConfig({versionId:v,academyId:a,config}),{kind}=theme(v,ext?.templateAcademyId??a),d=ext?.panels??panelSpecs[kind];return{...d,kind,angles:A,thickness:T,attachment:d.depth?{panel:1,width:30,height:Math.min(d.h-10,38),depth:d.depth}:null};}
+const foldSpec=s=>s.foldBoard??foldDefinition(s.versionId,s.academyId);
+export function initialFold(versionId,academyId,config){const d=foldDefinition(versionId,academyId,config);
+ return{versionId,academyId,kind:d.kind,foldBoard:config===undefined?null:d,racks:d.widths.map(w=>({angles:w.map(()=>0),attached:!!d.attachment,stored:null})),selected:0,tray:null,slot:null,completed:false,blocked:false,message:'先看展架與要保留的空間，再開始折。'};}
 function corners(origin,dir,n,w,lo=-T/2,hi=T/2){return [add(origin,mul(n,lo)),add(add(origin,mul(dir,w)),mul(n,lo)),add(add(origin,mul(dir,w)),mul(n,hi)),add(origin,mul(n,hi))];}
 export function foldGeometry(s,index=s.selected,angles=s.racks[index].angles){
- const d=foldDefinition(s.versionId,s.academyId),widths=d.widths[index];let p=[0,0],heading=0,out=[];
+ const d=foldSpec(s),widths=d.widths[index];let p=[0,0],heading=0,out=[];
  for(let i=0;i<widths.length;i++){
   const prev=out.at(-1);heading+=angles[i];const dir=[Math.cos(rad(heading)),Math.sin(rad(heading))],normal=[-dir[1],dir[0]];
   if(prev){const side=Math.sign(angles[i]);const joint=add(prev.end,mul(prev.normal,T/2*side));p=add(joint,mul(normal,-T/2*side));}
@@ -184,7 +208,7 @@ function cavitySpec(kind,side){
  return{box,corridor,center:[x,z],mirror,w:p?114:104,d:p?124:110};
 }
 export function foldProof(s,side='right'){
- const d=foldDefinition(s.versionId,s.academyId),g=foldGeometry(s),b=bbox(g.parts),w=b.right-b.left,dep=b.bottom-b.top;
+ const d=foldSpec(s),g=foldGeometry(s),b=bbox(g.parts),w=b.right-b.left,dep=b.bottom-b.top;
  if(d.attachment){const r=s.racks[s.selected],deep=boundsFit(g,...d.deep)&&r.attached,thin=boundsFit(g,...d.thin)&&!r.attached&&s.tray===s.selected;
   return{width:f(w),depth:f(dep),deep,thin,criteria:{deep:[['深櫃尺寸：寬 '+f(w)+'／'+d.deep[0]+'、深 '+f(dep)+'／'+d.deep[1],boundsFit(g,...d.deep)],['掛件仍裝在架上',r.attached],['深櫃尚未被占用',!s.racks.some(x=>x.stored==='deep')]],thin:[['薄箱尺寸：寬 '+f(w)+'／'+d.thin[0]+'、深 '+f(dep)+'／'+d.thin[1],boundsFit(g,...d.thin)],['掛件已拆下且放在保護格',!r.attached&&s.tray===s.selected],['薄箱尚未被占用',!s.racks.some(x=>x.stored==='thin')]]},detail:['寬 '+f(w)+'／深 '+f(dep),'深櫃 '+d.deep.join('×'),'薄箱 '+d.thin.join('×'),'保護格 '+(s.tray===null?'空':(s.tray===0?'甲':'乙')+'掛件')]};}
  const cs=cavitySpec(d.kind,side),parts=g.parts;
@@ -199,7 +223,7 @@ export function foldProof(s,side='right'){
 // Distinguish a fulfilled task from eligibility to pack the currently selected rack.
 // Being occupied is an error only when attempting to put another rack into that slot.
 export function foldDisplayCriteria(s,q=foldProof(s)){
- const d=foldDefinition(s.versionId,s.academyId);
+ const d=foldSpec(s);
  if(!d.attachment)return {display:q.criteria};
  return Object.fromEntries(['deep','thin'].map(slot=>{
   const label=slot==='deep'?'深櫃':'薄箱',occupant=s.racks.findIndex(r=>r.stored===slot);
@@ -214,7 +238,7 @@ export function foldDisplayCriteria(s,q=foldProof(s)){
 function markComplete(s){const slots=s.racks.map(r=>r.stored);return slots.includes('deep')&&slots.includes('thin')&&s.tray!==null&&s.racks[s.tray].stored==='thin'&&s.racks.find(r=>r.stored==='deep')?.attached;}
 export function updateFold(s,action,value){
  if(s.completed)return s;
- const d=foldDefinition(s.versionId,s.academyId),i=s.selected,r=s.racks[i],set=(rack,extra={})=>({...s,racks:s.racks.map((v,j)=>i===j?{...v,...rack}:v),blocked:false,blockedParts:[],...extra});
+ const d=foldSpec(s),i=s.selected,r=s.racks[i],set=(rack,extra={})=>({...s,racks:s.racks.map((v,j)=>i===j?{...v,...rack}:v),blocked:false,blockedParts:[],...extra});
  if(action==='select'){if(!s.racks[+value])return s;return{...s,selected:+value,message:'已切換展架。',blocked:false,blockedParts:[]};}
  if(action==='unpack'){if(!r.stored)return s;return set({stored:null},{message:'已從容器取出。'});}
  if(r.stored)return{...s,message:'先把架子取出再調整。',blocked:true};
@@ -286,7 +310,7 @@ function texturedFace(kind,i,front,w,h){
 }
 
 function renderFoldSVG(s,t,assetURL,id='fold',preview='right',displayAngles=null,largePlan=false,highlightedHinge=null){
- const d=foldDefinition(s.versionId,s.academyId),g=foldGeometry(s,s.selected,displayAngles??s.racks[s.selected].angles),b=bbox(g.parts);
+ const d=foldSpec(s),g=foldGeometry(s,s.selected,displayAngles??s.racks[s.selected].angles),b=bbox(g.parts);
  let xpos=(p)=>p[0]+p[1]*.40, ycoord=p=>p[1]*.31;
  const all=g.parts.flat(),l=Math.min(...all.map(xpos)),r=Math.max(...all.map(xpos)),zt=Math.min(...all.map(ycoord)),zb=Math.max(...all.map(ycoord));
  const sc=Math.min(1.45,508/Math.max(1,r-l),152/Math.max(1,d.h+zb-zt));
@@ -333,9 +357,9 @@ function shell(container,t,vName){
  root.append(heading,guide,stage,controls,status,foot);container.replaceChildren(root);return{root,stage,controls,status,foot};
 }
 function makeBadge(text,yes){const x=el('span','igs-proof '+(yes?'igs-proof-yes':''),text);return x;}
-function mountView({container,versionId,academyId,onResult,onReset=()=>{},playSound,assetURL}){
- const t=theme(versionId,academyId),id='igs-'+(++sequence),u=shell(container,t,versionId==='C40-1'?'視差構圖':'遮露取證');
- let s=initialView(versionId,academyId),disposed=false,reported=false;
+function mountView({container,versionId,academyId,config,onResult,onReset=()=>{},playSound,assetURL}){
+ const resolved=config===undefined?undefined:spatialExternalConfig({versionId,academyId,config});const t=theme(versionId,resolved?.templateAcademyId??academyId),id='igs-'+(++sequence),u=shell(container,t,versionId==='C40-1'?'視差構圖':'遮露取證');
+ let s=initialView(versionId,academyId,resolved),disposed=false,reported=false;
  const steps=el('div','igs-row'),prev=btn('向左一站','move',-1),next=btn('向右一站','move',1),track=el('div','igs-track');
  steps.append(prev,track,next);u.controls.append(steps);
  const frames=el('div','igs-row');for(const key of Object.keys(cfg(s).frames)){frames.append(btn(key==='wide'?'寬鏡頭':'窄鏡頭','frame',key));}if(frames.children.length>1)u.controls.append(frames);
@@ -369,17 +393,17 @@ function mountView({container,versionId,academyId,onResult,onReset=()=>{},playSo
   for(const b of actions.children){b.disabled=!!s.snapshots[+b.dataset.value]||reported;b.classList.toggle('igs-primary',!b.disabled);}
   u.status.textContent=s.last;u.status.classList.toggle('igs-blocked',reported&&!s.completed);
  }
- const reset=()=>{if(disposed)return;onReset();reported=false;s=initialView(versionId,academyId);draw();};
+ const reset=()=>{if(disposed)return;onReset();reported=false;s=initialView(versionId,academyId,resolved);draw();};
  function click(e){const b=e.target.closest('button[data-action]');if(!b||disposed||b.disabled)return;const act=b.dataset.action;if(act==='reset')return reset();if(reported||s.completed)return;
   s=updateView(s,act,b.dataset.value);if(s.snapshots.every(Boolean)){reported=true;playSound?.(s.completed?'success':'interaction');onResult?.({success:s.completed,gameplayId:'C40',versionId,academyId,feedback:s.last,reason:s.last});}else playSound?.('interaction');draw();
  }
  u.root.addEventListener('click',click);draw();
  return{reset,dispose(){disposed=true;u.root.removeEventListener('click',click);u.root.remove();},getState:()=>({kind:'challenge',status:s.completed?'success':reported?'failure':'active',...clone(s),projection:viewProjection(s),proof:viewProof(s),result:reported?{success:s.completed}:null})};
 }
-function mountFold({container,versionId,academyId,onResult,onReset=()=>{},playSound,assetURL}){
- const t=theme(versionId,academyId),id='igs-'+(++sequence),u=shell(container,t,versionId==='C42-1'?'連接板片':'雙架收納');
- let s=initialFold(versionId,academyId),preview='right',largePlan=false,highlightedHinge=null,display=s.racks[0].angles.slice(),raf=0,token=0,disposed=false,animating=false,reported=false;
- const d=foldDefinition(versionId,academyId);
+function mountFold({container,versionId,academyId,config,onResult,onReset=()=>{},playSound,assetURL}){
+ const resolved=config===undefined?undefined:spatialExternalConfig({versionId,academyId,config});const t=theme(versionId,resolved?.templateAcademyId??academyId),id='igs-'+(++sequence),u=shell(container,t,versionId==='C42-1'?'連接板片':'雙架收納');
+ let s=initialFold(versionId,academyId,resolved),preview='right',largePlan=false,highlightedHinge=null,display=s.racks[0].angles.slice(),raf=0,token=0,disposed=false,animating=false,reported=false;
+ const d=foldSpec(s);
  const selection=el('div','igs-row'),rows=el('div','igs-fold-control'),proof=el('div','igs-proofset'),actions=el('div','igs-row');
  if(d.attachment){selection.append(btn('甲架','select',0),btn('乙架','select',1));}else{selection.append(btn('左展架預覽','preview','left'),btn('右展架預覽','preview','right'));}
  const zoom=btn('放大俯視','zoomPlan');selection.append(zoom);
@@ -413,7 +437,7 @@ function mountFold({container,versionId,academyId,onResult,onReset=()=>{},playSo
   const tick=now=>{if(disposed||mine!==token)return;const p=dur?Math.min(1,(now-start)/dur):1,q=p*p*(3-2*p);display=from.map((a,i)=>a+(to[i]-a)*q);draw();if(p<1)raf=requestAnimationFrame(tick);else{raf=0;animating=false;controls();}};
   tick(start);
  }
- function reset(){if(disposed)return;onReset();stop();reported=false;preview='right';largePlan=false;highlightedHinge=null;s=initialFold(versionId,academyId);display=s.racks[0].angles.slice();draw();controls();}
+ function reset(){if(disposed)return;onReset();stop();reported=false;preview='right';largePlan=false;highlightedHinge=null;s=initialFold(versionId,academyId,resolved);display=s.racks[0].angles.slice();draw();controls();}
  function click(e){
   const b=e.target.closest('button[data-action]');if(!b||disposed||b.disabled)return;const act=b.dataset.action;if(act==='reset')return reset();if(act==='zoomPlan'){largePlan=!largePlan;draw();controls();return;}if(reported||animating)return;
   if(act==='preview'){preview=b.dataset.value;draw();controls();return;}
@@ -428,5 +452,5 @@ function mountFold({container,versionId,academyId,onResult,onReset=()=>{},playSo
  u.root.addEventListener('click',click);document.addEventListener('visibilitychange',visibility);draw();controls();
  return{reset,dispose(){disposed=true;stop();u.root.removeEventListener('click',click);document.removeEventListener('visibilitychange',visibility);u.root.remove();},getState:()=>({kind:'challenge',status:s.completed?'success':'active',...clone(s),preview,displayAngles:display.slice(),animationActive:animating,geometry:foldGeometry(s),proof:foldProof(s,preview),result:reported?{success:true}:null})};
 }
-function entry(id,name,versionNames,mount){return{id,name,versions:Object.entries(versionNames).map(([id,name])=>({id,name,themes:Object.entries(THEMES[id]).map(([academyId,t])=>({academyId,label:t.label,playerGuide:t.playerGuide}))})),mount};}
+function entry(id,name,versionNames,mount){return{id,name,versions:Object.entries(versionNames).map(([id,name])=>({id,name,themes:Object.entries(THEMES[id]).map(([academyId,t])=>({academyId,label:t.label,playerGuide:t.playerGuide}))})),resolveConfig:spatialExternalConfig,mount};}
 export const games=[entry('C40','錯視攝影',{'C40-1':'視差構圖','C40-2':'遮露取證'},mountView),entry('C42','摺面解謎',{'C42-1':'親子折面','C42-2':'限位收納'},mountFold)];

@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** Batch 2, C02/C12: fixed-grid movement and axis-constrained transport.
  * Rules are immutable fixtures plus pure state transitions; the browser does not import M11.
  * "success" always comes from the authority, never from animations or click counts.
@@ -231,8 +232,8 @@ const carIcon=(f,v)=>{
  else body='<path d="M24 1l5 10 12 1-9 8 2 11-10-5-10 5 2-11-9-8 12-1z" fill="'+gold+'" stroke="'+edge+'" stroke-width="1.2"/>';
  return '<svg viewBox="0 0 48 32" aria-hidden="true">'+body+'</svg>';
 };
-function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=getFixture(versionId+':'+academyId);
+function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{},config}){
+ const f=resolveConfig({versionId,academyId,config});
  if(f.gameId!==gameId)throw Error('玩法與題材不符');
  const sb=gameId==='C02',el=document.createElement('section');
  el.className='b2a';el.tabIndex=0;
@@ -349,4 +350,32 @@ const descriptors=[
  ['C02','推箱子',[['C02-1','基本推箱',['06','36']],['C02-2','材質通行',['27','30']]]],
  ['C12','交通脫困',[['C12-1','依序讓位',['20','32']],['C12-2','多出口有限行程',['33','35']]]]
 ];
-export const games=descriptors.map(([id,name,vs])=>({id,name,versions:vs.map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:guides(f)};})})),mount:o=>mountGame(id,o)}));
+export const games=descriptors.map(([id,name,vs])=>({id,name,versions:vs.map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:guides(f)};})})),resolveConfig,mount:o=>mountGame(id,o)}));
+
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const resolved=resolveExternalConfig({config,fallback:()=>getFixture(key),validate:f=>{
+  const templates=version.themes.map(t=>getFixture(versionId+':'+t.academyId));
+  assertFixtureShape(f,templates);
+ const inside=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isInteger)&&p[0]>=0&&p[0]<f.rows&&p[1]>=0&&p[1]<f.cols;
+ if(versionId.startsWith('C02-')){
+  if(f.layout.length!==f.rows||f.layout.some(r=>r.length!==f.cols)||!inside(f.player)||f.layout[f.player[0]][f.player[1]]==='#'||!f.boxes.length||f.boxes.length!==f.goals.length||new Set(f.boxes.map(b=>b.id)).size!==f.boxes.length||[...f.boxes,...f.goals].some(x=>!inside(x.pos)||f.layout[x.pos[0]][x.pos[1]]==='#')||new Set([f.player,...f.boxes.map(x=>x.pos)].map(x=>x.join(','))).size!==f.boxes.length+1)throw Error('推箱初態重疊或超界');
+ }else{
+  if(!Array.isArray(f.walls)||f.walls.some(p=>!inside(p))||new Set(f.vehicles.map(v=>v.id)).size!==f.vehicles.length||f.vehicles.some(v=>!['h','v'].includes(v.axis)||!Number.isInteger(v.length)||v.length<1||v.length>6||!vehicleCells(v).every(inside)))throw Error('車陣形狀不合法');
+  const all=[...f.walls,...f.vehicles.flatMap(vehicleCells)];if(new Set(all.map(x=>x.join(','))).size!==all.length)throw Error('車陣占格重疊');
+ }
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in getFixture(versionId+':'+version.themes[0].academyId))resolved.key=key;
+ if('gameId' in getFixture(versionId+':'+version.themes[0].academyId))resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guides(f));};

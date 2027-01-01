@@ -1,7 +1,7 @@
 // User-facing isolated visual comparison, no player-state access or writes.
 export async function createVisualPrototype({container,repoBase,assetBase,releaseInfo,isCurrent=()=>true}={}){
   const root=document.createElement('div');root.className='visual-prototype';
-  root.innerHTML=`<header class="visual-prototype-header"><div class="eyebrow">VISUAL / PROTOTYPE</div><h1>視覺原型試玩</h1><p>比較原始與改善後的畫面。只有少量代表案例，既有地圖、人物、戰鬥規則與正式素材保持不變。</p></header><div class="visual-prototype-tabs" aria-label="原型類型"><button data-visual-tab="map" type="button" aria-pressed="true">地圖遮擋與環境</button><button data-visual-tab="battle" type="button" aria-pressed="false">戰鬥演出</button></div><div data-visual-mount class="visual-prototype-mount"></div>`;
+  root.innerHTML=`<header class="visual-prototype-header"><div class="eyebrow">VISUAL / COMPARISON</div><h1>視覺改善比較</h1><p>直接比較原始與正式改善版：全校已採用的地圖局部前景與環境動態，以及代表性戰鬥程序化效果。地圖、人物、既有美術與戰鬥判定保持不變。</p></header><div class="visual-prototype-tabs" aria-label="比較類型"><button data-visual-tab="map" type="button" aria-pressed="true">地圖遮擋與環境</button><button data-visual-tab="battle" type="button" aria-pressed="false">戰鬥演出</button></div><div data-visual-mount class="visual-prototype-mount"></div>`;
   container.replaceChildren(root);
   const buttons=[...root.querySelectorAll('[data-visual-tab]')],host=root.querySelector('[data-visual-mount]');
   const create={map:()=>import('../../src/main-city/visual-map-prototype.mjs').then(m=>m.createVisualMapPrototype),battle:()=>import('../../src/battle/visual-workshop.mjs').then(m=>m.createVisualBattlePrototype)};
@@ -16,7 +16,7 @@ export async function createVisualPrototype({container,repoBase,assetBase,releas
     if(disposed||tab===next)return;
     const token=++seq;tab=next;lastError=null;
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.visualTab===next)));
-    const mount=document.createElement('div');mount.dataset.visualPanel=next;mount.textContent='正在載入原型…';host.replaceChildren(mount);
+    const mount=document.createElement('div');mount.dataset.visualPanel=next;mount.textContent='正在載入比較…';host.replaceChildren(mount);
     await release();
     if(disposed||token!==seq||!isCurrent())return;
     try{
@@ -27,7 +27,7 @@ export async function createVisualPrototype({container,repoBase,assetBase,releas
       session=result;
     }catch(error){
       if(!disposed&&token===seq&&isCurrent()){
-        lastError=error.message;mount.textContent='原型載入失敗：'+error.message;console.error(error);
+        lastError=error.message;mount.textContent='比較載入失敗：'+error.message;console.error(error);
       }
     }
   }

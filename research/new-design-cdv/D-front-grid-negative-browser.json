@@ -1,0 +1,54 @@
+{
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "version": "C14-1",
+      "academy": "22",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "visibleFeedback": "還有 3 塊和目標不同（！）；可繼續調整。",
+      "negativeKind": "complete stale witness counterexample (unrestricted reversible puzzle; not illegal move or terminal failure)",
+      "negativeMoves": 5,
+      "terminalFailure": false,
+      "retry": true,
+      "disposed": true
+    },
+    {
+      "version": "C14-2",
+      "academy": "24",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "visibleFeedback": "第2列第2格 被鎖住，不能直接按。相鄰的燈片仍能影響它。",
+      "negativeKind": "actual illegal control rejection",
+      "negativeMoves": 0,
+      "terminalFailure": false,
+      "retry": true,
+      "disposed": true
+    },
+    {
+      "version": "C05-1",
+      "academy": "04",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "visibleFeedback": "第1列第1格 是空格，沒有物件可以操作。",
+      "negativeKind": "actual illegal control rejection",
+      "negativeMoves": 0,
+      "terminalFailure": false,
+      "retry": true,
+      "disposed": true
+    },
+    {
+      "version": "C05-2",
+      "academy": "05",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "visibleFeedback": "第1列第3格 是空格，沒有物件可以操作。",
+      "negativeKind": "actual illegal control rejection",
+      "negativeMoves": 0,
+      "terminalFailure": false,
+      "retry": true,
+      "disposed": true
+    }
+  ],
+  "errors": []
+}

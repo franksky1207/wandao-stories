@@ -1,4 +1,7 @@
 import test from 'node:test';
+import fs from 'node:fs';
+import {VISUAL_RULES} from './visual-policy.generated.mjs';
+import {visualBudget,createVisualScratch} from './visual-procedural.mjs';
 import assert from 'node:assert/strict';
 import {collectVisualDecorations,drawVisualGround,drawVisualOverlay,VISUAL_CAPS} from './visual-procedural.mjs';
 import {VisualCandidatePresentation,VISUAL_SCENARIOS} from './visual-workshop.mjs';
@@ -27,11 +30,20 @@ test('dense cosmetic work obeys caps, and clipped circular marks use observed bo
 test('three existing authority-kernel observation fixtures: candidate draw toggling never changes time, HP, actors, or consumed events',async()=>{
  for(const s of VISUAL_SCENARIOS){
    const f=buildStudioFixture(s.ids,{mode:'simultaneous',seed:314159}),before=JSON.stringify(f.events),{canvas}=mock();
-   const r=new VisualCandidatePresentation(canvas,{quality:'full',speed:1,damageMode:'off',shakeStrength:'off',spriteBackend:'canvas2d'});r.setProfiles(profiles);await r.setScene(f.scene);r.play(f.events,{duration:f.duration});
+   const r=new VisualCandidatePresentation(canvas,{quality:'full',speed:1,damageMode:'off',shakeStrength:'off',spriteBackend:'canvas2d'});r.setProfiles(profiles);r.setVisualManifest(JSON.parse(fs.readFileSync(new URL('../../assets/battle/effects/index.json',import.meta.url))));await r.setScene(f.scene);r.play(f.events,{duration:f.duration});
    let total=0,max=0;for(let i=0;i<Math.ceil(f.duration*60);i++){r.update(1/60);r.render();const time=r.time,actors=JSON.stringify([...r.actors.values()].map(a=>[a.id,a.x,a.y,a.hp,a._deadAt])),n=r.eventsRendered;
     r.setCandidate(true);total+=r.getStats().visualCounts.trails+r.getStats().visualCounts.contacts+r.getStats().visualCounts.areas;max=Math.max(max,r.getStats().visualCounts.contacts);
     assert.equal(r.time,time);assert.equal(r.eventsRendered,n);assert.equal(JSON.stringify([...r.actors.values()].map(a=>[a.id,a.x,a.y,a.hp,a._deadAt])),actors);r.setCandidate(false);
    }
    assert.equal(JSON.stringify(f.events),before);assert.equal(r.cursor,f.events.length);assert.ok(total>0,s.id+' candidate must appear');assert.ok(max<=VISUAL_CAPS.contacts);r.destroy();
  }
+});
+
+test('formal review whitelist is explicit; missing authority coordinates, unapproved branches and density cannot invent decoration',()=>{
+ const approved={...contact,effectId:'17B-IV',segmentIndex:0,family:'P',authorityPointAvailable:true}, scratch=createVisualScratch();
+ const rules=VISUAL_RULES;assert.ok(rules['17B-IV|0']&2);
+ const c=visualBudget('full',800);const src=Array.from({length:800},(_,i)=>({...approved,targetId:String(i)}));
+ const out=collectVisualDecorations(src,1.1,c,{rules,scratch});assert.equal(out,scratch);assert.equal(out.counts.contacts,2);assert.ok(out.scanned<=c.scanLimit);
+ const old=out.contacts[0];collectVisualDecorations(src,1.1,c,{rules,scratch});assert.equal(out.contacts[0],old);
+ assert.equal(collectVisualDecorations([{...approved,authorityPointAvailable:false},{...approved,effectId:'nope'}],1.1,c,{rules,scratch}).counts.contacts,0);
 });

@@ -4,7 +4,7 @@
 import {createSession} from '../interaction/shared/session.mjs';
 import {createQuizPrototype,QUIZ_RULES} from '../interaction/shared/prototypes.mjs';
 import {getQuizTheme,quizDiagram} from '../interaction/quiz/batch1-quiz.mjs';
-import {gameById,guideFor,quizGuideFor} from '../interaction/registry.mjs';
+import {gameById,guideFor,quizGuideFor,resolveChallengeConfig} from '../interaction/registry.mjs';
 import {element,action,progressBar,resultPanel} from '../interaction/shared/view.mjs';
 
 const kindOf = level => ({Q:'quiz',C:'challenge',N:'narrative'})[level?.kind ?? level?.type] ?? (level?.kind ?? level?.type);
@@ -26,6 +26,7 @@ export function resolveLevel(level) {
    guide:quizGuideFor(level.academyId)??{goal:'完成全部10題，答對至少6題。',controls:'每題需在10秒內選一個答案。',success:'十題結算時答對至少6題。',failure:'逾時算錯；解析不計時，未通過可免費重新抽題。'}};
  }
  if(kind==='challenge'){
+  if(level.config!==undefined||level.formal===true){const r=resolveChallengeConfig({roster:level.roster,versionId:level.versionId,academyId:level.academyId,config:level.config,configId:level.configId,revision:level.revision});return {kind,...r,theme:{academyId:level.academyId,label:r.label}};}
   const versionId=level.versionId;
   const derived=/^(C\d{2})-[1-9]\d*$/.exec(versionId??'')?.[1];
   const gameId=level.gameplayId??level.gameId??derived;
@@ -112,7 +113,7 @@ export function mountLevel({container,level,assetURL=p=>p,playSound=noop,onResul
   const mount=element('div','iw-game-mount');challengeRoot=mount;
   area.append(makeLevelGuide(guide),mount);
   status.textContent='遊玩中';
-  challenge=game.mount({container:mount,versionId:version.id,academyId:theme.academyId,assetURL,
+  challenge=game.mount({container:mount,versionId:version.id,academyId:theme.academyId,...(resolved.config!==undefined?{config:resolved.config,configId:resolved.configId,revision:resolved.revision}:{}),assetURL,
    playSound:sound,onResult:finish,onReset:()=>{
     // A few realtime modules call reset() during their initial mount. That
     // initializes the first attempt, rather than restarting a player attempt.

@@ -1,5 +1,6 @@
 /** C49 harmless fantasy protection exhibit, fixed 120Hz authority. */
 import {createFixedClock} from './batch1-realtime.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 const fixtures={
  'C49-1:20':{academyId:'20',label:'百幕機城・轉角擋板試驗',asset:['木製工藝樣本'],object:'軟球',color:'#86b7c1',theme:'wood',events:[[120,0,0],[480,0,180]]},
  'C49-1:07':{academyId:'07',label:'天骨原・分風斗細粒模型',asset:['乾燥布樣'],object:'彩色細粒團',color:'#b2d8cb',theme:'cloth',events:[[120,0,0],[420,0,90],[750,0,270]]},
@@ -7,7 +8,8 @@ const fixtures={
  'C49-2:11':{academyId:'11',label:'活席・盆栽護傘模型',asset:['A 小盆模型','B 小盆模型'],object:'無害落籽團',color:'#a2c68a',theme:'plant',events:[[120,0,0],[390,0,270],[690,1,180]]}
 };
 const clone=x=>JSON.parse(JSON.stringify(x)),norm=a=>(a%360+360)%360,delta=(a,b)=>(norm(b-a+180)-180),dist=(a,b)=>Math.abs(delta(a,b)),dirs={0:'右',90:'下',180:'左',270:'上'};
-export const getGuardFixture=k=>clone(fixtures[k]);
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:fixtures});}
+export const getGuardFixture=(k,config)=>config===undefined?clone(fixtures[k]):resolveConfig({versionId:k.split(':')[0],academyId:k.split(':')[1],config});
 export function createGuard(f){return {status:'ready',tick:0,angle:0,targetAngle:0,center:0,targetCenter:0,switchUntil:0,charge:1,rechargeAt:0,integrity:f.asset.map(()=>1),next:0,records:[],result:null,last:'先讀來物順序；準備好再開始。'};}
 export function guardStart(s){if(s.status==='ready'){s.status='active';s.last='模型開始，請看下一件來物。';return true;}return false;}
 export function guardAim(s,a){if(s.status!=='active'||!Number.isFinite(a))return false;s.targetAngle=norm(a);s.last='護環正往選定角度轉動。';return true;}
@@ -40,8 +42,8 @@ const emblem=f=>{
  plant:'<path d="M-25 7H25L19 33H-19Z" fill="#b47750" stroke="#f4cf99" stroke-width="3"/><path d="M0 7V-31M0 -13Q-35 -35 -30 -13Q-16 6 0 -13M0 -23Q33 -44 28 -21Q15 -5 0 -23" fill="#91bc78" stroke="#d8e7ad" stroke-width="3"/><rect x="-29" y="5" width="58" height="8" rx="3" fill="#d4a573"/>'
  };return shape[f.theme]||shape.wood;
 };
-function mount({container,versionId,academyId,playSound,onResult,onReset}){
- const f=fixtures[versionId+':'+academyId];if(!f)throw Error('C49 fixture');
+function mount({container,config,versionId,academyId,playSound,onResult,onReset}){
+ const f=resolveConfig({versionId,academyId,config});if(!f)throw Error('C49 fixture');
  const centers=f.asset.length===1?[[315,178]]:[[166,178],[464,178]],root=document.createElement('section');root.className='d49';
  root.innerHTML='<style>'+css+'</style><h3>'+esc(f.label)+'</h3><div class="d49-hud"><b data-time></b><b data-charge></b><b data-model></b><b data-next></b></div><div class="d49-events"></div><svg class="d49-board" viewBox="0 0 630 360" aria-label="護環與柔球模型"></svg><p class="d49-status" aria-live="polite"></p>'+(f.asset.length>1?'<div class="d49-control">'+f.asset.map((a,i)=>'<button type="button" data-d49-center="'+i+'">護 '+esc(a)+'</button>').join('')+'</div>':'')+'<div class="d49-control">'+[270,180,90,0].map(a=>'<button type="button" data-d49-aim="'+a+'">'+({270:'↑ 上',180:'← 左',90:'↓ 下',0:'→ 右'}[a])+'</button>').join('')+'</div><div class="d49-control"><button type="button" data-d49-start>開始</button><button type="button" data-d49-pause>暫停</button><button type="button" data-d49-reset>重新挑戰</button></div>';
  container.append(root);const q=x=>root.querySelector(x),svg=q('svg'),ac=new AbortController(),on=(el,t,fn)=>el.addEventListener(t,fn,{signal:ac.signal});
@@ -71,3 +73,5 @@ function mount({container,versionId,academyId,playSound,onResult,onReset}){
  render();return {getState:()=>clone({...s,paused,disposed,versionId,academyId}),reset,dispose(){if(disposed)return;disposed=true;clock.reset();if(raf)cancelAnimationFrame(raf);raf=0;if(activePointer!==null&&svg.hasPointerCapture?.(activePointer))svg.releasePointerCapture(activePointer);activePointer=null;ac.abort();root.remove();}};
 }
 export const games=[{id:'C49',name:'護環守護',versions:[{id:'C49-1',name:'單中心護角'},{id:'C49-2',name:'雙資產共享盾'}].map(v=>({...v,themes:Object.entries(fixtures).filter(([k])=>k.startsWith(v.id+':')).map(([k,f])=>({academyId:f.academyId,label:f.label,playerGuide:guide(f)}))})),mount}];
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=getGuardFixture(key,config);return guide(f);};}

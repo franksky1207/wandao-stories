@@ -48,11 +48,11 @@ const server=createServer(async(req,res)=>{
   assert.equal(await page.getByRole('button',{name:'研習兩次（固定結果）'}).isDisabled(),true);
   const evidence=await second.evaluate(async()=>{
    const {openPlayerRepository,checksum,parseExport,FORMAL_NAMESPACE}=await import('/src/player-state/repository.mjs');
-   const {freshPlayerState,makeLocation}=await import('/src/player-state/model.mjs');
+   const {freshPlayerState,makeLocation,SCHEMA_VERSION}=await import('/src/player-state/model.mjs');
    const {createPlayerService}=await import('/src/player-state/service.mjs');
    const {beginActivity}=await import('/src/player-state/activities.mjs');
    const {advanceTime}=await import('/src/player-state/time.mjs');
-   const expect=(v,m)=>{if(!v)throw Error(m)};const rejects=async(fn)=>{try{await fn();throw Error('expected failure')}catch(e){if(e.message==='expected failure')throw e;}};
+   const expect=(v,m)=>{if(!v)throw Error(m)};const eventually=async(fn,m)=>{const deadline=performance.now()+2000;while(!fn()&&performance.now()<deadline)await new Promise(r=>setTimeout(r,10));expect(fn(),m);};const rejects=async(fn)=>{try{await fn();throw Error('expected failure')}catch(e){if(e.message==='expected failure')throw e;}};
    const prefix='wandao.player.ab01b.test.'+crypto.randomUUID(),repo=await openPlayerRepository({namespace:prefix});
    let snap=await repo.claim('writer-A');const request=(operationId,kind='test')=>({owner:'writer-A',fence:snap.fence,revision:snap.revision,operationId,kind,input:{n:1}});
    const change=s=>{s.resources.gold+=1;return s.resources.gold;};
@@ -79,18 +79,17 @@ const server=createServer(async(req,res)=>{
    const recover=await repair.claimRecovery('recovery');sb=await repair.recoverBackup(recover);expect(sb.state.resources.gold===2,'backup wrong');repair.close();
    // Explicit v0 prototype migration in persisted record. No old workshop state is imported.
    await editRaw(r=>{r.current.body.state.version=0;delete r.current.body.state.activityIds;delete r.current.body.state.time.covered;delete r.current.body.state.time.dayLedger;r.current.checksum=checksum(r.current.body)});
-   const migrated=await openPlayerRepository({namespace:prefix});sb=await migrated.read();expect(sb.state.version===1&&sb.owner===null&&Array.isArray(sb.state.time.dayLedger),'persisted migration failed');migrated.close();
+   const migrated=await openPlayerRepository({namespace:prefix});sb=await migrated.read();expect(sb.state.version===SCHEMA_VERSION&&sb.owner===null&&Array.isArray(sb.state.time.dayLedger),'persisted migration failed');migrated.close();
    await editRaw(r=>{r.current.checksum='corrupt';r.backup=null});
    const external=await openPlayerRepository({namespace:prefix});await rejects(()=>external.restoreExternal('external',JSON.stringify(bad)));sb=await external.restoreExternal('external',exported);expect(sb.state.resources.gold===2,'external recovery failed');external.close();
    // Controller uses the real DB and injected wall/monotonic + real EventTarget lifecycle.
    const svcRepo=await openPlayerRepository({namespace:prefix+'.service',initialState:freshPlayerState(1000000)});let wall=1000000,mono=0;
    const doc=new EventTarget();doc.hidden=false;const win=new EventTarget();const service=createPlayerService({repo:svcRepo,owner:'service',wallNow:()=>wall,monoNow:()=>mono,documentRef:doc,windowRef:win,autoSample:false,locationDebounceMs:20});
-   await service.open();service.queueLocation(makeLocation('radial',769,490));service.queueLocation(makeLocation('radial',770,490));await new Promise(r=>setTimeout(r,40));
-   expect(service.getSnapshot().state.location.x===770,'location coalescing failed');
+   await service.open();service.queueLocation(makeLocation('radial',769,490));service.queueLocation(makeLocation('radial',770,490));await eventually(()=>service.getSnapshot().state.location.x===770,'location coalescing failed');
    await service.command('fixture',null,s=>{s.tasks.t={points:{q:{kind:'quiz',status:'available'}}};s.quotas.study.points=1;s.production.rates.gold=100;});
    await service.command('quiz',null,s=>beginActivity(s,{id:'quiz',type:'task-quiz',payload:{taskId:'t',taskPointId:'q'}}));
-   doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,30));expect(service.getSnapshot().state.activity===null,'background quiz not discarded');
-   wall+=600000;mono+=600000;doc.hidden=false;doc.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,30));expect(service.getSnapshot().state.quotas.study.points===2,'background recovery failed');
+   doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));await eventually(()=>service.getSnapshot().state.activity===null,'background quiz not discarded');
+   wall+=600000;mono+=600000;doc.hidden=false;doc.dispatchEvent(new Event('visibilitychange'));await eventually(()=>service.getSnapshot().state.quotas.study.points===2,'background recovery failed');
    await service.dispose();
    // A known rejected forward-time interval survives actual DB reopen and is not reissued on offline replay.
    const h=3600000,anchor=Date.parse('2027-01-01T04:00:00+08:00'),clockNamespace=prefix+'.clock-anomaly';

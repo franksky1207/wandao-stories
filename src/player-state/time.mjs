@@ -1,4 +1,4 @@
-import {CONTEST_KEYS, RESOURCE_KEYS, QUOTA_MS, QUOTA_MAX, integer, invariant, dayKey} from './model.mjs';
+import {CONTEST_KEYS, RESOURCE_KEYS, QUOTA_MS, QUOTA_MAX, integer, invariant, dayKey, resourceUnitScale, validResourceAmount} from './model.mjs';
 export const SLEEP_MS=72*3600000, OFFLINE_PRODUCTION_MS=12*3600000;
 // Diagnostic tolerance, not anti-cheat authority. Only compare same live active-session observations.
 export const CLOCK_DRIFT_MS=5000;
@@ -10,11 +10,15 @@ function recover(q,dt){
  q.points=Math.min(QUOTA_MAX,q.points+gained);q.remainingMs=q.points===QUOTA_MAX?QUOTA_MS:remaining;
 }
 function produce(s,ms){
- // Integer balances + exact remainder; rates in whole units/hour. BigInt avoids precision loss across long spans.
+ // Rates are whole player-facing units/hour. Gold uses whole units;
+ // material balances use exact quarter units. BigInt preserves the entire
+ // fractional elapsed numerator, even across reloads or changing rates.
  for(const k of RESOURCE_KEYS){
-  const n=BigInt(s.production.rates[k])*BigInt(ms)+BigInt(s.production.remainder[k]);
-  const value=BigInt(s.resources[k])+n/3600000n;invariant(value<=BigInt(Number.MAX_SAFE_INTEGER),'production balance overflow');
-  s.resources[k]=Number(value);s.production.remainder[k]=Number(n%3600000n);
+  invariant(validResourceAmount(k,s.resources[k]),'invalid production balance');
+  const unit=resourceUnitScale(k),scale=BigInt(unit);
+  const n=BigInt(s.production.rates[k])*scale*BigInt(ms)+BigInt(s.production.remainder[k]);
+  const ticks=BigInt(s.resources[k]*unit)+n/3600000n;invariant(ticks<=BigInt(Number.MAX_SAFE_INTEGER),'production balance overflow');
+  s.resources[k]=Number(ticks)/unit;s.production.remainder[k]=Number(n%3600000n);
  }
 }
 /** Return gaps within a half-open [from,to) range without mutating the ledger. */

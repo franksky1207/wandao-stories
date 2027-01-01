@@ -1,6 +1,7 @@
 /** C14/E15 and C05/E06. Named contracts, representative isolated prototypes.
  * Pure authority accepts board state and player actions. M11 is offline only.
  */
+import {resolveExternalConfig} from '../shared/external-config.mjs';
 import { createSession } from '../shared/session.mjs';
 import {legacyPlayerGuides} from '../shared/player-guides.mjs';
 const clone = x => structuredClone(x);
@@ -818,8 +819,46 @@ export function evaluatePipe(f,tiles){
   return {success:leaks.length===0&&missing.length===0&&mixed===0&&disconnected===0&&reached===required&&graph.size>0,
     leaks,missing,owners,sinks,mixed,disconnected,reached,required,nodeCount:graph.size,connectedCount:graph.size-disconnected};
 }
-export function createGridPrototype(key){
-  const f=getFixture(key),lamp=key.startsWith('C14');
+export function resolveConfig({versionId,academyId,config}){
+ const key=versionId+':'+academyId, lamp=versionId.startsWith('C14-');
+ if(!['C14-1','C14-2','C05-1','C05-2'].includes(versionId))throw Error('未實作版本');
+ return resolveExternalConfig({config,fallback:()=>getFixture(key),validate:f=>{
+ if(!Number.isInteger(f.rows)||!Number.isInteger(f.cols)||f.rows<2||f.cols<2||f.rows>6||f.cols>6)throw Error('盤面尺寸不合法');
+ const n=f.rows*f.cols, arr=x=>Array.isArray(x)&&x.length===n;
+ if(!['label','academy','style','description'].every(k=>typeof f[k]==='string'&&f[k]))throw Error('盤面標示不完整');
+ if(!['arcane','relic','rift','grove','space','stage','earth','market'].includes(f.style))throw Error('未知盤面樣式');
+ if(lamp){
+  if(!arr(f.initial)||!arr(f.target)||!f.initial.every((x,i)=>(x===null||typeof x==='boolean')&&(x===null?f.target[i]===null:typeof f.target[i]==='boolean'))||!Array.isArray(f.locked)||!f.locked.every(i=>Number.isInteger(i)&&i>=0&&i<n&&f.initial[i]!==null))throw Error('燈陣不合法');
+  if(!f.light||!f.dark)throw Error('燈陣標示不足');
+  if(versionId==='C14-1'&&(f.locked.length||f.initial.includes(null)))throw Error('基礎版不得有鎖與洞');
+  if(versionId==='C14-2'&&(!f.locked.length||!f.initial.includes(null)))throw Error('鎖洞版須有鎖與洞');
+  // Binary elimination uses exactly the same adjacency as the gameplay reducer.
+  const active=f.initial.flatMap((x,i)=>x===null?[]:[i]),moves=active.filter(i=>!f.locked.includes(i));
+  const a=active.map(i=>[...moves.map(j=>Number(neighbours(f,j).includes(i))),Number(f.initial[i]!==f.target[i])]);
+  let rank=0;for(let c=0;c<moves.length;c++){let r=a.findIndex((row,i)=>i>=rank&&row[c]);if(r<0)continue;[a[rank],a[r]]=[a[r],a[rank]];for(let j=0;j<a.length;j++)if(j!==rank&&a[j][c])a[j]=a[j].map((v,k)=>v^a[rank][k]);rank++;}
+  if(a.some(row=>!row.slice(0,-1).some(Boolean)&&row.at(-1)))throw Error('燈陣不可解');
+  if(lampSuccess(f,f.initial))throw Error('初態已完成');
+ }else{
+  if(!arr(f.tiles)||!Array.isArray(f.terminals)||!f.terminals.length||!f.a)throw Error('管路不完整');
+  for(const t of f.tiles){if(t===null)continue;if(typeof t.fixed!=='boolean'||!Array.isArray(t.channels)||!t.channels.length||!t.channels.every(c=>[0,1].includes(c.layer)&&Array.isArray(c.ports)&&c.ports.length>=2&&new Set(c.ports).size===c.ports.length&&c.ports.every(d=>Number.isInteger(d)&&d>=0&&d<4)))throw Error('管件不合法');if(new Set(t.channels.map(c=>c.layer)).size!==t.channels.length)throw Error('管件層重複');}
+  const terminals=f.terminals;for(const t of terminals)if(!Number.isInteger(t.index)||t.index<0||t.index>=n||!f.tiles[t.index]||![0,1].includes(t.layer)||![0,1,2,3].includes(t.dir)||!['source','sink'].includes(t.kind)||!['A','B'].includes(t.owner))throw Error('管路端點不合法');
+  const owners=new Set(terminals.map(t=>t.owner));if(owners.size!==(versionId==='C05-1'?1:2)||[...owners].some(o=>!terminals.some(t=>t.owner===o&&t.kind==='source')||!terminals.some(t=>t.owner===o&&t.kind==='sink')))throw Error('管網版本不符');
+  if(new Set(terminals.map(t=>[t.index,t.dir,t.layer].join(':'))).size!==terminals.length)throw Error('端點重疊');
+  if(evaluatePipe(f,f.tiles).success)throw Error('初態已完成');
+  // Search orientations with local exact port/terminal constraints, then original global judge.
+  const choices=f.tiles.map(t=>{if(!t||t.fixed)return[t];const out=[t];for(let i=0;i<3;i++)out.push({...out.at(-1),channels:out.at(-1).channels.map(c=>({...c,ports:c.ports.map(d=>(d+1)%4).sort()}))});return out.filter((v,i)=>out.findIndex(x=>JSON.stringify(x)===JSON.stringify(v))===i)});
+  const placed=[];let visits=0;
+  const has=(t,d,l)=>!!t?.channels.some(c=>c.layer===l&&c.ports.includes(d));
+  const term=(i,d,l)=>terminals.some(t=>t.index===i&&t.dir===d&&t.layer===l);
+  function go(i){if(++visits>1000000)throw Error('管盤超出可驗解搜尋界限');if(i===n)return evaluatePipe(f,placed).success;
+   for(const t of choices[i]){let ok=true;for(let dir=0;dir<4&&ok;dir++){let [dr,dc]=D[dir],r=Math.floor(i/f.cols)+dr,c=i%f.cols+dc,j=r>=0&&r<f.rows&&c>=0&&c<f.cols?r*f.cols+c:-1;for(let l=0;l<2;l++){const port=has(t,dir,l),terminal=term(i,dir,l);if(terminal&&!port){ok=false;break;}if(terminal)continue;if(j<0||!f.tiles[j]){if(port)ok=false;}else if(j<i){const other=has(placed[j],(dir+2)%4,l)&&!term(j,(dir+2)%4,l);if(port!==other)ok=false;}}}if(ok){placed[i]=t;if(go(i+1))return true;}}
+   placed.length=i;return false;}
+  if(!go(0))throw Error('管路不可解');
+ }
+ }});
+}
+export function createGridPrototype(key,config){
+  const [versionId,academyId]=key.split(':'),f=config===undefined?getFixture(key):resolveConfig({versionId,academyId,config}),lamp=key.startsWith('C14');
   return {
     kind:'challenge',canPause:true,
     initial:()=>({key,fixture:f,cells:lamp?clone(f.initial):null,tiles:lamp?null:clone(f.tiles),moves:0,result:null}),
@@ -870,11 +909,12 @@ function pipeSvg(f,tile,i,ev){
   if(tile.fixed)markup+='<g class="ig-lock"><rect x="73" y="73" width="23" height="19" rx="3"/><path d="M78 73v-5a6 6 0 0 1 12 0v5"/></g>';
   return markup+'</svg>';
 }
-function mountGrid(gameId,{container,versionId,academyId,onResult=()=>{},playSound=()=>{},onReset=()=>{}}){
-  const key=`${versionId}:${academyId}`,f=getFixture(key),lamp=gameId==='C14';
+function mountGrid(gameId,{container,versionId,academyId,onResult=()=>{},playSound=()=>{},onReset=()=>{},config}){
+  const key=`${versionId}:${academyId}`,f=resolveConfig({versionId,academyId,config}),lamp=gameId==='C14';
   if(!versionId.startsWith(gameId+'-'))throw new RangeError('玩法與具名版本不符');
   let announced=false,lastMove=null;
-  const guide=legacyPlayerGuides[key];
+  const guide=f.playerGuide??legacyPlayerGuides[key];
+  if(!guide)throw Error('缺少玩家說明');
   const el=document.createElement('section');
   el.className=`ig-grid ig-${f.style}`;
   el.innerHTML=`<header class="ig-head"><div class="ig-caption"><span>${h(f.academy)}｜挑戰型</span><h3>${h(f.label)}</h3></div><span class="ig-version">${h(versionId)}</span></header>
@@ -943,7 +983,7 @@ function mountGrid(gameId,{container,versionId,academyId,onResult=()=>{},playSou
     else if(lastMove)status.textContent=`已將 ${pos(lastMove.index)} 的管子向右轉四分之一圈。看叉號檢查相鄰開口。`;
     else status.textContent='不限時間、不限步數；可以免費重試同一盤面。';
   }
-  const session=createSession({prototype:createGridPrototype(key),context:{gameplayId:gameId,versionId,academyId,fixtureId:key},onChange:render});
+  const session=createSession({prototype:createGridPrototype(key,f),context:{gameplayId:gameId,versionId,academyId,fixtureId:key},onChange:render});
   session.listen(el,'click',event=>{
     const b=event.target.closest('button');if(!b||!el.contains(b))return;
     if(b.dataset.index!==undefined){
@@ -963,8 +1003,13 @@ function mountGrid(gameId,{container,versionId,academyId,onResult=()=>{},playSou
   function reset(){onReset();announced=false;lastMove=null;el.classList.remove('success');session.reset();}
   return {dispose(){session.leave();el.remove();},reset,getState:session.getState};
 }
-const entries=(gameId,name,versions)=>({id:gameId,name,versions:versions.map(([id,name,academies])=>({id,name,themes:academies.map(academyId=>({academyId,label:fixtureMap[`${id}:${academyId}`].label}))})),mount:options=>mountGrid(gameId,options)});
+const entries=(gameId,name,versions)=>({id:gameId,name,versions:versions.map(([id,name,academies])=>({id,name,themes:academies.map(academyId=>({academyId,label:fixtureMap[`${id}:${academyId}`].label}))})),resolveConfig,mount:options=>mountGrid(gameId,options)});
 export const games=[
   entries('C14','燈陣翻轉',[['C14-1','基礎異目標',['22','39']],['C14-2','鎖與洞拓撲',['24','11']]]),
   entries('C05','旋轉管路',[['C05-1','一網含支路',['04','35']],['C05-2','獨立雙網/立交',['05','31']]]),
 ];
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{
+ const f=resolveConfig({versionId,academyId,config});if(f.playerGuide)return f.playerGuide;
+ const lamp=versionId.startsWith('C14');
+ return lamp?{goal:'把每塊燈片的亮暗調成目標圖。',controls:'按下燈片，自己及上下左右存在的燈片切換亮暗。鎖片不能直接按，空洞無燈片。',success:'所有存在的燈片與目標圖完全一致。',failure:'不符合目標可以繼續調整，無倒數或扣分。免費重試。',hint:'同一片按兩次互相抵銷；先找出目標圖不一致之處。'}:{goal:'讓所有同標記管路端點連通，不能漏接或混流。',controls:'點管件順時針旋轉四分之一圈；固定管件不可轉動。',success:'所有管口接通、同標記出入口相通，而且所有管件都有正確入口供應。',failure:'還有斷口、孤立管件或混流即可繼續修正；免費重試。',hint:'先對準入口、出口及固定件，再處理鄰近未對準管口；上下兩層不可混為一條。'};
+};

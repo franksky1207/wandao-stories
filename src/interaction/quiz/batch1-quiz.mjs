@@ -40,7 +40,7 @@ const svg=(tag,attrs={},text)=>{const el=document.createElementNS(ns,tag);for(co
 // Explicit diagram types, not arbitrary SVG strings from question data.
 export function quizDiagram(d){
  if(!d)return null;
- const root=svg('svg',{viewBox:'0 0 320 112',role:'img','aria-label':{rect:'長12、寬5的長方形與兩條對角線',triangle:'兩條直角邊長6與8的直角三角形',orbit:'太陽與環繞公轉軌道示意',moon:'月球公轉與太陽光方向簡圖'}[d.type],class:'iq-diagram'});
+ const root=svg('svg',{viewBox:'0 0 320 112',role:'img','aria-label':{rect:'長'+d.w+'、寬'+d.h+'的長方形與兩條對角線',triangle:'兩條直角邊長'+d.a+'與'+d.b+'的直角三角形',orbit:'太陽與環繞公轉軌道示意',moon:'月球公轉與太陽光方向簡圖'}[d.type],class:'iq-diagram'});
  if(d.type==='rect'){
   root.append(svg('rect',{x:45,y:12,width:230,height:88,rx:3,fill:'#223c41',stroke:'#d8bc81','stroke-width':2}),svg('path',{d:'M45 12L275 100 M45 100L275 12',stroke:'#9ae2ce','stroke-width':2,fill:'none'}),svg('text',{x:150,y:108,fill:'#f0d7a0','font-size':13},String(d.w)),svg('text',{x:17,y:60,fill:'#f0d7a0','font-size':13},String(d.h)));
  }else if(d.type==='triangle'){

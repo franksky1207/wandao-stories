@@ -1,0 +1,246 @@
+{
+  "browser": "151.0.7922.34",
+  "viewport": "1280x900 desktop",
+  "results": [
+    {
+      "version": "C02-1",
+      "academy": "06",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "move",
+          "dir": "up"
+        },
+        {
+          "type": "move",
+          "dir": "up"
+        }
+      ],
+      "reason": "第1列、第3格是牆或外側，不能走過去。",
+      "visibleFeedback": "第1列、第3格是牆或外側，不能走過去。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 15
+    },
+    {
+      "version": "C02-2",
+      "academy": "27",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "move",
+          "dir": "left"
+        }
+      ],
+      "reason": "第3列、第1格是牆或外側，不能走過去。",
+      "visibleFeedback": "第3列、第1格是牆或外側，不能走過去。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 16
+    },
+    {
+      "version": "C12-1",
+      "academy": "20",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "slide",
+          "id": "T",
+          "dir": "up"
+        }
+      ],
+      "reason": "城堡只能左右滑移，不能轉彎。",
+      "visibleFeedback": "城堡只能左右滑移，不能轉彎。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 20
+    },
+    {
+      "version": "C12-2",
+      "academy": "33",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "slide",
+          "id": "T1",
+          "dir": "up"
+        }
+      ],
+      "reason": "畫框只能左右滑移，不能轉彎。",
+      "visibleFeedback": "畫框只能左右滑移，不能轉彎。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 26
+    },
+    {
+      "version": "C16-1",
+      "academy": "20",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "select",
+          "cell": 1
+        }
+      ],
+      "reason": "第1列第2格是空地，請點選有 A 記號的滑件。",
+      "visibleFeedback": "第1列第2格是空地，請點選有 A 記號的滑件。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 12
+    },
+    {
+      "version": "C16-2",
+      "academy": "08",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "select",
+          "cell": 1
+        }
+      ],
+      "reason": "第1列第2格是空地，請點選有 A／B 記號的滑件。",
+      "visibleFeedback": "第1列第2格是空地，請點選有 A／B 記號的滑件。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 14
+    },
+    {
+      "version": "C16-3",
+      "academy": "02",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "select",
+          "cell": 4
+        }
+      ],
+      "reason": "第1列第5格是空地，請點選有 A 記號的滑件。",
+      "visibleFeedback": "第1列第5格是空地，請點選有 A 記號的滑件。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 10
+    },
+    {
+      "version": "C21-1",
+      "academy": "21",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "move",
+          "dir": "left"
+        },
+        {
+          "type": "move",
+          "dir": "left"
+        }
+      ],
+      "reason": "向左沒有盒子能移動或合併；不會補新盒，試試另一方向。",
+      "visibleFeedback": "向左沒有盒子能移動或合併；不會補新盒，試試另一方向。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 5
+    },
+    {
+      "version": "C21-2",
+      "academy": "25",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "move",
+          "dir": "up"
+        },
+        {
+          "type": "move",
+          "dir": "up"
+        }
+      ],
+      "reason": "向上沒有盒子能移動或合併；不會補新盒，試試另一方向。",
+      "visibleFeedback": "向上沒有盒子能移動或合併；不會補新盒，試試另一方向。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 5
+    },
+    {
+      "version": "C23-1",
+      "academy": "27",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "axis",
+          "axis": "c",
+          "index": 1,
+          "dir": 1
+        }
+      ],
+      "reason": "第2直欄的捲軸已鎖，不能直接轉這一條；仍可轉其他未鎖的捲軸。",
+      "visibleFeedback": "第2直欄的捲軸已鎖，不能直接轉這一條；仍可轉其他未鎖的捲軸。",
+      "negativeConfigNote": "原C23-1所有合法循環均可逆，無失敗。另用正式外部resolver接受的單鎖欄配置，同一已驗證解序不需該欄。",
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 5
+    },
+    {
+      "version": "C23-2",
+      "academy": "07",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeActions": [
+        {
+          "type": "axis",
+          "axis": "r",
+          "index": 1,
+          "dir": 1
+        }
+      ],
+      "reason": "第2橫列的捲軸已鎖，不能直接轉這一條；仍可轉其他未鎖的捲軸。",
+      "visibleFeedback": "第2橫列的捲軸已鎖，不能直接轉這一條；仍可轉其他未鎖的捲軸。",
+      "negativeConfigNote": null,
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 6
+    }
+  ],
+  "errors": [],
+  "note": "C23-1原無鎖軸全可逆，另加合法外置鎖欄，未改成功路徑。其餘10版沿用原先外部fixture。每項實際拒絕不改位置、盤面、步數及適用補件指標，畫面文字與核心一致。"
+}

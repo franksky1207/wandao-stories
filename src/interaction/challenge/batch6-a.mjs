@@ -1,5 +1,6 @@
 /** C28 性質調配：守恆借還槽、不可逆配方、有限具名加工因果。 */
 import {createSession} from '../shared/session.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 const clone=structuredClone;
 const token=(id,name,ability,look)=>({id,name,ability,look});
 const slot=(id,name,initial,need,accept)=>({id,name,initial,need,accept});
@@ -36,7 +37,8 @@ op('marinade','醃入醬汁','sauce',{prep:'鬆塊',cooked:false},{flavor:true},
 op('reduce','燜乾收汁','heat',{prep:'鬆塊',cooked:true,wet:true,flavor:true},{wet:false},'熟小塊含醬且仍濕時，可再耗一次熱源，收汁而不失醬味。')],{prep:['薄片','鬆塊'],cooked:true,wet:false,flavor:true},{cooked:true,wet:true})
 };
 export const listFixtures=()=>Object.keys(fixtures);
-export function getFixture(key){if(!fixtures[key])throw Error('未知題材');return clone({...fixtures[key],key,mode:Number(key.split('-')[1][0])});}
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:fixtures});}
+export function getFixture(key,config){if(config!==undefined){const data=resolveConfig({versionId:key.split(':')[0],academyId:key.split(':')[1],config});return {...data,key,mode:Number(key.split('-')[1][0])};}if(!fixtures[key])throw Error('未知題材');return clone({...fixtures[key],key,mode:Number(key.split('-')[1][0])});}
 const event=(s,accepted,text)=>({...s,last:{accepted,text}});
 const finish=(s,success,reason)=>({...s,status:'complete',result:{success,reason}});
 const matches=(state,needs)=>Object.entries(needs).every(([k,v])=>Array.isArray(v)?v.includes(state[k]):state[k]===v);
@@ -141,8 +143,8 @@ const css=`.b6a{color:#fff0d1;background:radial-gradient(ellipse at top,#4a5b51,
 .b6a-live{display:block;grid-column:1/-1;margin:0!important}
 .b6a-materials article svg{height:36px}
 }`;
-function mountGame({container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=getFixture(versionId+':'+academyId),el=document.createElement('section');el.className='b6a';el.dataset.mode=f.mode;el.innerHTML='<style>'+css+'</style><header><strong>'+f.label+'</strong><span data-stat="progress"></span></header><p class="b6a-status" role="status" aria-live="polite"></p><div class="b6a-body"></div><div class="b6a-controls">'+btn('reset','免費重試')+btn('pause','暫停')+btn('resume','繼續','','hidden')+'</div>';container.append(el);
+function mountGame({container,config,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
+ const f=getFixture(versionId+':'+academyId,config),el=document.createElement('section');el.className='b6a';el.dataset.mode=f.mode;el.innerHTML='<style>'+css+'</style><header><strong>'+f.label+'</strong><span data-stat="progress"></span></header><p class="b6a-status" role="status" aria-live="polite"></p><div class="b6a-body"></div><div class="b6a-controls">'+btn('reset','免費重試')+btn('pause','暫停')+btn('resume','繼續','','hidden')+'</div>';container.append(el);
  const body=el.querySelector('.b6a-body'),status=el.querySelector('.b6a-status');let announced=false;
  function render(s){if(s.status==='idle')return;const done=s.status==='complete',blocked=done||s.paused;
   const focus=document.activeElement,prior=focus?.closest('.b6a')===el?{action:focus.dataset.action,id:focus.dataset.id}:null;
@@ -166,3 +168,5 @@ function guide(f){
  return {goal:'用有限加工材料達成指定物件功能，且曾經歷必要中介狀態，再送驗。',controls:'讀每個加工站的前提、效果和剩料，點「加工」改變同一物件的實際狀態；完成後按送驗。',success:'所有最終狀態及指定中介狀態都成立才通過。',failure:'缺料／條件不符拒絕且不扣料；若加工後不符要求，可重新規劃或免費重試，送驗會說明未達項目。',rules:['各站操作只消耗列出的有限材料；未符合公開前提不扣料。','合法加工確實改變物件狀態，後續操作可能去除先前成果；不能只看加工次數。','必要中介狀態要曾經由合法加工成立；沒有時間限制。'],demo:['例（非本關）：若「清洗」會去掉表層顏色，把顏料塗在物件上再清洗，顏色就不再存在；先清洗後上色結果不同。'],hint:'把最終要求與操作前提對照，特別留意後一道工序會不會破壞前一道成果；有限材料用完就不能重做。'};
 }
 export const games=[{id:'C28',name:'性質調配',versions:[['C28-1','借相調度',['21','33']],['C28-2','有限配方',['21','36']],['C28-3','順序製程',['20','36']]].map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:guide(f)};})})),mount:mountGame}];
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=getFixture(key,config);return guide(f);};}

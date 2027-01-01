@@ -1,0 +1,3731 @@
+[
+  {
+    "module": "batch5a-a.mjs",
+    "versionId": "C07-1",
+    "academyId": "01",
+    "config": {
+      "label": "萬形原野・三層格碑・外部實證",
+      "look": "math",
+      "w": 6,
+      "h": 10,
+      "base": [
+        "010110",
+        "011100",
+        "011101"
+      ],
+      "pieces": [
+        "I",
+        "T",
+        "I",
+        "L"
+      ],
+      "target": 4
+    }
+  },
+  {
+    "module": "batch5a-a.mjs",
+    "versionId": "C07-2",
+    "academyId": "27",
+    "config": {
+      "label": "有縫城・平整拼板・外部實證",
+      "look": "craft",
+      "w": 6,
+      "h": 9,
+      "base": [],
+      "pieces": [
+        "O",
+        "I",
+        "I",
+        "O",
+        "O",
+        "O"
+      ],
+      "target": 4
+    }
+  },
+  {
+    "module": "batch5a-b.mjs",
+    "versionId": "C18-1",
+    "academyId": "37",
+    "config": {
+      "source": "37:37C05",
+      "label": "競技學院｜反拍收傘・外部實證",
+      "theme": "sport",
+      "keys": [
+        "A",
+        "B",
+        "C"
+      ],
+      "events": [
+        [
+          2.5,
+          "A"
+        ],
+        [
+          4,
+          "B"
+        ],
+        [
+          5.5,
+          null
+        ],
+        [
+          7,
+          "C"
+        ],
+        [
+          8.5,
+          "A"
+        ],
+        [
+          10,
+          null
+        ],
+        [
+          11.5,
+          "B"
+        ],
+        [
+          13,
+          "C"
+        ],
+        [
+          14.5,
+          "A"
+        ]
+      ],
+      "window": 0.55,
+      "min": 6,
+      "errors": 0,
+      "required": [
+        4,
+        7
+      ],
+      "preRoll": 0
+    }
+  },
+  {
+    "module": "batch5a-b.mjs",
+    "versionId": "C18-2",
+    "academyId": "28",
+    "config": {
+      "source": "28:28C17",
+      "label": "歷史學院｜兩家茶攤不同時開門・外部實證",
+      "theme": "tea",
+      "keys": [
+        "L",
+        "M",
+        "R"
+      ],
+      "events": [
+        [
+          3,
+          "L"
+        ],
+        [
+          4.6,
+          "R"
+        ],
+        [
+          6.2,
+          "L"
+        ],
+        [
+          8,
+          "M"
+        ],
+        [
+          10.4,
+          "M"
+        ],
+        [
+          12,
+          "R"
+        ],
+        [
+          14.4,
+          "L"
+        ],
+        [
+          16,
+          "M"
+        ]
+      ],
+      "window": 0.65,
+      "min": 7,
+      "errors": 1,
+      "each": 2,
+      "required": [],
+      "preRoll": 0
+    }
+  },
+  {
+    "module": "batch5a-c.mjs",
+    "versionId": "C19-1",
+    "academyId": "06",
+    "config": {
+      "label": "釣泡泡不如打泡泡・外部實證",
+      "skin": "sea",
+      "board": [
+        {
+          "r": 0,
+          "c": 1,
+          "color": "G",
+          "id": "0:1"
+        },
+        {
+          "r": 0,
+          "c": 2,
+          "color": "G",
+          "id": "0:2"
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "color": "B",
+          "id": "1:1"
+        },
+        {
+          "r": 2,
+          "c": 2,
+          "color": "R",
+          "id": "2:2"
+        },
+        {
+          "r": 2,
+          "c": 3,
+          "color": "G",
+          "id": "2:3"
+        },
+        {
+          "r": 0,
+          "c": 4,
+          "color": "R",
+          "id": "0:4"
+        },
+        {
+          "r": 0,
+          "c": 5,
+          "color": "R",
+          "id": "0:5"
+        },
+        {
+          "r": 1,
+          "c": 4,
+          "color": "G",
+          "id": "1:4"
+        },
+        {
+          "r": 2,
+          "c": 4,
+          "color": "B",
+          "id": "2:4"
+        }
+      ],
+      "targets": [
+        "0:1",
+        "0:2",
+        "1:1",
+        "2:2",
+        "2:3",
+        "0:4",
+        "0:5",
+        "1:4",
+        "2:4"
+      ],
+      "supply": [
+        "G",
+        "R"
+      ]
+    }
+  },
+  {
+    "module": "batch5a-c.mjs",
+    "versionId": "C19-2",
+    "academyId": "06",
+    "config": {
+      "label": "船帆兩側卡滿泡沫・外部實證",
+      "skin": "sea",
+      "board": [
+        {
+          "r": 0,
+          "c": 2,
+          "color": "R",
+          "id": "0:2"
+        },
+        {
+          "r": 0,
+          "c": 3,
+          "color": "R",
+          "id": "0:3"
+        },
+        {
+          "r": 0,
+          "c": 4,
+          "color": "R",
+          "id": "0:4"
+        },
+        {
+          "r": 0,
+          "c": 5,
+          "color": "G",
+          "id": "0:5"
+        },
+        {
+          "r": 0,
+          "c": 6,
+          "color": "G",
+          "id": "0:6"
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "color": "R",
+          "id": "1:1"
+        },
+        {
+          "r": 1,
+          "c": 3,
+          "color": "B",
+          "id": "1:3"
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "color": "B",
+          "id": "2:1"
+        },
+        {
+          "r": 2,
+          "c": 3,
+          "color": "R",
+          "id": "2:3"
+        },
+        {
+          "r": 3,
+          "c": 0,
+          "color": "B",
+          "id": "3:0"
+        },
+        {
+          "r": 3,
+          "c": 3,
+          "color": "B",
+          "id": "3:3"
+        },
+        {
+          "r": 4,
+          "c": 1,
+          "color": "R",
+          "id": "4:1"
+        },
+        {
+          "r": 4,
+          "c": 4,
+          "color": "B",
+          "id": "4:4"
+        }
+      ],
+      "targets": [
+        "0:5",
+        "0:6"
+      ],
+      "supply": [
+        "G"
+      ]
+    }
+  },
+  {
+    "module": "batch5a-c.mjs",
+    "versionId": "C19-3",
+    "academyId": "06",
+    "config": {
+      "label": "黑燈海漂來兩色光・外部實證",
+      "skin": "sea",
+      "board": [
+        {
+          "r": 0,
+          "c": 1,
+          "color": "G",
+          "id": "0:1"
+        },
+        {
+          "r": 0,
+          "c": 2,
+          "color": "G",
+          "id": "0:2"
+        },
+        {
+          "r": 1,
+          "c": 0,
+          "color": "B",
+          "id": "1:0"
+        },
+        {
+          "r": 2,
+          "c": 0,
+          "color": "B",
+          "id": "2:0"
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "color": "B",
+          "id": "2:1"
+        },
+        {
+          "r": 0,
+          "c": 4,
+          "color": "G",
+          "id": "0:4"
+        },
+        {
+          "r": 0,
+          "c": 5,
+          "color": "R",
+          "id": "0:5"
+        },
+        {
+          "r": 0,
+          "c": 6,
+          "color": "R",
+          "id": "0:6"
+        }
+      ],
+      "targets": [
+        "1:0",
+        "2:0",
+        "2:1",
+        "0:5",
+        "0:6"
+      ],
+      "supply": [
+        "G",
+        "R"
+      ]
+    }
+  },
+  {
+    "module": "batch5a-d.mjs",
+    "versionId": "C20-1",
+    "academyId": "11",
+    "config": {
+      "academyId": "11",
+      "label": "小銀魚・紙魚試道・外部實證",
+      "source": "11:11C17",
+      "rows": 5,
+      "cols": 5,
+      "body": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "foods": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "walls": [],
+      "period": 96,
+      "window": 72,
+      "object": "露珠",
+      "snake": "紙魚",
+      "color": "#6ebbb3",
+      "trim": "#eaf6cf",
+      "bg": "11-03"
+    }
+  },
+  {
+    "module": "batch5a-d.mjs",
+    "versionId": "C20-2",
+    "academyId": "25",
+    "config": {
+      "academyId": "25",
+      "label": "沿著低星岸繞回去・外部實證",
+      "source": "25:25C21",
+      "rows": 5,
+      "cols": 5,
+      "body": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "foods": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "walls": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "period": 144,
+      "window": 144,
+      "object": "光格果",
+      "snake": "光鳥長隊",
+      "color": "#e3ae76",
+      "trim": "#fff1cb",
+      "bg": "25-03"
+    }
+  },
+  {
+    "module": "batch5b-a.mjs",
+    "versionId": "C43-1",
+    "academyId": "04",
+    "config": {
+      "label": "摺面石階・穩足接力・外部實證",
+      "look": "stone",
+      "g": 2,
+      "vy": 3,
+      "speeds": [
+        1,
+        1.4,
+        1.5,
+        1.8,
+        2
+      ],
+      "platforms": [
+        {
+          "id": "起臺",
+          "x": 0,
+          "y": 0,
+          "half": 0.5,
+          "move": null
+        },
+        {
+          "id": "石階",
+          "x": 4,
+          "y": 1,
+          "half": 0.5,
+          "move": null
+        },
+        {
+          "id": "終臺",
+          "x": 8,
+          "y": 1,
+          "half": 0.49,
+          "move": null
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch5b-a.mjs",
+    "versionId": "C43-2",
+    "academyId": "20",
+    "config": {
+      "label": "百幕機城・移動接貨臺・外部實證",
+      "look": "machine",
+      "g": 2,
+      "vy": 2,
+      "speeds": [
+        1,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        2.25,
+        2.5
+      ],
+      "platforms": [
+        {
+          "id": "起臺",
+          "x": 0,
+          "y": 0,
+          "half": 0.5,
+          "move": null
+        },
+        {
+          "id": "中繼接貨臺",
+          "x": 2,
+          "y": 0,
+          "half": 0.46,
+          "move": {
+            "min": 2,
+            "max": 4.2,
+            "speed": 0.5
+          }
+        },
+        {
+          "id": "終臺",
+          "x": 5.4,
+          "y": 0,
+          "half": 0.45,
+          "move": {
+            "min": 5.4,
+            "max": 8.4,
+            "speed": 0.7
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch5b-a.mjs",
+    "versionId": "C69-1",
+    "academyId": "33",
+    "config": {
+      "label": "趕色早市・空框捕色・外部實證",
+      "look": "art",
+      "w": 4,
+      "h": 4,
+      "spirits": [
+        {
+          "x": 3,
+          "y": 1,
+          "axis": "y",
+          "speed": 1,
+          "min": 1,
+          "max": 3,
+          "dir": 1,
+          "r": 0.21000000000000002
+        }
+      ],
+      "target": 8,
+      "ink": null
+    }
+  },
+  {
+    "module": "batch5b-a.mjs",
+    "versionId": "C69-2",
+    "academyId": "27",
+    "config": {
+      "label": "石織海・雙珠分室・外部實證",
+      "look": "craft",
+      "w": 5,
+      "h": 4,
+      "spirits": [
+        {
+          "x": 1,
+          "y": 1,
+          "axis": "y",
+          "speed": 1,
+          "min": 1,
+          "max": 3,
+          "dir": 1,
+          "r": 0.19
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "axis": "y",
+          "speed": 0.9,
+          "min": 1,
+          "max": 3,
+          "dir": -1,
+          "r": 0.19
+        }
+      ],
+      "target": {
+        "rooms": 2,
+        "minArea": 8
+      },
+      "ink": 5
+    }
+  },
+  {
+    "module": "batch5b-b.mjs",
+    "versionId": "C45-1",
+    "academyId": "05",
+    "config": {
+      "label": "大地學院｜滾石棚・單石停圈・外部實證",
+      "theme": "earth",
+      "a": 1,
+      "start": [
+        0
+      ],
+      "r": 0.1,
+      "targets": [
+        [
+          3.81,
+          4.19
+        ]
+      ],
+      "choices": [
+        2.4,
+        2.6,
+        2.8,
+        2.9,
+        3,
+        3.5
+      ],
+      "end": 5.5
+    }
+  },
+  {
+    "module": "batch5b-b.mjs",
+    "versionId": "C45-2",
+    "academyId": "05",
+    "config": {
+      "label": "大地學院｜雙石碰珠・外部實證",
+      "theme": "earth",
+      "a": 1,
+      "start": [
+        0,
+        2
+      ],
+      "r": 0.1,
+      "targets": [
+        [
+          1.71,
+          1.89
+        ],
+        [
+          3.71,
+          4.29
+        ]
+      ],
+      "choices": [
+        2,
+        2.4,
+        2.6,
+        2.7,
+        2.8,
+        3.1
+      ],
+      "end": 5.4
+    }
+  },
+  {
+    "module": "batch5b-b.mjs",
+    "versionId": "C48-1",
+    "academyId": "20",
+    "config": {
+      "label": "機械學院｜百幕機城曲軌試跑・外部實證",
+      "theme": "machine",
+      "length": 10,
+      "r": 2,
+      "grip": 2,
+      "brake": 1,
+      "speed": 3,
+      "choices": [
+        1.5,
+        2,
+        2.5,
+        3
+      ],
+      "sign": 1,
+      "half": 0.24
+    }
+  },
+  {
+    "module": "batch5b-b.mjs",
+    "versionId": "C48-2",
+    "academyId": "06",
+    "config": {
+      "label": "海洋學院｜白砂港模型船回正・外部實證",
+      "theme": "sea",
+      "start": 0,
+      "drift": 1,
+      "force": 1,
+      "longitudinal": 1,
+      "time": 2,
+      "half": 0.75,
+      "target": [
+        -0.59,
+        0.59
+      ]
+    }
+  },
+  {
+    "module": "batch5b-c.mjs",
+    "versionId": "C46-1",
+    "academyId": "01",
+    "config": {
+      "mode": "arc",
+      "skin": "festival",
+      "label": "怪運動會・玻璃珠接帽・外部實證",
+      "intro": "普通遊戲玻璃珠，越過彩色紙牆，從上方落進接珠帽。",
+      "g": 2,
+      "start": {
+        "x": 0,
+        "y": 0
+      },
+      "walls": [
+        {
+          "x": 2,
+          "w": 0.12,
+          "h": 1.4
+        }
+      ],
+      "pan": {
+        "min": 3.61,
+        "max": 4.390000000000001,
+        "y": 0,
+        "maxDown": 4.5
+      },
+      "vx": [
+        0.75,
+        1,
+        1.25,
+        1.5,
+        1.75,
+        2,
+        2.25
+      ],
+      "vy": [
+        2,
+        2.5,
+        3,
+        3.5,
+        4,
+        4.5,
+        5
+      ],
+      "defaultVx": 2,
+      "defaultVy": 2,
+      "bounds": {
+        "left": -0.7,
+        "right": 12,
+        "top": 7.4
+      }
+    }
+  },
+  {
+    "module": "batch5b-c.mjs",
+    "versionId": "C46-2",
+    "academyId": "20",
+    "config": {
+      "mode": "pendulum",
+      "skin": "metal",
+      "label": "百幕機城・擺臂送珠盤・外部實證",
+      "intro": "百幕機城的桌上小型擺臂送珠模型；珠子由普通重力與擺動速度決定，不操控巨械。",
+      "g": 2,
+      "pivot": {
+        "x": 0,
+        "y": 3
+      },
+      "l": 2,
+      "initialAngle": -60,
+      "walls": [],
+      "pan": {
+        "min": 1.06,
+        "max": 2.9400000000000004,
+        "y": 0,
+        "maxDown": 2.7
+      },
+      "bounds": {
+        "left": -5.5,
+        "right": 5.5,
+        "top": 4.5
+      }
+    }
+  },
+  {
+    "module": "batch5b-d.mjs",
+    "versionId": "C49-1",
+    "academyId": "20",
+    "config": {
+      "academyId": "20",
+      "label": "百幕機城・轉角擋板試驗・外部實證",
+      "asset": [
+        "木製工藝樣本"
+      ],
+      "object": "軟球",
+      "color": "#86b7c1",
+      "theme": "wood",
+      "events": [
+        [
+          132,
+          0,
+          0
+        ],
+        [
+          492,
+          0,
+          180
+        ]
+      ]
+    }
+  },
+  {
+    "module": "batch5b-d.mjs",
+    "versionId": "C49-2",
+    "academyId": "06",
+    "config": {
+      "academyId": "06",
+      "label": "白砂港・雙船貨保護模型・外部實證",
+      "asset": [
+        "A 船貨模型",
+        "B 船貨模型"
+      ],
+      "object": "漂浮軟球",
+      "color": "#8ec8e5",
+      "theme": "boat",
+      "events": [
+        [
+          132,
+          0,
+          0
+        ],
+        [
+          432,
+          1,
+          90
+        ],
+        [
+          732,
+          0,
+          180
+        ]
+      ]
+    }
+  },
+  {
+    "module": "batch6-a.mjs",
+    "versionId": "C28-1",
+    "academyId": "21",
+    "config": {
+      "label": "破壺城・三質借環・外部實證",
+      "tokens": [
+        {
+          "id": "h",
+          "name": "硬相",
+          "ability": "承托小物",
+          "look": "hard"
+        },
+        {
+          "id": "t",
+          "name": "透相",
+          "ability": "可看見內紋",
+          "look": "clear"
+        },
+        {
+          "id": "s",
+          "name": "柔相",
+          "ability": "可彎曲小片",
+          "look": "soft"
+        }
+      ],
+      "slots": [
+        {
+          "id": "A",
+          "name": "檢視臺",
+          "initial": "h",
+          "need": "t",
+          "accept": [
+            "h",
+            "t"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "彎曲試臺",
+          "initial": "t",
+          "need": "s",
+          "accept": [
+            "t",
+            "s"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "承托臺",
+          "initial": "s",
+          "need": "h",
+          "accept": [
+            "s",
+            "h"
+          ]
+        },
+        {
+          "id": "T",
+          "name": "暫存環",
+          "initial": null,
+          "need": null,
+          "accept": [
+            "h",
+            "t",
+            "s"
+          ]
+        }
+      ],
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "T"
+        ],
+        [
+          "C",
+          "T"
+        ]
+      ]
+    }
+  },
+  {
+    "module": "batch6-a.mjs",
+    "versionId": "C28-2",
+    "academyId": "21",
+    "config": {
+      "label": "破壺城・雙相小試・外部實證",
+      "axes": "硬透韌",
+      "materials": [
+        {
+          "id": "h",
+          "name": "硬胎",
+          "stock": 3,
+          "values": [
+            4,
+            0,
+            0
+          ],
+          "look": "hard"
+        },
+        {
+          "id": "t",
+          "name": "透明膜",
+          "stock": 3,
+          "values": [
+            0,
+            4,
+            0
+          ],
+          "look": "clear"
+        },
+        {
+          "id": "s",
+          "name": "柔質膠",
+          "stock": 2,
+          "values": [
+            0,
+            2,
+            4
+          ],
+          "look": "soft"
+        },
+        {
+          "id": "a",
+          "name": "琥珀胎",
+          "stock": 2,
+          "values": [
+            2,
+            2,
+            2
+          ],
+          "look": "amber"
+        },
+        {
+          "id": "p",
+          "name": "孔粉",
+          "stock": 2,
+          "values": [
+            2,
+            0,
+            2
+          ],
+          "look": "matte"
+        }
+      ],
+      "ratio": [
+        1,
+        1
+      ],
+      "minThird": 6,
+      "reserve": {
+        "h": 1,
+        "a": 1
+      },
+      "conflict": [
+        [
+          "t",
+          "p"
+        ]
+      ],
+      "target": 4
+    }
+  },
+  {
+    "module": "batch6-a.mjs",
+    "versionId": "C28-3",
+    "academyId": "20",
+    "config": {
+      "label": "百幕機城・透孔封膜機件・外部實證",
+      "kind": "machine",
+      "resources": {
+        "heat": 2,
+        "punch": 1,
+        "cool": 1,
+        "polish": 1,
+        "seal": 1
+      },
+      "initial": {
+        "hot": false,
+        "hole": false,
+        "smooth": false,
+        "sealed": false
+      },
+      "ops": [
+        {
+          "id": "heat",
+          "name": "加熱軟化",
+          "resource": "heat",
+          "requires": {
+            "hot": false
+          },
+          "changes": {
+            "hot": true,
+            "sealed": false
+          },
+          "explain": "冷態才可加熱；熱會破壞封膜。"
+        },
+        {
+          "id": "punch",
+          "name": "熱態打孔",
+          "resource": "punch",
+          "requires": {
+            "hot": true,
+            "hole": false
+          },
+          "changes": {
+            "hole": true,
+            "smooth": false
+          },
+          "explain": "須熱軟且未打孔，打孔後邊緣粗糙。"
+        },
+        {
+          "id": "cool",
+          "name": "冷卻定型",
+          "resource": "cool",
+          "requires": {
+            "hot": true
+          },
+          "changes": {
+            "hot": false
+          },
+          "explain": "熱態才能冷卻；保持已打的孔。"
+        },
+        {
+          "id": "polish",
+          "name": "磨平孔緣",
+          "resource": "polish",
+          "requires": {
+            "hot": false,
+            "hole": true
+          },
+          "changes": {
+            "smooth": true,
+            "sealed": false
+          },
+          "explain": "須冷態有孔；磨平同時去除既有封膜。"
+        },
+        {
+          "id": "seal",
+          "name": "塗封膜",
+          "resource": "seal",
+          "requires": {
+            "hot": false,
+            "hole": true
+          },
+          "changes": {
+            "sealed": true
+          },
+          "explain": "須冷態有孔；封膜不會自動磨平孔緣。"
+        }
+      ],
+      "goal": {
+        "hot": false,
+        "hole": true,
+        "smooth": true,
+        "sealed": true
+      },
+      "mid": {
+        "hot": true,
+        "hole": true
+      }
+    }
+  },
+  {
+    "module": "batch6-b.mjs",
+    "versionId": "C32-3",
+    "academyId": "39",
+    "config": {
+      "label": "遺物學院｜半屋修補的接頭故事・外部實證",
+      "kind": "relic",
+      "columns": {
+        "A": 4,
+        "B": 2
+      },
+      "beam": null,
+      "loads": [
+        {
+          "id": "X",
+          "name": "X 高壁板",
+          "weight": 2,
+          "ports": [
+            "A1",
+            "B1"
+          ]
+        },
+        {
+          "id": "Y",
+          "name": "Y 高壁板",
+          "weight": 2,
+          "ports": [
+            "A1",
+            "B1"
+          ]
+        },
+        {
+          "id": "Z",
+          "name": "Z 低壁板",
+          "weight": 1,
+          "ports": [
+            "A2",
+            "B2"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "A1",
+          "root": "A",
+          "height": "高"
+        },
+        {
+          "id": "A2",
+          "root": "A",
+          "height": "低"
+        },
+        {
+          "id": "B1",
+          "root": "B",
+          "height": "高"
+        },
+        {
+          "id": "B2",
+          "root": "B",
+          "height": "低"
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch6-b.mjs",
+    "versionId": "C34-1",
+    "academyId": "01",
+    "config": {
+      "label": "數學學院｜公開拆台日・兩座成立架・外部實證",
+      "kind": "condition",
+      "pieces": [
+        {
+          "id": "A",
+          "name": "A 霜紋拱架",
+          "need": "冷",
+          "tool": "X"
+        },
+        {
+          "id": "B",
+          "name": "B 暖紋拱架",
+          "need": "暖",
+          "tool": "Y"
+        }
+      ],
+      "tools": {
+        "X": 2,
+        "Y": 1
+      },
+      "toolNames": {
+        "X": "X 冷紋片",
+        "Y": "Y 暖紋片"
+      }
+    }
+  },
+  {
+    "module": "batch6-b.mjs",
+    "versionId": "C34-2",
+    "academyId": "21",
+    "config": {
+      "label": "鍊金學院｜不要把全部樣面變掉・外部實證",
+      "kind": "alchemy",
+      "size": [
+        1,
+        4
+      ],
+      "maskSize": 1,
+      "contacts": {
+        "X": [
+          3,
+          2
+        ],
+        "Y": [
+          2,
+          1
+        ]
+      },
+      "target": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "names": {
+        "X": "X 粗化接觸",
+        "Y": "Y 表面印記"
+      },
+      "marks": [
+        "原狀",
+        "粗化",
+        "印記",
+        "粗化＋印記"
+      ]
+    }
+  },
+  {
+    "module": "batch6-c.mjs",
+    "versionId": "C35-1",
+    "academyId": "25",
+    "config": {
+      "label": "資料郵站・雙件傳訊・外部實證",
+      "skin": "data",
+      "intro": "郵站只剩兩份訊件，送到不同收件站。留意第一件抵達後關閉的接點。",
+      "nodes": [
+        {
+          "id": "S",
+          "label": "來源",
+          "x": 65,
+          "y": 145,
+          "options": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "A",
+          "label": "甲轉接",
+          "x": 200,
+          "y": 65,
+          "options": [
+            "C",
+            "S"
+          ]
+        },
+        {
+          "id": "B",
+          "label": "乙轉接",
+          "x": 200,
+          "y": 225,
+          "options": [
+            "D",
+            "A"
+          ]
+        },
+        {
+          "id": "C",
+          "label": "中繼",
+          "x": 355,
+          "y": 65,
+          "options": [
+            "A",
+            "X"
+          ]
+        },
+        {
+          "id": "D",
+          "label": "分件",
+          "x": 355,
+          "y": 225,
+          "options": [
+            "Z",
+            "Y"
+          ]
+        },
+        {
+          "id": "X",
+          "label": "收件甲",
+          "x": 560,
+          "y": 65,
+          "options": []
+        },
+        {
+          "id": "Y",
+          "label": "收件乙",
+          "x": 560,
+          "y": 225,
+          "options": []
+        },
+        {
+          "id": "Z",
+          "label": "禁站",
+          "x": 560,
+          "y": 145,
+          "options": []
+        }
+      ],
+      "targets": [
+        "X",
+        "Y"
+      ],
+      "forbidden": [
+        "Z"
+      ],
+      "maxHop": 3,
+      "closeAfter": {
+        "X": [
+          "A",
+          "C"
+        ]
+      },
+      "defaults": {
+        "S": "A",
+        "A": "C",
+        "B": "D",
+        "C": "A",
+        "D": "Z"
+      }
+    }
+  },
+  {
+    "module": "batch6-c.mjs",
+    "versionId": "C51-1",
+    "academyId": "01",
+    "config": {
+      "label": "怪運動會・骨牌遠足・外部實證",
+      "skin": "festival",
+      "intro": "彩色小木片的模型骨牌，沿第一片實際接觸傳力，不倒任何真花車。",
+      "start": {
+        "id": "S",
+        "x": 0.2,
+        "y": 0,
+        "label": "起片",
+        "heading": 0,
+        "type": "plain"
+      },
+      "sockets": [
+        {
+          "id": "A",
+          "x": 0.95,
+          "y": 0,
+          "label": "甲"
+        },
+        {
+          "id": "B",
+          "x": 1.75,
+          "y": 0,
+          "label": "乙"
+        },
+        {
+          "id": "C",
+          "x": 2.0500000000000003,
+          "y": 0,
+          "label": "丙"
+        },
+        {
+          "id": "D",
+          "x": 0.95,
+          "y": 0.6,
+          "label": "丁"
+        },
+        {
+          "id": "E",
+          "x": 1.75,
+          "y": 0.6,
+          "label": "戊"
+        }
+      ],
+      "goals": [
+        {
+          "id": "T",
+          "x": 2.6,
+          "y": 0,
+          "label": "終點鈴"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F",
+          "x": 1.4,
+          "y": 0.6,
+          "label": "紅花車"
+        }
+      ],
+      "stock": {
+        "plain": 2
+      },
+      "bounds": {
+        "xmin": -0.25,
+        "xmax": 3.1500000000000004,
+        "ymin": -0.55,
+        "ymax": 1.12
+      }
+    }
+  },
+  {
+    "module": "batch6-c.mjs",
+    "versionId": "C51-2",
+    "academyId": "20",
+    "config": {
+      "label": "百幕機城・雙肩機件・外部實證",
+      "skin": "metal",
+      "intro": "桌上機件有實際雙肩，兩瓣向外展倒時可分別碰觸兩鈴，不操控巨械。",
+      "start": {
+        "id": "S",
+        "x": 0.2,
+        "y": 0,
+        "label": "起片",
+        "heading": 0,
+        "type": "plain"
+      },
+      "sockets": [
+        {
+          "id": "J",
+          "x": 1,
+          "y": 0,
+          "label": "甲"
+        },
+        {
+          "id": "K",
+          "x": 1,
+          "y": 0.55,
+          "label": "乙"
+        },
+        {
+          "id": "L",
+          "x": 1,
+          "y": -0.55,
+          "label": "丙"
+        }
+      ],
+      "goals": [
+        {
+          "id": "T1",
+          "x": 1.55,
+          "y": 0.55,
+          "label": "上鈴"
+        },
+        {
+          "id": "T2",
+          "x": 1.55,
+          "y": -0.55,
+          "label": "下鈴"
+        }
+      ],
+      "forbidden": [
+        {
+          "id": "F",
+          "x": 1.8,
+          "y": 0,
+          "label": "紅禁機件"
+        }
+      ],
+      "stock": {
+        "fork": 1
+      },
+      "bounds": {
+        "xmin": -0.25,
+        "xmax": 2.45,
+        "ymin": -1.08,
+        "ymax": 1.08
+      }
+    }
+  },
+  {
+    "module": "batch6-d.mjs",
+    "versionId": "C44-2",
+    "academyId": "20",
+    "config": {
+      "academyId": "20",
+      "label": "百幕機城・往返機件支架試驗・外部實證",
+      "plate": "機件臺板",
+      "cargo": "滑車機件",
+      "counter": "銅配重",
+      "mass": 4,
+      "positions": [
+        -1,
+        -0.5,
+        0,
+        0.5,
+        1
+      ],
+      "route": [
+        0,
+        2,
+        -1.5,
+        0
+      ],
+      "base": [
+        -1,
+        1
+      ],
+      "margin": 0.09000000000000001,
+      "color": "#80b2b9",
+      "skin": "metal"
+    }
+  },
+  {
+    "module": "batch7-a.mjs",
+    "versionId": "C30-1",
+    "academyId": "04",
+    "config": {
+      "label": "摺面門廊・雙孔展架・外部實證",
+      "look": "stone",
+      "top": 5,
+      "bottom": 5,
+      "left": {
+        "x": 1.01,
+        "y": 0.5,
+        "w": 4.4,
+        "h": 1.5
+      },
+      "right": {
+        "x": 4.8,
+        "y": 4,
+        "w": 4.3,
+        "h": 1.5
+      },
+      "w": 10,
+      "h": 6,
+      "min": 3,
+      "max": 7,
+      "maxDiff": 3
+    }
+  },
+  {
+    "module": "batch7-a.mjs",
+    "versionId": "C30-2",
+    "academyId": "23",
+    "config": {
+      "label": "曬房・承托柔棚・外部實證",
+      "look": "wood",
+      "feet": [
+        4,
+        6
+      ],
+      "entry": [
+        1.5,
+        3
+      ],
+      "maxEntry": 2.85,
+      "minFoot": 3,
+      "sag": 0.86,
+      "unloadedSag": 0.28,
+      "pins": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "limit": 2
+    }
+  },
+  {
+    "module": "batch7-a.mjs",
+    "versionId": "C30-3",
+    "academyId": "27",
+    "config": {
+      "label": "石織海・壓槽送珠・外部實證",
+      "look": "craft",
+      "rest": [
+        2.1,
+        2.1,
+        2.1,
+        2.1,
+        2.1,
+        1.7000000000000002,
+        2.1
+      ],
+      "start": 1,
+      "target": 5,
+      "depth": 1.2,
+      "neighbor": 0.3
+    }
+  },
+  {
+    "module": "batch7-a.mjs",
+    "versionId": "C39-1",
+    "academyId": "08",
+    "config": {
+      "label": "掛影工坊・光域分面・外部實證",
+      "look": "light",
+      "side": "left",
+      "top": 4,
+      "bottom": 4,
+      "parts": [
+        {
+          "name": "亮面樣板",
+          "r": {
+            "x": 1,
+            "y": 1,
+            "w": 3.5,
+            "h": 1
+          },
+          "min": 0.91,
+          "max": 1,
+          "meaning": "充分照亮"
+        },
+        {
+          "name": "保護片",
+          "r": {
+            "x": 6.1,
+            "y": 4,
+            "w": 2.8,
+            "h": 1
+          },
+          "min": 0,
+          "max": 0.1,
+          "meaning": "維持暗面"
+        },
+        {
+          "name": "過渡片",
+          "r": {
+            "x": 4,
+            "y": 4,
+            "w": 2,
+            "h": 1
+          },
+          "min": 0.25,
+          "max": 0.6,
+          "meaning": "局部受光"
+        }
+      ],
+      "w": 10,
+      "h": 6,
+      "min": 3,
+      "max": 7,
+      "maxDiff": 3
+    }
+  },
+  {
+    "module": "batch7-a.mjs",
+    "versionId": "C39-2",
+    "academyId": "06",
+    "config": {
+      "label": "白砂港・浮標移圍・外部實證",
+      "look": "harbor",
+      "objects": [
+        {
+          "id": "A",
+          "name": "青浮標",
+          "x": 4,
+          "r": 0.51,
+          "side": "left",
+          "range": [
+            0.5,
+            2.5
+          ]
+        },
+        {
+          "id": "B",
+          "name": "黃浮標",
+          "x": 6,
+          "r": 0.5,
+          "side": "right",
+          "range": [
+            7.5,
+            9.5
+          ]
+        }
+      ],
+      "bound": 5,
+      "min": 1.5,
+      "max": 8.5,
+      "final": [
+        4.5,
+        5.5
+      ],
+      "w": 10
+    }
+  },
+  {
+    "module": "batch7-a.mjs",
+    "versionId": "C39-3",
+    "academyId": "33",
+    "config": {
+      "label": "留白丘・雙界空框・外部實證",
+      "look": "art",
+      "dir": "lt",
+      "size": [
+        4,
+        4
+      ],
+      "initial": {
+        "a": 5,
+        "b": 5,
+        "fx": 0,
+        "fy": 0
+      },
+      "active": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "protectedCells": [
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "center": [
+        2,
+        2
+      ],
+      "quota": 5,
+      "w": 7,
+      "h": 6
+    }
+  },
+  {
+    "module": "batch7-b.mjs",
+    "versionId": "C41-1",
+    "academyId": "02",
+    "config": {
+      "kind": "light",
+      "mode": "gray",
+      "label": "天文學院｜這是月亮，這是地瓜・外部實證",
+      "max": 3,
+      "base": [
+        [
+          8.01,
+          8,
+          8
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          8,
+          8,
+          8
+        ]
+      ],
+      "plates": {
+        "X": {
+          "name": "X 陰影剪片",
+          "cells": [
+            {
+              "alpha": 1,
+              "value": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "alpha": 0.5,
+              "value": [
+                2,
+                2,
+                2
+              ]
+            },
+            {
+              "alpha": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "alpha": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "Y": {
+          "name": "Y 描邊缺口膜",
+          "cells": [
+            {
+              "alpha": 0.5,
+              "value": [
+                6,
+                6,
+                6
+              ]
+            },
+            {
+              "alpha": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "alpha": 1,
+              "value": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "alpha": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "Z": {
+          "name": "Z 柔光片",
+          "cells": [
+            {
+              "alpha": 0.5,
+              "value": [
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "alpha": 0.5,
+              "value": [
+                4,
+                4,
+                4
+              ]
+            },
+            {
+              "alpha": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "alpha": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "W": {
+          "name": "W 深影孔膜",
+          "cells": [
+            {
+              "alpha": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "alpha": 0.5,
+              "value": [
+                2,
+                2,
+                2
+              ]
+            },
+            {
+              "alpha": 0.5,
+              "value": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "alpha": 1,
+              "value": [
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "goals": [
+        "A 表面亮階3.5～4、底紋遮住",
+        "B 亮階3.9～4.5、底紋至少25%可見",
+        "C 亮階≤1、底紋遮住",
+        "D 底光全透、亮階8"
+      ]
+    }
+  },
+  {
+    "module": "batch7-b.mjs",
+    "versionId": "C41-2",
+    "academyId": "21",
+    "config": {
+      "kind": "laminate",
+      "label": "鍊金學院｜一鍋三景的凝殼樣板・外部實證",
+      "max": 3,
+      "base": {
+        "name": "固定底材",
+        "material": "木胎",
+        "solid": [
+          1,
+          1,
+          1
+        ],
+        "alpha": [
+          0,
+          0,
+          0
+        ],
+        "frame": false
+      },
+      "initial": [
+        "W",
+        "M",
+        "O"
+      ],
+      "window": 1,
+      "windowMin": 0.51,
+      "plates": {
+        "M": {
+          "name": "M 相容薄膜",
+          "material": "凝膜",
+          "solid": [
+            1,
+            0,
+            1
+          ],
+          "alpha": [
+            0.5,
+            0,
+            0.5
+          ],
+          "frame": false
+        },
+        "W": {
+          "name": "W 方孔半透窗",
+          "material": "透明窗",
+          "solid": [
+            1,
+            0,
+            1
+          ],
+          "alpha": [
+            0.5,
+            0,
+            0.5
+          ],
+          "frame": true
+        },
+        "T": {
+          "name": "T 平整透明窗",
+          "material": "透明窗",
+          "solid": [
+            1,
+            1,
+            1
+          ],
+          "alpha": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "frame": true
+        },
+        "O": {
+          "name": "O 遮實剪片",
+          "material": "遮實",
+          "solid": [
+            1,
+            1,
+            1
+          ],
+          "alpha": [
+            1,
+            1,
+            1
+          ],
+          "frame": false
+        }
+      },
+      "requirements": [
+        {
+          "lower": "base",
+          "upper": "M",
+          "zones": [
+            0,
+            2
+          ]
+        }
+      ],
+      "goal": "底材A、C與M相鄰成殼，頂面為窗片，B原紋至少50%可見。"
+    }
+  },
+  {
+    "module": "batch7-b.mjs",
+    "versionId": "C41-3",
+    "academyId": "05",
+    "config": {
+      "kind": "stamp",
+      "label": "大地學院｜虎背砂盤・凹紋覆寫・外部實證",
+      "size": [
+        1,
+        4
+      ],
+      "depths": [
+        1,
+        2
+      ],
+      "initial": [
+        [
+          "",
+          0
+        ],
+        [
+          "",
+          0
+        ],
+        [
+          "",
+          0
+        ],
+        [
+          "原",
+          2
+        ]
+      ],
+      "target": [
+        [
+          "X",
+          1
+        ],
+        [
+          "Y",
+          2
+        ],
+        [
+          "Y",
+          2
+        ],
+        [
+          "原",
+          2
+        ]
+      ],
+      "protected": [
+        3
+      ],
+      "tools": {
+        "X": {
+          "name": "X 寬扁石",
+          "pattern": "X",
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "uses": 1
+        },
+        "Y": {
+          "name": "Y 雙條木耙",
+          "pattern": "Y",
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "uses": 1
+        },
+        "Z": {
+          "name": "Z 窄扁石・同X紋",
+          "pattern": "X",
+          "shape": [
+            [
+              0,
+              0
+            ]
+          ],
+          "uses": 1
+        },
+        "R": {
+          "name": "R 刮平板",
+          "pattern": "",
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "uses": 1,
+          "scrape": true
+        }
+      }
+    }
+  },
+  {
+    "module": "batch7-c.mjs",
+    "versionId": "C64-1",
+    "academyId": "12",
+    "config": {
+      "label": "懸圃・理順花盆繩・外部實證",
+      "skin": "garden",
+      "intro": "使用普通懸掛盆繩，不操控活藤或植物。",
+      "ropes": [
+        {
+          "id": "A",
+          "fixed": {
+            "id": "fixed-A",
+            "x": 0.1,
+            "y": 0,
+            "label": "fixed-A"
+          },
+          "hook": "H2"
+        },
+        {
+          "id": "B",
+          "fixed": {
+            "id": "fixed-B",
+            "x": 0.1,
+            "y": 2,
+            "label": "fixed-B"
+          },
+          "hook": "H1"
+        }
+      ],
+      "hooks": [
+        {
+          "id": "H1",
+          "x": 3,
+          "y": 0,
+          "label": "下鉤"
+        },
+        {
+          "id": "H2",
+          "x": 3,
+          "y": 2,
+          "label": "上鉤"
+        },
+        {
+          "id": "TMP",
+          "x": 4.5,
+          "y": 1,
+          "label": "暫存鉤",
+          "temp": true
+        }
+      ],
+      "pillars": [],
+      "bounds": {
+        "xmin": -0.7,
+        "xmax": 5.2,
+        "ymin": -0.7,
+        "ymax": 2.7
+      }
+    }
+  },
+  {
+    "module": "batch7-c.mjs",
+    "versionId": "C64-2",
+    "academyId": "27",
+    "config": {
+      "label": "石織海・逆時針繞柱・外部實證",
+      "skin": "craft",
+      "intro": "普通編線導柱，完成指定方向的繩圈，不把接性當隔空連線。",
+      "start": {
+        "id": "S",
+        "x": -3,
+        "y": 0,
+        "label": "起端"
+      },
+      "end": {
+        "id": "E",
+        "x": -3,
+        "y": 1,
+        "label": "終扣"
+      },
+      "points": [
+        {
+          "id": "A",
+          "x": -2,
+          "y": 0,
+          "label": "甲"
+        },
+        {
+          "id": "B",
+          "x": -2,
+          "y": -2,
+          "label": "乙"
+        },
+        {
+          "id": "C",
+          "x": 2,
+          "y": -2,
+          "label": "丙"
+        },
+        {
+          "id": "D",
+          "x": 2,
+          "y": 2,
+          "label": "丁"
+        },
+        {
+          "id": "E1",
+          "x": -2,
+          "y": 2,
+          "label": "戊"
+        },
+        {
+          "id": "F",
+          "x": -2,
+          "y": 1,
+          "label": "己"
+        },
+        {
+          "id": "G",
+          "x": 2,
+          "y": 0,
+          "label": "庚"
+        },
+        {
+          "id": "H",
+          "x": -3,
+          "y": -2,
+          "label": "辛"
+        }
+      ],
+      "pillars": [
+        {
+          "id": "P",
+          "x": 0,
+          "y": 0,
+          "label": "主柱",
+          "r": 1,
+          "want": 1
+        }
+      ],
+      "budget": 17.9,
+      "bounds": {
+        "xmin": -4,
+        "xmax": 3,
+        "ymin": -3,
+        "ymax": 3
+      }
+    }
+  },
+  {
+    "module": "batch7-c.mjs",
+    "versionId": "C65-1",
+    "academyId": "36",
+    "config": {
+      "label": "開席谷・分糕給兩位客人・外部實證",
+      "skin": "food",
+      "intro": "一張普通糕餅，按各客人公開份量與餡料要求切成完整相連兩份；不浪費材料。",
+      "mode": "free",
+      "weights": [
+        [
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          4
+        ]
+      ],
+      "marks": [
+        {
+          "r": 0,
+          "c": 0,
+          "id": "flower"
+        },
+        {
+          "r": 1,
+          "c": 2,
+          "id": "flower"
+        }
+      ],
+      "protected": [
+        "0,0|0,1"
+      ],
+      "needs": [
+        {
+          "area": 3,
+          "weight": 8,
+          "marks": 1
+        },
+        {
+          "area": 3,
+          "weight": 8,
+          "marks": 1
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch7-c.mjs",
+    "versionId": "C65-2",
+    "academyId": "36",
+    "config": {
+      "label": "開席谷・一刀分果餅・外部實證",
+      "skin": "food",
+      "intro": "糕席切刀只能一次完整穿過目前這一份的矩形。各客人需求不一，錯刀不能任意黏回。",
+      "mode": "tree",
+      "weights": [
+        [
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          4
+        ]
+      ],
+      "marks": [
+        {
+          "r": 0,
+          "c": 0,
+          "id": "flower"
+        },
+        {
+          "r": 1,
+          "c": 2,
+          "id": "flower"
+        }
+      ],
+      "protected": [],
+      "needs": [
+        {
+          "area": 1,
+          "weight": 4,
+          "marks": 1
+        },
+        {
+          "area": 2,
+          "weight": 4,
+          "marks": 0
+        },
+        {
+          "area": 3,
+          "weight": 8,
+          "marks": 1
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch7-d.mjs",
+    "versionId": "C67-1",
+    "academyId": "01",
+    "config": {
+      "academyId": "01",
+      "label": "拆龍展・懸托晶格模型・外部實證",
+      "nx": 2,
+      "ny": 2,
+      "nz": 2,
+      "mode": "count",
+      "total": 4,
+      "targets": {
+        "xy": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "xz": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "yz": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "anchors": [],
+      "color": "#80d0cd",
+      "skin": "crystal"
+    }
+  },
+  {
+    "module": "batch7-d.mjs",
+    "versionId": "C67-2",
+    "academyId": "23",
+    "config": {
+      "academyId": "23",
+      "label": "無牆城・真梁縮尺立影・外部實證",
+      "nx": 2,
+      "ny": 2,
+      "nz": 2,
+      "mode": "outline",
+      "total": 4,
+      "targets": {
+        "xy": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "xz": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "yz": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "anchors": [
+        {
+          "x": 1,
+          "y": 0,
+          "z": 1
+        }
+      ],
+      "color": "#8ac0ae",
+      "skin": "beam"
+    }
+  },
+  {
+    "module": "batch8-a.mjs",
+    "versionId": "C29-1",
+    "academyId": "12",
+    "config": {
+      "label": "藤蔓懸圃・保留根口・外部實證",
+      "look": "leaf",
+      "w": 5,
+      "h": 5,
+      "root": [
+        0,
+        2
+      ],
+      "fork": [
+        2,
+        2
+      ],
+      "targets": [
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "protectedCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "dirs": [
+        "right",
+        "up",
+        "down"
+      ],
+      "supply": 14,
+      "reserve": 3
+    }
+  },
+  {
+    "module": "batch8-a.mjs",
+    "versionId": "C29-2",
+    "academyId": "12",
+    "config": {
+      "label": "藤蔓懸圃・相鄰芽點・外部實證",
+      "look": "leaf",
+      "w": 4,
+      "h": 4,
+      "seeds": [
+        [
+          1,
+          1
+        ]
+      ],
+      "targets": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "walls": [],
+      "protectedCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "supply": 7,
+      "reserve": 2,
+      "feedLimit": 2,
+      "isoLimit": 2
+    }
+  },
+  {
+    "module": "batch8-a.mjs",
+    "versionId": "C29-3",
+    "academyId": "12",
+    "config": {
+      "label": "藤蔓懸圃・花種互養・外部實證",
+      "look": "leaf",
+      "stages": [
+        "休眠",
+        "抽芽",
+        "開花",
+        "成熟"
+      ],
+      "initial": {
+        "A": 1,
+        "B": 1
+      },
+      "goal": {
+        "A": 2,
+        "B": 3
+      },
+      "supply": 6,
+      "reserve": 2,
+      "rolls": 1,
+      "requirements": {
+        "A": {
+          "2": {
+            "min": 1
+          }
+        },
+        "B": {
+          "1": {
+            "eq": 3
+          },
+          "2": {
+            "min": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "module": "batch8-b.mjs",
+    "versionId": "C31-3",
+    "academyId": "02",
+    "config": {
+      "label": "天文學院｜白環夜市的三路燈號・外部實證",
+      "kind": "star",
+      "beats": 36,
+      "tracks": [
+        {
+          "id": "A",
+          "name": "銀環星燈",
+          "period": 3,
+          "duration": 1,
+          "icon": "✦"
+        },
+        {
+          "id": "B",
+          "name": "彩輪亮燈",
+          "period": 4,
+          "duration": 1,
+          "icon": "◉"
+        },
+        {
+          "id": "C",
+          "name": "街口旗燈",
+          "period": 6,
+          "duration": 1,
+          "icon": "⚑"
+        }
+      ],
+      "windows": [
+        {
+          "id": "joint1",
+          "label": "銀環與彩輪合亮①",
+          "kind": "joint",
+          "ids": [
+            "A",
+            "B"
+          ],
+          "range": [
+            8,
+            10
+          ]
+        },
+        {
+          "id": "joint2",
+          "label": "銀環與彩輪合亮②",
+          "kind": "joint",
+          "ids": [
+            "A",
+            "B"
+          ],
+          "range": [
+            20,
+            22
+          ]
+        },
+        {
+          "id": "solo",
+          "label": "彩輪單獨服務",
+          "kind": "solo",
+          "ids": [
+            "B",
+            "A"
+          ],
+          "range": [
+            4,
+            6
+          ]
+        },
+        {
+          "id": "flag1",
+          "label": "旗燈服務①",
+          "kind": "start",
+          "ids": [
+            "C"
+          ],
+          "range": [
+            6,
+            8
+          ]
+        },
+        {
+          "id": "flag2",
+          "label": "旗燈服務②",
+          "kind": "start",
+          "ids": [
+            "C"
+          ],
+          "range": [
+            18,
+            20
+          ]
+        }
+      ],
+      "shared": [
+        "B",
+        "C"
+      ]
+    }
+  },
+  {
+    "module": "batch8-c.mjs",
+    "versionId": "C60-1",
+    "academyId": "20",
+    "config": {
+      "label": "那台機器叫爸・雙房間清掃器・外部實證",
+      "skin": "machine",
+      "intro": "百幕機城小型普通清掃器須在不同長度的房間前進並收集普通展示件；不能操控真巨械，也不新增正式資源。",
+      "mode": "loop",
+      "unit": "清掃器",
+      "slots": 4,
+      "maxActions": 10,
+      "commands": [
+        "move",
+        "take"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "name": "短房間",
+          "goal": 2,
+          "closed": [],
+          "goods": [
+            2
+          ]
+        },
+        {
+          "id": "B",
+          "name": "長房間",
+          "goal": 6,
+          "closed": [],
+          "goods": [
+            2,
+            4,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch8-c.mjs",
+    "versionId": "C60-2",
+    "academyId": "22",
+    "config": {
+      "label": "刻邊器座・雙門態・外部實證",
+      "skin": "magic",
+      "intro": "普通小器座在有限台座上展行；門的開閉公開，不能隔空穿過或憑空新增魔勢。",
+      "mode": "condition",
+      "unit": "器座",
+      "slots": 5,
+      "maxActions": 6,
+      "commands": [
+        "move",
+        "open",
+        "if-open"
+      ],
+      "cases": [
+        {
+          "id": "A",
+          "name": "短器座通道",
+          "goal": 2,
+          "closed": [
+            1
+          ],
+          "goods": []
+        },
+        {
+          "id": "B",
+          "name": "長器座通道",
+          "goal": 3,
+          "closed": [
+            2
+          ],
+          "goods": []
+        },
+        {
+          "id": "C",
+          "name": "長通道兩門皆關",
+          "goal": 3,
+          "closed": [
+            1,
+            2
+          ],
+          "goods": []
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch8-d.mjs",
+    "versionId": "C31-4",
+    "academyId": "10",
+    "config": {
+      "academyId": "10",
+      "label": "打嗝泉・薄荷茶席器具接力・外部實證",
+      "producer": "備料員",
+      "receiver": "茶席員",
+      "items": [
+        {
+          "id": "mint-vial",
+          "label": "薄荷樣瓶",
+          "dest": "配香臺",
+          "color": "#98c79d"
+        },
+        {
+          "id": "bubble-pot",
+          "label": "氣泡陶壺",
+          "dest": "茶席壺架",
+          "color": "#d7aa84"
+        }
+      ],
+      "pPeriod": 3,
+      "pPhases": [
+        2,
+        3
+      ],
+      "rPeriod": 4,
+      "rPhases": [
+        4,
+        5,
+        6
+      ],
+      "expiry": 4,
+      "finalBeat": 9,
+      "split": 3,
+      "windows": [
+        [
+          4,
+          5
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "skin": "tea"
+    }
+  },
+  {
+    "module": "batch9-a.mjs",
+    "versionId": "C33-1",
+    "academyId": "06",
+    "config": {
+      "label": "白砂港・浮標隊過窄橋・外部實證",
+      "look": "harbor",
+      "w": 8,
+      "h": 6,
+      "axis": "right",
+      "leader": [
+        2,
+        2
+      ],
+      "walls": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "goal": {
+        "axis": 0,
+        "min": 5
+      }
+    }
+  },
+  {
+    "module": "batch9-a.mjs",
+    "versionId": "C33-2",
+    "academyId": "06",
+    "config": {
+      "label": "白砂港・雙泊位模型・外部實證",
+      "look": "harbor",
+      "w": 8,
+      "h": 7,
+      "agents": [
+        {
+          "id": "A",
+          "type": "both"
+        },
+        {
+          "id": "B",
+          "type": "upper"
+        },
+        {
+          "id": "C",
+          "type": "both"
+        },
+        {
+          "id": "D",
+          "type": "upper"
+        }
+      ],
+      "upperCap": 2,
+      "lowerCap": 2,
+      "variant": 1,
+      "common": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "upper": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "lower": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "upperSlots": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "lowerSlots": [
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "module": "batch9-a.mjs",
+    "versionId": "C68-1",
+    "academyId": "04",
+    "config": {
+      "label": "一扇荒原・回聲印記・外部實證",
+      "look": "stone",
+      "w": 3,
+      "h": 3,
+      "start": [
+        0,
+        0
+      ],
+      "walls": [],
+      "candidates": {
+        "A": [
+          0,
+          2
+        ],
+        "B": [
+          2,
+          0
+        ],
+        "C": [
+          2,
+          2
+        ]
+      },
+      "worlds": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "steps": 4,
+      "probes": 2,
+      "stations": null,
+      "hiddenWorldIndex": 2
+    }
+  },
+  {
+    "module": "batch9-a.mjs",
+    "versionId": "C68-2",
+    "academyId": "08",
+    "config": {
+      "label": "掛影工坊・兩枚光印・外部實證",
+      "look": "light",
+      "w": 3,
+      "h": 3,
+      "start": [
+        1,
+        1
+      ],
+      "walls": [],
+      "candidates": {
+        "A": [
+          0,
+          0
+        ],
+        "B": [
+          2,
+          0
+        ],
+        "C": [
+          0,
+          2
+        ],
+        "D": [
+          2,
+          2
+        ]
+      },
+      "worlds": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "steps": 6,
+      "probes": 2,
+      "stations": [
+        {
+          "id": "N",
+          "name": "北域站",
+          "p": [
+            1,
+            1
+          ],
+          "area": {
+            "axis": 1,
+            "op": "eq",
+            "v": 0
+          }
+        },
+        {
+          "id": "E",
+          "name": "東域站",
+          "p": [
+            2,
+            1
+          ],
+          "area": {
+            "axis": 0,
+            "op": "eq",
+            "v": 2
+          }
+        }
+      ],
+      "hiddenWorldIndex": 2
+    }
+  },
+  {
+    "module": "batch9-b.mjs",
+    "versionId": "C36-1",
+    "academyId": "32",
+    "config": {
+      "kind": "route",
+      "label": "音樂學院｜會唱歌的樓梯・接音送達・外部實證",
+      "theme": "music",
+      "speed": 2.2,
+      "turn": 90,
+      "budget": 6.4,
+      "nodes": {
+        "S": [
+          0,
+          2.1
+        ],
+        "J": [
+          1,
+          2.1
+        ],
+        "B": [
+          2,
+          3.1
+        ],
+        "C": [
+          3,
+          3.1
+        ],
+        "K": [
+          3,
+          2.1
+        ],
+        "A": [
+          4,
+          2.1
+        ],
+        "D": [
+          2,
+          1.1
+        ],
+        "E": [
+          5,
+          2.1
+        ]
+      },
+      "edges": {
+        "S": [
+          "J"
+        ],
+        "J": [
+          "S",
+          "B",
+          "D",
+          "K"
+        ],
+        "B": [
+          "C",
+          "K"
+        ],
+        "C": [
+          "A"
+        ],
+        "K": [
+          "A"
+        ],
+        "D": [
+          "K",
+          "A"
+        ],
+        "A": [
+          "E"
+        ],
+        "E": []
+      },
+      "first": "B",
+      "second": "A",
+      "names": {
+        "S": "入口",
+        "J": "岔口",
+        "B": "低音印",
+        "C": "側階",
+        "K": "中階",
+        "A": "高音印",
+        "D": "前階",
+        "E": "出口"
+      }
+    }
+  },
+  {
+    "module": "batch9-b.mjs",
+    "versionId": "C36-2",
+    "academyId": "02",
+    "config": {
+      "kind": "catch",
+      "label": "天文學院｜盤裡那顆不肯下班的石頭・外部實證",
+      "theme": "star",
+      "max": 4,
+      "start": 1,
+      "limit": 7,
+      "objects": [
+        {
+          "id": "D",
+          "name": "灰石",
+          "x": 1,
+          "dx": 0,
+          "fall": 1,
+          "dest": 0,
+          "required": false
+        },
+        {
+          "id": "A",
+          "name": "方礫 A",
+          "x": 0,
+          "dx": 0.5,
+          "fall": 2,
+          "dest": 1,
+          "required": true
+        },
+        {
+          "id": "B",
+          "name": "長礫 B",
+          "x": 5,
+          "dx": -1,
+          "fall": 3,
+          "dest": 4,
+          "required": true
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch9-b.mjs",
+    "versionId": "C47-1",
+    "academyId": "20",
+    "config": {
+      "kind": "tray",
+      "label": "機械學院｜百幕機城搬運臺・外部實證",
+      "theme": "machine",
+      "acc": 1,
+      "seconds": 2,
+      "choices": [
+        -1,
+        -0.8,
+        -0.4,
+        0,
+        0.4,
+        0.8,
+        1
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "name": "木箱",
+          "half": 1.49,
+          "static": 0,
+          "kinetic": 0
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch9-b.mjs",
+    "versionId": "C47-2",
+    "academyId": "36",
+    "config": {
+      "kind": "tray",
+      "label": "美食學院｜長桌送餐雙料盤・外部實證",
+      "theme": "food",
+      "acc": 1,
+      "seconds": 2,
+      "choices": [
+        -0.8,
+        -0.78,
+        -0.4,
+        0,
+        0.4,
+        0.78,
+        0.8
+      ],
+      "goods": [
+        {
+          "id": "A",
+          "name": "滑盤",
+          "half": 0.99,
+          "static": 0,
+          "kinetic": 0
+        },
+        {
+          "id": "B",
+          "name": "止滑杯",
+          "half": 0.8,
+          "static": 0.5,
+          "kinetic": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch9-c.mjs",
+    "versionId": "C37-3",
+    "academyId": "06",
+    "config": {
+      "label": "白砂港・亮物流橋・外部實證",
+      "skin": "sea",
+      "intro": "先讓兩股水流接成橋，送過甲片；再分開兩股水流，各送一片到指定出口。",
+      "sources": [
+        {
+          "id": "A",
+          "x": 1,
+          "y": 2,
+          "options": {
+            "right": 5,
+            "up": 2
+          },
+          "initial": "up"
+        },
+        {
+          "id": "B",
+          "x": 3,
+          "y": 0,
+          "options": {
+            "down": 4,
+            "right": 3
+          },
+          "initial": "right"
+        }
+      ],
+      "rounds": [
+        {
+          "label": "合流接橋",
+          "parts": [
+            [
+              "A",
+              "B"
+            ]
+          ],
+          "cargo": [
+            {
+              "id": "甲片",
+              "from": {
+                "x": 1,
+                "y": 2
+              },
+              "to": {
+                "x": 3,
+                "y": 4
+              }
+            }
+          ]
+        },
+        {
+          "label": "分開兩出口",
+          "parts": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "cargo": [
+            {
+              "id": "乙片",
+              "from": {
+                "x": 1,
+                "y": 2
+              },
+              "to": {
+                "x": 6,
+                "y": 2
+              }
+            },
+            {
+              "id": "丙片",
+              "from": {
+                "x": 3,
+                "y": 0
+              },
+              "to": {
+                "x": 6,
+                "y": 0
+              }
+            }
+          ]
+        }
+      ],
+      "budget": 2
+    }
+  },
+  {
+    "module": "batch9-c.mjs",
+    "versionId": "C50-1",
+    "academyId": "05",
+    "config": {
+      "label": "滾石棚・雙槽岩珠・外部實證",
+      "skin": "stone",
+      "intro": "兩條隔離小木槽的普通岩珠模型，共同傾斜盤面，不借地脈移動小珠。",
+      "lanes": [
+        {
+          "id": "R",
+          "label": "甲槽",
+          "len": 4,
+          "holes": [
+            {
+              "id": "紅正洞",
+              "x": 4,
+              "maxR": 0.4,
+              "accept": "R"
+            },
+            {
+              "id": "紅禁洞",
+              "x": 0,
+              "maxR": 0.4,
+              "accept": null
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "乙槽",
+          "len": 4,
+          "holes": [
+            {
+              "id": "藍正洞",
+              "x": 0,
+              "maxR": 0.4,
+              "accept": "B"
+            }
+          ]
+        }
+      ],
+      "beads": [
+        {
+          "id": "R",
+          "r": 0.181,
+          "x": 0.5,
+          "lane": "R",
+          "wanted": "紅正洞",
+          "v": 0,
+          "held": false
+        },
+        {
+          "id": "B",
+          "r": 0.18,
+          "x": 3,
+          "lane": "B",
+          "wanted": "藍正洞",
+          "v": 0,
+          "held": false
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch9-c.mjs",
+    "versionId": "C50-2",
+    "academyId": "27",
+    "config": {
+      "label": "有縫之城・異徑木盤・外部實證",
+      "skin": "craft",
+      "intro": "工坊木盤有真大小孔，以普通玻璃珠試作；不同直徑的珠沿同一槽移動。",
+      "lanes": [
+        {
+          "id": "L",
+          "label": "共用槽",
+          "len": 6,
+          "holes": [
+            {
+              "id": "小孔",
+              "x": 4,
+              "maxR": 0.15,
+              "accept": "R"
+            },
+            {
+              "id": "大孔",
+              "x": 0,
+              "maxR": 0.4,
+              "accept": "B"
+            }
+          ]
+        }
+      ],
+      "beads": [
+        {
+          "id": "R",
+          "r": 0.101,
+          "x": 1,
+          "lane": "L",
+          "wanted": "小孔",
+          "v": 0,
+          "held": false
+        },
+        {
+          "id": "B",
+          "r": 0.3,
+          "x": 3,
+          "lane": "L",
+          "wanted": "大孔",
+          "v": 0,
+          "held": false
+        }
+      ]
+    }
+  },
+  {
+    "module": "batch9-d.mjs",
+    "versionId": "C66-2",
+    "academyId": "35",
+    "config": {
+      "academyId": "35",
+      "label": "下場城・暗幕換景模型・外部實證",
+      "start": [
+        0.55,
+        3.1
+      ],
+      "exit": [
+        5.9,
+        3.1
+      ],
+      "period": 600,
+      "on": 288,
+      "guardY": 0.7,
+      "walls": [
+        [
+          2.5,
+          1.6,
+          3,
+          2.6
+        ],
+        [
+          4.9,
+          1,
+          5.5,
+          1.8
+        ]
+      ],
+      "limit": 77,
+      "color": "#e2b78a",
+      "skin": "curtain"
+    }
+  }
+]

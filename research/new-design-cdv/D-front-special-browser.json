@@ -1,0 +1,305 @@
+{
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "key": "C27-1:35",
+      "changed": "m1",
+      "actualNegative": true,
+      "actualSuccess": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 2,
+      "negative": {
+        "actualUnmet": true,
+        "goals": [
+          {
+            "id": "gA",
+            "r": 2,
+            "c": 3,
+            "source": "A",
+            "met": false,
+            "wrong": []
+          }
+        ],
+        "forbidden": [],
+        "error": false
+      },
+      "success": {
+        "success": true,
+        "reason": "全部指定屏已由正確光源照亮。"
+      }
+    },
+    {
+      "key": "C27-2:08",
+      "changed": "m1",
+      "actualNegative": true,
+      "actualSuccess": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 3,
+      "negative": {
+        "actualUnmet": true,
+        "goals": [
+          {
+            "id": "gA",
+            "r": 1,
+            "c": 5,
+            "source": "A",
+            "met": false,
+            "wrong": []
+          },
+          {
+            "id": "gB",
+            "r": 5,
+            "c": 6,
+            "source": "B",
+            "met": false,
+            "wrong": []
+          }
+        ],
+        "forbidden": [],
+        "error": false
+      },
+      "success": {
+        "success": true,
+        "reason": "全部指定屏已由正確光源照亮。"
+      }
+    },
+    {
+      "key": "C27-3:23",
+      "changed": "m1",
+      "actualNegative": true,
+      "actualSuccess": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 2,
+      "negative": {
+        "actualUnmet": true,
+        "goals": [
+          {
+            "id": "gA",
+            "r": 2,
+            "c": 6,
+            "source": "A",
+            "met": false,
+            "wrong": []
+          }
+        ],
+        "forbidden": [
+          {
+            "id": "x1",
+            "r": 4,
+            "c": 4,
+            "hit": [
+              "B"
+            ]
+          }
+        ],
+        "error": false
+      },
+      "success": {
+        "success": true,
+        "reason": "全部指定屏已由正確光源照亮，而且沒有光照到禁止屏。"
+      }
+    },
+    {
+      "key": "C54-1:10",
+      "changed": "draftOrder A,D,F,B,C,E → D,F,B,C,E,A",
+      "actualNegative": true,
+      "actualSuccess": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 3,
+      "negative": {
+        "result": {
+          "success": false,
+          "reason": "三輪都已結束，隊伍還缺「安穩」。 安穩需要的牌：防晃豆腐盒（對手已抽）、柔墊筐（對手已抽）。可免費重試相同牌池及對手。"
+        },
+        "records": [
+          {
+            "action": "draft",
+            "role": "player",
+            "id": "A",
+            "round": 1
+          },
+          {
+            "action": "draft",
+            "role": "opponent",
+            "id": "D",
+            "round": 1
+          },
+          {
+            "action": "draft",
+            "role": "player",
+            "id": "B",
+            "round": 2
+          },
+          {
+            "action": "draft",
+            "role": "opponent",
+            "id": "F",
+            "round": 2
+          },
+          {
+            "action": "draft",
+            "role": "player",
+            "id": "C",
+            "round": 3
+          },
+          {
+            "action": "draft",
+            "role": "opponent",
+            "id": "E",
+            "round": 3
+          }
+        ]
+      },
+      "success": {
+        "success": true,
+        "reason": "三張隊伍已具備全部必要功能，組隊成功！"
+      }
+    },
+    {
+      "key": "C54-2:26",
+      "changed": "draftOrder C,D,E,B,F,H,G,A → D,E,B,F,H,G,A,C",
+      "actualNegative": true,
+      "actualSuccess": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 4,
+      "negative": {
+        "result": {
+          "success": false,
+          "reason": "三輪都已結束，隊伍還缺「安穩」。 安穩需要的牌：穩座腳踏（對手禁牌）、固定底座（對手已抽）。可免費重試相同牌池及對手。"
+        },
+        "records": [
+          {
+            "action": "ban",
+            "role": "player",
+            "id": "A",
+            "round": 1
+          },
+          {
+            "action": "ban",
+            "role": "opponent",
+            "id": "G",
+            "round": 1
+          },
+          {
+            "action": "draft",
+            "role": "player",
+            "id": "B",
+            "round": 1
+          },
+          {
+            "action": "draft",
+            "role": "opponent",
+            "id": "D",
+            "round": 1
+          },
+          {
+            "action": "draft",
+            "role": "player",
+            "id": "C",
+            "round": 2
+          },
+          {
+            "action": "draft",
+            "role": "opponent",
+            "id": "E",
+            "round": 2
+          },
+          {
+            "action": "draft",
+            "role": "player",
+            "id": "F",
+            "round": 3
+          },
+          {
+            "action": "draft",
+            "role": "opponent",
+            "id": "H",
+            "round": 3
+          }
+        ]
+      },
+      "success": {
+        "success": true,
+        "reason": "三張隊伍已具備全部必要功能，組隊成功！"
+      }
+    },
+    {
+      "key": "C01-1:04",
+      "changed": "mask/anchors and solution rotated 180°",
+      "actualNegative": true,
+      "actualSuccess": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 7,
+      "negative": {
+        "rejection": "小三角甲有一部分超出金框或落在空缺，請改位置或方向。",
+        "unchangedPlacement": true
+      },
+      "success": {
+        "success": true,
+        "reason": "七片已完整填滿，沒有重疊或露出金框。"
+      }
+    },
+    {
+      "key": "C01-2:01",
+      "changed": "mask/anchors and solution rotated 180°",
+      "actualNegative": true,
+      "actualSuccess": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 4,
+      "negative": {
+        "rejection": "小三角甲有一部分超出金框或落在空缺，請改位置或方向。",
+        "unchangedPlacement": true
+      },
+      "success": {
+        "success": true,
+        "reason": "七片已完整填滿，沒有重疊或露出金框。"
+      }
+    },
+    {
+      "key": "C57-1:20",
+      "changed": "actual secret differs",
+      "actualNegative": true,
+      "actualSuccess": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 2,
+      "negative": {
+        "rejection": "目前的紀錄還能用不只一種答案解釋，不能只靠猜；可使用剩下的探測次數。",
+        "used": 0
+      },
+      "success": {
+        "success": true,
+        "reason": "證據只剩一種可能，而且你成功選對了。",
+        "recordIndex": null
+      }
+    },
+    {
+      "key": "C57-2:21",
+      "changed": "actual secret differs",
+      "actualNegative": true,
+      "actualSuccess": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 2,
+      "negative": {
+        "rejection": "目前的紀錄還能用不只一種答案解釋，不能只靠猜；可使用剩下的探測次數。",
+        "used": 0
+      },
+      "success": {
+        "success": true,
+        "reason": "證據只剩一種可能，而且你成功選對了。",
+        "recordIndex": null
+      }
+    }
+  ],
+  "errors": [],
+  "validated": 9,
+  "notes": "Two tangram comparisons normalize signed zero as the same geometric coordinate; full actual corrected traces retained."
+}

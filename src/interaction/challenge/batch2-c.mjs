@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** 第2批 C23、C25、C59：三種獨立權威，重用格盤呈現與生命週期。
  * 固定示範盤面是可更換的代表性合法題材，不是正式故事關卡；M11 見證不在玩家端。
  */
@@ -79,8 +80,7 @@ export function goalState(f,s){
  const reached=s.position===f.goal,top=s.faces.top===f.goalTop,north=s.faces.north===f.goalNorth,gates=Object.keys(f.gates).map(Number).filter(i=>!s.visited.includes(i));
  return {reached,top,north,gates,success:reached&&top&&north&&gates.length===0};
 }
-export function makePrototype(key){
- const f=getFixture(key);
+export function makePrototype(key,config){ const f=config??getFixture(key);
  const initial=()=>({board:f.initial?.slice()??null,position:f.start??null,faces:f.initialFaces?clone(f.initialFaces):null,visited:[],moves:0,rejected:0,feedback:'',error:false,affected:[],result:null});
  return {kind:'challenge',canPause:true,initial,reduce(s,a){
   if(s.status==='complete')return s;let next;
@@ -182,8 +182,8 @@ function progressText(f,s){
  const g=goalState(f,s);if(f.mode!=='die')return '對準 <strong>'+g.count+'／'+g.total+'</strong> 格（✓），尚差 <strong>'+(g.total-g.count)+'</strong> 格。';
  return '<strong>'+(g.reached?'✓':'○')+'</strong> 到終點 ・ <strong>'+(g.top?'✓':'○')+'</strong> 頂面 '+f.goalTop+' ・ <strong>'+(g.north?'✓':'○')+'</strong> 上緣 '+f.goalNorth+(Object.keys(f.gates).length?' ・ 底印門 '+(Object.keys(f.gates).length-g.gates.length)+'／'+Object.keys(f.gates).length:'');
 }
-function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
- const f=getFixture(key);const el=document.createElement('section');el.className='b2c skin-'+f.skin;const die=f.mode==='die';
+function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{},config}){
+ const f=resolveConfig({versionId:key.split(':')[0],academyId:key.split(':')[1],config});const el=document.createElement('section');el.className='b2c skin-'+f.skin;const die=f.mode==='die';
  el.innerHTML='<style>'+style+'</style><p class="b2c-intro">'+esc(f.intro)+'</p><div class="b2c-shell"><div class="b2c-msg" role="status" aria-live="polite"><p class="b2c-status"></p><p class="b2c-progress"></p></div><div class="b2c-area"><aside class="b2c-side '+(die?'dice-side':'')+'"><div><div class="b2c-title">'+(die?'目前六面':'目標樣板')+'</div><div class="'+(die?'b2c-net':'b2c-target')+'" style="--cols:'+f.cols+'"></div></div><p class="b2c-help"></p></aside><div class="b2c-boardbox"><div class="b2c-title">操作盤</div><div class="b2c-board '+(die?'dice':f.mode==='axis'?'axis':'')+'" style="--cols:'+f.cols+'"></div>'+
  (die?'<div class="b2c-dir"><span></span><button type="button" class="b2c-btn" data-b2c-roll="U">↑ 上</button><span></span><button type="button" class="b2c-btn" data-b2c-roll="L">← 左</button><button type="button" class="b2c-btn" data-b2c-roll="D">↓ 下</button><button type="button" class="b2c-btn" data-b2c-roll="R">右 →</button></div>':'')+'</div></div><p class="b2c-paused" hidden>已暫停，恢復後繼續原盤。</p><div class="b2c-actions"><button type="button" class="b2c-btn" data-action="pause">暫停</button><button type="button" class="b2c-btn" data-action="reset">免費重試</button><span class="b2c-act"></span></div></div>';
  container.append(el);let announced=false,disposed=false;
@@ -204,7 +204,7 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
   el.classList.toggle('success',complete);query('.b2c-msg').classList.toggle('done',complete);
   if(complete&&!announced){announced=true;playSound('success');onResult({success:true,gameId:key.split('-')[0],versionId:key.split(':')[0],academyId:key.split(':')[1],moves:s.moves});}
  }
- const proto=makePrototype(key);
+ const proto=makePrototype(key,f);
  const session=createSession({prototype:proto,context:{gameplayId:key.split('-')[0],versionId:key.split(':')[0],academyId:key.split(':')[1],fixtureId:key},onChange:render});
  function reset(){onReset();announced=false;session.reset();}
  function dispatch(a){const before=session.getState();if(!session.dispatch(a))return;const after=session.getState();if(after.status!=='complete')playSound(after.error?'error':after.moves>before.moves?'interaction':'click');}
@@ -218,10 +218,33 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
  return {dispose(){disposed=true;session.leave();el.remove();},reset,getState:session.getState};
 }
 function makeGame(id,name,versions){
- return {id,name,versions:versions.map(([versionId,versionName])=>({id:versionId,name:versionName,themes:Object.keys(fixtures).filter(k=>k.startsWith(versionId+':')).map(k=>({academyId:k.split(':')[1],label:fixtures[k].label,playerGuide:guideFor(fixtures[k])}))})),mount:options=>mount(options.versionId+':'+options.academyId,options)};
+ return {id,name,versions:versions.map(([versionId,versionName])=>({id:versionId,name:versionName,themes:Object.keys(fixtures).filter(k=>k.startsWith(versionId+':')).map(k=>({academyId:k.split(':')[1],label:fixtures[k].label,playerGuide:guideFor(fixtures[k])}))})),resolveConfig,mount:options=>mount(options.versionId+':'+options.academyId,options)};
 }
 export const games=[
  makeGame('C23','循環置換',[['C23-1','列欄交錯'],['C23-2','部分鎖定/同符']]),
  makeGame('C25','空格滑圖',[['C25-1','精確位置'],['C25-2','固定障礙'],['C25-3','等價符號']]),
  makeGame('C59','面向骰路',[['C59-1','終點朝向'],['C59-2','底印門檻']])
 ];
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const templates=version.themes.map(t=>getFixture(versionId+':'+t.academyId));
+ const resolved=resolveExternalConfig({config,fallback:()=>getFixture(key),validate:f=>{
+  const shapes=x=>Object.fromEntries(Object.entries(x).map(([k,v])=>[['gates'].includes(k)?k:k,['gates'].includes(k)?{}:v]));assertFixtureShape(shapes(f),templates.map(shapes));
+ const n=f.rows*f.cols,idx=i=>Number.isInteger(i)&&i>=0&&i<n;
+ if(f.mode==='die'){if(!idx(f.start)||!idx(f.goal)||f.start===f.goal||f.walls.some(i=>!idx(i)||i===f.start||i===f.goal)||Object.keys(f.gates).some(i=>!idx(+i)||f.walls.includes(+i))||new Set(Object.values(f.initialFaces)).size!==6||!Object.values(f.initialFaces).includes(f.goalTop)||!Object.values(f.initialFaces).includes(f.goalNorth))throw Error('骰盤越界或面向不合法');}
+ else {if(f.initial.length!==n||f.target.length!==n||JSON.stringify([...f.initial].sort())!==JSON.stringify([...f.target].sort())||f.lockedRows.some(i=>!Number.isInteger(i)||i<0||i>=f.rows)||f.lockedCols.some(i=>!Number.isInteger(i)||i<0||i>=f.cols)||f.mode==='slide'&&(f.initial.filter(x=>x==='_').length!==1||f.target.filter(x=>x==='_').length!==1))throw Error('循環或空格盤不合法');}
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in templates[0])resolved.key=key;
+ if('gameId' in templates[0])resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guideFor(f));};

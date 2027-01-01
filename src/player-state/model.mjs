@@ -1,7 +1,7 @@
 import {ACTIVITY_TYPES, DIRECTIONS, stableId, locationRef} from '../shared/ab-contract.mjs';
 export {ACTIVITY_TYPES};
 /** AB-01B: isolated-capable, versioned on-device player state. No gameplay adapter is wired here. */
-export const SCHEMA_VERSION=1;
+export const SCHEMA_VERSION=2;
 export const QUOTA_MAX=100;
 export const QUOTA_MS=600000;
 export const AXES=['推理','感知','操控','構造','轉化','生命','精神','時序','協調','策略'];
@@ -9,6 +9,13 @@ export const MATERIAL_KEYS=['岩芯鋼','韌藤絲','隕晶砂','幻獸鱗','護
 // String form of OFFICIAL_CONTESTS[*].id (not display artId or old rotation index).
 export const CONTEST_KEYS=Array.from({length:13},(_,i)=>String(i));
 export const RESOURCE_KEYS=['gold',...MATERIAL_KEYS];
+// Gold is integral; materials use exact quarters (e.g. 5 × 0.75 = 3.75).
+// Balances stay in player-facing units, not hidden multiplied display values.
+export const resourceUnitScale=k=>k==='gold'?1:4;
+export function validResourceAmount(key,value){
+ return RESOURCE_KEYS.includes(key)&&Number.isFinite(value)&&value>=0&&Number.isSafeInteger(value*resourceUnitScale(key));
+}
+
 export const copy=x=>structuredClone(x);
 export function invariant(ok,message){if(!ok)throw new Error(message)}
 export const integer=(x,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
@@ -54,7 +61,7 @@ export function validateState(s){
  invariant(plain(s.skills)&&Object.values(s.skills).every(v=>integer(v,1,4)),'invalid skill rank');
  invariant(plain(s.fragments)&&Object.values(s.fragments).every(v=>integer(v,0,4)),'invalid fragment count');
  invariant(Array.isArray(s.items)&&s.items.every(id)&&new Set(s.items).size===s.items.length,'invalid items');
- invariant(sameKeys(s.resources,RESOURCE_KEYS)&&Object.values(s.resources).every(v=>integer(v)),'invalid resources');
+ invariant(sameKeys(s.resources,RESOURCE_KEYS)&&RESOURCE_KEYS.every(k=>validResourceAmount(k,s.resources[k])),'invalid resources');
  invariant(sameKeys(s.production,['rates','remainder'])&&sameKeys(s.production.rates,RESOURCE_KEYS)&&Object.values(s.production.rates).every(v=>integer(v))&&sameKeys(s.production.remainder,RESOURCE_KEYS)&&Object.values(s.production.remainder).every(v=>integer(v,0,3599999)),'invalid production');
  invariant(sameKeys(s.gear,['inventory','equipped'])&&plain(s.gear.inventory)&&sameKeys(s.gear.equipped,['weapon','armor','accessory'])&&Object.values(s.gear.equipped).every(v=>v===null||(id(v)&&Object.hasOwn(s.gear.inventory,v))),'invalid gear references');
  invariant(sameKeys(s.appearance,['residences','outfits','residenceId','outfitId'])&&['residences','outfits'].every(k=>Array.isArray(s.appearance[k])&&s.appearance[k].every(id)&&new Set(s.appearance[k]).size===s.appearance[k].length)&&s.appearance.residences.includes(s.appearance.residenceId)&&s.appearance.outfits.includes(s.appearance.outfitId),'invalid appearance');
@@ -65,7 +72,7 @@ export function validateState(s){
  invariant((sameKeys(s.time,['wallMs','day','lastResetDay','covered','dayLedger','sleepNotice','anomaly'])||sameKeys(s.time,['wallMs','day','lastResetDay','covered','dayLedger','sleepNotice','anomaly','untrusted']))&&integer(s.time.wallMs)&&integer(s.time.day)&&integer(s.time.lastResetDay)&&s.time.day<=s.time.lastResetDay,'invalid time cursor');
  invariant(s.time.sleepNotice===null||(sameKeys(s.time.sleepNotice,['from','to'])&&integer(s.time.sleepNotice.from)&&integer(s.time.sleepNotice.to)&&s.time.sleepNotice.to-s.time.sleepNotice.from>=259200000),'invalid sleep notice');
  invariant(s.time.anomaly===null||(sameKeys(s.time.anomaly,['from','to','reason'])&&integer(s.time.anomaly.from)&&integer(s.time.anomaly.to)&&['backward','clock-drift'].includes(s.time.anomaly.reason)),'invalid clock anomaly');
- // Earlier v1 snapshots remain readable; advanceTime initializes the optional quarantine on next write.
+ // Earlier v1 snapshots are migrated; advanceTime initializes the optional quarantine on next write.
  for(const list of [s.time.covered,s.time.dayLedger,...(Object.hasOwn(s.time,'untrusted')?[s.time.untrusted]:[])]){
   invariant(Array.isArray(list)&&list.every((r,i)=>Array.isArray(r)&&r.length===2&&integer(r[0])&&integer(r[1])&&r[0]<r[1]&&(!i||list[i-1][1]<r[0])),'invalid elapsed interval ledger');
  }
@@ -85,12 +92,24 @@ export function migrateState(raw){
  // Explicit synthetic predecessor contract for migration testing, not an import of any legacy workshop.
  // v0 lacked elapsed coverage/day ledger and activity-ID history; preserve all existing fields,
  // resume from its committed time anchor, and conservatively mark the old processed day range.
- if(raw.version===0){
+ if(raw.version===0||raw.version===1){
   const migrated=copy(raw);migrated.version=SCHEMA_VERSION;
   if(!Object.hasOwn(migrated,'activityIds'))migrated.activityIds=migrated.activity?{[migrated.activity.id]:true}:{};
   if(plain(migrated.time)){
    migrated.time.covered??=[];
    migrated.time.dayLedger??=[[migrated.time.day,migrated.time.lastResetDay+1]];
+  }
+  // v0/v1 accrued whole-resource balances plus a fractional numerator
+  // (denominator 3,600,000). Convert the numerator to quarter units,
+  // releasing any already accrued quarters without losing the remainder.
+  invariant(sameKeys(migrated.resources,RESOURCE_KEYS)&&sameKeys(migrated.production?.remainder,RESOURCE_KEYS)&&RESOURCE_KEYS.every(k=>integer(migrated.resources[k])&&integer(migrated.production.remainder[k],0,3599999)),'invalid legacy resource balance');
+  for(const key of RESOURCE_KEYS){
+   const scale=BigInt(resourceUnitScale(key));
+   const n=BigInt(migrated.production.remainder[key])*scale;
+   const ticks=BigInt(migrated.resources[key])*scale+n/3600000n;
+   invariant(ticks<=BigInt(Number.MAX_SAFE_INTEGER),'legacy resource precision overflow');
+   migrated.resources[key]=Number(ticks)/Number(scale);
+   migrated.production.remainder[key]=Number(n%3600000n);
   }
   return validateState(migrated);
  }

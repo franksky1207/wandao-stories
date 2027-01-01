@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /** 第3批A線：C06翻牌配對、C10踩地雷、C13數織。
  * 玩家端只有正式規則、可見狀態與判定，M11獨立離線。
  */
@@ -238,8 +239,8 @@ const flagSvg=w=>'<svg viewBox="0 0 42 42" aria-hidden="true"><path d="M11 34V6M
 const boomSvg=w=>'<svg viewBox="0 0 42 42" aria-hidden="true"><path d="M20 3l6 10 11-4-3 12 6 8-13 1-6 10-6-10-13-2 8-9-2-10 9 4z" fill="#eac485" stroke="#fcf0c3" stroke-width="2"/><text x="21" y="27" text-anchor="middle" font-size="19" fill="#744734" font-weight="900">'+w+'</text></svg>';
 const htmlEl=(tag,cls,text='')=>{const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e;};
 const addLegend=(el,items)=>{el.replaceChildren(...items.map(txt=>htmlEl('span','',txt)));};
-function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=getFixture(versionId+':'+academyId);if(f.gameId!==gameId)throw Error('題材不符玩法');
+function mountGame(gameId,{container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{},config}){
+ const f=resolveConfig({versionId,academyId,config});if(f.gameId!==gameId)throw Error('題材不符玩法');
  const matching=gameId==='C06',mine=gameId==='C10',el=htmlEl('section','b3a');el.tabIndex=0;
  const [deep,boardColor,metal,gold]=palettes[f.look];for(const [k,v]of Object.entries({deep,floor:boardColor,metal,gold}))el.style.setProperty('--'+k,v);
  el.innerHTML=`<style>${css}</style><header class="b3a-head"><span>${f.label}</span><span class="b3a-count" data-stat="progress"></span></header><div class="b3a-body"><section class="b3a-play"><div class="b3a-mode b3a-actions"></div><div class="b3a-zone-slot"></div><div class="b3a-board-slot"></div></section><section class="b3a-panel"><p class="b3a-phase" data-stat="phase"></p><p class="b3a-status" role="status" aria-live="polite"></p><div class="b3a-legend"></div><div class="b3a-actions"><button type="button" class="b3a-control primary" data-action="start" hidden>蓋牌開始</button><button type="button" class="b3a-control primary" data-action="continue" hidden>蓋回繼續</button><button type="button" class="b3a-control" data-action="reset">免費重試</button><button type="button" class="b3a-control" data-action="pause">暫停</button><button type="button" class="b3a-control" data-action="resume" hidden>繼續</button></div></section></div>`;
@@ -362,4 +363,28 @@ const defs=[
  ['C10','踩地雷',[['C10-1','經典八鄰',['34','30']],['C10-2','明示四鄰/權重',['03','30']]]],
  ['C13','數織',[['C13-1','單色連續段',['07','35']],['C13-2','雙色間隔',['10','33']],['C13-3','部分線索與固定錨點',['30','33']]]]
 ];
-export const games=defs.map(([id,name,vs])=>({id,name,versions:vs.map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:playerGuide(f)};})})),mount:o=>mountGame(id,o)}));
+export const games=defs.map(([id,name,vs])=>({id,name,versions:vs.map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:playerGuide(f)};})})),resolveConfig,mount:o=>mountGame(id,o)}));
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const templates=version.themes.map(t=>getFixture(versionId+':'+t.academyId));
+ const resolved=resolveExternalConfig({config,fallback:()=>getFixture(key),validate:f=>{
+  const shapes=x=>Object.fromEntries(Object.entries(x).map(([k,v])=>[['hazards', 'anchors'].includes(k)?k:k,['hazards', 'anchors'].includes(k)?{}:v]));assertFixtureShape(shapes(f),templates.map(shapes));
+ const n=f.rows*f.cols,idx=i=>Number.isInteger(i)&&i>=0&&i<n;
+ if(versionId.startsWith('C10-')){if(![4,8].includes(f.adjacency)||!Object.keys(f.hazards).length||Object.entries(f.hazards).some(([i,v])=>!idx(+i)||![1,2].includes(v)||!f.weighted&&v!==1)||f.opening.some(i=>!idx(i)||f.hazards[i]))throw Error('危險格或開盤位置不合法');}
+ else if(versionId.startsWith('C13-')){if(f.rowClues.length!==f.rows||f.colClues.length!==f.cols||Object.entries(f.anchors).some(([i,v])=>!idx(+i)||!Number.isInteger(v)||v<0||v>f.colours.length)||[...f.rowClues,...f.colClues].some(line=>line!==null&&line.some(c=>!Number.isInteger(c[0])||c[0]<1||c[0]>f.colours.length||!Number.isInteger(c[1])||c[1]<1)))throw Error('紙圖線索不合法');}
+ else if(f.cards.length!==n||!Number.isInteger(f.limit)||f.limit<1)throw Error('配對卡數或上限不合法');
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in templates[0])resolved.key=key;
+ if('gameId' in templates[0])resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(playerGuide(f));};

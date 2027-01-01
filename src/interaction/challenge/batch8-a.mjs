@@ -1,5 +1,6 @@
 /** C29 生長調度：有限父子分枝、舊快照同步接力及雙樣品相依週期。 */
 import {createSession} from '../shared/session.mjs';
+import {resolveLateVersion} from './external-config-late.mjs';
 const clone=structuredClone;
 const point=(x,y)=>[x,y];
 const branch=(label,look,w,h,root,fork,targets,walls,protectedCells,dirs,supply,reserve)=>({label,look,w,h,root,fork,targets,walls,protectedCells,dirs,supply,reserve});
@@ -14,7 +15,8 @@ const fixtures={
 'C29-3:21':cycle('破壺城・雙胎晶相','amber',['原胎','晶芽','成膜','定質'],{A:0,B:2},{A:3,B:1},5,1,2,{A:{1:{eq:3},2:{min:1}},B:{2:{min:1}}})
 };
 export const listFixtures=()=>Object.keys(fixtures);
-export function getFixture(key){if(!fixtures[key])throw Error('未知題材');return clone({...fixtures[key],key,mode:Number(key.split('-')[1][0])});}
+export function resolveConfig({versionId,academyId,config}){return resolveLateVersion({versionId,academyId,config,fixtures:fixtures});}
+export function getFixture(key,config){if(config!==undefined){const data=resolveConfig({versionId:key.split(':')[0],academyId:key.split(':')[1],config});return {...data,key,mode:Number(key.split('-')[1][0])};}if(!fixtures[key])throw Error('未知題材');return clone({...fixtures[key],key,mode:Number(key.split('-')[1][0])});}
 const keyOf=p=>p.join(','),xy=k=>k.split(',').map(Number),dirNames={right:'右',left:'左',up:'上',down:'下'},dirs={right:[1,0],left:[-1,0],up:[0,-1],down:[0,1]},add=(a,b)=>[a[0]+b[0],a[1]+b[1]],within=(f,p)=>p[0]>=0&&p[0]<f.w&&p[1]>=0&&p[1]<f.h;
 const position=k=>'第'+(xy(k)[1]+1)+'列第'+(xy(k)[0]+1)+'格';
 const exists=(a,k)=>a.some(p=>keyOf(p)===k),event=(s,accepted,text)=>({...s,last:{accepted,text}});
@@ -130,8 +132,8 @@ function stateHtml(f,s){
  if(f.mode===2){const r=waveStatus(f,s),next=waveCandidates(f,s),danger=next.filter(k=>exists(f.protectedCells,k));return '<p data-wave-preview style="border:1px dashed #c8e6af;padding:5px;border-radius:5px">本波將新增 '+next.length+' 格（＋）・需 '+next.length+' 份供料；'+(danger.length?'! 若執行會侵入 '+danger.length+' 個保護格':'無保護格衝突')+(next.length>s.supply?'；供料不足，整波拒絕':'')+'</p>'+good('接點 '+r.targets.filter(Boolean).length+'/'+f.targets.length,r.targets.every(Boolean))+good('供料 '+s.supply+'／至少留 '+f.reserve,r.reserve)+good('保護用途格未被長入',r.protect)+'<p>本波餵料 '+s.feed.length+'/'+f.feedLimit+'（綠框）｜隔離 '+s.isolate.length+'/'+f.isoLimit+'（藍虛框）</p><p>已執行 '+s.steps+' 波｜已生長 '+s.grown.length+' 格</p>';}
  const r=cycleStatus(f,s);return good('樣品A '+f.stages[s.stages.A]+'／要 '+f.stages[f.goal.A],r.A)+good('樣品B '+f.stages[s.stages.B]+'／要 '+f.stages[f.goal.B],r.B)+good('養料 '+s.supply+'／至少留 '+f.reserve,r.reserve)+'<p>回退劑剩 '+s.rolls+'/'+f.rolls+'｜兩樣品當前階段共同約束下一步。</p>';
 }
-function mountGame({container,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
- const f=getFixture(versionId+':'+academyId),el=document.createElement('section');el.className='b8a'+(f.mode===3?' b8a-cycle':f.mode===2?' b8a-wave':'');
+function mountGame({container,config,versionId,academyId,playSound=()=>{},onResult=()=>{},onReset=()=>{}}){
+ const f=getFixture(versionId+':'+academyId,config),el=document.createElement('section');el.className='b8a'+(f.mode===3?' b8a-cycle':f.mode===2?' b8a-wave':'');
  el.innerHTML='<style>'+css+'</style><header><strong>'+f.label+'</strong><span>有限培育</span></header><div class="b8a-layout"><div class="'+(f.mode===3?'b8a-phase':'b8a-grid')+'"></div><div class="b8a-panel"><div class="b8a-state"></div><p class="b8a-status" role="status" aria-live="polite"></p><div class="b8a-buttons">'+(f.mode===2?btn('wave','執行本波','','class="primary"')+btn('clear','清除選擇'):'')+btn('submit','送驗','','class="primary"')+'</div><p class="b8a-note">'+(f.mode===1?'點根或已有枝條，再點可續生的空格；金色接點必須到達，障礙及保護格不可占。':f.mode===2?'點已生長格標記餵料、點空格標記暫時隔離。隔離只作用本波；同步生長後清除選擇。紅褐保護格不能生長。':'先查看兩個樣品的相依條件；回退用有限劑且不返還養料。')+'</p><div class="b8a-buttons">'+btn('reset','免費重試')+btn('pause','暫停')+btn('resume','繼續','','hidden')+'</div></div></div>';
  container.append(el);const board=el.querySelector(f.mode===3?'.b8a-phase':'.b8a-grid'),status=el.querySelector('.b8a-status');if(f.mode!==3)board.style.gridTemplateColumns='repeat('+f.w+',minmax(0,1fr))';let announced=false;
  function render(s){if(s.status==='idle')return;const done=s.status==='complete',blocked=done||s.paused;
@@ -155,3 +157,5 @@ function guide(f){
  return {goal:'安排兩個互相支援的樣品階段，使A到 '+f.stages[f.goal.A]+'、B到 '+f.stages[f.goal.B]+'，至少保留 '+f.reserve+' 份養料。',controls:'各樣品卡公開下一階段相依條件。按促進下一階消耗一份養料；按回退一階消耗一份回退劑，階段即時改變。達成再送驗。',success:'A及B均處於指定階段用途，養料保留量符合。',failure:'相依未成、材料不足或到階段邊界均拒絕；送驗條件未成可免費重試。',rules:['每次促進只前進一階，若該段要求另一樣品處於某階段，必須實際成立。沒有等待或自動生長。','回退只退一階，耗有限回退劑，不返還養料；兩樣品後續相依會立即改變。','目標是最後各樣品保有其不同用途，不以累積生長次數取代狀態。'],demo:['例（非本關）：若乙由二階到三階需要甲在三階，先使甲三階，再讓乙進階，之後可用回退劑讓甲回二階保存另一用途。'],hint:'先看彼此哪一段需要另一個樣品支援；達成某個中間階段後再考慮回退，不能只盯著最終階段。'};
 }
 export const games=[{id:'C29',name:'生長調度',versions:[['C29-1','分枝生長',['12','21']],['C29-2','相鄰接力',['12','11']],['C29-3','週期回退',['12','21']]].map(([id,name,aa])=>({id,name,themes:aa.map(academyId=>{const f=getFixture(id+':'+academyId);return {academyId,label:f.label,playerGuide:guide(f)};})})),mount:mountGame}];
+
+for(const descriptor of games){descriptor.resolveConfig=resolveConfig;descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+':'+academyId,f=getFixture(key,config);return guide(f);};}

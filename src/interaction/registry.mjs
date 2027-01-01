@@ -1,3 +1,4 @@
+import {clonePlainConfig} from './shared/external-config.mjs';
 // Executable descriptor registry: only actual mounted challenge modules belong here.
 // Formal authority is catalogue.json; no offline solver/witness imports.
 import {games as gridGames} from './challenge/batch1-grid.mjs';
@@ -24,7 +25,7 @@ function mergeDescriptors(descriptors){
   const owners=new Map([...prior.versions.map(v=>[v.id,prior]),...g.versions.map(v=>[v.id,g])]);
   byId.set(g.id,{...prior,versions:[...prior.versions,...g.versions].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})),mount:options=>{
    const owner=owners.get(options.versionId);if(!owner)throw Error('未實作具名版本 '+options.versionId);return owner.mount(options);
-  }});
+  },resolveConfig:options=>{const owner=owners.get(options.versionId);if(typeof owner?.resolveConfig!=='function')throw Error('版本尚無外部資料解析 '+options.versionId);return owner.resolveConfig(options);},resolveGuide:options=>owners.get(options.versionId)?.resolveGuide?.(options)});
  }
  return [...byId.values()];
 }
@@ -124,4 +125,21 @@ export function publicCatalogue(roster){
     versions:r.versions.map(v=>{const d=g?.versions.find(x=>x.id===v.id);return {id:v.id,name:v.name,applicableAcademies:v.applicableAcademies??r.applicableAcademies,status:d?'implemented-representative':'not-started',implementedAcademies:d?.themes.map(t=>t.academyId)??[]}})};
   }),implemented:verified
  };
+}
+
+// Formal data entry: roster legality, identity/revision, original resolver.
+// No absent/invalid config may silently substitute a representative board.
+export function resolveChallengeConfig({roster,versionId,academyId,config,configId,revision}={}){
+ const row=roster?.playgrounds?.find(r=>r.category==='challenge'&&r.versions?.some(v=>v.id===versionId));
+ const rv=row?.versions.find(v=>v.id===versionId),game=gameById.get(row?.id),version=game?.versions.find(v=>v.id===versionId);
+ if(!row||!rv||!version||!(rv.applicableAcademies??row.applicableAcademies).includes(academyId)||!/^C[0-9]{2}-[1-9][0-9]*$/.test(versionId))throw Error('不合法的正式挑戰版本或學院');
+ if(typeof configId!=='string'||!configId.trim()||configId.length>150||!Number.isSafeInteger(revision)||revision<1)throw Error('正式挑戰需要配置ID與版本');
+ if(typeof game.resolveConfig!=='function')throw Error('版本尚無外部資料載入能力 '+versionId);
+ const raw=clonePlainConfig(config),resolved=game.resolveConfig({versionId,academyId,config:clonePlainConfig(raw)});
+ if(!resolved||typeof resolved!=='object')throw Error('版本未回傳合法配置 '+versionId);
+ const theme=version.themes.find(t=>t.academyId===academyId);
+ const fallback=theme??version.themes.find(t=>t.academyId===raw.templateAcademyId)??version.themes[0];
+ const guide=raw.playerGuide??game.resolveGuide?.({versionId,academyId,config:clonePlainConfig(raw)})??resolved.playerGuide??guideFor(game,version,fallback);
+ if(!validGuide(guide)||!validHint(guide))throw Error('配置未提供公開H1~H5引導 '+versionId);
+ return {game,version,guide,academyId,config:raw,configId,revision,label:raw.label??theme?.label??version.name};
 }

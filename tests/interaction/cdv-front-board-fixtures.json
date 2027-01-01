@@ -1,0 +1,1083 @@
+[
+  {
+    "module": "batch4a-b",
+    "key": "C09-1:01",
+    "versionId": "C09-1",
+    "academyId": "01",
+    "config": {
+      "start": [
+        "B",
+        ".",
+        "W",
+        "W",
+        "W",
+        "W",
+        "W",
+        ".",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "W",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "W",
+        "B",
+        "W",
+        "B",
+        "B",
+        "B",
+        "B",
+        ".",
+        "W",
+        "B",
+        "B",
+        "W",
+        "W",
+        "B",
+        "B",
+        "B",
+        "W",
+        "B",
+        "B",
+        "W",
+        "W",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        ".",
+        "B",
+        ".",
+        "B",
+        "B",
+        "B",
+        ".",
+        "B",
+        "."
+      ],
+      "player": "W",
+      "label": "數學學院｜桌上決鬥的角落",
+      "context": "標準黑白棋短終盤，角與邊上的棋子往往比較穩。最後看真實棋子數，不比當下一手翻多少。",
+      "style": "math"
+    },
+    "actions": [
+      {
+        "type": "place",
+        "i": 7
+      },
+      {
+        "type": "place",
+        "i": 1
+      },
+      {
+        "type": "place",
+        "i": 63
+      },
+      {
+        "type": "place",
+        "i": 57
+      },
+      {
+        "type": "place",
+        "i": 61
+      }
+    ],
+    "change": "mirrored legal board; not floating cells"
+  },
+  {
+    "module": "batch4a-b",
+    "key": "C09-2:01",
+    "versionId": "C09-2",
+    "academyId": "01",
+    "config": {
+      "start": [
+        ".",
+        ".",
+        "B",
+        "W",
+        "W",
+        "B",
+        ".",
+        "B",
+        "W",
+        ".",
+        "B",
+        "B",
+        "W",
+        "W",
+        "B",
+        "B",
+        "W",
+        ".",
+        "B",
+        "B",
+        "W",
+        "B",
+        "B",
+        ".",
+        "W",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "W",
+        "W",
+        "B",
+        "B",
+        "B",
+        "W",
+        "B",
+        "B",
+        "W",
+        "W",
+        "W",
+        "B",
+        "B",
+        "W",
+        "W",
+        "W",
+        "W",
+        "W",
+        "W",
+        "W",
+        "B",
+        "W",
+        "W",
+        "W",
+        "B",
+        "W",
+        "W",
+        "W",
+        "W",
+        "W",
+        "W",
+        "B",
+        "B",
+        "B"
+      ],
+      "player": "B",
+      "label": "數學學院｜螃蟹守最後一角",
+      "context": "這次不是比當下一手翻幾枚：多翻可能讓對手立刻接上新位置。比較落點與後續可走的棋。",
+      "style": "math"
+    },
+    "actions": [
+      {
+        "type": "place",
+        "i": 6
+      },
+      {
+        "type": "place",
+        "i": 0
+      },
+      {
+        "type": "place",
+        "i": 23
+      }
+    ],
+    "change": "mirrored legal board; not floating cells"
+  },
+  {
+    "module": "batch4a-b",
+    "key": "C15-1:17",
+    "versionId": "C15-1",
+    "academyId": "17",
+    "config": {
+      "start": [
+        "O",
+        "X",
+        ".",
+        ".",
+        ".",
+        ".",
+        ".",
+        "O",
+        "O",
+        ".",
+        ".",
+        ".",
+        ".",
+        ".",
+        "O",
+        "X",
+        ".",
+        "X",
+        ".",
+        "O",
+        "X",
+        "X",
+        "O",
+        "O",
+        "O",
+        "X",
+        "X",
+        "O",
+        "O",
+        "O",
+        "X",
+        "X",
+        "O",
+        "X",
+        "X",
+        "X",
+        "O",
+        "X",
+        "O",
+        "X",
+        "X",
+        "O"
+      ],
+      "player": "X",
+      "label": "心靈學院｜念偶只想下棋",
+      "context": "念偶今天不演戲，只玩一局四子棋。對方已有馬上連四個的機會，先看哪一欄可以擋住。",
+      "style": "mind"
+    },
+    "actions": [
+      {
+        "type": "drop",
+        "col": 2
+      },
+      {
+        "type": "drop",
+        "col": 4
+      }
+    ],
+    "change": "mirrored legal board; not floating cells"
+  },
+  {
+    "module": "batch4a-b",
+    "key": "C15-2:17",
+    "versionId": "C15-2",
+    "academyId": "17",
+    "config": {
+      "start": [
+        ".",
+        ".",
+        "O",
+        ".",
+        ".",
+        ".",
+        "X",
+        ".",
+        "X",
+        "O",
+        ".",
+        "X",
+        ".",
+        "X",
+        "O",
+        "O",
+        "X",
+        "O",
+        "O",
+        "O",
+        "X",
+        "X",
+        "X",
+        "O",
+        "X",
+        "X",
+        "X",
+        "O",
+        "O",
+        "X",
+        "O",
+        "X",
+        "O",
+        "O",
+        "O",
+        "O",
+        "X",
+        "X",
+        "X",
+        "O",
+        "O",
+        "X"
+      ],
+      "player": "X",
+      "label": "心靈學院｜最後一盞誰要點",
+      "context": "兩條可能連線若能同時準備好，對手一手也許擋不完。選擇落子順序。",
+      "style": "mind"
+    },
+    "actions": [
+      {
+        "type": "drop",
+        "col": 3
+      },
+      {
+        "type": "drop",
+        "col": 4
+      }
+    ],
+    "change": "mirrored legal board; not floating cells"
+  },
+  {
+    "module": "batch4a-b",
+    "key": "C15-3:17",
+    "versionId": "C15-3",
+    "academyId": "17",
+    "config": {
+      "start": [
+        "O",
+        ".",
+        ".",
+        ".",
+        "O",
+        "O",
+        ".",
+        "X",
+        "X",
+        ".",
+        ".",
+        "X",
+        "O",
+        ".",
+        "X",
+        "X",
+        ".",
+        "O",
+        "O",
+        "X",
+        ".",
+        "X",
+        "O",
+        "X",
+        "X",
+        "O",
+        "X",
+        ".",
+        "O",
+        "X",
+        "X",
+        "O",
+        "O",
+        "X",
+        "X",
+        "O",
+        "X",
+        "O",
+        "O",
+        "X",
+        "O",
+        "O"
+      ],
+      "player": "X",
+      "label": "心靈學院｜海上四盞引路燈",
+      "context": "兩人玩港邊的雙色棋架。斜線高位要有棋堆墊住，先安排低位再思考斜線。",
+      "style": "mind"
+    },
+    "actions": [
+      {
+        "type": "drop",
+        "col": 6
+      },
+      {
+        "type": "drop",
+        "col": 3
+      },
+      {
+        "type": "drop",
+        "col": 3
+      }
+    ],
+    "change": "mirrored legal board; not floating cells"
+  },
+  {
+    "module": "batch4a-c",
+    "versionId": "C22-2",
+    "academyId": "09",
+    "key": "C22-2:09",
+    "config": {
+      "mode": "prefix",
+      "prefix": "consume",
+      "label": "戲服櫃的兩層不能差太多",
+      "skin": "cloth",
+      "object": "衣件",
+      "lanes": [
+        "左櫃",
+        "右櫃"
+      ],
+      "capacity": [
+        6,
+        6
+      ],
+      "batches": [
+        3,
+        2,
+        2,
+        3,
+        2
+      ],
+      "consume": [
+        1,
+        1
+      ],
+      "maxDiff": 2,
+      "finalMin": [
+        1,
+        1
+      ],
+      "intro": "展示間每批戲服不能拆，放入後兩櫃各取出至多1件等候展示，每輪都要守住差距。"
+    },
+    "actions": [
+      {
+        "type": "batch",
+        "side": 0
+      },
+      {
+        "type": "batch",
+        "side": 1
+      },
+      {
+        "type": "batch",
+        "side": 0
+      },
+      {
+        "type": "batch",
+        "side": 1
+      },
+      {
+        "type": "batch",
+        "side": 0
+      }
+    ],
+    "change": {
+      "field": "batches",
+      "old": [
+        2,
+        2,
+        3,
+        3,
+        2
+      ],
+      "val": [
+        3,
+        2,
+        2,
+        3,
+        2
+      ]
+    },
+    "guide": {
+      "goal": "5輪都守住兩櫃差距，每輪取出展品後差距不得大於2，最後兩櫃各至少1件。",
+      "controls": "每輪有一批不可拆的衣件，選左櫃或右櫃投入；兩櫃隨後各取至多1件。",
+      "success": "每一輪投入不溢出，各輪取出後差距≤2，最後兩櫃各至少1。",
+      "failure": "任何一輪超容量或差距超過2即未通過，不能等下一輪補平；免費原盤重試。",
+      "rules": [
+        "展示間每批戲服不能拆，放入後兩櫃各取出至多1件等候展示，每輪都要守住差距。",
+        "兩櫃容量各6；若該櫃只有0件，就取0件，不會出現負庫存。"
+      ],
+      "demo": "例如左3、右1，兩櫃各取1後是左2、右0，差2符合上限。",
+      "hint": "別只想把最後總件數分一半；先算這一批進哪邊，取出後兩櫃會各剩多少，再看後續大批是否有空位。"
+    }
+  },
+  {
+    "module": "batch4a-c",
+    "versionId": "C22-4",
+    "academyId": "16",
+    "key": "C22-4:16",
+    "config": {
+      "mode": "demand",
+      "label": "水鳥到底要哪張椅子",
+      "skin": "bird",
+      "object": "座位",
+      "intro": "魚骨桶與遮陰只能各放一處。水鳥依公開路線走往第一個相容且有空位的座，沒有合適座就自由離開，不操控命運。",
+      "services": [
+        {
+          "id": "fish",
+          "name": "魚骨桶",
+          "icon": "魚"
+        },
+        {
+          "id": "shade",
+          "name": "遮陰",
+          "icon": "傘"
+        }
+      ],
+      "slots": [
+        {
+          "name": "河岸近座",
+          "capacity": 2
+        },
+        {
+          "name": "中島長座",
+          "capacity": 2
+        },
+        {
+          "name": "橋邊小座",
+          "capacity": 1
+        }
+      ],
+      "priority": "route",
+      "visitors": [
+        {
+          "id": "乙",
+          "needs": [
+            "fish"
+          ],
+          "route": [
+            1,
+            0,
+            2
+          ],
+          "required": true
+        },
+        {
+          "id": "甲",
+          "needs": [
+            "fish",
+            "shade"
+          ],
+          "route": [
+            0,
+            1,
+            2
+          ],
+          "required": false
+        },
+        {
+          "id": "丙",
+          "needs": [
+            "fish"
+          ],
+          "route": [
+            2,
+            1,
+            0
+          ],
+          "required": true
+        },
+        {
+          "id": "丁",
+          "needs": [
+            "shade"
+          ],
+          "route": [
+            0,
+            2,
+            1
+          ],
+          "required": true
+        }
+      ]
+    },
+    "actions": [
+      {
+        "type": "place",
+        "slot": 0,
+        "service": "shade"
+      },
+      {
+        "type": "place",
+        "slot": 1,
+        "service": "fish"
+      },
+      {
+        "type": "start"
+      },
+      {
+        "type": "visit"
+      },
+      {
+        "type": "visit"
+      },
+      {
+        "type": "visit"
+      },
+      {
+        "type": "visit"
+      }
+    ],
+    "change": {
+      "field": "visitors",
+      "old": [
+        {
+          "id": "甲",
+          "needs": [
+            "fish",
+            "shade"
+          ],
+          "route": [
+            0,
+            1,
+            2
+          ],
+          "required": false
+        },
+        {
+          "id": "乙",
+          "needs": [
+            "fish"
+          ],
+          "route": [
+            1,
+            0,
+            2
+          ],
+          "required": true
+        },
+        {
+          "id": "丙",
+          "needs": [
+            "fish"
+          ],
+          "route": [
+            2,
+            1,
+            0
+          ],
+          "required": true
+        },
+        {
+          "id": "丁",
+          "needs": [
+            "shade"
+          ],
+          "route": [
+            0,
+            2,
+            1
+          ],
+          "required": true
+        }
+      ],
+      "val": [
+        {
+          "id": "乙",
+          "needs": [
+            "fish"
+          ],
+          "route": [
+            1,
+            0,
+            2
+          ],
+          "required": true
+        },
+        {
+          "id": "甲",
+          "needs": [
+            "fish",
+            "shade"
+          ],
+          "route": [
+            0,
+            1,
+            2
+          ],
+          "required": false
+        },
+        {
+          "id": "丙",
+          "needs": [
+            "fish"
+          ],
+          "route": [
+            2,
+            1,
+            0
+          ],
+          "required": true
+        },
+        {
+          "id": "丁",
+          "needs": [
+            "shade"
+          ],
+          "route": [
+            0,
+            2,
+            1
+          ],
+          "required": true
+        }
+      ]
+    },
+    "guide": {
+      "goal": "把有限服務展件放到可用位置，讓標有「必要」的訪客按公開偏好找到相容空位。",
+      "controls": "每個座／台點一種展件或撤下。同一件只可放一處。按「開始接待」後依次看每位實際怎麼選，不直接安排訪客。",
+      "success": "標有「必要」的訪客都找到符合需求的空位；其他訪客可以自由離去。",
+      "failure": "接待開始後不能再搬動展件；若標有「必要」的訪客未找到符合需求的空位，保留實際分派並免費原盤重試。",
+      "rules": [
+        "魚骨桶與遮陰只能各放一處。水鳥依公開路線走往第一個相容且有空位的座，沒有合適座就自由離開，不操控命運。",
+        "每位按公開路線先後，遇到可用相容座就使用。",
+        "訪客依公開牌序到場，一位占一席。"
+      ],
+      "demo": "若先來的訪客可用魚座或遮陰、後來兩位只能用魚座，先想怎麼保留必要魚位。",
+      "hint": "先留意只能接受一種類型的必要訪客與各座容量。能接受多種的先來者可能占掉較稀缺的座位；調整展品與路線相容性，而不是控制訪客。"
+    }
+  },
+  {
+    "module": "batch4b-a",
+    "versionId": "C53-1",
+    "academyId": "31",
+    "key": "C53-1:31",
+    "config": {
+      "label": "千流城・集貨契約",
+      "items": {
+        "w": "木材",
+        "c": "銅件",
+        "t": "布卷"
+      },
+      "cash": 7,
+      "bag": {},
+      "goal": {
+        "w": 1,
+        "c": 1,
+        "t": 1
+      },
+      "minCash": 0,
+      "offers": [
+        {
+          "id": "A",
+          "name": "河岸木攤",
+          "give": {
+            "w": 2
+          },
+          "take": {},
+          "prices": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "B",
+          "name": "西街木攤",
+          "give": {
+            "w": 1
+          },
+          "take": {},
+          "prices": [
+            3
+          ]
+        },
+        {
+          "id": "C",
+          "name": "銅匠",
+          "give": {
+            "c": 1
+          },
+          "take": {
+            "w": 1
+          },
+          "prices": []
+        },
+        {
+          "id": "D",
+          "name": "布商",
+          "give": {
+            "t": 1
+          },
+          "take": {},
+          "prices": [
+            2
+          ]
+        }
+      ],
+      "key": "C53-1:31",
+      "gameId": "C53"
+    },
+    "actions": [
+      {
+        "type": "trade",
+        "id": "A"
+      },
+      {
+        "type": "trade",
+        "id": "B"
+      },
+      {
+        "type": "trade",
+        "id": "C"
+      },
+      {
+        "type": "trade",
+        "id": "D"
+      }
+    ],
+    "change": {
+      "field": "cash",
+      "old": 8,
+      "val": 7
+    },
+    "guide": {
+      "goal": "透過有限交易，湊齊 木材×1、銅件×1、布卷×1。",
+      "controls": "看每家交出／取得的物件與現價，點「成交」立即交換；行囊和商家存量即時更新。",
+      "success": "你的行囊所有指定物件均達所需數量即通關。",
+      "failure": "不足、售完會拒絕而不扣任何物件或籌碼；若已無任何可成交的交易且目標未達，這局未通過，可免費重試。",
+      "rules": [
+        "每次購買一件，該攤後續價格依已成交件數升階；其他攤不連動。",
+        "取得物件必須由商家實際庫存扣除；交出的物件進入商家庫存。",
+        "成交不可撤銷，沒有時間限制；目標也要求保留指定物件。"
+      ],
+      "demo": [
+        "例（不是本關行情）：某攤首件3、次件5籌碼，買第一件後次價成為5；另一攤價格不受影響。"
+      ],
+      "hint": "把必要保留的物件與交易成本一起計算；比較不同攤位的總成本，而不是只看第一筆便宜不便宜。"
+    }
+  },
+  {
+    "module": "batch4b-b",
+    "versionId": "C56-1",
+    "academyId": "01",
+    "key": "C56-1:01",
+    "config": {
+      "counts": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "names": [
+        "A",
+        "B",
+        "C",
+        "收集槽"
+      ],
+      "slot": 3,
+      "allowed": [
+        0,
+        1,
+        2
+      ],
+      "goal": 2,
+      "budget": 2,
+      "capture": false,
+      "label": "數學學院｜環槽收珠",
+      "context": "每手拿起一坑全部籌珠，沿固定方向每坑撒一顆。限2手收2珠。",
+      "style": "math"
+    },
+    "actions": [
+      {
+        "type": "pit",
+        "i": 1
+      },
+      {
+        "type": "pit",
+        "i": 2
+      }
+    ],
+    "change": {
+      "field": "counts",
+      "old": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "val": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "guide": {
+      "goal": "限 2 手合法播種，使收集槽至少有 2 顆珠。",
+      "controls": "點一個有珠的己方普通坑，一次拿起它的全部珠子，從下一坑開始沿公開箭頭每坑撒一顆，直到撒完。收集槽也能撒入，但不能再從槽拿走。",
+      "success": "在 2 手內，槽內至少 2 珠。",
+      "failure": "空坑、收集槽不能取珠，不耗手。用完合法手數或無可取坑仍未達標就失敗，可免費重試。",
+      "rules": [
+        "每手拿起一坑全部籌珠，沿固定方向每坑撒一顆。限2手收2珠。",
+        "每次播種，不管取幾枚都是1手；珠子永遠逐顆進下一坑，到環尾會接回環首。收集槽不能拿起。沒有末珠進槽的額外回合。",
+        "本盤總珠數固定：所有坑及槽的珠數加總，始終不變。"
+      ],
+      "demo": "例：A有2珠，你點A後，A變0、B和下一坑各加1。最後一珠落在哪裡，會影響下一手可取的坑。",
+      "hint": "選坑前先把這坑有幾珠代入箭頭順序，看看會經過哪個坑或槽，以及下一手哪裡還有可拿的珠。"
+    }
+  },
+  {
+    "module": "batch4b-b",
+    "versionId": "C56-2",
+    "academyId": "01",
+    "key": "C56-2:01",
+    "config": {
+      "counts": [
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        1
+      ],
+      "names": [
+        "A",
+        "B",
+        "C",
+        "收集槽",
+        "D",
+        "E",
+        "F"
+      ],
+      "slot": 3,
+      "allowed": [
+        0,
+        1,
+        2
+      ],
+      "goal": 5,
+      "budget": 3,
+      "capture": true,
+      "pairs": {
+        "0": 6,
+        "1": 5,
+        "2": 4
+      },
+      "label": "數學學院｜空坑取籌",
+      "context": "單人有限播種盤，另一側的籌珠固定，並沒有對手回合。末珠落進空己坑時，捕取相對坑的籌。",
+      "style": "math"
+    },
+    "actions": [
+      {
+        "type": "pit",
+        "i": 1
+      },
+      {
+        "type": "pit",
+        "i": 0
+      },
+      {
+        "type": "pit",
+        "i": 2
+      }
+    ],
+    "change": {
+      "field": "counts",
+      "old": [
+        1,
+        2,
+        1,
+        0,
+        2,
+        2,
+        1
+      ],
+      "val": [
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    "guide": {
+      "goal": "限 3 手合法播種，使收集槽至少有 5 顆珠。還必須實際發生捕籌。",
+      "controls": "點一個有珠的己方普通坑，一次拿起它的全部珠子，從下一坑開始沿公開箭頭每坑撒一顆，直到撒完。最後一顆落下前，該己方坑正好空著、對面對應坑有珠，就把這顆及對面珠一起收進槽。",
+      "success": "在 3 手內，槽內至少 5 珠又曾捕取籌珠。",
+      "failure": "空坑、收集槽、對面坑不能取珠，不耗手。用完合法手數或無可取坑仍未達標就失敗，可免費重試。",
+      "rules": [
+        "單人有限播種盤，另一側的籌珠固定，並沒有對手回合。末珠落進空己坑時，捕取相對坑的籌。",
+        "每次播種，不管取幾枚都是1手；珠子永遠逐顆進下一坑，到環尾會接回環首。收集槽不能拿起。對面坑也接收播種，但只由你操作己坑，沒有對面回合。",
+        "本盤總珠數固定：所有坑及槽的珠數加總，始終不變。捕籌條件是最後一顆落下前該己坑正好空著、對面有珠；末珠與對面所有珠進己槽，兩坑清空。末珠落對面或槽、不空的己坑，不捕取。"
+      ],
+      "demo": "例：A有2珠，你點A後，A變0、B和下一坑各加1。如果最後一珠恰落進空的己坑、對面有2珠，就會一起收3珠進槽。",
+      "hint": "留意自己的空坑及它對面目前有幾珠，再看從不同有珠坑撒完時最後一珠到哪。捕籌不是單看槽內已有多少。"
+    }
+  },
+  {
+    "module": "batch4b-b",
+    "key": "C63-1:01",
+    "versionId": "C63-1",
+    "academyId": "01",
+    "config": {
+      "piles": [
+        8
+      ],
+      "max": 2,
+      "label": "數學學院｜八珠奪尾",
+      "context": "八枚籌珠，兩人輪流只能取1或2，最後拿走珠子的人勝。",
+      "style": "math"
+    },
+    "actions": [
+      {
+        "type": "select",
+        "pile": 0
+      },
+      {
+        "type": "take",
+        "amount": 2
+      },
+      {
+        "type": "select",
+        "pile": 0
+      },
+      {
+        "type": "take",
+        "amount": 2
+      },
+      {
+        "type": "select",
+        "pile": 0
+      },
+      {
+        "type": "take",
+        "amount": 2
+      }
+    ],
+    "change": "different legal heap sizes and strategy"
+  },
+  {
+    "module": "batch4b-b",
+    "key": "C63-2:01",
+    "versionId": "C63-2",
+    "academyId": "01",
+    "config": {
+      "piles": [
+        2,
+        2,
+        3,
+        1
+      ],
+      "max": null,
+      "label": "數學學院｜四堆籌珠",
+      "context": "四堆珠，每次只選一堆，可拿掉該堆任意正數。不可同時動別堆。",
+      "style": "math"
+    },
+    "actions": [
+      {
+        "type": "select",
+        "pile": 0
+      },
+      {
+        "type": "take",
+        "amount": 2
+      },
+      {
+        "type": "select",
+        "pile": 2
+      },
+      {
+        "type": "take",
+        "amount": 3
+      },
+      {
+        "type": "select",
+        "pile": 3
+      },
+      {
+        "type": "take",
+        "amount": 1
+      }
+    ],
+    "change": "different legal heap sizes and strategy"
+  }
+]

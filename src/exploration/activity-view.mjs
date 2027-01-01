@@ -1,6 +1,7 @@
 /* Exploration-only presentation. All outcomes and persistent mutations belong to the shared controller. */
 import {createStudyWorkshop} from '../study/workshop.mjs';
 import {OFFICIAL_CONTESTS,PLACE_LABELS} from '../contest/authority.mjs';
+import {contestEligibility} from '../contest/live-authority.mjs';
 import {normalizeContestIndex,makeAppearance,CUES} from '../contest/presentation.mjs';
 import {ContestScene} from '../contest/scene.mjs';
 import {chooseRacePlan} from '../contest/race.mjs';
@@ -13,6 +14,8 @@ import {BattlePresentation} from '../battle/presentation/renderer.mjs';
 import {profiles as presentationProfiles} from '../battle/presentation/fixtures.mjs';
 import {createPresentationBridge} from '../battle/runtime/presentation-bridge.mjs';
 import {FIXTURE_TASKS} from './fixtures.mjs';
+import {CDV_TASKS} from '../tasks/sample.mjs';
+import {mountLevel} from '../story/level-adapter.mjs';
 
 const mk=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const names={'task-quiz':'問答','task-challenge':'挑戰','task-narrative':'劇情',study:'學院研習',contest:'校內競賽','task-battle':'任務戰鬥','off-campus':'校外戰鬥'};
@@ -45,7 +48,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const b=mk('button',primary?'primary-button':'secondary-button',label);b.type='button';
   b.addEventListener('click',()=>{if(disposed||busy)return;void run(fn);});target.append(b);return b;
  }
- async function run(fn){if(disposed||busy)return;busy=true;announce('');try{await fn();}catch(e){announce(e?.message??String(e));}finally{busy=false;}}
+ async function run(fn){if(disposed||busy)return;busy=true;announce('');try{await fn();}catch(e){const message=e?.message??String(e);announce(/contest unavailable or no locked outcome/.test(message)?'今日此項競賽已參加，請選擇其他競賽或等待每日重置。':message);}finally{busy=false;}}
  const back=()=>button('返回探索',exit,foot,false);
  function reset(){area.replaceChildren();foot.replaceChildren();announce('');}
  function start(params=ctx){return controller.start(type,params);}
@@ -61,7 +64,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const peers=taskBattlePeers.map(p=>{
    const progress=taskPoint(p);
    if(!progress)return null;
-   const label=FIXTURE_TASKS.find(t=>t.id===p.taskId)?.label??'其他調查';
+   const label=FIXTURE_TASKS.find(t=>t.id===p.taskId)?.label??CDV_TASKS.find(t=>t.id===p.taskId)?.title??'其他調查';
    return label+' '+progress.kills+'／'+progress.target;
   }).filter(Boolean);
   return text+(peers.length?'・同步：'+peers.join('、'):'');
@@ -78,6 +81,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   area.append(mk('h3','',title));
   const battle=v?.battleBatch?.snapshot;
   if(battle){const detail=mk('p','exploration-result-detail');if(type==='task-battle')currentBattleDetail(detail,battle,r?.activity?.payload);else detail.textContent=`戰鬥時間 ${fmt(battle.time)} 秒・擊倒 ${battle.counts?.killed??0} 名敵人・剩餘 HP ${fmt(battle.playerHp)}`;area.append(detail);}
+  if(r?.acquired?.length||r?.applied?.acquired?.length){const grants=r.acquired??r.applied.acquired;area.append(mk('p','exploration-result-detail','能力取得已正式結算（本次隔離存檔）：'+grants.map(g=>g.abilityId+' 階段 '+g.stage).join('、')));}
   if(r?.correct!=null||r?.result?.correct!=null){const q=r.result??r;area.append(mk('p','',`答對 ${q.correct}／${q.total??10} 題`));}
   if(v?.kind==='offcampus'||type==='offcampus'||type==='off-campus'){
    area.append(mk('p','',success?'本關成果已結算。':'本次挑戰未扣除校外突破次數。'));
@@ -98,7 +102,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const key=`${v.activity.id}:${s.index}:${Boolean(s.review)}`;
   if(key===qKey){if(qTimer){qTimer.value=Math.max(0,s.remainingMs);qTimer.title=String(Math.ceil(s.remainingMs/1000))+'秒';if(qSeconds)qSeconds.textContent=Math.ceil(s.remainingMs/1000)+' 秒';}return;}
   qKey=key;reset();
-  area.append(mk('h3','',`第 ${s.index+1}／${s.total} 題`),mk('p','exploration-activity-note',v.activity.payload.quizTheme==='02'?'天文學院代表性測試題庫':'數學學院代表性測試題庫'));
+  area.append(mk('h3','',`第 ${s.index+1}／${s.total} 題`),mk('p','exploration-activity-note',(v.activity.payload.quizTheme??v.activity.payload.academyId)==='02'?'天文學院代表性測試題庫':'數學學院代表性測試題庫'));
   qTimer=mk('progress','exploration-time');qTimer.max=10000;qTimer.value=s.remainingMs;qTimer.setAttribute('aria-label','答題時間');qSeconds=mk('span','exploration-quiz-seconds',Math.ceil(s.remainingMs/1000)+' 秒');const timerRow=mk('div','exploration-quiz-time');timerRow.append(qTimer,qSeconds);area.append(timerRow,mk('p','exploration-quiz-prompt',q.prompt));
   if(q.diagram){const svg=mk('div','exploration-quiz-diagram');svg.append(quizDiagram(q.diagram));area.append(svg);}
   const options=mk('div','exploration-quiz-options');area.append(options);
@@ -106,7 +110,21 @@ export async function mountActivityView({container,service,controller,onExit=()=
   if(s.review){area.append(mk('p','exploration-review',`${s.review.timeout?'逾時':s.review.correct?'答對了':'答錯了'}。 ${s.review.explanation??''}`));button(s.index+1===s.total?'查看結果':'下一題',async()=>{await controller.quizNext(s.index);await renderQuiz(controller.getView());});}
   button('中止本次問答',cancel,foot,false);
  }
+ let formalChallengeView=null,formalChallengeId=null,formalChallengeAudio=null;
  async function renderChallenge(v){
+  const formalLevel=controller.getFormalLevel?.();
+  if(formalLevel&&v?.activity){
+   if(formalChallengeId===v.activity.id)return;
+   seenActive=true;reset();formalChallengeId=v.activity.id;const mount=mk('div','exploration-formal-challenge');area.append(mount);
+   const roster=await json('src/interaction/catalogue.json');if(disposed)return;
+   const au=await sound('exploration-challenge');if(disposed){await au.dispose();return;}formalChallengeAudio=au;await au.audio.unlock();if(disposed)return;
+   const sessionId=v.activity.id;
+   formalChallengeView=mountLevel({container:mount,level:{...formalLevel,roster,formal:true},assetURL:asset,
+    playSound:cue=>{const id={success:'sfx-shared-success-01',failure:'sfx-shared-failure-01',interaction:'sfx-ui-click-01',error:'sfx-ui-error-01'}[cue];if(id)void au.audio.playEffect(id);},
+    onResult:result=>void run(async()=>{await controller.finishAuthorityChallenge(sessionId,result);if(disposed)return;formalChallengeView?.dispose();formalChallengeView=null;formalChallengeId=null;const release=formalChallengeAudio;formalChallengeAudio=null;await release?.dispose();showResult(controller.getView());}),
+    onRetry:()=>true});
+   button('暫時離開',cancel,foot,false);return;
+  }
   const s=v?.presentation;if(!v?.activity||!s){if(seenActive){seenActive=false;showResult(v);}else if(!area.childElementCount)entry();return;}
   seenActive=true;reset();
   area.append(mk('h3','','燈陣翻轉'),mk('p','','點選任一燈格，翻轉自己及上下左右相鄰燈格；全部符合目標圖樣即完成。'),mk('p','exploration-activity-note','遺物學院既有代表性題材（隔離跨院試玩）。'));
@@ -128,8 +146,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
    button('暫時離開',cancel,foot,false);
   }
   if(disposed)return;
-  const p=s.paragraphs[s.index],npcs=(p.visibleNpcIndices??[]).map(i=>[...catalog.characters.values()].find(x=>x.name===s.npcNames[i])?.id).filter(Boolean);
-  const speakerId=p.speakerIndex==null?null:[...catalog.characters.values()].find(x=>x.name===s.npcNames[p.speakerIndex])?.id??null;
+  const p=s.paragraphs[s.index],npcs=(p.visibleNpcIndices??[]).map(i=>s.npcIds?.[i]??[...catalog.characters.values()].find(x=>x.name===s.npcNames[i])?.id).filter(Boolean);
+  const speakerId=p.speakerIndex==null?null:s.npcIds?.[p.speakerIndex]??[...catalog.characters.values()].find(x=>x.name===s.npcNames[p.speakerIndex])?.id??null;
   await storyView.show({sceneId:s.sceneId,npcIds:npcs,speakerId,text:p.text},{storyName:'代表性劇情',levelType:'N',phase:'narrative',nextLabel:s.index===s.paragraphs.length-1?'完成劇情':'繼續'});
  }
  let contestScene=null,contestAudio=null,contestPrefsUnsub=null;
@@ -247,7 +265,13 @@ export async function mountActivityView({container,service,controller,onExit=()=
    const select=mk('select','exploration-contest-select');select.setAttribute('aria-label','選擇競賽');
    OFFICIAL_CONTESTS.forEach(e=>{const o=mk('option','',e.name);o.value=String(e.id);select.append(o);});
    if(ctx.contestId!=null)select.value=String(ctx.contestId);
-   area.append(mk('p','','依目前研習能力及今日參賽資格挑戰，結果於入場後鎖定。'),select);
+   const eligibility=mk('p','exploration-activity-note');eligibility.setAttribute('aria-live','polite');
+   const describe=()=>{const state=snap();if(!state)return;const q=contestEligibility(state,select.value);
+    const event=OFFICIAL_CONTESTS.find(e=>String(e.id)===select.value);
+    const axes=event.axes.map((axis,i)=>axis+' '+fmt(q.stats[i])).join('・');
+    eligibility.textContent=(q.used?'今日已參賽':q.qualified?'符合海選門檻':'目前未達海選門檻')+'｜共同門檻 '+fmt(q.threshold)+'｜'+axes;
+   };
+   area.append(mk('p','','依目前研習能力及今日參賽資格挑戰，結果於入場後鎖定。'),select,eligibility);select.addEventListener('change',describe);describe();
    button('參加競賽',()=>startAndDraw({...params,contestId:select.value}));
   }else{
    const desc={'task-quiz':'十題四選一，每題10秒，至少答對六題通過。中止或離開分頁後將重新抽題。','task-challenge':'翻轉燈格以復原指定圖樣，依正式挑戰核心判定成功後才扣故事額度。','task-narrative':'體驗現有共用劇情演出。完成整段才保存成果。',offcampus:'隔離代表性參戰配置，以既有正式戰鬥引擎驗證每日突破及生命週期。','off-campus':'隔離代表性參戰配置，以既有正式戰鬥引擎驗證每日突破及生命週期。',taskBattle:'依實際戰鬥結果驗證任務支點及同步結算。','task-battle':'依實際戰鬥結果驗證任務支點及同步結算。'};
@@ -258,7 +282,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
  }
  const visibility=()=>{visibilitySerial++;for(const audio of [contestAudio,battleAudio]){if(!audio)continue;if(document.hidden)void audio.pause();else void audio.resume();}};
  document.addEventListener('visibilitychange',visibility);
- cleanup=async()=>{document.removeEventListener('visibilitychange',visibility);for(const finish of [...visibilityWaiters])finish(false);storyView?.dispose();contestScene?.dispose();battleBridge?.dispose();await Promise.allSettled([contestPrefsUnsub?.(),battleCleanup?.()]);};
+ cleanup=async()=>{formalChallengeView?.dispose();const challengeRelease=formalChallengeAudio?.dispose();formalChallengeAudio=null;document.removeEventListener('visibilitychange',visibility);for(const finish of [...visibilityWaiters])finish(false);storyView?.dispose();contestScene?.dispose();battleBridge?.dispose();await Promise.allSettled([contestPrefsUnsub?.(),battleCleanup?.(),challengeRelease]);};
  if(type==='task-quiz')poll=setInterval(()=>{if(!disposed&&!busy&&seenActive)void renderQuiz(controller.getView()).catch(e=>announce(e.message));},150);
  if(initial?.activity){void run(()=>draw(initial));}else entry();
  return {canLeave:()=>!busy,getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose(){if(disposed)return;disposed=true;abort.abort();clearInterval(poll);cancelAnimationFrame(raf);const released=cleanup();root.remove();return released;}};

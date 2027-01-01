@@ -1,0 +1,3715 @@
+[
+  {
+    "module": "batch2-a",
+    "key": "C02-1:06",
+    "versionId": "C02-1",
+    "academyId": "06",
+    "config": {
+      "layout": [
+        "#######",
+        "#..#..#",
+        "#.....#",
+        "##...##",
+        "#.....#",
+        "#..#..#",
+        "#######"
+      ],
+      "player": [
+        2,
+        2
+      ],
+      "boxes": [
+        {
+          "id": "a1",
+          "pos": [
+            3,
+            3
+          ],
+          "kind": "a"
+        },
+        {
+          "id": "a2",
+          "pos": [
+            4,
+            3
+          ],
+          "kind": "a"
+        },
+        {
+          "id": "a3",
+          "pos": [
+            4,
+            4
+          ],
+          "kind": "a"
+        }
+      ],
+      "goals": [
+        {
+          "pos": [
+            2,
+            2
+          ],
+          "kind": "any"
+        },
+        {
+          "pos": [
+            4,
+            4
+          ],
+          "kind": "any"
+        },
+        {
+          "pos": [
+            5,
+            4
+          ],
+          "kind": "any"
+        }
+      ],
+      "label": "退潮碼頭的浮具",
+      "academy": "海洋學院",
+      "look": "dock",
+      "caption": "把浮具送回碼頭的繫泊印記；窄口要留走位空間。",
+      "materials": {
+        "a": {
+          "name": "浮具箱",
+          "mark": "錨",
+          "colour": "#50baa9"
+        }
+      },
+      "floor": {},
+      "reject": {},
+      "key": "C02-1:06",
+      "gameId": "C02",
+      "rows": 7,
+      "cols": 7
+    },
+    "actions": [
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      }
+    ],
+    "change": "valid alternative occupancy {\"type\":\"move\",\"dir\":\"up\"}"
+  },
+  {
+    "module": "batch2-a",
+    "key": "C02-2:27",
+    "versionId": "C02-2",
+    "academyId": "27",
+    "config": {
+      "layout": [
+        "#######",
+        "#.....#",
+        "#...g.#",
+        "#..#..#",
+        "#.....#",
+        "#.....#",
+        "#######"
+      ],
+      "player": [
+        2,
+        1
+      ],
+      "boxes": [
+        {
+          "id": "a1",
+          "pos": [
+            2,
+            3
+          ],
+          "kind": "a"
+        },
+        {
+          "id": "b1",
+          "pos": [
+            4,
+            4
+          ],
+          "kind": "b"
+        }
+      ],
+      "goals": [
+        {
+          "pos": [
+            4,
+            2
+          ],
+          "kind": "a"
+        },
+        {
+          "pos": [
+            2,
+            5
+          ],
+          "kind": "b"
+        }
+      ],
+      "label": "工坊借物歸還",
+      "academy": "工藝學院",
+      "look": "craft",
+      "caption": "圓形瓷罐與方形工具箱各回自己的收納位置；瓷罐不能經過凹凸鐵網。",
+      "materials": {
+        "a": {
+          "name": "瓷罐",
+          "mark": "○",
+          "colour": "#64d1c6"
+        },
+        "b": {
+          "name": "工具箱",
+          "mark": "□",
+          "colour": "#e5ba69"
+        }
+      },
+      "floor": {
+        "g": {
+          "name": "凸鐵網",
+          "mark": "網",
+          "desc": "只讓工具箱經過"
+        }
+      },
+      "reject": {
+        "a": [
+          "g"
+        ]
+      },
+      "key": "C02-2:27",
+      "gameId": "C02",
+      "rows": 7,
+      "cols": 7
+    },
+    "actions": [
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      }
+    ],
+    "change": "valid alternative occupancy {\"type\":\"move\",\"dir\":\"down\"}"
+  },
+  {
+    "module": "batch2-a",
+    "key": "C12-1:20",
+    "versionId": "C12-1",
+    "academyId": "20",
+    "config": {
+      "rows": 6,
+      "cols": 6,
+      "label": "退役城堡運出工場",
+      "academy": "機械學院",
+      "look": "machine",
+      "caption": "移開長幕架前面的支架，把小城堡整座運出右門。",
+      "walls": [],
+      "vehicles": [
+        {
+          "id": "T",
+          "pos": [
+            2,
+            1
+          ],
+          "axis": "h",
+          "length": 2,
+          "name": "城堡",
+          "type": "target",
+          "exit": {
+            "side": "right",
+            "line": 2
+          }
+        },
+        {
+          "id": "A",
+          "pos": [
+            1,
+            3
+          ],
+          "axis": "v",
+          "length": 3,
+          "name": "長幕架",
+          "type": "block",
+          "exit": null
+        },
+        {
+          "id": "B",
+          "pos": [
+            4,
+            2
+          ],
+          "axis": "h",
+          "length": 3,
+          "name": "短支架",
+          "type": "block",
+          "exit": null
+        },
+        {
+          "id": "C",
+          "pos": [
+            3,
+            0
+          ],
+          "axis": "v",
+          "length": 2,
+          "name": "吊鉤架",
+          "type": "block",
+          "exit": null
+        },
+        {
+          "id": "D",
+          "pos": [
+            0,
+            1
+          ],
+          "axis": "h",
+          "length": 2,
+          "name": "軌道箱",
+          "type": "block",
+          "exit": null
+        }
+      ],
+      "key": "C12-1:20",
+      "gameId": "C12"
+    },
+    "actions": [
+      {
+        "type": "slide",
+        "id": "B",
+        "dir": "left"
+      },
+      {
+        "type": "slide",
+        "id": "C",
+        "dir": "up"
+      },
+      {
+        "type": "slide",
+        "id": "B",
+        "dir": "left"
+      },
+      {
+        "type": "slide",
+        "id": "A",
+        "dir": "down"
+      },
+      {
+        "type": "slide",
+        "id": "A",
+        "dir": "down"
+      },
+      {
+        "type": "slide",
+        "id": "T",
+        "dir": "right"
+      },
+      {
+        "type": "slide",
+        "id": "T",
+        "dir": "right"
+      },
+      {
+        "type": "slide",
+        "id": "T",
+        "dir": "right"
+      },
+      {
+        "type": "slide",
+        "id": "T",
+        "dir": "right"
+      },
+      {
+        "type": "slide",
+        "id": "T",
+        "dir": "right"
+      }
+    ],
+    "change": "valid alternative occupancy {\"type\":\"slide\",\"id\":\"T\",\"dir\":\"right\"}"
+  },
+  {
+    "module": "batch2-a",
+    "key": "C12-2:33",
+    "versionId": "C12-2",
+    "academyId": "33",
+    "config": {
+      "rows": 6,
+      "cols": 6,
+      "label": "正面漂亮街的雙向展車",
+      "academy": "美術學院",
+      "look": "gallery",
+      "caption": "畫框從右門、雕塑從下門離場，一件展品出場才多一塊轉運空間。",
+      "walls": [
+        [
+          0,
+          3
+        ]
+      ],
+      "vehicles": [
+        {
+          "id": "T1",
+          "pos": [
+            2,
+            1
+          ],
+          "axis": "h",
+          "length": 2,
+          "name": "畫框",
+          "type": "target",
+          "exit": {
+            "side": "right",
+            "line": 2
+          }
+        },
+        {
+          "id": "T2",
+          "pos": [
+            1,
+            3
+          ],
+          "axis": "v",
+          "length": 2,
+          "name": "雕塑",
+          "type": "target",
+          "exit": {
+            "side": "down",
+            "line": 3
+          }
+        },
+        {
+          "id": "A",
+          "pos": [
+            4,
+            2
+          ],
+          "axis": "h",
+          "length": 3,
+          "name": "畫架",
+          "type": "block",
+          "exit": null
+        },
+        {
+          "id": "B",
+          "pos": [
+            3,
+            0
+          ],
+          "axis": "v",
+          "length": 2,
+          "name": "漆桶架",
+          "type": "block",
+          "exit": null
+        },
+        {
+          "id": "C",
+          "pos": [
+            0,
+            1
+          ],
+          "axis": "h",
+          "length": 2,
+          "name": "工具車",
+          "type": "block",
+          "exit": null
+        }
+      ],
+      "key": "C12-2:33",
+      "gameId": "C12"
+    },
+    "actions": [
+      {
+        "type": "slide",
+        "id": "T2",
+        "dir": "down"
+      },
+      {
+        "type": "slide",
+        "id": "A",
+        "dir": "left"
+      },
+      {
+        "type": "slide",
+        "id": "B",
+        "dir": "up"
+      },
+      {
+        "type": "slide",
+        "id": "A",
+        "dir": "left"
+      },
+      {
+        "type": "slide",
+        "id": "T2",
+        "dir": "down"
+      },
+      {
+        "type": "slide",
+        "id": "T1",
+        "dir": "right"
+      },
+      {
+        "type": "slide",
+        "id": "T1",
+        "dir": "right"
+      },
+      {
+        "type": "slide",
+        "id": "T1",
+        "dir": "right"
+      },
+      {
+        "type": "slide",
+        "id": "T1",
+        "dir": "right"
+      },
+      {
+        "type": "slide",
+        "id": "T1",
+        "dir": "right"
+      },
+      {
+        "type": "slide",
+        "id": "T2",
+        "dir": "down"
+      },
+      {
+        "type": "slide",
+        "id": "T2",
+        "dir": "down"
+      },
+      {
+        "type": "slide",
+        "id": "T2",
+        "dir": "down"
+      }
+    ],
+    "change": "valid alternative occupancy {\"type\":\"slide\",\"id\":\"T1\",\"dir\":\"right\"}"
+  },
+  {
+    "module": "batch2-b",
+    "versionId": "C16-1",
+    "academyId": "20",
+    "key": "C16-1:20",
+    "config": {
+      "cols": 5,
+      "rows": 5,
+      "blocks": [
+        0,
+        11,
+        19,
+        24
+      ],
+      "start": [
+        20
+      ],
+      "targets": [
+        2
+      ],
+      "marks": [],
+      "quota": 0,
+      "players": [
+        "齒輪車"
+      ],
+      "block": "止車柱",
+      "dest": "安裝座",
+      "label": "百幕機城｜齒輪車歸位",
+      "context": "千臂原的小型機件在導軌上只能滑到止車柱或邊框；讓檢修中的齒輪車完整停進安裝座。",
+      "style": "mechanic"
+    },
+    "actions": [
+      {
+        "type": "select",
+        "cell": 21
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "select",
+        "cell": 23
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "select",
+        "cell": 3
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "select",
+        "cell": 4
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "select",
+        "cell": 14
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      },
+      {
+        "type": "select",
+        "cell": 12
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      }
+    ],
+    "change": {
+      "field": "start.0",
+      "old": 21,
+      "val": 20
+    },
+    "guide": {
+      "goal": "讓齒輪車停在安裝座。",
+      "controls": "按上下左右方向。滑件一直滑到邊框、止車柱前才停；不能中途煞車。",
+      "success": "實際停住在金框目標；路過不算停靠。",
+      "failure": "沒有倒數或步數限制；方向被擋時原地不動。未達成全部條件時可以繼續調整，也可免費重試同一盤。",
+      "rules": [
+        "千臂原的小型機件在導軌上只能滑到止車柱或邊框；讓檢修中的齒輪車完整停進安裝座。",
+        "滑件不能穿過障礙物或離開盤面。",
+        "每次停靠後可以再往任意方向滑動。"
+      ],
+      "demo": "舉例：方向上連續兩格空地、第三格是柱子，滑件會直接停在第二格。",
+      "hint": "先觀察各方向最後的停點，再找哪個停點的直線能通到目標。"
+    }
+  },
+  {
+    "module": "batch2-b",
+    "versionId": "C16-2",
+    "academyId": "08",
+    "key": "C16-2:08",
+    "config": {
+      "cols": 5,
+      "rows": 5,
+      "blocks": [
+        4,
+        6,
+        7,
+        20
+      ],
+      "start": [
+        22,
+        0
+      ],
+      "targets": [
+        14,
+        16
+      ],
+      "marks": [],
+      "quota": 0,
+      "players": [
+        "亮晶座",
+        "銀鏡座"
+      ],
+      "block": "石槽擋塊",
+      "dest": "對應底座",
+      "label": "背光城｜雙座調位",
+      "context": "把鑲著晶岩和銀鏡的兩個實體滑座送回各自底座。光可以穿過晶體，但這兩個實物不能穿石槽或彼此。",
+      "style": "prism"
+    },
+    "actions": [
+      {
+        "type": "select",
+        "cell": 23
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      },
+      {
+        "type": "select",
+        "cell": 21
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "select",
+        "cell": 0
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "select",
+        "cell": 3
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "select",
+        "cell": 23
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      },
+      {
+        "type": "select",
+        "cell": 21
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "select",
+        "cell": 11
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      }
+    ],
+    "change": {
+      "field": "start.0",
+      "old": 23,
+      "val": 22
+    },
+    "guide": {
+      "goal": "把亮晶座、銀鏡座各自停在對應的目標座。",
+      "controls": "先點要移動的滑件，再按上下左右方向。滑件一直滑到邊框、石槽擋塊或另一個滑件前才停；不能中途煞車。",
+      "success": "滑件 A 與 B 要分別停在 A座、B座。",
+      "failure": "沒有倒數或步數限制；方向被擋時原地不動。未達成全部條件時可以繼續調整，也可免費重試同一盤。",
+      "rules": [
+        "把鑲著晶岩和銀鏡的兩個實體滑座送回各自底座。光可以穿過晶體，但這兩個實物不能穿石槽或彼此。",
+        "滑件不能穿過障礙物或離開盤面。另一個滑件也會擋住路線，可先移它，再讓目前的滑件停靠。",
+        "每次停靠後可以再往任意方向滑動。"
+      ],
+      "demo": "舉例：方向上連續兩格空地、第三格是柱子，滑件會直接停在第二格。",
+      "hint": "想想另一個滑件能不能先當臨時擋塊；不必讓兩件同時從一開始就靠近各自目標。"
+    }
+  },
+  {
+    "module": "batch2-b",
+    "versionId": "C16-3",
+    "academyId": "02",
+    "key": "C16-3:02",
+    "config": {
+      "cols": 5,
+      "rows": 5,
+      "blocks": [
+        0,
+        1,
+        2,
+        11,
+        18
+      ],
+      "start": [
+        16
+      ],
+      "targets": [
+        3
+      ],
+      "marks": [
+        24,
+        17,
+        19
+      ],
+      "quota": 3,
+      "players": [
+        "星礫樣品"
+      ],
+      "block": "樣架立柱",
+      "dest": "觀測托盤",
+      "label": "群月之下｜星礫巡架",
+      "context": "移動的是採集後的小塊星礫，不是天空天體；讓樣品通過三座標本檢查印，再停在觀測托盤。",
+      "mark": "檢查印",
+      "style": "star"
+    },
+    "actions": [
+      {
+        "type": "select",
+        "cell": 15
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "select",
+        "cell": 17
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      },
+      {
+        "type": "select",
+        "cell": 22
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "select",
+        "cell": 24
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "select",
+        "cell": 4
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      }
+    ],
+    "change": {
+      "field": "start.0",
+      "old": 15,
+      "val": 16
+    },
+    "guide": {
+      "goal": "讓星礫樣品經過全部3個檢查印，最後停在觀測托盤。",
+      "controls": "按上下左右方向。滑件一直滑到邊框、樣架立柱前才停；不能中途煞車。",
+      "success": "取得3個檢查印，並實際停住在金框目標；路過不算停靠。",
+      "failure": "沒有倒數或步數限制；方向被擋時原地不動。未達成全部條件時可以繼續調整，也可免費重試同一盤。",
+      "rules": [
+        "移動的是採集後的小塊星礫，不是天空天體；讓樣品通過三座標本檢查印，再停在觀測托盤。",
+        "滑件不能穿過障礙物或離開盤面。",
+        "印記只要滑過就會留下記錄；重複滑過同一印記不增加數量。"
+      ],
+      "demo": "舉例：方向上連續兩格空地、第三格是柱子，滑件會直接停在第二格。",
+      "hint": "留意哪些路線會經過印記，也想想回到落點之前需要哪個阻擋讓你停下。"
+    }
+  },
+  {
+    "module": "batch2-b",
+    "versionId": "C21-1",
+    "academyId": "21",
+    "key": "C21-1:21",
+    "config": {
+      "initial": [
+        4,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        4,
+        2,
+        0,
+        0,
+        2,
+        4,
+        0,
+        0
+      ],
+      "supply": [
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2
+      ],
+      "reverse": false,
+      "goals": [
+        {
+          "value": 16
+        }
+      ],
+      "chip": "礦樣",
+      "label": "破壺城｜合量礦盤",
+      "context": "以相同批量的礦樣合併成一盒16份試樣，這是分類裝盒，不是無中生有的鍊金。",
+      "style": "alchemy"
+    },
+    "actions": [
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      }
+    ],
+    "change": {
+      "field": "initial",
+      "old": [
+        2,
+        0,
+        0,
+        0,
+        2,
+        4,
+        0,
+        0,
+        4,
+        2,
+        0,
+        0,
+        2,
+        4,
+        0,
+        0
+      ],
+      "val": [
+        4,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        4,
+        2,
+        0,
+        0,
+        2,
+        4,
+        0,
+        0
+      ]
+    },
+    "guide": {
+      "goal": "合併礦樣，達成任意一格恰好16份。",
+      "controls": "按一下方向，全盤盒子一起滑向那一邊；相鄰同份量的盒子會合成一個。每次真的改變盤面後補入一盒，有限供件用完就不再補。",
+      "success": "盤面必須同時符合：任意一格恰好16份。",
+      "failure": "如果所有格子都滿了、四個方向都不能滑動或合併，挑戰失敗；可以免費重試同一盤。沒有倒數或步數限制。",
+      "rules": [
+        "以相同批量的礦樣合併成一盒16份試樣，這是分類裝盒，不是無中生有的鍊金。",
+        "一次滑動中，每個盒子最多合併一次。先靠邊的盒子優先合併。",
+        "有效移動後，補件依從左上往右、逐列向下找第一個空格，盒內份量按可見的固定有限供應列。供應用完不再補件，沒有移動也不會補件。"
+      ],
+      "demo": "舉例：一列 2、2、4、空，向左滑後是 4、4、空、空（再補新盒），不會在同一手直接變成8。",
+      "hint": "保持一些空格，讓兩塊相同份量的盒子能排在一起。留意每手新盒的份量與補入方向，避免太早把格子填滿。"
+    }
+  },
+  {
+    "module": "batch2-b",
+    "versionId": "C21-2",
+    "academyId": "25",
+    "key": "C21-2:25",
+    "config": {
+      "initial": [
+        4,
+        8,
+        0,
+        0,
+        0,
+        4,
+        8,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        2
+      ],
+      "supply": [
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4,
+        2
+      ],
+      "reverse": false,
+      "goals": [
+        {
+          "at": 15,
+          "value": 16
+        }
+      ],
+      "chip": "落件包",
+      "label": "倒匣原｜指定接盤",
+      "context": "接盤內的落件包依已知資料份數拼合，在右下金框留下恰好16份；不代表憑空取得新資訊。",
+      "style": "data"
+    },
+    "actions": [
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "left"
+      },
+      {
+        "type": "move",
+        "dir": "up"
+      },
+      {
+        "type": "move",
+        "dir": "right"
+      },
+      {
+        "type": "move",
+        "dir": "down"
+      }
+    ],
+    "change": {
+      "field": "initial",
+      "old": [
+        0,
+        8,
+        0,
+        0,
+        4,
+        4,
+        8,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        2
+      ],
+      "val": [
+        4,
+        8,
+        0,
+        0,
+        0,
+        4,
+        8,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        2
+      ]
+    },
+    "guide": {
+      "goal": "合併落件包，達成第4列第4格恰好16份。",
+      "controls": "按一下方向，全盤盒子一起滑向那一邊；相鄰同份量的盒子會合成一個。每次真的改變盤面後補入一盒，有限供件用完就不再補。",
+      "success": "盤面必須同時符合：第4列第4格恰好16份。",
+      "failure": "如果所有格子都滿了、四個方向都不能滑動或合併，挑戰失敗；可以免費重試同一盤。沒有倒數或步數限制。",
+      "rules": [
+        "接盤內的落件包依已知資料份數拼合，在右下金框留下恰好16份；不代表憑空取得新資訊。",
+        "一次滑動中，每個盒子最多合併一次。先靠邊的盒子優先合併。",
+        "有效移動後，補件依從左上往右、逐列向下找第一個空格，盒內份量按可見的固定有限供應列。供應用完不再補件，沒有移動也不會補件。"
+      ],
+      "demo": "舉例：一列 2、2、4、空，向左滑後是 4、4、空、空（再補新盒），不會在同一手直接變成8。",
+      "hint": "保持一些空格，讓兩塊相同份量的盒子能排在一起。留意金框位置；過多的大盒有時會占掉目標的路。"
+    }
+  },
+  {
+    "module": "batch2-c",
+    "key": "C23-1:27",
+    "versionId": "C23-1",
+    "academyId": "27",
+    "config": {
+      "label": "借來的三排扇片",
+      "object": "扇片",
+      "skin": "craft",
+      "lex": "digits",
+      "intro": "工藝學院的扇片樣板亂了順序：把編號扇片循環轉回正確紋樣。",
+      "rows": 3,
+      "cols": 3,
+      "initial": [
+        "8",
+        "5",
+        "2",
+        "7",
+        "6",
+        "3",
+        "9",
+        "1",
+        "4"
+      ],
+      "target": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "lockedRows": [],
+      "lockedCols": [],
+      "mode": "axis"
+    },
+    "actions": [
+      {
+        "type": "axis",
+        "axis": "r",
+        "index": 0,
+        "dir": -1
+      },
+      {
+        "type": "axis",
+        "axis": "c",
+        "index": 2,
+        "dir": -1
+      },
+      {
+        "type": "axis",
+        "axis": "r",
+        "index": 2,
+        "dir": -1
+      },
+      {
+        "type": "axis",
+        "axis": "c",
+        "index": 0,
+        "dir": 1
+      },
+      {
+        "type": "axis",
+        "axis": "r",
+        "index": 1,
+        "dir": 1
+      }
+    ],
+    "change": "extra legal cyclic scramble"
+  },
+  {
+    "module": "batch2-c",
+    "key": "C23-2:07",
+    "versionId": "C23-2",
+    "academyId": "07",
+    "config": {
+      "label": "看不出哪一滴是第一滴",
+      "object": "氣象圖牌",
+      "skin": "weather",
+      "lex": "weather",
+      "intro": "氣象學院把雲雨風晴標記排成四區；同一圖形代表同一種天氣，而非真實天候操作。",
+      "rows": 4,
+      "cols": 4,
+      "initial": [
+        "B",
+        "C",
+        "A",
+        "C",
+        "B",
+        "A",
+        "B",
+        "C",
+        "A",
+        "D",
+        "D",
+        "D",
+        "A",
+        "C",
+        "D",
+        "B"
+      ],
+      "target": [
+        "A",
+        "A",
+        "B",
+        "B",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "C",
+        "D",
+        "D",
+        "C",
+        "C",
+        "D",
+        "D"
+      ],
+      "lockedRows": [
+        1
+      ],
+      "lockedCols": [
+        2
+      ],
+      "mode": "axis"
+    },
+    "actions": [
+      {
+        "type": "axis",
+        "axis": "r",
+        "index": 0,
+        "dir": -1
+      },
+      {
+        "type": "axis",
+        "axis": "c",
+        "index": 0,
+        "dir": -1
+      },
+      {
+        "type": "axis",
+        "axis": "r",
+        "index": 0,
+        "dir": -1
+      },
+      {
+        "type": "axis",
+        "axis": "c",
+        "index": 3,
+        "dir": 1
+      },
+      {
+        "type": "axis",
+        "axis": "r",
+        "index": 2,
+        "dir": 1
+      },
+      {
+        "type": "axis",
+        "axis": "c",
+        "index": 1,
+        "dir": -1
+      }
+    ],
+    "change": "extra legal cyclic scramble"
+  },
+  {
+    "module": "batch2-c",
+    "key": "C25-1:04",
+    "versionId": "C25-1",
+    "academyId": "04",
+    "config": {
+      "label": "把借景窗的葉子排回原處",
+      "object": "窗片",
+      "skin": "leaf",
+      "lex": "digits",
+      "intro": "空間學院的借景窗樣板由八片葉刻拼成，中央保留空窗作為景物通孔；空窗不是普通片。",
+      "rows": 3,
+      "cols": 3,
+      "initial": [
+        "1",
+        "3",
+        "5",
+        "6",
+        "_",
+        "8",
+        "2",
+        "4",
+        "7"
+      ],
+      "target": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "_",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "lockedRows": [],
+      "lockedCols": [],
+      "mode": "slide"
+    },
+    "actions": [
+      {
+        "type": "tile",
+        "index": 7
+      },
+      {
+        "type": "tile",
+        "index": 6
+      },
+      {
+        "type": "tile",
+        "index": 3
+      },
+      {
+        "type": "tile",
+        "index": 4
+      },
+      {
+        "type": "tile",
+        "index": 7
+      },
+      {
+        "type": "tile",
+        "index": 8
+      },
+      {
+        "type": "tile",
+        "index": 5
+      },
+      {
+        "type": "tile",
+        "index": 2
+      },
+      {
+        "type": "tile",
+        "index": 1
+      },
+      {
+        "type": "tile",
+        "index": 4
+      }
+    ],
+    "change": "extra legal tile scramble"
+  },
+  {
+    "module": "batch2-c",
+    "key": "C25-2:27",
+    "versionId": "C25-2",
+    "academyId": "27",
+    "config": {
+      "label": "那枚舊扣不動",
+      "object": "袖套扣片",
+      "skin": "craft",
+      "lex": "digits",
+      "intro": "袖套試板中央的舊扣固定不動，四周的扣片只能繞著它慢慢滑入空位。",
+      "rows": 3,
+      "cols": 4,
+      "initial": [
+        "5",
+        "1",
+        "2",
+        "4",
+        "8",
+        "#",
+        "_",
+        "7",
+        "9",
+        "6",
+        "3",
+        "A"
+      ],
+      "target": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "#",
+        "6",
+        "7",
+        "8",
+        "9",
+        "A",
+        "_"
+      ],
+      "lockedRows": [],
+      "lockedCols": [],
+      "mode": "slide"
+    },
+    "actions": [
+      {
+        "type": "tile",
+        "index": 10
+      },
+      {
+        "type": "tile",
+        "index": 9
+      },
+      {
+        "type": "tile",
+        "index": 8
+      },
+      {
+        "type": "tile",
+        "index": 4
+      },
+      {
+        "type": "tile",
+        "index": 0
+      },
+      {
+        "type": "tile",
+        "index": 1
+      },
+      {
+        "type": "tile",
+        "index": 2
+      },
+      {
+        "type": "tile",
+        "index": 6
+      },
+      {
+        "type": "tile",
+        "index": 10
+      },
+      {
+        "type": "tile",
+        "index": 11
+      }
+    ],
+    "change": "extra legal tile scramble"
+  },
+  {
+    "module": "batch2-c",
+    "key": "C25-3:09",
+    "versionId": "C25-3",
+    "academyId": "09",
+    "config": {
+      "label": "一疊同款的帽口紙片",
+      "object": "帽口紙片",
+      "skin": "cloth",
+      "lex": "flower",
+      "intro": "把三種帽口章花排成展示圖；同圖樣的紙片完全可以互相替代。",
+      "rows": 3,
+      "cols": 3,
+      "initial": [
+        "A",
+        "_",
+        "B",
+        "A",
+        "B",
+        "C",
+        "C",
+        "B",
+        "C"
+      ],
+      "target": [
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "C",
+        "C",
+        "C",
+        "_"
+      ],
+      "lockedRows": [],
+      "lockedCols": [],
+      "mode": "slide"
+    },
+    "actions": [
+      {
+        "type": "tile",
+        "index": 4
+      },
+      {
+        "type": "tile",
+        "index": 1
+      },
+      {
+        "type": "tile",
+        "index": 0
+      },
+      {
+        "type": "tile",
+        "index": 3
+      },
+      {
+        "type": "tile",
+        "index": 4
+      },
+      {
+        "type": "tile",
+        "index": 7
+      },
+      {
+        "type": "tile",
+        "index": 8
+      }
+    ],
+    "change": "extra legal tile scramble"
+  },
+  {
+    "module": "batch2-c",
+    "key": "C59-1:20",
+    "versionId": "C59-1",
+    "academyId": "20",
+    "config": {
+      "rows": 4,
+      "cols": 4,
+      "start": 8,
+      "goal": 3,
+      "walls": [
+        5,
+        10
+      ],
+      "goalTop": "3",
+      "goalNorth": "6",
+      "label": "百幕機城六面機件",
+      "object": "機件",
+      "skin": "metal",
+      "lex": "gear",
+      "intro": "六面機件必須以指定面向放進展示料位。只是縮尺剛體試件，不操作天幕巨掌。",
+      "mode": "die",
+      "initialFaces": {
+        "top": "5",
+        "bottom": "2",
+        "north": "1",
+        "south": "6",
+        "east": "3",
+        "west": "4"
+      },
+      "gates": {}
+    },
+    "actions": [
+      {
+        "type": "roll",
+        "dir": "D"
+      },
+      {
+        "type": "roll",
+        "dir": "U"
+      },
+      {
+        "type": "roll",
+        "dir": "U"
+      },
+      {
+        "type": "roll",
+        "dir": "U"
+      },
+      {
+        "type": "roll",
+        "dir": "R"
+      },
+      {
+        "type": "roll",
+        "dir": "R"
+      },
+      {
+        "type": "roll",
+        "dir": "R"
+      }
+    ],
+    "change": "new start and orientation via legal roll"
+  },
+  {
+    "module": "batch2-c",
+    "key": "C59-2:04",
+    "versionId": "C59-2",
+    "academyId": "04",
+    "config": {
+      "rows": 4,
+      "cols": 4,
+      "start": 8,
+      "goal": 3,
+      "walls": [
+        4,
+        10,
+        14
+      ],
+      "gates": {
+        "7": "3",
+        "9": "2"
+      },
+      "goalTop": "2",
+      "goalNorth": "4",
+      "label": "摺路固定接合的骰道",
+      "object": "方磚",
+      "skin": "leaf",
+      "lex": "leaves",
+      "intro": "固定接合的地表模型有兩枚底印門；方磚只能以相符的一面壓上門印，兩道門都要經過。",
+      "mode": "die",
+      "initialFaces": {
+        "top": "5",
+        "bottom": "2",
+        "north": "1",
+        "south": "6",
+        "east": "3",
+        "west": "4"
+      }
+    },
+    "actions": [
+      {
+        "type": "roll",
+        "dir": "D"
+      },
+      {
+        "type": "roll",
+        "dir": "R"
+      },
+      {
+        "type": "roll",
+        "dir": "U"
+      },
+      {
+        "type": "roll",
+        "dir": "U"
+      },
+      {
+        "type": "roll",
+        "dir": "R"
+      },
+      {
+        "type": "roll",
+        "dir": "R"
+      },
+      {
+        "type": "roll",
+        "dir": "U"
+      }
+    ],
+    "change": "new start and orientation via legal roll"
+  },
+  {
+    "module": "batch3-a",
+    "key": "C06-1:34",
+    "versionId": "C06-1",
+    "academyId": "34",
+    "config": {
+      "rows": 3,
+      "cols": 4,
+      "label": "旅客落下的手套",
+      "look": "literature",
+      "cards": [
+        "D",
+        "E",
+        "F",
+        "A",
+        "C",
+        "B",
+        "D",
+        "F",
+        "E",
+        "A",
+        "B",
+        "C"
+      ],
+      "limit": 12,
+      "matching": "same",
+      "rule": "free",
+      "object": "手套",
+      "key": "C06-1:34",
+      "gameId": "C06"
+    },
+    "actions": [
+      {
+        "type": "start"
+      },
+      {
+        "type": "card",
+        "index": 9
+      },
+      {
+        "type": "card",
+        "index": 3
+      },
+      {
+        "type": "card",
+        "index": 10
+      },
+      {
+        "type": "card",
+        "index": 5
+      },
+      {
+        "type": "card",
+        "index": 11
+      },
+      {
+        "type": "card",
+        "index": 4
+      },
+      {
+        "type": "card",
+        "index": 0
+      },
+      {
+        "type": "card",
+        "index": 6
+      },
+      {
+        "type": "card",
+        "index": 1
+      },
+      {
+        "type": "card",
+        "index": 8
+      },
+      {
+        "type": "card",
+        "index": 2
+      },
+      {
+        "type": "card",
+        "index": 7
+      }
+    ],
+    "change": "rearranged physical card locations"
+  },
+  {
+    "module": "batch3-a",
+    "key": "C06-2:18",
+    "versionId": "C06-2",
+    "academyId": "18",
+    "config": {
+      "rows": 2,
+      "cols": 6,
+      "label": "兩家紀念品店借錯杯",
+      "look": "cups",
+      "cards": [
+        "F",
+        "A",
+        "D",
+        "D",
+        "E",
+        "F",
+        "B",
+        "C",
+        "E",
+        "A",
+        "B",
+        "C"
+      ],
+      "limit": 8,
+      "matching": "same",
+      "rule": "cross",
+      "object": "紀念杯",
+      "key": "C06-2:18",
+      "gameId": "C06"
+    },
+    "actions": [
+      {
+        "type": "start"
+      },
+      {
+        "type": "card",
+        "index": 9
+      },
+      {
+        "type": "card",
+        "index": 1
+      },
+      {
+        "type": "card",
+        "index": 10
+      },
+      {
+        "type": "card",
+        "index": 6
+      },
+      {
+        "type": "card",
+        "index": 11
+      },
+      {
+        "type": "card",
+        "index": 7
+      },
+      {
+        "type": "card",
+        "index": 0
+      },
+      {
+        "type": "card",
+        "index": 5
+      },
+      {
+        "type": "card",
+        "index": 2
+      },
+      {
+        "type": "card",
+        "index": 3
+      },
+      {
+        "type": "card",
+        "index": 4
+      },
+      {
+        "type": "card",
+        "index": 8
+      }
+    ],
+    "change": "rearranged physical card locations"
+  },
+  {
+    "module": "batch3-a",
+    "key": "C10-1:34",
+    "versionId": "C10-1",
+    "academyId": "34",
+    "config": {
+      "rows": 4,
+      "cols": 5,
+      "label": "爛尾館的木鵝零件",
+      "look": "literature",
+      "hazard": "鬆脫零件",
+      "adjacency": 8,
+      "hazards": {
+        "1": 1,
+        "2": 1,
+        "8": 1,
+        "10": 1
+      },
+      "opening": [
+        6,
+        14,
+        11,
+        18
+      ],
+      "key": "C10-1:34",
+      "gameId": "C10"
+    },
+    "actions": [
+      {
+        "type": "reveal",
+        "index": 4
+      },
+      {
+        "type": "reveal",
+        "index": 3
+      },
+      {
+        "type": "reveal",
+        "index": 13
+      },
+      {
+        "type": "reveal",
+        "index": 12
+      },
+      {
+        "type": "reveal",
+        "index": 19
+      },
+      {
+        "type": "reveal",
+        "index": 17
+      },
+      {
+        "type": "reveal",
+        "index": 16
+      },
+      {
+        "type": "reveal",
+        "index": 15
+      },
+      {
+        "type": "reveal",
+        "index": 9
+      },
+      {
+        "type": "reveal",
+        "index": 7
+      },
+      {
+        "type": "reveal",
+        "index": 5
+      },
+      {
+        "type": "reveal",
+        "index": 0
+      }
+    ],
+    "change": "mirrored physical hazard and clue locations"
+  },
+  {
+    "module": "batch3-a",
+    "key": "C10-2:03",
+    "versionId": "C10-2",
+    "academyId": "03",
+    "config": {
+      "rows": 5,
+      "cols": 5,
+      "label": "慢拍巷四鄰餘拍石板",
+      "look": "time",
+      "hazard": "餘拍陷阱",
+      "adjacency": 4,
+      "hazards": {
+        "0": 1,
+        "5": 1,
+        "15": 1,
+        "18": 1,
+        "22": 1
+      },
+      "opening": [
+        8,
+        6,
+        19,
+        24,
+        21
+      ],
+      "key": "C10-2:03",
+      "gameId": "C10"
+    },
+    "actions": [
+      {
+        "type": "reveal",
+        "index": 3
+      },
+      {
+        "type": "reveal",
+        "index": 9
+      },
+      {
+        "type": "reveal",
+        "index": 7
+      },
+      {
+        "type": "reveal",
+        "index": 13
+      },
+      {
+        "type": "reveal",
+        "index": 23
+      },
+      {
+        "type": "reveal",
+        "index": 4
+      },
+      {
+        "type": "reveal",
+        "index": 2
+      },
+      {
+        "type": "reveal",
+        "index": 14
+      },
+      {
+        "type": "reveal",
+        "index": 12
+      },
+      {
+        "type": "reveal",
+        "index": 16
+      },
+      {
+        "type": "reveal",
+        "index": 20
+      },
+      {
+        "type": "reveal",
+        "index": 1
+      },
+      {
+        "type": "reveal",
+        "index": 11
+      },
+      {
+        "type": "reveal",
+        "index": 17
+      },
+      {
+        "type": "reveal",
+        "index": 10
+      }
+    ],
+    "change": "mirrored physical hazard and clue locations"
+  },
+  {
+    "module": "batch3-a",
+    "key": "C13-1:07",
+    "versionId": "C13-1",
+    "academyId": "07",
+    "config": {
+      "rows": 5,
+      "cols": 5,
+      "label": "風紋窗的吹風面孔",
+      "look": "weather",
+      "rowClues": [
+        [
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "colClues": [
+        [
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "anchors": {},
+      "colours": [
+        {
+          "name": "風紋",
+          "shape": "◆",
+          "colour": "#55b8d8"
+        }
+      ],
+      "key": "C13-1:07",
+      "gameId": "C13"
+    },
+    "actions": [
+      {
+        "type": "mark",
+        "index": 7,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 12,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 18,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 3,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 8,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 23,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 2,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 22,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 11,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 10,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 19,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 9,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 15,
+        "value": 1
+      }
+    ],
+    "change": "mirrored picture constraints and anchors"
+  },
+  {
+    "module": "batch3-a",
+    "key": "C13-2:33",
+    "versionId": "C13-2",
+    "academyId": "33",
+    "config": {
+      "rows": 5,
+      "cols": 5,
+      "label": "群青與赭紅雙色岩階",
+      "look": "gallery",
+      "rowClues": [
+        [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "colClues": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "anchors": {},
+      "colours": [
+        {
+          "name": "群青",
+          "shape": "◆",
+          "colour": "#6289e2"
+        },
+        {
+          "name": "赭紅",
+          "shape": "●",
+          "colour": "#de785a"
+        }
+      ],
+      "key": "C13-2:33",
+      "gameId": "C13"
+    },
+    "actions": [
+      {
+        "type": "mark",
+        "index": 9,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 7,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 6,
+        "value": 2
+      },
+      {
+        "type": "mark",
+        "index": 5,
+        "value": 2
+      },
+      {
+        "type": "mark",
+        "index": 19,
+        "value": 2
+      },
+      {
+        "type": "mark",
+        "index": 18,
+        "value": 2
+      },
+      {
+        "type": "mark",
+        "index": 17,
+        "value": 2
+      },
+      {
+        "type": "mark",
+        "index": 16,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 15,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 3,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 13,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 0,
+        "value": 2
+      },
+      {
+        "type": "mark",
+        "index": 10,
+        "value": 2
+      },
+      {
+        "type": "mark",
+        "index": 20,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 1,
+        "value": 2
+      },
+      {
+        "type": "mark",
+        "index": 24,
+        "value": 2
+      },
+      {
+        "type": "mark",
+        "index": 21,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 12,
+        "value": 1
+      }
+    ],
+    "change": "mirrored picture constraints and anchors"
+  },
+  {
+    "module": "batch3-a",
+    "key": "C13-3:33",
+    "versionId": "C13-3",
+    "academyId": "33",
+    "config": {
+      "rows": 5,
+      "cols": 6,
+      "label": "定彩鎖格的舊牆底稿",
+      "look": "gallery",
+      "rowClues": [
+        [
+          [
+            1,
+            2
+          ]
+        ],
+        null,
+        [
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "colClues": [
+        [
+          [
+            1,
+            1
+          ]
+        ],
+        null,
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "anchors": {
+        "5": 0,
+        "7": 1,
+        "22": 1
+      },
+      "colours": [
+        {
+          "name": "底稿色",
+          "shape": "◆",
+          "colour": "#8eb6e6"
+        }
+      ],
+      "key": "C13-3:33",
+      "gameId": "C13"
+    },
+    "actions": [
+      {
+        "type": "mark",
+        "index": 17,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 16,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 15,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 14,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 13,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 12,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 27,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 26,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 10,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 3,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 9,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 2,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 8,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 19,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 28,
+        "value": 1
+      },
+      {
+        "type": "mark",
+        "index": 25,
+        "value": 1
+      }
+    ],
+    "change": "mirrored picture constraints and anchors"
+  },
+  {
+    "module": "batch3-b",
+    "versionId": "C03-1",
+    "academyId": "07",
+    "key": "C03-1:07",
+    "config": {
+      "rows": 6,
+      "cols": 6,
+      "initial": [
+        "B",
+        "C",
+        "A",
+        "A",
+        "B",
+        "D",
+        "B",
+        "A",
+        "B",
+        "B",
+        "D",
+        "B",
+        "A",
+        "A",
+        "E",
+        "B",
+        "A",
+        "C",
+        "A",
+        "D",
+        "E",
+        "D",
+        "B",
+        "D",
+        "D",
+        "E",
+        "A",
+        "E",
+        "C",
+        "E",
+        "A",
+        "C",
+        "D",
+        "D",
+        "A",
+        "D"
+      ],
+      "queues": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "maxMoves": 3,
+      "target": "A",
+      "quota": 6,
+      "needCross": true,
+      "symbols": {
+        "A": "水珠",
+        "B": "冰霰",
+        "C": "薄霧",
+        "D": "雲片",
+        "E": "風紋"
+      },
+      "label": "氣象學院｜兩股水痕相遇",
+      "context": "收集氣象樣品盤的水珠；橫直交會同一顆只計一次。三次交換內須安排前置消除。",
+      "style": "weather"
+    },
+    "actions": [
+      {
+        "type": "cell",
+        "i": 21
+      },
+      {
+        "type": "cell",
+        "i": 22
+      },
+      {
+        "type": "cell",
+        "i": 25
+      },
+      {
+        "type": "cell",
+        "i": 26
+      },
+      {
+        "type": "cell",
+        "i": 18
+      },
+      {
+        "type": "cell",
+        "i": 19
+      }
+    ],
+    "change": {
+      "field": "initial",
+      "old": [
+        "C",
+        "B",
+        "A",
+        "A",
+        "B",
+        "D",
+        "B",
+        "A",
+        "B",
+        "B",
+        "D",
+        "B",
+        "A",
+        "A",
+        "E",
+        "B",
+        "A",
+        "C",
+        "A",
+        "D",
+        "E",
+        "D",
+        "B",
+        "D",
+        "D",
+        "E",
+        "A",
+        "E",
+        "C",
+        "E",
+        "A",
+        "C",
+        "D",
+        "D",
+        "A",
+        "D"
+      ],
+      "val": [
+        "B",
+        "C",
+        "A",
+        "A",
+        "B",
+        "D",
+        "B",
+        "A",
+        "B",
+        "B",
+        "D",
+        "B",
+        "A",
+        "A",
+        "E",
+        "B",
+        "A",
+        "C",
+        "A",
+        "D",
+        "E",
+        "D",
+        "B",
+        "D",
+        "D",
+        "E",
+        "A",
+        "E",
+        "C",
+        "E",
+        "A",
+        "C",
+        "D",
+        "D",
+        "A",
+        "D"
+      ]
+    },
+    "guide": {
+      "goal": "在同一拍消除至少 6 枚水珠，而且其中有橫、直真正交會的同符長線。",
+      "controls": "點選兩個上下或左右相鄰物件交換；排成至少3個相同符號連線才算有效交換。不符合會復原。一拍是同時消除一次；掉下來再連成線，就算下一拍。",
+      "success": "在同一拍消除至少 6 枚水珠，而且其中有橫、直真正交會的同符長線；最多 3 次有效交換。",
+      "failure": "沒有匹配的交換不計額。交換額耗盡，或無任何合法交換而還沒達標，才算失敗；可免費同盤重試。",
+      "rules": [
+        "收集氣象樣品盤的水珠；橫直交會同一顆只計一次。三次交換內須安排前置消除。",
+        "同一拍所有相同符號的橫直三連以上一起消除；兩線共享的那格只算一次。消除後每欄向底部落下，仍有固定補件才從低處空格依序補；補件用完空格保留。",
+        "橫直同色線要至少有一格實際交會；這題沒有補件，留意有效交換額。"
+      ],
+      "demo": "例：A、A、B、A 同列，若能交換其中的 B 讓三個以上 A 相連才算有效手；橫線3、直線3共享一格時共消5枚，而非6枚。",
+      "hint": "盤面找橫線和直線差一枚的交會處。只看顏色不夠，符號相同才算，交會格不會重複計數。"
+    }
+  },
+  {
+    "module": "batch3-b",
+    "versionId": "C03-2",
+    "academyId": "07",
+    "key": "C03-2:07",
+    "config": {
+      "rows": 6,
+      "cols": 6,
+      "initial": [
+        "C",
+        "D",
+        "B",
+        "D",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A",
+        "D",
+        "C",
+        "A",
+        "B",
+        "D",
+        "A",
+        "D",
+        "D",
+        "D",
+        "C",
+        "B",
+        "D",
+        "B",
+        "A",
+        "C",
+        "C",
+        "B",
+        "A",
+        "C",
+        "B",
+        "B",
+        "D",
+        "C",
+        "B",
+        "C",
+        "C"
+      ],
+      "queues": [
+        [
+          "B",
+          "B",
+          "C",
+          "B"
+        ],
+        [
+          "C",
+          "D",
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "B",
+          "B"
+        ],
+        [
+          "D",
+          "A",
+          "D",
+          "D"
+        ],
+        [
+          "C",
+          "D",
+          "A"
+        ],
+        [
+          "D",
+          "D",
+          "B"
+        ]
+      ],
+      "maxMoves": 3,
+      "chain": [
+        {
+          "symbol": "B",
+          "quota": 3
+        },
+        {
+          "symbol": "A",
+          "quota": 3
+        }
+      ],
+      "symbols": {
+        "A": "清水滴",
+        "B": "冷冰霰",
+        "C": "霧珠",
+        "D": "雲片"
+      },
+      "label": "氣象學院｜冰霰落後水滴接力",
+      "context": "各欄固定補件依實際欄頭次序落入；先創造合適局勢，再讓冷冰霰與清水滴在同一手連鎖。",
+      "style": "weather"
+    },
+    "actions": [
+      {
+        "type": "cell",
+        "i": 1
+      },
+      {
+        "type": "cell",
+        "i": 2
+      },
+      {
+        "type": "cell",
+        "i": 21
+      },
+      {
+        "type": "cell",
+        "i": 22
+      }
+    ],
+    "change": {
+      "field": "initial",
+      "old": [
+        "D",
+        "C",
+        "B",
+        "D",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A",
+        "D",
+        "C",
+        "A",
+        "B",
+        "D",
+        "A",
+        "D",
+        "D",
+        "D",
+        "C",
+        "B",
+        "D",
+        "B",
+        "A",
+        "C",
+        "C",
+        "B",
+        "A",
+        "C",
+        "B",
+        "B",
+        "D",
+        "C",
+        "B",
+        "C",
+        "C"
+      ],
+      "val": [
+        "C",
+        "D",
+        "B",
+        "D",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A",
+        "D",
+        "C",
+        "A",
+        "B",
+        "D",
+        "A",
+        "D",
+        "D",
+        "D",
+        "C",
+        "B",
+        "D",
+        "B",
+        "A",
+        "C",
+        "C",
+        "B",
+        "A",
+        "C",
+        "B",
+        "B",
+        "D",
+        "C",
+        "B",
+        "C",
+        "C"
+      ]
+    },
+    "guide": {
+      "goal": "同一次交換後連續兩拍：第一拍至少消 3 枚冷冰霰，第二拍至少消 3 枚清水滴。",
+      "controls": "點選兩個上下或左右相鄰物件交換；排成至少3個相同符號連線才算有效交換。不符合會復原。一拍是同時消除一次；掉下來再連成線，就算下一拍。",
+      "success": "同一次交換後連續兩拍：第一拍至少消 3 枚冷冰霰，第二拍至少消 3 枚清水滴；最多 3 次有效交換。",
+      "failure": "沒有匹配的交換不計額。交換額耗盡，或無任何合法交換而還沒達標，才算失敗；可免費同盤重試。",
+      "rules": [
+        "各欄固定補件依實際欄頭次序落入；先創造合適局勢，再讓冷冰霰與清水滴在同一手連鎖。",
+        "同一拍所有相同符號的橫直三連以上一起消除；兩線共享的那格只算一次。消除後每欄向底部落下，仍有固定補件才從低處空格依序補；補件用完空格保留。",
+        "落定後再檢查下一拍，兩拍須來自同一次交換。各欄的固定供應就在盤面上方公開，不能隨機補件。"
+      ],
+      "demo": "例：A、A、B、A 同列，若能交換其中的 B 讓三個以上 A 相連才算有效手；橫線3、直線3共享一格時共消5枚，而非6枚。",
+      "hint": "看盤面欄頭等待補入的圖示。想想哪一欄先消掉，落下和補件後可能接成另一條線。"
+    }
+  },
+  {
+    "module": "batch3-b",
+    "versionId": "C24-2",
+    "academyId": "39",
+    "key": "C24-2:39",
+    "config": {
+      "cols": 4,
+      "rows": 4,
+      "initial": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        9,
+        14
+      ],
+      "groups": [
+        [
+          {
+            "shape": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "type": "V2"
+          },
+          {
+            "shape": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "type": "O"
+          },
+          {
+            "shape": [
+              [
+                0,
+                0
+              ]
+            ],
+            "type": "S"
+          }
+        ],
+        [
+          {
+            "shape": [
+              [
+                0,
+                0
+              ]
+            ],
+            "type": "S"
+          },
+          {
+            "shape": [
+              [
+                0,
+                0
+              ]
+            ],
+            "type": "S"
+          },
+          {
+            "shape": [
+              [
+                0,
+                0
+              ]
+            ],
+            "type": "S"
+          }
+        ]
+      ],
+      "requirements": [
+        {
+          "rowsMin": 2
+        },
+        {
+          "colsMin": 1
+        }
+      ],
+      "label": "遺座鄉｜先留地方給大板",
+      "context": "展示盤第3直欄起初就滿了，但要等你合法放下一片後才一起清掉。第一組清兩條橫列，第二組清一條直欄；每片都要用完。",
+      "style": "relic",
+      "piece": "托板"
+    },
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 3
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 2
+      },
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 6
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 8
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 12
+      }
+    ],
+    "change": {
+      "field": "initial.6",
+      "old": 10,
+      "val": 9
+    },
+    "guide": {
+      "goal": "第1組：清至少 2 橫列；第2組：清至少 1 直欄，所有拼片全用。",
+      "controls": "先選托盤的拼片，再點盤面要放它外框左上角的位置。拼片方向固定、只能填空格。",
+      "success": "第1組：清至少 2 橫列；第2組：清至少 1 直欄；各組所有片均須合法放完。",
+      "failure": "沒有合法落點、有限拼片全用仍沒達標，或指定輪的拼片用完且該輪條件未達，會失敗。可以免費重試同一盤，無倒數或額外步額。",
+      "rules": [
+        "展示盤第3直欄起初就滿了，但要等你合法放下一片後才一起清掉。第一組清兩條橫列，第二組清一條直欄；每片都要用完。",
+        "每次放片後，先找全盤所有滿的橫列及直欄，再同時清掉。橫直都滿算兩條，但交會的格只清一次。每組片用完才給下一組，原盤保留。未來組拼片在托盤下方公開。",
+        "拼片不可旋轉。放置越界或重疊不計手，不扣片。"
+      ],
+      "demo": "例如一橫列和一直欄都在交會格差一格，放入最後一格後兩條線同時清除。",
+      "hint": "觀察缺洞形狀，先留能擺大拼片的區域；前一輪留下的拼片也可幫助下一輪。每組的指定方向不同，不要只盯著已經達成的線數。"
+    }
+  },
+  {
+    "module": "batch3-b",
+    "key": "C26-1:05",
+    "versionId": "C26-1",
+    "academyId": "05",
+    "config": {
+      "regions": [
+        {
+          "rows": 4,
+          "cols": 4,
+          "holes": [
+            5,
+            9
+          ],
+          "high": []
+        }
+      ],
+      "pieces": [
+        {
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "air": []
+        },
+        {
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "air": []
+        },
+        {
+          "shape": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "air": []
+        },
+        {
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "air": []
+        }
+      ],
+      "label": "千肩原｜碎石幕中央裂開",
+      "context": "兩個洞留空，四塊實材岩片要把其餘14格拼滿；可轉不可翻面。",
+      "style": "earth",
+      "piece": "岩幕片"
+    },
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 8
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 2
+      },
+      {
+        "type": "select",
+        "p": 3
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 10
+      }
+    ],
+    "change": "one differently oriented actual loose piece"
+  },
+  {
+    "module": "batch3-b",
+    "key": "C26-2:05",
+    "versionId": "C26-2",
+    "academyId": "05",
+    "config": {
+      "regions": [
+        {
+          "rows": 2,
+          "cols": 3,
+          "holes": [],
+          "high": []
+        },
+        {
+          "rows": 2,
+          "cols": 4,
+          "holes": [],
+          "high": []
+        }
+      ],
+      "pieces": [
+        {
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "air": []
+        },
+        {
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "air": []
+        },
+        {
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "air": []
+        },
+        {
+          "shape": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "air": []
+        }
+      ],
+      "label": "千肩原｜兩塊岩凳分到哪一邊",
+      "context": "兩個不相接的實物展示框，左6格、右8格，所有岩片可分配到任一框，但同片不可跨框。",
+      "style": "earth",
+      "piece": "岩凳片"
+    },
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "rotate"
+      },
+      {
+        "type": "place",
+        "zone": 0,
+        "i": 1
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "zone": 1,
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 3
+      },
+      {
+        "type": "place",
+        "zone": 1,
+        "i": 2
+      }
+    ],
+    "change": "one differently oriented actual loose piece"
+  },
+  {
+    "module": "batch3-b",
+    "key": "C24-1:04",
+    "versionId": "C24-1",
+    "academyId": "04",
+    "config": {
+      "cols": 5,
+      "rows": 5,
+      "initial": [
+        4,
+        3,
+        2,
+        9,
+        8,
+        7
+      ],
+      "groups": [
+        [
+          {
+            "shape": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "type": "H2"
+          },
+          {
+            "shape": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "type": "H2"
+          },
+          {
+            "shape": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "type": "V2"
+          }
+        ],
+        [
+          {
+            "shape": [
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "type": "H4"
+          },
+          {
+            "shape": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "type": "V2"
+          },
+          {
+            "shape": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "type": "L"
+          }
+        ]
+      ],
+      "quota": 4,
+      "label": "空間學院｜替大衣櫃空出四條路",
+      "context": "標本模型盤上，滿整列或欄的格片會一起清出。這是展示模型，不任意改變真實空間。",
+      "style": "space",
+      "piece": "模型片"
+    },
+    "actions": [
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 1
+      },
+      {
+        "type": "place",
+        "i": 10
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 16
+      },
+      {
+        "type": "select",
+        "p": 2
+      },
+      {
+        "type": "place",
+        "i": 0
+      },
+      {
+        "type": "select",
+        "p": 0
+      },
+      {
+        "type": "place",
+        "i": 11
+      }
+    ],
+    "change": "reflected physical initial board and actual piece geometry"
+  }
+]

@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 import {publicSequence} from '../shared/quality-view.mjs';
 /** C22 分流守線：不可拆件、跨輪前綴、有限有向配流及自主公開需求。
  * 每版有自己的權威狀態與公開成功條件，離線見證不進入玩家端。
@@ -158,8 +159,7 @@ function demandReduce(f,s,a){
   return out;
  }return s;
 }
-export function makePrototype(key){
- const f=getFixture(key);
+export function makePrototype(key,config){ const f=config??getFixture(key);
  const initial=()=>({status:'active',moves:0,rejected:0,feedback:'',error:false,result:null,selected:null,...(f.mode==='rounds'?roundStart(f):f.mode==='prefix'?prefixStart():f.mode==='flow'?flowStart(f):demandStart(f))});
  return {kind:'challenge',canPause:true,initial,reduce(s,a){if(s.status==='complete')return s;return f.mode==='rounds'?wholeItem(f,s,a):f.mode==='prefix'?(f.prefix==='consume'?consumePrefix(f,s,a):clearPrefix(f,s,a)):f.mode==='flow'?flowReduce(f,s,a):demandReduce(f,s,a);}};
 }
@@ -228,8 +228,8 @@ function serviceIcon(id){
 function visitorIcon(bird){return '<svg viewBox="0 0 36 27" width="29" height="23" aria-hidden="true" style="vertical-align:middle">'+(bird?'<path d="M5 18 Q0 7 17 10L22 4Q30 1 31 8L35 10 30 12Q29 25 15 23L6 25Z" fill="#b8d5bb" stroke="#f2e2aa"/><path d="M9 15Q18 7 23 17L15 21Z" fill="#6d9a91"/><circle cx="28" cy="7" r="1.3" fill="#263e47"/>':'<path d="M9 26V18Q17 14 25 18L28 26Z" fill="#8ca6b5" stroke="#dce9d8"/><circle cx="18" cy="8" r="7" fill="#c9b28b" stroke="#e6dcb0"/><path d="M11 7Q12 -2 24 3L25 8Q18 2 11 7" fill="#655344"/>')+'</svg>';}
 
 function demandView(f,s){return '<p class="b4c-meta">到場 '+s.visitorIndex+'/'+f.visitors.length+' ・必要訪客已找到空位 <strong>'+s.visits.filter(x=>x.required&&x.slot!==null).length+'/'+f.visitors.filter(x=>x.required).length+'</strong> ・每人按自己的公開路線選位。</p>'+title('擺放有限服務展件')+'<div class="b4c-exhibits" style="--slots:'+f.slots.length+'">'+f.slots.map((slot,i)=>{const v=service(f,s.slots[i]);return '<div class="b4c-exhibit"><h4>'+esc(slot.name)+'</h4><span class="figure" aria-hidden="true">'+serviceIcon(v?.id)+'</span><div>'+esc(v?.name??'空位')+'<br>'+s.occupancy[i]+'/'+slot.capacity+' 位</div>'+(!s.started?[...f.services,{id:'none',name:'撤下'}].map(sv=>btn(esc(sv.name),'data-b4c="place" data-slot="'+i+'" data-service="'+sv.id+'" aria-pressed="'+(s.slots[i]===sv.id||(!v&&sv.id==='none'))+'"')).join(''):'')+'</div>';}).join('')+'</div>'+(s.started?'<div class="b4c-actions">'+btn('下一位到場','data-b4c="visit"',true)+'</div>':'')+title('公開到場順序與需求')+'<div class="b4c-visitors">'+f.visitors.map(v=>{const rec=s.visits.find(x=>x.id===v.id);return '<div class="b4c-person"><b>'+visitorIcon(f.skin==='bird')+esc(v.id)+' '+(f.skin==='bird'?'鳥':'客')+'</b> <span class="required">'+(v.required?'必要':'非必要')+'</span><br>接受：'+v.needs.map(id=>esc(service(f,id).name)).join(f.priority==='needs'?' → ':'／')+'<br>路線：'+v.route.map(i=>esc(f.slots[i].name)).join(' → ')+'<br>'+(rec?rec.slot===null?'<span class="left">自由離去</span>':'<span class="arrived">已自行選：'+esc(f.slots[rec.slot].name)+'</span>':'等待到場')+'</div>';}).join('')+'</div>'+(s.started?'':'<div class="b4c-actions">'+btn('開始接待（固定布置）','data-b4c="start"',true)+'</div>');}
-function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
- const f=getFixture(key),el=document.createElement('section');el.className='b4c '+f.skin;el.innerHTML='<style>'+css+'</style>'+(f.mode==='flow'?'':'<p class="b4c-intro">'+esc(f.intro)+'</p>')+'<div class="b4c-shell"><div class="b4c-msg" role="status" aria-live="polite"></div><div class="b4c-game"></div><p class="b4c-paused" hidden>已暫停，恢復後繼續原局。</p><div class="b4c-actions"><button type="button" class="b4c-btn" data-action="pause">暫停</button><button type="button" class="b4c-btn" data-action="reset">免費重試</button></div></div>'+(f.mode==='flow'?'<p class="b4c-intro">'+esc(f.intro)+'</p>':'');container.append(el);
+function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{},config}){
+ const f=resolveConfig({versionId:key.split(':')[0],academyId:key.split(':')[1],config}),el=document.createElement('section');el.className='b4c '+f.skin;el.innerHTML='<style>'+css+'</style>'+(f.mode==='flow'?'':'<p class="b4c-intro">'+esc(f.intro)+'</p>')+'<div class="b4c-shell"><div class="b4c-msg" role="status" aria-live="polite"></div><div class="b4c-game"></div><p class="b4c-paused" hidden>已暫停，恢復後繼續原局。</p><div class="b4c-actions"><button type="button" class="b4c-btn" data-action="pause">暫停</button><button type="button" class="b4c-btn" data-action="reset">免費重試</button></div></div>'+(f.mode==='flow'?'<p class="b4c-intro">'+esc(f.intro)+'</p>':'');container.append(el);
  let disposed=false,announced=false;const query=q=>el.querySelector(q),root=query('.b4c-game');
  function render(s){if(disposed||s.status==='idle')return;const complete=s.status==='complete',msg=query('.b4c-msg');
   msg.textContent=s.feedback||({rounds:'選一件待送物，看份量與相容條件。',prefix:f.prefix==='consume'?'看本輪來件，選左或右櫃。':'首輪先把兩個普通水滴分配到收滴盤。',flow:'先看源頭、兩層槽與出口需求，選閘門再前進一拍。',demand:'先看公開訪客需求，再用有限展件布置。'}[f.mode]);msg.classList.toggle('error',s.error);
@@ -242,7 +242,7 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
   el.classList.toggle('success',complete&&s.result.success);
   if(complete&&!announced){announced=true;playSound(s.result.success?'success':'failure');onResult({success:s.result.success,gameId:'C22',versionId:key.split(':')[0],academyId:key.split(':')[1],moves:s.moves});}
  }
- const session=createSession({prototype:makePrototype(key),context:{gameplayId:'C22',versionId:key.split(':')[0],academyId:key.split(':')[1],fixtureId:key},onChange:render});
+ const session=createSession({prototype:makePrototype(key,f),context:{gameplayId:'C22',versionId:key.split(':')[0],academyId:key.split(':')[1],fixtureId:key},onChange:render});
  function reset(){onReset();announced=false;session.reset();}
  session.listen(el,'click',e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;const d=b.dataset;if(d.action==='reset'){reset();return;}if(d.action==='pause'){session.getState().paused?session.resume():session.pause();return;}
   const a={type:d.b4c};if(d.id!==undefined)a.id=d.id;if(d.side!==undefined)a.side=Number(d.side);if(d.gate!==undefined)a.gate=d.gate;if(d.value!==undefined)a.value=d.value;if(d.from!==undefined)a.from=d.from;if(d.slot!==undefined)a.slot=Number(d.slot);if(d.service!==undefined)a.service=d.service==='none'?null:d.service;
@@ -252,4 +252,24 @@ function mount(key,{container,onResult=()=>{},onReset=()=>{},playSound=()=>{}}){
  return {dispose(){disposed=true;session.leave();el.remove();},reset,getState:session.getState};
 }
 const versions=[['C22-1','容量與不可拆件'],['C22-2','累積與前綴'],['C22-3','閘網配流'],['C22-4','公開需求']];
-export const games=[{id:'C22',name:'分流守線',versions:versions.map(([id,name])=>({id,name,themes:Object.keys(fixtures).filter(k=>k.startsWith(id+':')).map(k=>({academyId:k.split(':')[1],label:fixtures[k].label,playerGuide:guide(fixtures[k])}))})),mount:o=>mount(o.versionId+':'+o.academyId,o)}];
+export const games=[{id:'C22',name:'分流守線',versions:versions.map(([id,name])=>({id,name,themes:Object.keys(fixtures).filter(k=>k.startsWith(id+':')).map(k=>({academyId:k.split(':')[1],label:fixtures[k].label,playerGuide:guide(fixtures[k])}))})),resolveConfig,mount:o=>mount(o.versionId+':'+o.academyId,o)}];
+
+export function resolveConfig({versionId,academyId,config}){
+ const version=games.flatMap(g=>g.versions).find(v=>v.id===versionId);
+ if(!version)throw Error('未實作版本');
+ const key=versionId+':'+academyId;
+ const templates=version.themes.map(t=>getFixture(versionId+':'+t.academyId));
+ const resolved=resolveExternalConfig({config,fallback:()=>getFixture(key),validate:f=>{
+  assertFixtureShape(f,templates);
+  if(templates.some(t=>typeof t.mode==='string')&&!templates.some(t=>t.mode===f.mode))throw Error('資料模式與版本不符');
+  if(f.rows!==undefined&&(!Number.isInteger(f.rows)||f.rows<1||f.rows>20)||f.cols!==undefined&&(!Number.isInteger(f.cols)||f.cols<1||f.cols>20))throw Error('盤面尺寸不合法');
+  if(f.key!==undefined&&f.key!==key)throw Error('資料版本／學院不符');
+  if(f.gameId!==undefined&&f.gameId!==versionId.split('-')[0])throw Error('玩法ID不符');
+ }});
+ if('key' in templates[0])resolved.key=key;
+ if('gameId' in templates[0])resolved.gameId=versionId.split('-')[0];
+ return resolved;
+}
+
+// Formal challenge guide uses the exact externally resolved fixture.
+for(const descriptor of games)descriptor.resolveGuide=({versionId,academyId,config})=>{const key=versionId+":"+academyId,f=resolveConfig({versionId,academyId,config});return f.playerGuide??(guide(f));};

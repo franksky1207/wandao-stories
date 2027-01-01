@@ -1,3 +1,4 @@
+import {resolveExternalConfig,assertFixtureShape} from '../shared/external-config.mjs';
 /**
  * C57-3 規則實驗 — 1R-B representative academy themes.
  * Pure named result predicates and finite observable transformations. Public rulebook
@@ -40,7 +41,7 @@ function transform(theme,configuration,input){
  return null;
 }
 export function applyProbeRule(theme,ruleId,input){return transform(theme,theme?.rules.find(r=>r.id===ruleId),input);}
-const observed=(theme,hiddenId,input)=>hiddenId===null?transform(theme,apparatus[theme.academyId],input):applyProbeRule(theme,hiddenId,input);
+const observed=(theme,hiddenId,input)=>hiddenId===null?transform(theme,(theme.apparatus??apparatus[theme.academyId]),input):applyProbeRule(theme,hiddenId,input);
 const resultFor=(success,reason)=>({success,reason,status:success?"success":"failure",outcome:success?"success":"failure"});
 export function createProbeState(theme,hiddenId=null){
  const input=[0,0,0],output=observed(theme,hiddenId,input);
@@ -116,9 +117,8 @@ function ruleHTML(theme,r){
  }
  return `<span class="pr-dependency"><span>${r.sensor+1}牌<small>背面</small></span><i>➜</i><span>${r.target+1}牌<small>翻面</small></span></span><b>${esc(r.name)}</b>`;
 }
-function mountProbe({container,versionId,academyId,assetURL,playSound,onReset=()=>{},onResult=()=>{}}){
- if(versionId!=="C57-3"||!probeThemes[academyId])throw new Error("未登記的主動探碼題材");
- const theme=probeThemes[academyId];let state=createProbeState(theme),disposed=false;
+function mountProbe({container,versionId,academyId,assetURL,playSound,onReset=()=>{},onResult=()=>{},config}){
+ const theme=resolveConfig({versionId,academyId,config});let state=createProbeState(theme),disposed=false;
  const root=mk("section",{class:"ig-probe","data-probe-theme":theme.kind});
  const header=add(root,"header",{class:"pr-head"});add(header,"div",{},`<p class="pr-eyebrow">${esc(theme.site)}・挑戰型</p><h3>${esc(theme.label)}</h3>`);const budget=add(header,"span",{class:"pr-budget","aria-live":"polite"});
  const layout=add(root,"div",{class:"pr-layout"});
@@ -196,4 +196,17 @@ function mountProbe({container,versionId,academyId,assetURL,playSound,onReset=()
  container.append(root);tell("先點三格改變圖案，再送出測試。每次收到的結果都來自同一部機器。");render();
  return {getState:()=>({...clone(state),disposed,finished:state.status!=="active"}),reset:resetRound,dispose:()=>{if(disposed)return;disposed=true;root.remove();}};
 }
-export const games=[{id:"C57",name:"主動探碼",versions:[{id:"C57-3",name:"規則實驗",themes:Object.values(probeThemes).map(t=>({academyId:t.academyId,label:t.label,playerGuide:t.playerGuide}))}],mount:mountProbe}];
+export const games=[{id:"C57",name:"主動探碼",versions:[{id:"C57-3",name:"規則實驗",themes:Object.values(probeThemes).map(t=>({academyId:t.academyId,label:t.label,playerGuide:t.playerGuide}))}],resolveConfig,mount:mountProbe}];
+
+export function resolveConfig({versionId,academyId,config}){
+ if(versionId!=='C57-3')throw Error('未知規則實驗版本');
+ return resolveExternalConfig({config,fallback:()=>clone(probeThemes[academyId]),validate:f=>{
+  const {apparatus:privateState,...pub}=f;assertFixtureShape(pub,Object.values(probeThemes));
+  if(f.academyId!==academyId||!privateState||!['order','fold'].includes(f.kind)||f.limit!==2||f.rules.length!==6||new Set(f.rules.map(r=>r.id)).size!==6)throw Error('試件資料不符');
+  let valid=f.kind==='order'?r=>Array.isArray(r.order)&&r.order.length===3&&new Set(r.order).size===3&&r.order.every(v=>[0,1,2].includes(v)):r=>[0,1,2].includes(r.sensor)&&[0,1,2].includes(r.target)&&r.sensor!==r.target;
+  if(!valid(privateState)||!f.rules.every(valid)||!f.rules.some(r=>f.kind==='order'?same(r.order,privateState.order):r.sensor===privateState.sensor&&r.target===privateState.target))throw Error('試件未對應公開候選');
+  const inputs=Array.from({length:8},(_,i)=>[i&1,(i>>1)&1,(i>>2)&1]),obs=(r,a)=>JSON.stringify(transform(f,r,a));
+  const tree=(c,k)=>c.length===1||k>0&&inputs.some(a=>{let groups=new Map;for(const r of c){const z=obs(r,a);groups.set(z,[...groups.get(z)??[],r]);}return groups.size>1&&[...groups.values()].every(q=>tree(q,k-1));});
+  if(!tree(f.rules,f.limit))throw Error('規則實驗不可唯一辨識');
+ }});
+}

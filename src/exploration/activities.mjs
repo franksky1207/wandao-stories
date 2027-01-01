@@ -1,6 +1,6 @@
 // AB-02 shared lifecycle integration. Gameplay examples are explicitly isolated
 // from formal task/ownership/economy authorities, not shortcut result buttons.
-import {AB02_NAMESPACE} from '../player-state/repository.mjs';
+import {AB02_NAMESPACE,CDV_NAMESPACE,FORMAL_NAMESPACE} from '../player-state/repository.mjs';
 import {FIXTURE_TASKS} from './fixtures.mjs';
 export {needsExplorationRecovery} from '../player-state/repository.mjs';
 import {invariant,integer,copy,freshPlayerState} from '../player-state/model.mjs';
@@ -8,12 +8,17 @@ import {beginActivity,finishActivity,interruptActivity,applyKill,ensureFree} fro
 import {layouts} from '../study/layouts.mjs';
 import {OFFICIAL_CONTESTS,MATERIALS,ROUND_LABELS} from '../contest/authority.mjs';
 import {makeThemeQuiz} from '../interaction/quiz/batch1-quiz.mjs';
-import {narrativePrototype} from '../interaction/shared/prototypes.mjs';
+import {createQuizPrototype,narrativePrototype} from '../interaction/shared/prototypes.mjs';
 import {createGridPrototype} from '../interaction/challenge/batch1-grid.mjs';
 import {createSession} from '../interaction/shared/session.mjs';
 import {createDebugBattle} from '../battle/engine/official-battle.mjs';
-import {buildFormalEncounter,stageInfo} from '../battle/engine/formal-stages.mjs';
-export {AB02_NAMESPACE};
+import {buildFormalEncounter,stageInfo,formalParams} from '../battle/engine/formal-stages.mjs';
+import {createBattleSession} from '../battle/engine/model.mjs';
+import {buildBattlePlayer,canEnterOwnedBattle} from '../progression/acquisition.mjs';
+import {lockStudyResult} from '../progression/study-authority.mjs';
+import {lockContestResult} from '../contest/live-authority.mjs';
+import {compileTaskEncounter,validateTaskQuizBank,narrativeFromData} from '../tasks/domain.mjs';
+export {AB02_NAMESPACE,lockContestResult};
 const fixtureId='ab02-fixture-task',fixtureB='ab02-fixture-task-b';
 const fixturePointIds=Object.freeze(Object.fromEntries(FIXTURE_TASKS.map(t=>[t.id,t.pointIds])));
 const pointIds=FIXTURE_TASKS.flatMap(t=>t.pointIds);
@@ -27,28 +32,6 @@ export function createExplorationInitialState(now=Date.now()){
  return s;
 }
 export const ACTIVITY_LABELS={study:'研習',contest:'校內競賽','off-campus':'校外戰鬥','task-quiz':'問答','task-challenge':'挑戰','task-narrative':'劇情','task-battle':'任務戰鬥'};
-const triangular=(rand,half)=>half*(rand()+rand()-1);
-export function lockContestResult(s,contestId,rng=Math.random){
- const contest=OFFICIAL_CONTESTS.find(x=>String(x.id)===String(contestId));invariant(contest,'unknown contest');
- const stats=contest.axes.map(x=>s.abilities[x]),threshold=s.contest.q[String(contestId)],M=Math.min(...stats),P=stats.reduce((a,b)=>a+b,0)/4;
- const qualified=M>=threshold,rounds=[];
- let place=qualified?2:1,calibratedQ=threshold;
- if(qualified){
-  calibratedQ=Math.max(threshold,Math.min(M,Math.max(P/1.03,P-30))-5);
-  const d=Math.min(.03*threshold,30),w=Math.min(.005*threshold,10);
-  for(let j=1;j<=3;j++){
-   const opponentRaw=threshold+j*d+triangular(rng,w),playerRaw=P;
-   const playerScore=P+triangular(rng,Math.min(.05*P,160));
-   const opponentScore=opponentRaw+triangular(rng,Math.min(.05*opponentRaw,160));
-   const won=playerScore>opponentScore||(playerScore===opponentScore&&(P>opponentRaw||(P===opponentRaw&&rng()<.5)));
-   rounds.push({round:j,label:ROUND_LABELS[j-1],name:'第'+j+'輪對手',opponentRaw,playerRaw,playerScore,opponentScore,won});
-   if(!won)break;place++;
-  }
- }
- const grade=[0,0,1,2,4,8][place],rewards={gold:grade*3200};
- for(const material of MATERIALS[contest.material])rewards[material]=grade*(contest.material==='洗煉'?100:400);
- return {qualified,place,calibratedQ,rewards,rounds,stats,threshold,M,P};
-}
 const fixtureKind=pointId=>pointId.startsWith('battle-')?'battle':pointId;
 function initialPoint(pointId){
  const kind=fixtureKind(pointId);
@@ -124,8 +107,8 @@ export function validateExplorationSave(state,validateWorldLocation=()=>{}){
   if(a.type==='task-battle')invariant(p.sceneId===point.sceneId&&p.enemyId===enemyId&&integer(p.seed,0,4294967295),'invalid battle fixture');
  }
 }
-export function createExplorationActivities({service,rng=Math.random,now=()=>performance.now(),documentRef=globalThis.document,onChange=()=>{}}={}){
- invariant(service&&service.namespace===AB02_NAMESPACE,'exploration activity fixture requires isolated AB-02 repository');
+export function createExplorationActivities({service,taskDomain=null,rng=Math.random,now=()=>performance.now(),documentRef=globalThis.document,onChange=()=>{}}={}){
+ const cdv=!!taskDomain;invariant(service&&service.namespace===(cdv?(taskDomain.mode==='cdv'?CDV_NAMESPACE:FORMAL_NAMESPACE):AB02_NAMESPACE),'activity repository namespace mismatch');
  let local=null,lastResult=null,serial=Promise.resolve(),battleBatch=null,disposed=false;
  const run=fn=>{const p=serial.then(()=>{if(disposed)return getView();return fn();});serial=p.catch(()=>{});return p;};
  const state=()=>service.getSnapshot()?.state;
@@ -133,10 +116,10 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
  function current(){const a=state()?.activity;if(local&&local.id!==a?.id)clear({preserveBattle:!a&&!!battleBatch});return a;}
  function getView(){
   const a=current();let presentation=null;
-  if(local?.session){presentation=local.session.getState();if(a?.type==='task-challenge')presentation.target=presentation.fixture.target;}
+  if(local?.session){presentation=local.session.getState();if(a?.type==='task-challenge'&&!cdv)presentation.target=presentation.fixture.target;}
   if(local?.battle)presentation=local.battle.snapshot();
   if(a&&['study','contest'].includes(a.type))presentation=copy(a.payload);
-  const battleActivity=a??lastResult?.activity;const scene=battleActivity?.returnPoint?.sceneId?.match(/^bg-(\d{2})-(\d{2})$/);const battleBackground=battleBatch?(battleActivity?.type==='task-battle'&&scene?'assets/backgrounds/'+scene[1]+'/'+scene[1]+'-'+scene[2]+'.webp':stageInfo(battleBatch.snapshot.stage).backgroundPath):null;
+  const battleActivity=a??lastResult?.activity;const taskBackground=cdv&&battleActivity?.type==='task-battle'?taskDomain.point(battleActivity.payload.taskId,battleActivity.payload.taskPointId).config.background:null;const scene=battleActivity?.returnPoint?.sceneId?.match(/^bg-(\d{2})-(\d{2})$/);const battleBackground=battleBatch?(taskBackground??(battleActivity?.type==='task-battle'&&scene?'assets/backgrounds/'+scene[1]+'/'+scene[1]+'-'+scene[2]+'.webp':stageInfo(battleBatch.snapshot.stage).backgroundPath)):null;
   return {activity:a?copy(a):null,kind:a?.type??null,presentation,lastResult:copy(lastResult),battleBatch:copy(battleBatch),battleBackground};
  }
  function notify(){if(!disposed)onChange(getView());}
@@ -144,15 +127,17 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
   if(!a||['study','contest'].includes(a.type))return;
   clear();
   if(['off-campus','task-battle'].includes(a.type)){
-   local={id:a.id,battle:createDebugBattle({profileId:'direct',stage:a.payload.stage??1,seed:a.payload.seed}),killIds:new Set(),pendingKills:[]};battleBatch={snapshot:local.battle.snapshot(),events:[],result:null};
+   const battle=cdv?createBattleSession({player:buildBattlePlayer(state()),encounter:a.type==='task-battle'?compileTaskEncounter(taskDomain.point(a.payload.taskId,a.payload.taskPointId).config,state().tasks[a.payload.taskId].targetId).encounter:buildFormalEncounter(a.payload.stage),params:formalParams,seed:a.payload.seed}):createDebugBattle({profileId:'direct',stage:a.payload.stage??1,seed:a.payload.seed});local={id:a.id,battle,killIds:new Set(),pendingKills:[]};battleBatch={snapshot:local.battle.snapshot(),events:[],result:null};
   }else{
-   const prototype=a.type==='task-quiz'?makeThemeQuiz(a.payload.quizTheme,rng):a.type==='task-challenge'?createGridPrototype('C14-1:39'):narrativePrototype;
+   if(cdv&&a.type==='task-challenge'){local={id:a.id};return;}
+   const config=cdv?taskDomain.point(a.payload.taskId,a.payload.taskPointId).config:null;
+   const prototype=a.type==='task-quiz'?(cdv?createQuizPrototype(validateTaskQuizBank(config,a.payload.academyId,{isolated:taskDomain.mode==='cdv'}).questions,rng):makeThemeQuiz(a.payload.quizTheme,rng)):a.type==='task-challenge'?createGridPrototype('C14-1:39'):cdv?narrativeFromData(config):narrativePrototype;
    const session=createSession({prototype,now,context:{fixtureId:'ab02-exploration',academyId:a.payload.academyId},onChange:()=>{}});
    local={id:a.id,session};session.bindFocus(documentRef,globalThis.window);session.start();
   }
  }
  async function settle(a,outcome){
-  const snapshot=await service.command('activity-finish',{id:a.id,outcome},s=>finishActivity(s,a.id,outcome),{operationId:'finish:'+a.id});
+  const snapshot=await service.command('activity-finish',{id:a.id,outcome},s=>{const result=finishActivity(s,a.id,outcome);if(cdv&&outcome.success&&a.type.startsWith('task-'))result.acquired=taskDomain.finishTargets(s,[a.payload.taskId]);if(cdv)taskDomain.validate(s);return result;},{operationId:'finish:'+a.id});
   if(disposed)return getView();
   if(snapshot.state.activity?.id!==a.id){lastResult={...snapshot.result?.result,...outcome,activity:copy(a)};clear({preserveBattle:!!battleBatch});}notify();return getView();
  }
@@ -163,20 +148,21 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
     let payload={};
     const academyId=request.academyId??'01';
     if(kind==='study'){
+     if(cdv)payload=lockStudyResult(s,{academyId,gender:request.gender??'male',count:request.count??1},rng);else {
      const layout=layouts.find(x=>x.id===academyId);const count=request.count??1,gender=request.gender??'male';
      invariant(layout&&integer(count,1,10)&&['male','female'].includes(gender),'invalid study option');
      const sceneId='bg-'+layout.background.match(/(\d{2}-\d{2})\.webp$/)[1];invariant(s.location.sceneId===sceneId,'enter the academy study scene first');
-     payload={academyId,gender,count,axes:[...layout.axes],results:Array.from({length:count},()=>rng()<.1)};
+     payload={academyId,gender,count,axes:[...layout.axes],results:Array.from({length:count},()=>rng()<.1)};}
     }else if(kind==='contest'){
      const contestId=String(request.contestId??'0');payload={contestId,result:lockContestResult(s,contestId,rng)};
     }else if(kind==='off-campus'){
-     payload={stage:s.battle.cleared+1,speed:1,seed:Math.floor(rng()*4294967296)};
+     if(cdv)invariant(canEnterOwnedBattle(s),'學會任一具傷害能力的主動技能後才可戰鬥');payload={stage:s.battle.cleared+1,speed:1,seed:Math.floor(rng()*4294967296)};
     }else{
-     payload={...ensureFixturePoint(s,kind,request),academyId};
-     if(kind==='task-quiz')payload.quizTheme=['01','02'].includes(academyId)?academyId:'01';
+     payload=cdv?taskDomain.payload(s,kind,request):{...ensureFixturePoint(s,kind,request),academyId};
+     if(kind==='task-quiz'&&!cdv)payload.quizTheme=['01','02'].includes(academyId)?academyId:'01';
      if(kind==='task-battle')payload.seed=Math.floor(rng()*4294967296);
     }
-    return beginActivity(s,{id:activityId,type:kind,payload});
+    const result=beginActivity(s,{id:activityId,type:kind,payload});if(cdv)taskDomain.validate(s);return result;
    },{operationId:'start:'+activityId});
    if(disposed)return getView();
    lastResult=null;battleBatch=null;
@@ -193,6 +179,10 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
   });
  }
  return {start,getView,
+  getFormalLevel(){const a=current();return cdv&&a?.type==='task-challenge'?copy(taskDomain.point(a.payload.taskId,a.payload.taskPointId).config):null;},
+  finishAuthorityChallenge(id,outcome){return run(async()=>{const a=current();invariant(cdv&&a?.type==='task-challenge'&&a.id===id&&typeof outcome?.success==='boolean','invalid challenge authority result');return settle(a,outcome);});},
+  acceptTask({taskId,npcId}){return run(()=>service.command('task-accept',{taskId,npcId},s=>{const r=taskDomain.accept(s,taskId,npcId);taskDomain.validate(s);return r;}));},
+  taskInteraction(request){return run(()=>service.command(request.type,request,s=>{const r=request.type==='task-item'?taskDomain.item(s,request):taskDomain.report(s,request);taskDomain.validate(s);return r;}));},
   acceptFixtureTask({taskId}={}){return run(async()=>{
    await service.command('fixture-task-accept',{taskId},s=>{ensureFree(s);migrateExplorationFixture(s);const t=acceptFixture(s,taskId);return {taskId,accepted:t.accepted};});
    notify();return getView();
@@ -217,8 +207,9 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
      const killId=ev.actor.id;
      const snapshot=await service.command('activity-kill',{id:a.id,killId},s=>{
       const applied=applyKill(s,{sceneId:a.payload.sceneId,enemyId:a.payload.enemyId});
-      if(s.tasks[a.payload.taskId].points[a.payload.taskPointId].status==='completed')return {applied,settlement:finishActivity(s,a.id,{success:true})};
-      return {applied};
+      if(cdv)applied.acquired=taskDomain.finishTargets(s,applied.completed.map(p=>p.taskId));
+      if(s.tasks[a.payload.taskId].points[a.payload.taskPointId].status==='completed'){const settlement=finishActivity(s,a.id,{success:true});if(cdv)taskDomain.validate(s);return {applied,settlement};}
+      if(cdv)taskDomain.validate(s);return {applied};
      },{operationId:'kill:'+a.id+':'+killId});
      if(disposed)return getView();
      if(snapshot.result?.result?.status==='blocked-by-sleep')return getView();runtime.killIds.add(killId);runtime.pendingKills=runtime.pendingKills.filter(e=>e.actor.id!==killId);

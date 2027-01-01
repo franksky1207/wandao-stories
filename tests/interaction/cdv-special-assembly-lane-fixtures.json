@@ -1,0 +1,664 @@
+[
+  {
+    "module": "batch1-realtime",
+    "versionId": "C08-1",
+    "academyId": "15",
+    "config": {
+      "id": "15:15C28",
+      "academyId": "15",
+      "name": "塔腳冰車・凳腳試道",
+      "adjacent": true,
+      "period": 240,
+      "obstacles": [
+        [
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "tokens": [],
+      "quota": null,
+      "goal": "冰車通過6輪路障、完全沒撞到就贏。每次只能選自己或旁邊一條路。",
+      "object": "凳腳",
+      "theme": "ice"
+    },
+    "choices": [
+      1,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "change": "actual mirrored obstacles and token lanes; fixed 120Hz authority"
+  },
+  {
+    "module": "batch1-realtime",
+    "versionId": "C08-2",
+    "academyId": "05",
+    "config": {
+      "id": "05:05C11",
+      "academyId": "05",
+      "name": "石幕缺口・岩片試道",
+      "adjacent": false,
+      "period": 240,
+      "obstacles": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tokens": [
+        {
+          "1": "◇",
+          "2": "△"
+        },
+        {
+          "0": "△",
+          "1": "◇"
+        },
+        {
+          "0": "◇"
+        },
+        {
+          "0": "◇",
+          "2": "△"
+        },
+        {
+          "1": "△"
+        },
+        {
+          "2": "◇"
+        },
+        {
+          "0": "◇"
+        }
+      ],
+      "quota": {
+        "◇": 3,
+        "△": 3
+      },
+      "goal": "通過7輪路障，並收集至少3枚菱形岩片、3枚三角岩片。可直接選左、中、右任一條路。",
+      "object": "試岩石塊",
+      "theme": "rock"
+    },
+    "choices": [
+      1,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0
+    ],
+    "change": "actual mirrored obstacles and token lanes; fixed 120Hz authority"
+  },
+  {
+    "module": "batch1-realtime",
+    "versionId": "C08-3",
+    "academyId": "05",
+    "config": {
+      "id": "05:05C10",
+      "academyId": "05",
+      "name": "老闆的爛球又來了",
+      "adjacent": false,
+      "period": 216,
+      "obstacles": [
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      "tokens": [],
+      "quota": null,
+      "goal": "滾球安全通過8輪岩片障礙即可過關。可直接選任一線，不必收集物件。",
+      "object": "岩片",
+      "theme": "rock"
+    },
+    "choices": [
+      0,
+      0,
+      1,
+      0,
+      2,
+      1,
+      0,
+      1
+    ],
+    "change": "actual mirrored obstacles and token lanes; fixed 120Hz authority"
+  },
+  {
+    "module": "batch1-assembly",
+    "versionId": "C32-1",
+    "academyId": "01",
+    "key": "C32-1:01",
+    "config": {
+      "label": "醜龍展拒絕領獎",
+      "kind": "dragon",
+      "academy": "數學學院",
+      "source": "01:RP5-1",
+      "description": "讓小龍從角門、浮橋兩座展臺各帶回一件展品，再到出口。 先點一個背部零件裝上，查看小龍的能力。再點目前站點可走的路段；每段路需要不同能力。",
+      "slots": [
+        {
+          "id": "drive",
+          "label": "背部插槽",
+          "parts": [
+            {
+              "id": "tail",
+              "label": "彈簧尾",
+              "symbol": "❧",
+              "description": "左右搖尾，帶身體左右轉",
+              "requires": {},
+              "excludes": {}
+            },
+            {
+              "id": "wing",
+              "label": "幾何翼",
+              "symbol": "◇",
+              "description": "展翼，身體上下起伏",
+              "requires": {},
+              "excludes": {}
+            },
+            {
+              "id": "skid",
+              "label": "滑底",
+              "symbol": "⟡",
+              "description": "沿桌面平順前行",
+              "requires": {},
+              "excludes": {}
+            }
+          ]
+        }
+      ],
+      "playerGuide": {
+        "goal": "讓小龍從角門、浮橋兩座展臺各帶回一件展品，再到出口。",
+        "controls": "先點一個背部零件裝上，查看小龍的能力。再點目前站點可走的路段；每段路需要不同能力。",
+        "success": "兩座展臺都收集過、小龍抵達出口；電量最多8、改裝最多2次。第一次選配不算改裝。",
+        "failure": "零件不適合的路段走不了，不扣電；少拿展品便到出口，或在出口前用光電量才算失敗。",
+        "hint": "比較每段路需要的行走距離、爬升、擺動和急轉能力，再規劃帶回兩件展品的順序；也記得預留電量和改裝次數。",
+        "demo": "例如按一個背部零件後，小龍的距離／爬升數字就會更新；再對照任一可走路段所需能力。看數值，不必猜零件外觀。"
+      },
+      "scene": "01-01",
+      "board": {
+        "energy": 8,
+        "swaps": 2,
+        "positions": {
+          "S": [
+            72,
+            144
+          ],
+          "A": [
+            272,
+            70
+          ],
+          "B": [
+            260,
+            210
+          ],
+          "G": [
+            544,
+            144
+          ]
+        },
+        "labels": {
+          "S": "工坊",
+          "A": "角門展臺",
+          "B": "浮橋展臺",
+          "G": "出口"
+        },
+        "edges": [
+          {
+            "from": "S",
+            "to": "A",
+            "id": "S-A",
+            "label": "低長廊",
+            "rule": "行程≥120、不升高、擺幅≤5",
+            "minDx": 120,
+            "dy": 0,
+            "maxSwing": 5
+          },
+          {
+            "from": "S",
+            "to": "B",
+            "id": "S-B",
+            "label": "抬升橋",
+            "rule": "行程≥90、爬升≥40",
+            "minDx": 90,
+            "maxDy": -40
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "id": "A-B",
+            "label": "急轉門",
+            "rule": "可轉90°",
+            "turn": true
+          },
+          {
+            "from": "B",
+            "to": "A",
+            "id": "B-A",
+            "label": "低長廊",
+            "rule": "行程≥120、不升高、擺幅≤5",
+            "minDx": 120,
+            "dy": 0,
+            "maxSwing": 5
+          },
+          {
+            "from": "A",
+            "to": "G",
+            "id": "A-G",
+            "label": "高橋出口",
+            "rule": "行程≥90、爬升≥40",
+            "minDx": 90,
+            "maxDy": -40
+          },
+          {
+            "from": "B",
+            "to": "G",
+            "id": "B-G",
+            "label": "低廊出口",
+            "rule": "行程≥120、不升高、擺幅≤5",
+            "minDx": 120,
+            "dy": 0,
+            "maxSwing": 5
+          }
+        ],
+        "cost": {
+          "tail": 2,
+          "wing": 3,
+          "skid": 2
+        }
+      }
+    },
+    "actions": [
+      {
+        "drive": "skid",
+        "edge": "S-A"
+      },
+      {
+        "drive": "tail",
+        "edge": "A-B"
+      },
+      {
+        "drive": "skid",
+        "edge": "B-G"
+      }
+    ],
+    "change": "changed real route energy per part; same two pickups and lawful route"
+  },
+  {
+    "module": "batch1-assembly",
+    "versionId": "C32-2",
+    "academyId": "40",
+    "key": "C32-2:40",
+    "config": {
+      "label": "給照相機一頂偏帽",
+      "kind": "camera",
+      "academy": "創世學院",
+      "source": "40:40P06",
+      "description": "替三部相機分配遮光罩，讓三張照片同時符合各自的亮暗要求。 先選一部相機，再裝遮光罩和必要的轉接環；滑動相機方向可看到六道光線的明暗變化。相機圖右側由上到下編號1～6；照片縮圖從左到右同樣是1～6。",
+      "slots": [
+        {
+          "id": "adapter",
+          "label": "接口",
+          "parts": [
+            {
+              "id": "ring",
+              "label": "圓轉方環",
+              "symbol": "◉",
+              "description": "把圓接口變成方接口",
+              "requires": {},
+              "excludes": {}
+            }
+          ]
+        },
+        {
+          "id": "hood",
+          "label": "遮光罩",
+          "parts": [
+            {
+              "id": "circle",
+              "label": "圓罩",
+              "symbol": "◯",
+              "description": "直裝圓接口",
+              "requires": {},
+              "excludes": {
+                "adapter": [
+                  "ring"
+                ]
+              }
+            },
+            {
+              "id": "square",
+              "label": "方罩",
+              "symbol": "▣",
+              "description": "需圓轉方環",
+              "requires": {
+                "adapter": [
+                  "ring"
+                ]
+              },
+              "excludes": {}
+            },
+            {
+              "id": "tilt",
+              "label": "斜角方罩",
+              "symbol": "◪",
+              "description": "需圓轉方環；遮光偏左",
+              "requires": {
+                "adapter": [
+                  "ring"
+                ]
+              },
+              "excludes": {}
+            }
+          ]
+        }
+      ],
+      "playerGuide": {
+        "goal": "替三部相機分配遮光罩，讓三張照片同時符合各自的亮暗要求。",
+        "controls": "先選一部相機，再裝遮光罩和必要的轉接環；滑動相機方向可看到六道光線的明暗變化。相機圖右側由上到下編號1～6；照片縮圖從左到右同樣是1～6。",
+        "success": "甲第1、2暗，第5、6亮，中間不限；乙第2～5暗、兩端亮；丙只有第1～3暗或第4～6暗。三部須同時達標。",
+        "failure": "任何一部缺罩或明暗不符都還未完成，可繼續調整。三部共用有限配件；不能把同一個配件裝在兩部。",
+        "hint": "先分辨三部相機各自缺哪一種明暗效果。試轉方向觀察光線，並留意配件數量與是否需要轉接環。",
+        "demo": "點相機後，調方向一格，看照片中哪幾道從亮變暗。圖右側1至6與縮圖左至右1至6相對應。"
+      },
+      "scene": "40-01",
+      "stock": {
+        "ring": 2,
+        "circle": 1,
+        "square": 1,
+        "tilt": 1
+      },
+      "machineOrder": [
+        1,
+        0,
+        2
+      ]
+    },
+    "actions": [
+      {
+        "parts": {
+          "adapter": "ring",
+          "hood": "square"
+        },
+        "control": 50
+      },
+      {
+        "parts": {
+          "hood": "circle"
+        },
+        "control": 0
+      },
+      {
+        "parts": {
+          "adapter": "ring",
+          "hood": "tilt"
+        },
+        "control": 25
+      }
+    ],
+    "change": "three machines assigned different real target observation constraints"
+  },
+  {
+    "module": "batch1-assembly",
+    "versionId": "C31-1",
+    "academyId": "01",
+    "key": "C31-1:01",
+    "config": {
+      "label": "陛下今天是兔子嗎",
+      "kind": "parade",
+      "academy": "數學學院",
+      "source": "01:RP4-1",
+      "description": "讓兔子、鵲鳥、小熊在6拍演出中各表演一次，而且只用掉唯一一包紙花。 點下方的拍槽，再點要放入的角色動作。預演可一步步檢查；接冠後才能演，冠章會轉交給接冠者。",
+      "tracks": [
+        "遊行隊"
+      ],
+      "beats": 6,
+      "actions": [
+        {
+          "id": "take:0",
+          "label": "兔子接冠",
+          "actor": 0
+        },
+        {
+          "id": "bow:0",
+          "label": "兔子鞠躬",
+          "actor": 0
+        },
+        {
+          "id": "confetti:0",
+          "label": "兔子拋紙花",
+          "actor": 0
+        },
+        {
+          "id": "take:1",
+          "label": "鵲鳥接冠",
+          "actor": 1
+        },
+        {
+          "id": "bow:1",
+          "label": "鵲鳥鞠躬",
+          "actor": 1
+        },
+        {
+          "id": "confetti:1",
+          "label": "鵲鳥拋紙花",
+          "actor": 1
+        },
+        {
+          "id": "take:2",
+          "label": "小熊接冠",
+          "actor": 2
+        },
+        {
+          "id": "bow:2",
+          "label": "小熊鞠躬",
+          "actor": 2
+        },
+        {
+          "id": "confetti:2",
+          "label": "小熊拋紙花",
+          "actor": 2
+        }
+      ],
+      "playerGuide": {
+        "goal": "依本盤公告安排六拍遊行，讓三位都合法演出且用掉唯一紙花。",
+        "controls": "接冠後才可表演：第2拍兔／熊，第4拍兔／鵲，第6拍鵲／熊；第2拍只能鞠躬。",
+        "success": "第2拍兔子或鵲鳥鞠躬；第4拍鵲鳥或小熊、第6拍兔子或小熊演出。三位各一次，後兩場其中一場拋掉唯一紙花。",
+        "failure": "安排錯角色、時間不對、未持冠、重複演出或紙花不符都不能通關；可重排。",
+        "hint": "先確認第2、4、6拍各自允許哪些演員，再想每場之前如何把冠章交給將要上臺的人。",
+        "demo": "例如點任意拍槽再選接冠，該動作會寫入排表；按「下一拍」可以看冠章移到誰手上。按拍槽就能改掉原動作。"
+      },
+      "scene": "01-01",
+      "schedule": {
+        "parade": {
+          "2": [
+            0,
+            2
+          ],
+          "4": [
+            0,
+            1
+          ],
+          "6": [
+            1,
+            2
+          ]
+        },
+        "firstBow": 2
+      }
+    },
+    "actions": [
+      [
+        "take:0"
+      ],
+      [
+        "bow:0"
+      ],
+      [
+        "take:1"
+      ],
+      [
+        "confetti:1"
+      ],
+      [
+        "take:2"
+      ],
+      [
+        "bow:2"
+      ]
+    ],
+    "change": "different actual stage time windows and eligible performers"
+  },
+  {
+    "module": "batch1-assembly",
+    "versionId": "C31-2",
+    "academyId": "03",
+    "key": "C31-2:03",
+    "config": {
+      "label": "趕路嶺影子先走秀",
+      "kind": "tea",
+      "academy": "時間學院",
+      "source": "03:P05",
+      "description": "影子和本尊共用一張椅子、一個茶杯，安排6拍讓兩人各坐著喝到一次茶。 先點角色所在列的拍槽，再安排拿杯、遞杯、入座、喝茶或離座。同一拍影子先執行，本尊接著做。",
+      "tracks": [
+        "先行影子",
+        "遲到本尊"
+      ],
+      "beats": 6,
+      "actions": [
+        {
+          "id": "sit",
+          "label": "佔位",
+          "actor": null
+        },
+        {
+          "id": "tea",
+          "label": "取茶",
+          "actor": null
+        },
+        {
+          "id": "offer",
+          "label": "遞茶",
+          "actor": null
+        },
+        {
+          "id": "drink",
+          "label": "啜飲",
+          "actor": null
+        },
+        {
+          "id": "leave",
+          "label": "離座",
+          "actor": null
+        }
+      ],
+      "playerGuide": {
+        "goal": "兩位在共享椅與杯前各喝一口。首杯限第2拍、次杯限第5拍。",
+        "controls": "雙軌每拍先後依法處理。留意首杯第2拍、次杯第5拍的時間。",
+        "success": "第一位在第2或3拍坐著、持杯喝茶；另一位在第5拍坐著、持杯喝茶，最後椅子要空著。",
+        "failure": "若椅或杯已給別人、沒坐好或沒拿杯、喝茶時間不對、同一人喝兩次，都不能通關。",
+        "hint": "用預演查看每拍杯子在誰手上、誰坐著；兩人同一拍可以交接，但影子的動作一定先發生。",
+        "demo": "例如同一拍影子先取杯、本尊後取杯，後者會因只有唯一茶杯而失敗。排表會標記問題所在拍，這是衝突示例而非解法。"
+      },
+      "scene": "03-01",
+      "schedule": {
+        "tea": {
+          "first": [
+            2
+          ],
+          "second": [
+            5
+          ]
+        }
+      }
+    },
+    "actions": [
+      [
+        "tea",
+        "sit"
+      ],
+      [
+        "offer",
+        "drink"
+      ],
+      [
+        null,
+        "leave"
+      ],
+      [
+        "sit",
+        "offer"
+      ],
+      [
+        "drink",
+        null
+      ],
+      [
+        "leave",
+        null
+      ]
+    ],
+    "change": "different actual stage time windows and eligible performers"
+  }
+]

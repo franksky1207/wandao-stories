@@ -1,0 +1,171 @@
+{
+  "browser": "151.0.7922.34",
+  "viewport": "1280x900 desktop",
+  "results": [
+    {
+      "version": "C06-1",
+      "academy": "34",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeAction": "real quota exhaustion after mismatches",
+      "negativeDetail": {
+        "status": "complete",
+        "tries": 12,
+        "limit": 12,
+        "feedback": "最後一次配對失敗：D 與 E 不相配（第1列、第1格、第1列、第2格）；已用掉一次配對。 尚有 6 對未完成。"
+      },
+      "terminalFailure": true,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 13
+    },
+    {
+      "version": "C06-2",
+      "academy": "18",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeAction": "real quota exhaustion after mismatches",
+      "negativeDetail": {
+        "status": "complete",
+        "tries": 8,
+        "limit": 8,
+        "feedback": "最後一次配對失敗：F 與 D 不相配（第1列、第1格、第1列、第4格）；已用掉一次配對。 尚有 6 對未完成。"
+      },
+      "terminalFailure": true,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 13
+    },
+    {
+      "version": "C13-1",
+      "academy": "07",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeAction": "fully marked wrong answer, public row/column clues reject",
+      "negativeDetail": {
+        "status": "active",
+        "fullyMarked": true,
+        "rowOk": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "colOk": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "feedback": "符合公開線索 0/10"
+      },
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 26
+    },
+    {
+      "version": "C13-2",
+      "academy": "33",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeAction": "fully marked wrong answer, public row/column clues reject",
+      "negativeDetail": {
+        "status": "active",
+        "fullyMarked": true,
+        "rowOk": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "colOk": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "feedback": "符合公開線索 0/10"
+      },
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 36
+    },
+    {
+      "version": "C13-3",
+      "academy": "33",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeAction": "fully marked wrong answer, public row/column clues reject",
+      "negativeDetail": {
+        "status": "active",
+        "fullyMarked": true,
+        "rowOk": [
+          false,
+          null,
+          false,
+          false,
+          false
+        ],
+        "colOk": [
+          false,
+          null,
+          false,
+          false,
+          false,
+          false
+        ],
+        "feedback": "符合公開線索 0/9"
+      },
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 32
+    },
+    {
+      "version": "C03-1",
+      "academy": "07",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeAction": "illegal nonadjacent swap",
+      "negativeDetail": {
+        "status": "active",
+        "feedback": "兩格不相鄰，已改選第1列第1格；只有上下左右相鄰格可以交換。",
+        "moves": 0
+      },
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 6
+    },
+    {
+      "version": "C03-2",
+      "academy": "07",
+      "actualSuccess": true,
+      "actualNegative": true,
+      "negativeAction": "illegal nonadjacent swap",
+      "negativeDetail": {
+        "status": "active",
+        "feedback": "兩格不相鄰，已改選第1列第4格；只有上下左右相鄰格可以交換。",
+        "moves": 0
+      },
+      "terminalFailure": false,
+      "initialDifferent": true,
+      "retry": true,
+      "disposed": true,
+      "moves": 4
+    }
+  ],
+  "errors": []
+}
