@@ -20,7 +20,7 @@
 
 以上正式結案均依外部複核及使用者裁決；不代表新版任務、正式題庫、正式配置、整體養成、存檔及全遊戲發布完成。第10批僅共用工程及隔離試玩；[第11批前置檢查與施工方案](research/interaction/關卡玩法開發規劃.md#batch11-preflight)已完成，施工、正式故事配置與主城第5階段仍須另案授權。
 
-**最新P5：** P0～P4均外部複核A；P5依授權完成最終UI／UX與必要定點整合、玩家冗餘資訊清理，19功能與舊13連結相容、精確額度與實際校外突破等驗收，前次測試中心發布（來源 `5c6967b`／gh-pages `3edc540`；歷史證據保留）。詳[現行規格](關卡設計再思考.md#immersive-ui)、[P5實證](research/new-design-immersive/沉浸介面改版前置作業.md#p5-completion)。使用者實玩發現場景沉浸、尋路續行及研習規劃問題，P5暫不結案；五批正式裁決與工程方案外審A，S1／S2五線施工及定點驗收提交 `edae325`、外審A−；S3四線整合、獨立複核及新版測試中心已發布（來源 `fde5b9f`／gh-pages `d277e6d`；Pages成功），詳[補充UI／UX工程證據](research/new-design-immersive/P5補充UI與UX操作流程研究.md#s3-integration)；使用者2027-01-02實際iPhone Safari遊玩指出畫面空間問題；六線已完成視覺、全螢幕及測試中心功能分群補強、內部獨立複核與定點驗收，見[補強證據](research/new-design-immersive/P5補充UI與UX操作流程研究.md#p5-visual-repair)，待最終發布讀回及外審／再次實玩；P5尚未正式結案。後續正式順序：沉浸改版結案 → C2/C3/D-03、C/D完整結案 → [U全遊戲品質與缺口升級](關卡設計再思考.md#u-upgrade) → E正式內容 → F總整合平衡驗收；均另案授權，U僅規劃。
+**最新P5：** P0～P4外審A；P5原發布、S1/S2及S3已完成，歷史證據保留。使用者2027-01-02 iPhone Safari實玩指出戶外常駐、劇情與競賽主體過小；六線視覺空間、畫面及測試中心補強已完成內部獨立複核、六視口及公開讀回（來源 `ed6b424`／gh-pages `2e299ba`；Pages成功）。[新版測試中心](https://franksky1207.github.io/wandao-stories/test/?v=ed6b424)、[正式裁決](關卡設計再思考.md#immersive-ui)、[實際前後圖／數據及發布證據](research/new-design-immersive/P5補充UI與UX操作流程研究.md#p5-visual-repair)。P5尚待外部複核及使用者再次實玩。後續正式順序：沉浸改版結案 → C2/C3/D-03、C/D完整結案 → [U全遊戲品質與缺口升級](關卡設計再思考.md#u-upgrade) → E正式內容 → F總整合平衡驗收；均另案授權。
 
 ## 從這裡接手
 
