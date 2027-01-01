@@ -1,10 +1,10 @@
 # 萬道學園｜開發測試中心
 
-[永久公開入口](https://franksky1207.github.io/wandao-stories/test/)。P5已由19入口真正整併為11入口；本輪戰鬥畫面穩定補修已發布（來源 `e146d92`／gh-pages `1d474da`）；整體沉浸改版仍待外部複核及使用者再次實玩。實際發布來源以 /test/release-info.json 為準。iPhone Safari若不支援元素全螢幕，仍可透過分享→加入主畫面選擇獨立視窗開啟測試中心；需連線，沒有Service Worker或全量預快取。Safari分頁與主畫面App的保存測試進度可能不共享，不當成正式存檔遷移。
+[永久公開入口](https://franksky1207.github.io/wandao-stories/test/)。P5已由19入口真正整併為11入口；本輪戰鬥畫面穩定補修已發布（來源 `e146d92`／gh-pages `1d474da`）；P0～P5沉浸介面改版於2027-01-02經ChatGPT外部工程複核A級、使用者最終實玩全部接受，正式結案。實際發布來源以 /test/release-info.json 為準。iPhone Safari若不支援元素全螢幕，仍可透過分享→加入主畫面選擇獨立視窗開啟測試中心；需連線，沒有Service Worker或全量預快取。Safari分頁與主畫面App的保存測試進度可能不共享，不當成正式存檔遷移。
 
 ## 現行P5公開入口
 
-依《關卡設計再思考.md》第十三章及[前置作業](../../research/new-design-immersive/沉浸介面改版前置作業.md)的使用者裁決：功能分類首頁、指定合法情境、正式P1共用舞台；沒有整合遊戲試玩主入口，也無正式開局／進階開局選擇。每張入口卡說明用途及操作方向，音訊試聽保留一般網頁布局，美術及視覺工具共用獨立工作室。
+依[《關卡設計再思考.md》第十三章](../../關卡設計再思考.md#immersive-ui)的現行裁決：功能分類首頁、指定合法情境、正式P1共用舞台；沒有整合遊戲試玩主入口，也無正式開局／進階開局選擇。每張入口卡說明用途及操作方向，音訊試聽保留一般網頁布局，美術及視覺工具共用獨立工作室。
 
 現行首頁三個目的區段，共11個實際功能入口，而不是把舊19個卡片重新分群。角色／任務及美術工作室之內才選擇具獨立價值的子情境，不增加整合遊戲開局。
 
@@ -36,4 +36,4 @@
 
 舊已驗收工作室及發布證據保留於各研究目錄；[P1前完整入口與歷史驗收說明](https://github.com/franksky1207/wandao-stories/blob/d0caa8df795bef7888e8c5334f0825ff3876e7cb/web/development-center/README.md)。新介面原始碼測試以 `tests/immersive/p4-session.test.mjs`、`tests/immersive/p4.browser.cjs`、`tests/immersive/p4-routes.browser.cjs` 為準，暨各P線對共用介面的定點驗收；舊公網路由的排版、普通隔離存檔恢復及舊控制名稱不能直接套用至新功能入口。
 
-本地以專案根目錄為靜態伺服器根，開啟 `web/development-center/`。美術資料館需要正式發布時的唯讀索引投影；P4驗收腳本於本機測試伺服器使用既有 `buildSchoolGallery` 即時計算投影，不產生或覆蓋正式素材或發布檔案。main為唯一正式來源、gh-pages /test/ 為衍生發布，P5已依授權由精確main來源建置及公開讀回，見[P5驗收](../../research/new-design-immersive/沉浸介面改版前置作業.md#p5-completion)。純文件更新不重新部署。
+本地以專案根目錄為靜態伺服器根，開啟 `web/development-center/`。美術資料館需要正式發布時的唯讀索引投影；P4驗收腳本於本機測試伺服器使用既有 `buildSchoolGallery` 即時計算投影，不產生或覆蓋正式素材或發布檔案。main為唯一正式來源、gh-pages /test/ 為衍生發布，P5已依授權由精確main來源建置及公開讀回，見[P0～P5結案與最終驗收](../../關卡設計再思考.md#immersive-closed)。純文件更新不重新部署。
