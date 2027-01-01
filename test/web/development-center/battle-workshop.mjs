@@ -13,6 +13,7 @@ import {BattlePresentation} from '../../src/battle/presentation/renderer.mjs';
 import {profiles as presentationProfiles} from '../../src/battle/presentation/fixtures.mjs';
 import {createAudioEngine} from '../../src/audio/audio-engine.mjs';
 import {createPresentationBridge} from '../../src/battle/runtime/presentation-bridge.mjs';
+import {battleClock,battleDecimal,battleInteger,updateBattleText} from '../../src/battle/presentation/live-hud.mjs';
 
 const el=(tag,cls,text)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=String(text);return e;};
 const btn=(id,text,primary=false)=>{let e=el('button',primary?'primary-button':'secondary-button',text);e.id=id;e.type='button';return e;};
@@ -37,7 +38,7 @@ const rankName=['未習得','I','II','III','IV'];
 const tierName=x=>rankName[Number(x)]||String(x??'');
 const valnum=(x,d=0)=>Number.isFinite(Number(x))?Number(x):d;
 const fmt=x=>typeof x==='number'&&Number.isFinite(x)?x.toLocaleString('zh-TW',{maximumFractionDigits:2}):'—';
-const clock=x=>{const n=Math.max(0,valnum(x)),m=Math.floor(n/60),s=Math.floor(n%60);return m+':'+String(s).padStart(2,'0');};
+const clock=battleClock;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const clone=x=>JSON.parse(JSON.stringify(x));
 const actualSkillId=s=>typeof s==='string'?s.replace(/-(I|II|III|IV)$/,''):s?.id||s?.skillId;
@@ -217,8 +218,8 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   container.append(setup,eligibility,setupActions,battleStatus);
   const layout=el('div','battle-workshop-grid');layout.hidden=true;
   const sceneCol=el('section','battle-scene-col');sceneCol.id='live-battle-scene';
-  const stageBar=el('div','battle-live-header');const stageTitle=el('strong','','尚未進入場次');stageTitle.id='battle-live-stage';const liveTime=el('span','battle-clock','0:00');liveTime.id='battle-live-time';liveTime.title='遊戲時間';
-  const wallTime=el('span','battle-wall-clock','實際 0:00');wallTime.id='battle-live-real-time';wallTime.title='實際遊玩時間（暫停不計）';
+  const stageBar=el('div','battle-live-header');const stageTitle=el('strong','','尚未進入場次');stageTitle.id='battle-live-stage';const liveTime=el('span','battle-clock','00:00');liveTime.id='battle-live-time';liveTime.title='遊戲時間';
+  const wallTime=el('span','battle-wall-clock','實際 00:00');wallTime.id='battle-live-real-time';wallTime.title='實際遊玩時間（暫停不計）';
   const fullscreen=btn('battle-fullscreen','全螢幕');stageBar.append(stageTitle,liveTime,wallTime,fullscreen);fullscreen.hidden=true;wallTime.hidden=publicScenario;
   const bossBar=el('div','battle-boss-bar');bossBar.id='battle-boss-bar';bossBar.hidden=true;const bossHead=el('div','battle-hp-head');const bossName=el('strong','','魔王');bossName.id='battle-boss-name';const bossValue=el('span','','—');bossValue.id='battle-boss-value';bossHead.append(bossName,bossValue);const bossProgress=el('progress','battle-hp boss-progress');bossProgress.id='battle-boss-hp';bossProgress.max=1;bossProgress.value=0;bossProgress.setAttribute('aria-label','魔王生命值');bossBar.append(bossHead,bossProgress);
   const square=el('div','battle-authority-frame');square.id='battle-authority-frame';const canvas=el('canvas');canvas.id='battle-authority-canvas';canvas.width=720;canvas.height=720;canvas.setAttribute('aria-label','校外戰場');
@@ -258,6 +259,22 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   if(sharedControls){mute.l.hidden=true;audioDetails.hidden=true;settingsGrid.append(shakeLabel)}settings.append(settingsGrid,el('p','battle-note','特效調整不影響傷害與勝敗。'));
   side.append(hpPanel,skillPanel,settings);
   layout.append(sceneCol,side);container.append(layout);
+  // Only the public shared-frame workshop uses the bounded live composition.
+  // Reparent existing controls (not copies) and restore the prior setup/result
+  // document when combat ends. Conditional rows scroll inside the right rail.
+  const liveRail=el('aside','battle-live-rail');
+  function setLiveLayout(active){
+    if(!publicScenario||!sharedControls)return;
+    if(active){
+      layout.dataset.live='true';sceneCol.replaceChildren(square);
+      liveRail.append(stageBar,bossBar,transport,battleStatus,side);layout.append(liveRail);
+      container.closest('.p4-legacy-stage')?.scrollTo(0,0);
+    }else{
+      delete layout.dataset.live;
+      sceneCol.replaceChildren(stageBar,bossBar,square,transport);
+      layout.append(side);container.insertBefore(battleStatus,layout);liveRail.remove();
+    }
+  }
   const endPanel=el('section','battle-result');endPanel.id='battle-result';endPanel.hidden=true;endPanel.tabIndex=-1;endPanel.setAttribute('aria-label','戰鬥結算');container.append(endPanel);
   const diagnostics=el('details','battle-debug');diagnostics.id='battle-debug';diagnostics.hidden=true;diagnostics.append(el('summary','','除錯資訊／權威事件（最近36筆，僅本場）'));const debugStats=el('div','battle-debug-grid');debugStats.id='battle-debug-stats';const diagLog=el('ol','battle-debug-log');diagLog.id='battle-event-log';diagnostics.append(debugStats,diagLog,el('p','battle-note','除錯事件僅保留本場最近36筆，不讀寫正式存檔，不保存永久逐擊紀錄。完整有效貢獻只在結束後由引擎統計提供。'));container.append(diagnostics);
 
@@ -418,7 +435,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     resetController();try{state.session?.dispose();}catch(e){console.warn(e);}
     try{state.bridge?.stop();}catch(e){console.warn(e);}
     state.session=null;state.lastSnapshot=null;
-    if(abandonResult){layout.hidden=true;setupPreferenceRow.hidden=false;setupPreferenceRow.append(mute.l,audioDetails);diagnostics.hidden=true;state.activeObservation=false;state.activeQuickMode=null;state.lastResult=null;state.done=false;state.activeRanks=null;state.activeStageMeta=null;state.activePrecision=null;state.frameCosts=null;fullList.replaceChildren();recentList.textContent='尚未施放技能。';debugStats.replaceChildren();diagLog.replaceChildren();endPanel.hidden=true;endPanel.replaceChildren();clearBoss();placeholder.hidden=false;stageTitle.textContent='尚未進入場次';liveTime.textContent='0:00';wallTime.textContent='實際 0:00';battleBuildSummary.textContent='';hp.max=1;hp.value=0;playerValue.textContent='— / —';lowWarning.hidden=true;square.classList.remove('low-hp');for(const cell of Object.values(counters))cell.textContent='—';}
+    if(abandonResult){setLiveLayout(false);layout.hidden=true;setupPreferenceRow.hidden=false;setupPreferenceRow.append(mute.l,audioDetails);diagnostics.hidden=true;state.activeObservation=false;state.activeQuickMode=null;state.lastResult=null;state.done=false;state.activeRanks=null;state.activeStageMeta=null;state.activePrecision=null;state.frameCosts=null;fullList.replaceChildren();recentList.textContent='尚未施放技能。';debugStats.replaceChildren();diagLog.replaceChildren();endPanel.hidden=true;endPanel.replaceChildren();clearBoss();placeholder.hidden=false;stageTitle.textContent='尚未進入場次';liveTime.textContent='00:00';wallTime.textContent='實際 00:00';battleBuildSummary.textContent='';hp.max=1;hp.value=0;playerValue.textContent='— / —';lowWarning.hidden=true;square.classList.remove('low-hp');for(const cell of Object.values(counters))cell.textContent='—';}
     pause.disabled=true;resume.disabled=true;abandon.disabled=true;liveExit.disabled=true;
     lockSetup(false);refreshFrameDiagnostics();
   }
@@ -493,7 +510,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
       battleBuildSummary.textContent=state.quickPreset?describeQuick(quick):state.custom?'本次使用自訂戰力。':uiProfile.description||uiProfile.name;
       layout.hidden=false;setupPreferenceRow.hidden=true;transport.append(mute.l,audioDetails);diagnostics.hidden=publicScenario;transport.hidden=false;setup.open=false;lockSetup(true);pause.disabled=false;resume.disabled=true;liveExit.disabled=false;
       // Keep scene header and fixed boss HP below the sticky app bar when setup collapses.
-      layout.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+      setLiveLayout(true);if(!publicScenario||!sharedControls)layout.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
       battleStatus.textContent=(observing?'戰鬥觀察中（不死）':!state.quickPreset&&enemyEnable.i.checked?'隔離敵方設定測試中':'戰鬥進行中')+'｜不影響正式進度'+(audioNote?'｜'+audioNote:'');
       state.running=true;state.paused=false;state.hiddenPause=false;state.runStartWall=performance.now();state.lastWall=null;
       // Do not await BGM/audio/asset fetch. These operations must never delay authority.
@@ -545,18 +562,18 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     if(!force&&!major&&time-state.lastUiTime<.1)return;
     state.lastUiTime=time;
     const player=actors.find(a=>a.id==='player')||actors.find(a=>a.kind==='player'&&a.team==='player');
-    if(player&&Number.isFinite(player.hp)&&Number.isFinite(player.maxHp)){hp.max=Math.max(1,player.maxHp);hp.value=clamp(player.hp,0,player.maxHp);playerValue.textContent=fmt(player.hp)+' / '+fmt(player.maxHp);const low=player.hp/player.maxHp<=.25;lowWarning.hidden=!low;square.classList.toggle('low-hp',low);}
-    liveTime.textContent=clock(time);
+    if(player&&Number.isFinite(player.hp)&&Number.isFinite(player.maxHp)){hp.max=Math.max(1,player.maxHp);hp.value=clamp(player.hp,0,player.maxHp);updateBattleText(playerValue,battleDecimal(player.hp)+' / '+battleDecimal(player.maxHp));const low=player.hp/player.maxHp<=.25;lowWarning.hidden=!low;square.classList.toggle('low-hp',low);}
+    updateBattleText(liveTime,clock(time));
     const boss=actors.find(a=>a.kind==='boss'&&a.alive!==false&&a.hp>0);
-    if(boss){bossBar.hidden=false;bossName.textContent=visualResolver(boss).name||(state.activeStageMeta||stageMeta()).bossName||'魔王';bossProgress.max=Math.max(1,valnum(boss.maxHp,1));bossProgress.value=clamp(valnum(boss.hp),0,bossProgress.max);bossValue.textContent=fmt(boss.hp)+' / '+fmt(boss.maxHp);}else bossBar.hidden=true;
+    if(boss){bossBar.hidden=false;bossName.textContent=visualResolver(boss).name||(state.activeStageMeta||stageMeta()).bossName||'魔王';bossProgress.max=Math.max(1,valnum(boss.maxHp,1));bossProgress.value=clamp(valnum(boss.hp),0,bossProgress.max);updateBattleText(bossValue,battleDecimal(boss.hp)+' / '+battleDecimal(boss.maxHp));}else bossBar.hidden=true;
     const counts=snapshot?.counts||{};
     const alive=Array.isArray(snapshot?.actors)?snapshot.actors.filter(a=>a.team==='enemy'&&a.alive!==false&&a.hp>0&&(a.kind==='enemy'||a.kind==='boss')).length:null;
-    counters.planned.textContent=fmt(counts.planned??(state.activeStageMeta||stageMeta()).plannedEnemies);
-    counters.spawned.textContent=fmt(counts.spawned??snapshot?.spawned);
-    counters.killed.textContent=fmt(counts.killed??snapshot?.killed);
-    counters.alive.textContent=fmt(alive);
+    updateBattleText(counters.planned,battleInteger(counts.planned??(state.activeStageMeta||stageMeta()).plannedEnemies));
+    updateBattleText(counters.spawned,battleInteger(counts.spawned??snapshot?.spawned));
+    updateBattleText(counters.killed,battleInteger(counts.killed??snapshot?.killed));
+    updateBattleText(counters.alive,battleInteger(alive));
     const planned=counts.planned??(state.activeStageMeta||stageMeta()).plannedEnemies,killed=counts.killed??snapshot?.killed;
-    counters.remaining.textContent=fmt(Number.isFinite(planned)&&Number.isFinite(killed)?Math.max(0,planned-killed):null);
+    updateBattleText(counters.remaining,battleInteger(Number.isFinite(planned)&&Number.isFinite(killed)?Math.max(0,planned-killed):null));
     const cooldowns=readCooldowns(snapshot);let dueMap=new Map(cooldowns.map(x=>[String(x.id).replace(/-(I|II|III|IV)$/,''),x]));
     recentList.replaceChildren();
     if(!state.recent.length)recentList.textContent='尚未施放技能。';
@@ -672,7 +689,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
     const endingTarget=state.target;resetController();state.target=endingTarget;state.paused=false;pause.disabled=true;resume.disabled=true;lockSetup(false);retry.disabled=false;abandon.disabled=false;refreshFrameDiagnostics();
     // Terminal event has already been sent to the bridge. No duplicate audio cue or victory logic.
     battleStatus.textContent=state.activeObservation?'觀察已結束。':'戰鬥已結束。';
-    if(publicScenario)transport.hidden=true;state.renderer?.playTerminalAnimation?.();showResults(result);endPanel.focus({preventScroll:true});endPanel.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});try{state.session.dispose();}catch(e){console.warn(e);}state.session=null;
+    if(publicScenario)transport.hidden=true;setLiveLayout(false);state.renderer?.playTerminalAnimation?.();showResults(result);endPanel.focus({preventScroll:true});endPanel.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});try{state.session.dispose();}catch(e){console.warn(e);}state.session=null;
   }
   function onVisibility(){if(document.hidden&&state.running&&!state.paused)doPause('hidden');else if(!document.hidden&&state.running&&state.hiddenPause)doResume();}
   rosterDetails.ontoggle=()=>{if(!state.quickPreset&&rosterDetails.open)renderRoster();};
