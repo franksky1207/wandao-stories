@@ -1,0 +1,1220 @@
+{
+  "baseMain": "4d35b30050b7419b5474f07d56c080c585885f93",
+  "basePublicSource": "2d193584ae0f7a8ed4f06aa27ebc54d8e456e2cd",
+  "scope": "CD UI/UX and task guidance, V user closure; no C2/C3/D03 or content production",
+  "knowledge": [
+    "game-dev-knowledge/UI與UX.md",
+    "game-dev-knowledge/AI開發工程.md",
+    "Taste Skill 033b4aa63209158a6a8dd90c8a20bc2e782efbca method only: no dependencies, hooks or website templates"
+  ],
+  "designGoals": [
+    "first-screen choices and real next action",
+    "full-width grouped controls and narrow viewport safe layout",
+    "exact/range/clue privacy, legitimate pathing, no auto acceptance",
+    "result and reward adjacent to return",
+    "no formal numerical or persistence change"
+  ],
+  "baseline": [
+    "Old public expanded desktop screenshot reproduced one-character wrapping and wasted card space; panel occupied 477.6px in desktop old source."
+  ],
+  "panelMeasurements": [
+    {
+      "name": "desktop",
+      "initial": {
+        "width": 963.46875,
+        "height": 523.34375,
+        "bodyOverflow": false,
+        "panelOverflow": false,
+        "actionRects": [
+          {
+            "label": "查看能力任務",
+            "width": 103.78125,
+            "height": 44
+          },
+          {
+            "label": "前往研習",
+            "width": 77.78125,
+            "height": 44
+          },
+          {
+            "label": "前往校內競賽",
+            "width": 103.78125,
+            "height": 44
+          }
+        ],
+        "axisRects": [
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.1875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.1875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.1875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.1875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          }
+        ]
+      },
+      "expanded": {
+        "width": 963.46875,
+        "height": 924.75,
+        "bodyOverflow": false,
+        "panelOverflow": false,
+        "actionRects": [
+          {
+            "label": "查看能力任務",
+            "width": 103.78125,
+            "height": 44
+          },
+          {
+            "label": "前往研習",
+            "width": 77.78125,
+            "height": 44
+          },
+          {
+            "label": "前往校內競賽",
+            "width": 103.78125,
+            "height": 44
+          }
+        ],
+        "axisRects": [
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.1875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.1875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.1875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.1875,
+            "h": 33.4375
+          },
+          {
+            "w": 178.171875,
+            "h": 33.4375
+          }
+        ]
+      },
+      "tasksOpened": true,
+      "studyFocus": "SELECT",
+      "studyGuidance": true,
+      "navigation": {
+        "studyScene": "bg-01-02",
+        "activityNotStarted": true
+      },
+      "errors": []
+    },
+    {
+      "name": "portrait",
+      "initial": {
+        "width": 372,
+        "height": 740.40625,
+        "bodyOverflow": false,
+        "panelOverflow": false,
+        "actionRects": [
+          {
+            "label": "查看能力任務",
+            "width": 331.625,
+            "height": 44
+          },
+          {
+            "label": "前往研習",
+            "width": 161.96875,
+            "height": 44
+          },
+          {
+            "label": "前往校內競賽",
+            "width": 161.96875,
+            "height": 44
+          }
+        ],
+        "axisRects": [
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          }
+        ]
+      },
+      "expanded": {
+        "width": 372,
+        "height": 1260.8125,
+        "bodyOverflow": false,
+        "panelOverflow": false,
+        "actionRects": [
+          {
+            "label": "查看能力任務",
+            "width": 331.625,
+            "height": 44
+          },
+          {
+            "label": "前往研習",
+            "width": 161.96875,
+            "height": 44
+          },
+          {
+            "label": "前往校內競賽",
+            "width": 161.96875,
+            "height": 44
+          }
+        ],
+        "axisRects": [
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          },
+          {
+            "w": 164.421875,
+            "h": 33.4375
+          }
+        ]
+      },
+      "tasksOpened": true,
+      "studyFocus": "SELECT",
+      "studyGuidance": true,
+      "navigation": {
+        "studyScene": "bg-01-02",
+        "activityNotStarted": true
+      },
+      "errors": []
+    },
+    {
+      "name": "landscape",
+      "initial": {
+        "width": 820,
+        "height": 523.34375,
+        "bodyOverflow": false,
+        "panelOverflow": false,
+        "actionRects": [
+          {
+            "label": "查看能力任務",
+            "width": 103.78125,
+            "height": 44
+          },
+          {
+            "label": "前往研習",
+            "width": 77.78125,
+            "height": 44
+          },
+          {
+            "label": "前往校內競賽",
+            "width": 103.78125,
+            "height": 44
+          }
+        ],
+        "axisRects": [
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.5,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.5,
+            "h": 33.4375
+          }
+        ]
+      },
+      "expanded": {
+        "width": 820,
+        "height": 924.75,
+        "bodyOverflow": false,
+        "panelOverflow": false,
+        "actionRects": [
+          {
+            "label": "查看能力任務",
+            "width": 103.78125,
+            "height": 44
+          },
+          {
+            "label": "前往研習",
+            "width": 77.78125,
+            "height": 44
+          },
+          {
+            "label": "前往校內競賽",
+            "width": 103.78125,
+            "height": 44
+          }
+        ],
+        "axisRects": [
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.5,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.484375,
+            "h": 33.4375
+          },
+          {
+            "w": 149.5,
+            "h": 33.4375
+          }
+        ]
+      },
+      "tasksOpened": true,
+      "studyFocus": "SELECT",
+      "studyGuidance": true,
+      "navigation": {
+        "contestScene": "city-hall-contest",
+        "activityNotStarted": true
+      },
+      "errors": []
+    }
+  ],
+  "initialViewportCheck": [
+    {
+      "name": "desktop",
+      "scrollY": 0,
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "cta": {
+        "x": 283.265625,
+        "y": 191.015625,
+        "width": 963.46875,
+        "height": 44
+      },
+      "message": "初次試玩：點「任務總覽」，在數學學院追蹤「失準的觀測紀錄」；也可先前往研習。"
+    },
+    {
+      "name": "portrait",
+      "scrollY": 0,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "cta": {
+        "x": 9,
+        "y": 273.765625,
+        "width": 372,
+        "height": 44
+      },
+      "message": "初次試玩：點「任務總覽」，在數學學院追蹤「失準的觀測紀錄」；也可先前往研習。"
+    }
+  ],
+  "nodeRegression": {
+    "pass": 28,
+    "fail": 0,
+    "command": "node --test tests/tasks/domain.test.mjs tests/progression/acquisition.test.mjs tests/exploration/activities.test.mjs tests/exploration/world.test.mjs tests/exploration/entrance-quality.test.mjs"
+  },
+  "browserFullFlow": [
+    {
+      "browser": "151.0.7922.34",
+      "source": "local source",
+      "cases": [
+        {
+          "name": "desktop",
+          "w": 1280,
+          "h": 900,
+          "touch": false,
+          "checks": [
+            {
+              "label": "02-study",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": "bg-01-02",
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "04-track-unaccepted",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": null,
+                "x": 1599,
+                "y": 1846,
+                "direction": "up"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "05-accepted-parallel",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "07-quiz-success-guide",
+              "story": 99,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "09-challenge-success",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": null,
+                "x": 1696,
+                "y": 1856,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "10-acquired",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "12-reload",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "15-contest-return",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "radial",
+                "sceneId": null,
+                "x": 1330,
+                "y": 414,
+                "direction": "right"
+              },
+              "contestUsed": 1
+            }
+          ],
+          "errors": [],
+          "http": [],
+          "contest": {
+            "place": 5,
+            "rewards": {
+              "gold": 25600,
+              "定相砂": 800,
+              "映靈露": 800
+            }
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "browser": "151.0.7922.34",
+      "source": "local source",
+      "cases": [
+        {
+          "name": "portrait",
+          "w": 390,
+          "h": 844,
+          "touch": true,
+          "checks": [
+            {
+              "label": "02-study",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": "bg-01-02",
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "04-track-unaccepted",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": null,
+                "x": 1599,
+                "y": 1846,
+                "direction": "up"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "05-accepted-parallel",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "07-quiz-success-guide",
+              "story": 99,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "09-challenge-success",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": null,
+                "x": 1696,
+                "y": 1856,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "10-acquired",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "12-reload",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "15-contest-return",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "radial",
+                "sceneId": null,
+                "x": 1330,
+                "y": 414,
+                "direction": "right"
+              },
+              "contestUsed": 1
+            }
+          ],
+          "errors": [],
+          "http": [],
+          "contest": {
+            "place": 5,
+            "rewards": {
+              "gold": 25600,
+              "定相砂": 800,
+              "映靈露": 800
+            }
+          },
+          "success": true
+        }
+      ]
+    },
+    {
+      "browser": "151.0.7922.34",
+      "source": "local source",
+      "cases": [
+        {
+          "name": "landscape",
+          "w": 844,
+          "h": 390,
+          "touch": true,
+          "checks": [
+            {
+              "label": "02-study",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": "bg-01-02",
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "04-track-unaccepted",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": null,
+                "x": 1599,
+                "y": 1846,
+                "direction": "up"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "05-accepted-parallel",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "07-quiz-success-guide",
+              "story": 99,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "09-challenge-success",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": null,
+                "x": 1696,
+                "y": 1856,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "10-acquired",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "12-reload",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "15-contest-return",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "radial",
+                "sceneId": null,
+                "x": 1330,
+                "y": 414,
+                "direction": "right"
+              },
+              "contestUsed": 1
+            }
+          ],
+          "errors": [],
+          "http": [],
+          "contest": {
+            "place": 5,
+            "rewards": {
+              "gold": 25600,
+              "定相砂": 800,
+              "映靈露": 800
+            }
+          },
+          "success": true
+        }
+      ]
+    }
+  ],
+  "finalCompletionScrollRetest": {
+    "browser": "151.0.7922.34",
+    "source": "local source",
+    "cases": [
+      {
+        "name": "portrait",
+        "w": 390,
+        "h": 844,
+        "touch": true,
+        "checks": [
+          {
+            "label": "02-study",
+            "story": 100,
+            "study": 99,
+            "reasoning": 43,
+            "skills": {},
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": "bg-01-02",
+              "x": 356.03,
+              "y": 725.13,
+              "direction": "up"
+            },
+            "contestUsed": 0
+          },
+          {
+            "label": "04-track-unaccepted",
+            "story": 100,
+            "study": 99,
+            "reasoning": 43,
+            "skills": {},
+            "tracked": "cdv-task-01A-1",
+            "location": {
+              "mapId": "academy-02",
+              "sceneId": null,
+              "x": 1599,
+              "y": 1846,
+              "direction": "up"
+            },
+            "contestUsed": 0
+          },
+          {
+            "label": "05-accepted-parallel",
+            "story": 100,
+            "study": 99,
+            "reasoning": 43,
+            "skills": {},
+            "tracked": "cdv-task-01A-1",
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 1064,
+              "y": 1880,
+              "direction": "right"
+            },
+            "contestUsed": 0
+          },
+          {
+            "label": "07-quiz-success-guide",
+            "story": 99,
+            "study": 99,
+            "reasoning": 43,
+            "skills": {},
+            "tracked": "cdv-task-01A-1",
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 1064,
+              "y": 1880,
+              "direction": "right"
+            },
+            "contestUsed": 0
+          },
+          {
+            "label": "09-challenge-success",
+            "story": 97,
+            "study": 99,
+            "reasoning": 43,
+            "skills": {},
+            "tracked": "cdv-task-01A-1",
+            "location": {
+              "mapId": "academy-02",
+              "sceneId": null,
+              "x": 1696,
+              "y": 1856,
+              "direction": "right"
+            },
+            "contestUsed": 0
+          },
+          {
+            "label": "10-acquired",
+            "story": 97,
+            "study": 99,
+            "reasoning": 43,
+            "skills": {
+              "01A": 1
+            },
+            "tracked": null,
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 1064,
+              "y": 1880,
+              "direction": "right"
+            },
+            "contestUsed": 0
+          },
+          {
+            "label": "12-reload",
+            "story": 97,
+            "study": 99,
+            "reasoning": 43,
+            "skills": {
+              "01A": 1
+            },
+            "tracked": null,
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 1064,
+              "y": 1880,
+              "direction": "right"
+            },
+            "contestUsed": 0
+          }
+        ],
+        "errors": [],
+        "http": [],
+        "success": true
+      }
+    ]
+  },
+  "contestResultAndDuplicateReturn": {
+    "desktop": {
+      "browser": "151.0.7922.34",
+      "actualUnforcedCompetition": true,
+      "qualified": true,
+      "place": 5,
+      "contestId": "0",
+      "rewards": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "deltas": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "calibratedQ": 33.83495145631068,
+      "returnExact": true,
+      "repeatDenied": true,
+      "repeatDenialMessage": "今日此項競賽已參加，請選擇其他競賽或等待每日重置。",
+      "reloadPreserves": true,
+      "options": 13,
+      "elapsedMS": 18628,
+      "errors": [],
+      "http": []
+    },
+    "portrait": {
+      "browser": "151.0.7922.34",
+      "actualUnforcedCompetition": true,
+      "qualified": true,
+      "place": 5,
+      "contestId": "0",
+      "rewards": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "deltas": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "calibratedQ": 33.83495145631068,
+      "returnExact": true,
+      "repeatDenied": true,
+      "repeatDenialMessage": "今日此項競賽已參加，請選擇其他競賽或等待每日重置。",
+      "reloadPreserves": true,
+      "options": 13,
+      "elapsedMS": 18478,
+      "errors": [],
+      "http": []
+    },
+    "landscape": {
+      "browser": "151.0.7922.34",
+      "actualUnforcedCompetition": true,
+      "qualified": true,
+      "place": 5,
+      "contestId": "0",
+      "rewards": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "deltas": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "calibratedQ": 33.83495145631068,
+      "returnExact": true,
+      "repeatDenied": true,
+      "repeatDenialMessage": "今日此項競賽已參加，請選擇其他競賽或等待每日重置。",
+      "reloadPreserves": true,
+      "options": 13,
+      "elapsedMS": 17520,
+      "errors": [],
+      "http": []
+    }
+  },
+  "existingPublicSmoke": {
+    "browser": "151.0.7922.34",
+    "evidence": [
+      {
+        "name": "desktop",
+        "w": 1280,
+        "h": 900,
+        "targetsPerAcademy": 12,
+        "axes": 10,
+        "resources": 12,
+        "availability": true,
+        "overflow": false,
+        "exportScope": "isolated-test",
+        "isolatedNamespaces": true,
+        "roundTripLegacy": true,
+        "errors": []
+      },
+      {
+        "name": "portrait",
+        "w": 390,
+        "h": 844,
+        "targetsPerAcademy": 12,
+        "axes": 10,
+        "resources": 12,
+        "availability": true,
+        "overflow": false,
+        "exportScope": "isolated-test",
+        "isolatedNamespaces": true,
+        "roundTripLegacy": true,
+        "errors": []
+      },
+      {
+        "name": "landscape",
+        "w": 844,
+        "h": 390,
+        "targetsPerAcademy": 12,
+        "axes": 10,
+        "resources": 12,
+        "availability": true,
+        "overflow": false,
+        "exportScope": "isolated-test",
+        "isolatedNamespaces": true,
+        "roundTripLegacy": true,
+        "errors": []
+      }
+    ]
+  },
+  "screenshots": {
+    "CD-ux-desktop-before-after.webp": "old actual public and new local 1280x900 task overview. Values differ due ordinary one-study reward.",
+    "CD-ux-first-screen.webp": "fresh viewport captures without initial scrolling; no hidden main navigation.",
+    "CD-ux-tracking.webp": "normal cross-academy tracking, completed task automatic scroll into view, parallel legal action choices.",
+    "CD-ux-contest.webp": "final competitive result card after actual settlement; actual Chrome screenshots."
+  },
+  "limitations": "Chromium real browser, emulated touch viewports, not physical phone or Safari. Representative 3 tasks only, other 477 acquisition targets are projections. No whole-school 158/150/200 retest. Early initial test harness had obsolete summary locator when disclosure switched to buttons; actual tasks reached acquisition; fixed test subsequently passed all three. Final focused mobile completion-scroll test plus three viewport competition result/reward retests. V true-device performance not fully sampled and not closure blocker."
+}

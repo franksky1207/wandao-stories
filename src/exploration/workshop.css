@@ -44,3 +44,59 @@
 @media(orientation:landscape) and (max-height:560px){.explore-scene-stage{width:min(100%,68dvh)}.explore-dialogue,.explore-save{max-height:90dvh}}
 
 .explore-task-progress{border:1px solid var(--explore-line);border-radius:.7rem;background:#132735;padding:.45rem .7rem;min-width:0;font-size:.85rem}.explore-task-progress summary{cursor:pointer;padding:.35rem 0;color:#f4e2b4;line-height:1.35;touch-action:manipulation}.explore-task-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.4rem;padding-top:.45rem}.explore-task-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .45rem;padding:.5rem .65rem;background:#0b1b28;border-radius:.45rem;line-height:1.35}.explore-task-row strong{grid-column:1/-1;overflow-wrap:anywhere}.explore-task-row[data-task-status="completed"]{border-left:3px solid #6cbd8b}.explore-task-row[data-task-status="ongoing"]{border-left:3px solid #dbc78c}
+
+/* CD integration: keep the exploration canvas the visual centre. Supporting
+   panels occupy a full row instead of competing for flex/grid tracks. */
+#progression-workshop .explore-world{grid-template-columns:minmax(0,1fr);gap:.6rem}
+#progression-workshop .explore-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,.9fr) auto;align-items:center;gap:.5rem .75rem;padding:.65rem .8rem}
+#progression-workshop .explore-title{min-width:0}
+#progression-workshop .explore-title h2{font-size:clamp(1.1rem,1.55vw,1.35rem)}
+#progression-workshop .explore-title .explore-muted{font-size:.82rem;line-height:1.45}
+#progression-workshop .explore-counter small{white-space:normal}
+#progression-workshop .explore-counters{min-width:0}
+#progression-workshop .explore-head>.progression-panel{grid-column:1/-1;min-width:0;width:100%}
+#progression-workshop .explore-message{min-height:0}
+#progression-workshop .explore-message:empty{display:none}
+#progression-workshop .explore-task-progress{width:100%;min-width:0;padding:.6rem .8rem}
+#progression-workshop .explore-task-progress>summary{font-size:.95rem;font-weight:650;min-height:36px;display:list-item}
+#progression-workshop .explore-map-shell{min-width:0;align-items:start}
+#progression-workshop .explore-map-rail{min-width:0}
+#progression-workshop .explore-map-rail .explore-btn{line-height:1.4;word-break:normal;overflow-wrap:break-word}
+#progression-workshop .explore-quick-actions{display:flex;flex-wrap:wrap;gap:.45rem;min-width:0}
+#progression-workshop .explore-quick-actions .explore-btn{flex:0 1 auto;min-width:7.5rem}
+#progression-workshop .explore-quick-actions .explore-btn:first-child{background:#d8bb7f;color:#1c2833;border-color:#e6cf9c}
+#progression-workshop .explore-transfer{align-items:end}
+#progression-workshop .explore-task-progress,#progression-workshop .explore-guide,#progression-workshop .explore-map-shell,#progression-workshop .explore-scene,#progression-workshop .explore-activity{scroll-margin-top:76px}
+@media(max-width:1100px){
+ #progression-workshop .explore-head{grid-template-columns:minmax(0,1fr) auto}
+ #progression-workshop .explore-counters{grid-row:2;grid-column:1/-1;order:0}
+ #progression-workshop .explore-head>.explore-btn{grid-column:2;grid-row:1;align-self:start}
+ #progression-workshop .explore-map-host .city-ui{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:580px){
+ #progression-workshop .explore-world{gap:.55rem}
+ #progression-workshop .explore-head{gap:.35rem;padding:.6rem}
+ #progression-workshop .explore-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+ #progression-workshop .explore-quick-actions .explore-btn{width:100%;min-width:0;font-size:.84rem;padding:.45rem .25rem}
+ #progression-workshop .explore-btn,#progression-workshop select{min-height:44px}
+ #progression-workshop .explore-task-progress{padding:.45rem .6rem}
+ #progression-workshop .explore-map-rail .explore-route-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #progression-workshop .explore-task-progress,#progression-workshop .explore-guide,#progression-workshop .explore-map-shell,#progression-workshop .explore-scene,#progression-workshop .explore-activity{scroll-margin-top:66px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #progression-workshop .explore-head{grid-template-columns:minmax(0,1fr) minmax(15rem,1fr) auto;gap:.45rem}
+ #progression-workshop .explore-counters{grid-row:auto;grid-column:auto}
+ #progression-workshop .explore-head>.explore-btn{grid-column:auto;grid-row:auto}
+ #progression-workshop .explore-map-shell{grid-template-columns:minmax(0,1fr) minmax(10rem,27%)}
+ #progression-workshop .explore-map-rail .explore-route-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #progression-workshop .explore-world{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}
+ #progression-workshop .explore-world>*{grid-column:1/-1}
+ #progression-workshop .explore-world:has(.progression-panel:not([open])) .explore-quick-actions{grid-column:1}
+ #progression-workshop .explore-progression-host:has(.progression-panel:not([open])){grid-column:2;align-self:center}
+ #progression-workshop .explore-quick-actions .explore-btn{flex:1;min-width:0;padding:.45rem .35rem}
+ #progression-workshop .explore-head{padding:.45rem .65rem}
+ #progression-workshop .explore-head .explore-kicker{display:none}
+ #progression-workshop .explore-task-progress,#progression-workshop .explore-guide,#progression-workshop .explore-map-shell,#progression-workshop .explore-scene,#progression-workshop .explore-activity{scroll-margin-top:50px}
+}

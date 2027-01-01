@@ -44,3 +44,36 @@ test('owned battle actual enemy kill, two independent entered tasks atomically g
  for(let t=0;t<120&&!hit;t+=.25){b.advanceTo(t+.25);for(const event of b.drainEvents())if(event.type==='death'&&event.actor?.planned&&event.actor.enemyId===e.enemyId){const r=applyKill(s,{sceneId:e.sceneId,enemyId:e.enemyId});assert.equal(r.completed.length,2);d.finishTargets(s,r.completed.map(x=>x.taskId));finishActivity(s,active.id,{success:true});hit=true;break;}}
  b.dispose();assert(hit,'owned skill must kill actual encounter enemy');assert.equal(s.quotas.story.points,0);assert.equal(s.fragments['01D'],1);assert.equal(s.fragments['02D'],1);d.validate(s);assert.throws(()=>beginActivity(s,{id:'more',type:'task-battle',payload:{}}),/quota/);
 });
+test('tracked guidance exposes legal parallel actions, masks range/clue sites and respects item/report dependencies',()=>{
+ const s=createCDVInitialState(1);
+ d.track(s,ids.main);let g=d.guidance(s);
+ assert.equal(g.accepted,false);assert.equal(g.actions.length,1);assert.equal(g.actions[0].kind,'accept');assert.equal(g.actions[0].npc.id,ids.g);
+ assert.equal(Object.keys(s.tasks).length,0,'tracking never accepts');
+ npc(s,ids.g);d.accept(s,ids.main,ids.g);g=d.guidance(s);
+ assert.deepEqual(g.actions.map(a=>a.kind),['quiz','narrative']);assert(!g.actions.some(x=>x.kind==='pickup'||x.kind==='report'));
+ let a=begin(s,'task-quiz',ids.main,'q');finish(s,a,{success:true,correct:6});
+ g=d.guidance(s);const range=g.actions.find(a=>a.level==='range');
+ assert.equal(range.academy,'academy-02');assert(!range.npc&&!range.point&&!range.mapId&&!range.sceneId&&!range.doorId);
+ assert(!g.actions.some(x=>x.kind==='pickup'||x.kind==='report'));
+ a=begin(s,'task-narrative',ids.main,'n');finish(s,a,{success:true});
+ g=d.guidance(s);assert(g.actions.some(x=>x.kind==='pickup'));assert(!g.actions.some(x=>x.kind==='deliver'||x.kind==='report'));
+ d.item(s,{taskId:ids.main,npcId:ids.g,objectId:'observation-sheet',action:'pickup'});
+ g=d.guidance(s);assert.deepEqual(g.actions.map(x=>x.kind),['challenge']);
+ npc(s,ids.a);d.accept(s,ids.b2,ids.a);d.track(s,ids.b2);g=d.guidance(s);assert.equal(g.actions.length,1);const clue=g.actions[0];
+ assert.equal(clue.level,'clue');assert(clue.clue.includes('調查聯絡員'));assert(!clue.npc&&!clue.point&&!clue.mapId&&!clue.academy&&!clue.sceneId&&!clue.doorId);assert(clue.blockedReason);
+ d.track(s,ids.main);npc(s,ids.a);a=begin(s,'task-challenge',ids.main,'c');finish(s,a,{success:true});
+ g=d.guidance(s);assert.deepEqual(g.actions.map(x=>x.kind),['deliver']);
+ npc(s,ids.g);d.item(s,{taskId:ids.main,npcId:ids.g,objectId:'observation-sheet',action:'deliver'});
+ g=d.guidance(s);assert.deepEqual(g.actions.map(x=>x.kind),['report']);
+ d.report(s,{taskId:ids.main,npcId:ids.g});assert.equal(d.guidance(s),null);assert.equal(s.skills['01A'],1);
+});
+test('exact guidance distinguishes a scene entrance from an authored permanent point',async()=>{
+ const def=structuredClone(CDV_TASKS[0]);delete def.points[0].npcId;def.points[0].trigger={mapId:'academy-01',sceneId:'bg-01-01'};
+ delete def.points[1].npcId;def.points[1].trigger={mapId:'academy-01',pointId:'academy-01:p02'};
+ const domain=await loadTaskDomain({repoBase:new URL('../../',import.meta.url),fetchImpl,definitions:[def],npcs:CDV_NPCS,mode:'cdv'}),s=createCDVInitialState(1);
+ npc(s,ids.g);domain.accept(s,ids.main,ids.g);domain.track(s,ids.main);
+ const actions=domain.guidance(s).actions,scene=actions.find(x=>x.kind==='quiz'),point=actions.find(x=>x.kind==='narrative');
+ assert.equal(scene.sceneId,'bg-01-01');assert.equal(scene.doorId,getWorldMap('academy-01').doors.find(d=>d.scenePath.endsWith('/01-01.webp')).id);assert(!scene.npc&&!scene.point);
+ assert.equal(point.point.id,'academy-01:p02');assert(Number.isFinite(point.point.x)&&Number.isFinite(point.point.y));assert(!point.npc&&!point.sceneId&&!point.doorId);
+ assert.deepEqual(domain.locationActions(s),[],'must be present at exact authorized site to launch');
+});
