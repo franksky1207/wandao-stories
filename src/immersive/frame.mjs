@@ -1,19 +1,21 @@
 // P1 presentation only. The owner of the game service retains every activity,
 // transaction and position decision; the frame never writes player state.
+import {createQuotaMeter} from './quota.mjs';
 import {presentationPreferences} from '../audio/preferences.mjs';
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const button=(label,act,cls='imm-btn')=>{const b=node('button',cls,label);b.type='button';b.onclick=act;return b};
 const fmt=new Intl.NumberFormat('zh-TW');
 const css=new URL('./frame.css',import.meta.url).href;
-export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()=>false,onAudio=()=>{},onError=()=>{},canOpenPanel=()=>true}={}){
+export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()=>false,onAudio=()=>{},onError=()=>{},canOpenPanel=()=>true,onQuotaDue=()=>{},quotaVariant='a'}={}){
  if(!container)throw Error('缺少沉浸框架容器');
  if(document.querySelector('.immersive-frame'))throw Error('同一頁只能掛載一個共用沉浸框架，請先卸載原會話');
  if(!document.querySelector('link[data-immersive-style]')){const link=node('link');link.rel='stylesheet';link.href=css;link.dataset.immersiveStyle='';document.head.append(link)}
  const root=node('section','immersive-frame');root.dataset.screen='map';Object.assign(root.style,{position:'fixed',inset:'0',overflow:'hidden'});root.setAttribute('aria-label','萬道學園');
  const stage=node('main','imm-stage'),hud=node('header','imm-hud'),identity=node('div','imm-identity'),location=node('strong','imm-location','載入中');
  identity.append(node('span','imm-brand','萬道學園'),location);
- const meters=node('div','imm-meters'),values={};
+ const meters=node('div','imm-meters'),values={},quotaMeters={};
  for(const [id,label] of [['story','故事'],['study','研習'],['gold','金錢'],['contest','競賽'],['battle','校外']]){
+  if(id==='story'||id==='study'){const q=createQuotaMeter({label,kind:id,variant:quotaVariant,onDue:onQuotaDue});quotaMeters[id]=q;meters.append(q.root);continue;}
   const m=node('div','imm-meter');m.append(node('span','',label),values[id]=node('strong','','—'));values[id].dataset.immValue=id;meters.append(m);
  }
  const track=node('div','imm-track'),trackOpen=button('收合追蹤',()=>setTrackCollapsed(!trackCollapsed),'imm-btn imm-track-toggle'),trackContent=node('div','imm-track-content');track.append(trackOpen,trackContent);track.hidden=true;
@@ -34,7 +36,7 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  function setHudHidden(value){hudHidden=!!value;hud.hidden=hudHidden||screen!=='map';toggle.textContent=hudHidden?'顯示HUD':'隱藏HUD';toggle.setAttribute('aria-pressed',String(hudHidden));}
  function setTrackCollapsed(v){trackCollapsed=!!v;trackContent.hidden=trackCollapsed;trackOpen.textContent=trackCollapsed?'◆ 追蹤任務':'收合追蹤'}
  function syncInert(){
-  const blocked=Boolean(active||job);stage.inert=blocked;hud.inert=blocked;
+  const blocked=Boolean(active||job);stage.inert=blocked;hud.inert=blocked;controls.inert=Boolean(active);
   for(const b of [toggle,fsButton,audioButton])b.disabled=Boolean(active||job);
   // Audio and fullscreen do not affect activity state. Main windows are gated
   // by the owning service; audio remains available independently.
@@ -54,11 +56,11 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
   if(restore&&!disposed&&restoreFocus?.isConnected&&!restoreFocus.closest('[hidden]'))restoreFocus.focus({preventScroll:true});restoreFocus=null;return true;
  }
  function openPanel(id){
-  const p=panels.get(id);if(disposed||job||!p||id===active||(id!=='audio'&&!canOpenPanel(id)))return false;
+  const p=panels.get(id);if(disposed||(job&&id!=='test-tools')||!p||id===active||(id!=='audio'&&!canOpenPanel(id)))return false;
   const prior=active&&panels.get(active);
   if(prior){active=null;prior.scroll=body.scrollTop;prior.content.hidden=true;prior.onClose?.();}
   else restoreFocus=document.activeElement;
-  active=id;dialog.dataset.panel=id;title.textContent=p.label;switcher.hidden=screen!=='map'||id==='confirm';for(const [k,b] of switchButtons){b.setAttribute('aria-pressed',String(k===id));b.disabled=k===id;} p.content.hidden=false;overlay.hidden=false;syncInert();
+  active=id;dialog.dataset.panel=id;title.textContent=p.label;switcher.hidden=screen!=='map'||['confirm','reward','test-tools'].includes(id);for(const [k,b] of switchButtons){b.setAttribute('aria-pressed',String(k===id));b.disabled=k===id;} p.content.hidden=false;overlay.hidden=false;syncInert();
   onPanelChange(id,{previous:prior?.id??null,resume:false});p.onOpen?.();body.scrollTop=p.scroll;
   closeBtn.focus({preventScroll:true});return true;
  }
@@ -83,7 +85,7 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  function setScreen(next){if(!['map','scene','activity','notice'].includes(next))throw Error('未知畫面');if(screen!==next){closePanel({restore:false,resume:false});screen=next;root.dataset.screen=next;stage.dataset.screen=next;setHudHidden(hudHidden);toggle.hidden=screen!=='map';stage.classList.remove('imm-enter');void stage.offsetWidth;stage.classList.add('imm-enter');}updateFullscreen();}
  function project({locationName,state,tracked=false}={}){
   if(locationName!=null&&location.textContent!==locationName)location.textContent=locationName;
-  if(state){const {quotas,resources,contest,battle}=state;const next={story:quotas.story.points+'/100',study:quotas.study.points+'/100',gold:fmt.format(resources.gold),contest:(13-contest.used.length)+'/13',battle:(10-battle.successesToday)+'/10'};for(const [k,v] of Object.entries(next))if(values[k].textContent!==v)values[k].textContent=v;}
+  if(state){const {quotas,resources,contest,battle}=state;for(const q of Object.values(quotaMeters))q.project(state);const next={gold:fmt.format(resources.gold),contest:(13-contest.used.length)+'/13',battle:(10-battle.successesToday)+'/10'};for(const [k,v] of Object.entries(next))if(values[k].textContent!==v)values[k].textContent=v;}
   track.hidden=!tracked;
  }
  function notify(text,{duration=3500}={}){clearTimeout(noticeTimer);notice.textContent=text??'';notice.hidden=!text;if(text&&duration>0)noticeTimer=setTimeout(()=>{if(!disposed)notice.hidden=true},duration)}
@@ -107,7 +109,8 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  document.addEventListener('keydown',key,true);document.addEventListener('fullscreenchange',updateFullscreen);
  updateFullscreen();setHudHidden(false);
  return {root,stage,trackContent,registerPanel,addShortcut,openPanel,closePanel,setScreen,project,setHudHidden,setTrackCollapsed,notify,beginTransition,cancelTransition,back,confirm:confirmAction,
+  setQuotaVariant(v){for(const q of Object.values(quotaMeters))q.setVariant(v)},
   getState:()=>({screen,panel:active,hudHidden,trackCollapsed,transition:Boolean(job),generation:serial}),
-  dispose(){if(disposed)return;disposed=true;clearTimeout(noticeTimer);cancelTransition();closePanel({restore:false,resume:false});document.removeEventListener('keydown',key,true);document.removeEventListener('fullscreenchange',updateFullscreen);if(document.fullscreenElement===root)void document.exitFullscreen().catch(()=>{});root.remove();document.documentElement.style.overflow=previousOverflow.html;document.body.style.overflow=previousOverflow.body;document.body.classList.remove('imm-active');}
+  dispose(){if(disposed)return;disposed=true;for(const q of Object.values(quotaMeters))q.dispose();clearTimeout(noticeTimer);cancelTransition();closePanel({restore:false,resume:false});document.removeEventListener('keydown',key,true);document.removeEventListener('fullscreenchange',updateFullscreen);if(document.fullscreenElement===root)void document.exitFullscreen().catch(()=>{});root.remove();document.documentElement.style.overflow=previousOverflow.html;document.body.style.overflow=previousOverflow.body;document.body.classList.remove('imm-active');}
  };
 }
