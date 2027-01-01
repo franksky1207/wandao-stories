@@ -1,0 +1,912 @@
+{
+  "mapId": "academy-08",
+  "points": [
+    {
+      "id": "academy-08:p01",
+      "mapId": "academy-08",
+      "x": 704,
+      "y": 448,
+      "name": "北觀景欄內側",
+      "description": "北觀景欄內側，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "item",
+        "investigate",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "靠近地景邊緣，限小型物件／線索／指引，不預留固定NPC。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p02",
+      "mapId": "academy-08",
+      "x": 320,
+      "y": 576,
+      "name": "西亭前廊外石道",
+      "description": "西亭前廊外石道，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p03",
+      "mapId": "academy-08",
+      "x": 704,
+      "y": 576,
+      "name": "北側樹影石坪",
+      "description": "北側樹影石坪，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p04",
+      "mapId": "academy-08",
+      "x": 960,
+      "y": 542,
+      "name": "北石坪中央西廊影",
+      "description": "北石坪中央西廊影，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p05",
+      "mapId": "academy-08",
+      "x": 1216,
+      "y": 576,
+      "name": "北石坪中央東",
+      "description": "北石坪中央東，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p06",
+      "mapId": "academy-08",
+      "x": 1600,
+      "y": 576,
+      "name": "東木廊門外",
+      "description": "東木廊門外，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p07",
+      "mapId": "academy-08",
+      "x": 320,
+      "y": 704,
+      "name": "西花圃東緣",
+      "description": "西花圃東緣，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p08",
+      "mapId": "academy-08",
+      "x": 576,
+      "y": 704,
+      "name": "西側石坪北口",
+      "description": "西側石坪北口，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p09",
+      "mapId": "academy-08",
+      "x": 816,
+      "y": 678,
+      "name": "石路曲紋北西起弧",
+      "description": "石路曲紋北西起弧，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p10",
+      "mapId": "academy-08",
+      "x": 1130,
+      "y": 656,
+      "name": "石路曲紋北東轉弧",
+      "description": "石路曲紋北東轉弧，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p11",
+      "mapId": "academy-08",
+      "x": 1338,
+      "y": 674,
+      "name": "東廊前彎道左內緣",
+      "description": "東廊前彎道左內緣，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p12",
+      "mapId": "academy-08",
+      "x": 1600,
+      "y": 704,
+      "name": "東花圃南沿",
+      "description": "東花圃南沿，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p13",
+      "mapId": "academy-08",
+      "x": 64,
+      "y": 832,
+      "name": "西側遠廊前石道",
+      "description": "西側遠廊前石道，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p14",
+      "mapId": "academy-08",
+      "x": 320,
+      "y": 832,
+      "name": "西側金紋外沿",
+      "description": "西側金紋外沿，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p15",
+      "mapId": "academy-08",
+      "x": 610,
+      "y": 802,
+      "name": "西側石廣場近金線外",
+      "description": "西側石廣場近金線外，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p16",
+      "mapId": "academy-08",
+      "x": 798,
+      "y": 862,
+      "name": "中央金線交織北紋",
+      "description": "中央金線交織北紋，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p17",
+      "mapId": "academy-08",
+      "x": 1118,
+      "y": 798,
+      "name": "中央金線交織東紋",
+      "description": "中央金線交織東紋，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p18",
+      "mapId": "academy-08",
+      "x": 1364,
+      "y": 866,
+      "name": "東部廣場石紋彎口",
+      "description": "東部廣場石紋彎口，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p19",
+      "mapId": "academy-08",
+      "x": 1728,
+      "y": 832,
+      "name": "東側花坡北沿",
+      "description": "東側花坡北沿，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p20",
+      "mapId": "academy-08",
+      "x": 192,
+      "y": 960,
+      "name": "西側樹荫長道",
+      "description": "西側樹荫長道，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p21",
+      "mapId": "academy-08",
+      "x": 410,
+      "y": 938,
+      "name": "西金紋路外弧樹影",
+      "description": "西金紋路外弧樹影，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p22",
+      "mapId": "academy-08",
+      "x": 680,
+      "y": 996,
+      "name": "西金紋路內弧",
+      "description": "西金紋路內弧，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p23",
+      "mapId": "academy-08",
+      "x": 978,
+      "y": 936,
+      "name": "中央石廣場日照帶",
+      "description": "中央石廣場日照帶，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p24",
+      "mapId": "academy-08",
+      "x": 1238,
+      "y": 986,
+      "name": "東側石廣場曲紋",
+      "description": "東側石廣場曲紋，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p25",
+      "mapId": "academy-08",
+      "x": 1472,
+      "y": 960,
+      "name": "東側岩壁上方",
+      "description": "東側岩壁上方，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p26",
+      "mapId": "academy-08",
+      "x": 320,
+      "y": 1088,
+      "name": "西樹旁前路",
+      "description": "西樹旁前路，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p27",
+      "mapId": "academy-08",
+      "x": 604,
+      "y": 1054,
+      "name": "西側彎道弧內金紋",
+      "description": "西側彎道弧內金紋，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p28",
+      "mapId": "academy-08",
+      "x": 796,
+      "y": 1114,
+      "name": "中央彎道內側鋪紋",
+      "description": "中央彎道內側鋪紋，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p29",
+      "mapId": "academy-08",
+      "x": 1108,
+      "y": 1124,
+      "name": "中央彎道外側光影帶",
+      "description": "中央彎道外側光影帶，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p30",
+      "mapId": "academy-08",
+      "x": 1344,
+      "y": 1088,
+      "name": "東岩前石路",
+      "description": "東岩前石路，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p31",
+      "mapId": "academy-08",
+      "x": 320,
+      "y": 1216,
+      "name": "西門北前石道",
+      "description": "西門北前石道，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p32",
+      "mapId": "academy-08",
+      "x": 576,
+      "y": 1216,
+      "name": "西門北廣場",
+      "description": "西門北廣場，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p33",
+      "mapId": "academy-08",
+      "x": 832,
+      "y": 1216,
+      "name": "南中石道內弧",
+      "description": "南中石道內弧，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p34",
+      "mapId": "academy-08",
+      "x": 1216,
+      "y": 1216,
+      "name": "南中石道東側",
+      "description": "南中石道東側，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p35",
+      "mapId": "academy-08",
+      "x": 960,
+      "y": 1344,
+      "name": "石路南交會中",
+      "description": "石路南交會中，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p36",
+      "mapId": "academy-08",
+      "x": 1216,
+      "y": 1344,
+      "name": "岩壁轉角外",
+      "description": "岩壁轉角外，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p37",
+      "mapId": "academy-08",
+      "x": 576,
+      "y": 1472,
+      "name": "西門東側步道",
+      "description": "西門東側步道，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p38",
+      "mapId": "academy-08",
+      "x": 832,
+      "y": 1472,
+      "name": "南部石路外弧",
+      "description": "南部石路外弧，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p39",
+      "mapId": "academy-08",
+      "x": 704,
+      "y": 1600,
+      "name": "南門旁花圃東",
+      "description": "南門旁花圃東，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p40",
+      "mapId": "academy-08",
+      "x": 960,
+      "y": 1600,
+      "name": "石崖花帶西外",
+      "description": "石崖花帶西外，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p41",
+      "mapId": "academy-08",
+      "x": 1344,
+      "y": 1600,
+      "name": "岩洞前西側",
+      "description": "岩洞前西側，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p42",
+      "mapId": "academy-08",
+      "x": 1472,
+      "y": 1600,
+      "name": "岩洞前中石坪",
+      "description": "岩洞前中石坪，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p43",
+      "mapId": "academy-08",
+      "x": 832,
+      "y": 1728,
+      "name": "南廣場西側",
+      "description": "南廣場西側，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p44",
+      "mapId": "academy-08",
+      "x": 1344,
+      "y": 1728,
+      "name": "岩洞南方石坪",
+      "description": "岩洞南方石坪，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p45",
+      "mapId": "academy-08",
+      "x": 1728,
+      "y": 1728,
+      "name": "岩壁螺殼前石坪",
+      "description": "岩壁螺殼前石坪，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p46",
+      "mapId": "academy-08",
+      "x": 448,
+      "y": 1856,
+      "name": "南門東側石路",
+      "description": "南門東側石路，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p47",
+      "mapId": "academy-08",
+      "x": 1088,
+      "y": 1856,
+      "name": "南方廣場中心",
+      "description": "南方廣場中心，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p48",
+      "mapId": "academy-08",
+      "x": 1600,
+      "y": 1856,
+      "name": "南方東長花廊外",
+      "description": "南方東長花廊外，位於學院內具明確地景的可步行位置。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "battle",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    }
+  ]
+}
