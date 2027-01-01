@@ -20,7 +20,7 @@
 
 以上正式結案均依外部複核及使用者裁決；不代表新版任務、正式題庫、正式配置、整體養成、存檔及全遊戲發布完成。第10批僅共用工程及隔離試玩；[第11批前置檢查與施工方案](research/interaction/關卡玩法開發規劃.md#batch11-preflight)已完成，施工、正式故事配置與主城第5階段仍須另案授權。
 
-**最新P5：** P0～P4外審A；P5先前發布及S1/S2/S3、六線補強保留歷史證據。2027-01-02 01:15使用者接受其餘成果，但F19分群不通過；本次A/B只修研習逐次累計與同院進度、AVG共同構圖及真正11主入口、清楚卡片、美術共用、V歷史比較退役。已完成內部定點與獨立複核，發布來源 `46db67a`／gh-pages `da5fab6`。[新版測試中心](https://franksky1207.github.io/wandao-stories/test/?v=46db67a)、[現行規格](關卡設計再思考.md#immersive-ui)、[完整實證](research/new-design-immersive/P5補充UI與UX操作流程研究.md#p5-final-playtest-repair)。P5尚待外部複核及使用者最終實玩；PWA/Fullscreen維持現況。後續正式順序：沉浸改版結案 → C2/C3/D-03、C/D完整結案 → [U全遊戲品質與缺口升級](關卡設計再思考.md#u-upgrade) → E正式內容 → F總整合平衡驗收；均另案授權。
+**最新P5：** P0～P4外審A；P5先前發布及S1/S2/S3、六線補強保留歷史證據。2027-01-02 01:15使用者接受其餘成果，但F19分群不通過；本次A/B只修研習逐次累計與同院進度、AVG共同構圖及真正11主入口、清楚卡片、美術共用、V歷史比較退役。已完成內部定點與獨立複核，發布來源 `46db67a`／gh-pages `da5fab6`。[新版測試中心](https://franksky1207.github.io/wandao-stories/test/?v=46db67a)、[現行規格](關卡設計再思考.md#immersive-ui)、[完整實證](research/new-design-immersive/P5補充UI與UX操作流程研究.md#p5-final-playtest-repair)。2027-01-02 01:49使用者已接受研習、AVG及11入口成果，另回報戰鬥即時資訊換行晃動；本輪定點補修見[戰鬥畫面穩定實證](research/new-design-immersive/P5補充UI與UX操作流程研究.md#p5-battle-hud-stability)。任務戰鬥敵人不可見成因未確定，留C3／D-03及U檢查。P5仍待外部複核及本輪實玩；PWA/Fullscreen維持現況。後續正式順序：沉浸改版結案 → C2/C3/D-03、C/D完整結案 → [U全遊戲品質與缺口升級](關卡設計再思考.md#u-upgrade) → E正式內容 → F總整合平衡驗收；均另案授權。
 
 ## 從這裡接手
 

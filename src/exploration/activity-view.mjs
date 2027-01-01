@@ -14,6 +14,7 @@ import {createStorySceneView,loadStoryCatalog} from '../story/scene-view.mjs';
 import {BattlePresentation} from '../battle/presentation/renderer.mjs';
 import {profiles as presentationProfiles} from '../battle/presentation/fixtures.mjs';
 import {createPresentationBridge} from '../battle/runtime/presentation-bridge.mjs';
+import {battleDecimal,battleInteger,battleSeconds,updateBattleText} from '../battle/presentation/live-hud.mjs';
 import {FIXTURE_TASKS} from './fixtures.mjs';
 import {CDV_TASKS} from '../tasks/sample.mjs';
 import {mountLevel} from '../story/level-adapter.mjs';
@@ -89,6 +90,29 @@ export async function mountActivityView({container,service,controller,onExit=()=
    return label+' '+progress.kills+'／'+progress.target;
   }).filter(Boolean);
   return text+(peers.length?'・同步：'+peers.join('、'):'');
+ }
+ // Live slots are structural once mounted; only value text changes. Peers
+ // retain their own rows and never change the visual cell's dimensions.
+ function createLiveBattleStatus(payload){
+  const root=mk('div','battle-scene-status'),metrics=mk('div','battle-live-metrics');
+  const metric=(label,key)=>{const row=mk('div','battle-live-metric'),value=mk('strong','battle-live-value','—');value.dataset.battleMetric=key;row.append(mk('span','battle-live-label',label),value);metrics.append(row);return value;};
+  const time=metric('時間','time'),kills=metric(type==='task-battle'?'指定敵人':'擊倒','kills'),life=metric('HP','hp');
+  root.append(metrics);
+  const peers=taskBattlePeers.map(p=>{
+   const label=FIXTURE_TASKS.find(t=>t.id===p.taskId)?.label??CDV_TASKS.find(t=>t.id===p.taskId)?.title??'其他調查';
+   const row=mk('div','battle-live-peer'),name=mk('span','battle-live-peer-name',label),value=mk('strong','battle-live-value','—');row.append(name,value);return {p,row,value};
+  });
+  if(type==='task-battle'){
+   root.dataset.taskBattleProgress='';
+   if(peers.length){const list=mk('section','battle-live-peers');list.append(mk('span','battle-live-label','同步進度'),...peers.map(x=>x.row));root.append(list);}
+  }
+  return {root,project(battle){
+   updateBattleText(time,battleSeconds(battle.time)+'秒');
+   const point=type==='task-battle'?taskPoint(payload):null;
+   updateBattleText(kills,type==='task-battle'?(point?battleInteger(point.kills)+'／'+battleInteger(point.target):'—'):battleInteger(battle.counts?.killed??battle.killed??0)+'／'+battleInteger(battle.counts?.planned));
+   updateBattleText(life,battleDecimal(battle.playerHp));
+   for(const {p,value} of peers){const q=taskPoint(p);updateBattleText(value,q?battleInteger(q.kills)+'／'+battleInteger(q.target):'—');}
+  }};
  }
  function currentBattleDetail(node,battle,payload){
   if(type==='task-battle'){
@@ -276,7 +300,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
    if(p.kind==='battle'&&p.status==='entered'&&p.sceneId===payload.sceneId&&p.enemyId===payload.enemyId)taskBattlePeers.push({taskId,taskPointId:pointId});
   }
   const stage=mk('canvas','exploration-battle-canvas');stage.width=720;stage.height=720;stage.setAttribute('aria-label','戰鬥畫面');
-  const status=mk('p',''),hp=mk('progress','exploration-hp');hp.setAttribute('aria-label','生命值');if(layout){status.className='battle-scene-status';rail.append(status,hp);visualHost.append(stage);}else area.append(status,hp,stage);
+  const liveStatus=createLiveBattleStatus(payload),hp=mk('progress','exploration-hp');hp.setAttribute('aria-label','生命值');if(layout){rail.append(liveStatus.root,hp);visualHost.append(stage);}else area.append(liveStatus.root,hp,stage);
   const [index,effectIndex]=await Promise.all([json('assets/battle/battle-index.json'),json('assets/battle/effects/index.json')]);if(disposed)return;
   const au=await sound('exploration-battle');if(disposed){await au.dispose();return;}
   battleAudio=au.audio;battleCleanup=au.dispose;
@@ -291,7 +315,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const required=[background,byId.get('battle-player-00-'+ctx.gender)?.path,...(initialSnap?.actors??[]).map(a=>visual(a).image)].filter(Boolean);
   await battleRenderer.preloadSceneAssets([...new Set(required)]);if(disposed)return;
   battleBridge.beginBattle(initialSnap?.kind==='boss'?'boss':'general',{background,snapshot:initialSnap});
-  const draw=(next,dt)=>{const batch=next.battleBatch??next.batch;const s=batch?.snapshot??next.presentation;if(!s)return;battleBridge.consume(batch?.events??[],s,{realDeltaSeconds:dt/1000});hp.max=s.playerMaxHp??s.actors?.find(a=>a.kind==='player')?.maxHp??Math.max(1,s.playerHp);hp.value=Math.max(0,s.playerHp);currentBattleDetail(status,s,payload);};
+  const draw=(next,dt)=>{const batch=next.battleBatch??next.batch;const s=batch?.snapshot??next.presentation;if(!s)return;battleBridge.consume(batch?.events??[],s,{realDeltaSeconds:dt/1000});hp.max=s.playerMaxHp??s.actors?.find(a=>a.kind==='player')?.maxHp??Math.max(1,s.playerHp);hp.value=Math.max(0,s.playerHp);liveStatus.project(s);};
   draw(v,0);
   let last=null,stopped=false,epoch=visibilitySerial;
   if(type==='task-battle')button('暫時離開任務戰鬥',async()=>{stopped=true;cancelAnimationFrame(raf);await controller.interrupt();exit();},layout?rail:foot,false);

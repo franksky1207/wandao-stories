@@ -1,0 +1,16 @@
+PASS read-only authority bridge: 2 targets, actual amounts, root tier, composite/ring/square, missing geometry, immune vs actual move, summon lifecycle, terminal once, clocks, pause/4x, data unchanged
+✔ src/battle/runtime/presentation-bridge.test.mjs (1348.06471ms)
+{"scope":"actual migrated core, same authoritative digest as headless","digest":"fc5cd02174da33a82855d6831d267ca583979ef0d0558dcf145ea10b8b9e2058","events":141,"visual":140,"audio":140,"hits":18,"geometryUnavailable":0,"terminal":"timeout","time":4,"errors":0}
+✔ src/battle/runtime/presentation-core-integration.test.mjs (1859.074725ms)
+PASS actual BattlePresentation async setScene: abandoned stale image cannot revive, first batch preserved, actors/HP and sprite after image load, terminal once, replay event-ID scoped by battle epoch
+✔ src/battle/runtime/presentation-renderer-race.test.mjs (1452.066533ms)
+✔ live battle numbers retain fixed precision across digit, comma and minute boundaries (32.29602ms)
+✔ live text only mutates a field when displayed content changes (1.586286ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1944.703431
