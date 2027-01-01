@@ -1,8 +1,8 @@
 # 萬道學園｜開發測試中心
 
-[永久公開入口](https://franksky1207.github.io/wandao-stories/test/)。目前 main 的沉浸介面改版為原始碼工程，P5完成並另獲發布授權前，公開網站仍是原先已驗收版本；實際發布來源以 /test/release-info.json 為準。
+[永久公開入口](https://franksky1207.github.io/wandao-stories/test/)。P5正式授權、已發布新版測試中心（來源 `5c6967b`／gh-pages `3edc540`）；整體沉浸改版等待外部複核與使用者實玩。實際發布來源以 /test/release-info.json 為準。
 
-## 現行 main 的P4原始碼入口
+## 現行P5公開入口
 
 依《關卡設計再思考.md》第十三章及[前置作業](../../research/new-design-immersive/沉浸介面改版前置作業.md)的使用者裁決：功能分類首頁、指定合法情境、正式P1共用舞台；沒有整合遊戲試玩主入口，也無正式開局／進階開局選擇。每張入口卡說明用途及操作方向，純素材查閱／音訊試聽保留網頁呈現。
 
@@ -10,7 +10,7 @@
 |---|---|
 | 探索與場景 | `#exploration` 萬道廣場至40學院、120場景與NPC（正式共用探索流程）；`#city` 館舍與外觀展示（既有未接正式取得的住宅、造型、八館展示）；`#locations` 40院定位點、用途、原座標尋路；`#panorama` 既有學院、住宅、館舍環視。 |
 | 角色與任務 | `#role` 五類角色視窗與一項預置合法代表技能；`#progression` 天文學院起點、任務總覽中的數學學院指定目標，跨院追蹤與承接；`#interaction` 既有Q/C/N工作室（70核心、158挑戰版本及代表題材）；`#chronicle` 既有閱讀樣本與翻頁。 |
-| 研習與競賽戰鬥 | `#study` 專屬研習場景、正式研習動畫與額度；`#contest` 正式13項競賽、每日資格與實際權威結果；`#off-campus` 正式1倍校外戰鬥及每日通關契約；`#task-battle` 預置代表傷害技能、任務戰鬥流程；`#battle` 既有200關獨立戰力配置與合法挑戰、不死觀察（觀察不算正式通關，不開放純工程敵軍覆寫或時間精度）。 |
+| 研習與競賽戰鬥 | `#study` 專屬研習場景、正式研習動畫與額度；`#contest` 正式13項競賽、每日資格與實際權威結果；`#off-campus` 校外戰鬥日常及每日新關突破；可選單一或十種I階技能試玩初態；`#task-battle` 預置代表傷害技能、任務戰鬥流程；`#battle` 既有200關獨立戰力配置與合法挑戰、不死觀察（觀察不算正式通關，不開放純工程敵軍覆寫或時間精度）。 |
 | 存檔與恢復 | `#save-recovery` 唯一持久化的指定隔離存檔，跨次位置、離線及活動恢復，提供本機備份、匯入與重新開始（不與正式進度及一般測試互通）。 |
 | 視聽與素材 | `#contest-visual` 既有13賽演出及對手造型觀察（不作正式競賽結果）；`#effects` 296正式能力效果與2系統演出；`#visual-prototype` 原版／改善版視覺比較；`#art` 正式美術資料館；`#audio` 正式音樂、音效試聽。 |
 
@@ -28,4 +28,4 @@
 
 舊已驗收工作室及發布證據保留於各研究目錄；[P1前完整入口與歷史驗收說明](https://github.com/franksky1207/wandao-stories/blob/d0caa8df795bef7888e8c5334f0825ff3876e7cb/web/development-center/README.md)。新介面原始碼測試以 `tests/immersive/p4-session.test.mjs`、`tests/immersive/p4.browser.cjs`、`tests/immersive/p4-routes.browser.cjs` 為準，暨各P線對共用介面的定點驗收；舊公網路由的排版、普通隔離存檔恢復及舊控制名稱不能直接套用至新功能入口。
 
-本地以專案根目錄為靜態伺服器根，開啟 `web/development-center/`。美術資料館需要正式發布時的唯讀索引投影；P4驗收腳本於本機測試伺服器使用既有 `buildSchoolGallery` 即時計算投影，不產生或覆蓋正式素材或發布檔案。main為唯一正式來源、gh-pages /test/ 為衍生發布，下一階段才依授權由精確main來源建置並讀回公網。本輪不部署。
+本地以專案根目錄為靜態伺服器根，開啟 `web/development-center/`。美術資料館需要正式發布時的唯讀索引投影；P4驗收腳本於本機測試伺服器使用既有 `buildSchoolGallery` 即時計算投影，不產生或覆蓋正式素材或發布檔案。main為唯一正式來源、gh-pages /test/ 為衍生發布，P5已依授權由精確main來源建置及公開讀回，見[P5驗收](../../research/new-design-immersive/沉浸介面改版前置作業.md#p5-completion)。純文件更新不重新部署。
