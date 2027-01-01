@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "ac74a22c7ab928b158ff1a125dca295e70acfab7",
+  "sourceCommit": "c94f83c93f2f3c574fe5f3c58ea079d0e853dd36",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/ac74a22c7ab928b158ff1a125dca295e70acfab7/",
-  "generatedAt": "2027-01-01T05:40:58.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/c94f83c93f2f3c574fe5f3c58ea079d0e853dd36/",
+  "generatedAt": "2027-01-01T06:07:21.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -829,6 +829,10 @@
     "maps": 41,
     "academyScenes": 120,
     "scope": "單一探索世界試玩；正式共用保存與時間／活動底座、隔離代表性內容；不建立正式玩家進度"
+  },
+  "visualPrototype": {
+    "scope": "少量隔離地圖遮擋／環境動態及戰鬥程序化演出原型；可比較原始與改善後，不改正式存檔、規則或地圖",
+    "route": "#visual-prototype"
   },
   "files": [
     {
@@ -4658,8 +4662,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 16633,
-      "sha256": "7b946d389dc07c2d666d6ba54f015c62cb96547125d6402f4db902797424ab4e"
+      "bytes": 16849,
+      "sha256": "60a91950ebb799708e738a5ff38701c738ecabb45987080b3255b95ed0dd8417"
     },
     {
       "path": "src/academies/entrance-poses.mjs",
@@ -5287,6 +5291,16 @@
       "sha256": "4deeced550c234ec9b81becfaa534fa2f441a43b08ae3d36ed34cda077688d7f"
     },
     {
+      "path": "src/battle/visual-procedural.mjs",
+      "bytes": 6537,
+      "sha256": "2443dc0c649f9d674ece0a5f17096f7cf72fc3adea9f037ed59da13fb04b3c9c"
+    },
+    {
+      "path": "src/battle/visual-workshop.mjs",
+      "bytes": 12433,
+      "sha256": "a675d94251cb7ff26a226b36392bc6555fc6f21db463c9964e1488c75e8e80bf"
+    },
+    {
       "path": "src/contest/authority.mjs",
       "bytes": 9450,
       "sha256": "747412b1859e30e25f653e84cc6628fc4233874987f09156db47cc49459663a0"
@@ -5663,8 +5677,8 @@
     },
     {
       "path": "src/main-city/prototype.mjs",
-      "bytes": 27200,
-      "sha256": "03dc4d73c8c170daf92a4f46a0944a7e049290b4bcb0b0e74fec72c9c4066054"
+      "bytes": 30545,
+      "sha256": "664498aa538790fd7d37666fca8ee296b561138ba4d722357f25dfea3a2d3e25"
     },
     {
       "path": "src/main-city/sprite-bank.mjs",
@@ -5675,6 +5689,11 @@
       "path": "src/main-city/ui.mjs",
       "bytes": 36269,
       "sha256": "08636a106284f0b710f598be0418c12cdc43da6d5e05fb5cc27026b0bc8aa866"
+    },
+    {
+      "path": "src/main-city/visual-map-prototype.mjs",
+      "bytes": 13118,
+      "sha256": "b2112060b5125b6962e4b38b60cb34df1505827fc722b72fd366bc7df1012f14"
     },
     {
       "path": "src/panorama/sphere-view.mjs",
@@ -5753,8 +5772,8 @@
     },
     {
       "path": "web/development-center/app.mjs",
-      "bytes": 12554,
-      "sha256": "92dcc71459feb0d557f5d562038be2cbcf0fbe81eea0684e25e83556b88ad423"
+      "bytes": 13001,
+      "sha256": "142cd09a2561d696aef3290e5066310da7e129a2c291ca0ce25686d081eb8c2c"
     },
     {
       "path": "web/development-center/audio-workshop.css",
@@ -5828,8 +5847,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 14321,
-      "sha256": "a7def42166c4c00914cd67c2c8ee673cb0083a9b1d43d0ea60ca44dfb6143444"
+      "bytes": 15101,
+      "sha256": "28b83c5d127bf3775c116abe31cbb61a3259bb2727e4e3461e21a46e687169cb"
     },
     {
       "path": "web/development-center/interaction-assembly.css",
@@ -5903,8 +5922,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 16633,
-      "sha256": "7b946d389dc07c2d666d6ba54f015c62cb96547125d6402f4db902797424ab4e"
+      "bytes": 16849,
+      "sha256": "60a91950ebb799708e738a5ff38701c738ecabb45987080b3255b95ed0dd8417"
     },
     {
       "path": "web/development-center/residence-panorama-workshop.mjs",
@@ -5925,6 +5944,16 @@
       "path": "web/development-center/study.css",
       "bytes": 3342,
       "sha256": "c400dc5491ef749a1dc781612c70c5d5507a9378598a03bb6b2fe7b249261aa0"
+    },
+    {
+      "path": "web/development-center/visual-prototype.css",
+      "bytes": 810,
+      "sha256": "dcb373ff770d31b24bf72ff13c6b40524b6a7c63cd79fa8e2257eeea540ae12a"
+    },
+    {
+      "path": "web/development-center/visual-prototype.mjs",
+      "bytes": 2923,
+      "sha256": "b68d318a5837422fd2b8a7c1ef6044b3400004c2990f32d2f9ae5ba905644697"
     },
     {
       "path": "world/academies/academy-index.json",
