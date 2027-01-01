@@ -131,7 +131,7 @@ function placeNpc(entry,npc,i,count,speaking){
   return img;
 }
 
-export async function createStorySceneView({container,repoBase,assetBase,catalog,signal,onAdvance=()=>{},onChoice=()=>{},onError=()=>{}}={}){
+export async function createStorySceneView({container,repoBase,assetBase,catalog,signal,formal=false,onAdvance=()=>{},onChoice=()=>{},onError=()=>{}}={}){
   if(!container)throw Error('缺少故事呈現容器');
   const data=catalog?(catalog.scenes instanceof Map?catalog:normalizeStoryCatalog(catalog)):await loadStoryCatalog({repoBase,assetBase,signal});
   if(signal?.aborted)throw Error('故事呈現已取消');
@@ -139,11 +139,11 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
   const root=node('section','story-scene-view'),head=node('header','story-view-head'),title=node('h2','story-view-title'),metaLine=node('p','story-view-meta'),badge=node('span','story-view-type');
   head.append(title,badge,metaLine);
   const body=node('div','story-view-body'),visual=node('div','story-view-visual'),stage=node('div','story-view-stage'),originalLayer=node('div','story-view-original'),canvas=node('canvas','story-view-canvas'),actors=node('div','story-view-actors'),caption=node('div','story-view-caption'),status=node('p','story-view-status');
-  stage.append(originalLayer,canvas,actors);canvas.hidden=true;canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','場景環景；拖曳或使用方向鍵環視，Home回正');status.setAttribute('role','status');status.hidden=true;
+  stage.append(originalLayer,canvas,actors);canvas.hidden=true;canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',formal?'場景環景；拖曳或使用方向鍵環視':'場景環景；拖曳或使用方向鍵環視，Home回正');status.setAttribute('role','status');status.hidden=true;
   const tools=node('div','story-view-camera-tools');
   const toggle=button('原圖',()=>setMode(mode==='sphere'?'original':'sphere'));
   const reset=button('視角回正',()=>{pose={yaw:0,pitch:0};requestPaint()});
-  tools.append(caption,toggle,reset);
+  tools.append(caption);if(!formal)tools.append(toggle,reset);
   visual.append(stage,tools,status);
   const rail=node('div','story-view-rail'),dialog=node('section','story-view-dialog'),speakerLine=node('strong','story-view-speaker'),dialogText=node('p','story-view-dialog-text'),actions=node('div','story-view-actions');
   dialog.setAttribute('aria-live','polite');dialogText.setAttribute('aria-atomic','true');dialog.append(speakerLine,dialogText,actions);
@@ -170,7 +170,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
       renderer??=createSphereRenderer();
       renderer.draw(canvas.getContext('2d'),loaded.sphere.img,loaded.original.img,scene.panorama,pose,w,h);
       renderedPose={...pose};canvas.hidden=false;draws++;
-    }catch(e){drawError=e.message;releaseRenderer();mode='original';canvas.hidden=true;renderedPose=null;sayStatus('此裝置暫時無法顯示環景，保留正式原圖。');buttons();fail(e)}
+    }catch(e){drawError=e.message;releaseRenderer();mode='original';canvas.hidden=true;renderedPose=null;sayStatus(formal?'':'此裝置暫時無法顯示環景，保留正式原圖。');buttons();fail(e)}
   }
   function setMode(next){
     if(disposed||busy||!loaded?.sphere||drawError)return;
@@ -227,7 +227,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
     // actors that remain in the scene.
     updateMeta(meta);renderDialogue(step,meta);
     consumed=false;busy=false;loadError=null;dialog.removeAttribute('aria-busy');
-    sayStatus(sphereError?'無法讀取此處環景，已顯示正式原圖。':drawError?'此裝置暫時無法顯示環景，保留正式原圖。':'');
+    sayStatus(formal?'':sphereError?'無法讀取此處環景，已顯示正式原圖。':drawError?'此裝置暫時無法顯示環景，保留正式原圖。':'');
     keep=new Set([original.path,sphere?.path,...npcEntries.map(e=>e.path)].filter(Boolean));cache.evict(keep);
     buttons();
     // Paint the new sphere in the same visual commit as the decoded actors and
@@ -285,7 +285,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
   const directions={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,6],ArrowDown:[0,-6]};
   function key(e){
     if(mode!=='sphere'||!scene?.panorama||drawError)return;
-    if(e.key==='Home'){pose={yaw:0,pitch:0};requestPaint();e.preventDefault()}
+    if(!formal&&e.key==='Home'){pose={yaw:0,pitch:0};requestPaint();e.preventDefault()}
     else if(directions[e.key]){const [dx,dy]=directions[e.key];pose=boundSpherePose(scene.panorama,{yaw:pose.yaw+dx,pitch:pose.pitch+dy});requestPaint();e.preventDefault()}
   }
   const ev={pointerdown:down,pointermove:move,pointerup:up,pointercancel:up,lostpointercapture:up,keydown:key};

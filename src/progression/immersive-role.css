@@ -33,3 +33,7 @@
 .imm-role-card[data-owned=true]{border-color:#c8ac71aa}
 @media(max-width:760px){.imm-role{gap:12px;padding:1px 0 12px}.imm-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.imm-role-cards,.imm-role-groups{grid-template-columns:minmax(0,1fr)}.imm-role-nav{gap:3px;padding:4px}.imm-role-nav button{padding:5px 1px;font-size:12px;min-height:40px}.imm-role-tools label{flex-basis:138px}.imm-role-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(orientation:landscape) and (max-height:570px){.imm-role{gap:8px}.imm-role-nav button{min-height:34px}.imm-role-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.imm-role-cards,.imm-role-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.imm-role-abilities .imm-role-row{padding:7px 5px}}
+
+.imm-role-target{padding:10px 12px;border:1px solid #b69d6c66;border-radius:8px;display:grid;gap:6px;background:#183744}.imm-role-target p{margin:0}
+
+.imm-role-go.imm-role-primary{background:#dabb80;color:#202b32;border-color:#f2dfaa}.imm-role-go:disabled{opacity:.6;cursor:default}

@@ -1,3 +1,4 @@
+@import '../exploration/scene-surface.css';
 /* P1: one viewport, one shared game shell. Ordinary test-center routes are
    untouched; only callers mounting this frame opt into the new contract. */
 html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-behavior:none}
@@ -12,12 +13,8 @@ html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-
 .immersive-frame .city-canvas{width:100%;height:100%;display:block;touch-action:none}
 .immersive-frame .city-bottom{bottom:calc(var(--safe-bottom) + 54px);max-width:calc(100% - 16px);z-index:1}
 .immersive-frame .explore-scene,.immersive-frame .explore-activity,.immersive-frame .explore-notice{position:absolute;inset:0;max-width:none;margin:0;width:100%;height:100%;overflow:auto;overscroll-behavior:contain;padding:calc(var(--safe-top) + 50px) var(--safe-right) var(--safe-bottom) var(--safe-left);border:0;border-radius:0;background:#102432}
-.immersive-frame .explore-scene{display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-content:start}
-.immersive-frame .explore-scene-visual{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.immersive-frame .explore-scene-stage{width:min(100%,52dvh);max-height:100%;flex:0 1 auto}
-.immersive-frame .explore-scene-actions,.immersive-frame .explore-scene-tools{flex:0 0 auto}
 .imm-hud{pointer-events:none;position:absolute;inset:var(--safe-top) var(--safe-right) auto var(--safe-left);display:grid;grid-template-columns:minmax(0,auto) minmax(0,auto) 1fr;gap:8px;align-items:start;z-index:4}
-.imm-identity,.imm-meters,.imm-track,.imm-shortcuts,.imm-controls{pointer-events:auto}
+.imm-identity,.imm-meters,.imm-track{pointer-events:auto}.imm-shortcuts,.imm-controls{pointer-events:none}.imm-shortcuts>button,.imm-controls>button{pointer-events:auto}
 .imm-identity,.imm-meters,.imm-track{background:var(--imm-control);border:1px solid #c5a76b99;border-radius:10px;box-shadow:0 2px 9px #0006}
 .imm-identity{padding:7px 12px;display:grid;gap:1px;align-content:center;min-height:46px}
 .imm-brand{font-size:11px;color:#dcceab;letter-spacing:.14em}
@@ -30,7 +27,7 @@ html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-
 .imm-btn:disabled{opacity:.6;cursor:default}.imm-btn:focus-visible{outline:2px solid #fff0bc;outline-offset:2px}.imm-btn:hover:not(:disabled){background:#315061}
 .imm-controls{position:absolute;right:var(--safe-right);bottom:var(--safe-bottom);z-index:5;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .immersive-frame:not([data-screen=map]) .imm-controls{top:var(--safe-top);bottom:auto}
-.imm-track{grid-column:3;justify-self:end;max-width:min(100%,320px);padding:4px;max-height:40dvh;overflow:auto}.imm-track-toggle{width:100%;min-height:36px}.imm-track .explore-guide{padding:6px!important}
+.imm-track{grid-column:3;justify-self:end;width:min(100%,300px);padding:4px;max-height:35dvh;display:flex;flex-direction:column;overflow:hidden;gap:3px}.imm-track-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-left:6px}.imm-track-toggle{min-height:36px;padding:3px 9px}.imm-track-content{overflow:auto;overscroll-behavior:contain;min-height:0}.imm-track-expanded .imm-track-content{overflow:visible}.imm-track .explore-guide{padding:6px!important}
 .imm-notice{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-bottom) + 54px);max-width:calc(100% - 24px);padding:8px 12px;border-radius:8px;background:#0f2936ed;border:1px solid #a98e61;color:#ffe9b1;font-size:13px;pointer-events:none;text-align:center}
 .imm-overlay{position:absolute;inset:0;z-index:20;background:#081116a6;display:grid;place-items:center;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
 .imm-dialog{background:#122a36;color:#faf1dc;border:1px solid #cfb778;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;width:min(900px,94%);height:min(760px,91%);box-shadow:0 16px 60px #0008}
@@ -48,6 +45,7 @@ html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-
 .imm-transition{position:absolute;inset:0;z-index:10;background:#07151c66;display:grid;place-items:center;pointer-events:auto;animation:imm-fade .12s ease-out}
 .imm-loading{padding:12px 22px;background:#18323f;border:1px solid #bca673;border-radius:8px}
 .imm-enter{animation:imm-fade .14s ease-out}
+.imm-transition.imm-transition-fast{animation:none}
 @keyframes imm-fade{from{opacity:.7}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.imm-enter,.imm-transition{animation:none}}
 /* Existing study visuals & authoritative controls remain; make the activity
@@ -63,7 +61,7 @@ html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-
  .imm-hud{grid-template-columns:minmax(0,1fr);gap:5px}.imm-identity{padding:5px 9px;width:fit-content;min-height:0;display:flex;align-items:center;gap:8px}.imm-brand{font-size:10px}.imm-location{font-size:14px}
  .imm-meters{justify-content:space-between;min-height:0}.imm-meter{flex:1;padding:3px 2px}.imm-meter strong{font-size:12px}
  .imm-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.imm-shortcuts .imm-btn{padding:5px 2px;font-size:12px}
- .imm-track{grid-column:1;max-width:95%;max-height:30dvh}.imm-dialog{width:100%;height:100%;border-radius:7px}.imm-overlay{padding:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ .imm-track{grid-column:1;width:min(66%,270px);max-height:27dvh}.imm-dialog{width:100%;height:100%;border-radius:7px}.imm-overlay{padding:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
  .imm-dialog-body{padding:9px}.imm-dialog-head{padding:8px 10px}
  .immersive-frame .study-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px}
  .immersive-frame .study-stage{height:min(100%,calc(100dvh - 305px));max-width:100%;width:auto}
@@ -72,7 +70,7 @@ html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-
  .immersive-frame .study-result{font-size:13px;padding:5px}.immersive-frame .study-caption{font-size:11px}
 }
 @media(orientation:landscape) and (max-height:570px){
- .imm-hud{grid-template-columns:auto 1fr;gap:4px}.imm-identity{min-height:0;padding:3px 6px;align-self:start}.imm-brand{display:none}.imm-location{font-size:13px}.imm-meters{justify-self:end;min-height:0}.imm-meter{padding:2px 6px}.imm-meter strong{font-size:12px}.imm-shortcuts{grid-column:1/-1;justify-self:end;display:flex;gap:4px}.imm-shortcuts .imm-btn{font-size:12px;padding:4px 9px;min-height:36px}.imm-track{grid-column:2}
+ .imm-hud{grid-template-columns:auto 1fr;gap:4px}.imm-identity{min-height:0;padding:3px 6px;align-self:start}.imm-brand{display:none}.imm-location{font-size:13px}.imm-meters{justify-self:end;min-height:0}.imm-meter{padding:2px 6px}.imm-meter strong{font-size:12px}.imm-shortcuts{grid-column:1/-1;justify-self:end;display:flex;gap:4px}.imm-shortcuts .imm-btn{font-size:12px;padding:4px 9px;min-height:36px}.imm-track{grid-column:2;width:min(100%,270px);max-height:29dvh}
  .imm-dialog{width:100%;height:100%;border-radius:6px}.imm-dialog-body{padding:8px}.imm-dialog-head{padding:5px 10px}
  .immersive-frame .study-grid{grid-template-columns:minmax(0,1fr) minmax(180px,.8fr);grid-template-rows:1fr;gap:10px}
  .immersive-frame .study-stage{height:min(100%,calc(100dvh - 128px))}.immersive-frame .study-panel{max-height:100%;grid-template-columns:repeat(2,minmax(0,1fr));padding:7px;gap:5px}
@@ -108,3 +106,8 @@ html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-
 .imm-menu-choice{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px}
 .imm-menu-icon{font-size:21px;color:#efce91;line-height:1}
 .immersive-frame[data-test-mode] .imm-controls{z-index:11}
+
+.imm-world-selector{display:grid;gap:12px}.imm-world-home{justify-self:start;min-height:44px}.imm-world-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));gap:8px}.imm-world-grid .imm-btn{min-height:48px;padding:5px 3px;font-size:14px}.imm-world-selector button[aria-current=true]{border-color:#f5d48a;color:#fff4c5;background:#304851;opacity:1;cursor:default}.imm-world-grid .imm-btn:disabled:not([aria-current=true]){opacity:.45}
+/* Limit an empty dialog to its real content on larger screens. The grid
+   still reflows and scrolls inside the shared body on compact displays. */
+@media(min-width:761px) and (min-height:571px){.imm-dialog[data-panel=world],.imm-dialog[data-panel=actions]{height:auto;max-height:91%}.imm-dialog[data-panel=world] .imm-dialog-body,.imm-dialog[data-panel=actions] .imm-dialog-body{flex:0 1 auto}}

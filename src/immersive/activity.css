@@ -37,3 +37,17 @@
 .immersive-frame .exploration-activity[data-phase=entry] .exploration-activity-main p{font-size:clamp(14px,1.4vw,16px);margin:0}.immersive-frame .exploration-activity[data-phase=entry] .exploration-activity-note[aria-live]{line-height:1.6;color:#e0d2af}
 @media(max-width:760px) and (orientation:portrait){.immersive-frame .exploration-activity[data-phase=entry],.immersive-frame .exploration-activity[data-phase=result]{padding:10px;align-content:start;gap:10px}.immersive-frame .exploration-activity[data-phase=entry] .exploration-activity-main,.immersive-frame .exploration-activity[data-phase=result] .exploration-activity-main{padding:12px}}
 @media(orientation:landscape) and (max-height:570px){.immersive-frame .exploration-activity[data-phase=entry],.immersive-frame .exploration-activity[data-phase=result]{padding:4px 12px;align-content:start;gap:6px}.immersive-frame .exploration-activity[data-phase=entry] .exploration-activity-main,.immersive-frame .exploration-activity[data-phase=result] .exploration-activity-main{padding:8px 12px;gap:6px}}
+/* S1/S2: choices belong to one competition screen; selected details are
+   actionable only when the live authority grants eligibility. */
+.immersive-frame .exploration-activity[data-activity=contest][data-phase=entry]{width:min(100%,960px);align-content:start;grid-template-rows:auto minmax(0,1fr) auto auto}
+.s12-contest-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.s12-contest-group{min-width:0;display:flex;flex-direction:column;gap:8px}
+.s12-contest-list{display:grid;gap:5px;align-content:start}
+.s12-contest-list button{text-align:left;min-height:40px;padding:6px 10px}
+.immersive-frame .exploration-activity .s12-contest-list button[aria-pressed=true]{background:#d6bc80;color:#102330;border-color:#ffdf99}
+.s12-contest-detail{display:grid;gap:8px;padding:12px;border-top:1px solid #b69d6c66}
+.s12-contest-detail:empty{display:none}
+.s12-contest-axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+.s12-result-award{padding:10px 12px;border:1px solid #b69d6c66;border-radius:8px;display:grid;gap:6px;background:#183744}
+.s12-result-award p{margin:0}
+@media(max-width:560px){.s12-contest-groups{grid-template-columns:1fr;gap:8px}.s12-contest-list{grid-template-columns:repeat(2,minmax(0,1fr))}.s12-contest-group h3{margin:4px 0}.s12-contest-detail{padding:8px 0}}

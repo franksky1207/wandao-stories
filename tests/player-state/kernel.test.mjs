@@ -52,7 +52,7 @@ test('study lock, idempotent finish and reload guards',()=>{
  finishActivity(s,'study');assert.equal(s.abilities['推理'],9);assert.equal(s.abilities['感知'],3);assert.throws(()=>finishActivity(s,'study'));assert.throws(()=>beginActivity(s,req));
 });
 test('contest locked once, cross-day natural growth retained',()=>{
- const s=setup();beginActivity(s,{id:'contest',type:'contest',payload:{contestId:'0',result:{qualified:true,calibratedQ:50,rewards:{gold:3200}}}});
+ const s=setup();for(const k of Object.keys(s.abilities))s.abilities[k]=24;beginActivity(s,{id:'contest',type:'contest',payload:{contestId:'0',result:{qualified:true,calibratedQ:50,rewards:{gold:3200}}}});
  assert.deepEqual(s.contest.used,['0']);tick(s,1);assert.equal(s.contest.q['0'],29);finishActivity(s,'contest');assert.equal(s.contest.q['0'],55);assert.deepEqual(s.contest.used,[]);assert.equal(s.resources.gold,3200);
 });
 test('off-campus victory only consumes, cross-day attribution, speed 1, unfinished discard',()=>{

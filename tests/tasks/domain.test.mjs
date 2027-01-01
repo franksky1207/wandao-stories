@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';
-import {loadTaskDomain,createTaskDomain,validateTaskQuizBank,narrativeFromData,compileTaskEncounter} from '../../src/tasks/domain.mjs';
+import {loadTaskDomain,createTaskDomain,validateTaskQuizBank,narrativeFromData,compileTaskEncounter,taskActionKey} from '../../src/tasks/domain.mjs';
 import {CDV_TASKS,CDV_NPCS} from '../../src/tasks/sample.mjs';
 import {createCDVInitialState,createProgressionInitialState} from '../../src/progression/economy.mjs';
 import {lockStudyResult} from '../../src/progression/study-authority.mjs';
@@ -78,4 +78,22 @@ test('exact guidance distinguishes a scene entrance from an authored permanent p
  assert.equal(point.point.id,'academy-01:p02');assert(Number.isFinite(point.point.x)&&Number.isFinite(point.point.y));assert(!point.npc&&!point.sceneId&&!point.doorId);
  assert.deepEqual(domain.locationActions(s),[],'must be present at exact authorized site to launch');
  assert.equal(domain.mapMarkers(s,'academy-02').length,0,'non-exact academy never marks coordinates');
+});
+
+test('action list auto-adds acceptance, preserves joining order, exact keys distinguish same NPC, completion atomically removes both',()=>{
+ const s=createCDVInitialState(1);
+ npc(s,ids.g);d.accept(s,ids.main,ids.g);
+ assert.deepEqual(s.collections.actions.ordered,[{kind:'task',id:ids.main}]);
+ let g=d.guidance(s,ids.main);assert.equal(g.actions.length,2);assert.equal(g.actions[0].npc.id,g.actions[1].npc.id);
+ assert.notEqual(g.actions[0].actionKey,g.actions[1].actionKey);
+ for(const a of g.actions){const real=d.actions(g.actions[0].npc,s).find(x=>x.pointId===a.pointId);assert.equal(taskActionKey(real),a.actionKey)}
+ d.track(s,ids.main,g.actions[1].actionKey);assert.equal(s.collections.actions.selected.actionKey,g.actions[1].actionKey);
+ npc(s,ids.a);d.accept(s,ids.b2,ids.a);assert.deepEqual(s.collections.actions.ordered.map(x=>x.id),[ids.main,ids.b2]);
+ d.track(s,ids.b2);assert.equal(s.collections.actions.ordered.length,2);
+ d.track(s,ids.main);npc(s,ids.g);
+ let a=begin(s,'task-quiz',ids.main,'q');finish(s,a,{success:true,correct:6});a=begin(s,'task-narrative',ids.main,'n');finish(s,a,{success:true});
+ d.item(s,{taskId:ids.main,npcId:ids.g,objectId:'observation-sheet',action:'pickup'});npc(s,ids.a);a=begin(s,'task-challenge',ids.main,'c');finish(s,a,{success:true});
+ npc(s,ids.g);d.item(s,{taskId:ids.main,npcId:ids.g,objectId:'observation-sheet',action:'deliver'});d.report(s,{taskId:ids.main,npcId:ids.g});
+ assert.deepEqual(s.collections.actions.ordered.map(x=>x.id),[ids.b2]);assert.equal(s.collections.actions.selected,null);
+ d.validate(s);
 });

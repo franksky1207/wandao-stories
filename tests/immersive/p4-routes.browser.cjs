@@ -24,7 +24,7 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
  const config=[['desktop',1280,900,false],['portrait',390,844,true],['landscape',844,390,true]];
  const all=[
   ['exploration','.city-canvas'],['progression','.imm-dialog[data-panel=tasks]'],['role','.imm-dialog[data-panel=role]'],['task-battle','.imm-dialog[data-panel=tasks]'],
-  ['city','.city-canvas'],['locations','select[aria-label="定位點學院"]'],['panorama','.pano-stage,canvas'],['interaction','.iw-stage'],
+  ['city','.city-canvas'],['locations','select[aria-label="定位點學院"]'],['panorama','.pano-stage,canvas'],['interaction','.iw-launch'],
   ['contest','.explore-activity'],['off-campus','.explore-activity'],['contest-visual','.contest-workshop'],['battle','#battle-begin'],['effects','.fx-workshop'],['visual-prototype','.visual-prototype'],['chronicle','.chronicle-reader'],
   ['art','.gallery-grid img'],['audio','#audio-controls'],['study','.study-shell'],['save-recovery','.city-canvas']
  ];
@@ -56,7 +56,7 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
     }
     if(id==='chronicle'){await pageScope.getByRole('button',{name:'長篇分頁練習'}).click();await pageScope.getByRole('button',{name:'下一頁'}).waitFor({state:'visible'});await page.waitForTimeout(800);await pageScope.getByRole('button',{name:'下一頁'}).click();await page.waitForTimeout(800)}
     if(id==='interaction'){
-      await page.waitForTimeout(250);const challenge=pageScope.getByRole('tab',{name:/挑戰/});assert(await challenge.isVisible());await challenge.click();await pageScope.locator('.iw-game-mount').waitFor({state:'visible'});
+      await page.waitForTimeout(250);const challenge=pageScope.getByRole('tab',{name:/挑戰/});assert(await challenge.isVisible());await challenge.click();assert(!await pageScope.locator('.iw-game-mount').count());await pageScope.locator('.iw-launch').click();await pageScope.locator('.iw-game-mount').waitFor({state:'visible'});
       const chosen=await page.evaluate(()=>{const x=window.WandaoDevelopmentCenter.getInteraction();return [x.kind,x.gameId,x.versionId,x.academyId]});
       await page.locator('[data-test-tools]').click();await page.locator('[data-test-reset]').click();await page.waitForFunction(w=>{const x=window.WandaoDevelopmentCenter.getInteraction();return x&&JSON.stringify([x.kind,x.gameId,x.versionId,x.academyId])===JSON.stringify(w)},chosen);
     }

@@ -61,7 +61,7 @@ const server=createServer(async(req,res)=>{
      const command=()=>svc.command('c1-complete-test-fixture',{receipt},s=>{s.tasks[taskId].points.p.status='completed';const result=acquireFromCompletion(s,targetId,{completionReceipt:receipt});s.tasks[taskId].completed=true;s.tasks[taskId].completionReceipt=receipt;return result;},{operationId:'c1-real-receipt'});
      const first=await command(),second=await command();expect(!first.duplicate&&second.duplicate&&state().skills['01A']===1&&canEnterOwnedBattle(state()),'single acquisition receipt not durable');
      expect(buildBattlePlayer(state()).skills['01A']===1,'battle build missing owned rank');
-     const exported=await svc.exportSave();expect(JSON.parse(exported).version===2,'wrong schema version');
+     const exported=await svc.exportSave();expect(JSON.parse(exported).version===3,'wrong schema version');
      const foreign=await openPlayerRepository({namespace:AB02_NAMESPACE});let bad=false;try{await svc.importSave(await foreign.exportSave());}catch{bad=true;}foreign.close();expect(bad,'AB02 import crossed CDV');
      expect(!(await indexedDB.databases()).some(x=>x.name===FORMAL_NAMESPACE),'CDV test wrote formal DB');
      const saved=state();await study.dispose();panel.dispose();await svc.dispose();
@@ -71,7 +71,7 @@ const server=createServer(async(req,res)=>{
      const legacyName='wandao.player.c1.test.legacy',oldRepo=await openPlayerRepository({namespace:legacyName});oldRepo.close();
      const raw=await new Promise((resolve,reject)=>{const r=indexedDB.open(legacyName);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
      await new Promise((resolve,reject)=>{const tx=raw.transaction('snapshot','readwrite'),store=tx.objectStore('snapshot'),r=store.get('single');r.onsuccess=()=>{const record=r.result,s=record.current.body.state;s.version=1;s.resources['定相砂']=7;s.production.remainder['定相砂']=2700000;record.current.checksum=checksum(record.current.body);store.put(record,'single');};tx.oncomplete=resolve;tx.onerror=reject;});raw.close();
-     const migrated=await openPlayerRepository({namespace:legacyName}),oldState=(await migrated.read()).state;migrated.close();expect(oldState.version===2&&oldState.resources['定相砂']===7.75&&oldState.production.remainder['定相砂']===0,'real IDB migration lost fractional balance');
+     const migrated=await openPlayerRepository({namespace:legacyName}),oldState=(await migrated.read()).state;migrated.close();expect(oldState.version===3&&oldState.resources['定相砂']===7.75&&oldState.production.remainder['定相砂']===0,'real IDB migration lost fractional balance');
      return {zeroStart:true,ordinaryStudyCount:14,earnedReasoning:saved.abilities['推理'],quota:saved.quotas.study.points,acquired:saved.skills['01A'],actualOwnedBattle:true,duplicateReceipt:true,legacyBalance:oldState.resources['定相砂'],isolatedScope:true,realIDBReload:true};
     }
    };

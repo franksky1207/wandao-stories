@@ -18,7 +18,7 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
   if(id==='story'||id==='study'){const q=createQuotaMeter({label,kind:id,variant:quotaVariant,onDue:onQuotaDue});quotaMeters[id]=q;meters.append(q.root);continue;}
   const m=node('div','imm-meter');m.append(node('span','',label),values[id]=node('strong','','—'));values[id].dataset.immValue=id;meters.append(m);
  }
- const track=node('div','imm-track'),trackOpen=button('收合追蹤',()=>setTrackCollapsed(!trackCollapsed),'imm-btn imm-track-toggle'),trackContent=node('div','imm-track-content');track.append(trackOpen,trackContent);track.hidden=true;
+ const track=node('div','imm-track'),trackOpen=button('展開',()=>openPanel('actions'),'imm-btn imm-track-toggle'),trackContent=node('div','imm-track-content'),trackHeading=node('div','imm-track-heading'),trackExpandedContent=node('div','imm-track-expanded');trackHeading.append(node('strong','','行動'),trackOpen);track.append(trackHeading,trackContent);track.hidden=true;
  const shortcuts=node('nav','imm-shortcuts');shortcuts.setAttribute('aria-label','探索快捷');
  const panelButtons=new Map();
  const controls=node('div','imm-controls'),toggle=button('隱藏介面',()=>setHudHidden(!hudHidden),'imm-btn imm-hud-toggle');
@@ -31,10 +31,10 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  root.append(stage,hud,controls,notice,transition,overlay);container.replaceChildren(root);
  const previousOverflow={html:document.documentElement.style.overflow,body:document.body.style.overflow};document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
  document.body.classList.add('imm-active');
- let disposed=false,active=null,screen='map',hudHidden=false,trackCollapsed=false,serial=0,job=null,timer=null,noticeTimer=null,restoreFocus=null;
+ let disposed=false,active=null,screen='map',hudHidden=false,serial=0,job=null,timer=null,noticeTimer=null,restoreFocus=null;
  const switchButtons=new Map(),panels=new Map(),prefs=presentationPreferences(),focusable='button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])';
  function setHudHidden(value){hudHidden=!!value;hud.hidden=hudHidden||screen!=='map';toggle.textContent=hudHidden?'顯示介面':'隱藏介面';toggle.setAttribute('aria-pressed',String(hudHidden));}
- function setTrackCollapsed(v){trackCollapsed=!!v;trackContent.hidden=trackCollapsed;trackOpen.textContent=trackCollapsed?'◆ 追蹤任務':'收合追蹤'}
+ function setTrackExpanded(v){return v?openPanel('actions'):active==='actions'?closePanel():false;}
  function syncInert(){
   const blocked=Boolean(active||job);stage.inert=blocked;hud.inert=blocked;controls.inert=Boolean(active);
   for(const b of [toggle,fsButton,audioButton])b.disabled=Boolean(active||job);
@@ -60,10 +60,11 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
   const prior=active&&panels.get(active);
   if(prior){active=null;prior.scroll=body.scrollTop;prior.content.hidden=true;prior.onClose?.();}
   else restoreFocus=document.activeElement;
-  active=id;dialog.dataset.panel=id;title.textContent=p.label;switcher.hidden=screen!=='map'||['confirm','reward','test-tools'].includes(id);for(const [k,b] of switchButtons){b.setAttribute('aria-pressed',String(k===id));b.disabled=k===id;} p.content.hidden=false;overlay.hidden=false;syncInert();
+  active=id;dialog.dataset.panel=id;title.textContent=p.label;switcher.hidden=screen!=='map'||['confirm','reward','test-tools','actions','world'].includes(id);for(const [k,b] of switchButtons){b.setAttribute('aria-pressed',String(k===id));b.disabled=k===id;} p.content.hidden=false;overlay.hidden=false;syncInert();
   onPanelChange(id,{previous:prior?.id??null,resume:false});p.onOpen?.();body.scrollTop=p.scroll;
   closeBtn.focus({preventScroll:true});return true;
  }
+ registerPanel({id:'actions',label:'行動',content:trackExpandedContent,onOpen:()=>{trackExpandedContent.append(trackContent);},onClose:()=>{track.append(trackContent);}});
  const audioContent=node('div','imm-audio-panel'),audioInputs={};
  function syncAudio(){const p=prefs.get();for(const k of ['music','sfx']){audioInputs[k].input.value=p[k];audioInputs[k].out.textContent=p[k]+'%'}audioInputs.muted.checked=p.muted;onAudio(p);}
  for(const [k,label] of [['music','音樂音量'],['sfx','音效音量']]){
@@ -82,7 +83,8 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  function supported(){return Boolean(document.fullscreenEnabled&&root.requestFullscreen&&document.exitFullscreen);}
  function updateFullscreen(){fsButton.hidden=!supported();fsButton.textContent=document.fullscreenElement===root?'退出全螢幕':'全螢幕'}
  async function fullscreen(){if(!supported())return;try{if(document.fullscreenElement===root)await document.exitFullscreen();else if(!document.fullscreenElement)await root.requestFullscreen();}catch(e){notify('目前裝置無法切換全螢幕；仍可正常操作。');onError(e)}updateFullscreen()}
- function setScreen(next){if(!['map','scene','activity','notice'].includes(next))throw Error('未知畫面');if(screen!==next){closePanel({restore:false,resume:false});screen=next;root.dataset.screen=next;stage.dataset.screen=next;setHudHidden(hudHidden);toggle.hidden=screen!=='map';stage.classList.remove('imm-enter');void stage.offsetWidth;stage.classList.add('imm-enter');}updateFullscreen();}
+ function enterStage(fast=false){stage.classList.remove('imm-enter');if(!fast){void stage.offsetWidth;stage.classList.add('imm-enter');}}
+ function setScreen(next,{fast=false}={}){if(!['map','scene','activity','notice'].includes(next))throw Error('未知畫面');if(screen!==next){closePanel({restore:false,resume:false});screen=next;root.dataset.screen=next;stage.dataset.screen=next;setHudHidden(hudHidden);toggle.hidden=screen!=='map';enterStage(fast);}updateFullscreen();}
  function project({locationName,state,tracked=false}={}){
   if(locationName!=null&&location.textContent!==locationName)location.textContent=locationName;
   if(state){const {quotas,resources,contest,battle}=state;for(const q of Object.values(quotaMeters))q.project(state);const next={gold:fmt.format(resources.gold),contest:(13-contest.used.length)+'/13',battle:(10-battle.successesToday)+'/10'};for(const [k,v] of Object.entries(next))if(values[k].textContent!==v)values[k].textContent=v;}
@@ -92,12 +94,12 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  // The caller retains the actual mount/dispose function, but every async
  // stage gets a cancellable generation. No artificial loading dwell time.
  function cancelTransition(){clearTimeout(timer);if(job){job.controller.abort();job=null;}transition.hidden=true;loading.hidden=true;syncInert();}
- function beginTransition(next){
+ function beginTransition(next,{fast=false}={}){
   cancelTransition();closePanel({restore:false,resume:false});
-  const controller=new AbortController(),id=++serial;job={id,controller};transition.hidden=false;loading.hidden=true;syncInert();
+  const controller=new AbortController(),id=++serial;job={id,controller};transition.classList.toggle('imm-transition-fast',fast);transition.hidden=false;loading.hidden=true;syncInert();
   timer=setTimeout(()=>{if(job?.id===id)loading.hidden=false},280);
   const current=()=>!disposed&&job?.id===id&&!controller.signal.aborted;
-  return {id,signal:controller.signal,isCurrent:current,commit(){if(!current())return false;clearTimeout(timer);job=null;transition.hidden=true;loading.hidden=true;setScreen(next);stage.classList.remove('imm-enter');void stage.offsetWidth;stage.classList.add('imm-enter');syncInert();return true},cancel(){if(current())cancelTransition()}};
+  return {id,signal:controller.signal,isCurrent:current,commit(){if(!current())return false;clearTimeout(timer);job=null;transition.hidden=true;loading.hidden=true;const same=screen===next;setScreen(next,{fast});if(same)enterStage(fast);syncInert();return true},cancel(){if(current())cancelTransition()}};
  }
  function back(){if(active)return closePanel();if(job)return false;return onReturn(screen);}
  function key(e){
@@ -108,9 +110,9 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  // Background is deliberately inert, and clicking backdrop never closes the panel.
  document.addEventListener('keydown',key,true);document.addEventListener('fullscreenchange',updateFullscreen);
  updateFullscreen();setHudHidden(false);
- return {root,stage,trackContent,registerPanel,addShortcut,openPanel,closePanel,setScreen,project,setHudHidden,setTrackCollapsed,notify,beginTransition,cancelTransition,back,confirm:confirmAction,
+ return {root,stage,trackContent,registerPanel,addShortcut,openPanel,closePanel,setScreen,project,setHudHidden,setTrackExpanded,notify,beginTransition,cancelTransition,back,confirm:confirmAction,
   setQuotaVariant(v){for(const q of Object.values(quotaMeters))q.setVariant(v)},
-  getState:()=>({screen,panel:active,hudHidden,trackCollapsed,transition:Boolean(job),generation:serial}),
+  getState:()=>({screen,panel:active,hudHidden,trackExpanded:active==='actions',transition:Boolean(job),generation:serial}),
   dispose(){if(disposed)return;disposed=true;for(const q of Object.values(quotaMeters))q.dispose();clearTimeout(noticeTimer);cancelTransition();closePanel({restore:false,resume:false});document.removeEventListener('keydown',key,true);document.removeEventListener('fullscreenchange',updateFullscreen);if(document.fullscreenElement===root)void document.exitFullscreen().catch(()=>{});root.remove();document.documentElement.style.overflow=previousOverflow.html;document.body.style.overflow=previousOverflow.body;document.body.classList.remove('imm-active');}
  };
 }

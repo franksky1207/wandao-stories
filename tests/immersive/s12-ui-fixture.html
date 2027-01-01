@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0"><div id="app"></div><script type="module">
+import {createImmersiveFrame} from '../../src/immersive/frame.mjs';
+import {createWorldSelector} from '../../src/exploration/world-selector.mjs';
+import {travelDestinations} from '../../src/exploration/world.mjs';
+import {createQuotaBlockReason} from '../../src/immersive/quota.mjs';
+const frame=createImmersiveFrame({container:document.querySelector('#app')});
+const background=document.createElement('canvas');background.style.cssText='width:100%;height:100%;background:#376b49';let clicks=0; background.onclick=()=>clicks++;frame.stage.append(background);
+const picked=[];const selector=createWorldSelector({maps:travelDestinations(),onSelect:id=>{picked.push(id);selector.project(id);frame.closePanel()}});
+selector.project('radial');frame.addShortcut('world','世界地圖');frame.registerPanel({id:'world',label:'世界地圖',content:selector.root});
+for(const label of ['任務甲','任務乙','研習行程','任務丙','任務丁','任務戊','任務己','任務庚','任務辛','任務壬']){const b=document.createElement('button');b.className='imm-btn';b.textContent=label;frame.trackContent.append(b)}
+const reason=createQuotaBlockReason({kind:'story'});frame.trackContent.append(reason.root);
+const state={quotas:{story:{points:0,remainingMs:90000},study:{points:100,remainingMs:600000}},resources:{gold:0},contest:{used:[]},battle:{successesToday:0},time:{wallMs:1}};
+frame.project({locationName:'萬道廣場',state,tracked:true});reason.project(state);
+window.fixture={picked,getClicks:()=>clicks,frame,dispose(){reason.dispose();frame.dispose()}};
+</script></body></html>

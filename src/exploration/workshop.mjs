@@ -2,19 +2,24 @@
 // and approved world navigation remain the only mutation authorities.
 import {playerMessage} from '../immersive/player-copy.mjs';
 import {createImmersiveFrame} from '../immersive/frame.mjs';
+import {formatQuotaRemaining} from '../immersive/quota.mjs';
 import {mountFormalSavePanel} from '../immersive/formal-save-panel.mjs';
 import {createCityWorkshop} from '../main-city/prototype.mjs';
-import {createSphereCanvasView} from '../panorama/sphere-view.mjs';
+import {createSceneSurface} from './scene-surface.mjs';
+import {createWorldSelector} from './world-selector.mjs';
+import {mountStudyPlanner} from '../progression/study-planner.mjs';
+import {confirmStudyPlan,cancelStudyPlan,resumeStudyPlan,pauseStudyPlan,nextStudyBatch,startStudyPlanBatch,acknowledgeStudySummary,totalStudyPlan} from '../progression/study-itinerary.mjs';
 import {openPlayerRepository,AB02_NAMESPACE,CDV_NAMESPACE,FORMAL_NAMESPACE,isCDVNamespace} from '../player-state/repository.mjs';
 import {createPlayerService} from '../player-state/service.mjs';
 import {createWorldNavigation,getWorldMap,assertWorldLocation} from './world.mjs';
 import {createExplorationActivities,createExplorationInitialState,validateExplorationSave,migrateExplorationFixture} from './activities.mjs';
 import {mountActivityView} from './activity-view.mjs';
 import {FIXTURE_TASKS} from './fixtures.mjs';
-import {loadTaskDomain} from '../tasks/domain.mjs';
+import {loadTaskDomain,taskActionKey} from '../tasks/domain.mjs';
 import {CDV_TASKS,CDV_NPCS} from '../tasks/sample.mjs';
 import {createCDVInitialState,createProgressionInitialState} from '../progression/economy.mjs';
-import {validateProgressionState} from '../progression/acquisition.mjs';
+import {validateProgressionState,getAcquisitionTarget} from '../progression/acquisition.mjs';
+import {OFFICIAL_CONTESTS} from '../contest/authority.mjs';
 import {mountProgressionPanel} from '../progression/panel.mjs';
 import {mountImmersiveRolePanel} from '../progression/immersive-role.mjs';
 import {createTaskGuide,createTaskFilter,renderTaskOverview,taskMarkerForNpc,TASK_MARKERS} from './task-guidance.mjs';
@@ -37,59 +42,6 @@ const localizedError=e=>{
 };
 const activityViewType=type=>type;
 
-/** Render one existing scene; release panorama texture and pending images
- * when leaving. Index lookup uses the unchanged art catalogue, never fixtures. */
-function createSceneSurface({host,descriptor,repoBase,assetBase,indexes,signal,onError}){
- const wrap=el('div','explore-scene-visual'),stage=el('div','explore-scene-stage'),image=el('img','explore-scene-image'),canvas=el('canvas','explore-scene-panorama');
- const toolbar=el('div','explore-scene-tools'),status=el('p','explore-muted','載入場景…');status.setAttribute('role','status');
- image.alt=descriptor.label;image.draggable=false;canvas.hidden=true;canvas.tabIndex=0;canvas.setAttribute('aria-label',descriptor.label+'環景，拖曳或方向鍵觀賞');
- stage.append(image,canvas);wrap.append(stage,toolbar,status);host.append(wrap);
- const resolve=p=>new URL(p,/^assets\/(?:main-city|academies)\//.test(p)?repoBase:assetBase).href;
- let disposed=false,view=null,loaded=new Set(),mode='sphere',requested=false;const pendingLoads=new Map();let resolveReady;const ready=new Promise(r=>{resolveReady=r});
- function release(img){img.onload=img.onerror=null;img.removeAttribute('src');loaded.delete(img);const reject=pendingLoads.get(img);pendingLoads.delete(img);reject?.(Error('已離開場景'))}
- function load(path){
-  return new Promise((ok,fail)=>{
-   if(disposed)return fail(Error('已離開場景'));
-   const i=new Image();i.crossOrigin='anonymous';i.decoding='async';loaded.add(i);pendingLoads.set(i,fail);
-   i.onload=()=>{if(disposed){release(i);return}i.onload=i.onerror=null;pendingLoads.delete(i);ok(i)};
-   i.onerror=()=>{pendingLoads.delete(i);release(i);fail(Error('場景圖像載入失敗'))};i.src=resolve(path);
-  });
- }
- const toggle=button('原圖',()=>{
-  if(!view)return;
-  mode=mode==='sphere'?'original':'sphere';syncTools();
-  if(mode==='sphere')void view.show();else{view.hide();for(const i of [...loaded])release(i);status.hidden=true;}
- });
- const reset=button('視角回正',()=>view?.reset());
- toolbar.append(toggle,reset);toggle.disabled=reset.disabled=true;
- function syncTools(){toggle.disabled=!view;toggle.textContent=mode==='sphere'?'原圖':'環景';toggle.setAttribute('aria-pressed',String(mode==='sphere'));reset.disabled=!view||mode!=='sphere';}
- image.onload=()=>{resolveReady();if(!disposed&&!requested)status.hidden=true};
- image.onerror=()=>{resolveReady();if(!disposed){status.hidden=false;status.textContent='原圖載入失敗，請重新進入。'}};
- image.src=resolve(descriptor.scenePath);
- async function prepare(){
-  try{
-   const key=descriptor.kind==='academy-scene'?'academy':descriptor.doorId==='residence'?'residence':'hall';
-   if(!indexes.has(key)){
-    const rel=key==='academy'?'assets/backgrounds/scene-index.json':key==='residence'?'assets/residences/residence-index.json':'assets/main-city/index.json';
-    // Backgrounds projection is included in the public build; the residence
-    // catalogue remains pinned to the formal asset source.
-    const source=key==='residence'?assetBase:repoBase;
-    indexes.set(key,fetch(new URL(rel,source),{signal}).then(r=>{if(!r.ok)throw Error('場景索引 '+r.status);return r.json()}).then(j=>j.scenes??j.residences??j.rows).catch(e=>{indexes.delete(key);throw e}));
-   }
-   const entries=await indexes.get(key);if(disposed)return;
-   const row=entries.find(r=>r.path===descriptor.scenePath);
-   if(!row?.panorama){toolbar.hidden=true;status.hidden=true;return;}
-   if(row.panorama.path!==descriptor.panoramaPath)throw Error('環景索引與正式場景不一致');
-   view=createSphereCanvasView({canvas,raw:{id:descriptor.id,...row.panorama},load,onChange:s=>{
-    if(!disposed&&s.visible&&s.renderedPose)status.hidden=true;
-   },onError:e=>{if(disposed)return;mode='original';syncTools();status.hidden=false;status.textContent='環景暫時無法載入，已保留原圖。';onError?.(e)}});
-   requested=true;syncTools();status.hidden=false;status.textContent='載入環景…';await view.show();
-  }catch(e){if(!disposed){status.hidden=false;status.textContent='環景暫時無法載入，已保留原圖。';onError?.(e)}}
- }
- void prepare();
- return {ready,getStats:()=>({id:descriptor.id,mode,panorama:view?.status()??null,images:loaded.size+(image.src?1:0)}),dispose(){if(disposed)return;disposed=true;resolveReady();view?.dispose();view=null;image.onload=image.onerror=null;image.removeAttribute('src');for(const i of [...loaded])release(i);wrap.remove()}};
-}
-
 export async function createExplorationWorkshop({container,repoBase,assetBase,releaseInfo,isCurrent=()=>true,onError=()=>{},formalTasks=false,immersive=false,session=null}={}){
  if(!container)throw Error('缺少探索世界容器');
  repoBase=baseURL(repoBase);assetBase=baseURL(assetBase??repoBase);
@@ -99,7 +51,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  const abortSession=()=>abort.abort();session?.signal?.addEventListener('abort',abortSession,{once:true});if(session?.signal?.aborted)abortSession();
  let taskDomain=null,progressionPanel=null,lastCompletedTarget=null,guideNotice=null,guideWalkKey=null,hasPresentedScreen=false;
  let frame=null,localMapPanel=null,transitionJob=null,sceneJob=null,formalSaveView=null,sceneActionList=null,rewardPanel=null;
- let guideGeneration=0,quotaCheckpoint=null,pendingRewards=[];const formalEntry=Boolean(session?.formal),ordinaryTest=session?.testMode==='ordinary';
+ let runtimeIntent=null,tempIntent=null,studyRunning=false,studyPlanner=null,worldSelector=null,guideGeneration=0,quotaCheckpoint=null,pendingRewards=[];const formalEntry=Boolean(session?.formal),ordinaryTest=session?.testMode==='ordinary';
  const saveLabel=formalEntry?'存檔':'試玩存檔';
  let repo=null,service=null,nav=null,controller=null,snapshot=null,mapEngine=null,sceneSurface=null,activityView=null;
  let disposed=false,initialized=false,pending=false,screen='',activityRequest=null,activityMounting=false,dialogueOpen=false,saveOpen=false,renderScheduled=false,npcGeneration=0,npcKey='',npcs=[],lastMapPose=null,recoveryError=null;
@@ -118,6 +70,8 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  taskProgress.append(taskSummary,...(formalTasks?[taskFilter.root]:[]),taskItems);taskProgress.hidden=true;
  const mapName=id=>plainName(getWorldMap(id).label);
  const taskGuide=formalTasks?createTaskGuide({mapName,onNavigate:navigateGuide,onTrack:trackTask,onShowOverview:showTaskOverview,onReturn:returnToMap,onDismiss:()=>{lastCompletedTarget=null;refreshHeader()}}):null;
+ const actionListHost=el('div','explore-action-list');let actionSignature='';
+ const actionStyle=el('style');actionStyle.textContent='.explore-action-list {display:grid;gap:.35rem;min-width:0;overflow:auto;max-height:100%}.explore-action-row{padding:.4rem;border:1px solid #74827d;border-radius:6px;background:#142a32e8;color:#f8eddb}.explore-action-row button{display:block;width:100%;text-align:left;white-space:normal;font-size:.85rem;min-height:44px}.explore-action-row strong{display:block;font-size:.9rem}.explore-action-row small{display:block}.explore-action-row[data-active=true]{border-color:#e3bb6c}';actionListHost.append(actionStyle);
  const quickActions=el('div','explore-quick-actions'),progressionHost=el('div','explore-progression-host');
  if(formalTasks)quickActions.append(button('任務總覽',()=>showTaskOverview()),button('前往研習',()=>guideStudy()),button('競賽館',()=>guideCompetition()));
  const transfer=el('div','explore-transfer'),transferLabel=el('label','explore-control','探索地點'),selector=el('select');
@@ -138,7 +92,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    if(screen!=='map'||!mapEngine)return;
    if(id)mapEngine.setSuspended(true,{preserveIntent:true});
    else if(!pending&&!dialogueOpen&&!saveOpen&&writable()&&!state()?.activity&&!state()?.time?.sleepNotice){if(!resume)mapEngine.cancelNavigation();mapEngine.setSuspended(false);}
-  },canOpenPanel:id=>id==='test-tools'?Boolean(session?.testMode):id==='confirm'?canInteract():id==='reward'?canInteract()&&!dialogueOpen&&['map','scene'].includes(screen):id==='save'?canInteract()&&!dialogueOpen&&!ordinaryTest&&['map','scene'].includes(screen):screen==='map'&&canInteract()&&!dialogueOpen&&!saveOpen,onQuotaDue:()=>{if(!quotaCheckpoint&&service&&initialized&&!disposed&&writable()&&!document.hidden)quotaCheckpoint=service.checkpoint().catch(fail).finally(()=>{quotaCheckpoint=null})},onReturn:()=>screen==='scene'?returnToMap():false,onAudio:p=>{mapEngine?.setAudioPrefs(p);activityView?.applyAudio?.()},onError:()=>{}});
+  },canOpenPanel:id=>id==='test-tools'?Boolean(session?.testMode):id==='confirm'?canInteract():id==='reward'?canInteract()&&!dialogueOpen&&['map','scene'].includes(screen):id==='save'?canInteract()&&!dialogueOpen&&!ordinaryTest&&['map','scene'].includes(screen):(screen==='map'||screen==='scene')&&canInteract()&&!dialogueOpen&&!saveOpen,onQuotaDue:()=>{if(!quotaCheckpoint&&service&&initialized&&!disposed&&writable()&&!document.hidden)quotaCheckpoint=service.checkpoint().catch(fail).finally(()=>{quotaCheckpoint=null})},onReturn:()=>screen==='scene'?returnToMap():false,onAudio:p=>{mapEngine?.setAudioPrefs(p);activityView?.applyAudio?.()},onError:()=>{}});
   frame.stage.append(root);
   const wrap=(...children)=>{const n=el('div');n.append(...children);return n};
   const chooseAction=()=>{if(frame.getState().panel)frame.closePanel({resume:false});};
@@ -160,12 +114,14 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
 
   frame.registerPanel({id:'world',label:'世界地圖',content:worldPanel});
   frame.registerPanel({id:'tasks',label:'任務總覽',content:taskPanel,onOpen:()=>{taskProgress.open=true;}});
+  const studyHost=wrap();frame.registerPanel({id:'study-plan',label:'研習規劃',content:studyHost,onClose:()=>{studyPlanner?.view?.dispose?.();if(studyPlanner){studyPlanner.view=null;studyPlanner.signature=null;}}});
+  studyPlanner={host:studyHost};
   frame.registerPanel({id:'role',label:'角色資訊',content:rolePanel});
   frame.registerPanel({id:'map',label:'所在地圖',content:localMapPanel,onOpen:()=>mapEngine?.setMapPanelOpen(true),onClose:()=>mapEngine?.setMapPanelOpen(false)});
   frame.registerPanel({id:'menu',label:'共用選單',content:menuPanel});
   rewardPanel=wrap();frame.registerPanel({id:'reward',label:'取得能力',content:rewardPanel});
   for(const [id,label] of [['tasks','任務'],['role','角色'],['map','所在地圖'],['menu','選單']])frame.addShortcut(id,label);
-  if(taskGuide){frame.trackContent.append(taskGuide.root);}
+  if(taskGuide){frame.trackContent.append(actionListHost);}
   // Existing legal controls are actually mounted in their relevant windows;
   // new full character/mission/marker UIs remain P2's responsibility.
   menuPanel.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&b!==quickActions.firstChild&&quickActions.contains(b))chooseAction()},true);
@@ -175,7 +131,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
 
 
  function announce(text){if(!disposed){message.textContent=text??'';if(frame)frame.notify(text);}}
- function announceGuide(text){guideNotice=text??null;if(!frame||frame.getState().hudHidden||frame.getState().trackCollapsed)announce(text);else{message.textContent=text??'';frame.notify('');}refreshHeader()}
+ function announceGuide(text){guideNotice=text??null;if(!frame||frame.getState().hudHidden)announce(text);else{message.textContent=text??'';frame.notify('');}refreshHeader()}
  function fail(e){if(disposed)return;announce(localizedError(e));onError(e)}
  const state=()=>snapshot?.state;
  function writable(){return Boolean(service&&snapshot?.owner===owner&&(typeof service.isWritable!=='function'||service.isWritable()))}
@@ -199,15 +155,15 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   taskProgress.hidden=!canShowTasks;
   const allowed=canInteract()&&!dialogueOpen&&!saveOpen&&canShowTasks;
   quickActions.hidden=!canShowTasks;progressionHost.hidden=!canShowTasks;for(const b of quickActions.querySelectorAll('button'))b.disabled=!allowed;
-  const signature=JSON.stringify(formalTasks?[s.tasks,s.abilities,s.skills,s.fragments,s.collections.trackedTask,overviewAcademy,taskFilter?.type?.value,taskFilter?.select.value,allowed]:s.tasks??{});
+  const signature=JSON.stringify(formalTasks?[s.tasks,s.abilities,s.skills,s.fragments,s.collections.actions,overviewAcademy,taskFilter?.type?.value,taskFilter?.select.value,allowed]:s.tasks??{});
   if(signature!==taskSignature){
-   taskSignature=signature;taskItems.replaceChildren();let accepted=0,completed=0;
+   taskSignature=signature;let accepted=0,completed=0;
    if(formalTasks&&taskDomain){
     const all=taskDomain.overview(s),type=frame?taskFilter.type?.value??'academy':'academy',chosen=all.filter(r=>type==='academy'?r.target.academyId===overviewAcademy:type==='fragment'?r.target.kind==='fragment':r.target.skillType===type);completed=all.filter(r=>r.status==='completed').length;accepted=all.filter(r=>r.status==='ongoing').length;
     taskSummary.textContent='全校任務 · 120 條路線／480 個目標 · 完成 '+completed+'／進行 '+accepted;
     renderTaskOverview(taskItems,chosen.map(r=>({...r,publisherLabel:r.publisher?taskDomain.npcs.find(n=>n.id===r.publisher)?.name:undefined})),{filter:taskFilter.select.value,state:s,enabled:allowed,onTrack:trackTask,immersive:Boolean(frame)});
    }else {
-   for(const task of FIXTURE_TASKS){
+   taskItems.replaceChildren();for(const task of FIXTURE_TASKS){
     const t=s.tasks?.[task.id],isAccepted=Boolean(t?.accepted||Object.keys(t?.points??{}).length),done=task.pointIds.filter(p=>t?.points?.[p]?.status==='completed').length;
     if(isAccepted)accepted++;if(done===task.pointIds.length)completed++;
     const row=el('div','explore-task-row'),label=el('strong','',task.label),status=el('span','',!isAccepted?'可承接':done===task.pointIds.length?'已完成':'進行中');
@@ -217,12 +173,15 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    taskSummary.textContent='代表性任務・已承接 '+accepted+'／'+FIXTURE_TASKS.length+'、已完成 '+completed;
    }
   }
-  activityView?.projectState?.(s);if(frame)frame.project({locationName:s.location.sceneId?nav?.getScene(s.location)?.label:mapName(s.location.mapId),state:s,tracked:Boolean(s.collections.trackedTask||lastCompletedTarget)});
-  if(taskGuide&&taskDomain){const hint=canShowTasks?taskDomain.guidance(s):null;const completion=canShowTasks&&lastCompletedTarget?resolveCompletion(s,lastCompletedTarget):null;taskGuide.render({hint,completion,location:s.location,enabled:allowed,notice:guideNotice});}
+  activityView?.projectState?.(s);if(frame)frame.project({locationName:s.location.sceneId?nav?.getScene(s.location)?.label:mapName(s.location.mapId),state:s,tracked:Boolean(s.collections.actions?.ordered?.length||tempIntent||lastCompletedTarget)});
+  if(frame&&taskDomain)renderActions(s,allowed);
+  if(taskGuide&&taskDomain&&!frame){const hint=canShowTasks?taskDomain.guidance(s):null;const completion=canShowTasks&&lastCompletedTarget?resolveCompletion(s,lastCompletedTarget):null;taskGuide.render({hint,completion,location:s.location,enabled:allowed,notice:guideNotice});}
   progressionPanel?.refresh();
+  if(studyPlanner?.view&&frame?.getState().panel==='study-plan'){const sig=JSON.stringify([s.quotas.study.points,s.abilities,s.skills,s.contest.q,s.contest.used,s.collections.studyPlan,s.collections.studySummary]);if(sig!==studyPlanner.signature){studyPlanner.signature=sig;studyPlanner.view.refresh?.();}}
+
   if(formalTasks&&taskDomain){const actions=canShowTasks?taskDomain.locationActions(s):[],key=JSON.stringify([screen,actions]);directTasks.hidden=!actions.length;if(directSignature!==key){directSignature=key;directTasks.replaceChildren();sceneActionList?.replaceChildren();for(const a of actions){const b=button(a.label,()=>void launchActivity(a.type,activityContext(a)),'explore-btn explore-primary');b.dataset.explorationAction=a.pointId;(screen==='scene'&&sceneActionList?sceneActionList:directTasks).append(b);}}}
   const l=s.location;root.dataset.explorationLocation=l.mapId;root.dataset.explorationScene=l.sceneId??'';
-  selector.disabled=!canInteract()||screen!=='map'||dialogueOpen||saveOpen;
+  worldSelector?.project(l.mapId,{disabled:!allowed});selector.disabled=!canInteract()||screen!=='map'||dialogueOpen||saveOpen;
   travelBtn.disabled=selector.disabled||selector.value===l.mapId;
   saveBtn.disabled=pending||!writable()||Boolean(s.activity||s.time.sleepNotice)||screen==='activity'||dialogueOpen;
   if((!writable()||s.activity||s.time.sleepNotice)&&saveOpen){if(frame?.getState().panel==='save')frame.closePanel({resume:false});else toggleSave(false);}
@@ -235,7 +194,9 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   queueMicrotask(()=>{renderScheduled=false;if(!disposed&&!pending)try{renderState()}catch(e){fail(e)}});
  }
  function revealGuide(){if(frame)return;requestAnimationFrame(()=>{if(disposed||!['map','scene'].includes(screen)||dialogueOpen||saveOpen||taskGuide?.root.hidden)return;taskGuide?.root.scrollIntoView({block:'start',behavior:'smooth'});});}
- function onChange(next){if(disposed)return;const before=snapshot?.state;const after=next?.state;let taskChanged=false;if(formalTasks&&before&&after){const newly=Object.entries(after.tasks??{}).filter(([id,t])=>t.completed&&!before.tasks?.[id]?.completed);if(newly.length){if(frame){lastCompletedTarget=null;pendingRewards.push(...newly.map(([,t])=>t.targetId));}else lastCompletedTarget=(newly.find(([id])=>id===before.collections.trackedTask)??newly[0])[1].targetId;}taskChanged=Boolean(newly.length||after.collections.trackedTask&&JSON.stringify(before.tasks?.[after.collections.trackedTask])!==JSON.stringify(after.tasks?.[after.collections.trackedTask]));}snapshot=next;refreshHeader();scheduleRender();if(taskChanged&&['map','scene'].includes(screen))revealGuide();}
+ function onChange(next){if(disposed)return;const before=snapshot?.state;const after=next?.state;const replaced=snapshot&&snapshot.fence!==next?.fence;let taskChanged=false;
+ if(replaced){guideGeneration++;runtimeIntent=null;tempIntent=null;studyRunning=false;guideWalkKey=null;guideNotice=null;pendingRewards=[];lastCompletedTarget=null;lastMapPose=null;npcKey='';taskSignature='';actionSignature='';mapEngine?.cancelNavigation();activityRequest=null;}
+ if(formalTasks&&before&&after&&!replaced){const newly=Object.entries(after.tasks??{}).filter(([id,t])=>t.completed&&!before.tasks?.[id]?.completed);if(newly.length){if(frame){lastCompletedTarget=null;pendingRewards.push(...newly.map(([,t])=>t.targetId));}else lastCompletedTarget=(newly.find(([id])=>id===before.collections.trackedTask)??newly[0])[1].targetId;}taskChanged=Boolean(newly.length||after.collections.trackedTask&&JSON.stringify(before.tasks?.[after.collections.trackedTask])!==JSON.stringify(after.tasks?.[after.collections.trackedTask]));}snapshot=next;refreshHeader();scheduleRender();if(taskChanged&&['map','scene'].includes(screen))revealGuide();}
 
  function setMapSuspended(suspended,{music=false}={}){const panel=Boolean(frame?.getState().panel)&&screen==='map'&&!pending&&!dialogueOpen&&!saveOpen;mapEngine?.setSuspended(suspended||panel,{music,preserveIntent:panel})}
  async function run(job,{success,returnFocus=false}={}){
@@ -257,18 +218,42 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   }
   return result;
  }
- function showTaskOverview(academyId){
+ function showTaskOverview(academyId,targetId){
   if(!formalTasks||!canInteract()||dialogueOpen||saveOpen||!['map','scene'].includes(screen))return false;
-  const id=academyId??(mapId().startsWith('academy-')?mapId().slice(-2):overviewAcademy);
-  if(/^\d{2}$/.test(id)&&Number(id)>=1&&Number(id)<=40){overviewAcademy=id;academyPicker.value=id;if(academyId&&taskFilter?.type){taskFilter.type.value='academy';taskFilter.type.dispatchEvent(new Event('change'));}taskSignature='';}
-  taskProgress.open=true;refreshHeader();if(frame)frame.openPanel('tasks');else taskProgress.scrollIntoView({block:'start',behavior:'smooth'});return true;
+  const id=academyId??overviewAcademy;
+  if(/^\d{2}$/.test(id)&&Number(id)>=1&&Number(id)<=40){overviewAcademy=id;academyPicker.value=id;if(targetId&&taskFilter?.select){taskFilter.select.value='all';}if(academyId&&taskFilter?.type){taskFilter.type.value='academy';taskFilter.type.dispatchEvent(new Event('change'));}taskSignature='';}
+  taskProgress.open=true;refreshHeader();if(frame)frame.openPanel('tasks');else taskProgress.scrollIntoView({block:'start',behavior:'smooth'});
+  if(targetId)requestAnimationFrame(()=>{const row=[...taskItems.querySelectorAll('[data-target-id]')].find(n=>n.dataset.targetId===targetId);if(row){const parent=row.closest('details');if(parent)parent.open=true;row.scrollIntoView({block:'center'});row.querySelector('button')?.focus({preventScroll:true});}});return true;
+ }
+ function pauseAction({clearTemp=false}={}){
+  const p=state()?.collections.studyPlan;
+  if(studyRunning&&p&&!p.activeBatchId&&p.status==='running'&&canInteract())void service.command('study-plan-pause',{id:p.id},d=>{if(d.collections.studyPlan?.id===p.id&&!d.collections.studyPlan.activeBatchId)pauseStudyPlan(d,p.id);}).catch(fail);
+  guideGeneration++;guideWalkKey=null;guideNotice=null;runtimeIntent=null;studyRunning=false;mapEngine?.cancelNavigation();
+  if(clearTemp)tempIntent=null;
+  refreshHeader();
+ }
+ function currentGuideActions(s=state()){return (s?.collections?.actions?.ordered??[]).flatMap(row=>row.kind==='task'?(taskDomain.guidance(s,row.id)?.actions??[]):[]);}
+ function renderActions(s,enabled){
+  const ordered=s.collections.actions?.ordered??[],selected=s.collections.actions?.selected,rows=ordered.map((row,index)=>({row,index,hint:row.kind==='task'?taskDomain.guidance(s,row.id):null})).filter(x=>x.row.kind==='study'||x.hint);
+  rows.sort((a,b)=>Number(b.row.kind===selected?.kind&&b.row.id===selected?.id)-Number(a.row.kind===selected?.kind&&a.row.id===selected?.id)||Number(b.hint?.actions.some(x=>x.kind==='report'))-Number(a.hint?.actions.some(x=>x.kind==='report'))||a.index-b.index);
+  const signature=JSON.stringify([rows.map(x=>[x.row,x.hint]),s.collections.studyPlan,tempIntent,selected,runtimeIntent,guideNotice,enabled,screen]);if(signature===actionSignature)return;actionSignature=signature;
+  const scroll=actionListHost.scrollTop;actionListHost.replaceChildren(actionStyle);
+  for(const {row,hint} of rows){const card=el('section','explore-action-row'),active=selected?.kind===row.kind&&selected?.id===row.id;card.dataset.active=String(active);card.dataset.actionId=row.id;card.dataset.actionKind=row.kind;
+   if(row.kind==='study'){const p=s.collections.studyPlan;if(!p)continue;card.append(el('strong','','研習行程 '+p.done+'／'+totalStudyPlan(p)),el('small','',studyRunning?'進行中':'等待繼續'));if(active&&guideNotice)card.append(el('small','',guideNotice));const b=button('繼續研習行程',()=>void continueStudy(p.id));b.disabled=!enabled;card.append(b);}
+   else{card.append(el('strong','',hint.title),el('small','',hint.accepted?(hint.progress.done+'／'+hint.progress.total+' 步驟'):'尚未承接'));
+    if(active&&guideNotice)card.append(el('small','',guideNotice));
+    for(const a of hint.actions){const detail=a.level==='clue'?a.clue:a.level==='range'?mapName(a.academy):mapName(a.mapId)+' · '+(a.npc?.name??a.point?.name??a.sceneLabel??'');const b=button(a.label+' · '+detail,()=>void navigateGuide(a));b.dataset.actionKey=a.actionKey;b.disabled=!enabled||Boolean(a.blockedReason)||a.level==='clue';card.append(b);if(a.blockedReason)card.append(el('small','',a.blockedReason));}
+   }
+   actionListHost.append(card);
+  }
+  if(tempIntent){const card=el('section','explore-action-row');const b=button('前往 '+tempIntent.label+' · '+(runtimeIntent?.kind==='temporary'?'前往中':'等待繼續'),()=>void continueTemporary()),x=button('×',()=>pauseAction({clearTemp:true}));x.setAttribute('aria-label','取消前往 '+tempIntent.label);b.disabled=!enabled;card.append(b,x);actionListHost.append(card);}
+  actionListHost.scrollTop=scroll;
  }
  async function trackTask(id){
-  if(!formalTasks||!canInteract()||dialogueOpen||saveOpen)return false;
-  const gen=++guideGeneration;mapEngine?.cancelNavigation();if(frame?.getState().panel)frame.closePanel({resume:false});guideNotice=null;const result=await run(()=>service.command('task-track',{taskId:id},d=>taskDomain.track(d,id)));
-  if(!result)return false;
-  if(id){lastCompletedTarget=null;taskProgress.open=false;refreshHeader();if(!frame)taskGuide?.root.scrollIntoView({block:'start',behavior:'smooth'});taskGuide?.root.focus({preventScroll:true});const hint=taskDomain.guidance(state());if(frame&&hint&&!hint.accepted&&hint.actions.length===1&&hint.actions[0].level==='exact'&&hint.actions[0].npc)void navigateGuide(hint.actions[0],gen);}
-  return true;
+  if(!id||!formalTasks||!canInteract()||dialogueOpen||saveOpen)return false;
+  const h=taskDomain.guidance(state(),id);if(!h)return false;
+  if(h.actions.length===1)return navigateGuide(h.actions[0]); // explicit single legal action
+  pauseAction({clearTemp:true});const out=await run(()=>service.command('task-track',{taskId:id},d=>{if(d.collections.studyPlan)pauseStudyPlan(d,d.collections.studyPlan.id);taskDomain.track(d,id);}));if(out&&frame){frame.closePanel({resume:false});frame.setTrackExpanded?.(true);}return Boolean(out);
  }
  function resolveCompletion(s,id){
   const all=taskDomain.overview(s),r=all.find(x=>x.target.id===id);
@@ -278,52 +263,80 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  }
  async function returnToMap(){
   if(!canInteract()||dialogueOpen||saveOpen||screen!=='scene')return false;
-  return Boolean(await run(async()=>{const result=await nav.exitScene();lastMapPose=null;return result},{success:'已回到地圖。'}));
+  const receipt=await run(async()=>{const result=await nav.exitScene();lastMapPose=null;return result},{success:'已回到地圖。'});return Boolean(receipt&&!currentLocation()?.sceneId&&!state()?.time.sleepNotice);
  }
- async function navigateGuide(a,generation=null){
-  if(!canInteract()||dialogueOpen||saveOpen||!formalTasks)return false;
-  const gen=generation??++guideGeneration;if(gen!==guideGeneration)return false;
-  const live=taskDomain.guidance(state())?.actions.find(q=>JSON.stringify(q)===JSON.stringify(a));
-  if(!live||live.level==='clue')return false;
-  if(frame?.getState().panel)frame.closePanel({resume:false});
-  const stillCurrent=()=>!disposed&&gen===guideGeneration&&Boolean(taskDomain.guidance(state())?.actions.some(q=>JSON.stringify(q)===JSON.stringify(live)));
-  if(screen==='scene'){if(!await returnToMap()||!stillCurrent())return false;if(!frame)return true;}
-  const dest=live.level==='range'?live.academy:live.mapId;
-  if(dest!==mapId()){
-   announceGuide('正在前往 '+mapName(dest)+'…');
-   if(!await requestTravel(dest,{preserveGuide:true})||!stillCurrent())return false;
-   revealGuide();if(!frame)return true;if(live.level==='range'){announceGuide('已抵達目的學院，請依線索尋找。');return true;}
-  }
-  if(live.level==='range'){announceGuide('已抵達目的學院，請依線索尋找。');return true;}
-  // Never substitute a coordinate for an unavailable NPC. Wait for this
-  // destination's real map and fixed NPC projection; superseding user input
-  // or disposal cancels the generation before a stale route can start.
+ async function waitForMap(dest,gen, npcId=null){
   const deadline=performance.now()+18000;
-  while(stillCurrent()&&performance.now()<deadline){
-   const m=mapEngine?.getStats();if(m?.ready&&m.mapId===dest&&(!live.npc||m.worldNpcs?.some(n=>n.id===live.npc.id))&&canInteract()&&!frame?.getState().panel&&screen==='map')break;
+  while(!disposed&&guideGeneration===gen&&performance.now()<deadline){
+   const m=mapEngine?.getStats();if(m?.ready&&m.mapId===dest&&(!npcId||m.worldNpcs?.some(n=>n.id===npcId))&&canInteract()&&screen==='map'&&!frame?.getState().panel)return true;
    await new Promise(r=>setTimeout(r,80));
+  }return false;
+ }
+ async function navigateGuide(a){
+  if(!canInteract()||dialogueOpen||saveOpen||!formalTasks||a.level==='clue'||a.blockedReason)return false;
+  const live=taskDomain.guidance(state(),a.taskId)?.actions.find(q=>q.actionKey===a.actionKey);if(!live)return false;
+  pauseAction({clearTemp:true});const gen=guideGeneration;
+  if(frame?.getState().panel)frame.closePanel({resume:false});frame?.setTrackExpanded?.(false);
+  const result=await run(()=>service.command('task-track',{taskId:a.taskId,actionKey:a.actionKey},d=>{if(d.collections.studyPlan)pauseStudyPlan(d,d.collections.studyPlan.id);taskDomain.track(d,a.taskId,a.actionKey)}));
+  const current=()=>!disposed&&guideGeneration===gen&&taskDomain.guidance(state(),a.taskId)?.actions.some(q=>q.actionKey===a.actionKey)&&!state()?.time.sleepNotice;
+  if(!result||!current())return false;
+  runtimeIntent={kind:'task',id:a.taskId,key:a.actionKey,mapId:live.mapId??live.academy,npcId:live.npc?.id,pointId:live.point?.id,doorId:live.doorId,sceneId:live.sceneId,gen};
+  if(screen==='scene'){if(currentLocation()?.sceneId===live.sceneId){pauseAction();return launchExactScene(live)}if(!await returnToMap()||!current())return false;}
+  const dest=live.level==='range'?live.academy:live.mapId;
+  if(dest!==mapId()&&(!await requestTravel(dest,{preserveGuide:true})||!current()))return false;
+  if(live.level==='range'){runtimeIntent=null;announceGuide('已抵達目的學院，請依線索尋找。');return true;}
+  if(!await waitForMap(dest,gen,live.npc?.id)||!current())return false;
+  const okay=live.npc?mapEngine.goNpc(live.npc.id):live.point?mapEngine.goWorldPoint(live.point):mapEngine.goDoor(live.doorId);
+  if(!okay)runtimeIntent=null;announceGuide(okay?'正在前往 '+(live.npc?.name??live.point?.name??live.sceneLabel)+'。':'暫時找不到路，請再試。');return okay;
+ }
+ function launchExactScene(live){const rows=taskDomain.locationActions(state());const a=rows.find(x=>taskActionKey(x)===live.actionKey);if(a)return launchActivity(a.type,activityContext(a));}
+ async function waitPresentation(gen=guideGeneration){
+  const deadline=performance.now()+18000;while(!disposed&&gen===guideGeneration&&performance.now()<deadline){if(['map','scene'].includes(screen)&&!frame?.getState().transition&&canInteract())return true;await new Promise(r=>setTimeout(r,60));}return false;
+ }
+ async function guideStudy(target){
+  if(!await waitPresentation()||!canInteract()||dialogueOpen||saveOpen)return false;
+  if(!frame||!studyPlanner)return false;
+  if(frame.getState().panel)frame.closePanel({resume:false});
+  studyPlanner.view?.dispose?.();studyPlanner.host.replaceChildren();
+  studyPlanner.view=mountStudyPlanner(studyPlanner.host,{getState:state,onDue:()=>service.checkpoint(),initialTarget:typeof target==='object'?target:null,onConfirm:async segments=>{const id=crypto.randomUUID();const out=await run(()=>service.command('study-plan-confirm',{id,segments},s=>confirmStudyPlan(s,{id,segments})));if(out&&state()?.collections.studyPlan?.id===id){frame.closePanel({resume:false});await continueStudy(id);}},onCancelPlan:async id=>{pauseAction();await run(()=>service.command('study-plan-cancel',{id},s=>cancelStudyPlan(s,id)));frame.closePanel();showStudySummary();},onResumePlan:async id=>{frame.closePanel({resume:false});await continueStudy(id);}});
+  studyPlanner.signature=JSON.stringify([state().quotas.study.points,state().abilities,state().skills,state().contest.q,state().contest.used,state().collections.studyPlan,state().collections.studySummary]);return frame.openPanel('study-plan');
+ }
+ async function continueStudy(id){
+  if(!canInteract()||state()?.collections.studyPlan?.id!==id)return false;
+  pauseAction({clearTemp:true});const gen=guideGeneration;
+  if(frame?.getState().panel)frame.closePanel({resume:false});frame?.setTrackExpanded?.(false);
+  const out=await run(()=>service.command('study-plan-resume',{id},s=>{resumeStudyPlan(s,id);s.collections.actions.selected={kind:'study',id};s.collections.trackedTask=null;}));
+  if(!out||gen!==guideGeneration||state()?.time.sleepNotice)return false;
+  studyRunning=true;return advanceStudy(gen);
+ }
+ async function advanceStudy(gen=guideGeneration){
+  const batch=nextStudyBatch(state());if(!studyRunning||!batch||gen!==guideGeneration||!canInteract())return false;
+  const stop=(message)=>{if(gen===guideGeneration){pauseAction();announceGuide(message);}return false;};
+  const quota=state().quotas.study;if(quota.points<batch.count)return stop('下一批需要 '+batch.count+' 點研習額度，目前 '+quota.points+' 點；下一點 '+formatQuotaRemaining(quota.remainingMs)+' 後恢復。');
+  const dest='academy-'+batch.academyId;
+  runtimeIntent={kind:'study',id:batch.planId,mapId:dest,sceneId:batch.sceneId,gen};
+  if(currentLocation()?.sceneId===batch.sceneId&&mapId()===dest){
+   if(screen!=='scene')renderState();
+   if(sceneSurface)await sceneSurface.ready;
+   if(!studyRunning||guideGeneration!==gen||!canInteract()||currentLocation()?.sceneId!==batch.sceneId)return false;
+   const id=crypto.randomUUID();activityRequest={type:'study',context:activityContext({freshPlanBatch:true})};const out=await run(()=>service.command('study-plan-batch',{planId:batch.planId},s=>startStudyPlanBatch(s,{planId:batch.planId,activityId:id,gender:s.settings.exploreGender??'male'})));if(state()?.activity?.id!==id){activityRequest=null;return stop('尚無法開始下一批研習，行程已保留。');}return Boolean(out&&state()?.activity?.id===id);
   }
-  if(!stillCurrent()||screen!=='map'||frame?.getState().panel||!canInteract())return false;
-  const mapStats=mapEngine?.getStats(),walkKey=live.npc?.id??live.point?.id??live.doorId;
-  if(!mapStats?.ready||mapStats.mapId!==dest){announceGuide('地圖或人物尚在載入，請稍後再前往。');return false;}
-  if(guideWalkKey===walkKey&&(mapStats.moving||mapStats.path.length)){announceGuide('正在前往目的地。');return true;}
-  const okay=live.npc?mapEngine?.goNpc(live.npc.id):live.point?mapEngine?.goWorldPoint(live.point):mapEngine?.goDoor(live.doorId);if(okay)guideWalkKey=walkKey;
-  announceGuide(okay?'正在步行前往 '+(live.npc?.name??live.point?.name??live.sceneLabel)+'。':'暫時找不到路，請稍後再試或自行靠近。');if(okay&&!frame)mapShell.scrollIntoView({block:'nearest',behavior:'smooth'});return Boolean(okay);
+  if(currentLocation()?.sceneId&&(!await returnToMap()||gen!==guideGeneration))return false;
+  if(mapId()!==dest&&(!await requestTravel(dest,{preserveGuide:true})||gen!==guideGeneration))return false;
+  if(!await waitForMap(dest,gen)||!studyRunning)return stop('未能抵達研習學院，行程已保留。');
+  const scene=nav.getScene({mapId:dest,sceneId:batch.sceneId});if(!scene)return stop('研習場景暫時無法進入，行程已保留。');
+  runtimeIntent.doorId=scene.doorId;return mapEngine.goDoor(scene.doorId)||stop('暫時找不到前往研習場景的路，行程已保留。');
  }
- async function guideStudy(academyId){
-  if(!canInteract()||dialogueOpen||saveOpen)return false;guideGeneration++;guideWalkKey=null;guideNotice=null;
-  if(screen==='scene'){const current=nav.getScene(currentLocation());if(current?.isStudyBackground){announce('已在專屬研習場景，請選擇「開始研習」。');sceneHost.scrollIntoView({block:'nearest'});return true;}return returnToMap();}
-  const dest=academyId?'academy-'+String(academyId).padStart(2,'0'):mapId();
-  if(dest==='radial'){announce('請選擇要前往研習的學院。');if(frame)frame.openPanel('world');selector.focus();transfer.scrollIntoView({block:'nearest'});return true;}
-  if(dest!==mapId()){await requestTravel(dest);announce('已抵達學院，點「前往研習」即可走到研習場景。');return true;}
-  const m=getWorldMap(dest),door=m.doors.find(d=>d.kind==='scene'&&nav.getScene({mapId:dest,sceneId:'bg-'+d.scenePath.split('/').at(-1).replace('.webp','')})?.isStudyBackground);
-  const ok=door&&mapEngine?.goDoor(door.id);announce(ok?'正在步行前往 '+door.label+'。':'研習入口尚未就緒，請稍後再試。');return Boolean(ok);
- }
- async function guideCompetition(){
-  if(!canInteract()||dialogueOpen||saveOpen)return false;guideGeneration++;guideWalkKey=null;guideNotice=null;
-  if(screen==='scene'){if(nav.getScene(currentLocation())?.doorId==='contest'){announce('已進入競賽館，請選擇「參加校內競賽」。');sceneHost.scrollIntoView({block:'nearest'});return true;}return returnToMap();}
-  if(mapId()!=='radial'){await requestTravel('radial');announce('已抵達主城，點「競賽館」即可前往。');return true;}
-  const ok=mapEngine?.goDoor('contest');announce(ok?'正在步行前往競賽館。':'競賽館入口尚未就緒，請稍後再試。');return Boolean(ok);
+ async function guideCompetition({direct=false}={}){if(direct&&nav.getScene(currentLocation())?.doorId==='contest')return launchActivity('contest',activityContext());return startTemporary({mapId:'radial',doorId:'contest',label:'競賽館',...(direct?{activityType:'contest'}:{})});}
+ async function startTemporary(target){pauseAction({clearTemp:true});tempIntent=target;refreshHeader();return continueTemporary();}
+ async function continueTemporary(){
+  if(!tempIntent||!canInteract())return false;
+  const target=tempIntent;pauseAction();const gen=guideGeneration;runtimeIntent={kind:'temporary',...target,gen};
+  if(frame?.getState().panel)frame.closePanel({resume:false});frame?.setTrackExpanded?.(false);
+  if(currentLocation()?.sceneId&&(!await returnToMap()||gen!==guideGeneration))return false;
+  if(target.mapId!==mapId()&&(!await requestTravel(target.mapId,{preserveGuide:true})||gen!==guideGeneration))return false;
+  if(!await waitForMap(target.mapId,gen))return false;
+  return target.npcId?mapEngine.goNpc(target.npcId):target.point?mapEngine.goWorldPoint(target.point):mapEngine.goDoor(target.doorId);
  }
  function onPose(pose){
   if(!nav||screen!=='map'||dialogueOpen||saveOpen||pending||!canInteract())return;
@@ -334,7 +347,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(!mapEngine){
    selector.value=key;
    mapEngine=createCityWorkshop({container:mapHost,repoBase,assetBase,releaseInfo,exploration:{location,sharedControls:Boolean(frame),gender:state()?.settings?.exploreGender,
-    suspended:!writable(),onPose,onManualNavigate:()=>{guideGeneration++;guideWalkKey=null;guideNotice=null;refreshHeader()},onWorldPoint:(point,pose)=>void requestWorldPoint(point,pose),onTravel:id=>void requestTravel(id),onDoor:(door,pose)=>void requestDoor(door,pose),onNpc:(npc,pose)=>void requestNpc(npc,pose)
+    suspended:!writable(),onPose,onManualNavigate:()=>{pauseAction()},onNamedNavigate:target=>{void startTemporary(target);return true;},onWorldPoint:(point,pose)=>void requestWorldPoint(point,pose),onTravel:id=>void requestTravel(id),onDoor:(door,pose)=>void requestDoor(door,pose),onNpc:(npc,pose)=>void requestNpc(npc,pose)
    }});
    if(frame)mapEngine.mountMapPanel(localMapPanel,()=>{if(frame.getState().panel==='map')frame.closePanel({resume:false})});
    lastMapPose=key;
@@ -350,7 +363,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  function renderEntrances(key){
   if(frame||entrancesFor===key)return;entrancesFor=key;entranceList.replaceChildren();
   for(const door of getWorldMap(key).doors){
-   const b=button(door.label,()=>{if(!canInteract()||saveOpen||dialogueOpen)return;guideGeneration++;guideWalkKey=null;guideNotice=null;if(!mapEngine.goDoor(door.id))announce('尚無法前往，請稍候地圖載入或重新選擇。');else announce('自動步行前往 '+door.label+'。')});
+   const b=button(door.label,()=>{if(!canInteract()||saveOpen||dialogueOpen)return;void startTemporary({mapId:key,doorId:door.id,label:door.label})});
    b.dataset.explorationEntrance=door.id;entranceList.append(b);
   }
  }
@@ -366,32 +379,39 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    if(!data.length){npcList.append(el('p','explore-muted',formalEntry?'附近暫無可互動人物。':location.mapId==='radial'?'附近暫無可互動人物。':'附近暫無可互動人物。'));return;}
    for(const npc of projected){
     const mark=frame?TASK_MARKERS[npc.marker]:null;const text=(mark?mark.glyph+' ':'')+npc.name+(mark?' ・'+mark.label:npc.marker==='available'?' ・可互動任務':' ・對話');
-    const b=button(text,()=>{if(!canInteract()||dialogueOpen||saveOpen)return;guideGeneration++;guideWalkKey=null;guideNotice=null;if(!mapEngine.goNpc(npc.id))announce('無法前往此人物旁，請稍候地圖載入或手動靠近。');else announce('正在前往 '+npc.name+'。')});
+    const b=button(text,()=>{if(!canInteract()||dialogueOpen||saveOpen)return;void startTemporary({mapId:npc.mapId,npcId:npc.id,label:npc.name})});
     b.dataset.explorationNpc=npc.id;npcList.append(b);
    }
   }catch(e){if(!disposed&&token===npcGeneration){npcKey='';npcList.replaceChildren(el('p','explore-muted','人物資料暫未載入。'));fail(e)}}
  }
  async function requestTravel(id,{preserveGuide=false}={}){
-  if(!preserveGuide){guideGeneration++;guideWalkKey=null;guideNotice=null;}
+  if(!preserveGuide)pauseAction({clearTemp:true});
   if(frame?.getState().panel)frame.closePanel({resume:false});
   if(!canInteract()||dialogueOpen||saveOpen||!id||id===mapId()||currentLocation()?.sceneId)return;
-  return Boolean(await run(async()=>{const out=await nav.travel(id);lastMapPose=null;npcKey='';return out},{success:preserveGuide&&frame?null:'已抵達 '+plainName(getWorldMap(id).label)+'。'}));
+  const receipt=await run(async()=>{const out=await nav.travel(id);lastMapPose=null;npcKey='';return out},{success:preserveGuide&&frame?null:'已抵達 '+plainName(getWorldMap(id).label)+'。'});return Boolean(receipt&&mapId()===id&&!currentLocation()?.sceneId&&!state()?.time.sleepNotice);
  }
  async function requestDoor(door,pose){
-  guideWalkKey=null;guideNotice=null;if(!canInteract()||dialogueOpen||saveOpen)return;
+  const intent=runtimeIntent;if(intent?.doorId===door.id&&intent.mapId===pose.mapId&&intent.gen===guideGeneration&&intent.kind==='temporary'){tempIntent=null;runtimeIntent=null;}guideWalkKey=null;guideNotice=null;if(!canInteract()||dialogueOpen||saveOpen)return;
   if(getWorldMap(mapId()).kind==='academy'&&door.kind==='exit'){
    if(frame)frame.openPanel('world');else transferLabel.scrollIntoView({block:'nearest'});selector.focus();announce('已抵達學院對外入口，選擇下一個探索地點。');return;
   }
   await run(()=>nav.enterScene(door.id,pose),{success:'已進入 '+door.label+'。'});
+  if(intent?.kind==='temporary'&&intent.activityType&&intent.gen===guideGeneration&&intent.mapId===pose.mapId&&intent.doorId===door.id&&nav.getScene(currentLocation())?.doorId===door.id&&await waitPresentation(intent.gen))return launchActivity(intent.activityType,activityContext());
+  if(intent&&intent.gen===guideGeneration&&intent.doorId===door.id&&currentLocation()?.sceneId===intent.sceneId&&!state()?.time.sleepNotice){if(intent.kind==='study')await advanceStudy(intent.gen);else if(intent.kind==='task'){const live=taskDomain.guidance(state(),intent.id)?.actions.find(a=>a.actionKey===intent.key);runtimeIntent=null;if(live)launchExactScene(live);}}
  }
  async function requestWorldPoint(point,pose){
   if(!formalTasks||!canInteract()||dialogueOpen||saveOpen||screen!=='map')return;guideNotice=null;
-  await run(async()=>{nav.savePose(pose);await service.flushLocation();const rows=taskDomain.locationActions(state());if(!rows.length)return;openDialogue({npc:{name:point.name},dialogue:point.description??'你已抵達指定地點。',actions:rows});});
+  await run(async()=>{nav.savePose(pose);await service.flushLocation();const rows=taskDomain.locationActions(state());const intent=runtimeIntent;if(intent?.kind==='temporary'&&intent.gen===guideGeneration&&intent.point?.id===point.id&&intent.mapId===pose.mapId){tempIntent=null;runtimeIntent=null;}if(!rows.length)return;if(intent?.kind==='task'&&intent.gen===guideGeneration&&intent.pointId===point.id&&intent.mapId===pose.mapId){const a=rows.find(x=>taskActionKey(x)===intent.key);runtimeIntent=null;if(a){activityRequest={type:a.type,context:activityContext(a)};return;}}openDialogue({npc:{name:point.name},dialogue:point.description??'你已抵達指定地點。',actions:rows});});
  }
  async function requestNpc(npc,pose){
   guideWalkKey=null;if(!canInteract()||dialogueOpen||saveOpen)return;
   await run(async()=>{
-   const result=await nav.interactNpc(npc.id,pose);if(!result)return;guideNotice=null;
+   const intent=runtimeIntent;const result=await nav.interactNpc(npc.id,pose);if(!result)return;guideNotice=null;
+   if(intent?.gen===guideGeneration&&intent.mapId===pose.mapId&&intent.npcId===npc.id){
+    runtimeIntent=null;
+    if(intent.kind==='temporary')tempIntent=null;
+    else if(intent.kind==='task'){const a=result.actions.find(x=>taskActionKey(x)===intent.key);if(a){if(a.type==='task-accept'){openTaskOpening(a,result);return;}if(['task-item','task-report'].includes(a.type)){openDialogue({...result,actions:[a]});return;}activityRequest={type:a.type,context:activityContext(a,result.dialogue,npc)};return;}}
+   }
    if(result.mode==='direct'&&result.actions?.length===1&&!['task-accept','task-item','task-report'].includes(result.actions[0].type)){
     const a=result.actions[0];activityRequest={type:a.type,context:activityContext(a,result.dialogue,npc)};return;
    }
@@ -434,10 +454,10 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(screen==='scene'&&displayedScene===s.id&&sceneSurface)return;
   screenShow('scene');setMapSuspended(true);npcKey='';displayedScene=s.id;dismissScene();sceneHost.hidden=false;sceneHost.dataset.explorationSceneView=s.id;
   const head=el('header','explore-scene-head'),title=el('div');title.append(el('p','explore-kicker',s.kind==='academy-scene'?plainName(getWorldMap(s.mapId).label):'萬道廣場'),el('h3','',s.label));
-  const ret=button('返回原探索位置',()=>frame?void frame.back():void run(async()=>{const out=await nav.exitScene();lastMapPose=null;return out},{success:'已回到進入場景前的位置及方向。'}));
+  const ret=button('返回',()=>frame?void frame.back():void run(async()=>{const out=await nav.exitScene();lastMapPose=null;return out},{success:'已回到進入場景前的位置及方向。'}));
   ret.dataset.explorationReturn='true';head.append(title,ret);sceneHost.append(head);
   sceneSurface=createSceneSurface({host:sceneHost,descriptor:s,repoBase,assetBase,indexes,signal:abort.signal,onError:()=>{}});
-  if(frame){const job=frame.beginTransition('scene');sceneJob=job;void sceneSurface.ready.then(()=>{if(!disposed&&job.isCurrent()){job.commit();sceneJob=null}});}
+  if(frame){const job=frame.beginTransition('scene',{fast:studyRunning});sceneJob=job;void sceneSurface.ready.then(()=>{if(!disposed&&job.isCurrent()){job.commit();sceneJob=null;showStudySummary()}});}
   const actions=el('div','explore-scene-actions');sceneActionList=el('div','explore-route-list');sceneHost.append(actions);actions.append(sceneActionList);directSignature='';
   const offer=(type,label,ctx={})=>{const b=button(label,()=>void launchActivity(type,activityContext(ctx)),'explore-btn explore-primary');b.dataset.explorationAction=type;actions.append(b)};
   if(s.isStudyBackground){actions.append(el('p','explore-muted','研習可提升本院對應的能力。'));offer('study','開始研習');}
@@ -457,15 +477,36 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(epoch===activityEpoch){activityHost.replaceChildren();activityHost.hidden=true;}
  }
  let activityEpoch=0,activityLoadError=false;
+ async function exitActivity(){
+  ++activityEpoch;activityRequest=null;await destroyActivity();lastMapPose=null;screen='';scheduleRender(true);
+  await waitPresentation();
+  if(studyRunning&&state()?.collections.studyPlan&&!state()?.activity&&writable())void advanceStudy();
+  else if(state()?.collections.studySummary){studyRunning=false;runtimeIntent=null;showStudySummary();}
+
+ }
+ function showStudySummary(){
+  const summary=state()?.collections.studySummary;if(!summary||!frame||!canInteract()||frame.getState().panel||frame.getState().transition)return;
+  rewardPanel.replaceChildren(el('h3','',summary.status==='completed'?'研習行程完成':'研習行程已取消'),el('p','','已完成 '+summary.done+'／'+summary.total+' 次 · 大成功 '+summary.greatCount+' 次'));
+  const gains=Object.entries(summary.gains).filter(([,v])=>v>0);for(const [k,v] of gains)rewardPanel.append(el('p','',k+' +'+v));
+  if(summary.newTargets?.length){rewardPanel.append(el('h4','','新開放目標'));for(const id of summary.newTargets){let name;if(id.startsWith('contest-')){const contest=OFFICIAL_CONTESTS.find(c=>String(c.id)===id.slice(8));name=contest?.name??contest?.title;}else{try{const target=getAcquisitionTarget(id);name=target.name+' '+['','I','II','III','IV'][target.stage]+'階';}catch{}}if(name)rewardPanel.append(el('p','',name));}}
+  rewardPanel.append(button('繼續探索',async()=>{await run(()=>service.command('study-summary-close',{id:summary.id},s=>acknowledgeStudySummary(s,summary.id)));frame.closePanel();}));
+  frame.openPanel('reward');
+ }
  function openActivity(type,context){
   if(activityView||activityMounting)return;
-  screenShow('activity');setMapSuspended(true,{music:true});dismissScene();activityMounting=true;const epoch=++activityEpoch;transitionJob=frame?.beginTransition('activity')??null;const job=transitionJob;
+  screenShow('activity');setMapSuspended(true,{music:true});dismissScene();activityMounting=true;const epoch=++activityEpoch;const priorRewards=new Set(pendingRewards);transitionJob=frame?.beginTransition('activity',{fast:studyRunning})??null;const job=transitionJob;
   activityHost.replaceChildren(...(frame?[]:[el('p','explore-muted','載入 '+(activityNames[type]??'代表性活動')+'…')]));
   void Promise.resolve(mountActivityView({container:activityHost,service,controller,repoBase,assetBase,releaseInfo,activityType:activityViewType(type),context,sharedControls:Boolean(frame),formalScope:formalEntry,signal:job?.signal,
+   actionKey:runtimeIntent?.key,
+   getResults:()=>({awards:[...new Set(pendingRewards.filter(id=>!priorRewards.has(id)))].map(id=>resolveCompletion(state(),id)).filter(Boolean),nextActions:context.taskId?(taskDomain.guidance(state(),context.taskId)?.actions??[]).map(a=>({...a,key:a.actionKey})):[]}),
+   consumeAwards:ids=>{pendingRewards=pendingRewards.filter(id=>!ids.includes(id));},
+   onNextAction:async key=>{const a=(taskDomain.guidance(state(),context.taskId)?.actions??[]).find(x=>x.actionKey===key);if(!a)return;await exitActivity();await navigateGuide(a);},
+   onNextTarget:async taskId=>{await exitActivity();return trackTask(taskId);},
+   onPlanStudy:async target=>{await exitActivity();guideStudy(target);},
    onChange:refreshHeader,onExit:async()=>{
     if(disposed||epoch!==activityEpoch)return;
     if(state()?.activity){announce('活動尚未結束，請依該活動規則完成或返回。');return;}
-    ++activityEpoch;activityRequest=null;await destroyActivity();lastMapPose=null;screen='';scheduleRender(true);
+    await exitActivity();
    }
   })).then(async view=>{
    if(disposed||epoch!==activityEpoch||job&&!job.isCurrent()){void view?.dispose?.();return}
@@ -517,12 +558,12 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    const req=activityRequest??{type:state().activity.type,context:activityContext({...state().activity.payload})};
    openActivity(req.type,req.context);return;
   }
-  if(l.sceneId){renderScene(l);refreshHeader();maybeShowRewards();return;}
+  if(l.sceneId){renderScene(l);refreshHeader();maybeShowRewards();if(state()?.collections.studySummary)showStudySummary();return;}
   if(screen!=='map'){
    const returning=hasPresentedScreen;displayedScene='';dismissScene();lastMapPose=null;npcKey='';screenShow('map');
    if(returning&&!frame)requestAnimationFrame(()=>{if(disposed||screen!=='map')return;const active=taskGuide?.root&&!taskGuide.root.hidden?taskGuide.root:mapShell;active.scrollIntoView({block:'nearest',behavior:'smooth'});});
   }
-  ensureMap(l);refreshHeader();maybeShowRewards();
+  ensureMap(l);refreshHeader();maybeShowRewards();if(state()?.collections.studySummary)showStudySummary();
  }
  function toggleSave(value){
   if(ordinaryTest)return;
@@ -559,6 +600,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   nav=createWorldNavigation(service,{fixtureNpcs:!formalTasks,taskDomain,repoBase,signal:abort.signal});
   controller=createExplorationActivities({service,taskDomain});
   for(const d of nav.travelDestinations()){const o=el("option","",d.label);o.value=d.mapId;selector.append(o)}
+  if(frame){worldSelector=createWorldSelector({maps:nav.travelDestinations().map(d=>({id:d.mapId,name:d.label})),onSelect:id=>void requestTravel(id)});transfer.replaceChildren(worldSelector.root);}
   try{await service.open()}catch(e){
    recoveryError=e;try{const st=await repo.status();if(!st.currentOK){
     showNotice(saveLabel+'需要復原','本機存檔完整性檢查未通過。請復原有效備份或匯入舊有存檔，系統不會自動清除進度。',[]);
@@ -573,15 +615,16 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(!isCurrent()||abort.signal.aborted){disposed=true;abort.abort();await service.dispose();await session?.dispose?.();frame?.dispose();root.remove();return {canLeave:()=>true,dispose(){},getStats:()=>({ready:false})};}
   if(!recoveryError){
    snapshot=service.getSnapshot();if(formalTasks){validateProgressionState(snapshot.state);taskDomain.validate(snapshot.state);}initialized=true;
-   if(formalTasks)progressionPanel=(frame?mountImmersiveRolePanel:mountProgressionPanel)({container:progressionHost,service,onStudy:guideStudy,onCompetition:guideCompetition,onTasks:showTaskOverview});
+   if(formalTasks)progressionPanel=(frame?mountImmersiveRolePanel:mountProgressionPanel)({container:progressionHost,service,onStudy:guideStudy,onCompetition:()=>guideCompetition({direct:true}),onTasks:showTaskOverview,taskOverview:s=>taskDomain.overview(s)});
    announce(formalEntry?(session?.firstVisit?'歡迎來到萬道學園。可從選單前往世界地圖，或查看角色、任務與操作說明。':''):formalTasks?(snapshot.state.collections.trackedTask?'已恢復試玩進度，請依目前追蹤指引繼續。':Object.keys(snapshot.state.tasks??{}).length===0?(frame?'點「任務」查看目標，或由「選單」前往研習。':'初次試玩：點「任務總覽」，在數學學院追蹤「失準的觀測紀錄」；也可先前往研習。'):'已恢復試玩進度，可透過任務總覽選擇下一步。'):'可從任何學院地圖免費前往其他學院或主城。');renderState();
   }
  }catch(e){recoveryError=e;fail(e);showNotice(formalEntry?'無法開啟遊戲':'無法開啟探索試玩',formalEntry?'目前無法讀取本機正式存檔。請重新載入後重試，不會自動清除既有進度。':'目前無法讀取本機隔離存檔。請重新載入後重試，不會自動清除既有進度。',[]);}
+ const onRouteVisibility=()=>{if(document.hidden&&screen==='map')pauseAction();};document.addEventListener('visibilitychange',onRouteVisibility);
  const handle={
   canLeave(){return !pending&&!activityMounting&&activityView?.canLeave?.()!==false&&!state()?.activity&&!state()?.time?.sleepNotice},
   onLeaveBlocked(){announce('請依當前活動規則完成、關閉或確認後才能離開探索。')},
   getStats(){return {frame:frame?.getState()??null,pausedNavigation:mapEngine?.getPausedNavigation?.()??null,ready:initialized&&!recoveryError&&(screen!=='map'||Boolean(mapEngine?.getStats()?.ready)),screen,location:state()?.location??null,writer:writable(),activity:state()?.activity?.type??null,scene:sceneSurface?.getStats()??null,activityView:activityView?.getStats?.()??null,map:mapEngine?.getStats()??null,npcCount:npcs.length,saveIsolated:repo?.scope!=='formal',pending}},
-  async dispose(){if(disposed)return;guideGeneration++;activityEpoch++;if(mapEngine&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;session?.signal?.removeEventListener('abort',abortSession);abort.abort();npcGeneration++;formalSaveView?.dispose();dismissScene();await destroyActivity();progressionPanel?.dispose();controller?.dispose();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}await session?.dispose?.();frame?.dispose();root.remove()}
+  async dispose(){if(disposed)return;document.removeEventListener('visibilitychange',onRouteVisibility);guideGeneration++;activityEpoch++;if(mapEngine&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;session?.signal?.removeEventListener('abort',abortSession);abort.abort();npcGeneration++;formalSaveView?.dispose();dismissScene();await destroyActivity();studyPlanner?.view?.dispose?.();progressionPanel?.dispose();controller?.dispose();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}await session?.dispose?.();frame?.dispose();root.remove()}
  };
  if(session?.onReady&&!disposed)await session.onReady({frame,service,repository:repo,controller,taskDomain,handle});
  if(initialized&&!disposed&&!state()?.activity&&!state()?.time.sleepNotice){

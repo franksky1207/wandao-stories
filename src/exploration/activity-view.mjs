@@ -1,6 +1,6 @@
 /* Exploration-only presentation. All outcomes and persistent mutations belong to the shared controller. */
 import {createStudyWorkshop} from '../study/workshop.mjs';
-import {OFFICIAL_CONTESTS,PLACE_LABELS} from '../contest/authority.mjs';
+import {OFFICIAL_CONTESTS,PLACE_LABELS,MATERIALS} from '../contest/authority.mjs';
 import {contestEligibility} from '../contest/live-authority.mjs';
 import {normalizeContestIndex,makeAppearance,CUES} from '../contest/presentation.mjs';
 import {ContestScene} from '../contest/scene.mjs';
@@ -16,8 +16,8 @@ import {createPresentationBridge} from '../battle/runtime/presentation-bridge.mj
 import {FIXTURE_TASKS} from './fixtures.mjs';
 import {CDV_TASKS} from '../tasks/sample.mjs';
 import {mountLevel} from '../story/level-adapter.mjs';
-import {createQuotaMeter} from '../immersive/quota.mjs';
-import {getAcquisitionTarget,canEnterOwnedBattle} from '../progression/acquisition.mjs';
+import {createQuotaMeter,createQuotaBlockReason} from '../immersive/quota.mjs';
+import {getAcquisitionTarget,canEnterOwnedBattle,readAcquisitionStatus} from '../progression/acquisition.mjs';
 import {getWorldMap} from './world.mjs';
 import {createChronicleReader} from '../main-city/chronicle-reader.mjs';
 import {playerMessage} from '../immersive/player-copy.mjs';
@@ -26,7 +26,12 @@ const mk=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const styleURL=new URL('../immersive/activity.css',import.meta.url).href;
 const names={'task-quiz':'問答','task-challenge':'挑戰','task-narrative':'劇情',study:'學院研習',contest:'校內競賽','task-battle':'任務戰鬥','off-campus':'校外戰鬥'};
 const fmt=x=>Number.isFinite(x)?Number(x.toFixed(2)).toLocaleString('zh-TW'):'—';
-export async function mountActivityView({container,service,controller,onExit=()=>{},onChange=()=>{},repoBase,assetBase,activityType,context={},sharedControls=false,formalScope=false,signal}){
+export function offCampusOffer(s,{requireOwned=false}={}){
+ const remaining=10-s.battle.successesToday,stage=s.battle.cleared+1;
+ const reason=requireOwned&&!canEnterOwnedBattle(s)?'先習得任一具有傷害能力的主動技能，才能挑戰。':stage>200?'已完成全部200關。':remaining<=0?'今日已突破10關，05:00重置後開放下一關。':null;
+ return {available:!reason,stage,remaining,text:reason??'下一關：'+stage+'・今日剩餘 '+remaining+' 關'};
+}
+export async function mountActivityView({container,service,controller,onExit=()=>{},onChange=()=>{},repoBase,assetBase,activityType,context={},sharedControls=false,formalScope=false,signal,actionKey,getResults=()=>({}),consumeAwards=()=>{},onNextAction,onNextTarget,onPlanStudy}){
  if(signal?.aborted)throw new DOMException('已取消活動載入','AbortError');
  if(sharedControls&&!document.querySelector('link[data-p3-style]')){const style=mk('link');style.rel='stylesheet';style.href=styleURL;style.dataset.p3Style='';document.head.append(style);}
  const snap=()=>service.getSnapshot()?.state;
@@ -45,7 +50,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
  if(type==='study'){
   const saved=initial?.activity?.payload;
   const state=()=>{const s=snap(),a=s?.activity;const q=s?.quotas?.study,p=a?.type==='study'?a.payload:null;return {quota:q?.points??0,nextAt:q?.points<100?(s.time?.wallMs??Date.now())+q.remainingMs:null,values:s?.abilities??{},authorityState:s,pending:p?{id:a.id,academy:p.academyId,gender:p.gender,axes:p.axes,results:p.results}:null};};
-  child=await createStudyWorkshop({container,repoBase,assetBase,isCurrent:()=>!disposed,integration:{state,sharedControls,formalScope,academy:saved?.academyId??ctx.academyId,gender:saved?.gender??ctx.gender,begin:s=>controller.start('study',{academyId:s.academy,gender:s.gender,count:s.count}),settle:id=>controller.finishLocked(id),exit}});
+  child=await createStudyWorkshop({container,repoBase,assetBase,isCurrent:()=>!disposed,integration:{state,sharedControls,formalScope,autoPlay:!!ctx.freshPlanBatch,autoReturn:saved?.studyPlanId?exit:undefined,academy:saved?.academyId??ctx.academyId,gender:saved?.gender??ctx.gender,begin:s=>controller.start('study',{academyId:s.academy,gender:s.gender,count:s.count}),settle:id=>controller.finishLocked(id),exit}});
   const disposeStudy=()=>{if(disposed&&child==null)return;disposed=true;abort.abort();signal?.removeEventListener('abort',externalAbort);const old=child;child=null;return old?.dispose();};retire=disposeStudy;if(disposed||signal?.aborted){await disposeStudy();throw new DOMException('已取消活動載入','AbortError');}
   return {ready:child.ready,applyAudio:()=>child.applyAudio?.(),canLeave:()=>child.canLeave?.()!==false,getStats:()=>child?.getStats(),projectState:s=>child?.projectState?.(s),dispose:disposeStudy};
  }
@@ -59,10 +64,12 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const b=mk('button',primary?'primary-button':'secondary-button',label);b.type='button';
   b.addEventListener('click',()=>{if(disposed||busy)return;void run(fn);});target.append(b);return b;
  }
- async function run(fn){if(disposed||busy)return;busy=true;announce('');try{await fn();}catch(e){const detail=e?.message??String(e);announce(/contest unavailable or no locked outcome/.test(detail)?'今日此項競賽已參加，請選其他競賽或等待明日開放。':playerMessage(e));}finally{busy=false;if(!disposed){quotaMeter?.project(snap());refreshEntry?.();}}}
+ async function run(fn){if(disposed||busy)return;busy=true;announce('');try{await fn();}catch(e){const detail=e?.message??String(e);announce(/contest ability requirements not met/.test(detail)?'指定能力未達參賽門檻。':/contest unavailable or no locked outcome/.test(detail)?'今日此項競賽已參加，可選其他競賽，或等05:00重置。':playerMessage(e));}finally{busy=false;if(!disposed){quotaMeter?.project(snap());refreshEntry?.();}}}
  const back=()=>button('返回探索',exit,foot,false);
  if(type==='chronicle'){let reader=null;if(formalScope)area.append(mk('p','','尚無可回顧的篇章。'));else reader=createChronicleReader({container:area,assetURL:asset});back();const dispose=()=>{if(disposed)return;disposed=true;signal?.removeEventListener('abort',externalAbort);abort.abort();reader?.dispose();root.remove();};retire=dispose;return {canLeave:()=>true,getStats:()=>({type,reader:reader?.getStats()}),dispose};}
- function reset(){root.dataset.phase='active';refreshEntry=null;area.replaceChildren();foot.replaceChildren();announce('');}
+ let quotaBlock=null;
+ function attachQuotaBlock(){quotaBlock?.dispose();quotaBlock=createQuotaBlockReason({kind:'story',onDue:()=>void service.checkpoint?.().catch(()=>{})});area.append(quotaBlock.root);quotaBlock.project(snap());}
+ function reset(){quotaBlock?.dispose();quotaBlock=null;root.dataset.phase='active';refreshEntry=null;area.replaceChildren();foot.replaceChildren();announce('');}
  function start(params=ctx){return controller.start(type,params);}
  async function cancel(){await controller.interrupt();exit();}
  function result(v){return v?.lastResult??localResult;}
@@ -91,19 +98,43 @@ export async function mountActivityView({container,service,controller,onExit=()=
   reset();root.dataset.phase='result';const r=result(v);const success=r?.success??r?.result?.success;
   const title=success===true?'完成！':success===false?'本次未通過':'本次活動已中止';
   area.append(mk('h3','',title));
+  if(ctx.label&&type.startsWith('task-'))area.append(mk('p','exploration-result-detail',(ctx.taskLabel?ctx.taskLabel+'・':'')+ctx.label));
   const battle=v?.battleBatch?.snapshot;
   if(battle){const detail=mk('p','exploration-result-detail');if(type==='task-battle')currentBattleDetail(detail,battle,r?.activity?.payload);else detail.textContent=`戰鬥時間 ${fmt(battle.time)} 秒・擊倒 ${battle.counts?.killed??0} 名敵人・剩餘 HP ${fmt(battle.playerHp)}`;area.append(detail);}
-  if(r?.acquired?.length||r?.applied?.acquired?.length){const grants=r.acquired??r.applied.acquired;area.append(mk('p','exploration-result-detail','已取得能力：'+grants.map(g=>{let name=g.abilityId;try{name=getAcquisitionTarget(g.targetId).name}catch{}return name+' '+['','I','II','III','IV'][g.stage]+(g.kind==='fragment'?'碎片':'階')}).join('、')));}
+  const resultInfo=getResults({actionKey,context:ctx,result:r})??{};
+  const awardEntries=resultInfo.awards??[];
+  const grants=new Map();
+  for(const g of [...(r?.acquired??r?.applied?.acquired??[]),...awardEntries.map(x=>({targetId:x.target?.id??x.targetId}))]){
+   if(!g.targetId)continue;try{grants.set(g.targetId,getAcquisitionTarget(g.targetId))}catch{}
+  }
+  for(const [id,t] of grants){
+   const reward=mk('section','s12-result-award');reward.append(mk('strong','','已取得 '+t.name+' '+['','I','II','III','IV'][t.stage]+(t.kind==='fragment'?'碎片':'階')),mk('p','',t.description));
+   const next=t.stage<4?readAcquisitionStatus(snap(),t.abilityId+'-'+(t.stage+1)):null;
+   const actualNext=awardEntries.find(x=>x.target?.id===id)?.next;
+   if(next)reward.append(mk('p','',next.missing.length?'下一階需求：'+next.requirements.map(q=>q.label+' '+q.actual+'／'+q.required).join('、'):'下一階能力條件已達成，可查看任務總覽。'));
+   if(actualNext?.status==='available'&&actualNext?.contentConnected&&actualNext.taskId&&onNextTarget)button('追蹤下一階',()=>onNextTarget(actualNext.taskId),reward);
+   area.append(reward);
+  }
+  if(grants.size)consumeAwards([...grants.keys()]);
   if(r?.correct!=null||r?.result?.correct!=null){const q=r.result??r;area.append(mk('p','',`答對 ${q.correct}／${q.total??10} 題`));}
   if(v?.kind==='offcampus'||type==='offcampus'||type==='off-campus'){
    area.append(mk('p','',success?'本關成果已結算。':'本次挑戰未扣除校外突破次數。'));
-   if(success&&snap()?.battle?.successesToday<10&&snap()?.battle?.cleared<200)button('挑戰下一關',()=>startAndDraw());
-  }else area.append(mk('p','',success?'本次成果已保存。':'本次失敗不扣額度，可重新挑戰。'));
-  if(type.startsWith('task-')&&ctx.taskId&&ctx.taskLabel){
-   const points=Object.values(snap()?.tasks?.[ctx.taskId]?.points??{}),done=points.filter(p=>p.status==='completed').length;
-   area.append(mk('p','exploration-result-detail',ctx.taskLabel+'：'+done+'／'+points.length+(points.length&&done===points.length?'・所有支點已完成':'・返回探索後可繼續其他支點')));
+   const next=button(success?'挑戰下一關':'重新挑戰',()=>startAndDraw());
+   const remaining=mk('p','exploration-activity-note');area.append(remaining);
+   refreshEntry=()=>{const offer=offCampusOffer(snap());next.hidden=!offer.available;remaining.textContent=offer.text;};refreshEntry();
+  }else{
+   area.append(mk('p','',success?'本次成果已保存。':'本次失敗不扣額度，可重新挑戰。'));
+   if(type.startsWith('task-')&&ctx.taskId&&ctx.taskLabel){
+    const points=Object.values(snap()?.tasks?.[ctx.taskId]?.points??{}),done=points.filter(p=>p.status==='completed').length;
+    area.append(mk('p','exploration-result-detail',ctx.taskLabel+'：'+done+'／'+points.length+(points.length&&done===points.length?'・所有支點已完成':'・可繼續其他支點')));
+    if(success&&onNextAction)for(const next of resultInfo.nextActions??[]){
+     const label=next.label??next.title??'下一目標';
+     if(next.blockedReason||next.level==='clue'){area.append(mk('p','','下一目標：'+label+'・'+(next.blockedReason??next.clue??'請依線索探索')));continue;}
+     button('前往：'+label,()=>onNextAction(next.key??next.actionKey??next));
+    }
+   }
+   if(success!==true){const retry=button('重新挑戰',()=>startAndDraw());if(type.startsWith('task-')){attachQuotaBlock();refreshEntry=()=>{retry.disabled=snap().quotas.story.points===0};refreshEntry()}}
   }
-  if(success!==true)button('重新挑戰',()=>startAndDraw());
   back();
  }
  let qKey='',qTimer=null,qSeconds=null;
@@ -153,7 +184,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
    reset();storyHost=mk('div','exploration-story');area.append(storyHost);
    catalog=await loadStoryCatalog({repoBase,assetBase,signal:abort.signal});
    if(disposed)return;
-   const nextView=await createStorySceneView({container:storyHost,repoBase,assetBase,catalog,signal:abort.signal,onAdvance:()=>run(async()=>{const current=controller.getView()?.presentation;if(!current)return;await controller.narrativeNext(current.index);await renderNarrative(controller.getView());}),onError:e=>announce(playerMessage(e))});
+   const nextView=await createStorySceneView({container:storyHost,repoBase,assetBase,catalog,formal:sharedControls,signal:abort.signal,onAdvance:()=>run(async()=>{const current=controller.getView()?.presentation;if(!current)return;await controller.narrativeNext(current.index);await renderNarrative(controller.getView());}),onError:e=>announce(playerMessage(e))});
    if(disposed){nextView.dispose();return;}storyView=nextView;
    button('暫時離開',cancel,foot,false);
   }
@@ -218,7 +249,10 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const gains=Object.entries(r.rewards??{}).filter(([,n])=>n>0);
   if(gains.length){const rewards=mk('div','exploration-contest-rewards');for(const [key,n] of gains){const item=mk('div','exploration-contest-reward');item.append(mk('span','',key==='gold'?'金錢':key),mk('strong','','+'+fmt(n)));rewards.append(item);}summary.append(rewards);}
   else summary.append(mk('p','','本次沒有競賽獎勵。'));
-  button('返回探索',exit,summary,false);area.insertBefore(summary,stage);
+  button('確認結果',async()=>{
+   contestScene?.dispose();contestScene=null;await contestPrefsUnsub?.();contestPrefsUnsub=null;contestAudio=null;
+   entry();
+  },summary);area.insertBefore(summary,stage);
   if(sharedControls){area.scrollTop=0;}else summary.scrollIntoView({block:'start',behavior:'smooth'});
  }
  let battleRenderer=null,battleBridge=null,battleAudio=null,battleCleanup=null;
@@ -280,21 +314,40 @@ export async function mountActivityView({container,service,controller,onExit=()=
    const d=mk('div','exploration-opening');d.append(mk('strong','',ctx.taskLabel),mk('p','',`已承接・已完成 ${completed}／${progress.length} 個支點`));area.append(d);
   }else if(ctx.dialogue){const d=mk('div','exploration-opening');if(ctx.npcName)d.append(mk('strong','',ctx.npcName));d.append(mk('p','',ctx.dialogue));area.append(d);}
   if(type==='contest'){
-   const select=mk('select','exploration-contest-select');select.setAttribute('aria-label','選擇競賽');
-   OFFICIAL_CONTESTS.forEach(e=>{const o=mk('option','',e.name);o.value=String(e.id);select.append(o);});
-   if(ctx.contestId!=null)select.value=String(ctx.contestId);
-   const eligibility=mk('p','exploration-activity-note');eligibility.setAttribute('aria-live','polite');
-   const describe=()=>{const state=snap();if(!state)return;const q=contestEligibility(state,select.value);
-    const event=OFFICIAL_CONTESTS.find(e=>String(e.id)===select.value);
-    const axes=event.axes.map((axis,i)=>axis+' '+fmt(q.stats[i])).join('・');
-    eligibility.textContent=(q.used?'今日已參賽':q.qualified?'符合海選門檻':'目前未達海選門檻')+'｜共同門檻 '+fmt(q.threshold)+'｜'+axes;
+   let selected=ctx.contestId==null?String(OFFICIAL_CONTESTS.find(e=>{const q=contestEligibility(snap(),e.id);return q.qualified&&!q.used;})?.id??OFFICIAL_CONTESTS[0].id):String(ctx.contestId),signature='';
+   const groups=mk('div','s12-contest-groups'),detail=mk('section','s12-contest-detail');
+   const participate=button('參加競賽',()=>startAndDraw({...params,contestId:selected}));
+   participate.hidden=true;
+   const plan=button('規劃研習',()=>onPlanStudy?.({kind:'contest',id:selected}),detail,false);
+   const describe=()=>{
+    detail.replaceChildren();participate.hidden=true;
+    const state=snap();if(!state||selected==null)return;
+    const event=OFFICIAL_CONTESTS.find(e=>String(e.id)===selected),q=contestEligibility(state,selected);
+    detail.append(mk('h3','',event.name),mk('p','',q.used?'今日已參賽':q.qualified?'符合參賽條件':'能力未達參賽條件'),mk('p','','四項能力各需 '+fmt(q.threshold)));
+    const axes=mk('div','s12-contest-axes');
+    event.axes.forEach((axis,i)=>{const n=mk('p','',axis+' '+fmt(q.stats[i])+'／'+fmt(q.threshold)+(q.stats[i]<q.threshold?' 未達':' 達成'));axes.append(n)});detail.append(axes);
+    detail.append(mk('p','','競賽獎勵材料：'+MATERIALS[event.material].join('、')+'、金錢'));
+    participate.hidden=q.used||!q.qualified;
+    if(!q.qualified&&!q.used&&onPlanStudy)detail.append(plan);
    };
-   area.append(mk('p','','每日每種競賽可參加一次。四項能力達到門檻即可通過海選。'),select,eligibility);select.addEventListener('change',describe);describe();
-   const participate=button('參加競賽',()=>startAndDraw({...params,contestId:select.value}));refreshEntry=()=>{describe();const q=contestEligibility(snap(),select.value);participate.hidden=q.used;};select.addEventListener('change',refreshEntry);refreshEntry();
+   area.append(mk('p','','每日每種競賽可參加一次。選擇一項競賽查看條件及獎勵。'),detail,groups);
+   refreshEntry=()=>{
+    const state=snap();if(!state)return;
+    const nextSig=JSON.stringify([state.abilities,state.contest.used,state.contest.q,selected]);if(signature===nextSig)return;signature=nextSig;
+    groups.replaceChildren();
+    const records=OFFICIAL_CONTESTS.map(event=>({event,q:contestEligibility(state,event.id)}));
+    for(const [key,title,predicate] of [['available','可參加',x=>!x.q.used&&x.q.qualified],['locked','能力不足',x=>!x.q.used&&!x.q.qualified],['used','今日已參加',x=>x.q.used]]){
+     const group=mk('section','s12-contest-group'),list=mk('div','s12-contest-list'),entries=records.filter(predicate);group.dataset.contestGroup=key;
+     group.append(mk('h3','',title+'（'+entries.length+'）'),list);
+     for(const {event} of entries){const b=button(event.name,()=>{selected=String(event.id);refreshEntry();detail.scrollIntoView({block:'nearest'});},list,false);b.dataset.contestId=String(event.id);b.setAttribute('aria-pressed',String(selected===String(event.id)));}
+     if(!entries.length)list.append(mk('p','','—'));groups.append(group);
+    }
+    describe();
+   };refreshEntry();
   }else{
    const desc={'task-quiz':'十題四選一，每題10秒，至少答對六題通過。中止或離開分頁後將重新抽題。','task-challenge':ctx.taskId?'完成挑戰即可推進任務，失敗可免費重試。':'翻轉燈格以復原指定圖樣，成功後才扣故事額度。','task-narrative':'閱讀劇情至最後，即可推進任務。',offcampus:'挑戰尚未通過的下一關。失敗可免費重試。','off-campus':'挑戰尚未通過的下一關。失敗可免費重試。',taskBattle:'擊倒指定敵人，即可推進任務。','task-battle':'擊倒指定敵人，即可推進任務。'};
    area.append(mk('p','',desc[type]??'準備開始'));
-   const launch=button('開始'+names[type],()=>startAndDraw(params));if(type==='off-campus'){const hint=mk('p','exploration-activity-note');area.append(hint);refreshEntry=()=>{const s=snap(),remaining=10-s.battle.successesToday;const owned=!(formalScope||s.settings?.progressionFixture)||canEnterOwnedBattle(s);launch.hidden=!owned||remaining<=0||s.battle.cleared>=200;hint.textContent=!owned?'先習得任一具有傷害能力的主動技能，才能挑戰。':s.battle.cleared>=200?'已完成全部200關。':remaining<=0?'今日已突破10關，明日05:00開放下一關。':'下一關：'+(s.battle.cleared+1)+'・今日剩餘 '+remaining+' 關';};refreshEntry();}
+   const launch=button('開始'+names[type],()=>startAndDraw(params));if(type.startsWith('task-')){attachQuotaBlock();refreshEntry=()=>{launch.disabled=snap()?.quotas?.story.points<=0};refreshEntry()}if(type==='off-campus'){const hint=mk('p','exploration-activity-note');area.append(hint);refreshEntry=()=>{const s=snap(),offer=offCampusOffer(s,{requireOwned:formalScope||s.settings?.progressionFixture});launch.hidden=!offer.available;hint.textContent=offer.text;};refreshEntry();}
   }
   back();
  }
@@ -302,7 +355,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
  document.addEventListener('visibilitychange',visibility);
  cleanup=async()=>{formalChallengeView?.dispose();const challengeRelease=formalChallengeAudio?.dispose();formalChallengeAudio=null;document.removeEventListener('visibilitychange',visibility);for(const finish of [...visibilityWaiters])finish(false);storyView?.dispose();contestScene?.dispose();battleBridge?.dispose();await Promise.allSettled([contestPrefsUnsub?.(),battleCleanup?.(),challengeRelease]);};
  if(type==='task-quiz')poll=setInterval(()=>{if(!disposed&&!busy&&seenActive)void renderQuiz(controller.getView()).catch(e=>announce(playerMessage(e)));},150);
- if(initial?.activity){void run(()=>draw(initial));}else entry();
- const disposeView=()=>{if(disposed)return;disposed=true;signal?.removeEventListener('abort',externalAbort);abort.abort();clearInterval(poll);cancelAnimationFrame(raf);quotaMeter?.dispose();const released=cleanup();root.remove();return released;};retire=disposeView;if(signal?.aborted){await disposeView();throw new DOMException('已取消活動載入','AbortError');}
- return {projectState:s=>{quotaMeter?.project(s);refreshEntry?.()},applyAudio(){const p=presentationPreferences().get();for(const a of [contestAudio,battleAudio]){a?.setMusicVolume(p.music/100);a?.setSfxVolume(p.sfx/100);a?.setMuted(p.muted)}},canLeave:()=>!busy,getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose:disposeView};
+ if(initial?.activity){void run(()=>draw(initial));}else if(type==='task-narrative'&&ctx.taskId&&(ctx.taskPointId||ctx.pointId)&&!ctx.opening){void run(async()=>{try{await startAndDraw()}catch(e){entry();throw e}});}else entry();
+ const disposeView=()=>{if(disposed)return;disposed=true;signal?.removeEventListener('abort',externalAbort);abort.abort();clearInterval(poll);cancelAnimationFrame(raf);quotaMeter?.dispose();quotaBlock?.dispose();const released=cleanup();root.remove();return released;};retire=disposeView;if(signal?.aborted){await disposeView();throw new DOMException('已取消活動載入','AbortError');}
+ return {projectState:s=>{quotaMeter?.project(s);quotaBlock?.project(s);refreshEntry?.()},applyAudio(){const p=presentationPreferences().get();for(const a of [contestAudio,battleAudio]){a?.setMusicVolume(p.music/100);a?.setSfxVolume(p.sfx/100);a?.setMuted(p.muted)}},canLeave:()=>!busy,getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose:disposeView};
 }

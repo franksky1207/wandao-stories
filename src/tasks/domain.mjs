@@ -10,6 +10,12 @@ import {Movement} from '../main-city/movement.mjs';
 import {getWorldMap,getScene,bindFixedNpcs,assertWorldLocation} from '../exploration/world.mjs';
 import {loadAcademyPoints} from '../academies/points.mjs';
 
+// Collection membership and selection are changed inside the same domain transaction.
+export function actionList(s){return s.collections.actions??(s.collections.actions={version:1,ordered:[],selected:null});}
+export function appendTaskAction(s,id){const a=actionList(s);if(!a.ordered.some(x=>x.kind==='task'&&x.id===id))a.ordered.push({kind:'task',id});}
+export function selectTaskAction(s,id,actionKey){const a=actionList(s);if(id!==null){appendTaskAction(s,id);a.selected={kind:'task',id,...(actionKey?{actionKey}:{})};}else if(a.selected?.kind==='task')a.selected=null;s.collections.trackedTask=id;}
+export function removeTaskAction(s,id){const a=actionList(s);a.ordered=a.ordered.filter(x=>x.kind!=='task'||x.id!==id);if(a.selected?.kind==='task'&&a.selected.id===id)a.selected=null;if(s.collections.trackedTask===id)s.collections.trackedTask=null;}
+export const taskActionKey=(a)=>JSON.stringify([a.taskId,a.pointId?'point':a.type==='task-item'?'item':a.kind??a.type?.replace(/^task-/,''),a.pointId??a.objectId??null,a.action??null]);
 const statuses=['available','entered','completed'];
 const reqs=(t,p)=>p.requires.every(id=>t.points[id]?.status==='completed');
 const completePoints=t=>Object.values(t.points).every(p=>p.status==='completed');
@@ -73,10 +79,10 @@ export function createTaskDomain(placements=[],{definitions=[],mode='formal',poi
  function accept(s,taskId,npcId){scope(s,mode);const d=targetOf(taskId);at(s,npcId);invariant(d.publisher===npcId&&readAcquisitionStatus(s,d.targetId).available&&!s.tasks[taskId],'task locked or already accepted');
  const points=Object.fromEntries(d.points.map(p=>[p.id,{kind:p.kind,status:'available',...(p.kind==='battle'?{sceneId:p.config.sceneId,enemyId:p.config.enemyId,target:p.config.target,kills:0}:{})}]));
  const items=Object.fromEntries(d.objects.map(o=>[o.id,{quantity:o.quantity,acquired:0,held:0,delivered:0}]));
- s.tasks[taskId]={targetId:d.targetId,definitionRevision:d.revision,accepted:true,points,items,completed:false,reported:false};return {taskId};}
+ s.tasks[taskId]={targetId:d.targetId,definitionRevision:d.revision,accepted:true,points,items,completed:false,reported:false};appendTaskAction(s,taskId);const selected=s.collections.actions?.selected;if(selected?.kind==='task'&&selected.id===taskId&&selected.actionKey&&!guidance(s,taskId).actions.some(a=>a.actionKey===selected.actionKey))delete selected.actionKey;return {taskId};}
  function finishTargets(s,ids){const acquired=[];for(const id of new Set(ids)){const d=targetOf(id),t=s.tasks[id];if(!t||t.completed||!completePoints(t)||!objectComplete(t)||(d.reportNpc&&!t.reported))continue;
  const completionReceipt={taskId:id,targetId:d.targetId,completedPointIds:Object.keys(t.points)};
- acquired.push(acquireFromCompletion(s,d.targetId,{completionReceipt}));t.completed=true;t.completionReceipt=completionReceipt;if(s.collections.trackedTask===id)s.collections.trackedTask=null;}return acquired;}
+ acquired.push(acquireFromCompletion(s,d.targetId,{completionReceipt}));t.completed=true;t.completionReceipt=completionReceipt;removeTaskAction(s,id);}const selected=s.collections.actions?.selected;if(selected?.kind==='task'&&selected.actionKey&&!guidance(s,selected.id)?.actions.some(a=>a.actionKey===selected.actionKey))delete selected.actionKey;return acquired;}
  function item(s,{taskId,npcId,objectId,action}){scope(s,mode);at(s,npcId);const d=targetOf(taskId),t=s.tasks[taskId],o=d.objects.find(x=>x.id===objectId);invariant(t?.accepted&&!t.completed&&o,'unknown task object');
  const x=t.items[objectId];if(action==='pickup'){invariant(o.pickupNpc===npcId&&reqs(t,{requires:o.requires})&&x.acquired===0,'object unavailable');x.acquired=o.quantity;x.held=o.quantity;}
  else{invariant(action==='deliver'&&o.deliveryNpc===npcId&&reqs(t,{requires:o.deliverRequires})&&x.held===o.quantity&&x.delivered===0,'object not deliverable');x.held=0;x.delivered=o.quantity;}
@@ -95,14 +101,14 @@ export function createTaskDomain(placements=[],{definitions=[],mode='formal',poi
  if(d.reportNpc===npc.id&&!t.reported&&completePoints(t)&&objectComplete(t))list.push({type:'task-report',taskId:d.id,npcId:npc.id,label:'回報：'+d.title});
  }return list.sort((a,b)=>(b.taskId===s.collections.trackedTask)-(a.taskId===s.collections.trackedTask));}
  function locationActions(s){const out=[];if(s.activity||s.time.sleepNotice)return out;for(const d of definitions){const t=s.tasks[d.id];if(!t?.accepted||t.completed)continue;for(const p of d.points){if(p.npcId||t.points[p.id].status==='completed'||!reqs(t,p))continue;const site=pointSite(p,npcMap,pointMap),l=s.location;if(l.mapId===site.mapId&&l.sceneId===site.sceneId&&(!site.point||Math.hypot(l.x-site.point.x,l.y-site.point.y)<=42&&new Movement(getWorldMap(l.mapId))._clear(l,site.point)))out.push({type:'task-'+p.kind,taskId:d.id,pointId:p.id,label:p.label,taskLabel:d.title});}}return out;}
- function track(s,id){scope(s,mode);ensureFree(s);if(id!==null){const d=targetOf(id);invariant(readAcquisitionStatus(s,d.targetId).available&&!s.tasks[id]?.completed,'task not trackable');}s.collections.trackedTask=id;}
+ function track(s,id,actionKey){scope(s,mode);ensureFree(s);if(id!==null){const d=targetOf(id);invariant(readAcquisitionStatus(s,d.targetId).available&&!s.tasks[id]?.completed,'task not trackable');if(actionKey)invariant(guidance(s,id)?.actions.some(a=>a.actionKey===actionKey),'task action no longer legal');}selectTaskAction(s,id,actionKey);}
  /** Read-only guidance is a projection of the same prerequisites as the
   * activity/action authority. Range and clue entries never carry hidden
   * NPC, scene, fixed-point, coordinates or automatic route destinations. */
- function guidance(s){const id=s.collections.trackedTask;if(!id)return null;const d=targetOf(id),t=s.tasks[id];if(t?.completed)return null;
+ function guidance(s,id=s.collections.trackedTask){if(!id)return null;const d=targetOf(id),t=s.tasks[id];if(t?.completed)return null;
  const title=d.title;
- const npcAction=(n,label,kind,extra={})=>({level:'exact',kind,label,npc:n,mapId:n.mapId,...extra});
- const destination=(p)=>{const site=pointSite(p,npcMap,pointMap),base={level:p.guidance,kind:p.kind,label:p.label,
+ const npcAction=(n,label,kind,extra={})=>({level:'exact',kind,label,npc:n,mapId:n.mapId,taskId:id,...extra});
+ const destination=(p)=>{const site=pointSite(p,npcMap,pointMap),base={level:p.guidance,kind:p.kind,label:p.label,taskId:id,pointId:p.id,
   ...(p.kind==='battle'&&!canEnterOwnedBattle(s)?{blockedReason:'尚未習得具傷害能力的主動技能'}:{})};
   if(p.guidance==='clue')return {...base,clue:p.clue};
   if(p.guidance==='range')return {...base,academy:site.mapId};
@@ -117,14 +123,14 @@ export function createTaskDomain(placements=[],{definitions=[],mode='formal',poi
  }else{
   for(const p of d.points)if(t.points[p.id].status!=='completed'&&reqs(t,p))actions.push(destination(p));
   for(const o of d.objects){const x=t.items[o.id];
-   if(x.acquired===0&&reqs(t,{requires:o.requires}))actions.push(npcAction(npcMap.get(o.pickupNpc),'領取'+o.label,'pickup'));
-   if(x.held===o.quantity&&!x.delivered&&reqs(t,{requires:o.deliverRequires}))actions.push(npcAction(npcMap.get(o.deliveryNpc),'交付'+o.label,'deliver'));
+   if(x.acquired===0&&reqs(t,{requires:o.requires}))actions.push(npcAction(npcMap.get(o.pickupNpc),'領取'+o.label,'pickup',{type:'task-item',objectId:o.id,action:'pickup'}));
+   if(x.held===o.quantity&&!x.delivered&&reqs(t,{requires:o.deliverRequires}))actions.push(npcAction(npcMap.get(o.deliveryNpc),'交付'+o.label,'deliver',{type:'task-item',objectId:o.id,action:'deliver'}));
   }
   if(d.reportNpc&&!t.reported&&completePoints(t)&&objectComplete(t))actions.push(npcAction(npcMap.get(d.reportNpc),'回報：'+title,'report'));
  }
  // The first-action fields are kept for older consumers; all current legal
  // choices are exposed separately, and no mutation occurs here.
- return {taskId:id,title,targetId:d.targetId,accepted:Boolean(t?.accepted),progress:t?{done:Object.values(t.points).filter(p=>p.status==='completed').length,total:d.points.length}:null,actions,...(actions[0]??{})};
+ for(const a of actions)a.actionKey=taskActionKey(a);return {taskId:id,title,targetId:d.targetId,accepted:Boolean(t?.accepted),progress:t?{done:Object.values(t.points).filter(p=>p.status==='completed').length,total:d.points.length}:null,actions,...(actions[0]??{})};
  }
  // Exact, currently legal non-NPC sites only. Range and clue locations never
  // leave the domain in this map projection, tracked or otherwise. Multiple
@@ -157,6 +163,9 @@ export function validateDState(s,{definitions=[],mode='formal'}={}){scope(s,mode
  for(const [key,rank] of Object.entries(s.skills))for(let i=1;i<=rank;i++)invariant(s.tasks[byTarget.get(key+'-'+i)?.id]?.completed,'learned skill has no CDV task receipt');
  for(const [key,count] of Object.entries(s.fragments))for(let i=1;i<=count;i++)invariant(s.tasks[byTarget.get(key+'-'+i)?.id]?.completed,'fragment has no CDV task receipt');
  if(s.collections.trackedTask!=null)targetOf(s.collections.trackedTask);
+ const actionState=s.collections.actions;
+ if(actionState){const seen=new Set();for(const entry of actionState.ordered){if(entry.kind!=='task')continue;const d=targetOf(entry.id);invariant(!seen.has(entry.id)&&!s.tasks[entry.id]?.completed&&(s.tasks[entry.id]?.accepted||readAcquisitionStatus(s,d.targetId).available),'invalid task action entry');seen.add(entry.id);}for(const [id,t] of Object.entries(s.tasks))invariant(!t.accepted||t.completed||seen.has(id),'accepted task missing from actions');}
+
  if(s.activity?.type.startsWith('task-')){const p=s.activity.payload,t=s.tasks[p.taskId],d=targetOf(p.taskId),point=pointOf(d,p.taskPointId);invariant(t?.accepted&&!t.completed&&t.points[point.id].status==='entered'&&s.activity.type==='task-'+point.kind&&p.definitionRevision===d.revision,'invalid active task');}
  return s;
 }
