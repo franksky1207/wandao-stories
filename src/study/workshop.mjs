@@ -42,7 +42,7 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
  const modal=make('dialog','study-recover');modal.append(make('h2','','尚有未完成的研習'),make('p','','先回到原研習場景，完成這次研習，再繼續其他冒險。'));const resume=make('button','primary-button','繼續研習');resume.type='button';modal.append(resume);shell.append(modal);modal.addEventListener('cancel',e=>e.preventDefault());
  let disposed=false,loading=false,beginning=false,playing=false,elapsed=0,last=0,raf=0,token=0,loaded=null,current=layouts[0],rendered='',announced=-1,ending=false,batch=null,sceneCount=0;
  const ctx=stage.getContext('2d');if(!ctx)throw Error('無法建立研習畫面');
- const loadedImages=new Map(),pendingImages=new Set();
+ const loadedImages=new Map(),pendingImages=new Set();let inflightScene=null;
  function clear(){for(const im of pendingImages)im.removeAttribute('src');pendingImages.clear();for(const im of loadedImages.values()){im.onload=im.onerror=null;im.removeAttribute('src')}loadedImages.clear();loaded=null;}
  async function picture(p,t){
   if(loadedImages.has(p))return loadedImages.get(p);
@@ -84,7 +84,17 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
    ctx.strokeStyle=great?'#ffe5a3':'#d3f2dc';ctx.lineWidth=great?2.4:1.4;for(let i=0;i<(great?10:4);i++){const a=i*Math.PI*2/(great?10:4),px=x+Math.cos(a)*r*.7,py=centerY+Math.sin(a)*r*.7;ctx.beginPath();ctx.moveTo(px-4,py);ctx.lineTo(px+4,py);ctx.moveTo(px,py-4);ctx.lineTo(px,py+4);ctx.stroke()}ctx.restore();
   }
  }
- async function loadScene(){
+ // Mandatory recovery and initial mount can race. Reuse the same pending
+ // decode when both request the same academy/gender; removing the source of
+ // an in-flight Image.decode can otherwise strand the initial readiness promise.
+ function loadScene(){
+  const key=academy.value+':'+gender.value;
+  if(inflightScene?.key===key)return inflightScene.promise;
+  const promise=loadSceneInternal();inflightScene={key,promise};
+  void promise.finally(()=>{if(inflightScene?.promise===promise)inflightScene=null});
+  return promise;
+ }
+ async function loadSceneInternal(){
   if(disposed)return;const t=++token;clear();loading=true;current=layouts.find(x=>x.id===academy.value)||layouts[0];caption.textContent=current.academy+'｜'+current.scene+'・'+current.activity;delete loadInfo.dataset.ready;loadInfo.textContent='載入場景與研習動作…';refresh();
   try{
    const g=gender.value,c=CHARACTERS[g],action=current.action;
@@ -100,7 +110,16 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   try{const id=batch.id;
    if(integration){await integration.settle(id);}else await lock(()=>{const d=settleStudy(state(),id);if(d.applied)persistStudy(localStorage,d.state);return d});
    if(disposed)return;
-   if(integration&&state().pending?.id===id)throw Error('成果尚未結算');result.textContent='本次研習完成。'+batch.results.length+'次研習成果已結算。';batch=null;ending=false;draw();refresh();if(integration?.autoReturn)await integration.autoReturn();}
+   if(integration&&state().pending?.id===id)throw Error('成果尚未結算');result.textContent='本次研習完成。'+batch.results.length+'次研習成果已結算。';batch=null;ending=false;
+   // An itinerary can span multiple authority batches at the same academy.
+   // Keep the approved scene and its BGM/audio lease mounted while beginning
+   // the next eligible locked batch; the separate transactions remain intact.
+   if(integration?.nextBatch){beginning=true;draw();refresh();let continued=false;
+    try{continued=await integration.nextBatch();}catch(e){result.textContent=playerMessage(e);}
+    beginning=false;if(disposed||!isCurrent())return;
+    if(continued&&state().pending){launch();return;}
+   }
+   draw();refresh();if(integration?.autoReturn)await integration.autoReturn();}
   catch(e){ending=false;result.textContent='研習成果尚未保存，請重新開啟遊戲繼續研習。';refresh();}
  }
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}

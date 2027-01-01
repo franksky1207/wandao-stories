@@ -1,0 +1,97 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "label": "initial route",
+      "geometry": {
+        "viewport": [
+          1280,
+          900
+        ],
+        "doc": [
+          1280,
+          900
+        ],
+        "main": [
+          318,
+          421.953125,
+          644,
+          89.59375
+        ],
+        "actions": [
+          318,
+          523.546875,
+          644,
+          44
+        ],
+        "frames": 1
+      },
+      "battle": {
+        "cleared": 0,
+        "successesToday": 0
+      },
+      "ownedSkills": {
+        "01A": 1,
+        "01B": 1,
+        "03A": 1,
+        "05A": 1,
+        "07A": 1,
+        "13A": 1,
+        "21A": 1,
+        "24A": 1,
+        "30A": 1,
+        "38A": 1
+      },
+      "location": {
+        "mapId": "radial",
+        "sceneId": "city-hall-battle",
+        "x": 174,
+        "y": 552,
+        "direction": "down"
+      }
+    },
+    {
+      "label": "actual battle and shared controls",
+      "id": "bf97f1f4-1471-4b15-a853-5eb5ed81e358",
+      "stage": 1,
+      "speed": 1,
+      "visualTime": 3.825
+    },
+    {
+      "label": "real settlement",
+      "battle": {
+        "cleared": 1,
+        "successesToday": 1
+      },
+      "location": {
+        "mapId": "radial",
+        "sceneId": "city-hall-battle",
+        "x": 174,
+        "y": 552,
+        "direction": "down"
+      },
+      "activity": null
+    },
+    {
+      "label": "return preserves original scene and pose",
+      "location": {
+        "mapId": "radial",
+        "sceneId": "city-hall-battle",
+        "x": 174,
+        "y": 552,
+        "direction": "down"
+      }
+    },
+    {
+      "label": "daily cap hides unavailable start and gives reason",
+      "battle": {
+        "cleared": 10,
+        "successesToday": 10
+      },
+      "oldDbAbsent": true,
+      "scope": "isolated"
+    }
+  ],
+  "js": [],
+  "http": []
+}

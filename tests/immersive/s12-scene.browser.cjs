@@ -44,8 +44,11 @@ try{if(!process.env.S12_SCENE_EDGE_ONLY)for(const [i,w,h] of [[0,1280,900],[1,14
  const stale=await page.evaluate(async b=>{const second=start(b);return [await window.firstScene,await second,stats()]},descriptors[1].descriptor);
  assert.equal(stale[0].mode,'disposed');assert.equal(stale[1].mode,'sphere');assert.equal(stale[2].id,descriptors[1].descriptor.id);await page.waitForTimeout(600);assert.equal(await page.evaluate(()=>stats().id),descriptors[1].descriptor.id);
  await page.locator('#return').click();await page.unroute('**/01-01-pano.webp');
+ // Either asset can independently fail without dropping the healthy path.
+ await page.route('**/01-01.webp',route=>route.abort());const onlyPano=await page.evaluate(d=>start(d),descriptors[0].descriptor);assert.equal(onlyPano.mode,'sphere');await page.locator('#return').click();await page.unroute('**/01-01.webp');
+ await page.route('**/01-01-pano.webp',route=>route.abort());const onlyOriginal=await page.evaluate(d=>start(d),descriptors[0].descriptor);assert.equal(onlyOriginal.mode,'static');assert.equal(await page.locator('.explore-scene-image').isVisible(),true);await page.locator('#return').click();await page.unroute('**/01-01-pano.webp');
  await page.route('**/01-01*.webp',route=>route.abort());const both=await page.evaluate(d=>start(d),descriptors[0].descriptor);assert.equal(both.mode,'unavailable');assert.equal(await page.locator('.explore-scene-panorama').isVisible(),false);assert.equal(await page.locator('.explore-scene-image').isVisible(),false);await page.locator('#action').click();assert.equal(await page.evaluate(()=>actionCount),1);await page.locator('#return').click();
- report.edges={stale,bothUnavailable:both,pass:true};fs.writeFileSync(path.join(out,'edge-results.json'),JSON.stringify(report.edges,null,2));
+ report.edges={stale,onlyPano,onlyOriginal,bothUnavailable:both,pass:true};fs.writeFileSync(path.join(out,'edge-results.json'),JSON.stringify(report.edges,null,2));
  }finally{await context.close()}
 }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});

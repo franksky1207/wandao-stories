@@ -1,0 +1,104 @@
+{
+  "start": {
+    "sceneId": "bg-01-01",
+    "active": true,
+    "mode": "sphere",
+    "pose": {
+      "yaw": 0,
+      "pitch": 0
+    },
+    "renderedPose": {
+      "yaw": 0,
+      "pitch": 0
+    },
+    "draws": 1,
+    "drawError": null,
+    "loadError": null,
+    "busy": false,
+    "consumed": false,
+    "npcIds": [
+      "npc-01-01"
+    ],
+    "speakerId": "npc-01-01",
+    "npcVisibleHeights": [
+      0.58
+    ],
+    "rendererBytes": 6594460,
+    "cacheEntries": 3,
+    "cacheBytes": 18875672,
+    "pending": 0
+  },
+  "fallback": {
+    "sceneId": "bg-01-01",
+    "active": true,
+    "mode": "original",
+    "pose": {
+      "yaw": 0,
+      "pitch": 0
+    },
+    "renderedPose": null,
+    "draws": 1,
+    "drawError": "WebGL context遺失",
+    "loadError": null,
+    "busy": false,
+    "consumed": false,
+    "npcIds": [
+      "npc-01-01"
+    ],
+    "speakerId": "npc-01-01",
+    "npcVisibleHeights": [
+      0.58
+    ],
+    "rendererBytes": 0,
+    "cacheEntries": 3,
+    "cacheBytes": 18875672,
+    "pending": 0
+  },
+  "released": {
+    "stats": {
+      "sceneId": null,
+      "active": false,
+      "mode": "original",
+      "pose": {
+        "yaw": 0,
+        "pitch": 0
+      },
+      "renderedPose": null,
+      "draws": 1,
+      "drawError": "WebGL context遺失",
+      "loadError": null,
+      "busy": false,
+      "consumed": false,
+      "npcIds": [],
+      "speakerId": null,
+      "npcVisibleHeights": [
+        0.58
+      ],
+      "rendererBytes": 0,
+      "cacheEntries": 0,
+      "cacheBytes": 0,
+      "pending": 0
+    },
+    "metrics": {
+      "glCreated": 1,
+      "glLoseCalls": 1,
+      "created": {
+        "Shader": 2,
+        "Program": 1,
+        "Buffer": 1,
+        "Texture": 2
+      },
+      "deleted": {
+        "Texture": 2,
+        "Buffer": 1,
+        "Program": 1,
+        "Shader": 2
+      },
+      "frames": 0,
+      "timers": 0,
+      "listeners": 2,
+      "resizeObservers": 0,
+      "canvases": 0
+    }
+  }
+}

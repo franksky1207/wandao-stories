@@ -159,18 +159,20 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
     caption.textContent=scene?.name??'';
     for(const b of actions.querySelectorAll('button'))b.disabled=busy||consumed;
   }
-  function releaseRenderer(){renderer?.dispose();renderer=null}
-  function requestPaint(){if(!frame&&active&&!disposed&&mode==='sphere'&&loaded?.sphere)frame=requestAnimationFrame(paint)}
+  function renderFallback(e){drawError=e.message;releaseRenderer();mode='original';canvas.hidden=true;renderedPose=null;sayStatus(formal?'':'此裝置暫時無法顯示環景，保留正式原圖。');buttons();fail(e)}
+  function contextLost(e){e.preventDefault();if(!disposed&&renderer)renderFallback(Error('WebGL context遺失'))}
+  function releaseRenderer(){renderer?.canvas.removeEventListener('webglcontextlost',contextLost);renderer?.dispose();renderer=null}
+  function requestPaint(){if(!frame&&active&&!disposed&&!document.hidden&&mode==='sphere'&&loaded?.sphere)frame=requestAnimationFrame(paint)}
   function paint(){
-    frame=0;if(disposed||!active||mode!=='sphere'||!loaded?.sphere)return;
+    frame=0;if(disposed||!active||document.hidden||mode!=='sphere'||!loaded?.sphere)return;
     try{
       const cssWidth=stage.clientWidth,cssHeight=stage.clientHeight;if(!cssWidth||!cssHeight)return;
       const dpr=Math.min(devicePixelRatio||1,2,1024/Math.max(cssWidth,cssHeight)),w=Math.max(1,Math.round(cssWidth*dpr)),h=Math.max(1,Math.round(cssHeight*dpr));
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-      renderer??=createSphereRenderer();
+      if(!renderer){renderer=createSphereRenderer();renderer.canvas.addEventListener('webglcontextlost',contextLost)}
       renderer.draw(canvas.getContext('2d'),loaded.sphere.img,loaded.original.img,scene.panorama,pose,w,h);
       renderedPose={...pose};canvas.hidden=false;draws++;
-    }catch(e){drawError=e.message;releaseRenderer();mode='original';canvas.hidden=true;renderedPose=null;sayStatus(formal?'':'此裝置暫時無法顯示環景，保留正式原圖。');buttons();fail(e)}
+    }catch(e){renderFallback(e)}
   }
   function setMode(next){
     if(disposed||busy||!loaded?.sphere||drawError)return;
@@ -291,6 +293,8 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
   const ev={pointerdown:down,pointermove:move,pointerup:up,pointercancel:up,lostpointercapture:up,keydown:key};
   for(const [name,fn] of Object.entries(ev))canvas.addEventListener(name,fn);
   const observer=new ResizeObserver(requestPaint);observer.observe(stage);
+  function visibility(){if(document.hidden){pointer=null;stage.classList.remove('story-view-dragging');cancelAnimationFrame(frame);frame=0}else requestPaint()}
+  document.addEventListener('visibilitychange',visibility);
   function setActive(next){
     if(disposed)return;active=!!next;root.hidden=!active;
     if(!active){pointer=null;stage.classList.remove('story-view-dragging');cancelAnimationFrame(frame);frame=0}
@@ -300,7 +304,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
     return {sceneId:scene?.id??null,active,mode,pose:{...pose},renderedPose:renderedPose?{...renderedPose}:null,draws,drawError,loadError,busy,consumed,npcIds:model?.npcs.map(n=>n.id)??[],speakerId:model?.speaker?.id??null,npcVisibleHeights:[...actors.children].map(n=>Number(n.dataset.visibleHeight)),rendererBytes:renderer?.bytes??0,...cache.stats()};
   }
   function dispose(){
-    if(disposed)return;disposed=true;serial++;active=false;pointer=null;observer.disconnect();cancelAnimationFrame(frame);frame=0;
+    if(disposed)return;disposed=true;serial++;active=false;pointer=null;document.removeEventListener('visibilitychange',visibility);observer.disconnect();cancelAnimationFrame(frame);frame=0;
     signal?.removeEventListener('abort',dispose);
     for(const [name,fn] of Object.entries(ev))canvas.removeEventListener(name,fn);
     dialogText.removeEventListener('click',clickText);dialogText.removeEventListener('keydown',textKey);

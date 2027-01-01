@@ -1,0 +1,593 @@
+{
+  "browser": "151.0.7922.34",
+  "baseline": "16c6984aeea7fe320b385c2dee35db21f2f62336",
+  "method": "serial fresh contexts, same academy-02 entrance/world, 1.4s settle then 4s rAF idle and same long route moving 4s; same legal running quotas; movement via actual map door selection; local source baseline and final share exact assets",
+  "cases": [
+    {
+      "name": "desktop1440",
+      "variant": "base",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "bootMs": 3360,
+      "idle": {
+        "samples": 139,
+        "p50": 16.800000000000182,
+        "p95": 50,
+        "longFrames": 6,
+        "positionBefore": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "positionAfter": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "pathBefore": 0,
+        "pathAfter": 0,
+        "canvas": [
+          1440,
+          900
+        ],
+        "css": [
+          1440,
+          900
+        ],
+        "cameraScale": 0.78,
+        "mapResources": {
+          "tiles": {
+            "total": 12,
+            "loaded": 12,
+            "pending": 0,
+            "decodedBytes": 12582912,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 1,
+            "loaded": 1,
+            "pending": 0,
+            "decodedBytes": 65536,
+            "errors": []
+          }
+        },
+        "audio": {
+          "state": "not-created",
+          "contextCreates": 0,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 0,
+          "cacheEntries": 0,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "meterBefore": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "meterAfter": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "track": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actionRail": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "temporary": null,
+        "temporaryVisible": false,
+        "actionRows": 0,
+        "mutations": {
+          "attribute": 16,
+          "childList": 8,
+          "characterData": 0
+        },
+        "canvasVisible": 1,
+        "overflow": [
+          0,
+          0
+        ],
+        "formalQuotas": {
+          "story": {
+            "points": 88,
+            "remainingMs": 297681
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 297681
+          }
+        },
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 213,
+          "LayoutObjects": 90,
+          "Nodes": 2841,
+          "JSHeapUsedSize": 37478536,
+          "JSHeapTotalSize": 59039744
+        }
+      },
+      "initialNetwork": {
+        "requests": 232,
+        "transferBytes": 10240546,
+        "bodyBytes": 10170946,
+        "pano": [],
+        "studyFrames": 0,
+        "workers": 0,
+        "images": 29
+      },
+      "moving": {
+        "samples": 124,
+        "p50": 33.29999999999927,
+        "p95": 66.69999999999891,
+        "longFrames": 9,
+        "positionBefore": {
+          "x": 1563.243123059213,
+          "y": 1780.0875055299155
+        },
+        "positionAfter": {
+          "x": 1214.208597563799,
+          "y": 1136.694172558406
+        },
+        "pathBefore": 4,
+        "pathAfter": 4,
+        "canvas": [
+          1440,
+          900
+        ],
+        "css": [
+          1440,
+          900
+        ],
+        "cameraScale": 0.78,
+        "mapResources": {
+          "tiles": {
+            "total": 14,
+            "loaded": 14,
+            "pending": 0,
+            "decodedBytes": 14680064,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 1,
+            "loaded": 1,
+            "pending": 0,
+            "decodedBytes": 65536,
+            "errors": []
+          }
+        },
+        "audio": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "meterBefore": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "meterAfter": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "track": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actionRail": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "temporary": null,
+        "temporaryVisible": false,
+        "actionRows": 0,
+        "mutations": {
+          "attribute": 22,
+          "childList": 8,
+          "characterData": 0
+        },
+        "canvasVisible": 1,
+        "overflow": [
+          0,
+          0
+        ],
+        "formalQuotas": {
+          "story": {
+            "points": 88,
+            "remainingMs": 287929
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 287929
+          }
+        },
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 249,
+          "LayoutObjects": 170,
+          "Nodes": 2986,
+          "JSHeapUsedSize": 32001996,
+          "JSHeapTotalSize": 65912832
+        }
+      },
+      "disposed": {
+        "audio": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 0,
+          "owners": [],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "frames": 0,
+        "canvas": 0,
+        "dbs": 0,
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 285,
+          "LayoutObjects": 170,
+          "Nodes": 3141,
+          "JSHeapUsedSize": 32946604,
+          "JSHeapTotalSize": 65912832
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "desktop1440",
+      "variant": "final",
+      "viewport": [
+        1440,
+        900
+      ],
+      "errors": [],
+      "bootMs": 3770,
+      "idle": {
+        "samples": 159,
+        "p50": 16.699999999999818,
+        "p95": 49.900000000000546,
+        "longFrames": 5,
+        "positionBefore": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "positionAfter": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "pathBefore": 0,
+        "pathAfter": 0,
+        "canvas": [
+          1440,
+          900
+        ],
+        "css": [
+          1440,
+          900
+        ],
+        "cameraScale": 0.78,
+        "mapResources": {
+          "tiles": {
+            "total": 12,
+            "loaded": 12,
+            "pending": 0,
+            "decodedBytes": 12582912,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 1,
+            "loaded": 1,
+            "pending": 0,
+            "decodedBytes": 65536,
+            "errors": []
+          }
+        },
+        "audio": {
+          "state": "not-created",
+          "contextCreates": 0,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 0,
+          "cacheEntries": 0,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "meterBefore": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "meterAfter": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "track": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actionRail": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "temporary": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "temporaryVisible": false,
+        "actionRows": 0,
+        "mutations": {
+          "attribute": 16,
+          "childList": 8,
+          "characterData": 0
+        },
+        "canvasVisible": 1,
+        "overflow": [
+          0,
+          0
+        ],
+        "formalQuotas": {
+          "story": {
+            "points": 88,
+            "remainingMs": 298312
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 298312
+          }
+        },
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 255,
+          "LayoutObjects": 89,
+          "Nodes": 2928,
+          "JSHeapUsedSize": 38082936,
+          "JSHeapTotalSize": 60612608
+        }
+      },
+      "initialNetwork": {
+        "requests": 238,
+        "transferBytes": 10310445,
+        "bodyBytes": 10239045,
+        "pano": [],
+        "studyFrames": 0,
+        "workers": 0,
+        "images": 29
+      },
+      "moving": {
+        "samples": 137,
+        "p50": 33.29999999999927,
+        "p95": 50.099999999998545,
+        "longFrames": 7,
+        "positionBefore": {
+          "x": 1586.1299687875546,
+          "y": 1822.2760080382607
+        },
+        "positionAfter": {
+          "x": 1241.3870272770826,
+          "y": 1186.793573049924
+        },
+        "pathBefore": 4,
+        "pathAfter": 4,
+        "canvas": [
+          1440,
+          900
+        ],
+        "css": [
+          1440,
+          900
+        ],
+        "cameraScale": 0.78,
+        "mapResources": {
+          "tiles": {
+            "total": 12,
+            "loaded": 12,
+            "pending": 0,
+            "decodedBytes": 12582912,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 1,
+            "loaded": 1,
+            "pending": 0,
+            "decodedBytes": 65536,
+            "errors": []
+          }
+        },
+        "audio": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "meterBefore": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "meterAfter": [
+          106,
+          8,
+          311.75,
+          66
+        ],
+        "track": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "actionRail": [
+          1132,
+          82,
+          300,
+          54
+        ],
+        "temporary": [
+          1132,
+          82,
+          300,
+          54
+        ],
+        "temporaryVisible": true,
+        "actionRows": 1,
+        "mutations": {
+          "attribute": 22,
+          "childList": 11,
+          "characterData": 0
+        },
+        "canvasVisible": 1,
+        "overflow": [
+          0,
+          0
+        ],
+        "formalQuotas": {
+          "story": {
+            "points": 88,
+            "remainingMs": 288698
+          },
+          "study": {
+            "points": 99,
+            "remainingMs": 288698
+          }
+        },
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 291,
+          "LayoutObjects": 181,
+          "Nodes": 3073,
+          "JSHeapUsedSize": 41080836,
+          "JSHeapTotalSize": 65126400
+        }
+      },
+      "disposed": {
+        "audio": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 0,
+          "owners": [],
+          "cacheBytes": 28224000,
+          "cacheEntries": 1,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "frames": 0,
+        "canvas": 0,
+        "dbs": 0,
+        "cdpMetrics": {
+          "Documents": 1,
+          "JSEventListeners": 332,
+          "LayoutObjects": 181,
+          "Nodes": 3234,
+          "JSHeapUsedSize": 42152036,
+          "JSHeapTotalSize": 65126400
+        }
+      },
+      "pass": true
+    }
+  ]
+}

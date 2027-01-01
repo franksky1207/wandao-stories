@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>隔離行動清單負載測試（非公開內容）</title>
+<link rel="stylesheet" href="../../web/development-center/studio.css">
+<link rel="stylesheet" href="../../web/development-center/main-city.css">
+<link rel="stylesheet" href="../../web/development-center/study.css">
+<link rel="stylesheet" href="../../web/development-center/panorama-workshop.css">
+<link rel="stylesheet" href="../../src/exploration/workshop.css">
+<link rel="stylesheet" href="../../src/exploration/activity-view.css">
+</head><body><div id="stress"></div><script type="module">
+import {createFormalTaskWorkshop} from '../../src/exploration/workshop.mjs';
+import {createPlayerService} from '../../src/player-state/service.mjs';
+import {openPlayerRepository,CDV_NAMESPACE} from '../../src/player-state/repository.mjs';
+import {makeLocation} from '../../src/player-state/model.mjs';
+import {createCDVInitialState} from '../../src/progression/economy.mjs';
+import {ACQUISITION_TARGETS,validateProgressionState} from '../../src/progression/acquisition.mjs';
+import {loadTaskDomain} from '../../src/tasks/domain.mjs';
+import {assertWorldLocation} from '../../src/exploration/world.mjs';
+import {CDV_TASKS,CDV_NPCS} from '../../src/tasks/sample.mjs';
+// Engineering-only stress definitions, not new official content. Every stage-I
+// target uses the same representative sample Q/NPC to stress simultaneous
+// membership, not to claim school-wide content or distribution is implemented.
+const base=new URL('../../',location.href),ns=CDV_NAMESPACE+'.session.'+crypto.randomUUID(),npc=CDV_NPCS[0],q=CDV_TASKS[0].points.find(p=>p.id==='q');
+const targets=ACQUISITION_TARGETS.filter(t=>t.stage===1),definitions=targets.map((t,i)=>({id:'stress-'+t.id,targetId:t.id,revision:1,title:'負載目標 '+String(i+1).padStart(3,'0')+' '+t.name,publisher:npc.id,opening:'隔離負載測試',points:[{...structuredClone(q),label:'負載問答'}],objects:[]}));
+const domain=await loadTaskDomain({repoBase:base,definitions,npcs:[npc],mode:'cdv'}),n=domain.npcs[0];
+const pose=assertWorldLocation(makeLocation(n.mapId,n.x,n.y,'down')),initial=createCDVInitialState(Date.now(),{location:pose});
+const valid=s=>{validateProgressionState(s);domain.validate(s);assertWorldLocation(s.location);return true};
+const init=await openPlayerRepository({namespace:ns,initialState:initial}),setup=createPlayerService({repo:init,owner:'stress-setup',validateSave:valid,autoSample:false});
+await setup.open();await setup.command('stress-accept-all',{count:definitions.length},s=>{for(const d of definitions)domain.accept(s,d.id,n.id);domain.validate(s);return {accepted:definitions.length};});await setup.dispose();
+let service=null,frame=null,workshop=null;
+const start=performance.now();
+workshop=await createFormalTaskWorkshop({container:document.getElementById('stress'),repoBase:base,assetBase:base,immersive:true,session:{initialState:initial,loadTaskDomain:async()=>domain,openRepository:opts=>openPlayerRepository({...opts,namespace:ns}),createService:opts=>service=createPlayerService(opts),onReady:({frame:f})=>frame=f,dispose:()=>new Promise((ok,bad)=>{const r=indexedDB.deleteDatabase(ns);r.onsuccess=ok;r.onerror=()=>bad(r.error)})}});
+window.stress={stats:()=>workshop.getStats(),state:()=>service.getSnapshot().state,validate:()=>valid(service.getSnapshot().state),count:definitions.length,last:definitions.at(-1).id,mountMs:performance.now()-start,dispose:()=>workshop.dispose()};
+</script></body></html>

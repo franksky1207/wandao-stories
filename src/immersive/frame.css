@@ -111,3 +111,21 @@ html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-
 /* Limit an empty dialog to its real content on larger screens. The grid
    still reflows and scrolls inside the shared body on compact displays. */
 @media(min-width:761px) and (min-height:571px){.imm-dialog[data-panel=world],.imm-dialog[data-panel=actions]{height:auto;max-height:91%}.imm-dialog[data-panel=world] .imm-dialog-body,.imm-dialog[data-panel=actions] .imm-dialog-body{flex:0 1 auto}}
+
+/* Independent, session-only temporary destination never becomes an Action
+   list item or owns an expanded panel. Only its controls capture inputs. */
+.imm-navigation-rail{grid-column:3;justify-self:end;width:min(100%,300px);display:grid;gap:4px;pointer-events:none;min-height:0}
+.imm-navigation-rail .imm-track{width:100%;min-height:0}
+.imm-temporary{pointer-events:auto;width:100%;min-width:0}
+.imm-temporary .explore-action-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px;padding:4px;border:1px solid #a58a53;border-radius:8px;background:var(--imm-control);color:#fff0c8}
+.imm-temporary .explore-action-row button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){.imm-navigation-rail{grid-column:1;width:min(66%,270px)}.imm-track{width:100%}}
+@media(orientation:landscape) and (max-height:570px){.imm-navigation-rail{grid-column:2;width:min(100%,270px)}}
+/* Real exploration mounts the selector inside old .explore-transfer flex
+   container. Force it to use the full dialog, not intrinsic one-column width. */
+.imm-dialog[data-panel=world] .explore-transfer{display:block;padding:0;border:0;background:none;margin:0;width:100%}
+.imm-world-selector{width:100%;min-width:0}
+/* These common actions are used by touch even in a short landscape. */
+@media(pointer:coarse){
+ .imm-track-toggle,.imm-panel-switcher .imm-btn,.imm-shortcuts .imm-btn{min-height:44px}
+}

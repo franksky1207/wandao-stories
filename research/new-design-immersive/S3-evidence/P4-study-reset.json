@@ -1,0 +1,155 @@
+{
+  "browser": "151.0.7922.34",
+  "cases": [
+    {
+      "view": "desktop1280",
+      "width": 1280,
+      "height": 900,
+      "checks": [
+        {
+          "label": "catalogue home",
+          "cards": 19,
+          "groups": 5,
+          "docHeight": 1541,
+          "firstTop": 252.53125,
+          "visibleCards": 10
+        },
+        {
+          "label": "study shared frame",
+          "frames": 1,
+          "viewport": [
+            1280,
+            900
+          ],
+          "doc": [
+            1280,
+            900
+          ],
+          "scroll": [
+            0,
+            0
+          ],
+          "frame": [
+            0,
+            0,
+            1280,
+            900
+          ],
+          "visibleCanvases": 1
+        },
+        {
+          "label": "reset state and one frame",
+          "frames": 1,
+          "viewport": [
+            1280,
+            900
+          ],
+          "doc": [
+            1280,
+            900
+          ],
+          "scroll": [
+            0,
+            0
+          ],
+          "frame": [
+            0,
+            0,
+            1280,
+            900
+          ],
+          "visibleCanvases": 1
+        },
+        {
+          "label": "locked batch reset",
+          "old": "wandao.player.cdv.test.v1.session.7423a2ef-95ca-4367-95f3-6dbd023b48e3",
+          "new": "wandao.player.cdv.test.v1.session.f97565e4-109b-4fe4-b0e9-c1903ea271cd",
+          "discarded": "aa3b4906-cadb-4349-ba1c-c4f52ee3af73",
+          "remaining": 20
+        },
+        {
+          "label": "legal reconfigured and actual recovery",
+          "before": {
+            "points": 6,
+            "remainingMs": 599690
+          },
+          "after": {
+            "points": 6,
+            "remainingMs": 599690
+          }
+        },
+        {
+          "label": "ordinary reload restores selected initial options only",
+          "dbs": [
+            "wandao.player.cdv.test.v1.session.732c82e1-0701-4077-aa8d-93bb3e0769d8"
+          ]
+        },
+        {
+          "label": "persistent save map",
+          "frames": 1,
+          "viewport": [
+            1280,
+            900
+          ],
+          "doc": [
+            1280,
+            900
+          ],
+          "scroll": [
+            0,
+            0
+          ],
+          "frame": [
+            0,
+            0,
+            1280,
+            900
+          ],
+          "visibleCanvases": 1
+        },
+        {
+          "label": "dedicated save reload kept position",
+          "before": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          },
+          "after": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 996.24,
+            "y": 1969.61,
+            "direction": "down"
+          },
+          "dbs": [
+            "wandao.player.cdv.test.v1.session.00000000-0000-4000-8000-000000000001"
+          ]
+        },
+        {
+          "label": "home after teardown"
+        },
+        {
+          "label": "delayed real asset abandoned",
+          "requests": 24,
+          "dbs": [
+            "wandao.player.cdv.test.v1.session.00000000-0000-4000-8000-000000000001",
+            "wandao.player.cdv.test.v1.session.74b14ad5-3452-424a-93d2-611de586168b"
+          ]
+        },
+        {
+          "label": "pending load reset via actual test control",
+          "hanging": 24,
+          "dbs": [
+            "wandao.player.cdv.test.v1.session.00000000-0000-4000-8000-000000000001",
+            "wandao.player.cdv.test.v1.session.51d9d500-20ac-4f9b-8f1d-85df10029a11"
+          ]
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "success": true
+    }
+  ]
+}

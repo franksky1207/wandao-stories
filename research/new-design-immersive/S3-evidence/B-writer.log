@@ -1,0 +1,50 @@
+{
+  "browser": "151.0.7922.34",
+  "viewports": [
+    "390x844",
+    "844x390",
+    "1280x800"
+  ],
+  "timezone": "America/Los_Angeles",
+  "localHarness": {
+    "quizAtomicSuccess": true,
+    "virtualQuotaRecovery": true
+  },
+  "realIDB": {
+    "faults": 3,
+    "revisionRace": 1,
+    "staleFence": 3,
+    "exportImport": 1,
+    "backup": 1,
+    "externalRecovery": 1,
+    "migration": 1,
+    "serviceLifecycle": 1,
+    "clockAnomalyAtomicReopen": 1,
+    "bytes": 900923,
+    "populatedMs": 247.5,
+    "readings": [
+      111.09999999962747,
+      67.30000000074506,
+      127.79999999981374,
+      977.3999999994412,
+      73.09999999962747,
+      71,
+      68.29999999981374,
+      108.30000000074506,
+      220.59999999962747,
+      215.90000000037253
+    ],
+    "writes": [
+      256.59999999962747,
+      270.59999999962747,
+      794.6000000005588,
+      458.70000000018626,
+      386,
+      416.80000000074506,
+      247.79999999981374,
+      274.09999999962747,
+      744.9000000003725,
+      379.20000000018626
+    ]
+  }
+}

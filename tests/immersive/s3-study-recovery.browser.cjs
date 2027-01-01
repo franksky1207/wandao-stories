@@ -1,0 +1,36 @@
+const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const root=path.resolve(__dirname,'../..'),dir=process.env.S3_A_EVIDENCE||'/tmp/s3-a-evidence';fs.mkdirSync(dir,{recursive:true});
+const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.m4a':'audio/mp4','.wav':'audio/wav'};
+const server=http.createServer((req,res)=>{const f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!f.startsWith(root+path.sep))return res.writeHead(403).end();try{res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).on('error',()=>{res.end()}).pipe(res)}catch{res.writeHead(404).end()}});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});const p=await browser.newPage({viewport:{width:Number(process.env.S12_A_WIDTH||1280),height:Number(process.env.S12_A_HEIGHT||900)}}),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')console.error('console',m.text())});const state=()=>p.evaluate(()=>p2.state()?.state),stats=()=>p.evaluate(()=>p2.stats()),btn=n=>p.getByRole('button',{name:n,exact:true}),until=async(fn,msg,ms=50000)=>{const t=Date.now();while(Date.now()-t<ms){if(await fn())return;await p.waitForTimeout(100)}throw Error(msg+' '+JSON.stringify(await stats()))};
+try{await p.goto('http://127.0.0.1:'+server.address().port+'/tests/immersive/s3-study-recovery-fixture.html',{waitUntil:'domcontentloaded'});await until(async()=> (await stats())?.ready,'map');await p.locator('[data-imm-shortcut=menu]').click();await p.getByRole('button',{name:'前往研習'}).click();await p.locator('.study-planner').waitFor({state:'visible'});await btn('依能力研習').click();
+const options=p.locator('.study-planner-option');await options.nth(0).getByRole('button',{name:'加入 1 次'}).click();await options.nth(1).getByRole('button',{name:'加入 1 次'}).click();const firstCount=p.locator('.study-planner-segment input').first();await firstCount.fill('2');await firstCount.press('Tab');
+const before=await state();await p.getByRole('button',{name:'確認並開始研習（3 次）'}).click();await until(async()=> (await stats())?.map?.moving&&!((await state()).activity),'walking to study',30000);
+const box=await p.locator('.city-canvas').boundingBox();await p.mouse.move(box.x+box.width*.50,box.y+box.height*.56);await p.mouse.down();await p.mouse.move(box.x+box.width*.54,box.y+box.height*.59,{steps:5});await p.mouse.up();
+await until(async()=> (await state()).collections.studyPlan?.status==='paused','manual pause');assert.equal((await state()).collections.studyPlan.done,0);assert.equal((await state()).activity,null);
+await p.getByRole('button',{name:/繼續研習行程/}).first().click();await until(async()=> (await state()).activity?.type==='study','locked study');
+const locked=await state();assert.equal(locked.activity.payload.count,2);assert.equal(locked.collections.studyPlan.activeBatchId,locked.activity.id);assert.deepEqual(locked.abilities,before.abilities);
+await until(async()=> (await stats())?.activityView?.playing&&Boolean((await stats())?.activityView?.audio?.trackId),'playing original locked batch',30000);
+const audioBefore=(await stats()).activityView.audio;await p.waitForTimeout(800);const audioAfter=(await stats()).activityView.audio;assert(audioAfter.position>audioBefore.position);await p.screenshot({path:dir+'/recovery-before.png'});
+const lockedPayload=JSON.stringify(locked.activity.payload),quota=locked.quotas.study.points;
+await p.reload({waitUntil:'domcontentloaded'});await until(async()=> (await stats())?.ready,'reload opened repository');
+const takeover=btn('接管遊戲進度');if(await takeover.isVisible())await takeover.click();
+await until(async()=> (await stats())?.writer&&await p.locator('.study-recover[open]').isVisible(),'mandatory recovery',30000);
+const recovered=await state();assert.equal(recovered.activity.id,locked.activity.id);assert.equal(JSON.stringify(recovered.activity.payload),lockedPayload);assert.equal(recovered.collections.studyPlan.status,'paused');assert.deepEqual(recovered.abilities,before.abilities);assert.equal(recovered.quotas.study.points,quota);
+await p.screenshot({path:dir+'/recovery-modal.png'});const started=Date.now();await p.locator('.study-recover[open]').getByRole('button',{name:'繼續研習'}).click();
+await until(async()=> (await state()).collections.studyPlan?.done===2&&!(await state()).activity,'locked batch settled',90000);const recoveryPlaybackMs=Date.now()-started;assert(recoveryPlaybackMs>=10000);
+await until(async()=> (await stats())?.screen==='scene','return scene after restored batch',30000);
+const paused=await state();assert.equal(paused.collections.studyPlan.status,'paused');assert.equal(paused.collections.studyPlan.activeBatchId,null);assert.equal(paused.quotas.study.points,quota);
+const expected=locked.activity.payload.results.reduce((n,x)=>n+(x?2:1),0);locked.activity.payload.axes.forEach((a,i)=>assert.equal(paused.abilities[a]-before.abilities[a],expected*(i===0?3:1)));
+await p.locator('[data-exploration-return=true]').click();await until(async()=> (await stats())?.screen==='map','leave scene');await p.locator('[data-imm-shortcut=menu]').click();await btn('前往研習').click();await btn('取消剩餘行程').click();
+await until(async()=> (await state()).collections.studySummary?.status==='cancelled','cancellation summary');const cancelled=await state();assert.equal(cancelled.collections.studySummary.done,2);assert.equal(cancelled.collections.studySummary.total,3);assert.equal(cancelled.collections.studyPlan,null);assert.equal(cancelled.quotas.study.points,quota);assert.deepEqual(cancelled.abilities,paused.abilities);
+await p.getByRole('heading',{name:'研習行程已取消'}).waitFor();await p.screenshot({path:dir+'/cancel-summary.png'});const display=await p.getByRole('heading',{name:'研習行程已取消'}).locator('..').innerText();
+const summaryId=cancelled.collections.studySummary.id;
+await p.reload({waitUntil:'domcontentloaded'});await until(async()=> (await stats())?.ready,'reload summary');
+if(await takeover.isVisible())await takeover.click();
+await until(async()=> (await stats())?.writer&&await p.getByRole('heading',{name:'研習行程已取消'}).isVisible(),'persisted summary visible');assert.equal((await state()).collections.studySummary.id,summaryId);await p.keyboard.press('Escape');await until(async()=>!(await state()).collections.studySummary,'explicit summary acknowledgement');assert.deepEqual(errs,[]);
+const data={beforeQuota:before.quotas.study,lockedId:locked.activity.id,quota,recoveredPayloadSame:true,summaryPersistedAndAcknowledged:true,recoveryPlaybackMs,recoveryFlowAfterReplayStartMs:Date.now()-started,summary:cancelled.collections.studySummary,audioBefore,audioAfter,display,errors:errs};fs.writeFileSync(dir+'/recovery.json',JSON.stringify(data,null,2));console.log('PASS recovery + manual pause + cancel',data);
+}catch(e){console.error(e);console.log('errors',errs);await p.screenshot({path:dir+'/failure.png'});process.exitCode=1}
+finally{await browser.close();server.close()}
+})()

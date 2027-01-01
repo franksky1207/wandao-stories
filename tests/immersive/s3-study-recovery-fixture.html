@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>S3 研習中斷恢復定點驗收（非公開入口）</title>
+<link rel="stylesheet" href="../../web/development-center/studio.css">
+<link rel="stylesheet" href="../../web/development-center/main-city.css">
+<link rel="stylesheet" href="../../web/development-center/study.css">
+<link rel="stylesheet" href="../../web/development-center/panorama-workshop.css">
+<link rel="stylesheet" href="../../src/exploration/workshop.css">
+<link rel="stylesheet" href="../../src/exploration/activity-view.css">
+</head><body><div id="progression-workshop"></div><script type="module">
+import {createFormalTaskWorkshop} from '../../src/exploration/workshop.mjs';
+import {createPlayerService} from '../../src/player-state/service.mjs';
+import {openPlayerRepository,CDV_NAMESPACE} from '../../src/player-state/repository.mjs';
+import {createCDVInitialState} from '../../src/progression/economy.mjs';
+import {travelDestinations} from '../../src/exploration/world.mjs';
+import {sharedAudioManager} from '../../src/audio/shared-audio-manager.mjs';
+// Real authoritative repository and service, unique disposable scenario. No
+// fictional success or state mutation after initialization; not in test center.
+const manager=sharedAudioManager(), base=new URL('../../',location.href),legacy=new URLSearchParams(location.search).has('legacy'),virtual=new URLSearchParams(location.search).has('virtual');
+let virtualOffset=0,virtualHidden=null;
+if(virtual){const nativeHidden=Object.getOwnPropertyDescriptor(Document.prototype,'hidden')?.get;Object.defineProperty(document,'hidden',{configurable:true,get:()=>virtualHidden??nativeHidden?.call(document)??false});}
+let workshop=null,repo=null,service=null,namespace=null,epoch=0,frame=null;
+async function mount(){
+ const token=++epoch;virtualOffset=0;virtualHidden=null;
+ const here=travelDestinations().find(x=>x.mapId==='academy-02').entrance;
+ const state=createCDVInitialState(Date.now(),{location:here,representative:!new URLSearchParams(location.search).has('zero')});state.quotas.story={points:88,remainingMs:185000};state.quotas.study={points:99,remainingMs:12000};const edge=new URLSearchParams(location.search).get('edge');if(edge){state.quotas.story={points:edge==='full'?99:0,remainingMs:12000};state.quotas.study={points:100,remainingMs:600000};}
+ const scoped=sessionStorage.getItem('s3-study-recovery-scope')??CDV_NAMESPACE+'.session.'+crypto.randomUUID();sessionStorage.setItem('s3-study-recovery-scope',scoped);namespace=scoped;
+ workshop=await createFormalTaskWorkshop({container:document.getElementById('progression-workshop'),repoBase:base,assetBase:base,immersive:!legacy,isCurrent:()=>token===epoch,
+ session:{openRepository:async opts=>repo=await openPlayerRepository({...opts,namespace:scoped,initialState:state}),
+ createService:opts=>service=createPlayerService({...opts,...(virtual?{wallNow:()=>Date.now()+virtualOffset,monoNow:()=>performance.now()+virtualOffset}:{})}),onReady:({frame:f})=>{frame=f},dispose:()=>new Promise((resolve,reject)=>{const req=indexedDB.deleteDatabase(scoped);req.onsuccess=()=>resolve();req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('P1 repository still open'))}) }});
+}
+let resetQueue=Promise.resolve();
+window.p2={advance:async ms=>{if(!virtual)throw Error('virtual clock unavailable');virtualOffset+=ms;await service.checkpoint()},simulateBackground:async ms=>{if(!virtual)throw Error('virtual clock unavailable');virtualHidden=true;document.dispatchEvent(new Event('visibilitychange'));await service.checkpoint();virtualOffset+=ms;virtualHidden=false;document.dispatchEvent(new Event('visibilitychange'));await service.checkpoint()},variant:v=>frame?.setQuotaVariant(v),stats:()=>workshop?.getStats(),state:()=>service?.getSnapshot(),audio:()=>manager.getStatus(),namespace:()=>namespace,
+ dispose:()=>{++epoch;return workshop?.dispose()},remount:()=>resetQueue=resetQueue.then(async()=>{++epoch;await workshop?.dispose();await mount()})};
+await mount();
+</script></body></html>

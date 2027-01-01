@@ -16,7 +16,7 @@ const routeDefaults={
  exploration:{mapId:'radial',ability:40},
  progression:{mapId:'academy-02',ability:40,startPanel:'tasks',overviewAcademy:'01'},
  role:{mapId:'radial',ability:120,startPanel:'role',earnedDemo:true},
- study:{mapId:'academy-01',ability:0,scene:'study',study:20,studySeconds:37,startActivity:'study'},
+ study:{mapId:'academy-01',ability:0,scene:'study',study:20,studySeconds:37,startPanel:'study-plan'},
  contest:{mapId:'radial',ability:80,scene:'contest',startActivity:'contest',contestQ:24},
  'off-campus':{mapId:'radial',ability:40,scene:'battle',startActivity:'off-campus',earnedDemo:true,battleLoadout:'multi',battleCleared:0,battleToday:0},
  'task-battle':{mapId:'academy-01',ability:40,earnedDemo:true,startPanel:'tasks',overviewAcademy:'01'},

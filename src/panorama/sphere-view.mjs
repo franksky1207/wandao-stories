@@ -3,19 +3,19 @@
 import {normalizeSphereScene,boundSpherePose,moveSpherePose,sphereViewport} from './sphere.mjs';
 import {createSphereRenderer} from './warp-renderer.mjs';
 export function createSphereCanvasView({canvas,raw,load,onChange=()=>{},onError=()=>{},fullViewport=false}){
- const scene=normalizeSphereScene(raw);let disposed=false,visible=false,texture=null,renderer=null,frame=0,pointer=null,pose={yaw:0,pitch:0},rendered=null,token=0;
+ const scene=normalizeSphereScene(raw);let disposed=false,visible=false,texture=null,renderer=null,frame=0,pointer=null,pose={yaw:0,pitch:0},rendered=null,token=0,draws=0;
  const fail=e=>{if(disposed||!visible)return;hide();onError(e)};
  const contextLost=e=>{e.preventDefault();fail(Error('WebGL context遺失'))};
- const status=()=>({visible,pose:{...pose},renderedPose:rendered?{...rendered}:null,textureReady:!!texture,bytes:renderer?.bytes??0,sceneId:raw.id});
+ const status=()=>({visible,pose:{...pose},renderedPose:rendered?{...rendered}:null,textureReady:!!texture,bytes:renderer?.bytes??0,decodedBytes:texture?texture.naturalWidth*texture.naturalHeight*4:0,draws,pendingFrame:!!frame,sceneId:raw.id});
  function paint(){
-  frame=0;if(disposed||!visible||!texture)return;
+  frame=0;if(disposed||!visible||!texture||document.hidden)return;
   try{const sw=canvas.parentElement?.clientWidth??canvas.clientWidth,sh=canvas.parentElement?.clientHeight??canvas.clientHeight;if(!sw||!sh)return;
    const dpr=Math.min(globalThis.devicePixelRatio||1,2,1024/Math.max(sw,sh)),w=Math.max(1,Math.round(sw*dpr)),h=Math.max(1,Math.round(sh*dpr));
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-   if(!renderer){renderer=createSphereRenderer();renderer.canvas.addEventListener('webglcontextlost',contextLost)}renderer.draw(canvas.getContext('2d'),texture,null,fullViewport?sphereViewport(scene,w,h):scene,pose,w,h);rendered={...pose};canvas.hidden=false;onChange(status());
+   if(!renderer){renderer=createSphereRenderer();renderer.canvas.addEventListener('webglcontextlost',contextLost)}renderer.draw(canvas.getContext('2d'),texture,null,fullViewport?sphereViewport(scene,sw,sh):scene,pose,w,h);rendered={...pose};draws++;canvas.hidden=false;onChange(status());
   }catch(e){fail(e)}
  }
- function request(){if(!frame&&!disposed&&visible)frame=requestAnimationFrame(paint)}
+ function request(){if(!frame&&!disposed&&visible&&!document.hidden)frame=requestAnimationFrame(paint)}
  function free(){cancelAnimationFrame(frame);frame=0;renderer?.canvas.removeEventListener('webglcontextlost',contextLost);renderer?.dispose();renderer=null;texture=null;rendered=null;canvas.width=canvas.height=1}
  function hide(){token++;visible=false;pointer=null;canvas.hidden=true;free();onChange(status())}
  async function show(){
@@ -32,6 +32,8 @@ export function createSphereCanvasView({canvas,raw,load,onChange=()=>{},onError=
  const events={pointerdown:down,pointermove:move,pointerup:up,pointercancel:up,lostpointercapture:up,keydown:key};
  for(const [name,fn] of Object.entries(events))canvas.addEventListener(name,fn);
  const observer=new ResizeObserver(request);observer.observe(canvas.parentElement??canvas);
+ function visibility(){if(document.hidden){cancelAnimationFrame(frame);frame=0;pointer=null}else request()}
+ document.addEventListener('visibilitychange',visibility);
  canvas.hidden=true;
- return {show,hide,reset,status,dispose(){if(disposed)return;disposed=true;token++;visible=false;observer.disconnect();for(const [name,fn] of Object.entries(events))canvas.removeEventListener(name,fn);free();canvas.hidden=true}};
+ return {show,hide,reset,status,dispose(){if(disposed)return;disposed=true;token++;visible=false;document.removeEventListener('visibilitychange',visibility);observer.disconnect();for(const [name,fn] of Object.entries(events))canvas.removeEventListener(name,fn);free();canvas.hidden=true}};
 }

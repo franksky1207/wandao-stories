@@ -1,5 +1,6 @@
 /* Exploration-only presentation. All outcomes and persistent mutations belong to the shared controller. */
 import {createStudyWorkshop} from '../study/workshop.mjs';
+import {nextStudyBatch,startStudyPlanBatch} from '../progression/study-itinerary.mjs';
 import {OFFICIAL_CONTESTS,PLACE_LABELS,MATERIALS} from '../contest/authority.mjs';
 import {contestEligibility} from '../contest/live-authority.mjs';
 import {normalizeContestIndex,makeAppearance,CUES} from '../contest/presentation.mjs';
@@ -50,7 +51,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
  if(type==='study'){
   const saved=initial?.activity?.payload;
   const state=()=>{const s=snap(),a=s?.activity;const q=s?.quotas?.study,p=a?.type==='study'?a.payload:null;return {quota:q?.points??0,nextAt:q?.points<100?(s.time?.wallMs??Date.now())+q.remainingMs:null,values:s?.abilities??{},authorityState:s,pending:p?{id:a.id,academy:p.academyId,gender:p.gender,axes:p.axes,results:p.results}:null};};
-  child=await createStudyWorkshop({container,repoBase,assetBase,isCurrent:()=>!disposed,integration:{state,sharedControls,formalScope,autoPlay:!!ctx.freshPlanBatch,autoReturn:saved?.studyPlanId?exit:undefined,academy:saved?.academyId??ctx.academyId,gender:saved?.gender??ctx.gender,begin:s=>controller.start('study',{academyId:s.academy,gender:s.gender,count:s.count}),settle:id=>controller.finishLocked(id),exit}});
+  const nextBatch=async()=>{if(disposed||!saved?.studyPlanId)return false;const next=nextStudyBatch(snap());if(!next||next.planId!==saved.studyPlanId||next.academyId!==saved.academyId)return false;const activityId=crypto.randomUUID();try{await service.command('study-plan-batch',{planId:next.planId},s=>startStudyPlanBatch(s,{planId:next.planId,activityId,gender:saved.gender}));}catch(e){if(snap()?.activity?.id!==activityId)return false;}return !disposed&&snap()?.activity?.id===activityId;};
+  child=await createStudyWorkshop({container,repoBase,assetBase,isCurrent:()=>!disposed,integration:{state,sharedControls,formalScope,autoPlay:!!ctx.freshPlanBatch,autoReturn:saved?.studyPlanId?exit:undefined,nextBatch:saved?.studyPlanId?nextBatch:undefined,academy:saved?.academyId??ctx.academyId,gender:saved?.gender??ctx.gender,begin:s=>controller.start('study',{academyId:s.academy,gender:s.gender,count:s.count}),settle:id=>controller.finishLocked(id),exit}});
   const disposeStudy=()=>{if(disposed&&child==null)return;disposed=true;abort.abort();signal?.removeEventListener('abort',externalAbort);const old=child;child=null;return old?.dispose();};retire=disposeStudy;if(disposed||signal?.aborted){await disposeStudy();throw new DOMException('已取消活動載入','AbortError');}
   return {ready:child.ready,applyAudio:()=>child.applyAudio?.(),canLeave:()=>child.canLeave?.()!==false,getStats:()=>child?.getStats(),projectState:s=>child?.projectState?.(s),dispose:disposeStudy};
  }

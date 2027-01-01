@@ -1,0 +1,25 @@
+// Actual isolated player role → exact acquisition target → targeted editable study draft.
+const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const root=path.resolve(__dirname,'../..'),dir=process.env.S12_ROLE_EVIDENCE||'/tmp/s3-b-evidence';fs.mkdirSync(dir,{recursive:true});
+const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.m4a':'audio/mp4','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!file.startsWith(root+path.sep))return res.writeHead(403).end();try{res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.setHeader('Content-Length',fs.statSync(file).size);fs.createReadStream(file).pipe(res)}catch{res.writeHead(404).end()}});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
+ const c=await b.newContext({viewport:{width:390,height:844}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const role=p.locator('[data-immersive-role]');const detail=role.locator('details[data-ability-id="01A"]');const tier=detail.locator('[data-target-id="01A-1"]');
+ async function openTier(){await role.waitFor({state:'visible'});await role.locator('[data-role-tab="skills"]').click();if(!await detail.evaluate(e=>e.open))await detail.locator('summary').click();await tier.waitFor({state:'visible'});}
+ try{
+  await p.goto('http://127.0.0.1:'+server.address().port+'/web/development-center/index.html#exploration',{waitUntil:'domcontentloaded'});await p.locator('[data-imm-shortcut=role]').waitFor({state:'visible'});
+  const oldFrame=await p.locator('.immersive-frame').elementHandle();await p.getByLabel('測試工具',{exact:true}).click();await p.getByLabel('十項初始能力',{exact:true}).fill('39');await p.locator('[data-test-apply]').click();await p.waitForFunction(el=>!el.isConnected,oldFrame);await p.locator('.city-canvas').waitFor({state:'visible'});
+  await p.locator('[data-imm-shortcut=role]').waitFor({state:'visible'});await p.locator('[data-imm-shortcut=menu]').click();await p.getByRole('button',{name:'跨院傳送',exact:true}).waitFor();assert.equal(await p.getByRole('button',{name:'世界地圖',exact:true}).count(),0);await p.getByRole('button',{name:'關閉',exact:true}).click();await p.locator('[data-imm-shortcut=role]').click();await openTier();assert.match(await tier.innerText(),/未達條件/);assert.match(await tier.innerText(),/40/);
+  await tier.getByRole('button',{name:'規劃研習',exact:true}).click();
+  const prefill=p.getByText(/已為「折線截擊 Ⅰ階」預排最少 1 次/);await prefill.waitFor({state:'visible',timeout:30000});assert.equal(await p.locator('.study-planner-segment').count(),1);await p.screenshot({path:path.join(dir,'s3-role-achievement-plan.png')});
+  await p.getByRole('button',{name:'確認並開始研習（1 次）'}).click();
+  const summary=p.locator('.imm-dialog[data-panel="study-result"]');await summary.waitFor({state:'visible',timeout:110000});assert.match(await summary.innerText(),/研習行程完成/);assert.equal(await summary.locator('.study-axis-grid span').count(),10);assert.match(await summary.innerText(),/技能任務門檻：折線截擊 Ⅰ階/);await p.screenshot({path:path.join(dir,'s3-role-achievement-summary.png')});
+  await summary.getByRole('button',{name:'繼續探索',exact:true}).click();await summary.waitFor({state:'hidden'});await p.waitForTimeout(700);assert(!await summary.isVisible(),'single acknowledgement should close summary, not redisplay');
+  await p.getByRole('button',{name:'返回',exact:true}).click();await p.locator('[data-imm-shortcut="role"]').waitFor({state:'visible',timeout:30000});await p.locator('[data-imm-shortcut="role"]').click();await openTier();assert.doesNotMatch(await tier.innerText(),/未達條件/);
+  await tier.getByRole('button',{name:'查看此階任務',exact:true}).click();const target=p.locator('[data-exploration-task-progress] [data-target-id="01A-1"]');await target.waitFor({state:'visible'});assert.equal(await target.getAttribute('data-task-status'),'available');await p.screenshot({path:path.join(dir,'s3-role-achievement-task.png')});
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(dir,'s3-role-achievement.json'),JSON.stringify({prefill:'1',summary:'10 axes, named skill-task eligibility',target:'01A-1 available not learned',errors},null,2));console.log('PASS role insufficient → 1 real study → named threshold → dismiss → exact available task',errors);
+ }catch(e){await p.screenshot({path:path.join(dir,'s3-role-achievement-failure.png')}).catch(()=>{});console.error(await p.locator('.imm-dialog').innerText().catch(()=>''));throw e;}finally{await c.close();await b.close();server.close();}
+})().catch(e=>{console.error(e);server.close();process.exit(1)});

@@ -1,0 +1,109 @@
+{
+  "browser": "151.0.7922.34",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "measurement": "native Worker postMessage to actual result event, cold includes startup; warm uses same Worker with cached geometry",
+  "workerColdMs": 2300.2999999998137,
+  "workerWarmMs": [
+    37,
+    52.10000000055879,
+    33.30000000074506,
+    53.5,
+    75.6000000005588
+  ],
+  "cases": [
+    {
+      "worker": 1,
+      "ms": 2300.2999999998137,
+      "draft": [],
+      "skillCount": 80,
+      "contestCount": 13,
+      "sorted": true,
+      "firstTargetPresent": true,
+      "error": null
+    },
+    {
+      "worker": 1,
+      "ms": 37,
+      "draft": [
+        {
+          "academyId": "01",
+          "count": 14
+        }
+      ],
+      "skillCount": 78,
+      "contestCount": 13,
+      "sorted": true,
+      "firstTargetPresent": false,
+      "error": null
+    },
+    {
+      "worker": 1,
+      "ms": 52.10000000055879,
+      "draft": [
+        {
+          "academyId": "01",
+          "count": 14
+        },
+        {
+          "academyId": "29",
+          "count": 9
+        }
+      ],
+      "skillCount": 73,
+      "contestCount": 13,
+      "sorted": true,
+      "firstTargetPresent": false,
+      "error": null
+    },
+    {
+      "worker": 1,
+      "ms": 33.30000000074506,
+      "draft": [
+        {
+          "academyId": "01",
+          "count": 14
+        }
+      ],
+      "skillCount": 78,
+      "contestCount": 13,
+      "sorted": true,
+      "firstTargetPresent": false,
+      "error": null
+    },
+    {
+      "worker": 1,
+      "ms": 53.5,
+      "draft": [
+        {
+          "academyId": "01",
+          "count": 10
+        }
+      ],
+      "skillCount": 80,
+      "contestCount": 13,
+      "sorted": true,
+      "firstTargetPresent": true,
+      "error": null
+    },
+    {
+      "worker": 1,
+      "ms": 75.6000000005588,
+      "draft": [
+        {
+          "academyId": "01",
+          "count": 15
+        }
+      ],
+      "skillCount": 78,
+      "contestCount": 13,
+      "sorted": true,
+      "firstTargetPresent": false,
+      "error": null
+    }
+  ],
+  "firstTarget": "01A-1",
+  "errors": []
+}

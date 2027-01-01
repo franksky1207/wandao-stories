@@ -1,0 +1,76 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "label": "locked ordinary contest result",
+      "contestId": "0",
+      "place": 5,
+      "rounds": 3,
+      "qualified": true,
+      "activity": "1ba49b49-e588-46d3-a224-dc892a39395b"
+    },
+    {
+      "label": "settlement and real audio",
+      "used": [
+        "0"
+      ],
+      "rewards": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "resourceDelta": {
+        "gold": 25601,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "calibratedQ": 72.66990291262135,
+      "audio": {
+        "track": "bgm-contest-light-02",
+        "positionA": 0,
+        "positionB": 0.2699319727891156
+      }
+    },
+    {
+      "label": "used contest hides impossible action; other contest remains available without leaving hall",
+      "location": {
+        "mapId": "radial",
+        "sceneId": "city-hall-contest",
+        "x": 1330,
+        "y": 414,
+        "direction": "down"
+      },
+      "used": [
+        "0"
+      ]
+    },
+    {
+      "label": "two consecutive actual contest settlements same hall",
+      "used": [
+        "0",
+        "1"
+      ],
+      "rewards": {
+        "gold": 25600,
+        "岩芯鋼": 3200,
+        "韌藤絲": 3200,
+        "隕晶砂": 3200
+      },
+      "location": {
+        "mapId": "radial",
+        "sceneId": "city-hall-contest",
+        "x": 1330,
+        "y": 414,
+        "direction": "down"
+      }
+    },
+    {
+      "label": "insufficient competition blocks starting, exact planner target",
+      "used": [],
+      "planner": "已為「學術辯論大賽」預排最少 24 次，確認前可調整。",
+      "segments": 3
+    }
+  ],
+  "js": [],
+  "http": []
+}

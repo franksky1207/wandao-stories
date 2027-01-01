@@ -26,7 +26,7 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
   ['exploration','.city-canvas'],['progression','.imm-dialog[data-panel=tasks]'],['role','.imm-dialog[data-panel=role]'],['task-battle','.imm-dialog[data-panel=tasks]'],
   ['city','.city-canvas'],['locations','select[aria-label="定位點學院"]'],['panorama','.pano-stage,canvas'],['interaction','.iw-launch'],
   ['contest','.explore-activity'],['off-campus','.explore-activity'],['contest-visual','.contest-workshop'],['battle','#battle-begin'],['effects','.fx-workshop'],['visual-prototype','.visual-prototype'],['chronicle','.chronicle-reader'],
-  ['art','.gallery-grid img'],['audio','#audio-controls'],['study','.study-shell'],['save-recovery','.city-canvas']
+  ['art','.gallery-grid img'],['audio','#audio-controls'],['study','.study-planner'],['save-recovery','.city-canvas']
  ];
  try{for(const [view,width,height,touch] of config){
   if(process.env.P4_ROUTE_VIEW&&!process.env.P4_ROUTE_VIEW.split(',').includes(view))continue;
@@ -35,7 +35,7 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
   const goto=async id=>{await page.evaluate(id=>location.hash=id,id);await page.waitForFunction(id=>window.WandaoDevelopmentCenter?.getView()===id,id,{timeout:30000})};
   const geometry=()=>page.evaluate(()=>{const f=document.querySelector('.immersive-frame')?.getBoundingClientRect(),d=document.documentElement;return {frames:document.querySelectorAll('.immersive-frame').length,viewport:[innerWidth,innerHeight],doc:[d.scrollWidth,d.scrollHeight],scroll:[scrollX,scrollY],frame:f&&[f.x,f.y,f.width,f.height]}});
   try{
-   await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.p4-card').first().waitFor();await page.screenshot({path:path.join(directory,view+'-home.png')});
+   await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.p4-card').first().waitFor();assert.equal(await page.locator('.p4-card').count(),19);assert.equal(await page.locator('.p4-category').count(),5);await page.screenshot({path:path.join(directory,view+'-home.png')});
    if(process.env.P5_EXPECT_SHA){const actual=await page.evaluate(async()=>{const r=await fetch('release-info.json');return r.ok?await r.json():null});assert.equal(actual?.sourceCommit,process.env.P5_EXPECT_SHA,JSON.stringify(actual));}
    const routes=view==='desktop'?all:all.filter(([id])=>['city','interaction','contest','battle','chronicle','art','study','save-recovery'].includes(id));
    for(const [id,selector] of routes){

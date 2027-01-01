@@ -60,3 +60,16 @@ test('unqualified contest cannot consume daily opportunity and limit enforced',(
  const s=freshPlayerState(0);assert.throws(()=>beginActivity(s,{id:'c',type:'contest',payload:{contestId:'0',result:{qualified:true}}}));assert.deepEqual(s.contest.used,[]);assert(!s.activityIds.c);
  assert.throws(()=>confirmStudyPlan(s,{id:'p',segments:[{academyId:'01',count:100},{academyId:'02',count:1}]}));
 });
+test('fractional current Q and draft guarantee are exact; real daily use excluded',()=>{
+ const s=freshPlayerState(0);for(const axis of AXES)s.abilities[axis]=24;s.contest.q['0']=24.2;s.contest.used.push('1');
+ const r=studyRecommendations(s),c=r.contests.find(x=>x.id==='0');assert(c);assert.deepEqual(c.needs,[1,1,1,1]);assert(!r.contests.some(x=>x.id==='1'));
+ const g=plannedStudyGains(c.segments);assert(c.axes.every(a=>s.abilities[a]+g[a]>=24.2));assert.equal(c.count,minimumStudy(c.axes,c.needs).count);
+ const draft=studyRecommendations(s,c.segments);assert(!draft.contests.some(x=>x.id==='0'));assert(draft.newlyMet.some(x=>x.includes('學術辯論')));
+});
+test('confirmed itinerary cannot bypass scene authority or directly consume reserved future quota',()=>{
+ const s=freshPlayerState(0);confirmStudyPlan(s,{id:'scene-guard',segments:[{academyId:'01',count:1}]});loc(s,'02');
+ assert.throws(()=>startStudyPlanBatch(s,{planId:'scene-guard',activityId:'bad-scene'}));assert.equal(s.quotas.study.points,100);
+ assert.throws(()=>beginActivity(s,{id:'bad-direct',type:'study',payload:{count:1,axes:['推理','感知','時序'],results:[false]}}));assert.equal(s.quotas.study.points,100);
+ loc(s,'01');startStudyPlanBatch(s,{planId:'scene-guard',activityId:'ok'},()=>.5);finishActivity(s,'ok');
+ assert.equal(s.collections.studySummary.done,1);assert.throws(()=>finishActivity(s,'ok'));acknowledgeStudySummary(s,'scene-guard');assert.throws(()=>acknowledgeStudySummary(s,'scene-guard'));
+});
