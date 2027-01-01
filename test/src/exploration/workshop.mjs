@@ -5,8 +5,9 @@ import {createSphereCanvasView} from '../panorama/sphere-view.mjs';
 import {openPlayerRepository,AB02_NAMESPACE} from '../player-state/repository.mjs';
 import {createPlayerService} from '../player-state/service.mjs';
 import {createWorldNavigation,getWorldMap,assertWorldLocation} from './world.mjs';
-import {createExplorationActivities,createExplorationInitialState,validateExplorationSave} from './activities.mjs';
+import {createExplorationActivities,createExplorationInitialState,validateExplorationSave,migrateExplorationFixture} from './activities.mjs';
 import {mountActivityView} from './activity-view.mjs';
+import {FIXTURE_TASKS} from './fixtures.mjs';
 
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const button=(text,fn,cls='explore-btn')=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b};
@@ -85,10 +86,13 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  let repo=null,service=null,nav=null,controller=null,snapshot=null,mapEngine=null,sceneSurface=null,activityView=null;
  let disposed=false,initialized=false,pending=false,screen='',activityRequest=null,activityMounting=false,dialogueOpen=false,saveOpen=false,renderScheduled=false,npcGeneration=0,npcKey='',npcs=[],lastMapPose=null,recoveryError=null;
  const root=el('section','explore-world'),intro=el('header','explore-head'),headTitle=el('div','explore-title');
- headTitle.append(el('p','explore-kicker','AB-02 探索世界'),el('h2','','自由探索'),el('p','explore-muted','此處使用隔離試玩進度；少量NPC與代表性任務僅供操作驗收；初始十種研習能力各40點是隔離測試樣本。'));
+ headTitle.append(el('p','explore-kicker','探索世界'),el('h2','','自由探索'),el('p','explore-muted','此處使用隔離試玩進度；少量NPC與代表性任務僅供操作驗收；初始十種研習能力各40點是隔離測試樣本。'));
  const counters=el('div','explore-counters');counters.setAttribute('aria-live','polite');
  const saveBtn=button('存檔',()=>toggleSave(true));intro.append(headTitle,counters,saveBtn);
  const message=el('p','explore-message','正在讀取試玩存檔…');message.setAttribute('role','status');
+ const taskProgress=el('details','explore-task-progress');taskProgress.dataset.explorationTaskProgress='';
+ const taskSummary=el('summary','','代表性任務進度'),taskItems=el('div','explore-task-items');
+ taskProgress.append(taskSummary,taskItems);taskProgress.hidden=true;let taskSignature='';
  const transfer=el('div','explore-transfer'),transferLabel=el('label','explore-control','探索地點'),selector=el('select');
  selector.setAttribute('aria-label','探索地點');selector.dataset.explorationMap='select';transferLabel.append(selector);
  const travelBtn=button('前往學院／主城',()=>void requestTravel(selector.value));travelBtn.dataset.explorationTravel='true';
@@ -100,7 +104,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  const sceneHost=el('section','explore-scene'),activityHost=el('section','explore-activity'),noticeHost=el('section','explore-notice'),dialogueHost=el('section','explore-dialogue'),saveHost=el('section','explore-save');
  dialogueHost.setAttribute('role','dialog');dialogueHost.setAttribute('aria-label','人物互動');saveHost.setAttribute('role','dialog');saveHost.setAttribute('aria-label','試玩存檔');
  for(const n of [transfer,mapShell,sceneHost,activityHost,noticeHost,dialogueHost,saveHost])n.hidden=true;
- root.append(intro,message,transfer,mapShell,sceneHost,activityHost,noticeHost,dialogueHost,saveHost);container.replaceChildren(root);
+ root.append(intro,message,taskProgress,transfer,mapShell,sceneHost,activityHost,noticeHost,dialogueHost,saveHost);container.replaceChildren(root);
 
  function announce(text){if(!disposed)message.textContent=text??''}
  function fail(e){if(disposed)return;announce(localizedError(e));onError(e)}
@@ -122,6 +126,20 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   const status=(label,value,hint)=>{const v=el('span','explore-counter');v.append(el('small','',label),el('strong','',value));if(hint)v.append(el('small','explore-quota-hint',hint));counters.append(v)};
   const recovery=q=>q.points===100?'已滿':('約 '+Math.ceil(q.remainingMs/60000)+' 分後 +1');
   status('故事額度',s.quotas.story.points+'／100',recovery(s.quotas.story));status('研習額度',s.quotas.study.points+'／100',recovery(s.quotas.study));status('今日校外新關',s.battle.successesToday+'／10');status('競賽可參加',13-s.contest.used.length+'／13');
+  const canShowTasks=screen==='map'||screen==='scene';
+  taskProgress.hidden=!canShowTasks;
+  const signature=JSON.stringify(s.tasks??{});
+  if(signature!==taskSignature){
+   taskSignature=signature;taskItems.replaceChildren();let accepted=0,completed=0;
+   for(const task of FIXTURE_TASKS){
+    const t=s.tasks?.[task.id],isAccepted=Boolean(t?.accepted||Object.keys(t?.points??{}).length),done=task.pointIds.filter(p=>t?.points?.[p]?.status==='completed').length;
+    if(isAccepted)accepted++;if(done===task.pointIds.length)completed++;
+    const row=el('div','explore-task-row'),label=el('strong','',task.label),status=el('span','',!isAccepted?'可承接':done===task.pointIds.length?'已完成':'進行中');
+    const count=el('span','',done+'／'+task.pointIds.length+' 支點');
+    row.dataset.taskId=task.id;row.dataset.taskStatus=!isAccepted?'available':done===task.pointIds.length?'completed':'ongoing';row.append(label,status,count);taskItems.append(row);
+   }
+   taskSummary.textContent='代表性任務・已承接 '+accepted+'／'+FIXTURE_TASKS.length+'、已完成 '+completed;
+  }
   const l=s.location;root.dataset.explorationLocation=l.mapId;root.dataset.explorationScene=l.sceneId??'';
   selector.disabled=!canInteract()||screen!=='map'||dialogueOpen||saveOpen;
   travelBtn.disabled=selector.disabled||selector.value===l.mapId;
@@ -260,8 +278,10 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   }else actions.append(el('p','explore-muted','在此可自由環視代表場景，離開時保留進入前的位置及方向。'));
  }
  async function destroyActivity(){
-  const v=activityView;activityView=null;activityMounting=false;
-  if(v)await v.dispose?.();activityHost.replaceChildren();activityHost.hidden=true;
+  const epoch=activityEpoch,v=activityView;activityView=null;activityMounting=false;
+  if(v)await v.dispose?.();
+  // A slow audio fade from the retired view cannot erase a newly reopened view.
+  if(epoch===activityEpoch){activityHost.replaceChildren();activityHost.hidden=true;}
  }
  let activityEpoch=0,activityLoadError=false;
  function openActivity(type,context){
@@ -346,7 +366,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  // and service used by future gameplay; no production save is opened.
  try{
   repo=await openPlayerRepository({namespace:AB02_NAMESPACE,initialState:createExplorationInitialState(Date.now())});
-  service=createPlayerService({repo,owner,onChange,onError:e=>{if(!disposed)fail(e)},validateSave:s=>validateExplorationSave(s,assertWorldLocation),resetState:createExplorationInitialState});
+  service=createPlayerService({repo,owner,onChange,onError:e=>{if(!disposed)fail(e)},validateSave:s=>validateExplorationSave(s,assertWorldLocation),resetState:createExplorationInitialState,recoverState:migrateExplorationFixture});
   nav=createWorldNavigation(service,{fixtureNpcs:true,repoBase,signal:abort.signal});
   controller=createExplorationActivities({service});
   for(const d of nav.travelDestinations()){const o=el("option","",d.label);o.value=d.mapId;selector.append(o)}
@@ -368,9 +388,9 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   }
  }catch(e){recoveryError=e;fail(e);showNotice('無法開啟探索試玩','目前無法讀取本機隔離存檔。請重新載入後重試，不會自動清除既有進度。',[]);}
  return {
-  canLeave(){return !pending&&!activityMounting&&!state()?.activity&&!state()?.time?.sleepNotice},
+  canLeave(){return !pending&&!activityMounting&&activityView?.canLeave?.()!==false&&!state()?.activity&&!state()?.time?.sleepNotice},
   onLeaveBlocked(){announce('請依當前活動規則完成、關閉或確認後才能離開探索。')},
   getStats(){return {ready:initialized&&!recoveryError&&(screen!=='map'||Boolean(mapEngine?.getStats()?.ready)),screen,location:state()?.location??null,writer:writable(),activity:state()?.activity?.type??null,scene:sceneSurface?.getStats()??null,activityView:activityView?.getStats?.()??null,map:mapEngine?.getStats()??null,npcCount:npcs.length,saveIsolated:true,pending}},
-  async dispose(){if(disposed)return;activityEpoch++;if(mapEngine&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;abort.abort();npcGeneration++;dismissScene();await destroyActivity();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}root.remove()}
+  async dispose(){if(disposed)return;activityEpoch++;if(mapEngine&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;abort.abort();npcGeneration++;dismissScene();await destroyActivity();controller?.dispose();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}root.remove()}
  };
 }

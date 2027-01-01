@@ -1,7 +1,13 @@
 // Explicitly isolated AB-02 demonstration data. Never treated as official NPC
 // placements or as authored task content. Coordinates come only from point IDs.
-const taskId='ab02-fixture-task';
-const action=(kind,pointId,label)=>Object.freeze({type:'task-'+kind,taskId,pointId,label});
+export const FIXTURE_TASKS=Object.freeze([
+ Object.freeze({id:'ab02-fixture-task',label:'學院巡訪練習',pointIds:Object.freeze(['quiz','challenge','narrative','battle-a']),opening:'這次巡訪需要完成問答、燈陣、劇情與敵人調查四項練習。你可依自己的順序推進，已完成的項目會保存。'}),
+ Object.freeze({id:'ab02-fixture-task-b',label:'協力敵人調查',pointIds:Object.freeze(['battle-b']),opening:'調查同一處的指定敵人；若另一個已承接並進入的調查支點也要求同種敵人，擊殺進度可以一併累計。'})
+]);
+const action=(kind,pointId,label)=>{
+ const task=FIXTURE_TASKS.find(t=>t.pointIds.includes(pointId));
+ return Object.freeze({type:'task-'+kind,taskId:task.id,taskLabel:task.label,opening:task.opening,pointId,label});
+};
 const npc=(id,mapId,pointId,name,gender,dialogue,actions)=>Object.freeze({
  id:'ab02-fixture-'+id,mapId,pointId:mapId+':'+pointId,name,gender,
  direction:'down',dialogue,actions:Object.freeze(actions)

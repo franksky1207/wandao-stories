@@ -112,6 +112,16 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
   faultHook?.('after-commit',null);
   return value;
  };
+ // If the browser loses the completion response *after* a durable commit,
+ // resolve only the exact original receipt under the original owning fence.
+ // This read never runs the mutator or writes the record.
+ const readReceipt=request=>atomic('readonly',r=>{
+  assertOperation(request);invariant(id(request.operationId)&&id(request.kind),'invalid receipt request');assertWriter(r,request,false);
+  const {receipts}=openSeal(r.current);if(!Object.hasOwn(receipts,request.operationId))return {result:null};
+  const receipt=receipts[request.operationId];
+  invariant(receipt.kind===request.kind&&receipt.fingerprint===checksum(request.input??null),'operation ID reused with different input');
+  return {result:{...snapshot(r),duplicate:true,result:copy(receipt.result)}};
+ });
  const exportSave=()=>atomic('readonly',r=>{checkMeta(r);return {result:JSON.stringify(createExport(r.current,scope),null,2)};});
  const replace=(request,next)=>atomic('readwrite',r=>{
   assertWriter(r,request);openSeal(r.current);
@@ -149,7 +159,7 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
    return {write:true,record:updated,result:snapshot(updated)};
   });
  };
- const repo={namespace,scope,read,claim,release,commit,exportSave,importSave,reset,recoverBackup,status,claimRecovery,restoreExternal,close(){closed=true;db.close();}};
+ const repo={namespace,scope,read,claim,release,commit,readReceipt,exportSave,importSave,reset,recoverBackup,status,claimRecovery,restoreExternal,close(){closed=true;db.close();}};
  if(namespace.includes('.test.'))repo.setFaultHook=fn=>{invariant(fn===null||typeof fn==='function','invalid fault hook');faultHook=fn;};
  return repo;
 }

@@ -22,7 +22,7 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
  [modeField,mode]=choice('隔離結果',[['random','正常隨機（10%大成功）'],['normal','普通成功'],['great','大成功']]);
  const controls=[academy,gender,count,mode],quota=make('p','study-quota'),axes=make('div','study-axes'),start=make('button','primary-button','開始研習'),reset=make('button','secondary-button','重置隔離試玩資料'),loadInfo=make('p','study-note','載入研習素材…');
  start.type=reset.type='button';
- const back=make(integration?'button':'a','secondary-button',integration?'返回探索':'返回測試中心');if(integration){back.type='button';back.onclick=()=>integration.exit();}else back.href='#home';
+ const back=make(integration?'button':'a','secondary-button',integration?'返回探索':'返回測試中心');if(integration){back.type='button';back.onclick=()=>{if(!beginning&&!playing&&!ending&&!state().pending)integration.exit();};}else back.href='#home';
  const prefs=presentationPreferences(),settings=make('details','study-settings');settings.append(make('summary','','共用音量'));
  let audio;const sliders={};for(const [k,label] of [['music','音樂音量'],['sfx','音效音量']]){
   const w=make('label','study-field'),input=make('input'),out=make('output');input.type='range';input.min=0;input.max=100;input.value=prefs.get()[k];input.setAttribute('aria-label',label);out.textContent=input.value+'%';
@@ -54,7 +54,7 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   const s=state(),pending=s.pending;quota.textContent='研習額度 '+s.quota+'／100'+(s.nextAt&&s.quota<100?'・下次恢復 '+Math.ceil(Math.max(0,s.nextAt-Date.now())/60000)+' 分鐘內':'・已滿');
   axes.replaceChildren(...AXES.map(k=>make('span',current.axes.includes(k)?'study-axis selected':'study-axis',k+' '+s.values[k])));
   const busy=Boolean(pending||playing||loading||ending||beginning);for(const c of controls)c.disabled=busy;
-  start.disabled=busy||s.quota<Number(count.value)||!loaded;reset.disabled=busy;back.hidden=Boolean(pending||playing||ending);
+  start.disabled=busy||s.quota<Number(count.value)||!loaded;reset.disabled=busy;back.hidden=Boolean(pending||playing||ending||beginning);
   shell.dataset.busy=String(Boolean(pending||playing));if(!integration)document.body.classList.toggle('study-batch-locked',Boolean(pending));
  }
  function draw(phase={action:'idle',frame:1,result:false},local=0,great=false){
@@ -144,5 +144,5 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   if(pool.length){const id=pool[Math.floor(Math.random()*pool.length)];void audio.playTrack(id,{loop:true});if(document.hidden)audio.pause();}
  }).catch(()=>{}); // music/index failures never gate the scene or its study results
  void loadScene();
- return {getStats:()=>({academy:current.id,gender:gender.value,loading,playing,elapsed,sceneCount,resources:loadedImages.size,state:state(),audio:audio?.getStatus()}),dispose(){disposed=true;++token;stop();clearInterval(timer);abort.abort();document.removeEventListener('visibilitychange',visibility);if(!integration)window.removeEventListener('storage',storageChanged);if(modal.open)modal.close();const audioCleanup=audio?.dispose({fadeSeconds:.12});clear();shell.remove();if(!integration)document.body.classList.remove('study-batch-locked');return audioCleanup}};
+ return {canLeave:()=>!beginning&&!playing&&!ending&&!state().pending,getStats:()=>({academy:current.id,gender:gender.value,loading,playing,elapsed,sceneCount,resources:loadedImages.size,state:state(),audio:audio?.getStatus()}),dispose(){disposed=true;++token;stop();clearInterval(timer);abort.abort();document.removeEventListener('visibilitychange',visibility);if(!integration)window.removeEventListener('storage',storageChanged);if(modal.open)modal.close();const audioCleanup=audio?.dispose({fadeSeconds:.12});clear();shell.remove();if(!integration)document.body.classList.remove('study-batch-locked');return audioCleanup}};
 }
