@@ -26,6 +26,7 @@ function getReleaseInfo(){
       const horde=releaseInfo.stage==='HORDE',contest=releaseInfo.stage==='CONTEST',label=contest?'全校資源・校內競賽開發測試':horde?'大規模校外對戰・新版200關':releaseInfo.stage==='AV4'?'戰鬥演出重建・第四階段':'校外對戰・開發測試';
       for(const x of document.querySelectorAll('[data-stage-label]'))x.textContent=label;
       for(const x of document.querySelectorAll('[data-release-title]'))x.textContent='目前階段：'+label;
+      if(releaseInfo.ab01){for(const x of document.querySelectorAll('[data-release-title]'))x.textContent='目前階段：AB-01共用底座';}
       if(contest)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='全校正式素材、校外對戰和競賽測試入口集中管理。競賽隔離演出已正式結案，六首正式競賽BGM已選定；正式玩家存檔及實機限制均不變。';
       if(horde)for(const x of document.querySelectorAll('[data-release-note]'))x.textContent='新版正式200關、同版合法代表養成及第1關不足養成體驗均已接入。正式玩家存檔仍隔離，等待使用者遊玩驗收；手機真機及Safari相容性不冒稱已通過。';
     }
@@ -91,6 +92,8 @@ const extendedRoutes={
   interaction:{id:'interaction-workshop',title:'任務玩法工作室',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
   panorama:{id:'panorama-workshop',title:'故事環景試玩',load:()=>import('./panorama-workshop.mjs').then(m=>m.createPanoramaWorkshop)},
   study:{id:'study-workshop',title:'研習系統試玩',load:()=>import('../../src/study/workshop.mjs').then(m=>m.createStudyWorkshop)},
+  locations:{id:'ab01-location-workshop',title:'學院定位點檢視',load:()=>import('./ab01-a.mjs').then(m=>m.createAb01A)},
+  foundation:{id:'ab01-foundation-workshop',title:'全域底座驗證',load:()=>import('./ab01-b.mjs').then(m=>async opts=>m.mountAb01B(opts.container))},
   city:{id:'main-city-workshop',title:'地圖試玩',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)}
 };
 let extension=null,extensionRoute='',extensionToken=0,studyCleanup=Promise.resolve(),navigationToken=0;

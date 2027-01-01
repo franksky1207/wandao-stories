@@ -1,5 +1,7 @@
 # 內容與工程測試契約
 
+- AB-01：`node --test tests/shared/ab-contract.test.mjs tests/academies/points.test.mjs tests/player-state/kernel.test.mjs`；實際瀏覽器證據與指令見[AB-01](../research/ab-01/README.md)。定位點以合法外門至原始足點驗收，不重跑無關大型戰鬥。
+
 ## 用途、內容與管理
 目前只建立責任說明，不配置框架、不增加可執行程式或流水線。
 
