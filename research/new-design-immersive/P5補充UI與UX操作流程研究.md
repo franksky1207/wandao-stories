@@ -558,3 +558,25 @@ s.t.   Σ v_ji n_j >= r_i  (i=1…k)
 B追加手機390×844實測：合法指定普能力39→角色技能I不足→詳情進精確1次研習草案→實際合法傳送、步行、入景且完整5秒演出→研習成果十軸與「技能任務門檻：折線截擊Ⅰ階」→玩家確認→返回角色完全相符的目標，01A-1變為available（尚未習得）。選單正式名稱「跨院傳送」而非暗示不存在的世界地圖。0頁面錯誤。[角色與達標實測](S3-evidence/B-role-achievement.json)。
 
 獨立唯讀複核逐條對照證據、正式權威界線、導航世代、過期回呼、隔離、10軸研習成果確認及從鎖定回復；發現成果關閉誤消耗/同步throw、隱藏未鎖批不應偷偷開始、16正式條文排列及短視口測試誤點等已修正。效果表兩種疑似下降按反向順序複測未重現。最終結論：**內部獨立複核通過，無須阻擋發布之未解決程式問題**；不替代ChatGPT外部複核、使用者實玩和真機驗收。
+
+
+### 正式測試中心建置、發布及公開讀回
+
+- S3程式與工程證據來源main `fde5b9f75b921c9b9ec91f7cbbd8a9fad5f773b9`（119/119變更檔遠端讀回SHA一致；正式assets/world樹完全相同），使用既有stage CONTEST乾淨來源依正式白名單建置。稀疏checkout缺少既有研究建置依賴時只補齊同SHA檔案，未更改或重跑正式戰鬥研究；正式quick-profile及visual-observation projection檢查通過。
+- 建置1061檔，test 1060檔，發布149,818,766 bytes；相對原gh-pages 1053檔增加8檔，35檔變更／1026相同／0刪除，無正式入口、研究證據或工程fixtures。固定main按需原資源2822項、203,077,194 bytes（非首下載），正式manifest4204項／474,223,299 bytes保持。見[實際build](S3-evidence/build.log)；[乾淨建置19入口](S3-evidence/build-routes.json)全部通過。
+- gh-pages `d277e6de787137352ef945cc16bd5c2f27c3ab92`（parent 3edc540），Pages deployment run [53161027942](https://github.com/franksky1207/wandao-stories/actions/runs/53161027942) completed success。1061/1061完整遠端tree檔名及Git blob精確一致。
+- 實際公開網址讀回source `fde5b9f75b921c9b9ec91f7cbbd8a9fad5f773b9`：[新版測試中心](https://franksky1207.github.io/wandao-stories/test/?v=fde5b9f)。37/37公開HTTP200及檔案SHA與建置完全一致（全部35變更檔加必要入口與靜態素材），另固定main raw環景與研習影格2/2實際SHA一致。[公開HTTP/SHA](S3-evidence/public-hashes.json)；[固定來源抽驗](S3-evidence/public-pinned.json)。
+- 公開Chromium桌機實際19/19功能入口、5分類、原13功能hash相容、工作室真實操作、音訊試聽、紀事錄頁及測試工具reset等，0 JS/HTTP錯誤；正式存檔未建、普通情境DB清理、專門保存獨立保留。[公開路由實證](S3-evidence/public-routes.json)。
+- 實際公開390×844「學院研習」開規劃，選數學／天文各1，確認後合法跨院、2次真5秒演出和結算，完成總耗時38.571秒。初始20，扣2、自然恢復1，最終19，實際增加推理3、感知4、操控1、時序2，結束天文bg-02-01，單一隔離DB與無JS/HTTP。見[公開研習讀回](S3-evidence/public-study.json)、[行程畫面](S3-evidence/public-study-draft.webp)、[成果畫面](S3-evidence/public-study-result.webp)。
+- 公開「任務追蹤與取得」1280×900真實操作：02出發→數學NPC經對話承接、同NPC精確Q單一確認，實際0/10失敗不扣、按重新挑戰新鎖、通過扣1；成果選合法C範圍前往天文，用原地圖星環觀測員進C並一次確認、真實盤通過扣1，未提前自動完成N或取得技能。見[公開Q/C](S3-evidence/public-QC.log)。公開初次工程讀回腳本曾因根頁轉址至web/development-center的相對模組URL、代理連線配置錯誤而停止，修正**測試腳本**後實際重驗通過，非正式功能、資源缺失或Pages部署失敗，不須重建網站。
+- 公開後僅更新本發布證據、承接文件與公開驗收腳本，不改發布來源程式，不重部署。正式入口未對外發布，P5仍等待ChatGPT外部複核及使用者遊玩採納。
+
+### 使用者實玩清單（直接到既有隔離情境）
+
+1. [學院研習](https://franksky1207.github.io/wandao-stories/test/?v=fde5b9f#study)（手機直向）：進入直接開研習規劃，點「依能力研習」，數學學院「加入 1 次」、點感知再天文學院「加入 1 次」→「確認並開始研習（2 次）」，觀察不需逐院再次點擊，結束最後院、十軸成果及真實額度。
+2. [任務追蹤與取得](https://franksky1207.github.io/wandao-stories/test/?v=fde5b9f#progression)（桌機或手機）：初始數學院任務總覽，折線截擊I「前往發布人物」，抵達巡訪導覽員→「繼續」承接。常駐點「聽取調查緣由」直接進劇情；或「核對數量」只一次開始問答，失敗可直接重試，成功看後續合法節點。行動仍可手動中斷並在常駐直接續走。
+3. [校內競賽](https://franksky1207.github.io/wandao-stories/test/?v=fde5b9f#contest)（手機或桌機）：初始合格，選「學術辯論大賽」→「參加競賽」→結果確認回同選單，已參移區。要看不足守門可由「測試」設定十項初始能力0→套用後全部能力不足，選學術辯論詳情→規劃研習。
+4. [自由探索](https://franksky1207.github.io/wandao-stories/test/?v=fde5b9f#exploration)（手機橫向）：選單→「跨院傳送」→直接點天文學院；可從所在地圖點場景入口前往，進場景時戶外HUD隱藏、拖曳環景，返回自然恢復。不用輸入搜尋或二次傳送確認。若只看環景，從學院研習入口「關閉」規劃後直接拖曳數學研習場景。
+5. [校外戰鬥日常](https://franksky1207.github.io/wandao-stories/test/?v=fde5b9f#off-campus)（桌機）：預設十種I階技能合法初態，開始第一關；勝利結果「挑戰下一關」不重走館舍。失敗者可免費重試，既有戰鬥規則維持。可略過，工程端已做真1倍通關及代表性失敗驗收。
+
+一般測試重新整理回合法情境起點，只有[保存、離線與恢復](https://franksky1207.github.io/wandao-stories/test/?v=fde5b9f#save-recovery)獨立保存；不要求使用者重複工程大批測試。

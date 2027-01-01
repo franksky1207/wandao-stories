@@ -1,0 +1,340 @@
+{
+  "sourceCommit": "fde5b9f75b921c9b9ec91f7cbbd8a9fad5f773b9",
+  "changedLocalPaths": [
+    "test/deployment-manifest.json",
+    "test/release-info.json",
+    "test/src/story/scene-view.mjs",
+    "test/src/tasks/domain.mjs",
+    "test/src/study/workshop.mjs",
+    "test/src/player-state/repository.mjs",
+    "test/src/player-state/activities.mjs",
+    "test/src/player-state/model.mjs",
+    "test/src/progression/immersive-role.css",
+    "test/src/progression/immersive-role.mjs",
+    "test/src/progression/study-itinerary.mjs",
+    "test/src/progression/study-planner-worker.mjs",
+    "test/src/progression/study-planner.css",
+    "test/src/progression/study-solver.mjs",
+    "test/src/progression/study-planner.mjs",
+    "test/src/immersive/test-session.mjs",
+    "test/src/immersive/activity.css",
+    "test/src/immersive/frame.css",
+    "test/src/immersive/quota.css",
+    "test/src/immersive/quota.mjs",
+    "test/src/immersive/frame.mjs",
+    "test/src/contest/live-authority.mjs",
+    "test/src/panorama/sphere.mjs",
+    "test/src/panorama/sphere-view.mjs",
+    "test/src/main-city/prototype.mjs",
+    "test/src/exploration/activity-view.mjs",
+    "test/src/exploration/world-selector.mjs",
+    "test/src/exploration/scene-surface.mjs",
+    "test/src/exploration/workshop.mjs",
+    "test/src/exploration/scene-surface.css",
+    "test/src/exploration/task-guidance.mjs",
+    "test/web/development-center/release-info.json",
+    "test/web/development-center/interaction-workshop.mjs",
+    "test/web/development-center/scenarios.mjs",
+    "test/web/development-center/test-center.css"
+  ],
+  "verified": 37,
+  "passed": 37,
+  "checks": [
+    {
+      "path": "test/assets/academies/01/maps/math-formal-0-0.webp",
+      "http": 200,
+      "bytes": 114820,
+      "sha256": "a4adf465ca34c34e3de29ce9273f71e6e79fe7d328173f88abfd0d2c8f392206",
+      "expected": "a4adf465ca34c34e3de29ce9273f71e6e79fe7d328173f88abfd0d2c8f392206",
+      "pass": true
+    },
+    {
+      "path": "test/deployment-manifest.json",
+      "http": 200,
+      "bytes": 214653,
+      "sha256": "d33f1e150625b7933106acf46e111194cf89056e55f4fd4b8d7799e133d07091",
+      "expected": "d33f1e150625b7933106acf46e111194cf89056e55f4fd4b8d7799e133d07091",
+      "pass": true
+    },
+    {
+      "path": "test/index.html",
+      "http": 200,
+      "bytes": 612,
+      "sha256": "580d9c7d57a5a7440de84e1dbef745d14a369dc96a7dbc0926fd127616e7a8a0",
+      "expected": "580d9c7d57a5a7440de84e1dbef745d14a369dc96a7dbc0926fd127616e7a8a0",
+      "pass": true
+    },
+    {
+      "path": "test/release-info.json",
+      "http": 200,
+      "bytes": 21183,
+      "sha256": "b77abfc91de514d6cc8be8a71e29a92519e24010504a44b794bb6c956d6f149e",
+      "expected": "b77abfc91de514d6cc8be8a71e29a92519e24010504a44b794bb6c956d6f149e",
+      "pass": true
+    },
+    {
+      "path": "test/src/contest/live-authority.mjs",
+      "http": 200,
+      "bytes": 2149,
+      "sha256": "fe0b9831e91b3c223f1bc33964365353241da865a4a0efe71261d51f23b2c20e",
+      "expected": "fe0b9831e91b3c223f1bc33964365353241da865a4a0efe71261d51f23b2c20e",
+      "pass": true
+    },
+    {
+      "path": "test/src/exploration/activity-view.mjs",
+      "http": 200,
+      "bytes": 38356,
+      "sha256": "01afe3fdc56fcf09afca9b6d386904a41cae44f36f875a1f26adee5445734262",
+      "expected": "01afe3fdc56fcf09afca9b6d386904a41cae44f36f875a1f26adee5445734262",
+      "pass": true
+    },
+    {
+      "path": "test/src/exploration/scene-surface.css",
+      "http": 200,
+      "bytes": 3574,
+      "sha256": "9bc980f5964080f5d1b3084b3e20983fa2159bd933a6a9db42bb7c27aabf4ea0",
+      "expected": "9bc980f5964080f5d1b3084b3e20983fa2159bd933a6a9db42bb7c27aabf4ea0",
+      "pass": true
+    },
+    {
+      "path": "test/src/exploration/scene-surface.mjs",
+      "http": 200,
+      "bytes": 6160,
+      "sha256": "b838ad11df926062534779598ff4df0c5c0b9563cad61d297f708eedcf0c9d47",
+      "expected": "b838ad11df926062534779598ff4df0c5c0b9563cad61d297f708eedcf0c9d47",
+      "pass": true
+    },
+    {
+      "path": "test/src/exploration/task-guidance.mjs",
+      "http": 200,
+      "bytes": 15718,
+      "sha256": "a7bf82251a0ed4c313ffd4a48e5c689dd680795d7946330cb261c066b7f19a19",
+      "expected": "a7bf82251a0ed4c313ffd4a48e5c689dd680795d7946330cb261c066b7f19a19",
+      "pass": true
+    },
+    {
+      "path": "test/src/exploration/workshop.mjs",
+      "http": 200,
+      "bytes": 71509,
+      "sha256": "833d73e7196dce96fb9d4a7feb6dddb25203fcf24f5a12a7cf8888d4ea6ce366",
+      "expected": "833d73e7196dce96fb9d4a7feb6dddb25203fcf24f5a12a7cf8888d4ea6ce366",
+      "pass": true
+    },
+    {
+      "path": "test/src/exploration/world-selector.mjs",
+      "http": 200,
+      "bytes": 1205,
+      "sha256": "9d460d9f309b360d5d41780acd7579a51e6d674ed2e5f5d2d3be26a9dd30efb6",
+      "expected": "9d460d9f309b360d5d41780acd7579a51e6d674ed2e5f5d2d3be26a9dd30efb6",
+      "pass": true
+    },
+    {
+      "path": "test/src/immersive/activity.css",
+      "http": 200,
+      "bytes": 14769,
+      "sha256": "4e6b47d60834c89ab3324c055f4a57c0afcaa99b38d0de70a29f6e9c8679a4ed",
+      "expected": "4e6b47d60834c89ab3324c055f4a57c0afcaa99b38d0de70a29f6e9c8679a4ed",
+      "pass": true
+    },
+    {
+      "path": "test/src/immersive/frame.css",
+      "http": 200,
+      "bytes": 16743,
+      "sha256": "0f878a44e0fc66d173ed82ec96459d9b71237f65a329e163f7acfbe9544e242f",
+      "expected": "0f878a44e0fc66d173ed82ec96459d9b71237f65a329e163f7acfbe9544e242f",
+      "pass": true
+    },
+    {
+      "path": "test/src/immersive/frame.mjs",
+      "http": 200,
+      "bytes": 14070,
+      "sha256": "031ba8797265fbcb551bf3e48038fe9b8e2da0cf4f4e24e2919a8f19a4673d96",
+      "expected": "031ba8797265fbcb551bf3e48038fe9b8e2da0cf4f4e24e2919a8f19a4673d96",
+      "pass": true
+    },
+    {
+      "path": "test/src/immersive/quota.css",
+      "http": 200,
+      "bytes": 2164,
+      "sha256": "0350cbf6cb353801dd2269930ca257c39c68afa9d27bfa5053a9cd00426d868e",
+      "expected": "0350cbf6cb353801dd2269930ca257c39c68afa9d27bfa5053a9cd00426d868e",
+      "pass": true
+    },
+    {
+      "path": "test/src/immersive/quota.mjs",
+      "http": 200,
+      "bytes": 6262,
+      "sha256": "5a82a7c4e82e18dae17f6978b2d2341899190b6b492f1be51ad6332b95c3e139",
+      "expected": "5a82a7c4e82e18dae17f6978b2d2341899190b6b492f1be51ad6332b95c3e139",
+      "pass": true
+    },
+    {
+      "path": "test/src/immersive/test-session.mjs",
+      "http": 200,
+      "bytes": 11175,
+      "sha256": "785b881097f8a6a67c822f6d4605b44b972b0539bccaa62ca57d8fd0f7f343a0",
+      "expected": "785b881097f8a6a67c822f6d4605b44b972b0539bccaa62ca57d8fd0f7f343a0",
+      "pass": true
+    },
+    {
+      "path": "test/src/main-city/prototype.mjs",
+      "http": 200,
+      "bytes": 34547,
+      "sha256": "40bb38303415fc94c598ad5ae6ac359ae3946141cb27011f2cebbdf94bdd3984",
+      "expected": "40bb38303415fc94c598ad5ae6ac359ae3946141cb27011f2cebbdf94bdd3984",
+      "pass": true
+    },
+    {
+      "path": "test/src/panorama/sphere-view.mjs",
+      "http": 200,
+      "bytes": 4130,
+      "sha256": "bc18459a7e83e8dfa74a217511d133a10637cbb0fea0eea1bedadb361c15098e",
+      "expected": "bc18459a7e83e8dfa74a217511d133a10637cbb0fea0eea1bedadb361c15098e",
+      "pass": true
+    },
+    {
+      "path": "test/src/panorama/sphere.mjs",
+      "http": 200,
+      "bytes": 4758,
+      "sha256": "6f6ca27ce59787a28e7f51ffe010b40af88acbbc22e62f2d0fc741d8ed575750",
+      "expected": "6f6ca27ce59787a28e7f51ffe010b40af88acbbc22e62f2d0fc741d8ed575750",
+      "pass": true
+    },
+    {
+      "path": "test/src/player-state/activities.mjs",
+      "http": 200,
+      "bytes": 8745,
+      "sha256": "0720cf4fc56fd97176d68870f1ff7df47ee5dd3f2531e3653c0087d49956fce1",
+      "expected": "0720cf4fc56fd97176d68870f1ff7df47ee5dd3f2531e3653c0087d49956fce1",
+      "pass": true
+    },
+    {
+      "path": "test/src/player-state/model.mjs",
+      "http": 200,
+      "bytes": 14484,
+      "sha256": "c80d5ca267a7c8130b2c02a5584a67a49bb15ee48690c0a2904f91d2dedde0fe",
+      "expected": "c80d5ca267a7c8130b2c02a5584a67a49bb15ee48690c0a2904f91d2dedde0fe",
+      "pass": true
+    },
+    {
+      "path": "test/src/player-state/repository.mjs",
+      "http": 200,
+      "bytes": 17257,
+      "sha256": "e39cdf99f78efca0231804eaa6ad4e8e494538a38fdf32e023a5fbdfd07e2a28",
+      "expected": "e39cdf99f78efca0231804eaa6ad4e8e494538a38fdf32e023a5fbdfd07e2a28",
+      "pass": true
+    },
+    {
+      "path": "test/src/progression/immersive-role.css",
+      "http": 200,
+      "bytes": 4352,
+      "sha256": "2387ded8e58581ca1b52a550c42d14d4b92fc59db74376d0facb7fcec3429d4e",
+      "expected": "2387ded8e58581ca1b52a550c42d14d4b92fc59db74376d0facb7fcec3429d4e",
+      "pass": true
+    },
+    {
+      "path": "test/src/progression/immersive-role.mjs",
+      "http": 200,
+      "bytes": 11327,
+      "sha256": "f432f0f01e18e0eb9adb425a643c0ff64c9c9a70052859cd636da503a4b116bc",
+      "expected": "f432f0f01e18e0eb9adb425a643c0ff64c9c9a70052859cd636da503a4b116bc",
+      "pass": true
+    },
+    {
+      "path": "test/src/progression/study-itinerary.mjs",
+      "http": 200,
+      "bytes": 5020,
+      "sha256": "e50a9c2cc787fc2e3b77482d8b1ec70324027ea57fb76965ecb18c6bf633d2b2",
+      "expected": "e50a9c2cc787fc2e3b77482d8b1ec70324027ea57fb76965ecb18c6bf633d2b2",
+      "pass": true
+    },
+    {
+      "path": "test/src/progression/study-planner-worker.mjs",
+      "http": 200,
+      "bytes": 262,
+      "sha256": "c5738c5a90809fd96c80a30a4799fde6585254fe572ba8ed4cd8eb59e57e00e2",
+      "expected": "c5738c5a90809fd96c80a30a4799fde6585254fe572ba8ed4cd8eb59e57e00e2",
+      "pass": true
+    },
+    {
+      "path": "test/src/progression/study-planner.css",
+      "http": 200,
+      "bytes": 4621,
+      "sha256": "e0a05e25dfa83fc5564b2ab83dccd21eb900e488d1e6d10d1ab7b4bac87cdc9c",
+      "expected": "e0a05e25dfa83fc5564b2ab83dccd21eb900e488d1e6d10d1ab7b4bac87cdc9c",
+      "pass": true
+    },
+    {
+      "path": "test/src/progression/study-planner.mjs",
+      "http": 200,
+      "bytes": 11556,
+      "sha256": "f5b25ce85c044264a2c071d1c7e32e112a511314db553fe47414308cb4e7dab0",
+      "expected": "f5b25ce85c044264a2c071d1c7e32e112a511314db553fe47414308cb4e7dab0",
+      "pass": true
+    },
+    {
+      "path": "test/src/progression/study-solver.mjs",
+      "http": 200,
+      "bytes": 6184,
+      "sha256": "ea8545766a014c9c0040dff72eca23861e62d08785784504b9865ca740ff8b6a",
+      "expected": "ea8545766a014c9c0040dff72eca23861e62d08785784504b9865ca740ff8b6a",
+      "pass": true
+    },
+    {
+      "path": "test/src/story/scene-view.mjs",
+      "http": 200,
+      "bytes": 21150,
+      "sha256": "6b9c1de9fc0a482a43db2f639557a9e2f094b2467c169007b146a02c3ab92101",
+      "expected": "6b9c1de9fc0a482a43db2f639557a9e2f094b2467c169007b146a02c3ab92101",
+      "pass": true
+    },
+    {
+      "path": "test/src/study/workshop.mjs",
+      "http": 200,
+      "bytes": 19045,
+      "sha256": "83f20e38eb1db954faf4fac9c88ac4cc4907cd4fbd0b2f903ce3c2e2449cdd2e",
+      "expected": "83f20e38eb1db954faf4fac9c88ac4cc4907cd4fbd0b2f903ce3c2e2449cdd2e",
+      "pass": true
+    },
+    {
+      "path": "test/src/tasks/domain.mjs",
+      "http": 200,
+      "bytes": 26267,
+      "sha256": "bbb92b0fdddf3606ec70d28ea8d9dc2a4799d79eb09cb00c5b8c667a452a20ff",
+      "expected": "bbb92b0fdddf3606ec70d28ea8d9dc2a4799d79eb09cb00c5b8c667a452a20ff",
+      "pass": true
+    },
+    {
+      "path": "test/web/development-center/interaction-workshop.mjs",
+      "http": 200,
+      "bytes": 23945,
+      "sha256": "73df9d176774a458ff672dc7fd0f1a9787eb58ce36d05bb9ba050b1d9c597fc0",
+      "expected": "73df9d176774a458ff672dc7fd0f1a9787eb58ce36d05bb9ba050b1d9c597fc0",
+      "pass": true
+    },
+    {
+      "path": "test/web/development-center/release-info.json",
+      "http": 200,
+      "bytes": 21183,
+      "sha256": "b77abfc91de514d6cc8be8a71e29a92519e24010504a44b794bb6c956d6f149e",
+      "expected": "b77abfc91de514d6cc8be8a71e29a92519e24010504a44b794bb6c956d6f149e",
+      "pass": true
+    },
+    {
+      "path": "test/web/development-center/scenarios.mjs",
+      "http": 200,
+      "bytes": 11293,
+      "sha256": "78d224652e67a3854a8d9b223e420b4b3183d780267df62a49c5e8097240b621",
+      "expected": "78d224652e67a3854a8d9b223e420b4b3183d780267df62a49c5e8097240b621",
+      "pass": true
+    },
+    {
+      "path": "test/web/development-center/test-center.css",
+      "http": 200,
+      "bytes": 7188,
+      "sha256": "f84883279a9c30b7dad468d955e5db5778c499dd3e73e3dd0a269ad8cc4b36b4",
+      "expected": "f84883279a9c30b7dad468d955e5db5778c499dd3e73e3dd0a269ad8cc4b36b4",
+      "pass": true
+    }
+  ]
+}
