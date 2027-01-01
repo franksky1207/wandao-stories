@@ -1,9 +1,10 @@
 // AB-02 shared lifecycle integration. Gameplay examples are explicitly isolated
 // from formal task/ownership/economy authorities, not shortcut result buttons.
 import {AB02_NAMESPACE} from '../player-state/repository.mjs';
+import {FIXTURE_TASKS} from './fixtures.mjs';
 export {needsExplorationRecovery} from '../player-state/repository.mjs';
 import {invariant,integer,copy,freshPlayerState} from '../player-state/model.mjs';
-import {beginActivity,finishActivity,interruptActivity,applyKill} from '../player-state/activities.mjs';
+import {beginActivity,finishActivity,interruptActivity,applyKill,ensureFree} from '../player-state/activities.mjs';
 import {layouts} from '../study/layouts.mjs';
 import {OFFICIAL_CONTESTS,MATERIALS,ROUND_LABELS} from '../contest/authority.mjs';
 import {makeThemeQuiz} from '../interaction/quiz/batch1-quiz.mjs';
@@ -14,7 +15,8 @@ import {createDebugBattle} from '../battle/engine/official-battle.mjs';
 import {buildFormalEncounter,stageInfo} from '../battle/engine/formal-stages.mjs';
 export {AB02_NAMESPACE};
 const fixtureId='ab02-fixture-task',fixtureB='ab02-fixture-task-b';
-const pointIds=['quiz','challenge','narrative','battle-a','battle-b'];
+const fixturePointIds=Object.freeze(Object.fromEntries(FIXTURE_TASKS.map(t=>[t.id,t.pointIds])));
+const pointIds=FIXTURE_TASKS.flatMap(t=>t.pointIds);
 const enemyId=buildFormalEncounter(1).waves[0].actors[0].enemyId;
 // Representative, isolated starter state; the balanced 40-axis sample lets the
 // player actually enter contest rounds without first performing dozens of study
@@ -47,16 +49,49 @@ export function lockContestResult(s,contestId,rng=Math.random){
  for(const material of MATERIALS[contest.material])rewards[material]=grade*(contest.material==='洗煉'?100:400);
  return {qualified,place,calibratedQ,rewards,rounds,stats,threshold,M,P};
 }
+const fixtureKind=pointId=>pointId.startsWith('battle-')?'battle':pointId;
+function initialPoint(pointId){
+ const kind=fixtureKind(pointId);
+ return {kind,status:'available',...(kind==='battle'?{sceneId:null,enemyId,target:5,kills:0}:{})};
+}
+function acceptFixture(s,taskId){
+ invariant(s.settings.explorationFixture==='ab02-v1'&&Object.hasOwn(fixturePointIds,taskId),'isolated fixture only');
+ const t=s.tasks[taskId]??={points:{}};t.accepted=true;
+ for(const pointId of fixturePointIds[taskId])t.points[pointId]??=initialPoint(pointId);
+ return t;
+}
+/** Local fixture schema refinement only; prior AB02 point rewards/progress
+ * and receipts survive. The historical battle-b point used the first task's
+ * ID. The new independent task owns it, without granting or debiting anything. */
+export function migrateExplorationFixture(s){
+ if(s.settings.explorationFixture!=='ab02-v1')return;
+ const old=s.tasks[fixtureId]?.points?.['battle-b'];
+ if(old){
+  // A boot recovery has already discarded every incomplete task activity.
+  invariant(!s.activity?.type.startsWith('task-'),'migrate only after resumable task recovery');
+  const target=s.tasks[fixtureB]??={points:{}},existing=target.points['battle-b'];
+  const rank=p=>p?.status==='completed'?3:p?.status==='entered'?2:p?.status==='available'?1:0;
+  if(rank(old)>rank(existing)||(rank(old)===rank(existing)&&old.kills>(existing?.kills??0)))target.points['battle-b']=old;
+  delete s.tasks[fixtureId].points['battle-b'];
+ }
+ for(const taskId of [fixtureId,fixtureB])if(s.tasks[taskId])acceptFixture(s,taskId);
+}
 function ensureFixturePoint(s,type,request){
- invariant(s.settings.explorationFixture==='ab02-v1','isolated fixture only');
- const taskId=request.taskId??fixtureId,taskPointId=request.pointId??request.taskPointId??type.slice(5);
- invariant([fixtureId,fixtureB].includes(taskId)&&pointIds.includes(taskPointId),'unknown isolated task fixture');
- const kind=taskPointId.startsWith('battle-')?'battle':taskPointId;
+ invariant(s.settings.explorationFixture==='ab02-v1','isolated fixture only');ensureFree(s);migrateExplorationFixture(s);
+ const taskPointId=request.pointId??request.taskPointId??type.slice(5);
+ const requestedId=request.taskId??fixtureId;
+ // Accept prior AB02 fixture references, but all new battle-b progress has a
+ // separate canonical task ID.
+ const taskId=taskPointId==='battle-b'&&requestedId===fixtureId?fixtureB:requestedId;
+ invariant(fixturePointIds[taskId]?.includes(taskPointId),'unknown isolated task fixture');
+ const kind=fixtureKind(taskPointId);
  invariant(type==='task-'+kind,'wrong isolated point kind');
- const t=s.tasks[taskId]??={points:{}};
- const expectedScene=s.location.sceneId??s.location.mapId+':outdoor';
- const p=t.points[taskPointId]??={kind,status:'available',...(kind==='battle'?{sceneId:expectedScene,enemyId,target:5,kills:0}:{})};
- if(kind==='battle')invariant(p.sceneId===expectedScene,'return to the original battle scene');
+ const t=acceptFixture(s,taskId);
+ const p=t.points[taskPointId],expectedScene=s.location.sceneId??s.location.mapId+':outdoor';
+ if(kind==='battle'){
+  if(p.sceneId===null&&p.status==='available')p.sceneId=expectedScene;
+  invariant(p.sceneId===expectedScene,'return to the original battle scene');
+ }
  return {taskId,taskPointId,...(kind==='battle'?{sceneId:p.sceneId,enemyId:p.enemyId}:{})};
 }
 export function validateExplorationSave(state,validateWorldLocation=()=>{}){
@@ -65,9 +100,9 @@ export function validateExplorationSave(state,validateWorldLocation=()=>{}){
  for(const [taskId,t] of Object.entries(state.tasks)){
   invariant([fixtureId,fixtureB].includes(taskId)&&t&&typeof t.points==='object','foreign task fixture');
   for(const [pointId,p] of Object.entries(t.points)){
-   const kind=pointId.startsWith('battle-')?'battle':pointId;
+   const kind=fixtureKind(pointId);
    invariant(pointIds.includes(pointId)&&p.kind===kind&&['available','entered','completed'].includes(p.status),'invalid task fixture');
-   if(kind==='battle')invariant(p.enemyId===enemyId&&p.target===5&&integer(p.kills,0,5)&&typeof p.sceneId==='string'&&(p.kills===5)===(p.status==='completed'),'invalid kill fixture');
+   if(kind==='battle')invariant(p.enemyId===enemyId&&p.target===5&&integer(p.kills,0,5)&&(typeof p.sceneId==='string'||(p.sceneId===null&&p.status==='available'&&p.kills===0))&&(p.kills===5)===(p.status==='completed'),'invalid kill fixture');
   }
  }
  const a=state.activity;if(!a)return;
@@ -91,11 +126,11 @@ export function validateExplorationSave(state,validateWorldLocation=()=>{}){
 }
 export function createExplorationActivities({service,rng=Math.random,now=()=>performance.now(),documentRef=globalThis.document,onChange=()=>{}}={}){
  invariant(service&&service.namespace===AB02_NAMESPACE,'exploration activity fixture requires isolated AB-02 repository');
- let local=null,lastResult=null,serial=Promise.resolve(),battleBatch=null;
- const run=fn=>{const p=serial.then(fn);serial=p.catch(()=>{});return p;};
+ let local=null,lastResult=null,serial=Promise.resolve(),battleBatch=null,disposed=false;
+ const run=fn=>{const p=serial.then(()=>{if(disposed)return getView();return fn();});serial=p.catch(()=>{});return p;};
  const state=()=>service.getSnapshot()?.state;
  function clear({preserveBattle=false}={}){if(local?.session){local.session.leave();}if(local?.battle)local.battle.dispose();local=null;if(!preserveBattle)battleBatch=null;}
- function current(){const a=state()?.activity;if(local&&local.id!==a?.id)clear();return a;}
+ function current(){const a=state()?.activity;if(local&&local.id!==a?.id)clear({preserveBattle:!a&&!!battleBatch});return a;}
  function getView(){
   const a=current();let presentation=null;
   if(local?.session){presentation=local.session.getState();if(a?.type==='task-challenge')presentation.target=presentation.fixture.target;}
@@ -104,7 +139,7 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
   const battleActivity=a??lastResult?.activity;const scene=battleActivity?.returnPoint?.sceneId?.match(/^bg-(\d{2})-(\d{2})$/);const battleBackground=battleBatch?(battleActivity?.type==='task-battle'&&scene?'assets/backgrounds/'+scene[1]+'/'+scene[1]+'-'+scene[2]+'.webp':stageInfo(battleBatch.snapshot.stage).backgroundPath):null;
   return {activity:a?copy(a):null,kind:a?.type??null,presentation,lastResult:copy(lastResult),battleBatch:copy(battleBatch),battleBackground};
  }
- function notify(){onChange(getView());}
+ function notify(){if(!disposed)onChange(getView());}
  function makeLocal(a){
   if(!a||['study','contest'].includes(a.type))return;
   clear();
@@ -118,6 +153,7 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
  }
  async function settle(a,outcome){
   const snapshot=await service.command('activity-finish',{id:a.id,outcome},s=>finishActivity(s,a.id,outcome),{operationId:'finish:'+a.id});
+  if(disposed)return getView();
   if(snapshot.state.activity?.id!==a.id){lastResult={...snapshot.result?.result,...outcome,activity:copy(a)};clear({preserveBattle:!!battleBatch});}notify();return getView();
  }
  function start(kind,request={}){
@@ -142,6 +178,7 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
     }
     return beginActivity(s,{id:activityId,type:kind,payload});
    },{operationId:'start:'+activityId});
+   if(disposed)return getView();
    lastResult=null;battleBatch=null;
    if(snapshot.state.activity?.id===activityId)makeLocal(snapshot.state.activity);
    notify();return getView();
@@ -156,6 +193,11 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
   });
  }
  return {start,getView,
+  acceptFixtureTask({taskId}={}){return run(async()=>{
+   await service.command('fixture-task-accept',{taskId},s=>{ensureFree(s);migrateExplorationFixture(s);const t=acceptFixture(s,taskId);return {taskId,accepted:t.accepted};});
+   notify();return getView();
+  });},
+
   finishLocked(activityId){return run(async()=>{const a=current();if(!a&&lastResult?.activity?.id===activityId)return getView();invariant(a&&['study','contest'].includes(a.type)&&(!activityId||a.id===activityId),'no matching locked activity');return settle(a,{});});},
   interrupt(){return run(async()=>{const a=current();if(!a)return getView();invariant(!['study','contest','off-campus'].includes(a.type),'activity must continue');const snapshot=await service.command('activity-interrupt',{id:a.id},s=>interruptActivity(s,a.id));if(!snapshot.state.activity){clear();lastResult={status:'discarded',activity:a};}notify();return getView();});},
   quizAnswer(index,expectedIndex){return action('task-quiz',{type:'answer',index,expectedIndex});},
@@ -165,26 +207,28 @@ export function createExplorationActivities({service,rng=Math.random,now=()=>per
   tickBattle(elapsedMs){return run(async()=>{
    const a=current();if(!a||!local?.battle||documentRef?.hidden)return getView();
    invariant(Number.isFinite(elapsedMs)&&elapsedMs>=0,'invalid elapsed time');
-   const battle=local.battle;
+   const runtime=local,battle=runtime.battle;
    battle.advanceTo(battle.time+Math.min(elapsedMs,250)/1000);
    const events=battle.drainEvents();battleBatch={snapshot:battle.snapshot(),events,result:battle.result()};
    if(a.type==='task-battle'){
-    local.pendingKills.push(...events.filter(ev=>ev.type==='death'&&ev.actor?.team==='enemy'&&ev.actor?.planned&&ev.actor?.enemyId===a.payload.enemyId));
-    for(const ev of [...local.pendingKills]){
-     if(ev.type!=='death'||ev.actor?.team!=='enemy'||!ev.actor?.planned||ev.actor?.enemyId!==a.payload.enemyId||local.killIds.has(ev.actor.id))continue;
+    runtime.pendingKills.push(...events.filter(ev=>ev.type==='death'&&ev.actor?.team==='enemy'&&ev.actor?.planned&&ev.actor?.enemyId===a.payload.enemyId));
+    for(const ev of [...runtime.pendingKills]){
+     if(ev.type!=='death'||ev.actor?.team!=='enemy'||!ev.actor?.planned||ev.actor?.enemyId!==a.payload.enemyId||runtime.killIds.has(ev.actor.id))continue;
      const killId=ev.actor.id;
      const snapshot=await service.command('activity-kill',{id:a.id,killId},s=>{
       const applied=applyKill(s,{sceneId:a.payload.sceneId,enemyId:a.payload.enemyId});
       if(s.tasks[a.payload.taskId].points[a.payload.taskPointId].status==='completed')return {applied,settlement:finishActivity(s,a.id,{success:true})};
       return {applied};
      },{operationId:'kill:'+a.id+':'+killId});
-     if(snapshot.result?.result?.status==='blocked-by-sleep')return getView();local.killIds.add(killId);local.pendingKills=local.pendingKills.filter(e=>e.actor.id!==killId);
-     if(!snapshot.state.activity){lastResult={status:'settled',success:true,activity:a,...snapshot.result?.result};clear({preserveBattle:true});notify();return getView();}
+     if(disposed)return getView();
+     if(snapshot.result?.result?.status==='blocked-by-sleep')return getView();runtime.killIds.add(killId);runtime.pendingKills=runtime.pendingKills.filter(e=>e.actor.id!==killId);
+     if(!snapshot.state.activity){lastResult={status:'settled',success:true,activity:a,...snapshot.result?.result};if(local===runtime)clear({preserveBattle:true});notify();return getView();}
+     if(local!==runtime)return getView();
     }
    }
    const result=battle.result();if(result)return settle(a,{success:a.type==='off-campus'&&result.win,battle:{outcome:result.outcome,time:result.time,counts:result.counts,playerHp:result.playerHp}});
    notify();return getView();
   });},
-  dispose(){clear();}
+  dispose(){disposed=true;clear();}
  };
 }

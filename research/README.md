@@ -1,6 +1,6 @@
 # 研究成果與正式承接索引
 
-- [新版AB-01正式施工及驗收](ab-01/README.md)：40院固定語意定位點、唯一現實時間與本機存檔／原子交易底座。研究證據不進玩家載入清單。
+- [新版AB工程正式施工及驗收](ab-01/README.md)：40院固定語意定位點、唯一現實時間與本機存檔／原子交易底座。研究證據不進玩家載入清單。
 
 本目錄保留現行有效研究結論、正式配置矩陣、未來內容創作與量產所需資料、編譯輸入及必要可重現驗證。已正式結案的研究不再重新施工；不必留存全部過程、原始驗收媒體與淘汰候選。原始資料及歷史版本於 [全庫瘦身前固定提交](https://github.com/franksky1207/wandao-stories/tree/6089c00ab97469adff054b4efbb82d3979616618/research) 可完整回查。
 
@@ -12,7 +12,8 @@
 | 校外對戰 | [正式200關](balance-model/off-campus-v2/formal-200.json)、[敵方能力與順序](enemy-ability/README.md)、[機制](battle-mechanisms/README.md)、[校外規劃](../docs/18-校外對戰後續開發路線圖.md)；BplusMicro及實際編譯與重現輸入保留，淘汰候選由Git追溯。 |
 | 美術、競賽及特效 | [美術研究入口](art/README.md)、[正式素材及SOP](../assets/README.md)；已結案，正式美術／音訊不動。 |
 | 新版設計三線（正式結案） | [新版主要設計](../關卡設計再思考.md)；[A研習美術與工程](new-design-round2/A/README.md)、[A音樂補修](new-design-round3/A/README.md)、[B第四輪已採納模型研究](new-design-round4/B/README.md)、[C第四輪已採納參考配置](new-design-round4/C/README.md)。各輪研究原始數據、程式及驗收仍保留；B/C正式接線及正式內容創作未授權。 |
-| 新版AB工程施工前置 | [唯讀盤點證據](new-design-ab-preflight/README.md)、[施工批次與相依](../docs/15-開發計畫與進度.md#ab-preflight)、[新版正式設計](../關卡設計再思考.md)。探索世界及全域本機系統正式設計定案；不代表已有定位點、NPC配置、傳送、存檔或時間接線，不施工。 |
+| 新版AB工程 | [AB-01／02／03驗收及承接](ab-01/README.md)、[開發進度](../docs/15-開發計畫與進度.md#ab-preflight)、[新版正式設計](../關卡設計再思考.md)。AB-01/02外審A及使用者正式結案；AB-03合流驗收完成內部及獨立複核，待外審與使用者裁決，C/D及量產未授權。前置原稿由固定Git歷史追溯；保留必要實證，不另維護重複施工計畫。 |
+| 後續地圖渲染／VFX研究 | [新版設計：地圖視覺](../關卡設計再思考.md#world-visual-research)、[41圖結構化候選150項](academies/visual-render-survey.json)、[VFX原始碼研究](../關卡設計再思考.md#procedural-vfx-research)。24 A／107 B／19 C，未施工、無新增正式素材或第三方依賴；候選與正式裁決分離。 |
 | 學院地圖 | [全校正式結案索引](academies/README.md)、[新版任務設計承接](../關卡設計再思考.md)；40院主地圖、180移速、Q95切片正式結案，NPC與正式任務尚未施工。 |
 | 主城 | [研究入口](main-city/README.md)、[正式規格](../docs/19-主城系統規劃.md)；第0～4階段已結案、第5未授權。 |
 | 環景及音訊 | [環景](panorama/README.md)、[音訊統一](audio-unification/README.md)；120學院＋41住宅與六大音訊功能正式結案。造型旋轉研究終止、不採用；既有證據僅歷史，不列待辦。 |

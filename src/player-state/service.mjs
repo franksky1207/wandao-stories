@@ -9,22 +9,27 @@ const randomId=()=>globalThis.crypto.randomUUID();
  */
 export function createPlayerService({repo,owner=randomId(),wallNow=()=>Date.now(),monoNow=()=>performance.now(),
  documentRef=globalThis.document,windowRef=globalThis.window,checkpointMs=10000,locationDebounceMs=1000,
- autoSample=true,onChange=()=>{},onError=()=>{},validateSave=()=>{},resetState}={}){
+ autoSample=true,onChange=()=>{},onError=()=>{},validateSave=()=>{},resetState,recoverState}={}){
  invariant(repo&&id(owner),'invalid player service');
  let started=false,view=null,lastMono=null,hidden=!!documentRef?.hidden,queue=Promise.resolve(),timer=null,locationTimer=null,position=null,closed=false,recoveryStatus=null,writerFence=null;
  const publish=next=>{view=next;onChange(copy(next));return next;};
  const checkImport=doc=>{const parsed=parseExport(doc,{expectedScope:repo.scope});if(repo.namespace===AB02_NAMESPACE)invariant(parsed.state.settings.explorationFixture==='ab02-v1','not an AB-02 exploration save');validateSave(parsed.state);};
- const claimAndRecover=async(takeover)=>{const claimed=await repo.claim(owner,{takeover});writerFence=claimed.fence;publish(claimed);lastMono=monoNow();return transact('boot-recovery',null,recoverAfterReload,{mode:'offline'});};
+ const recover=s=>{const result=recoverAfterReload(s);recoverState?.(s);return result;};
+ const claimAndRecover=async(takeover)=>{const claimed=await repo.claim(owner,{takeover});writerFence=claimed.fence;publish(claimed);lastMono=monoNow();return transact('boot-recovery',null,recover,{mode:'offline'});};
  const serialize=fn=>{const p=queue.then(fn);queue=p.catch(()=>{});return p;};
  const writable=()=>!closed&&view?.owner===owner&&view?.fence===writerFence;
  const lease=()=>{invariant(writable(),'service has no write authority');return {owner,fence:view.fence,revision:view.revision};};
+ // Capture the invocation generation, not whichever generation exists
+ // when a previously queued callback eventually runs.
+ const guardGeneration=fence=>invariant(writable()&&writerFence===fence,'stale or non-owning writer generation');
  function observation(mode){const mono=monoNow();return {mono,opt:{now:wallNow(),mode,monotonicElapsedMs:mode==='active'?Math.max(0,mono-(lastMono??mono)):null}};}
  async function transact(kind,input,mutator,{operationId=randomId(),mode=hidden?'offline':'active',recordReceipt=true}={}){
   const ticket=lease(),{mono,opt}=observation(mode);
   // A blocked action has not occurred. Do not permanently consume its operation ID.
   if(view.state.time.sleepNotice&&!['boot-recovery','clock','sleep-ack'].includes(kind))return {...copy(view),result:{timing:{kind:'sleep-awaiting-confirmation'},result:{status:'blocked-by-sleep'}}};
+  const request={...ticket,operationId,kind,input,recordReceipt};
   try{
-   const result=await repo.commit({...ticket,operationId,kind,input,recordReceipt},s=>{
+   const result=await repo.commit(request,s=>{
     const timing=advanceTime(s,opt);
     if(['sleep','sleep-awaiting-confirmation'].includes(timing.kind)&&!['boot-recovery','clock','sleep-ack'].includes(kind))return {timing,result:{status:'blocked-by-sleep'}};
     return {timing,result:mutator?.(s)??null};
@@ -33,7 +38,11 @@ export function createPlayerService({repo,owner=randomId(),wallNow=()=>Date.now(
    if(!result.duplicate)lastMono=mono;
    return publish(result);
   }catch(e){
-   // Refresh only; never retry on a new ID or silently re-acquire stale writer.
+   // A durable receipt conclusively distinguishes lost response from an
+   // aborted or rejected operation; never replay the mutator or re-acquire.
+   if(recordReceipt&&typeof repo.readReceipt==='function'){
+    try{const committed=await repo.readReceipt(request);if(committed){if(committed.revision!==ticket.revision)lastMono=mono;return publish(committed);}}catch{/* stale writer or incompatible receipt: fall through */}
+   }
    try{const fresh=await repo.read();publish(fresh);if(fresh.owner===owner&&fresh.fence===ticket.fence&&fresh.revision!==ticket.revision)lastMono=mono;}catch{}
    throw e;
   }
@@ -85,12 +94,12 @@ export function createPlayerService({repo,owner=randomId(),wallNow=()=>Date.now(
   },
   checkpoint(){return internalCheckpoint();},
   takeover(){return serialize(async()=>{invariant(!closed&&started,'service unavailable');position=null;stopLocationTimer();return claimAndRecover(true);});},
-  acknowledgeSleep(){return serialize(()=>transact('sleep-ack',null,acknowledgeSleep,{mode:hidden?'offline':'active'}));},
+  acknowledgeSleep(){const fence=writerFence;return serialize(()=>{guardGeneration(fence);return transact('sleep-ack',null,acknowledgeSleep,{mode:hidden?'offline':'active'});});},
   exportSave(){return serialize(async()=>{if(position&&writable())await flushPosition(hidden?'offline':'active');return repo.exportSave();});},
-  importSave(doc){checkImport(doc);return serialize(async()=>{invariant(view&&!view.state.activity&&!view.state.time.sleepNotice,'resolve current activity first');position=null;stopLocationTimer();const imported=await repo.importSave(lease(),doc);writerFence=imported.fence;publish(imported);lastMono=monoNow();return transact('boot-recovery',null,recoverAfterReload,{mode:'offline'});});},
-  resetSave(now=wallNow()){return serialize(async()=>{invariant(view&&!view.state.activity&&!view.state.time.sleepNotice,'resolve current activity first');position=null;stopLocationTimer();lastMono=monoNow();const reset=await repo.reset(lease(),now,undefined,{...(resetState?{testInitialState:resetState(now)}:{})});writerFence=reset.fence;return publish(reset);});},
-  recoverBackup(){return serialize(async()=>{invariant(recoveryStatus&&!recoveryStatus.currentOK,'current save is not corrupt');const ticket=await repo.claimRecovery(owner);const recovered=await repo.recoverBackup(ticket);writerFence=recovered.fence;publish(recovered);recoveryStatus=null;lastMono=monoNow();startListeners();return transact('boot-recovery',null,recoverAfterReload,{mode:'offline'});});},
-  restoreExternal(doc){checkImport(doc);return serialize(async()=>{invariant(recoveryStatus&&!recoveryStatus.currentOK,'current save is not corrupt');const recovered=await repo.restoreExternal(owner,doc);writerFence=recovered.fence;publish(recovered);recoveryStatus=null;lastMono=monoNow();startListeners();return transact('boot-recovery',null,recoverAfterReload,{mode:'offline'});});},
+  importSave(doc){checkImport(doc);const fence=writerFence;return serialize(async()=>{guardGeneration(fence);invariant(view&&!view.state.activity&&!view.state.time.sleepNotice,'resolve current activity first');position=null;stopLocationTimer();const imported=await repo.importSave(lease(),doc);writerFence=imported.fence;publish(imported);lastMono=monoNow();return transact('boot-recovery',null,recover,{mode:'offline'});});},
+  resetSave(now=wallNow()){const fence=writerFence;return serialize(async()=>{guardGeneration(fence);invariant(view&&!view.state.activity&&!view.state.time.sleepNotice,'resolve current activity first');position=null;stopLocationTimer();lastMono=monoNow();const reset=await repo.reset(lease(),now,undefined,{...(resetState?{testInitialState:resetState(now)}:{})});writerFence=reset.fence;return publish(reset);});},
+  recoverBackup(){return serialize(async()=>{invariant(recoveryStatus&&!recoveryStatus.currentOK,'current save is not corrupt');const ticket=await repo.claimRecovery(owner);const recovered=await repo.recoverBackup(ticket);writerFence=recovered.fence;publish(recovered);recoveryStatus=null;lastMono=monoNow();startListeners();return transact('boot-recovery',null,recover,{mode:'offline'});});},
+  restoreExternal(doc){checkImport(doc);return serialize(async()=>{invariant(recoveryStatus&&!recoveryStatus.currentOK,'current save is not corrupt');const recovered=await repo.restoreExternal(owner,doc);writerFence=recovered.fence;publish(recovered);recoveryStatus=null;lastMono=monoNow();startListeners();return transact('boot-recovery',null,recover,{mode:'offline'});});},
   /** Queue a validated safe world position. Coalesce rapid movement writes. */
   queueLocation(location){
    invariant(writable()&&!view.state.activity&&!view.state.time.sleepNotice,'location save blocked');
@@ -99,8 +108,8 @@ export function createPlayerService({repo,owner=randomId(),wallNow=()=>Date.now(
   },
   flushLocation(){stopLocationTimer();return serialize(()=>flushPosition(hidden?'offline':'active'));},
   command(kind,input,mutator,{operationId=randomId()}={}){
-   invariant(!closed&&!hidden,'foreground command unavailable');stopLocationTimer();
-   return serialize(async()=>{invariant(!closed&&!hidden,'foreground command unavailable');if(position)await flushPosition('active');invariant(!closed&&!hidden,'foreground command unavailable');return transact(kind,input,mutator,{operationId,mode:'active'});});
+   invariant(!closed&&!hidden,'foreground command unavailable');stopLocationTimer();const fence=writerFence;
+   return serialize(async()=>{guardGeneration(fence);invariant(!closed&&!hidden,'foreground command unavailable');if(position)await flushPosition('active');guardGeneration(fence);invariant(!closed&&!hidden,'foreground command unavailable');return transact(kind,input,mutator,{operationId,mode:'active'});});
   },
   async dispose(){
    if(closed)return;stopListeners();

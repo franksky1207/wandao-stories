@@ -12,6 +12,7 @@ import {createStorySceneView,loadStoryCatalog} from '../story/scene-view.mjs';
 import {BattlePresentation} from '../battle/presentation/renderer.mjs';
 import {profiles as presentationProfiles} from '../battle/presentation/fixtures.mjs';
 import {createPresentationBridge} from '../battle/runtime/presentation-bridge.mjs';
+import {FIXTURE_TASKS} from './fixtures.mjs';
 
 const mk=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const names={'task-quiz':'問答','task-challenge':'挑戰','task-narrative':'劇情',study:'學院研習',contest:'校內競賽','task-battle':'任務戰鬥','off-campus':'校外戰鬥'};
@@ -22,6 +23,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
  const canonical=t=>({quiz:'task-quiz',challenge:'task-challenge',narrative:'task-narrative',offcampus:'off-campus',taskBattle:'task-battle'}[t]??t);
  let type=canonical(initial?.activity?.type??initial?.activity?.kind??activityType);
  let disposed=false,child=null,cleanup=()=>{},poll=null,raf=0,busy=false,localResult=null,seenActive=false,visibilitySerial=0;
+ const visibilityWaiters=new Set();
  const abort=new AbortController();
  const asset=p=>new URL(p,assetBase||repoBase).href;
  const json=async p=>{const r=await fetch(new URL(p,repoBase),{signal:abort.signal});if(!r.ok)throw Error('無法讀取素材索引：'+r.status);return r.json();};
@@ -32,7 +34,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const saved=initial?.activity?.payload;
   const state=()=>{const s=snap(),a=s?.activity;const q=s?.quotas?.study,p=a?.type==='study'?a.payload:null;return {quota:q?.points??0,nextAt:q?.points<100?Date.now()+q.remainingMs:null,values:s?.abilities??{},pending:p?{id:a.id,academy:p.academyId,gender:p.gender,axes:p.axes,results:p.results}:null};};
   child=await createStudyWorkshop({container,repoBase,assetBase,isCurrent:()=>!disposed,integration:{state,academy:saved?.academyId??ctx.academyId,gender:saved?.gender??ctx.gender,begin:s=>controller.start('study',{academyId:s.academy,gender:s.gender,count:s.count}),settle:id=>controller.finishLocked(id),exit}});
-  return {getStats:()=>child.getStats(),dispose(){disposed=true;abort.abort();return child?.dispose();}};
+  return {canLeave:()=>child.canLeave?.()!==false,getStats:()=>child.getStats(),dispose(){disposed=true;abort.abort();return child?.dispose();}};
  }
  const root=mk('section','exploration-activity');root.dataset.activity=type;
  const head=mk('header','exploration-activity-head');head.append(mk('div','exploration-activity-kicker','萬道學園・探索世界'),mk('h2','',names[type]??type),mk('p','exploration-activity-note','隔離試玩：以正式規格及代表性資料驗證活動，不發放正式遊戲成果。'));
@@ -49,17 +51,42 @@ export async function mountActivityView({container,service,controller,onExit=()=
  function start(params=ctx){return controller.start(type,params);}
  async function cancel(){await controller.interrupt();exit();}
  function result(v){return v?.lastResult??localResult;}
+ // A task battle succeeds at the committed point target, not when the
+ // representative off-campus encounter's unrelated enemy roster is cleared.
+ let taskBattlePeers=[],taskEnemyName='指定敵人';
+ function taskPoint(payload){return snap()?.tasks?.[payload?.taskId]?.points?.[payload?.taskPointId];}
+ function taskBattleProgress(payload){
+  const point=taskPoint(payload);
+  const text=point?taskEnemyName+' '+point.kills+'／'+point.target:'指定敵人進度尚未讀取';
+  const peers=taskBattlePeers.map(p=>{
+   const progress=taskPoint(p);
+   if(!progress)return null;
+   const label=FIXTURE_TASKS.find(t=>t.id===p.taskId)?.label??'其他調查';
+   return label+' '+progress.kills+'／'+progress.target;
+  }).filter(Boolean);
+  return text+(peers.length?'・同步：'+peers.join('、'):'');
+ }
+ function currentBattleDetail(node,battle,payload){
+  if(type==='task-battle'){
+   node.dataset.taskBattleProgress='';
+   node.textContent='戰鬥 '+fmt(battle.time)+' 秒・指定敵人：'+taskBattleProgress(payload)+'・剩餘 HP '+fmt(battle.playerHp);
+  }else node.textContent='戰鬥 '+fmt(battle.time)+' 秒・擊倒 '+(battle.counts?.killed??battle.killed??0)+'／'+(battle.counts?.planned??'—')+'・HP '+fmt(battle.playerHp);
+ }
  function showResult(v){
   reset();const r=result(v);const success=r?.success??r?.result?.success;
   const title=success===true?'完成！':success===false?'本次未通過':'本次活動已中止';
   area.append(mk('h3','',title));
   const battle=v?.battleBatch?.snapshot;
-  if(battle)area.append(mk('p','exploration-result-detail',`戰鬥時間 ${fmt(battle.time)} 秒・擊倒 ${battle.counts?.killed??0} 名敵人・剩餘 HP ${fmt(battle.playerHp)}`));
+  if(battle){const detail=mk('p','exploration-result-detail');if(type==='task-battle')currentBattleDetail(detail,battle,r?.activity?.payload);else detail.textContent=`戰鬥時間 ${fmt(battle.time)} 秒・擊倒 ${battle.counts?.killed??0} 名敵人・剩餘 HP ${fmt(battle.playerHp)}`;area.append(detail);}
   if(r?.correct!=null||r?.result?.correct!=null){const q=r.result??r;area.append(mk('p','',`答對 ${q.correct}／${q.total??10} 題`));}
   if(v?.kind==='offcampus'||type==='offcampus'||type==='off-campus'){
    area.append(mk('p','',success?'本關成果已結算。':'本次挑戰未扣除校外突破次數。'));
    if(success&&snap()?.battle?.successesToday<10&&snap()?.battle?.cleared<200)button('挑戰下一關',()=>startAndDraw());
   }else area.append(mk('p','',success?'本次成果已在探索試玩中結算。':'本次失敗不扣額度，可重新挑戰。'));
+  if(type.startsWith('task-')&&ctx.taskId&&ctx.taskLabel){
+   const points=Object.values(snap()?.tasks?.[ctx.taskId]?.points??{}),done=points.filter(p=>p.status==='completed').length;
+   area.append(mk('p','exploration-result-detail',ctx.taskLabel+'：'+done+'／'+points.length+(points.length&&done===points.length?'・已完成代表性任務':'・返回探索後可繼續其他支點')));
+  }
   if(success!==true)button('重新挑戰',()=>startAndDraw());
   back();
  }
@@ -96,7 +123,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
    reset();storyHost=mk('div','exploration-story');area.append(storyHost);
    catalog=await loadStoryCatalog({repoBase,assetBase,signal:abort.signal});
    if(disposed)return;
-   storyView=await createStorySceneView({container:storyHost,repoBase,assetBase,catalog,signal:abort.signal,onAdvance:()=>run(async()=>{const current=controller.getView()?.presentation;if(!current)return;await controller.narrativeNext(current.index);await renderNarrative(controller.getView());}),onError:e=>announce(e.message)});
+   const nextView=await createStorySceneView({container:storyHost,repoBase,assetBase,catalog,signal:abort.signal,onAdvance:()=>run(async()=>{const current=controller.getView()?.presentation;if(!current)return;await controller.narrativeNext(current.index);await renderNarrative(controller.getView());}),onError:e=>announce(e.message)});
+   if(disposed){nextView.dispose();return;}storyView=nextView;
    button('暫時離開',cancel,foot,false);
   }
   if(disposed)return;
@@ -113,10 +141,14 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const prefs=presentationPreferences(),apply=(audio,p)=>{audio.setMusicVolume(p.music/100);audio.setSfxVolume(p.sfx/100);audio.setMuted(p.muted);};
   const p=prefs.get(),audio=createAudioEngine({ownerId,musicIndex,soundIndex,assetURL:asset,settings:{musicVolume:p.music/100,sfxVolume:p.sfx/100,muted:p.muted}});
   const unsubscribe=prefs.subscribe?.(v=>apply(audio,v));
-  return {audio,musicIndex,dispose:()=>{unsubscribe?.();audio.dispose({fadeSeconds:.12});}};
+  return {audio,musicIndex,dispose:()=>{unsubscribe?.();return audio.dispose({fadeSeconds:.12});}};
  }
  function waitVisible(ms,frame=()=>{}){
-  return new Promise(resolve=>{let elapsed=0,last=null,epoch=visibilitySerial;const paint=t=>{if(disposed){resolve(false);return;}if(epoch!==visibilitySerial){last=null;epoch=visibilitySerial;}if(document.hidden)last=null;else{if(last!=null)elapsed+=Math.min(100,t-last);last=t;frame(Math.min(1,elapsed/ms));}if(elapsed>=ms){resolve(true);return;}raf=requestAnimationFrame(paint);};raf=requestAnimationFrame(paint);});
+  return new Promise(resolve=>{let elapsed=0,last=null,epoch=visibilitySerial;
+   const finish=ok=>{visibilityWaiters.delete(finish);resolve(ok)};
+   visibilityWaiters.add(finish);
+   const paint=t=>{if(disposed){finish(false);return;}if(epoch!==visibilitySerial){last=null;epoch=visibilitySerial;}if(document.hidden)last=null;else{if(last!=null)elapsed+=Math.min(100,t-last);last=t;frame(Math.min(1,elapsed/ms));}if(elapsed>=ms){finish(true);return;}raf=requestAnimationFrame(paint);};raf=requestAnimationFrame(paint);
+  });
  }
  async function playContest(v){
   if(!v?.activity)return;
@@ -126,7 +158,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const table=mk('div','exploration-contest-stats');event.axes.forEach((axis,i)=>table.append(mk('span','',axis+' '+fmt(Array.isArray(r.stats)?r.stats[i]:r.stats?.[axis]))));area.append(table);
   if(!r.qualified){stage.hidden=true;line.textContent='海選未通過；四項指定能力需各達 '+fmt(r.threshold)+'。';if(!await waitVisible(900))return;}
   else{
-   const [raw,effectIndex,au]=await Promise.all([json('assets/contest/index.json'),json('assets/battle/effects/index.json'),sound('exploration-contest')]);if(disposed){au.dispose();return;}
+   const [raw,effectIndex]=await Promise.all([json('assets/contest/index.json'),json('assets/battle/effects/index.json')]);if(disposed)return;
+   const au=await sound('exploration-contest');if(disposed){await au.dispose();return;}
    const index=normalizeContestIndex(raw);contestAudio=au.audio;contestPrefsUnsub=au.dispose;
    contestScene=new ContestScene({canvas:stage,index,assetURL:asset,effectIndex,onStatus:s=>{if(!disposed){const failed=(s.failures?.length??0)+(s.missing?.length??0)+(s.colorErrors?.length??0);if(failed)announce('部分競賽素材尚未載入（'+failed+'項）。');}}});
    const seed=Array.from(id).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,1);
@@ -137,7 +170,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
     if(disposed)return;
     line.textContent=round.label??['八強賽','四強賽','冠亞賽'][i];
     const opponent=makeAppearance({index,event,player:false,seed:seed+i+1,used});if(opponent.headId)used.push(opponent.headId);
-    if(!await contestScene.prepare({event,player,opponent}))throw Error('競賽場景載入失敗，重新進入可恢復原比賽。');
+    if(!await contestScene.prepare({event,player,opponent})){if(disposed)return;throw Error('競賽場景載入失敗，重新進入可恢復原比賽。');}if(disposed)return;
     if(event.artId==='12')contestScene.setRacePlan(chooseRacePlan({won:round.won,cosmeticKey:id+'|'+i,playerStats:r.stats,opponentStats:Array(4).fill(round.opponentRaw)}));
     let cue=false;
     if(!await waitVisible(4000,progress=>{contestScene.render(progress);if(progress>.22&&!cue){cue=true;const effect=CUES[event.artId];if(effect)void contestAudio.playEffect(effect,{priority:1});}}))return;
@@ -155,27 +188,36 @@ export async function mountActivityView({container,service,controller,onExit=()=
  let battleRenderer=null,battleBridge=null,battleAudio=null,battleCleanup=null;
  async function playBattle(v){
   seenActive=true;reset();
-  area.append(mk('p','',type==='task-battle'?'任務目標：擊倒5名指定敵人・固定1倍速；使用隔離的代表性養成配置。':`校外第 ${v.activity.payload.stage} 關・固定1倍速；使用隔離的代表性養成配置。`));
+  const payload=v.activity.payload;
+  const goal=mk('p','',type==='task-battle'?'任務目標：擊倒 '+(taskPoint(payload)?.target??'指定數量')+' 名指定敵人・固定1倍速；使用隔離的代表性養成配置。':`校外第 ${payload.stage} 關・固定1倍速；使用隔離的代表性養成配置。`);
+  area.append(goal);
+  taskBattlePeers=[];taskEnemyName='指定敵人';
+  if(type==='task-battle')for(const [taskId,task] of Object.entries(snap()?.tasks??{}))for(const [pointId,p] of Object.entries(task.points??{})){
+   if(taskId===payload.taskId&&pointId===payload.taskPointId)continue;
+   if(p.kind==='battle'&&p.status==='entered'&&p.sceneId===payload.sceneId&&p.enemyId===payload.enemyId)taskBattlePeers.push({taskId,taskPointId:pointId});
+  }
   const stage=mk('canvas','exploration-battle-canvas');stage.width=720;stage.height=720;stage.setAttribute('aria-label','戰鬥畫面');
   const status=mk('p',''),hp=mk('progress','exploration-hp');hp.setAttribute('aria-label','生命值');area.append(status,hp,stage);
-  const [index,effectIndex,au]=await Promise.all([json('assets/battle/battle-index.json'),json('assets/battle/effects/index.json'),sound('exploration-battle')]);if(disposed){au.dispose();return;}
+  const [index,effectIndex]=await Promise.all([json('assets/battle/battle-index.json'),json('assets/battle/effects/index.json')]);if(disposed)return;
+  const au=await sound('exploration-battle');if(disposed){await au.dispose();return;}
   battleAudio=au.audio;battleCleanup=au.dispose;
   const byId=new Map(index.assets.map(a=>[a.id,a]));
+  if(type==='task-battle'){taskEnemyName=byId.get(payload.enemyId)?.name??'指定敵人';const point=taskPoint(payload);goal.textContent='任務目標：擊倒 '+(point?.target??'指定數量')+' 名 '+taskEnemyName+'・固定1倍速；使用隔離的代表性養成配置。';}
   const visual=a=>{let row=a.kind==='player'?byId.get('battle-player-00-'+ctx.gender):byId.get(a.enemyId);if(!row&&a.enemyId){const n=String(a.enemyId).match(/(\d{1,2})$/);if(n)row=byId.get('battle-'+(a.kind==='boss'?'boss':'enemy')+'-'+n[1].padStart(2,'0'));}if(!row)return {};const out={image:row.path,name:row.name,shadow:row.shadow,locomotion:row.locomotion,floatingOffset:row.floating_offset,mirrorAllowed:row.mirror_allowed};if(row.anchor&&row.width&&row.height)out.anchor={x:row.anchor.x/row.width,y:row.anchor.y/row.height};if(row.visible_bbox&&row.width&&row.height){const [x1,y1,x2,y2]=row.visible_bbox;out.visibleBounds={x:x1/row.width,y:y1/row.height,width:(x2-x1)/row.width,height:(y2-y1)/row.height};}return out;};
   battleRenderer=new BattlePresentation(stage,{speed:1,quality:'standard',autoStart:false,assetResolver:asset,shakeStrength:presentationPreferences().get().shake});
   battleRenderer.setProfiles(presentationProfiles);battleRenderer.setVisualManifest(effectIndex);
   battleBridge=createPresentationBridge({renderer:battleRenderer,audio:battleAudio,actorVisualResolver:visual,onError:e=>announce(e.message)});
-  await battleAudio.unlock();const initialSnap=v.presentation;
+  await battleAudio.unlock();if(disposed)return;const initialSnap=v.presentation;
   const background=v.battleBackground??v.background??'assets/battle/backgrounds/01.webp';
   const required=[background,byId.get('battle-player-00-'+ctx.gender)?.path,...(initialSnap?.actors??[]).map(a=>visual(a).image)].filter(Boolean);
   await battleRenderer.preloadSceneAssets([...new Set(required)]);if(disposed)return;
   battleBridge.beginBattle(initialSnap?.kind==='boss'?'boss':'general',{background,snapshot:initialSnap});
-  const draw=(next,dt)=>{const batch=next.battleBatch??next.batch;const s=batch?.snapshot??next.presentation;if(!s)return;battleBridge.consume(batch?.events??[],s,{realDeltaSeconds:dt/1000});hp.max=s.playerMaxHp??s.actors?.find(a=>a.kind==='player')?.maxHp??Math.max(1,s.playerHp);hp.value=Math.max(0,s.playerHp);status.textContent=`戰鬥 ${fmt(s.time)} 秒 ・ 擊倒 ${s.counts?.killed??s.killed??0}／${s.counts?.planned??'—'} ・ HP ${fmt(s.playerHp)}`;};
+  const draw=(next,dt)=>{const batch=next.battleBatch??next.batch;const s=batch?.snapshot??next.presentation;if(!s)return;battleBridge.consume(batch?.events??[],s,{realDeltaSeconds:dt/1000});hp.max=s.playerMaxHp??s.actors?.find(a=>a.kind==='player')?.maxHp??Math.max(1,s.playerHp);hp.value=Math.max(0,s.playerHp);currentBattleDetail(status,s,payload);};
   draw(v,0);
   let last=null,stopped=false,epoch=visibilitySerial;
   if(type==='task-battle')button('暫時離開任務戰鬥',async()=>{stopped=true;cancelAnimationFrame(raf);await controller.interrupt();exit();},foot,false);
   const loop=async t=>{if(disposed||stopped)return;if(epoch!==visibilitySerial){last=null;epoch=visibilitySerial;}if(document.hidden){last=null;raf=requestAnimationFrame(loop);return;}if(last===null){last=t;raf=requestAnimationFrame(loop);return;}const dt=Math.min(100,t-last);last=t;
-   try{const next=await controller.tickBattle(dt);if(disposed||stopped)return;const live=next?.activity??controller.getView()?.activity;draw(next??controller.getView(),dt);if(!live){localResult=result(next);await waitVisible(600);battleBridge?.dispose();battleCleanup?.();battleBridge=null;battleCleanup=null;if(!disposed)showResult(next);return;}}catch(e){announce(e.message);return;}raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);
+   try{const next=await controller.tickBattle(dt);if(disposed||stopped)return;const live=next?.activity??controller.getView()?.activity;draw(next??controller.getView(),dt);if(!live){localResult=result(next);await waitVisible(600);battleBridge?.dispose();const release=battleCleanup;battleBridge=null;battleCleanup=null;battleAudio=null;await release?.();if(!disposed)showResult(next);return;}}catch(e){announce(e.message);return;}raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);
  }
  async function draw(v=controller.getView()){
   if(type==='task-quiz')return renderQuiz(v);
@@ -188,7 +230,19 @@ export async function mountActivityView({container,service,controller,onExit=()=
  async function startAndDraw(params=ctx){localResult=null;seenActive=false;qKey='';await start(params);await draw();}
  function entry(){
   reset();let params=ctx;
-  if(ctx.dialogue){const d=mk('div','exploration-opening');if(ctx.npcName)d.append(mk('strong','',ctx.npcName));d.append(mk('p','',ctx.dialogue));area.append(d);}
+  // In the public exploration fixture, completing the publishing dialogue
+  // accepts the task automatically. This is not a second acceptance prompt.
+  // Engineering-only activity mounts lacking a taskId keep their direct path.
+  const task=ctx.taskId?snap()?.tasks?.[ctx.taskId]:null;
+  if(ctx.taskId&&ctx.opening&&!task?.accepted&&!Object.keys(task?.points??{}).length){
+   const d=mk('div','exploration-opening');if(ctx.npcName)d.append(mk('strong','',ctx.npcName));d.append(mk('h3','',ctx.taskLabel??'代表性任務'),mk('p','',ctx.opening));area.append(d);
+   button('繼續',async()=>{await controller.acceptFixtureTask({taskId:ctx.taskId});entry();});
+   back();return;
+  }
+  if(ctx.taskId&&ctx.taskLabel){
+   const progress=Object.values(task?.points??{}),completed=progress.filter(p=>p.status==='completed').length;
+   const d=mk('div','exploration-opening');d.append(mk('strong','',ctx.taskLabel),mk('p','',`已承接・已完成 ${completed}／${progress.length} 個支點`));area.append(d);
+  }else if(ctx.dialogue){const d=mk('div','exploration-opening');if(ctx.npcName)d.append(mk('strong','',ctx.npcName));d.append(mk('p','',ctx.dialogue));area.append(d);}
   if(type==='contest'){
    const select=mk('select','exploration-contest-select');select.setAttribute('aria-label','選擇競賽');
    OFFICIAL_CONTESTS.forEach(e=>{const o=mk('option','',e.name);o.value=String(e.id);select.append(o);});
@@ -204,8 +258,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
  }
  const visibility=()=>{visibilitySerial++;for(const audio of [contestAudio,battleAudio]){if(!audio)continue;if(document.hidden)void audio.pause();else void audio.resume();}};
  document.addEventListener('visibilitychange',visibility);
- cleanup=()=>{document.removeEventListener('visibilitychange',visibility);storyView?.dispose();contestScene?.dispose();contestPrefsUnsub?.();battleBridge?.dispose();battleCleanup?.();};
+ cleanup=async()=>{document.removeEventListener('visibilitychange',visibility);for(const finish of [...visibilityWaiters])finish(false);storyView?.dispose();contestScene?.dispose();battleBridge?.dispose();await Promise.allSettled([contestPrefsUnsub?.(),battleCleanup?.()]);};
  if(type==='task-quiz')poll=setInterval(()=>{if(!disposed&&!busy&&seenActive)void renderQuiz(controller.getView()).catch(e=>announce(e.message));},150);
  if(initial?.activity){void run(()=>draw(initial));}else entry();
- return {getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose(){if(disposed)return;disposed=true;abort.abort();clearInterval(poll);cancelAnimationFrame(raf);cleanup();root.remove();}};
+ return {canLeave:()=>!busy,getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose(){if(disposed)return;disposed=true;abort.abort();clearInterval(poll);cancelAnimationFrame(raf);const released=cleanup();root.remove();return released;}};
 }
