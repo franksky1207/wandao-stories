@@ -1216,5 +1216,230 @@
     "CD-ux-tracking.webp": "normal cross-academy tracking, completed task automatic scroll into view, parallel legal action choices.",
     "CD-ux-contest.webp": "final competitive result card after actual settlement; actual Chrome screenshots."
   },
-  "limitations": "Chromium real browser, emulated touch viewports, not physical phone or Safari. Representative 3 tasks only, other 477 acquisition targets are projections. No whole-school 158/150/200 retest. Early initial test harness had obsolete summary locator when disclosure switched to buttons; actual tasks reached acquisition; fixed test subsequently passed all three. Final focused mobile completion-scroll test plus three viewport competition result/reward retests. V true-device performance not fully sampled and not closure blocker."
+  "limitations": "Chromium real browser, emulated touch viewports, not physical phone or Safari. Representative 3 tasks only, other 477 acquisition targets are projections. No whole-school 158/150/200 retest. Early initial test harness had obsolete summary locator when disclosure switched to buttons; actual tasks reached acquisition; fixed test subsequently passed all three. Final focused mobile completion-scroll test plus three viewport competition result/reward retests. V true-device performance not fully sampled and not closure blocker.",
+  "publicRelease": {
+    "sourceMain": "babb21726b48a40bef9cf1a0a2d20977112810fe",
+    "ghPages": "6d98b1d843541e64419c548539b41d117db312c5",
+    "ghPagesTree": "80d3ce1e80f5dcd13fbaa7e27c17d6cac236eec3",
+    "workflowRun": 53106538216,
+    "workflowConclusion": "success",
+    "remoteTreeFiles": 1041,
+    "remoteTreeExact": true,
+    "overlayBytes": 149622183,
+    "changedHttpAssets": [
+      {
+        "path": "test/deployment-manifest.json",
+        "bytes": 207145,
+        "sha": "b9f85019796efd7f8b5065da452aaee9dc4b6c70",
+        "match": true
+      },
+      {
+        "path": "test/release-info.json",
+        "bytes": 17010,
+        "sha": "5c0e409b72e0fae12c2fc00a43eae5ff7c5971ae",
+        "match": true
+      },
+      {
+        "path": "test/src/tasks/domain.mjs",
+        "bytes": 22752,
+        "sha": "f49bcb09a2be2c4812e86e4ba9fec95a32fa15fd",
+        "match": true
+      },
+      {
+        "path": "test/src/progression/panel.mjs",
+        "bytes": 15395,
+        "sha": "eef91ce8ecd192b7626ea755b2aa9993a7565215",
+        "match": true
+      },
+      {
+        "path": "test/src/main-city/prototype.mjs",
+        "bytes": 30410,
+        "sha": "2f9e292835150709db2fcce5df6587c317e74bdd",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/task-guidance.mjs",
+        "bytes": 10328,
+        "sha": "87376c35413764996f319b7aa13e5fdd7b47b2e3",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/activity-view.mjs",
+        "bytes": 29951,
+        "sha": "9c9944ffc2f22345d9135d673421d9fa66790327",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/workshop.mjs",
+        "bytes": 43927,
+        "sha": "1097b1ce106d5960b59802e3260a226a7e2cc2f0",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/activity-view.css",
+        "bytes": 4534,
+        "sha": "c266e34ab77f102e3890ddaa4a0cdec571df1c7a",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/workshop.css",
+        "bytes": 10851,
+        "sha": "0df0cacd71f3828f7e0a7d1f113549d6dde95a9f",
+        "match": true
+      },
+      {
+        "path": "test/web/development-center/release-info.json",
+        "bytes": 17010,
+        "sha": "5c0e409b72e0fae12c2fc00a43eae5ff7c5971ae",
+        "match": true
+      },
+      {
+        "path": "test/web/development-center/studio.css",
+        "bytes": 14421,
+        "sha": "0e7f8c9a44c326382e86e5e82c9b1340a874bbe6",
+        "match": true
+      },
+      {
+        "path": "test/web/development-center/index.html",
+        "bytes": 15904,
+        "sha": "5c72c253158b8cb69fa4a3d5d1322a97b5da7fa4",
+        "match": true
+      }
+    ],
+    "actualPublicBrowser": {
+      "browser": "151.0.7922.34",
+      "source": "https://franksky1207.github.io/wandao-stories/test/?v=babb217#progression",
+      "cases": [
+        {
+          "name": "desktop",
+          "w": 1280,
+          "h": 900,
+          "touch": false,
+          "checks": [
+            {
+              "label": "02-study",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": "bg-01-02",
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "04-track-unaccepted",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": null,
+                "x": 1599,
+                "y": 1846,
+                "direction": "up"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "05-accepted-parallel",
+              "story": 100,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "07-quiz-success-guide",
+              "story": 99,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "09-challenge-success",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {},
+              "tracked": "cdv-task-01A-1",
+              "location": {
+                "mapId": "academy-02",
+                "sceneId": null,
+                "x": 1696,
+                "y": 1856,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "10-acquired",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            },
+            {
+              "label": "12-reload",
+              "story": 97,
+              "study": 99,
+              "reasoning": 43,
+              "skills": {
+                "01A": 1
+              },
+              "tracked": null,
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 1064,
+                "y": 1880,
+                "direction": "right"
+              },
+              "contestUsed": 0
+            }
+          ],
+          "errors": [],
+          "http": [],
+          "success": true
+        }
+      ]
+    },
+    "publicScreenshot": "CD-ux-public-acquired.webp",
+    "url": "https://franksky1207.github.io/wandao-stories/test/?v=babb217#progression",
+    "scope": "Verified deployed source and actual public full representative acquisition & reload, no JavaScript or HTTP errors. Competition settlement UI verified separately in local actual Chromium three viewports; V previous acceptance unchanged."
+  }
 }
