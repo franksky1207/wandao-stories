@@ -9,7 +9,7 @@ import {goToExactPoint} from '../academies/points.mjs';
 import {CityEnvironment,CityAudio,CITY_BGM_CHOICES} from './environment.mjs';
 import {SpriteBank} from './sprite-bank.mjs';
 import {createCityUI} from './ui.mjs';
-import {presentationPreferences,createPresentationPreferences} from '../audio/preferences.mjs';
+import {presentationPreferences} from '../audio/preferences.mjs';
 import {TASK_MARKERS} from '../exploration/task-guidance.mjs';
 const WORLD_SCALE=.78; // Fixed for both maps and all devices; not a zoom control.
 const STORAGE='wandao.development-center.city.stage4.v1';
@@ -37,7 +37,7 @@ class ImageCache {
  dispose(){this.disposed=true;this.clear()}
  stats(){let loaded=0,bytes=0,pending=0;for(const r of this.items.values()){if(r.loaded){loaded++;bytes+=r.image.naturalWidth*r.image.naturalHeight*4}else if(!r.failed)pending++}return {total:this.items.size,loaded,pending,decodedBytes:bytes,errors:[...this.errors]}}
 }
-export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,inspection=null,exploration=null,visualPrototype=null,isolatedPresentation=false}){
+export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,inspection=null,exploration=null,isolatedPresentation=false}){
  const workshopMaps=inspection?ACADEMY_MAPS:WORKSHOP_MAPS;
  const current=inspection||exploration||isolatedPresentation?null:read(STORAGE),legacy=inspection||exploration||isolatedPresentation?null:read(LEGACY),saved=current||legacy||{};
  let config=normalizeConfig(current?.config||{gender:exploration?.gender??legacy?.config?.gender}), map=(workshopMaps.find(m=>m.id===(exploration?.location?.mapId??inspection?.mapId??current?.mapId))||workshopMaps[0]);
@@ -49,18 +49,17 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  const mapRevisions={...(current?.mapRevisions||{})};
  for(const m of workshopMaps)if(m.revision&&mapRevisions[m.id]!==m.revision){delete positions[m.id];mapRevisions[m.id]=m.revision;}
  config.mapId=map.id;
- if(visualPrototype)config={...config,time:'day',weather:'clear',autoDay:false,autoWeather:false,density:'fixed'};
  const doorAllowed=id=>map.doors.some(d=>d.id===id);
  const assetURL=path=>new URL(path.replace(/^\//,''),/^(assets\/main-city\/|assets\/academies\/)/.test(path)?repoBase:assetBase).href;
- const formalVisual=createFormalVisualController(),visual=visualPrototype??formalVisual;
- const prefsStore=visualPrototype?createPresentationPreferences():presentationPreferences();
+ const visual=createFormalVisualController();
+ const prefsStore=presentationPreferences();
  let prefs=prefsStore.get(),feature=null,disposed=false,hidden=document.hidden,raf=0,last=0,saveAt=0,uiAt=0,entryCount=0,returnCount=0,gesture=null,animationTime=0,travel=0,travelSeconds=0,returnPos=null,viewport={width:1,height:1,dpr:1},camera={x:0,y:0,scale:1,width:1,height:1},frames=[],ready=false;
  let spriteReady=false,pendingGender=null,spriteToken=0,spriteDraws=0,spriteFallbacks=0;
  const movement=new Movement(map,{radius:8,onEnter:door=>enterFeature(door,'route')});
  const previousPosition=exploration?.location??positions[map.id]??{};
  const initiallyRestored=movement.restore(previousPosition);
  if(exploration&&!initiallyRestored)throw new Error('探索存檔座標無法在正式地圖安全還原');
- const env=new CityEnvironment({assetBase,repoBase}),audio=visualPrototype?{setSelection(){},setPrefs(){},prepare(){},needsUnlock(){return false},setMoving(){},setWeather(){},update(){},pause(){},resume(){},setCityVisible(){},setExternalMusicActive(){},getStatus(){return {mode:'visual-only',needsUnlock:false,muted:true,metrics:{trackStarts:0}}},dispose(){}}:new CityAudio({assetBase,repoBase});
+ const env=new CityEnvironment({assetBase,repoBase}),audio=new CityAudio({assetBase,repoBase});
  for(const k of ['density','time','weather','autoDay','autoWeather'])env.set(k,config[k]);
  audio.setSelection(config.bgmMode);audio.setPrefs(prefs);void audio.prepare();
  const redrawSuspended=()=>{if(externalSuspended&&!hidden&&!feature&&!disposed)render(true);};
@@ -127,7 +126,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
   }}
   return false;
  }
- function set(k,v){if(disposed||visualPrototype&&k!=='gender')return;
+ function set(k,v){if(disposed)return;
   if(k==='mapId'){switchMap(v);return;}
   if(['music','sfx','muted'].includes(k)){prefs=prefsStore.set({[k]:k==='muted'?!!v:Number(v)});audio.setPrefs(prefs);updateUI();return}
   if(k==='gender'){if(v!==config.gender||pendingGender)void switchGender(v);return}
@@ -169,7 +168,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
   drawMap();
   env.draw(ctx,{width:w,height:h},{...camera,worldToScreen:worldScreen},map);
   const visualStart=performance.now();
-  const visualEffects=visual.drawAmbient?.({ctx,map,camera,viewport,worldToScreen:worldScreen,elapsed:animationTime,configuration:{...env.config,comparison:!!visualPrototype}})??0;
+  const visualEffects=visual.drawAmbient?.({ctx,map,camera,viewport,worldToScreen:worldScreen,elapsed:animationTime,configuration:{...env.config,comparison:false}})??0;
   const ch=CHARACTERS[config.gender]||CHARACTERS.male;const dir=ch.frames[movement.direction]||ch.frames.down;const list=movement.moving?dir.walk:dir.idle;
   const idx=Math.floor(animationTime*(movement.moving?9*movement.speed/112:2))%list.length;
   const path=list[idx]||list[0],img=spriteReady?sprites.get(path):null;const {x,y}=worldScreen(movement.pos.x,movement.pos.y);const size=config.size/(ch.visibleHeight||110);
@@ -206,7 +205,6 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
   visual.reportFrame?.({ms:performance.now()-visualStart,masks,effects:visualEffects,potential:[...potential]});
   if(exploration){
    for(const {n,p} of drawnNpcs){
-    if(visualPrototype?.hideNpcLabels)continue;
     ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 12px system-ui';
     const label=n.name||n.id,tw=ctx.measureText(label).width+12,py=p.y-config.size-12;
     ctx.fillStyle='rgba(18,32,39,.92)';ctx.beginPath();ctx.roundRect(p.x-tw/2,py-11,tw,22,6);ctx.fill();
@@ -240,7 +238,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
   }
   if(!ready||!spriteReady){ctx.fillStyle='rgba(16,27,31,.82)';ctx.fillRect(12,12,146,30);ctx.fillStyle='#f4e7bf';ctx.font='13px system-ui';ctx.fillText((tiles.errors.length||sprites.errors.length)?'素材載入失敗，請重載':(!spriteReady?'載入角色完整影格…':'載入場景圖層…'),22,32)}
  }
- function stats(){const n=frames.length,sort=frames.slice().sort((a,b)=>a-b);return {position:{...movement.pos},direction:movement.direction,moving:movement.moving,path:movement.path.map(p=>({...p})),near:movement.nearDoor(),feature:feature&&{...feature},config:{...config,...env.config},mapId:map.id,resources:{tiles:tiles.stats(),sprites:sprites.stats(),...(exploration?{npcs:npcImages.stats()}: {})},frames:{samples:n,p50:n?sort[Math.floor(n*.5)]:0,p95:n?sort[Math.min(n-1,Math.floor(n*.95))]:0,long:n?frames.filter(v=>v>50).length/n:0,travel,distance:travel,elapsed:travelSeconds,fps:n?1000/(frames.reduce((a,b)=>a+b,0)/n):0,tiles:tiles.stats().loaded},visual:formalVisual.stats(),audio:audio.getStatus?.(),paused:!!feature||externalSuspended||hidden,viewport:{...viewport},camera:{...camera},doors:map.doors.map(d=>({...d})),entryCount,returnCount,appearance:ui.getAppearanceStats?.(),ready:ready&&spriteReady,spriteReady,pendingGender,spriteDraws,spriteFallbacks,speed:movement.speed,...(exploration?{worldNpcs:worldNpcs.map(n=>({id:n.id,x:n.x,y:n.y,direction:n.direction,marker:n.marker??null})),taskMarkers:taskSiteMarkers.map(m=>({id:m.id,marker:m.marker,x:m.x,y:m.y})),externalSuspended,externalMusic}: {})}}
+ function stats(){const n=frames.length,sort=frames.slice().sort((a,b)=>a-b);return {position:{...movement.pos},direction:movement.direction,moving:movement.moving,path:movement.path.map(p=>({...p})),near:movement.nearDoor(),feature:feature&&{...feature},config:{...config,...env.config},mapId:map.id,resources:{tiles:tiles.stats(),sprites:sprites.stats(),...(exploration?{npcs:npcImages.stats()}: {})},frames:{samples:n,p50:n?sort[Math.floor(n*.5)]:0,p95:n?sort[Math.min(n-1,Math.floor(n*.95))]:0,long:n?frames.filter(v=>v>50).length/n:0,travel,distance:travel,elapsed:travelSeconds,fps:n?1000/(frames.reduce((a,b)=>a+b,0)/n):0,tiles:tiles.stats().loaded},visual:visual.stats(),audio:audio.getStatus?.(),paused:!!feature||externalSuspended||hidden,viewport:{...viewport},camera:{...camera},doors:map.doors.map(d=>({...d})),entryCount,returnCount,appearance:ui.getAppearanceStats?.(),ready:ready&&spriteReady,spriteReady,pendingGender,spriteDraws,spriteFallbacks,speed:movement.speed,...(exploration?{worldNpcs:worldNpcs.map(n=>({id:n.id,x:n.x,y:n.y,direction:n.direction,marker:n.marker??null})),taskMarkers:taskSiteMarkers.map(m=>({id:m.id,marker:m.marker,x:m.x,y:m.y})),externalSuspended,externalMusic}: {})}}
  function updateUI(){ui.update({maps:workshopMaps,map,position:{...movement.pos},direction:movement.direction,near:movement.nearDoor(),metrics:stats().frames,prefs,audio:audio.getStatus(),config:{...config,...env.config,pendingGender},feature});}
  function tick(ts){raf=0;if(disposed||hidden||feature||externalSuspended)return;let delta=last?ts-last:16.667;last=ts;const dt=delta>250?0:delta/1000;if(delta>0&&delta<1000){frames.push(delta);if(frames.length>600)frames.shift()}
   const p={...movement.pos};for(let remain=dt;remain>1e-6&&!feature&&!externalSuspended;){const slice=Math.min(.05,remain);movement.tick(slice);remain-=slice;}const step=Math.hypot(movement.pos.x-p.x,movement.pos.y-p.y);travel+=step;if(step>.001)travelSeconds+=dt;if(feature||externalSuspended)return;
@@ -285,7 +283,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',savePage);function savePage(){save(true)}
  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
  resize();centerCamera(true);updateUI();if(externalSuspended){env.pause();audio.setCityVisible(false)}startLoop();void switchGender(config.gender);
- return {getStats:stats,applyAudio(value){prefs={...value};audio.setPrefs(prefs);updateUI()},...(visualPrototype?{goVisualPoint(point){if(disposed||!movement.isLegal(point.x,point.y))return false;const ok=movement.goTo(point.x,point.y),end=movement.path.at(-1)??movement.pos;if(!ok||Math.hypot(end.x-point.x,end.y-point.y)>1e-6){movement.cancel();return false;}return true;},redrawVisual:render}:{}),...(exploration?{applyLocation,setSuspended,cancelNavigation,getPausedNavigation:()=>pausedIntent?{...pausedIntent}:null,setAudioPrefs(value){prefs={...value};audio.setPrefs(prefs);updateUI()},mountMapPanel:ui.mountMapPanel,setMapPanelOpen:ui.setMapOpen,setSavedGender(gender){if(!CHARACTERS[gender]||disposed||pendingGender===gender||(!pendingGender&&config.gender===gender))return false;void switchGender(gender);return true},goDoor,goNpc,goWorldPoint,setWorldNpcs(npcs){worldNpcs=(npcs||[]).filter(n=>n.mapId===map.id);syncTaskMap();render()},setTaskMarkers(markers){taskSiteMarkers=(markers||[]).filter(m=>m.mapId===map.id&&TASK_MARKERS[m.marker]);syncTaskMap();render()},getPose:()=>({mapId:map.id,...movement.snapshot()})}:{}),...(inspection?{
+ return {getStats:stats,applyAudio(value){prefs={...value};audio.setPrefs(prefs);updateUI()},...(exploration?{applyLocation,setSuspended,cancelNavigation,getPausedNavigation:()=>pausedIntent?{...pausedIntent}:null,setAudioPrefs(value){prefs={...value};audio.setPrefs(prefs);updateUI()},mountMapPanel:ui.mountMapPanel,setMapPanelOpen:ui.setMapOpen,setSavedGender(gender){if(!CHARACTERS[gender]||disposed||pendingGender===gender||(!pendingGender&&config.gender===gender))return false;void switchGender(gender);return true},goDoor,goNpc,goWorldPoint,setWorldNpcs(npcs){worldNpcs=(npcs||[]).filter(n=>n.mapId===map.id);syncTaskMap();render()},setTaskMarkers(markers){taskSiteMarkers=(markers||[]).filter(m=>m.mapId===map.id&&TASK_MARKERS[m.marker]);syncTaskMap();render()},getPose:()=>({mapId:map.id,...movement.snapshot()})}:{}),...(inspection?{
   switchMap,
   setInspectionPoints(points,{show=true,selected=null}={}){
    inspectionPoints=points.filter(p=>p.mapId===map.id);showInspectionPoints=Boolean(show);selectedInspectionId=selected;render();

@@ -112,11 +112,41 @@ function npcBounds(entry){
     const {data}=ctx.getImageData(0,0,c.width,c.height);
     let left=c.width,right=-1,top=c.height,bottom=-1;
     for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(data[(y*c.width+x)*4+3]>=8){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)}
-    if(right>=0){entry.alpha={left:left/c.width,top:top/c.height,right:(right+1)/c.width,bottom:(bottom+1)/c.height};return entry.alpha}
+    if(right>=0){entry.alpha={left:Math.max(0,left-1)/c.width,top:Math.max(0,top-1)/c.height,right:Math.min(c.width,right+2)/c.width,bottom:Math.min(c.height,bottom+2)/c.height};return entry.alpha}
   }catch{}
   return entry.alpha={left:0,top:0,right:1,bottom:1};
 }
-function placeNpc(entry,npc,i,count,speaking,layout=null){
+/**
+ * Common projected size for a group of authored alpha silhouettes.
+ * Natural long-axis normalization preserves human/narrow/wide shape without
+ * inventing species heights from cropped image pixel dimensions. Tall forms
+ * share reference height; intentionally wide forms share reference width.
+ * One group scalar fits the usable height and combined widths + safe gap.
+ */
+export function composeNpcGroup(layout,ratios){
+  if(!layout||!Number.isFinite(layout.width)||!Number.isFinite(layout.height)||!Number.isFinite(layout.dialogTop)||!(layout.width>0)||!(layout.height>0)||!ratios.length||ratios.length>2||ratios.some(x=>!(x>0)||!Number.isFinite(x)))return null;
+  const sw=layout.width,sh=layout.height,upper=Math.min(96,sh*.105),bottom=Math.max(upper+24,Math.min(sh*.96,layout.dialogTop-8));
+  const available=Math.max(22,bottom-upper),pad=Math.max(3,Math.min(48,sw*.035)),usableWidth=Math.max(1,sw-2*pad);
+  // Audit: the 80 approved assets have an upright/round maximum ~1.043,
+  // then five clearly horizontal forms starting ~1.299. Preserve accessory-
+  // bearing upright height; the 1.18 split is inside that observed gap.
+  const forms=ratios.map(r=>r>1.18?{w:1,h:1/r}:{w:r,h:1});
+  const singleHeight=Math.min(sh*.78,available*.94),singleWidth=Math.min(sw*.8,usableWidth);
+  const singleScales=forms.map(f=>Math.min(singleHeight/f.h,singleWidth/f.w));
+  let scale=singleScales[0],gap=0;
+  if(forms.length===2){
+    const minGap=Math.max(4,Math.min(42,sw*.04)),sumWidth=forms.reduce((n,f)=>n+f.w,0),maxHeight=Math.max(...forms.map(f=>f.h));
+    // Never let dual display enlarge a retained character compared with its
+    // own single-actor presentation. Width is shared, not per-NPC clamped.
+    scale=Math.min(Math.min(sh*.69,available*.84)/maxHeight,Math.max(1,usableWidth-minGap)/sumWidth,...singleScales.map(s=>s*.90));
+    gap=Math.max(minGap,Math.min(sw*.14,usableWidth-sumWidth*scale));
+  }
+  const groupWidth=forms.reduce((n,f)=>n+f.w*scale,0)+gap;
+  let left=(sw-groupWidth)/2;
+  return forms.map((f,i)=>{const w=f.w*scale,h=f.h*scale;const g={centerX:left+w/2,bottom,visibleWidth:w,visibleHeight:h,groupScale:scale,referenceWidth:f.w,referenceHeight:f.h,stageHeight:sh};left+=w+(i===0?gap:0);return g;});
+}
+function npcRatio(entry){const a=npcBounds(entry);return (a.right-a.left)*entry.img.naturalWidth/((a.bottom-a.top)*entry.img.naturalHeight);}
+function placeNpc(entry,npc,i,count,speaking,placement=null){
   const img=entry.img,alpha=npcBounds(entry);
   const aspect=img.naturalWidth/img.naturalHeight,visibleWidth=alpha.right-alpha.left,visibleHeight=alpha.bottom-alpha.top;
   const maxWidth=count===2?.45:.76;
@@ -126,17 +156,17 @@ function placeNpc(entry,npc,i,count,speaking,layout=null){
   img.classList.toggle('story-view-npc-speaking',speaking);
   img.classList.toggle('story-view-npc-listening',!speaking);
   img.alt=npc.name;img.draggable=false;
-  if(layout?.width>0&&layout.height>0){
-    // Equal horizontal/vertical source scale in physical viewport pixels. The
-    // dialogue occupies only the lower edge; keep the visible actor above it.
-    const sw=layout.width,sh=layout.height,upper=Math.min(96,sh*.105),bottom=Math.max(upper+24,Math.min(sh*.96,layout.dialogTop-8));
-    const visible=Math.min(sh*.78,Math.max(22,(bottom-upper)*.94)),maxW=sw*(count===2?.42:.8);
-    const h=Math.min(visible/visibleHeight,maxW/(visibleWidth*aspect)),w=h*aspect,x=(count===1?.5:i===0?.27:.73)*sw;
-    img.style.width=w+'px';img.style.height=h+'px';img.style.left=(x-w*(alpha.left+alpha.right)/2)+'px';img.style.top=(bottom-h*alpha.bottom)+'px';
-    img.dataset.visibleHeight=String(h*visibleHeight/sh);
+  if(placement){
+    // Both width and height derive from the same source scale; no stretching.
+    const h=placement.visibleHeight/visibleHeight,w=h*aspect;
+    img.style.width=w+'px';img.style.height=h+'px';img.style.left=(placement.centerX-w*(alpha.left+alpha.right)/2)+'px';img.style.top=(placement.bottom-h*alpha.bottom)+'px';
+    img.dataset.visibleHeight=String(placement.visibleHeight/placement.stageHeight);
+    img.dataset.groupScale=String(placement.groupScale);
+    img.dataset.referenceHeight=String(placement.referenceHeight);
   }else{
-  img.style.cssText=`width:${width*100}%;height:${height*100}%;left:${(center-width*(alpha.left+alpha.right)/2)*100}%;top:${(.93-height*alpha.bottom)*100}%`;
-  img.dataset.visibleHeight=String(height*visibleHeight);
+    img.style.width=(width*100)+'%';img.style.height=(height*100)+'%';img.style.left=((center-width*(alpha.left+alpha.right)/2)*100)+'%';img.style.top=((.93-height*alpha.bottom)*100)+'%';
+    img.dataset.visibleHeight=String(height*visibleHeight);
+    delete img.dataset.groupScale;delete img.dataset.referenceHeight;
   }
   img.dataset.npcId=npc.id;
   return img;
@@ -164,7 +194,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
   let keep=new Set();
  const viewportScene=()=>artLed&&scene?.panorama?sphereViewport(scene.panorama,stage.clientWidth,stage.clientHeight):scene?.panorama;
  function actorLayout(){if(!artLed)return null;const b=stage.getBoundingClientRect(),d=dialog.getBoundingClientRect();return {width:b.width,height:b.height,dialogTop:d.height>0?d.top-b.top:b.height};}
- function layoutActors(){if(!model||!loaded?.npcEntries)return;const layout=actorLayout();model.npcs.forEach((npc,i)=>placeNpc(loaded.npcEntries[i],npc,i,model.npcs.length,model.speaker===null||model.speaker.id===npc.id,layout));}
+ function layoutActors(){if(!model||!loaded?.npcEntries)return;const layout=actorLayout(),placements=composeNpcGroup(layout,loaded.npcEntries.map(npcRatio));model.npcs.forEach((npc,i)=>placeNpc(loaded.npcEntries[i],npc,i,model.npcs.length,model.speaker===null||model.speaker.id===npc.id,placements?.[i]));}
   const sayStatus=(text='')=>{status.hidden=!text;status.textContent=text};
   function fail(error){try{onError(error)}catch{}}
   function buttons(){
@@ -238,7 +268,8 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
   dialogText.addEventListener('click',clickText);dialogText.addEventListener('keydown',textKey);
   function commit(next,step,meta,original,sphere,npcEntries,sphereError){
     const changed=scene?.id!==next.scene.id;
-    const actorNodes=next.npcs.map((npc,i)=>placeNpc(npcEntries[i],npc,i,next.npcs.length,next.speaker===null||next.speaker.id===npc.id,actorLayout()));
+    const placements=composeNpcGroup(actorLayout(),npcEntries.map(npcRatio));
+    const actorNodes=next.npcs.map((npc,i)=>placeNpc(npcEntries[i],npc,i,next.npcs.length,next.speaker===null||next.speaker.id===npc.id,placements?.[i]));
     if(changed){
       pose={yaw:0,pitch:0};renderedPose=null;pointer=null;drawError=null;canvas.hidden=true;
       original.img.className='story-view-background';original.img.alt=next.scene.name;original.img.draggable=false;
@@ -248,7 +279,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
     scene=next.scene;loaded={original,sphere,npcEntries};model=next;rawStep=step;
     if(!sphere){mode='original';canvas.hidden=true}
     for(const actor of [...actors.children])if(!actorNodes.includes(actor))actor.remove();
-    for(const actor of actorNodes)if(actor.parentNode!==actors)actors.append(actor);
+    for(let i=0;i<actorNodes.length;i++){const actor=actorNodes[i];if(actors.children[i]!==actor)actors.insertBefore(actor,actors.children[i]??null);}
     // Preserve source speaking positions without replacing or re-decoding
     // actors that remain in the scene.
     updateMeta(meta);renderDialogue(step,meta);layoutActors();

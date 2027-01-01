@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "ed6b424709d60535ff1070fba670af92fde5aa11",
+  "sourceCommit": "46db67a5fdf50c4b682e0838f3294738ff130463",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/ed6b424709d60535ff1070fba670af92fde5aa11/",
-  "generatedAt": "2027-01-01T16:43:11.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/46db67a5fdf50c4b682e0838f3294738ff130463/",
+  "generatedAt": "2027-01-01T17:28:46.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -830,21 +830,17 @@
     "academyScenes": 120,
     "scope": "功能分類隔離試玩；正式共用保存與時間／活動底座、隔離代表性內容；不建立正式玩家進度"
   },
-  "visualPrototype": {
-    "scope": "全41圖正式局部遮擋／環境動態與程序化戰鬥補強；比較原始與改善後，保留正式素材、存檔、規則與碰撞",
-    "route": "#visual-prototype"
-  },
   "cdv": {
     "scope": "C0/C1、D-01/D-02正式底座與隔離代表性任務，非正式任務量產／正式玩家存檔",
-    "route": "#progression"
+    "route": "#role?scenario=progression"
   },
   "immersive": {
     "categories": [
       {
         "id": "play",
         "title": "遊戲流程",
-        "count": 8,
-        "featureCount": 5
+        "count": 6,
+        "featureCount": 6
       },
       {
         "id": "content",
@@ -855,187 +851,140 @@
       {
         "id": "inspect",
         "title": "美術與檢視工具",
-        "count": 8,
-        "featureCount": 4
+        "count": 2,
+        "featureCount": 2
       }
     ],
     "catalogueGroups": [
       {
-        "id": "explore",
+        "id": "exploration",
         "group": "play",
-        "title": "探索",
+        "title": "自由探索與傳送",
         "links": [
           {
             "id": "exploration",
             "title": "自由探索與傳送",
-            "hint": "40院、NPC、120場景"
+            "hint": "從萬道廣場出發，查看地圖、40院、NPC與120個場景。"
           }
         ]
       },
       {
-        "id": "quests",
+        "id": "role",
         "group": "play",
-        "title": "角色與任務",
+        "title": "角色、任務與能力取得",
         "links": [
           {
             "id": "role",
-            "title": "角色資訊",
-            "hint": "能力、技能、裝備"
-          },
-          {
-            "id": "progression",
-            "title": "任務追蹤與取得",
-            "hint": "跨院追蹤及取得能力"
+            "title": "角色、任務與能力取得",
+            "hint": "在角色資訊、任務追蹤及任務戰鬥中選擇測試起點。"
           }
         ]
       },
       {
-        "id": "save",
+        "id": "study",
         "group": "play",
-        "title": "保存與恢復",
-        "links": [
-          {
-            "id": "save-recovery",
-            "title": "保存、離線與恢復",
-            "hint": "唯一保留進度的試玩"
-          }
-        ]
-      },
-      {
-        "id": "academy",
-        "group": "play",
-        "title": "學院活動",
+        "title": "學院研習",
         "links": [
           {
             "id": "study",
             "title": "學院研習",
-            "hint": "能力規劃與行程"
-          },
-          {
-            "id": "contest",
-            "title": "校內競賽",
-            "hint": "每日資格、結算"
+            "hint": "規劃多院研習行程，觀察能力成長與結算。"
           }
         ]
       },
       {
-        "id": "combat",
+        "id": "contest",
         "group": "play",
-        "title": "戰鬥流程",
+        "title": "校內競賽",
+        "links": [
+          {
+            "id": "contest",
+            "title": "校內競賽",
+            "hint": "直接進入競賽館，參加13種競賽，查看結果與獎勵。"
+          }
+        ]
+      },
+      {
+        "id": "off-campus",
+        "group": "play",
+        "title": "校外戰鬥流程",
         "links": [
           {
             "id": "off-campus",
-            "title": "校外戰鬥",
-            "hint": "下一關、每日突破"
-          },
+            "title": "校外戰鬥流程",
+            "hint": "合法挑戰下一關，驗收每日突破、成果保存與返回。"
+          }
+        ]
+      },
+      {
+        "id": "save-recovery",
+        "group": "play",
+        "title": "保存、離線與恢復",
+        "links": [
           {
-            "id": "task-battle",
-            "title": "任務戰鬥",
-            "hint": "故事額度與取得"
+            "id": "save-recovery",
+            "title": "保存、離線與恢復",
+            "hint": "唯一保留試玩進度的入口，測試重新載入、匯出及匯入。"
           }
         ]
       },
       {
         "id": "interaction",
         "group": "content",
-        "title": "任務玩法",
+        "title": "問答、挑戰與劇情",
         "links": [
           {
             "id": "interaction",
             "title": "問答、挑戰與劇情",
-            "hint": "選擇示範內容直接操作"
+            "hint": "直接試玩問答、158種挑戰版本與劇情演出。"
           }
         ]
       },
       {
         "id": "chronicle",
         "group": "content",
-        "title": "閱讀演出",
+        "title": "紀事錄閱讀",
         "links": [
           {
             "id": "chronicle",
             "title": "紀事錄閱讀",
-            "hint": "短、中、長篇翻頁"
+            "hint": "試閱短、中、長篇文章與翻頁效果。"
           }
         ]
       },
       {
-        "id": "battle-tool",
+        "id": "battle",
         "group": "content",
-        "title": "關卡及戰力",
+        "title": "關卡與戰力配置",
         "links": [
           {
             "id": "battle",
             "title": "關卡與戰力配置",
-            "hint": "任選200關、配置及不死觀察"
+            "hint": "任選200關與戰力配置，正常挑戰或觀察戰鬥演出。"
           }
         ]
       },
       {
-        "id": "scene-tools",
+        "id": "art",
         "group": "inspect",
-        "title": "場景與外觀",
-        "links": [
-          {
-            "id": "city",
-            "title": "館舍與外觀展示",
-            "hint": "八館、住宅、造型預覽"
-          },
-          {
-            "id": "panorama",
-            "title": "環景與住宅",
-            "hint": "學院、住宅、七館168景"
-          },
-          {
-            "id": "locations",
-            "title": "學院定位點",
-            "hint": "NPC點、用途、實際尋路"
-          }
-        ]
-      },
-      {
-        "id": "contest-tool",
-        "group": "inspect",
-        "title": "競賽演出",
-        "links": [
-          {
-            "id": "contest-visual",
-            "title": "競賽演出與對手造型",
-            "hint": "13賽演出、不計獎勵"
-          }
-        ]
-      },
-      {
-        "id": "fx-tools",
-        "group": "inspect",
-        "title": "特效及改善比較",
-        "links": [
-          {
-            "id": "effects",
-            "title": "戰鬥特效圖鑑",
-            "hint": "技能效果及組合"
-          },
-          {
-            "id": "visual-prototype",
-            "title": "視覺改善比較",
-            "hint": "原版／改善版地圖及戰鬥"
-          }
-        ]
-      },
-      {
-        "id": "library-tools",
-        "group": "inspect",
-        "title": "素材資料館",
+        "title": "美術與視覺工作室",
         "links": [
           {
             "id": "art",
-            "title": "美術資料館",
-            "hint": "人物、場景、圖示等"
-          },
+            "title": "美術與視覺工作室",
+            "hint": "統一檢閱人物、場景、館舍、環景、競賽演出及戰鬥特效。"
+          }
+        ]
+      },
+      {
+        "id": "audio",
+        "group": "inspect",
+        "title": "音樂與音效試聽",
+        "links": [
           {
             "id": "audio",
             "title": "音樂與音效試聽",
-            "hint": "共用音量及試聽"
+            "hint": "試聽正式音樂、音效，調整共用音量。"
           }
         ]
       }
@@ -1049,52 +998,10 @@
         "persistent": false
       },
       {
-        "id": "city",
-        "title": "館舍與外觀展示",
-        "group": "inspect",
-        "kind": "legacy",
-        "persistent": false
-      },
-      {
-        "id": "locations",
-        "title": "學院定位點檢視",
-        "group": "inspect",
-        "kind": "legacy",
-        "persistent": false
-      },
-      {
-        "id": "panorama",
-        "title": "環景與住宅",
-        "group": "inspect",
-        "kind": "legacy",
-        "persistent": false
-      },
-      {
         "id": "role",
-        "title": "角色資訊",
+        "title": "角色、任務與能力取得",
         "group": "play",
         "kind": "authority",
-        "persistent": false
-      },
-      {
-        "id": "progression",
-        "title": "任務追蹤與取得",
-        "group": "play",
-        "kind": "authority",
-        "persistent": false
-      },
-      {
-        "id": "interaction",
-        "title": "問答、挑戰與劇情",
-        "group": "content",
-        "kind": "legacy",
-        "persistent": false
-      },
-      {
-        "id": "chronicle",
-        "title": "紀事錄閱讀",
-        "group": "content",
-        "kind": "legacy",
         "persistent": false
       },
       {
@@ -1112,29 +1019,8 @@
         "persistent": false
       },
       {
-        "id": "contest-visual",
-        "title": "競賽演出與對手造型",
-        "group": "inspect",
-        "kind": "legacy",
-        "persistent": false
-      },
-      {
-        "id": "battle",
-        "title": "關卡與戰力配置",
-        "group": "content",
-        "kind": "legacy",
-        "persistent": false
-      },
-      {
         "id": "off-campus",
         "title": "校外戰鬥流程",
-        "group": "play",
-        "kind": "authority",
-        "persistent": false
-      },
-      {
-        "id": "task-battle",
-        "title": "任務戰鬥",
         "group": "play",
         "kind": "authority",
         "persistent": false
@@ -1147,24 +1033,31 @@
         "persistent": true
       },
       {
-        "id": "effects",
-        "title": "戰鬥特效圖鑑",
-        "group": "inspect",
+        "id": "interaction",
+        "title": "問答、挑戰與劇情",
+        "group": "content",
         "kind": "legacy",
         "persistent": false
       },
       {
-        "id": "visual-prototype",
-        "title": "視覺改善比較",
-        "group": "inspect",
+        "id": "chronicle",
+        "title": "紀事錄閱讀",
+        "group": "content",
+        "kind": "legacy",
+        "persistent": false
+      },
+      {
+        "id": "battle",
+        "title": "關卡與戰力配置",
+        "group": "content",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "art",
-        "title": "美術資料館",
+        "title": "美術與視覺工作室",
         "group": "inspect",
-        "kind": "page",
+        "kind": "legacy",
         "persistent": false
       },
       {
@@ -1188,8 +1081,100 @@
       "effects",
       "visual-prototype",
       "art",
-      "audio"
+      "audio",
+      "task-battle",
+      "contest-visual",
+      "role",
+      "off-campus",
+      "chronicle",
+      "save-recovery"
     ],
+    "aliases": {
+      "progression": {
+        "id": "role",
+        "variant": "progression"
+      },
+      "task-battle": {
+        "id": "role",
+        "variant": "task-battle"
+      },
+      "visual-prototype": {
+        "id": "art",
+        "variant": "effects"
+      },
+      "city": {
+        "id": "art",
+        "variant": "city"
+      },
+      "panorama": {
+        "id": "art",
+        "variant": "panorama"
+      },
+      "locations": {
+        "id": "art",
+        "variant": "locations"
+      },
+      "contest-visual": {
+        "id": "art",
+        "variant": "contest-visual"
+      },
+      "effects": {
+        "id": "art",
+        "variant": "effects"
+      }
+    },
+    "retiredAliases": [
+      "visual-prototype"
+    ],
+    "children": {
+      "role": [
+        {
+          "id": "role",
+          "title": "角色資訊"
+        },
+        {
+          "id": "progression",
+          "title": "任務追蹤與取得"
+        },
+        {
+          "id": "task-battle",
+          "title": "任務戰鬥"
+        }
+      ],
+      "art": [
+        {
+          "id": "gallery",
+          "label": "素材資料",
+          "name": "美術資料館"
+        },
+        {
+          "id": "city",
+          "label": "館舍外觀",
+          "name": "館舍與外觀展示"
+        },
+        {
+          "id": "panorama",
+          "label": "場景住宅",
+          "name": "環景與住宅"
+        },
+        {
+          "id": "contest-visual",
+          "label": "競賽演出",
+          "name": "競賽演出與對手造型"
+        },
+        {
+          "id": "effects",
+          "label": "戰鬥特效",
+          "name": "戰鬥特效圖鑑"
+        },
+        {
+          "id": "locations",
+          "label": "開發定位點",
+          "name": "開發工具／學院定位點"
+        }
+      ]
+    },
+    "routePolicy": "首頁只列實際功能；合併的舊網址指向同功能的合法選擇或相容提示，不是獨立測試入口",
     "persistence": "一般情境僅保留初始參數，保存與恢復專用情境獨立持久化",
     "formalEntryPublished": false,
     "webApp": {
@@ -5028,8 +5013,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 25618,
-      "sha256": "aa57495c3a05acd53b7a3643aadf7c97ef12c655ca306778a2ee43e4da1e753b"
+      "bytes": 25382,
+      "sha256": "686db837cd914edfedece08f065bde029282d9b188fba5fe8f2741494a80bc9a"
     },
     {
       "path": "src/academies/entrance-poses.mjs",
@@ -5662,11 +5647,6 @@
       "sha256": "e944e2f583adcd1efc6b1ee6996f4815f8c139835c139434e2d1bc2f695f354e"
     },
     {
-      "path": "src/battle/visual-workshop.mjs",
-      "bytes": 11618,
-      "sha256": "e9ea012e9912938f8fff0c4c352e3885319db022b14cd8293bcf68c786ac9e8f"
-    },
-    {
       "path": "src/contest/authority.mjs",
       "bytes": 9450,
       "sha256": "747412b1859e30e25f653e84cc6628fc4233874987f09156db47cc49459663a0"
@@ -5743,8 +5723,8 @@
     },
     {
       "path": "src/exploration/workshop.mjs",
-      "bytes": 75975,
-      "sha256": "d14b09d1f8d9539e6aaa4d0b09fe91c17e74eafff4d264933972b67dd8502782"
+      "bytes": 75969,
+      "sha256": "ce3721bffcdfffdd6df1492afdde9b801c24717795b0303f109bcbffc3c03193"
     },
     {
       "path": "src/exploration/world-selector.mjs",
@@ -6113,8 +6093,8 @@
     },
     {
       "path": "src/main-city/fixture-pages.mjs",
-      "bytes": 6083,
-      "sha256": "4d10ad9b162c574dfeb7c3c4f3beb7889560075958ec839442caa98cec73fa54"
+      "bytes": 6120,
+      "sha256": "6853ada7af59622b1b585e235f819ce2c08408bcd52c5cb7a0c1c82ff0c10046"
     },
     {
       "path": "src/main-city/maps.mjs",
@@ -6128,8 +6108,8 @@
     },
     {
       "path": "src/main-city/prototype.mjs",
-      "bytes": 34851,
-      "sha256": "8fb7fb3dd383a84c6aadfc8aa2ad2e93863a26da2306476edb97f737ffdffbd0"
+      "bytes": 33889,
+      "sha256": "e22a80c5fc93f1dfc43f97e47a73fc8ace8ac9d45d0e8fc43fcb1ca8e70224a9"
     },
     {
       "path": "src/main-city/sprite-bank.mjs",
@@ -6143,18 +6123,13 @@
     },
     {
       "path": "src/main-city/ui.mjs",
-      "bytes": 39091,
-      "sha256": "89b2dcbfab34b0ef6407e853ac65bd3ce29c586f55455d1b52a5a269be08b383"
+      "bytes": 39100,
+      "sha256": "edff5bc0b46d5cd8db858c9ab90a6d55f509b4e2f6ad516e57e8e40fd98c2efb"
     },
     {
       "path": "src/main-city/visual-map-data.mjs",
       "bytes": 91555,
       "sha256": "0555554fbe675089ed51cabfc0524f4b4cec06969f784c7cc59a410abd35a4fc"
-    },
-    {
-      "path": "src/main-city/visual-map-prototype.mjs",
-      "bytes": 13698,
-      "sha256": "6ef8228d1c327eb374a2d02ff9565b1592293166d4a58fb3e0c8c072a558d283"
     },
     {
       "path": "src/main-city/visual-world.mjs",
@@ -6273,18 +6248,23 @@
     },
     {
       "path": "src/story/scene-view.mjs",
-      "bytes": 23705,
-      "sha256": "61345e48cb2c544b7161a645215b5cd46b2ed45e7d5d8bec2fdbf07f3492375c"
+      "bytes": 26265,
+      "sha256": "8a84755ffeda9c80246c44ed2fecfc514b208dc69422e4b03d1521d9588bc366"
     },
     {
       "path": "src/study/immersive.css",
-      "bytes": 4780,
-      "sha256": "8adfb1910e418e9aa6edb548dcbb85be3692ed10eb63211eef8a8cfdb74b8b72"
+      "bytes": 6664,
+      "sha256": "7ffa0335b7a13b2b3e31610d6544eca86e780cd694c279d72dbab63d52b99283"
     },
     {
       "path": "src/study/layouts.mjs",
       "bytes": 18119,
       "sha256": "5eae41e0361a1c9216e2dd0cc158d3413fc5a52d4db008eb6a52d5e84296d03a"
+    },
+    {
+      "path": "src/study/presentation.mjs",
+      "bytes": 3212,
+      "sha256": "9a61879433f29baa27e07eabbb82883ec1e30cf0671cfa8c0cb32d2442d75369"
     },
     {
       "path": "src/study/session.mjs",
@@ -6293,8 +6273,8 @@
     },
     {
       "path": "src/study/workshop.mjs",
-      "bytes": 19363,
-      "sha256": "c9bed7e276c90bab54761e8e1153e2606d3df1917d1c61b94d3fed488cd8e48d"
+      "bytes": 20840,
+      "sha256": "ad61902a691f4af313fdfbe275ed2a0c0dd3fea5be8d8f31b6c9d865c8fb09a8"
     },
     {
       "path": "src/tasks/domain.mjs",
@@ -6313,8 +6293,18 @@
     },
     {
       "path": "web/development-center/app.mjs",
-      "bytes": 10449,
-      "sha256": "b79fdad5a2637776ea477b04a1ddfa2cb9726cdc0b14c1a86050d1b62ef836ee"
+      "bytes": 12390,
+      "sha256": "76140fe6ab41143614d8ff9849e8bfd0aeb17221ff4ee7c5812efb241c1b5f94"
+    },
+    {
+      "path": "web/development-center/art-studio.css",
+      "bytes": 1611,
+      "sha256": "93e9dc176413f5b2c078d1c510c4c89a1269233501ed9d1cf62377b2a053c739"
+    },
+    {
+      "path": "web/development-center/art-studio.mjs",
+      "bytes": 7622,
+      "sha256": "5392d122c230f5ca7c3099889c39ecccc9a40aee80d478b242221c84dbfc75c5"
     },
     {
       "path": "web/development-center/audio-workshop.css",
@@ -6388,8 +6378,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 2627,
-      "sha256": "5dc8e07cc8732e096e14a6525798370961882727f9486e56c801b63832ff6bf8"
+      "bytes": 2571,
+      "sha256": "45d35a56cf2ead6e9d3b8b56fd8eae7ec66ab956e46aef787e720bd0cfdb58ab"
     },
     {
       "path": "web/development-center/interaction-assembly.css",
@@ -6473,8 +6463,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 25618,
-      "sha256": "aa57495c3a05acd53b7a3643aadf7c97ef12c655ca306778a2ee43e4da1e753b"
+      "bytes": 25382,
+      "sha256": "686db837cd914edfedece08f065bde029282d9b188fba5fe8f2741494a80bc9a"
     },
     {
       "path": "web/development-center/residence-panorama-workshop.mjs",
@@ -6482,9 +6472,14 @@
       "sha256": "e19ea3f50367678554b1ee5276376d768515f29300abc226088561a31a1fdbff"
     },
     {
+      "path": "web/development-center/scenario-picker.css",
+      "bytes": 615,
+      "sha256": "87a53f049c399b21a38d109919b69063f7138501f0e58914fb1c8c4d72a3a9ad"
+    },
+    {
       "path": "web/development-center/scenarios.mjs",
-      "bytes": 13677,
-      "sha256": "1d57dfa5d2d170a04377a7a54c269496dd26e60c8b976b996c45b5515229d1a0"
+      "bytes": 11905,
+      "sha256": "d6c1ca3b5328a098028378d21e66828861517eb5a278bd6f2c92d8a25fb741d0"
     },
     {
       "path": "web/development-center/story-view.css",
@@ -6498,23 +6493,13 @@
     },
     {
       "path": "web/development-center/study.css",
-      "bytes": 3342,
-      "sha256": "c400dc5491ef749a1dc781612c70c5d5507a9378598a03bb6b2fe7b249261aa0"
+      "bytes": 3922,
+      "sha256": "95cf3175f3337fefae4d486cd7a68ae6552000a56d59211aa04a030b47538ff8"
     },
     {
       "path": "web/development-center/test-center.css",
-      "bytes": 8353,
-      "sha256": "e4eba6a8e13462a4256126713ef9490cf8bb8db9f824880c8c7a110c690eb30e"
-    },
-    {
-      "path": "web/development-center/visual-prototype.css",
-      "bytes": 810,
-      "sha256": "dcb373ff770d31b24bf72ff13c6b40524b6a7c63cd79fa8e2257eeea540ae12a"
-    },
-    {
-      "path": "web/development-center/visual-prototype.mjs",
-      "bytes": 2987,
-      "sha256": "6e74eae92035f406dd458f8561245bf308b598767038c5e22c5882f72db766bf"
+      "bytes": 7683,
+      "sha256": "937d73f05f0a2ee900d192df119d054e53f8d0ab74c86442854ab1e3587ada84"
     },
     {
       "path": "world/academies/academy-index.json",

@@ -93,7 +93,7 @@ export function createCityUI(container,cb={}){
  }
  const reset=button('重置測試位置',()=>cb.onReset?.());
  const isolatedTools=el('details','city-test-tools');isolatedTools.append(el('summary','','隔離開發工具（非正式入口）'));
- const testLinks=el('div','city-test-links');for(const [t,href] of [['問答／挑戰／劇情試玩','#interaction'],['研習系統試玩','#study'],['環景試玩','#panorama'],['戰鬥測試中心','#battle'],['競賽試玩','#contest']]){const a=el('a','city-btn',t);a.href=href;testLinks.append(a)}
+ const testLinks=el('div','city-test-links');for(const [t,href] of [['問答／挑戰／劇情試玩','#interaction'],['研習系統試玩','#study'],['環景試玩','#art?view=panorama'],['戰鬥測試中心','#battle'],['競賽試玩','#contest']]){const a=el('a','city-btn',t);a.href=href;testLinks.append(a)}
  isolatedTools.append(testLinks);
  if(cb.externalFrame){isolatedTools.hidden=true;metrics.hidden=true;}controlsContent.append(fields,metrics,reset,isolatedTools,el('p','city-note',cb.externalFrame?'此處可自由試換人物、環境及曲目，不會購買外觀或影響正式進度。':cb.exploration?'外觀與音量只影響試玩畫面。':'可試聽曲目並調整日夜、天氣。'));if(cb.exploration){reset.hidden=true;isolatedTools.hidden=true;metrics.hidden=true;}controls.append(controlsContent);
  const mapPanel=el('div','city-overlay city-map-overlay');mapPanel.hidden=true;mapPanel.setAttribute('role','dialog');mapPanel.setAttribute('aria-modal','true');mapPanel.setAttribute('aria-label','完整地圖');

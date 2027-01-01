@@ -1,6 +1,7 @@
 import {layouts} from './layouts.mjs';
 import {AXES,actionCounts,STUDY_TEST_KEY,STUDY_MS,readStudy,persistStudy,beginStudy,settleStudy,playbackAt,freshState} from './session.mjs';
 import {CHARACTERS} from '../main-city/characters.mjs';
+import {createStudyPresentation,finishedStudyRolls} from './presentation.mjs';
 import {createAudioEngine} from '../audio/audio-engine.mjs';
 import {presentationPreferences} from '../audio/preferences.mjs';
 import {createQuotaMeter,formatQuotaRemaining} from '../immersive/quota.mjs';
@@ -20,7 +21,9 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
  if(integration?.sharedControls)shell.dataset.studyPresentation='';
  const header=make('header','study-heading');header.append(make('div','study-kicker','萬道學園・研習演出'),make('h1','',integration?'學院研習':'研習系統試玩'),make('p','study-note',integration?'完成所選次數後，可取得對應研習能力。':'40院研習演出試玩，不會修改遊戲進度。'));
  const grid=make('div','study-grid'),visual=make('div','study-visual'),stage=make('canvas','study-stage');stage.width=720;stage.height=720;stage.setAttribute('aria-label','當前研習動畫');
- const caption=make('div','study-caption'),result=make('output','study-result',integration?.autoPlay?'正在準備研習…':integration?'選擇研習次數，開始研習。':'請選擇研習學院。');result.setAttribute('aria-live','polite');visual.append(stage,caption,result);
+ const caption=make('div','study-caption'),result=make('output','study-result study-progress',integration?.autoPlay?'正在準備研習…':integration?'選擇研習次數，開始研習。':'請選擇研習學院。');result.setAttribute('aria-live','polite');
+ const gainsSection=make('section','study-gains'),gainsTitle=make('h3','study-gains-title'),gainsGrid=make('div','study-gains-grid');
+ gainsSection.hidden=true;gainsGrid.setAttribute('aria-live','polite');gainsSection.append(gainsTitle,gainsGrid);visual.append(stage,caption,result);
  const panel=make('aside','study-panel'),[academyField,academy]=choice('研習學院',layouts.map(x=>[x.id,x.id+' '+x.academy])),
  [genderField,gender]=choice('人物',[['male','男主角'],['female','女主角']]),
  [countField,count]=choice('研習次數',Array.from({length:10},(_,i)=>[String(i+1),String(i+1)+'次'])),
@@ -39,11 +42,11 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   academy.value=integration.academy;gender.value=integration.gender??'male';mode.value='random';
   // Hide fixture-only author controls, not merely disable them; no test-result selectors in exploration.
   academyField.hidden=genderField.hidden=modeField.hidden=reset.hidden=true;
-  panel.append(...(integration.sharedControls?[caption,result]:[]),quota,countField,start,axes,loadInfo,...(integration.sharedControls?[]:[settings]),back);
- }else panel.append(quota,academyField,genderField,countField,modeField,start,axes,loadInfo,settings,reset,back);
+  panel.append(...(integration.sharedControls?[caption,result]:[]),quota,countField,start,gainsSection,axes,loadInfo,...(integration.sharedControls?[]:[settings]),back);
+ }else panel.append(quota,academyField,genderField,countField,modeField,start,gainsSection,axes,loadInfo,settings,reset,back);
  grid.append(visual,panel);shell.append(header,grid);
  const modal=make('dialog','study-recover');modal.append(make('h2','','尚有未完成的研習'),make('p','','先回到原研習場景，完成這次研習，再繼續其他冒險。'));const resume=make('button','primary-button','繼續研習');resume.type='button';modal.append(resume);shell.append(modal);modal.addEventListener('cancel',e=>e.preventDefault());
- let disposed=false,loading=false,beginning=false,playing=false,elapsed=0,last=0,raf=0,token=0,loaded=null,current=layouts[0],rendered='',announced=-1,ending=false,batch=null,sceneCount=0;
+ let disposed=false,loading=false,beginning=false,playing=false,elapsed=0,last=0,raf=0,token=0,loaded=null,current=layouts[0],announced=-1,ending=false,batch=null,sceneCount=0,projector=null,preview=null;
  const ctx=stage.getContext('2d');if(!ctx)throw Error('無法建立研習畫面');
  const loadedImages=new Map(),pendingImages=new Set();let inflightScene=null;
  function clear(){for(const im of pendingImages)im.removeAttribute('src');pendingImages.clear();for(const im of loadedImages.values()){im.onload=im.onerror=null;im.removeAttribute('src')}loadedImages.clear();loaded=null;}
@@ -55,10 +58,27 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   loadedImages.set(p,im);return im;
  }
  function framePath(g,a,i){return 'assets/study/'+g+'/'+a+'/'+String(i).padStart(2,'0')+'.webp'}
+ // Project the committed plan prefix plus only fully played 5-second locked
+ // rolls. This is a read-only view: it never increments the durable values.
+ function clearPreview(){projector=null;preview=null;gainsSection.hidden=true;axes.hidden=false;}
+ function showPreview(next){
+  const previous=preview;
+  preview=next;result.textContent='研習中・第 '+next.academyNumber+'／'+next.academyTotal+' 次';
+  axes.hidden=true;gainsSection.hidden=!next.positive.length;
+  gainsTitle.textContent=next.planId?'行程累計能力增加':'累計能力增加';
+  const key=JSON.stringify(next.positive);
+  if(gainsGrid.dataset.values!==key){gainsGrid.dataset.values=key;gainsGrid.replaceChildren(...next.positive.map(({axis,value})=>{const row=make('span','study-gain',axis+' +'+value);if(next.completedBatch>0&&value>(previous?.gains?.[axis]??0))row.classList.add('study-gain-updated');return row;}));}
+ }
+ function startPreview(locked){
+  projector=createStudyPresentation(locked,state().authorityState);
+  showPreview(projector.at(0));
+ }
+ function advancePreview(time){if(projector&&preview&&finishedStudyRolls(time,preview.batchSize)!==preview.completedBatch)showPreview(projector.at(time));}
  function refresh(){
   const s=state(),pending=s.pending;if(quotaMeter)quotaMeter.project(s.authorityState);else {const countdown=formatQuotaRemaining(Math.max(0,(s.nextAt??Date.now())-Date.now()));const next='研習額度 '+s.quota+'／100'+(s.nextAt&&s.quota<100?'・下次恢復 '+countdown:'・已滿');if(quota.textContent!==next)quota.textContent=next;}
 
-  const axisKey=JSON.stringify([current.id,s.values]);if(axes.dataset.values!==axisKey){axes.dataset.values=axisKey;axes.replaceChildren(...AXES.map(k=>make('span',current.axes.includes(k)?'study-axis selected':'study-axis',k+' '+s.values[k])));}
+  axes.hidden=Boolean(preview);
+  const axisKey=JSON.stringify([current.id,s.values]);if(!preview&&axes.dataset.values!==axisKey){axes.dataset.values=axisKey;axes.replaceChildren(...AXES.map(k=>make('span',current.axes.includes(k)?'study-axis selected':'study-axis',k+' '+s.values[k])));}
   const busy=Boolean(pending||playing||loading||ending||beginning);for(const c of controls)c.disabled=busy;
   start.disabled=busy||s.quota<Number(count.value)||!loaded;reset.disabled=busy;back.hidden=Boolean(pending||playing||ending||beginning);if(integration){const active=Boolean(pending||playing||ending||beginning);start.hidden=active;countField.hidden=active;if(!busy&&s.quota<Number(count.value)){loadInfo.hidden=false;loadInfo.dataset.ready='false';loadInfo.textContent='額度不足。請減少研習次數，或等待額度恢復。';}else if(!busy&&loaded){loadInfo.textContent='';loadInfo.dataset.ready='true';}}
   shell.dataset.busy=String(Boolean(pending||playing||ending||beginning));if(!integration)document.body.classList.toggle('study-batch-locked',Boolean(pending));
@@ -107,13 +127,13 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   }catch(e){if(t===token&&!disposed){loading=false;loadInfo.textContent=integration?'素材載入失敗，請重新整理後繼續研習。':'素材載入失敗，請重新選擇學院或重整。';refresh();}}
  }
  function cue(great){if(audio)void audio.playEffect(great?'G04':'P-S14-a',{priority:great?0:2,trim:great?.8:.7});}
- function announce(i,great){result.textContent=(great?'大成功！':'研習成功')+'　'+batch.axes.map((k,j)=>k+' +'+((j?1:3)*(great?2:1))).join('　');result.classList.toggle('great',great);cue(great);announced=i}
+ function celebrate(i,great){cue(great);announced=i}
  async function finish(){
   if(ending||!batch)return;ending=true;playing=false;
   try{const id=batch.id;
    if(integration){await integration.settle(id);}else await lock(()=>{const d=settleStudy(state(),id);if(d.applied)persistStudy(localStorage,d.state);return d});
    if(disposed)return;
-   if(integration&&state().pending?.id===id)throw Error('成果尚未結算');result.textContent='本次研習完成。'+batch.results.length+'次研習成果已結算。';batch=null;ending=false;
+   if(integration&&state().pending?.id===id)throw Error('成果尚未結算');if(!preview?.planId)result.textContent='本次研習完成。';batch=null;ending=false;
    // An itinerary can span multiple authority batches at the same academy.
    // Keep the approved scene and its BGM/audio lease mounted while beginning
    // the next eligible locked batch; the separate transactions remain intact.
@@ -129,16 +149,16 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
  function tick(ts){
   raf=0;if(disposed||!playing||document.hidden)return;
   if(last&&ts-last<250)elapsed+=ts-last;last=ts;
+  advancePreview(elapsed);
   if(elapsed>=STUDY_MS*batch.results.length){void finish();return}
   const i=Math.floor(elapsed/STUDY_MS),t=elapsed-i*STUDY_MS,great=batch.results[i],phase=playbackAt(current.action,t,great);
-  if(phase.result&&announced!==i)announce(i,great);
-  else if(!phase.result&&rendered!==String(i)){rendered=String(i);result.classList.remove('great');result.textContent='研習中・第 '+(i+1)+'／'+batch.results.length+' 次';}
+  if(phase.result&&announced!==i)celebrate(i,great);
   draw(phase,t,great);raf=requestAnimationFrame(tick);
  }
  function launch(){
   if(disposed||playing||!loaded)return;batch=state().pending;if(!batch)return;
   if(batch.academy!==current.id||batch.gender!==gender.value)return;
-  elapsed=0;last=0;announced=-1;rendered='';playing=true;refresh();if(!integration?.sharedControls&&matchMedia('(max-width:760px) and (orientation:portrait)').matches)visual.scrollIntoView({block:'start',behavior:'instant'});if(!document.hidden)raf=requestAnimationFrame(tick);
+  elapsed=0;last=0;announced=-1;playing=true;startPreview(batch);refresh();if(!integration?.sharedControls&&matchMedia('(max-width:760px) and (orientation:portrait)').matches)visual.scrollIntoView({block:'start',behavior:'instant'});if(!document.hidden)raf=requestAnimationFrame(tick);
  }
  async function begin(){
   if(loading||playing||ending||beginning||!loaded)return;beginning=true;refresh();
@@ -149,12 +169,12 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   }catch(e){result.textContent=playerMessage(e);}finally{beginning=false;if(!disposed)refresh()}
  }
  const visibility=()=>{stop();if(document.hidden)audio?.pause();else if(!disposed){if(audio){void audio.resume();void audio.unlock();}if(playing)raf=requestAnimationFrame(tick)}};document.addEventListener('visibilitychange',visibility);
- const storageChanged=e=>{if(e.key!==STUDY_TEST_KEY||disposed)return;const p=state().pending;if(!p){if(modal.open)modal.close();if(playing){stop();playing=false;batch=null;result.textContent='研習成果已於另一視窗完成結算。';draw()}}else if(!playing&&!modal.open){academy.value=p.academy;gender.value=p.gender;count.value=String(p.results.length);void loadScene();modal.showModal()}refresh()};
+ const storageChanged=e=>{if(e.key!==STUDY_TEST_KEY||disposed)return;const p=state().pending;if(!p){const wasPending=modal.open||playing;if(modal.open)modal.close();if(playing){stop();playing=false;batch=null;}if(wasPending){clearPreview();result.textContent='研習成果已於另一視窗完成結算。';draw()}}else if(!playing&&!modal.open){academy.value=p.academy;gender.value=p.gender;count.value=String(p.results.length);startPreview(p);void loadScene();modal.showModal()}refresh()};
  if(!integration)window.addEventListener('storage',storageChanged);
- academy.onchange=gender.onchange=()=>{if(!state().pending)void loadScene()};count.onchange=refresh;start.onclick=begin;
- reset.onclick=async()=>{await lock(()=>{if(disposed||!isCurrent()||state().pending)return;persistStudy(localStorage,freshState());result.textContent='隔離資料已重置。';refresh()})};
+ academy.onchange=gender.onchange=()=>{if(!state().pending){clearPreview();void loadScene()}};count.onchange=refresh;start.onclick=begin;
+ reset.onclick=async()=>{await lock(()=>{if(disposed||!isCurrent()||state().pending)return;persistStudy(localStorage,freshState());clearPreview();result.textContent='隔離資料已重置。';refresh()})};
  resume.onclick=async()=>{resume.disabled=true;void audio?.unlock();if(!loaded)await loadScene();if(loaded&&!disposed){modal.close();launch()}else resume.disabled=false};
- const p=state().pending;if(p){academy.value=p.academy;gender.value=p.gender;count.value=String(p.results.length);if(!integration?.autoPlay)modal.showModal()}
+ const p=state().pending;if(p){academy.value=p.academy;gender.value=p.gender;count.value=String(p.results.length);startPreview(p);if(!integration?.autoPlay)modal.showModal()}
  const timer=setInterval(refresh,1000);
  // The index references existing formal tracks; do not decode or duplicate
  // both. Queue the one selection before unlock; the page's shared trusted-
@@ -169,5 +189,5 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   if(pool.length){const id=pool[Math.floor(Math.random()*pool.length)];void audio.playTrack(id,{loop:true});if(document.hidden)audio.pause();}
  }).catch(()=>{}); // music/index failures never gate the scene or its study results
  const ready=loadScene().then(()=>{if(integration?.autoPlay&&state().pending&&loaded&&!disposed&&isCurrent()){void audio?.unlock();launch();}});
- return {ready,applyAudio,projectState:s=>quotaMeter?.project(s),canLeave:()=>!beginning&&!playing&&!ending&&!state().pending,getStats:()=>({academy:current.id,gender:gender.value,loading,playing,elapsed,sceneCount,resources:loadedImages.size,state:state(),audio:audio?.getStatus()}),dispose(){if(disposed)return;disposed=true;++token;stop();clearInterval(timer);quotaMeter?.dispose();abort.abort();document.removeEventListener('visibilitychange',visibility);if(!integration)window.removeEventListener('storage',storageChanged);if(modal.open)modal.close();const audioCleanup=audio?.dispose({fadeSeconds:.12});clear();shell.remove();if(!integration)document.body.classList.remove('study-batch-locked');return audioCleanup}};
+ return {ready,applyAudio,projectState:s=>quotaMeter?.project(s),canLeave:()=>!beginning&&!playing&&!ending&&!state().pending,getStats:()=>({academy:current.id,gender:gender.value,loading,playing,elapsed,sceneCount,resources:loadedImages.size,state:state(),presentation:preview?JSON.parse(JSON.stringify(preview)):null,audio:audio?.getStatus()}),dispose(){if(disposed)return;disposed=true;++token;stop();clearInterval(timer);quotaMeter?.dispose();abort.abort();document.removeEventListener('visibilitychange',visibility);if(!integration)window.removeEventListener('storage',storageChanged);if(modal.open)modal.close();const audioCleanup=audio?.dispose({fadeSeconds:.12});clear();shell.remove();if(!integration)document.body.classList.remove('study-batch-locked');return audioCleanup}};
 }

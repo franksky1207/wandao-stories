@@ -1,6 +1,6 @@
-// P4: function catalogue and disposable gameplay sessions; no ordinary save
-// recovery redirects. Old hash URLs keep their independent validation purpose.
-import {categories,scenarios,scenarioById,initialRoute,renderCatalogue,attachTestControls} from './scenarios.mjs';
+// One public route per feature. Role/task start choices share a mount and
+// disposable test session; art tools share a studio. Old hashes are aliases.
+import {scenarios,scenarioById,parseRoute,routeHash,roleVariants,renderRolePicker,renderCatalogue,attachTestControls} from './scenarios.mjs';
 import {sharedAudioManager} from '../../src/audio/shared-audio-manager.mjs';
 import {createImmersiveFrame} from '../../src/immersive/frame.mjs';
 const audioManager=sharedAudioManager();
@@ -19,9 +19,10 @@ function getReleaseInfo(){
  });
  return releasePromise;
 }
+const pickerStyle=el('link');pickerStyle.rel='stylesheet';pickerStyle.href=new URL('./scenario-picker.css',import.meta.url).href;document.head.append(pickerStyle);
 renderCatalogue($('home-view'));
 const pages=new Map();
-const oldMountIds={effects:'effect-workshop',audio:'bgm-library',battle:'live-battle-workshop',art:'school-gallery',contest:'contest-workshop',interaction:'interaction-workshop',panorama:'panorama-workshop',study:'study-workshop',city:'main-city-workshop',exploration:'exploration-workshop',progression:'progression-workshop','visual-prototype':'visual-prototype-workshop',locations:'ab01-location-workshop'};
+const oldMountIds={audio:'bgm-library',battle:'live-battle-workshop',art:'art-studio-workshop',contest:'contest-workshop',interaction:'interaction-workshop',study:'study-workshop',exploration:'exploration-workshop',progression:'progression-workshop'};
 for(const spec of scenarios){
  const page=el('section','view p4-route'),host=el('div','p4-route-mount');page.id=spec.id+'-view';page.hidden=true;
  host.id=oldMountIds[spec.id]??spec.id+'-workshop';page.dataset.kind=spec.kind;
@@ -30,22 +31,23 @@ for(const spec of scenarios){
  }else page.append(host);
  $('main-content').append(page);pages.set(spec.id,{page,host});
 }
-let selected='home',current=null,generation=0,queue=Promise.resolve(),pendingAbort=null,settings={};
+let selected='home',selectedRoute={id:'home'},retiredVisualAlias=false,current=null,generation=0,queue=Promise.resolve(),pendingAbort=null,settings={};
 const INPUTS='wandao.p4.initial-options.v1.';
 function legalInitialOptions(route,chosen){
- if(scenarioById.get(route)?.kind!=='authority'||scenarioById.get(route)?.persistent)return {};
+ const canonical=['progression','task-battle'].includes(route)?'role':route;
+ if(scenarioById.get(canonical)?.kind!=='authority'||scenarioById.get(canonical)?.persistent)return {};
  const copy={};const numeric=['ability','gold','materials','story','study','storySeconds','studySeconds',...(route==='contest'?['contestQ']:[]),...(route==='off-campus'?['battleCleared','battleToday']:[])];
  for(const key of numeric)if(typeof chosen?.[key]==='number'&&Number.isFinite(chosen[key]))copy[key]=chosen[key];
  if(route==='off-campus'&&['beginner','multi'].includes(chosen?.battleLoadout))copy.battleLoadout=chosen.battleLoadout;
  if(route==='study'&&/^academy-(?:0[1-9]|[1-3]\d|40)$/.test(chosen?.mapId??''))copy.mapId=chosen.mapId;
- if(['exploration','study','role'].includes(route)&&['male','female'].includes(chosen?.gender))copy.gender=chosen.gender;
+ if(['exploration','study','role','progression','task-battle'].includes(route)&&['male','female'].includes(chosen?.gender))copy.gender=chosen.gender;
  return copy;
 }
 function readInitial(route){try{return legalInitialOptions(route,JSON.parse(sessionStorage.getItem(INPUTS+route)||'{}'))}catch{return {}}}
 function rememberInitial(route,chosen){try{sessionStorage.setItem(INPUTS+route,JSON.stringify(legalInitialOptions(route,chosen)))}catch{}}
 
-function show(view){
- selected=view;document.body.dataset.view=view;
+function show(route){
+ const view=route.id;selected=view;selectedRoute={...route};document.body.dataset.view=view;
  $('home-view').hidden=view!=='home';
  for(const [id,{page}] of pages)page.hidden=view!==id;
  window.scrollTo(0,0);
@@ -54,12 +56,12 @@ async function cleanup(){
  const old=current;current=null;if(old)try{await old.dispose?.()}catch(e){console.error('測試會話清理失敗',e);throw e;}
 }
 function status(host,text){host.replaceChildren(el('p','p4-loading',text))}
-function failure(host,spec,error){
+function failure(host,spec,route,error){
  host.replaceChildren(el('h2','','載入失敗'),el('p','p4-page-hint',String(error?.message??error)));
- const again=el('button','secondary-button','重新試玩');again.type='button';again.onclick=()=>void select(spec.id,settings);
+ const again=el('button','secondary-button','重新試玩');again.type='button';again.onclick=()=>void select(route,settings);
  const home=el('a','secondary-button','返回測試中心');home.href='#home';host.append(again,home);
 }
-async function openScenario(spec,host,token,controller,chosen){
+async function openScenario(spec,route,host,token,controller,chosen){
  const isCurrent=()=>generation===token&&!controller.signal.aborted&&selected===spec.id;
  if(spec.kind==='page'){
   const factory=await spec.load();if(!isCurrent())return null;
@@ -67,13 +69,15 @@ async function openScenario(spec,host,token,controller,chosen){
   return child;
  }
  const goHome=()=>{location.hash='home'};
- const reset=values=>select(spec.id,values);
+ const reset=values=>select(spec.id==='art'?selectedRoute:route,values);
  if(spec.kind==='authority'){
   const [{createFormalTaskWorkshop},{createIsolatedScenario,academyChoices}]=await Promise.all([import('../../src/exploration/workshop.mjs'),import('../../src/immersive/test-session.mjs')]);
   if(!isCurrent())return null;
   let testControls=null;
-  const isolated=await createIsolatedScenario(spec.id,chosen,{onReady:({frame})=>{
-   if(isCurrent())testControls=attachTestControls({frame,spec,settings:isolated.settings,academyChoices:spec.id==='study'?academyChoices():[],onHome:goHome,onReset:reset});
+  const caseId=route.variant??spec.id,variant=spec.id==='role'?roleVariants.find(x=>x.id===caseId):null;
+  const caseSpec=variant?{...spec,...variant,id:caseId}:spec;
+  const isolated=await createIsolatedScenario(caseId,chosen,{onReady:({frame})=>{
+   if(isCurrent())testControls=attachTestControls({frame,spec:caseSpec,settings:isolated.settings,academyChoices:spec.id==='study'?academyChoices():[],onHome:goHome,onReset:reset,onChooseScenario:variant?()=>{location.hash='role'}:undefined});
   }});
   isolated.session.signal=controller.signal;
   if(!isCurrent()){await isolated.dispose();return null}
@@ -97,34 +101,44 @@ async function openScenario(spec,host,token,controller,chosen){
  const dispose=async()=>{if(finished)return;finished=true;transition.cancel();tools?.dispose();try{await child?.dispose?.()}finally{frame.dispose();host.replaceChildren()}};
  try{
   const factory=await spec.load();if(!isCurrent()){await dispose();return null}
-  child=await factory({container:mount,repoBase,assetBase,releaseInfo,isCurrent,isolatedPresentation:true,publicScenario:true,sharedControls:true});
+  const onTabChange=variant=>{if(!isCurrent()||spec.id!=='art')return;selectedRoute={id:'art',variant};history.replaceState(null,'',routeHash(selectedRoute));};
+  child=await factory({container:mount,repoBase,assetBase,releaseInfo,isCurrent,isolatedPresentation:true,publicScenario:true,sharedControls:true,...(spec.id==='art'?{initialTab:route.variant,initialView:route.variant,onTabChange,onViewChange:onTabChange}:{})});
   if(!isCurrent()){await dispose();return null}
   transition.commit();
-  return {getStats:()=>child?.getStats?.()??child?.getStatus?.()??null,getState:()=>child?.getState?.()??null,getFixture:()=>child?.getFixture?.(),getCoverage:()=>child?.getCoverage?.()??[],dispose};
+  if(spec.id==='art'&&retiredVisualAlias){frame.notify('視覺改善比較已結案，這裡可繼續檢視正式戰鬥特效。',{duration:6000});retiredVisualAlias=false;}
+  return {getVariant:()=>child?.getActiveTab?.()??child?.getView?.()??null,getStats:()=>child?.getStats?.()??child?.getStatus?.()??null,getState:()=>child?.getState?.()??null,getFixture:()=>child?.getFixture?.(),getCoverage:()=>child?.getCoverage?.()??[],dispose};
  }catch(e){await dispose();throw e}
 }
 // Invalidation is immediate; mounting/disposal is serialized. Never leave an
 // old still-mounting frame alive while constructing a new frame or DB session.
 function select(route,chosen=null){
- chosen=chosen===null?readInitial(route):legalInitialOptions(route,chosen);
+ if(typeof route==='string')route=parseRoute(route);
+ const key=route.id==='role'&&route.variant?route.variant:route.id;
+ chosen=chosen===null?readInitial(key):legalInitialOptions(key,chosen);
  const token=++generation;pendingAbort?.abort();const controller=new AbortController();pendingAbort=controller;settings=chosen;
  queue=queue.catch(()=>{}).then(async()=>{
   if(token!==generation)return;
-  try{await cleanup()}catch(e){show(route);if(route!=='home')failure(pages.get(route).host,scenarioById.get(route),e);return;}
+  try{await cleanup()}catch(e){show(route);if(route.id!=='home')failure(pages.get(route.id).host,scenarioById.get(route.id),route,e);return;}
   if(token!==generation)return;
-  show(route);if(route==='home')return;
-  const spec=scenarioById.get(route),{host}=pages.get(route);
+  show(route);if(route.id==='home')return;
+  const spec=scenarioById.get(route.id),{host}=pages.get(route.id);
+  if(route.id==='role'){
+   // One canonical DOM host; preserve stable diagnostic IDs for the selected
+   // initial state without mounting extra pages or services.
+   host.id=route.variant?(oldMountIds[route.variant]??route.variant+'-workshop'):'role-workshop';
+   if(!route.variant){renderRolePicker(host);return;}
+  }
   status(host,'正在載入 '+spec.title+'…');
   try{
    await getReleaseInfo();if(token!==generation)return;
-   const api=await openScenario(spec,host,token,controller,chosen);
+   const api=await openScenario(spec,route,host,token,controller,chosen);
    if(token!==generation){await api?.dispose?.();return}
-   current=api;if(api&&spec.kind==='authority'&&!spec.persistent)rememberInitial(route,chosen);
-  }catch(error){if(token===generation){console.error(error);failure(host,spec,error)}}
+   current=api;if(api&&spec.kind==='authority'&&!spec.persistent)rememberInitial(key,chosen);
+  }catch(error){if(token===generation){console.error(error);failure(host,spec,route,error)}}
  });
  return queue;
 }
-function navigate(){void select(initialRoute(location.hash))}
+function navigate(){retiredVisualAlias=location.hash==='#visual-prototype';const route=parseRoute(location.hash);const hash=routeHash(route);if(location.hash&&location.hash!==hash)history.replaceState(null,'',hash);void select(route)}
 window.addEventListener('hashchange',navigate);
 window.addEventListener('pageshow',event=>{if(event.persisted)navigate()});
 window.addEventListener('pagehide',event=>{generation++;pendingAbort?.abort();void cleanup().finally(()=>{if(!event.persisted)void audioManager.dispose()})});
@@ -132,16 +146,16 @@ getReleaseInfo();navigate();
 // Compatibility read-only diagnostics used by existing automated verification;
 // no mutation, clocks, forced outcome or formal storage access are exposed.
 window.WandaoDevelopmentCenter={
- getRelease:()=>({...releaseInfo}),getView:()=>selected,getAudioRuntime:()=>audioManager.getStatus(),getVisualMode:()=> 'rebuild',
- getStats:()=>selected==='effects'?current?.getStats?.()??null:null,getFixture:()=>selected==='effects'?current?.getFixture?.()??null:null,getPrototypeCoverage:()=>selected==='effects'?current?.getCoverage?.()??[]:[],
+ getRelease:()=>({...releaseInfo}),getView:()=>selected,getRoute:()=>({...selectedRoute}),getVariant:()=>selectedRoute.variant??null,getAudioRuntime:()=>audioManager.getStatus(),getVisualMode:()=> 'rebuild',
+ getStats:()=>selected==='art'&&selectedRoute.variant==='effects'?current?.getStats?.()??null:null,getFixture:()=>selected==='art'&&selectedRoute.variant==='effects'?current?.getFixture?.()??null:null,getPrototypeCoverage:()=>selected==='art'&&selectedRoute.variant==='effects'?current?.getCoverage?.()??[]:[],
  getExtensionStats:()=>current?.getStats?.()??null,
- getEffectStudioState:()=>selected==='effects'?current?.getState?.()??null:null,
- getContest:()=>selected==='contest'||selected==='contest-visual'?(current?.getState?.()??null):null,
+ getEffectStudioState:()=>selected==='art'&&selectedRoute.variant==='effects'?current?.getState?.()??null:null,
+ getContest:()=>selected==='contest'||selected==='art'&&selectedRoute.variant==='contest-visual'?(current?.getState?.()??null):null,
  getInteraction:()=>selected==='interaction'?current?.getState?.()??null:null,
  getStudy:()=>selected==='study'?current?.getStats?.()??null:null,
  getExploration:()=>selected==='exploration'?current?.getStats?.()??null:null,
- getProgression:()=>selected==='progression'?current?.getStats?.()??null:null,
- getVisualPrototype:()=>selected==='visual-prototype'?current?.getStats?.()??null:null,
- getCity:()=>selected==='city'?current?.getStats?.()??null:null,
- getPanorama:()=>selected==='panorama'?current?.getStats?.()??null:null
+ getProgression:()=>selected==='role'&&selectedRoute.variant==='progression'?current?.getStats?.()??null:null,
+ getVisualPrototype:()=>null,
+ getCity:()=>selected==='art'&&selectedRoute.variant==='city'?current?.getStats?.()??null:null,
+ getPanorama:()=>selected==='art'&&selectedRoute.variant==='panorama'?current?.getStats?.()??null:null
 };

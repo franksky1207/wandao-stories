@@ -1,0 +1,9 @@
+@media all {
+ .p4-role-picker{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,48px);color:#eee5d4}
+ .p4-role-picker-head{margin-bottom:24px}
+ .p4-role-picker-head h1{font-size:clamp(22px,4vw,32px);line-height:1.35;margin:0 0 9px;color:#f1d9a7}
+ .p4-role-picker-head p{font-size:15px;line-height:1.6;margin:0;color:#c3d0ca}
+ .p4-role-picker .p4-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+ .p4-role-picker .p4-card{min-height:116px}
+ .p4-role-picker .return-link{display:inline-flex;margin-top:24px;min-height:44px;align-items:center}
+}

@@ -563,8 +563,8 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  }
  function showStudySummary(){
   const summary=state()?.collections.studySummary;if(!summary||summaryDismissing===summary.id||!frame||!canInteract()||frame.getState().panel||frame.getState().transition)return;
-  ensureStudyPlannerStyle();studyResultPanel.replaceChildren(el('h3','',summary.status==='completed'?'研習行程完成':'研習行程已取消'),el('p','','已完成 '+summary.done+'／'+summary.total+' 次 · 大成功 '+summary.greatCount+' 次'));
-  const gains=el('div','study-axis-grid');for(const [k,v] of Object.entries(summary.gains))gains.append(el('span','',k+' +'+v));studyResultPanel.append(gains);
+  ensureStudyPlannerStyle();studyResultPanel.replaceChildren(el('h3','',summary.status==='completed'?'研習行程完成':'研習行程已取消'),el('p','','已完成 '+summary.done+'／'+summary.total+' 次'));
+  const gains=el('div','study-axis-grid');for(const [k,v] of Object.entries(summary.gains))if(v>0)gains.append(el('span','',k+' +'+v));if(gains.childElementCount)studyResultPanel.append(gains);
   if(summary.newTargets?.length){studyResultPanel.append(el('h4','','新達成門檻'));for(const id of summary.newTargets){let name;if(id.startsWith('contest-')){const contest=OFFICIAL_CONTESTS.find(c=>String(c.id)===id.slice(8));name=contest?'競賽資格：'+contest.name:null;if(name&&!contestEligibility(state(),contest.id).qualified)name+='（目前已不符合參賽門檻）';}else{try{const target=getAcquisitionTarget(id);name='技能任務門檻：'+target.name+' '+['','Ⅰ','Ⅱ','Ⅲ','Ⅳ'][target.stage]+'階';}catch{}}if(name)studyResultPanel.append(el('p','',name));}}else studyResultPanel.append(el('p','','本次沒有新增達成的技能任務門檻或競賽資格。'));
   studyResultPanel.append(button('繼續探索',()=>frame.closePanel({reason:'user'})));
   frame.openPanel('study-result');
