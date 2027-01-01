@@ -382,10 +382,10 @@
     {
       "id": "academy-36:p22",
       "mapId": "academy-36",
-      "x": 1520,
-      "y": 1392,
-      "name": "中央果園・東側欄",
-      "description": "周圍可辨認果樹、花圃與果屋前鋪面；定位在東側欄的可步行地面。",
+      "x": 1546,
+      "y": 1436,
+      "name": "東南中央路肩",
+      "description": "南東住宅區花圃外彎的石路，北向中央食坊院。",
       "uses": [
         "npc",
         "item",
@@ -394,7 +394,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "固定NPC朝向以鄰近通道為主，腳點留在可步行地面；不擋門、路及固定互動物件。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -472,10 +472,10 @@
     {
       "id": "academy-36:p27",
       "mapId": "academy-36",
-      "x": 184,
-      "y": 1384,
-      "name": "西側木窗小屋・西南步道",
-      "description": "周圍可辨認木窗小屋、花壇與崖邊石欄；定位在西南步道的可步行地面。",
+      "x": 250,
+      "y": 1352,
+      "name": "橄欖臺西側欄內地",
+      "description": "橄欖臺西側欄內空石地，面向南側橄欖樹及山崖。",
       "uses": [
         "npc",
         "item",
@@ -484,7 +484,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "固定NPC朝向以鄰近通道為主，腳點留在可步行地面；不擋門、路及固定互動物件。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -598,10 +598,10 @@
     {
       "id": "academy-36:p34",
       "mapId": "academy-36",
-      "x": 1712,
-      "y": 1584,
-      "name": "外門斜坡・坡北石欄",
-      "description": "周圍可辨認東南石牆斜坡與院外出入口；定位在坡北石欄的可步行地面。",
+      "x": 1626,
+      "y": 1622,
+      "name": "南東外道右側入口前",
+      "description": "南東坡道右側入口北端空石地，靠但不碰石欄。",
       "uses": [
         "npc",
         "item",
@@ -610,7 +610,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "固定NPC朝向以鄰近通道為主，腳點留在可步行地面；不擋門、路及固定互動物件。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -634,8 +634,8 @@
     {
       "id": "academy-36:p36",
       "mapId": "academy-36",
-      "x": 1968,
-      "y": 1840,
+      "x": 1940,
+      "y": 1880,
       "name": "外門斜坡・外門東側",
       "description": "周圍可辨認東南石牆斜坡與院外出入口；定位在外門東側的可步行地面。",
       "uses": [
@@ -646,7 +646,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "固定NPC朝向以鄰近通道為主，腳點留在可步行地面；不擋門、路及固定互動物件。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -719,6 +719,294 @@
       ],
       "occupancy": "unoccupied",
       "notes": "事件共用定位，避免設置永久NPC。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p41",
+      "mapId": "academy-36",
+      "x": 212,
+      "y": 292,
+      "name": "北西長坡石欄內側",
+      "description": "上段窄坡繞過山岩後的石欄內側。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p42",
+      "mapId": "academy-36",
+      "x": 504,
+      "y": 276,
+      "name": "北臺橄欖樹東側空地",
+      "description": "北西觀景台橄欖樹東面，小桌以西的空坪。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p43",
+      "mapId": "academy-36",
+      "x": 304,
+      "y": 552,
+      "name": "北臺南西樹影坪",
+      "description": "西北弧形平台南西側，避開欄杆與樹根。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p44",
+      "mapId": "academy-36",
+      "x": 1648,
+      "y": 560,
+      "name": "東北連宅南西彎口",
+      "description": "北東紅瓦小屋群南面彎路靠西一側。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p45",
+      "mapId": "academy-36",
+      "x": 1488,
+      "y": 752,
+      "name": "東側巷道內露天石地",
+      "description": "長拱廊東南與小屋西側之間的石坪。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p46",
+      "mapId": "academy-36",
+      "x": 1520,
+      "y": 848,
+      "name": "東側小屋西南巷口",
+      "description": "東部小屋左下方道路，留出巷內通路。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p47",
+      "mapId": "academy-36",
+      "x": 1712,
+      "y": 1168,
+      "name": "東支路中段",
+      "description": "東北連宅下方通往南庭的石路，貼內側。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p48",
+      "mapId": "academy-36",
+      "x": 656,
+      "y": 1072,
+      "name": "西中食坊南門外",
+      "description": "西側食坊南門外寬石坪，不站桌椅邊。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p49",
+      "mapId": "academy-36",
+      "x": 848,
+      "y": 1008,
+      "name": "長廊西南石坪",
+      "description": "長拱廊南端西側空石地，離橙樹花壇。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p50",
+      "mapId": "academy-36",
+      "x": 816,
+      "y": 1264,
+      "name": "西南橄欖臺東口",
+      "description": "西南橄欖平台與中央庭連接處。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p51",
+      "mapId": "academy-36",
+      "x": 1072,
+      "y": 1328,
+      "name": "中央食庭西北側",
+      "description": "中央院落外寬空石面，避開橙樹。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p52",
+      "mapId": "academy-36",
+      "x": 1328,
+      "y": 1328,
+      "name": "中央食庭東北側",
+      "description": "中央食庭南面彎路外側靠石屋。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p53",
+      "mapId": "academy-36",
+      "x": 1424,
+      "y": 1488,
+      "name": "中央食庭南東路肩",
+      "description": "中央食庭外右邊的石道側面。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p54",
+      "mapId": "academy-36",
+      "x": 460,
+      "y": 1488,
+      "name": "西南欄臺內彎",
+      "description": "橄欖臺南端石欄以內平地，避開岩坡。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p55",
+      "mapId": "academy-36",
+      "x": 1534,
+      "y": 1548,
+      "name": "東南階道北側",
+      "description": "對外長石道北口寬石面，靠內側。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-36:p56",
+      "mapId": "academy-36",
+      "x": 1808,
+      "y": 1808,
+      "name": "對外長坡南側",
+      "description": "東南外道靠側空鋪地，避開欄柱。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
       "reachability": "entrance"
     }
   ]

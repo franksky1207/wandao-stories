@@ -77,8 +77,8 @@
     {
       "id": "academy-06:p05",
       "mapId": "academy-06",
-      "x": 1600,
-      "y": 448,
+      "x": 1580,
+      "y": 492,
       "name": "北瀑左側欄邊",
       "description": "北瀑左側欄邊，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -90,7 +90,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點落石欄杆頂部；移進欄內側石道淨空。",
       "reachability": "entrance"
     },
     {
@@ -598,8 +598,8 @@
     {
       "id": "academy-06:p33",
       "mapId": "academy-06",
-      "x": 298,
-      "y": 1576,
+      "x": 360,
+      "y": 1614,
       "name": "雙柱門內西側石紋",
       "description": "雙柱門內西側石紋，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -610,7 +610,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點疊入口掛燈；移至同一道路避開紅圈入口中心。",
       "reachability": "entrance"
     },
     {
@@ -711,8 +711,8 @@
     {
       "id": "academy-06:p39",
       "mapId": "academy-06",
-      "x": 192,
-      "y": 1856,
+      "x": 216,
+      "y": 1860,
       "name": "南側石道左緣",
       "description": "南側石道左緣，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -724,7 +724,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點壓石圍欄及路緣；移入南面石鋪步道。",
       "reachability": "entrance"
     },
     {
@@ -768,8 +768,8 @@
     {
       "id": "academy-06:p42",
       "mapId": "academy-06",
-      "x": 944,
-      "y": 1890,
+      "x": 1000,
+      "y": 1846,
       "name": "南海蝕園前西側道路",
       "description": "南海蝕園前西側道路，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -781,7 +781,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點壓南礁石徑花叢；移到同一曲線石路。",
       "reachability": "entrance"
     },
     {
@@ -819,6 +819,204 @@
       ],
       "occupancy": "unoccupied",
       "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p45",
+      "mapId": "academy-06",
+      "x": 1008,
+      "y": 496,
+      "name": "北雙拱門東側花圃旁",
+      "description": "兩拱門往觀景台交會處花圃外步道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p46",
+      "mapId": "academy-06",
+      "x": 732,
+      "y": 1000,
+      "name": "貝泉小庭東側",
+      "description": "西側貝形噴泉右側外圈步道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p47",
+      "mapId": "academy-06",
+      "x": 1374,
+      "y": 442,
+      "name": "瀑布觀景階下東側",
+      "description": "瀑布觀景階梯底部東側石鋪旁路，避開代表場景入口",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。 依橫向複核上身示意框，避開入口紅圈。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p48",
+      "mapId": "academy-06",
+      "x": 1102,
+      "y": 922,
+      "name": "中央貝形花圃北外路",
+      "description": "中央貝形植栽地標北側石鋪道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p49",
+      "mapId": "academy-06",
+      "x": 656,
+      "y": 1016,
+      "name": "西岸貝泉外環東側",
+      "description": "西岸貝形小泉外圍石道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p50",
+      "mapId": "academy-06",
+      "x": 352,
+      "y": 1134,
+      "name": "西岸花園南方道路",
+      "description": "西岸花園與西側轉角間的長石路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p51",
+      "mapId": "academy-06",
+      "x": 594,
+      "y": 1312,
+      "name": "中央小石道西側",
+      "description": "中央貝形花圃西南石路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p52",
+      "mapId": "academy-06",
+      "x": 848,
+      "y": 1426,
+      "name": "南灣轉角西側",
+      "description": "中央向南礁池延伸的寬石路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p53",
+      "mapId": "academy-06",
+      "x": 1086,
+      "y": 1808,
+      "name": "礁池外側下方步道",
+      "description": "礁岸西側小池下方石鋪平台",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p54",
+      "mapId": "academy-06",
+      "x": 224,
+      "y": 1968,
+      "name": "南門外石鋪寬道",
+      "description": "南面廣場外石路偏西側",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-06:p55",
+      "mapId": "academy-06",
+      "x": 1304,
+      "y": 1936,
+      "name": "南礁池外環南側",
+      "description": "海螺池南方曲道空敞石面，避開近處花圃",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
       "reachability": "entrance"
     }
   ]

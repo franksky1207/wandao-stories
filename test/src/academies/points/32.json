@@ -274,10 +274,10 @@
     {
       "id": "academy-32:p16",
       "mapId": "academy-32",
-      "x": 1200,
-      "y": 304,
-      "name": "紅瓦屋外道・西面坡路",
-      "description": "周圍可辨認紅瓦宅院、山坡石道與旗柱；定位在西面坡路的可步行地面。",
+      "x": 1232,
+      "y": 344,
+      "name": "藍瓦堂東側彎道",
+      "description": "藍瓦堂東面的曲折石道，靠北院兩屋相接處。",
       "uses": [
         "npc",
         "item",
@@ -286,7 +286,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "固定NPC朝向以鄰近通道為主，腳點留在可步行地面；不擋門、路及固定互動物件。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -707,9 +707,9 @@
       "id": "academy-32:p40",
       "mapId": "academy-32",
       "x": 1136,
-      "y": 1648,
-      "name": "中央房舍南道・外門後坡",
-      "description": "中央彎路靠下方木門後側的路肩。",
+      "y": 1592,
+      "name": "東南外門北花徑",
+      "description": "東南外門北面的曲線花徑寬地，遠離外門進出主線。",
       "uses": [
         "npc",
         "item",
@@ -718,7 +718,277 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "NPC固定腳點；保留通道及其他站位，不阻擋玩家移動。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p41",
+      "mapId": "academy-32",
+      "x": 272,
+      "y": 272,
+      "name": "西北瞭望臺石欄南側",
+      "description": "西北斷崖觀景臺內側平地，向外可見峽谷。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p42",
+      "mapId": "academy-32",
+      "x": 272,
+      "y": 408,
+      "name": "西北下坡欄路肩",
+      "description": "峽谷風聲平臺南行石道外側，避開欄柱。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p43",
+      "mapId": "academy-32",
+      "x": 528,
+      "y": 590,
+      "name": "左側藍瓦館北岔路",
+      "description": "藍瓦屋北東面石徑，留出門前通路。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p44",
+      "mapId": "academy-32",
+      "x": 976,
+      "y": 464,
+      "name": "中央藍瓦堂南前院",
+      "description": "藍瓦堂南面鋪地，避開階梯與花壇。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p45",
+      "mapId": "academy-32",
+      "x": 1200,
+      "y": 432,
+      "name": "紅瓦屋西口彎道",
+      "description": "二座紅瓦屋西側的彎路空地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p46",
+      "mapId": "academy-32",
+      "x": 1232,
+      "y": 208,
+      "name": "北側回曲花徑",
+      "description": "紅瓦屋西北面道路彎曲處，留空於花徑。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p47",
+      "mapId": "academy-32",
+      "x": 1872,
+      "y": 720,
+      "name": "長廊東翼空坪",
+      "description": "長廊最東端柱內的空展示平地，避開長凳。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p48",
+      "mapId": "academy-32",
+      "x": 1488,
+      "y": 848,
+      "name": "長廊南面前場",
+      "description": "連拱長廊桌凳南面的石坪外側。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p49",
+      "mapId": "academy-32",
+      "x": 368,
+      "y": 912,
+      "name": "藍瓦屋南路肩",
+      "description": "左側藍瓦屋南面彎道的空石地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p50",
+      "mapId": "academy-32",
+      "x": 1264,
+      "y": 1072,
+      "name": "中央東南曲線道",
+      "description": "中央紅瓦院與東側花島間的回曲石道。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p51",
+      "mapId": "academy-32",
+      "x": 720,
+      "y": 1296,
+      "name": "中央紅瓦院南西肩",
+      "description": "中央紅瓦院西南面轉角石坪。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p52",
+      "mapId": "academy-32",
+      "x": 1008,
+      "y": 1424,
+      "name": "巨木堂東北側岔道",
+      "description": "巨木門屋東北彎道內側平地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p53",
+      "mapId": "academy-32",
+      "x": 1360,
+      "y": 1392,
+      "name": "雙門之間北花徑",
+      "description": "外門與中央屋群之間曲路北側。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p54",
+      "mapId": "academy-32",
+      "x": 1680,
+      "y": 1296,
+      "name": "東側藍瓦屋南路肩",
+      "description": "右下藍瓦屋南面外彎鋪地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-32:p55",
+      "mapId": "academy-32",
+      "x": 624,
+      "y": 1808,
+      "name": "巨木堂南大坪",
+      "description": "巨門正面南側空坪，繞開門面中心。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
       "reachability": "entrance"
     }
   ]

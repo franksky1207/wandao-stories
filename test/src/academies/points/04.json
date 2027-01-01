@@ -782,8 +782,8 @@
     {
       "id": "academy-04:p43",
       "mapId": "academy-04",
-      "x": 832,
-      "y": 1728,
+      "x": 884,
+      "y": 1654,
       "name": "南中草地西緣",
       "description": "南中草地西緣，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -795,7 +795,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點位於花坡草叢邊；保留永久ID並移至同一花坡北側紅磚路。",
       "reachability": "entrance"
     },
     {
@@ -814,6 +814,222 @@
       ],
       "occupancy": "unoccupied",
       "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p45",
+      "mapId": "academy-04",
+      "x": 1140,
+      "y": 700,
+      "name": "北院中央紅磚轉角",
+      "description": "兩棟北側建築間向中央通道出口的紅磚場地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p46",
+      "mapId": "academy-04",
+      "x": 1922,
+      "y": 344,
+      "name": "東北外街石磚邊",
+      "description": "東北建築外側朝高處延伸的石磚道路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p47",
+      "mapId": "academy-04",
+      "x": 730,
+      "y": 1128,
+      "name": "西南花窗樓東北廣場",
+      "description": "西南花窗樓東北方的紅磚道路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p48",
+      "mapId": "academy-04",
+      "x": 1504,
+      "y": 1266,
+      "name": "東南星儀樓門外",
+      "description": "東南星儀樓前由門向南延伸的石面外側",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p49",
+      "mapId": "academy-04",
+      "x": 240,
+      "y": 1818,
+      "name": "南門石柱間左側石路",
+      "description": "南門內部靠西側石柱之石路，留中央軸線",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p50",
+      "mapId": "academy-04",
+      "x": 202,
+      "y": 506,
+      "name": "西北彎廊南側石路",
+      "description": "西北門與花園間延伸的石舗面",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p51",
+      "mapId": "academy-04",
+      "x": 566,
+      "y": 736,
+      "name": "西北紅磚庭轉角",
+      "description": "北西花廊前方石紋與紅磚交會處",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p52",
+      "mapId": "academy-04",
+      "x": 820,
+      "y": 814,
+      "name": "中央紅磚庭西側",
+      "description": "中央廣場西側開闊石磚地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p53",
+      "mapId": "academy-04",
+      "x": 1400,
+      "y": 738,
+      "name": "東北紅磚庭南側",
+      "description": "北東花窗樓南方外庭的紅磚道路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p54",
+      "mapId": "academy-04",
+      "x": 922,
+      "y": 1268,
+      "name": "中央紅庭南彎道",
+      "description": "大廣場下端與東側廊屋石路交會處",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p55",
+      "mapId": "academy-04",
+      "x": 1460,
+      "y": 1418,
+      "name": "東南紫坡北端紅磚地",
+      "description": "紫坡上方紅磚外路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-04:p56",
+      "mapId": "academy-04",
+      "x": 1380,
+      "y": 1974,
+      "name": "南部紫花坡外彎道",
+      "description": "南部紫花坡下切石舗曲徑",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
       "reachability": "entrance"
     }
   ]

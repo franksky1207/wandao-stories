@@ -296,8 +296,8 @@
     {
       "id": "academy-09:p17",
       "mapId": "academy-09",
-      "x": 448,
-      "y": 1856,
+      "x": 556,
+      "y": 1890,
       "name": "南門東外岩道",
       "description": "南門東外岩道，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -306,7 +306,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "靠近地景邊緣，限小型物件／線索／指引，不預留固定NPC。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "靠近地景邊緣，限小型物件／線索／指引，不預留固定NPC。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點投影在入口外石塊和高草間；移至近旁可確認的裸地。",
       "reachability": "entrance"
     },
     {
@@ -623,8 +623,8 @@
     {
       "id": "academy-09:p35",
       "mapId": "academy-09",
-      "x": 1000,
-      "y": 1144,
+      "x": 1020,
+      "y": 1156,
       "name": "中部長椅庭院西道",
       "description": "中部長椅庭院西道，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -636,7 +636,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原點與p04、p05示意人物框重疊；改同一藥園石道。",
       "reachability": "entrance"
     },
     {
@@ -768,37 +768,33 @@
     {
       "id": "academy-09:p43",
       "mapId": "academy-09",
-      "x": 1528,
-      "y": 1528,
+      "x": 1504,
+      "y": 1550,
       "name": "赤土區北溪岸樹側",
       "description": "赤土區北溪岸樹側，位於學院內具明確地景的可步行位置。",
       "uses": [
-        "npc",
         "item",
         "investigate",
-        "narrative",
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "近水岩岸狹窄，僅保留調查、小型任務物件及指引，勿配置固定NPC。 本次橫向複核：溪岸樹旁近岩狹窄，改保守調查／小型物件／指引用途，勿配置NPC。",
       "reachability": "entrance"
     },
     {
       "id": "academy-09:p44",
       "mapId": "academy-09",
-      "x": 1624,
-      "y": 1528,
+      "x": 1640,
+      "y": 1548,
       "name": "赤土區北溪岸東緣",
       "description": "赤土區北溪岸東緣，位於學院內具明確地景的可步行位置。",
       "uses": [
-        "npc",
         "item",
         "investigate",
-        "narrative",
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "近水岩岸狹窄，僅保留調查、小型任務物件及指引，勿配置固定NPC。 本次橫向複核：溪岸東端河岸窄，改保守調查／小型物件／指引用途，勿配置NPC。",
       "reachability": "entrance"
     },
     {
@@ -823,8 +819,8 @@
     {
       "id": "academy-09:p46",
       "mapId": "academy-09",
-      "x": 952,
-      "y": 1912,
+      "x": 1024,
+      "y": 1900,
       "name": "西岸南段卵石道",
       "description": "西岸南段卵石道，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -836,7 +832,79 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原點與p22示意人物框重疊；沿乾地白石岸東移。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-09:p47",
+      "mapId": "academy-09",
+      "x": 752,
+      "y": 848,
+      "name": "中央主花窗樓東南庭",
+      "description": "主花窗樓外花圃旁可行石道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-09:p48",
+      "mapId": "academy-09",
+      "x": 584,
+      "y": 992,
+      "name": "西中藥園間圃道",
+      "description": "主花窗樓南部與藥園間的石道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-09:p49",
+      "mapId": "academy-09",
+      "x": 1500,
+      "y": 1352,
+      "name": "南方雙花窗樓東外石路",
+      "description": "南方花窗樓右下方石路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-09:p50",
+      "mapId": "academy-09",
+      "x": 1256,
+      "y": 1660,
+      "name": "紅岩溪谷白石西岸",
+      "description": "紅岩溪谷西岸外方白色曲徑",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
       "reachability": "entrance"
     }
   ]

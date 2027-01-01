@@ -657,7 +657,7 @@
     {
       "id": "academy-27:p37",
       "mapId": "academy-27",
-      "x": 1644,
+      "x": 1620,
       "y": 1336,
       "name": "湖前南端石坪",
       "description": "有縫之城的編織接縫街道、扣庭與湖岸工坊中的湖前南端石坪，以現有圖面可見地標及相鄰道路辨認。",
@@ -670,7 +670,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。；全校補修視覺複核微調至同一地標的平坦地面，保留永久ID。",
       "reachability": "entrance"
     },
     {
@@ -724,6 +724,132 @@
       ],
       "occupancy": "unoccupied",
       "notes": "作為調查、物件及引導觸發點，不占NPC名額；保持門口、轉折路及景觀視線清楚。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-27:p41",
+      "mapId": "academy-27",
+      "x": 800,
+      "y": 740,
+      "name": "巨扣庭南端石坪",
+      "description": "巨形扣飾石庭南緣，離開中央粉花景觀。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-27:p42",
+      "mapId": "academy-27",
+      "x": 1080,
+      "y": 640,
+      "name": "北編織坊南草庭彎道",
+      "description": "北編織坊下方橢圓草坪的南側鋪石路。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-27:p43",
+      "mapId": "academy-27",
+      "x": 1160,
+      "y": 980,
+      "name": "主斜街東側開闊路肩",
+      "description": "中央斜路東側，遠離路中央標線。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-27:p44",
+      "mapId": "academy-27",
+      "x": 1400,
+      "y": 1180,
+      "name": "東大編織坊西北方石坪",
+      "description": "東編織坊西北端與粉花壇之間的寬石地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-27:p45",
+      "mapId": "academy-27",
+      "x": 1460,
+      "y": 1340,
+      "name": "東大編織坊西南彎路",
+      "description": "東編織坊西南外側石路轉折處。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-27:p46",
+      "mapId": "academy-27",
+      "x": 1100,
+      "y": 1900,
+      "name": "南湖岸折向石道",
+      "description": "南湖水岸的沿湖回轉石路，避開水邊。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-27:p47",
+      "mapId": "academy-27",
+      "x": 400,
+      "y": 840,
+      "name": "西圓棚南東折路",
+      "description": "西圓棚南東面與南工坊北方之間的石道。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
       "reachability": "entrance"
     }
   ]

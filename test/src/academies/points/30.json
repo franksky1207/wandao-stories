@@ -275,8 +275,8 @@
     {
       "id": "academy-30:p16",
       "mapId": "academy-30",
-      "x": 1112,
-      "y": 834,
+      "x": 1080,
+      "y": 870,
       "name": "東西主路北中央",
       "description": "萬線城的界線街廓、封箱岩谷與雙色街坊中的東西主路北中央，以現有圖面可見地標及相鄰道路辨認。",
       "uses": [
@@ -287,7 +287,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。；全校補修視覺複核微調至同一地標的平坦地面，保留永久ID。",
       "reachability": "entrance"
     },
     {
@@ -738,6 +738,150 @@
       ],
       "occupancy": "unoccupied",
       "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-30:p42",
+      "mapId": "academy-30",
+      "x": 1040,
+      "y": 960,
+      "name": "東屋花庭西緣石街",
+      "description": "中央主街東緣靠近綠庭的路肩，避開交會口。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-30:p43",
+      "mapId": "academy-30",
+      "x": 1240,
+      "y": 1300,
+      "name": "東南市場西前寬街",
+      "description": "東南市場西側棚屋前的鋪石道路，避開屋簷。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-30:p44",
+      "mapId": "academy-30",
+      "x": 480,
+      "y": 1460,
+      "name": "西南市場櫻樹東側石坪",
+      "description": "西南市場庭院南方櫻花樹東側開地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-30:p45",
+      "mapId": "academy-30",
+      "x": 1920,
+      "y": 1580,
+      "name": "東南市場東端店前街",
+      "description": "東南市場東端門面外寬石街，避開店鋪。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-30:p46",
+      "mapId": "academy-30",
+      "x": 300,
+      "y": 440,
+      "name": "西河岸轉角前石路",
+      "description": "西北河岸石欄與紫藤廊西北方之間折角石路。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-30:p47",
+      "mapId": "academy-30",
+      "x": 580,
+      "y": 220,
+      "name": "北河岸東折角",
+      "description": "北河岸東端帶石欄的開地，避開階梯。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-30:p48",
+      "mapId": "academy-30",
+      "x": 1420,
+      "y": 580,
+      "name": "東北方院東北石坪",
+      "description": "東北方院內的東北石地，避開圍牆及長椅。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-30:p49",
+      "mapId": "academy-30",
+      "x": 500,
+      "y": 1540,
+      "name": "西南市場南前石街",
+      "description": "西南市場前寬石鋪地南側，遠離主門。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
       "reachability": "entrance"
     }
   ]

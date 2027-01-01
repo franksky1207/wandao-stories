@@ -332,7 +332,7 @@
       "id": "academy-10:p19",
       "mapId": "academy-10",
       "x": 1344,
-      "y": 960,
+      "y": 1002,
       "name": "中央草坪東南緣",
       "description": "中央草坪東南緣，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -344,7 +344,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點覆蓋花叢及草坪圍緣；移入同一彎路石面。",
       "reachability": "entrance"
     },
     {
@@ -606,8 +606,8 @@
     {
       "id": "academy-10:p34",
       "mapId": "academy-10",
-      "x": 1984,
-      "y": 1472,
+      "x": 2004,
+      "y": 1502,
       "name": "東南大館東沿",
       "description": "東南大館東沿，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -618,7 +618,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點壓大館花圃及石邊；改館外路面。",
       "reachability": "entrance"
     },
     {
@@ -783,6 +783,168 @@
       ],
       "occupancy": "unoccupied",
       "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-10:p44",
+      "mapId": "academy-10",
+      "x": 1642,
+      "y": 912,
+      "name": "東側圓亭南側",
+      "description": "東側圓亭南方向東院連接的鋪地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-10:p45",
+      "mapId": "academy-10",
+      "x": 760,
+      "y": 1392,
+      "name": "南段曲石道外側",
+      "description": "西南圓屋向中南連接曲道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-10:p46",
+      "mapId": "academy-10",
+      "x": 1370,
+      "y": 1570,
+      "name": "南部圓屋門前西角",
+      "description": "南部大圓屋階梯左側的平坦院地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-10:p47",
+      "mapId": "academy-10",
+      "x": 1688,
+      "y": 344,
+      "name": "北部獸形石柱間道",
+      "description": "近北端獸形岩柱旁石路，保留入口軸線",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-10:p48",
+      "mapId": "academy-10",
+      "x": 832,
+      "y": 680,
+      "name": "主院南石柱庭",
+      "description": "主院前石柱花圃外側石路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-10:p49",
+      "mapId": "academy-10",
+      "x": 928,
+      "y": 876,
+      "name": "獸紋圓庭東部紋路",
+      "description": "獸紋圓徑東側石紋邊緣",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-10:p50",
+      "mapId": "academy-10",
+      "x": 680,
+      "y": 1426,
+      "name": "西南圓屋南彎道路",
+      "description": "西南大圓屋南方彎路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-10:p51",
+      "mapId": "academy-10",
+      "x": 1560,
+      "y": 1664,
+      "name": "南圓屋南部院地",
+      "description": "南圓屋前庭與草地間石路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-10:p52",
+      "mapId": "academy-10",
+      "x": 390,
+      "y": 1786,
+      "name": "外門北東石路邊",
+      "description": "外門前內側石路偏東",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
       "reachability": "entrance"
     }
   ]

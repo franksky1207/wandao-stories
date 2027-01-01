@@ -584,7 +584,7 @@
     {
       "id": "academy-25:p33",
       "mapId": "academy-25",
-      "x": 1512,
+      "x": 1490,
       "y": 1442,
       "name": "溪橋西岸長凳旁",
       "description": "倒匣原的赤岩層匣、盒窗街屋與斜向傳遞路中的溪橋西岸長凳旁，以現有圖面可見地標及相鄰道路辨認。",
@@ -596,7 +596,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。；全校補修視覺複核微調至同一地標的平坦地面，保留永久ID。",
       "reachability": "entrance"
     },
     {
@@ -740,6 +740,96 @@
       ],
       "occupancy": "unoccupied",
       "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-25:p42",
+      "mapId": "academy-25",
+      "x": 360,
+      "y": 900,
+      "name": "西街石屋群東前石坪",
+      "description": "西側多座石屋東面短街與石坪接合處。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-25:p43",
+      "mapId": "academy-25",
+      "x": 720,
+      "y": 1020,
+      "name": "中央木棚西南石路",
+      "description": "中央植栽庭與木棚西南端外側寬街。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-25:p44",
+      "mapId": "academy-25",
+      "x": 1060,
+      "y": 1360,
+      "name": "中庭楓樹東北石坪",
+      "description": "中央紅楓庭東北方鋪石路，避開花圃。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-25:p45",
+      "mapId": "academy-25",
+      "x": 1870,
+      "y": 1246,
+      "name": "溪橋北方東側石街",
+      "description": "溪橋北端與東學舍之間續接石街。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。；獨立複核以原圖近景確認地面，避開花木、燈柱及邊緣。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-25:p46",
+      "mapId": "academy-25",
+      "x": 460,
+      "y": 1560,
+      "name": "南門西北方石坪",
+      "description": "南門內西北方開闊石面，離開主門與柱腳。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
       "reachability": "entrance"
     }
   ]

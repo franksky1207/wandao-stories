@@ -58,8 +58,8 @@
     {
       "id": "academy-28:p04",
       "mapId": "academy-28",
-      "x": 902,
-      "y": 76,
+      "x": 920,
+      "y": 92,
       "name": "北部青瓦院屋後路",
       "description": "百代岸的青瓦舊街、歷代城門與海崖石路中的北部青瓦院屋後路，以現有圖面可見地標及相鄰道路辨認。",
       "uses": [
@@ -70,7 +70,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。；全校補修視覺複核微調至同一地標的平坦地面，保留永久ID。；獨立複核以原圖近景確認地面，避開花木、燈柱及邊緣。",
       "reachability": "entrance"
     },
     {
@@ -507,7 +507,7 @@
     {
       "id": "academy-28:p29",
       "mapId": "academy-28",
-      "x": 1336,
+      "x": 1350,
       "y": 572,
       "name": "東巨門西北街口",
       "description": "百代岸的青瓦舊街、歷代城門與海崖石路中的東巨門西北街口，以現有圖面可見地標及相鄰道路辨認。",
@@ -519,7 +519,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。；全校補修視覺複核微調至同一地標的平坦地面，保留永久ID。",
       "reachability": "entrance"
     },
     {
@@ -561,8 +561,8 @@
     {
       "id": "academy-28:p32",
       "mapId": "academy-28",
-      "x": 1950,
-      "y": 930,
+      "x": 1916,
+      "y": 908,
       "name": "東城樓東南長路",
       "description": "百代岸的青瓦舊街、歷代城門與海崖石路中的東城樓東南長路，以現有圖面可見地標及相鄰道路辨認。",
       "uses": [
@@ -573,7 +573,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。；全校補修視覺複核微調至同一地標的平坦地面，保留永久ID。",
       "reachability": "entrance"
     },
     {
@@ -772,6 +772,132 @@
       ],
       "occupancy": "unoccupied",
       "notes": "腳點位於可站立地面，避開主要出入口；已驗證半徑8、站立加嚴半徑16與實際尋路。NPC面向及任務物件不得遮住通行或地標。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-28:p44",
+      "mapId": "academy-28",
+      "x": 780,
+      "y": 660,
+      "name": "北中亭西南路",
+      "description": "北中亭與輪盤屋間的弧形石路。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-28:p45",
+      "mapId": "academy-28",
+      "x": 700,
+      "y": 620,
+      "name": "北中亭西側迴路",
+      "description": "北中小亭的西側石路及庭樹外側。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-28:p46",
+      "mapId": "academy-28",
+      "x": 1200,
+      "y": 840,
+      "name": "中央花盤北側燈街",
+      "description": "中央花盤圓坪北方路緣，鄰近路燈。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-28:p47",
+      "mapId": "academy-28",
+      "x": 1900,
+      "y": 1200,
+      "name": "東南街屋北側轉街",
+      "description": "東南街屋群北側曲路，沿花庭外側。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-28:p48",
+      "mapId": "academy-28",
+      "x": 1520,
+      "y": 1400,
+      "name": "南青瓦學舍東南迴路",
+      "description": "南青瓦學舍庭院東南方向的寬石路。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-28:p49",
+      "mapId": "academy-28",
+      "x": 780,
+      "y": 1700,
+      "name": "南輪盤庭西側彎路",
+      "description": "南輪盤圓形小庭西側迴轉的石路。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-28:p50",
+      "mapId": "academy-28",
+      "x": 1380,
+      "y": 1920,
+      "name": "東南城門西南廣石坪",
+      "description": "東南城門西南側外方石坪，不阻門前線。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "依原地圖地面與80px人物輪廓人工複核；半徑8合法、半徑16加嚴且可精確抵達，不阻擋入口。後續NPC按實際造型、面向與用途確認遮擋。",
       "reachability": "entrance"
     }
   ]

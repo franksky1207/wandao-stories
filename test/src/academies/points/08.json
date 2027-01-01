@@ -133,8 +133,8 @@
     {
       "id": "academy-08:p08",
       "mapId": "academy-08",
-      "x": 576,
-      "y": 704,
+      "x": 624,
+      "y": 698,
       "name": "西側石坪北口",
       "description": "西側石坪北口，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -146,7 +146,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：示意NPC上身過近北庭代表場景入口；移至同一石坪外側。",
       "reachability": "entrance"
     },
     {
@@ -906,6 +906,276 @@
       ],
       "occupancy": "unoccupied",
       "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p49",
+      "mapId": "academy-08",
+      "x": 850,
+      "y": 502,
+      "name": "北方觀景石欄南側",
+      "description": "北方遠山石欄下方可步行石面",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p50",
+      "mapId": "academy-08",
+      "x": 1326,
+      "y": 538,
+      "name": "北方廊屋西端外庭",
+      "description": "北側木構光影長廊的外側石鋪地",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p51",
+      "mapId": "academy-08",
+      "x": 1576,
+      "y": 794,
+      "name": "東側大庭花圃下緣",
+      "description": "東側石板廣場外緣",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p52",
+      "mapId": "academy-08",
+      "x": 438,
+      "y": 1130,
+      "name": "西側曲紋銜接處",
+      "description": "西側廣場連接透視中央曲路處",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p53",
+      "mapId": "academy-08",
+      "x": 1152,
+      "y": 1272,
+      "name": "中下石坪曲紋交接",
+      "description": "石板廣場中下方弧形紋路交接處",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p54",
+      "mapId": "academy-08",
+      "x": 904,
+      "y": 1538,
+      "name": "南洞石路轉角西側",
+      "description": "步道由中央向洞口平台延伸的外圈",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p55",
+      "mapId": "academy-08",
+      "x": 1340,
+      "y": 1872,
+      "name": "南部外平台石面",
+      "description": "南方寬石坪與岩壁花圃間",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p56",
+      "mapId": "academy-08",
+      "x": 654,
+      "y": 1910,
+      "name": "南部木門東側廣場",
+      "description": "木門下方石路通往東邊石坪的外側",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p57",
+      "mapId": "academy-08",
+      "x": 422,
+      "y": 732,
+      "name": "北觀景亭南部石坪",
+      "description": "亭南方樹影石面，靠邊保留廣場通道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p58",
+      "mapId": "academy-08",
+      "x": 1474,
+      "y": 720,
+      "name": "北廊屋外廣場南沿",
+      "description": "北廊屋和廣場過渡石面",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p59",
+      "mapId": "academy-08",
+      "x": 1900,
+      "y": 742,
+      "name": "東側大庭外沿",
+      "description": "大庭東北花圃之外的石坪邊沿",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p60",
+      "mapId": "academy-08",
+      "x": 532,
+      "y": 916,
+      "name": "西側光影交界石坪",
+      "description": "西側庭院與曲形道路銜接處",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p61",
+      "mapId": "academy-08",
+      "x": 986,
+      "y": 1156,
+      "name": "中央雙曲紋外緣",
+      "description": "中央石坪彎曲路紋東側",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p62",
+      "mapId": "academy-08",
+      "x": 382,
+      "y": 1780,
+      "name": "南木門南側外路",
+      "description": "木門外石路邊，不佔中心",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-08:p63",
+      "mapId": "academy-08",
+      "x": 1502,
+      "y": 1702,
+      "name": "南洞口石凳前平台",
+      "description": "洞口石凳南側可站立平台",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
       "reachability": "entrance"
     }
   ]

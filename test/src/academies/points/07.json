@@ -116,8 +116,8 @@
     {
       "id": "academy-07:p07",
       "mapId": "academy-07",
-      "x": 1728,
-      "y": 448,
+      "x": 1760,
+      "y": 410,
       "name": "風袋右側草坪",
       "description": "風袋右側草坪，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -129,7 +129,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點投影在風旗布面；移入觀風丘的空草地。",
       "reachability": "entrance"
     },
     {
@@ -170,8 +170,8 @@
     {
       "id": "academy-07:p10",
       "mapId": "academy-07",
-      "x": 1984,
-      "y": 576,
+      "x": 1952,
+      "y": 526,
       "name": "東北坡道路東緣",
       "description": "東北坡道路東緣，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -183,7 +183,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點覆蓋路燈底座；移至風丘內側平坦地面。",
       "reachability": "entrance"
     },
     {
@@ -370,8 +370,8 @@
     {
       "id": "academy-07:p21",
       "mapId": "academy-07",
-      "x": 1984,
-      "y": 1344,
+      "x": 1956,
+      "y": 1256,
       "name": "東端旗柱外坡道",
       "description": "東端旗柱外坡道，位於學院內具明確地景的可步行位置。",
       "uses": [
@@ -383,7 +383,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。 本次橫向複核：原腳點位於風旗圖像而非地面；移至風旗外側不遮擋的位置。",
       "reachability": "entrance"
     },
     {
@@ -754,6 +754,150 @@
       ],
       "occupancy": "unoccupied",
       "notes": "依原地圖可行走空間預留固定腳點；NPC不設碰撞，避免遮蔽地標及阻擋動線，未配置人物。 保留入口與行走通道，不在此預先建立正式NPC或任務。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-07:p42",
+      "mapId": "academy-07",
+      "x": 1410,
+      "y": 272,
+      "name": "北坡觀測器西徑",
+      "description": "北坡測風器所在草坡西側步道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-07:p43",
+      "mapId": "academy-07",
+      "x": 1216,
+      "y": 480,
+      "name": "北瓦屋前連絡路",
+      "description": "北方小屋前通往草坡的石路",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-07:p44",
+      "mapId": "academy-07",
+      "x": 1714,
+      "y": 116,
+      "name": "風旗丘西北邊",
+      "description": "北坡步道下方開闊草坡",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-07:p45",
+      "mapId": "academy-07",
+      "x": 1376,
+      "y": 416,
+      "name": "北屋與草坡連接彎徑",
+      "description": "北側屋舍東南方石鋪曲道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-07:p46",
+      "mapId": "academy-07",
+      "x": 1072,
+      "y": 754,
+      "name": "北側觀風廊前庭",
+      "description": "兩屋間小廣場石面",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-07:p47",
+      "mapId": "academy-07",
+      "x": 1746,
+      "y": 1724,
+      "name": "東南風景亭外庭東側",
+      "description": "東南景亭前庭石鋪面靠東側",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-07:p48",
+      "mapId": "academy-07",
+      "x": 1776,
+      "y": 1112,
+      "name": "東岸長彎石徑",
+      "description": "東側花圃與石路交界較寬處",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-07:p49",
+      "mapId": "academy-07",
+      "x": 1410,
+      "y": 1560,
+      "name": "東南風景亭西側石路",
+      "description": "西側亭前石鋪曲道",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "以實圖逐區檢視補選，腳點周圍保留可互動站立範圍；保持主要路線及入門口暢通，避免圖像地標及相鄰NPC遮擋。未配置正式人物。",
       "reachability": "entrance"
     }
   ]

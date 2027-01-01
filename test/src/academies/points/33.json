@@ -148,10 +148,10 @@
     {
       "id": "academy-33:p09",
       "mapId": "academy-33",
-      "x": 1904,
-      "y": 176,
-      "name": "漂亮街東北段・紅門下方",
-      "description": "周圍可辨認東北彩繪門、彩牆宅院及拱門街；定位在紅門下方的可步行地面。",
+      "x": 1888,
+      "y": 196,
+      "name": "北東大門外西坪",
+      "description": "門樓入口前西側留白石地。",
       "uses": [
         "npc",
         "item",
@@ -160,7 +160,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "固定NPC朝向以鄰近通道為主，腳點留在可步行地面；不擋門、路及固定互動物件。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -616,8 +616,8 @@
     {
       "id": "academy-33:p35",
       "mapId": "academy-33",
-      "x": 1648,
-      "y": 1904,
+      "x": 1636,
+      "y": 1928,
       "name": "墨灘外圍・下方墨灘岔路",
       "description": "周圍可辨認東南彩帶厚塗岩階、黑墨灘及外沿石路；定位在下方墨灘岔路的可步行地面。",
       "uses": [
@@ -628,7 +628,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "固定NPC朝向以鄰近通道為主，腳點留在可步行地面；不擋門、路及固定互動物件。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -652,10 +652,10 @@
     {
       "id": "academy-33:p37",
       "mapId": "academy-33",
-      "x": 1712,
-      "y": 1584,
-      "name": "墨灘外圍・彩帶岩坡外",
-      "description": "彩帶岩坡北面的步道外緣。",
+      "x": 1744,
+      "y": 1560,
+      "name": "彩岩池北端路肩",
+      "description": "彩岩池北向空石地，可以近看黃紅藍三色層。",
       "uses": [
         "npc",
         "item",
@@ -664,7 +664,7 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "NPC固定腳點；保留通道及其他站位，不阻擋玩家移動。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
       "reachability": "entrance"
     },
     {
@@ -706,10 +706,10 @@
     {
       "id": "academy-33:p40",
       "mapId": "academy-33",
-      "x": 1968,
-      "y": 1200,
-      "name": "墨灘外圍・東側畫屋路肩",
-      "description": "右側畫屋外步道的南端，和墨岩上方街坊連通。",
+      "x": 1936,
+      "y": 1222,
+      "name": "東緣畫廊南面路肩",
+      "description": "東緣彩繪屋舍南面的草石交界，位於屋前矮棚右後方。",
       "uses": [
         "npc",
         "item",
@@ -718,7 +718,259 @@
         "guidance"
       ],
       "occupancy": "unoccupied",
-      "notes": "NPC固定腳點；保留通道及其他站位，不阻擋玩家移動。",
+      "notes": "NPC站在此處時保留主要道路、入口、物件和相鄰人物的互動空間；腳點不得移入植栽或建築。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p41",
+      "mapId": "academy-33",
+      "x": 368,
+      "y": 224,
+      "name": "石框園中排框間",
+      "description": "西北畫框遺跡內空地，與石框支柱保持距離。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p42",
+      "mapId": "academy-33",
+      "x": 528,
+      "y": 144,
+      "name": "石框園北東砂地",
+      "description": "遠端框架群東北空砂地，適合觀察輪廓。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p43",
+      "mapId": "academy-33",
+      "x": 784,
+      "y": 208,
+      "name": "框園東側弧徑",
+      "description": "框園東轉角的乾燥平地，避開花樹。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p44",
+      "mapId": "academy-33",
+      "x": 1584,
+      "y": 352,
+      "name": "北東紅藍畫廊南坪",
+      "description": "北東長館門面前的道路側面，保留門道。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p45",
+      "mapId": "academy-33",
+      "x": 1776,
+      "y": 560,
+      "name": "東側畫廊南後街",
+      "description": "東北館舍間的石道空坪。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p46",
+      "mapId": "academy-33",
+      "x": 1872,
+      "y": 832,
+      "name": "噴泉園東側石路",
+      "description": "噴泉園東面花壇以外鋪面，避開岩樹。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p47",
+      "mapId": "academy-33",
+      "x": 688,
+      "y": 944,
+      "name": "中西石桌園東北",
+      "description": "中西圓形小庭院旁寬地，避開矮桌。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p48",
+      "mapId": "academy-33",
+      "x": 176,
+      "y": 1392,
+      "name": "西南畫室西側彎道",
+      "description": "藍瓦畫室西側弧線道路外緣。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p49",
+      "mapId": "academy-33",
+      "x": 688,
+      "y": 1456,
+      "name": "西南畫室東緣",
+      "description": "西南彩館與中央彩館之間的石地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p50",
+      "mapId": "academy-33",
+      "x": 1328,
+      "y": 1328,
+      "name": "中央南道路肩",
+      "description": "中央南部數館之間交會的空石地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p51",
+      "mapId": "academy-33",
+      "x": 1328,
+      "y": 1776,
+      "name": "帷棚雕塑園南側",
+      "description": "帷棚園以南的石路，近色階山壁岔口。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p52",
+      "mapId": "academy-33",
+      "x": 1616,
+      "y": 1648,
+      "name": "色階山壁北側步道",
+      "description": "彩色崖壁與雕塑園間的空鋪地。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p53",
+      "mapId": "academy-33",
+      "x": 528,
+      "y": 1840,
+      "name": "西南外門旁石階路",
+      "description": "外門東南路的空石地，避開欄杆。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
+      "reachability": "entrance"
+    },
+    {
+      "id": "academy-33:p54",
+      "mapId": "academy-33",
+      "x": 1424,
+      "y": 1892,
+      "name": "彩岩池西南觀察地",
+      "description": "彩岩池南西道路空地，非池水與碎岩。",
+      "uses": [
+        "npc",
+        "item",
+        "investigate",
+        "narrative",
+        "guidance"
+      ],
+      "occupancy": "unoccupied",
+      "notes": "保留出入口及主要通行動線；配置NPC時對話/朝向依相鄰地標及路面，不遮擋固定物件。",
       "reachability": "entrance"
     }
   ]
