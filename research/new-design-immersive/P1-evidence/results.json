@@ -1,0 +1,5253 @@
+{
+  "base": "17a463c6aec5b431fe79f4180f6c0daeea3c71bd",
+  "scope": "P1 source-local Chromium; no deployment; device viewports simulated; legal designated CDV isolated scenario. Deep test performed before final minor narrow/short layout refinement, final six viewports rerun.",
+  "viewportCases": [
+    {
+      "browser": "151.0.7922.34",
+      "cases": [
+        {
+          "name": "desktop1280",
+          "w": 1280,
+          "h": 900,
+          "touch": false,
+          "errors": [],
+          "http": [],
+          "checks": [
+            {
+              "label": "map",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  900
+                ],
+                "doc": [
+                  1280,
+                  900
+                ],
+                "body": [
+                  1280,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1280,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "map ready",
+              "elapsedMs": 6997,
+              "map": {
+                "samples": 43,
+                "p50": 50,
+                "p95": 283.3000000000002,
+                "long": 0.46511627906976744,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 11.889945557874862,
+                "tiles": 12
+              },
+              "state": {
+                "location": {
+                  "mapId": "academy-01",
+                  "sceneId": null,
+                  "x": 992,
+                  "y": 1916,
+                  "direction": "up"
+                },
+                "quotas": {
+                  "story": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  },
+                  "study": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  }
+                },
+                "gold": 0,
+                "abilities": {
+                  "推理": 40,
+                  "感知": 40,
+                  "操控": 40,
+                  "構造": 40,
+                  "轉化": 40,
+                  "生命": 40,
+                  "精神": 40,
+                  "時序": 40,
+                  "協調": 40,
+                  "策略": 40
+                }
+              },
+              "resources": {
+                "tiles": {
+                  "total": 12,
+                  "loaded": 12,
+                  "pending": 0,
+                  "decodedBytes": 12582912,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              }
+            },
+            {
+              "label": "HUD hidden interaction opened panel",
+              "panel": "menu"
+            },
+            {
+              "label": "role",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  900
+                ],
+                "doc": [
+                  1280,
+                  900
+                ],
+                "body": [
+                  1280,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1280,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "panel pause/resume",
+              "stopped": {
+                "x": 955.7956784944881,
+                "y": 1885.858346811354
+              },
+              "intent": null
+            },
+            {
+              "label": "scene",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  900
+                ],
+                "doc": [
+                  1280,
+                  900
+                ],
+                "body": [
+                  1280,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1280,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "explore-scene-panorama"
+                ]
+              }
+            },
+            {
+              "label": "activity",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  900
+                ],
+                "doc": [
+                  1280,
+                  900
+                ],
+                "body": [
+                  1280,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1280,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "study critical controls visible",
+              "controlFit": {
+                "panel": [
+                  305.109375,
+                  690.890625
+                ],
+                "viewport": 900,
+                "buttons": [
+                  {
+                    "text": "開始研習",
+                    "top": 421.109375,
+                    "bottom": 461.5
+                  },
+                  {
+                    "text": "返回探索",
+                    "top": 639.5,
+                    "bottom": 675.890625
+                  }
+                ],
+                "fit": true
+              }
+            },
+            {
+              "label": "rotated activity",
+              "geometry": {
+                "viewport": [
+                  900,
+                  1280
+                ],
+                "doc": [
+                  900,
+                  1280
+                ],
+                "body": [
+                  900,
+                  1280
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  900,
+                  1280
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "fullscreen",
+              "entered": true
+            },
+            {
+              "label": "actual study settled",
+              "id": "a4f58114-c33a-4d2e-be21-584e8854b5ec",
+              "reasoningBefore": 40,
+              "reasoningAfter": 46,
+              "studyQuota": 98,
+              "studyView": {
+                "academy": "01",
+                "gender": "male",
+                "loading": false,
+                "playing": false,
+                "elapsed": 10049.5,
+                "sceneCount": 1,
+                "resources": 26,
+                "state": {
+                  "quota": 98,
+                  "nextAt": 1798806993451,
+                  "values": {
+                    "推理": 46,
+                    "感知": 42,
+                    "操控": 40,
+                    "構造": 40,
+                    "轉化": 40,
+                    "生命": 40,
+                    "精神": 40,
+                    "時序": 42,
+                    "協調": 40,
+                    "策略": 40
+                  },
+                  "pending": null
+                },
+                "audio": {
+                  "trackId": "bgm-contest-light-02",
+                  "playing": true,
+                  "paused": false,
+                  "muted": true,
+                  "musicVolume": 0.27,
+                  "sfxVolume": 0.42,
+                  "position": 0.9694331065759627,
+                  "duration": 66.460998,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": true,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 51671632,
+                    "cacheEntries": 2,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 2,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 2,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 23447632,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                }
+              },
+              "retainedMapAudio": {
+                "selection": "auto",
+                "cityVisible": false,
+                "externalMusicActive": true,
+                "muted": true,
+                "mode": "ambient",
+                "paused": false,
+                "disposed": false,
+                "unlocked": true,
+                "contextState": "running",
+                "needsUnlock": false,
+                "error": "",
+                "ambient": false,
+                "track": {
+                  "trackId": "bgm-contest-light-01",
+                  "playing": false,
+                  "paused": true,
+                  "muted": false,
+                  "musicVolume": 0,
+                  "sfxVolume": 0,
+                  "position": 19.249342403628116,
+                  "duration": 80,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": false,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 51671632,
+                    "cacheEntries": 2,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 0,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 0,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 28224000,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                },
+                "metrics": {
+                  "steps": 0,
+                  "noiseStarts": 7,
+                  "trackStarts": 1,
+                  "rotations": 0,
+                  "engineCreates": 1
+                }
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 3,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm",
+                  "study-workshop"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "returned",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  900
+                ],
+                "doc": [
+                  1280,
+                  900
+                ],
+                "body": [
+                  1280,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1280,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "return state",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "mapPose": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "camera": {
+                "x": 0,
+                "y": 148.2069230769231,
+                "scale": 0.78,
+                "width": 1641.0256410256409,
+                "height": 1153.8461538461538
+              },
+              "resources": {
+                "tiles": {
+                  "total": 12,
+                  "loaded": 12,
+                  "pending": 0,
+                  "decodedBytes": 12582912,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              },
+              "frames": {
+                "samples": 271,
+                "p50": 50,
+                "p95": 183.30000000000018,
+                "long": 0.42435424354243545,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 15.501127721341653,
+                "tiles": 12
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "remounted",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  900
+                ],
+                "doc": [
+                  1280,
+                  900
+                ],
+                "body": [
+                  1280,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1280,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "session isolation",
+              "dbNames": [
+                "wandao.player.cdv.test.v1.session.281cf653-bffb-41ca-b51e-681f73a21a9a"
+              ],
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            }
+          ],
+          "success": true
+        }
+      ],
+      "baseline": [
+        {
+          "name": "desktop1280",
+          "geometry": {
+            "viewport": [
+              1280,
+              900
+            ],
+            "doc": [
+              1280,
+              1420
+            ],
+            "body": [
+              1280,
+              1420
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": null,
+            "mapCanvases": 1,
+            "visible": [
+              "city-canvas"
+            ]
+          },
+          "map": {
+            "samples": 68,
+            "p50": 16.700000000000728,
+            "p95": 150.09999999999854,
+            "long": 0.20588235294117646,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 23.585093804508013,
+            "tiles": 8
+          },
+          "pose": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          },
+          "resources": {
+            "tiles": {
+              "total": 8,
+              "loaded": 8,
+              "pending": 0,
+              "decodedBytes": 8388608,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "browser": "151.0.7922.34",
+      "cases": [
+        {
+          "name": "desktop1440",
+          "w": 1440,
+          "h": 900,
+          "touch": false,
+          "errors": [],
+          "http": [],
+          "checks": [
+            {
+              "label": "map",
+              "geometry": {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "doc": [
+                  1440,
+                  900
+                ],
+                "body": [
+                  1440,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1440,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "map ready",
+              "elapsedMs": 7536,
+              "map": {
+                "samples": 54,
+                "p50": 33.400000000000546,
+                "p95": 216.80000000000018,
+                "long": 0.3888888888888889,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 13.614130660862676,
+                "tiles": 12
+              },
+              "state": {
+                "location": {
+                  "mapId": "academy-01",
+                  "sceneId": null,
+                  "x": 992,
+                  "y": 1916,
+                  "direction": "up"
+                },
+                "quotas": {
+                  "story": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  },
+                  "study": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  }
+                },
+                "gold": 0,
+                "abilities": {
+                  "推理": 40,
+                  "感知": 40,
+                  "操控": 40,
+                  "構造": 40,
+                  "轉化": 40,
+                  "生命": 40,
+                  "精神": 40,
+                  "時序": 40,
+                  "協調": 40,
+                  "策略": 40
+                }
+              },
+              "resources": {
+                "tiles": {
+                  "total": 12,
+                  "loaded": 12,
+                  "pending": 0,
+                  "decodedBytes": 12582912,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              }
+            },
+            {
+              "label": "HUD hidden interaction opened panel",
+              "panel": "menu"
+            },
+            {
+              "label": "role",
+              "geometry": {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "doc": [
+                  1440,
+                  900
+                ],
+                "body": [
+                  1440,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1440,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "panel pause/resume",
+              "stopped": {
+                "x": 968.8371384057253,
+                "y": 1912.8644576051945
+              },
+              "intent": null
+            },
+            {
+              "label": "scene",
+              "geometry": {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "doc": [
+                  1440,
+                  900
+                ],
+                "body": [
+                  1440,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1440,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "explore-scene-panorama"
+                ]
+              }
+            },
+            {
+              "label": "activity",
+              "geometry": {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "doc": [
+                  1440,
+                  900
+                ],
+                "body": [
+                  1440,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1440,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "study critical controls visible",
+              "controlFit": {
+                "panel": [
+                  305.109375,
+                  690.890625
+                ],
+                "viewport": 900,
+                "buttons": [
+                  {
+                    "text": "開始研習",
+                    "top": 421.109375,
+                    "bottom": 461.5
+                  },
+                  {
+                    "text": "返回探索",
+                    "top": 639.5,
+                    "bottom": 675.890625
+                  }
+                ],
+                "fit": true
+              }
+            },
+            {
+              "label": "rotated activity",
+              "geometry": {
+                "viewport": [
+                  900,
+                  1440
+                ],
+                "doc": [
+                  900,
+                  1440
+                ],
+                "body": [
+                  900,
+                  1440
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  900,
+                  1440
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "fullscreen",
+              "entered": true
+            },
+            {
+              "label": "actual study settled",
+              "id": "887fde9f-485c-4a2f-9784-16472804ea6f",
+              "reasoningBefore": 40,
+              "reasoningAfter": 49,
+              "studyQuota": 98,
+              "studyView": {
+                "academy": "01",
+                "gender": "male",
+                "loading": false,
+                "playing": false,
+                "elapsed": 10032.940000000002,
+                "sceneCount": 1,
+                "resources": 26,
+                "state": {
+                  "quota": 98,
+                  "nextAt": 1798806995057,
+                  "values": {
+                    "推理": 49,
+                    "感知": 43,
+                    "操控": 40,
+                    "構造": 40,
+                    "轉化": 40,
+                    "生命": 40,
+                    "精神": 40,
+                    "時序": 43,
+                    "協調": 40,
+                    "策略": 40
+                  },
+                  "pending": null
+                },
+                "audio": {
+                  "trackId": "bgm-contest-light-03",
+                  "playing": true,
+                  "paused": false,
+                  "muted": true,
+                  "musicVolume": 0.27,
+                  "sfxVolume": 0.42,
+                  "position": 1.1087528344671185,
+                  "duration": 118.469002,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": true,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 41796040,
+                    "cacheEntries": 1,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 2,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 2,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 41796040,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                }
+              },
+              "retainedMapAudio": {
+                "selection": "auto",
+                "cityVisible": false,
+                "externalMusicActive": true,
+                "muted": true,
+                "mode": "ambient",
+                "paused": false,
+                "disposed": false,
+                "unlocked": true,
+                "contextState": "running",
+                "needsUnlock": false,
+                "error": "",
+                "ambient": false,
+                "track": {
+                  "trackId": "bgm-contest-light-01",
+                  "playing": false,
+                  "paused": true,
+                  "muted": false,
+                  "musicVolume": 0,
+                  "sfxVolume": 0,
+                  "position": 19.681814058956917,
+                  "duration": 80,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": false,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 41796040,
+                    "cacheEntries": 1,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 0,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 0,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 0,
+                    "errors": 0,
+                    "musicCache": 0,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                },
+                "metrics": {
+                  "steps": 0,
+                  "noiseStarts": 7,
+                  "trackStarts": 1,
+                  "rotations": 0,
+                  "engineCreates": 1
+                }
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 3,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm",
+                  "study-workshop"
+                ],
+                "cacheBytes": 41796040,
+                "cacheEntries": 1,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "returned",
+              "geometry": {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "doc": [
+                  1440,
+                  900
+                ],
+                "body": [
+                  1440,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1440,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "return state",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "mapPose": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "camera": {
+                "x": 0,
+                "y": 148.2069230769231,
+                "scale": 0.78,
+                "width": 1846.1538461538462,
+                "height": 1153.8461538461538
+              },
+              "resources": {
+                "tiles": {
+                  "total": 12,
+                  "loaded": 12,
+                  "pending": 0,
+                  "decodedBytes": 12582912,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              },
+              "frames": {
+                "samples": 292,
+                "p50": 50,
+                "p95": 183.29999999999927,
+                "long": 0.4143835616438356,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 15.355424706068508,
+                "tiles": 12
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 41796040,
+                "cacheEntries": 1,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "remounted",
+              "geometry": {
+                "viewport": [
+                  1440,
+                  900
+                ],
+                "doc": [
+                  1440,
+                  900
+                ],
+                "body": [
+                  1440,
+                  900
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1440,
+                  900
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "session isolation",
+              "dbNames": [
+                "wandao.player.cdv.test.v1.session.672e9969-8b8e-44ef-8850-24660024b3da"
+              ],
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 41796040,
+                "cacheEntries": 1,
+                "pendingDecodes": 1,
+                "lastError": null
+              }
+            }
+          ],
+          "success": true
+        }
+      ],
+      "baseline": [
+        {
+          "name": "desktop1440",
+          "geometry": {
+            "viewport": [
+              1440,
+              900
+            ],
+            "doc": [
+              1440,
+              1420
+            ],
+            "body": [
+              1440,
+              1420
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": null,
+            "mapCanvases": 1,
+            "visible": [
+              "city-canvas"
+            ]
+          },
+          "map": {
+            "samples": 51,
+            "p50": 16.700000000000728,
+            "p95": 233.34199999999873,
+            "long": 0.21568627450980393,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 19.368003071537434,
+            "tiles": 8
+          },
+          "pose": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          },
+          "resources": {
+            "tiles": {
+              "total": 8,
+              "loaded": 8,
+              "pending": 0,
+              "decodedBytes": 8388608,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "browser": "151.0.7922.34",
+      "cases": [
+        {
+          "name": "portrait",
+          "w": 390,
+          "h": 844,
+          "touch": true,
+          "errors": [],
+          "http": [],
+          "checks": [
+            {
+              "label": "map",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "doc": [
+                  390,
+                  844
+                ],
+                "body": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  390,
+                  844
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "map ready",
+              "elapsedMs": 6395,
+              "map": {
+                "samples": 68,
+                "p50": 16.699999999999818,
+                "p95": 66.70000000000073,
+                "long": 0.08823529411764706,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 30.910453779098443,
+                "tiles": 6
+              },
+              "state": {
+                "location": {
+                  "mapId": "academy-01",
+                  "sceneId": null,
+                  "x": 992,
+                  "y": 1916,
+                  "direction": "up"
+                },
+                "quotas": {
+                  "story": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  },
+                  "study": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  }
+                },
+                "gold": 0,
+                "abilities": {
+                  "推理": 40,
+                  "感知": 40,
+                  "操控": 40,
+                  "構造": 40,
+                  "轉化": 40,
+                  "生命": 40,
+                  "精神": 40,
+                  "時序": 40,
+                  "協調": 40,
+                  "策略": 40
+                }
+              },
+              "resources": {
+                "tiles": {
+                  "total": 6,
+                  "loaded": 6,
+                  "pending": 0,
+                  "decodedBytes": 6291456,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              }
+            },
+            {
+              "label": "HUD hidden interaction opened panel",
+              "panel": "menu"
+            },
+            {
+              "label": "role",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "doc": [
+                  390,
+                  844
+                ],
+                "body": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  390,
+                  844
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "panel pause/resume",
+              "stopped": {
+                "x": 980.5919231793916,
+                "y": 1937.2061357697578
+              },
+              "intent": null
+            },
+            {
+              "label": "scene",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "doc": [
+                  390,
+                  844
+                ],
+                "body": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  390,
+                  844
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "explore-scene-panorama"
+                ]
+              }
+            },
+            {
+              "label": "activity",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "doc": [
+                  390,
+                  844
+                ],
+                "body": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  390,
+                  844
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "study critical controls visible",
+              "controlFit": {
+                "panel": [
+                  574.21875,
+                  836
+                ],
+                "viewport": 844,
+                "buttons": [
+                  {
+                    "text": "開始研習",
+                    "top": 680.21875,
+                    "bottom": 720.609375
+                  },
+                  {
+                    "text": "返回探索",
+                    "top": 790.609375,
+                    "bottom": 827
+                  }
+                ],
+                "fit": true
+              }
+            },
+            {
+              "label": "rotated activity",
+              "geometry": {
+                "viewport": [
+                  844,
+                  390
+                ],
+                "doc": [
+                  844,
+                  390
+                ],
+                "body": [
+                  844,
+                  390
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  844,
+                  390
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "fullscreen",
+              "entered": true
+            },
+            {
+              "label": "actual study settled",
+              "id": "b4f0ac20-6a60-471b-b5dd-304f37517a19",
+              "reasoningBefore": 40,
+              "reasoningAfter": 46,
+              "studyQuota": 98,
+              "studyView": {
+                "academy": "01",
+                "gender": "male",
+                "loading": false,
+                "playing": false,
+                "elapsed": 10032.901999999998,
+                "sceneCount": 1,
+                "resources": 26,
+                "state": {
+                  "quota": 98,
+                  "nextAt": 1798806924022,
+                  "values": {
+                    "推理": 46,
+                    "感知": 42,
+                    "操控": 40,
+                    "構造": 40,
+                    "轉化": 40,
+                    "生命": 40,
+                    "精神": 40,
+                    "時序": 42,
+                    "協調": 40,
+                    "策略": 40
+                  },
+                  "pending": null
+                },
+                "audio": {
+                  "trackId": "bgm-contest-light-03",
+                  "playing": true,
+                  "paused": false,
+                  "muted": true,
+                  "musicVolume": 0.27,
+                  "sfxVolume": 0.42,
+                  "position": 0.7198185941043107,
+                  "duration": 118.469002,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": true,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 41796040,
+                    "cacheEntries": 1,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 2,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 2,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 41796040,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                }
+              },
+              "retainedMapAudio": {
+                "selection": "auto",
+                "cityVisible": false,
+                "externalMusicActive": true,
+                "muted": true,
+                "mode": "ambient",
+                "paused": false,
+                "disposed": false,
+                "unlocked": true,
+                "contextState": "running",
+                "needsUnlock": false,
+                "error": "",
+                "ambient": false,
+                "track": {
+                  "trackId": "bgm-contest-light-01",
+                  "playing": false,
+                  "paused": true,
+                  "muted": false,
+                  "musicVolume": 0,
+                  "sfxVolume": 0,
+                  "position": 18.07963718820862,
+                  "duration": 80,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": false,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 41796040,
+                    "cacheEntries": 1,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 0,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 0,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 0,
+                    "errors": 0,
+                    "musicCache": 0,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                },
+                "metrics": {
+                  "steps": 0,
+                  "noiseStarts": 7,
+                  "trackStarts": 1,
+                  "rotations": 0,
+                  "engineCreates": 1
+                }
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 3,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm",
+                  "study-workshop"
+                ],
+                "cacheBytes": 41796040,
+                "cacheEntries": 1,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "returned",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "doc": [
+                  390,
+                  844
+                ],
+                "body": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  390,
+                  844
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "return state",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "mapPose": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "camera": {
+                "x": 106.02999999999997,
+                "y": 184.104358974359,
+                "scale": 0.78,
+                "width": 500,
+                "height": 1082.051282051282
+              },
+              "resources": {
+                "tiles": {
+                  "total": 10,
+                  "loaded": 10,
+                  "pending": 0,
+                  "decodedBytes": 10485760,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              },
+              "frames": {
+                "samples": 518,
+                "p50": 16.700000000000728,
+                "p95": 66.69999999999891,
+                "long": 0.07722007722007722,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 35.5626027788398,
+                "tiles": 10
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 41796040,
+                "cacheEntries": 1,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "remounted",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "doc": [
+                  390,
+                  844
+                ],
+                "body": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  390,
+                  844
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "session isolation",
+              "dbNames": [
+                "wandao.player.cdv.test.v1.session.a5f7b709-5fc9-447f-91b8-710ddb95c327"
+              ],
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 41796040,
+                "cacheEntries": 1,
+                "pendingDecodes": 1,
+                "lastError": null
+              }
+            }
+          ],
+          "success": true
+        }
+      ],
+      "baseline": [
+        {
+          "name": "portrait",
+          "geometry": {
+            "viewport": [
+              390,
+              844
+            ],
+            "doc": [
+              390,
+              1270
+            ],
+            "body": [
+              390,
+              1270
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": null,
+            "mapCanvases": 1,
+            "visible": [
+              "city-canvas"
+            ]
+          },
+          "map": {
+            "samples": 43,
+            "p50": 33.30000000000018,
+            "p95": 133.30000000000018,
+            "long": 0.16279069767441862,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 23.2439091498297,
+            "tiles": 4
+          },
+          "pose": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          },
+          "resources": {
+            "tiles": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 4194304,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "browser": "151.0.7922.34",
+      "cases": [
+        {
+          "name": "landscape",
+          "w": 844,
+          "h": 390,
+          "touch": true,
+          "errors": [],
+          "http": [],
+          "checks": [
+            {
+              "label": "map",
+              "geometry": {
+                "viewport": [
+                  844,
+                  390
+                ],
+                "doc": [
+                  844,
+                  390
+                ],
+                "body": [
+                  844,
+                  390
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  844,
+                  390
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "map ready",
+              "elapsedMs": 6570,
+              "map": {
+                "samples": 66,
+                "p50": 16.699999999999818,
+                "p95": 83.30000000000018,
+                "long": 0.07575757575757576,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 34.73927385443297,
+                "tiles": 5
+              },
+              "state": {
+                "location": {
+                  "mapId": "academy-01",
+                  "sceneId": null,
+                  "x": 992,
+                  "y": 1916,
+                  "direction": "up"
+                },
+                "quotas": {
+                  "story": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  },
+                  "study": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  }
+                },
+                "gold": 0,
+                "abilities": {
+                  "推理": 40,
+                  "感知": 40,
+                  "操控": 40,
+                  "構造": 40,
+                  "轉化": 40,
+                  "生命": 40,
+                  "精神": 40,
+                  "時序": 40,
+                  "協調": 40,
+                  "策略": 40
+                }
+              },
+              "resources": {
+                "tiles": {
+                  "total": 5,
+                  "loaded": 5,
+                  "pending": 0,
+                  "decodedBytes": 5242880,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              }
+            },
+            {
+              "label": "HUD hidden interaction opened panel",
+              "panel": "menu"
+            },
+            {
+              "label": "role",
+              "geometry": {
+                "viewport": [
+                  844,
+                  390
+                ],
+                "doc": [
+                  844,
+                  390
+                ],
+                "body": [
+                  844,
+                  390
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  844,
+                  390
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "panel pause/resume",
+              "stopped": {
+                "x": 968.8451223979405,
+                "y": 1912.880990767878
+              },
+              "intent": null
+            },
+            {
+              "label": "scene",
+              "geometry": {
+                "viewport": [
+                  844,
+                  390
+                ],
+                "doc": [
+                  844,
+                  390
+                ],
+                "body": [
+                  844,
+                  390
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  844,
+                  390
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "explore-scene-panorama"
+                ]
+              }
+            },
+            {
+              "label": "activity",
+              "geometry": {
+                "viewport": [
+                  844,
+                  390
+                ],
+                "doc": [
+                  844,
+                  390
+                ],
+                "body": [
+                  844,
+                  390
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  844,
+                  390
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "study critical controls visible",
+              "controlFit": {
+                "panel": [
+                  111.109375,
+                  352.890625
+                ],
+                "viewport": 390,
+                "buttons": [
+                  {
+                    "text": "開始研習",
+                    "top": 205.109375,
+                    "bottom": 245.5
+                  },
+                  {
+                    "text": "返回探索",
+                    "top": 309.5,
+                    "bottom": 345.890625
+                  }
+                ],
+                "fit": true
+              }
+            },
+            {
+              "label": "rotated activity",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "doc": [
+                  390,
+                  844
+                ],
+                "body": [
+                  390,
+                  844
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  390,
+                  844
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "fullscreen",
+              "entered": true
+            },
+            {
+              "label": "actual study settled",
+              "id": "2dc386e6-f71f-41d7-9785-f77dedadf332",
+              "reasoningBefore": 40,
+              "reasoningAfter": 46,
+              "studyQuota": 98,
+              "studyView": {
+                "academy": "01",
+                "gender": "male",
+                "loading": false,
+                "playing": false,
+                "elapsed": 10016.233999999997,
+                "sceneCount": 1,
+                "resources": 26,
+                "state": {
+                  "quota": 98,
+                  "nextAt": 1798806990958,
+                  "values": {
+                    "推理": 46,
+                    "感知": 42,
+                    "操控": 40,
+                    "構造": 40,
+                    "轉化": 40,
+                    "生命": 40,
+                    "精神": 40,
+                    "時序": 42,
+                    "協調": 40,
+                    "策略": 40
+                  },
+                  "pending": null
+                },
+                "audio": {
+                  "trackId": "bgm-contest-light-02",
+                  "playing": true,
+                  "paused": false,
+                  "muted": true,
+                  "musicVolume": 0.27,
+                  "sfxVolume": 0.42,
+                  "position": 1.1813151927437637,
+                  "duration": 66.460998,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": true,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 51671632,
+                    "cacheEntries": 2,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 2,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 2,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 23447632,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                }
+              },
+              "retainedMapAudio": {
+                "selection": "auto",
+                "cityVisible": false,
+                "externalMusicActive": true,
+                "muted": true,
+                "mode": "ambient",
+                "paused": false,
+                "disposed": false,
+                "unlocked": true,
+                "contextState": "running",
+                "needsUnlock": false,
+                "error": "",
+                "ambient": false,
+                "track": {
+                  "trackId": "bgm-contest-light-01",
+                  "playing": false,
+                  "paused": true,
+                  "muted": false,
+                  "musicVolume": 0,
+                  "sfxVolume": 0,
+                  "position": 18.901043083900227,
+                  "duration": 80,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": false,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 51671632,
+                    "cacheEntries": 2,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 0,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 0,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 28224000,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                },
+                "metrics": {
+                  "steps": 0,
+                  "noiseStarts": 7,
+                  "trackStarts": 1,
+                  "rotations": 0,
+                  "engineCreates": 1
+                }
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 3,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm",
+                  "study-workshop"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "returned",
+              "geometry": {
+                "viewport": [
+                  844,
+                  390
+                ],
+                "doc": [
+                  844,
+                  390
+                ],
+                "body": [
+                  844,
+                  390
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  844,
+                  390
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "return state",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "mapPose": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "camera": {
+                "x": 0,
+                "y": 475.13,
+                "scale": 0.78,
+                "width": 1082.051282051282,
+                "height": 500
+              },
+              "resources": {
+                "tiles": {
+                  "total": 10,
+                  "loaded": 10,
+                  "pending": 0,
+                  "decodedBytes": 10485760,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              },
+              "frames": {
+                "samples": 499,
+                "p50": 16.700000000000728,
+                "p95": 99.90000000000146,
+                "long": 0.09819639278557114,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 31.684324063202805,
+                "tiles": 10
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "remounted",
+              "geometry": {
+                "viewport": [
+                  844,
+                  390
+                ],
+                "doc": [
+                  844,
+                  390
+                ],
+                "body": [
+                  844,
+                  390
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  844,
+                  390
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "session isolation",
+              "dbNames": [
+                "wandao.player.cdv.test.v1.session.0127f0af-fdb9-4b18-9b1c-c857fa55f8ac"
+              ],
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            }
+          ],
+          "success": true
+        }
+      ],
+      "baseline": [
+        {
+          "name": "landscape",
+          "geometry": {
+            "viewport": [
+              844,
+              390
+            ],
+            "doc": [
+              844,
+              675
+            ],
+            "body": [
+              844,
+              675
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": null,
+            "mapCanvases": 1,
+            "visible": [
+              "city-canvas"
+            ]
+          },
+          "map": {
+            "samples": 55,
+            "p50": 16.69999999999891,
+            "p95": 83.29999999999927,
+            "long": 0.05454545454545454,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 37.50270189920501,
+            "tiles": 3
+          },
+          "pose": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          },
+          "resources": {
+            "tiles": {
+              "total": 3,
+              "loaded": 3,
+              "pending": 0,
+              "decodedBytes": 3145728,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "browser": "151.0.7922.34",
+      "cases": [
+        {
+          "name": "narrow",
+          "w": 320,
+          "h": 720,
+          "touch": true,
+          "errors": [],
+          "http": [],
+          "checks": [
+            {
+              "label": "map",
+              "geometry": {
+                "viewport": [
+                  320,
+                  720
+                ],
+                "doc": [
+                  320,
+                  720
+                ],
+                "body": [
+                  320,
+                  720
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  320,
+                  720
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "map ready",
+              "elapsedMs": 6887,
+              "map": {
+                "samples": 55,
+                "p50": 33.29999999999927,
+                "p95": 166.69999999999982,
+                "long": 0.21818181818181817,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 23.40556005462432,
+                "tiles": 4
+              },
+              "state": {
+                "location": {
+                  "mapId": "academy-01",
+                  "sceneId": null,
+                  "x": 992,
+                  "y": 1916,
+                  "direction": "up"
+                },
+                "quotas": {
+                  "story": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  },
+                  "study": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  }
+                },
+                "gold": 0,
+                "abilities": {
+                  "推理": 40,
+                  "感知": 40,
+                  "操控": 40,
+                  "構造": 40,
+                  "轉化": 40,
+                  "生命": 40,
+                  "精神": 40,
+                  "時序": 40,
+                  "協調": 40,
+                  "策略": 40
+                }
+              },
+              "resources": {
+                "tiles": {
+                  "total": 4,
+                  "loaded": 4,
+                  "pending": 0,
+                  "decodedBytes": 4194304,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              }
+            },
+            {
+              "label": "HUD hidden interaction opened panel",
+              "panel": "menu"
+            },
+            {
+              "label": "role",
+              "geometry": {
+                "viewport": [
+                  320,
+                  720
+                ],
+                "doc": [
+                  320,
+                  720
+                ],
+                "body": [
+                  320,
+                  720
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  320,
+                  720
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "panel pause/resume",
+              "stopped": {
+                "x": 947.9842031307581,
+                "y": 1869.6824301139854
+              },
+              "intent": null
+            },
+            {
+              "label": "scene",
+              "geometry": {
+                "viewport": [
+                  320,
+                  720
+                ],
+                "doc": [
+                  320,
+                  720
+                ],
+                "body": [
+                  320,
+                  720
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  320,
+                  720
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "explore-scene-panorama"
+                ]
+              }
+            },
+            {
+              "label": "activity",
+              "geometry": {
+                "viewport": [
+                  320,
+                  720
+                ],
+                "doc": [
+                  320,
+                  720
+                ],
+                "body": [
+                  320,
+                  720
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  320,
+                  720
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "study critical controls visible",
+              "controlFit": {
+                "panel": [
+                  450.21875,
+                  712
+                ],
+                "viewport": 720,
+                "buttons": [
+                  {
+                    "text": "開始研習",
+                    "top": 556.21875,
+                    "bottom": 596.609375
+                  },
+                  {
+                    "text": "返回探索",
+                    "top": 666.609375,
+                    "bottom": 703
+                  }
+                ],
+                "fit": true
+              }
+            },
+            {
+              "label": "rotated activity",
+              "geometry": {
+                "viewport": [
+                  720,
+                  320
+                ],
+                "doc": [
+                  720,
+                  320
+                ],
+                "body": [
+                  720,
+                  320
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  720,
+                  320
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "fullscreen",
+              "entered": true
+            },
+            {
+              "label": "actual study settled",
+              "id": "9695b993-b1f5-484d-8dba-f8ebe1422529",
+              "reasoningBefore": 40,
+              "reasoningAfter": 46,
+              "studyQuota": 98,
+              "studyView": {
+                "academy": "01",
+                "gender": "male",
+                "loading": false,
+                "playing": false,
+                "elapsed": 10082.942,
+                "sceneCount": 1,
+                "resources": 26,
+                "state": {
+                  "quota": 98,
+                  "nextAt": 1798806920576,
+                  "values": {
+                    "推理": 46,
+                    "感知": 42,
+                    "操控": 40,
+                    "構造": 40,
+                    "轉化": 40,
+                    "生命": 40,
+                    "精神": 40,
+                    "時序": 42,
+                    "協調": 40,
+                    "策略": 40
+                  },
+                  "pending": null
+                },
+                "audio": {
+                  "trackId": "bgm-contest-light-02",
+                  "playing": true,
+                  "paused": false,
+                  "muted": true,
+                  "musicVolume": 0.27,
+                  "sfxVolume": 0.42,
+                  "position": 1.5209070294784581,
+                  "duration": 66.460998,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": true,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 51671632,
+                    "cacheEntries": 2,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 2,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 2,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 23447632,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                }
+              },
+              "retainedMapAudio": {
+                "selection": "auto",
+                "cityVisible": false,
+                "externalMusicActive": true,
+                "muted": true,
+                "mode": "ambient",
+                "paused": false,
+                "disposed": false,
+                "unlocked": true,
+                "contextState": "running",
+                "needsUnlock": false,
+                "error": "",
+                "ambient": false,
+                "track": {
+                  "trackId": "bgm-contest-light-01",
+                  "playing": false,
+                  "paused": true,
+                  "muted": false,
+                  "musicVolume": 0,
+                  "sfxVolume": 0,
+                  "position": 17.040544217687074,
+                  "duration": 80,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": false,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 51671632,
+                    "cacheEntries": 2,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 0,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 0,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 28224000,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                },
+                "metrics": {
+                  "steps": 0,
+                  "noiseStarts": 7,
+                  "trackStarts": 1,
+                  "rotations": 0,
+                  "engineCreates": 1
+                }
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 3,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm",
+                  "study-workshop"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "returned",
+              "geometry": {
+                "viewport": [
+                  320,
+                  720
+                ],
+                "doc": [
+                  320,
+                  720
+                ],
+                "body": [
+                  320,
+                  720
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  320,
+                  720
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "return state",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "mapPose": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "camera": {
+                "x": 150.90179487179486,
+                "y": 263.59153846153845,
+                "scale": 0.78,
+                "width": 410.2564102564102,
+                "height": 923.0769230769231
+              },
+              "resources": {
+                "tiles": {
+                  "total": 10,
+                  "loaded": 10,
+                  "pending": 0,
+                  "decodedBytes": 10485760,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              },
+              "frames": {
+                "samples": 530,
+                "p50": 16.700000000000728,
+                "p95": 66.59999999999854,
+                "long": 0.062264150943396226,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 39.653162021697746,
+                "tiles": 10
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "remounted",
+              "geometry": {
+                "viewport": [
+                  320,
+                  720
+                ],
+                "doc": [
+                  320,
+                  720
+                ],
+                "body": [
+                  320,
+                  720
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  320,
+                  720
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "session isolation",
+              "dbNames": [
+                "wandao.player.cdv.test.v1.session.cdf7f227-7428-4a5a-b3e5-ef61f557f343"
+              ],
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            }
+          ],
+          "success": true
+        }
+      ],
+      "baseline": [
+        {
+          "name": "narrow",
+          "geometry": {
+            "viewport": [
+              320,
+              720
+            ],
+            "doc": [
+              320,
+              1196
+            ],
+            "body": [
+              320,
+              1196
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": null,
+            "mapCanvases": 1,
+            "visible": [
+              "city-canvas"
+            ]
+          },
+          "map": {
+            "samples": 44,
+            "p50": 16.700000000000728,
+            "p95": 83.39999999999964,
+            "long": 0.13636363636363635,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 27.500532822823452,
+            "tiles": 4
+          },
+          "pose": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          },
+          "resources": {
+            "tiles": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 4194304,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "browser": "151.0.7922.34",
+      "cases": [
+        {
+          "name": "short",
+          "w": 1024,
+          "h": 360,
+          "touch": false,
+          "errors": [],
+          "http": [],
+          "checks": [
+            {
+              "label": "map",
+              "geometry": {
+                "viewport": [
+                  1024,
+                  360
+                ],
+                "doc": [
+                  1024,
+                  360
+                ],
+                "body": [
+                  1024,
+                  360
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1024,
+                  360
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "map ready",
+              "elapsedMs": 6111,
+              "map": {
+                "samples": 73,
+                "p50": 16.699999999999818,
+                "p95": 66.69999999999982,
+                "long": 0.0821917808219178,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 35.903375655052166,
+                "tiles": 6
+              },
+              "state": {
+                "location": {
+                  "mapId": "academy-01",
+                  "sceneId": null,
+                  "x": 992,
+                  "y": 1916,
+                  "direction": "up"
+                },
+                "quotas": {
+                  "story": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  },
+                  "study": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  }
+                },
+                "gold": 0,
+                "abilities": {
+                  "推理": 40,
+                  "感知": 40,
+                  "操控": 40,
+                  "構造": 40,
+                  "轉化": 40,
+                  "生命": 40,
+                  "精神": 40,
+                  "時序": 40,
+                  "協調": 40,
+                  "策略": 40
+                }
+              },
+              "resources": {
+                "tiles": {
+                  "total": 6,
+                  "loaded": 6,
+                  "pending": 0,
+                  "decodedBytes": 6291456,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              }
+            },
+            {
+              "label": "HUD hidden interaction opened panel",
+              "panel": "menu"
+            },
+            {
+              "label": "role",
+              "geometry": {
+                "viewport": [
+                  1024,
+                  360
+                ],
+                "doc": [
+                  1024,
+                  360
+                ],
+                "body": [
+                  1024,
+                  360
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1024,
+                  360
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "panel pause/resume",
+              "stopped": {
+                "x": 979.2798871253731,
+                "y": 1934.4891860354871
+              },
+              "intent": null
+            },
+            {
+              "label": "scene",
+              "geometry": {
+                "viewport": [
+                  1024,
+                  360
+                ],
+                "doc": [
+                  1024,
+                  360
+                ],
+                "body": [
+                  1024,
+                  360
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1024,
+                  360
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "explore-scene-panorama"
+                ]
+              }
+            },
+            {
+              "label": "activity",
+              "geometry": {
+                "viewport": [
+                  1024,
+                  360
+                ],
+                "doc": [
+                  1024,
+                  360
+                ],
+                "body": [
+                  1024,
+                  360
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1024,
+                  360
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "study critical controls visible",
+              "controlFit": {
+                "panel": [
+                  96.109375,
+                  337.890625
+                ],
+                "viewport": 360,
+                "buttons": [
+                  {
+                    "text": "開始研習",
+                    "top": 190.109375,
+                    "bottom": 230.5
+                  },
+                  {
+                    "text": "返回探索",
+                    "top": 294.5,
+                    "bottom": 330.890625
+                  }
+                ],
+                "fit": true
+              }
+            },
+            {
+              "label": "rotated activity",
+              "geometry": {
+                "viewport": [
+                  360,
+                  1024
+                ],
+                "doc": [
+                  360,
+                  1024
+                ],
+                "body": [
+                  360,
+                  1024
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  360,
+                  1024
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "study-stage"
+                ]
+              }
+            },
+            {
+              "label": "fullscreen",
+              "entered": true
+            },
+            {
+              "label": "actual study settled",
+              "id": "1348fa9d-547e-41f5-a766-0eadf30b5593",
+              "reasoningBefore": 40,
+              "reasoningAfter": 46,
+              "studyQuota": 98,
+              "studyView": {
+                "academy": "01",
+                "gender": "male",
+                "loading": false,
+                "playing": false,
+                "elapsed": 10016.100000000006,
+                "sceneCount": 1,
+                "resources": 26,
+                "state": {
+                  "quota": 98,
+                  "nextAt": 1798806926088,
+                  "values": {
+                    "推理": 46,
+                    "感知": 42,
+                    "操控": 40,
+                    "構造": 40,
+                    "轉化": 40,
+                    "生命": 40,
+                    "精神": 40,
+                    "時序": 42,
+                    "協調": 40,
+                    "策略": 40
+                  },
+                  "pending": null
+                },
+                "audio": {
+                  "trackId": "bgm-contest-light-02",
+                  "playing": true,
+                  "paused": false,
+                  "muted": true,
+                  "musicVolume": 0.27,
+                  "sfxVolume": 0.42,
+                  "position": 1.137777777777778,
+                  "duration": 66.460998,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": true,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 51671632,
+                    "cacheEntries": 2,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 2,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 2,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 23447632,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                }
+              },
+              "retainedMapAudio": {
+                "selection": "auto",
+                "cityVisible": false,
+                "externalMusicActive": true,
+                "muted": true,
+                "mode": "ambient",
+                "paused": false,
+                "disposed": false,
+                "unlocked": true,
+                "contextState": "running",
+                "needsUnlock": false,
+                "error": "",
+                "ambient": false,
+                "track": {
+                  "trackId": "bgm-contest-light-01",
+                  "playing": false,
+                  "paused": true,
+                  "muted": false,
+                  "musicVolume": 0,
+                  "sfxVolume": 0,
+                  "position": 20.610612244897958,
+                  "duration": 80,
+                  "unlocked": true,
+                  "activeVoices": 0,
+                  "musicSources": 0,
+                  "speed": 1,
+                  "loop": false,
+                  "lastError": null,
+                  "audioRuntime": {
+                    "state": "running",
+                    "contextCreates": 1,
+                    "unlockAttempts": 0,
+                    "activeOwners": 3,
+                    "owners": [
+                      "city-ambience",
+                      "city-bgm",
+                      "study-workshop"
+                    ],
+                    "cacheBytes": 51671632,
+                    "cacheEntries": 2,
+                    "pendingDecodes": 0,
+                    "lastError": null
+                  },
+                  "metrics": {
+                    "requested": 0,
+                    "played": 0,
+                    "merged": 0,
+                    "dropped": 0,
+                    "failed": 0,
+                    "peakVoices": 0,
+                    "ducks": 0,
+                    "passiveHealsSilent": 0,
+                    "zoneRefreshSilent": 0,
+                    "scheduledVoiceSeconds": 0,
+                    "scheduledGainSquaredSeconds": 0,
+                    "cacheBytes": 28224000,
+                    "errors": 0,
+                    "musicCache": 1,
+                    "sfxCache": 0,
+                    "routeCache": {
+                      "hits": 0,
+                      "misses": 0,
+                      "size": 0,
+                      "limit": 8192
+                    },
+                    "ducking": false
+                  }
+                },
+                "metrics": {
+                  "steps": 0,
+                  "noiseStarts": 7,
+                  "trackStarts": 1,
+                  "rotations": 0,
+                  "engineCreates": 1
+                }
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 3,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm",
+                  "study-workshop"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "returned",
+              "geometry": {
+                "viewport": [
+                  1024,
+                  360
+                ],
+                "doc": [
+                  1024,
+                  360
+                ],
+                "body": [
+                  1024,
+                  360
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1024,
+                  360
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "return state",
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "mapPose": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 356.03,
+                "y": 725.13,
+                "direction": "up"
+              },
+              "camera": {
+                "x": 0,
+                "y": 494.3607692307692,
+                "scale": 0.78,
+                "width": 1312.8205128205127,
+                "height": 461.53846153846155
+              },
+              "resources": {
+                "tiles": {
+                  "total": 10,
+                  "loaded": 10,
+                  "pending": 0,
+                  "decodedBytes": 10485760,
+                  "errors": []
+                },
+                "sprites": {
+                  "total": 16,
+                  "loaded": 16,
+                  "pending": 0,
+                  "decodedBytes": 1048576,
+                  "errors": [],
+                  "active": "male",
+                  "fallbacks": 0
+                },
+                "npcs": {
+                  "total": 2,
+                  "loaded": 2,
+                  "pending": 0,
+                  "decodedBytes": 131072,
+                  "errors": []
+                }
+              },
+              "frames": {
+                "samples": 488,
+                "p50": 16.700000000000728,
+                "p95": 66.69999999999982,
+                "long": 0.0778688524590164,
+                "travel": 0,
+                "distance": 0,
+                "elapsed": 0,
+                "fps": 35.883738159009816,
+                "tiles": 10
+              },
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            },
+            {
+              "label": "remounted",
+              "geometry": {
+                "viewport": [
+                  1024,
+                  360
+                ],
+                "doc": [
+                  1024,
+                  360
+                ],
+                "body": [
+                  1024,
+                  360
+                ],
+                "scroll": [
+                  0,
+                  0
+                ],
+                "frame": [
+                  0,
+                  0,
+                  1024,
+                  360
+                ],
+                "mapCanvases": 1,
+                "visible": [
+                  "city-canvas"
+                ]
+              }
+            },
+            {
+              "label": "session isolation",
+              "dbNames": [
+                "wandao.player.cdv.test.v1.session.5f625563-f70e-400a-8af5-1c2a1154a381"
+              ],
+              "audio": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 2,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm"
+                ],
+                "cacheBytes": 51671632,
+                "cacheEntries": 2,
+                "pendingDecodes": 0,
+                "lastError": null
+              }
+            }
+          ],
+          "success": true
+        }
+      ],
+      "baseline": [
+        {
+          "name": "short",
+          "geometry": {
+            "viewport": [
+              1024,
+              360
+            ],
+            "doc": [
+              1024,
+              985
+            ],
+            "body": [
+              1024,
+              985
+            ],
+            "scroll": [
+              0,
+              0
+            ],
+            "frame": null,
+            "mapCanvases": 1,
+            "visible": [
+              "city-canvas"
+            ]
+          },
+          "map": {
+            "samples": 34,
+            "p50": 33.30000000000109,
+            "p95": 150,
+            "long": 0.29411764705882354,
+            "travel": 0,
+            "distance": 0,
+            "elapsed": 0,
+            "fps": 21.936969923769016,
+            "tiles": 4
+          },
+          "pose": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          },
+          "resources": {
+            "tiles": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 4194304,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "deepTest": {
+    "browser": "151.0.7922.34",
+    "cases": [
+      {
+        "name": "desktop1280",
+        "w": 1280,
+        "h": 900,
+        "touch": false,
+        "errors": [],
+        "http": [],
+        "checks": [
+          {
+            "label": "map",
+            "geometry": {
+              "viewport": [
+                1280,
+                900
+              ],
+              "doc": [
+                1280,
+                900
+              ],
+              "body": [
+                1280,
+                900
+              ],
+              "scroll": [
+                0,
+                0
+              ],
+              "frame": [
+                0,
+                0,
+                1280,
+                900
+              ],
+              "mapCanvases": 1,
+              "visible": [
+                "city-canvas"
+              ]
+            }
+          },
+          {
+            "label": "map ready",
+            "elapsedMs": 7431,
+            "map": {
+              "samples": 63,
+              "p50": 33.29999999999927,
+              "p95": 133.40000000000055,
+              "long": 0.14285714285714285,
+              "travel": 0,
+              "distance": 0,
+              "elapsed": 0,
+              "fps": 19.79117483241116,
+              "tiles": 12
+            },
+            "state": {
+              "location": {
+                "mapId": "academy-01",
+                "sceneId": null,
+                "x": 992,
+                "y": 1916,
+                "direction": "up"
+              },
+              "quotas": {
+                "story": {
+                  "points": 100,
+                  "remainingMs": 600000
+                },
+                "study": {
+                  "points": 100,
+                  "remainingMs": 600000
+                }
+              },
+              "gold": 0,
+              "abilities": {
+                "推理": 40,
+                "感知": 40,
+                "操控": 40,
+                "構造": 40,
+                "轉化": 40,
+                "生命": 40,
+                "精神": 40,
+                "時序": 40,
+                "協調": 40,
+                "策略": 40
+              }
+            },
+            "resources": {
+              "tiles": {
+                "total": 12,
+                "loaded": 12,
+                "pending": 0,
+                "decodedBytes": 12582912,
+                "errors": []
+              },
+              "sprites": {
+                "total": 16,
+                "loaded": 16,
+                "pending": 0,
+                "decodedBytes": 1048576,
+                "errors": [],
+                "active": "male",
+                "fallbacks": 0
+              },
+              "npcs": {
+                "total": 2,
+                "loaded": 2,
+                "pending": 0,
+                "decodedBytes": 131072,
+                "errors": []
+              }
+            }
+          },
+          {
+            "label": "HUD hidden interaction opened panel",
+            "panel": "menu"
+          },
+          {
+            "label": "role",
+            "geometry": {
+              "viewport": [
+                1280,
+                900
+              ],
+              "doc": [
+                1280,
+                900
+              ],
+              "body": [
+                1280,
+                900
+              ],
+              "scroll": [
+                0,
+                0
+              ],
+              "frame": [
+                0,
+                0,
+                1280,
+                900
+              ],
+              "mapCanvases": 1,
+              "visible": [
+                "city-canvas"
+              ]
+            }
+          },
+          {
+            "label": "time continued under paused map",
+            "before": 1798806230645,
+            "after": 1798806235271
+          },
+          {
+            "label": "panel pause/resume",
+            "stopped": {
+              "x": 967.5467060953473,
+              "y": 1910.192244664066
+            },
+            "intent": null
+          },
+          {
+            "label": "scene",
+            "geometry": {
+              "viewport": [
+                1280,
+                900
+              ],
+              "doc": [
+                1280,
+                900
+              ],
+              "body": [
+                1280,
+                900
+              ],
+              "scroll": [
+                0,
+                0
+              ],
+              "frame": [
+                0,
+                0,
+                1280,
+                900
+              ],
+              "mapCanvases": 1,
+              "visible": [
+                "explore-scene-panorama"
+              ]
+            }
+          },
+          {
+            "label": "activity",
+            "geometry": {
+              "viewport": [
+                1280,
+                900
+              ],
+              "doc": [
+                1280,
+                900
+              ],
+              "body": [
+                1280,
+                900
+              ],
+              "scroll": [
+                0,
+                0
+              ],
+              "frame": [
+                0,
+                0,
+                1280,
+                900
+              ],
+              "mapCanvases": 1,
+              "visible": [
+                "study-stage"
+              ]
+            }
+          },
+          {
+            "label": "rotated activity",
+            "geometry": {
+              "viewport": [
+                900,
+                1280
+              ],
+              "doc": [
+                900,
+                1280
+              ],
+              "body": [
+                900,
+                1280
+              ],
+              "scroll": [
+                0,
+                0
+              ],
+              "frame": [
+                0,
+                0,
+                900,
+                1280
+              ],
+              "mapCanvases": 1,
+              "visible": [
+                "study-stage"
+              ]
+            }
+          },
+          {
+            "label": "fullscreen",
+            "entered": true
+          },
+          {
+            "label": "actual study settled",
+            "id": "6533326e-db99-4304-9661-bf9646ee84f6",
+            "reasoningBefore": 40,
+            "reasoningAfter": 49,
+            "studyQuota": 98,
+            "studyView": {
+              "academy": "01",
+              "gender": "male",
+              "loading": false,
+              "playing": false,
+              "elapsed": 10016.268000000004,
+              "sceneCount": 1,
+              "resources": 26,
+              "state": {
+                "quota": 98,
+                "nextAt": 1798806848543,
+                "values": {
+                  "推理": 49,
+                  "感知": 43,
+                  "操控": 40,
+                  "構造": 40,
+                  "轉化": 40,
+                  "生命": 40,
+                  "精神": 40,
+                  "時序": 43,
+                  "協調": 40,
+                  "策略": 40
+                },
+                "pending": null
+              },
+              "audio": {
+                "trackId": "bgm-contest-light-03",
+                "playing": true,
+                "paused": false,
+                "muted": true,
+                "musicVolume": 0.27,
+                "sfxVolume": 0.42,
+                "position": 0.0986848072562374,
+                "duration": 118.469002,
+                "unlocked": true,
+                "activeVoices": 0,
+                "musicSources": 0,
+                "speed": 1,
+                "loop": true,
+                "lastError": null,
+                "audioRuntime": {
+                  "state": "running",
+                  "contextCreates": 1,
+                  "unlockAttempts": 0,
+                  "activeOwners": 3,
+                  "owners": [
+                    "city-ambience",
+                    "city-bgm",
+                    "study-workshop"
+                  ],
+                  "cacheBytes": 41796040,
+                  "cacheEntries": 1,
+                  "pendingDecodes": 0,
+                  "lastError": null
+                },
+                "metrics": {
+                  "requested": 2,
+                  "played": 0,
+                  "merged": 0,
+                  "dropped": 2,
+                  "failed": 0,
+                  "peakVoices": 0,
+                  "ducks": 0,
+                  "passiveHealsSilent": 0,
+                  "zoneRefreshSilent": 0,
+                  "scheduledVoiceSeconds": 0,
+                  "scheduledGainSquaredSeconds": 0,
+                  "cacheBytes": 41796040,
+                  "errors": 0,
+                  "musicCache": 1,
+                  "sfxCache": 0,
+                  "routeCache": {
+                    "hits": 0,
+                    "misses": 0,
+                    "size": 0,
+                    "limit": 8192
+                  },
+                  "ducking": false
+                }
+              }
+            },
+            "retainedMapAudio": {
+              "selection": "auto",
+              "cityVisible": false,
+              "externalMusicActive": true,
+              "muted": true,
+              "mode": "ambient",
+              "paused": false,
+              "disposed": false,
+              "unlocked": true,
+              "contextState": "running",
+              "needsUnlock": false,
+              "error": "",
+              "ambient": false,
+              "track": {
+                "trackId": "bgm-contest-light-01",
+                "playing": false,
+                "paused": true,
+                "muted": false,
+                "musicVolume": 0,
+                "sfxVolume": 0,
+                "position": 24.912108843537414,
+                "duration": 80,
+                "unlocked": true,
+                "activeVoices": 0,
+                "musicSources": 0,
+                "speed": 1,
+                "loop": false,
+                "lastError": null,
+                "audioRuntime": {
+                  "state": "running",
+                  "contextCreates": 1,
+                  "unlockAttempts": 0,
+                  "activeOwners": 3,
+                  "owners": [
+                    "city-ambience",
+                    "city-bgm",
+                    "study-workshop"
+                  ],
+                  "cacheBytes": 41796040,
+                  "cacheEntries": 1,
+                  "pendingDecodes": 0,
+                  "lastError": null
+                },
+                "metrics": {
+                  "requested": 0,
+                  "played": 0,
+                  "merged": 0,
+                  "dropped": 0,
+                  "failed": 0,
+                  "peakVoices": 0,
+                  "ducks": 0,
+                  "passiveHealsSilent": 0,
+                  "zoneRefreshSilent": 0,
+                  "scheduledVoiceSeconds": 0,
+                  "scheduledGainSquaredSeconds": 0,
+                  "cacheBytes": 0,
+                  "errors": 0,
+                  "musicCache": 0,
+                  "sfxCache": 0,
+                  "routeCache": {
+                    "hits": 0,
+                    "misses": 0,
+                    "size": 0,
+                    "limit": 8192
+                  },
+                  "ducking": false
+                }
+              },
+              "metrics": {
+                "steps": 0,
+                "noiseStarts": 7,
+                "trackStarts": 1,
+                "rotations": 0,
+                "engineCreates": 1
+              }
+            },
+            "audio": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "study-workshop"
+              ],
+              "cacheBytes": 41796040,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            }
+          },
+          {
+            "label": "returned",
+            "geometry": {
+              "viewport": [
+                1280,
+                900
+              ],
+              "doc": [
+                1280,
+                900
+              ],
+              "body": [
+                1280,
+                900
+              ],
+              "scroll": [
+                0,
+                0
+              ],
+              "frame": [
+                0,
+                0,
+                1280,
+                900
+              ],
+              "mapCanvases": 1,
+              "visible": [
+                "city-canvas"
+              ]
+            }
+          },
+          {
+            "label": "return state",
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 356.03,
+              "y": 725.13,
+              "direction": "up"
+            },
+            "mapPose": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 356.03,
+              "y": 725.13,
+              "direction": "up"
+            },
+            "camera": {
+              "x": 0,
+              "y": 148.2069230769231,
+              "scale": 0.78,
+              "width": 1641.0256410256409,
+              "height": 1153.8461538461538
+            },
+            "resources": {
+              "tiles": {
+                "total": 12,
+                "loaded": 12,
+                "pending": 0,
+                "decodedBytes": 12582912,
+                "errors": []
+              },
+              "sprites": {
+                "total": 16,
+                "loaded": 16,
+                "pending": 0,
+                "decodedBytes": 1048576,
+                "errors": [],
+                "active": "male",
+                "fallbacks": 0
+              },
+              "npcs": {
+                "total": 2,
+                "loaded": 2,
+                "pending": 0,
+                "decodedBytes": 131072,
+                "errors": []
+              }
+            },
+            "frames": {
+              "samples": 455,
+              "p50": 33.29999999999927,
+              "p95": 83.29999999999927,
+              "long": 0.0967032967032967,
+              "travel": 0,
+              "distance": 0,
+              "elapsed": 0,
+              "fps": 25.951438185927152,
+              "tiles": 12
+            },
+            "audio": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 2,
+              "owners": [
+                "city-ambience",
+                "city-bgm"
+              ],
+              "cacheBytes": 41796040,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            }
+          },
+          {
+            "label": "cancelled delayed real activity mount",
+            "requests": 24,
+            "oldGeneration": 5,
+            "audio": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 2,
+              "owners": [
+                "city-ambience",
+                "city-bgm"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            }
+          },
+          {
+            "label": "remounted",
+            "geometry": {
+              "viewport": [
+                1280,
+                900
+              ],
+              "doc": [
+                1280,
+                900
+              ],
+              "body": [
+                1280,
+                900
+              ],
+              "scroll": [
+                0,
+                0
+              ],
+              "frame": [
+                0,
+                0,
+                1280,
+                900
+              ],
+              "mapCanvases": 1,
+              "visible": [
+                "city-canvas"
+              ]
+            }
+          },
+          {
+            "label": "session isolation",
+            "dbNames": [
+              "wandao.player.cdv.test.v1.session.1b1f94b1-3ba7-48bd-98b0-56fd10c2a8dc"
+            ],
+            "audio": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 2,
+              "owners": [
+                "city-ambience",
+                "city-bgm"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            }
+          }
+        ],
+        "success": true
+      }
+    ],
+    "baseline": [
+      {
+        "name": "desktop1280",
+        "geometry": {
+          "viewport": [
+            1280,
+            900
+          ],
+          "doc": [
+            1280,
+            1420
+          ],
+          "body": [
+            1280,
+            1420
+          ],
+          "scroll": [
+            0,
+            0
+          ],
+          "frame": null,
+          "mapCanvases": 1,
+          "visible": [
+            "city-canvas"
+          ]
+        },
+        "map": {
+          "samples": 56,
+          "p50": 16.700000000000728,
+          "p95": 166.69999999999982,
+          "long": 0.16071428571428573,
+          "travel": 0,
+          "distance": 0,
+          "elapsed": 0,
+          "fps": 21.677824939950494,
+          "tiles": 8
+        },
+        "pose": {
+          "mapId": "academy-01",
+          "sceneId": null,
+          "x": 992,
+          "y": 1916,
+          "direction": "up"
+        },
+        "resources": {
+          "tiles": {
+            "total": 8,
+            "loaded": 8,
+            "pending": 0,
+            "decodedBytes": 8388608,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 2,
+            "loaded": 2,
+            "pending": 0,
+            "decodedBytes": 131072,
+            "errors": []
+          }
+        }
+      }
+    ]
+  },
+  "matchedPerfRuns": [
+    {
+      "cases": [
+        {
+          "name": "desktop1280",
+          "mode": "legacy",
+          "bootMs": 3254,
+          "samples": 193,
+          "p50": 16.699999999999818,
+          "p95": 33.399999999999636,
+          "longFrames": 6,
+          "canvas": [
+            1040,
+            628
+          ],
+          "css": [
+            1040,
+            628
+          ],
+          "cameraScale": 0.78,
+          "mapResources": {
+            "tiles": {
+              "total": 8,
+              "loaded": 8,
+              "pending": 0,
+              "decodedBytes": 8388608,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          },
+          "requests": 220,
+          "transferBytes": 9994686
+        },
+        {
+          "name": "desktop1280",
+          "mode": "immersive",
+          "bootMs": 3692,
+          "samples": 165,
+          "p50": 16.699999999999818,
+          "p95": 49.899999999999636,
+          "longFrames": 6,
+          "canvas": [
+            1280,
+            900
+          ],
+          "css": [
+            1280,
+            900
+          ],
+          "cameraScale": 0.78,
+          "mapResources": {
+            "tiles": {
+              "total": 12,
+              "loaded": 12,
+              "pending": 0,
+              "decodedBytes": 12582912,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          },
+          "requests": 225,
+          "transferBytes": 10419062
+        },
+        {
+          "name": "portrait",
+          "mode": "legacy",
+          "bootMs": 2768,
+          "samples": 219,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "longFrames": 3,
+          "canvas": [
+            388,
+            513
+          ],
+          "css": [
+            388,
+            513
+          ],
+          "cameraScale": 0.78,
+          "mapResources": {
+            "tiles": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 4194304,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          },
+          "requests": 216,
+          "transferBytes": 9576508
+        },
+        {
+          "name": "portrait",
+          "mode": "immersive",
+          "bootMs": 2169,
+          "samples": 141,
+          "p50": 16.699999999999818,
+          "p95": 83.30000000000018,
+          "longFrames": 18,
+          "canvas": [
+            390,
+            844
+          ],
+          "css": [
+            390,
+            844
+          ],
+          "cameraScale": 0.78,
+          "mapResources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          },
+          "requests": 219,
+          "transferBytes": 9790826
+        }
+      ],
+      "contract": {
+        "stale": false,
+        "aborted": true,
+        "accepted": true,
+        "duplicateRejected": true,
+        "roots": 0,
+        "overflow": "",
+        "mapAudio": {
+          "muted": true,
+          "externalMusicActive": false
+        },
+        "confirmCancel": true,
+        "confirmAccept": true
+      },
+      "browser": "151.0.7922.34"
+    },
+    {
+      "cases": [
+        {
+          "name": "desktop1280",
+          "mode": "legacy",
+          "bootMs": 3381,
+          "samples": 206,
+          "p50": 16.699999999999818,
+          "p95": 33.399999999999636,
+          "longFrames": 2,
+          "canvas": [
+            1040,
+            628
+          ],
+          "css": [
+            1040,
+            628
+          ],
+          "cameraScale": 0.78,
+          "mapResources": {
+            "tiles": {
+              "total": 8,
+              "loaded": 8,
+              "pending": 0,
+              "decodedBytes": 8388608,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          },
+          "requests": 220,
+          "transferBytes": 9994686
+        },
+        {
+          "name": "desktop1280",
+          "mode": "immersive",
+          "bootMs": 2721,
+          "samples": 194,
+          "p50": 16.699999999999818,
+          "p95": 33.400000000000546,
+          "longFrames": 1,
+          "canvas": [
+            1280,
+            900
+          ],
+          "css": [
+            1280,
+            900
+          ],
+          "cameraScale": 0.78,
+          "mapResources": {
+            "tiles": {
+              "total": 12,
+              "loaded": 12,
+              "pending": 0,
+              "decodedBytes": 12582912,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          },
+          "requests": 225,
+          "transferBytes": 10419062
+        },
+        {
+          "name": "portrait",
+          "mode": "legacy",
+          "bootMs": 2675,
+          "samples": 220,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "longFrames": 2,
+          "canvas": [
+            388,
+            513
+          ],
+          "css": [
+            388,
+            513
+          ],
+          "cameraScale": 0.78,
+          "mapResources": {
+            "tiles": {
+              "total": 4,
+              "loaded": 4,
+              "pending": 0,
+              "decodedBytes": 4194304,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          },
+          "requests": 216,
+          "transferBytes": 9576508
+        },
+        {
+          "name": "portrait",
+          "mode": "immersive",
+          "bootMs": 1755,
+          "samples": 231,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999272,
+          "longFrames": 2,
+          "canvas": [
+            390,
+            844
+          ],
+          "css": [
+            390,
+            844
+          ],
+          "cameraScale": 0.78,
+          "mapResources": {
+            "tiles": {
+              "total": 6,
+              "loaded": 6,
+              "pending": 0,
+              "decodedBytes": 6291456,
+              "errors": []
+            },
+            "sprites": {
+              "total": 16,
+              "loaded": 16,
+              "pending": 0,
+              "decodedBytes": 1048576,
+              "errors": [],
+              "active": "male",
+              "fallbacks": 0
+            },
+            "npcs": {
+              "total": 2,
+              "loaded": 2,
+              "pending": 0,
+              "decodedBytes": 131072,
+              "errors": []
+            }
+          },
+          "requests": 219,
+          "transferBytes": 9790826
+        }
+      ],
+      "contract": {
+        "stale": false,
+        "aborted": true,
+        "accepted": true,
+        "duplicateRejected": true,
+        "roots": 0,
+        "overflow": "",
+        "mapAudio": {
+          "muted": true,
+          "externalMusicActive": false
+        },
+        "confirmCancel": true,
+        "confirmAccept": true
+      },
+      "browser": "151.0.7922.34"
+    }
+  ],
+  "formalRepository": {
+    "browser": "151.0.7922.34",
+    "formalInitialZero": true,
+    "invalidRankCommitRejected": true,
+    "invalidItemCommitRejectedBothScopes": true,
+    "foreignImportRejected": true,
+    "forgedImportRejected": 3,
+    "formalV1Migration": {
+      "oldBalance": 14,
+      "oldNumerator": 2800000,
+      "balance": 14.75,
+      "newNumerator": 400000,
+      "version": 2
+    },
+    "noChangedRevision": true
+  },
+  "targetedNode": {
+    "passed": 51,
+    "failed": 0,
+    "files": [
+      "tests/immersive/session.test.mjs",
+      "tests/main-city/movement.test.mjs",
+      "tests/exploration/activities.test.mjs",
+      "tests/player-state/kernel.test.mjs",
+      "tests/study/session.test.mjs",
+      "tests/study/audio-pool.test.mjs",
+      "src/audio/preferences.test.mjs",
+      "tests/progression/acquisition.test.mjs"
+    ]
+  }
+}

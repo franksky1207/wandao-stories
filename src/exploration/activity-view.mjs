@@ -20,7 +20,7 @@ import {mountLevel} from '../story/level-adapter.mjs';
 const mk=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const names={'task-quiz':'問答','task-challenge':'挑戰','task-narrative':'劇情',study:'學院研習',contest:'校內競賽','task-battle':'任務戰鬥','off-campus':'校外戰鬥'};
 const fmt=x=>Number.isFinite(x)?Number(x.toFixed(2)).toLocaleString('zh-TW'):'—';
-export async function mountActivityView({container,service,controller,onExit=()=>{},onChange=()=>{},repoBase,assetBase,activityType,context={}}){
+export async function mountActivityView({container,service,controller,onExit=()=>{},onChange=()=>{},repoBase,assetBase,activityType,context={},sharedControls=false}){
  const snap=()=>service.getSnapshot()?.state;
  const initial=controller.getView();
  const canonical=t=>({quiz:'task-quiz',challenge:'task-challenge',narrative:'task-narrative',offcampus:'off-campus',taskBattle:'task-battle'}[t]??t);
@@ -36,8 +36,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
  if(type==='study'){
   const saved=initial?.activity?.payload;
   const state=()=>{const s=snap(),a=s?.activity;const q=s?.quotas?.study,p=a?.type==='study'?a.payload:null;return {quota:q?.points??0,nextAt:q?.points<100?Date.now()+q.remainingMs:null,values:s?.abilities??{},pending:p?{id:a.id,academy:p.academyId,gender:p.gender,axes:p.axes,results:p.results}:null};};
-  child=await createStudyWorkshop({container,repoBase,assetBase,isCurrent:()=>!disposed,integration:{state,academy:saved?.academyId??ctx.academyId,gender:saved?.gender??ctx.gender,begin:s=>controller.start('study',{academyId:s.academy,gender:s.gender,count:s.count}),settle:id=>controller.finishLocked(id),exit}});
-  return {canLeave:()=>child.canLeave?.()!==false,getStats:()=>child.getStats(),dispose(){disposed=true;abort.abort();return child?.dispose();}};
+  child=await createStudyWorkshop({container,repoBase,assetBase,isCurrent:()=>!disposed,integration:{state,sharedControls,academy:saved?.academyId??ctx.academyId,gender:saved?.gender??ctx.gender,begin:s=>controller.start('study',{academyId:s.academy,gender:s.gender,count:s.count}),settle:id=>controller.finishLocked(id),exit}});
+  return {ready:child.ready,applyAudio:()=>child.applyAudio?.(),canLeave:()=>child.canLeave?.()!==false,getStats:()=>child.getStats(),dispose(){disposed=true;abort.abort();return child?.dispose();}};
  }
  const root=mk('section','exploration-activity');root.dataset.activity=type;
  const head=mk('header','exploration-activity-head');head.append(mk('div','exploration-activity-kicker','萬道學園・探索世界'),mk('h2','',names[type]??type),mk('p','exploration-activity-note','隔離試玩：以正式規格及代表性資料驗證活動，不發放正式遊戲成果。'));
@@ -291,5 +291,5 @@ export async function mountActivityView({container,service,controller,onExit=()=
  cleanup=async()=>{formalChallengeView?.dispose();const challengeRelease=formalChallengeAudio?.dispose();formalChallengeAudio=null;document.removeEventListener('visibilitychange',visibility);for(const finish of [...visibilityWaiters])finish(false);storyView?.dispose();contestScene?.dispose();battleBridge?.dispose();await Promise.allSettled([contestPrefsUnsub?.(),battleCleanup?.(),challengeRelease]);};
  if(type==='task-quiz')poll=setInterval(()=>{if(!disposed&&!busy&&seenActive)void renderQuiz(controller.getView()).catch(e=>announce(e.message));},150);
  if(initial?.activity){void run(()=>draw(initial));}else entry();
- return {canLeave:()=>!busy,getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose(){if(disposed)return;disposed=true;abort.abort();clearInterval(poll);cancelAnimationFrame(raf);const released=cleanup();root.remove();return released;}};
+ return {applyAudio(){const p=presentationPreferences().get();for(const a of [contestAudio,battleAudio]){a?.setMusicVolume(p.music/100);a?.setSfxVolume(p.sfx/100);a?.setMuted(p.muted)}},canLeave:()=>!busy,getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose(){if(disposed)return;disposed=true;abort.abort();clearInterval(poll);cancelAnimationFrame(raf);const released=cleanup();root.remove();return released;}};
 }

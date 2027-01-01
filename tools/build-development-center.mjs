@@ -29,7 +29,7 @@ async function copyTree(rel) {
 async function put(rel,value){const p=path.join(out,rel);await mkdir(path.dirname(p),{recursive:true});await writeFile(p,typeof value==='string'?value:JSON.stringify(value,null,2)+'\n')}
 // AV4 is fail-closed: publish only the actual browser entry's reachable code,
 // not every file that happens to have a browser-compatible extension.
-const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|academies|panorama|story|study|exploration|player-state|progression|tasks))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
+const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|academies|panorama|story|study|exploration|player-state|progression|tasks|immersive))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
 const codeFiles=new Set();
 let interactionReleaseSummary=null;
 function dependencySpecifiers(source,ext){

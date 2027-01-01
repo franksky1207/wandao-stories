@@ -41,7 +41,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  const current=inspection||exploration?null:read(STORAGE),legacy=inspection||exploration?null:read(LEGACY),saved=current||legacy||{};
  let config=normalizeConfig(current?.config||{gender:exploration?.gender??legacy?.config?.gender}), map=(workshopMaps.find(m=>m.id===(exploration?.location?.mapId??inspection?.mapId??current?.mapId))||workshopMaps[0]);
  let inspectionPoints=[],showInspectionPoints=true,selectedInspectionId=null;
- let externalSuspended=!!exploration?.suspended,externalMusic=false,worldNpcs=[],npcApproach=null,lastExplPose=null,explMoving=false;
+ let externalSuspended=!!exploration?.suspended,externalMusic=false,worldNpcs=[],npcApproach=null,pausedIntent=null,lastExplPose=null,explMoving=false;
  const positions={...(current?.positions||{})};if(current?.mapId&&current.position)positions[current.mapId]=current.position;
  // A replaced map may retain its ID but not coordinate meaning; reset only
  // stale academy positions, keeping the main city and other settings intact.
@@ -88,20 +88,28 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
   const next=workshopMaps.find(m=>m.id===location?.mapId);if(!next)return false;
   const changed=next!==map;const probe=changed?new Movement(next,{radius:8}):movement;
   if(!probe.isLegal(location.x,location.y))return false;
-  pressedEnd();movement.cancel();npcApproach=null;
+  pressedEnd();movement.cancel();npcApproach=null;pausedIntent=null;
   if(changed){map=next;config={...config,mapId:map.id};movement.setMap(map,location);tiles.clear();npcImages.clear();worldNpcs=[];ready=false;}
   else movement.restore(location);
   lastExplPose=JSON.stringify({mapId:map.id,...movement.snapshot()});
   travel=0;travelSeconds=0;centerCamera(true);render();updateUI();startLoop();return true;
  }
- function setSuspended(value,{music=false}={}){
+ function cancelNavigation(){pausedIntent=null;pressedEnd();movement.cancel();npcApproach=null;}
+ function setSuspended(value,{music=false,preserveIntent=false}={}){
   if(!exploration||disposed)return;
   value=!!value;music=!!music&&value;
+  if(value&&!externalSuspended){
+   save(true);const end=movement.path.at(-1);
+   pausedIntent=preserveIntent&&end?{mapId:map.id,npc:npcApproach?.id??null,door:movement.intent??null,point:{x:end.x,y:end.y}}:null;
+   pressedEnd();movement.cancel();npcApproach=null;
+  }else if(value&&!preserveIntent)pausedIntent=null;
   if(value===externalSuspended&&music===externalMusic)return;
-  if(value&&!externalSuspended){save(true);pressedEnd();movement.cancel();npcApproach=null;}
   externalSuspended=value;externalMusic=music;audio.setExternalMusicActive(music);audio.setCityVisible(!value);
   if(value){stopLoop();env.pause();}
-  else if(!hidden){env.resume();centerCamera(true);render();updateUI();startLoop();}
+  else if(!hidden){env.resume();centerCamera(true);render();updateUI();startLoop();
+   const intent=pausedIntent;pausedIntent=null;
+   if(intent?.mapId===map.id){if(intent.npc)goNpc(intent.npc);else if(intent.door)goDoor(intent.door);else goToExactPoint(movement,{...intent.point,mapId:map.id});}
+  }
  }
  function goNpc(id){
   if(!exploration||externalSuspended||hidden||disposed||!spriteReady)return false;
@@ -133,7 +141,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  function leaveFeature(){if(!feature)return;let dest=returnPos||{x:feature.x,y:feature.y,direction:movement.direction};movement.cancel();movement.restore(dest);feature=null;returnPos=null;returnCount++;ui.hideFeature();centerCamera(true);if(!hidden){env.resume();audio.resume()}audio.setCityVisible(true);save(true);updateUI();startLoop();}
  function goDoor(id){if(feature||externalSuspended||hidden||!spriteReady)return false;npcApproach=null;if(!doorAllowed(id)){ui.showHallClosed();return false;}const door=map.doors.find(d=>d.id===id);if(!door)return false;return movement.goDoor(id)}
  function reset(){if(exploration)return;if(feature)leaveFeature();pressedEnd();movement.cancel();movement.restore({x:map.start.x,y:map.start.y,direction:map.startDirection??'down'});travel=0;travelSeconds=0;centerCamera(true);save(true);updateUI();}
- const ui=createCityUI(container,{exploration:Boolean(exploration),onChange:set,onDoor:goDoor,onMap:id=>{if(externalSuspended||!spriteReady||!doorAllowed(id))return false;npcApproach=null;ui.setMapOpen?.(false);const d=map.doors.find(d=>d.id===id);return d?(map.kind==='academy'?movement.goDoor(id):movement.goTo(d.x,d.y)):false},onEnterNear:()=>{const door=movement.nearDoor();return door&&doorAllowed(door.id)?movement.enterNear():false},onReturn:leaveFeature,onMapSwitch:switchMap,onReset:reset,onImmersive:v=>set('immersive',v),bgmChoices:CITY_BGM_CHOICES,assetURL});
+ const ui=createCityUI(container,{exploration:Boolean(exploration),sharedControls:Boolean(exploration?.sharedControls),onChange:set,onDoor:goDoor,onMap:id=>{if(externalSuspended||!spriteReady||!doorAllowed(id))return false;npcApproach=null;ui.setMapOpen?.(false);const d=map.doors.find(d=>d.id===id);return d?(map.kind==='academy'?movement.goDoor(id):movement.goTo(d.x,d.y)):false},onEnterNear:()=>{const door=movement.nearDoor();return door&&doorAllowed(door.id)?movement.enterNear():false},onReturn:leaveFeature,onMapSwitch:switchMap,onReset:reset,onImmersive:v=>set('immersive',v),bgmChoices:CITY_BGM_CHOICES,assetURL});
  const canvas=ui.canvas,ctx=canvas.getContext('2d',{alpha:false});
  if(!ctx)throw new Error('此裝置無法建立Canvas 2D');
  canvas.classList.add('city-canvas');canvas.style.touchAction='none';canvas.tabIndex=0;
@@ -271,7 +279,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',savePage);function savePage(){save(true)}
  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
  resize();centerCamera(true);updateUI();if(externalSuspended){env.pause();audio.setCityVisible(false)}startLoop();void switchGender(config.gender);
- return {getStats:stats,...(visualPrototype?{goVisualPoint(point){if(disposed||!movement.isLegal(point.x,point.y))return false;const ok=movement.goTo(point.x,point.y),end=movement.path.at(-1)??movement.pos;if(!ok||Math.hypot(end.x-point.x,end.y-point.y)>1e-6){movement.cancel();return false;}return true;},redrawVisual:render}:{}),...(exploration?{applyLocation,setSuspended,goDoor,goNpc,goWorldPoint(point){if(disposed||externalSuspended||hidden||!spriteReady||point?.mapId!==map.id)return false;pressedEnd();movement.cancel();npcApproach=null;const ok=goToExactPoint(movement,point);if(ok)startLoop();return ok;},setWorldNpcs(npcs){worldNpcs=(npcs||[]).filter(n=>n.mapId===map.id);render()},getPose:()=>({mapId:map.id,...movement.snapshot()})}:{}),...(inspection?{
+ return {getStats:stats,...(visualPrototype?{goVisualPoint(point){if(disposed||!movement.isLegal(point.x,point.y))return false;const ok=movement.goTo(point.x,point.y),end=movement.path.at(-1)??movement.pos;if(!ok||Math.hypot(end.x-point.x,end.y-point.y)>1e-6){movement.cancel();return false;}return true;},redrawVisual:render}:{}),...(exploration?{applyLocation,setSuspended,cancelNavigation,getPausedNavigation:()=>pausedIntent?{...pausedIntent}:null,setAudioPrefs(value){prefs={...value};audio.setPrefs(prefs);updateUI()},mountMapPanel:ui.mountMapPanel,setMapPanelOpen:ui.setMapOpen,goDoor,goNpc,goWorldPoint(point){if(disposed||externalSuspended||hidden||!spriteReady||point?.mapId!==map.id)return false;pressedEnd();movement.cancel();npcApproach=null;const ok=goToExactPoint(movement,point);if(ok)startLoop();return ok;},setWorldNpcs(npcs){worldNpcs=(npcs||[]).filter(n=>n.mapId===map.id);render()},getPose:()=>({mapId:map.id,...movement.snapshot()})}:{}),...(inspection?{
   switchMap,
   setInspectionPoints(points,{show=true,selected=null}={}){
    inspectionPoints=points.filter(p=>p.mapId===map.id);showInspectionPoints=Boolean(show);selectedInspectionId=selected;render();

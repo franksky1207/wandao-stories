@@ -40,7 +40,7 @@ export function createCityUI(container,cb={}){
  container.replaceChildren();
  const shell=el('section','city-ui'), stage=el('div','city-stage'), canvas=el('canvas','city-canvas');
  canvas.tabIndex=0;canvas.setAttribute('aria-label',cb.exploration?'探索地圖，輕點尋路、按住滑動移動、選擇NPC或入口':'主城可行走畫面，輕點尋路、按住滑動移動');
- let state={},mapOpen=false,currentFeature=null,selectedGroupItem=null,disposed=false,reader=null;
+ let state={},mapOpen=false,externalMapClose=null,currentFeature=null,selectedGroupItem=null,disposed=false,reader=null;
  if(cb.exploration)shell.classList.add('city-exploration-host');
  const ch=(key,value)=>cb.onChange?.(key,value);
  const doorAllowed=id=>Boolean(state.map?.doors.some(d=>d.id===id));
@@ -110,8 +110,9 @@ export function createCityUI(container,cb={}){
  featureBack.append(backHallBtn,returnBtn);featureHeader.append(featureTitle,featureBack);
  right.append(featureDesc,genderSwitch,tabs,detail);layout.append(scenePane,right);
  featureCard.append(featureHeader,layout,el('small','city-note','正式場景 ・ 隔離功能測試；不扣資源、不建立正式進度，第5階段正式接線'));feature.append(featureCard);
- stage.append(canvas,hud,actions,stats,quick,guidance,mapPanel,feature);shell.append(picker,stage,controls);container.append(shell);
- function setMapOpen(value){mapOpen=Boolean(value);mapPanel.hidden=!mapOpen;mapBtn.setAttribute('aria-expanded',String(mapOpen));if(mapOpen){if(state.map){const url=state.mapImageURL??(cb.assetURL?cb.assetURL(state.map.background):state.map.background);if(url)mapImage.src=url;}quick.hidden=true;stats.hidden=true; mapPanel.querySelector('button')?.focus()}else mapBtn.focus()}
+ stage.append(canvas,hud,actions,stats,quick,guidance,mapPanel,feature);shell.append(picker,stage,...(cb.sharedControls?[]:[controls]));container.append(shell);
+ function setMapOpen(value){const wasOpen=mapOpen;mapOpen=Boolean(value);mapPanel.hidden=!mapOpen;mapBtn.setAttribute('aria-expanded',String(mapOpen));if(mapOpen){if(state.map){const url=state.mapImageURL??(cb.assetURL?cb.assetURL(state.map.background):state.map.background);if(url)mapImage.src=url;}quick.hidden=true;stats.hidden=true; mapPanel.querySelector('button')?.focus()}else if(externalMapClose){if(wasOpen)externalMapClose()}else mapBtn.focus()}
+ function mountMapPanel(host,close){externalMapClose=close;host.prepend(mapPanel);return mapPanel}
  const resolveAsset=p=>cb.assetURL?cb.assetURL(p):'../../'+p;
  const appearance=createAppearanceStore({assetURL:resolveAsset}),images=createDisplayImageCache({assetURL:resolveAsset,limit:6});
  const browsePrefs=new Map();
@@ -307,5 +308,5 @@ export function createCityUI(container,cb={}){
   if(previousGender&&previousGender!==c.gender&&['shop','residence'].includes(currentFeature))renderPage(selectedGroupItem);
  }
  const keydown=e=>{if(e.key==='Escape'){if(mapOpen)setMapOpen(false);else if(!quick.hidden)quick.hidden=true;else if(!stats.hidden)stats.hidden=true;else if(currentFeature){if(selectedGroupItem!==null)renderPage(null);else cb.onReturn?.()}}};shell.addEventListener('keydown',keydown);
- return {canvas,shell,stage,update,showFeature,hideFeature,setMapOpen,openReviewPage,showHallClosed,getAppearanceStats(){return {...appearance.stats(),gender:gender(),images:images.stats(),hall:currentFeature,page:selectedGroupItem===null?'hall':selectedGroupItem,panorama:homeSphere?.status()??null}},dispose(){disposed=true;reader?.dispose();reader=null;releaseHomeSphere();appearanceGeneration++;sceneGeneration++;appearance.dispose();images.dispose();shell.removeEventListener('keydown',keydown);shell.remove()}};
+ return {canvas,shell,stage,update,showFeature,hideFeature,setMapOpen,mountMapPanel,openReviewPage,showHallClosed,getAppearanceStats(){return {...appearance.stats(),gender:gender(),images:images.stats(),hall:currentFeature,page:selectedGroupItem===null?'hall':selectedGroupItem,panorama:homeSphere?.status()??null}},dispose(){disposed=true;reader?.dispose();reader=null;releaseHomeSphere();appearanceGeneration++;sceneGeneration++;appearance.dispose();images.dispose();shell.removeEventListener('keydown',keydown);mapPanel.remove();shell.remove()}};
 }

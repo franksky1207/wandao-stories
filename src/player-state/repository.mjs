@@ -5,6 +5,9 @@ export const FORMAL_NAMESPACE='wandao.player.formal.v1';
 export const AB01_NAMESPACE='wandao.player.ab01b.test.v1';
 export const AB02_NAMESPACE='wandao.player.ab02.test.v1';
 export const CDV_NAMESPACE='wandao.player.cdv.test.v1';
+// P1/P4 isolated session names use exactly the same CDV validation and
+// activity authority as the original persistent CDV fixture. Never formal.
+export const isCDVNamespace=namespace=>namespace===CDV_NAMESPACE||typeof namespace==='string'&&namespace.startsWith(CDV_NAMESPACE+'.session.')&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(namespace.slice(CDV_NAMESPACE.length+9));
 export const EXPORT_FORMAT='wandao-player-state';
 const STORE='snapshot',KEY='single';
 const sorted=x=>Array.isArray(x)?x.map(sorted):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])):x;
@@ -61,14 +64,14 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  const scope=namespace===FORMAL_NAMESPACE?'formal':'isolated-test';
  // Load the authoritative catalogue only when opening a progression save;
  // legacy workshop routes do not need the battle catalogue on boot.
- const progressionValidator=[FORMAL_NAMESPACE,CDV_NAMESPACE].includes(namespace)?(await import('../progression/acquisition.mjs')).validateProgressionState:null;
+ const progressionValidator=(namespace===FORMAL_NAMESPACE||isCDVNamespace(namespace))?(await import('../progression/acquisition.mjs')).validateProgressionState:null;
  const identity=s=>{
   if(namespace===AB02_NAMESPACE)invariant(s.settings.explorationFixture==='ab02-v1'&&!s.settings.progressionFixture,'not an AB-02 exploration save');
-  if(namespace===CDV_NAMESPACE){invariant(s.settings.progressionFixture==='cdv-v1'&&!s.settings.explorationFixture,'not a CDV progression save');progressionValidator(s);}
+  if(isCDVNamespace(namespace)){invariant(s.settings.progressionFixture==='cdv-v1'&&!s.settings.explorationFixture,'not a CDV progression save');progressionValidator(s);}
   if(namespace===FORMAL_NAMESPACE){invariant(!s.settings.explorationFixture&&!s.settings.progressionFixture,'isolated fixture cannot enter formal save');progressionValidator(s);}
   return s;
  };
- const defaultInitial=(now=Date.now(),location)=>namespace===FORMAL_NAMESPACE?createProgressionInitialState(now,location):namespace===CDV_NAMESPACE?createCDVInitialState(now,location?{location}:{}):freshPlayerState(now,location);
+ const defaultInitial=(now=Date.now(),location)=>namespace===FORMAL_NAMESPACE?createProgressionInitialState(now,location):isCDVNamespace(namespace)?createCDVInitialState(now,location?{location}:{}):freshPlayerState(now,location);
  const initial=()=>{const state=copy(initialState??defaultInitial());if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return identity(state);};
  invariant(indexedDB&&typeof indexedDB.open==='function','IndexedDB unavailable');
  const db=await new Promise((resolve,reject)=>{
