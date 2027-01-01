@@ -29,7 +29,7 @@ async function copyTree(rel) {
 async function put(rel,value){const p=path.join(out,rel);await mkdir(path.dirname(p),{recursive:true});await writeFile(p,typeof value==='string'?value:JSON.stringify(value,null,2)+'\n')}
 // AV4 is fail-closed: publish only the actual browser entry's reachable code,
 // not every file that happens to have a browser-compatible extension.
-const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|academies|panorama|story|study))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
+const allowedCode=/^(?:web\/development-center|src\/(?:battle|audio|shared|game|contest|interaction|main-city|academies|panorama|story|study|exploration|player-state))\/(?!.*(?:^|\/)(?:tests?|evidence|private|raw|originals|node_modules)(?:\/|$))[A-Za-z0-9_./-]+\.(?:mjs|js|css|html|svg|woff2)$/;
 const codeFiles=new Set();
 let interactionReleaseSummary=null;
 function dependencySpecifiers(source,ext){
@@ -426,8 +426,8 @@ if(codeFiles.has('web/development-center/panorama-workshop.mjs')){
  await put('assets/main-city/index.json',citySource);
  panoramaReleaseSummary={halls:hallRows.length,hallBytes,total:candidates.length+residenceCount+hallRows.length,mathScenes:3,academies:groups.size,scenes:candidates.length,bytes,residences:residenceCount,residenceBytes,cameraYaw:[-90,90],cameraPitch:[0,60],assetCoverage:{yaw:[-180,180],pitch:[-90,90]},scope:'學院120、住宅41、主城七館環景衍生；原圖完整保留；衍生和原圖皆按需以實際 main SHA 載入'};
 }
-// AB-01: only the observable fixed semantic point tool is public. The local
-// B foundation harness and unconnected state authority are intentionally excluded.
+// AB-01/02: the fixed semantic point tool and integrated user-playable explorer are public.
+// Only reachable actual runtime code is copied; the B engineering harness remains excluded.
 // Explicitly whitelist only the 40 fixed public point registries.
 let ab01=null;
 if(codeFiles.has('web/development-center/ab01-a.mjs')){
@@ -447,8 +447,12 @@ if(codeFiles.has('web/development-center/ab01-a.mjs')){
  }
  ab01={academies,total,npc,scope:'固定語意定位點；玩家時間／存檔／交易底座保留本機工程驗證，未接正式玩家活動'};
 }
+const ab02=codeFiles.has('src/exploration/workshop.mjs')?{maps:41,academyScenes:120,scope:'單一探索世界試玩；正式共用保存與時間／活動底座、隔離代表性內容；不建立正式玩家進度'}:null;
+if(ab02){
+ for(const rel of codeFiles)if(/(?:^|\/)(?:tests?|evidence|private|raw)(?:\/|$)/.test(rel)||/ab01-b\.mjs|foundation\.mjs/.test(rel))throw Error('Engineering harness leaked '+rel);
+}
 const storyReleaseSummary=codeFiles.has('src/story/workshop.mjs')?{scope:'第10批共用故事與三類關卡隔離試玩；非正式故事或存檔',testStories:3,testLevels:10,reviewFixtureSlots:40,catalogueScenes:120,catalogueNPCs:80}:null;
-const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(academyMapReleaseSummary?{academyMaps:academyMapReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{}),...(storyReleaseSummary?{story:storyReleaseSummary}:{}),...(ab01?{ab01}:{})};
+const info={name:'萬道學園｜開發測試中心',sourceRepo:'franksky1207/wandao-stories',sourceCommit:commit,stage,publicBase:'/wandao-stories/test/',assetBase:base,generatedAt:new Date(execFileSync('git',['show','-s','--format=%cI',commit],{cwd:ROOT,encoding:'utf8'}).trim()).toISOString(),scope:'僅開發測試中心，非正式玩家版',...(formalReleaseSummary?{formalBattle:formalReleaseSummary}: {}),...(contestReleaseSummary?{contest:contestReleaseSummary}:{}),...(interactionReleaseSummary?{interaction:interactionReleaseSummary}:{}),...(cityReleaseSummary?{city:cityReleaseSummary}:{}),...(academyMapReleaseSummary?{academyMaps:academyMapReleaseSummary}:{}),...(panoramaReleaseSummary?{panorama:panoramaReleaseSummary}:{}),...(storyReleaseSummary?{story:storyReleaseSummary}:{}),...(ab01?{ab01}:{}),...(ab02?{ab02}:{})};
 await put('web/development-center/release-info.json',info);await put('release-info.json',info);
 await put('index.html','<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>location.replace(new URL("web/development-center/"+location.search+location.hash,location.href).href)</script><noscript><meta http-equiv="refresh" content="0; url=web/development-center/"></noscript><title>萬道學園｜開發測試中心</title><body style="background:#131820;color:#eae9dc;font-family:system-ui;padding:2rem"><h1>萬道學園｜開發測試中心</h1><p><a style="color:#88dce0" href="web/development-center/">進入開發測試中心</a></p></body></html>');
 const records=[];async function walk(rel=''){for(const e of await readdir(path.join(out,rel),{withFileTypes:true})){const r=path.posix.join(rel,e.name);if(e.isDirectory())await walk(r);else {const b=await readFile(path.join(out,r));records.push({path:r,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')})}}}

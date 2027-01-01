@@ -1,0 +1,376 @@
+// Single integrated AB-02 exploration presentation. The player-state service
+// and approved world navigation remain the only mutation authorities.
+import {createCityWorkshop} from '../main-city/prototype.mjs';
+import {createSphereCanvasView} from '../panorama/sphere-view.mjs';
+import {openPlayerRepository,AB02_NAMESPACE} from '../player-state/repository.mjs';
+import {createPlayerService} from '../player-state/service.mjs';
+import {createWorldNavigation,getWorldMap,assertWorldLocation} from './world.mjs';
+import {createExplorationActivities,createExplorationInitialState,validateExplorationSave} from './activities.mjs';
+import {mountActivityView} from './activity-view.mjs';
+
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const button=(text,fn,cls='explore-btn')=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b};
+const baseURL=b=>new URL(String(b??new URL('../../',import.meta.url)).replace(/\/?$/,'/'));
+const plainName=name=>String(name??'').replace(/^\d{2}\s+/,'');
+const activityNames={study:'研習',contest:'校內競賽','off-campus':'校外戰鬥','task-quiz':'問答','task-challenge':'挑戰','task-narrative':'劇情','task-battle':'任務戰鬥'};
+const errorText=e=>String(e?.message??e);
+const localizedError=e=>{
+ const t=errorText(e);
+ if(/non-owning|stale|another writer|no write|revision conflict/i.test(t))return '這個分頁已不是有效遊戲分頁。請接管進度後再繼續。';
+ if(/illegal|invalid world|unknown world|not at valid|out of reach|already in scene/i.test(t))return '目前不在合法入口或位置，請先返回或走到目的地。';
+ if(/blocked-by-sleep|sleep notice|must be resolved/i.test(t))return '請先完成休眠確認或仍在進行的活動。';
+ return t;
+};
+const activityViewType=type=>type;
+
+/** Render one existing scene; release panorama texture and pending images
+ * when leaving. Index lookup uses the unchanged art catalogue, never fixtures. */
+function createSceneSurface({host,descriptor,repoBase,assetBase,indexes,signal,onError}){
+ const wrap=el('div','explore-scene-visual'),stage=el('div','explore-scene-stage'),image=el('img','explore-scene-image'),canvas=el('canvas','explore-scene-panorama');
+ const toolbar=el('div','explore-scene-tools'),status=el('p','explore-muted','載入場景…');status.setAttribute('role','status');
+ image.alt=descriptor.label;image.draggable=false;canvas.hidden=true;canvas.tabIndex=0;canvas.setAttribute('aria-label',descriptor.label+'環景，拖曳或方向鍵觀賞');
+ stage.append(image,canvas);wrap.append(stage,toolbar,status);host.append(wrap);
+ const resolve=p=>new URL(p,/^assets\/(?:main-city|academies)\//.test(p)?repoBase:assetBase).href;
+ let disposed=false,view=null,loaded=new Set(),mode='sphere',requested=false;
+ function release(img){img.onload=img.onerror=null;img.removeAttribute('src');loaded.delete(img)}
+ function load(path){
+  return new Promise((ok,fail)=>{
+   if(disposed)return fail(Error('已離開場景'));
+   const i=new Image();i.crossOrigin='anonymous';i.decoding='async';loaded.add(i);
+   i.onload=()=>{if(disposed){release(i);return}i.onload=i.onerror=null;ok(i)};
+   i.onerror=()=>{release(i);fail(Error('場景圖像載入失敗'))};i.src=resolve(path);
+  });
+ }
+ const toggle=button('原圖',()=>{
+  if(!view)return;
+  mode=mode==='sphere'?'original':'sphere';syncTools();
+  if(mode==='sphere')void view.show();else{view.hide();for(const i of [...loaded])release(i);status.textContent='正式原始場景';}
+ });
+ const reset=button('視角回正',()=>view?.reset());
+ toolbar.append(toggle,reset);toggle.disabled=reset.disabled=true;
+ function syncTools(){toggle.disabled=!view;toggle.textContent=mode==='sphere'?'原圖':'環景';toggle.setAttribute('aria-pressed',String(mode==='sphere'));reset.disabled=!view||mode!=='sphere';}
+ image.onload=()=>{if(!disposed&&!requested)status.textContent='正式原始場景'};
+ image.onerror=()=>{if(!disposed)status.textContent='原圖載入失敗，請重新進入'};
+ image.src=resolve(descriptor.scenePath);
+ async function prepare(){
+  try{
+   const key=descriptor.kind==='academy-scene'?'academy':descriptor.doorId==='residence'?'residence':'hall';
+   if(!indexes.has(key)){
+    const rel=key==='academy'?'assets/backgrounds/scene-index.json':key==='residence'?'assets/residences/residence-index.json':'assets/main-city/index.json';
+    // Backgrounds projection is included in the public build; the residence
+    // catalogue remains pinned to the formal asset source.
+    const source=key==='residence'?assetBase:repoBase;
+    indexes.set(key,fetch(new URL(rel,source),{signal}).then(r=>{if(!r.ok)throw Error('場景索引 '+r.status);return r.json()}).then(j=>j.scenes??j.residences??j.rows).catch(e=>{indexes.delete(key);throw e}));
+   }
+   const entries=await indexes.get(key);if(disposed)return;
+   const row=entries.find(r=>r.path===descriptor.scenePath);
+   if(!row?.panorama){status.textContent='正式原圖（此處未配置環景）';return;}
+   if(row.panorama.path!==descriptor.panoramaPath)throw Error('環景索引與正式場景不一致');
+   view=createSphereCanvasView({canvas,raw:{id:descriptor.id,...row.panorama},load,onChange:s=>{
+    if(!disposed&&s.visible&&s.renderedPose)status.textContent='環視 '+Math.round(s.renderedPose.yaw)+'° ／ 仰角 '+Math.round(s.renderedPose.pitch)+'°';
+   },onError:e=>{if(disposed)return;mode='original';syncTools();status.textContent='環景暫時無法載入，已保留原圖。';onError?.(e)}});
+   requested=true;syncTools();status.textContent='載入環景…';await view.show();
+  }catch(e){if(!disposed){status.textContent='環景暫時無法載入，已保留原圖。';onError?.(e)}}
+ }
+ void prepare();
+ return {getStats:()=>({id:descriptor.id,mode,panorama:view?.status()??null,images:loaded.size+(image.src?1:0)}),dispose(){if(disposed)return;disposed=true;view?.dispose();view=null;image.onload=image.onerror=null;image.removeAttribute('src');for(const i of [...loaded])release(i);wrap.remove()}};
+}
+
+export async function createExplorationWorkshop({container,repoBase,assetBase,releaseInfo,isCurrent=()=>true,onError=()=>{}}={}){
+ if(!container)throw Error('缺少探索世界容器');
+ repoBase=baseURL(repoBase);assetBase=baseURL(assetBase??repoBase);
+ let owner=crypto.randomUUID();
+ try{const key="wandao.exploration.owner.v1";owner=sessionStorage.getItem(key)||owner;sessionStorage.setItem(key,owner)}catch{}
+ const abort=new AbortController(),indexes=new Map();
+ let repo=null,service=null,nav=null,controller=null,snapshot=null,mapEngine=null,sceneSurface=null,activityView=null;
+ let disposed=false,initialized=false,pending=false,screen='',activityRequest=null,activityMounting=false,dialogueOpen=false,saveOpen=false,renderScheduled=false,npcGeneration=0,npcKey='',npcs=[],lastMapPose=null,recoveryError=null;
+ const root=el('section','explore-world'),intro=el('header','explore-head'),headTitle=el('div','explore-title');
+ headTitle.append(el('p','explore-kicker','AB-02 探索世界'),el('h2','','自由探索'),el('p','explore-muted','此處使用隔離試玩進度；少量NPC與代表性任務僅供操作驗收；初始十種研習能力各40點是隔離測試樣本。'));
+ const counters=el('div','explore-counters');counters.setAttribute('aria-live','polite');
+ const saveBtn=button('存檔',()=>toggleSave(true));intro.append(headTitle,counters,saveBtn);
+ const message=el('p','explore-message','正在讀取試玩存檔…');message.setAttribute('role','status');
+ const transfer=el('div','explore-transfer'),transferLabel=el('label','explore-control','探索地點'),selector=el('select');
+ selector.setAttribute('aria-label','探索地點');selector.dataset.explorationMap='select';transferLabel.append(selector);
+ const travelBtn=button('前往學院／主城',()=>void requestTravel(selector.value));travelBtn.dataset.explorationTravel='true';
+ transfer.append(transferLabel,travelBtn);
+ const mapShell=el('div','explore-map-shell'),mapHost=el('div','explore-map-host'),mapRail=el('aside','explore-map-rail');
+ const entranceHeading=el('h3','','場景入口'),entranceList=el('div','explore-route-list'),npcHeading=el('h3','','附近人物'),npcList=el('div','explore-route-list');
+ entranceList.dataset.explorationEntrances='';npcList.dataset.explorationNpcs='';
+ mapRail.append(entranceHeading,entranceList,npcHeading,npcList);mapShell.append(mapHost,mapRail);
+ const sceneHost=el('section','explore-scene'),activityHost=el('section','explore-activity'),noticeHost=el('section','explore-notice'),dialogueHost=el('section','explore-dialogue'),saveHost=el('section','explore-save');
+ dialogueHost.setAttribute('role','dialog');dialogueHost.setAttribute('aria-label','人物互動');saveHost.setAttribute('role','dialog');saveHost.setAttribute('aria-label','試玩存檔');
+ for(const n of [transfer,mapShell,sceneHost,activityHost,noticeHost,dialogueHost,saveHost])n.hidden=true;
+ root.append(intro,message,transfer,mapShell,sceneHost,activityHost,noticeHost,dialogueHost,saveHost);container.replaceChildren(root);
+
+ function announce(text){if(!disposed)message.textContent=text??''}
+ function fail(e){if(disposed)return;announce(localizedError(e));onError(e)}
+ const state=()=>snapshot?.state;
+ function writable(){return Boolean(service&&snapshot?.owner===owner&&(typeof service.isWritable!=='function'||service.isWritable()))}
+ function currentLocation(){return state()?.location}
+ function mapId(){return currentLocation()?.mapId??'radial'}
+ function canInteract(){return initialized&&!disposed&&!pending&&writable()&&!state()?.time?.sleepNotice&&!state()?.activity;}
+ function screenShow(type){
+  screen=type;mapShell.hidden=type!=='map';transfer.hidden=type!=='map';sceneHost.hidden=type!=='scene';activityHost.hidden=type!=='activity';noticeHost.hidden=type!=='notice';
+  root.dataset.explorationScreen=type;
+  if(type!=='map'){dialogueHost.hidden=true;dialogueOpen=false;}
+  if(type==='activity'||type==='notice'){saveHost.hidden=true;saveOpen=false;}
+  refreshHeader();
+ }
+ function refreshHeader(){
+  const s=state();if(!s)return;
+  counters.replaceChildren();
+  const status=(label,value,hint)=>{const v=el('span','explore-counter');v.append(el('small','',label),el('strong','',value));if(hint)v.append(el('small','explore-quota-hint',hint));counters.append(v)};
+  const recovery=q=>q.points===100?'已滿':('約 '+Math.ceil(q.remainingMs/60000)+' 分後 +1');
+  status('故事額度',s.quotas.story.points+'／100',recovery(s.quotas.story));status('研習額度',s.quotas.study.points+'／100',recovery(s.quotas.study));status('今日校外新關',s.battle.successesToday+'／10');status('競賽可參加',13-s.contest.used.length+'／13');
+  const l=s.location;root.dataset.explorationLocation=l.mapId;root.dataset.explorationScene=l.sceneId??'';
+  selector.disabled=!canInteract()||screen!=='map'||dialogueOpen||saveOpen;
+  travelBtn.disabled=selector.disabled||selector.value===l.mapId;
+  saveBtn.disabled=pending||!writable()||Boolean(s.activity||s.time.sleepNotice)||screen==='activity'||dialogueOpen;
+  if((!writable()||s.activity||s.time.sleepNotice)&&saveOpen)toggleSave(false);
+ }
+ selector.addEventListener('change',refreshHeader);
+ function scheduleRender(force=false){
+  if(disposed||!initialized||pending)return;
+  if(force)lastMapPose=null;
+  if(renderScheduled)return;renderScheduled=true;
+  queueMicrotask(()=>{renderScheduled=false;if(!disposed&&!pending)try{renderState()}catch(e){fail(e)}});
+ }
+ function onChange(next){snapshot=next;refreshHeader();scheduleRender()}
+ function setMapSuspended(suspended,{music=false}={}){mapEngine?.setSuspended(suspended,{music})}
+ async function run(job,{success,returnFocus=false}={}){
+  if(disposed||pending)return null;
+  pending=true;refreshHeader();setMapSuspended(true,{music:screen==='activity'});
+  let result=null;
+  try{
+   result=await job();
+   if(result?.result?.result?.status==='blocked-by-sleep')announce('請先完成休眠確認。');
+   else if(success)announce(success);
+  }catch(e){fail(e)}
+  finally{
+   pending=false;refreshHeader();
+   if(!disposed){
+    if(screen==='map'&&!dialogueOpen&&!saveOpen&&writable()&&!state()?.activity&&!state()?.time?.sleepNotice)setMapSuspended(false);
+    scheduleRender();
+    if(returnFocus)transferLabel.querySelector('select')?.focus();
+   }
+  }
+  return result;
+ }
+ function onPose(pose){
+  if(!nav||screen!=='map'||dialogueOpen||saveOpen||pending||!canInteract())return;
+  try{nav.savePose(pose)}catch(e){fail(e)}
+ }
+ function ensureMap(location){
+  const key=location.mapId;
+  if(!mapEngine){
+   selector.value=key;
+   mapEngine=createCityWorkshop({container:mapHost,repoBase,assetBase,releaseInfo,exploration:{location,gender:state()?.settings?.exploreGender,
+    suspended:!writable(),onPose,onTravel:id=>void requestTravel(id),onDoor:(door,pose)=>void requestDoor(door,pose),onNpc:(npc,pose)=>void requestNpc(npc,pose)
+   }});
+   lastMapPose=key;
+  }else if(lastMapPose!==key){
+   selector.value=key;
+   if(!mapEngine.applyLocation(location))throw Error('正式探索位置無法還原');
+   lastMapPose=key;
+  }
+  renderEntrances(key);void refreshNpcList(location);
+  setMapSuspended(!writable()||dialogueOpen||saveOpen||pending);
+ }
+ let entrancesFor='';
+ function renderEntrances(key){
+  if(entrancesFor===key)return;entrancesFor=key;entranceList.replaceChildren();
+  for(const door of getWorldMap(key).doors){
+   const b=button(door.label,()=>{if(!canInteract()||saveOpen||dialogueOpen)return;if(!mapEngine.goDoor(door.id))announce('尚無法前往，請稍候地圖載入或重新選擇。');else announce('自動步行前往 '+door.label+'。')});
+   b.dataset.explorationEntrance=door.id;entranceList.append(b);
+  }
+ }
+ async function refreshNpcList(location){
+  const signature=location.mapId+'|'+JSON.stringify(state()?.tasks??{});
+  if(signature===npcKey)return;npcKey=signature;
+  const token=++npcGeneration;npcList.replaceChildren(el('span','explore-muted','載入人物…'));
+  try{
+   const data=await nav.getNpcs(location);
+   if(disposed||token!==npcGeneration||screen!=='map'||mapId()!==location.mapId){if(token===npcGeneration)npcKey='';return;}
+   npcs=data;mapEngine?.setWorldNpcs(data.map(n=>({...n,hasTasks:n.marker==='available'})));npcList.replaceChildren();
+   if(!data.length){npcList.append(el('p','explore-muted',location.mapId==='radial'?'萬道廣場未配置測試NPC；仍可探索八館。':'本院尚未配置代表性NPC；仍可完整探索三個場景。'));return;}
+   for(const npc of data){
+    const text=npc.name+(npc.marker==='available'?' ・可互動任務':' ・對話');
+    const b=button(text,()=>{if(!canInteract()||dialogueOpen||saveOpen)return;if(!mapEngine.goNpc(npc.id))announce('無法前往此人物旁，請稍候地圖載入或手動靠近。');else announce('正在前往 '+npc.name+'。')});
+    b.dataset.explorationNpc=npc.id;npcList.append(b);
+   }
+  }catch(e){if(!disposed&&token===npcGeneration){npcKey='';npcList.replaceChildren(el('p','explore-muted','人物資料暫未載入。'));fail(e)}}
+ }
+ async function requestTravel(id){
+  if(!canInteract()||dialogueOpen||saveOpen||!id||id===mapId()||currentLocation()?.sceneId)return;
+  await run(async()=>{const out=await nav.travel(id);lastMapPose=null;npcKey='';return out},{success:'已抵達 '+plainName(getWorldMap(id).label)+' 的正式入口。'});
+ }
+ async function requestDoor(door,pose){
+  if(!canInteract()||dialogueOpen||saveOpen)return;
+  if(getWorldMap(mapId()).kind==='academy'&&door.kind==='exit'){
+   transferLabel.scrollIntoView({block:'nearest'});selector.focus();announce('已抵達學院對外入口，選擇下一個探索地點。');return;
+  }
+  await run(()=>nav.enterScene(door.id,pose),{success:'已進入 '+door.label+'。'});
+ }
+ async function requestNpc(npc,pose){
+  if(!canInteract()||dialogueOpen||saveOpen)return;
+  await run(async()=>{
+   const result=await nav.interactNpc(npc.id,pose);if(!result)return;
+   if(result.mode==='direct'&&result.actions?.length===1){
+    const a=result.actions[0];activityRequest={type:a.type,context:activityContext(a,result.dialogue,npc)};return;
+   }
+   openDialogue(result);
+  },{success:''});
+ }
+ function openDialogue(result){
+  dialogueOpen=true;dialogueHost.hidden=false;dialogueHost.replaceChildren();
+  const h=el('div','explore-dialogue-top');h.append(el('h3','',result.npc.name),button('返回探索',()=>closeDialogue()));dialogueHost.append(h,el('p','explore-story',result.dialogue||'你好，今天也請自由探索學院。'));
+  for(const a of result.actions??[]){
+   const b=button(a.label,()=>{closeDialogue(false);void launchActivity(a.type,activityContext(a,result.dialogue,result.npc));},'explore-btn explore-primary');
+   b.dataset.explorationAction=a.pointId;dialogueHost.append(b);
+  }
+  setMapSuspended(true);refreshHeader();dialogueHost.querySelector('button')?.focus({preventScroll:true});
+ }
+ function closeDialogue(resume=true){
+  dialogueOpen=false;dialogueHost.hidden=true;dialogueHost.replaceChildren();if(resume)setMapSuspended(!writable());refreshHeader();
+ }
+ function activityContext(extra={},dialogue='',npc=null){
+  const academyId=mapId().startsWith('academy-')?mapId().slice(-2):'01';
+  return {academyId,gender:mapEngine?.getStats()?.config?.gender??'male',...extra,dialogue,npcName:npc?.name??null};
+ }
+ function dismissScene(){
+  sceneSurface?.dispose();sceneSurface=null;sceneHost.replaceChildren();sceneHost.hidden=true;sceneHost.removeAttribute('data-exploration-scene-view');
+ }
+ let displayedScene='';
+ function renderScene(location){
+  const s=nav.getScene(location);if(!s)throw Error('已保存場景不存在');
+  if(screen==='scene'&&displayedScene===s.id&&sceneSurface)return;
+  screenShow('scene');setMapSuspended(true);npcKey='';displayedScene=s.id;dismissScene();sceneHost.hidden=false;sceneHost.dataset.explorationSceneView=s.id;
+  const head=el('header','explore-scene-head'),title=el('div');title.append(el('p','explore-kicker',s.kind==='academy-scene'?plainName(getWorldMap(s.mapId).label):'萬道廣場'),el('h3','',s.label));
+  const ret=button('返回原探索位置',()=>void run(async()=>{const out=await nav.exitScene();lastMapPose=null;return out},{success:'已回到進入場景前的位置及方向。'}));
+  ret.dataset.explorationReturn='true';head.append(title,ret);sceneHost.append(head);
+  sceneSurface=createSceneSurface({host:sceneHost,descriptor:s,repoBase,assetBase,indexes,signal:abort.signal,onError:()=>{}});
+  const actions=el('div','explore-scene-actions');sceneHost.append(actions);
+  const offer=(type,label,ctx={})=>{const b=button(label,()=>void launchActivity(type,activityContext(ctx)),'explore-btn explore-primary');b.dataset.explorationAction=type;actions.append(b)};
+  if(s.isStudyBackground){actions.append(el('p','explore-muted','本院正式研習場景。研習使用獨立試玩額度及保存成果。'));offer('study','開始研習');}
+  else if(s.kind==='hall'){
+   if(s.doorId==='contest'){actions.append(el('p','explore-muted','競賽代表性流程，13種競賽之正式數學規格已承接。'));offer('contest','參加校內競賽');}
+   else if(s.doorId==='battle'){actions.append(el('p','explore-muted','校外戰鬥以固定1倍速進行。正式全校養成仍未接入。'));offer('off-campus','挑戰校外戰鬥');}
+   else if(s.doorId==='activity'){actions.append(el('p','explore-muted','研習、競賽、校外戰鬥與任務分別使用各自的額度。前往對應院所或館舍開始活動。'));}
+   else actions.append(el('p','explore-muted','此館已接入正式場景及返回流程；收藏、製作、交易及完整養成功能不在本批施工範圍。'));
+  }else actions.append(el('p','explore-muted','在此可自由環視代表場景，離開時保留進入前的位置及方向。'));
+ }
+ async function destroyActivity(){
+  const v=activityView;activityView=null;activityMounting=false;
+  if(v)await v.dispose?.();activityHost.replaceChildren();activityHost.hidden=true;
+ }
+ let activityEpoch=0,activityLoadError=false;
+ function openActivity(type,context){
+  if(activityView||activityMounting)return;
+  screenShow('activity');setMapSuspended(true,{music:true});dismissScene();activityMounting=true;const epoch=++activityEpoch;
+  activityHost.replaceChildren(el('p','explore-muted','載入 '+(activityNames[type]??'代表性活動')+'…'));
+  void Promise.resolve(mountActivityView({container:activityHost,service,controller,repoBase,assetBase,releaseInfo,activityType:activityViewType(type),context,
+   onChange:refreshHeader,onExit:async()=>{
+    if(disposed||epoch!==activityEpoch)return;
+    if(state()?.activity){announce('活動尚未結束，請依該活動規則完成或返回。');return;}
+    ++activityEpoch;activityRequest=null;await destroyActivity();lastMapPose=null;screen='';scheduleRender(true);
+   }
+  })).then(view=>{
+   if(disposed||epoch!==activityEpoch){void view?.dispose?.();return}
+   activityView=view;activityMounting=false;refreshHeader();
+  }).catch(e=>{
+   if(disposed||epoch!==activityEpoch)return;
+   activityMounting=false;activityRequest=null;fail(e);
+   // Locked study/contest may not be silently cancelled when the asset fails.
+   if(state()?.activity){activityLoadError=true;screenShow('notice');noticeHost.replaceChildren(el('h3','','活動載入失敗'),el('p','',localizedError(e)),button('再次載入原活動',()=>{activityLoadError=false;screen='';scheduleRender();}));}
+   else{screen='';scheduleRender(true)}
+  });
+ }
+ async function launchActivity(type,context){
+  if(!canInteract()||saveOpen||activityRequest||activityView||activityMounting)return;
+  if(dialogueOpen)closeDialogue(false);
+  activityRequest={type,context};announce('');scheduleRender();
+ }
+ function showNotice(kind,text,actions=[]){
+  if(activityView||activityMounting){activityEpoch++;void destroyActivity();}
+  displayedScene='';dismissScene();setMapSuspended(true,{music:true});screenShow('notice');noticeHost.replaceChildren(el('h3','',kind),el('p','explore-story',text),...actions);
+ }
+ function renderState(){
+  if(!state()||disposed)return;
+  const l=currentLocation();assertWorldLocation(l);
+  if(!writable()){
+   activityRequest=null;
+   if(screen!=='notice'||noticeHost.dataset.kind!=='readonly'){
+    noticeHost.dataset.kind='readonly';
+    showNotice('這個分頁目前為唯讀','另一個分頁持有遊戲進度。接管後，舊分頁不能再寫入這份存檔。',[button('接管遊戲進度',()=>void run(()=>service.takeover(),{success:'已接管試玩進度。'}),'explore-btn explore-primary')]);
+   }
+   return;
+  }
+  if(state()?.time?.sleepNotice){
+   if(screen!=='notice'||noticeHost.dataset.kind!=='sleep'){
+    noticeHost.dataset.kind='sleep';
+    showNotice('學園休眠通知','離開達到休眠門檻，這段離線時間未結算任何額度、資源或每日重置。原有進度及活動結果仍保留。',[button('繼續冒險',()=>void run(()=>service.acknowledgeSleep(),{success:'已解除休眠，可繼續冒險。'}),'explore-btn explore-primary')]);
+   }
+   return;
+  }
+  if(activityView||activityMounting||activityLoadError)return;
+  if(state()?.activity||activityRequest){
+   const req=activityRequest??{type:state().activity.type,context:activityContext({...state().activity.payload})};
+   openActivity(req.type,req.context);return;
+  }
+  if(l.sceneId){renderScene(l);refreshHeader();return;}
+  if(screen!=='map'){
+   displayedScene='';dismissScene();lastMapPose=null;npcKey='';screenShow('map');
+  }
+  ensureMap(l);refreshHeader();
+ }
+ function toggleSave(value){
+  if(value&&(!canInteract()||screen==='activity'||screen==='notice'||dialogueOpen))return;
+  if(value&&screen==='map'&&mapEngine){try{nav.savePose(mapEngine.getPose())}catch(e){fail(e);return;}}
+  saveOpen=Boolean(value);saveHost.hidden=!saveOpen;
+  if(!saveOpen){saveHost.replaceChildren();if(screen==='map')setMapSuspended(!writable());refreshHeader();return;}
+  setMapSuspended(true);saveHost.replaceChildren();
+  const head=el('div','explore-dialogue-top');head.append(el('h3','','試玩存檔'),button('關閉存檔',()=>toggleSave(false)));saveHost.append(head,el('p','explore-muted','此為探索世界隔離試玩存檔，不會覆蓋正式玩家存檔。系統自動保存位置、方向、場景及活動進度。'));
+  saveHost.append(button('匯出存檔',()=>void run(async()=>{
+   const serialized=await service.exportSave();const blob=new Blob([typeof serialized==='string'?serialized:JSON.stringify(serialized,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');
+   a.href=url;a.download='萬道學園-探索試玩存檔.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  },{success:'已匯出本機試玩存檔。'})));
+  const label=el('label','explore-control','選擇要匯入的存檔'),file=el('input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','選擇存檔檔案');label.append(file);
+  const importer=button('匯入存檔（覆蓋試玩進度）',()=>void run(async()=>{
+   const selected=file.files?.[0];if(!selected)throw Error('請先選擇存檔檔案。');
+   const text=await selected.text();await service.importSave(text);toggleSave(false);lastMapPose=null;npcKey='';
+  },{success:'已還原試玩存檔。'}));saveHost.append(label,importer);
+  const reset=button('重新開始',()=>{reset.textContent='確認重新開始（清除試玩進度）';reset.classList.add('explore-danger');reset.onclick=null;reset.replaceWith(button('確認重新開始（清除試玩進度）',()=>void run(async()=>{await service.resetSave();toggleSave(false);lastMapPose=null;npcKey=''}, {success:'已建立新的隔離試玩進度。'}),'explore-btn explore-danger'))});
+  saveHost.append(reset);refreshHeader();
+ }
+ // Create an explicitly isolated fixture state through the same repository
+ // and service used by future gameplay; no production save is opened.
+ try{
+  repo=await openPlayerRepository({namespace:AB02_NAMESPACE,initialState:createExplorationInitialState(Date.now())});
+  service=createPlayerService({repo,owner,onChange,onError:e=>{if(!disposed)fail(e)},validateSave:s=>validateExplorationSave(s,assertWorldLocation),resetState:createExplorationInitialState});
+  nav=createWorldNavigation(service,{fixtureNpcs:true,repoBase,signal:abort.signal});
+  controller=createExplorationActivities({service});
+  for(const d of nav.travelDestinations()){const o=el("option","",d.label);o.value=d.mapId;selector.append(o)}
+  try{await service.open()}catch(e){
+   recoveryError=e;try{const st=await repo.status();if(!st.currentOK){
+    showNotice('試玩存檔需要復原','本機存檔完整性檢查未通過。請復原有效備份或匯入舊有試玩存檔，系統不會自動清除進度。',[]);
+    noticeHost.dataset.kind='recovery';
+    if(st.backupOK&&typeof service.recoverBackup==='function')noticeHost.append(button('復原本機備份',()=>void run(async()=>{await service.recoverBackup();recoveryError=null;snapshot=service.getSnapshot();initialized=true;screen='';},{success:'已復原有效備份。'}),'explore-btn explore-primary'));
+    if(typeof service.restoreExternal==='function'){
+     const input=el('input');input.type='file';input.accept='.json,application/json';input.setAttribute('aria-label','選擇復原存檔');noticeHost.append(input,button('匯入有效外部備份',()=>void run(async()=>{if(!input.files?.[0])throw Error('請選擇備份');await service.restoreExternal(await input.files[0].text());recoveryError=null;snapshot=service.getSnapshot();initialized=true;screen='';},{success:'已復原外部備份。'})));
+    }
+    announce('請選擇可用的存檔復原方式。');
+   }else throw e;}catch(err){throw err;}
+  }
+  if(!isCurrent()){disposed=true;abort.abort();await service.dispose();root.remove();return {canLeave:()=>true,dispose(){},getStats:()=>({ready:false})};}
+  if(!recoveryError){
+   snapshot=service.getSnapshot();initialized=true;
+   announce('可從任何學院地圖免費前往其他學院或主城。');renderState();
+  }
+ }catch(e){recoveryError=e;fail(e);showNotice('無法開啟探索試玩','目前無法讀取本機隔離存檔。請重新載入後重試，不會自動清除既有進度。',[]);}
+ return {
+  canLeave(){return !pending&&!activityMounting&&!state()?.activity&&!state()?.time?.sleepNotice},
+  onLeaveBlocked(){announce('請依當前活動規則完成、關閉或確認後才能離開探索。')},
+  getStats(){return {ready:initialized&&!recoveryError&&(screen!=='map'||Boolean(mapEngine?.getStats()?.ready)),screen,location:state()?.location??null,writer:writable(),activity:state()?.activity?.type??null,scene:sceneSurface?.getStats()??null,activityView:activityView?.getStats?.()??null,map:mapEngine?.getStats()??null,npcCount:npcs.length,saveIsolated:true,pending}},
+  async dispose(){if(disposed)return;activityEpoch++;if(mapEngine&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;abort.abort();npcGeneration++;dismissScene();await destroyActivity();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}root.remove()}
+ };
+}

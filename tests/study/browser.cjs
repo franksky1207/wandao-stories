@@ -13,7 +13,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  // Core retained routes and retired story route.
  await page.evaluate(()=>location.hash='#interaction');await page.waitForSelector('.iw-title');assert.match(await page.locator('.iw-title').innerText(),/任務玩法工作室/);
  await page.evaluate(()=>location.hash='#city');await page.waitForSelector('.city-ui');await page.waitForFunction(()=>window.WandaoDevelopmentCenter?.getCity()?.ready);assert.equal(await page.locator('a[href="#story"]').count(),0);
- assert.equal(await page.locator('nav.module-nav a').count(),10); // 9 primary + home.
+ assert.equal(await page.locator('nav.module-nav a').count(),12); // 11 primary + home, including AB-01 and AB-02.
  assert.deepEqual(errors,[]);
  await browser.close();console.log(JSON.stringify({ok:true,scenes:80,restoredBatch:2,continuousBatch:10,quota:87,errors}));
 })().catch(e=>{console.error(e);process.exit(1)});

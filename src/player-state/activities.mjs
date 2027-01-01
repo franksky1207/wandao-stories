@@ -39,6 +39,7 @@ export function beginActivity(s,{id:activityId,type,payload={},returnPoint=s.loc
 export function interruptActivity(s,activityId,{reloading=false}={}){
  invariant(!s.time.sleepNotice||reloading,'sleep notice not acknowledged');
  invariant(s.activity&&s.activity.id===activityId,'wrong active activity');const a=s.activity;
+ invariant(a.type!=='off-campus'||reloading,'off-campus battle cannot be interrupted voluntarily');
  if(LOCKED_TYPES.includes(a.type))return {status:'recover-locked',activity:copy(a)};
  // All incomplete quiz/challenge/narrative/battle points restart; no quota cost. A quiz adapter must draw a new bank attempt.
  s.location=copy(a.returnPoint);s.activity=null;return {status:'discarded',redraw:a.type==='task-quiz'};
@@ -57,6 +58,7 @@ export function finishActivity(s,activityId,outcome={}){
   const r=p.result;
   invariant(typeof r.qualified==='boolean'&&plain(r.rewards??{}),'invalid contest locked result');
   if(r.qualified){invariant(Number.isFinite(r.calibratedQ)&&r.calibratedQ>=24,'invalid calibration');s.contest.q[p.contestId]=Math.max(s.contest.q[p.contestId],r.calibratedQ+Math.max(0,s.contest.q[p.contestId]-p.qAtStart));}
+  if(integer(r.place,2,5)){const t=s.contest.trophies[p.contestId]??{counts:[0,0,0,0],last:null};t.counts[r.place-2]++;t.last={place:r.place,day:a.startDay};s.contest.trophies[p.contestId]=t;}
   for(const [k,v] of Object.entries(r.rewards??{})){invariant(Object.hasOwn(s.resources,k)&&integer(v),'invalid locked reward');s.resources[k]+=v;}
  }else if(a.type==='off-campus'){
   invariant(typeof outcome.success==='boolean','missing authoritative result');

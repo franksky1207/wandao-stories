@@ -2,6 +2,7 @@ import {assertOperation} from '../shared/ab-contract.mjs';
 import {copy, freshPlayerState, id, integer, invariant, migrateState, plain, validateJson, validateState, sameKeys, SCHEMA_VERSION} from './model.mjs';
 export const FORMAL_NAMESPACE='wandao.player.formal.v1';
 export const AB01_NAMESPACE='wandao.player.ab01b.test.v1';
+export const AB02_NAMESPACE='wandao.player.ab02.test.v1';
 export const EXPORT_FORMAT='wandao-player-state';
 const STORE='snapshot',KEY='single';
 const sorted=x=>Array.isArray(x)?x.map(sorted):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])):x;
@@ -56,6 +57,8 @@ export function commitRecord(r,request,mutator){
 export async function openPlayerRepository({namespace,indexedDB=globalThis.indexedDB,initialState}={}){
  invariant(id(namespace)&&(namespace===FORMAL_NAMESPACE||(namespace.startsWith('wandao.player.')&&namespace.includes('.test.'))),'explicit formal or isolated test DB namespace required');
  const scope=namespace===FORMAL_NAMESPACE?'formal':'isolated-test';
+ const identity=s=>{if(namespace===AB02_NAMESPACE)invariant(s.settings.explorationFixture==='ab02-v1','not an AB-02 exploration save');return s;};
+ const initial=()=>{const state=copy(initialState??freshPlayerState());if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return state;};
  invariant(indexedDB&&typeof indexedDB.open==='function','IndexedDB unavailable');
  const db=await new Promise((resolve,reject)=>{
   let blocked=false;const req=indexedDB.open(namespace,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE);};
@@ -89,7 +92,7 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
    }
    return {write:false,result:true};
   }
-  const next=makeRecord(initialState??freshPlayerState());return {write:true,record:next,result:true};
+  const next=makeRecord(initial());return {write:true,record:next,result:true};
  });
  }catch(e){db.close();throw e;}
  const read=()=>atomic('readonly',r=>({result:snapshot(r)}));
@@ -116,8 +119,8 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
   const updated={...updateRecord(r,next.state,next.receipts),fence:r.fence+1};
   return {write:true,record:updated,result:snapshot(updated)};
  });
- const importSave=(request,serialized)=>{const next=parseExport(serialized,{expectedScope:scope});return replace(request,next);};
- const reset=(request,now,location,{testInitialState}={})=>{invariant(!testInitialState||namespace.includes('.test.'),'custom reset state forbidden');return replace(request,{state:testInitialState?validateState(copy(testInitialState)):freshPlayerState(now,location),receipts:{}});};
+ const importSave=(request,serialized)=>{const next=parseExport(serialized,{expectedScope:scope});identity(next.state);return replace(request,next);};
+ const reset=(request,now,location,{testInitialState}={})=>{invariant(!testInitialState||namespace.includes('.test.'),'custom reset state forbidden');const state=testInitialState?validateState(copy(testInitialState)):freshPlayerState(now,location);if(namespace===AB02_NAMESPACE)state.settings.explorationFixture='ab02-v1';return replace(request,{state,receipts:{}});};
  const recoverBackup=({owner,fence,revision})=>atomic('readwrite',r=>{
   assertWriter(r,{owner,fence,revision});invariant(r.backup!==null,'no backup available');
   const backup=openSeal(r.backup,{migrate:true});
@@ -137,7 +140,7 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
  // User-confirmed external recovery when the current save is corrupt, even if no internal backup survives.
  // Validate the export before opening a write transaction; never auto-reset or silently destroy a readable save.
  const restoreExternal=(owner,serialized)=>{
-  invariant(id(owner),'invalid recovery owner');const next=parseExport(serialized,{expectedScope:scope});
+  invariant(id(owner),'invalid recovery owner');const next=parseExport(serialized,{expectedScope:scope});identity(next.state);
   return atomic('readwrite',r=>{
    let valid=true;try{snapshot(r)}catch{valid=false}
    invariant(!valid,'current valid; use ordinary import');
@@ -146,7 +149,33 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
    return {write:true,record:updated,result:snapshot(updated)};
   });
  };
- const repo={read,claim,release,commit,exportSave,importSave,reset,recoverBackup,status,claimRecovery,restoreExternal,close(){closed=true;db.close();}};
+ const repo={namespace,scope,read,claim,release,commit,exportSave,importSave,reset,recoverBackup,status,claimRecovery,restoreExternal,close(){closed=true;db.close();}};
  if(namespace.includes('.test.'))repo.setFaultHook=fn=>{invariant(fn===null||typeof fn==='function','invalid fault hook');faultHook=fn;};
  return repo;
+}
+
+/** Observe a pre-existing save without creating a player state or claiming a writer. */
+export async function peekPlayerRepository(namespace,indexedDB=globalThis.indexedDB){
+ if(!indexedDB?.open)return null;
+ return new Promise((resolve,reject)=>{
+  let missing=false,req=indexedDB.open(namespace);
+  req.onupgradeneeded=()=>{missing=true;req.transaction.abort();};
+  req.onerror=()=>missing?resolve(null):reject(req.error??new Error('save inspection failed'));
+  req.onblocked=()=>reject(new Error('save inspection blocked'));
+  req.onsuccess=()=>{
+   const db=req.result;
+   try{
+    if(!db.objectStoreNames.contains(STORE)){db.close();resolve(null);return;}
+    const tx=db.transaction(STORE,'readonly'),get=tx.objectStore(STORE).get(KEY);
+    get.onsuccess=()=>{try{resolve(get.result?snapshot(get.result):null);}catch(error){reject(error);}};
+    get.onerror=()=>reject(get.error);
+    tx.oncomplete=tx.onabort=()=>db.close();
+   }catch(error){db.close();reject(error);}
+  };
+ });
+}
+
+export async function needsExplorationRecovery(indexedDB=globalThis.indexedDB){
+ try{const snapshot=await peekPlayerRepository(AB02_NAMESPACE,indexedDB);return !!(snapshot?.state.activity||snapshot?.state.time.sleepNotice);}
+ catch(error){return !['SecurityError','InvalidStateError','NotSupportedError'].includes(error?.name);}
 }

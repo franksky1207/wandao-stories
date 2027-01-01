@@ -23,9 +23,9 @@ const profiles=[['desktop',1280,900],['portrait',390,844],['landscape',844,390]]
   assert.equal((await page.evaluate(()=>window.WandaoDevelopmentCenter.getExtensionStats().pointInspection)).show,false);
   await page.getByLabel('顯示定位點',{exact:true}).check();
   // B is intentionally retired from the public site, even for an old saved hash.
-  const publicRoutes=['home','effects','audio','battle','art','contest','interaction','panorama','study','city','locations'];
+  const publicRoutes=['home','effects','audio','battle','art','contest','interaction','panorama','study','city','exploration','locations'];
   assert.deepEqual(await page.locator('.module-nav [data-nav]').evaluateAll(nodes=>nodes.map(x=>x.dataset.nav)),publicRoutes);
-  assert.equal(await page.locator('.home-grid .module-card').count(),10);
+  assert.equal(await page.locator('.home-grid .module-card').count(),11);
   assert.equal(await page.locator('[href="#foundation"], #foundation-view, [data-ab01b]').count(),0);
   await page.evaluate(()=>{location.hash='foundation'});
   await page.waitForFunction(()=>window.WandaoDevelopmentCenter?.getView()==='home');
