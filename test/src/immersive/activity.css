@@ -51,3 +51,251 @@
 .s12-result-award{padding:10px 12px;border:1px solid #b69d6c66;border-radius:8px;display:grid;gap:6px;background:#183744}
 .s12-result-award p{margin:0}
 @media(max-width:560px){.s12-contest-groups{grid-template-columns:1fr;gap:8px}.s12-contest-list{grid-template-columns:repeat(2,minmax(0,1fr))}.s12-contest-group h3{margin:4px 0}.s12-contest-detail{padding:8px 0}}
+
+/* P5 visual audit: focus a text-based Q activity on its actual question,
+   not on a full-height empty document. The action row stays outside the
+   internally scrollable question card and near the content. */
+.immersive-frame .exploration-activity[data-activity="task-quiz"][data-phase="active"]{
+ width:min(100%,880px);height:100%;align-content:safe center;
+ grid-template-rows:auto minmax(0,max-content) auto auto;
+ padding:12px 18px;gap:10px;
+}
+.immersive-frame .exploration-activity[data-activity="task-quiz"][data-phase="active"] .exploration-activity-main{
+ background:#17313f;border:1px solid #b69d6c66;border-radius:12px;
+ padding:clamp(10px,2vw,22px);gap:clamp(7px,1.25vh,14px);
+}
+.immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-prompt{
+ font-size:clamp(18px,2.15vw,24px);color:#fff4d5;font-weight:650;line-height:1.45;
+}
+.immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-options button{
+ min-height:58px;font-size:clamp(16px,1.5vw,19px);padding:10px 16px;text-align:left;
+}
+.immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-options .correct{
+ background:#1f6247;color:#fff;border-color:#83c7a6;opacity:1
+}
+.immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-options .wrong{
+ background:#842f35;color:#fff;border-color:#e49b9a;opacity:1
+}
+.immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-review{
+ font-size:clamp(14px,1.5vw,17px);margin:0;padding:10px 12px;
+}
+.immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-activity-actions button{
+ min-width:min(100%,112px);
+}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame .exploration-activity[data-activity="task-quiz"][data-phase="active"]{padding:8px;gap:8px}
+ .immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-options{grid-template-columns:1fr;gap:6px}
+ .immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-options button{min-height:48px;padding:7px 12px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame .exploration-activity[data-activity="task-quiz"][data-phase="active"]{width:min(100%,930px);padding:4px 10px;gap:4px;align-content:start}
+ .immersive-frame .exploration-activity[data-activity="task-quiz"][data-phase="active"] .exploration-activity-main{padding:8px 10px;gap:5px}
+ .immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-prompt{font-size:16px;line-height:1.3}
+ .immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-options button{min-height:36px;padding:5px 10px;font-size:14px}
+ .immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-review{font-size:13px;padding:5px 8px}
+}
+
+/* Real challenge modules retain their own board geometry and controls. A
+   side rule rail on landscape/desktop prevents long rules from pushing a
+   board entirely below the fold. Short portrait views keep a clear,
+   scrollable rule section and a separate scrollable play area. */
+.immersive-frame .exploration-activity[data-activity="task-challenge"][data-phase="active"]{
+ width:min(100%,1360px);padding:8px 12px;
+}
+.immersive-frame .exploration-activity[data-activity="task-challenge"][data-phase="active"] .exploration-activity-main:has(.exploration-formal-challenge){overflow:hidden}
+.immersive-frame .exploration-formal-challenge{
+ height:100%;min-height:0;overflow:hidden;
+}
+.immersive-frame .exploration-formal-challenge .iw-game-frame{
+ height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;
+}
+.immersive-frame .exploration-formal-challenge .iw-play-area{
+ min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;overflow:hidden;
+}
+.immersive-frame .exploration-formal-challenge .iw-player-guide{
+ min-height:0;max-height:30dvh;overflow:auto;overscroll-behavior:contain;align-content:start;margin:0;
+}
+.immersive-frame .exploration-formal-challenge .iw-game-mount{
+ height:100%;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 5px;
+}
+.immersive-frame .exploration-formal-challenge .ig-grid .ig-board{max-width:min(100%,calc(100dvh - 260px),550px)}
+@media(min-width:761px){
+ .immersive-frame .exploration-formal-challenge .iw-play-area{
+  grid-template-columns:minmax(190px,clamp(235px,24%,320px)) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);align-items:start;
+ }
+ .immersive-frame .exploration-formal-challenge .iw-player-guide{max-height:100%;align-self:start}
+ .immersive-frame .exploration-formal-challenge .ig-grid .ig-board{max-width:min(100%,calc(100dvh - 250px),550px)}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame .exploration-activity[data-activity="task-challenge"][data-phase="active"]{padding:5px 4px;gap:5px}
+ .immersive-frame .exploration-formal-challenge .iw-play-area{gap:5px}
+ .immersive-frame .exploration-formal-challenge .iw-player-guide{max-height:25dvh}
+ .immersive-frame .exploration-formal-challenge .ig-grid .ig-board{max-width:100%}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame .exploration-activity[data-activity="task-challenge"][data-phase="active"]{padding:3px 7px;gap:3px}
+ .immersive-frame .exploration-formal-challenge .iw-play-area{
+  grid-template-columns:minmax(150px,22%) minmax(0,1fr);gap:6px;grid-template-rows:minmax(0,1fr)
+ }
+ .immersive-frame .exploration-formal-challenge .iw-player-guide{max-height:100%;padding:6px;gap:4px;align-self:start}
+ .immersive-frame .exploration-formal-challenge .iw-game-mount .ig-grid{padding:6px 8px}
+ .immersive-frame .exploration-formal-challenge .ig-grid .ig-board{max-width:min(100%,clamp(182px,calc(100dvh - 165px),350px))}
+ .immersive-frame .exploration-formal-challenge .ig-grid .ig-stats{margin:4px 0}
+ .immersive-frame .exploration-formal-challenge .ig-grid h3{font-size:1rem;margin:2px 0}
+ .immersive-frame .exploration-formal-challenge .ig-grid .ig-cell,.immersive-frame .exploration-formal-challenge .ig-grid .ig-mini{min-height:0}
+ .immersive-frame .exploration-formal-challenge .ig-realtime .igr-field{width:min(100%,calc((100dvh - 150px)*1.23))}
+ .immersive-frame .exploration-formal-challenge .ig-flow-board{width:min(100%,calc((100dvh - 155px)*1.7588));height:auto;max-height:none;justify-self:center}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame .exploration-activity[data-activity="task-quiz"][data-phase="active"] .exploration-activity-main{
+  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto;align-content:start;align-items:start;gap:4px 12px;
+ }
+ .immersive-frame .exploration-activity[data-activity="task-quiz"][data-phase="active"] .exploration-activity-main>:not(.exploration-quiz-options):not(.exploration-review){grid-column:1}
+ .immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-options{grid-column:2;grid-row:1/4;align-self:start}
+ .immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-review{grid-column:2;grid-row:4/6;align-self:start}
+ .immersive-frame .exploration-activity[data-activity="task-quiz"] .exploration-quiz-diagram svg{max-height:min(90px,21dvh);display:block}
+}
+
+/* A square battle stage is not a stretched backdrop. Fit the largest
+   square within the actual available visual cell; keep live information
+   and the only legal task exit in its adjacent rail. */
+.immersive-frame .exploration-activity[data-phase="active"]:is([data-activity="off-campus"],[data-activity="task-battle"]){width:min(100%,1440px)}
+.immersive-frame .exploration-activity-main:has(>.battle-presentation){display:block!important;overflow:hidden;padding:0}
+.immersive-frame .battle-presentation{
+ width:100%;height:100%;min-height:0;display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(160px,clamp(190px,23%,310px));
+ gap:clamp(6px,1.4vw,18px);align-items:stretch;
+}
+.immersive-frame .battle-scene-visual{
+ min-width:0;min-height:0;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;
+ container-type:size;
+}
+.immersive-frame .battle-scene-visual .exploration-battle-canvas{
+ width:min(100%,calc(100dvh - 140px));width:min(100cqw,100cqh);height:auto;
+ aspect-ratio:1;max-width:100%;max-height:100%;object-fit:contain;
+ flex:none;display:block;margin:auto;background:#111d2a;
+}
+.immersive-frame .battle-scene-rail{
+ min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;
+ display:flex;flex-direction:column;justify-content:safe center;gap:12px;
+ padding:clamp(10px,1.6vw,20px);
+ background:#17313fe8;border:1px solid #b69d6c66;border-radius:10px;
+ align-self:center;max-height:100%;
+}
+.immersive-frame .battle-scene-title{font-size:clamp(18px,2vw,24px);font-weight:700;color:#f3d895;line-height:1.3;margin:0}
+.immersive-frame .battle-scene-status{font-size:clamp(15px,1.5vw,18px);font-variant-numeric:tabular-nums;white-space:pre-line;margin:0}
+.immersive-frame .battle-scene-rail .exploration-hp{height:14px;margin:0}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame .battle-presentation{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;max-height:100%}
+ .immersive-frame .battle-scene-visual{place-items:end center}
+ .immersive-frame .battle-scene-rail{align-self:start;width:100%;padding:10px 12px;gap:7px}
+ .immersive-frame .battle-scene-status{white-space:normal;font-size:15px}
+ .immersive-frame .battle-scene-rail .exploration-hp{height:11px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame .battle-presentation{grid-template-columns:minmax(0,1fr) minmax(160px,28%);gap:8px}
+ .immersive-frame .battle-scene-rail{padding:8px;gap:7px}
+ .immersive-frame .battle-scene-title{font-size:16px}
+ .immersive-frame .battle-scene-status{font-size:13px}
+ .immersive-frame .battle-scene-rail .exploration-hp{height:10px}
+}
+@media(orientation:landscape) and (max-height:570px) and (min-width:761px){
+ .immersive-frame[data-screen="activity"] .explore-activity:has(.exploration-activity[data-phase="active"]:is([data-activity="task-quiz"],[data-activity="task-challenge"],[data-activity="task-battle"],[data-activity="off-campus"])){padding-top:var(--safe-top)}
+ .immersive-frame .exploration-activity[data-phase="active"]:is([data-activity="task-quiz"],[data-activity="task-challenge"],[data-activity="task-battle"],[data-activity="off-campus"]) .exploration-activity-head{padding-right:clamp(170px,23vw,210px);min-height:42px}
+ .immersive-frame .exploration-formal-challenge .ig-grid:has(.ig-play){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:3px 8px}
+ .immersive-frame .exploration-formal-challenge .ig-grid:has(.ig-play)>.ig-head{grid-column:1;grid-row:1}
+ .immersive-frame .exploration-formal-challenge .ig-grid:has(.ig-play)>.ig-stats{grid-column:2;grid-row:1;align-self:center}
+ .immersive-frame .exploration-formal-challenge .ig-grid:has(.ig-play)>:not(.ig-head):not(.ig-stats){grid-column:1/-1}
+ .immersive-frame .exploration-formal-challenge .ig-grid .ig-caption>span,.immersive-frame .exploration-formal-challenge .ig-grid .ig-version{display:none}
+ .immersive-frame .exploration-formal-challenge .ig-grid .ig-board{max-width:min(100%,clamp(184px,calc(100dvh - 174px),350px))}
+}
+/* In the compact landscape stage, specifically keep lamp current+goal
+   boards together, and keep tall SVG boards at their native ratios.
+   Long instructions and secondary controls can scroll independently. */
+@media(orientation:landscape) and (max-height:570px) and (min-width:761px){
+ .immersive-frame .exploration-formal-challenge .ig-grid:has(>.ig-lamp-play){
+  grid-template-columns:minmax(0,1fr) minmax(130px,35%);
+  grid-template-rows:auto auto minmax(0,1fr);align-items:start;
+ }
+ .immersive-frame .exploration-formal-challenge .ig-grid:has(>.ig-lamp-play)>.ig-head{grid-column:2;grid-row:1}
+ .immersive-frame .exploration-formal-challenge .ig-grid:has(>.ig-lamp-play)>.ig-stats{grid-column:2;grid-row:2;align-self:start}
+ .immersive-frame .exploration-formal-challenge .ig-grid>.ig-lamp-play{display:contents}
+ .immersive-frame .exploration-formal-challenge .ig-lamp-play>.ig-current{grid-column:1;grid-row:1/4}
+ .immersive-frame .exploration-formal-challenge .ig-lamp-play>.ig-target{grid-column:2;grid-row:3;min-height:0;padding:5px}
+ .immersive-frame .exploration-formal-challenge .ig-lamp-play .ig-board{max-width:min(100%,clamp(170px,calc(100dvh - 188px),350px))}
+ .immersive-frame .exploration-formal-challenge .ig-lamp-play .ig-goal{width:min(100%,clamp(72px,calc(100dvh - 260px),160px));margin-inline:auto}
+ .immersive-frame .exploration-formal-challenge .ig-lamp-play .ig-current h4,.immersive-frame .exploration-formal-challenge .ig-lamp-play .ig-target h4{margin:0 0 3px;font-size:.77rem}
+ .immersive-frame .exploration-formal-challenge .ig-lamp-play .ig-target p{font-size:.65rem;margin:3px 0}
+ .immersive-frame .exploration-formal-challenge .b19-shell{padding:7px;gap:7px;grid-template-columns:minmax(0,1fr) minmax(180px,1fr);align-items:start}
+ .immersive-frame .exploration-formal-challenge .b19-board{
+ width:min(100%,calc((100dvh - 174px)*14 / 15));height:auto;aspect-ratio:14/15;
+ margin-inline:auto;max-height:none;
+ }
+ .immersive-frame .exploration-formal-challenge .b19-controls{gap:5px;max-height:calc(100dvh - 174px);overflow:auto;overscroll-behavior:contain}
+ .immersive-frame .exploration-formal-challenge .b19 input{min-height:28px}
+ .immersive-frame .exploration-formal-challenge .b19 button{min-height:32px;padding:4px 6px;font-size:12px}
+ .immersive-frame .exploration-formal-challenge .b19-chip{width:25px;height:25px}
+ .immersive-frame .exploration-formal-challenge .b19-supply-item{min-width:30px;font-size:.67rem}
+ .immersive-frame .exploration-formal-challenge .ig-flow-head .ig-flow-kicker{display:none}
+ .immersive-frame .exploration-formal-challenge .ig-flow-head h3{font-size:1rem;margin:0}
+ .immersive-frame .exploration-formal-challenge .ig-flow-head .ig-flow-secondary{min-height:32px;padding:4px 8px}
+ .immersive-frame .exploration-formal-challenge .ig-flow-board{width:min(100%,calc((100dvh - 210px)*700 / 398));height:auto;max-height:none;margin-inline:auto}
+ .immersive-frame .exploration-formal-challenge .ig-flow-controls{max-height:calc(100dvh - 165px);overflow:auto;overscroll-behavior:contain}
+ .immersive-frame .exploration-formal-challenge .ig-flow-controls button{min-height:32px;padding:4px 6px;font-size:12px}
+}
+.immersive-frame .exploration-activity[data-phase="active"]:is([data-activity="task-challenge"],[data-activity="off-campus"],[data-activity="task-battle"]){max-width:none}
+@media(min-width:761px) and (min-height:571px){
+ .immersive-frame .battle-presentation{grid-template-columns:minmax(0,min(calc(100dvh - 112px),72%)) minmax(170px,clamp(210px,22vw,310px));justify-content:center}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame .battle-presentation{grid-template-columns:minmax(0,min(calc(100dvh - 70px),65%)) minmax(160px,clamp(180px,30%,260px));justify-content:center}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame .battle-presentation{grid-template-rows:auto auto;align-content:center}
+ .immersive-frame .battle-scene-visual{height:auto;display:block;container-type:normal;overflow:visible}
+ .immersive-frame .battle-scene-visual .exploration-battle-canvas{width:min(100%,calc(100dvh - 250px));height:auto;margin-inline:auto}
+}
+@media(orientation:landscape) and (max-height:570px) and (min-width:761px){
+ .immersive-frame .exploration-activity[data-phase="active"][data-activity="task-challenge"]{position:relative;grid-template-rows:auto minmax(0,1fr) auto}
+ .immersive-frame .exploration-activity[data-phase="active"][data-activity="task-challenge"] .exploration-activity-head{padding-right:calc(clamp(170px,23vw,210px) + 112px)}
+ .immersive-frame .exploration-activity[data-phase="active"][data-activity="task-challenge"] .exploration-activity-actions{
+  position:absolute;top:4px;right:clamp(170px,23vw,210px);z-index:1;margin:0
+ }
+ .immersive-frame .exploration-formal-challenge .ig-lamp-play .ig-board{max-width:min(100%,clamp(190px,calc(100dvh - 170px),350px))}
+ .immersive-frame .exploration-formal-challenge .ig-lamp-play .ig-goal{width:min(100%,clamp(90px,calc(100dvh - 244px),160px))}
+ .immersive-frame .exploration-formal-challenge .ig-lamp-play .ig-current h4{display:none}
+ .immersive-frame .exploration-formal-challenge .b19-board{width:min(100%,calc((100dvh - 146px)*14 / 15))}
+ .immersive-frame .exploration-formal-challenge .b19-controls{max-height:calc(100dvh - 146px)}
+ .immersive-frame .exploration-formal-challenge .ig-flow-board{width:min(100%,calc((100dvh - 184px)*700 / 398))}
+ .immersive-frame .exploration-formal-challenge .ig-flow-controls{max-height:calc(100dvh - 130px)}
+ .immersive-frame .exploration-formal-challenge .ig-flow-controls [data-act="step"]{position:sticky;bottom:0;z-index:1}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame .exploration-formal-challenge .iw-player-guide{max-height:clamp(90px,18dvh,145px);scrollbar-gutter:stable}
+ /* The tall bubble board remains intact next to controls on mobile, not
+    below a screenful of rules. The same SVG viewBox and aim remain in use. */
+ .immersive-frame .exploration-formal-challenge .b19-shell{grid-template-columns:minmax(0,1fr) minmax(112px,.78fr);gap:7px;padding:6px;align-items:start}
+ .immersive-frame .exploration-formal-challenge .b19-board{width:100%;height:auto;max-height:none;aspect-ratio:14/15}
+ .immersive-frame .exploration-formal-challenge .b19-controls{gap:5px;font-size:12px}
+ .immersive-frame .exploration-formal-challenge .b19-supply{gap:4px}
+ .immersive-frame .exploration-formal-challenge .b19-supply-item{min-width:28px;font-size:.67rem}
+ .immersive-frame .exploration-formal-challenge .b19-chip{width:26px;height:26px}
+ .immersive-frame .exploration-formal-challenge .b19 button{padding:5px 7px;min-height:44px;font-size:12px}
+ .immersive-frame .exploration-formal-challenge .b19 input{min-height:32px}
+ .immersive-frame .exploration-formal-challenge .b19 [data-b19="shoot"]{width:100%}
+ .immersive-frame .exploration-formal-challenge .b19-title{line-height:1.3}
+ .immersive-frame .exploration-formal-challenge .ig-flow-controls [data-act="step"]{position:sticky;bottom:0;z-index:1}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame .exploration-formal-challenge .ig-flow-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"board" "controls" "caption" "goals"}
+ .immersive-frame .exploration-formal-challenge .ig-flow-layout .ig-flow-stage{display:contents}
+ .immersive-frame .exploration-formal-challenge .ig-flow-layout .ig-flow-board{grid-area:board}
+ .immersive-frame .exploration-formal-challenge .ig-flow-layout .ig-flow-controls{grid-area:controls}
+ .immersive-frame .exploration-formal-challenge .ig-flow-layout figcaption{grid-area:caption}
+ .immersive-frame .exploration-formal-challenge .ig-flow-layout [data-goals]{grid-area:goals}
+}
+/* Generic immersive buttons have a 44px tap target, but the registered
+   tile geometry is square; the global min-height must not stretch a dense
+   board on the 320px portrait viewport. */
+.immersive-frame .exploration-formal-challenge .ig-grid .ig-cell{min-height:0;aspect-ratio:1}

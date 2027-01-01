@@ -1,0 +1,48 @@
+/* Formal competition art is authored as a square. A genuine square stage is
+   kept with the corresponding live round and result, rather than inside a
+   landscape canvas box or between distant page-style header/footer blocks. */
+.immersive-frame .exploration-activity[data-activity=contest]:not([data-phase=entry]){width:100%;max-width:none;height:100%;padding:0;gap:0;grid-template-rows:minmax(0,1fr) auto auto;background:none}
+.immersive-frame .exploration-activity[data-activity=contest]:not([data-phase=entry])>.exploration-activity-head{display:none}
+.immersive-frame .exploration-activity[data-activity=contest]:not([data-phase=entry])>.exploration-activity-main:has(>.contest-presentation){display:block;min-height:0;height:100%;padding:0;border:0;border-radius:0;background:none;overflow:hidden;scrollbar-gutter:auto}
+.immersive-frame .contest-presentation{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,30%);grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(12px,2.5vw,32px);height:100%;min-height:0;max-width:1320px;margin:auto;background:radial-gradient(ellipse at center,rgb(var(--contest-ambient,70 95 105)/.2),transparent 72%)}
+.immersive-frame .contest-scene-visual{min-width:0;min-height:0;height:100%;display:grid;place-items:center;container-type:size}
+.immersive-frame .contest-presentation .exploration-contest-canvas{display:block;width:min(100%,calc(100dvh - 76px));width:min(100cqw,100cqh);height:auto;max-width:100%;max-height:100%;aspect-ratio:1;object-fit:contain;flex:none;margin:0;border:0;border-radius:6px;background:#12242d}
+.immersive-frame .contest-scene-rail{display:grid;align-content:center;gap:clamp(8px,1.5vw,16px);padding:clamp(8px,1.2vw,16px);min-width:0;max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.immersive-frame .contest-scene-rail .contest-event-title{color:#f5dba0;font-size:clamp(18px,2.3vw,26px);margin:0;line-height:1.3;overflow-wrap:break-word}
+.immersive-frame .contest-round-line{color:#e9d9b3;font-size:clamp(13px,1.5vw,18px);line-height:1.45;margin:0}
+.immersive-frame .contest-presentation .exploration-contest-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;text-align:left;border-top:1px solid #c9aa6f66;padding-top:8px}
+.immersive-frame .contest-presentation .exploration-contest-stats span{min-width:0;color:#f6e9c9;background:#203a4480;border-radius:5px;padding:6px 8px;white-space:normal;overflow-wrap:break-word;font-size:clamp(13px,1.3vw,16px)}
+.immersive-frame .contest-presentation .exploration-contest-result{padding:0;border:0;border-top:1px solid #c9aa6f66;border-radius:0;background:transparent;display:grid;gap:8px;scroll-margin:0}
+.immersive-frame .contest-presentation .exploration-contest-result-head{gap:8px;padding-top:6px}
+.immersive-frame .contest-presentation .exploration-trophy{width:52px;height:52px;object-fit:contain}
+.immersive-frame .contest-presentation .exploration-contest-rewards{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.immersive-frame .contest-presentation .exploration-contest-reward{background:#243b4380;border-color:#c9aa6f45;padding:5px 7px;gap:2px}
+.immersive-frame .contest-presentation .exploration-contest-reward strong{font-size:1rem;overflow-wrap:break-word}
+.immersive-frame .contest-presentation .exploration-contest-result button{width:100%;justify-self:stretch}
+.immersive-frame .exploration-activity[data-activity=contest][data-phase=result] .contest-round-line,.immersive-frame .exploration-activity[data-activity=contest][data-phase=result] .exploration-contest-stats{display:none}
+.immersive-frame .contest-presentation:has(.exploration-contest-canvas[hidden]){grid-template-columns:minmax(0,440px);justify-content:center}
+.immersive-frame .contest-presentation:has(.exploration-contest-canvas[hidden]) .contest-scene-visual{display:none}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame .exploration-activity[data-activity=contest]:not([data-phase=entry])>.exploration-activity-main:has(>.contest-presentation){overflow:auto;overscroll-behavior:contain}
+ .immersive-frame .contest-presentation{height:auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:8px;align-content:safe center;align-items:start}
+ .immersive-frame .contest-scene-rail{display:contents}
+ .immersive-frame .contest-scene-rail .contest-event-title{grid-row:1;justify-self:start;font-size:19px}
+ .immersive-frame .contest-round-line{grid-row:2;font-size:14px}
+ .immersive-frame .contest-scene-visual{grid-row:3;height:auto;container-type:normal;width:100%}
+ .immersive-frame .contest-presentation .exploration-contest-canvas{width:min(100%,calc(100dvh - 158px));max-height:none}
+ .immersive-frame .contest-presentation .exploration-contest-stats{grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:6px}
+ .immersive-frame .contest-presentation .exploration-contest-stats span{padding:6px 8px;font-size:13px}
+ .immersive-frame .contest-presentation .exploration-contest-result{grid-row:4;padding:0}
+ .immersive-frame .contest-presentation .exploration-contest-result .exploration-trophy{width:42px;height:42px}
+ .immersive-frame .contest-presentation .exploration-contest-result-head h3{font-size:18px}
+ .immersive-frame .contest-presentation .exploration-contest-result .exploration-activity-note{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame .contest-presentation{grid-template-columns:minmax(0,1.3fr) minmax(190px,1fr);gap:12px}
+ .immersive-frame .contest-scene-rail{padding:5px 8px;gap:6px}
+ .immersive-frame .contest-scene-rail .contest-event-title{font-size:17px}
+ .immersive-frame .contest-presentation .exploration-contest-stats span{padding:5px 6px;font-size:12px}
+ .immersive-frame .contest-presentation .exploration-trophy{width:37px;height:37px}
+ .immersive-frame .contest-presentation .exploration-contest-result{gap:6px}
+ .immersive-frame .contest-presentation .exploration-contest-reward{padding:4px 6px}
+}

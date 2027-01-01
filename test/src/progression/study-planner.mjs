@@ -53,9 +53,9 @@ export function mountStudyPlanner(host,{getState,onConfirm,onCancelPlan,onResume
    for(const seg of p.segments)root.append(el('p',byLayout(seg.academyId).academy+' × '+seg.count));
    root.append(button('繼續行程',()=>onResumePlan?.(p.id)),button('取消剩餘行程',()=>onCancelPlan?.(p.id)));return;
   }
-  requestRecommendations(s);const rec=computed??{gains:plannedStudyGains(segments),remaining:s.quotas.study.points-segments.reduce((n,x)=>n+x.count,0),skills:[],contests:[]},stats=el('div',undefined,'study-axis-grid');
-  for(const a of AXES)stats.append(el('span',a+' '+s.abilities[a]+(rec.gains[a]?' ＋'+rec.gains[a]:'')));
-  root.append(stats,el('p','尚可安排 '+rec.remaining+' 次（保證成長另列，大成功不預計）'));
+  requestRecommendations(s);const rec=computed??{gains:plannedStudyGains(segments),remaining:s.quotas.study.points-segments.reduce((n,x)=>n+x.count,0),skills:[],contests:[]},stats=el('div',undefined,'study-axis-grid study-planner-current');
+  for(const a of AXES){const cell=el('span',undefined,'study-axis-stat');cell.append(el('small',a,'study-axis-name'),el('strong',String(s.abilities[a]),'study-axis-value'));if(rec.gains[a])cell.append(el('small','＋'+rec.gains[a],'study-axis-gain'));stats.append(cell);}
+  root.append(stats,el('p','尚可安排 '+rec.remaining+' 次（保證成長另列，大成功不預計）','study-plan-balance'));
  const target=initialTarget&&computed?.[initialTarget.kind==='contest'?'contests':'skills'].find(x=>x.id===String(initialTarget.id));
  const required=Math.max(1,segments.reduce((n,x)=>n+x.count,0)+(target?.count??0));shortage.setRequired(Math.min(100,required));shortage.project(s);if(required>100)root.append(el('p','這項門檻所需研習超過單次可安排的100點，請分次規劃。'));else root.append(shortage.root);
   const workspace=el('div',undefined,'study-planner-workspace'),optionsPane=el('section',undefined,'study-options-pane'),draftPane=el('section',undefined,'study-draft-pane');workspace.append(optionsPane,draftPane);root.append(workspace);
@@ -70,7 +70,7 @@ export function mountStudyPlanner(host,{getState,onConfirm,onCancelPlan,onResume
    const axes=el('div',undefined,'study-axis-grid');for(const a of AXES)axes.append(toggle(a,()=>{selectedAxis=a;render();},a===selectedAxis));optionsPane.append(axes);const list=el('div',undefined,'study-planner-options');
    for(const l of layouts.filter(x=>x.axes[0]===selectedAxis)){const row=el('article',undefined,'study-planner-option');row.append(el('strong',l.academy),el('p',l.axes[0]+' +3、'+l.axes.slice(1).map(a=>a+' +1').join('、')),button('加入 1 次',()=>add([{academyId:l.id,count:1}]),rec.remaining<1));list.append(row);}optionsPane.append(list);list.scrollTop=priorScroll;
   }
-  draftPane.append(el('h3','已安排的行程'));if(!segments.length)draftPane.append(el('p','選擇推薦方案或學院，加入你的研習行程。','study-empty'));
+  draftPane.dataset.empty=String(!segments.length);draftPane.append(el('h3','已安排的行程'));if(!segments.length)draftPane.append(el('p','尚未安排行程。選擇推薦方案或學院加入。','study-empty'));
  if(computed?.newlyMet.length){const goals=el('details',undefined,'study-planned-goals');goals.append(el('summary','預計達到 '+computed.newlyMet.length+' 項門檻'),el('p',computed.newlyMet.join('、')));draftPane.append(goals);}
   const planList=el('div',undefined,'study-planner-draft');
   segments.forEach((seg,i)=>{const row=el('div',undefined,'study-planner-segment'),field=el('input');field.type='number';field.dataset.studyIndex=String(i);field.min='1';field.max=String(seg.count+rec.remaining);field.value=String(seg.count);field.setAttribute('aria-label',byLayout(seg.academyId).academy+' 研習次數');field.addEventListener('change',()=>{const n=Math.trunc(Number(field.value));if(Number.isFinite(n))seg.count=Math.max(1,Math.min(seg.count+rec.remaining,n));render();});row.append(el('span',byLayout(seg.academyId).academy),field,button('上移',()=>{[segments[i-1],segments[i]]=[segments[i],segments[i-1]];render();},i===0),button('下移',()=>{[segments[i+1],segments[i]]=[segments[i],segments[i+1]];render();},i===segments.length-1),button('移除',()=>{segments.splice(i,1);render();}));planList.append(row);});draftPane.append(planList);

@@ -100,3 +100,33 @@
  #progression-workshop .explore-head .explore-kicker{display:none}
  #progression-workshop .explore-task-progress,#progression-workshop .explore-guide,#progression-workshop .explore-map-shell,#progression-workshop .explore-scene,#progression-workshop .explore-activity{scroll-margin-top:50px}
 }
+
+/* P5 visual repair: native whole-row target controls, no extra continue button.
+   Compact and expanded presentations are the same persistent action list. */
+.explore-action-list{display:grid;gap:2px;min-width:0}
+.explore-action-row{min-width:0;color:#f8eddb}
+.explore-action-control,.explore-action-cancel{width:100%;min-width:0;border:1px solid transparent;border-bottom-color:#a58a5340;border-radius:4px;padding:4px 6px;background:#20354199;color:#f8eddb;font:600 12px/1.2 system-ui,-apple-system,"Noto Sans TC",sans-serif;text-align:left;cursor:pointer;touch-action:manipulation}
+.explore-action-control{display:grid;gap:2px;min-height:40px;align-content:center}
+.explore-action-control:hover:not(:disabled),.explore-action-control:focus-visible,.explore-action-cancel:focus-visible{background:#35516a;outline:2px solid #e4ca82;outline-offset:-2px}
+.explore-action-control:disabled{cursor:default;color:#b3b9b4;opacity:.85}
+.explore-action-top{display:flex;align-items:center;gap:5px;justify-content:space-between;min-width:0}
+.explore-action-title,.explore-action-subtitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.explore-action-title{font-size:13px;flex:1;font-weight:650;color:#fff1d3}
+.explore-action-status{font-size:10px;font-weight:500;flex:none;color:#ddce9f;white-space:nowrap;font-variant-numeric:tabular-nums}
+.explore-action-subtitle{font-size:11px;font-weight:500;color:#e5ddc5}
+.explore-action-detail{font-size:12px;font-weight:400;color:#e5ddc5;white-space:normal;overflow-wrap:anywhere}
+.explore-action-row[data-active=true] .explore-action-main,.explore-action-row[data-active=true] .explore-action-compact-multiple{border-left:2px solid #e3bb6c;background:#2c434f}
+.imm-track .explore-action-detail,.imm-track .explore-action-expanded{display:none}
+.explore-action-expanded{display:grid;gap:4px;padding:4px 6px;border-bottom:1px solid #a58a5340}
+.imm-track-expanded .explore-action-compact-multiple{display:none}
+.imm-track-expanded .explore-action-title,.imm-track-expanded .explore-action-subtitle{white-space:normal;overflow:visible;text-overflow:clip}
+.imm-track-expanded .explore-action-control{padding:7px 9px;min-height:44px}
+.imm-track-expanded .explore-action-title{font-size:14px}
+.imm-track-expanded .explore-action-status,.imm-track-expanded .explore-action-subtitle{font-size:12px}
+.imm-track-expanded .explore-action-list{gap:5px}
+.imm-temporary .explore-action-control{border:0;background:transparent}
+.explore-action-cancel{min-height:36px;text-align:center;padding:0;border:0;background:#203541aa;font-size:17px}
+@media(pointer:coarse){.explore-action-control,.explore-action-cancel{min-height:44px}}
+/* Destination name is primary; keep its status below it so even a narrow
+   temporary row with a 44px dismiss target does not truncate normal names. */
+.imm-temporary .explore-action-top{display:grid;justify-content:start;gap:1px}

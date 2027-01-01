@@ -1,8 +1,10 @@
 @import '../exploration/scene-surface.css';
+@import '../contest/immersive.css';
+@import '../study/immersive.css';
 /* P1: one viewport, one shared game shell. Ordinary test-center routes are
    untouched; only callers mounting this frame opt into the new contract. */
 html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-behavior:none}
-.immersive-frame{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;z-index:200;background:#0e2029;color:#f6eed8;font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;--safe-top:max(8px,env(safe-area-inset-top));--safe-left:max(8px,env(safe-area-inset-left));--safe-right:max(8px,env(safe-area-inset-right));--safe-bottom:max(8px,env(safe-area-inset-bottom));--imm-control:#132b36ee;--imm-line:#a58a53;--imm-gold:#f3d895}
+.immersive-frame{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;z-index:200;background:#0e2029;color:#f6eed8;font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;--safe-top:max(8px,env(safe-area-inset-top,0px),env(fullscreen-inset-top,0px));--safe-left:max(8px,env(safe-area-inset-left));--safe-right:max(8px,env(safe-area-inset-right));--safe-bottom:max(8px,env(safe-area-inset-bottom));--imm-control:#132b36ee;--imm-line:#a58a53;--imm-gold:#f3d895}
 .immersive-frame *{box-sizing:border-box;min-inline-size:0}
 .immersive-frame [hidden]{display:none!important}
 .imm-stage{position:absolute;inset:0;overflow:hidden}
@@ -129,3 +131,63 @@ html:has(.immersive-frame),body.imm-active{overflow:hidden!important;overscroll-
 @media(pointer:coarse){
  .imm-track-toggle,.imm-panel-switcher .imm-btn,.imm-shortcuts .imm-btn{min-height:44px}
 }
+
+/* P5 visual repair: outdoor HUD only. Keep the map dominant, the five meters,
+   one slim row per action, and the existing expanded view. No extra HUD mode. */
+.immersive-frame[data-screen=map] .imm-hud{grid-template-areas:"identity meters shortcuts" ". . rail";grid-template-columns:minmax(0,auto) minmax(0,auto) minmax(0,1fr);gap:4px;align-items:start}
+.immersive-frame[data-screen=map] .imm-identity{grid-area:identity;min-height:36px;padding:5px 8px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.immersive-frame[data-screen=map] .imm-brand{display:none}
+.immersive-frame[data-screen=map] .imm-location{font-size:14px;line-height:1.2}
+.immersive-frame[data-screen=map] .imm-meters{grid-area:meters;min-height:0;padding:2px;border-radius:6px;gap:0}
+.immersive-frame[data-screen=map] .imm-meter{padding:2px 7px;gap:1px;line-height:1.1}
+.immersive-frame[data-screen=map] .imm-meter span{font-size:10px}
+.immersive-frame[data-screen=map] .imm-meter strong{font-size:13px}
+.immersive-frame[data-screen=map] .quota-meter[data-quota-variant=a] .quota-values{min-height:27px;gap:0}
+.immersive-frame[data-screen=map] .quota-meter .quota-countdown{font-size:10px}
+.immersive-frame[data-screen=map] .imm-shortcuts{grid-area:shortcuts;gap:4px;display:flex;justify-self:end;flex-wrap:nowrap}
+.immersive-frame[data-screen=map] .imm-shortcuts .imm-btn,.immersive-frame[data-screen=map] .imm-controls .imm-btn{min-height:36px;padding:4px 8px;border-radius:6px;font-size:12px}
+.immersive-frame[data-screen=map] .imm-controls{gap:4px}
+.immersive-frame[data-screen=map] .imm-navigation-rail{grid-area:rail;justify-self:end;width:fit-content;min-width:min(148px,100%);max-width:min(220px,100%);gap:3px}
+.immersive-frame[data-screen=map] .imm-track{width:100%;padding:2px;border-radius:6px;gap:2px;max-height:min(26dvh,216px)}
+.immersive-frame[data-screen=map] .imm-track-heading{padding-left:5px;gap:3px;font-size:12px;min-height:30px}
+.immersive-frame[data-screen=map] .imm-track-toggle{min-height:30px;padding:3px 7px;font-size:12px;border-radius:4px}
+.immersive-frame[data-screen=map] .imm-track-content{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin}
+.immersive-frame[data-screen=map] .imm-temporary .explore-action-row{padding:2px;gap:1px;border-radius:6px;grid-template-columns:minmax(0,1fr) 36px}
+.immersive-frame[data-screen=map] .imm-navigation-rail:has(.imm-temporary:not([hidden])) .imm-track{max-height:min(calc(30dvh - 46px),216px)}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame[data-screen=map] .imm-hud{grid-template-areas:"identity shortcuts" "meters meters" "rail rail";grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ .immersive-frame[data-screen=map] .imm-identity{justify-self:start;align-self:center;min-height:36px;padding:4px 6px;overflow-wrap:anywhere}
+ .immersive-frame[data-screen=map] .imm-location{font-size:13px}
+ .immersive-frame[data-screen=map] .imm-meters{width:100%;justify-content:space-between}
+ .immersive-frame[data-screen=map] .imm-meter{flex:1;padding:2px 3px}
+ .immersive-frame[data-screen=map] .imm-shortcuts .imm-btn{min-width:44px;padding:4px 5px;font-size:12px;white-space:nowrap}
+ .immersive-frame[data-screen=map] .imm-navigation-rail{width:clamp(148px,42vw,190px);min-width:0;max-width:100%}
+ .immersive-frame[data-screen=map] .imm-track{max-height:min(25dvh,205px)}
+ .immersive-frame[data-screen=map] .imm-navigation-rail:has(.imm-temporary:not([hidden])) .imm-track{max-height:min(calc(30dvh - 46px),205px)}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame[data-screen=map] .imm-hud{grid-template-areas:"identity meters shortcuts" ". . rail";grid-template-columns:auto minmax(0,1fr) auto;gap:4px}
+ .immersive-frame[data-screen=map] .imm-meters{justify-self:start;max-width:100%}
+ .immersive-frame[data-screen=map] .imm-meter{padding:2px 5px}
+ .immersive-frame[data-screen=map] .imm-navigation-rail{width:clamp(148px,23vw,196px);max-width:100%}
+ .immersive-frame[data-screen=map] .imm-track{max-height:min(31dvh,160px)}
+ .immersive-frame[data-screen=map] .imm-navigation-rail:has(.imm-temporary:not([hidden])) .imm-track{max-height:min(calc(38dvh - 46px),160px)}
+}
+@media(pointer:coarse){
+ .immersive-frame[data-screen=map] .imm-identity,.immersive-frame[data-screen=map] .imm-shortcuts .imm-btn,.immersive-frame[data-screen=map] .imm-controls .imm-btn{min-height:44px}
+ .immersive-frame[data-screen=map] .imm-track-toggle{min-height:44px;min-width:44px}
+ .immersive-frame[data-screen=map] .imm-temporary .explore-action-row{grid-template-columns:minmax(0,1fr) 44px}
+}
+/* A singleton needs no second header row. The same explicit full-view button
+   sits alongside the whole-row action; no new presentation state. */
+.immersive-frame[data-screen=map] .imm-track:has(.explore-action-list>.explore-action-row:only-child){display:flex;flex-direction:row;align-items:center;gap:2px}
+.immersive-frame[data-screen=map] .imm-track:has(.explore-action-list>.explore-action-row:only-child) .imm-track-heading{order:2;min-height:0;padding:0;flex:none}
+.immersive-frame[data-screen=map] .imm-track:has(.explore-action-list>.explore-action-row:only-child) .imm-track-heading strong{display:none}
+.immersive-frame[data-screen=map] .imm-track:has(.explore-action-list>.explore-action-row:only-child) .imm-track-content{order:1;flex:1;min-width:0;overflow:visible}
+.immersive-frame[data-screen=map] .imm-track:has(.explore-action-list>.explore-action-row:only-child) .imm-track-toggle{min-width:40px;min-height:40px;padding:3px 5px}
+.immersive-frame[data-screen=map] .imm-track:has(.explore-action-list>.explore-action-row:only-child) [data-action-kind=study] .explore-action-top{display:grid;justify-content:start;gap:1px}
+@media(pointer:coarse){.immersive-frame[data-screen=map] .imm-track:has(.explore-action-list>.explore-action-row:only-child) .imm-track-toggle{min-width:44px;min-height:44px}}
+/* Transient map notices stay below the actionable rail, without capturing
+   touches or hiding the bottom controls/audio unlock. */
+.immersive-frame[data-screen=map] .imm-notice{top:auto;bottom:calc(var(--safe-bottom) + 56px);max-width:min(460px,calc(100% - 24px));padding:6px 10px;pointer-events:none}
+.immersive-frame[data-screen=map]:has(.city-bottom button:not([hidden])) .imm-notice{bottom:calc(var(--safe-bottom) + 100px)}

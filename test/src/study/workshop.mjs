@@ -15,6 +15,9 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
  const url=p=>new URL(p,assetBase||repoBase).href;
  const abort=new AbortController();
  const shell=make('section','study-shell');container.replaceChildren(shell);
+ // The activity's shared immersive frame uses the same authored square
+ // composition; only its display arrangement differs from legacy workrooms.
+ if(integration?.sharedControls)shell.dataset.studyPresentation='';
  const header=make('header','study-heading');header.append(make('div','study-kicker','萬道學園・研習演出'),make('h1','',integration?'學院研習':'研習系統試玩'),make('p','study-note',integration?'完成所選次數後，可取得對應研習能力。':'40院研習演出試玩，不會修改遊戲進度。'));
  const grid=make('div','study-grid'),visual=make('div','study-visual'),stage=make('canvas','study-stage');stage.width=720;stage.height=720;stage.setAttribute('aria-label','當前研習動畫');
  const caption=make('div','study-caption'),result=make('output','study-result',integration?.autoPlay?'正在準備研習…':integration?'選擇研習次數，開始研習。':'請選擇研習學院。');result.setAttribute('aria-live','polite');visual.append(stage,caption,result);
@@ -36,7 +39,7 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   academy.value=integration.academy;gender.value=integration.gender??'male';mode.value='random';
   // Hide fixture-only author controls, not merely disable them; no test-result selectors in exploration.
   academyField.hidden=genderField.hidden=modeField.hidden=reset.hidden=true;
-  panel.append(quota,countField,start,axes,loadInfo,...(integration.sharedControls?[]:[settings]),back);
+  panel.append(...(integration.sharedControls?[caption,result]:[]),quota,countField,start,axes,loadInfo,...(integration.sharedControls?[]:[settings]),back);
  }else panel.append(quota,academyField,genderField,countField,modeField,start,axes,loadInfo,settings,reset,back);
  grid.append(visual,panel);shell.append(header,grid);
  const modal=make('dialog','study-recover');modal.append(make('h2','','尚有未完成的研習'),make('p','','先回到原研習場景，完成這次研習，再繼續其他冒險。'));const resume=make('button','primary-button','繼續研習');resume.type='button';modal.append(resume);shell.append(modal);modal.addEventListener('cancel',e=>e.preventDefault());
@@ -58,7 +61,7 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
   const axisKey=JSON.stringify([current.id,s.values]);if(axes.dataset.values!==axisKey){axes.dataset.values=axisKey;axes.replaceChildren(...AXES.map(k=>make('span',current.axes.includes(k)?'study-axis selected':'study-axis',k+' '+s.values[k])));}
   const busy=Boolean(pending||playing||loading||ending||beginning);for(const c of controls)c.disabled=busy;
   start.disabled=busy||s.quota<Number(count.value)||!loaded;reset.disabled=busy;back.hidden=Boolean(pending||playing||ending||beginning);if(integration){const active=Boolean(pending||playing||ending||beginning);start.hidden=active;countField.hidden=active;if(!busy&&s.quota<Number(count.value)){loadInfo.hidden=false;loadInfo.dataset.ready='false';loadInfo.textContent='額度不足。請減少研習次數，或等待額度恢復。';}else if(!busy&&loaded){loadInfo.textContent='';loadInfo.dataset.ready='true';}}
-  shell.dataset.busy=String(Boolean(pending||playing));if(!integration)document.body.classList.toggle('study-batch-locked',Boolean(pending));
+  shell.dataset.busy=String(Boolean(pending||playing||ending||beginning));if(!integration)document.body.classList.toggle('study-batch-locked',Boolean(pending));
  }
  function draw(phase={action:'idle',frame:1,result:false},local=0,great=false){
   if(!loaded)return;const size=stage.width,h=current.h*size,x=current.x*size,y=current.y*size;ctx.clearRect(0,0,size,size);ctx.drawImage(loaded.background,0,0,size,size);
@@ -135,7 +138,7 @@ export async function createStudyWorkshop({container,repoBase,assetBase,isCurren
  function launch(){
   if(disposed||playing||!loaded)return;batch=state().pending;if(!batch)return;
   if(batch.academy!==current.id||batch.gender!==gender.value)return;
-  elapsed=0;last=0;announced=-1;rendered='';playing=true;refresh();if(matchMedia('(max-width:760px) and (orientation:portrait)').matches)visual.scrollIntoView({block:'start',behavior:'instant'});if(!document.hidden)raf=requestAnimationFrame(tick);
+  elapsed=0;last=0;announced=-1;rendered='';playing=true;refresh();if(!integration?.sharedControls&&matchMedia('(max-width:760px) and (orientation:portrait)').matches)visual.scrollIntoView({block:'start',behavior:'instant'});if(!document.hidden)raf=requestAnimationFrame(tick);
  }
  async function begin(){
   if(loading||playing||ending||beginning||!loaded)return;beginning=true;refresh();

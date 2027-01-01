@@ -94,7 +94,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   if(type==='task-battle'){
    node.dataset.taskBattleProgress='';
    node.textContent='戰鬥 '+fmt(battle.time)+' 秒・指定敵人：'+taskBattleProgress(payload)+'・剩餘 HP '+fmt(battle.playerHp);
-  }else node.textContent='戰鬥 '+fmt(battle.time)+' 秒・擊倒 '+(battle.counts?.killed??battle.killed??0)+'／'+(battle.counts?.planned??'—')+'・HP '+fmt(battle.playerHp);
+  }else node.textContent='戰鬥 '+fmt(battle.time)+' 秒\n擊倒 '+(battle.counts?.killed??battle.killed??0)+'／'+(battle.counts?.planned??'—')+'\nHP '+fmt(battle.playerHp);
  }
  function showResult(v){
   reset();root.dataset.phase='result';const r=result(v);const success=r?.success??r?.result?.success;
@@ -186,9 +186,9 @@ export async function mountActivityView({container,service,controller,onExit=()=
    reset();storyHost=mk('div','exploration-story');area.append(storyHost);
    catalog=await loadStoryCatalog({repoBase,assetBase,signal:abort.signal});
    if(disposed)return;
-   const nextView=await createStorySceneView({container:storyHost,repoBase,assetBase,catalog,formal:sharedControls,signal:abort.signal,onAdvance:()=>run(async()=>{const current=controller.getView()?.presentation;if(!current)return;await controller.narrativeNext(current.index);await renderNarrative(controller.getView());}),onError:e=>announce(playerMessage(e))});
+   const nextView=await createStorySceneView({container:storyHost,repoBase,assetBase,catalog,formal:sharedControls,onExit:sharedControls?()=>run(cancel):undefined,signal:abort.signal,onAdvance:()=>run(async()=>{const current=controller.getView()?.presentation;if(!current)return;await controller.narrativeNext(current.index);await renderNarrative(controller.getView());}),onError:e=>announce(playerMessage(e))});
    if(disposed){nextView.dispose();return;}storyView=nextView;
-   button('暫時離開',cancel,foot,false);
+   if(!sharedControls)button('暫時離開',cancel,foot,false);
   }
   if(disposed)return;
   const p=s.paragraphs[s.index],npcs=(p.visibleNpcIndices??[]).map(i=>s.npcIds?.[i]??[...catalog.characters.values()].find(x=>x.name===s.npcNames[i])?.id).filter(Boolean);
@@ -217,8 +217,10 @@ export async function mountActivityView({container,service,controller,onExit=()=
   if(!v?.activity)return;
   seenActive=true;reset();
   const id=v.activity.id,payload=v.activity.payload,r=payload.result;const event=OFFICIAL_CONTESTS.find(e=>String(e.id)===String(payload.contestId))??OFFICIAL_CONTESTS[0];
-  const h=mk('h3','',event.name),line=mk('p','','海選結果確認中…'),stage=mk('canvas','exploration-contest-canvas');stage.width=720;stage.height=480;stage.setAttribute('aria-label','競賽演出');area.append(h,line,stage);
-  const table=mk('div','exploration-contest-stats');event.axes.forEach((axis,i)=>table.append(mk('span','',axis+' '+fmt(Array.isArray(r.stats)?r.stats[i]:r.stats?.[axis]))));area.append(table);
+  const h=mk('h3','contest-event-title',event.name),line=mk('p','contest-round-line','海選結果確認中…'),stage=mk('canvas','exploration-contest-canvas');stage.width=stage.height=900;stage.setAttribute('aria-label','競賽演出');
+  const table=mk('div','exploration-contest-stats');event.axes.forEach((axis,i)=>table.append(mk('span','',axis+' '+fmt(Array.isArray(r.stats)?r.stats[i]:r.stats?.[axis]))));
+  const rail=sharedControls?mk('section','contest-scene-rail'):null,presentation=rail?mk('div','contest-presentation'):null;
+  if(rail){const visual=mk('div','contest-scene-visual');visual.append(stage);rail.append(h,line,table);presentation.append(visual,rail);area.append(presentation);}else area.append(h,line,stage,table);
   if(!r.qualified){stage.hidden=true;line.textContent='海選未通過；四項指定能力需各達 '+fmt(r.threshold)+'。';if(!await waitVisible(900))return;}
   else{
    const [raw,effectIndex]=await Promise.all([json('assets/contest/index.json'),json('assets/battle/effects/index.json')]);if(disposed)return;
@@ -234,6 +236,10 @@ export async function mountActivityView({container,service,controller,onExit=()=
     line.textContent=round.label??['八強賽','四強賽','冠亞賽'][i];
     const opponent=makeAppearance({index,event,player:false,seed:seed+i+1,used});if(opponent.headId)used.push(opponent.headId);
     if(!await contestScene.prepare({event,player,opponent})){if(disposed)return;throw Error('競賽場景載入失敗，重新進入可恢復原比賽。');}if(disposed)return;
+    // A small ambient tint derived once from the already rendered square.
+    // No additional image request, canvas, crop or redraw loop; the square
+    // remains the only scene image and both characters remain fully visible.
+    if(i===0&&presentation){try{const art=stage.getContext('2d'),samples=[[.12,.12],[.88,.12],[.12,.88],[.88,.88],[.5,.2]].map(([x,y])=>art.getImageData(Math.floor(x*stage.width),Math.floor(y*stage.height),1,1).data);const tone=[0,1,2].map(c=>Math.round(samples.reduce((n,p)=>n+p[c],0)/samples.length));presentation.style.setProperty('--contest-ambient',tone.join(' '));}catch{/* Keep neutral CSS tint when the browser denies pixel reads. */}}
     if(event.artId==='12')contestScene.setRacePlan(chooseRacePlan({won:round.won,cosmeticKey:id+'|'+i,playerStats:r.stats,opponentStats:Array(4).fill(round.opponentRaw)}));
     let cue=false;
     if(!await waitVisible(4000,progress=>{contestScene.render(progress);if(progress>.22&&!cue){cue=true;const effect=CUES[event.artId];if(effect)void contestAudio.playEffect(effect,{priority:1});}}))return;
@@ -254,7 +260,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   button('確認結果',async()=>{
    contestScene?.dispose();contestScene=null;await contestPrefsUnsub?.();contestPrefsUnsub=null;contestAudio=null;
    entry();
-  },summary);area.insertBefore(summary,stage);
+  },summary);if(rail)rail.append(summary);else area.insertBefore(summary,stage);
   if(sharedControls){area.scrollTop=0;}else summary.scrollIntoView({block:'start',behavior:'smooth'});
  }
  let battleRenderer=null,battleBridge=null,battleAudio=null,battleCleanup=null;
@@ -262,14 +268,15 @@ export async function mountActivityView({container,service,controller,onExit=()=
   seenActive=true;reset();
   const payload=v.activity.payload;
   const goal=mk('p','',type==='task-battle'?'任務目標：擊倒 '+(taskPoint(payload)?.target??'指定數量')+' 名指定敵人':`校外第 ${payload.stage} 關`);
-  area.append(goal);
+  const layout=sharedControls?mk('div','battle-presentation'):null,visualHost=layout?mk('div','battle-scene-visual'):area,rail=layout?mk('section','battle-scene-rail'):area;
+  if(layout){layout.append(visualHost,rail);area.append(layout);goal.className='battle-scene-title';}rail.append(goal);
   taskBattlePeers=[];taskEnemyName='指定敵人';
   if(type==='task-battle')for(const [taskId,task] of Object.entries(snap()?.tasks??{}))for(const [pointId,p] of Object.entries(task.points??{})){
    if(taskId===payload.taskId&&pointId===payload.taskPointId)continue;
    if(p.kind==='battle'&&p.status==='entered'&&p.sceneId===payload.sceneId&&p.enemyId===payload.enemyId)taskBattlePeers.push({taskId,taskPointId:pointId});
   }
   const stage=mk('canvas','exploration-battle-canvas');stage.width=720;stage.height=720;stage.setAttribute('aria-label','戰鬥畫面');
-  const status=mk('p',''),hp=mk('progress','exploration-hp');hp.setAttribute('aria-label','生命值');area.append(status,hp,stage);
+  const status=mk('p',''),hp=mk('progress','exploration-hp');hp.setAttribute('aria-label','生命值');if(layout){status.className='battle-scene-status';rail.append(status,hp);visualHost.append(stage);}else area.append(status,hp,stage);
   const [index,effectIndex]=await Promise.all([json('assets/battle/battle-index.json'),json('assets/battle/effects/index.json')]);if(disposed)return;
   const au=await sound('exploration-battle');if(disposed){await au.dispose();return;}
   battleAudio=au.audio;battleCleanup=au.dispose;
@@ -287,7 +294,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const draw=(next,dt)=>{const batch=next.battleBatch??next.batch;const s=batch?.snapshot??next.presentation;if(!s)return;battleBridge.consume(batch?.events??[],s,{realDeltaSeconds:dt/1000});hp.max=s.playerMaxHp??s.actors?.find(a=>a.kind==='player')?.maxHp??Math.max(1,s.playerHp);hp.value=Math.max(0,s.playerHp);currentBattleDetail(status,s,payload);};
   draw(v,0);
   let last=null,stopped=false,epoch=visibilitySerial;
-  if(type==='task-battle')button('暫時離開任務戰鬥',async()=>{stopped=true;cancelAnimationFrame(raf);await controller.interrupt();exit();},foot,false);
+  if(type==='task-battle')button('暫時離開任務戰鬥',async()=>{stopped=true;cancelAnimationFrame(raf);await controller.interrupt();exit();},layout?rail:foot,false);
   const loop=async t=>{if(disposed||stopped)return;if(epoch!==visibilitySerial){last=null;epoch=visibilitySerial;}if(document.hidden){last=null;raf=requestAnimationFrame(loop);return;}if(last===null){last=t;raf=requestAnimationFrame(loop);return;}const dt=Math.min(100,t-last);last=t;
    try{const next=await controller.tickBattle(dt);if(disposed||stopped)return;const live=next?.activity??controller.getView()?.activity;draw(next??controller.getView(),dt);if(!live){localResult=result(next);await waitVisible(600);battleBridge?.dispose();const release=battleCleanup;battleBridge=null;battleCleanup=null;battleAudio=null;await release?.();if(!disposed)showResult(next);return;}}catch(e){announce(playerMessage(e));return;}raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);
  }

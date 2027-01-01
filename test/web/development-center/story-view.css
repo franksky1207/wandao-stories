@@ -63,3 +63,74 @@
  .story-view-caption{font-size:10px;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.story-view-npc{animation:none;transition:none}}
+
+/* Formal AVG: an art-led viewport, not a square illustration beside a document.
+   Only the active immersive narrative is affected. The historical research
+   workshop keeps its square projection and technical controls. */
+.immersive-frame .explore-activity:has(.exploration-activity[data-activity="task-narrative"][data-phase="active"] .story-scene-view[data-formal="true"]){padding:0;overflow:hidden}
+.immersive-frame .exploration-activity[data-activity="task-narrative"][data-phase="active"]:has(.story-scene-view[data-formal="true"]){position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;display:block;overflow:hidden}
+.immersive-frame .exploration-activity[data-activity="task-narrative"][data-phase="active"]:has(.story-scene-view[data-formal="true"]) .exploration-activity-main{position:absolute;inset:0;display:block;padding:0;overflow:hidden;scrollbar-gutter:auto}
+.immersive-frame .exploration-activity[data-activity="task-narrative"][data-phase="active"]:has(.story-scene-view[data-formal="true"]) .exploration-activity-head{position:absolute;top:var(--safe-top);right:calc(var(--safe-right) + 140px);padding:0;margin:0;z-index:4;display:flex;pointer-events:none}
+.immersive-frame .exploration-activity[data-activity="task-narrative"][data-phase="active"]:has(.story-scene-view[data-formal="true"]) .exploration-activity-head h2,
+.immersive-frame .exploration-activity[data-activity="task-narrative"][data-phase="active"]:has(.story-scene-view[data-formal="true"]) .exploration-activity-head .exploration-activity-note{display:none}
+.immersive-frame .exploration-activity[data-activity="task-narrative"][data-phase="active"]:has(.story-scene-view[data-formal="true"]) .exploration-activity-message:not(:empty){position:absolute;z-index:5;top:calc(var(--safe-top) + 64px);left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);width:max-content;padding:6px 12px;background:#112b39f2;border:1px solid #af9570;border-radius:8px}
+.immersive-frame .exploration-story:has(.story-scene-view[data-formal="true"]){position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+.immersive-frame .story-scene-view[data-formal="true"]{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;overflow:hidden;isolation:isolate;background:#102432}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-body,
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-visual,
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-stage{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;max-width:none;min-height:0;max-height:none;aspect-ratio:auto;overflow:hidden;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-original::before{content:"";position:absolute;inset:-20px;background:var(--story-original-image) center/cover no-repeat;filter:blur(18px) brightness(.58);pointer-events:none}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-background{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-npc{object-fit:contain;transition:filter .18s ease;animation:story-view-appear .2s ease both}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-head{position:absolute;top:var(--safe-top);left:var(--safe-left);max-width:calc(100% - 300px);width:max-content;z-index:3;display:block;min-width:0;padding:8px 12px;border-radius:8px;background:linear-gradient(110deg,#142d3aee,#142d3abb);border:1px solid #d0b47e88;box-shadow:0 2px 10px #0005;pointer-events:none}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-title{font:650 clamp(16px,1.8vw,23px)/1.3 system-ui,"Noto Sans TC",sans-serif;letter-spacing:0;overflow-wrap:break-word;color:#fff2ce}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-meta{font-size:clamp(11px,1.2vw,14px);color:#e7e0d3;margin:2px 0 0;line-height:1.35}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-type,
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-camera-tools{display:none}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-status:not([hidden]){position:absolute;left:50%;top:24%;transform:translateX(-50%);z-index:4;max-width:90%;padding:8px 12px;background:#112b38e8;border:1px solid #d0b47e88;border-radius:8px;text-align:center}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-rail{position:absolute;left:50%;bottom:var(--safe-bottom);transform:translateX(-50%);width:min(960px,calc(100% - var(--safe-left) - var(--safe-right)));max-height:48%;height:auto;min-height:0;display:block;z-index:3;pointer-events:none}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-dialog{height:auto;max-height:48dvh;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7px;padding:11px 15px;background:linear-gradient(135deg,#142c37f5,#112330f0);border:1px solid #d4b980b3;border-radius:11px;box-shadow:0 7px 28px #0007;pointer-events:auto}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-dialog::before{display:none}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-speaker{font-size:clamp(15px,1.7vw,20px);padding:0 0 4px;border-bottom:1px solid #e4c58b45;line-height:1.3;color:#ffe5a7}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-dialog-text{font-size:clamp(15px,1.5vw,18px);line-height:1.6;margin:0;max-height:min(23dvh,135px);overflow-y:auto;overscroll-behavior:contain;word-break:normal;overflow-wrap:break-word;color:#fff6e5}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-actions{display:flex;justify-content:flex-end;align-items:stretch;gap:7px;flex-wrap:wrap;max-height:22dvh;overflow-y:auto;overscroll-behavior:contain}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-actions .story-view-button{min-height:44px;min-width:110px;padding:6px 14px;font:600 14px/1.3 system-ui,sans-serif;white-space:normal}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-actions .story-view-next{min-width:150px}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-actions .story-view-exit{background:#213c49;border:1px solid #9ea999;color:#f8eed7}
+.immersive-frame .story-scene-view[data-formal="true"] .story-view-actions .story-view-choice{flex:1 1 190px;text-align:start}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-head{max-width:calc(100% - 145px);padding:6px 9px}
+ .immersive-frame .exploration-activity[data-activity="task-narrative"][data-phase="active"]:has(.story-scene-view[data-formal="true"]) .exploration-activity-head{top:calc(var(--safe-top) + 49px);right:var(--safe-right)}
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-dialog{padding:9px 11px;gap:6px}
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-actions .story-view-button{flex:0 1 auto;min-width:94px;padding:5px 9px}
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-actions .story-view-next{flex:1 1 auto;min-width:120px}
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-actions .story-view-choice{flex:1 1 100%}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-head{padding:4px 8px}
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-rail{width:min(820px,calc(100% - var(--safe-left) - var(--safe-right)));max-height:48%}
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-dialog{padding:7px 11px;gap:4px}
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-dialog-text{font-size:14px;line-height:1.45;max-height:20dvh}
+ .immersive-frame .story-scene-view[data-formal="true"] .story-view-actions .story-view-button{min-height:44px;font-size:13px;padding:5px 12px}
+}
+/* Map NPC conversations retain the visible world and real mapped actor, not a
+   fabricated portrait. Keep simple choices in a compact lower-edge panel. */
+.immersive-frame .explore-dialogue:not([hidden]){width:min(780px,calc(100% - var(--safe-left) - var(--safe-right)));bottom:calc(var(--safe-bottom) + 48px);max-height:min(45dvh,380px);grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:11px 14px;background:linear-gradient(140deg,#142e3beb,#102432f5);border:1px solid #d7bd87b3;border-radius:10px;box-shadow:0 0 0 100vmax #07182429,0 6px 24px #0008;overflow-y:auto;overscroll-behavior:contain}
+.immersive-frame .explore-dialogue:not([hidden])>:is(h3,p,.explore-dialogue-top){grid-column:1/-1;margin:0}
+.immersive-frame .explore-dialogue:not([hidden]) .explore-story{font-size:clamp(14px,1.45vw,17px);line-height:1.55;margin:0;overflow-wrap:break-word}
+.immersive-frame .explore-dialogue:not([hidden]) h3{font-size:clamp(16px,1.8vw,20px);color:#ffe6ae}
+.immersive-frame .explore-dialogue:not([hidden]) button{min-height:44px;font-size:14px;white-space:normal;line-height:1.3;padding:5px 10px}
+.immersive-frame .explore-dialogue:not([hidden])>.explore-btn:only-of-type{grid-column:1/-1}
+@media(max-width:480px) and (orientation:portrait){
+ .immersive-frame .explore-dialogue:not([hidden]){max-height:48dvh;padding:9px 11px;gap:6px}
+ .immersive-frame .explore-dialogue:not([hidden]) .explore-dialogue-top{flex-wrap:nowrap}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame .explore-dialogue:not([hidden]){max-height:55dvh;bottom:var(--safe-bottom);width:min(640px,calc(100% - 180px));padding:7px 10px;gap:5px}
+ .immersive-frame .explore-dialogue:not([hidden]) .explore-story{font-size:13px}
+}
+/* Upper-edge alternative when the actual speaker occupies the lower edge.
+   The ordinary HUD is hidden here only while the dialogue panel uses its
+   space; it remains mounted and resumes unchanged after dialogue closes. */
+.immersive-frame .explore-dialogue[data-placement="top"]:not([hidden]){top:var(--safe-top);bottom:auto}
+.immersive-frame:has(.explore-dialogue[data-placement="top"]:not([hidden])) .imm-hud{visibility:hidden;pointer-events:none}

@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "fde5b9f75b921c9b9ec91f7cbbd8a9fad5f773b9",
+  "sourceCommit": "ed6b424709d60535ff1070fba670af92fde5aa11",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/fde5b9f75b921c9b9ec91f7cbbd8a9fad5f773b9/",
-  "generatedAt": "2027-01-01T15:44:17.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/ed6b424709d60535ff1070fba670af92fde5aa11/",
+  "generatedAt": "2027-01-01T16:43:11.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -841,162 +841,336 @@
   "immersive": {
     "categories": [
       {
-        "id": "world",
-        "title": "探索與場景",
-        "count": 4
+        "id": "play",
+        "title": "遊戲流程",
+        "count": 8,
+        "featureCount": 5
       },
       {
-        "id": "progression",
+        "id": "content",
+        "title": "玩法與演出",
+        "count": 3,
+        "featureCount": 3
+      },
+      {
+        "id": "inspect",
+        "title": "美術與檢視工具",
+        "count": 8,
+        "featureCount": 4
+      }
+    ],
+    "catalogueGroups": [
+      {
+        "id": "explore",
+        "group": "play",
+        "title": "探索",
+        "links": [
+          {
+            "id": "exploration",
+            "title": "自由探索與傳送",
+            "hint": "40院、NPC、120場景"
+          }
+        ]
+      },
+      {
+        "id": "quests",
+        "group": "play",
         "title": "角色與任務",
-        "count": 4
+        "links": [
+          {
+            "id": "role",
+            "title": "角色資訊",
+            "hint": "能力、技能、裝備"
+          },
+          {
+            "id": "progression",
+            "title": "任務追蹤與取得",
+            "hint": "跨院追蹤及取得能力"
+          }
+        ]
       },
       {
-        "id": "activity",
-        "title": "研習、競賽與戰鬥",
-        "count": 5
+        "id": "save",
+        "group": "play",
+        "title": "保存與恢復",
+        "links": [
+          {
+            "id": "save-recovery",
+            "title": "保存、離線與恢復",
+            "hint": "唯一保留進度的試玩"
+          }
+        ]
       },
       {
-        "id": "persistence",
-        "title": "存檔與恢復",
-        "count": 1
+        "id": "academy",
+        "group": "play",
+        "title": "學院活動",
+        "links": [
+          {
+            "id": "study",
+            "title": "學院研習",
+            "hint": "能力規劃與行程"
+          },
+          {
+            "id": "contest",
+            "title": "校內競賽",
+            "hint": "每日資格、結算"
+          }
+        ]
       },
       {
-        "id": "presentation",
-        "title": "視聽與素材",
-        "count": 5
+        "id": "combat",
+        "group": "play",
+        "title": "戰鬥流程",
+        "links": [
+          {
+            "id": "off-campus",
+            "title": "校外戰鬥",
+            "hint": "下一關、每日突破"
+          },
+          {
+            "id": "task-battle",
+            "title": "任務戰鬥",
+            "hint": "故事額度與取得"
+          }
+        ]
+      },
+      {
+        "id": "interaction",
+        "group": "content",
+        "title": "任務玩法",
+        "links": [
+          {
+            "id": "interaction",
+            "title": "問答、挑戰與劇情",
+            "hint": "選擇示範內容直接操作"
+          }
+        ]
+      },
+      {
+        "id": "chronicle",
+        "group": "content",
+        "title": "閱讀演出",
+        "links": [
+          {
+            "id": "chronicle",
+            "title": "紀事錄閱讀",
+            "hint": "短、中、長篇翻頁"
+          }
+        ]
+      },
+      {
+        "id": "battle-tool",
+        "group": "content",
+        "title": "關卡及戰力",
+        "links": [
+          {
+            "id": "battle",
+            "title": "關卡與戰力配置",
+            "hint": "任選200關、配置及不死觀察"
+          }
+        ]
+      },
+      {
+        "id": "scene-tools",
+        "group": "inspect",
+        "title": "場景與外觀",
+        "links": [
+          {
+            "id": "city",
+            "title": "館舍與外觀展示",
+            "hint": "八館、住宅、造型預覽"
+          },
+          {
+            "id": "panorama",
+            "title": "環景與住宅",
+            "hint": "學院、住宅、七館168景"
+          },
+          {
+            "id": "locations",
+            "title": "學院定位點",
+            "hint": "NPC點、用途、實際尋路"
+          }
+        ]
+      },
+      {
+        "id": "contest-tool",
+        "group": "inspect",
+        "title": "競賽演出",
+        "links": [
+          {
+            "id": "contest-visual",
+            "title": "競賽演出與對手造型",
+            "hint": "13賽演出、不計獎勵"
+          }
+        ]
+      },
+      {
+        "id": "fx-tools",
+        "group": "inspect",
+        "title": "特效及改善比較",
+        "links": [
+          {
+            "id": "effects",
+            "title": "戰鬥特效圖鑑",
+            "hint": "技能效果及組合"
+          },
+          {
+            "id": "visual-prototype",
+            "title": "視覺改善比較",
+            "hint": "原版／改善版地圖及戰鬥"
+          }
+        ]
+      },
+      {
+        "id": "library-tools",
+        "group": "inspect",
+        "title": "素材資料館",
+        "links": [
+          {
+            "id": "art",
+            "title": "美術資料館",
+            "hint": "人物、場景、圖示等"
+          },
+          {
+            "id": "audio",
+            "title": "音樂與音效試聽",
+            "hint": "共用音量及試聽"
+          }
+        ]
       }
     ],
     "routes": [
       {
         "id": "exploration",
         "title": "自由探索與傳送",
-        "group": "world",
+        "group": "play",
         "kind": "authority",
         "persistent": false
       },
       {
         "id": "city",
         "title": "館舍與外觀展示",
-        "group": "world",
+        "group": "inspect",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "locations",
         "title": "學院定位點檢視",
-        "group": "world",
+        "group": "inspect",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "panorama",
         "title": "環景與住宅",
-        "group": "world",
+        "group": "inspect",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "role",
-        "title": "角色視窗",
-        "group": "progression",
+        "title": "角色資訊",
+        "group": "play",
         "kind": "authority",
         "persistent": false
       },
       {
         "id": "progression",
         "title": "任務追蹤與取得",
-        "group": "progression",
+        "group": "play",
         "kind": "authority",
         "persistent": false
       },
       {
         "id": "interaction",
         "title": "問答、挑戰與劇情",
-        "group": "progression",
+        "group": "content",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "chronicle",
         "title": "紀事錄閱讀",
-        "group": "progression",
+        "group": "content",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "study",
         "title": "學院研習",
-        "group": "activity",
+        "group": "play",
         "kind": "authority",
         "persistent": false
       },
       {
         "id": "contest",
         "title": "校內競賽",
-        "group": "activity",
+        "group": "play",
         "kind": "authority",
         "persistent": false
       },
       {
         "id": "contest-visual",
         "title": "競賽演出與對手造型",
-        "group": "presentation",
+        "group": "inspect",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "battle",
-        "title": "戰鬥關卡與戰力配置",
-        "group": "activity",
+        "title": "關卡與戰力配置",
+        "group": "content",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "off-campus",
-        "title": "校外戰鬥日常流程",
-        "group": "activity",
+        "title": "校外戰鬥流程",
+        "group": "play",
         "kind": "authority",
         "persistent": false
       },
       {
         "id": "task-battle",
         "title": "任務戰鬥",
-        "group": "activity",
+        "group": "play",
         "kind": "authority",
         "persistent": false
       },
       {
         "id": "save-recovery",
         "title": "保存、離線與恢復",
-        "group": "persistence",
+        "group": "play",
         "kind": "authority",
         "persistent": true
       },
       {
         "id": "effects",
         "title": "戰鬥特效圖鑑",
-        "group": "presentation",
+        "group": "inspect",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "visual-prototype",
         "title": "視覺改善比較",
-        "group": "presentation",
+        "group": "inspect",
         "kind": "legacy",
         "persistent": false
       },
       {
         "id": "art",
         "title": "美術資料館",
-        "group": "presentation",
+        "group": "inspect",
         "kind": "page",
         "persistent": false
       },
       {
         "id": "audio",
         "title": "音樂與音效試聽",
-        "group": "presentation",
+        "group": "inspect",
         "kind": "page",
         "persistent": false
       }
@@ -1017,6 +1191,13 @@
       "audio"
     ],
     "persistence": "一般情境僅保留初始參數，保存與恢復專用情境獨立持久化",
-    "formalEntryPublished": false
+    "formalEntryPublished": false,
+    "webApp": {
+      "manifest": "web/development-center/manifest.webmanifest",
+      "display": "standalone",
+      "scope": "test-center only",
+      "offline": false,
+      "storageSharing": "not guaranteed"
+    }
   }
 }

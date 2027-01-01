@@ -1,32 +1,32 @@
 // P4 test-center catalogue: one named function per initial scenario. Nothing
 // here opens the formal namespace or produces gameplay results.
+// The public catalogue groups related goals; route IDs remain exact deep
+// links to independently validated scenarios or observation tools.
 export const categories=Object.freeze([
- {id:'world',title:'探索與場景',description:'行走、出入口、人物及環景'},
- {id:'progression',title:'角色與任務',description:'查閱能力、追蹤任務及完成目標'},
- {id:'activity',title:'研習、競賽與戰鬥',description:'從對應場所開始活動'},
- {id:'persistence',title:'存檔與恢復',description:'可保留進度並重新載入'},
- {id:'presentation',title:'視聽與素材',description:'比較演出效果及查閱素材'}
+ {id:'play',title:'遊戲流程',description:'依正式規則試玩代表性流程'},
+ {id:'content',title:'玩法與演出',description:'直接查看各玩法及測試配置'},
+ {id:'inspect',title:'美術與檢視工具',description:'素材、專用檢視與改善比較，不算遊戲成果'}
 ]);
 const list=[
- {id:'exploration',group:'world',title:'自由探索與傳送',hint:'從萬道廣場出發，查看地圖、傳送至40院、靠近人物及進入120個場景。',kind:'authority',icon:'⌖'},
- {id:'city',group:'world',title:'館舍與外觀展示',hint:'由主城走入八館，預覽既有住宅與男女造型；展示不代表已取得商品。',kind:'legacy',icon:'◇',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)},
- {id:'locations',group:'world',title:'學院定位點檢視',hint:'選擇學院與定位點，查看適合放置NPC的位置並試走。',kind:'legacy',icon:'⌖',load:()=>import('./ab01-a.mjs').then(m=>m.createAb01A)},
- {id:'panorama',group:'world',title:'環景與住宅',hint:'直接查看學院三景、住宅及館舍環景，拖曳觀察視角與人物呈現。',kind:'legacy',icon:'◉',load:()=>import('./panorama-workshop.mjs').then(m=>m.createPanoramaWorkshop)},
- {id:'role',group:'progression',title:'角色視窗',hint:'查看能力、80種技能、40件特殊道具、裝備與資源。已習得一項示範技能。',kind:'authority',icon:'♙'},
- {id:'progression',group:'progression',title:'任務追蹤與取得',hint:'從天文學院開始，已達第一階門檻；追蹤「失準的觀測紀錄」，跨院前往發布NPC。',kind:'authority',icon:'◆'},
- {id:'interaction',group:'progression',title:'問答、挑戰與劇情',hint:'直接試玩問答、158種挑戰版本與劇情演出。使用示範內容。',kind:'legacy',icon:'✧',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
- {id:'chronicle',group:'progression',title:'紀事錄閱讀',hint:'試閱短、中、長篇文章與翻頁效果。',kind:'legacy',icon:'▤',load:()=>import('../../src/main-city/chronicle-reader.mjs').then(m=>options=>m.createChronicleReader({...options,assetURL:p=>new URL(p,options.repoBase).href}))},
- {id:'study',group:'activity',title:'學院研習',hint:'直接進入研習規劃，初始額度20點；可安排多院及次數，確認後自動完成行程。',kind:'authority',icon:'✺'},
- {id:'contest',group:'activity',title:'校內競賽',hint:'直接進入競賽館，參加13種競賽，查看結果與獎勵。',kind:'authority',icon:'♜'},
- {id:'contest-visual',group:'presentation',title:'競賽演出與對手造型',hint:'觀察13種競賽的演出、對手配色與配件；不計勝負及獎勵。',kind:'legacy',icon:'♜',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)},
- {id:'battle',group:'activity',title:'戰鬥關卡與戰力配置',hint:'選擇200關與戰力配置，正常挑戰或觀察戰鬥演出。',kind:'legacy',icon:'◎',load:()=>import('./battle-workshop.mjs').then(m=>m.createBattleWorkshop)},
- {id:'off-campus',group:'activity',title:'校外戰鬥日常流程',hint:'直接挑戰下一關，可選單一或十種已習得的I階技能。每日最多突破10關。',kind:'authority',icon:'◎'},
- {id:'task-battle',group:'activity',title:'任務戰鬥',hint:'已習得一項示範技能，接受砂耳咕嚕調查，體驗任務戰鬥及故事額度。',kind:'authority',icon:'✦'},
- {id:'save-recovery',group:'persistence',title:'保存、離線與恢復',hint:'此試玩會保留進度，可測試重新載入、匯出、匯入與重新開始。',kind:'authority',icon:'▣',persistent:true},
- {id:'effects',group:'presentation',title:'戰鬥特效圖鑑',hint:'選擇技能與跨院組合，觀看效果演出。',kind:'legacy',icon:'✦',load:()=>import('./effect-workshop.mjs').then(m=>m.createEffectWorkshop)},
- {id:'visual-prototype',group:'presentation',title:'視覺改善比較',hint:'比較原版與改善後的遮擋、環境動態及戰鬥特效。',kind:'legacy',icon:'◈',load:()=>import('./visual-prototype.mjs').then(m=>m.createVisualPrototype)},
- {id:'art',group:'presentation',title:'美術資料館',hint:'分類檢閱全校正式人物、背景、住宅、造型、圖示及動畫。',kind:'page',icon:'▧',load:()=>import('./gallery.mjs').then(m=>m.createGallery)},
- {id:'audio',group:'presentation',title:'音樂與音效試聽',hint:'試聽16首正式音樂、123個音效，調整共用音量。',kind:'page',icon:'♫',load:()=>import('./audio-workshop.mjs').then(m=>m.createAudioWorkshop)}
+ {id:'exploration',group:'play',title:'自由探索與傳送',hint:'從萬道廣場出發，查看地圖、傳送至40院、靠近人物及進入120個場景。',kind:'authority',icon:'⌖'},
+ {id:'city',group:'inspect',title:'館舍與外觀展示',hint:'由主城走入八館，預覽既有住宅與男女造型；展示不代表已取得商品。',kind:'legacy',icon:'◇',load:()=>import('../../src/main-city/prototype.mjs').then(m=>m.createCityWorkshop)},
+ {id:'locations',group:'inspect',title:'學院定位點檢視',hint:'選擇學院與定位點，查看適合放置NPC的位置並試走。',kind:'legacy',icon:'⌖',load:()=>import('./ab01-a.mjs').then(m=>m.createAb01A)},
+ {id:'panorama',group:'inspect',title:'環景與住宅',hint:'直接查看學院三景、住宅及館舍環景，拖曳觀察視角與人物呈現。',kind:'legacy',icon:'◉',load:()=>import('./panorama-workshop.mjs').then(m=>m.createPanoramaWorkshop)},
+ {id:'role',group:'play',title:'角色資訊',hint:'查看能力、80種技能、40件特殊道具、裝備與資源。已習得一項示範技能。',kind:'authority',icon:'♙'},
+ {id:'progression',group:'play',title:'任務追蹤與取得',hint:'從天文學院開始，已達第一階門檻；追蹤「失準的觀測紀錄」，跨院前往發布NPC。',kind:'authority',icon:'◆'},
+ {id:'interaction',group:'content',title:'問答、挑戰與劇情',hint:'直接試玩問答、158種挑戰版本與劇情演出。使用示範內容。',kind:'legacy',icon:'✧',load:()=>import('./interaction-workshop.mjs').then(m=>m.createInteractionWorkshop)},
+ {id:'chronicle',group:'content',title:'紀事錄閱讀',hint:'試閱短、中、長篇文章與翻頁效果。',kind:'legacy',icon:'▤',load:()=>import('../../src/main-city/chronicle-reader.mjs').then(m=>options=>m.createChronicleReader({...options,assetURL:p=>new URL(p,options.repoBase).href}))},
+ {id:'study',group:'play',title:'學院研習',hint:'直接進入研習規劃，初始額度20點；可安排多院及次數，確認後自動完成行程。',kind:'authority',icon:'✺'},
+ {id:'contest',group:'play',title:'校內競賽',hint:'直接進入競賽館，參加13種競賽，查看結果與獎勵。',kind:'authority',icon:'♜'},
+ {id:'contest-visual',group:'inspect',title:'競賽演出與對手造型',hint:'觀察13種競賽的演出、對手配色與配件；不計勝負及獎勵。',kind:'legacy',icon:'♜',load:()=>import('./contest-workshop.mjs').then(m=>m.createContestWorkshop)},
+ {id:'battle',group:'content',title:'關卡與戰力配置',hint:'選擇200關與戰力配置，正常挑戰或觀察戰鬥演出。',kind:'legacy',icon:'◎',load:()=>import('./battle-workshop.mjs').then(m=>m.createBattleWorkshop)},
+ {id:'off-campus',group:'play',title:'校外戰鬥流程',hint:'直接挑戰下一關，可選單一或十種已習得的I階技能。每日最多突破10關。',kind:'authority',icon:'◎'},
+ {id:'task-battle',group:'play',title:'任務戰鬥',hint:'已習得一項示範技能，接受砂耳咕嚕調查，體驗任務戰鬥及故事額度。',kind:'authority',icon:'✦'},
+ {id:'save-recovery',group:'play',title:'保存、離線與恢復',hint:'此試玩會保留進度，可測試重新載入、匯出、匯入與重新開始。',kind:'authority',icon:'▣',persistent:true},
+ {id:'effects',group:'inspect',title:'戰鬥特效圖鑑',hint:'選擇技能與跨院組合，觀看效果演出。',kind:'legacy',icon:'✦',load:()=>import('./effect-workshop.mjs').then(m=>m.createEffectWorkshop)},
+ {id:'visual-prototype',group:'inspect',title:'視覺改善比較',hint:'比較原版與改善後的遮擋、環境動態及戰鬥特效。',kind:'legacy',icon:'◈',load:()=>import('./visual-prototype.mjs').then(m=>m.createVisualPrototype)},
+ {id:'art',group:'inspect',title:'美術資料館',hint:'分類檢閱全校正式人物、背景、住宅、造型、圖示及動畫。',kind:'page',icon:'▧',load:()=>import('./gallery.mjs').then(m=>m.createGallery)},
+ {id:'audio',group:'inspect',title:'音樂與音效試聽',hint:'試聽16首正式音樂、123個音效，調整共用音量。',kind:'page',icon:'♫',load:()=>import('./audio-workshop.mjs').then(m=>m.createAudioWorkshop)}
 ];
 export const scenarios=Object.freeze(list);
 export const scenarioById=new Map(list.map(x=>[x.id,x]));
@@ -35,20 +35,43 @@ export const initialRoute=hash=>{const id=hash.replace(/^#/,'');return scenarioB
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 function button(text,handler,className='imm-btn'){const b=el('button',className,text);b.type='button';b.addEventListener('click',handler);return b}
 function links(id,title){const a=el('a','',title);a.href='#'+id;return a}
+// A group is a visual/function family, not a route or extra menu. Every
+// child link opens exactly its existing validated scenario with one click.
+export const catalogueGroups=Object.freeze([
+ {id:'explore',group:'play',title:'探索',links:[['exploration','自由探索與傳送','40院、NPC、120場景']]},
+ {id:'quests',group:'play',title:'角色與任務',links:[['role','角色資訊','能力、技能、裝備'],['progression','任務追蹤與取得','跨院追蹤及取得能力']]},
+ {id:'save',group:'play',title:'保存與恢復',links:[['save-recovery','保存、離線與恢復','唯一保留進度的試玩']]},
+ {id:'academy',group:'play',title:'學院活動',links:[['study','學院研習','能力規劃與行程'],['contest','校內競賽','每日資格、結算']]},
+ {id:'combat',group:'play',title:'戰鬥流程',links:[['off-campus','校外戰鬥','下一關、每日突破'],['task-battle','任務戰鬥','故事額度與取得']]},
+ {id:'interaction',group:'content',title:'任務玩法',links:[['interaction','問答、挑戰與劇情','選擇示範內容直接操作']]},
+ {id:'chronicle',group:'content',title:'閱讀演出',links:[['chronicle','紀事錄閱讀','短、中、長篇翻頁']]},
+ {id:'battle-tool',group:'content',title:'關卡及戰力',links:[['battle','關卡與戰力配置','任選200關、配置及不死觀察']]},
+ {id:'scene-tools',group:'inspect',title:'場景與外觀',links:[['city','館舍與外觀展示','八館、住宅、造型預覽'],['panorama','環景與住宅','學院、住宅、七館168景'],['locations','學院定位點','NPC點、用途、實際尋路']]},
+ {id:'contest-tool',group:'inspect',title:'競賽演出',links:[['contest-visual','競賽演出與對手造型','13賽演出、不計獎勵']]},
+ {id:'fx-tools',group:'inspect',title:'特效及改善比較',links:[['effects','戰鬥特效圖鑑','技能效果及組合'],['visual-prototype','視覺改善比較','原版／改善版地圖及戰鬥']]},
+ {id:'library-tools',group:'inspect',title:'素材資料館',links:[['art','美術資料館','人物、場景、圖示等'],['audio','音樂與音效試聽','共用音量及試聽']]}
+]);
 export function renderCatalogue(container){
- const intro=el('section','p4-intro');intro.append(el('h1','','選擇要試玩的功能'),el('p','','直接選擇功能開始試玩。除「保存、離線與恢復」外，重新整理會回到試玩起點；不影響正式遊戲的存檔。'));
+ const intro=el('section','p4-intro');intro.append(el('h1','','選擇試玩功能'),el('p','','一般試玩重整即回起點；只有保存與恢復會留進度。所有入口均與正式存檔隔離。'));
  const sections=el('div','p4-categories');
  for(const group of categories){
-  const section=el('section','p4-category'),h=el('header','p4-category-head');h.append(el('h2','',group.title),el('p','',group.description));section.append(h);section.id='group-'+group.id;
-  const grid=el('div','p4-cards');
-  for(const item of list.filter(x=>x.group===group.id)){
-   const card=links(item.id,'');card.className='p4-card';card.dataset.nav=item.id;
-   const icon=el('span','p4-icon',item.icon);icon.setAttribute('aria-hidden','true');
-   const detail=el('div','p4-card-detail');detail.append(el('h3','',item.title),el('p','',item.hint));
-   const action=el('span','p4-card-action',item.kind==='page'?'查閱 →':'進入 →');
-   card.append(icon,detail,action);grid.append(card);
+  const section=el('section','p4-category'),h=el('header','p4-category-head');
+  h.append(el('h2','',group.title),el('p','',group.description));section.append(h);section.id='group-'+group.id;
+  const groups=el('div','p4-cards');
+  for(const family of catalogueGroups.filter(x=>x.group===group.id)){
+   const cluster=el('section','p4-feature');cluster.dataset.feature=family.id;
+   if(family.links.length>1)cluster.append(el('h3','p4-feature-title',family.title));
+   const grid=el('div','p4-feature-links');
+   for(const [id,title,hint] of family.links){
+    const item=scenarioById.get(id),card=links(item.id,'');card.className='p4-card';card.dataset.nav=item.id;
+    const icon=el('span','p4-icon',item.icon);icon.setAttribute('aria-hidden','true');
+    const detail=el('div','p4-card-detail');detail.append(el('strong','',title),el('small','',hint));
+    const action=el('span','p4-card-action','›');action.setAttribute('aria-hidden','true');
+    card.append(icon,detail,action);grid.append(card);
+   }
+   cluster.append(grid);groups.append(cluster);
   }
-  section.append(grid);sections.append(section);
+  section.append(groups);sections.append(section);
  }
  container.replaceChildren(intro,sections);
 }

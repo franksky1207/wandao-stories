@@ -1,6 +1,6 @@
 // Reusable narrative presentation for both formal story and review modes.
 // Authoritative completion/weekly state belongs to the caller, never this view.
-import { normalizeSphereScene, boundSpherePose, moveSpherePose } from '../panorama/sphere.mjs';
+import { normalizeSphereScene, boundSpherePose, moveSpherePose, sphereViewport } from '../panorama/sphere.mjs';
 import { createSphereRenderer } from '../panorama/warp-renderer.mjs';
 
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
@@ -116,7 +116,7 @@ function npcBounds(entry){
   }catch{}
   return entry.alpha={left:0,top:0,right:1,bottom:1};
 }
-function placeNpc(entry,npc,i,count,speaking){
+function placeNpc(entry,npc,i,count,speaking,layout=null){
   const img=entry.img,alpha=npcBounds(entry);
   const aspect=img.naturalWidth/img.naturalHeight,visibleWidth=alpha.right-alpha.left,visibleHeight=alpha.bottom-alpha.top;
   const maxWidth=count===2?.45:.76;
@@ -126,18 +126,30 @@ function placeNpc(entry,npc,i,count,speaking){
   img.classList.toggle('story-view-npc-speaking',speaking);
   img.classList.toggle('story-view-npc-listening',!speaking);
   img.alt=npc.name;img.draggable=false;
+  if(layout?.width>0&&layout.height>0){
+    // Equal horizontal/vertical source scale in physical viewport pixels. The
+    // dialogue occupies only the lower edge; keep the visible actor above it.
+    const sw=layout.width,sh=layout.height,upper=Math.min(96,sh*.105),bottom=Math.max(upper+24,Math.min(sh*.96,layout.dialogTop-8));
+    const visible=Math.min(sh*.78,Math.max(22,(bottom-upper)*.94)),maxW=sw*(count===2?.42:.8);
+    const h=Math.min(visible/visibleHeight,maxW/(visibleWidth*aspect)),w=h*aspect,x=(count===1?.5:i===0?.27:.73)*sw;
+    img.style.width=w+'px';img.style.height=h+'px';img.style.left=(x-w*(alpha.left+alpha.right)/2)+'px';img.style.top=(bottom-h*alpha.bottom)+'px';
+    img.dataset.visibleHeight=String(h*visibleHeight/sh);
+  }else{
   img.style.cssText=`width:${width*100}%;height:${height*100}%;left:${(center-width*(alpha.left+alpha.right)/2)*100}%;top:${(.93-height*alpha.bottom)*100}%`;
-  img.dataset.npcId=npc.id;img.dataset.visibleHeight=String(height*visibleHeight);
+  img.dataset.visibleHeight=String(height*visibleHeight);
+  }
+  img.dataset.npcId=npc.id;
   return img;
 }
 
-export async function createStorySceneView({container,repoBase,assetBase,catalog,signal,formal=false,onAdvance=()=>{},onChoice=()=>{},onError=()=>{}}={}){
+export async function createStorySceneView({container,repoBase,assetBase,catalog,signal,formal=false,onAdvance=()=>{},onChoice=()=>{},onExit=null,onError=()=>{}}={}){
   if(!container)throw Error('缺少故事呈現容器');
+  const artLed=formal&&Boolean(container.closest('.immersive-frame'));
   const data=catalog?(catalog.scenes instanceof Map?catalog:normalizeStoryCatalog(catalog)):await loadStoryCatalog({repoBase,assetBase,signal});
   if(signal?.aborted)throw Error('故事呈現已取消');
   const assets=baseURL(assetBase??repoBase),cache=createImageCache(path=>new URL(path,assets).href);
   const root=node('section','story-scene-view'),head=node('header','story-view-head'),title=node('h2','story-view-title'),metaLine=node('p','story-view-meta'),badge=node('span','story-view-type');
-  head.append(title,badge,metaLine);
+  head.append(title,badge,metaLine);root.dataset.formal=String(formal);
   const body=node('div','story-view-body'),visual=node('div','story-view-visual'),stage=node('div','story-view-stage'),originalLayer=node('div','story-view-original'),canvas=node('canvas','story-view-canvas'),actors=node('div','story-view-actors'),caption=node('div','story-view-caption'),status=node('p','story-view-status');
   stage.append(originalLayer,canvas,actors);canvas.hidden=true;canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',formal?'場景環景；拖曳或使用方向鍵環視':'場景環景；拖曳或使用方向鍵環視，Home回正');status.setAttribute('role','status');status.hidden=true;
   const tools=node('div','story-view-camera-tools');
@@ -148,16 +160,19 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
   const rail=node('div','story-view-rail'),dialog=node('section','story-view-dialog'),speakerLine=node('strong','story-view-speaker'),dialogText=node('p','story-view-dialog-text'),actions=node('div','story-view-actions');
   dialog.setAttribute('aria-live','polite');dialogText.setAttribute('aria-atomic','true');dialog.append(speakerLine,dialogText,actions);
   rail.append(dialog);body.append(visual,rail);root.append(head,body);container.replaceChildren(root);
-  let disposed=false,active=true,serial=0,frame=0,renderer=null,scene=null,loaded=null,rawStep=null,model=null,mode='sphere',preferredMode='sphere',pose={yaw:0,pitch:0},renderedPose=null,pointer=null,busy=false,consumed=false,draws=0,drawError=null,loadError=null;
+  let disposed=false,active=true,serial=0,frame=0,renderer=null,scene=null,loaded=null,rawStep=null,model=null,mode='sphere',preferredMode='sphere',pose={yaw:0,pitch:0},renderedPose=null,pointer=null,busy=false,consumed=false,exiting=false,draws=0,drawError=null,loadError=null;
   let keep=new Set();
+ const viewportScene=()=>artLed&&scene?.panorama?sphereViewport(scene.panorama,stage.clientWidth,stage.clientHeight):scene?.panorama;
+ function actorLayout(){if(!artLed)return null;const b=stage.getBoundingClientRect(),d=dialog.getBoundingClientRect();return {width:b.width,height:b.height,dialogTop:d.height>0?d.top-b.top:b.height};}
+ function layoutActors(){if(!model||!loaded?.npcEntries)return;const layout=actorLayout();model.npcs.forEach((npc,i)=>placeNpc(loaded.npcEntries[i],npc,i,model.npcs.length,model.speaker===null||model.speaker.id===npc.id,layout));}
   const sayStatus=(text='')=>{status.hidden=!text;status.textContent=text};
   function fail(error){try{onError(error)}catch{}}
   function buttons(){
     const hasSphere=!!loaded?.sphere&&!drawError;
-    toggle.disabled=!hasSphere||busy;toggle.textContent=mode==='sphere'?'原圖':'環景';toggle.setAttribute('aria-label',mode==='sphere'?'切換為正式原圖':'切換為環景');toggle.setAttribute('aria-pressed',String(mode==='original'));
-    reset.disabled=!hasSphere||mode!=='sphere'||busy;
+    toggle.disabled=!hasSphere||busy||exiting;toggle.textContent=mode==='sphere'?'原圖':'環景';toggle.setAttribute('aria-label',mode==='sphere'?'切換為正式原圖':'切換為環景');toggle.setAttribute('aria-pressed',String(mode==='original'));
+    reset.disabled=!hasSphere||mode!=='sphere'||busy||exiting;
     caption.textContent=scene?.name??'';
-    for(const b of actions.querySelectorAll('button'))b.disabled=busy||consumed;
+    for(const b of actions.querySelectorAll('button'))b.disabled=busy||exiting||(consumed&&(!loadError||!b.matches('.story-view-exit,.story-view-retry')));
   }
   function renderFallback(e){drawError=e.message;releaseRenderer();mode='original';canvas.hidden=true;renderedPose=null;sayStatus(formal?'':'此裝置暫時無法顯示環景，保留正式原圖。');buttons();fail(e)}
   function contextLost(e){e.preventDefault();if(!disposed&&renderer)renderFallback(Error('WebGL context遺失'))}
@@ -170,7 +185,9 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
       const dpr=Math.min(devicePixelRatio||1,2,1024/Math.max(cssWidth,cssHeight)),w=Math.max(1,Math.round(cssWidth*dpr)),h=Math.max(1,Math.round(cssHeight*dpr));
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
       if(!renderer){renderer=createSphereRenderer();renderer.canvas.addEventListener('webglcontextlost',contextLost)}
-      renderer.draw(canvas.getContext('2d'),loaded.sphere.img,loaded.original.img,scene.panorama,pose,w,h);
+      // Full-viewport perspective uses the existing sphere image; the square original patch
+      // must not be stretched onto a different viewing cone. Nonformal square stays unchanged.
+      renderer.draw(canvas.getContext('2d'),loaded.sphere.img,artLed?null:loaded.original.img,viewportScene(),pose,w,h);
       renderedPose={...pose};canvas.hidden=false;draws++;
     }catch(e){renderFallback(e)}
   }
@@ -188,10 +205,10 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
     const progress=meta.levelNumber!=null?`第 ${meta.levelNumber}／${meta.totalLevels??40} 關`:'';
     const academy=data.academyNames.get(scene.academyNumber)??meta.academyName??'';
     const phase=phaseNames[meta.phase]??'';
-    metaLine.textContent=[progress,academy,phase].filter(Boolean).join(' ・ ');
+    metaLine.textContent=(formal?[academy,scene.name]:[progress,academy,phase]).filter(Boolean).join(' ・ ');
   }
   async function invoke(kind,choice){
-    if(disposed||!active||busy||consumed||!rawStep)return;
+    if(disposed||!active||busy||exiting||consumed||!rawStep)return;
     consumed=true;buttons();
     const callSerial=serial;
     try{
@@ -199,12 +216,19 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
       if(result===false&&callSerial===serial){consumed=false;buttons()}
     }catch(e){if(!disposed&&callSerial===serial){consumed=false;buttons();sayStatus('暫時無法繼續，請再試一次。')}fail(e)}
   }
+  async function invokeExit(){
+    if(!onExit||disposed||!active||busy||exiting||(consumed&&!loadError))return;
+    exiting=true;buttons();
+    try{await onExit();}catch(e){if(!disposed)sayStatus('暫時無法離開，請再試一次。');fail(e);}
+    finally{if(!disposed){exiting=false;buttons();}}
+  }
   function renderDialogue(step,meta){
     speakerLine.textContent=model.speaker?.name??'旁白';
     dialogText.textContent=model.text;
     dialogText.classList.toggle('story-view-clickable',!model.choices.length);
     dialogText.tabIndex=model.choices.length?-1:0;
     actions.replaceChildren();
+    if(onExit)actions.append(button('暫時離開',invokeExit,'story-view-button story-view-exit'));
     if(model.choices.length){
       for(const choice of model.choices)actions.append(button(choice.label,()=>invoke('choice',choice),'story-view-button story-view-choice'));
     }else actions.append(button(meta.nextLabel??'繼續',()=>invoke('next'),'story-view-button story-view-next'));
@@ -214,20 +238,20 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
   dialogText.addEventListener('click',clickText);dialogText.addEventListener('keydown',textKey);
   function commit(next,step,meta,original,sphere,npcEntries,sphereError){
     const changed=scene?.id!==next.scene.id;
-    const actorNodes=next.npcs.map((npc,i)=>placeNpc(npcEntries[i],npc,i,next.npcs.length,next.speaker===null||next.speaker.id===npc.id));
+    const actorNodes=next.npcs.map((npc,i)=>placeNpc(npcEntries[i],npc,i,next.npcs.length,next.speaker===null||next.speaker.id===npc.id,actorLayout()));
     if(changed){
       pose={yaw:0,pitch:0};renderedPose=null;pointer=null;drawError=null;canvas.hidden=true;
       original.img.className='story-view-background';original.img.alt=next.scene.name;original.img.draggable=false;
-      originalLayer.replaceChildren(original.img);stage.classList.remove('story-view-dragging');
+      originalLayer.replaceChildren(original.img);if(artLed)originalLayer.style.setProperty('--story-original-image','url('+JSON.stringify(original.img.src)+')');stage.classList.remove('story-view-dragging');
       mode=sphere?preferredMode:'original';
     }
-    scene=next.scene;loaded={original,sphere};model=next;rawStep=step;
+    scene=next.scene;loaded={original,sphere,npcEntries};model=next;rawStep=step;
     if(!sphere){mode='original';canvas.hidden=true}
     for(const actor of [...actors.children])if(!actorNodes.includes(actor))actor.remove();
     for(const actor of actorNodes)if(actor.parentNode!==actors)actors.append(actor);
     // Preserve source speaking positions without replacing or re-decoding
     // actors that remain in the scene.
-    updateMeta(meta);renderDialogue(step,meta);
+    updateMeta(meta);renderDialogue(step,meta);layoutActors();
     consumed=false;busy=false;loadError=null;dialog.removeAttribute('aria-busy');
     sayStatus(formal?'':sphereError?'無法讀取此處環景，已顯示正式原圖。':drawError?'此裝置暫時無法顯示環景，保留正式原圖。':'');
     keep=new Set([original.path,sphere?.path,...npcEntries.map(e=>e.path)].filter(Boolean));cache.evict(keep);
@@ -270,7 +294,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
       if(disposed||token!==serial)return false;
       busy=false;consumed=true;loadError=e.message;dialog.removeAttribute('aria-busy');
       sayStatus(e.message+'。請重新載入此段。');
-      actions.replaceChildren(button('重試載入',()=>void show(step,meta),'story-view-button story-view-next')); // retry remains available
+      actions.replaceChildren(...(onExit?[button('暫時離開',invokeExit,'story-view-button story-view-exit')]:[]),button('重試載入',()=>void show(step,meta),'story-view-button story-view-next story-view-retry')); // retry remains available
       fail(e);return false;
     }
   }
@@ -280,7 +304,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
   }
   function move(e){
     if(pointer?.id!==e.pointerId||!scene?.panorama)return;
-    pose=moveSpherePose(scene.panorama,pose,e.clientX-pointer.x,e.clientY-pointer.y,canvas.clientWidth,canvas.clientHeight);
+    pose=moveSpherePose(viewportScene(),pose,e.clientX-pointer.x,e.clientY-pointer.y,canvas.clientWidth,canvas.clientHeight);
     pointer.x=e.clientX;pointer.y=e.clientY;requestPaint();e.preventDefault();
   }
   function up(e){if(pointer?.id===e.pointerId){pointer=null;stage.classList.remove('story-view-dragging')}}
@@ -292,7 +316,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
   }
   const ev={pointerdown:down,pointermove:move,pointerup:up,pointercancel:up,lostpointercapture:up,keydown:key};
   for(const [name,fn] of Object.entries(ev))canvas.addEventListener(name,fn);
-  const observer=new ResizeObserver(requestPaint);observer.observe(stage);
+  const observer=new ResizeObserver(()=>{layoutActors();requestPaint()});observer.observe(stage);if(artLed)observer.observe(dialog);
   function visibility(){if(document.hidden){pointer=null;stage.classList.remove('story-view-dragging');cancelAnimationFrame(frame);frame=0}else requestPaint()}
   document.addEventListener('visibilitychange',visibility);
   function setActive(next){
@@ -301,7 +325,7 @@ export async function createStorySceneView({container,repoBase,assetBase,catalog
     else requestPaint();
   }
   function getStats(){
-    return {sceneId:scene?.id??null,active,mode,pose:{...pose},renderedPose:renderedPose?{...renderedPose}:null,draws,drawError,loadError,busy,consumed,npcIds:model?.npcs.map(n=>n.id)??[],speakerId:model?.speaker?.id??null,npcVisibleHeights:[...actors.children].map(n=>Number(n.dataset.visibleHeight)),rendererBytes:renderer?.bytes??0,...cache.stats()};
+    return {sceneId:scene?.id??null,active,mode,pose:{...pose},renderedPose:renderedPose?{...renderedPose}:null,draws,drawError,loadError,busy,consumed,exiting,npcIds:model?.npcs.map(n=>n.id)??[],speakerId:model?.speaker?.id??null,npcVisibleHeights:[...actors.children].map(n=>Number(n.dataset.visibleHeight)),rendererBytes:renderer?.bytes??0,...cache.stats()};
   }
   function dispose(){
     if(disposed)return;disposed=true;serial++;active=false;pointer=null;document.removeEventListener('visibilitychange',visibility);observer.disconnect();cancelAnimationFrame(frame);frame=0;
