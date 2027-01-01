@@ -4476,5 +4476,95 @@
         "http": []
       }
     ]
+  },
+  "public": {
+    "source": "ac74a22c7ab928b158ff1a125dca295e70acfab7",
+    "ghPages": "8cc381cf9345d2a4a88e31960918b99b705701d5",
+    "pagesRun": 53095910480,
+    "conclusion": "success",
+    "remoteTreeExactFiles": 1022,
+    "httpChecks": [
+      {
+        "path": "test/deployment-manifest.json",
+        "status": 200,
+        "sha": "9eb548fb1607bde2ac14b4efefb5b718a5ca44c8",
+        "match": true
+      },
+      {
+        "path": "test/release-info.json",
+        "status": 200,
+        "sha": "a8fd01e43ef6e662bd32a404ff30a3e75bb42117",
+        "match": true
+      },
+      {
+        "path": "test/src/player-state/service.mjs",
+        "status": 200,
+        "sha": "6934cc1f3da9bdcb384afcfc13e496fd9b6fdd0e",
+        "match": true
+      },
+      {
+        "path": "test/src/player-state/repository.mjs",
+        "status": 200,
+        "sha": "1582121750eb2cb0712ca246a2153e2c9edec723",
+        "match": true
+      },
+      {
+        "path": "test/src/study/workshop.mjs",
+        "status": 200,
+        "sha": "5f32143b2ba57efcdf3759978d331f6c038cf7b8",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/activity-view.mjs",
+        "status": 200,
+        "sha": "d61ab1ac2775a5a5376915a6aa29bf3eba309551",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/activities.mjs",
+        "status": 200,
+        "sha": "93decb95f64f8621ade4d7a4ac176ba3242e36de",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/fixtures.mjs",
+        "status": 200,
+        "sha": "2dc6c69f062c3e887b321f426d5fc3189fc3a4c2",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/workshop.mjs",
+        "status": 200,
+        "sha": "1c2cdc0c4d831e9f982e1ffac0331fc4ebfb8469",
+        "match": true
+      },
+      {
+        "path": "test/src/exploration/workshop.css",
+        "status": 200,
+        "sha": "4265a608f54112ab9ee977bb815047a3c0e712d3",
+        "match": true
+      },
+      {
+        "path": "test/web/development-center/release-info.json",
+        "status": 200,
+        "sha": "a8fd01e43ef6e662bd32a404ff30a3e75bb42117",
+        "match": true
+      }
+    ],
+    "publicLiveUI": {
+      "version": "ac74a22",
+      "browser": "Cloud Chrome",
+      "tested": [
+        "isolated writer takeover",
+        "academy 13 to 01 travel",
+        "new two-task overview and NPC selection",
+        "opening dialogue → automatic task acceptance",
+        "real task battle 1.25 s: 砂耳咕嚕5/5; HP1150; story100→99",
+        "return to math academy; completed 1/1 and accepted2/2",
+        "reload persisted story99, task completion, map",
+        "other existing navigation links visible; no standalone engineering route"
+      ],
+      "notFullPublicRegression": true
+    }
   }
 }

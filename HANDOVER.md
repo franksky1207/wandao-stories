@@ -39,8 +39,8 @@
 
 ## 當前施工及後續（依授權）
 
-AB-01/02已正式結案。AB-03已完成端到端整合驗收、等待外部複核；C養成經濟、D正式任務、正式NPC／內容量產、舊第11批及主城第5階段均未授權。視覺優化只調查規劃，需另案裁決。
+AB-01/02已正式結案。AB-03已完成端到端整合驗收、等待外部複核；C養成經濟、D正式任務、正式NPC／內容量產、舊第11批及主城第5階段均未授權。視覺優化與UI方法僅調查規劃，[地圖](關卡設計再思考.md#world-visual-research)、[VFX](關卡設計再思考.md#procedural-vfx-research)、[Taste Skill](關卡設計再思考.md#taste-skill-research)需另案裁決。
 
 ## 公開版本
 
-最新實際建置來源 31ca17c74c3745845ce20da778fa4aff14c88d9a，gh-pages 7453f39ef5d7d52a8539d5b7da26e4099907da12；[開發測試中心](https://franksky1207.github.io/wandao-stories/test/)、[探索世界](https://franksky1207.github.io/wandao-stories/test/#exploration)、[版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)。AB-02入口補修成功及公開實走；保留[學院定位點](https://franksky1207.github.io/wandao-stories/test/#locations)與其他既有入口。B底層入口及舊故事週已退役。純文件不重新部署，公開版不是正式玩家版。[研究索引](research/README.md)。
+最新實際建置來源 ac74a22c7ab928b158ff1a125dca295e70acfab7，gh-pages 8cc381cf9345d2a4a88e31960918b99b705701d5；[開發測試中心](https://franksky1207.github.io/wandao-stories/test/)、[探索世界](https://franksky1207.github.io/wandao-stories/test/#exploration)、[版本資訊](https://franksky1207.github.io/wandao-stories/test/release-info.json)。AB-03統一發布成功（Pages run 53095910480）；公開實玩跨院、第二條任務承接、指定敵5／5、額度100→99、返回及重載保留；保留[學院定位點](https://franksky1207.github.io/wandao-stories/test/#locations)與其他既有入口。B底層入口及舊故事週已退役。純文件不重新部署，公開版不是正式玩家版。[研究索引](research/README.md)。
