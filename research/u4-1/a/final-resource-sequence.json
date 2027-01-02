@@ -1,0 +1,375 @@
+[
+  {
+    "name": "before-pause",
+    "observed": 105,
+    "network": {
+      "requestCount": 111,
+      "bytes": 16837444,
+      "paths": 111,
+      "failed": false,
+      "releaseId": "a9467ebf821d510c2187e90b583ee868221086fcd49d2c19d06f2fe6980fb5cd",
+      "files": 5304,
+      "originalReleaseId": "3a84af596997101b1caea38862febf58c4793a71f68ac554b8b43e7e1d4626c5"
+    }
+  },
+  {
+    "name": "pause",
+    "partial": 121,
+    "network": {
+      "requestCount": 126,
+      "bytes": 19917114,
+      "paths": 126,
+      "failed": false,
+      "releaseId": "a9467ebf821d510c2187e90b583ee868221086fcd49d2c19d06f2fe6980fb5cd",
+      "files": 5304,
+      "originalReleaseId": "3a84af596997101b1caea38862febf58c4793a71f68ac554b8b43e7e1d4626c5"
+    }
+  },
+  {
+    "name": "resumed-profile-initial",
+    "cached": 5303,
+    "logical": 5304
+  },
+  {
+    "name": "resumed-full-profile",
+    "unique": 5303,
+    "logical": 5304,
+    "ms": 49530,
+    "network": {
+      "requestCount": 20,
+      "bytes": 83464,
+      "paths": 11,
+      "failed": false,
+      "releaseId": "a9467ebf821d510c2187e90b583ee868221086fcd49d2c19d06f2fe6980fb5cd",
+      "files": 5304,
+      "originalReleaseId": "3a84af596997101b1caea38862febf58c4793a71f68ac554b8b43e7e1d4626c5"
+    },
+    "storage": {
+      "quota": 6003731022,
+      "usage": 635021902,
+      "usageDetails": {
+        "caches": 635016192,
+        "serviceWorkerRegistrations": 5710
+      }
+    }
+  },
+  {
+    "name": "actual-test-entry",
+    "title": "萬道學園｜開發測試中心",
+    "range": {
+      "status": 206,
+      "length": 32,
+      "contentRange": "bytes 13-44/3059136"
+    }
+  },
+  {
+    "name": "cross-page",
+    "networkBefore": {
+      "requestCount": 20,
+      "bytes": 83464,
+      "paths": 11,
+      "failed": false,
+      "releaseId": "a9467ebf821d510c2187e90b583ee868221086fcd49d2c19d06f2fe6980fb5cd",
+      "files": 5304,
+      "originalReleaseId": "3a84af596997101b1caea38862febf58c4793a71f68ac554b8b43e7e1d4626c5"
+    },
+    "networkAfter": {
+      "requestCount": 35,
+      "bytes": 147715,
+      "paths": 11,
+      "failed": false,
+      "releaseId": "a9467ebf821d510c2187e90b583ee868221086fcd49d2c19d06f2fe6980fb5cd",
+      "files": 5304,
+      "originalReleaseId": "3a84af596997101b1caea38862febf58c4793a71f68ac554b8b43e7e1d4626c5"
+    },
+    "unique": 5303
+  },
+  {
+    "name": "resumed-profile-initial",
+    "cached": 5300,
+    "stored": 5303,
+    "logical": 5304
+  },
+  {
+    "name": "resumed-full-profile",
+    "unique": 5303,
+    "logical": 5304,
+    "ms": 51435,
+    "network": {
+      "requestCount": 23,
+      "bytes": 121242,
+      "paths": 12,
+      "failed": false,
+      "releaseId": "4f48277c28192f87269070e206954c322b3faaf142defb8e027a8a376adcb1ce",
+      "files": 5304,
+      "originalReleaseId": "c306ea53811ceb2a1d227952033a4f29222501c16fb447414ed916cdf3735128",
+      "details": {
+        "test/": {
+          "count": 2,
+          "bytes": 1224
+        },
+        "test/web/development-center/": {
+          "count": 2,
+          "bytes": 6116
+        },
+        "test/src/resources/download.css": {
+          "count": 2,
+          "bytes": 5872
+        },
+        "test/web/development-center/bootstrap.mjs": {
+          "count": 2,
+          "bytes": 4122
+        },
+        "test/src/immersive/u4-theme.css": {
+          "count": 2,
+          "bytes": 21092
+        },
+        "test/src/resources/gate.mjs": {
+          "count": 3,
+          "bytes": 19398
+        },
+        "test/src/resources/contract.mjs": {
+          "count": 2,
+          "bytes": 3456
+        },
+        "test/src/resources/store.mjs": {
+          "count": 3,
+          "bytes": 14238
+        },
+        "test/src/resources/download-view.mjs": {
+          "count": 2,
+          "bytes": 11070
+        },
+        "player-resource-sw.js": {
+          "count": 1,
+          "bytes": 5855
+        },
+        "test/web/development-center/release-info.json": {
+          "count": 1,
+          "bytes": 25741
+        },
+        "test/web/development-center/index.html": {
+          "count": 1,
+          "bytes": 3058
+        }
+      }
+    },
+    "storage": {
+      "quota": 6006588127,
+      "usage": 637879007,
+      "usageDetails": {
+        "caches": 637873152,
+        "serviceWorkerRegistrations": 5855
+      }
+    }
+  },
+  {
+    "name": "actual-test-entry",
+    "title": "萬道學園｜開發測試中心",
+    "range": {
+      "status": 206,
+      "length": 32,
+      "contentRange": "bytes 13-44/3059136"
+    }
+  },
+  {
+    "name": "cross-page",
+    "networkBefore": {
+      "requestCount": 23,
+      "bytes": 121242,
+      "paths": 12,
+      "failed": false,
+      "releaseId": "4f48277c28192f87269070e206954c322b3faaf142defb8e027a8a376adcb1ce",
+      "files": 5304,
+      "originalReleaseId": "c306ea53811ceb2a1d227952033a4f29222501c16fb447414ed916cdf3735128"
+    },
+    "networkAfter": {
+      "requestCount": 38,
+      "bytes": 186318,
+      "paths": 12,
+      "failed": false,
+      "releaseId": "4f48277c28192f87269070e206954c322b3faaf142defb8e027a8a376adcb1ce",
+      "files": 5304,
+      "originalReleaseId": "c306ea53811ceb2a1d227952033a4f29222501c16fb447414ed916cdf3735128"
+    },
+    "required": 5303,
+    "stored": 5306
+  },
+  {
+    "name": "offline-cold-restart",
+    "unique": 5306
+  },
+  {
+    "name": "resumed-profile-initial",
+    "cached": 5299,
+    "stored": 5306,
+    "logical": 5304
+  },
+  {
+    "name": "resumed-full-profile",
+    "unique": 5303,
+    "logical": 5304,
+    "ms": 36420,
+    "network": {
+      "requestCount": 24,
+      "bytes": 129108,
+      "paths": 12,
+      "failed": false,
+      "offline": false,
+      "offlineAttempts": 0,
+      "releaseId": "7dd088cbef9bb5f0f5e1535b248a97d7b9d23dc42f6b9ec72a482ce451bdec9a",
+      "files": 5304,
+      "originalReleaseId": "f8fee1c46b3fa4b3748f5cfd5a5ef80454f786e57439c9bf399ee4391aa9874a",
+      "details": {
+        "test/": {
+          "count": 2,
+          "bytes": 1224
+        },
+        "test/web/development-center/": {
+          "count": 2,
+          "bytes": 6116
+        },
+        "test/src/resources/download.css": {
+          "count": 2,
+          "bytes": 5872
+        },
+        "test/web/development-center/bootstrap.mjs": {
+          "count": 2,
+          "bytes": 4122
+        },
+        "test/src/immersive/u4-theme.css": {
+          "count": 2,
+          "bytes": 21092
+        },
+        "test/src/resources/gate.mjs": {
+          "count": 3,
+          "bytes": 20031
+        },
+        "test/src/resources/contract.mjs": {
+          "count": 2,
+          "bytes": 3456
+        },
+        "test/src/resources/store.mjs": {
+          "count": 3,
+          "bytes": 15411
+        },
+        "test/src/resources/download-view.mjs": {
+          "count": 3,
+          "bytes": 17130
+        },
+        "player-resource-sw.js": {
+          "count": 1,
+          "bytes": 5855
+        },
+        "test/web/development-center/release-info.json": {
+          "count": 1,
+          "bytes": 25741
+        },
+        "test/web/development-center/index.html": {
+          "count": 1,
+          "bytes": 3058
+        }
+      }
+    },
+    "storage": {
+      "quota": 6009349343,
+      "usage": 640640223,
+      "usageDetails": {
+        "caches": 640634368,
+        "serviceWorkerRegistrations": 5855
+      }
+    }
+  },
+  {
+    "name": "actual-test-entry",
+    "title": "萬道學園｜開發測試中心",
+    "range": {
+      "status": 206,
+      "length": 32,
+      "contentRange": "bytes 13-44/3059136"
+    }
+  },
+  {
+    "name": "cross-page",
+    "networkBefore": {
+      "requestCount": 24,
+      "bytes": 129108,
+      "paths": 12,
+      "failed": false,
+      "offline": false,
+      "offlineAttempts": 0,
+      "releaseId": "7dd088cbef9bb5f0f5e1535b248a97d7b9d23dc42f6b9ec72a482ce451bdec9a",
+      "files": 5304,
+      "originalReleaseId": "f8fee1c46b3fa4b3748f5cfd5a5ef80454f786e57439c9bf399ee4391aa9874a"
+    },
+    "networkAfter": {
+      "requestCount": 39,
+      "bytes": 195738,
+      "paths": 12,
+      "failed": false,
+      "offline": false,
+      "offlineAttempts": 0,
+      "releaseId": "7dd088cbef9bb5f0f5e1535b248a97d7b9d23dc42f6b9ec72a482ce451bdec9a",
+      "files": 5304,
+      "originalReleaseId": "f8fee1c46b3fa4b3748f5cfd5a5ef80454f786e57439c9bf399ee4391aa9874a"
+    },
+    "required": 5303,
+    "stored": 5307
+  },
+  {
+    "name": "offline-cold-restart",
+    "unique": 5307,
+    "beforeOffline": {
+      "requestCount": 39,
+      "bytes": 195738,
+      "paths": 12,
+      "failed": false,
+      "offline": true,
+      "offlineAttempts": 0,
+      "releaseId": "7dd088cbef9bb5f0f5e1535b248a97d7b9d23dc42f6b9ec72a482ce451bdec9a",
+      "files": 5304,
+      "originalReleaseId": "f8fee1c46b3fa4b3748f5cfd5a5ef80454f786e57439c9bf399ee4391aa9874a"
+    },
+    "afterOffline": {
+      "requestCount": 39,
+      "bytes": 195738,
+      "paths": 12,
+      "failed": false,
+      "offline": true,
+      "offlineAttempts": 17,
+      "releaseId": "7dd088cbef9bb5f0f5e1535b248a97d7b9d23dc42f6b9ec72a482ce451bdec9a",
+      "files": 5304,
+      "originalReleaseId": "f8fee1c46b3fa4b3748f5cfd5a5ef80454f786e57439c9bf399ee4391aa9874a"
+    }
+  },
+  {
+    "name": "failed-update-old-retained",
+    "unique": 5307,
+    "oldAfterFail": 200
+  },
+  {
+    "name": "incremental-update",
+    "unique": 5304,
+    "oldAfterSwitch": 200,
+    "network": {
+      "requestCount": 59,
+      "bytes": 281581,
+      "paths": 12,
+      "failed": false,
+      "offline": false,
+      "offlineAttempts": 17,
+      "releaseId": "9a89432049625d5137f26a639235213d00fd33710c97a9f3fabfd34ea0772ef6",
+      "files": 5304,
+      "originalReleaseId": "f8fee1c46b3fa4b3748f5cfd5a5ef80454f786e57439c9bf399ee4391aa9874a"
+    }
+  },
+  {
+    "name": "same-size-corruption-repair",
+    "unique": 5304
+  },
+  {
+    "name": "profile-ready-for-route-review",
+    "profile": "/tmp/u41-full-profile",
+    "base": "http://127.0.0.1:18741/wandao-stories/"
+  }
+]

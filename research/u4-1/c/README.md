@@ -12,7 +12,7 @@
 - [原版首屏](evidence/entry-timing-baseline.json)／[新版首屏](evidence/entry-timing-candidate-refined.json)：同隔離作者入口、Chromium/localhost，原版 cold 3750.6ms、250 resource entries、10,070,868 transferB；新版 1564.1ms、223、8,374,610B。reload 原2685.8ms/228/9,541,562B，新926.5ms/199/7,832,638B。新入口尚未有活動意圖時無 activity-view 請求。各一次比較並存其他工作負載，不能宣稱一般網路/實機的時間改善倍率。兩版清理後0 owner/pending。
 - [正式新角色合法研習](evidence/journey-prefetch.json)：放棄計畫及加入草稿未載入活動入口；確認後跨院導航、完整一回5秒演出、額度100→99，能力 +3/+1/+1、重新載入保持。0 JS/HTTP。活動入口確認後實際 ResourceTiming 7548.6→7578.3ms；非所有預取必定省時間的證明。
 - [正式競賽隔離試玩](evidence/contest-final.json)：真三輪鎖定比賽，冠軍一次獎勵金錢25600及指定兩種材料各800、重複參賽禁用及不足條件不扣次；實際 bgm-contest-light-02 曲進度。結果1聲部、activeBufferBytes=282240，兩秒後0聲部、0活動 buffer；shared LRU 51,979,788B（不代表瀏覽器resident peak）。0 JS/HTTP。
-- 校外完整戰鬥同一正式流程另由整合線檢驗；本線測試腳本 p5-activity.cjs 由既有驗收改為多記 terminal audio lifecycle，不提高速度、注入結果或改正式狀態。
+- [校外完整戰鬥](evidence/off-campus.json)合法十I階技能、實際第1關51.3秒、正式日次1、返回同館同點；結果聲1聲部，1.8秒後0；無錯誤。整合線再用真門禁後的最終建置操作一次第1關。腳本 p5-activity.cjs 只增加 terminal audio lifecycle 記錄，不提高速度、注入結果或改正式數值。
 
 ## 重現及界線
 腳本是隔離測試工具，非公開入口。從本庫根目錄執行，PLAYWRIGHT_MODULE 指定 Playwright；CHROMIUM_EXECUTABLE 指定 Chromium；audio-flow、entry-timing、study-journey 參數為 repo 路徑、暫存輸出路徑；entry-timing 以 COLD_BASELINE=1 讀固定 6e381c2 的 baseline workshop，其餘使用目前正式模組。p5-contest／p5-activity 以 WANDAO_ROOT、P5_ACTIVITY_EVIDENCE 指定路徑。study/contest/battle 的私有 localhost fixture 只用固定基準 HTML 直接掛載目前正式模組以獨立檢驗 C 線，不取代 A 線全量門禁/SW整合驗收，絕不發布於試玩入口。未加入新音樂、音效、圖像、正式內容或數值。真實手機 Safari、PWA 音質／持久儲存及感受仍待使用者；下載儲存成本由 A 線實測，與解碼估算明確分離。

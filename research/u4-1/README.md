@@ -8,3 +8,9 @@
 - [獨立複核](review/README.md)：原始程式、正式產物與實際操作，不以研究原型代替。
 
 真機iPhone Safari及跨瀏覽器儲存分區限制需如實保留。正式內容、核心數值、正式圖像及音訊檔均未更動。施工及發布狀態依[15開發進度](../../docs/15-開發計畫與進度.md)、[HANDOVER](../../HANDOVER.md)。
+
+## 交接與發布
+
+正式建置來源 `953ad37af3cb31ab547993a142b7623ab9972075`；gh-pages `9cae4079fd33c5cb44869b144dcf26cc904abd3e`；[Pages run 53327873291](https://github.com/franksky1207/wandao-stories/actions/runs/53327873291) 成功；[公開測試中心](https://franksky1207.github.io/wandao-stories/test/?v=953ad37)。[遠端1090檔tree](public/remote-tree.json)逐一一致，[公開26檔HTTP/SHA](public/http-sha.json)全數一致。正式頁未公開。
+
+U4-2取得外部複核及使用者授權後，可直接承接：`src/resources/` 根門禁/正式清冊生成；`src/immersive/u4-theme.css` 三類共用語意材質；v6現有player-state唯一權威及合法首次訪問/對話/引導資料；原探索音訊與各活動owner及有界decode/預取。新資產必須在正式索引及真動態路徑納管後透過同一建置自動納入，已驗證未變hash不重抓。不產生第二套資料或版本系統。U3召喚真空間、28名稱與圖示、正式標題及各玩法演出仍待U4-2，正式故事/內容留E。

@@ -1,0 +1,67 @@
+{
+  "browser": "151.0.7922.34",
+  "cases": [
+    {
+      "name": "portrait",
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "httpErrors": [],
+      "steps": [
+        [
+          "shop-owned",
+          {
+            "w": 390,
+            "c": 390,
+            "body": 390,
+            "panel": 370
+          }
+        ],
+        [
+          "gender",
+          {
+            "w": 390,
+            "c": 390,
+            "body": 390,
+            "panel": 370
+          }
+        ],
+        [
+          "residence-used",
+          {
+            "w": 390,
+            "c": 390,
+            "body": 390
+          }
+        ]
+      ],
+      "appearance": {
+        "residences": [
+          "residence-00",
+          "residence-01"
+        ],
+        "outfits": [
+          "initial",
+          "outfit-01-01",
+          "outfit-01-02",
+          "outfit-01-03"
+        ],
+        "residenceId": "residence-01",
+        "outfitId": "outfit-01-03"
+      },
+      "gender": "female",
+      "gold": 180000,
+      "pose": {
+        "mapId": "radial",
+        "sceneId": "city-hall-residence",
+        "x": 1226,
+        "y": 826,
+        "direction": "right"
+      },
+      "frameCount": 1,
+      "passed": true
+    }
+  ]
+}

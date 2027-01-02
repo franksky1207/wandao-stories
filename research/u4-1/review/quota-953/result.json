@@ -1,0 +1,96 @@
+{
+  "scope": "actual final build + full manifest; isolated Cache.put quota injection; not real OS/iPhone exhaustion",
+  "count": 2,
+  "active": false,
+  "writes": 2,
+  "fails": 6,
+  "sentinel": "keep",
+  "shellHidden": true,
+  "error": "儲存空間不足。請釋放裝置空間後重試；已驗證的資源仍可保留。",
+  "errors": [],
+  "network": {
+    "requestCount": 18,
+    "bytes": 4130522,
+    "paths": 18,
+    "failed": false,
+    "offline": false,
+    "offlineAttempts": 0,
+    "releaseId": "7dd088cbef9bb5f0f5e1535b248a97d7b9d23dc42f6b9ec72a482ce451bdec9a",
+    "files": 5304,
+    "originalReleaseId": "f8fee1c46b3fa4b3748f5cfd5a5ef80454f786e57439c9bf399ee4391aa9874a",
+    "details": {
+      "test/": {
+        "count": 1,
+        "bytes": 612
+      },
+      "test/web/development-center/": {
+        "count": 1,
+        "bytes": 3058
+      },
+      "test/src/resources/download.css": {
+        "count": 1,
+        "bytes": 2936
+      },
+      "test/web/development-center/bootstrap.mjs": {
+        "count": 1,
+        "bytes": 2061
+      },
+      "test/src/immersive/u4-theme.css": {
+        "count": 1,
+        "bytes": 10546
+      },
+      "test/src/resources/gate.mjs": {
+        "count": 1,
+        "bytes": 6677
+      },
+      "test/src/resources/contract.mjs": {
+        "count": 1,
+        "bytes": 1728
+      },
+      "test/src/resources/store.mjs": {
+        "count": 1,
+        "bytes": 5137
+      },
+      "test/src/resources/download-view.mjs": {
+        "count": 1,
+        "bytes": 5710
+      },
+      "player-resource-sw.js": {
+        "count": 1,
+        "bytes": 5855
+      },
+      "__mirror__/assets/backgrounds/scene-index.json": {
+        "count": 1,
+        "bytes": 136126
+      },
+      "__mirror__/assets/battle/effects/index.json": {
+        "count": 1,
+        "bytes": 3017200
+      },
+      "__mirror__/assets/characters/npc-index.json": {
+        "count": 1,
+        "bytes": 53349
+      },
+      "__mirror__/assets/contest/index.json": {
+        "count": 1,
+        "bytes": 373987
+      },
+      "__mirror__/assets/music/music-index.json": {
+        "count": 1,
+        "bytes": 14725
+      },
+      "__mirror__/assets/sound-effects/sound-index.json": {
+        "count": 1,
+        "bytes": 90614
+      },
+      "__mirror__/assets/ui/icons/icon-index.json": {
+        "count": 1,
+        "bytes": 285381
+      },
+      "test/assets/academies/01/maps/math-formal-0-0.webp": {
+        "count": 1,
+        "bytes": 114820
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "source": "953ad37af3cb31ab547993a142b7623ab9972075",
+  "ms": 48096,
+  "before": {
+    "requestCount": 0,
+    "bytes": 0,
+    "paths": 0,
+    "failed": false,
+    "offline": false,
+    "offlineAttempts": 0,
+    "releaseId": "7dd088cbef9bb5f0f5e1535b248a97d7b9d23dc42f6b9ec72a482ce451bdec9a",
+    "files": 5304,
+    "originalReleaseId": "f8fee1c46b3fa4b3748f5cfd5a5ef80454f786e57439c9bf399ee4391aa9874a",
+    "details": {}
+  },
+  "after": {
+    "requestCount": 20,
+    "bytes": 85843,
+    "paths": 11,
+    "failed": false,
+    "offline": false,
+    "offlineAttempts": 0,
+    "releaseId": "7dd088cbef9bb5f0f5e1535b248a97d7b9d23dc42f6b9ec72a482ce451bdec9a",
+    "files": 5304,
+    "originalReleaseId": "f8fee1c46b3fa4b3748f5cfd5a5ef80454f786e57439c9bf399ee4391aa9874a",
+    "details": {
+      "test/": {
+        "count": 2,
+        "bytes": 1224
+      },
+      "test/web/development-center/": {
+        "count": 2,
+        "bytes": 6116
+      },
+      "test/src/resources/download.css": {
+        "count": 2,
+        "bytes": 5872
+      },
+      "test/web/development-center/bootstrap.mjs": {
+        "count": 2,
+        "bytes": 4122
+      },
+      "test/src/immersive/u4-theme.css": {
+        "count": 2,
+        "bytes": 21092
+      },
+      "test/src/resources/gate.mjs": {
+        "count": 2,
+        "bytes": 13354
+      },
+      "test/src/resources/contract.mjs": {
+        "count": 2,
+        "bytes": 3456
+      },
+      "test/src/resources/store.mjs": {
+        "count": 2,
+        "bytes": 10274
+      },
+      "test/src/resources/download-view.mjs": {
+        "count": 2,
+        "bytes": 11420
+      },
+      "player-resource-sw.js": {
+        "count": 1,
+        "bytes": 5855
+      },
+      "test/web/development-center/index.html": {
+        "count": 1,
+        "bytes": 3058
+      }
+    }
+  },
+  "actual": {
+    "storage": {
+      "quota": 6003735007,
+      "usage": 635025887,
+      "usageDetails": {
+        "caches": 635020032,
+        "serviceWorkerRegistrations": 5855
+      }
+    },
+    "cacheHashes": 5303,
+    "localSentinel": "keep",
+    "otherSentinel": "keep",
+    "cards": 11
+  }
+}
