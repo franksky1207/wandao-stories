@@ -5,6 +5,7 @@ import {createImmersiveFrame} from '../immersive/frame.mjs';
 import {formatQuotaRemaining} from '../immersive/quota.mjs';
 import {mountFormalSavePanel} from '../immersive/formal-save-panel.mjs';
 import {createCityWorkshop} from '../main-city/prototype.mjs';
+import {CityAudio} from '../main-city/environment.mjs';
 import {createSceneSurface} from './scene-surface.mjs';
 import {createWorldSelector} from './world-selector.mjs';
 import {mountStudyPlanner,ensureStudyPlannerStyle} from '../progression/study-planner.mjs';
@@ -60,6 +61,23 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  const saveLabel=formalEntry?'存檔':'試玩存檔';
  let repo=null,service=null,nav=null,controller=null,snapshot=null,mapEngine=null,sceneSurface=null,activityView=null;
  let disposed=false,initialized=false,pending=false,screen='',activityRequest=null,activityMounting=false,dialogueOpen=false,saveOpen=false,renderScheduled=false,npcGeneration=0,npcKey='',npcs=[],lastMapPose=null,recoveryError=null;
+ // Audio belongs to the exploration session, not its lazily mounted map.
+ // Direct indoor starts and restored scenes therefore share the same owner,
+ // without creating a hidden map, extra playback, or a second audio context.
+ const worldAudio=new CityAudio({assetBase,repoBase});
+ let worldMusicSuppressed=true;
+ worldAudio.setExternalMusicActive(true);worldAudio.setCityVisible(false);
+ if(document.hidden)worldAudio.pause();
+ void worldAudio.prepare();
+ const audioGestures=['pointerdown','pointerup','touchend','click','keydown'];
+ function unlockWorldAudio(e){
+  if(!e.isTrusted||document.hidden||disposed||!worldAudio.needsUnlock())return;
+  if(e.target?.closest?.('.city-audio-unlock')&&e.type!=='click')return;
+  if(e.type==='pointerdown'&&e.pointerType!=='mouse'||e.type==='pointerup'&&e.pointerType==='mouse')return;
+  if(e.type==='keydown'&&(e.repeat||e.key==='Escape'||e.key==='Tab'))return;
+  void worldAudio.unlock();
+ }
+ for(const type of audioGestures)container.addEventListener(type,unlockWorldAudio,true);
  const root=el('section','explore-world');if(formalTasks)root.dataset.formalTasks='';const intro=el('header','explore-head'),headTitle=el('div','explore-title');
  headTitle.append(el('p','explore-kicker',formalTasks?'養成與任務':'探索世界'),el('h2','',formalTasks?'探索、養成與任務':'自由探索'),el('p','explore-muted',formalTasks?'本試玩使用代表情境，可體驗探索、研習及任務流程。':'本試玩可體驗地圖移動、場景與人物互動。'));
  const counters=el('div','explore-counters');counters.setAttribute('aria-live','polite');
@@ -96,7 +114,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    if(screen!=='map'||!mapEngine)return;
    if(id)mapEngine.setSuspended(true,{preserveIntent:true});
    else if(!pending&&!dialogueOpen&&!saveOpen&&writable()&&!state()?.activity&&!state()?.time?.sleepNotice){if(!resume)mapEngine.cancelNavigation();mapEngine.setSuspended(false);}
-  },canClosePanel:id=>!state()?.gear?.pending&&!(id==='equipment-workshop'&&equipmentView?.isLocked())&&!(id==='role'&&progressionPanel?.isLocked?.()),canOpenPanel:id=>id==='equipment-workshop'?canInteract()&&formalTasks&&nav?.getScene(currentLocation())?.doorId==='workshop':id==='appearance-hall'?canInteract()&&formalTasks&&['shop','residence'].includes(nav?.getScene(currentLocation())?.doorId):id==='test-tools'?Boolean(session?.testMode)&&!equipmentLocked():id==='confirm'?canInteract():['reward','study-result'].includes(id)?canInteract()&&!dialogueOpen&&['map','scene'].includes(screen):id==='save'?canInteract()&&!dialogueOpen&&!ordinaryTest&&['map','scene'].includes(screen):(screen==='map'||screen==='scene')&&canInteract()&&!dialogueOpen&&!saveOpen,onQuotaDue:()=>{if(!quotaCheckpoint&&service&&initialized&&!disposed&&writable()&&!document.hidden)quotaCheckpoint=service.checkpoint().catch(fail).finally(()=>{quotaCheckpoint=null})},onReturn:()=>screen==='scene'?returnToMap():false,onAudio:p=>{mapEngine?.setAudioPrefs(p);activityView?.applyAudio?.()},onError:()=>{}});
+  },canClosePanel:id=>!state()?.gear?.pending&&!(id==='equipment-workshop'&&equipmentView?.isLocked())&&!(id==='role'&&progressionPanel?.isLocked?.()),canOpenPanel:id=>id==='equipment-workshop'?canInteract()&&formalTasks&&nav?.getScene(currentLocation())?.doorId==='workshop':id==='appearance-hall'?canInteract()&&formalTasks&&['shop','residence'].includes(nav?.getScene(currentLocation())?.doorId):id==='test-tools'?Boolean(session?.testMode)&&!equipmentLocked():id==='confirm'?canInteract():['reward','study-result'].includes(id)?canInteract()&&!dialogueOpen&&['map','scene'].includes(screen):id==='save'?canInteract()&&!dialogueOpen&&!ordinaryTest&&['map','scene'].includes(screen):(screen==='map'||screen==='scene')&&canInteract()&&!dialogueOpen&&!saveOpen,onQuotaDue:()=>{if(!quotaCheckpoint&&service&&initialized&&!disposed&&writable()&&!document.hidden)quotaCheckpoint=service.checkpoint().catch(fail).finally(()=>{quotaCheckpoint=null})},onReturn:()=>screen==='scene'?returnToMap():false,onAudio:p=>{if(mapEngine)mapEngine.setAudioPrefs(p);else worldAudio.setPrefs(p);activityView?.applyAudio?.()},onError:()=>{}});
   frame.stage.append(root);
   const wrap=(...children)=>{const n=el('div');n.append(...children);return n};
   const chooseAction=()=>{if(frame.getState().panel)frame.closePanel({resume:false});};
@@ -152,6 +170,11 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  function canInteract(){return initialized&&!disposed&&!pending&&!document.hidden&&writable()&&!state()?.time?.sleepNotice&&!state()?.activity&&!equipmentLocked();}
  function screenShow(type){
   screen=type;hasPresentedScreen=true;mapShell.hidden=type!=='map';transfer.hidden=type!=='map';sceneHost.hidden=type!=='scene';activityHost.hidden=type!=='activity';noticeHost.hidden=type!=='notice';
+  // Activities own their own soundtrack; notices remain quiet. Rooms retain
+  // the exploration music, but only an active outdoor map plays weather.
+  worldMusicSuppressed=type==='activity'||type==='notice';
+  worldAudio.setExternalMusicActive(worldMusicSuppressed);
+  worldAudio.setCityVisible(type==='map');
   root.dataset.explorationScreen=type;frame?.setScreen(type);
   if(type!=='map'){stopDialoguePlacement();dialogueHost.hidden=true;dialogueOpen=false;}
   if(type==='activity'||type==='notice'){saveHost.hidden=true;saveOpen=false;}
@@ -213,7 +236,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  function setMapSuspended(suspended,{music=false}={}){const panel=Boolean(frame?.getState().panel)&&screen==='map'&&!pending&&!dialogueOpen&&!saveOpen;mapEngine?.setSuspended(suspended||panel,{music,preserveIntent:panel})}
  async function run(job,{success,returnFocus=false}={}){
   if(disposed||pending)return null;
-  pending=true;refreshHeader();setMapSuspended(true,{music:screen==='activity'});
+  pending=true;refreshHeader();setMapSuspended(true,{music:worldMusicSuppressed});
   let result=null;
   try{
    result=await job();
@@ -404,7 +427,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   const key=location.mapId;
   if(!mapEngine){
    selector.value=key;
-   mapEngine=createCityWorkshop({container:mapHost,repoBase,assetBase,releaseInfo,exploration:{location,sharedControls:Boolean(frame),gender:state()?.settings?.exploreGender,
+   mapEngine=createCityWorkshop({container:mapHost,repoBase,assetBase,releaseInfo,cityAudio:worldAudio,exploration:{location,sharedControls:Boolean(frame),gender:state()?.settings?.exploreGender,
     suspended:!writable(),onPose,onManualNavigate:()=>{pauseAction()},onNamedNavigate:target=>{void startTemporary(target);return true;},onWorldPoint:(point,pose)=>void requestWorldPoint(point,pose),onTravel:id=>void requestTravel(id),onDoor:(door,pose)=>void requestDoor(door,pose),onNpc:(npc,pose)=>void requestNpc(npc,pose)
    }});
    if(frame)mapEngine.mountMapPanel(localMapPanel,()=>{if(frame.getState().panel==='map')frame.closePanel({resume:false})});
@@ -597,6 +620,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   activityHost.replaceChildren(...(frame?[]:[el('p','explore-muted','載入 '+(activityNames[type]??'代表性活動')+'…')]));
   void Promise.resolve(mountActivityView({container:activityHost,service,controller,repoBase,assetBase,releaseInfo,activityType:activityViewType(type),context,sharedControls:Boolean(frame),formalScope:formalEntry,signal:job?.signal,
    actionKey:runtimeIntent?.key,
+   onWorldMusicSuppressed:value=>{if(disposed||epoch!==activityEpoch||screen!=='activity')return;worldMusicSuppressed=Boolean(value);worldAudio.setExternalMusicActive(worldMusicSuppressed);setMapSuspended(true,{music:worldMusicSuppressed});},
    getResults:()=>({awards:[...new Set(pendingRewards.filter(id=>!priorRewards.has(id)))].map(id=>resolveCompletion(state(),id)).filter(Boolean),nextActions:context.taskId?(taskDomain.guidance(state(),context.taskId)?.actions??[]).map(a=>({...a,key:a.actionKey})):[]}),
    consumeAwards:ids=>{pendingRewards=pendingRewards.filter(id=>!ids.includes(id));},
    onNextAction:async key=>{const a=(taskDomain.guidance(state(),context.taskId)?.actions??[]).find(x=>x.actionKey===key);if(!a)return;await exitActivity();await navigateGuide(a);},
@@ -711,19 +735,19 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
     announce('請選擇可用的存檔復原方式。');
    }else throw e;}catch(err){throw err;}
   }
-  if(!isCurrent()||abort.signal.aborted){disposed=true;abort.abort();await service.dispose();await session?.dispose?.();frame?.dispose();root.remove();return {canLeave:()=>true,dispose(){},getStats:()=>({ready:false})};}
+  if(!isCurrent()||abort.signal.aborted){disposed=true;abort.abort();for(const type of audioGestures)container.removeEventListener(type,unlockWorldAudio,true);await worldAudio.dispose();await service.dispose();await session?.dispose?.();frame?.dispose();root.remove();return {canLeave:()=>true,dispose(){},getStats:()=>({ready:false})};}
   if(!recoveryError){
    snapshot=service.getSnapshot();if(formalTasks){validateProgressionState(snapshot.state);taskDomain.validate(snapshot.state);}initialized=true;
    if(formalTasks)progressionPanel=(frame?mountImmersiveRolePanel:mountProgressionPanel)({container:progressionHost,service,onStudy:guideStudy,onCompetition:()=>guideCompetition({direct:true}),onTasks:showTaskOverview,onWorkshop:guideWorkshop,onLockChange:()=>frame?.refreshPanelGuard?.(),taskOverview:s=>taskDomain.overview(s)});
    announce(formalEntry?(session?.firstVisit?'歡迎來到萬道學園。可從選單跨院傳送，或查看角色、任務與操作說明。':''):formalTasks?(snapshot.state.collections.trackedTask?'已恢復試玩進度，請依目前追蹤指引繼續。':Object.keys(snapshot.state.tasks??{}).length===0?(frame?'點「任務」查看目標，或由「選單」前往研習。':'初次試玩：點「任務總覽」，在數學學院追蹤「失準的觀測紀錄」；也可先前往研習。'):'已恢復試玩進度，可透過任務總覽選擇下一步。'):'可從任何學院地圖免費前往其他學院或主城。');renderState();
   }
  }catch(e){recoveryError=e;fail(e);showNotice(formalEntry?'無法開啟遊戲':'無法開啟探索試玩',formalEntry?'目前無法讀取本機正式存檔。請重新載入後重試，不會自動清除既有進度。':'目前無法讀取本機隔離存檔。請重新載入後重試，不會自動清除既有進度。',[]);}
- const onRouteVisibility=()=>{if(document.hidden){if(screen==='map'||(screen==='scene'&&state()?.collections.studyPlan&&!state()?.activity))pauseAction();}else flushDeferredStudyPause();};document.addEventListener('visibilitychange',onRouteVisibility);
+ const onRouteVisibility=()=>{if(document.hidden){worldAudio.pause();if(screen==='map'||(screen==='scene'&&state()?.collections.studyPlan&&!state()?.activity))pauseAction();}else {worldAudio.resume();flushDeferredStudyPause();}};document.addEventListener('visibilitychange',onRouteVisibility);
  const handle={
   canLeave(){return !equipmentLocked()&&!pending&&!activityMounting&&activityView?.canLeave?.()!==false&&!state()?.activity&&!state()?.time?.sleepNotice},
   onLeaveBlocked(){announce('請依當前活動規則完成、關閉或確認後才能離開探索。')},
-  getStats(){return {frame:frame?.getState()??null,pausedNavigation:mapEngine?.getPausedNavigation?.()??null,ready:initialized&&!recoveryError&&(screen!=='map'||Boolean(mapEngine?.getStats()?.ready)),screen,location:state()?.location??null,writer:writable(),activity:state()?.activity?.type??null,scene:sceneSurface?.getStats()??null,activityView:activityView?.getStats?.()??null,map:mapEngine?.getStats()??null,npcCount:npcs.length,saveIsolated:repo?.scope!=='formal',pending}},
-  async dispose(){if(disposed)return;stopDialoguePlacement();document.removeEventListener('visibilitychange',onRouteVisibility);guideGeneration++;activityEpoch++;if(mapEngine&&!equipmentLocked()&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;session?.signal?.removeEventListener('abort',abortSession);abort.abort();npcGeneration++;formalSaveView?.dispose();equipmentView?.dispose?.();appearanceView?.dispose?.();dismissScene();await destroyActivity();studyPlanner?.view?.dispose?.();progressionPanel?.dispose();controller?.dispose();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}await session?.dispose?.();frame?.dispose();root.remove()}
+  getStats(){return {frame:frame?.getState()??null,pausedNavigation:mapEngine?.getPausedNavigation?.()??null,ready:initialized&&!recoveryError&&(screen!=='map'||Boolean(mapEngine?.getStats()?.ready)),screen,location:state()?.location??null,writer:writable(),activity:state()?.activity?.type??null,scene:sceneSurface?.getStats()??null,activityView:activityView?.getStats?.()??null,worldAudio:worldAudio.getStatus(),map:mapEngine?.getStats()??null,npcCount:npcs.length,saveIsolated:repo?.scope!=='formal',pending}},
+  async dispose(){if(disposed)return;stopDialoguePlacement();document.removeEventListener('visibilitychange',onRouteVisibility);guideGeneration++;activityEpoch++;if(mapEngine&&!equipmentLocked()&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;for(const type of audioGestures)container.removeEventListener(type,unlockWorldAudio,true);worldAudio.pause();session?.signal?.removeEventListener('abort',abortSession);abort.abort();npcGeneration++;formalSaveView?.dispose();equipmentView?.dispose?.();appearanceView?.dispose?.();dismissScene();await destroyActivity();studyPlanner?.view?.dispose?.();progressionPanel?.dispose();controller?.dispose();await mapEngine?.dispose();mapEngine=null;await worldAudio.dispose();try{if(service)await service.dispose();else repo?.close()}catch{}await session?.dispose?.();frame?.dispose();root.remove()}
  };
  if(session?.onReady&&!disposed)await session.onReady({frame,service,repository:repo,controller,taskDomain,handle});
  if(initialized&&!disposed&&!state()?.activity&&!state()?.time.sleepNotice){
