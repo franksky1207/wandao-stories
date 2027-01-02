@@ -16,6 +16,7 @@ const routeDefaults={
  exploration:{mapId:'radial',ability:40},
  progression:{mapId:'academy-02',ability:40,startPanel:'tasks',overviewAcademy:'01'},
  role:{mapId:'radial',ability:120,startPanel:'role',earnedDemo:true},
+ workshop:{mapId:'radial',scene:'workshop',ability:40,earnedDemo:true,gold:300000,materials:1600},
  study:{mapId:'academy-01',ability:0,scene:'study',study:20,studySeconds:37,startPanel:'study-plan'},
  contest:{mapId:'radial',ability:80,scene:'contest',startActivity:'contest',contestQ:24},
  'off-campus':{mapId:'radial',ability:40,scene:'battle',startActivity:'off-campus',earnedDemo:true,battleLoadout:'multi',battleCleared:0,battleToday:0},
@@ -51,8 +52,14 @@ function seedLearnedExample(s){
 // or forced live battle results; no other route or formal domain imports them.
 const multiSkills=['01B','03A','05A','07A','13A','21A','24A','30A','38A'];
 function multiBattleDefinitions(){const point=CDV_TASKS[0].points.find(p=>p.kind==='challenge');return multiSkills.map(skill=>{const targetId=skill+'-1',target=getAcquisitionTarget(targetId);return {id:'cdv-off-campus-owned-'+targetId,targetId,revision:1,title:target.name+'（已習得）',publisher:point.npcId,opening:'本次試玩已習得此技能。',points:[{...copy(point),requires:[]}],objects:[]};});}
-function scenarioDefinitions(id,settings){return id==='off-campus'&&settings.battleLoadout==='multi'?[...CDV_TASKS,...multiBattleDefinitions()]:CDV_TASKS;}
-function seedBattleLoadout(s,definitions){for(const d of definitions.filter(t=>t.id.startsWith('cdv-off-campus-owned-'))){const points=Object.fromEntries(d.points.map(p=>[p.id,{kind:p.kind,status:'completed'}]));const t={targetId:d.targetId,definitionRevision:d.revision,accepted:true,completed:false,reported:false,points,items:{}};s.tasks[d.id]=t;const receipt={taskId:d.id,targetId:d.targetId,completedPointIds:Object.keys(points)};acquireFromCompletion(s,d.targetId,{completionReceipt:receipt});t.completed=true;t.completionReceipt=receipt;}}
+// Workbench convenience starts with the four lawful first-tier production
+// qualifications, not with forged equipment. Acquisition receipts are initial
+// isolated history, plainly labeled; all later craft/wash/venue/battle
+// transactions use the ordinary player service.
+const workshopSkills=['20N','21N','23N','27N'];
+function workshopDefinitions(){const point=CDV_TASKS[0].points.find(p=>p.kind==='challenge');return workshopSkills.map(skill=>{const targetId=skill+'-1',target=getAcquisitionTarget(targetId);return {id:'cdv-workshop-owned-'+targetId,targetId,revision:1,title:target.name+'（已習得）',publisher:point.npcId,opening:'本次試玩前已習得此技能。',points:[{...copy(point),requires:[]}],objects:[]};});}
+function scenarioDefinitions(id,settings){if(id==='workshop')return [...CDV_TASKS,...workshopDefinitions()];return id==='off-campus'&&settings.battleLoadout==='multi'?[...CDV_TASKS,...multiBattleDefinitions()]:CDV_TASKS;}
+function seedBattleLoadout(s,definitions){for(const d of definitions.filter(t=>t.id.startsWith('cdv-off-campus-owned-')||t.id.startsWith('cdv-workshop-owned-'))){const points=Object.fromEntries(d.points.map(p=>[p.id,{kind:p.kind,status:'completed'}]));const t={targetId:d.targetId,definitionRevision:d.revision,accepted:true,completed:false,reported:false,points,items:{}};s.tasks[d.id]=t;const receipt={taskId:d.id,targetId:d.targetId,completedPointIds:Object.keys(points)};acquireFromCompletion(s,d.targetId,{completionReceipt:receipt});t.completed=true;t.completionReceipt=receipt;}}
 export function createTestInitialState(id,changes={},now=Date.now()){
  const p={...routeDefaults[id],...changes};invariant(Object.hasOwn(routeDefaults,id),'unknown test scenario');
  invariant(arrivals.has(p.mapId),'invalid scenario map');
@@ -61,7 +68,7 @@ export function createTestInitialState(id,changes={},now=Date.now()){
  invariant(integer(p.ability,0,100000),'能力須為合法非負整數');
  for(const axis of AXES)s.abilities[axis]=p.ability;
  if(p.earnedDemo){invariant(p.ability>=40,'指定已習得技能需要符合實際能力門檻');seedLearnedExample(s);}
- const definitions=scenarioDefinitions(id,p);if(id==='off-campus'){invariant(['beginner','multi'].includes(p.battleLoadout),'未知校外試玩戰力');if(p.battleLoadout==='multi')seedBattleLoadout(s,definitions);buildBattlePlayer(s);}
+ const definitions=scenarioDefinitions(id,p);if(id==='workshop')seedBattleLoadout(s,definitions);if(id==='off-campus'){invariant(['beginner','multi'].includes(p.battleLoadout),'未知校外試玩戰力');if(p.battleLoadout==='multi')seedBattleLoadout(s,definitions);buildBattlePlayer(s);}
  for(const k of ['story','study']){
   const points=p[k]??100;invariant(integer(points,0,100),'額度必須為0至100');
   const sec=points===100?600:p[k+'Seconds']??600;invariant(integer(sec,1,600),'下次恢復須在1至600秒之內');
@@ -116,7 +123,7 @@ export async function createIsolatedScenario(id,changes={},opts={}){
  if(!persistent){await cleanupAbandoned(indexedDB);registryWrite([...registryRead(),namespace]);}
  let repository=null,service=null,live=true,disposing=null;
  const session={
-  owner,testMode:persistent?'persistent':'ordinary',initialState,...(id==='off-campus'&&settings.battleLoadout==='multi'?{loadTaskDomain:options=>loadTaskDomain({...options,definitions:scenarioDefinitions(id,settings),npcs:CDV_NPCS,mode:'cdv'})}:{}),resetState:now=>createTestInitialState(id,settings,now),
+  owner,testMode:persistent?'persistent':'ordinary',initialState,...((id==='workshop'||id==='off-campus'&&settings.battleLoadout==='multi')?{loadTaskDomain:options=>loadTaskDomain({...options,definitions:scenarioDefinitions(id,settings),npcs:CDV_NPCS,mode:'cdv'})}:{}),resetState:now=>createTestInitialState(id,settings,now),
   startPanel:settings.startPanel??null,overviewAcademy:settings.overviewAcademy??null,
   startActivity:settings.startActivity?{type:settings.startActivity,context:settings.scene==='study'?{academyId:settings.mapId.slice(-2),gender:settings.gender??'male'}:{}}:null,
   async openRepository(options){invariant(live,'已停止測試會話');const r=await openPlayerRepository({...options,namespace,indexedDB,initialState});if(!live){r.close();throw Error('測試會話已更換');}repository=r;return r;},

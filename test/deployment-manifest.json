@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "e146d9207c0d94e85c1fcea4bd7922de43faf0a6",
+  "sourceCommit": "e12eb26b88ebb796b3abc5af23bf754588f12e95",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/e146d9207c0d94e85c1fcea4bd7922de43faf0a6/",
-  "generatedAt": "2027-01-01T18:00:06.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/e12eb26b88ebb796b3abc5af23bf754588f12e95/",
+  "generatedAt": "2027-01-02T04:22:50.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -831,8 +831,15 @@
     "scope": "功能分類隔離試玩；正式共用保存與時間／活動底座、隔離代表性內容；不建立正式玩家進度"
   },
   "cdv": {
-    "scope": "C0/C1、D-01/D-02正式底座與隔離代表性任務，非正式任務量產／正式玩家存檔",
-    "route": "#role?scenario=progression"
+    "scope": "C0–C3、D-01–D-03正式共用領域與隔離代表性內容；非正式任務量產／正式玩家存檔",
+    "route": "#role?scenario=progression",
+    "workshopRoute": "#role?scenario=workshop",
+    "abilityPresentation": {
+      "skillTiers": 320,
+      "items": 40,
+      "affixes": 19,
+      "total": 379
+    }
   },
   "immersive": {
     "categories": [
@@ -876,7 +883,7 @@
           {
             "id": "role",
             "title": "角色、任務與能力取得",
-            "hint": "在角色資訊、任務追蹤及任務戰鬥中選擇測試起點。"
+            "hint": "在角色資訊、任務、工坊及館舍中選擇試玩起點。"
           }
         ]
       },
@@ -1139,6 +1146,10 @@
         {
           "id": "task-battle",
           "title": "任務戰鬥"
+        },
+        {
+          "id": "workshop",
+          "title": "工坊與館舍"
         }
       ],
       "art": [
@@ -5003,8 +5014,8 @@
     },
     {
       "path": "assets/ui/icons/icon-index.json",
-      "bytes": 67101,
-      "sha256": "8142f73a60725a71a5878302da08907efa9fbfb788e70e14b97c8942baccfe09"
+      "bytes": 84257,
+      "sha256": "2db9c6591dc3c635ba03b8ce326fa5104e9f9e339a64d8ecde60a3cf03b11015"
     },
     {
       "path": "index.html",
@@ -5013,8 +5024,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 25382,
-      "sha256": "696f0126b0dda24394aff164792e9b8407a3ea8f94e14295a11841ade1b08595"
+      "bytes": 25643,
+      "sha256": "da75f5a0fc83c7aa6a7cc3b48610cbbc85c2c866c6c783ce31dfa4a639e63032"
     },
     {
       "path": "src/academies/entrance-poses.mjs",
@@ -5463,8 +5474,8 @@
     },
     {
       "path": "src/battle/engine/catalog.mjs",
-      "bytes": 19353,
-      "sha256": "ab26fb03b96cf403dbe5b3d0cc39b7c2e903343538f34904a8435f7638d55151"
+      "bytes": 23105,
+      "sha256": "faf96f495169e2c9c60da0f874c6b9080cfb79ffe49134bca61fa2993da8cdb3"
     },
     {
       "path": "src/battle/engine/enemy-debug-config.mjs",
@@ -5494,7 +5505,7 @@
     {
       "path": "src/battle/engine/model-id.generated.mjs",
       "bytes": 1344,
-      "sha256": "e39e82326e5df3c5402dfe73ffb9f066629ecc3d12fe3e751e9c12cdbfdb6fd2"
+      "sha256": "ef6461098efa1ed03c91c8e86c5d721279b0ac1d86ed94953cd4a41e3ddd11a2"
     },
     {
       "path": "src/battle/engine/model.mjs",
@@ -5603,8 +5614,8 @@
     },
     {
       "path": "src/battle/presentation/renderer.mjs",
-      "bytes": 65528,
-      "sha256": "7ee835521bfeaa890b8b668aa1c77528f6151b9840f52b82cca8a746287f0346"
+      "bytes": 65841,
+      "sha256": "ae3f58fdc5dc700d77ab0a9a8116442476650535f5bd77e09337a7c9983b4d78"
     },
     {
       "path": "src/battle/presentation/sprite-renderer.mjs",
@@ -5688,8 +5699,8 @@
     },
     {
       "path": "src/exploration/activities.mjs",
-      "bytes": 18836,
-      "sha256": "97424940466445ddad1f7e14cd4d4501499af918a0831d9fab9593b87116933b"
+      "bytes": 20658,
+      "sha256": "3d19eceece8f525471855364a9c65de73f9205f8742db057f22ad0540fb9ce81"
     },
     {
       "path": "src/exploration/activity-view.css",
@@ -5698,8 +5709,8 @@
     },
     {
       "path": "src/exploration/activity-view.mjs",
-      "bytes": 41764,
-      "sha256": "1c422bb40f41e234c1827aabd328c00a72e2bdf6c82873c0119752dabc4c1134"
+      "bytes": 43041,
+      "sha256": "370ea7fc2b119ddb0cb71fc8649977574f4e247a1a2cb4c67434a1a1f3ce8eaf"
     },
     {
       "path": "src/exploration/fixtures.mjs",
@@ -5718,8 +5729,8 @@
     },
     {
       "path": "src/exploration/task-guidance.mjs",
-      "bytes": 15718,
-      "sha256": "a7bf82251a0ed4c313ffd4a48e5c689dd680795d7946330cb261c066b7f19a19"
+      "bytes": 19142,
+      "sha256": "5539eff107f84ff54555cb4cb2aed88ac03990f8c0803904e35f928b3316d14b"
     },
     {
       "path": "src/exploration/workshop.css",
@@ -5728,8 +5739,8 @@
     },
     {
       "path": "src/exploration/workshop.mjs",
-      "bytes": 75969,
-      "sha256": "ce3721bffcdfffdd6df1492afdde9b801c24717795b0303f109bcbffc3c03193"
+      "bytes": 80186,
+      "sha256": "18129caaf301612d64ba9a420033c2e5277764b8cb13fac9380cf0240f0d900a"
     },
     {
       "path": "src/exploration/world-selector.mjs",
@@ -5758,8 +5769,8 @@
     },
     {
       "path": "src/immersive/frame.mjs",
-      "bytes": 13674,
-      "sha256": "4ed2c98abc5f84e75a9f9295b8e2e8f0dc82dc2041746f23c75839f155ae8cae"
+      "bytes": 14216,
+      "sha256": "780a09f2bdcea7bd1f8499c167795fa6261d4c433dccc69693ff22ed94ca0d04"
     },
     {
       "path": "src/immersive/fullscreen.mjs",
@@ -5783,8 +5794,8 @@
     },
     {
       "path": "src/immersive/test-session.mjs",
-      "bytes": 11175,
-      "sha256": "785b881097f8a6a67c822f6d4605b44b972b0539bccaa62ca57d8fd0f7f343a0"
+      "bytes": 12187,
+      "sha256": "413e21f0a8d6e44a66b367294427048268bc2fb602bda48c7c59f2c0a1cf26b1"
     },
     {
       "path": "src/interaction/catalogue.json",
@@ -6072,9 +6083,14 @@
       "sha256": "5e49b34d3ecdbec7641faf519e8f6764cc08044967ce587aff01a84d8a648a3b"
     },
     {
+      "path": "src/main-city/appearance-authority.mjs",
+      "bytes": 6724,
+      "sha256": "33067c6197473291dcdd49e60fb19909e1adb6c9af3d6a4f5dab0bc13e6aa9c4"
+    },
+    {
       "path": "src/main-city/appearance.mjs",
-      "bytes": 5034,
-      "sha256": "68a24008fa27a08d3266ce4e9c8a4b867a3ebcbd1713e02b58704fbf5f05b3b0"
+      "bytes": 5361,
+      "sha256": "b79a4b3330dafc28206c0fa2bce2eaf66407f4a8811b3c223748cc7d76bd84ea"
     },
     {
       "path": "src/main-city/characters.mjs",
@@ -6100,6 +6116,16 @@
       "path": "src/main-city/fixture-pages.mjs",
       "bytes": 6120,
       "sha256": "6853ada7af59622b1b585e235f819ce2c08408bcd52c5cb7a0c1c82ff0c10046"
+    },
+    {
+      "path": "src/main-city/formal-appearance.css",
+      "bytes": 5144,
+      "sha256": "d80462e52bf67c58ee3ab799095d2711f0d6d28dd7dde25cdac042f6bbdb3706"
+    },
+    {
+      "path": "src/main-city/formal-appearance.mjs",
+      "bytes": 16355,
+      "sha256": "5c544fc48f1c068474a69a6bef9de8e3d4a9d97e1fe7983245649159aa000ed5"
     },
     {
       "path": "src/main-city/maps.mjs",
@@ -6163,23 +6189,23 @@
     },
     {
       "path": "src/player-state/activities.mjs",
-      "bytes": 8745,
-      "sha256": "0720cf4fc56fd97176d68870f1ff7df47ee5dd3f2531e3653c0087d49956fce1"
+      "bytes": 8784,
+      "sha256": "cfe3689384ceff206076990273ec94de80fbe52ea19627a6803a2a90d7f83259"
     },
     {
       "path": "src/player-state/model.mjs",
-      "bytes": 14484,
-      "sha256": "c80d5ca267a7c8130b2c02a5584a67a49bb15ee48690c0a2904f91d2dedde0fe"
+      "bytes": 15535,
+      "sha256": "8e4ea04b9db8dec3faa62baaff2fd4a7157c8928614b56e5afc4d7f724a2bd13"
     },
     {
       "path": "src/player-state/repository.mjs",
-      "bytes": 17257,
-      "sha256": "e39cdf99f78efca0231804eaa6ad4e8e494538a38fdf32e023a5fbdfd07e2a28"
+      "bytes": 18891,
+      "sha256": "87113180fc8397e1622ccee44828fd7fefbb12d6515764abb731f30c92b7d5d3"
     },
     {
       "path": "src/player-state/service.mjs",
-      "bytes": 10927,
-      "sha256": "5c4028967078e30fe0a6d9e0420986e01b359a8187397249d2596379ee7cff2f"
+      "bytes": 11770,
+      "sha256": "ec73ebad0d2413cd24ce24ffc453b4d2e0bc7e0b01ec13ae12f608fdd1e2f42c"
     },
     {
       "path": "src/player-state/time.mjs",
@@ -6187,9 +6213,34 @@
       "sha256": "e5d73e8fd3adc2fec2325b704fee2ca49488be5e64f770e8036f53e15bbe425e"
     },
     {
+      "path": "src/progression/ability-copy-01-20.mjs",
+      "bytes": 30341,
+      "sha256": "d42ed77989df21248482824552dde49d32d62eb6a2fb60c8e156073980dd85f9"
+    },
+    {
+      "path": "src/progression/ability-copy-21-40.mjs",
+      "bytes": 33996,
+      "sha256": "e1e8470cb3e8e2959f85763a1027913de64acaaee8b71a7a638064b70c6da389"
+    },
+    {
+      "path": "src/progression/ability-presentation.mjs",
+      "bytes": 13571,
+      "sha256": "209b051258560e58d89635df911bc584953defb6250a162c8a365f51a9226c30"
+    },
+    {
+      "path": "src/progression/ability-view.css",
+      "bytes": 4030,
+      "sha256": "aa9bb9aaea30c0e0d7218f56d595d5e652c0453e3a50afe640c6ec410ac8ed21"
+    },
+    {
+      "path": "src/progression/ability-view.mjs",
+      "bytes": 5356,
+      "sha256": "d5a5d0ccdb9f60ec427e9d207e6f6e910a06b4ae06f8c3bf6eecf834395e4104"
+    },
+    {
       "path": "src/progression/acquisition.mjs",
-      "bytes": 7386,
-      "sha256": "54e202db048fd2e87dd37ee5a30f8910051e5095c7df456e9243d8de9272b64e"
+      "bytes": 7347,
+      "sha256": "0666c60582823d6f47b92f05ea5430f7c87cad61174c81fe5feb096612d0c669"
     },
     {
       "path": "src/progression/economy.mjs",
@@ -6197,14 +6248,34 @@
       "sha256": "5795cb77ddf8e055c59763921bc847975102db712e33ab110cc477e6aaa890d3"
     },
     {
+      "path": "src/progression/equipment-ui.css",
+      "bytes": 8521,
+      "sha256": "b601aed77573ab0841ae24ff8b73b36317e402c4b678da36bed17a454d8e4a06"
+    },
+    {
+      "path": "src/progression/equipment-ui.mjs",
+      "bytes": 23587,
+      "sha256": "3e4b87c2df2a44ed8ebc359b8d692c61316791c310eb963627dfaf20b2f9b4d7"
+    },
+    {
+      "path": "src/progression/equipment.mjs",
+      "bytes": 17641,
+      "sha256": "dca6c2c3cf5790fd887fd50dce4c147f6e0962fc0bc1c9e7f350840ea5ae8205"
+    },
+    {
       "path": "src/progression/immersive-role.css",
-      "bytes": 4352,
-      "sha256": "2387ded8e58581ca1b52a550c42d14d4b92fc59db74376d0facb7fcec3429d4e"
+      "bytes": 5263,
+      "sha256": "e9db38b749f6e750ba43128788393d6fa97cca6aaf2d65d02bdaf8fe9a642444"
     },
     {
       "path": "src/progression/immersive-role.mjs",
-      "bytes": 11327,
-      "sha256": "f432f0f01e18e0eb9adb425a643c0ff64c9c9a70052859cd636da503a4b116bc"
+      "bytes": 12724,
+      "sha256": "02e23d165d8257b3d74b5064bbeebbdf18fa6ce8c6486f8a6f35d785874eb006"
+    },
+    {
+      "path": "src/progression/owned-battle.mjs",
+      "bytes": 570,
+      "sha256": "fc0793676366568b978fad28d71d6621bece5cc9b1660b25f6999cf0521dbbd5"
     },
     {
       "path": "src/progression/panel.mjs",
@@ -6283,8 +6354,8 @@
     },
     {
       "path": "src/tasks/domain.mjs",
-      "bytes": 26267,
-      "sha256": "bbb92b0fdddf3606ec70d28ea8d9dc2a4799d79eb09cb00c5b8c667a452a20ff"
+      "bytes": 29704,
+      "sha256": "ca5fec3a039b64dc797b1e3127300acdab6932231c17ec5e2df4ccbb130e5aff"
     },
     {
       "path": "src/tasks/sample.mjs",
@@ -6298,8 +6369,8 @@
     },
     {
       "path": "web/development-center/app.mjs",
-      "bytes": 12390,
-      "sha256": "76140fe6ab41143614d8ff9849e8bfd0aeb17221ff4ee7c5812efb241c1b5f94"
+      "bytes": 12373,
+      "sha256": "2b3c4ec86ebf78adf4696b5c3d4942a6f23c34362e2209033972854052770938"
     },
     {
       "path": "web/development-center/art-studio.css",
@@ -6323,13 +6394,13 @@
     },
     {
       "path": "web/development-center/battle-workshop.css",
-      "bytes": 31282,
-      "sha256": "4fb0970f5c198b9597b98eaec12cd2f0c697a6e022c19aa53418ecb89d0f2499"
+      "bytes": 33603,
+      "sha256": "a5f2d40ca5b75f4252c47c6599594a265b9c189cf5544f91ce20558966bc179d"
     },
     {
       "path": "web/development-center/battle-workshop.mjs",
-      "bytes": 89023,
-      "sha256": "a2998aba4bc62c26a378200933d67acceaa38942a3693195c790927f397b5d1b"
+      "bytes": 92500,
+      "sha256": "f2e8adf2905748cecafbc966be9cda4fd0f35c5f5daa041d2dbfb3a7740b433a"
     },
     {
       "path": "web/development-center/chronicle-reader.css",
@@ -6468,8 +6539,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 25382,
-      "sha256": "696f0126b0dda24394aff164792e9b8407a3ea8f94e14295a11841ade1b08595"
+      "bytes": 25643,
+      "sha256": "da75f5a0fc83c7aa6a7cc3b48610cbbc85c2c866c6c783ce31dfa4a639e63032"
     },
     {
       "path": "web/development-center/residence-panorama-workshop.mjs",
@@ -6483,8 +6554,8 @@
     },
     {
       "path": "web/development-center/scenarios.mjs",
-      "bytes": 11905,
-      "sha256": "d6c1ca3b5328a098028378d21e66828861517eb5a278bd6f2c92d8a25fb741d0"
+      "bytes": 12289,
+      "sha256": "3923896e622778330323bc6a798290ddc4ebde44d0f7ee6cbc4ef822a6b9ec54"
     },
     {
       "path": "web/development-center/story-view.css",

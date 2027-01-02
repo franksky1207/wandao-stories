@@ -34,13 +34,13 @@ for(const spec of scenarios){
 let selected='home',selectedRoute={id:'home'},retiredVisualAlias=false,current=null,generation=0,queue=Promise.resolve(),pendingAbort=null,settings={};
 const INPUTS='wandao.p4.initial-options.v1.';
 function legalInitialOptions(route,chosen){
- const canonical=['progression','task-battle'].includes(route)?'role':route;
+ const canonical=roleVariants.some(v=>v.id===route)?'role':route;
  if(scenarioById.get(canonical)?.kind!=='authority'||scenarioById.get(canonical)?.persistent)return {};
  const copy={};const numeric=['ability','gold','materials','story','study','storySeconds','studySeconds',...(route==='contest'?['contestQ']:[]),...(route==='off-campus'?['battleCleared','battleToday']:[])];
  for(const key of numeric)if(typeof chosen?.[key]==='number'&&Number.isFinite(chosen[key]))copy[key]=chosen[key];
  if(route==='off-campus'&&['beginner','multi'].includes(chosen?.battleLoadout))copy.battleLoadout=chosen.battleLoadout;
  if(route==='study'&&/^academy-(?:0[1-9]|[1-3]\d|40)$/.test(chosen?.mapId??''))copy.mapId=chosen.mapId;
- if(['exploration','study','role','progression','task-battle'].includes(route)&&['male','female'].includes(chosen?.gender))copy.gender=chosen.gender;
+ if(['exploration','study',...roleVariants.map(v=>v.id)].includes(route)&&['male','female'].includes(chosen?.gender))copy.gender=chosen.gender;
  return copy;
 }
 function readInitial(route){try{return legalInitialOptions(route,JSON.parse(sessionStorage.getItem(INPUTS+route)||'{}'))}catch{return {}}}

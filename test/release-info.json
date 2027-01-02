@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "e146d9207c0d94e85c1fcea4bd7922de43faf0a6",
+  "sourceCommit": "e12eb26b88ebb796b3abc5af23bf754588f12e95",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/e146d9207c0d94e85c1fcea4bd7922de43faf0a6/",
-  "generatedAt": "2027-01-01T18:00:06.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/e12eb26b88ebb796b3abc5af23bf754588f12e95/",
+  "generatedAt": "2027-01-02T04:22:50.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -831,8 +831,15 @@
     "scope": "功能分類隔離試玩；正式共用保存與時間／活動底座、隔離代表性內容；不建立正式玩家進度"
   },
   "cdv": {
-    "scope": "C0/C1、D-01/D-02正式底座與隔離代表性任務，非正式任務量產／正式玩家存檔",
-    "route": "#role?scenario=progression"
+    "scope": "C0–C3、D-01–D-03正式共用領域與隔離代表性內容；非正式任務量產／正式玩家存檔",
+    "route": "#role?scenario=progression",
+    "workshopRoute": "#role?scenario=workshop",
+    "abilityPresentation": {
+      "skillTiers": 320,
+      "items": 40,
+      "affixes": 19,
+      "total": 379
+    }
   },
   "immersive": {
     "categories": [
@@ -876,7 +883,7 @@
           {
             "id": "role",
             "title": "角色、任務與能力取得",
-            "hint": "在角色資訊、任務追蹤及任務戰鬥中選擇測試起點。"
+            "hint": "在角色資訊、任務、工坊及館舍中選擇試玩起點。"
           }
         ]
       },
@@ -1139,6 +1146,10 @@
         {
           "id": "task-battle",
           "title": "任務戰鬥"
+        },
+        {
+          "id": "workshop",
+          "title": "工坊與館舍"
         }
       ],
       "art": [

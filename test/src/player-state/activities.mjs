@@ -5,8 +5,8 @@ import {ACTIVITY_TYPES, AXES, CONTEST_KEYS, QUOTA_MAX, copy, invariant, integer,
 export const OFF_CAMPUS_SPEEDS=Object.freeze([OFF_CAMPUS_SPEED]);
 export const TASK_TYPES=ACTIVITY_TYPES.filter(x=>x.startsWith('task-'));
 export const LOCKED_TYPES=['study','contest'];
-export function canAct(s){return canExplore({activity:s.activity,sleepNotice:s.time.sleepNotice});}
-export function ensureFree(s){invariant(canAct(s),'activity or sleep recovery blocks other actions');}
+export function canAct(s){return !s.gear?.pending&&canExplore({activity:s.activity,sleepNotice:s.time.sleepNotice});}
+export function ensureFree(s){invariant(canAct(s),'activity, equipment selection or sleep recovery blocks other actions');}
 function task(s,taskId){
  invariant(id(taskId)&&Object.hasOwn(s.tasks,taskId),'unknown task');
  const t=s.tasks[taskId];invariant(plain(t)&&plain(t.points),'invalid task progress');return t;

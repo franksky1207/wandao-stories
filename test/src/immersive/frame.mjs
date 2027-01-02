@@ -7,7 +7,7 @@ const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.classNa
 const button=(label,act,cls='imm-btn')=>{const b=node('button',cls,label);b.type='button';b.onclick=act;return b};
 const fmt=new Intl.NumberFormat('zh-TW');
 const css=new URL('./frame.css',import.meta.url).href;
-export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()=>false,onAudio=()=>{},onError=()=>{},canOpenPanel=()=>true,onQuotaDue=()=>{},quotaVariant='a'}={}){
+export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()=>false,onAudio=()=>{},onError=()=>{},canOpenPanel=()=>true,canClosePanel=()=>true,onQuotaDue=()=>{},quotaVariant='a'}={}){
  if(!container)throw Error('缺少沉浸框架容器');
  if(document.querySelector('.immersive-frame'))throw Error('同一頁只能掛載一個共用沉浸框架，請先卸載原會話');
  if(!document.querySelector('link[data-immersive-style]')){const link=node('link');link.rel='stylesheet';link.href=css;link.dataset.immersiveStyle='';document.head.append(link)}
@@ -51,19 +51,23 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  function addShortcut(id,label){
   const b=button(label,()=>openPanel(id));b.dataset.immShortcut=id;shortcuts.append(b);panelButtons.set(id,b);const sw=button(label,()=>openPanel(id));sw.dataset.immSwitch=id;switcher.append(sw);switchButtons.set(id,sw);return b;
  }
- function closePanel({restore=true,resume=true,reason='programmatic'}={}){
-  if(!active)return false;const prev=panels.get(active);active=null;
+ function refreshPanelGuard(){
+  const locked=Boolean(active&&!canClosePanel(active));
+  closeBtn.disabled=locked;for(const [id,b] of switchButtons)b.disabled=locked||id===active;
+ }
+ function closePanel({restore=true,resume=true,reason='programmatic',force=false}={}){
+  if(!active)return false;if(!force&&!canClosePanel(active)){refreshPanelGuard();return false;}const prev=panels.get(active);active=null;
   if(prev){prev.scroll=body.scrollTop;prev.content.hidden=true;prev.onClose?.({reason})}
-  overlay.hidden=true;syncInert();onPanelChange(null,{resume,previous:prev?.id});
+  overlay.hidden=true;syncInert();refreshPanelGuard();onPanelChange(null,{resume,previous:prev?.id});
   if(restore&&!disposed&&restoreFocus?.isConnected&&!restoreFocus.closest('[hidden]'))restoreFocus.focus({preventScroll:true});restoreFocus=null;return true;
  }
  function openPanel(id){
-  const p=panels.get(id);if(disposed||(job&&id!=='test-tools')||!p||id===active||(id!=='audio'&&!canOpenPanel(id)))return false;
+  const p=panels.get(id);if(disposed||(job&&id!=='test-tools')||!p||id===active||(active&&!canClosePanel(active))||(id!=='audio'&&!canOpenPanel(id))){refreshPanelGuard();return false;}
   const prior=active&&panels.get(active);
   if(prior){active=null;prior.scroll=body.scrollTop;prior.content.hidden=true;prior.onClose?.({reason:'switch'});}
   else restoreFocus=document.activeElement;
   active=id;dialog.dataset.panel=id;title.textContent=p.label;switcher.hidden=screen!=='map'||['confirm','reward','test-tools','actions','world','study-result'].includes(id);for(const [k,b] of switchButtons){b.setAttribute('aria-pressed',String(k===id));b.disabled=k===id;} p.content.hidden=false;overlay.hidden=false;syncInert();
-  onPanelChange(id,{previous:prior?.id??null,resume:false});p.onOpen?.();body.scrollTop=p.scroll;
+  onPanelChange(id,{previous:prior?.id??null,resume:false});p.onOpen?.();refreshPanelGuard();body.scrollTop=p.scroll;
   closeBtn.focus({preventScroll:true});return true;
  }
  registerPanel({id:'actions',label:'行動',content:trackExpandedContent,onOpen:()=>{trackExpandedContent.append(trackContent);},onClose:()=>{track.append(trackContent);}});
@@ -84,7 +88,7 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  }
  fullscreenControl=createFullscreenController({root,button:fsButton,isBlocked:()=>Boolean(active||job),onUnavailable:e=>{notify('目前無法切換全螢幕，仍可正常遊玩。');onError(e)}});
  function enterStage(fast=false){stage.classList.remove('imm-enter');if(!fast){void stage.offsetWidth;stage.classList.add('imm-enter');}}
- function setScreen(next,{fast=false}={}){if(!['map','scene','activity','notice'].includes(next))throw Error('未知畫面');if(screen!==next){closePanel({restore:false,resume:false});screen=next;root.dataset.screen=next;stage.dataset.screen=next;setHudHidden(hudHidden);toggle.hidden=screen!=='map';enterStage(fast);}fullscreenControl?.sync();}
+ function setScreen(next,{fast=false}={}){if(!['map','scene','activity','notice'].includes(next))throw Error('未知畫面');if(screen!==next){if(active&&!closePanel({restore:false,resume:false,force:next==='notice'}))return false;screen=next;root.dataset.screen=next;stage.dataset.screen=next;setHudHidden(hudHidden);toggle.hidden=screen!=='map';enterStage(fast);}fullscreenControl?.sync();}
  function project({locationName,state,tracked=false,temporary=false}={}){
   if(locationName!=null&&location.textContent!==locationName)location.textContent=locationName;
   if(state){const {quotas,resources,contest,battle}=state;for(const q of Object.values(quotaMeters))q.project(state);const next={gold:fmt.format(resources.gold),contest:(13-contest.used.length)+'/13',battle:(10-battle.successesToday)+'/10'};for(const [k,v] of Object.entries(next))if(values[k].textContent!==v)values[k].textContent=v;}
@@ -95,6 +99,7 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  // stage gets a cancellable generation. No artificial loading dwell time.
  function cancelTransition(){clearTimeout(timer);if(job){job.controller.abort();job=null;}transition.hidden=true;loading.hidden=true;syncInert();}
  function beginTransition(next,{fast=false}={}){
+  if(active&&!canClosePanel(active))throw Error('請先完成目前的選擇。');
   cancelTransition();closePanel({restore:false,resume:false});
   const controller=new AbortController(),id=++serial;job={id,controller};transition.classList.toggle('imm-transition-fast',fast);transition.hidden=false;loading.hidden=true;syncInert();
   timer=setTimeout(()=>{if(job?.id===id)loading.hidden=false},280);
@@ -110,9 +115,9 @@ export function createImmersiveFrame({container,onPanelChange=()=>{},onReturn=()
  // Background is deliberately inert, and clicking backdrop never closes the panel.
  document.addEventListener('keydown',key,true);
  fullscreenControl.sync();setHudHidden(false);
- return {root,stage,trackContent,temporaryContent,registerPanel,addShortcut,openPanel,closePanel,setScreen,project,setHudHidden,setTrackExpanded,notify,beginTransition,cancelTransition,back,confirm:confirmAction,
+ return {root,stage,trackContent,temporaryContent,registerPanel,addShortcut,openPanel,closePanel,setScreen,project,setHudHidden,setTrackExpanded,refreshPanelGuard,notify,beginTransition,cancelTransition,back,confirm:confirmAction,
   setQuotaVariant(v){for(const q of Object.values(quotaMeters))q.setVariant(v)},
   getState:()=>({screen,panel:active,hudHidden,trackExpanded:active==='actions',transition:Boolean(job),generation:serial}),
-  dispose(){if(disposed)return;disposed=true;for(const q of Object.values(quotaMeters))q.dispose();clearTimeout(noticeTimer);cancelTransition();closePanel({restore:false,resume:false});document.removeEventListener('keydown',key,true);fullscreenControl.dispose();root.remove();document.documentElement.style.overflow=previousOverflow.html;document.body.style.overflow=previousOverflow.body;document.body.classList.remove('imm-active');}
+  dispose(){if(disposed)return;disposed=true;for(const q of Object.values(quotaMeters))q.dispose();clearTimeout(noticeTimer);cancelTransition();closePanel({restore:false,resume:false,force:true});document.removeEventListener('keydown',key,true);fullscreenControl.dispose();root.remove();document.documentElement.style.overflow=previousOverflow.html;document.body.style.overflow=previousOverflow.body;document.body.classList.remove('imm-active');}
  };
 }

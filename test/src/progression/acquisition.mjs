@@ -1,9 +1,12 @@
 // C/D shared acquisition authority. The 480 goals are derived from existing
 // identifiers, not a second handwritten task catalogue. D owns accepted task
 // definition, actual completed points and delivery checks; C owns the reward.
-import {catalog,skillRequirements,skill,normalizeBuild} from '../battle/engine/catalog.mjs';
+import {catalog,skillRequirements,skill,normalizeBuild,FORMAL_PLAYER_DAMAGE_SPEC} from '../battle/engine/catalog.mjs';
 import {copy,integer,plain,id,invariant,validateState} from '../player-state/model.mjs';
 import {refreshProductionRates,validateEconomyState} from './economy.mjs';
+import {getAbilityPresentation} from './ability-presentation.mjs';
+import {readEquippedGear} from './equipment.mjs';
+import {validateAppearanceState} from '../main-city/appearance-authority.mjs';
 
 export const ACQUISITION_THRESHOLDS=Object.freeze([0,40,120,360,1080]);
 const deepFreeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){for(const v of Object.values(x))deepFreeze(v);Object.freeze(x);}return x;};
@@ -18,7 +21,7 @@ for(const abilityId of [...allSkills,...itemById.keys()].sort()){
  const data=fragment?itemById.get(abilityId):passiveById.get(abilityId)??skill(abilityId,1);
  invariant(data&&typeof data.name==='string','missing canonical ability name '+abilityId);
  for(let stage=1;stage<=4;stage++){
- const description=fragment?data.lines.match(/\*\*玩家說明：\*\*([^\n]+)/)?.[1].trim():[data.function??data.role,data.stages?.[stage-1]].filter(Boolean).join('；');
+ const description=fragment&&stage<4?'集齊四片後永久生效。':getAbilityPresentation(abilityId,stage).description;
  invariant(typeof description==='string'&&description.length>0,'missing canonical ability description '+abilityId);
  rows.push(deepFreeze({
   id:abilityId+'-'+stage,abilityId,academyId,kind:fragment?'fragment':'skill',stage,
@@ -90,21 +93,14 @@ export function validateProgressionState(state){
  for(const key of state.items)invariant(itemById.has(key)&&fragmentCount(state,key)===4,'active item lacks four fragments');
  return state;
 }
-// Real battle inputs from held state, not debug profiles or retired weekly
-// story witness. createBattleSession itself normalizes the raw build again.
+// Single formal/CDV ownership adapter. Never accepts a caller-selected spec,
+// historical story witness, synthetic gear or aggregate combat bonus.
 export function buildBattlePlayer(state){
- validateProgressionState(state);
+ validateProgressionState(state);validateAppearanceState(state);
+ invariant(!state.settings?.explorationFixture,'隔離AB舊樣本不得作新版正式戰力');
  const skills={},nonCombatRanks={};
  for(const [key,value] of Object.entries(state.skills))(activeIds.has(key)?skills:nonCombatRanks)[key]=value;
- const equipment=[];
- for(const key of ['weapon','armor','accessory']){
-  const worn=state.gear.equipped[key];if(worn===null)continue;
-  invariant(Object.hasOwn(state.gear.inventory,worn),'unknown equipped gear');
-  const g=state.gear.inventory[worn];
-  invariant(g&&g.kind===key||g&&g.kind===({weapon:'W',armor:'A',accessory:'X'})[key],'wrong equipped slot');
-  equipment.push(copy(g));
- }
- const raw={skills,nonCombatRanks,items:copy(state.items),equipment};
+ const raw={skills,nonCombatRanks,items:copy(state.items),equipment:readEquippedGear(state),spec:FORMAL_PLAYER_DAMAGE_SPEC};
  normalizeBuild(raw);return raw;
 }
 export function canEnterOwnedBattle(state){return normalizeBuild(buildBattlePlayer(state)).entryEligible===true;}

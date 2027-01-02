@@ -23,6 +23,9 @@ import {OFFICIAL_CONTESTS} from '../contest/authority.mjs';
 import {contestEligibility} from '../contest/live-authority.mjs';
 import {mountProgressionPanel} from '../progression/panel.mjs';
 import {mountImmersiveRolePanel} from '../progression/immersive-role.mjs';
+import {renderAbilityPresentation,configureAbilityAssetBase} from '../progression/ability-view.mjs';
+import {mountEquipmentWorkshop} from '../progression/equipment-ui.mjs';
+import {mountAppearanceHall,resolveOwnedResidenceScene,mountResidencePortrait} from '../main-city/formal-appearance.mjs';
 import {createTaskGuide,createTaskFilter,renderTaskOverview,taskMarkerForNpc,TASK_MARKERS} from './task-guidance.mjs';
 
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -45,12 +48,13 @@ const activityViewType=type=>type;
 
 export async function createExplorationWorkshop({container,repoBase,assetBase,releaseInfo,isCurrent=()=>true,onError=()=>{},formalTasks=false,immersive=false,session=null}={}){
  if(!container)throw Error('缺少探索世界容器');
- repoBase=baseURL(repoBase);assetBase=baseURL(assetBase??repoBase);
+ repoBase=baseURL(repoBase);assetBase=baseURL(assetBase??repoBase);configureAbilityAssetBase(assetBase);
  let owner=session?.owner??crypto.randomUUID();
  if(!session)try{const key=formalTasks?'wandao.progression.owner.v1':"wandao.exploration.owner.v1";owner=sessionStorage.getItem(key)||owner;sessionStorage.setItem(key,owner)}catch{}
  const abort=new AbortController(),indexes=new Map();
  const abortSession=()=>abort.abort();session?.signal?.addEventListener('abort',abortSession,{once:true});if(session?.signal?.aborted)abortSession();
  let taskDomain=null,progressionPanel=null,lastCompletedTarget=null,guideNotice=null,guideWalkKey=null,hasPresentedScreen=false;
+ let equipmentView=null,appearanceView=null,residencePortrait=null,residencePath=null,hallAppearanceKind=null;
  let frame=null,localMapPanel=null,transitionJob=null,sceneJob=null,formalSaveView=null,sceneActionList=null,rewardPanel=null,studyResultPanel=null,summaryDismissing=null;
  let runtimeIntent=null,tempIntent=null,studyRunning=false,deferredStudyPause=null,studyPlanner=null,worldSelector=null,guideGeneration=0,quotaCheckpoint=null,pendingRewards=[];const formalEntry=Boolean(session?.formal),ordinaryTest=session?.testMode==='ordinary';
  const saveLabel=formalEntry?'存檔':'試玩存檔';
@@ -92,7 +96,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    if(screen!=='map'||!mapEngine)return;
    if(id)mapEngine.setSuspended(true,{preserveIntent:true});
    else if(!pending&&!dialogueOpen&&!saveOpen&&writable()&&!state()?.activity&&!state()?.time?.sleepNotice){if(!resume)mapEngine.cancelNavigation();mapEngine.setSuspended(false);}
-  },canOpenPanel:id=>id==='test-tools'?Boolean(session?.testMode):id==='confirm'?canInteract():['reward','study-result'].includes(id)?canInteract()&&!dialogueOpen&&['map','scene'].includes(screen):id==='save'?canInteract()&&!dialogueOpen&&!ordinaryTest&&['map','scene'].includes(screen):(screen==='map'||screen==='scene')&&canInteract()&&!dialogueOpen&&!saveOpen,onQuotaDue:()=>{if(!quotaCheckpoint&&service&&initialized&&!disposed&&writable()&&!document.hidden)quotaCheckpoint=service.checkpoint().catch(fail).finally(()=>{quotaCheckpoint=null})},onReturn:()=>screen==='scene'?returnToMap():false,onAudio:p=>{mapEngine?.setAudioPrefs(p);activityView?.applyAudio?.()},onError:()=>{}});
+  },canClosePanel:id=>!state()?.gear?.pending&&!(id==='equipment-workshop'&&equipmentView?.isLocked())&&!(id==='role'&&progressionPanel?.isLocked?.()),canOpenPanel:id=>id==='equipment-workshop'?canInteract()&&formalTasks&&nav?.getScene(currentLocation())?.doorId==='workshop':id==='appearance-hall'?canInteract()&&formalTasks&&['shop','residence'].includes(nav?.getScene(currentLocation())?.doorId):id==='test-tools'?Boolean(session?.testMode)&&!equipmentLocked():id==='confirm'?canInteract():['reward','study-result'].includes(id)?canInteract()&&!dialogueOpen&&['map','scene'].includes(screen):id==='save'?canInteract()&&!dialogueOpen&&!ordinaryTest&&['map','scene'].includes(screen):(screen==='map'||screen==='scene')&&canInteract()&&!dialogueOpen&&!saveOpen,onQuotaDue:()=>{if(!quotaCheckpoint&&service&&initialized&&!disposed&&writable()&&!document.hidden)quotaCheckpoint=service.checkpoint().catch(fail).finally(()=>{quotaCheckpoint=null})},onReturn:()=>screen==='scene'?returnToMap():false,onAudio:p=>{mapEngine?.setAudioPrefs(p);activityView?.applyAudio?.()},onError:()=>{}});
   frame.stage.append(root);
   const wrap=(...children)=>{const n=el('div');n.append(...children);return n};
   const chooseAction=()=>{if(frame.getState().panel)frame.closePanel({resume:false});};
@@ -117,6 +121,12 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   const studyHost=wrap();frame.registerPanel({id:'study-plan',label:'研習規劃',content:studyHost,onClose:()=>{studyPlanner?.view?.dispose?.();if(studyPlanner){studyPlanner.view=null;studyPlanner.signature=null;}}});
   studyPlanner={host:studyHost};
   frame.registerPanel({id:'role',label:'角色資訊',content:rolePanel});
+  if(formalTasks){
+   const equipmentHost=wrap(),appearanceHost=wrap();
+   const mountEquipment=()=>{equipmentView?.dispose();equipmentHost.replaceChildren();equipmentView=mountEquipmentWorkshop({container:equipmentHost,service,onLockChange:()=>frame.refreshPanelGuard()});};
+   frame.registerPanel({id:'equipment-workshop',label:'工坊',content:equipmentHost,onOpen:mountEquipment,onClose:()=>{equipmentView?.dispose();equipmentView=null;}});
+   frame.registerPanel({id:'appearance-hall',label:'外觀與住宅',content:appearanceHost,onOpen:()=>{appearanceView?.dispose();appearanceHost.replaceChildren();const scene=nav.getScene(currentLocation());appearanceView=mountAppearanceHall({container:appearanceHost,service,doorId:scene?.doorId,kind:hallAppearanceKind,repoBase,assetBase,onChange:()=>{refreshHeader();scheduleRender();},onError:fail});},onClose:()=>{appearanceView?.dispose();appearanceView=null;}});
+  }
   frame.registerPanel({id:'map',label:'所在地圖',content:localMapPanel,onOpen:()=>mapEngine?.setMapPanelOpen(true),onClose:()=>mapEngine?.setMapPanelOpen(false)});
   frame.registerPanel({id:'menu',label:'共用選單',content:menuPanel});
   rewardPanel=wrap();frame.registerPanel({id:'reward',label:'取得能力',content:rewardPanel});
@@ -138,7 +148,8 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  function writable(){return Boolean(service&&snapshot?.owner===owner&&(typeof service.isWritable!=='function'||service.isWritable()))}
  function currentLocation(){return state()?.location}
  function mapId(){return currentLocation()?.mapId??'radial'}
- function canInteract(){return initialized&&!disposed&&!pending&&!document.hidden&&writable()&&!state()?.time?.sleepNotice&&!state()?.activity;}
+ function equipmentLocked(){return Boolean(state()?.gear?.pending||equipmentView?.isLocked?.()||progressionPanel?.isLocked?.());}
+ function canInteract(){return initialized&&!disposed&&!pending&&!document.hidden&&writable()&&!state()?.time?.sleepNotice&&!state()?.activity&&!equipmentLocked();}
  function screenShow(type){
   screen=type;hasPresentedScreen=true;mapShell.hidden=type!=='map';transfer.hidden=type!=='map';sceneHost.hidden=type!=='scene';activityHost.hidden=type!=='activity';noticeHost.hidden=type!=='notice';
   root.dataset.explorationScreen=type;frame?.setScreen(type);
@@ -177,14 +188,14 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   activityView?.projectState?.(s);if(frame)frame.project({locationName:s.location.sceneId?nav?.getScene(s.location)?.label:mapName(s.location.mapId),state:s,tracked:Boolean(s.collections.actions?.ordered?.length||lastCompletedTarget),temporary:Boolean(tempIntent)});
   if(frame&&taskDomain)renderActions(s,allowed);
   if(taskGuide&&taskDomain&&!frame){const hint=canShowTasks?taskDomain.guidance(s):null;const completion=canShowTasks&&lastCompletedTarget?resolveCompletion(s,lastCompletedTarget):null;taskGuide.render({hint,completion,location:s.location,enabled:allowed,notice:guideNotice});}
-  progressionPanel?.refresh();
+  progressionPanel?.refresh();equipmentView?.refresh?.();appearanceView?.refresh?.();frame?.refreshPanelGuard?.();residencePortrait?.refresh?.(s);
   if(studyPlanner?.view&&frame?.getState().panel==='study-plan'){const sig=JSON.stringify([s.quotas.study.points,s.abilities,s.skills,s.contest.q,s.contest.used,s.collections.studyPlan,s.collections.studySummary]);if(sig!==studyPlanner.signature){studyPlanner.signature=sig;studyPlanner.view.refresh?.();}}
 
   if(formalTasks&&taskDomain){const actions=canShowTasks?taskDomain.locationActions(s):[],key=JSON.stringify([screen,actions]);directTasks.hidden=!actions.length;if(directSignature!==key){directSignature=key;directTasks.replaceChildren();sceneActionList?.replaceChildren();for(const a of actions){const b=button(a.label,()=>void launchActivity(a.type,activityContext(a)),'explore-btn explore-primary');b.dataset.explorationAction=a.pointId;(screen==='scene'&&sceneActionList?sceneActionList:directTasks).append(b);}}}
   const l=s.location;root.dataset.explorationLocation=l.mapId;root.dataset.explorationScene=l.sceneId??'';
   worldSelector?.project(l.mapId,{disabled:!allowed});selector.disabled=!canInteract()||screen!=='map'||dialogueOpen||saveOpen;
   travelBtn.disabled=selector.disabled||selector.value===l.mapId;
-  saveBtn.disabled=pending||!writable()||Boolean(s.activity||s.time.sleepNotice)||screen==='activity'||dialogueOpen;
+  saveBtn.disabled=pending||equipmentLocked()||!writable()||Boolean(s.activity||s.time.sleepNotice)||screen==='activity'||dialogueOpen;
   if((!writable()||s.activity||s.time.sleepNotice)&&saveOpen){if(frame?.getState().panel==='save')frame.closePanel({resume:false});else toggleSave(false);}
  }
  selector.addEventListener('change',refreshHeader);
@@ -372,7 +383,8 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   runtimeIntent.doorId=scene.doorId;return mapEngine.goDoor(scene.doorId)||stop('暫時找不到前往研習場景的路，行程已保留。');
  }
  async function guideCompetition({direct=false}={}){if(direct&&nav.getScene(currentLocation())?.doorId==='contest')return launchActivity('contest',activityContext());return startTemporary({mapId:'radial',doorId:'contest',label:'競賽館',...(direct?{activityType:'contest'}:{})});}
- async function startTemporary(target){pauseAction({clearTemp:true});tempIntent=target;refreshHeader();return continueTemporary();}
+ async function guideWorkshop(){if(!canInteract())return false;if(nav.getScene(currentLocation())?.doorId==='workshop')return frame?.openPanel('equipment-workshop');return startTemporary({mapId:'radial',doorId:'workshop',label:'工坊',panelId:'equipment-workshop'});}
+ async function startTemporary(target){if(!canInteract())return false;pauseAction({clearTemp:true});tempIntent=target;refreshHeader();return continueTemporary();}
  async function continueTemporary(){
   if(!tempIntent||!canInteract())return false;
   const target=tempIntent;pauseAction();const gen=guideGeneration;runtimeIntent={kind:'temporary',...target,gen};
@@ -442,6 +454,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    if(frame)frame.openPanel('world');else transferLabel.scrollIntoView({block:'nearest'});selector.focus();announce('已抵達學院對外入口，選擇下一個探索地點。');return;
   }
   await run(()=>nav.enterScene(door.id,pose),{success:'已進入 '+door.label+'。'});
+  if(intent?.kind==='temporary'&&intent.panelId&&intent.gen===guideGeneration&&intent.mapId===pose.mapId&&intent.doorId===door.id&&nav.getScene(currentLocation())?.doorId===door.id&&await waitPresentation(intent.gen))return frame?.openPanel(intent.panelId);
   if(intent?.kind==='temporary'&&intent.activityType&&intent.gen===guideGeneration&&intent.mapId===pose.mapId&&intent.doorId===door.id&&nav.getScene(currentLocation())?.doorId===door.id&&await waitPresentation(intent.gen))return launchActivity(intent.activityType,activityContext());
   if(intent&&intent.gen===guideGeneration&&intent.doorId===door.id&&currentLocation()?.sceneId===intent.sceneId&&!state()?.time.sleepNotice){if(intent.kind==='study')await advanceStudy(intent.gen);else if(intent.kind==='task'){const live=taskDomain.guidance(state(),intent.id)?.actions.find(a=>a.actionKey===intent.key);runtimeIntent=null;if(live)launchExactScene(live);}}
  }
@@ -523,17 +536,24 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   return {academyId,gender:mapEngine?.getStats()?.config?.gender??'male',...extra,dialogue,npcName:npc?.name??null};
  }
  function dismissScene(){
-  sceneJob?.cancel();sceneJob=null;sceneSurface?.dispose();sceneSurface=null;sceneActionList=null;directSignature='';sceneHost.replaceChildren();sceneHost.hidden=true;sceneHost.removeAttribute('data-exploration-scene-view');
+  sceneJob?.cancel();sceneJob=null;sceneSurface?.dispose();sceneSurface=null;residencePortrait?.dispose?.();residencePortrait=null;residencePath=null;sceneActionList=null;directSignature='';sceneHost.replaceChildren();sceneHost.hidden=true;sceneHost.removeAttribute('data-exploration-scene-view');
  }
  let displayedScene='';
  function renderScene(location){
-  const s=nav.getScene(location);if(!s)throw Error('已保存場景不存在');
-  if(screen==='scene'&&displayedScene===s.id&&sceneSurface)return;
+  const base=nav.getScene(location);if(!base)throw Error('已保存場景不存在');
+  const s=formalTasks&&base.doorId==='residence'?resolveOwnedResidenceScene(base,state()):base;
+  if(screen==='scene'&&displayedScene===s.id&&sceneSurface){
+   if(s.doorId==='residence'&&residencePath!==s.scenePath){
+    sceneSurface.dispose();sceneSurface=createSceneSurface({host:sceneHost,descriptor:s,repoBase,assetBase,indexes,signal:abort.signal,onError:()=>{}});residencePath=s.scenePath;
+   }
+   residencePortrait?.refresh?.(state());return;
+  }
   screenShow('scene');setMapSuspended(true);npcKey='';displayedScene=s.id;dismissScene();sceneHost.hidden=false;sceneHost.dataset.explorationSceneView=s.id;
   const head=el('header','explore-scene-head'),title=el('div');title.append(el('p','explore-kicker',s.kind==='academy-scene'?plainName(getWorldMap(s.mapId).label):'萬道廣場'),el('h3','',s.label));
   const ret=button('返回',()=>frame?void frame.back():void run(async()=>{const out=await nav.exitScene();lastMapPose=null;return out},{success:'已回到進入場景前的位置及方向。'}));
   ret.dataset.explorationReturn='true';head.append(title,ret);sceneHost.append(head);
   sceneSurface=createSceneSurface({host:sceneHost,descriptor:s,repoBase,assetBase,indexes,signal:abort.signal,onError:()=>{}});
+  if(formalTasks&&s.doorId==='residence'){residencePath=s.scenePath;residencePortrait=mountResidencePortrait({host:sceneHost,state:state(),assetBase});}
   if(frame){const job=frame.beginTransition('scene',{fast:studyRunning});sceneJob=job;void sceneSurface.ready.then(()=>{if(!disposed&&job.isCurrent()){job.commit();sceneJob=null;showStudySummary()}});}
   const actions=el('div','explore-scene-actions');sceneActionList=el('div','explore-route-list');sceneHost.append(actions);actions.append(sceneActionList);directSignature='';
   const offer=(type,label,ctx={})=>{const b=button(label,()=>void launchActivity(type,activityContext(ctx)),'explore-btn explore-primary');b.dataset.explorationAction=type;actions.append(b)};
@@ -542,6 +562,8 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
    if(s.doorId==='contest'){actions.append(el('p','explore-muted','每日 13 項競賽，每項可參加一次。'));offer('contest','參加校內競賽');}
    else if(s.doorId==='battle'){actions.append(el('p','explore-muted','每天最多通過 10 個新關卡，失敗可免費重試。'));offer('off-campus','挑戰校外戰鬥');}
    else if(s.doorId==='library'){offer('chronicle','閱讀紀事錄');}
+   else if(frame&&formalTasks&&s.doorId==='workshop'){const b=button('裝備工坊',()=>frame.openPanel('equipment-workshop'),'explore-btn explore-primary');b.dataset.explorationAction='equipment-workshop';actions.append(b);}
+   else if(frame&&formalTasks&&['shop','residence'].includes(s.doorId)){for(const [kind,label] of s.doorId==='shop'?[['outfit','購買造型'],['residence','購買住宅'],['gender','變更性別']]:[['outfit','更換造型'],['residence','更換住宅']]){const b=button(label,()=>{hallAppearanceKind=kind;frame.openPanel('appearance-hall');},'explore-btn explore-primary');b.dataset.explorationAction='appearance-'+kind;actions.append(b);}}
    else if(s.doorId==='activity'){actions.append(el('p','explore-muted','研習、競賽、校外戰鬥與任務分別使用各自的額度。前往對應院所或館舍開始活動。'));}
    else actions.append(el('p','explore-muted','此館其他功能尚未開放。'));
   }else actions.append(el('p','explore-muted','在此可自由觀賞場景。'));
@@ -609,7 +631,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(!frame||!rewardPanel||!pendingRewards.length||!canInteract()||dialogueOpen||saveOpen||activityView||activityMounting||frame.getState().panel||!['map','scene'].includes(screen))return;
   const entries=[...new Set(pendingRewards)].map(id=>resolveCompletion(state(),id)).filter(Boolean);pendingRewards=[];
   if(!entries.length)return;rewardPanel.replaceChildren();
-  for(const entry of entries){const card=el('section','imm-reward-card');card.append(el('h3','',entry.title),el('p','','已取得 '+entry.target.name+' '+['','I','II','III','IV'][entry.target.stage]+(entry.target.kind==='fragment'?'碎片':'階')),el('p','',entry.target.description??''));if(entry.next){const n=entry.next;card.append(el('strong','','下一階：'+(n.status==='available'?'已開放':n.status==='completed'?'已完成':'尚未開放')));if(n.requirements?.length)card.append(el('p','',n.requirements.map(q=>q.label+' '+q.actual+'／'+q.required+(q.met?' ✓':' 未達')).join('、')));if(n.status==='available'&&n.taskId)card.append(button('追蹤下一階',()=>void trackTask(n.taskId),'imm-btn'));}rewardPanel.append(card);}
+  for(const entry of entries){const card=el('section','imm-reward-card');card.append(el('h3','',entry.title),el('p','','已取得 '+entry.target.name+' '+['','I','II','III','IV'][entry.target.stage]+(entry.target.kind==='fragment'?'碎片':'階')));if(entry.target.kind==='fragment'&&entry.target.stage<4)card.append(el('p','','集齊四片後永久生效。'));else card.append(renderAbilityPresentation(entry.target.abilityId,entry.target.stage));if(entry.next){const n=entry.next;card.append(el('strong','','下一階：'+(n.status==='available'?'已開放':n.status==='completed'?'已完成':'尚未開放')));if(n.requirements?.length)card.append(el('p','',n.requirements.map(q=>q.label+' '+q.actual+'／'+q.required+(q.met?' ✓':' 未達')).join('、')));if(n.status==='available'&&n.taskId)card.append(button('追蹤下一階',()=>void trackTask(n.taskId),'imm-btn'));}rewardPanel.append(card);}
   rewardPanel.append(button('繼續探索',()=>frame.closePanel(),'imm-btn'));frame.openPanel('reward');
  }
  function renderState(){
@@ -692,16 +714,16 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(!isCurrent()||abort.signal.aborted){disposed=true;abort.abort();await service.dispose();await session?.dispose?.();frame?.dispose();root.remove();return {canLeave:()=>true,dispose(){},getStats:()=>({ready:false})};}
   if(!recoveryError){
    snapshot=service.getSnapshot();if(formalTasks){validateProgressionState(snapshot.state);taskDomain.validate(snapshot.state);}initialized=true;
-   if(formalTasks)progressionPanel=(frame?mountImmersiveRolePanel:mountProgressionPanel)({container:progressionHost,service,onStudy:guideStudy,onCompetition:()=>guideCompetition({direct:true}),onTasks:showTaskOverview,taskOverview:s=>taskDomain.overview(s)});
+   if(formalTasks)progressionPanel=(frame?mountImmersiveRolePanel:mountProgressionPanel)({container:progressionHost,service,onStudy:guideStudy,onCompetition:()=>guideCompetition({direct:true}),onTasks:showTaskOverview,onWorkshop:guideWorkshop,onLockChange:()=>frame?.refreshPanelGuard?.(),taskOverview:s=>taskDomain.overview(s)});
    announce(formalEntry?(session?.firstVisit?'歡迎來到萬道學園。可從選單跨院傳送，或查看角色、任務與操作說明。':''):formalTasks?(snapshot.state.collections.trackedTask?'已恢復試玩進度，請依目前追蹤指引繼續。':Object.keys(snapshot.state.tasks??{}).length===0?(frame?'點「任務」查看目標，或由「選單」前往研習。':'初次試玩：點「任務總覽」，在數學學院追蹤「失準的觀測紀錄」；也可先前往研習。'):'已恢復試玩進度，可透過任務總覽選擇下一步。'):'可從任何學院地圖免費前往其他學院或主城。');renderState();
   }
  }catch(e){recoveryError=e;fail(e);showNotice(formalEntry?'無法開啟遊戲':'無法開啟探索試玩',formalEntry?'目前無法讀取本機正式存檔。請重新載入後重試，不會自動清除既有進度。':'目前無法讀取本機隔離存檔。請重新載入後重試，不會自動清除既有進度。',[]);}
  const onRouteVisibility=()=>{if(document.hidden){if(screen==='map'||(screen==='scene'&&state()?.collections.studyPlan&&!state()?.activity))pauseAction();}else flushDeferredStudyPause();};document.addEventListener('visibilitychange',onRouteVisibility);
  const handle={
-  canLeave(){return !pending&&!activityMounting&&activityView?.canLeave?.()!==false&&!state()?.activity&&!state()?.time?.sleepNotice},
+  canLeave(){return !equipmentLocked()&&!pending&&!activityMounting&&activityView?.canLeave?.()!==false&&!state()?.activity&&!state()?.time?.sleepNotice},
   onLeaveBlocked(){announce('請依當前活動規則完成、關閉或確認後才能離開探索。')},
   getStats(){return {frame:frame?.getState()??null,pausedNavigation:mapEngine?.getPausedNavigation?.()??null,ready:initialized&&!recoveryError&&(screen!=='map'||Boolean(mapEngine?.getStats()?.ready)),screen,location:state()?.location??null,writer:writable(),activity:state()?.activity?.type??null,scene:sceneSurface?.getStats()??null,activityView:activityView?.getStats?.()??null,map:mapEngine?.getStats()??null,npcCount:npcs.length,saveIsolated:repo?.scope!=='formal',pending}},
-  async dispose(){if(disposed)return;stopDialoguePlacement();document.removeEventListener('visibilitychange',onRouteVisibility);guideGeneration++;activityEpoch++;if(mapEngine&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;session?.signal?.removeEventListener('abort',abortSession);abort.abort();npcGeneration++;formalSaveView?.dispose();dismissScene();await destroyActivity();studyPlanner?.view?.dispose?.();progressionPanel?.dispose();controller?.dispose();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}await session?.dispose?.();frame?.dispose();root.remove()}
+  async dispose(){if(disposed)return;stopDialoguePlacement();document.removeEventListener('visibilitychange',onRouteVisibility);guideGeneration++;activityEpoch++;if(mapEngine&&!equipmentLocked()&&!state()?.activity&&!state()?.time?.sleepNotice&&writable()&&screen==='map'&&!dialogueOpen&&!saveOpen){try{nav.savePose(mapEngine.getPose())}catch{}}disposed=true;session?.signal?.removeEventListener('abort',abortSession);abort.abort();npcGeneration++;formalSaveView?.dispose();equipmentView?.dispose?.();appearanceView?.dispose?.();dismissScene();await destroyActivity();studyPlanner?.view?.dispose?.();progressionPanel?.dispose();controller?.dispose();await mapEngine?.dispose();mapEngine=null;try{if(service)await service.dispose();else repo?.close()}catch{}await session?.dispose?.();frame?.dispose();root.remove()}
  };
  if(session?.onReady&&!disposed)await session.onReady({frame,service,repository:repo,controller,taskDomain,handle});
  if(initialized&&!disposed&&!state()?.activity&&!state()?.time.sleepNotice){

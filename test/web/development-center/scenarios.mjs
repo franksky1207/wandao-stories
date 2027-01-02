@@ -9,7 +9,7 @@ export const categories=Object.freeze([
 ]);
 const list=[
  {id:'exploration',group:'play',title:'自由探索與傳送',hint:'從萬道廣場出發，查看地圖、40院、NPC與120個場景。',kind:'authority',icon:'⌖'},
- {id:'role',group:'play',title:'角色、任務與能力取得',hint:'在角色資訊、任務追蹤及任務戰鬥中選擇測試起點。',kind:'authority',icon:'♙',picker:true},
+ {id:'role',group:'play',title:'角色、任務與能力取得',hint:'在角色資訊、任務、工坊及館舍中選擇試玩起點。',kind:'authority',icon:'♙',picker:true},
  {id:'study',group:'play',title:'學院研習',hint:'規劃多院研習行程，觀察能力成長與結算。',kind:'authority',icon:'✺'},
  {id:'contest',group:'play',title:'校內競賽',hint:'直接進入競賽館，參加13種競賽，查看結果與獎勵。',kind:'authority',icon:'♜'},
  {id:'off-campus',group:'play',title:'校外戰鬥流程',hint:'合法挑戰下一關，驗收每日突破、成果保存與返回。',kind:'authority',icon:'◎'},
@@ -27,7 +27,8 @@ export const scenarioById=new Map(list.map(x=>[x.id,x]));
 export const roleVariants=Object.freeze([
  {id:'role',title:'角色資訊',hint:'從萬道廣場開啟角色視窗，查看能力、技能、特殊道具、裝備及資源。已習得一項示範技能。',icon:'♙'},
  {id:'progression',title:'任務追蹤與取得',hint:'從天文學院開始，已達第一階門檻；跨院追蹤、承接並完成示範任務。',icon:'◆'},
- {id:'task-battle',title:'任務戰鬥',hint:'已習得一項示範技能，可驗收調查、任務戰鬥及故事額度。',icon:'✦'}
+ {id:'task-battle',title:'任務戰鬥',hint:'已習得一項示範技能，可驗收調查、任務戰鬥及故事額度。',icon:'✦'},
+ {id:'workshop',title:'工坊與館舍',hint:'從工坊出發，已習得Ⅰ階製作與洗煉，備有試玩材料及金錢。可製作、洗煉、穿戴、分解、購買造型與住宅，再帶實際裝備參戰。',icon:'⚒'}
 ]);
 export const artTabs=Object.freeze(['gallery','city','panorama','locations','contest-visual','effects']);
 export const routeAliases=Object.freeze({
@@ -98,8 +99,8 @@ export function attachTestControls({frame,spec,settings,onReset,onHome,onChooseS
   if(spec.id==='study')grid.prepend(field('mapId','研習學院',{value:current.mapId,choices:academyChoices.map(x=>[x.mapId,x.label])}));
   if(spec.id==='contest')grid.append(field('contestQ','各競賽初始對手強度',{value:current.contestQ??24,min:24,max:100000}));
   if(spec.id==='off-campus')grid.append(field('battleLoadout','初始戰力',{value:current.battleLoadout??'multi',choices:[['beginner','單一I階技能'],['multi','十種I階技能']]}),field('battleCleared','已成功突破關卡',{value:current.battleCleared??0,min:0,max:200}),field('battleToday','今日已通過新關數',{value:current.battleToday??0,min:0,max:10}));
-  if(['exploration','study','role'].includes(spec.id))grid.prepend(field('gender','人物造型',{value:current.gender??'male',choices:[['male','男性'],['female','女性']]}));
-  if(current.earnedDemo)panel.append(el('p','p4-test-note',spec.id==='off-campus'?'所選技能在開始試玩前已習得，不算本次任務成果。':'已習得「折線截擊」作為試玩起點。'));
+  if(['exploration','study','role','workshop'].includes(spec.id))grid.prepend(field('gender','人物造型',{value:current.gender??'male',choices:[['male','男性'],['female','女性']]}));
+  if(current.earnedDemo)panel.append(el('p','p4-test-note',spec.id==='workshop'?'試玩起點已習得折線截擊及三類裝備製作、通用洗煉Ⅰ階；初始材料與金錢只供隔離試玩。':spec.id==='off-campus'?'所選技能在開始試玩前已習得，不算本次任務成果。':'已習得「折線截擊」作為試玩起點。'));
   panel.append(grid);
  }
  let acting=false;

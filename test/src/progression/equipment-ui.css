@@ -1,0 +1,98 @@
+/* Equipment surfaces share the existing ink/gold immersive frame. No extra
+   modal or viewport; the existing dialog body owns scrolling. */
+.equipment-ui{color:#f5ead2;display:grid;gap:8px;min-width:0;line-height:1.45;padding:1px 2px 10px}
+.equipment-ui *, .equipment-ui *::before,.equipment-ui *::after{box-sizing:border-box;min-width:0}
+.equipment-ui [hidden]{display:none!important}
+.equipment-ui h3,.equipment-ui h4,.equipment-ui p{margin:0;overflow-wrap:break-word;word-break:normal}
+.equipment-ui h3{font-size:1.05rem;color:#f4d9a2}
+.equipment-ui h4{font-size:1rem;color:#f7e5ba}
+.eq-body,.eq-details,.eq-recipe,.eq-paid{display:grid;gap:10px;align-content:start;min-width:0}
+.eq-muted{font-size:.86rem;line-height:1.5;color:#d6d8d5}
+.eq-message{padding:8px 11px;background:#283e3c;color:#f9df9e;border:1px solid #a58a5355;border-radius:6px;font-size:.9rem}
+.eq-message[data-error=true],.eq-reason{color:#ffc5ae}
+.eq-reason{font-size:.9rem}
+.eq-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.eq-button{min-height:42px;line-height:1.25;white-space:normal;padding:7px 10px;font-size:.92rem;word-break:normal;overflow-wrap:break-word}
+.eq-button:focus-visible,.eq-field select:focus-visible,.eq-lockline input:focus-visible,.eq-owned summary:focus-visible{outline:2px solid #f3c982;outline-offset:2px}
+.eq-tabs .eq-button[aria-pressed=true],.eq-button.eq-primary{background:#dabb80;border-color:#f2dfaa;color:#192c36}
+.eq-button.eq-primary:hover:not(:disabled){background:#edcf90}
+.eq-button.eq-danger{border-color:#c08a76;color:#ffdcc9}
+.eq-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:7px}
+.eq-field{display:grid;gap:3px;font-size:.82rem;color:#e1d9c6}
+.eq-field select{height:40px;width:100%;font:inherit;font-size:.92rem;background:#202c34;color:#f5e8c2;border:1px solid #a48d6088;border-radius:6px;padding:6px}
+.eq-card-head{display:flex;gap:5px 8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.eq-card{min-width:0;background:#ffffff04;border:1px solid #a48d6060;border-radius:8px;display:grid;align-content:start;gap:7px;padding:10px}
+.eq-recipe{max-width:700px}
+.eq-eyebrow{font-size:.8rem;color:#dbc9a6}
+.eq-tier{font-size:.84rem;color:#e5d1a9}
+.eq-number{font-variant-numeric:tabular-nums;white-space:nowrap;color:#f4e0b8}
+.eq-materials{margin:4px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;font-size:.93rem;padding:6px 8px;background:#17323f;border-radius:6px;max-width:460px}
+.eq-materials dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:#f7d89a;overflow-wrap:anywhere}
+.eq-materials dd[data-insufficient=true]{color:#ffc5ae}
+.eq-materials dd small{font-size:.78rem;display:block}
+.eq-cost h4{font-size:.86rem}
+.eq-lines{display:grid;gap:0}
+.eq-affix{padding:5px 0;border-bottom:1px solid #a48d6038;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 6px;align-items:center;font-size:.91rem}
+.eq-affix:last-child{border:0}
+.eq-affix-name{display:flex;gap:5px;align-items:flex-start;overflow-wrap:break-word}
+.eq-line-kind{border:1px solid #a48d6060;background:#283a40;border-radius:4px;padding:0 3px;font-size:.72rem;flex:none}
+.eq-quality{font-size:.75rem;color:#d0d5d8;white-space:nowrap}
+.eq-quality[data-quality=優良]{color:#b6e9b2}.eq-quality[data-quality=稀有]{color:#8fe0ff}.eq-quality[data-quality=史詩]{color:#dcc0ff}.eq-quality[data-quality=傳說]{color:#ffc990}.eq-quality[data-quality=極品]{color:#ffed90;font-weight:bold}
+.eq-delta{grid-column:2/-1;text-align:right;font-variant-numeric:tabular-nums;color:#c9d1d0}
+.eq-delta[data-direction=up]{color:#b6e9b2}.eq-delta[data-direction=down]{color:#ffc5ae}
+.eq-lockline{grid-column:1/-1;display:flex;justify-content:end;gap:5px;align-items:center;min-height:36px;font-size:.82rem;color:#eed4a1;cursor:pointer}
+.eq-lockline input{accent-color:#dabb80;width:18px;height:18px}
+.eq-candidates,.eq-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px;align-items:stretch}
+.eq-candidates>article{grid-template-rows:auto auto 1fr auto}
+.eq-candidates>article .eq-button{margin-top:auto}
+.eq-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.eq-slot{border:1px solid #a48d6060;border-radius:7px;background:#ffffff04;padding:7px;display:grid;align-content:start;gap:4px}
+.eq-slot strong{font-size:.92rem;line-height:1.35}
+.eq-slot .eq-button{padding:3px 6px;min-height:38px}
+.eq-inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.eq-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.eq-confirm{border:1px solid #c08a76;border-radius:7px;padding:10px;display:grid;gap:8px;background:#342c2b}
+.eq-owned{padding:0;overflow:hidden}
+.eq-owned-head{padding:10px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px 8px;min-height:44px}
+.eq-owned-head::after{content:'▾';margin-left:auto;color:#dabb80}
+.eq-owned[open]>.eq-owned-head::after{content:'▴'}
+.eq-details{padding:0 10px 10px}
+.eq-compare-toggle>summary{cursor:pointer;color:#ddc38a;min-height:38px;display:flex;align-items:center}
+.eq-compare{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){
+ .eq-body,.eq-details,.eq-recipe,.eq-paid{gap:8px}
+ .eq-inventory{grid-template-columns:minmax(0,1fr)}
+ .eq-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eq-affix{font-size:.86rem}
+ .eq-candidates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eq-candidates[data-candidate-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eq-candidates[data-candidate-count="3"]>article:first-child{grid-column:1/-1}
+ .eq-candidates .eq-affix{grid-template-columns:minmax(0,1fr) auto;gap:2px 4px}
+ .eq-candidates .eq-affix-name{grid-column:1/-1}
+ .eq-candidates .eq-delta{grid-column:1/-1}
+ .eq-candidates .eq-card{padding:8px;gap:5px}
+ .eq-slot{padding:6px}
+}
+@media(max-width:350px){.eq-candidates,.eq-candidates[data-candidate-count="3"]{grid-template-columns:minmax(0,1fr)}.eq-candidates[data-candidate-count="3"]>article:first-child{grid-column:auto}}
+@media(orientation:landscape) and (max-height:570px){.equipment-ui{padding:0 2px 6px}.eq-body,.eq-details,.eq-recipe,.eq-paid{gap:7px}.eq-button{min-height:38px}.eq-fields{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.eq-candidates{grid-template-columns:repeat(3,minmax(0,1fr))}.eq-candidates[data-candidate-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.eq-lockline{min-height:28px;grid-column:auto}.eq-affix:has(.eq-lockline){grid-template-columns:minmax(0,1fr) auto auto auto}}
+.eq-cap-note{font-size:.82rem;color:#d8cba9}.eq-cap-note>summary{cursor:pointer;min-height:28px;display:flex;align-items:center}.eq-cap-note>p{margin-top:2px}
+@media(orientation:landscape) and (max-height:570px) and (min-width:650px){
+ .eq-recipe{max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"name cost" "intro cost" "affixes note" "affixes submit";align-items:start;column-gap:18px}
+ .eq-recipe>h3{grid-area:name}.eq-recipe>.eq-intro{grid-area:intro}.eq-recipe>.eq-lines{grid-area:affixes}
+ .eq-recipe>.eq-cost{grid-area:cost}.eq-recipe>.eq-reason,.eq-recipe>.eq-quote-note{grid-area:note}.eq-recipe>.eq-button{grid-area:submit}
+ .eq-recipe .eq-lockline{min-height:34px}
+}
+.eq-affix-info{padding:0 3px 4px}
+.eq-affix-info>summary{font-size:.76rem;min-height:30px;color:#c8b78e}
+.eq-affix-guide{border:1px solid #a48d6060;border-radius:7px;background:#ffffff04;padding:2px 9px}
+.eq-affix-guide>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:#edd39d;list-style:none;font-weight:600}
+.eq-affix-guide>summary::after{content:'▾';margin-left:auto;color:#dabb80}
+.eq-affix-guide[open]>summary::after{content:'▴'}
+.eq-affix-guide-body{display:grid;gap:8px;padding-bottom:8px;min-width:0}
+/* Keep the existing landscape recipe grid; optional affix details take the
+   left content column without overlapping cost or submission controls. */
+@media(orientation:landscape) and (max-height:570px) and (min-width:650px){.eq-recipe>details[data-affix-info-key]{grid-area:affixes}}
+.eq-affix-name{border:0;background:none;text-align:start;color:inherit;font:inherit;padding:3px 0;cursor:pointer;min-height:34px}
+.eq-affix-name:focus-visible{outline:2px solid #ffd786;outline-offset:2px}
+.eq-affix-arrow{color:#dabb80;font-size:.72rem;margin:auto 0 auto auto}
+.eq-affix-info[hidden]{display:none!important}

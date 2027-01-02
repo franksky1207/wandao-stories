@@ -1,19 +1,27 @@
 // Read-only appearance catalogues and in-memory test display selection.
+import {appearanceItemSpec} from './appearance-authority.mjs';
 // This module never grants ownership, executes transactions, or accesses a save.
 export function buildAppearanceCatalogue(residenceIndex,outfitIndex){
  const themes=new Map(outfitIndex.themes.map(t=>[t.id,t]));
  const residence=residenceIndex.residences.map(v=>{
-  const free=v.id==='residence-00';
-  return {id:v.id,name:v.name,path:v.path,panorama:v.panorama??null,tier:free?0:v.tier,order:String(v.number).padStart(2,'0'),free,price:free?0:20000*2**(v.tier-1),description:free?'學園免費提供的初始私人宿舍・永久可用':'第'+v.tier+'階住宅・無購買前置'};
+  const {tier,free,price}=appearanceItemSpec('residence',v.id);
+  if(!free&&tier!==v.tier)throw Error('住宅階級索引不一致');
+  return {id:v.id,name:v.name,path:v.path,panorama:v.panorama??null,tier,order:String(v.number).padStart(2,'0'),free,price,description:free?'學園免費提供的初始私人宿舍・永久可用':'第'+v.tier+'階住宅・無購買前置'};
  });
  const outfit=outfitIndex.outfits.filter(v=>v.view==='front').map(v=>{
-  const t=themes.get(v.themeId),free=v.free===true||!t;
-  return {id:v.themeId??'initial',name:t?.name??'初始造型',gender:v.gender,path:v.path,order:v.academyNumber+'-'+v.theme,tier:t?.tier==='advanced'?2:t?1:0,free,price:free?0:t.tier==='advanced'?6000:2000,description:t?(t.academyNumber+'院・'+(t.tier==='advanced'?'高階造型，須買齊該院兩款一般造型':'一般造型，同院兩款同價')):'免費初始造型'};
+  const t=themes.get(v.themeId),{tier,free,price}=appearanceItemSpec('outfit',v.themeId??'initial');
+  if(!free&&(!t||tier!==(t.tier==='advanced'?2:1)))throw Error('造型階級索引不一致');
+  return {id:v.themeId??'initial',name:t?.name??'初始造型',gender:v.gender,path:v.path,order:v.academyNumber+'-'+v.theme,tier,free,price,description:t?(t.academyNumber+'院・'+(t.tier==='advanced'?'高階造型，須買齊該院兩款一般造型':'一般造型，同院兩款同價')):'免費初始造型'};
  });
  // All IDs and paths form a single canonical catalogue, never materialized
  // or decoded for every possible pairing.
  if(new Set(residence.map(x=>x.id)).size!==residence.length||new Set(outfit.map(x=>x.gender+'|'+x.id)).size!==outfit.length)throw Error('外觀目錄含重複識別碼');
  return {residence,outfit};
+}
+export async function loadAppearanceCatalogue({assetURL,fetcher=fetch}){
+ const get=async path=>{const r=await fetcher(assetURL(path));if(!r.ok)throw Error('目錄載入失敗 '+r.status);return r.json()};
+ const [r,o]=await Promise.all([get('assets/residences/residence-index.json'),get('assets/outfits/outfit-index.json')]);
+ return buildAppearanceCatalogue(r,o);
 }
 export function filterAppearanceRows(rows,{query='',tier='all',owned='all',isOwned=()=>false}={}){
  const q=query.trim().toLocaleLowerCase();
@@ -26,9 +34,8 @@ export function createAppearanceStore({assetURL,fetcher=fetch}={}){
  const fixtureOwnership={residence:new Set(['residence-00','residence-01','residence-21']),outfit:new Set(['initial','outfit-01-01','outfit-01-02'])};
  async function load(){
   if(data)return data;if(pending)return pending;
-  const get=async path=>{const r=await fetcher(assetURL(path));if(!r.ok)throw Error('目錄載入失敗 '+r.status);return r.json()};
-  pending=Promise.all([get('assets/residences/residence-index.json'),get('assets/outfits/outfit-index.json')]).then(([r,o])=>{
-   const c=buildAppearanceCatalogue(r,o);if(!disposed)data=c;return c;
+  pending=loadAppearanceCatalogue({assetURL,fetcher}).then(c=>{
+   if(!disposed)data=c;return c;
   }).catch(e=>{pending=null;throw e});
   return pending;
  }

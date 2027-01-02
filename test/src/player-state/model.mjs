@@ -1,7 +1,7 @@
 import {ACTIVITY_TYPES, DIRECTIONS, stableId, locationRef} from '../shared/ab-contract.mjs';
 export {ACTIVITY_TYPES};
 /** AB-01B: isolated-capable, versioned on-device player state. No gameplay adapter is wired here. */
-export const SCHEMA_VERSION=3;
+export const SCHEMA_VERSION=4;
 export const QUOTA_MAX=100;
 export const QUOTA_MS=600000;
 export const AXES=['推理','感知','操控','構造','轉化','生命','精神','時序','協調','策略'];
@@ -44,7 +44,7 @@ export function freshPlayerState(now=Date.now(),location=makeLocation()){
  invariant(integer(now),'invalid initial time');validateLocation(location);
  return {version:SCHEMA_VERSION,location:copy(location),abilities:record(AXES,0),skills:{},fragments:{},items:[],
  resources:record(RESOURCE_KEYS,0),production:{rates:record(RESOURCE_KEYS,0),remainder:record(RESOURCE_KEYS,0)},
- gear:{inventory:{},equipped:{weapon:null,armor:null,accessory:null}},appearance:{residences:['residence-00'],outfits:['initial'],residenceId:'residence-00',outfitId:'initial'},
+ gear:{inventory:{},equipped:{weapon:null,armor:null,accessory:null},pending:null},appearance:{residences:['residence-00'],outfits:['initial'],residenceId:'residence-00',outfitId:'initial'},
  collections:{actions:{version:1,ordered:[],selected:null},trackedTask:null,studyPlan:null,studySummary:null},tasks:{},contest:{q:record(CONTEST_KEYS,24),used:[],trophies:{}},battle:{cleared:0,successesToday:0},
  quotas:{story:{points:100,remainingMs:QUOTA_MS},study:{points:100,remainingMs:QUOTA_MS}},
  time:{wallMs:now,day:dayKey(now),lastResetDay:dayKey(now),covered:[],untrusted:[],dayLedger:[[dayKey(now),dayKey(now)+1]],sleepNotice:null,anomaly:null},activity:null,activityIds:{},settings:{}};
@@ -102,7 +102,8 @@ export function validateState(s){
  invariant(Array.isArray(s.items)&&s.items.every(id)&&new Set(s.items).size===s.items.length,'invalid items');
  invariant(sameKeys(s.resources,RESOURCE_KEYS)&&RESOURCE_KEYS.every(k=>validResourceAmount(k,s.resources[k])),'invalid resources');
  invariant(sameKeys(s.production,['rates','remainder'])&&sameKeys(s.production.rates,RESOURCE_KEYS)&&Object.values(s.production.rates).every(v=>integer(v))&&sameKeys(s.production.remainder,RESOURCE_KEYS)&&Object.values(s.production.remainder).every(v=>integer(v,0,3599999)),'invalid production');
- invariant(sameKeys(s.gear,['inventory','equipped'])&&plain(s.gear.inventory)&&sameKeys(s.gear.equipped,['weapon','armor','accessory'])&&Object.values(s.gear.equipped).every(v=>v===null||(id(v)&&Object.hasOwn(s.gear.inventory,v))),'invalid gear references');
+ invariant(sameKeys(s.gear,['inventory','equipped','pending'])&&plain(s.gear.inventory)&&sameKeys(s.gear.equipped,['weapon','armor','accessory'])&&Object.values(s.gear.equipped).every(v=>v===null||(id(v)&&Object.hasOwn(s.gear.inventory,v)))&& (s.gear.pending===null||plain(s.gear.pending)),'invalid gear references');
+ if(s.gear.pending!==null){const p=s.gear.pending;invariant(sameKeys(p,['id','kind','cost','lockedLineIds','originalId','originalRevision','candidates'])&&id(p.id)&&['craft','wash'].includes(p.kind)&&plain(p.cost)&&Object.entries(p.cost).every(([k,v])=>validResourceAmount(k,v)&&v>0)&&Array.isArray(p.lockedLineIds)&&p.lockedLineIds.every(id)&&Array.isArray(p.candidates)&&p.candidates.length>=2&&p.candidates.length<=3&&!s.activity,'invalid structural equipment selection');}
  invariant(sameKeys(s.appearance,['residences','outfits','residenceId','outfitId'])&&['residences','outfits'].every(k=>Array.isArray(s.appearance[k])&&s.appearance[k].every(id)&&new Set(s.appearance[k]).size===s.appearance[k].length)&&s.appearance.residences.includes(s.appearance.residenceId)&&s.appearance.outfits.includes(s.appearance.outfitId),'invalid appearance');
  invariant(plain(s.collections)&&plain(s.tasks)&&plain(s.settings),'invalid collections/tasks/settings');
  invariant(sameKeys(s.contest,['q','used','trophies'])&&sameKeys(s.contest.q,CONTEST_KEYS)&&Object.values(s.contest.q).every(v=>Number.isFinite(v)&&v>=24)&&Array.isArray(s.contest.used)&&s.contest.used.every(k=>CONTEST_KEYS.includes(k))&&new Set(s.contest.used).size===s.contest.used.length&&plain(s.contest.trophies),'invalid contest progress');
@@ -124,11 +125,18 @@ export function spendQuota(q,n,{saturate=false}={}){
  invariant(integer(n,1),'invalid quota spend');invariant(q.points>0&&(saturate||q.points>=n),'insufficient quota');
  q.points=Math.max(0,q.points-n);return q.points;
 }
+function migrateEquipment(s){
+ // Prior schemas had no paid candidate transaction. Preserve inventory and
+ // equipped IDs exactly; reject an unrecognized legacy pending payload.
+ invariant(plain(s.gear)&&(!Object.hasOwn(s.gear,'pending')||s.gear.pending===null),'invalid legacy equipment transaction');
+ s.gear.pending=null;return s;
+}
 /** No silent fallback: invoke an explicit migration on supported versions only. */
 export function migrateState(raw){
  invariant(plain(raw),'invalid save');
  if(raw.version===SCHEMA_VERSION)return validateState(copy(raw));
- if(raw.version===2){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateActions(migrated));}
+ if(raw.version===3){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipment(migrated));}
+ if(raw.version===2){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipment(migrateActions(migrated)));}
  // Explicit synthetic predecessor contract for migration testing, not an import of any legacy workshop.
  // v0 lacked elapsed coverage/day ledger and activity-ID history; preserve all existing fields,
  // resume from its committed time anchor, and conservatively mark the old processed day range.
@@ -151,7 +159,7 @@ export function migrateState(raw){
    migrated.resources[key]=Number(ticks)/Number(scale);
    migrated.production.remainder[key]=Number(n%3600000n);
   }
-  return validateState(migrateActions(migrated));
+  return validateState(migrateEquipment(migrateActions(migrated)));
  }
  throw new Error('unsupported save version');
 }

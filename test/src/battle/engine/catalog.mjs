@@ -58,7 +58,56 @@ export function enemy(id){const c=enemies.get(id);check(c,`unknown enemy ${id}`)
 export function bossAtStage(stage){check(Number.isInteger(stage)&&stage>=1&&stage<=200,'invalid stage');return bossStages.get(stage)??null;}
 export function stageKind(stage){return bossAtStage(stage)?'boss':'regular';}
 export const FORMAL_CAPS=Object.freeze({crit:.75,critd:2.5,dodge:.35,cd:.55});
-export const FORMAL_AFFIXES=deepFreeze(numeric.gear.detail.map(({id,kind,name,b,pool,affected})=>({id,kind,name,base:id==='hp'?200:b,pool,cap:FORMAL_CAPS[id]??null,affected})));
+// Formal players use the same fixed direct-damage specialization as the sealed
+// 200-stage research. The general normalizeBuild adapter still allows explicit
+// research scenarios of all three kinds; formal ownership selects this constant.
+export const FORMAL_PLAYER_DAMAGE_SPEC='直擊';
+// Player-facing support is a projection of the *executed* tier routes, not the
+// old research tags. Keep the pinned numeric source and runtime skill object
+// intact: they are used by the battle engine and its historical certificates.
+const affixTags=Object.freeze({cd:'冷',qty:'數',area:'範',dur:'持',speed:'速',reach:'距',dotrate:'頻',summonrate:'召'});
+const flyingSkills=new Set(['13A','16A','17B','20A','24B']); // H.projectile / flight timing
+const nameByFamily={P:'直擊',S:'召喚',T:'持續'};
+function acceptsShownAffix(sk,id,tag){
+ if(id==='cd')return true; // model.mjs schedules every successful skill root
+ if(!sk.numeric.supportedAffixes.includes(tag))return false;
+ if(id==='qty')return !!(sk.numeric.summon?.quantityEligible||sk.segments.some(s=>s.qualifiesForQuantity));
+ if(id==='speed')return flyingSkills.has(sk.id);
+ if(id==='reach')return sk.range>0;
+ if(id==='area'){
+  if(!(sk.area>0))return false;
+  if(sk.id==='15B')return sk.tier>=3; // palm/finger use reach; III seal uses area
+  if(sk.id==='19B')return sk.tier>=3; // main shout max(reach,area); legal area cannot exceed base reach; returnSound can
+  if(sk.id==='30A')return sk.tier===4; // only judgmentShock uses area
+  if(sk.id==='39A')return sk.tier>=2; // main direct uses reach; return arc etc. use area
+  return true;
+ }
+ if(id==='dur'){
+  if(sk.numeric.summon||sk.controlEffects.some(c=>c.affectedByDuration))return true;
+  return sk.numeric.durationSeconds>0&&sk.segments.some(s=>['S','T'].includes(s.eventFamily)||['summonExit','orbitExit','waveExit','endingShatter','flameEnd','wallMerge'].includes(s.kind));
+ }
+ if(id==='dotrate')return !sk.numeric.summon&&sk.numeric.durationSeconds>0&&sk.segments.some(s=>s.eventFamily==='T');
+ if(id==='summonrate')return !!sk.numeric.summon&&sk.segments.some(s=>s.eventFamily==='S');
+ return false;
+}
+const displaySupports=new Map();
+for(const sk of compiled.values()){
+ const damageFamilies=[...new Set(sk.segments.filter(s=>s.coefficientPct>0&&Object.hasOwn(nameByFamily,s.eventFamily)).map(s=>s.eventFamily))];
+ const specialAffixIds=Object.entries(affixTags).filter(([id,tag])=>acceptsShownAffix(sk,id,tag)).map(([id])=>id);
+ const notes=[];
+ if(sk.id==='02A'&&sk.tier===4)notes.push({affixId:'dur',effect:'只延後最後退場攻擊，不增加原巡軌接觸次數。'});
+ if(sk.id==='19B'&&sk.tier>=3)notes.push({affixId:'area',effect:'僅回聲範圍可能增加，須超過半射程，非主聲環擴張。'});
+ if(sk.id==='26B'&&sk.tier>=3)notes.push({affixId:'dur',effect:'延長可計算持傷的時間；單用合法上限不必然增加一次傷害，可與持續傷害頻率併用。'});
+ displaySupports.set(sk.effectId,deepFreeze({id:sk.effectId,damageTypes:damageFamilies.map(f=>nameByFamily[f]),hasDirectDamage:damageFamilies.includes('P'),specialAffixIds,notes}));
+}
+// The display adapter does not include general weapon/armor effects in the
+// tier-specific accessory list. Direct damage support follows each actual
+// damaging family P segment, not a mixed skill's visual category.
+export function skillAffixSupport(id,tier){const sk=skill(id,tier);return displaySupports.get(sk.effectId);}
+const affectedFamilies=id=>[...allSkills.keys()].filter(skillId=>[1,2,3,4].some(t=>{
+ const meta=skillAffixSupport(skillId,t);return id==='typ'?meta.hasDirectDamage:meta.specialAffixIds.includes(id);
+}));
+export const FORMAL_AFFIXES=deepFreeze(numeric.gear.detail.map(({id,kind,name,b,pool,affected})=>({id,kind,name:id==='typ'?'直擊傷害':name,base:id==='hp'?200:b,pool,cap:FORMAL_CAPS[id]??null,affected:id==='typ'||Object.hasOwn(affixTags,id)?affectedFamilies(id):affected})));
 const affixMap=uniqueMap(FORMAL_AFFIXES,'affix');check(affixMap.size===19,'affix source coverage');
 const tierFactors=Object.freeze([1,1.5,2,2.5]);
 export const BATTLE_START=Object.freeze({hp:1150,maxHp:1150,attack:108,critChance:.05,critDamage:1.5});
