@@ -8,7 +8,7 @@
 
 | 範圍 | 現行入口 |
 |---|---|
-| U全遊戲品質升級 | [U1](u1/README.md)已結案；[U2研究及待U3裁決入口](u2/README.md)已交付，等待外部複核及使用者裁決，不進入正式施工。 |
+| U全遊戲品質升級 | [U1](u1/README.md)已結案；[U2研究](u2/README.md)外部A正式結案；[U3九批裁決及深化](u3/README.md)已授權，U4未授權。 |
 | 16批全校橫向研究 | [總索引及正式結案](../四十院整體橫向研究規劃.md)、[研究](全校橫向研究/16-全校整合及最終裁決.md)；逐院世界觀、創作基礎、題庫、路線、正式矩陣與跨院界線，不重做16批。 |
 | 關卡玩法 | [互動入口](interaction/README.md)、[開發規劃](interaction/關卡玩法開發規劃.md)、[正式執行名冊](../src/interaction/catalogue.json)；70核心／158版／310代表題材、題材自然適用、候選承接、正式規則、合法見證及量產要求。 |
 | 數值、資源及配置 | [全系統數值](../全系統數值平衡研究.md)、[數值模型](balance-model/README.md)、[時間養成](progression-time/README.md)、[故事配置](story-stage-model/README.md)；正式公式不改。 |
@@ -16,7 +16,7 @@
 | 美術、競賽及特效 | [美術研究入口](art/README.md)、[正式素材及SOP](../assets/README.md)；已結案，正式美術／音訊不動。 |
 | 新版設計三線（正式結案） | [正式玩法](../遊戲玩法構想.md)／[任務規格](../docs/06-路線與節點規格.md)；[A研習美術與工程](new-design-round2/A/README.md)、[A音樂補修](new-design-round3/A/README.md)、[B第四輪已採納模型研究](new-design-round4/B/README.md)、[C第四輪已採納參考配置](new-design-round4/C/README.md)。各輪研究原始數據、程式及驗收仍保留；B/C研究資料已由後續C/D工程承接，正式內容創作未授權。 |
 | 新版AB工程 | [AB-01／02／03驗收及承接](ab-01/README.md)、[開發進度](../docs/15-開發計畫與進度.md#ab-preflight)、[正式技術](../docs/12-技術架構規格.md)。AB-01～03外審A及使用者正式結案；C/D已完整正式結案，正式內容量產未授權。前置原稿由固定Git歷史追溯；保留必要實證，不另維護重複施工計畫。 |
-| 後續地圖渲染／VFX／UI設計研究 | [新版設計：地圖視覺](../關卡設計再思考.md#world-visual-research)、[41圖結構化候選150項](academies/visual-render-survey.json)、[VFX原始碼研究](../關卡設計再思考.md#procedural-vfx-research)、[Taste Skill原始碼及設計方法](../關卡設計再思考.md#taste-skill-research)。24 A／107 B／19 C，已完成並接受[V原型](../關卡設計再思考.md#visual-prototype)，保留[驗證資料](visual-prototype/validation.json)；V-A～D其後已正式接入並結案，無新增第三方依賴；U1正式結案，U2研究交付待外部複核。 |
+| 後續地圖渲染／VFX／UI設計研究 | [新版設計：地圖視覺](../關卡設計再思考.md#world-visual-research)、[41圖結構化候選150項](academies/visual-render-survey.json)、[VFX原始碼研究](../關卡設計再思考.md#procedural-vfx-research)、[Taste Skill原始碼及設計方法](../關卡設計再思考.md#taste-skill-research)。24 A／107 B／19 C，已完成並接受[V原型](../關卡設計再思考.md#visual-prototype)，保留[驗證資料](visual-prototype/validation.json)；V-A～D其後已正式接入並結案，無新增第三方依賴；U1正式結案，U2正式結案、U3深化研究已授權。 |
 | 學院地圖 | [全校正式結案索引](academies/README.md)、[任務規格](../docs/06-路線與節點規格.md)；40院主地圖、180移速、Q95切片正式結案，NPC與正式任務尚未施工。 |
 | CD剩餘工程第一階段 | [正式契約及驗收](../關卡設計再思考.md#cd-stage1)、[A/B/C實證](cd-remainder-phase1/)、[專精溯源](cd-remainder-phase1/spec/README.md)；正式外部複核通過及使用者正式結案；候選交易已定案，現正式裁決固定直擊，歷史專精候選不作玩家規則。第二階段亦已結案，正式內容量產未授權。 |
 | CD剩餘工程第二階段 | [正式接入與本輪狀態](../關卡設計再思考.md#cd-stage2)、[A戰力、遭遇及可見性](cd-remainder-phase2/A/README.md)、[A固定直擊與適用詞綴實證](cd-remainder-phase2/A-affix/README.md)、[B同一存檔與合法流程證據](cd-remainder-phase2/B/README.md)；A/B/C均接入並完成內外部驗收及實玩，CD正式結案；最終見[CD實證](cd-final/README.md)。 |
