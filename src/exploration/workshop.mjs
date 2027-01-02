@@ -559,7 +559,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(s.isStudyBackground){actions.append(el('p','explore-muted','研習可提升本院對應的能力。'));if(frame&&formalTasks){const b=button('規劃研習',()=>void guideStudy(),'explore-btn explore-primary');b.dataset.explorationAction='study';actions.append(b);}else offer('study','開始研習');}
   else if(s.kind==='hall'){
    if(s.doorId==='contest'){actions.append(el('p','explore-muted','每日 13 項競賽，每項可參加一次。'));offer('contest','參加校內競賽');}
-   else if(s.doorId==='battle'){if(taskDomain?.mode==='formal'){actions.append(el('p','explore-muted','校外戰鬥尚未開放。'));}else{actions.append(el('p','explore-muted','每天最多通過 10 個新關卡，失敗可免費重試。'));offer('off-campus','挑戰校外戰鬥');}}
+   else if(s.doorId==='battle'){actions.append(el('p','explore-muted','每天最多通過 10 個新關卡，失敗可免費重試。'));offer('off-campus','挑戰校外戰鬥');}
    else if(s.doorId==='library'){offer('chronicle','閱讀紀事錄');}
    else if(frame&&formalTasks&&s.doorId==='workshop'){const b=button('裝備工坊',()=>frame.openPanel('equipment-workshop'),'explore-btn explore-primary');b.dataset.explorationAction='equipment-workshop';actions.append(b);}
    else if(frame&&formalTasks&&['shop','residence'].includes(s.doorId)){for(const [kind,label] of s.doorId==='shop'?[['outfit','購買造型'],['residence','購買住宅'],['gender','變更性別']]:[['outfit','更換造型'],['residence','更換住宅']]){const b=button(label,()=>{hallAppearanceKind=kind;frame.openPanel('appearance-hall');},'explore-btn explore-primary');b.dataset.explorationAction='appearance-'+kind;actions.append(b);}}

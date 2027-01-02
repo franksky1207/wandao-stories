@@ -185,7 +185,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   const rawDetails=el('details','battle-custom-group');rawDetails.append(el('summary','','原始配置JSON（進階測試）'));const raw=el('textarea','battle-config-json');raw.id='battle-build-json';raw.rows=9;raw.spellcheck=false;
   const applyRaw=btn('battle-build-json-apply','套用JSON並驗證');rawDetails.append(raw,applyRaw);
   const restore=btn('battle-build-restore','重設為選中範本');
-  customControls.append(lbl('傷害類型專精',specSel),skillDetails,itemDetails,nonDetails,gearDetails,rawDetails,restore);
+  customControls.append(lbl('研究傷害類型（僅本次測試）',specSel),el('p','battle-note','正式玩家的直擊傷害詞綴固定只加成直擊；此處可改類型以隔離比較，不代表正式玩法。'),skillDetails,itemDetails,nonDetails,gearDetails,rawDetails,restore);
   customBody.append(customControls);configure.append(customBody);
   const rosterDetails=el('details','battle-custom-group');rosterDetails.id='battle-roster-details';rosterDetails.append(el('summary','','本關敵人與能力'));
   const rosterBody=el('div','battle-roster-summary');rosterBody.id='battle-roster-summary';rosterDetails.append(rosterBody);
@@ -403,7 +403,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
       if(slot){for(let i=0;i<slot.lines.length;i++){
         const line=slot.lines[i],r=el('div','battle-affix-row'),candidates=FORMAL_AFFIXES.filter(a=>a.kind===kind&&(line.main?a.pool!=='副':a.pool!=='主'));
         r.append(el('span','',line.main?'主詞綴':'副詞綴 '+i));
-        const affix=select('battle-gear-'+kind+'-'+i,candidates.map(a=>[a.id,a.name]));affix.value=line.id;affix.setAttribute('aria-label',kindNames[kind]+'詞綴');
+        const affix=select('battle-gear-'+kind+'-'+i,candidates.map(a=>[a.id,a.id==='typ'&&state.draft.spec!=='直擊'?a.name+'（研究改測'+state.draft.spec+'）':a.name]));affix.value=line.id;affix.setAttribute('aria-label',kindNames[kind]+'詞綴');
         const q=input('battle-quality-'+kind+'-'+i,'number',{min:'.75',max:'1.25',step:'.01',value:String(Number.isFinite(line.q)?line.q:1)});q.setAttribute('aria-label',kindNames[kind]+'詞綴品質q');
         affix.onchange=()=>{line.id=affix.value;delete line.value;line.q=Number(q.value);touchDraft();};q.onchange=()=>{delete line.value;line.q=Number(q.value);touchDraft();};r.append(affix,q);panel.append(r);
       }}gearGrid.append(panel);
@@ -706,7 +706,7 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   outfitSel.onchange=()=>{if(outfitSel.value!=='random')state.selectedPlayerAsset=outfitSel.value;saveSimplePreferences();};
   precision.onchange=fixedSeed.i.onchange=checkBuild;
   customToggle.i.onchange=()=>{state.custom=customToggle.i.checked;customControls.hidden=!state.custom;if(state.custom)resetDraft();updateSetupMeta();checkBuild();};
-  specSel.onchange=()=>{state.draft.spec=specSel.value;touchDraft();};
+  specSel.onchange=()=>{state.draft.spec=specSel.value;renderGear();touchDraft();};
   skillSearch.oninput=renderRankGrid;itemSearch.oninput=renderItemGrid;restore.onclick=resetDraft;
   applyRaw.onclick=()=>{try{
     const x=JSON.parse(raw.value);const result=validateDebugBuild(x);

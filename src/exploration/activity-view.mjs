@@ -21,6 +21,7 @@ import {mountLevel} from '../story/level-adapter.mjs';
 import {createQuotaMeter,createQuotaBlockReason} from '../immersive/quota.mjs';
 import {getAcquisitionTarget,canEnterOwnedBattle,readAcquisitionStatus} from '../progression/acquisition.mjs';
 import {getWorldMap} from './world.mjs';
+import {appearancePortraitPath} from '../main-city/appearance-authority.mjs';
 import {createChronicleReader} from '../main-city/chronicle-reader.mjs';
 import {playerMessage} from '../immersive/player-copy.mjs';
 
@@ -305,14 +306,22 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const au=await sound('exploration-battle');if(disposed){await au.dispose();return;}
   battleAudio=au.audio;battleCleanup=au.dispose;
   const byId=new Map(index.assets.map(a=>[a.id,a]));
+  // The formal player's currently worn gender/theme determines only the art.
+  // The index is the existing 242-pose authority; no combat stats depend on it.
+  const playerState=snap(),playerArt=formalScope||playerState.settings?.progressionFixture?index.assets.find(a=>a.path===appearancePortraitPath(playerState).replace(/-front\.webp$/,'-battle.webp')):byId.get('battle-player-00-'+ctx.gender);
+  if(!playerArt)throw Error('目前玩家造型缺少正式戰鬥圖片');
   if(type==='task-battle'){taskEnemyName=byId.get(payload.enemyId)?.name??'指定敵人';const point=taskPoint(payload);goal.textContent='任務目標：擊倒 '+(point?.target??'指定數量')+' 名 '+taskEnemyName;}
-  const visual=a=>{let row=a.kind==='player'?byId.get('battle-player-00-'+ctx.gender):byId.get(a.enemyId);if(!row&&a.enemyId){const n=String(a.enemyId).match(/(\d{1,2})$/);if(n)row=byId.get('battle-'+(a.kind==='boss'?'boss':'enemy')+'-'+n[1].padStart(2,'0'));}if(!row)return {};const out={image:row.path,name:row.name,shadow:row.shadow,locomotion:row.locomotion,floatingOffset:row.floating_offset,mirrorAllowed:row.mirror_allowed};if(row.anchor&&row.width&&row.height)out.anchor={x:row.anchor.x/row.width,y:row.anchor.y/row.height};if(row.visible_bbox&&row.width&&row.height){const [x1,y1,x2,y2]=row.visible_bbox;out.visibleBounds={x:x1/row.width,y:y1/row.height,width:(x2-x1)/row.width,height:(y2-y1)/row.height};}return out;};
+  const visual=a=>{let row=a.kind==='player'?playerArt:byId.get(a.enemyId);if(!row&&a.enemyId){const n=String(a.enemyId).match(/(\d{1,2})$/);if(n)row=byId.get('battle-'+(a.kind==='boss'?'boss':'enemy')+'-'+n[1].padStart(2,'0'));}if(!row)return {};const out={image:row.path,name:row.name,shadow:row.shadow,locomotion:row.locomotion,floatingOffset:row.floating_offset,mirrorAllowed:row.mirror_allowed};if(row.anchor&&row.width&&row.height)out.anchor={x:row.anchor.x/row.width,y:row.anchor.y/row.height};if(row.visible_bbox&&row.width&&row.height){const [x1,y1,x2,y2]=row.visible_bbox;out.visibleBounds={x:x1/row.width,y:y1/row.height,width:(x2-x1)/row.width,height:(y2-y1)/row.height};}return out;};
   battleRenderer=new BattlePresentation(stage,{speed:1,quality:'standard',autoStart:false,assetResolver:asset,shakeStrength:presentationPreferences().get().shake});
   battleRenderer.setProfiles(presentationProfiles);battleRenderer.setVisualManifest(effectIndex);
   battleBridge=createPresentationBridge({renderer:battleRenderer,audio:battleAudio,actorVisualResolver:visual,onError:e=>announce(playerMessage(e))});
   await battleAudio.unlock();if(disposed)return;const initialSnap=v.presentation;
   const background=v.battleBackground??v.background??'assets/battle/backgrounds/01.webp';
-  const required=[background,byId.get('battle-player-00-'+ctx.gender)?.path,...(initialSnap?.actors??[]).map(a=>visual(a).image)].filter(Boolean);
+  // Most encounters start with no spawned enemies. Preload the distinct
+  // legal roster images before advancing the clock so even a t=0 / one-hit
+  // death still has its real sprite available for the defeat presentation.
+  const rosterImages=(v.battleEnemyIds??[]).map(id=>{const path=byId.get(id)?.path;if(!path)throw Error('戰場敵人缺少正式圖片：'+id);return path;});
+  const required=[background,playerArt.path,...rosterImages,...(initialSnap?.actors??[]).map(a=>visual(a).image)].filter(Boolean);
   await battleRenderer.preloadSceneAssets([...new Set(required)]);if(disposed)return;
   battleBridge.beginBattle(initialSnap?.kind==='boss'?'boss':'general',{background,snapshot:initialSnap});
   const draw=(next,dt)=>{const batch=next.battleBatch??next.batch;const s=batch?.snapshot??next.presentation;if(!s)return;battleBridge.consume(batch?.events??[],s,{realDeltaSeconds:dt/1000});hp.max=s.playerMaxHp??s.actors?.find(a=>a.kind==='player')?.maxHp??Math.max(1,s.playerHp);hp.value=Math.max(0,s.playerHp);liveStatus.project(s);};
@@ -320,7 +329,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   let last=null,stopped=false,epoch=visibilitySerial;
   if(type==='task-battle')button('暫時離開任務戰鬥',async()=>{stopped=true;cancelAnimationFrame(raf);await controller.interrupt();exit();},layout?rail:foot,false);
   const loop=async t=>{if(disposed||stopped)return;if(epoch!==visibilitySerial){last=null;epoch=visibilitySerial;}if(document.hidden){last=null;raf=requestAnimationFrame(loop);return;}if(last===null){last=t;raf=requestAnimationFrame(loop);return;}const dt=Math.min(100,t-last);last=t;
-   try{const next=await controller.tickBattle(dt);if(disposed||stopped)return;const live=next?.activity??controller.getView()?.activity;draw(next??controller.getView(),dt);if(!live){localResult=result(next);await waitVisible(600);battleBridge?.dispose();const release=battleCleanup;battleBridge=null;battleCleanup=null;battleAudio=null;await release?.();if(!disposed)showResult(next);return;}}catch(e){announce(playerMessage(e));return;}raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);
+   try{const next=await controller.tickBattle(dt);if(disposed||stopped)return;const live=next?.activity??controller.getView()?.activity;draw(next??controller.getView(),dt);if(!live){localResult=result(next);await waitVisible(600);battleBridge?.dispose();const release=battleCleanup;battleBridge=null;battleCleanup=null;battleAudio=null;await release?.();if(!disposed)showResult(next);return;}}catch(e){if(disposed||stopped)return;if(e?.message==='foreground command unavailable'&&(document.hidden||epoch!==visibilitySerial)){last=null;raf=requestAnimationFrame(loop);return;}announce(playerMessage(e));return;}raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);
  }
  async function draw(v=controller.getView()){
   if(type==='task-quiz')return renderQuiz(v);

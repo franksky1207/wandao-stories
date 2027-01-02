@@ -1,0 +1,38 @@
+{
+  "quotaBefore": 100,
+  "quotaAfter": 98,
+  "fragments": {
+    "02D": 1,
+    "01D": 1
+  },
+  "enemyDraw": {
+    "src": "/assets/battle/enemies/05.webp",
+    "alpha": 1,
+    "args": [
+      -36.12699386503067,
+      -57.0003680981595,
+      74.52865030674845,
+      68.10607361963189
+    ],
+    "decodedWidth": 557
+  },
+  "errors": [],
+  "context": "1280×900 headless Chromium, isolation scenario task-battle; preexisting legally authored sample ownership, not fresh formal progression",
+  "baseline": {
+    "commit": "f0ab6d65",
+    "time": 2.5,
+    "target": "1/1",
+    "damage": 88,
+    "enemySpriteVisible": false,
+    "image": "mission-enemy-before.webp"
+  },
+  "after": {
+    "time": 2.5,
+    "target": "1/1",
+    "damage": 88,
+    "enemySpriteVisible": true,
+    "image": "mission-enemy-after.webp"
+  },
+  "reason": "Spawn and death share authority timestamp. Entrance opacity zero multiplied by death opacity, result hold stops battle clock; initial roster missing preloading.",
+  "scope": "Visual fix only; unchanged authority timing, configuration, fixed battle speed, HP, and damage."
+}

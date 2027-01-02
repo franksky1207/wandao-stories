@@ -52,14 +52,14 @@ test('authority rejects forged references, improper location/activity and insuff
   const forged=structuredClone(s);mutate(forged);assert.throws(()=>validateAppearanceState(forged));
  }
 });
-test('formal owned battle snapshot rejects unowned/forged gear, does not resolve spec or grant damage eligibility to healers',()=>{
+test('formal owned battle snapshot rejects unowned/forged gear, uses fixed direct spec and does not grant damage eligibility to healers',()=>{
  const s=state();learn(s,'09A',1);learn(s,'36A',1);assert.equal(buildOwnedBattleSnapshot(s).entryEligible,false);
  learn(s,'01A',1);learn(s,'20N',1);enterHall(s,'workshop');
  s.resources['岩芯鋼']=s.resources['韌藤絲']=s.resources['隕晶砂']=4000;
  const base=EQUIPMENT_BASES.find(x=>x.kind==='weapon'&&x.tier===1);
  const craft=beginCraft(s,base.baseId);equipEquipment(s,'weapon',craft.equipmentId);
  s.settings.spec='召喚';const snap=buildOwnedBattleSnapshot(s);
- assert.equal(snap.entryEligible,true);assert.equal(snap.specResolutionRequired,true);assert.equal('spec' in snap.ownership,false);
+ assert.equal(snap.entryEligible,true);assert.equal('specResolutionRequired' in snap,false);assert.equal(snap.ownership.spec,'直擊');
  assert.deepEqual(snap.ownership.skills,{'09A':1,'36A':1,'01A':1});assert.deepEqual(snap.ownership.nonCombatRanks,{'20N':1});assert.equal(snap.ownership.equipment.length,1);
  assert.equal(snap.ownership.equipment[0].kind,'weapon');
  const forged=structuredClone(s);forged.gear.inventory[craft.equipmentId].lines[0].value=1e12;assert.throws(()=>buildOwnedBattleSnapshot(forged));
