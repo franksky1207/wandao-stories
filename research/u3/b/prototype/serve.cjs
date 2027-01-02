@@ -1,0 +1,4 @@
+const fs=require('fs'),http=require('http'),path=require('path');
+const root=process.env.WANDAO_ROOT||'/tmp/wandao-skill',local=path.resolve(__dirname,'..');
+const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.m4a':'audio/mp4','.ogg':'audio/ogg','.wav':'audio/wav','.svg':'image/svg+xml'};
+module.exports=()=>http.createServer((req,res)=>{try{const p=decodeURIComponent(new URL(req.url,'http://local').pathname),dir=p.startsWith('/u3-b/')?local:root;let f=path.resolve(dir,'.'+p.replace(/^\/u3-b\//,'/'));if(!f.startsWith(dir+'/'))return res.writeHead(403).end();if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.setHeader('Content-Length',fs.statSync(f).size);fs.createReadStream(f).pipe(res)}catch{res.writeHead(404).end()}});

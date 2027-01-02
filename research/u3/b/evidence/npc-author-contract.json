@@ -1,0 +1,103 @@
+{
+  "scope": "research data shape; no formal placements",
+  "results": [
+    {
+      "case": "core+general",
+      "expected": "pass",
+      "passed": true,
+      "count": 2,
+      "points": [
+        {
+          "id": "npc-01-01",
+          "pointId": "academy-01:p47",
+          "x": 1088,
+          "y": 1856
+        },
+        {
+          "id": "research-general",
+          "pointId": "academy-01:p46",
+          "x": 832,
+          "y": 1856
+        }
+      ]
+    },
+    {
+      "case": "one/no lines",
+      "expected": "pass",
+      "passed": true,
+      "count": 1,
+      "points": [
+        {
+          "id": "research-general",
+          "pointId": "academy-01:p46",
+          "x": 832,
+          "y": 1856
+        }
+      ]
+    },
+    {
+      "case": "ambient legal point",
+      "expected": "pass",
+      "passed": true,
+      "count": 1,
+      "points": [
+        {
+          "id": "research-ambient",
+          "pointId": "academy-01:p02",
+          "x": 1728,
+          "y": 192
+        }
+      ]
+    },
+    {
+      "case": "duplicate location",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "case": "duplicate identity",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "case": "wrong core/name",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "case": "wrong core/map",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "case": "ambient dialogue",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "case": "duplicate line IDs",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "case": "blank text",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "case": "over capacity",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "case": "unbound point",
+      "expected": "reject",
+      "passed": true
+    },
+    {
+      "case": "conditional extra field",
+      "expected": "reject",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>U3 圖鑑隔離研究</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:14px "Noto Sans CJK TC",system-ui,sans-serif;color:#f6eee0;background:#162c35}body{background:linear-gradient(#152b36c9,#172c35),url('/assets/main-city/halls/shop.webp') center/cover;display:grid;place-items:center}
+main{width:min(1100px,100%);height:min(860px,100%);display:grid;grid-template-rows:auto auto minmax(0,1fr);background:#18232ff2;border:1px solid #b9a57a80;border-radius:10px;overflow:hidden}
+header,nav{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #a58c664d;flex-wrap:wrap}header h1{margin:0;font-size:20px;flex:1;white-space:nowrap}header small{color:#e1cd9d}nav label{min-width:0;flex:1;display:flex;gap:5px;align-items:center}nav select{width:100%;min-width:0;flex:1}
+button,select{font:inherit;color:inherit;background:#253341;border:1px solid #98855e;border-radius:5px;padding:5px 9px;min-height:40px;cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #ffd884;outline-offset:1px}button[aria-pressed=true],button.selected{border:2px solid #f4d9a2;background:#435044}
+.work{min-height:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);overflow:hidden}
+.browse{overflow:auto;padding:8px;overscroll-behavior:contain}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:7px}
+.card{padding:3px;display:grid;grid-template-rows:auto auto 1fr;gap:3px;color:inherit;text-align:left;min-width:0;background:#203942;border:1px solid #b19c7350}
+.art{position:relative;background:#12232d;border-radius:4px;overflow:hidden;aspect-ratio:5/6;display:grid;place-items:center}.home .art{aspect-ratio:4/3}.art img{width:100%;height:100%;object-fit:contain;display:block}.home .art img{object-fit:cover}
+.card[data-state=missing] .art img{filter:brightness(.74)}.card[data-state=locked] .art img{filter:brightness(.48)}.state{position:absolute;top:4px;right:4px;background:#12232df2;border-radius:3px;padding:2px 4px;line-height:1.1;border:1px solid #d4ba7c70;color:#f8ebc5;font-size:11px}.card b{font-size:14px;line-height:1.25;color:#fcf0ce;overflow-wrap:anywhere}.card small{font-size:12px;line-height:1.3;color:#ded9c8}
+.preview{border-left:1px solid #b9a57a65;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:auto;padding:8px;gap:6px}.preview .hero{min-height:0;overflow:hidden;position:relative;display:grid;place-items:center;background:linear-gradient(#10252f99,#10252fde),url('/assets/main-city/halls/shop.webp') center/cover;border-radius:6px}.hero img{width:100%;height:100%;object-fit:contain;filter:none!important;min-height:0}
+.detail h2{font-size:19px;line-height:1.25;margin:3px 0}.detail p{line-height:1.45;margin:3px 0}.detail strong{color:#f9d991}.detail .hint{font-size:12px;color:#e2d9c7}
+#info{margin:0 0 6px;color:#e6d3ad;font-size:12px}.empty{padding:15px;color:#f5e3b5}
+@media(max-width:600px) and (orientation:portrait){header{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}header h1{grid-column:1/3;font-size:17px}header small{text-align:right;white-space:nowrap;font-size:11px}header button{padding:4px;white-space:nowrap;font-size:13px;min-height:34px}main{height:100%;border-radius:0}.work{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(160px,32%)}.preview{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr;border-left:0;border-top:1px solid #b9a57a65;padding:5px}.work.few{grid-template-rows:minmax(140px,30%) minmax(0,1fr)}.work.few .preview{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.detail{overflow:auto}.detail h2{font-size:16px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.card b{font-size:13px}.card small{font-size:11px}header,nav{padding:5px;gap:4px}nav select{padding:4px;font-size:13px;min-height:36px}nav label{display:block;font-size:11px}.browse{padding:5px}}
+@media(max-height:450px) and (orientation:landscape){main{height:100%;width:100%;border-radius:0}header,nav{padding:3px 7px;gap:4px}header h1{font-size:17px}nav select,nav button{min-height:34px;padding:4px 6px;font-size:13px}.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:5px}.card b{font-size:13px}.card small{font-size:11px}.preview{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr;padding:5px}.detail{overflow:auto}.detail h2{font-size:15px}.detail p{font-size:12px}.browse{padding:5px}}
+</style>
+<main><header><h1>造型與住宅</h1><small>隔離試玩・只讀</small><button id=outfit>造型</button><button id=residence>住宅</button><button id=sex>女性預覽</button></header><nav><label id=schoolWrap><span id=schoolLabel>學院</span><select id=school></select></label><label>階級<select id=tier></select></label><label>持有<select id=owned><option value=all>全部</option><option value=owned>已持有</option><option value=missing>未持有</option></select></label></nav>
+<div class=work><section class=browse><p id=info></p><div class=grid></div></section><aside class=preview><div class=hero><img id=hero alt=""></div><div class=detail id=detail></div></aside></div></main>
+<script type=module>
+import {loadAppearanceCatalogue} from '/src/main-city/appearance.mjs';
+import {quoteAppearance} from '/src/main-city/appearance-authority.mjs';
+const state=await(await fetch('/research/u2/f/evidence/appearance-state.json')).json();
+const catalog=await loadAppearanceCatalogue({assetURL:p=>'/'+p}),schools=(await(await fetch('/world/academies/academy-index.json')).json()).academies;
+let kind='outfit',sex='male',selected=null,items=[],savedFilters={outfit:{school:'all',tier:'all',owned:'all',selected:null},residence:{school:'all',tier:'all',owned:'all',selected:null}};
+const $=id=>document.getElementById(id),grid=document.querySelector('.grid'),browse=document.querySelector('.browse');
+const node=(tag,text,css)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(css)x.className=css;return x}, opt=(select,value,text)=>{const x=node('option',text);x.value=value;select.append(x)};
+const academies=x=>kind==='residence'?[]:x.free?['00']:[x.id.slice(7,9)];
+const academyLabel=x=>academies(x).map(id=>schools.find(y=>y.number===id)?.name).filter(Boolean).join('、');
+const fmt=n=>new Intl.NumberFormat('zh-TW').format(n);
+const q=x=>quoteAppearance(state,kind,x.id);
+function opts(){const f=savedFilters[kind];$('schoolWrap').hidden=kind==='residence';$('schoolWrap').style.display=kind==='residence'?'none':'';$('school').replaceChildren();opt($('school'),'all','全部');opt($('school'),'00','初始');for(const a of schools)opt($('school'),a.number,a.name);$('school').value=f.school;$('tier').replaceChildren();opt($('tier'),'all','全部');opt($('tier'),'0','初始');for(let i=1;i<=(kind==='outfit'?2:6);i++)opt($('tier'),String(i),kind==='outfit'?(i===1?'一般':'進階'):'第'+i+'階');$('tier').value=f.tier;$('owned').value=f.owned}
+function detail(){let x=items.find(x=>x.id===selected),h=$('hero'),d=$('detail');d.replaceChildren();for(const b of grid.children)b.classList.toggle('selected',b.dataset.id===selected);
+ if(!x){h.removeAttribute('src');h.alt='';d.append(node('p','無符合條件的項目','empty'));return}
+ const a=q(x);h.src='/'+x.path;h.alt=x.name;d.append(node('h2',x.name),node('p',x.free?'初始免費':(kind==='outfit'?academyLabel(x)+'・':'')+(kind==='outfit'?(x.tier===1?'一般':'進階'):'第'+x.tier+'階')),node('strong',a.using?'✓ 目前使用':a.owned?'✓ 已持有':fmt(a.cost)+' 金錢'));
+ if(a.missing.length)d.append(node('p','尚需：'+a.missing.map(id=>catalog.outfit.find(x=>x.id===id)?.name).join('、')));
+ d.append(node('p',a.owned?'私人住宅可免費更換。':a.missing.length?'仍可完整預覽。':'外觀商店購買，預覽不等於取得。','hint'));
+}
+function save(){savedFilters[kind]={school:$('school').value,tier:$('tier').value,owned:$('owned').value,selected}}
+function render(reset=true){const oldScroll=browse.scrollTop;for(const k of ['outfit','residence'])$(k).setAttribute('aria-pressed',String(kind===k));$('sex').hidden=kind==='residence';$('sex').textContent=sex==='male'?'女性預覽':'男性預覽';grid.classList.toggle('home',kind==='residence');
+ const all=catalog[kind].filter(x=>kind==='residence'||x.gender===sex);items=all.filter(x=>(kind==='residence'||$('school').value==='all'||academies(x).includes($('school').value))&&($('tier').value==='all'||String(x.tier)===$('tier').value)&&($('owned').value==='all'||($('owned').value==='owned'?q(x).owned:!q(x).owned)));
+ // Keep stable ID when still in filter; if excluded do not imply ownership or auto-purchase.
+ if(!items.some(x=>x.id===selected))selected=items.find(x=>q(x).using)?.id??items[0]?.id??null;
+ document.querySelector('.work').classList.toggle('few',items.length<=3);$('info').textContent='符合 '+items.length+'／'+all.length+'（含初始）・目前選擇可完整預覽';grid.replaceChildren();
+ for(const x of items){const a=q(x),b=node('button',null,'card');b.dataset.id=x.id;b.dataset.state=a.owned?'owned':a.missing.length?'locked':'missing';b.setAttribute('aria-label',x.name+' '+(a.using?'目前使用':a.owned?'已持有':a.missing.length?'尚缺前置':'未持有'));
+ const art=node('div',null,'art'),im=node('img');im.src='/u3-b/working/thumbs/'+x.id+(kind==='outfit'?'-'+sex:'')+'.webp';im.alt='';im.loading='lazy';im.decoding='async';art.append(im,node('span',a.using?'✓ 使用中':a.owned?'✓':a.missing.length?'🔒':'未持有','state'));
+ b.append(art,node('b',x.name),node('small',x.free?'初始':(kind==='outfit'?(x.tier===1?'一般':'進階'):'第'+x.tier+'階')+(a.owned?'':'・'+fmt(a.cost))));b.onclick=()=>{selected=x.id;save();detail()};grid.append(b)}
+ detail();browse.scrollTop=reset?0:oldScroll;save();
+}
+function switchKind(k){save();kind=k;opts();selected=savedFilters[k].selected;render()}
+$('outfit').onclick=()=>switchKind('outfit');$('residence').onclick=()=>switchKind('residence');$('sex').onclick=()=>{sex=sex==='male'?'female':'male';render(false)};
+for(const id of ['school','tier','owned'])$(id).onchange=()=>render();
+opts();render();window.ready=true;window.getSnapshot=()=>({kind,sex,selected,items:items.map(x=>x.id),state});
+</script></html>

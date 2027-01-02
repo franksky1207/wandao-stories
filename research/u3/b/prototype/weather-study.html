@@ -1,0 +1,18 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>戶外環境研究</title><style>html,body{margin:0;width:100%;height:100%;background:#172c36;color:#f5eee2;font:14px system-ui}canvas{width:100%;height:100%;display:block}header{position:absolute;top:9px;left:9px;background:#18232fe8;padding:8px 13px;border:1px solid #b9a57a;pointer-events:none;border-radius:6px}</style>
+<canvas></canvas><header></header><script type=module>
+import{getWorldMap}from'/src/exploration/world.mjs';import{CityEnvironment}from'/src/main-city/environment.mjs';
+const p=new URLSearchParams(location.search),id=p.get('id')||'radial',mode=p.get('mode')||'current',phase=p.get('phase')||'night',weather=p.get('weather')||'rain',map=getWorldMap(id);
+const cv=document.querySelector('canvas'),w=cv.width=innerWidth,h=cv.height=innerHeight,ctx=cv.getContext('2d'),scale=.78,foot=map.arrival??map.start;
+const camera={x:map.width<w/scale?(map.width-w/scale)/2:Math.max(0,Math.min(map.width-w/scale,foot.x-w/scale/2)),y:map.height<h/scale?(map.height-h/scale)/2:Math.max(0,Math.min(map.height-h/scale,foot.y-h/scale/2)),scale};
+const project=(x,y)=>({x:(x-camera.x)*scale,y:(y-camera.y)*scale});camera.worldToScreen=project;
+function image(src){return new Promise((r,e)=>{let i=new Image;i.onload=()=>r(i);i.onerror=e;i.src='/'+src})}
+const bg=await image(map.background),actor=await image('assets/main-city/characters/male-down-0.webp');const env=new CityEnvironment({random:()=>.42});env.set('autoDay',false);env.set('autoWeather',false);env.set('time',phase);env.set('weather',weather);
+const overlay=document.createElement('canvas');overlay.width=w;overlay.height=h;const lc=overlay.getContext('2d');
+for(let i=0;i<16;i++)env.update(.25);
+const frame=()=>{ctx.fillStyle='#172c36';ctx.fillRect(0,0,w,h);ctx.drawImage(bg,-camera.x*scale,-camera.y*scale,map.width*scale,map.height*scale);
+ if(mode!=='art'){lc.clearRect(0,0,w,h);const savedTone=env.tone,savedWeather=env.weatherTone,factor=mode==='current'?1:mode==='gentle'?.65:id==='academy-19'?.42:.78;env.tone=savedTone.map((v,i)=>i===3?v*factor:v);env.weatherTone=savedWeather.map((v,i)=>i===3?v*factor:v);env.draw(lc,{width:w,height:h},camera,map);env.tone=savedTone;env.weatherTone=savedWeather;ctx.drawImage(overlay,0,0)}
+ const a=project(foot.x,foot.y),s=80/110;ctx.drawImage(actor,a.x-64*s,a.y-120*s,128*s,128*s)};
+frame();document.querySelector('header').textContent=map.label+' ｜'+phase+' / '+weather+' ｜'+mode+' 隔離';
+const luminance=()=>{let d=ctx.getImageData(0,0,w,h).data,n=0,avg=0,low=0,high=0;for(let i=0;i<d.length;i+=4){let v=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];avg+=v;low+=v<48;high+=v>220;n++}return {mean:avg/n,low:low/n,high:high/n}};
+window.observed={id,mode,phase,weather,luminance:luminance(),camera:{x:camera.x,y:camera.y,scale},foot};window.advance=()=>{for(let i=0;i<20;i++)env.update(.25);frame();return luminance()};window.ready=true;
+</script></html>
